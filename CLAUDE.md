@@ -92,3 +92,5 @@ Four guards in `src/lib/db/client/`, each commented at the site with its data-lo
 - `privateRoutes` in `src/i18n/routing.ts` is the single source for robots Disallow and sitemap exclusion. Its `noindex` list is sitemap-excluded but NOT disallowed, so Google can read `robots: false`. A page there must set it.
 - SEO dates are static registry data (`GUIDE_DATES`). Setup guides are one route over `SETUP_GUIDES`, `DOCS_REGISTRY` derives from it.
 - Discord reward figures are fetched from the bot at render. `FALLBACK` in `rewards.ts` is not where payouts change.
+
+For Wanmo branches, upstream sync, testing or production promotion, read [.agents/skills/wanmo-release/SKILL.md](.agents/skills/wanmo-release/SKILL.md).
