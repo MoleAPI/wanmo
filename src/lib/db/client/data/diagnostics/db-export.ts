@@ -76,7 +76,7 @@ export async function downloadRawLocalDb(): Promise<boolean> {
     import("@/lib/db/client/sahpool/salvage"),
     import("@/lib/db/client/data-migrate/adopt-single-db"),
   ]);
-  const candidates = await salvagePoolDatabases(singleDbPath());
+  const candidates = await salvagePoolDatabases(await singleDbPath());
   const pick =
     candidates.find((c) => c.isLive) ??
     candidates.reduce<(typeof candidates)[number] | null>(

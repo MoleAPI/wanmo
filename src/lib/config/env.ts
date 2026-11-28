@@ -19,21 +19,20 @@ if (!supportEmail)
     var: "NEXT_PUBLIC_SUPPORT_EMAIL",
   });
 
-const statusUrlObj = new URL(appUrl);
-statusUrlObj.hostname = `status.${statusUrlObj.hostname.replace(/^www\./, "")}`;
-
 export const env = {
-  apiUrl,
+  apiUrl: apiUrl.replace(/\/+$/, ""),
   cardsUrl,
   appName,
   appUrl,
   siteOrigin: new URL(appUrl).origin,
   apiOrigin: new URL(apiUrl).origin,
-  statusUrl: statusUrlObj.origin,
+  statusUrl: process.env.NEXT_PUBLIC_STATUS_URL || "/status",
   supportEmail,
   githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL,
   glitchtipDsn: process.env.NEXT_PUBLIC_GLITCHTIP_DSN,
   discordUrl: process.env.NEXT_PUBLIC_DISCORD_URL,
+  discordRewardsEnabled:
+    process.env.NEXT_PUBLIC_DISCORD_REWARDS_ENABLED === "true",
   twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE,
   twitterUrl: process.env.NEXT_PUBLIC_TWITTER_HANDLE
     ? `https://x.com/${process.env.NEXT_PUBLIC_TWITTER_HANDLE.replace(/^@/, "")}`

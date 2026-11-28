@@ -2,6 +2,8 @@ import { msg } from "@/lib/config/constants";
 
 const IV_BYTES = 12;
 const PBKDF2_ITERATIONS = 100_000;
+const SALT = "wanmo-transfer";
+const LEGACY_SALT = "unorouter-transfer";
 
 async function deriveKey(secret: string, salt: string): Promise<CryptoKey> {
   const enc = new TextEncoder();
@@ -29,7 +31,7 @@ async function deriveKey(secret: string, salt: string): Promise<CryptoKey> {
 export async function encryptTransfer(
   bytes: ArrayBuffer,
   secret: string,
-  salt: string,
+  salt = SALT,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const key = await deriveKey(secret, salt);
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
@@ -47,19 +49,23 @@ export async function encryptTransfer(
 export async function decryptTransfer(
   payload: ArrayBuffer,
   secret: string,
-  salt: string,
 ): Promise<ArrayBuffer> {
   if (payload.byteLength <= IV_BYTES)
     throw new Error(msg("ERRORS.TRANSFER_BAD_CODE"));
-  const key = await deriveKey(secret, salt);
   const iv = payload.slice(0, IV_BYTES);
-  try {
-    return await crypto.subtle.decrypt(
-      { name: "AES-GCM", iv },
-      key,
-      payload.slice(IV_BYTES),
-    );
-  } catch {
-    throw new Error(msg("ERRORS.TRANSFER_BAD_CODE"));
+  const ciphertext = payload.slice(IV_BYTES);
+  for (const salt of [SALT, LEGACY_SALT]) {
+    const key = await deriveKey(secret, salt);
+    try {
+      return await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv },
+        key,
+        ciphertext,
+      );
+    } catch (err) {
+      if (!(err instanceof DOMException) || err.name !== "OperationError")
+        throw err;
+    }
   }
+  throw new Error(msg("ERRORS.TRANSFER_BAD_CODE"));
 }

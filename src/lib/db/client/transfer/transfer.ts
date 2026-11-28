@@ -45,7 +45,6 @@ const SECRET_LENGTH = 12;
 // <host>-<file id>-<secret>[-<delete token>]: the token rides along so the
 // receiving device can wipe the copy, which the sender never sees happen.
 const CODE_RE = /^([KTS])-([A-Za-z0-9.]+)-([A-Za-z0-9]+)(?:-([A-Za-z0-9]+))?$/;
-const SALT = "wanmo-transfer";
 const SQLITE_HEADER = "SQLite format 3\0";
 
 export async function sendDatabase(
@@ -63,7 +62,6 @@ export async function sendDatabase(
     const encrypted = await encryptTransfer(
       await built.file.arrayBuffer(),
       secret,
-      SALT,
     );
     onStage("upload");
     const blob = new Blob([encrypted], { type: "application/octet-stream" });
@@ -125,11 +123,7 @@ export async function receiveDatabase(
     throw new Error(msg("ERRORS.TRANSFER_EXPIRED"));
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   onStage("decrypt");
-  const plain = await decryptTransfer(
-    await res.arrayBuffer(),
-    parsed.secret,
-    SALT,
-  );
+  const plain = await decryptTransfer(await res.arrayBuffer(), parsed.secret);
   const header = new TextDecoder().decode(plain.slice(0, SQLITE_HEADER.length));
   if (header !== SQLITE_HEADER)
     throw new Error(msg("ERRORS.TRANSFER_BAD_CODE"));

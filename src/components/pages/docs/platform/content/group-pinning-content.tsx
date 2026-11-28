@@ -11,7 +11,7 @@ import { docKey } from "../../doc-template";
 
 const P = "DOCS_PLATFORM.GROUP_PINNING";
 
-const HEADER_OVERRIDE_CURL = `curl https://api.${APP_VALUES.appDomain}/v1/chat/completions \\
+const HEADER_OVERRIDE_CURL = `curl ${APP_VALUES.apiUrl}/v1/chat/completions \\
   -H "Authorization: Bearer $WANMO_API_KEY" \\
   -H "Content-Type: application/json" \\
   -H "X-Group: glm-new-relay-glm-5.2" \\

@@ -10,7 +10,7 @@ export async function generateMetadata(props: {
 }) {
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
-  // Only the Impressum links here; it exists for § 5 DDG, not for search.
+  // The legal notice links here.
   return getPageMetadata({
     robots: false,
     locale,

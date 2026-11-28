@@ -1,4 +1,4 @@
-import { LOCALES } from "@/lib/config/constants";
+import { LOCALES } from "../lib/config/constants";
 import { defineRouting } from "next-intl/routing";
 import { ComponentProps } from "react";
 import type { getPathname, Link, redirect, useRouter } from "./navigation";

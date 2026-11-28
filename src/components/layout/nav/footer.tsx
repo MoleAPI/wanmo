@@ -4,7 +4,7 @@ import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
 import { BreakoutDialog } from "@/components/ui/breakout/breakout-dialog";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
-import { APP_VALUES, msg } from "@/lib/config/constants";
+import { APP_VALUES, msg, SOURCE_CODE_URL } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { cn } from "@/lib/utils";
 import { dayjs } from "@/lib/utils/format/date";
@@ -99,7 +99,7 @@ export function Footer() {
   const socialLinks = [
     {
       id: "github",
-      href: env.githubUrl,
+      href: SOURCE_CODE_URL,
       icon: "brand-github",
       label: "GitHub",
     },
@@ -214,6 +214,14 @@ export function Footer() {
               <h2 className="mb-4 font-semibold">{t("FOOTER.LEGAL")}</h2>
               <ul className="space-y-2">
                 <FooterLinks links={LEGAL_LINKS} pathname={pathname} />
+                <li>
+                  <NextLink
+                    href={SOURCE_CODE_URL}
+                    className="text-foreground/70 hover:text-foreground transition-colors"
+                  >
+                    {t("FOOTER.SOURCE_CODE")}
+                  </NextLink>
+                </li>
               </ul>
             </div>
           </div>

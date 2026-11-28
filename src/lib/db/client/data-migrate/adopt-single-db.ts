@@ -4,7 +4,10 @@ import { env } from "@/lib/config/env";
 import { GUEST_USER_ID } from "@/lib/config/constants";
 import { newSql, terminateSql } from "@/lib/db/client/new-sql";
 import { SAH_POOL_HEADER_BYTES } from "@/lib/db/client/sahpool/pool-file";
-import { sahPoolDirName } from "@/lib/db/client/sahpool/pool-name";
+import {
+  LEGACY_DB_APP_NAME,
+  sahPoolDirName,
+} from "@/lib/db/client/sahpool/pool-name";
 import {
   listLocalDatabases,
   salvagePoolDatabases,
@@ -12,14 +15,14 @@ import {
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { logger } from "@/lib/utils/logger";
 
-// Nothing is deleted: every `wanmo-N.sqlite3` pool stays on disk so this is
+// Nothing is deleted: each per-user pool stays on disk so this is
 // reversible and the Recover action can still read them.
 export async function adoptSingleDatabase(targetPath: string): Promise<void> {
   const local = await listLocalDatabases();
   // Content, not directory presence: a failed adoption calls deleteDatabaseFile,
   // which empties the pool but LEAVES its directory, and a presence check then
   // skips adoption forever with the history still in the legacy pool.
-  if (local.some((c) => c.legacyUserId === null && c.sizeBytes > 0)) return;
+  if (local.some((c) => c.dbPath === targetPath && c.sizeBytes > 0)) return;
 
   const candidates = local.filter((c) => c.legacyUserId !== null);
   if (candidates.length === 0) {
@@ -128,6 +131,20 @@ async function livePoolHoldsData(dbPath: string): Promise<boolean> {
   return false;
 }
 
-export function singleDbPath(): string {
-  return `${env.appName.toLowerCase()}.sqlite`;
+export async function singleDbPath(): Promise<string> {
+  const current = `${env.appName.toLowerCase()}.sqlite`;
+  const legacy = `${LEGACY_DB_APP_NAME.toLowerCase()}.sqlite`;
+  let hasLegacy = false;
+  try {
+    const root = await navigator.storage.getDirectory();
+    for await (const [name] of root.entries()) {
+      if (name === current || name === sahPoolDirName(current)) return current;
+      if (name === legacy || name === sahPoolDirName(legacy)) hasLegacy = true;
+    }
+  } catch {
+    // The normal open path reports storage access failures.
+    return current;
+  }
+  // Existing pools retain their path and Web Lock across a brand change.
+  return hasLegacy ? legacy : current;
 }

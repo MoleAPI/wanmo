@@ -114,7 +114,9 @@ export const LOCALES = [
 ] as const;
 
 export const NATIVE_VERSION = `${env.appName.toLowerCase()}.1.0` as const;
+export const LEGACY_NATIVE_VERSION = "unorouter.1.0";
 export const ORPG_EXTENSION_KEY = `_${env.appName.toLowerCase()}_extension`;
+export const LEGACY_ORPG_EXTENSION_KEY = "_unorouter_extension";
 export const ORPG_VERSION = "orpg.3.0";
 
 type LocaleCode = Uppercase<DashToUnderscore<(typeof LOCALES)[number]>>;
@@ -155,10 +157,12 @@ export const isTranslationKey = (value: string): value is TranslationKey =>
 export const APP_VALUES = {
   appName: env.appName,
   appDomain: new URL(env.appUrl).hostname.replace(/^www\./, ""),
+  apiUrl: env.apiUrl,
   supportEmail: env.supportEmail,
 };
 
 export const NONE_VALUE = "__none__";
+export const SOURCE_CODE_URL = "https://github.com/MoleAPI/wanmo";
 // Must match what groupHeader() drops in server/constants.ts.
 export const AUTO_GROUP = "auto";
 

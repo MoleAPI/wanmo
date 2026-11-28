@@ -1,7 +1,7 @@
 import { SETUP_GUIDES } from "@/components/pages/docs/setup-guides";
 import { localeUrl } from "@/i18n/navigation";
 import { BLOG_REGISTRY, DOCS_REGISTRY } from "@/i18n/registry";
-import { APP_VALUES } from "@/lib/config/constants";
+import { APP_VALUES, SOURCE_CODE_URL } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { rpc } from "@/lib/rpc";
 import { handleElysia, modelHref } from "@/lib/utils/base";
@@ -40,8 +40,7 @@ export async function GET(request: Request) {
   lines.push(
     `- Janitor AI, SillyTavern, RisuAI and Chub proxy URL: ${env.apiUrl}/v1/chat/completions (paste the full URL, pick a \`:free\` model, then hard refresh Janitor).`,
   );
-  if (env.githubUrl)
-    lines.push(`- The source code is public: ${env.githubUrl}`);
+  lines.push(`- The source code is public: ${SOURCE_CODE_URL}`);
   lines.push("");
 
   lines.push(`## ${t("NAV.DOCS")}`);

@@ -1,7 +1,6 @@
 "use client";
 import { sleep } from "@/lib/utils/base";
 
-import { env } from "@/lib/config/env";
 import * as client from "@/lib/db/schema/client";
 import * as shared from "@/lib/db/schema/shared";
 import {
@@ -318,6 +317,7 @@ async function openMigratedSql(dbPath: string): Promise<SQLocalDrizzle> {
         );
       }
       await runMigrations(sql);
+      await migrateLegacySqliteFile(sql, dbPath);
       await assertNotSilentlyEmptied(sql, dbPath);
       logChatDebug("db.open.done", {
         storageType: "opfs",
@@ -416,31 +416,19 @@ async function assertNotSilentlyEmptied(
 // orphan check above finds nothing, since the bytes are gone: the loss left no
 // trace anywhere. What this device held at its last open is the only witness.
 const LAST_ROWS_KEY = "wanmo-db-last-rows";
-const LAST_ROWS_SUFFIX = "-db-last-rows";
-
-// The key was renamed once. A device that wrote its witness under the earlier
-// name must not lose it, so any key with this suffix counts until the next
-// write, and clearing removes them all (a survivor would re-raise the notice).
-function lastRowsKeys(): string[] {
-  const keys: string[] = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const key = localStorage.key(i);
-    if (key?.endsWith(LAST_ROWS_SUFFIX)) keys.push(key);
-  }
-  return keys;
-}
+const LEGACY_LAST_ROWS_KEY = "unorouter-db-last-rows";
 
 function readLastRows(): number {
-  const own = localStorage.getItem(LAST_ROWS_KEY);
-  if (own !== null) return Number(own);
-  return Math.max(
-    0,
-    ...lastRowsKeys().map((key) => Number(localStorage.getItem(key) ?? 0)),
+  return Number(
+    localStorage.getItem(LAST_ROWS_KEY) ??
+      localStorage.getItem(LEGACY_LAST_ROWS_KEY) ??
+      0,
   );
 }
 
 function clearLastRows(): void {
-  for (const key of lastRowsKeys()) localStorage.removeItem(key);
+  localStorage.removeItem(LAST_ROWS_KEY);
+  localStorage.removeItem(LEGACY_LAST_ROWS_KEY);
 }
 
 function noteRowCount(
@@ -465,8 +453,8 @@ function noteRowCount(
       // Kept, so every open stops here until the user chooses.
       return true;
     }
-    clearLastRows();
     localStorage.setItem(LAST_ROWS_KEY, String(rowCount));
+    localStorage.removeItem(LEGACY_LAST_ROWS_KEY);
   } catch {
     // Storage blocked: nothing to compare against.
   }
@@ -528,8 +516,7 @@ async function migrateLegacySqliteFile(
 }
 
 async function openClient(): Promise<LocalClient> {
-  const appName = env.appName.toLowerCase();
-  const dbPath = singleDbPath();
+  const dbPath = await singleDbPath();
   logChatDebug("db.open.start");
   // Take the Web Lock BEFORE any pool access: a second tab's failed install can
   // tear a pool header, after which the FIRST tab opens empty and looks wiped.
@@ -554,7 +541,7 @@ async function openClient(): Promise<LocalClient> {
   try {
     const { recoverPendingImport } =
       await import("@/lib/db/client/data-migrate/reconcile-import");
-    await recoverPendingImport(dbPath, appName);
+    await recoverPendingImport(dbPath);
   } catch (err) {
     logChatDebug("db.open.recover_error", {
       error: String(err).slice(0, 200),
@@ -566,17 +553,6 @@ async function openClient(): Promise<LocalClient> {
   try {
     sql = await openMigratedSql(dbPath);
   } catch (err) {
-    releaseLock(lockKey);
-    throw err;
-  }
-  try {
-    await migrateLegacySqliteFile(sql, dbPath);
-  } catch (err) {
-    logChatDebug("db.migrate.sahpool.failed", {
-      error: String(err).slice(0, 200),
-    });
-    await sql.destroy(true).catch(() => {});
-    terminateSql(sql);
     releaseLock(lockKey);
     throw err;
   }

@@ -8,6 +8,7 @@ import {
   DocWarning,
 } from "@/components/pages/docs/doc-parts";
 import { APP_VALUES } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
 import { getTranslations } from "next-intl/server";
 import { docKey } from "../../doc-template";
 
@@ -18,14 +19,14 @@ export const CONSENT_ERROR = `HTTP/1.1 403 Forbidden
 {
   "error": {
     "code": "consent_required",
-    "message": "claude-opus-5.5 needs your consent for these providers: relay-a (China), relay-b (Indonesia), relay-c (Hong Kong). Give it once at https://${APP_VALUES.appDomain}/consents?model=claude-opus-5.5; it covers every model these providers serve. (request id: ...)",
+    "message": "claude-opus-5.5 needs your consent for these providers: relay-a (China), relay-b (Indonesia), relay-c (Hong Kong). Give it once at ${env.siteOrigin}/consents?model=claude-opus-5.5; it covers every model these providers serve. (request id: ...)",
     "param": "CN-19,ID-01,HK-01",
     "type": "new_api_error"
   }
 }`;
 
 const CLIENT_SNIPPET = `const model = "claude-opus-5.5";
-const res = await fetch("https://api.${APP_VALUES.appDomain}/v1/chat/completions", {
+const res = await fetch("${APP_VALUES.apiUrl}/v1/chat/completions", {
   method: "POST",
   headers: {
     Authorization: \`Bearer \${process.env.WANMO_API_KEY}\`,
@@ -38,7 +39,7 @@ if (res.status === 403) {
   const body = await res.json();
   if (body.error?.code === "consent_required") {
     // The message names the providers; the consent page for the model:
-    const link = \`https://${APP_VALUES.appDomain}/consents?model=\${encodeURIComponent(model)}\`;
+    const link = \`${env.siteOrigin}/consents?model=\${encodeURIComponent(model)}\`;
     showToUser(\`\${body.error.message}\\n\${link}\`);
   }
 }`;
@@ -91,7 +92,7 @@ export async function ConsentsContent() {
         />
         <p>{k("P_HOW_3")}</p>
         <DocImage
-          src="/images/docs/consents-dialog.webp"
+          src="/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_CONSENTS_DIALOG.svg"
           alt={k("ALT_DIALOG")}
           width={560}
           height={1105}

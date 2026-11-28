@@ -1,4 +1,5 @@
 import { PostSections } from "@/components/pages/blog/post-sections";
+import { SOURCE_CODE_URL } from "@/lib/config/constants";
 
 export function OpenSourceOpenrouterAlternativeContent() {
   return (
@@ -6,11 +7,7 @@ export function OpenSourceOpenrouterAlternativeContent() {
       slug="open-source-openrouter-alternative"
       chunks={{
         gh: (chunks) => (
-          <a
-            href="https://github.com/MoleAPI"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={SOURCE_CODE_URL} target="_blank" rel="noopener noreferrer">
             {chunks}
           </a>
         ),

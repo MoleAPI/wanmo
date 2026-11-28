@@ -12,7 +12,7 @@ import { docKey } from "../../doc-template";
 
 const P = "DOCS_PLATFORM.PLATFORM_API";
 
-const API = `https://api.${APP_VALUES.appDomain}`;
+const API = APP_VALUES.apiUrl;
 
 const CATALOG_CURL = `curl ${API}/api/pricing/catalog`;
 

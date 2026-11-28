@@ -1,5 +1,4 @@
 import { standardPost } from "@/components/pages/blog/post-sections";
-import { AgentReadyContent } from "@/components/pages/blog/posts/2026-04-25-agent-ready-content";
 import { ClaudeAuthenticityContent } from "@/components/pages/blog/posts/2026-04-26-claude-authenticity-content";
 import { SixInputImageModelsContent } from "@/components/pages/blog/posts/2026-05-18-six-input-image-models-content";
 import { DiscordCommunityContent } from "@/components/pages/blog/posts/2026-06-04-discord-community-content";
@@ -9,7 +8,6 @@ import { ServerTagCutsFreeModelWaitContent } from "@/components/pages/blog/posts
 import { AiModelVerifierContent } from "@/components/pages/blog/posts/2026-09-03-ai-model-verifier-content";
 import { ConsentForFreeModelsContent } from "@/components/pages/blog/posts/2026-10-16-consent-for-free-models-content";
 import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10-21-consent-per-provider-content";
-import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
 import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
 import { BLOG_REGISTRY, type BlogSlug } from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
@@ -23,7 +21,6 @@ import type { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
-  "agent-ready": AgentReadyContent,
   "claude-authenticity": ClaudeAuthenticityContent,
   "six-input-image-models": SixInputImageModelsContent,
   "discord-community": DiscordCommunityContent,
@@ -33,7 +30,6 @@ const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
   "ai-model-verifier": AiModelVerifierContent,
   "consent-for-free-models": ConsentForFreeModelsContent,
   "consent-per-provider": ConsentPerProviderContent,
-  "qronos-joins-partners": QronosJoinsPartnersContent,
   "custom-provider-images-videos": CustomProviderImagesVideosContent,
 };
 
@@ -131,7 +127,6 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
   "discord-community": [
     "free-models-aggregated",
     "server-tag-cuts-free-model-wait",
-    "qronos-joins-partners",
   ],
   "claude-authenticity": [
     "ai-model-verifier",
