@@ -1,6 +1,7 @@
 "use client";
 
 import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
+import { TopUpQuoteDialog } from "@/components/elements/billing/topup-quote-dialog";
 import { PageHeader } from "@/components/elements/content/page-header";
 import {
   PricingCard,
@@ -63,6 +64,7 @@ export function Pricing() {
 
   const cryptoCustomEnabled =
     billing.paymentMethod === "crypto" && billing.enableNowPayments;
+  const customMin = cryptoCustomEnabled ? billing.nowPaymentsMin : CUSTOM_MIN;
   const showCustomField = !!customTopUpProductId || cryptoCustomEnabled;
 
   const payCustom = authed(() =>
@@ -75,8 +77,8 @@ export function Pricing() {
   const customValid =
     customAmount.trim() !== "" &&
     Number.isFinite(parsedCustom) &&
-    (!cryptoCustomEnabled || Number.isInteger(parsedCustom)) &&
-    parsedCustom >= CUSTOM_MIN &&
+    (!cryptoCustomEnabled || Number.isSafeInteger(parsedCustom)) &&
+    parsedCustom >= customMin &&
     parsedCustom <= CUSTOM_MAX;
 
   const handleSubscribe = (plan: SubscriptionPlanDTO) =>
@@ -90,11 +92,13 @@ export function Pricing() {
     if (!topUpInfo) return [];
 
     if (billing.paymentMethod === "crypto" && billing.enableNowPayments) {
-      return (topUpInfo.amount_options ?? []).map((amount) => ({
-        key: `nowpayments-${amount}`,
-        amount,
-        handler: authed(() => billing.payNowPayments(amount)),
-      }));
+      return (topUpInfo.amount_options ?? [])
+        .filter((amount) => amount >= billing.nowPaymentsMin)
+        .map((amount) => ({
+          key: `nowpayments-${amount}`,
+          amount,
+          handler: authed(() => billing.payNowPayments(amount)),
+        }));
     }
 
     if (billing.paymentMethod === "paypal" && billing.enablePayPal) {
@@ -124,11 +128,13 @@ export function Pricing() {
     }
 
     if (billing.enableStripe && (topUpInfo.amount_options ?? []).length > 0) {
-      return (topUpInfo.amount_options ?? []).map((amount) => ({
-        key: `stripe-${amount}`,
-        amount,
-        handler: authed(() => billing.payStripe(amount)),
-      }));
+      return (topUpInfo.amount_options ?? [])
+        .filter((amount) => amount >= billing.stripeMin)
+        .map((amount) => ({
+          key: `stripe-${amount}`,
+          amount,
+          handler: authed(() => billing.payStripe(amount)),
+        }));
     }
 
     return [];
@@ -167,6 +173,7 @@ export function Pricing() {
 
   return (
     <section className="border-border/50 relative z-10 border-t pt-24 pb-16">
+      <TopUpQuoteDialog billing={billing} />
       <div className="mx-auto max-w-360 px-6">
         <PageHeader
           badge={t("HOME.PRICING.LABEL")}
@@ -176,7 +183,9 @@ export function Pricing() {
           className="mb-16"
         />
 
-        {topUpOptions.length > 0 && (
+        {(topUpOptions.length > 0 ||
+          showCustomField ||
+          billing.availableMethods.length > 1) && (
           <div className="mx-auto mb-12 max-w-2xl">
             <div className="mb-4 text-center">
               <p className="font-mono text-[10px] tracking-[0.2em] text-emerald-700 uppercase dark:text-emerald-400">
@@ -220,12 +229,12 @@ export function Pricing() {
                   <input
                     type="number"
                     inputMode="decimal"
-                    min={CUSTOM_MIN}
+                    min={customMin}
                     max={CUSTOM_MAX}
                     step={cryptoCustomEnabled ? "1" : "0.01"}
                     value={customAmount}
                     onChange={(e) => setCustomAmount(e.target.value)}
-                    placeholder={String(CUSTOM_MIN)}
+                    placeholder={String(customMin)}
                     className="text-foreground w-24 bg-transparent pl-1 font-mono text-sm font-bold tabular-nums outline-none"
                   />
                 </div>
