@@ -44,6 +44,8 @@ export const env = {
   telegramUrl: process.env.NEXT_PUBLIC_TELEGRAM_URL,
   instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL,
   googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION,
+  // "ca-pub-..." once the site has its own AdSense account; unset emits no tag.
+  adsenseAccount: process.env.NEXT_PUBLIC_ADSENSE_ACCOUNT,
   // Impressum identity comes from build secrets so it stays out of this public repo.
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME ?? "",
   legalAddress: (process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? "").replaceAll(

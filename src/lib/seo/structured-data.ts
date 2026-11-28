@@ -29,7 +29,6 @@ export function buildOrganizationSchema(): WithContext<Organization> {
     env.telegramUrl,
     env.instagramUrl,
     env.trustpilotUrl,
-    "https://huggingface.co/unorouter",
   ].filter((v): v is string => Boolean(v));
 
   return {

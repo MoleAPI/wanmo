@@ -159,7 +159,9 @@ export function getPageMetadata(params: MetadataParams): Metadata {
     ...(env.googleSiteVerification && {
       verification: { google: env.googleSiteVerification },
     }),
-    other: { "google-adsense-account": "ca-pub-8476786816449555" },
+    ...(env.adsenseAccount && {
+      other: { "google-adsense-account": env.adsenseAccount },
+    }),
     alternates: {
       canonical: canonicalPath,
       languages: buildAlternateLanguages(canonicalTarget, params.locales),

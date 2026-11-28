@@ -146,7 +146,7 @@ export function retryLocalDbOpen(): void {
 // The user saw the emptied notice and chose to go on with an empty database.
 export function acceptEmptiedLocalDb(): void {
   try {
-    localStorage.removeItem(LAST_ROWS_KEY);
+    clearLastRows();
   } catch {}
   retryLocalDbOpen();
 }
@@ -173,7 +173,7 @@ export function resetLocalDbCache() {
 
 async function removeOpfsEntries(): Promise<void> {
   try {
-    localStorage.removeItem(LAST_ROWS_KEY);
+    clearLastRows();
   } catch {}
   const root = await navigator.storage.getDirectory();
   // Collect first: removing while async-iterating a directory skips entries.
@@ -415,14 +415,41 @@ async function assertNotSilentlyEmptied(
 // A database the storage layer truncated opens as a normal empty one and the
 // orphan check above finds nothing, since the bytes are gone: the loss left no
 // trace anywhere. What this device held at its last open is the only witness.
-const LAST_ROWS_KEY = "unorouter-db-last-rows";
+const LAST_ROWS_KEY = "wanmo-db-last-rows";
+const LAST_ROWS_SUFFIX = "-db-last-rows";
+
+// The key was renamed once. A device that wrote its witness under the earlier
+// name must not lose it, so any key with this suffix counts until the next
+// write, and clearing removes them all (a survivor would re-raise the notice).
+function lastRowsKeys(): string[] {
+  const keys: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key?.endsWith(LAST_ROWS_SUFFIX)) keys.push(key);
+  }
+  return keys;
+}
+
+function readLastRows(): number {
+  const own = localStorage.getItem(LAST_ROWS_KEY);
+  if (own !== null) return Number(own);
+  return Math.max(
+    0,
+    ...lastRowsKeys().map((key) => Number(localStorage.getItem(key) ?? 0)),
+  );
+}
+
+function clearLastRows(): void {
+  for (const key of lastRowsKeys()) localStorage.removeItem(key);
+}
+
 function noteRowCount(
   rowCount: number,
   liveBytes: number,
   diagnosis: SahPoolDiagnosis | undefined,
 ): boolean {
   try {
-    const before = Number(localStorage.getItem(LAST_ROWS_KEY) ?? 0);
+    const before = readLastRows();
     if (before > 0 && rowCount === 0) {
       logChatDebug("db.open.emptied", {
         rowsBefore: before,
@@ -438,6 +465,7 @@ function noteRowCount(
       // Kept, so every open stops here until the user chooses.
       return true;
     }
+    clearLastRows();
     localStorage.setItem(LAST_ROWS_KEY, String(rowCount));
   } catch {
     // Storage blocked: nothing to compare against.

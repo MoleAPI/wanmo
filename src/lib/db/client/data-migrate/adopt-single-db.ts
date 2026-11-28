@@ -12,7 +12,7 @@ import {
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { logger } from "@/lib/utils/logger";
 
-// Nothing is deleted: every `unorouter-N.sqlite3` pool stays on disk so this is
+// Nothing is deleted: every `wanmo-N.sqlite3` pool stays on disk so this is
 // reversible and the Recover action can still read them.
 export async function adoptSingleDatabase(targetPath: string): Promise<void> {
   const local = await listLocalDatabases();

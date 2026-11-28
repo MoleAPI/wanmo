@@ -26,7 +26,10 @@ export function LogoImage(
 }
 
 export function CompanyName(props: { className?: string }) {
-  const mid = appName.slice(1).search(/[A-Z]/) + 1;
+  // Two-tone split at the second capital ("FooBar"); a single-word name stays
+  // whole in the foreground colour instead of rendering entirely muted.
+  const inner = appName.slice(1).search(/[A-Z]/);
+  const mid = inner === -1 ? appName.length : inner + 1;
   return (
     <span className={cn("font-bold tracking-tight", props.className)}>
       {appName.slice(0, mid).toUpperCase()}

@@ -26,7 +26,7 @@ export async function AgentReadyContent() {
       <figure className="not-prose my-8">
         <div className="border-border relative mx-auto aspect-square w-full max-w-2xl overflow-hidden rounded-2xl border">
           <Image
-            src="/images/agent-ready-score.png"
+            src="/images/placeholders/WANMO_ASSET_PLACEHOLDER_BLOG_AGENT_READY_SCORE.svg"
             alt={t("BLOG.POSTS.AGENT_READY.IMG_ALT", APP_VALUES)}
             width={1472}
             height={1486}

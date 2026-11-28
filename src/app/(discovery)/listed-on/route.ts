@@ -41,11 +41,11 @@ export function GET() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(env.appName)}: listed on</title>
 <meta name="description" content="Directories that list ${escapeHtml(env.appName)}, an OpenAI compatible API for every AI model.">
-<link rel="canonical" href="https://unorouter.com/listed-on">
+<link rel="canonical" href="${env.siteOrigin}/listed-on">
 <style>body{margin:0;padding:24px;background:#0a0a0a;color:#ccc;font:14px system-ui,sans-serif}a{color:#ccc}div{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}img{height:24px;width:auto}</style>
 </head>
 <body>
-<h1><a href="https://unorouter.com/">${escapeHtml(env.appName)}</a>: listed on</h1>
+<h1><a href="${env.siteOrigin}/">${escapeHtml(env.appName)}</a>: listed on</h1>
 <div>${badges.join("")}</div>
 <div>${texts.join("")}</div>
 </body>

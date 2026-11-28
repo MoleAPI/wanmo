@@ -45,7 +45,7 @@ const SECRET_LENGTH = 12;
 // <host>-<file id>-<secret>[-<delete token>]: the token rides along so the
 // receiving device can wipe the copy, which the sender never sees happen.
 const CODE_RE = /^([KTS])-([A-Za-z0-9.]+)-([A-Za-z0-9]+)(?:-([A-Za-z0-9]+))?$/;
-const SALT = "unorouter-transfer";
+const SALT = "wanmo-transfer";
 const SQLITE_HEADER = "SQLite format 3\0";
 
 export async function sendDatabase(

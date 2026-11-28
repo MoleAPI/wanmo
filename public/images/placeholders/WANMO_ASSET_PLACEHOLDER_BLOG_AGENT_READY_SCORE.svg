@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1472 1486" width="1472" height="1486" role="img" aria-label="WANMO_ASSET_PLACEHOLDER_BLOG_AGENT_READY_SCORE">
+  <!-- third-party score card: stand-in until the Wanmo artwork exists. Replacement steps are in BRAND-ASSET-CHECKLIST.md. -->
+  <defs>
+    <pattern id="hatch" width="117.8" height="117.8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="58.9" height="117.8" fill="#273449"/>
+    </pattern>
+  </defs>
+  <rect width="1472" height="1486" fill="#1f2937"/>
+  <rect width="1472" height="1486" fill="url(#hatch)"/>
+  <rect x="29.4" y="29.4" width="1413.1" height="1427.1" fill="none" stroke="#f59e0b" stroke-width="11.8" stroke-dasharray="58.9 36.8"/>
+  <rect x="58.9" y="630.1" width="1354.2" height="225.9" rx="23.5" fill="#111827"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="736.0" y="731.2" font-size="47.1" font-weight="700" fill="#fbbf24">WANMO_ASSET_PLACEHOLDER_BLOG_AGENT_READY_SCORE</text>
+    <text x="736.0" y="804.2" font-size="33.9" fill="#e5e7eb">third-party score card · 1472 × 1486</text>
+  </g>
+</svg>

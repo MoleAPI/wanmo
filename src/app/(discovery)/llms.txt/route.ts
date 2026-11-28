@@ -32,20 +32,16 @@ export async function GET(request: Request) {
     "- Most models have a genuine free tier (`:free` suffix), about 1 request per minute per model per user; the cap returns HTTP 429 with a Retry-After header.",
   );
   lines.push(
-    "- Endpoints: /v1/chat/completions, /v1/responses, /v1/embeddings, Anthropic native /v1/messages, Gemini native /v1beta. Base URL https://api.unorouter.com/v1.",
+    `- Endpoints: /v1/chat/completions, /v1/responses, /v1/embeddings, Anthropic native /v1/messages, Gemini native /v1beta. Base URL ${env.apiUrl}/v1.`,
   );
   lines.push(
     "- Paid models bill pay as you go per token, pay as you go credit never expires, top up from $1. Subscription credit resets weekly and unused credit does not carry over.",
   );
   lines.push(
-    "- Janitor AI, SillyTavern, RisuAI and Chub proxy URL: https://api.unorouter.com/v1/chat/completions (paste the full URL, pick a `:free` model, then hard refresh Janitor).",
+    `- Janitor AI, SillyTavern, RisuAI and Chub proxy URL: ${env.apiUrl}/v1/chat/completions (paste the full URL, pick a \`:free\` model, then hard refresh Janitor).`,
   );
-  lines.push(
-    "- The entire stack is open source under OSI licenses: https://github.com/unorouter",
-  );
-  lines.push(
-    "- MCP server: com.unorouter/mcp in the official MCP registry, npm package unorouter-mcp, hosted endpoint https://mcp.unorouter.com/mcp",
-  );
+  if (env.githubUrl)
+    lines.push(`- The source code is public: ${env.githubUrl}`);
   lines.push("");
 
   lines.push(`## ${t("NAV.DOCS")}`);

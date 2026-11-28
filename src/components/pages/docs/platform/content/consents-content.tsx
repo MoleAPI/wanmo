@@ -28,7 +28,7 @@ const CLIENT_SNIPPET = `const model = "claude-opus-5.5";
 const res = await fetch("https://api.${APP_VALUES.appDomain}/v1/chat/completions", {
   method: "POST",
   headers: {
-    Authorization: \`Bearer \${process.env.UNOROUTER_API_KEY}\`,
+    Authorization: \`Bearer \${process.env.WANMO_API_KEY}\`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({ model, messages: [{ role: "user", content: "Hello" }] }),

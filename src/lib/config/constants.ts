@@ -37,7 +37,7 @@ export const THIRTY_DAY_CACHE = {
 } as const;
 
 // providerOptions under any other key are silently discarded.
-export const CHAT_PROVIDER_NAME = "unorouter";
+export const CHAT_PROVIDER_NAME = "wanmo";
 
 export const NEW_API_USER = "New-Api-User";
 export const SECURITY_PROOF_HEADER = "X-Security-Proof";

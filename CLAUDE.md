@@ -12,7 +12,7 @@ git worktree add /tmp/uno-build HEAD && cd /tmp/uno-build && bun install && bun 
 git worktree remove --force /tmp/uno-build
 ```
 
-- Local SSR hits `api.unorouter.com` without a session. `EDGE_DEV_TOKEN` in `.env` (value in `infra/infra/cloudflare/unorouter.com/rules*.sops.yaml`) exempts it. Stale token shows as `Just a moment...` 403 in the log.
+- Local SSR hits the gateway (`NEXT_PUBLIC_API_URL`) without a session. `EDGE_DEV_TOKEN` in `.env` (value in the infra repo's edge rules file) exempts it. Stale token shows as `Just a moment...` 403 in the log.
 - `src/openapi.ts` is Orval output, never edit. Run `bun openapi`.
 
 ## Rules
@@ -24,11 +24,17 @@ git worktree remove --force /tmp/uno-build
 - Never refactor `src/components/ui/` for conciseness (shadcn/assistant-ui primitives).
 - Local DB mutation, then `invalidateQueries`. No `setQueryData` patches, no optimistic rollback. React Query defaults are `staleTime: Infinity` with no focus refetch, so nothing invalidates itself.
 - ONE local database per device. `getLocalDb()` takes no argument. Only the model-tester tables carry `userId`, from `useAuthUserId()`/`authUserId()`. No client user-id atom, no per-user OPFS path.
-- Pass upstream shapes through. When a shape is wrong, fix it in new-api (ours), never remap, filter, sort, count or cache in the BFF. Target route body is `async () => getSomething()`. BFF keeps auth, cookies, composing several upstream calls and unorouter-only view state. `handleElysia` unwraps `{success, data}` and DROPS siblings, so our own DTOs never use that envelope. Pass-through routes `return unwrap(res)`, local-logic routes (`ai/chat`, `ops/health`) `return { success, data }`, never mix in one route. No try/catch in handlers.
+- Pass upstream shapes through. When a shape is wrong, fix it in new-api (ours), never remap, filter, sort, count or cache in the BFF. Target route body is `async () => getSomething()`. BFF keeps auth, cookies, composing several upstream calls and frontend-only view state. `handleElysia` unwraps `{success, data}` and DROPS siblings, so our own DTOs never use that envelope. Pass-through routes `return unwrap(res)`, local-logic routes (`ai/chat`, `ops/health`) `return { success, data }`, never mix in one route. No try/catch in handlers.
 - Dependency direction is one way, `route.ts` -> `*.service.ts` -> data. `src/lib/ai/chat/` is PURE of secrets and data sources, everything injected through `AssemblerDeps` (`pipeline/deps.ts`). `providers/` is a leaf module.
 - Any remote fetch of a URL a user or provider chooses goes through `src/lib/config/safe-fetch.ts`. The cluster refuses them too (Cilium `private-egress-deny` in infra `services/cluster-egress.yaml`). Local dev has no such guard.
 - nuqs owns URL filter state, never `useSearchParams` + `router.replace`. `/models` bridges nuqs to jotai at the store level (cookie hydration lands after first-commit subscribers).
 - jotai `chatStore.set(atom, fn)` runs fn as an updater. Use `set(atom, () => fn)`.
+
+## Brand
+
+- Brand name, domains and support address come from `NEXT_PUBLIC_*` (defaults in `.env.public`). `NEXT_PUBLIC_APP_NAME` also names the local database file, the native export format and the card extension key (`env.appName.toLowerCase()`), so changing it on a live deployment orphans every device's chats.
+- `public/images/logo/logo.svg` is inlined into every badge and share image. Keep `viewBox="0 0 250 250"` (`LOGO_VIEWBOX`) and no `id`, `<defs>` or `<text>`. Asset status and replacement steps are in `BRAND-ASSET-CHECKLIST.md`.
+- `next build` prerenders `/sitemap.xml` from the gateway at `NEXT_PUBLIC_API_URL`, so that host must answer at build time.
 
 ## Rendering and caching
 
@@ -81,7 +87,7 @@ Four guards in `src/lib/db/client/`, each commented at the site with its data-lo
 
 - Cloudflare `/_next/static/` rule (1y) MUST carry `status_code_ttl 400-599 = -1`. The anonymous HTML cache rule needs `status_code_ttl 300-599 = -1` and `browser_ttl bypass`. A cached rollout 404 killed every page on a colo, twice. Never `purge_everything`.
 - Each deploy is a SW update for every open tab, so do not deploy twice within 30 min.
-- Point a stuck user at `unorouter.com/en/recover` (inline script, precached, works while the worker is wedged).
+- Point a stuck user at `wanmo.ai/en/recover` (inline script, precached, works while the worker is wedged).
 - `/en/offline` is in `additionalPrecacheEntries`. The serwist glob never covers rendered HTML.
 
 ## i18n and routing

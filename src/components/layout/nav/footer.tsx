@@ -237,7 +237,7 @@ export function Footer() {
             They are sponsored nofollow because a required badge is a link exchange
             under Google's link spam policy; `follow` badges are the exceptions whose
             directory delists on a nofollow link. */}
-        {isHome && (
+        {isHome && badgeItems.length > 0 && (
           <div className="border-muted/50 space-y-4 border-t pt-8 pb-4">
             {badgeRows.map((row, rowIndex) => (
               <div

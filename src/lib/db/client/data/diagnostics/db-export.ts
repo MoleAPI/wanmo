@@ -91,10 +91,10 @@ export async function downloadRawLocalDb(): Promise<boolean> {
   if (!pick) return false;
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   await streamFileToDisk(
-    new File([pick.blob], `unorouter-raw-${stamp}.sqlite`, {
+    new File([pick.blob], `wanmo-raw-${stamp}.sqlite`, {
       type: "application/x-sqlite3",
     }),
-    `unorouter-raw-${stamp}.sqlite`,
+    `wanmo-raw-${stamp}.sqlite`,
   );
   markBackedUp();
   return true;
@@ -171,7 +171,7 @@ export async function buildExportFile(
   const local = await getLocalDb();
   if (!local) throw new Error("SQLocal unavailable");
   const info = await local.getDatabaseInfo();
-  const dbName = (info.databasePath ?? "unorouter.sqlite").replace(/^\/+/, "");
+  const dbName = (info.databasePath ?? "wanmo.sqlite").replace(/^\/+/, "");
   const tempName = `/backup-${Date.now()}--${dbName}`;
   logChatDebug("export.db.copy", { srcBytes: info.databaseSizeBytes ?? 0 });
 
