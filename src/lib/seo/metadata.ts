@@ -20,18 +20,18 @@ import {
   type Theme,
 } from "../validation/badge";
 
-// Model and vendor pages are thin and near identical across languages: only the
-// languages with their own search traffic are indexed, sitemapped and linked as
-// alternates, or the other 10 stay discoverable through hreflang.
+// Keep metadata and sitemap alternates on the same indexable locales.
 export const MODEL_PAGE_LOCALES = [
   "en",
-  "id",
-  "ru",
-  "pt-BR",
-  "vi",
-  "es",
-  "pl",
+  "zh-CN",
+  "zh-TW",
+  "ja",
+  "ko",
   "de",
+  "es",
+  "fr",
+  "pt-BR",
+  "ru",
 ] as const satisfies readonly Locale[];
 
 function buildAlternateLanguages(

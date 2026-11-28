@@ -72,6 +72,46 @@ const nextConfig: NextConfig = {
       "default-src 'self'; script-src 'none'; sandbox; style-src 'unsafe-inline';",
   },
   async redirects() {
+    const chineseLocale = "/:locale(zh-CN|zh-TW)";
+    const legacyChinesePaths = [
+      ["/moxing", "/models"],
+      ["/moxing/:slug+", "/models/:slug+"],
+      ["/dingjia", "/pricing"],
+      ["/paihangbang", "/rankings"],
+      ["/duibi", "/compare"],
+      ["/duibi/:slugs+", "/compare/:slugs+"],
+      ["/zhuangtai", "/status"],
+      ["/denglu", "/login"],
+      ["/wangji-mima", "/forgot-password"],
+      ["/chongzhi", "/reset"],
+      ["/shouquan", "/consent"],
+      ["/lixian", "/offline"],
+      ["/zhuce", "/register"],
+      ["/kongzhitai", "/dashboard"],
+      ["/changshang-tubiao", "/vendor-icons"],
+      ["/lingpai", "/token"],
+      ["/rizhi", "/logs"],
+      ["/jiefei", "/billing"],
+      ["/tuiguang", "/affiliate"],
+      ["/lipinka", "/gift-cards"],
+      ["/shezhi", "/settings"],
+      ["/boke", "/blog"],
+      ["/boke/:slug", "/blog/:slug"],
+      ["/tuxiang", "/image"],
+      ["/tuxiang/:id", "/image/:id"],
+      ["/tongyi", "/consents"],
+      ["/duihua", "/chat"],
+      ["/fangjian/:roomId", "/room/:roomId"],
+      ["/duihua/yushezhi", "/chat/presets"],
+      ["/duihua/kapian", "/chat/cards"],
+      ["/duihua/tigongshang", "/chat/providers"],
+      ["/duihua/:convId", "/chat/:convId"],
+      ["/yinsi", "/privacy"],
+      ["/tiaokuan", "/terms"],
+      ["/tuikuan", "/refund"],
+      ["/shiyong-zhengce", "/aup"],
+      ["/falv-shengming", "/impressum"],
+    ];
     const guideSlug = ":slug((?!chat$|platform$|integrations$)[^/]+)";
     const comparison =
       ":product(nano-gpt|portkey|megallm|risuai|litellm|openrouter|janitorai|character-ai|sillytavern|chub|marinara|lumiverse|librechat|open-webui|agnai|spicychat)";
@@ -82,6 +122,11 @@ const nextConfig: NextConfig = {
     ];
     // Old asset and guide URLs stay alive for hotlinks and indexed pages.
     return [
+      ...legacyChinesePaths.map(([source, destination]) => ({
+        source: chineseLocale + source,
+        destination: "/:locale" + destination,
+        permanent: true,
+      })),
       {
         source: "/icons/:path*",
         destination: "/images/icons/:path*",

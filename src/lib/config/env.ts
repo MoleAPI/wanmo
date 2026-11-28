@@ -46,10 +46,12 @@ export const env = {
   // "ca-pub-..." once the site has its own AdSense account; unset emits no tag.
   adsenseAccount: process.env.NEXT_PUBLIC_ADSENSE_ACCOUNT,
   // Impressum identity comes from build secrets so it stays out of this public repo.
-  legalName: process.env.NEXT_PUBLIC_LEGAL_NAME ?? "",
+  legalName: process.env.NEXT_PUBLIC_LEGAL_NAME?.trim() ?? "",
   legalAddress: (process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? "").replaceAll(
     "\\n",
     "\n",
   ),
+  legalRegNo: process.env.NEXT_PUBLIC_LEGAL_REG_NO?.trim() ?? "",
+  legalIncorpDate: process.env.NEXT_PUBLIC_LEGAL_INCORP_DATE?.trim() ?? "",
   legalVatId: process.env.NEXT_PUBLIC_LEGAL_VAT_ID ?? "",
 } as const;

@@ -1,0 +1,66 @@
+import { getPathname } from "@/i18n/navigation";
+import { BLOG_REGISTRY, DOCS_REGISTRY } from "@/i18n/registry";
+import { routing, type Pathname } from "@/i18n/routing";
+import { APP_VALUES } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
+import { formatPublicModelPricing } from "@/lib/seo/structured-data";
+import { modelHref } from "@/lib/utils/base";
+import { getCatalog } from "@/server/models/pricing/pricing.service";
+import { createTranslator } from "next-intl";
+import messages from "../../../../public/i18n/en.json";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const locale = routing.defaultLocale;
+  const page = (href: Pathname) =>
+    env.siteOrigin + getPathname({ locale, href });
+  const t = createTranslator({ locale, messages });
+  const catalog = await getCatalog(false, true).catch(() => null);
+  const models = new Map(
+    catalog?.models.map((model) => [model.model_name, model]),
+  );
+  const lines = [
+    `# ${env.appName} full discovery index`,
+    "",
+    `> Quick reference: ${env.siteOrigin}/llms.txt`,
+    "",
+    "## Models",
+    "",
+    ...Array.from(models.values(), (model) => {
+      const paid = model.model_name.endsWith(":free")
+        ? models.get(model.model_name.slice(0, -5))
+        : undefined;
+      const canonical = paid ?? model;
+      const url = page(modelHref(canonical.model_name, canonical.vendor));
+      const availability = model.online ? "" : " (currently offline)";
+      return `- [${model.model_name.replace(/[\[\]\r\n]/g, "")}](${url})${availability}: ${formatPublicModelPricing(model)}`;
+    }),
+    "",
+    "## Documentation",
+    "",
+    ...DOCS_REGISTRY.map(
+      (doc) =>
+        `- [${t(`${doc.i18nPrefix}.TITLE`, APP_VALUES)}](${page(doc.path)})`,
+    ),
+    "",
+    "## Blog",
+    "",
+    ...BLOG_REGISTRY.map(
+      (post) =>
+        `- [${t(`${post.i18nKey}.TITLE`, APP_VALUES)}](${page({ pathname: "/blog/[slug]", params: { slug: post.slug } })})`,
+    ),
+    "",
+  ];
+
+  return new Response(lines.join("\n"), {
+    status: models.size ? 200 : 503,
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      "cache-control": models.size
+        ? "public, max-age=3600, s-maxage=3600"
+        : "no-store",
+      ...(!models.size && { "Retry-After": "300" }),
+    },
+  });
+}

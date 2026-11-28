@@ -57,14 +57,26 @@ const GUIDE_UPDATED: Record<string, string> = {
   "janitor-ai": "2026-11-07",
 };
 
+const PRIORITY_GUIDES = new Set([
+  "claude-code",
+  "codex",
+  "cursor",
+  "cline",
+  "opencode",
+]);
+
 const GUIDE_ENTRIES = SETUP_GUIDES.map((guide): DocEntry => ({
   slug: `docs/integrations/${guide.slug}`,
   path: guide.href,
   i18nPrefix: guide.i18nPrefix,
   date: guideDate(guide.slug),
   updated: GUIDE_UPDATED[guide.slug],
-  // The Janitor guide is the page that ranks outside brand searches.
-  priority: guide.slug === "janitor-ai" ? 0.9 : 0.7,
+  priority:
+    guide.slug === "janitor-ai"
+      ? 0.6
+      : PRIORITY_GUIDES.has(guide.slug)
+        ? 0.9
+        : 0.7,
   changeFrequency: "weekly",
 }));
 
@@ -855,3 +867,12 @@ export const DEFAULT_PRIORITY: PriorityEntry = {
   priority: 0.5,
   changeFrequency: "weekly",
 };
+
+export const SITEMAP_NAMES = [
+  "static",
+  "models",
+  "compare",
+  "docs",
+  "blog",
+  "coming-soon",
+] as const;
