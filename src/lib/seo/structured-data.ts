@@ -1,5 +1,9 @@
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import {
+  getDefaultPublicOffer,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
 import { hasLocale, type Locale } from "next-intl";
 import { env } from "@/lib/config/env";
 import { dayjs } from "@/lib/utils/format/date";
@@ -310,12 +314,16 @@ type ModelPrices = {
   fixed_price?: number;
 };
 
-type PublicModelPricing = ModelPrices & {
-  is_free: boolean;
-  is_fixed_price: boolean;
-  is_tiered?: boolean;
-  grid_pricing?: unknown;
-};
+type PublicModelPricing = ModelWithPublicPricing<
+  ModelPrices & {
+    is_free: boolean;
+    is_fixed_price: boolean;
+    is_tiered?: boolean;
+    grid_pricing?: unknown;
+    type?: string;
+    price_updated_at?: string | number;
+  }
+>;
 
 function validPrice(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -323,45 +331,37 @@ function validPrice(value: unknown): value is number {
 
 // Read only the public amounts. Never copy routing groups or policy metadata.
 export function getPublicModelPricing(model: PublicModelPricing) {
-  const publicPrice = "public_price" in model ? model.public_price : undefined;
-  const source = publicPrice ?? model;
-  const amounts =
-    typeof source === "object" && source !== null
-      ? (source as Record<string, unknown>)
-      : {};
-  const prices: ModelPrices = {};
-  for (const field of ["input_price", "output_price", "fixed_price"] as const) {
-    const value = amounts[field];
-    if (validPrice(value)) prices[field] = value;
-  }
-  if (model.is_fixed_price && validPrice(publicPrice))
-    prices.fixed_price = publicPrice;
-
-  const updated =
-    "price_updated_at" in model ? model.price_updated_at : undefined;
-  const date =
-    typeof updated === "string" || typeof updated === "number"
-      ? dayjs(updated)
-      : null;
+  const offer = getDefaultPublicOffer(model);
+  const updated = offer?.price_updated_at ?? model.price_updated_at;
+  const date = updated == null ? null : dayjs(updated);
   const timestamp = date?.isValid() ? date.toISOString() : undefined;
   if (model.is_free) return { kind: "free" as const, updated: timestamp };
 
   if (model.grid_pricing || model.is_tiered) {
     return { kind: "variable" as const, updated: timestamp };
   }
-  if (model.is_fixed_price || (prices.fixed_price ?? 0) > 0) {
+  const fixed = offer ? offer.rates.fixed : model.fixed_price;
+  if (
+    offer
+      ? offer.unit !== "usd_per_million_tokens" || fixed !== undefined
+      : model.is_fixed_price || (fixed ?? 0) > 0
+  ) {
     return {
       kind: "fixed" as const,
-      price: prices.fixed_price || undefined,
+      price: validPrice(fixed) && (offer || fixed > 0) ? fixed : undefined,
+      unit: (offer ? offer.unit === "usd_per_image" : model.type === "image")
+        ? ("image" as const)
+        : ("request" as const),
       updated: timestamp,
     };
   }
-  const hasTokenPrice =
-    (prices.input_price ?? 0) > 0 || (prices.output_price ?? 0) > 0;
+  const input = offer ? offer.rates.input : model.input_price;
+  const output = offer ? offer.rates.output : model.output_price;
+  const hasTokenPrice = offer || (input ?? 0) > 0 || (output ?? 0) > 0;
   return {
     kind: "tokens" as const,
-    input: hasTokenPrice ? prices.input_price : undefined,
-    output: hasTokenPrice ? prices.output_price : undefined,
+    input: hasTokenPrice && validPrice(input) ? input : undefined,
+    output: hasTokenPrice && validPrice(output) ? output : undefined,
     updated: timestamp,
   };
 }
@@ -371,7 +371,7 @@ export function formatPublicModelPricing(model: PublicModelPricing) {
   let rate = "See model page for usage rates";
   if (pricing.kind === "free") rate = "Free ($0)";
   if (pricing.kind === "fixed" && pricing.price != null)
-    rate = `$${pricing.price} per request`;
+    rate = `$${pricing.price} per ${pricing.unit}`;
   if (pricing.kind === "tokens") {
     const amounts = [
       pricing.input != null ? `$${pricing.input} input` : "",
@@ -433,6 +433,7 @@ export function buildModelSchema(
 
   if (pricing.kind === "fixed" || pricing.kind === "variable") {
     const price = pricing.kind === "fixed" ? pricing.price : undefined;
+    const unit = pricing.kind === "fixed" ? pricing.unit : undefined;
     offers.push({
       "@type": "Offer",
       name: "Pay-As-You-Go",
@@ -442,7 +443,7 @@ export function buildModelSchema(
         "@type": "PriceSpecification",
         priceCurrency: "USD",
         ...(price != null
-          ? { price, name: "Per request" }
+          ? { price, name: unit === "image" ? "Per image" : "Per request" }
           : {
               description:
                 "Rates vary with the request. See the model page for pricing.",

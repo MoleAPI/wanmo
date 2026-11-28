@@ -1681,9 +1681,9 @@
       "Q5": "O que acontece se um provedor falhar?",
       "A5": "{appName} roteia solicitações entre múltiplos provedores com failover automático. Se um provedor está com limite de taxa ou caído, repetimos contra o próximo upstream saudável de forma transparente.",
       "Q6": "Posso obter um reembolso?",
-      "A6": "Crédito pré-pago não utilizado é reembolsável por 7 dias a partir da compra. Contate {supportEmail} para solicitações de reembolso.",
-      "Q7": "Posso usar isso com SillyTavern, RisuAI ou outros clientes de chat de IA compatíveis com OpenAI?",
-      "A7": "Sim. Todos os planos funcionam como fonte personalizada compatível com OpenAI em qualquer cliente de chat de personagens importante. SillyTavern, Janitor.AI, RisuAI e Chub têm, cada um, um guia de configuração na documentação.",
+      "A6": "A política de reembolso explica os requisitos, os prazos e como solicitar. Para ajuda com a cobrança, escreva para {supportEmail}.",
+      "Q7": "Como alterno entre os quatro grupos de roteamento? (default / discount / relay / temp)",
+      "A7": "O roteamento automático escolhe o grupo público disponível de menor custo. Fixe os grupos e a ordem de contingência por chave de API no painel ou indique um grupo por solicitação com X-Group.",
       "Q8": "Quão longas podem ser minhas conversas ou históricos de personagem?",
       "A8": "{appName} suporta a janela de contexto completa de cada modelo, até 1M de tokens no Gemini e 200k no Claude. Conversas longas com personagens e bases de código extensas funcionam igualmente.",
       "TITLE": "Pricing & Billing FAQ"

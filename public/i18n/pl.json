@@ -1681,9 +1681,9 @@
       "Q5": "Co się dzieje, gdy dostawca pada?",
       "A5": "{appName} routuje zapytania przez wielu dostawców z automatycznym failover. Jeśli jeden dostawca jest ograniczony lub padł, ponawiamy przezroczyście wobec następnego zdrowego upstream.",
       "Q6": "Czy mogę otrzymać zwrot?",
-      "A6": "Nieużyty kredyt prepaid podlega zwrotowi przez 7 dni od zakupu. Skontaktuj się z {supportEmail} w sprawie zwrotów.",
-      "Q7": "Czy mogę używać tego z SillyTavern, RisuAI lub innymi klientami czatu AI zgodnymi z OpenAI?",
-      "A7": "Tak. Każdy plan działa jako niestandardowe źródło zgodne z OpenAI w dowolnym większym kliencie czatu z postaciami. SillyTavern, Janitor.AI, RisuAI i Chub mają każdy przewodnik konfiguracji w dokumentacji.",
+      "A6": "Zasady zwrotów określają warunki, terminy i sposób składania wniosku. W sprawach rozliczeń napisz na {supportEmail}.",
+      "Q7": "Jak przełączać się między czterema grupami routingu? (default / discount / relay / temp)",
+      "A7": "Automatyczny routing wybiera najtańszą dostępną grupę publiczną. Ustaw grupy i kolejność awaryjną dla klucza API w panelu lub wskaż grupę dla pojedynczego żądania przez X-Group.",
       "Q8": "Jak długie mogą być moje rozmowy lub historia postaci?",
       "A8": "{appName} obsługuje pełne okno kontekstowe każdego modelu, do 1M tokenów w Gemini i 200k w Claude. Długie rozmowy z postaciami i duże bazy kodu działają tak samo.",
       "TITLE": "Pricing & Billing FAQ"

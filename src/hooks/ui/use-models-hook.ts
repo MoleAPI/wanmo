@@ -241,8 +241,9 @@ export function useModelsFilter() {
         (m) => m,
         activeSortKeys,
         rankMap,
+        selectedTier,
       ),
-    [tabModels, outputModality, activeSortKeys, rankMap],
+    [tabModels, outputModality, activeSortKeys, rankMap, selectedTier],
   );
 
   return {

@@ -7,6 +7,7 @@ import {
   type ModelWithPublicPricing,
 } from "./pricing";
 import type { PricingCatalogModel } from "@/openapi";
+import { sortModels } from "./model-sort";
 
 function makeModel(
   overrides: Partial<ModelWithPublicPricing<PricingCatalogModel>> = {},
@@ -34,6 +35,37 @@ function makeModel(
 }
 
 describe("public pricing contract adapter", () => {
+  it("sorts the model catalog by the displayed tier price and discount", () => {
+    const offer = (input: number, standard: number) => ({
+      tier: "discount" as const,
+      ratio: input / standard,
+      unit: "usd_per_million_tokens" as const,
+      rates: { input },
+      comparison: {
+        kind: "wanmo_standard" as const,
+        rates: { input: standard },
+      },
+    });
+    const a = makeModel({
+      model_name: "a",
+      input_price: 1,
+      public_offers: [offer(10, 20)],
+    });
+    const b = makeModel({
+      model_name: "b",
+      input_price: 5,
+      public_offers: [offer(2, 3)],
+    });
+    const models = [a, b];
+    const ranks = new Map();
+    expect(sortModels(models, (m) => m, ["priceAsc"], ranks, "discount")).toEqual([
+      b,
+      a,
+    ]);
+    expect(sortModels([b, a], (m) => m, ["discountDesc"], ranks, "discount"))
+      .toEqual([a, b]);
+  });
+
   it("strips provider_official comparison when source_url or source_checked_at is missing", () => {
     const parsed = parsePublicPriceOffer({
       tier: "discount",

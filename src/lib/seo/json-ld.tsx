@@ -19,7 +19,9 @@ export function JsonLd(props: JsonLdProps) {
     <script
       key={props.id}
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(props.data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(props.data).replace(/</g, "\\u003c"),
+      }}
       suppressHydrationWarning
     />
   );

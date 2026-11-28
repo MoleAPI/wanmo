@@ -69,9 +69,6 @@ export function ModelsPage() {
           model={model}
           selectedTier={m.selectedTier}
           rank={m.rankMap.get(model.model_name)}
-          onClick={() =>
-            router.push(modelHref(model.model_name, model.vendor))
-          }
         />
       ))}
     </div>

@@ -29,8 +29,14 @@ const paid = {
   release_ts: Date.UTC(2025, 0, 1),
   input_price: 9,
   output_price: 99,
-  public_price: { input_price: 2, output_price: 8, hidden_group: "internal" },
-  price_updated_at: "2025-02-03T00:00:00Z",
+  public_price: {
+    tier: "default",
+    ratio: 1,
+    unit: "usd_per_million_tokens",
+    rates: { input: 2, output: 8 },
+    hidden_group: "internal",
+    price_updated_at: "2025-02-03T00:00:00Z",
+  },
 };
 
 const models = [

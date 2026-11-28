@@ -231,9 +231,7 @@ export function normalizeModelPublicPricing<T extends object>(
 }
 
 export function getPublicOffers(
-  model: ModelWithPublicPricing<
-    Pick<PricingCatalogModel, "is_free" | "is_fixed_price" | "input_price" | "output_price" | "fixed_price">
-  >,
+  model: Pick<ModelWithPublicPricing, "public_price" | "public_offers">,
 ): PublicPriceOffer[] {
   const offers: PublicPriceOffer[] = [];
   const seen = new Set<PublicPricingTier>();
@@ -251,6 +249,19 @@ export function getPublicOffers(
   return offers.sort(
     (a, b) =>
       PUBLIC_PRICING_TIERS.indexOf(a.tier) - PUBLIC_PRICING_TIERS.indexOf(b.tier),
+  );
+}
+
+export function getDefaultPublicOffer(
+  model: Parameters<typeof getPublicOffers>[0],
+  offers = getPublicOffers(model),
+) {
+  return (
+    parsePublicPriceOffer(model.public_price) ??
+    offers.reduce<PublicPriceOffer | undefined>(
+      (best, current) => (!best || current.ratio < best.ratio ? current : best),
+      undefined,
+    )
   );
 }
 
@@ -338,11 +349,7 @@ export function resolveModelPricing(
 
   const matchedOffer =
     selectedTier === "all"
-      ? (parsePublicPriceOffer(model.public_price) ??
-          offers.reduce<PublicPriceOffer | undefined>(
-            (best, cur) => (!best || cur.ratio < best.ratio ? cur : best),
-            undefined,
-          ))
+      ? getDefaultPublicOffer(model, offers)
       : offers.find((o) => o.tier === selectedTier);
 
   if (matchedOffer) {

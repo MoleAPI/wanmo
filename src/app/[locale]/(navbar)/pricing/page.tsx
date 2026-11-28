@@ -117,17 +117,13 @@ export default async function PricingPage(props: {
                 </summary>
                 <div className="border-border/60 border-t px-5 pt-3 pb-5 pl-12 font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
                   <p>{entry.answer}</p>
-                  {idx === 5 && (
-                    <p className="mt-2 font-mono text-xs">
-                      <Link href="/refund" className="matrix-link">
-                        {t("FOOTER.REFUND")} →
-                      </Link>
-                    </p>
-                  )}
                 </div>
               </details>
             ))}
           </div>
+          <Link href="/refund" className="matrix-link mt-4 inline-block text-sm">
+            {t("FOOTER.REFUND")} →
+          </Link>
         </div>
       </section>
 

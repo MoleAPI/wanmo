@@ -143,7 +143,7 @@ export function ModelsUrlSync() {
       }
       if (seed.paid && !cur.hideFree && !next.freeOnly) next.hideFree = true;
       if (seed.discounted && !cur.discountedOnly) next.discountedOnly = true;
-      if (seed.q && !cur.search) next.search = seed.q;
+      if (seed.q !== null) next.search = seed.q;
       if (seed.view && cur.viewMode === "auto") next.viewMode = seed.view;
 
       seeding = true;

@@ -37,7 +37,6 @@ export function ModelListCard(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
   selectedTier?: PublicPricingTier | "all";
   rank?: RankedModel;
-  onClick: () => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -54,28 +53,14 @@ export function ModelListCard(props: {
   const released = model.release_ts;
 
   return (
-    // Not a <button>: contains <a> and CopyButton (interactive descendants).
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={props.onClick}
-      onKeyDown={(e) => {
-        if (e.target !== e.currentTarget) return;
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          props.onClick();
-        }
-      }}
-      className="matrix-hud-card matrix-hover w-full cursor-pointer p-3.5 text-left transition-colors sm:p-4"
-    >
+    <article className="matrix-hud-card matrix-hover relative w-full p-3.5 text-left transition-colors sm:p-4">
       {/* Row 1: Vendor Icon + Model Name + Discount/Free Badge + Copy ID */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <VendorIcon vendor={model.vendor} size={18} className="shrink-0" />
           <ModelPageLink
             model={model}
-            intercept
-            className="truncate font-mono text-sm font-semibold text-foreground hover:text-(--mx-ink)"
+            className="truncate font-mono text-sm font-semibold text-foreground after:absolute after:inset-0 hover:text-(--mx-ink)"
           >
             {model.model_name}
           </ModelPageLink>
@@ -88,7 +73,7 @@ export function ModelListCard(props: {
           <CopyButton
             text={model.model_name}
             iconSize="h-3.5 w-3.5"
-            className="text-muted-foreground hover:text-(--mx-accent) flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-border/70 transition-colors"
+            className="text-muted-foreground hover:text-(--mx-accent) relative z-10 flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-border/70 transition-colors"
           />
         </div>
       </div>
@@ -210,7 +195,7 @@ export function ModelListCard(props: {
           )}
         </div>
       ) : null}
-    </div>
+    </article>
   );
 }
 

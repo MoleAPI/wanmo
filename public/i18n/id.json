@@ -1681,9 +1681,9 @@
       "Q5": "Apa yang terjadi jika penyedia gagal?",
       "A5": "{appName} me-route permintaan di beberapa penyedia dengan failover otomatis. Jika satu penyedia dibatasi rate atau turun, kami mencoba lagi terhadap upstream sehat berikutnya secara transparan.",
       "Q6": "Bisakah saya mendapatkan pengembalian dana?",
-      "A6": "Kredit prabayar yang tidak terpakai dapat dikembalikan selama 7 hari dari pembelian. Hubungi {supportEmail} untuk permintaan pengembalian dana.",
-      "Q7": "Bisakah saya menggunakan ini dengan SillyTavern, RisuAI, atau klien obrolan AI lain yang kompatibel dengan OpenAI?",
-      "A7": "Ya. Setiap paket berfungsi sebagai sumber kustom yang kompatibel dengan OpenAI di klien obrolan karakter mana pun yang besar. SillyTavern, Janitor.AI, RisuAI, dan Chub masing-masing memiliki panduan pengaturan di dokumentasi.",
+      "A6": "Kebijakan pengembalian dana menjelaskan persyaratan, tenggat, dan cara mengajukan permintaan. Untuk bantuan penagihan, hubungi {supportEmail}.",
+      "Q7": "Bagaimana cara beralih di antara empat grup perutean? (default / discount / relay / temp)",
+      "A7": "Perutean otomatis memilih grup publik termurah yang tersedia. Tentukan grup dan urutan cadangan per kunci API di dasbor atau pilih grup per permintaan dengan X-Group.",
       "Q8": "Berapa panjang sohbet atau riwayat karakter saya?",
       "A8": "{appName} mendukung jendela konteks penuh setiap model, hingga 1J token di Gemini dan 200rb di Claude. Percakapan karakter yang panjang dan basis kode yang besar sama-sama berfungsi.",
       "TITLE": "Pricing & Billing FAQ"

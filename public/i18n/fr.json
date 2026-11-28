@@ -1681,9 +1681,9 @@
       "Q5": "Que se passe-t-il si un fournisseur échoue ?",
       "A5": "{appName} route les requêtes à travers plusieurs fournisseurs avec basculement automatique. Si un fournisseur est limité ou hors ligne, nous relançons la requête auprès du prochain upstream sain de manière transparente.",
       "Q6": "Puis-je obtenir un remboursement ?",
-      "A6": "Le crédit prépayé non utilisé est remboursable pendant 7 jours à partir de l'achat. Contactez {supportEmail} pour toute demande de remboursement.",
-      "Q7": "Puis-je l'utiliser avec SillyTavern, RisuAI ou d'autres clients de chat IA compatibles OpenAI ?",
-      "A7": "Oui. Chaque forfait fonctionne comme source personnalisée compatible OpenAI dans n'importe quel client de chat de personnages majeur. SillyTavern, Janitor.AI, RisuAI et Chub disposent chacun d'un guide de configuration dans la documentation.",
+      "A6": "La politique de remboursement précise les conditions, les délais et la procédure. Pour toute question de facturation, contacte {supportEmail}.",
+      "Q7": "Comment passer d’un groupe de routage à l’autre ? (default / discount / relay / temp)",
+      "A7": "Le routage automatique choisit le groupe public disponible le moins cher. Fixe les groupes et l’ordre de secours par clé API dans le tableau de bord ou indique un groupe par requête avec X-Group.",
       "Q8": "Quelle peut être la longueur de mes conversations ou de l'historique de personnage ?",
       "A8": "{appName} prend en charge la fenêtre de contexte complète de chaque modèle, jusqu'à 1M de tokens sur Gemini et 200k sur Claude. Les longues conversations de personnages et les grandes bases de code fonctionnent toutes les deux.",
       "TITLE": "Pricing & Billing FAQ"

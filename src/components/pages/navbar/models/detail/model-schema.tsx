@@ -1,5 +1,5 @@
 import { localeUrl } from "@/i18n/navigation";
-import { vendorDisplayName } from "@/lib/api/pricing";
+import { vendorDisplayName, type ModelWithPublicPricing } from "@/lib/api/pricing";
 import type { PricingCatalogDetail } from "@/openapi";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { ogBadge } from "@/lib/seo/metadata";
@@ -15,7 +15,7 @@ import { modelFaqItems } from "./header/model-faq-items";
 import { canonicalHref, vendorHref } from "./resolve-slug";
 
 export async function ModelSchema(props: {
-  model: PricingCatalogDetail;
+  model: ModelWithPublicPricing<PricingCatalogDetail>;
   hasFreeTwin: boolean;
   // The page canonical: a :free page points at its paid sibling.
   canonical: { model_name: string; vendor: string };
