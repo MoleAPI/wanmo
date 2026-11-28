@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
+      - run: bun install
+      - run: bun run prebuild
+      - run: bun x next typegen
       - run: bun run typecheck
       - run: bun run test
