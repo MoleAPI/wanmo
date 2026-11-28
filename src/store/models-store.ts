@@ -1,9 +1,14 @@
-import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table-storage";
 import type { OutputModality } from "@/lib/api/model-modality";
+import {
+  isPublicPricingTier,
+  type PublicPricingTier,
+} from "@/lib/api/pricing";
+import { jotaiCookieStorage, storeFieldAtom } from "@/lib/config/table-storage";
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 
-export type ViewMode = "table" | "list";
+export type ViewMode = "auto" | "table" | "list";
+export type TierFilter = PublicPricingTier | "all";
 export type SortOrder =
   | "newest"
   | "popular"
@@ -32,6 +37,7 @@ export const SORT_VALUES: readonly SortOrder[] = [
 export type ModelsStoreState = {
   search: string;
   outputModality: OutputModality;
+  selectedTier: TierFilter;
   selectedVendors: string[];
   viewMode: ViewMode;
   // Index 0 is primary, later keys break its ties; empty falls back to sortOrder.
@@ -47,6 +53,7 @@ export type ModelsStoreState = {
   categories: string[];
   supportedParameters: string[];
   toolsOnly: boolean;
+  freeOnly: boolean;
   hideFree: boolean;
   discountedOnly: boolean;
 };
@@ -58,8 +65,9 @@ export const PRICE_MAX = 100;
 export const INITIAL_MODELS_STATE: ModelsStoreState = {
   search: "",
   outputModality: "all",
+  selectedTier: "all",
   selectedVendors: [],
-  viewMode: "table",
+  viewMode: "auto",
   sortKeys: [],
   sortOrder: "newest",
   collapsedVendors: [],
@@ -72,6 +80,7 @@ export const INITIAL_MODELS_STATE: ModelsStoreState = {
   categories: [],
   supportedParameters: [],
   toolsOnly: false,
+  freeOnly: false,
   hideFree: false,
   discountedOnly: false,
 };
@@ -92,8 +101,11 @@ const field = <K extends keyof ModelsStoreState>(
 export const searchAtom = field("search");
 export const selectedVendorsAtom = field("selectedVendors", arr);
 export const outputModalityAtom = field("outputModality");
+export const selectedTierAtom = field("selectedTier", (v) =>
+  v === "all" || isPublicPricingTier(v) ? v : "all",
+);
 export const viewModeAtom = field("viewMode", (v) =>
-  v === "table" || v === "list" ? v : "table",
+  v === "auto" || v === "table" || v === "list" ? v : "auto",
 );
 const sortOrderAtom = field("sortOrder");
 export const sortKeysAtom = field("sortKeys", (v) =>
@@ -114,6 +126,7 @@ export const seriesAtom = field("series", arr);
 export const categoriesAtom = field("categories", arr);
 export const supportedParametersAtom = field("supportedParameters", arr);
 export const toolsOnlyAtom = field("toolsOnly", (v) => v === true);
+export const freeOnlyAtom = field("freeOnly", (v) => v === true);
 export const hideFreeAtom = field("hideFree", (v) => v === true);
 export const discountedOnlyAtom = field("discountedOnly", (v) => v === true);
 export const collapsedVendorsAtom = field("collapsedVendors", arr);
@@ -143,12 +156,14 @@ export const activeFilterCountAtom = atom((get) => {
   let n = 0;
   if (get(searchAtom).trim().length > 0) n++;
   if (get(outputModalityAtom) !== "all") n++;
+  if (get(selectedTierAtom) !== "all") n++;
   n += get(selectedVendorsAtom).length;
   n += get(inputModalitiesAtom).length;
   n += get(seriesAtom).length;
   n += get(categoriesAtom).length;
   n += get(supportedParametersAtom).length;
   if (get(toolsOnlyAtom)) n++;
+  if (get(freeOnlyAtom)) n++;
   if (get(hideFreeAtom)) n++;
   if (get(discountedOnlyAtom)) n++;
   if (get(contextMinAtom) > 0) n++;
@@ -163,5 +178,5 @@ export const isDirtyAtom = atom(
     get(activeFilterCountAtom) > 0 ||
     get(sortKeysAtom).length > 0 ||
     get(sortOrderAtom) !== "newest" ||
-    get(viewModeAtom) !== "table",
+    get(viewModeAtom) !== "auto",
 );

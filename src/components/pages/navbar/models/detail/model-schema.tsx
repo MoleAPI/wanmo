@@ -1,5 +1,5 @@
 import { localeUrl } from "@/i18n/navigation";
-import { vendorDisplayName } from "@/lib/api/pricing";
+import { vendorDisplayName, type ModelWithPublicPricing } from "@/lib/api/pricing";
 import type { PricingCatalogDetail } from "@/openapi";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { ogBadge } from "@/lib/seo/metadata";
@@ -7,6 +7,7 @@ import {
   buildBreadcrumbListSchema,
   buildFAQPageSchema,
   buildModelSchema,
+  getPublicModelPricing,
 } from "@/lib/seo/structured-data";
 import type { Locale } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -14,7 +15,7 @@ import { modelFaqItems } from "./header/model-faq-items";
 import { canonicalHref, vendorHref } from "./resolve-slug";
 
 export async function ModelSchema(props: {
-  model: PricingCatalogDetail;
+  model: ModelWithPublicPricing<PricingCatalogDetail>;
   hasFreeTwin: boolean;
   // The page canonical: a :free page points at its paid sibling.
   canonical: { model_name: string; vendor: string };
@@ -47,23 +48,18 @@ export async function ModelSchema(props: {
           { name: model.model_name, url },
         ])}
       />
-      {/* Tiered, fixed and grid pricing have no single input/output rate, so an
-          offer would have to invent one. Omit the schema rather than mislead. */}
-      {!model.is_tiered && !model.is_fixed_price && !model.grid_pricing && (
-        <JsonLd
-          id={`${props.idSlug}-software`}
-          data={buildModelSchema({
-            name: model.model_name,
-            url,
-            image: ogBadge("model", props.locale, { model: model.model_name }),
-            vendorName: vendorDisplayName(model.vendor),
-            isFree: model.is_free,
-            inputPrice: model.input_price,
-            outputPrice: model.output_price,
-            description,
-          })}
-        />
-      )}
+      <JsonLd
+        id={`${props.idSlug}-software`}
+        data={buildModelSchema({
+          name: model.model_name,
+          url,
+          image: ogBadge("model", props.locale, { model: model.model_name }),
+          vendorName: vendorDisplayName(model.vendor),
+          pricing: getPublicModelPricing(model),
+          hasFreeTwin: props.hasFreeTwin,
+          description,
+        })}
+      />
       <JsonLd
         id={`${props.idSlug}-faq`}
         data={buildFAQPageSchema(faqEntries)}

@@ -1,8 +1,8 @@
 {
   "METADATA": {
-    "TITLE": "{appName}: Free Janitor AI Proxy, One Key for Every AI Model",
-    "DESCRIPTION": "One OpenAI compatible key for GPT, Claude, Gemini, DeepSeek and GLM, plus a free proxy for Janitor AI and SillyTavern. Free models, no credit card.",
-    "KEYWORDS": "free AI proxy, free proxy for Janitor AI, Janitor AI proxy, SillyTavern API, free AI API, AI API, unified AI endpoint, OpenAI alternative, Claude API, GPT API, Gemini API, DeepSeek API, AI router, AI gateway, OpenAI-compatible API",
+    "TITLE": "{appName} — Multi-Protocol AI API Gateway | Free Tier & Pay-as-You-Go",
+    "DESCRIPTION": "One API key for OpenAI, Anthropic, Gemini, Vertex, and multimodal models. Native support for Claude Code, Codex, Cursor, Cherry Studio, OpenClaw, and OpenCode. Genuine :free tier, non-expiring pay-as-you-go credit, 4-tier routing, and model-level failover.",
+    "KEYWORDS": "AI API gateway, multi-protocol LLM router, Claude Code API, Codex API, Cursor custom API, unified AI API, pay-as-you-go LLM API, free AI API, OpenAI-compatible gateway, Anthropic Messages API, Gemini API gateway, Wanmo",
     "ACCOUNT": {
       "TITLE": "{appName} Account",
       "DESC": "Manage your {appName} account, tokens, usage and billing.",
@@ -33,14 +33,17 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "Router Online",
-      "TITLE_LINE1": "UNIFIED",
-      "TITLE_ROTATE": "API,CHAT,CHARACTERS,STORYTELLING,CODE,INTELLIGENCE",
-      "SUBTITLE": "{appName} connects you to {modelCount}+ AI models through one key. Build apps and run agents with it, or skip the setup and chat with characters right here on the site. Same key, same speed, same price.",
-      "CTA_PRIMARY": "Get Started",
-      "CTA_SECONDARY": "View Models",
-      "SEO_HEADING": "One API key for every AI model, free models included",
-      "TITLE_END": "."
+      "BADGE": "MULTI-PROTOCOL GATEWAY ONLINE · OPENAI / ANTHROPIC / GEMINI / VERTEX",
+      "TITLE_LINE1": "ONE KEY. ROUTE EVERY",
+      "TITLE_ROTATE": "MODEL,CODEBASE,AGENT,MODALITY,PROTOCOL,WORKLOAD",
+      "SUBTITLE": "Connect to {modelCount}+ models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "CTA_PRIMARY": "Get Free API Key",
+      "CTA_SECONDARY": "Explore Models & Pricing",
+      "SEO_HEADING": "Unified multi-protocol AI model gateway for developers and coding agents",
+      "TITLE_END": ".",
+      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "ENDPOINT_LABEL": "API BASE",
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {
       "MODELS": "Models",
@@ -65,7 +68,7 @@
       "TPS": "TPS"
     },
     "INTEGRATION": {
-      "VIEW_GUIDE": "View Guide",
+      "VIEW_GUIDE": "View setup guide",
       "CLAUDE_CODE": {
         "BADGE": "Anthropic API",
         "TITLE": "Works with Claude Code",
@@ -106,8 +109,8 @@
         "TITLE": "Works with character chat clients",
         "DESCRIPTION": "Connect {appName} as a first-party reverse proxy in your favorite character chat client. One URL, one key, every model."
       },
-      "PICK_TITLE": "Pick the client you are actually using.",
-      "PICK_DESC": "{appName} works as a custom OpenAI-compatible API across coding agents, character chat clients, AI chat clients, and CLI tools."
+      "PICK_TITLE": "Native fit for your coding and agent stack",
+      "PICK_DESC": "Open a verified setup guide for your daily client and ship your first request in under two minutes."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Get started",
@@ -207,38 +210,125 @@
       "TITLE_1": "Integrate in seconds.",
       "TITLE_2": "Scale to infinity.",
       "DESCRIPTION": "Fully OpenAI-compatible endpoints. Switch from any provider without changing your code. One API key, every model.",
-      "FEATURE_1": "OpenAI-compatible endpoints",
-      "FEATURE_2": "Automatic provider failover",
-      "FEATURE_3": "Multi-protocol support",
-      "FEATURE_4": "No code? Chat on the site",
-      "READ_DOCS": "Read Full API Docs",
+      "FEATURE_1": "Native OpenAI /v1, Anthropic /v1/messages, and Gemini /v1beta passthrough",
+      "FEATURE_2": "Full streaming, tool calling, structured outputs, and Prompt Caching",
+      "FEATURE_3": "Pin routing groups per API key or override per request via X-Group",
+      "FEATURE_4": "Test free on :free models with automatic failover and $0 on failed calls",
+      "READ_DOCS": "Browse all integration guides",
       "NO_CODE_CHAT_LINK": "Open the chat"
     },
     "CTA": {
-      "TITLE_1": "Ready to",
-      "TITLE_2": "Connect",
-      "SUBTITLE": "Every AI model, one key. Build, chat, code, or tell stories. Your call.",
-      "PRIMARY": "Get Started",
-      "SECONDARY": "Browse Integrations",
+      "TITLE_1": "Wire once.",
+      "TITLE_2": "Route every model",
+      "SUBTITLE": "Start free on :free models, scale on four transparent routing tiers—all behind one API key.",
+      "PRIMARY": "Create API Key",
+      "SECONDARY": "Browse Setup Guides",
       "CHAT": "Open Chat",
       "DISCORD": "Discord",
-      "TITLE_END": "?"
+      "TITLE_END": ".",
+      "PRICING": "Inspect Live Pricing",
+      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
     },
     "META": {
-      "TITLE": "{appName}: Free Janitor AI Proxy, One Key for Every AI Model",
-      "DESCRIPTION": "One OpenAI compatible key for GPT, Claude, Gemini, DeepSeek and GLM, plus a free proxy for Janitor AI and SillyTavern. Free models, no credit card.",
-      "KEYWORDS": "free AI proxy, free proxy for Janitor AI, Janitor AI proxy, SillyTavern API, free AI API, AI API, unified AI endpoint, OpenAI alternative, Claude API, GPT API, Gemini API, DeepSeek API, AI router, AI gateway, OpenAI-compatible API"
+      "TITLE": "{appName} — Multi-Protocol AI API Gateway | Free Tier & Pay-as-You-Go",
+      "DESCRIPTION": "One API key for OpenAI, Anthropic, Gemini, Vertex, and multimodal models. Native support for Claude Code, Codex, Cursor, Cherry Studio, OpenClaw, and OpenCode. Genuine :free tier, non-expiring pay-as-you-go credit, 4-tier routing, and model-level failover.",
+      "KEYWORDS": "AI API gateway, multi-protocol LLM router, Claude Code API, Codex API, Cursor custom API, unified AI API, pay-as-you-go LLM API, free AI API, OpenAI-compatible gateway, Anthropic Messages API, Gemini API gateway, Wanmo"
     },
     "FAQ": {
-      "TITLE": "Questions people ask about {appName}",
-      "Q1": "Is {appName} free?",
-      "A1": "Yes. Every model ending in :free costs nothing, with a limit of about one request per minute per model. Paid models are pay as you go from a $1 top up, and that credit never expires. No credit card is needed to start.",
-      "Q2": "Is {appName} safe to use?",
-      "A2": "Chats in the {appName} chat app are stored in your browser, not on our servers. Some providers keep or train on inputs; for those you see a notice or give consent once per provider before any request reaches them. All of the code is open source.",
-      "Q3": "How do I use {appName} with Janitor AI?",
-      "A3": "Create an API key, paste https://api.unorouter.com/v1/chat/completions as the Proxy URL in Janitor AI, pick a free model and hard-refresh the page. The Janitor AI guide walks through every field.",
-      "Q4": "Is {appName} down?",
-      "A4": "Usually not: when a free model stops answering, every provider for that model is busy for a few minutes. Switch to another free model, or check the status page, which shows each model live."
+      "TITLE": "Frequently asked questions about {appName}",
+      "Q1": "What is {appName}, and how does it differ from calling official provider APIs directly?",
+      "A1": "{appName} is a multi-protocol AI model gateway for developers and coding agents that unifies OpenAI, Anthropic, Gemini, Vertex, and Imagen behind one API key and one balance. Instead of managing separate vendor accounts, billing portals, and failover logic, you get native protocol compatibility, model-level circuit breaking, and four-tier transparent pricing in one place.",
+      "Q2": "How do I connect Claude Code, Codex CLI, Cursor, Cherry Studio, OpenClaw, or OpenCode?",
+      "A2": "Create an API key in the dashboard and point your client to its native endpoint. Use {apiUrl}/v1 for OpenAI-compatible clients (Codex CLI, Cursor, Cherry Studio, OpenClaw, OpenCode), set ANTHROPIC_BASE_URL={apiUrl} (without /v1) plus ANTHROPIC_AUTH_TOKEN for Claude Code, and use the native /v1beta path under {apiUrl} for Gemini CLI. Step-by-step guides live at /docs/integrations.",
+      "Q3": "Does {appName} offer free models? What are the limits on :free?",
+      "A3": "Yes. Every model ending in :free costs $0, routes strictly to free upstream channels, and never draws from your paid balance—no credit card required. Free models share upstream capacity and enforce per-user rate limits (returning HTTP 429 with a Retry-After header when busy), making them ideal for prototyping. Drop the :free suffix anytime for paid production routing.",
+      "Q4": "What are the four routing tiers (default, discount, relay, temp), and how do I choose?",
+      "A4": "{appName} organizes public upstream routes into four transparent tiers: Standard Direct (default) for maximum consistency, Discount Pool (discount) for lower-cost volume rates, Resilient Relay (relay) for multi-node failover redundancy, and Elastic Burst (temp) for opportunistic low-cost workloads. By default, keys run in auto mode, or you can pin groups per key or per request via X-Group.",
+      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
+      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
+      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
+      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
+      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
+      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
+      "Q8": "What happens if an upstream provider rate-limits or goes down?",
+      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
+      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
+      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
+      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
+      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+    },
+    "TERMINAL": {
+      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
+      "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
+      "STATE_ACTIVE": "ACTIVE",
+      "STATE_STANDBY": "STANDBY",
+      "STATE_FALLBACK": "FALLBACK",
+      "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
+      "CAP_BILLING": "BILLING",
+      "CAP_VERIFY": "VERIFY"
+    },
+    "TRUST_BAR": {
+      "ITEM_1": "Genuine :free tier · No card required",
+      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
+      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
+      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
+      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
+    },
+    "PRICING_PREVIEW": {
+      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
+      "TITLE": "Start free. Pay per token. Control cost by route.",
+      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "FREE_TITLE": ":free Tier",
+      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
+      "PAYG_TITLE": "Pay-as-You-Go",
+      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
+      "TIERS_TITLE": "4-Tier Elastic Routing",
+      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
+      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
+      "COL_MODEL": "Model",
+      "COL_CACHE": "Cache Read",
+      "COL_POLICY": "Data Policy",
+      "CTA_ALL": "View Full Live Pricing",
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+    },
+    "PROTOCOLS": {
+      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
+      "TITLE": "Native protocols. Ready for your daily stack.",
+      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+    },
+    "AGENT_PROMPT": {
+      "KICKER": "AGENT-READY // LLMS.TXT",
+      "TITLE": "Hand our llms.txt to your coding agent",
+      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
+      "CTA_COPY": "Copy Agent Prompt",
+      "CTA_VIEW": "Inspect /llms.txt"
+    },
+    "TRUST_ARCH": {
+      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
+      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
+      "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
+      "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
+      "CARD2_TITLE": "Per-Key Spend Caps & Scoped Routing",
+      "CARD2_DESC": "Issue isolated API keys per project, teammate, or autonomous agent with hard budget limits, model allowlists, and pinned routing groups to stop runaway loops.",
+      "CARD3_TITLE": "Wanmo Zero-Training Pledge & Upstream Transparency",
+      "CARD3_DESC": "Wanmo never trains on your prompts or completions and encrypts traffic with TLS 1.3. Upstream provider retention and training policies are surfaced per model with explicit opt-out controls.",
+      "CARD4_TITLE": "Public Open Source & Live Verification",
+      "CARD4_DESC": "Both frontend (MoleAPI/wanmo) and gateway (MoleAPI/wanmo-api) are public GitHub repositories. Verify live model health on /status or run deterministic probes in /ai-api-model-tester.",
+      "LINK_STATUS": "Inspect live status & 7-day telemetry (/status)",
+      "LINK_TESTER": "Launch Model Authenticity Tester"
+    },
+    "CLIENTS": {
+      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
+      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
+      "VIEW_ALL": "All 30+ setup guides",
+      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
+      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
+      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
+      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
+      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
     }
   },
   "MODELS": {
@@ -275,7 +365,11 @@
       "AGE_1Y": "1 year",
       "PRICING": "Pricing",
       "HIDE_FREE": "Hide free models",
-      "DISCOUNTED_ONLY": "Discounted only"
+      "DISCOUNTED_ONLY": "Discounted only",
+      "TIER_GROUP": "Routing Tier Filter",
+      "TIER_ALL": "All / Best",
+      "FREE_ONLY": "Free Only :free",
+      "DISCOUNT_CHIP": "Discounted"
     },
     "DETAIL": {
       "DESCRIPTION": "Description",
@@ -369,14 +463,14 @@
       "TABLE": "Table view"
     },
     "META": {
-      "TITLE": "AI Models and Free LLMs: Prices, Context and Limits | {appName}",
-      "DESCRIPTION": "Every AI model in one place: GPT, Claude, Gemini, DeepSeek and more. Use them in your code or any OpenAI-compatible chat client, same pricing for both.",
+      "TITLE": "AI Model Catalog & Live Pricing: Free Tiers, 4-Tier Rates & Telemetry | {appName}",
+      "DESCRIPTION": "Compare live per-1M-token rates, four-tier pricing, context windows, prompt cache pricing, and 7-day uptime telemetry across OpenAI, Anthropic, Gemini, DeepSeek, Qwen, GLM, and multimodal models.",
       "KEYWORDS": "AI models, model library, AI pricing, GPT models, Claude models, Gemini models, DeepSeek models, AI model comparison, multi-model API, AI chat models"
     },
     "BADGE": "Model Library",
-    "TITLE": "AI Model Library",
-    "SUBTITLE": "Every model, one key. Used by developers building apps and creators building character experiences. Same pricing for both.",
-    "SEARCH_PLACEHOLDER": "Search models...",
+    "TITLE": "AI Model Catalog & Live Rates",
+    "SUBTITLE": "Every model, one key. Inspect live four-tier rates, cache read pricing, context windows, and uptime telemetry in one catalog.",
+    "SEARCH_PLACEHOLDER": "Search model ID, vendor, or capability (e.g. claude, gpt, gemini, :free)...",
     "MODEL_COUNT": "models",
     "EMPTY": "No models match your search.",
     "EMPTY_FILTERED": "{count, plural, one {# filter is} other {# filters are}} active, hiding all models.",
@@ -427,15 +521,16 @@
       "OUTPUT": "Output",
       "CONTEXT": "Context",
       "RELEASED": "Released",
-      "OFF": "{pct}% off",
-      "FREE": "free",
+      "OFF": "-{pct}%",
+      "FREE": "FREE",
       "SORT_ASC": "Ascending",
       "SORT_DESC": "Descending",
       "SORT_RESET": "Reset",
       "FLAT_NO_PARAMS": "Flat per-call price. Size, quality and other parameters are not supported on this variant.",
       "UPTIME": "Uptime",
       "SUCCESS_RATE": "Success",
-      "LATENCY": "Latency"
+      "LATENCY": "Latency",
+      "CACHE_READ": "Cache Read"
     },
     "COMPARE": {
       "BADGE": "Compare",
@@ -644,20 +739,6 @@
         "CTA": "Read the <guide>custom providers guide</guide> for details, or <chat>open the chat</chat> and try it. A provider that does not work? Tell us on <discord>Discord</discord>.",
         "META_DESCRIPTION": "Pick the image and video models of your own OpenAI-compatible provider in {appName} chat: images and videos generated from your browser and saved on your device."
       },
-      "QRONOS_JOINS_PARTNERS": {
-        "TITLE": "Qronos joins the {appName} partners",
-        "DESCRIPTION": "Qronos AI runs its LLM gateway on {appName} and hosts a Discord community for AI roleplay and storytelling. Who they are, and how our partner program works.",
-        "AUTHOR": "{appName} team",
-        "INTRO": "<qronos>Qronos AI</qronos> is the first project in our new partner program. Here is who they are, and how any project built on {appName} can join.",
-        "H_WHO": "Who Qronos is",
-        "P_WHO": "Qronos AI gives developers one OpenAI and Anthropic compatible endpoint for models like Claude, GPT, DeepSeek and MiniMax, and runs it on {appName}. Next to the API, the team hosts <qronos_discord>a Discord community</qronos_discord> for AI roleplay, storytelling and character creation, where you can chat with AI characters, build your own and meet other writers.",
-        "H_PARTNERS": "Our partner program",
-        "P_PARTNERS": "Partners are projects, apps, bots and communities that run on {appName}, and we check every one before listing it. Partners get their own post in the partners channel of our <discord>Discord</discord>, the Partner role and a shoutout like this one. In return they mention {appName} on their side. Reselling {appName} access is allowed with our approval and only for paid models. Free models are never resold.",
-        "H_APPLY": "How to apply",
-        "P_APPLY": "Building something on {appName}? Message us on <discord>Discord</discord> with the name and link of your project, what it does and how it uses {appName}, your {appName} username, and roughly how many users you have.",
-        "CTA": "Want to try Qronos? Visit <qronos>qronos.me</qronos> or join <qronos_discord>their Discord</qronos_discord>. New to {appName}? <register>Create an account</register> or <models>browse the models</models>.",
-        "META_DESCRIPTION": "Qronos AI runs its LLM gateway on {appName} and hosts a Discord community for AI roleplay and storytelling. Who they are and how our partner program works."
-      },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "Where your requests go: provider labels, image marking and privacy updates",
         "DESCRIPTION": "Every model page now shows where each provider is based and flags countries without EU data protection safeguards. Here is what the labels mean, how to choose your route, and what else changed.",
@@ -686,7 +767,7 @@
         "H_WHAT_HAPPENED": "What happened",
         "P_WHAT_HAPPENED": "LoreLLM is LoreBary's in-house model, funded by its supporters and meant for LoreBary's own community. A member of our community gave us the key to their personal LoreBary account, meaning well, and we added it as a free model without reading LoreBary's terms. From September 25 to September 29 it answered 1,275 requests. We charged nothing for it and earned nothing from it. When LoreBary told us, we removed it the same morning and apologised. The key is deleted on our side.",
         "H_THEIR_DECISION": "LoreBary's block",
-        "P_THEIR_DECISION": "LoreBary then blocked {appName} as a proxy on its site. That is their decision, and we respect it. We will not offer workarounds, and we will not list any LoreBary model again without their written permission. If you used {appName} through LoreBary with JanitorAI, point JanitorAI straight at <c>https://api.unorouter.com/v1/chat/completions</c> with your {appName} key, or chat in {appName} itself.",
+        "P_THEIR_DECISION": "LoreBary then blocked {appName} as a proxy on its site. That is their decision, and we respect it. We will not offer workarounds, and we will not list any LoreBary model again without their written permission. If you used {appName} through LoreBary with JanitorAI, point JanitorAI straight at <c>{apiUrl}/v1/chat/completions</c> with your {appName} key, or chat in {appName} itself.",
         "H_WHAT_CHANGED": "What we changed",
         "P_WHAT_CHANGED": "Every new provider is now checked against its terms before it goes live, free or not. A key someone hands us is their account, not a resource to share. No written permission, no model.",
         "H_YOUR_DATA": "What we store about you",
@@ -730,7 +811,7 @@
         "H_RANKING": "The short version",
         "P_RANKING": "4.8 first, 4.6 second, 4.7 last. Nobody who used 4.7 was surprised. The twist is that 4.6 and 4.8 are almost opposites: what one does well, the other lags at. 4.6 has the feeling, 4.8 has the drive. The dream is both in one, which is basically Opus 5, but 5 is out of scope here.",
         "H_MEMORY": "Memory",
-        "P_MEMORY": "4.7 was weakest: it forgot details mid-scene and needed nudging. 4.6 held the thread far better. 4.8 went further and expressed the memory in character, shifting mood and phrasing on a callback instead of just restating the fact. Example: an early line, \"I got your back and you got mine, so god forgive us if anyone gets in our way. Sound good, partner?\", came back much later after a fight, both characters at their limit, panting. The reply: \"Hey. When this is over, your tantrum I mean, and you come back to your damn senses, let's go home and vote for UnoRouter again. Together. Like always.\" Silence. \"Sound good, partner?\" 4.8 delivered the callback as a character beat, not a lookup.",
+        "P_MEMORY": "4.7 was weakest: it forgot details mid-scene and needed nudging. 4.6 held the thread far better. 4.8 went further and expressed the memory in character, shifting mood and phrasing on a callback instead of just restating the fact. Example: an early line, \"I got your back and you got mine, so god forgive us if anyone gets in our way. Sound good, partner?\", came back much later after a fight, both characters at their limit, panting. The reply: \"Hey. When this is over, your tantrum I mean, and you come back to your damn senses, let's go home and vote for Wanmo again. Together. Like always.\" Silence. \"Sound good, partner?\" 4.8 delivered the callback as a character beat, not a lookup.",
         "H_EMOTIONAL": "Emotional depth vs drive",
         "P_EMOTIONAL": "This is the real split. 4.6 is emotionally deep and poetic, layering in expressions and gestures, and it adapts to whether a character is an OC or canon. But it dwells: it sits in the emotion and rarely pushes the scene forward, so you end up driving every beat. 4.8 is the reverse. It surprised us with spontaneity, independent and human, none of the old ChatGPT feel, and it moves the scene on its own. The cost is depth: its emotional writing is shallower and more pragmatic. Score them and you want 4.6's heart with 4.8's initiative.",
         "H_CREATIVE": "Creative writing",
@@ -740,7 +821,7 @@
         "CTA": "Want to try it yourself? <register>Create a free account</register> or <chat>open the chat</chat> and switch between <post_claude_authenticity>the Opus versions</post_claude_authenticity> in one place.",
         "META_DESCRIPTION": "A roleplayer ranks Claude Opus 4.8, 4.6 and 4.7 on {appName} for memory, emotional depth, drive and creative writing. 4.8 wins, 4.6 beats 4.7."
       },
-      "UNOROUTER_VS_MEGALLM": {
+      "WANMO_VS_MEGALLM": {
         "TITLE": "{appName} vs MegaLLM: same coder gateway, plus a chat client",
         "DESCRIPTION": "MegaLLM is a popular frontier-model gateway for coding agents. {appName} does the same job and adds a built-in chat and character client. The difference is whether you only ship code or also want a place to chat.",
         "AUTHOR": "{appName} team",
@@ -752,13 +833,13 @@
         "H_CHAT": "What MegaLLM does not have",
         "P_CHAT": "MegaLLM is headless: an API and a dashboard, nothing to chat in. {appName} adds <chat>a built-in chat and character client</chat> (personas, lorebooks, presets, SillyTavern card import), and the same key drops into SillyTavern, Janitor.AI, or Chub. The key that drives your coding agent also runs a real character chat.",
         "H_MIGRATE": "Switching is one line",
-        "P_MIGRATE": "Like MegaLLM, {appName} is <post_what_is_an_llm_gateway>OpenAI-compatible</post_what_is_an_llm_gateway>. Point your client at <c>https://api.unorouter.com/v1</c> and keep your code. The same key reaches the chat side too, so there is no second account.",
+        "P_MIGRATE": "Like MegaLLM, {appName} is <post_what_is_an_llm_gateway>OpenAI-compatible</post_what_is_an_llm_gateway>. Point your client at <c>{apiUrl}/v1</c> and keep your code. The same key reaches the chat side too, so there is no second account.",
         "H_VERDICT": "How to pick",
         "P_VERDICT": "Only shipping code and want a lean frontier-model gateway tuned for token cost? MegaLLM is solid. Want one key that runs your coding agents and a built-in chat client off the same balance, with a wider catalog? That is {appName}.",
         "CTA": "Want the gateway and the chat in one? <register>Create a free account</register> or <models>browse the models</models>.",
         "META_DESCRIPTION": "MegaLLM is a popular frontier-model gateway for coding agents. {appName} does the same job and adds a built-in chat and character client."
       },
-      "UNOROUTER_VS_PORTKEY": {
+      "WANMO_VS_PORTKEY": {
         "TITLE": "{appName} vs Portkey: AI gateway or full LLMOps platform",
         "DESCRIPTION": "Portkey is an enterprise LLMOps platform with observability, guardrails, and governance. {appName} is a simpler hosted gateway with a built-in chat client. The choice is how much platform you actually need.",
         "AUTHOR": "{appName} team",
@@ -766,7 +847,7 @@
         "H_AUDIENCE": "Who each is for",
         "P_AUDIENCE": "Portkey targets platform teams shipping LLM features at scale. Its value is the control plane: logs, metrics, budgets, prompt management, guardrails, and role-based access; it open-sourced its gateway under Apache 2.0 in 2026 and was acquired by Palo Alto Networks that April, leaning further into enterprise security. {appName} targets <post_one_api_key_for_claude_code_and_roleplay>the individual developer and character chat user</post_one_api_key_for_claude_code_and_roleplay> who just wants one key that works in a coding agent and a chat client, no governance layer first.",
         "H_SETUP": "Setup",
-        "P_SETUP": "Portkey means virtual keys, configs, routing rules, and instrumenting your app so the dashboards fill in. Worth it with a team and compliance needs. With {appName} you sign up and <docs>point your client at</docs> <c>https://api.unorouter.com/v1</c>. No configs, no virtual keys, no observability stack to learn.",
+        "P_SETUP": "Portkey means virtual keys, configs, routing rules, and instrumenting your app so the dashboards fill in. Worth it with a team and compliance needs. With {appName} you sign up and <docs>point your client at</docs> <c>{apiUrl}/v1</c>. No configs, no virtual keys, no observability stack to learn.",
         "H_INTERFACE": "Portkey has no chat client",
         "P_INTERFACE": "Portkey is infrastructure: a gateway and a dashboard, you bring the interface. {appName} adds a built-in chat and character client (personas, lorebooks, presets, SillyTavern card import), and the same key drops into SillyTavern, Janitor.AI, or Chub. You get <chat>a place to actually chat</chat>, not just a control plane.",
         "H_COST": "Cost",
@@ -776,7 +857,7 @@
         "CTA": "Want a gateway with nothing to operate? <register>Create a free account</register> or <models>browse the models</models>.",
         "META_DESCRIPTION": "Portkey is an enterprise LLMOps platform with observability, guardrails and governance. {appName} is a simpler hosted gateway with a built-in chat client."
       },
-      "UNOROUTER_VS_NANO_GPT": {
+      "WANMO_VS_NANO_GPT": {
         "TITLE": "{appName} vs nano-gpt: chat marketplace or one key for both",
         "DESCRIPTION": "nano-gpt offers a huge model catalog behind a chat UI. {appName} gives you the same pay-as-you-go access plus a real developer API and a built-in character client, under one clean key.",
         "AUTHOR": "{appName} team",
@@ -784,7 +865,7 @@
         "H_CATALOG": "Catalog",
         "P_CATALOG": "nano-gpt's pitch is size: hundreds of text and image models to try. {appName} runs 200+ models across the providers that matter for coding and character chat, curated and kept current instead of maximized for a count. Want raw breadth? nano-gpt wins that. Want <rankings>the models people actually ship on</rankings>? The gap closes fast.",
         "H_DEV": "The developer story",
-        "P_DEV": "A chat marketplace is built UI-first, with the API as a side door. {appName} is OpenAI-compatible by design. Point any SDK at <c>https://api.unorouter.com/v1</c>, keep your code, and the same key drives <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, OpenCode, or Codex</post_one_api_key_for_claude_code_and_roleplay>. You are using a gateway that also has a chat client, not an API bolted onto a chat site.",
+        "P_DEV": "A chat marketplace is built UI-first, with the API as a side door. {appName} is OpenAI-compatible by design. Point any SDK at <c>{apiUrl}/v1</c>, keep your code, and the same key drives <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, OpenCode, or Codex</post_one_api_key_for_claude_code_and_roleplay>. You are using a gateway that also has a chat client, not an API bolted onto a chat site.",
         "H_CHAT": "The chat side",
         "P_CHAT": "Both let you chat in the browser, but {appName}'s client is built for character chat: personas, lorebooks, presets, SillyTavern card import, and the same key drops into <post_how_to_connect_any_llm_to_sillytavern>SillyTavern, Janitor.AI, or Chub</post_how_to_connect_any_llm_to_sillytavern> for a heavier frontend. You are never locked into one UI, and the credits follow you.",
         "H_PAY": "Price and keys",
@@ -804,7 +885,7 @@
         "H_OPTIONS": "The realistic options",
         "P_OPTIONS": "You have three classes of choice. A single provider key (OpenAI, Anthropic, DeepSeek) is simplest but locks you to one lab's models and pricing. A headless dev gateway gives you breadth but no client of its own, which is fine since SillyTavern is your client. Or a gateway that is both API and chat client, so the same key works in SillyTavern and in <chat>a built-in UI</chat> when you do not want to launch the full app. {appName} is that third kind.",
         "H_CONNECT": "Connecting {appName} to SillyTavern",
-        "P_CONNECT": "In SillyTavern, choose the Chat Completion API and the OpenAI-compatible (Custom) source. Set the base URL to <c>https://api.unorouter.com/v1</c>, paste your {appName} key, and load the model list. Pick a model, and your characters, lorebooks, and presets run unchanged. The same key also works in <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>, RisuAI, and Chub, so you are not redoing setup per app.",
+        "P_CONNECT": "In SillyTavern, choose the Chat Completion API and the OpenAI-compatible (Custom) source. Set the base URL to <c>{apiUrl}/v1</c>, paste your {appName} key, and load the model list. Pick a model, and your characters, lorebooks, and presets run unchanged. The same key also works in <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>, RisuAI, and Chub, so you are not redoing setup per app.",
         "H_FREE": "Free models and cost control",
         "P_FREE": "{appName} has a free tier and 200+ models, so you can test a card on <free>a free model</free>, then move to a stronger paid one only when the scene is worth it. Credits do not expire, billing is pay-as-you-go, and one balance covers every client and every model. There is no monthly seat to justify and nothing to cancel if you take a month off.",
         "H_VERDICT": "The short answer",
@@ -812,26 +893,26 @@
         "CTA": "Ready to connect SillyTavern? <register>Create a free account</register> or <models>browse the models</models>.",
         "META_DESCRIPTION": "SillyTavern needs an OpenAI-compatible endpoint and a key. Here is what actually matters when you pick a gateway, and how to connect one in under a minute."
       },
-      "UNOROUTER_VS_RISUAI": {
+      "WANMO_VS_RISUAI": {
         "TITLE": "{appName} vs RisuAI: we ported the character chat engine into a hosted 2-in-1",
         "DESCRIPTION": "RisuAI is the power-user character chat frontend. {appName} ported its engine (lorebooks, CBS macros, triggers, regex, card import) into a hosted product where the same key also drives coding agents. Not a rival, a 2-in-1.",
         "AUTHOR": "{appName} team",
         "INTRO": "RisuAI is one of the best character chat frontends out there, and we studied its source closely. We did not try to out-feature it. {appName} ported its engine into a hosted product where the same key also runs your coding agents. So this is a 2-in-1 explanation, not a takedown.",
         "H_ENGINE": "We ported the engine",
-        "P_ENGINE": "The parts that make Risu great are in {appName} because we ported them: the single-pool lorebook with @@decorators (depth, role, probability, priority, recursion, inject-lore) and a token budget, the CBS macro language with around 170 macros, the V1 and V2 trigger system with Lua, regex customscripts across editinput, editoutput, and editdisplay, <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> card v2 and v3 plus .charx import, group chats, personas, and presets. If you know Risu's lorebooks and triggers, they work the way you expect.",
+        "P_ENGINE": "The parts that make Risu great are in {appName} because we ported them: the single-pool lorebook with @@decorators (depth, role, probability, priority, recursion, inject-lore) and a token budget, the CBS macro language with around 170 macros, the V1 and V2 trigger system with Lua, regex customscripts across editinput, editoutput, and editdisplay, <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> card v2 and v3 plus .charx import, group chats, personas, and presets. If you know Risu's lorebooks and triggers, they work the way you expect.",
         "H_TWO_IN_ONE": "One key for code and chat",
         "P_TWO_IN_ONE": "This is what Risu cannot be. Risu is bring-your-own-key, purely a frontend. {appName} is the key and the client. The same key that runs the character chat also points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models, and still drops into SillyTavern, Janitor.AI, or Chub if you prefer those. One account, one balance, work and play.",
         "H_HOSTING": "Hosted, no keys to juggle",
         "P_HOSTING": "Risu you run yourself and paste each provider's key. {appName} is hosted: nothing to install, no keys to gather, since the key is the account. You sign up and chat. That removes the whole setup step.",
         "H_RISU_WINS": "Where Risu still wins",
-        "P_RISU_WINS": "We will not pretend otherwise. Risu's HypaMemory V2 and V3 pair rolling summary with vector retrieval and goes deeper than <post_unorouter_vs_lumiverse>our summary-plus-retrieval</post_unorouter_vs_lumiverse>. It has a real user-plugin ecosystem and custom providers; we do not. Its Lua and Python scripting surface is larger, and as a self-hosted GPL app with WebLLM and Transformers.js it gives you total local control and in-browser models a hosted service never will. If those matter most, use Risu.",
+        "P_RISU_WINS": "We will not pretend otherwise. Risu's HypaMemory V2 and V3 pair rolling summary with vector retrieval and goes deeper than <post_wanmo_vs_lumiverse>our summary-plus-retrieval</post_wanmo_vs_lumiverse>. It has a real user-plugin ecosystem and custom providers; we do not. Its Lua and Python scripting surface is larger, and as a self-hosted GPL app with WebLLM and Transformers.js it gives you total local control and in-browser models a hosted service never will. If those matter most, use Risu.",
         "H_VERDICT": "How to pick",
         "P_VERDICT": "Want a self-hosted, open, deeply extensible frontend with the richest memory, and you are fine bringing your own keys? Use Risu. Want the same lorebook, CBS, and card features hosted, where one key also runs your coding agents? That is {appName}.",
         "CTA": "Try the chat with everything ported in. <register>Create a free account</register> or <chat>open the chat</chat>.",
         "METHOD": "How we verified: the RisuAI feature claims here were checked against RisuAI's own open source, its lorebook, CBS macro, trigger, and memory modules, not its marketing. Where we say {appName} ported an idea, we mean we read that code and rebuilt the behavior.",
         "META_DESCRIPTION": "{appName} ported the RisuAI engine (lorebooks, CBS macros, triggers, regex, card import) into a hosted 2-in-1 where the same key also drives coding agents."
       },
-      "UNOROUTER_VS_LITELLM": {
+      "WANMO_VS_LITELLM": {
         "TITLE": "{appName} vs LiteLLM: hosted gateway or self-hosted proxy",
         "DESCRIPTION": "LiteLLM is the most popular self-hosted LLM proxy. {appName} is a hosted gateway with a built-in chat client. The real choice is whether you want to run the infrastructure yourself.",
         "AUTHOR": "{appName} team",
@@ -839,7 +920,7 @@
         "H_HOSTED": "Self-hosted or hosted",
         "P_HOSTED": "LiteLLM is software you deploy, run, and scale. Total control, no middleman, which is what a platform team wants. {appName} is the opposite: nothing to deploy or keep alive. You get an endpoint and a key, and uptime, <post_where_your_requests_go>routing</post_where_your_requests_go>, and failover are our problem.",
         "H_SETUP": "Setup",
-        "P_SETUP": "LiteLLM means a config file, every provider's keys, a running server, and upgrades you own forever. With {appName} you sign up and <docs>point your client at</docs> <c>https://api.unorouter.com/v1</c>. No config, no provider keys, no server to babysit.",
+        "P_SETUP": "LiteLLM means a config file, every provider's keys, a running server, and upgrades you own forever. With {appName} you sign up and <docs>point your client at</docs> <c>{apiUrl}/v1</c>. No config, no provider keys, no server to babysit.",
         "H_INTERFACE": "No LiteLLM to chat in",
         "P_INTERFACE": "LiteLLM is headless by design: you bring every interface. {appName} adds a built-in chat and character client (personas, lorebooks, presets, SillyTavern card import), and the same key drops into SillyTavern, Janitor.AI, or Chub. One key runs a coding agent and a place to actually chat.",
         "H_COST": "Cost",
@@ -848,21 +929,6 @@
         "P_VERDICT": "Have a platform team and want zero markup? LiteLLM. Want one key with nothing to deploy that works in your coding agent and a chat client? {appName}.",
         "CTA": "Want a gateway with nothing to deploy? <register>Create a free account</register> or <models>browse the models</models>.",
         "META_DESCRIPTION": "LiteLLM is the most popular self-hosted LLM proxy. {appName} is a hosted gateway with a built-in chat client. Do you want to run the infrastructure?"
-      },
-      "FEATURED_ON": {
-        "TITLE": "Where to find {appName}: our directory listings",
-        "DESCRIPTION": "{appName} is listed across the AI tool and startup directories. Here is where you can find us, verify the listings, and read independent takes.",
-        "AUTHOR": "{appName} team",
-        "INTRO": "Part of being a <post_what_is_an_llm_gateway>trustworthy AI gateway</post_what_is_an_llm_gateway> is being easy to find and easy to verify. {appName} is listed on the directories developers actually check before they trust a new provider with an API key. Here is the running list.",
-        "H_DIRECTORIES": "Directories we are listed on",
-        "P_DIRECTORIES": "Each badge below links to the directory where {appName} is featured. They are independent listings, so you can read third-party descriptions and reviews rather than taking our word for it.",
-        "H_WHY": "Why this matters",
-        "P_WHY": "Brand loyalty in AI infrastructure is thin and trust is everything. A provider that hides from public directories is a provider you cannot vet. We list openly so you can compare {appName} against <post_best_openrouter_alternatives_2026>every alternative</post_best_openrouter_alternatives_2026> in the same place.",
-        "H_VERIFY": "Verify before you trust",
-        "P_VERIFY": "Open any badge, confirm the listing points back to our real domain, and check the independent description. Never paste an API key into a service you cannot trace to <post_open_source_openrouter_alternative>a verifiable, publicly listed source</post_open_source_openrouter_alternative>.",
-        "H_TRY": "Try it yourself",
-        "CTA": "Seen enough? <register>Create a free account</register> or <models>browse the models</models>.",
-        "META_DESCRIPTION": "{appName} is listed across the AI tool and startup directories. Here is where you can find us, verify the listings, and read independent takes."
       },
       "LAUNCH": {
         "TITLE": "What is {appName}, and why we built it",
@@ -879,26 +945,6 @@
         "P_NEXT": "We ship weekly. Expect more models, <rankings>tighter health signals</rankings> driving smarter fallbacks, richer cost and latency dashboards, and deeper integrations with the terminals and IDEs you already live in.",
         "CTA": "Ready to try it? <register>Grab an API key</register> or <models>browse the model catalog</models>.",
         "META_DESCRIPTION": "{appName} is one OpenAI-compatible API key for many AI models, built after outages every other week and premium models silently swapped for cheap clones."
-      },
-      "AGENT_READY": {
-        "TITLE": "We pointed Cloudflare's agent scanner at our site. It came back 100/100.",
-        "DESCRIPTION": "Cloudflare just shipped a scanner that grades how ready your site is for AI agents. We hit a perfect 100/100 and the top Level 5 rating. Here is exactly what it checks and why most sites fail.",
-        "AUTHOR": "{appName} team",
-        "INTRO": "An AI agent walks up to your domain. Can it figure out who you are, <post_launch>what you offer</post_launch>, how to talk to you, and how to pay you? That is the question Cloudflare's Is Your Site Agent-Ready scanner tries to answer. We pointed it at {appDomain} and got back a perfect 100/100 with the top-tier Level 5 Agent-Native rating.",
-        "H_SCORE": "The result",
-        "P_SCORE": "Five categories, all green. Discoverability 3/3, Content 1/1, Bot Access Control 3/3, API/Auth/MCP/Skill Discovery 7/7, and the optional Commerce category passing as well. As far as the scanner is concerned, every emerging agent standard it knows how to look for is in place on {appDomain}.",
-        "IMG_ALT": "Is Your Site Agent-Ready report card showing {appDomain} with a 100 score and Level 5 Agent-Native badge",
-        "IMG_CAPTION": "Live report at <scanner>isitagentready.com/{appDomain}</scanner>.",
-        "H_WHAT": "What Is Your Site Agent-Ready actually checks",
-        "P_WHAT": "It is a free Cloudflare scanner that hits your domain and looks for the technical signals AI agents use to discover and interact with a site. Think of it as a checklist: robots.txt, sitemap, link headers, content-type negotiation for markdown, AI bot rules, MCP server cards, agent skill manifests, OAuth discovery documents, x402 payment headers, and several emerging commerce protocols. Each check is one small HTTP call against a well-known path or header.",
-        "H_CATEGORIES": "Every check, in plain English",
-        "P_CATEGORIES": "Discoverability covers robotsTxt (a robots.txt that parses), sitemap (a sitemap.xml the scanner can fetch), and linkHeaders (Link: headers that point at machine-readable manifests). Content covers markdownNegotiation (whether the site responds with markdown when an agent asks for it). Bot Access Control covers robotsTxtAiRules (explicit AI-agent allow/deny rules), contentSignals (Cloudflare's content-signals format) and webBotAuth (signed bot identity). API/Auth/MCP/Skill Discovery covers <docs>apiCatalog</docs> (a discoverable API listing), oauthDiscovery and oauthProtectedResource (RFC 9728 OAuth metadata), mcpServerCard (a Model Context Protocol server descriptor), a2aAgentCard (Google's Agent-to-Agent card), agentSkills (declared skill list) and webMcp (HTTP-bound MCP). Commerce covers x402 (the HTTP 402 payment standard), mpp, ucp and acp (three competing autonomous-commerce drafts). {appDomain} answers correctly on all of them.",
-        "H_STUBS": "An honest disclaimer",
-        "P_STUBS": "These checks are simple stubs. The scanner mostly verifies that a well-known URL exists, returns a 200, and contains the right top-level shape. It does not run a real OAuth flow, it does not actually invoke an MCP tool, it does not settle an x402 payment. A green tick means the door is unlocked, not that the room behind it is finished. Anyone who depends on a protocol in production should still do <post_ai_model_verifier>their own end-to-end verification</post_ai_model_verifier>: round-trip the OAuth flow, call the MCP tool from a real client, run an x402 payment all the way to settlement. The score is a great signal that the surface area is in place. It is not a substitute for protocol-level conformance testing.",
-        "H_TRY": "Run it on your own site",
-        "P_TRY": "If you build anything that AI agents might one day touch, the scanner is genuinely worth a minute of your time. It surfaces a long list of small standards in one view and tells you exactly which well-known paths are missing or malformed. We use it as a regression check whenever we ship anything that touches discovery, auth, or commerce surfaces.",
-        "CTA": "Scan your site at <scanner>isitagentready.com</scanner>, or if you came here for {appName}, <register>grab an API key</register> and <post_what_is_an_llm_gateway>start routing</post_what_is_an_llm_gateway>.",
-        "META_DESCRIPTION": "Cloudflare's new scanner grades how ready a site is for AI agents. We scored a perfect 100/100 and Level 5. What it checks and why most sites fail."
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Fake Claude: how to tell if a model is really Claude",
@@ -1007,28 +1053,28 @@
         "P_LIMIT": "On top of the upstream caps we add a small limit of our own: <s>one request per minute per free model, per user</s>. It is deliberate. A single free model is often one shared upstream pool of maybe a million tokens a day for everyone combined, so without a cap a handful of heavy users would drain it in minutes and everyone else would see nothing. One per minute per model keeps the pool alive and spread across the whole community, and you can spread traffic across the many free models rather than hammering one. When you hit our cap you get an HTTP <c>429</c> with a <c>Retry-After</c> header telling you exactly how long to wait. This is separate from the upstream <c>429</c> and from the <c>503</c> below. If you want higher throughput on a specific model, use its paid tier where the limit does not apply.",
         "TLDR": "{appName} aggregates free lanes from about 50 upstream providers into more than 130 models with a genuine free tier behind one key. Each free model allows about 1 request per minute per user; hitting the cap returns HTTP 429 with a Retry-After header, and drained pools return an explicit all providers busy error and recover automatically. Paid models bill pay as you go from $1.",
         "FAQ_1_Q": "How many free models does {appName} have?",
-        "FAQ_1_A": "More than 130 at any moment, from about 50 upstream providers. The exact set shifts as upstream free pools drain and recover, and the live list is at unorouter.com/models.",
+        "FAQ_1_A": "More than 130 at any moment, from about 50 upstream providers. The exact set shifts as upstream free pools drain and recover, and the live list is at wanmo.ai/models.",
         "FAQ_2_Q": "What are the free tier rate limits?",
         "FAQ_2_A": "About 1 request per minute per model per user. The cap returns HTTP 429 with a Retry-After header. With 130+ free models the practical answer is to rotate models instead of waiting.",
         "FAQ_3_Q": "Do I need a credit card for the free models?",
         "FAQ_3_A": "No. Sign up with Discord or GitHub, create a key, and use any model with the :free suffix. A one time $1 Discord verify bonus can be spent on the paid models.",
         "META_DESCRIPTION": "Is {appName} free? Yes: free AI models behind one OpenAI-compatible endpoint at $0 per token. What the free tier covers, upstream limits and our 1-per-minute cap."
       },
-      "UNOROUTER_VS_OPENROUTER": {
+      "WANMO_VS_OPENROUTER": {
         "TITLE": "{appName} vs OpenRouter: an honest comparison",
         "DESCRIPTION": "{appName} and OpenRouter both put many models behind one OpenAI-compatible key. The difference is what sits on top: a headless API, or an API plus a built-in chat and character client. Here is the honest version.",
         "AUTHOR": "{appName} team",
         "INTRO": "OpenRouter gives you one key for every model. So does {appName}. The difference fits in one line: OpenRouter is just the API, {appName} is the API plus a built-in chat and character client on the same key. That is the whole comparison.",
         "H_LANES": "API, or API plus a client",
-        "P_LANES": "OpenRouter, LiteLLM, and <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> hand you an endpoint and stop. You build the interface yourself. {appName} ships both: a clean API for coding agents, and a chat and character client that share one key, one catalog, one balance.",
+        "P_LANES": "OpenRouter, LiteLLM, and <post_wanmo_vs_portkey>Portkey</post_wanmo_vs_portkey> hand you an endpoint and stop. You build the interface yourself. {appName} ships both: a clean API for coding agents, and a chat and character client that share one key, one catalog, one balance.",
         "H_MODELS": "Models and price",
         "P_MODELS": "Both put 200+ models behind one key with no markup on tokens. OpenRouter charges a 5.5% fee when you buy credits (with an $0.80 minimum), and its free models are capped at 50 requests a day until you have bought $10 of credits. {appName} is pay-as-you-go, no purchase fee, credits never expire, and <free>the free tier is open from the start</free>. The catalogs are close, so the catalog is not what decides it.",
         "H_RP": "What OpenRouter leaves out",
         "P_RP": "Point <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, or Codex</post_one_api_key_for_claude_code_and_roleplay> at {appName} and it just works like any OpenAI endpoint. The same key also runs a full character client (personas, lorebooks, presets, SillyTavern card import) and drops into SillyTavern, Janitor.AI, or Chub. OpenRouter is API-only, so every interface is on you.",
         "H_MIGRATE": "Switching is one line",
-        "P_MIGRATE": "Point your client at <c>https://api.unorouter.com/v1</c> and keep your code. The same key works in a chat app's custom-endpoint field, so there is no second account to manage.",
+        "P_MIGRATE": "Point your client at <c>{apiUrl}/v1</c> and keep your code. The same key works in a chat app's custom-endpoint field, so there is no second account to manage.",
         "H_VERDICT": "How to pick",
-        "P_VERDICT": "Only shipping code and want the widest catalog? OpenRouter is fine. Want zero-markup self-hosted routing? Use <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>. Want one key that runs your coding agent and a real chat client? That is {appName}.",
+        "P_VERDICT": "Only shipping code and want the widest catalog? OpenRouter is fine. Want zero-markup self-hosted routing? Use <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm>. Want one key that runs your coding agent and a real chat client? That is {appName}.",
         "CTA": "Ready to try it? <register>Create a free account</register> or <models>browse the models</models>.",
         "TLDR": "{appName} and OpenRouter both put 200+ models behind one OpenAI compatible key. OpenRouter is API only and closed source. {appName} adds a built in chat and character client on the same key, publishes its full stack under OSI licenses, and serves most models on a genuine free tier of about 1 request per minute per model. Paid use is pay as you go and credits never expire.",
         "FAQ_1_Q": "Is {appName} cheaper than OpenRouter?",
@@ -1036,7 +1082,7 @@
         "FAQ_2_Q": "Can I use the same key for coding agents and roleplay chat?",
         "FAQ_2_A": "Yes. One {appName} key works in Claude Code, Cline, and OpenCode through the OpenAI compatible API, and the same account includes a full character chat client that also drops into SillyTavern or JanitorAI.",
         "FAQ_3_Q": "How do I switch from OpenRouter to {appName}?",
-        "FAQ_3_A": "Point your client at https://api.unorouter.com/v1 and keep your code. The API is OpenAI compatible, model names come from GET /v1/models, and Anthropic and Gemini native endpoints are also served.",
+        "FAQ_3_A": "Point your client at {apiUrl}/v1 and keep your code. The API is OpenAI compatible, model names come from GET /v1/models, and Anthropic and Gemini native endpoints are also served.",
         "META_DESCRIPTION": "{appName} and OpenRouter both put many models behind one OpenAI-compatible key. The difference: a headless API, or an API plus a chat and character client."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
@@ -1045,23 +1091,23 @@
         "AUTHOR": "{appName} team",
         "INTRO": "OpenRouter is a solid default for one key across many models, but it is not the only option, and not the best fit for every use. The right pick depends on what you care about most: price, breadth, billing shape, or having a chat client of your own. Here is an honest map, and where {appName} fits.",
         "H_WHY_SWITCH": "Why look past OpenRouter",
-        "P_WHY_SWITCH": "A few concrete reasons. Markup: <post_unorouter_vs_openrouter>every aggregator adds a margin</post_unorouter_vs_openrouter>, and the size differs. Coverage: a model you need may be missing or stale on one gateway and current on another. Billing: seat or subscription plans fight bursty usage. Client: most gateways are headless, so you still need a separate frontend. Any one of those is reason enough to compare.",
+        "P_WHY_SWITCH": "A few concrete reasons. Markup: <post_wanmo_vs_openrouter>every aggregator adds a margin</post_wanmo_vs_openrouter>, and the size differs. Coverage: a model you need may be missing or stale on one gateway and current on another. Billing: seat or subscription plans fight bursty usage. Client: most gateways are headless, so you still need a separate frontend. Any one of those is reason enough to compare.",
         "H_WHAT_TO_COMPARE": "What to compare",
         "P_WHAT_TO_COMPARE": "Judge on five things: OpenAI-compatible Chat Completions so your code connects with no rewrite; model breadth and freshness; <pricing>transparent pay-as-you-go pricing</pricing> with credits that do not expire; coverage of the models you actually use, not a big raw count; and whether it ships a usable client or assumes you bring your own. Score on those, not marketing.",
         "H_ALTERNATIVES": "The alternatives worth knowing",
-        "P_ALTERNATIVES": "Single-provider keys (OpenAI, Anthropic, DeepSeek) are simplest but lock you to one lab. Headless dev gateways like <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> and Portkey add breadth and governance but no client. Self-hosted proxies trade convenience for control. Combined gateways pair a broad API with a built-in chat client. {appName} is that last kind: point any OpenAI SDK at <c>https://api.unorouter.com/v1</c>, reach 200+ models, and use the same key in a chat client or in tools like SillyTavern.",
+        "P_ALTERNATIVES": "Single-provider keys (OpenAI, Anthropic, DeepSeek) are simplest but lock you to one lab. Headless dev gateways like <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> and Portkey add breadth and governance but no client. Self-hosted proxies trade convenience for control. Combined gateways pair a broad API with a built-in chat client. {appName} is that last kind: point any OpenAI SDK at <c>{apiUrl}/v1</c>, reach 200+ models, and use the same key in a chat client or in tools like SillyTavern.",
         "H_FOR_ROLEPLAY": "If your use case is character chat",
         "P_FOR_ROLEPLAY": "Character chat is its own case. You want a broad catalog to swap between a strong writer and a cheap workhorse, pay-as-you-go billing because sessions are bursty, and a key that drops into <post_best_ai_gateway_for_sillytavern>SillyTavern</post_best_ai_gateway_for_sillytavern>, Janitor.AI, or Chub. Pure dev gateways cover the API half but give no client, and seat plans fight the bursty pattern. {appName} spans both on one key.",
         "H_VERDICT": "How to choose",
-        "P_VERDICT": "Only ever use one lab? A single-provider key is fine. A team that wants routing and governance in front of your own app? <post_unorouter_vs_portkey>A headless dev gateway</post_unorouter_vs_portkey>. Want one key that reaches many current models, bills pay-as-you-go, and works in code and a chat client? That is {appName}. Pick by your real use, not raw model count.",
+        "P_VERDICT": "Only ever use one lab? A single-provider key is fine. A team that wants routing and governance in front of your own app? <post_wanmo_vs_portkey>A headless dev gateway</post_wanmo_vs_portkey>. Want one key that reaches many current models, bills pay-as-you-go, and works in code and a chat client? That is {appName}. Pick by your real use, not raw model count.",
         "CTA": "Want one key for every model? <register>Create a free account</register> or <models>browse the models</models>.",
         "TLDR": "The practical OpenRouter alternatives in 2026 split into three groups: hosted gateways with one key for many models such as {appName}, self hosted proxies such as LiteLLM, and single vendor keys. {appName} serves 200+ models through one OpenAI compatible key, runs a free tier on most of them, bills pay as you go, and publishes its entire stack as open source.",
         "FAQ_1_Q": "What is the best free OpenRouter alternative?",
         "FAQ_1_A": "{appName} serves more than 130 models with a genuine free tier of about 1 request per minute per model, no card required. OpenRouter's free tier covers far fewer models with a daily cap.",
         "FAQ_2_Q": "Do OpenRouter alternatives work with SillyTavern and JanitorAI?",
-        "FAQ_2_A": "Any OpenAI compatible gateway does. In SillyTavern use the base URL https://api.unorouter.com/v1, in JanitorAI use the full https://api.unorouter.com/v1/chat/completions endpoint with a matching key.",
+        "FAQ_2_A": "Any OpenAI compatible gateway does. In SillyTavern use the base URL {apiUrl}/v1, in JanitorAI use the full {apiUrl}/v1/chat/completions endpoint with a matching key.",
         "FAQ_3_Q": "Is there an open source OpenRouter alternative?",
-        "FAQ_3_A": "{appName} is open source end to end under OSI licenses, frontend, gateway, bot, and provider sync, at github.com/unorouter. LiteLLM is open source too but is a bring your own keys proxy without a hosted catalog.",
+        "FAQ_3_A": "{appName} is open source end to end under OSI licenses, frontend, gateway, bot, and provider sync, at github.com/MoleAPI. LiteLLM is open source too but is a bring your own keys proxy without a hosted catalog.",
         "META_DESCRIPTION": "OpenRouter is not the only way to reach many models from one key. Here are the alternatives worth knowing in 2026, what each is good for, and how to pick."
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
@@ -1074,17 +1120,17 @@
         "H_WHAT": "What is actually open",
         "P_WHAT": "Everything is public on <gh>GitHub</gh> under OSI licenses: the web frontend with the chat client, the gateway itself, the Discord bot, and the provider sync that keeps the catalog fresh. This is not a thin SDK wrapped around a closed core. The running product is the repo.",
         "H_COMPARE": "Against the usual picks",
-        "P_COMPARE": "<post_unorouter_vs_openrouter>OpenRouter has the widest catalog</post_unorouter_vs_openrouter>, but every line of it is closed. LiteLLM is genuinely open and a solid self hosted proxy, but it is bring your own keys plumbing: you still manage provider accounts and there is no hosted catalog. {appName} sits between the two, open like LiteLLM, hosted with one key and 200+ models like OpenRouter.",
+        "P_COMPARE": "<post_wanmo_vs_openrouter>OpenRouter has the widest catalog</post_wanmo_vs_openrouter>, but every line of it is closed. LiteLLM is genuinely open and a solid self hosted proxy, but it is bring your own keys plumbing: you still manage provider accounts and there is no hosted catalog. {appName} sits between the two, open like LiteLLM, hosted with one key and 200+ models like OpenRouter.",
         "H_SELF_HOST": "Self host it or just use it",
-        "P_SELF_HOST": "Clone the repos and run the stack yourself, or point any OpenAI compatible client at <c>https://api.unorouter.com/v1</c> and use the hosted version. <free>The hosted free tier</free> covers most of the catalog, so you can test either path before committing to it.",
+        "P_SELF_HOST": "Clone the repos and run the stack yourself, or point any OpenAI compatible client at <c>{apiUrl}/v1</c> and use the hosted version. <free>The hosted free tier</free> covers most of the catalog, so you can test either path before committing to it.",
         "H_VERDICT": "The short version",
-        "P_VERDICT": "If all you need is local routing over your own provider keys, <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> is the leaner tool. If you want an OpenRouter style hosted gateway where you can read, audit, and fork the entire stack, {appName} is the one that ships its source.",
+        "P_VERDICT": "If all you need is local routing over your own provider keys, <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> is the leaner tool. If you want an OpenRouter style hosted gateway where you can read, audit, and fork the entire stack, {appName} is the one that ships its source.",
         "CTA": "Ready to try it? <register>Create a free account</register> or <models>browse the models</models>.",
-        "TLDR": "{appName} is an open source OpenRouter alternative: the same one key for 200+ models, with the whole stack public under OSI licenses at github.com/unorouter. You can read how prompts are handled, self host the gateway, or use the hosted version, which serves most models on a free tier of about 1 request per minute per model and bills paid use pay as you go.",
+        "TLDR": "{appName} is an open source OpenRouter alternative: the same one key for 200+ models, with the whole stack public under OSI licenses at github.com/MoleAPI. You can read how prompts are handled, self host the gateway, or use the hosted version, which serves most models on a free tier of about 1 request per minute per model and bills paid use pay as you go.",
         "FAQ_1_Q": "Is {appName} really fully open source?",
-        "FAQ_1_A": "Yes. The web frontend with the chat client, the gateway, the Discord bot, and the provider sync are all public under OSI licenses at github.com/unorouter. The hosted product runs from the same code.",
+        "FAQ_1_A": "Yes. The web frontend with the chat client, the gateway, the Discord bot, and the provider sync are all public under OSI licenses at github.com/MoleAPI. The hosted product runs from the same code.",
         "FAQ_2_Q": "Can I self host {appName}?",
-        "FAQ_2_A": "Yes. Clone the repositories and run the stack yourself, or point any OpenAI compatible client at the hosted endpoint https://api.unorouter.com/v1 and skip the ops work.",
+        "FAQ_2_A": "Yes. Clone the repositories and run the stack yourself, or point any OpenAI compatible client at the hosted endpoint {apiUrl}/v1 and skip the ops work.",
         "FAQ_3_Q": "How is {appName} different from LiteLLM?",
         "FAQ_3_A": "LiteLLM is a self hosted proxy where you bring provider keys and manage accounts yourself. {appName} is hosted with one key, 200+ models, and a free tier, while staying open source like LiteLLM.",
         "META_DESCRIPTION": "OpenRouter is closed source. {appName} offers one key for 200+ models with its full stack public under OSI licenses, self-hostable, with a free tier."
@@ -1122,7 +1168,7 @@
         "H_WHAT_YOU_NEED": "What you need first",
         "P_WHAT_YOU_NEED": "Three things: a running SillyTavern install, <docs>an OpenAI-compatible endpoint</docs>, and a key for it. A gateway covers the last two at once, because it gives you one base URL and one key that reach many models. With {appName} you create an account, grab your key, and you are ready; there is a free tier so you can test a character before spending anything. Keep your key handy and do not paste it anywhere public.",
         "H_STEPS": "The setup steps",
-        "P_STEPS": "In SillyTavern, open the API panel and choose Chat Completion, then the OpenAI-compatible (Custom) source. Set the base URL to <c>https://api.unorouter.com/v1</c>, paste your {appName} key, and click to load the model list. Pick a model from the dropdown and send a test message. Your characters, lorebooks, and presets work unchanged, because SillyTavern only needed an endpoint and a key. The same key also works in Janitor.AI, RisuAI, and <post_unorouter_vs_chub>Chub</post_unorouter_vs_chub>.",
+        "P_STEPS": "In SillyTavern, open the API panel and choose Chat Completion, then the OpenAI-compatible (Custom) source. Set the base URL to <c>{apiUrl}/v1</c>, paste your {appName} key, and click to load the model list. Pick a model from the dropdown and send a test message. Your characters, lorebooks, and presets work unchanged, because SillyTavern only needed an endpoint and a key. The same key also works in Janitor.AI, RisuAI, and <post_wanmo_vs_chub>Chub</post_wanmo_vs_chub>.",
         "H_SWITCHING_MODELS": "Switching models later",
         "P_SWITCHING_MODELS": "Because everything routes through one endpoint, changing models is just picking a different entry in the model dropdown; no new account, key, or base URL. That lets you run <free>a cheap free model</free> while you build a scene, then switch to a stronger paid model for the moment that matters. With 200+ models on one key you can match the model to the scene instead of settling for whatever a single provider offers.",
         "H_TROUBLESHOOTING": "Common errors and fixes",
@@ -1138,11 +1184,11 @@
         "AUTHOR": "{appName} team",
         "INTRO": "Coding agents and character chat clients feel like different worlds, but under the hood they speak the same language: OpenAI-compatible Chat Completions. That means one key and one endpoint can serve both. You can run Claude Code against a gateway for your real work, then use the exact same key for character chat in the evening, billed from one balance. Here is how that works and why it is convenient.",
         "H_TWO_WORLDS": "Two worlds, one protocol",
-        "P_TWO_WORLDS": "Claude Code, Cline, Codex, and Kilo Code are coding agents; SillyTavern, <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>, and RisuAI are character chat clients. They look unrelated, but each one connects to an OpenAI-compatible endpoint and a key. A gateway sits behind both, so the same credentials drive a refactor in the morning and a story at night. There is no reason to keep separate accounts and separate bills for two tools that talk the same protocol.",
+        "P_TWO_WORLDS": "Claude Code, Cline, Codex, and Kilo Code are coding agents; SillyTavern, <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>, and RisuAI are character chat clients. They look unrelated, but each one connects to an OpenAI-compatible endpoint and a key. A gateway sits behind both, so the same credentials drive a refactor in the morning and a story at night. There is no reason to keep separate accounts and separate bills for two tools that talk the same protocol.",
         "H_CLAUDE_CODE": "Using it with Claude Code",
-        "P_CLAUDE_CODE": "Point your coding agent at the gateway by setting the base URL to <c>https://api.unorouter.com/v1</c> and your {appName} key, then pick a strong coding model. Claude Code, Cline, Codex, and Kilo Code all accept an OpenAI-compatible base URL, so the agent works as usual while the gateway routes to whichever model you chose. Switch models for cost or quality with a one-line change, no new key required.",
+        "P_CLAUDE_CODE": "Point your coding agent at the gateway by setting the base URL to <c>{apiUrl}/v1</c> and your {appName} key, then pick a strong coding model. Claude Code, Cline, Codex, and Kilo Code all accept an OpenAI-compatible base URL, so the agent works as usual while the gateway routes to whichever model you chose. Switch models for cost or quality with a one-line change, no new key required.",
         "H_ROLEPLAY": "Using it for character chat",
-        "P_ROLEPLAY": "The same key drops into <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>, Janitor.AI, RisuAI, and Chub: choose the OpenAI-compatible source, set the base URL to <c>https://api.unorouter.com/v1</c>, paste the key, and load models. Your characters, lorebooks, and presets run unchanged. {appName} also has a built-in chat and character client, so when you do not want to launch a full app, the same key and credits work there too.",
+        "P_ROLEPLAY": "The same key drops into <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>, Janitor.AI, RisuAI, and Chub: choose the OpenAI-compatible source, set the base URL to <c>{apiUrl}/v1</c>, paste the key, and load models. Your characters, lorebooks, and presets run unchanged. {appName} also has a built-in chat and character client, so when you do not want to launch a full app, the same key and credits work there too.",
         "H_ONE_BALANCE": "One balance for both",
         "P_ONE_BALANCE": "Because both sides run on the same key, your coding usage and your character chat usage draw from <pricing>one pay-as-you-go balance</pricing>. Credits do not expire, there is no monthly seat to justify, and you see all spending in one place instead of splitting it across providers. A free tier lets you test either side before paying. One account covers your whole day, work and play.",
         "H_VERDICT": "The takeaway",
@@ -1150,35 +1196,35 @@
         "CTA": "Want one key for code and chat? <register>Create a free account</register> or <models>browse the models</models>.",
         "META_DESCRIPTION": "Coding agents and character chat clients both speak OpenAI-compatible APIs. How one key powers Claude Code and your character chats from a single balance."
       },
-      "UNOROUTER_VS_JANITORAI": {
+      "WANMO_VS_JANITORAI": {
         "TITLE": "{appName} vs Janitor.AI: the backend, plus a chat of your own",
         "DESCRIPTION": "Janitor.AI is a character chat front-end that needs a backend. {appName} is that backend on one key, and it has its own character chat too, so you can stay in one place.",
         "AUTHOR": "{appName} team",
         "INTRO": "Janitor.AI is a huge character chat front-end, but it does not run models. You point it at a proxy. {appName} is that proxy, one key to 200+ models, and it also ships its own character chat and drives coding agents off the same key. So this is not really a rival. It is the backend Janitor asks you to bring, plus a place to chat if you want one.",
         "H_BACKEND": "Janitor needs a backend",
-        "P_BACKEND": "Janitor's own JanitorLLM is restrictive, so most people paste in a proxy, and the community's usual pick is <post_unorouter_vs_openrouter>OpenRouter</post_unorouter_vs_openrouter>: make an account, create a key, paste it in. {appName} is the same kind of OpenAI-compatible proxy, except the key is also the account and reaches 200+ models, free tier included, credits that do not expire, and it has its own chat if you ever want to leave Janitor.",
+        "P_BACKEND": "Janitor's own JanitorLLM is restrictive, so most people paste in a proxy, and the community's usual pick is <post_wanmo_vs_openrouter>OpenRouter</post_wanmo_vs_openrouter>: make an account, create a key, paste it in. {appName} is the same kind of OpenAI-compatible proxy, except the key is also the account and reaches 200+ models, free tier included, credits that do not expire, and it has its own chat if you ever want to leave Janitor.",
         "H_PROXY": "We are the proxy, and more",
-        "P_PROXY": "Paste your {appName} key into Janitor's proxy fields with base URL <c>https://api.unorouter.com/v1</c> and it works like any OpenAI-compatible endpoint. Same key, <models>200+ models</models>, one balance. No per-provider wallet, no juggling.",
+        "P_PROXY": "Paste your {appName} key into Janitor's proxy fields with base URL <c>{apiUrl}/v1</c> and it works like any OpenAI-compatible endpoint. Same key, <models>200+ models</models>, one balance. No per-provider wallet, no juggling.",
         "H_OWN_CHAT": "Plus a character chat of our own",
-        "P_OWN_CHAT": "Here is the 2-in-1: the same key that powers Janitor also runs {appName}'s built-in character client, personas, lorebooks, presets, <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> card import, and it points coding agents (Claude Code, Cline, Codex) at the same models. One account for character chat and code. Janitor is chat that needs a backend; {appName} is the backend, the chat, and the code.",
+        "P_OWN_CHAT": "Here is the 2-in-1: the same key that powers Janitor also runs {appName}'s built-in character client, personas, lorebooks, presets, <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> card import, and it points coding agents (Claude Code, Cline, Codex) at the same models. One account for character chat and code. Janitor is chat that needs a backend; {appName} is the backend, the chat, and the code.",
         "H_MIGRATE": "Switching is one line",
-        "P_MIGRATE": "Keep using Janitor if you love it, just point it at <c>https://api.unorouter.com/v1</c>. Or open {appName}'s own chat with the same key and import your cards. Nothing to install either way.",
+        "P_MIGRATE": "Keep using Janitor if you love it, just point it at <c>{apiUrl}/v1</c>. Or open {appName}'s own chat with the same key and import your cards. Nothing to install either way.",
         "H_VERDICT": "How to pick",
         "P_VERDICT": "Want to stay in Janitor and just need a solid backend? {appName} is that on one key. Want one account that is the backend and a real character chat and <post_one_api_key_for_claude_code_and_roleplay>your coding agents' gateway</post_one_api_key_for_claude_code_and_roleplay>? That is the whole point of {appName}.",
         "CTA": "Ready to try the 2-in-1? <register>Create a free account</register> or <chat>open the chat</chat>.",
         "META_DESCRIPTION": "Janitor.AI is a character chat front-end that needs a backend. {appName} is that backend on one key, with its own character chat so you stay in one place."
       },
-      "UNOROUTER_VS_CHARACTER_AI": {
+      "WANMO_VS_CHARACTER_AI": {
         "TITLE": "{appName} vs Character.AI: open models and a real key",
         "DESCRIPTION": "Character.AI is a closed, filtered chat with no API and no model choice. {appName} is open: 200+ models, a real OpenAI-compatible key, your data local, and the same key codes too.",
         "AUTHOR": "{appName} team",
         "INTRO": "Character.AI is the biggest character chat, but it is a walled garden: no public API, one in-house model you cannot change, a strict filter, and your chats on their servers. {appName} is the opposite on every axis, and it does two jobs on one key: character chat and coding agents. If you have hit Character.AI's walls, here is the open version.",
         "H_WALLED": "A walled garden vs an open key",
-        "P_WALLED": "Character.AI gives you one in-house model, one filter, and no way out: no public API to build on, no model to swap, no export. Its c.ai+ plan ($9.99 a month) buys speed and unlimited swipes but runs the same base model and the same strict SFW filter as the free tier. {appName} hands you an OpenAI-compatible key to 200+ models you choose per chat, and the same key drops into SillyTavern, <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>, or Chub if you want a different front end.",
+        "P_WALLED": "Character.AI gives you one in-house model, one filter, and no way out: no public API to build on, no model to swap, no export. Its c.ai+ plan ($9.99 a month) buys speed and unlimited swipes but runs the same base model and the same strict SFW filter as the free tier. {appName} hands you an OpenAI-compatible key to 200+ models you choose per chat, and the same key drops into SillyTavern, <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>, or Chub if you want a different front end.",
         "H_MODELS": "You pick the model",
         "P_MODELS": "Instead of one house model, {appName} runs <models>200+ across the major providers</models>, pay-as-you-go, credits that do not expire, free tier to test. Swap between a strong writer and a cheap workhorse per conversation. Character.AI cannot do that because there is only ever one brain.",
         "H_API": "A real API, so it also codes",
-        "P_API": "This is the 2-in-1 Character.AI has no answer to. Point any SDK or coding agent at <c>https://api.unorouter.com/v1</c> and the same key that runs your character chat runs <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex. One account for role-play and for building. Character.AI is a consumer app with no key at all.",
+        "P_API": "This is the 2-in-1 Character.AI has no answer to. Point any SDK or coding agent at <c>{apiUrl}/v1</c> and the same key that runs your character chat runs <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex. One account for role-play and for building. Character.AI is a consumer app with no key at all.",
         "H_PRIVACY": "Your chats stay yours",
         "P_PRIVACY": "{appName} is local-first: <post_lorebary_and_your_data>chats live in your browser, not on our servers</post_lorebary_and_your_data>, and the whole stack is open source and auditable. Character.AI stores everything server-side behind a filter you cannot see. If control and openness matter, that is a hard line between the two.",
         "H_VERDICT": "How to pick",
@@ -1186,7 +1232,7 @@
         "CTA": "Ready to try the 2-in-1? <register>Create a free account</register> or <chat>open the chat</chat>.",
         "META_DESCRIPTION": "Character.AI is closed and filtered, with no API or model choice. {appName} is open: 200+ models, a real OpenAI-compatible key, your data local."
       },
-      "UNOROUTER_VS_SILLYTAVERN": {
+      "WANMO_VS_SILLYTAVERN": {
         "TITLE": "{appName} vs SillyTavern: same depth, hosted, on one key",
         "DESCRIPTION": "SillyTavern is the power-user character front-end you self-host and feed your own keys. {appName} has the same depth hosted, where the key is the account and also runs coding agents.",
         "AUTHOR": "{appName} team",
@@ -1196,7 +1242,7 @@
         "H_DEPTH": "The same character depth",
         "P_DEPTH": "{appName}'s chat is not a lite version. Its World Info style lorebook carries primary and secondary keys, selective AND/NOT logic, scan depth, recursion, at-depth injection, and sticky, cooldown, and delay timers, the same mechanics SillyTavern pioneered. On top sit presets, personas, group chats, regex scripts, triggers, and the SillyTavern card v2 and v3 format it originated, which {appName} imports directly. If you know how ST lorebooks and presets behave, they behave that way here.",
         "H_ONE_KEY": "One key for chat and code",
-        "P_ONE_KEY": "Here is the 2-in-1. The same key that runs the character chat points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>https://api.unorouter.com/v1</c>. SillyTavern ships no model of its own; it is a frontend over roughly two dozen BYOK backends you wire and a Node server you keep running. {appName} is chat, backend, and code on one account.",
+        "P_ONE_KEY": "Here is the 2-in-1. The same key that runs the character chat points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>{apiUrl}/v1</c>. SillyTavern ships no model of its own; it is a frontend over roughly two dozen BYOK backends you wire and a Node server you keep running. {appName} is chat, backend, and code on one account.",
         "H_DROPS_IN": "And it still drops into SillyTavern",
         "P_DROPS_IN": "You are not choosing one or the other. Paste your {appName} key into SillyTavern and use it as your backend, or use {appName}'s own hosted chat. Same key, <models>same 200+ models</models>, same credits, wherever you prefer to sit.",
         "H_VERDICT": "How to pick",
@@ -1205,17 +1251,17 @@
         "METHOD": "How we verified: the SillyTavern claims here were read from its open source (its World Info, prompt, and character-card code), not paraphrased from docs. If a detail is wrong, it is a bug in our reading, so tell us.",
         "META_DESCRIPTION": "SillyTavern is the self-hosted power-user front-end you feed your own keys. {appName} offers the same depth hosted, on one key that also runs code agents."
       },
-      "UNOROUTER_VS_CHUB": {
+      "WANMO_VS_CHUB": {
         "TITLE": "{appName} vs Chub / Venus: the card depth, plus code on one key",
         "DESCRIPTION": "Chub (Venus) is a card library and chat with tiered models or BYOK. {appName} has the cards and lorebook depth plus 200+ models on one key that also runs coding agents.",
         "AUTHOR": "{appName} team",
         "INTRO": "Chub and its Venus front-end are built for power-user role-play: cards, lorebooks, deep world info. But models come as small paid tiers or your own pasted key. {appName} keeps the card and world-info depth, adds 200+ current models on one key, and that same key also runs your coding agents. The card ecosystem you like, without the tier ceiling, and a 2-in-1 on top.",
         "H_CARDS": "The card and world-info depth",
-        "P_CARDS": "{appName} imports <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2/v3 cards and carries lorebooks, personas, presets, group chats, and rolling memory, so the tinkering Chub is loved for works here too. You are not trading depth for convenience.",
+        "P_CARDS": "{appName} imports <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2/v3 cards and carries lorebooks, personas, presets, group chats, and rolling memory, so the tinkering Chub is loved for works here too. You are not trading depth for convenience.",
         "H_MODELS": "Models without a tier ceiling",
         "P_MODELS": "Chub's own tiers are a small house lineup: Mercury at about $5 a month (Mistral 7B, MythoMax 13B) and Mars at about $20 a month (its uncensored finetunes), or you paste an external key for anything bigger. {appName} is <models>200+ models</models> across the major providers on one key, pay-as-you-go, credits that do not expire, free tier. No 13B ceiling, no second account, and you can import your Chub cards straight in.",
         "H_ONE_KEY": "One key for chat and code",
-        "P_ONE_KEY": "The 2-in-1: the same key that runs your character chat points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>https://api.unorouter.com/v1</c>. Chub is role-play only. {appName} is role-play and your dev gateway on one account and one balance.",
+        "P_ONE_KEY": "The 2-in-1: the same key that runs your character chat points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>{apiUrl}/v1</c>. Chub is role-play only. {appName} is role-play and your dev gateway on one account and one balance.",
         "H_COST": "Cost and keys",
         "P_COST": "With Chub you pick a tier for the small models or pay a provider directly for the good ones, two bills either way. {appName} is one balance across everything, credits that do not expire, and <free>a free tier to start</free>. One key reaches the models and the coding agents.",
         "H_VERDICT": "How to pick",
@@ -1223,15 +1269,15 @@
         "CTA": "Ready to try the 2-in-1? <register>Create a free account</register> or <chat>open the chat</chat>.",
         "META_DESCRIPTION": "Chub (Venus) is a card library and chat with tiered models or BYOK. {appName} has the card and lorebook depth plus 200+ models on one key that also codes."
       },
-      "UNOROUTER_VS_MARINARA": {
+      "WANMO_VS_MARINARA": {
         "TITLE": "{appName} vs Marinara: we ported the preset engine into a 2-in-1",
         "DESCRIPTION": "Marinara Engine is a standalone, self-hosted role-play, visual-novel, and game app built around 22 built-in agents. {appName} carries the same agent-pipeline idea in a hosted product where one key also runs coding agents.",
         "AUTHOR": "{appName} team",
-        "INTRO": "Marinara Engine built one of the cleaner agent systems in role-play: 22 built-in agents, a three-phase pipeline, and a <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>-style preset engine, all in a standalone app you run yourself. We studied it closely and carried the agent-pipeline idea into {appName}, then put it somewhere new, a hosted product where the same key also runs your coding agents. So this is a 2-in-1 explanation, written by people who respect the engine.",
+        "INTRO": "Marinara Engine built one of the cleaner agent systems in role-play: 22 built-in agents, a three-phase pipeline, and a <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern>-style preset engine, all in a standalone app you run yourself. We studied it closely and carried the agent-pipeline idea into {appName}, then put it somewhere new, a hosted product where the same key also runs your coding agents. So this is a 2-in-1 explanation, written by people who respect the engine.",
         "H_ENGINE": "The preset engine, carried over",
         "P_ENGINE": "The parts that make Marinara strong live in {appName}: an agent pipeline that runs helper agents around each generation (we ship summary and illustrator agents in phased pre and post steps), modular preset sections with role, injection position, depth, and order, plus lorebooks, triggers, and card import. Marinara batches same-model agents into one call; {appName} instead <free>races free models</free>, a deliberate difference, but the section-based prompt control is the same.",
         "H_TWO_IN_ONE": "One key for chat and code",
-        "P_TWO_IN_ONE": "This is what a preset engine on its own is not. The same key that assembles your character prompt also points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>https://api.unorouter.com/v1</c>. One account, one balance, character chat and coding agents together.",
+        "P_TWO_IN_ONE": "This is what a preset engine on its own is not. The same key that assembles your character prompt also points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>{apiUrl}/v1</c>. One account, one balance, character chat and coding agents together.",
         "H_HOSTING": "Hosted, no keys to juggle",
         "P_HOSTING": "{appName} is hosted: nothing to run, no provider keys to gather, because the key is the account. You sign up and chat. The engine depth is there without standing up a server or wiring providers yourself.",
         "H_WINS": "Where a dedicated engine still fits",
@@ -1242,26 +1288,26 @@
         "METHOD": "How we verified: the Marinara Engine claims here (its built-in agents and three-phase pipeline) were read from its own source, not its landing page. Where we say we ported an idea, we read that code first.",
         "META_DESCRIPTION": "Marinara Engine is a self-hosted roleplay and game app built on 22 agents. {appName} brings the same agent pipeline, hosted, on one key that also codes."
       },
-      "UNOROUTER_VS_LUMIVERSE": {
+      "WANMO_VS_LUMIVERSE": {
         "TITLE": "{appName} vs Lumiverse: the memory ideas, hosted, plus code",
         "DESCRIPTION": "Lumiverse is a source-available role-play suite whose Memory Cortex (entity graph, tiered consolidations, cross-chat vaults) is the deepest RP memory around. {appName} carries the same ideas in a hosted 2-in-1 where one key also runs coding agents, and is free to use commercially.",
         "AUTHOR": "{appName} team",
         "INTRO": "Lumiverse pushed role-play memory and prompt transparency further than most: a memory graph, an interceptor pipeline, a labeled breakdown of every prompt segment. We studied it and carried those ideas into {appName}, in a hosted product where the same key also runs your coding agents. This is a 2-in-1 explanation, written by people who admire the engine.",
         "H_ENGINE": "The memory and breakdown ideas",
-        "P_ENGINE": "{appName} carries the ideas that make Lumiverse interesting: rolling-summary memory with semantic retrieval, and a clear view of how each prompt is assembled from lorebooks, memory, and history. Lumiverse names its system the Memory Cortex, an entity graph with tiered consolidations and cross-chat vaults. Alongside our memory sit personas, presets, triggers, and <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> card v2 and v3 import.",
+        "P_ENGINE": "{appName} carries the ideas that make Lumiverse interesting: rolling-summary memory with semantic retrieval, and a clear view of how each prompt is assembled from lorebooks, memory, and history. Lumiverse names its system the Memory Cortex, an entity graph with tiered consolidations and cross-chat vaults. Alongside our memory sit personas, presets, triggers, and <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> card v2 and v3 import.",
         "H_TWO_IN_ONE": "One key for chat and code",
-        "P_TWO_IN_ONE": "The 2-in-1 a role-play engine alone cannot be. The same key that builds your character prompt points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>https://api.unorouter.com/v1</c>. One account, one balance, character chat and coding agents together.",
+        "P_TWO_IN_ONE": "The 2-in-1 a role-play engine alone cannot be. The same key that builds your character prompt points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>{apiUrl}/v1</c>. One account, one balance, character chat and coding agents together.",
         "H_HOSTING": "Hosted, no self-host burden",
         "P_HOSTING": "{appName} is hosted: nothing to deploy, no migrations to run, no providers to wire, because the key is the account. You sign up and chat. The memory and prompt depth are there without operating the engine yourself.",
         "H_WINS": "Where a dedicated engine still wins",
-        "P_WINS": "We will be blunt: Lumiverse's Memory Cortex goes deeper than ours. Its entity graph tracks characters, places, and factions with salience scoring; its tiered consolidations summarize arcs; and its vaults let one chat read another's memory. <post_unorouter_vs_risuai>Our rolling summary plus retrieval</post_unorouter_vs_risuai> is simpler. One caveat worth knowing: Lumiverse is source-available, and its license forbids commercial and public SaaS use, so you self-host it for personal or non-profit use only. {appName} is a hosted service you may use commercially. If a self-hosted memory engine is your priority, run Lumiverse.",
+        "P_WINS": "We will be blunt: Lumiverse's Memory Cortex goes deeper than ours. Its entity graph tracks characters, places, and factions with salience scoring; its tiered consolidations summarize arcs; and its vaults let one chat read another's memory. <post_wanmo_vs_risuai>Our rolling summary plus retrieval</post_wanmo_vs_risuai> is simpler. One caveat worth knowing: Lumiverse is source-available, and its license forbids commercial and public SaaS use, so you self-host it for personal or non-profit use only. {appName} is a hosted service you may use commercially. If a self-hosted memory engine is your priority, run Lumiverse.",
         "H_VERDICT": "How to pick",
         "P_VERDICT": "Want a self-hosted engine with the richest memory graph and total control? Run it. Want those memory and breakdown ideas hosted, on a key that also runs your coding agents? That is {appName}.",
         "CTA": "Ready to try the 2-in-1? <register>Create a free account</register> or <chat>open the chat</chat>.",
         "METHOD": "How we verified: the Lumiverse claims here, including that its Memory Cortex goes deeper than ours, were read from its own source and license, not assumed. We would rather state an honest loss than an unchecked win.",
         "META_DESCRIPTION": "Lumiverse's Memory Cortex is the deepest RP memory around. {appName} brings its ideas to a hosted 2-in-1, free for commercial use, whose key also codes."
       },
-      "UNOROUTER_VS_LIBRECHAT": {
+      "WANMO_VS_LIBRECHAT": {
         "TITLE": "{appName} vs LibreChat: multi-model chat, hosted, plus character chat",
         "DESCRIPTION": "LibreChat is a self-hosted, MIT, BYOK ChatGPT clone. {appName} is hosted multi-model chat where the key is the account, plus a real character client, on one key that also codes.",
         "AUTHOR": "{appName} team",
@@ -1269,9 +1315,9 @@
         "H_HOSTED": "Self-hosted vs hosted",
         "P_HOSTED": "LibreChat is software you deploy, run, and keep alive, with each provider's key in your config. {appName} is the opposite: nothing to deploy, no provider keys to collect, because the key is the account. You sign up and use it. Uptime and routing are our problem.",
         "H_MODELS": "Same multi-model, one key",
-        "P_MODELS": "LibreChat's strength is switching between GPT, Claude, Gemini, and local models in one thread, once you have wired every key. {appName} gives you 200+ models on a single key out of the box, <pricing>pay-as-you-go</pricing>, credits that do not expire. Point any SDK at <c>https://api.unorouter.com/v1</c> and keep your code.",
+        "P_MODELS": "LibreChat's strength is switching between GPT, Claude, Gemini, and local models in one thread, once you have wired every key. {appName} gives you 200+ models on a single key out of the box, <pricing>pay-as-you-go</pricing>, credits that do not expire. Point any SDK at <c>{apiUrl}/v1</c> and keep your code.",
         "H_ONE_KEY": "Assistant, character chat, and code",
-        "P_ONE_KEY": "LibreChat is a serious assistant and developer platform: no-code agents, an agent marketplace, the Assistants API, MCP tools, a sandboxed code interpreter, and enterprise auth. What it has none of is character chat: no character cards, no lorebooks, no personas, no group role-play, no macro system. {appName} is <post_unorouter_vs_risuai>a full character client</post_unorouter_vs_risuai>, personas, lorebooks, presets, card import, and the same key runs coding agents. One account covers assistant chat, character chat, and your dev gateway, the 2-in-1 LibreChat's assistant-only scope does not reach.",
+        "P_ONE_KEY": "LibreChat is a serious assistant and developer platform: no-code agents, an agent marketplace, the Assistants API, MCP tools, a sandboxed code interpreter, and enterprise auth. What it has none of is character chat: no character cards, no lorebooks, no personas, no group role-play, no macro system. {appName} is <post_wanmo_vs_risuai>a full character client</post_wanmo_vs_risuai>, personas, lorebooks, presets, card import, and the same key runs coding agents. One account covers assistant chat, character chat, and your dev gateway, the 2-in-1 LibreChat's assistant-only scope does not reach.",
         "H_COST": "Cost and overhead",
         "P_COST": "LibreChat is free to self-host, but you pay each provider and carry the server plus the DevOps time. {appName} is pay-as-you-go on one balance with no servers to run. Below the scale where a platform team pays off, hosted usually costs less once you count the hours.",
         "H_VERDICT": "How to pick",
@@ -1280,7 +1326,7 @@
         "METHOD": "How we verified: the claim that LibreChat has no character-chat features was checked against its actual source (no character cards, lorebooks, or personas exist in it), not inferred from its positioning.",
         "META_DESCRIPTION": "LibreChat is a self-hosted, MIT, BYOK ChatGPT clone. {appName} is hosted multi-model chat plus a real character client, on one key that also codes."
       },
-      "UNOROUTER_VS_OPEN_WEBUI": {
+      "WANMO_VS_OPEN_WEBUI": {
         "TITLE": "{appName} vs Open WebUI: 200+ hosted models, no Ollama, plus character chat",
         "DESCRIPTION": "Open WebUI is a self-hosted, Ollama-first chat UI you run and key up. {appName} is 200+ hosted models on one key, no infra, plus a real character client, and the key codes too.",
         "AUTHOR": "{appName} team",
@@ -1288,9 +1334,9 @@
         "H_HOSTED": "Self-hosted vs hosted",
         "P_HOSTED": "Open WebUI you install, run, and update, then add each provider's key in the admin panel, or run models locally on your own hardware. {appName} is hosted: nothing to install, no Ollama to feed, no keys to collect. The key is the account. Sign up and chat.",
         "H_MODELS": "200+ models, no local hardware",
-        "P_MODELS": "Open WebUI shines with local models and your own keys, which means your hardware and your setup. {appName} gives you 200+ hosted models on one key, pay-as-you-go, <free>free tier</free>, no GPU to own. Point any SDK at <c>https://api.unorouter.com/v1</c> and keep your code.",
+        "P_MODELS": "Open WebUI shines with local models and your own keys, which means your hardware and your setup. {appName} gives you 200+ hosted models on one key, pay-as-you-go, <free>free tier</free>, no GPU to own. Point any SDK at <c>{apiUrl}/v1</c> and keep your code.",
         "H_ONE_KEY": "Assistant, character chat, and code",
-        "P_ONE_KEY": "Open WebUI is an assistant platform, not a character client. Its Models feature is an assistant preset, a system prompt with tools and knowledge, not an RP character; it has no lorebooks, personas, greetings, or depth injection, and the Tavern card parser in its codebase is unused dead code. {appName} adds <post_unorouter_vs_sillytavern>a real character client</post_unorouter_vs_sillytavern>, personas, lorebooks, presets, and card import, and the same key runs coding agents. One account for assistant chat, character chat, and your dev gateway. That is the 2-in-1 a self-hosted assistant does not cover.",
+        "P_ONE_KEY": "Open WebUI is an assistant platform, not a character client. Its Models feature is an assistant preset, a system prompt with tools and knowledge, not an RP character; it has no lorebooks, personas, greetings, or depth injection, and the Tavern card parser in its codebase is unused dead code. {appName} adds <post_wanmo_vs_sillytavern>a real character client</post_wanmo_vs_sillytavern>, personas, lorebooks, presets, and card import, and the same key runs coding agents. One account for assistant chat, character chat, and your dev gateway. That is the 2-in-1 a self-hosted assistant does not cover.",
         "H_COST": "Cost and overhead",
         "P_COST": "Open WebUI is free to run, but you own the server, the updates, and the hardware for local models. {appName} is pay-as-you-go on one balance with no infra. Unless you specifically want local-hardware inference, hosted asks less of you and often costs less once the hours are counted.",
         "H_VERDICT": "How to pick",
@@ -1299,7 +1345,7 @@
         "METHOD": "How we verified: the claim that Open WebUI is an assistant platform, not a character client, was checked against its source; its character-card parser is present but unused, and there are no lorebooks or personas.",
         "META_DESCRIPTION": "Open WebUI is a self-hosted, Ollama-first chat UI. {appName} is 200+ hosted models on one key, no infra, plus a real character client, and the key codes."
       },
-      "UNOROUTER_VS_AGNAI": {
+      "WANMO_VS_AGNAI": {
         "TITLE": "{appName} vs Agnai: the same RP depth, hosted, on one key",
         "DESCRIPTION": "Agnai is an open-source RP frontend whose standout is true multiplayer: several humans and several bots in one chat. {appName} has single-user RP depth hosted, where the key is the account and also runs coding agents.",
         "AUTHOR": "{appName} team",
@@ -1307,18 +1353,18 @@
         "H_HOSTED": "BYOK self-run vs hosted",
         "P_HOSTED": "Agnai you set up and feed engines and keys, AI Horde, OpenAI, Claude, whichever. {appName} is hosted: no engines to wire, no keys to gather, because the key is the account. You sign up and chat. For the Agnai experience without the setup hurdle, that removes a real step.",
         "H_DEPTH": "The same role-play depth",
-        "P_DEPTH": "{appName} carries memory-book lorebooks, scenarios, personas, presets, single-user group chats with multiple bots, and <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> card import, so the depth Agnai users like is here. Our scripting goes further on the solo side: a full CBS macro language, Lua, and a V2 trigger system, where Agnai's macros are lighter and it has no persistent set-variable scripting. If you built worlds with memory books and scenarios, the same shape works in {appName}.",
+        "P_DEPTH": "{appName} carries memory-book lorebooks, scenarios, personas, presets, single-user group chats with multiple bots, and <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> card import, so the depth Agnai users like is here. Our scripting goes further on the solo side: a full CBS macro language, Lua, and a V2 trigger system, where Agnai's macros are lighter and it has no persistent set-variable scripting. If you built worlds with memory books and scenarios, the same shape works in {appName}.",
         "H_ONE_KEY": "One key for chat and code",
-        "P_ONE_KEY": "The 2-in-1 Agnai's frontend-only scope does not reach: the same key that runs your role-play points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>https://api.unorouter.com/v1</c>. One account, one balance, role-play and coding agents together.",
+        "P_ONE_KEY": "The 2-in-1 Agnai's frontend-only scope does not reach: the same key that runs your role-play points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>{apiUrl}/v1</c>. One account, one balance, role-play and coding agents together.",
         "H_COST": "Cost and keys",
         "P_COST": "Agnai is free and leans on AI Horde queues, its own hosted tier, or your own paid keys per provider. {appName} is one balance across 200+ models, pay-as-you-go, credits that do not expire, with <free>a free tier</free>, no queue, and no per-provider wallet.",
         "H_VERDICT": "How to pick",
-        "P_VERDICT": "Want open, self-run RP with real multiplayer for a group and free Horde compute? Agnai is the pick, and it is genuinely good at it. Want <post_unorouter_vs_risuai>deeper single-user scripting</post_unorouter_vs_risuai> and 200+ models hosted, on one key that also runs your coding agents? That is {appName}.",
+        "P_VERDICT": "Want open, self-run RP with real multiplayer for a group and free Horde compute? Agnai is the pick, and it is genuinely good at it. Want <post_wanmo_vs_risuai>deeper single-user scripting</post_wanmo_vs_risuai> and 200+ models hosted, on one key that also runs your coding agents? That is {appName}.",
         "CTA": "Ready to try the 2-in-1? <register>Create a free account</register> or <chat>open the chat</chat>.",
         "METHOD": "How we verified: the Agnai claims here, including that its multiplayer group chat is a genuine strength we do not match, were read from its own source, not its marketing.",
         "META_DESCRIPTION": "Agnai is an open-source RP frontend with true multiplayer chats. {appName} offers single-user RP depth, hosted, on one key that also runs coding agents."
       },
-      "UNOROUTER_VS_SPICYCHAT": {
+      "WANMO_VS_SPICYCHAT": {
         "TITLE": "{appName} vs SpicyChat: the easy path, plus depth, models, and code",
         "DESCRIPTION": "SpicyChat is a zero-setup RP site whose memory and context are gated behind paid tiers. {appName} keeps the easy start but adds 200+ models you choose, deep lorebooks, and a key that also runs coding agents.",
         "AUTHOR": "{appName} team",
@@ -1326,29 +1372,15 @@
         "H_EASE": "Same easy start",
         "P_EASE": "SpicyChat is loved because it just works, no proxies, no config. {appName} starts the same way: sign up and chat, <free>free tier</free>, the key is the account. You do not need to touch a single model setting to begin.",
         "H_DEPTH": "But with real depth when you want it",
-        "P_DEPTH": "SpicyChat now has lorebooks and Semantic Memory, but its memory tiers and larger context are a paid upgrade (its True Supporter tier, around $15 a month, is where an 8K window and image generation begin). {appName} gives you lorebooks, presets, personas, group chats, triggers, and <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> card import by default, with the context governed by the model you pick, not a plan. Simple to begin, deep when you need it, without a memory paywall.",
+        "P_DEPTH": "SpicyChat now has lorebooks and Semantic Memory, but its memory tiers and larger context are a paid upgrade (its True Supporter tier, around $15 a month, is where an 8K window and image generation begin). {appName} gives you lorebooks, presets, personas, group chats, triggers, and <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> card import by default, with the context governed by the model you pick, not a plan. Simple to begin, deep when you need it, without a memory paywall.",
         "H_MODELS": "You choose the model",
         "P_MODELS": "SpicyChat runs its own house model, with its larger SpicyXL model reserved for paid tiers. {appName} runs 200+ across the major providers on one key, pay-as-you-go, credits that do not expire. Swap between <post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay>a strong writer</post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay> and a cheap workhorse per chat instead of taking whatever the site wired in.",
         "H_ONE_KEY": "One key for chat and code",
-        "P_ONE_KEY": "The 2-in-1 SpicyChat has no answer to: the same key that runs your role-play points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>https://api.unorouter.com/v1</c>. One account for character chat and coding agents. SpicyChat is a closed RP site; {appName} is chat, models, and code on one key.",
+        "P_ONE_KEY": "The 2-in-1 SpicyChat has no answer to: the same key that runs your role-play points <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, or Codex at 200+ models via <c>{apiUrl}/v1</c>. One account for character chat and coding agents. SpicyChat is a closed RP site; {appName} is chat, models, and code on one key.",
         "H_VERDICT": "How to pick",
         "P_VERDICT": "Want the simplest possible uncensored RP site with nothing to learn, and you do not mind paying tiers for more memory? SpicyChat is that. Want the same easy start with open model choice, deep lorebooks by default, and a key that also codes? That is {appName}.",
         "CTA": "Ready to try the 2-in-1? <register>Create a free account</register> or <chat>open the chat</chat>.",
         "META_DESCRIPTION": "SpicyChat gates memory and context behind paid tiers. {appName} keeps the easy start and adds 200+ models, deep lorebooks and a key that also codes."
-      },
-      "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
-        "TITLE": "How to connect {appName} to Nevika",
-        "DESCRIPTION": "Nevika takes any OpenAI-compatible endpoint as a custom proxy. Here is the one minute setup, which model to pick, and the two errors people hit.",
-        "AUTHOR": "{appName} team",
-        "INTRO": "<nevika>Nevika</nevika> is an AI roleplay platform with long-term memory and thousands of community characters. It does not host models, so it needs an endpoint to send prompts to. Nevika built a <setup>setup page for {appName}</setup> with the base URL already filled in, so this takes about a minute.",
-        "H_STEPS": "The setup",
-        "P_STEPS": "Open the <setup>setup page</setup>, paste your {appName} API key, and the model list loads straight from us. Pick a model, save, then message any character to test. The base URL is prefilled as <c>https://api.unorouter.com/v1</c>. The same key works in SillyTavern, RisuAI, Janitor.AI, and Chub.",
-        "H_PICKING_A_MODEL": "Which model",
-        "P_PICKING_A_MODEL": "<c>glm-5.2</c> is a strong default for roleplay: it reasons without any special suffix, holds long scenes together, and costs little. <post_free_models_aggregated>Free models</post_free_models_aggregated> are fine for a first test, but they are shared and rate limited, so switch to a paid one once a story matters.",
-        "H_TROUBLESHOOTING": "If something breaks",
-        "P_TROUBLESHOOTING": "Empty model list means the key has a stray space from copying. A 401 means the key is wrong or revoked, so generate a new one. A 404 on a model means it was typed by hand instead of picked from the list. The <post_how_to_connect_any_llm_to_sillytavern>SillyTavern setup guide</post_how_to_connect_any_llm_to_sillytavern> covers the same errors in more detail.",
-        "CTA": "Ready to try it? <register>Create a free account</register> or <models>browse the models</models>.",
-        "META_DESCRIPTION": "Nevika takes any OpenAI-compatible endpoint as a custom proxy. Here is the one minute setup, which model to pick, and the two errors people hit."
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "The server tag now cuts your free model wait",
@@ -1422,7 +1454,7 @@
         "H_FREE": "Free or paid?",
         "P_FREE": "Free models are enough for most roleplay. Their limit is speed, not quality: on {appName} you wait about a minute between messages to the same model, and switching to another free model resets the wait. Pay when you want long sessions without waiting, or a frontier model like Claude. Pay as you go means you only spend on the evenings you actually chat.",
         "H_SETUP": "How to set it up",
-        "P_SETUP": "In Janitor AI open API Settings, add a configuration, paste <c>https://api.unorouter.com/v1/chat/completions</c> as the Proxy URL, a model such as <c>deepseek-v4.1-flash-1017:free</c> as the Model Name, and your key. Save, then hard refresh the page. The <janitor>Janitor AI proxy guide</janitor> walks through every field and the errors people hit.",
+        "P_SETUP": "In Janitor AI open API Settings, add a configuration, paste <c>{apiUrl}/v1/chat/completions</c> as the Proxy URL, a model such as <c>deepseek-v4.1-flash-1017:free</c> as the Model Name, and your key. Save, then hard refresh the page. The <janitor>Janitor AI proxy guide</janitor> walks through every field and the errors people hit.",
         "H_PICK": "Which one to pick",
         "P_PICK": "Want free roleplay with good models and no daily cap? {appName}. Already pay for OpenRouter credits? Keep it. Only ever use one model and chat for hours daily? Its official API or a subscription can be cheaper. Whatever you choose, test two or three free models with the same character before you settle; the difference between them is bigger than the difference between proxies.",
         "CTA": "Ready to try it? <register>Create a free account</register>, then follow the <janitor>Janitor AI proxy guide</janitor> or <models>browse the free models</models>.",
@@ -1430,7 +1462,7 @@
         "FAQ_1_Q": "What is a proxy in Janitor AI?",
         "FAQ_1_A": "It is an external OpenAI compatible API that Janitor AI sends your chats to instead of its own model. You add it under API Settings with a Proxy URL, a model name and an API key.",
         "FAQ_2_Q": "Is there a free Janitor AI proxy?",
-        "FAQ_2_A": "Yes. {appName} serves free DeepSeek, GLM and over 100 other models. The proxy URL is https://api.unorouter.com/v1/chat/completions; pick any model ending in :free.",
+        "FAQ_2_A": "Yes. {appName} serves free DeepSeek, GLM and over 100 other models. The proxy URL is {apiUrl}/v1/chat/completions; pick any model ending in :free.",
         "FAQ_3_Q": "Which free model is best for Janitor AI roleplay?",
         "FAQ_3_A": "The DeepSeek and GLM families follow character cards and keep long stories coherent best among free models. Try deepseek-v4.1-flash-1017:free and glm-5.3-flash:free with the same character and keep the one you like."
       },
@@ -1445,17 +1477,17 @@
         "H_GET": "Get the key in two minutes",
         "P_GET": "<register>Create an account</register>, the fastest way is signing in with Google, Discord or GitHub. Open the Tokens page and copy your API key. That is the whole setup: no card, no top up. The key works with any OpenAI compatible library or client.",
         "H_CALL": "Call DeepSeek with it",
-        "P_CALL": "Set the base URL to <c>https://api.unorouter.com/v1</c>, use your key as the Bearer token and pick a free DeepSeek model, for example <c>model: deepseek-v4.1-flash-1017:free</c> on <c>POST /v1/chat/completions</c>. Streaming and tool calls work the same way as with OpenAI's API, so existing code needs only the base URL and model name changed.",
+        "P_CALL": "Set the base URL to <c>{apiUrl}/v1</c>, use your key as the Bearer token and pick a free DeepSeek model, for example <c>model: deepseek-v4.1-flash-1017:free</c> on <c>POST /v1/chat/completions</c>. Streaming and tool calls work the same way as with OpenAI's API, so existing code needs only the base URL and model name changed.",
         "H_LIMITS": "The limits",
         "P_LIMITS": "Free models allow about one request per minute per model and account. Go faster and you get HTTP 429 with a Retry-After header: wait that long, or switch to another free model, which has its own allowance. The <docs>docs</docs> list every limit and error code. For steady traffic, paid DeepSeek models on the same key start at about $0.16 per million input tokens.",
         "H_USE": "Use it in your apps",
         "P_USE": "The same key works for coding agents like Cline or OpenCode, for roleplay in <janitor>Janitor AI</janitor> and SillyTavern, and in the built in <chat>chat</chat>. You do not need a separate key per app or per model.",
         "CTA": "<register>Get your free key</register> and <models>see which DeepSeek models are free right now</models>.",
-        "TLDR": "DeepSeek's own API is paid. To use DeepSeek for free, create a {appName} account, copy the API key and call a model ending in :free, such as deepseek-v4.1-flash-1017:free, at https://api.unorouter.com/v1. The free tier allows about one request per minute per model.",
+        "TLDR": "DeepSeek's own API is paid. To use DeepSeek for free, create a {appName} account, copy the API key and call a model ending in :free, such as deepseek-v4.1-flash-1017:free, at {apiUrl}/v1. The free tier allows about one request per minute per model.",
         "FAQ_1_Q": "Is the DeepSeek API free?",
         "FAQ_1_A": "Not on DeepSeek's own platform, which bills per token. {appName} serves DeepSeek models for free through any model id ending in :free.",
         "FAQ_2_Q": "How do I get a free DeepSeek API key?",
-        "FAQ_2_A": "Sign up at {appName} with Google, Discord or GitHub, copy your key from the Tokens page, and use it with the base URL https://api.unorouter.com/v1 and a free DeepSeek model. No credit card is needed.",
+        "FAQ_2_A": "Sign up at {appName} with Google, Discord or GitHub, copy your key from the Tokens page, and use it with the base URL {apiUrl}/v1 and a free DeepSeek model. No credit card is needed.",
         "FAQ_3_Q": "What are the limits of the free DeepSeek API?",
         "FAQ_3_A": "About one request per minute per model and account. Faster requests get HTTP 429 with a Retry-After header; wait or switch to another free model."
       },
@@ -1468,7 +1500,7 @@
         "H_WHAT": "What you get for free",
         "P_WHAT": "Any model id ending in <c>:free</c> costs nothing. Today that is more than 100 chat models, about 30 image models, embedding models for search and RAG, and speech models. Free capacity comes from many providers, so the list changes; the <models>models page</models> always shows what is free right now.",
         "H_START": "Start in two minutes",
-        "P_START": "<register>Create an account</register> with Google, Discord or GitHub, copy your key from the Tokens page, and set the base URL to <c>https://api.unorouter.com/v1</c>. Any OpenAI SDK or compatible client works unchanged: send <c>POST /v1/chat/completions</c> with a model such as <c>gemini-3.8-flash:free</c>. No credit card is needed.",
+        "P_START": "<register>Create an account</register> with Google, Discord or GitHub, copy your key from the Tokens page, and set the base URL to <c>{apiUrl}/v1</c>. Any OpenAI SDK or compatible client works unchanged: send <c>POST /v1/chat/completions</c> with a model such as <c>gemini-3.8-flash:free</c>. No credit card is needed.",
         "H_IMAGE": "Free image generation API",
         "P_IMAGE": "Image models use the same key on <c>POST /v1/images/generations</c>. <c>flux-2-dev:free</c> is a good start, and there are free anime and photo style models too. You can also try them without code in the built in <image>image studio</image>.",
         "H_LIMITS": "The limits, honestly",
@@ -1476,7 +1508,7 @@
         "H_PAID": "When to pay",
         "P_PAID": "Pay when you need steady throughput or a frontier model. The same key then reaches paid models per token, from a $1 top up that never expires, so nothing in your code changes. See <pricing>pricing</pricing>.",
         "CTA": "<register>Get your free key</register> or <models>browse the free models</models>.",
-        "TLDR": "{appName} is a free AI API with over 150 free models (chat, image, embedding and speech) behind one OpenAI compatible key at https://api.unorouter.com/v1. Any model ending in :free costs nothing, with about one request per minute per model.",
+        "TLDR": "{appName} is a free AI API with over 150 free models (chat, image, embedding and speech) behind one OpenAI compatible key at {apiUrl}/v1. Any model ending in :free costs nothing, with about one request per minute per model.",
         "FAQ_1_Q": "Is there a free AI API?",
         "FAQ_1_A": "Yes. {appName} serves over 150 models for free through one OpenAI compatible key. Any model id ending in :free costs nothing; sign up with Google, Discord or GitHub, no card needed.",
         "FAQ_2_Q": "Is there a free AI image generation API?",
@@ -1630,12 +1662,12 @@
       "RESET_NOTE": "Unused credit does not carry over to the next {period}."
     },
     "META": {
-      "TITLE": "{appName} Pricing: Free Models, Pay as You Go and Subscriptions",
-      "DESCRIPTION": "Simple pricing for every AI model: free models, pay as you go or a subscription for better value. Works in your code, Claude Code, SillyTavern and RisuAI.",
+      "TITLE": "{appName} Pricing: Free Tier, Pay-as-You-Go & 4-Tier Routing",
+      "DESCRIPTION": "No monthly lock-in, no hidden fees, and non-expiring credits. Test on :free models at $0, pay strictly per token, and choose across four routing tiers to balance direct stability and cost savings.",
       "KEYWORDS": "AI API pricing, AI subscription, pay per token, AI model pricing, cheap AI API, affordable AI, OpenAI-compatible pricing, multi-model API pricing"
     },
-    "TITLE": "AI API Pricing",
-    "SUBTITLE": "Whether you are shipping an app or running long character chat sessions. One plan, every model.",
+    "TITLE": "Transparent pricing. Zero lock-in.",
+    "SUBTITLE": "Start on :free models at zero cost and pay strictly for tokens you use. Every model displays live public tier rates alongside transparent benchmarks, with prepaid credits that never expire.",
     "CTA": "Subscribe",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
@@ -1648,12 +1680,13 @@
       "A4": "Every plan includes access to all supported models (Claude, GPT, Gemini, DeepSeek and more). We do not gate models by tier.",
       "Q5": "What happens if a provider fails?",
       "A5": "{appName} routes requests across multiple providers with automatic failover. If one provider is rate-limited or down, we retry against the next healthy upstream transparently.",
-      "Q6": "Can I get a refund?",
-      "A6": "Unused prepaid credit is refundable for 7 days from purchase. Contact {supportEmail} for refund requests.",
-      "Q7": "Can I use this with SillyTavern, RisuAI, or other OpenAI-compatible AI chat clients?",
-      "A7": "Yes. Every plan works as a custom OpenAI-compatible source in any major character chat client. SillyTavern, Janitor.AI, RisuAI, and Chub each have a setup guide in the docs.",
-      "Q8": "How long can my conversations or character history be?",
-      "A8": "{appName} supports the full context window of every model, up to 1M tokens on Gemini and 200k on Claude. Long character conversations and long codebases both work."
+      "Q6": "Can I get a refund on unused credits?",
+      "A6": "Refund eligibility, timelines, and request steps are governed by our published Refund Policy (/refund). Reach out to {supportEmail} for any billing assistance.",
+      "Q7": "How do I switch between the four routing tiers (default, discount, relay, temp)?",
+      "A7": "By default, keys use auto routing to pick the lowest-cost healthy public tier. You can also pin specific tiers and failover order per API key in the dashboard, or pass X-Group on any individual request.",
+      "Q8": "Are Prompt Caching and full model context windows supported?",
+      "A8": "Yes. {appName} preserves each model's full context window and passes Prompt Caching through natively on supported models (Claude, GPT, Gemini, DeepSeek) so repeated prefixes bill at lower cache-read rates.",
+      "TITLE": "Pricing & Billing FAQ"
     },
     "TIER": {
       "1": "Starter",
@@ -1661,19 +1694,70 @@
       "3": "Scale"
     },
     "TOPUP": {
-      "STEP": "Start here",
-      "LABEL": "Pay as you go",
-      "DESC": "Add credit, use any model.",
-      "FOOTNOTE": "Pay as you go credit never expires."
+      "STEP": "STEP 01 // PAY AS YOU GO",
+      "LABEL": "One balance across every model and protocol",
+      "DESC": "Your balance works seamlessly across OpenAI, Anthropic, Gemini, Vertex, and multimodal models. Pay-as-you-go credits never expire, and failed requests cost $0.",
+      "FOOTNOTE": "Flexible top-up amounts on the live billing page · Credits never expire · See"
     },
     "BRIDGE": {
-      "TITLE": "Using it regularly? Subscribe and get more credit each month.",
-      "DESC": "Top up when you want flexibility. Subscribe once your usage is predictable and get extra credit on top of what you pay."
+      "TITLE": "Steady monthly volume or higher recurring quota?",
+      "DESC": "Pay-as-you-go credits never expire for maximum flexibility; optional subscription plans reset periodically for higher bundled allowance."
     },
     "PLANS": {
       "STEP": "Best value"
     },
-    "DISCORD": "Need a custom plan? Ask on Discord"
+    "DISCORD": "Need a custom plan? Ask on Discord",
+    "FREE_BANNER": {
+      "TITLE": "Want to test your integration before topping up?",
+      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
+      "CTA": "Browse :free Models"
+    },
+    "BADGE": {
+      "ZERO_TRAIN": "Zero-Train",
+      "ZERO_TRAIN_SHORT": "Zero-Train"
+    },
+    "COMPARE": {
+      "OFFICIAL_LIST": "Official List",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "STANDARD_LIST": "Wanmo Standard",
+      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
+      "CACHE_SHORT": "Cache {price}"
+    },
+    "TIERS": {
+      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
+      "TITLE": "Match routing tiers to your workload with full transparency",
+      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
+      "DEFAULT": {
+        "NAME": "Standard Direct",
+        "BADGE": "OFFICIAL TIER",
+        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
+        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
+      },
+      "DISCOUNT": {
+        "NAME": "Discount Pool",
+        "BADGE": "BEST VALUE",
+        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
+        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
+      },
+      "RELAY": {
+        "NAME": "Resilient Relay",
+        "BADGE": "MULTI-NODE",
+        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
+        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
+      },
+      "TEMP": {
+        "NAME": "Elastic Burst",
+        "BADGE": "SPOT / BURST",
+        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
+        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
+      },
+      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
+      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
+      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
+      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
+      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
+      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+    }
   },
   "DOCS_INDEX": {
     "META": {
@@ -2009,28 +2093,6 @@
       "TS_1_DESC": "If you set a separate summary model, give it a context window at least as large as the main model's.",
       "TS_2_DESC": "If the startup `/v1/models` check fails, confirm `model.base_url` ends in `/v1` and `OPENAI_API_KEY` is set in `~/.hermes/.env`."
     },
-    "MCP": {
-      "META": {
-        "TITLE": "MCP Server Setup Guide | {appName}",
-        "DESCRIPTION": "Connect any MCP client to {appName} with the unorouter-mcp server. Search the model catalog, check pricing, and chat with any model.",
-        "KEYWORDS": "MCP server, Model Context Protocol, unorouter-mcp, {appName} MCP, Claude Desktop MCP, Claude Code MCP, model catalog"
-      },
-      "BADGE": "MCP Server",
-      "TITLE": "MCP Server Setup Guide",
-      "SUBTITLE": "Give any MCP client live access to {appName}: search the model catalog, check pricing, and chat with any model.",
-      "OVERVIEW_DESC": "unorouter-mcp is an npm package that runs as an MCP server over stdio, listed in the MCP registry as com.unorouter/mcp. It exposes three tools: search_models filters the live catalog and takes a free_only option, get_pricing returns USD list prices per 1M tokens, and chat sends a prompt to any model. Source: github.com/0-don/unorouter-mcp.",
-      "STEP_1_TITLE": "Get an API key",
-      "STEP_1_DESC": "Create a key at unorouter.com/token. The server reads UNOROUTER_API_KEY. UNOROUTER_BASE_URL is an optional endpoint override.",
-      "STEP_2_TITLE": "Add the server to Claude Desktop",
-      "STEP_2_DESC": "Add this block to your Claude Desktop config file. npx fetches unorouter-mcp on first run, so there is nothing to install.",
-      "STEP_3_TITLE": "Or register it in Claude Code",
-      "STEP_3_DESC": "One command registers the server with your key.",
-      "STEP_4_TITLE": "Use the tools",
-      "STEP_4_DESC": "Ask your client to find a model, compare prices, or send a prompt. It calls search_models, get_pricing, and chat as needed. Any MCP client that speaks stdio works.",
-      "GOTCHA_1": "Models with the :free suffix cost nothing and are limited to about 1 request per minute each.",
-      "GOTCHA_2": "UNOROUTER_API_KEY is required. Set UNOROUTER_BASE_URL only to point at a different endpoint.",
-      "GOTCHA_3": "Registry-aware MCP clients can install by registry name com.unorouter/mcp instead of the npx command."
-    },
     "SILLYTAVERN": {
       "META": {
         "TITLE": "SillyTavern Integration Guide | {appName}",
@@ -2092,7 +2154,7 @@
     "JANITOR_AI": {
       "META": {
         "TITLE": "Janitor AI Proxy Guide (2026): Free Proxy URL and Setup | {appName}",
-        "DESCRIPTION": "Proxy URL: https://api.unorouter.com/v1/chat/completions. Free DeepSeek and GLM models for Janitor AI, a two-minute setup and the refresh step most guides miss.",
+        "DESCRIPTION": "Proxy URL: {apiUrl}/v1/chat/completions. Free DeepSeek and GLM models for Janitor AI, a two-minute setup and the refresh step most guides miss.",
         "KEYWORDS": "free proxy for Janitor AI, Janitor AI free proxy, best free proxy for Janitor AI, Janitor AI proxy URL, Janitor AI proxy, free Janitor AI models, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
@@ -2140,9 +2202,9 @@
       "FAQ_3_Q": "Why do I get \"Too many requests\" (429)?",
       "FAQ_3_A": "Free models allow a limited number of requests per account and model, usually one per minute. Resending right away does not help: wait for the countdown or switch to another free model. Paid models have no per-minute limit.",
       "FAQ_4_Q": "What is the Janitor AI proxy URL for {appName}?",
-      "FAQ_4_A": "https://api.unorouter.com/v1/chat/completions. Paste the full URL, including /v1/chat/completions, into the Proxy URL field, then hard-refresh the browser.",
+      "FAQ_4_A": "{apiUrl}/v1/chat/completions. Paste the full URL, including /v1/chat/completions, into the Proxy URL field, then hard-refresh the browser.",
       "FAQ_5_Q": "Janitor AI says \"A network error occurred\" or \"failed to fetch\". What do I do?",
-      "FAQ_5_A": "Almost always the Proxy URL. It must be exactly https://api.unorouter.com/v1/chat/completions with no spaces, and Janitor''s ''Add /chat/completions'' checkbox must stay off. Save, then hard-refresh with Ctrl+Shift+R. If it still fails, check that the Model Name matches a model id exactly.",
+      "FAQ_5_A": "Almost always the Proxy URL. It must be exactly {apiUrl}/v1/chat/completions with no spaces, and Janitor''s ''Add /chat/completions'' checkbox must stay off. Save, then hard-refresh with Ctrl+Shift+R. If it still fails, check that the Model Name matches a model id exactly.",
       "FAQ_6_Q": "Why does Janitor AI show error 401 (Unauthorized)?",
       "FAQ_6_A": "The API key is missing, mistyped or disabled. Paste the key from your {appName} Tokens page exactly as shown, without the word Bearer, and check on that page that the key is still enabled.",
       "FAQ_7_Q": "Why does Janitor AI show error 403 (Forbidden)?",
@@ -2197,7 +2259,7 @@
     "CHUB": {
       "META": {
         "TITLE": "Chub AI (Venus) Reverse Proxy Setup: URL and Free Models | {appName}",
-        "DESCRIPTION": "Connect Chub AI (Venus) to {appName} as a reverse proxy: paste https://api.unorouter.com/v1/chat/completions, pick a free model and start chatting.",
+        "DESCRIPTION": "Connect Chub AI (Venus) to {appName} as a reverse proxy: paste {apiUrl}/v1/chat/completions, pick a free model and start chatting.",
         "KEYWORDS": "Chub AI, Venus AI, Chub reverse proxy, {appName} Chub, AI character chat, OpenAI-compatible API, Chub OpenAI setup"
       },
       "BADGE": "Chub / Venus",
@@ -2298,7 +2360,7 @@
       "STEP_3_TITLE": "Optional: Docker env vars",
       "STEP_3_DESC": "Self-hosting: set the OpenAI env vars at container runtime instead.",
       "TS_1_DESC": "To keep first-party OpenAI alongside {appName}, use Add Custom Provider, not the OpenAI env vars.",
-      "TS_2_DESC": "Provider ID must be lowercase. unorouter works, UnoRouter does not."
+      "TS_2_DESC": "Provider ID must be lowercase. wanmo works, Wanmo does not."
     },
     "ANYTHINGLLM": {
       "META": {
@@ -2458,7 +2520,6 @@
       "STEP_4_TITLE": "Pick a model",
       "STEP_4_DESC": "Open the model picker and switch to your new model. The adapter handles streaming and tool calling.",
       "GOTCHA_1": "OpenCode has no live model discovery for OpenAI-compatible providers. Every model you want must be listed in the \"models\" block by exact id.",
-      "GOTCHA_2": "Do not name the provider key \"unorouter\" on its own. That id already exists in the models.dev registry, and OpenCode uses the registry list instead of yours, so newer models will be missing. The \"-live\" suffix above avoids the clash.",
       "GOTCHA_3": "Use exact model ids from the {appName} catalog. Strip any leading provider prefix a copy-paste added, and keep the :free suffix where the id has one.",
       "GOTCHA_4": "A custom provider key with no \"models\" block loads zero models, so the provider disappears from the picker entirely."
     },
@@ -2589,30 +2650,6 @@
     },
     "COPY_LINK": "Copy link to this section",
     "LINK_COPIED": "Link copied",
-    "NEVIKA": {
-      "META": {
-        "TITLE": "Nevika Integration Guide | {appName}",
-        "DESCRIPTION": "Connect Nevika to {appName} as a custom proxy for AI roleplay. Paste your key on the prefilled setup page and pick a model from the list, free models included.",
-        "KEYWORDS": "Nevika, Nevika custom proxy, Nevika API key, {appName} Nevika, AI roleplay, character chat"
-      },
-      "BADGE": "Nevika",
-      "TITLE": "Nevika Integration Guide",
-      "SUBTITLE": "Connect {appName} to Nevika through its Custom Proxy settings.",
-      "OVERVIEW_DESC": "Nevika is an AI roleplay platform with long-term memory and thousands of community characters. It accepts any OpenAI-compatible endpoint as a custom proxy, and ships a {appName} setup page with the base URL prefilled, so you only paste a key and pick a model.",
-      "STEP_1_TITLE": "Get your API key",
-      "STEP_1_DESC": "Create an {appName} API key in your dashboard and copy it. Keep it private; anyone with the key can spend your balance.",
-      "STEP_2_TITLE": "Open the Nevika setup page",
-      "STEP_2_DESC": "Go to nevika.eu/tutorial/custom-proxy/unorouter. Nevika''s own {appName} page arrives with the base URL prefilled.",
-      "STEP_3_TITLE": "Paste your key",
-      "STEP_3_DESC": "Paste the key into the API Key field. The model list loads from {appName}, so you never type a model name.",
-      "STEP_4_TITLE": "Pick a model and test",
-      "STEP_4_DESC": "Pick a model from the list, save, then send a message in any character to test.",
-      "TS_1_DESC": "If the model list stays empty, check the base URL ends in /v1 and the key has no stray spaces.",
-      "TS_2_DESC": "A 401 means the key is wrong or revoked. Generate a fresh key and paste it again.",
-      "GOTCHA_1": "Pick the model from the loaded dropdown instead of typing it. A hand-typed name that does not match exactly returns a 404.",
-      "GOTCHA_2": "Free models are shared and rate limited, so they suit testing more than long sessions. Switch to a paid model when a story matters.",
-      "GOTCHA_3": "For roleplay, glm-5.2 reasons by default. Adding -thinking only pins behaviour it already has."
-    },
     "CURSOR": {
       "META": {
         "TITLE": "Cursor Setup Guide | {appName}",
@@ -2677,27 +2714,6 @@
       "STEP_4_DESC": "Turn off Use Responses API on the OpenAI Chat Model node so it calls Chat Completions, which every {appName} chat model supports.",
       "GOTCHA_1": "The Message a Model operation of the OpenAI app node always calls the Responses API, which most {appName} models do not serve. Use AI Agent or Basic LLM Chain with OpenAI Chat Model instead.",
       "GOTCHA_2": "Built-in OpenAI tools such as Web Search, File Search and Code Interpreter need the Responses API and do not work here. Tools you connect to the AI Agent node work with any model that supports tool calling."
-    },
-    "DIFY": {
-      "META": {
-        "TITLE": "Dify Setup Guide | {appName}",
-        "DESCRIPTION": "Connect Dify to {appName} with the Marketplace plugin or the OpenAI-API-compatible provider. Add your key and models, enable tool calls and use them in apps.",
-        "KEYWORDS": "Dify, Dify model provider, Dify OpenAI-API-compatible, Dify plugin, Dify custom LLM, {appName} Dify"
-      },
-      "BADGE": "Dify",
-      "TITLE": "Dify Setup Guide",
-      "SUBTITLE": "Add {appName} to Dify with the marketplace plugin or as an OpenAI-API-compatible model.",
-      "OVERVIEW_DESC": "Dify offers two routes. The {appName} plugin needs only your key and comes with ready models. The OpenAI-API-compatible provider takes one model at a time with its own settings.",
-      "STEP_1_TITLE": "Install the {appName} plugin",
-      "STEP_1_DESC": "Open Plugins, search the Marketplace for {appName} and install it, or install it from its marketplace page.",
-      "STEP_2_TITLE": "Add your key",
-      "STEP_2_DESC": "Open Model Provider (under Settings or Integrations, depending on your Dify version), find {appName} and paste your API key. For a model that is not listed, click Add Model and enter its id.",
-      "STEP_3_TITLE": "Or use OpenAI-API-compatible",
-      "STEP_3_DESC": "Install the OpenAI-API-compatible provider instead, click Add Model on its card and fill in these fields. Set Function Call Type to Tool Call for agents, and turn on Vision Support only for models that accept images.",
-      "STEP_4_TITLE": "Set a default model",
-      "STEP_4_DESC": "Under Default Models at the top right of Model Provider, pick an {appName} model as System Reasoning Model, then use it in your apps.",
-      "GOTCHA_1": "Only workspace owners and admins can add model providers.",
-      "GOTCHA_2": "The OpenAI-API-compatible provider does not read the model list or detect capabilities. Add each model by hand and set its context size and features yourself."
     },
     "JAN": {
       "META": {
@@ -2783,6 +2799,7 @@
     }
   },
   "FOOTER": {
+    "SOURCE_CODE": "Source code",
     "PRODUCT": "Product",
     "MODELS": "Models",
     "PRICING": "Pricing",
@@ -2958,20 +2975,17 @@
     "LAST_UPDATED": "Last Updated: October 14, 2026",
     "META": {
       "TITLE": "Legal Notice - {appName}",
-      "DESCRIPTION": "Legal notice (Impressum) for {appName}: provider, address, contact details and VAT ID as required by § 5 DDG.",
-      "KEYWORDS": "legal notice, impressum, {appName} provider, imprint, contact, VAT ID"
+      "DESCRIPTION": "Operator and contact information for {appName}.",
+      "KEYWORDS": "Legal Notice, Operator, {appName}"
     },
-    "INTRO": "This legal notice identifies the provider of {appDomain}. The provider is a sole proprietorship and is not entered in a commercial register.",
-    "PROVIDER_TITLE": "Information pursuant to § 5 DDG",
-    "PROVIDER_CONTENT": "{legalName}, trading as {appName} (sole proprietorship)\n{legalAddress}\nGermany",
+    "INTRO": "Operator and contact information for {appName}.",
+    "PROVIDER_TITLE": "Operator",
+    "PROVIDER_CONTENT": "{operator}",
+    "PROVIDER_PENDING": "Operator details are pending legal review.",
     "CONTACT_TITLE": "Contact",
-    "CONTACT_CONTENT": "Email: {supportEmail}\nDiscord: {discordUrl}",
+    "CONTACT_CONTENT": "{supportEmail}",
     "VAT_TITLE": "VAT ID",
-    "VAT_CONTENT": "VAT identification number pursuant to § 27a of the German VAT Act (UStG): {vatId}",
-    "RESPONSIBLE_TITLE": "Responsible for content pursuant to § 18(2) MStV",
-    "RESPONSIBLE_CONTENT": "{legalName}\n{legalAddress}\nGermany",
-    "DISPUTE_TITLE": "Consumer dispute resolution",
-    "DISPUTE_CONTENT": "We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
+    "VAT_CONTENT": "{vatId}",
     "CONTACT_FORM_LINK": "Contact form"
   },
   "MAIN": {
@@ -3073,7 +3087,8 @@
     "TOGGLE_COLUMNS": "Toggle columns",
     "TOGGLE_THEME": "Toggle theme",
     "SWITCH_LANGUAGE": "Switch language",
-    "DRAG_TO_REORDER": "Drag to reorder"
+    "DRAG_TO_REORDER": "Drag to reorder",
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3138,7 +3153,8 @@
       "SENDING": "Sending...",
       "RESEND": "Resend",
       "RESEND_IN": "Resend in {seconds}s",
-      "FAILED": "Failed to send verification code"
+      "FAILED": "Failed to send verification code",
+      "UNAVAILABLE": "Verification is unavailable. Please try again later."
     },
     "ENUM": {
       "ROOT": "Root",
@@ -3835,6 +3851,7 @@
       "ACTIVE": "Active",
       "EXPIRED": "Expired",
       "SUBSCRIBE_NOW": "Subscribe now",
+      "SUBSCRIBE_WITH": "Subscribe with {method}",
       "VALIDITY": "Validity",
       "MONTH": "Month",
       "MONTHS": "Months",
@@ -3863,6 +3880,11 @@
     },
     "TOPUP": {
       "ACTUAL_PAYMENT": "Actual payment",
+      "LANTU": "Lantu (WeChat Pay)",
+      "SCAN_TO_PAY": "Scan the QR code with WeChat to pay",
+      "MIN_AMOUNT": "Minimum amount {amount}",
+      "VIEW_QUOTE": "View quote",
+      "FETCHING_QUOTE": "Getting your quote…",
       "SAVE": "Save",
       "CUSTOM_AMOUNT": "Custom amount",
       "PAY": "Pay",
@@ -4488,7 +4510,7 @@
       "BASE_URL": "Endpoint URL",
       "API_KEY": "API key",
       "TOKENIZER": "Tokenizer",
-      "PROXY": "Relay through UnoRouter",
+      "PROXY": "Relay through Wanmo",
       "PROXY_HINT": "Only needed when the provider blocks requests from browsers. Leave it off otherwise: your browser then talks to the provider directly. When on, requests and your key pass through our server, which never stores them.",
       "TOKENIZER_AUTO": "Auto (match by name)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
@@ -4536,7 +4558,7 @@
       "MODEL_SETTINGS": "Model settings",
       "MANAGE": "Manage providers",
       "ADVANCED": "Advanced",
-      "RETRY_PROXY": "Retry through UnoRouter"
+      "RETRY_PROXY": "Retry through Wanmo"
     },
     "JS_PLUGIN": {
       "TITLE": "Plugins",
@@ -4556,7 +4578,7 @@
       "SCRIPT": "Code",
       "SCRIPT_PLACEHOLDER": "uno.registerHandler('output', (text) => text.toUpperCase());",
       "SCRIPT_HINT": "Runs in a sandbox with no access to your chats, files or cookies. Network requests go through the host.",
-      "SUMMARY_UNO": "UnoRouter plugin, active",
+      "SUMMARY_NATIVE": "Wanmo plugin, active",
       "SUMMARY_JANITOR": "JanitorAI script, active",
       "SUMMARY_PERCHANCE": "Perchance character code, active",
       "SUMMARY_DISABLED": "Disabled",
@@ -4584,7 +4606,7 @@
     "DISCORD_CTA": "Need a preset or stuck? Ask on Discord",
     "TRUNCATED_BEFORE_TEXT": "The output limit was reached while the model was still thinking, so no reply was written. Raise max tokens or turn off reasoning for this model.",
     "LOCAL_ONLY_NOTICE": "Your chats stay on this device. We never see them, and we keep no copy, so back them up yourself.",
-    "DB_HELD": "Another tab, or a page that just closed, still holds the local database, so chats cannot load. Close other UnoRouter tabs, or quit and reopen the browser, then try again.",
+    "DB_HELD": "Another tab, or a page that just closed, still holds the local database, so chats cannot load. Close other Wanmo tabs, or quit and reopen the browser, then try again.",
     "DB_HELD_DOWNLOAD": "Download the raw database file",
     "DB_EMPTIED": "Your chats did not load: this device had chats, but the local database opened empty. After you continue, restore your latest backup under Tools, Database, Import SQLite file. If you deleted everything yourself, just continue.",
     "DB_EMPTIED_CONTINUE": "Continue with an empty database",
@@ -5003,8 +5025,8 @@
     "CARD_IMPORT_UNSUPPORTED": "That site is not supported yet. Ask in Discord and we will look at it.",
     "CARD_IMPORT_FETCH_FAILED": "Could not download this character. Please try again.",
     "PRESET_RISUP": "RisuAI scrambles .risup files so only RisuAI can read them. In RisuAI, export the preset as JSON instead and import that file.",
-    "PRESET_NOT_JSON": "This file is not a preset we can read. Presets are JSON files exported from unorouter, SillyTavern or RisuAI.",
-    "PRESET_UNRECOGNIZED": "This JSON does not look like a preset. Export it again from unorouter, SillyTavern or RisuAI.",
+    "PRESET_NOT_JSON": "This file is not a preset we can read. Presets are JSON files exported from Wanmo, SillyTavern or RisuAI.",
+    "PRESET_UNRECOGNIZED": "This JSON does not look like a preset. Export it again from Wanmo, SillyTavern or RisuAI.",
     "CARD_IMPORT_LOREBOOK_PRIVATE": "The author kept these lorebooks private, so they cannot be downloaded",
     "CARD_IMPORT_SCRIPTS_PRIVATE": "The author kept these scripts private, so they cannot be imported. Their effect was recovered into the lorebook where possible",
     "UNEXPECTED_ERROR": "An unexpected error occurred",
@@ -6280,7 +6302,7 @@
     "INDEX": {
       "META": {
         "TITLE": "{appName} API Docs: Quickstart, API Key, Base URL and Limits",
-        "DESCRIPTION": "Get an {appName} API key, set the base URL https://api.unorouter.com/v1 and send your first request. Models, pricing, rate limits, error codes and billing.",
+        "DESCRIPTION": "Get an {appName} API key, set the base URL {apiUrl}/v1 and send your first request. Models, pricing, rate limits, error codes and billing.",
         "KEYWORDS": "{appName} API, quickstart, rate limits, error codes, billing, pricing, free models"
       },
       "TITLE": "Platform Guide",
@@ -6666,7 +6688,7 @@
       "LEVEL_REWARD_CELL": "${amount}",
       "H_INVITES": "Inviting members",
       "P_INVITES_1": "Invite credit comes from which link a new member used. Discord reports that code to the bot on join, and the bot pays whoever created it.",
-      "P_INVITES_VANITY": "The vanity link (discord.gg/unorouterai) has no creator, so invites through it are never credited. Create your own invite link.",
+      "P_INVITES_VANITY": "The vanity link has no creator, so invites through it are never credited. Create your own invite link.",
       "P_INVITES_2": "Right-click the server name or any channel and choose Invite to Channel (Invite People on the server itself). In the dialog, open Edit invite link, set it to never expire with unlimited uses, then copy it.",
       "ALT_INVITE_MENU": "Discord right-click menu with Invite to Channel highlighted",
       "P_INVITES_3": "Two more cases pay nothing: rejoining after leaving, and a join two of your links could equally explain. Listing-site bot links are never credited."
@@ -6724,7 +6746,7 @@
     "PUSH_PROMPT_DESCRIPTION": "Get notified about price drops and availability even when this tab is closed.",
     "PUSH_PROMPT_CONFIRM": "Enable",
     "PUSH_PROMPT_CANCEL": "Not now",
-    "PUSH_IOS_HINT": "On iPhone or iPad, add UnoRouter to your Home Screen first (Share, then Add to Home Screen), then enable notifications from the installed app.",
+    "PUSH_IOS_HINT": "On iPhone or iPad, add Wanmo to your Home Screen first (Share, then Add to Home Screen), then enable notifications from the installed app.",
     "EVENT": {
       "MODEL_ONLINE": "{model} is back online",
       "MODEL_ONLINE_BODY": "Available again at {ratio}x",

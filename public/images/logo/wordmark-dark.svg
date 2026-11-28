@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 130" role="img" aria-label="Wanmo">
+  <rect x="10" y="19" width="92" height="92" rx="18" fill="#05160e" stroke="#10b981" stroke-width="4"/>
+  <path d="M28 49 41.5 83 56 54.5 70.5 83 84 49" fill="none" stroke="#00ff88" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="56" cy="54.5" r="4" fill="#e8fff3"/>
+  <g fill="none" stroke="#edfbf3" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M128 32 144 98 162 46 180 98 196 32"/>
+    <circle cx="232" cy="76" r="22"/>
+    <path d="M254 54V98"/>
+    <path d="M276 54V98M276 76a20 20 0 0 1 40 0V98"/>
+    <path d="M338 54V98M338 74a18 18 0 0 1 36 0V98M374 74a18 18 0 0 1 36 0V98"/>
+    <circle cx="454" cy="76" r="22" stroke="#10b981"/>
+  </g>
+</svg>

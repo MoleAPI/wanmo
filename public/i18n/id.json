@@ -40,7 +40,10 @@
       "CTA_PRIMARY": "Mulai",
       "CTA_SECONDARY": "Lihat Model",
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
-      "TITLE_END": "."
+      "TITLE_END": ".",
+      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "ENDPOINT_LABEL": "API BASE",
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {
       "MODELS": "Model",
@@ -222,7 +225,9 @@
       "SECONDARY": "Jelajahi Integrasi",
       "CHAT": "Buka obrolan",
       "DISCORD": "Discord",
-      "TITLE_END": "?"
+      "TITLE_END": "?",
+      "PRICING": "Inspect Live Pricing",
+      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
     },
     "META": {
       "TITLE": "{appName}: Proxy Janitor AI gratis, satu kunci untuk semua model AI",
@@ -236,9 +241,94 @@
       "Q2": "Apakah {appName} aman?",
       "A2": "Chat di aplikasi chat {appName} disimpan di browser kamu, bukan di server kami. Beberapa penyedia menyimpan input atau memakainya untuk melatih model; untuk penyedia seperti itu kamu melihat pemberitahuan atau memberi persetujuan sekali per penyedia sebelum ada permintaan yang sampai ke mereka. Seluruh kodenya open source.",
       "Q3": "Bagaimana cara memakai {appName} di Janitor AI?",
-      "A3": "Buat API key, tempel https://api.unorouter.com/v1/chat/completions sebagai Proxy URL di Janitor AI, pilih model gratis, lalu lakukan hard refresh pada halaman. Panduan Janitor AI menjelaskan setiap kolom.",
+      "A3": "Buat API key, tempel {apiUrl}/v1/chat/completions sebagai Proxy URL di Janitor AI, pilih model gratis, lalu lakukan hard refresh pada halaman. Panduan Janitor AI menjelaskan setiap kolom.",
       "Q4": "Apakah {appName} sedang down?",
-      "A4": "Biasanya tidak: kalau model gratis berhenti menjawab, semua penyedia model itu sedang sibuk selama beberapa menit. Pindah ke model gratis lain, atau cek halaman status yang menampilkan setiap model secara langsung."
+      "A4": "Biasanya tidak: kalau model gratis berhenti menjawab, semua penyedia model itu sedang sibuk selama beberapa menit. Pindah ke model gratis lain, atau cek halaman status yang menampilkan setiap model secara langsung.",
+      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
+      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
+      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
+      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
+      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
+      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
+      "Q8": "What happens if an upstream provider rate-limits or goes down?",
+      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
+      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
+      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
+      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
+      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+    },
+    "TERMINAL": {
+      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
+      "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
+      "STATE_ACTIVE": "ACTIVE",
+      "STATE_STANDBY": "STANDBY",
+      "STATE_FALLBACK": "FALLBACK",
+      "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
+      "CAP_BILLING": "BILLING",
+      "CAP_VERIFY": "VERIFY"
+    },
+    "TRUST_BAR": {
+      "ITEM_1": "Genuine :free tier · No card required",
+      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
+      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
+      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
+      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
+    },
+    "PRICING_PREVIEW": {
+      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
+      "TITLE": "Start free. Pay per token. Control cost by route.",
+      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "FREE_TITLE": ":free Tier",
+      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
+      "PAYG_TITLE": "Pay-as-You-Go",
+      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
+      "TIERS_TITLE": "4-Tier Elastic Routing",
+      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
+      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
+      "COL_MODEL": "Model",
+      "COL_CACHE": "Cache Read",
+      "COL_POLICY": "Data Policy",
+      "CTA_ALL": "View Full Live Pricing",
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+    },
+    "PROTOCOLS": {
+      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
+      "TITLE": "Native protocols. Ready for your daily stack.",
+      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+    },
+    "AGENT_PROMPT": {
+      "KICKER": "AGENT-READY // LLMS.TXT",
+      "TITLE": "Hand our llms.txt to your coding agent",
+      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
+      "CTA_COPY": "Copy Agent Prompt",
+      "CTA_VIEW": "Inspect /llms.txt"
+    },
+    "TRUST_ARCH": {
+      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
+      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
+      "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
+      "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
+      "CARD2_TITLE": "Per-Key Spend Caps & Scoped Routing",
+      "CARD2_DESC": "Issue isolated API keys per project, teammate, or autonomous agent with hard budget limits, model allowlists, and pinned routing groups to stop runaway loops.",
+      "CARD3_TITLE": "Wanmo Zero-Training Pledge & Upstream Transparency",
+      "CARD3_DESC": "Wanmo never trains on your prompts or completions and encrypts traffic with TLS 1.3. Upstream provider retention and training policies are surfaced per model with explicit opt-out controls.",
+      "CARD4_TITLE": "Public Open Source & Live Verification",
+      "CARD4_DESC": "Both frontend (MoleAPI/wanmo) and gateway (MoleAPI/wanmo-api) are public GitHub repositories. Verify live model health on /status or run deterministic probes in /ai-api-model-tester.",
+      "LINK_STATUS": "Inspect live status & 7-day telemetry (/status)",
+      "LINK_TESTER": "Launch Model Authenticity Tester"
+    },
+    "CLIENTS": {
+      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
+      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
+      "VIEW_ALL": "All 30+ setup guides",
+      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
+      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
+      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
+      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
+      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
     }
   },
   "MODELS": {
@@ -275,7 +365,11 @@
       "AGE_1Y": "1 tahun",
       "PRICING": "Harga",
       "HIDE_FREE": "Sembunyikan model gratis",
-      "DISCOUNTED_ONLY": "Hanya model diskon"
+      "DISCOUNTED_ONLY": "Hanya model diskon",
+      "TIER_GROUP": "Routing Tier Filter",
+      "TIER_ALL": "All / Best",
+      "FREE_ONLY": "Free Only :free",
+      "DISCOUNT_CHIP": "Discounted"
     },
     "DETAIL": {
       "DESCRIPTION": "Deskripsi",
@@ -435,7 +529,8 @@
       "FLAT_NO_PARAMS": "Harga tetap per panggilan. Ukuran, kualitas, dan parameter lain tidak didukung pada varian ini.",
       "UPTIME": "Waktu Aktif",
       "SUCCESS_RATE": "Keberhasilan",
-      "LATENCY": "Latensi"
+      "LATENCY": "Latensi",
+      "CACHE_READ": "Cache Read"
     },
     "COMPARE": {
       "BADGE": "Bandingkan",
@@ -644,20 +739,6 @@
         "CTA": "Baca <guide>panduan penyedia khusus</guide> untuk detailnya, atau <chat>buka chat</chat> dan coba. Ada penyedia yang tidak berfungsi? Kabari kami di <discord>Discord</discord>.",
         "META_DESCRIPTION": "Pilih model gambar dan video dari penyedia kompatibel OpenAI milikmu di chat {appName}: gambar dan video dibuat dari browsermu dan disimpan di perangkatmu."
       },
-      "QRONOS_JOINS_PARTNERS": {
-        "TITLE": "Qronos bergabung dengan mitra {appName}",
-        "DESCRIPTION": "Qronos AI menjalankan gateway LLM mereka di {appName} dan mengelola komunitas Discord untuk roleplay AI dan bercerita. Siapa mereka, dan bagaimana program mitra kami bekerja.",
-        "AUTHOR": "Tim {appName}",
-        "INTRO": "<qronos>Qronos AI</qronos> adalah proyek pertama dalam program mitra baru kami. Berikut siapa mereka, dan bagaimana setiap proyek yang dibangun di {appName} bisa bergabung.",
-        "H_WHO": "Siapa Qronos",
-        "P_WHO": "Qronos AI memberi developer satu endpoint yang kompatibel dengan OpenAI dan Anthropic untuk model seperti Claude, GPT, DeepSeek dan MiniMax, dan menjalankannya di {appName}. Selain API, tim ini mengelola <qronos_discord>komunitas Discord</qronos_discord> untuk roleplay AI, bercerita dan membuat karakter, tempat kamu bisa mengobrol dengan karakter AI, membuat karaktermu sendiri dan bertemu penulis lain.",
-        "H_PARTNERS": "Program mitra kami",
-        "P_PARTNERS": "Mitra adalah proyek, aplikasi, bot dan komunitas yang berjalan di {appName}, dan kami memeriksa setiap mitra sebelum mencantumkannya. Mitra mendapat postingan sendiri di kanal mitra <discord>Discord</discord> kami, peran Partner dan perkenalan seperti ini. Sebagai gantinya, mereka menyebut {appName} di pihak mereka. Menjual kembali akses {appName} diizinkan dengan persetujuan kami dan hanya untuk model berbayar. Model gratis tidak pernah dijual kembali.",
-        "H_APPLY": "Cara mendaftar",
-        "P_APPLY": "Sedang membangun sesuatu di {appName}? Kirim pesan ke kami di <discord>Discord</discord> berisi nama dan tautan proyekmu, apa fungsinya dan bagaimana proyek itu memakai {appName}, nama pengguna {appName} milikmu, dan perkiraan jumlah penggunamu.",
-        "CTA": "Mau mencoba Qronos? Kunjungi <qronos>qronos.me</qronos> atau gabung ke <qronos_discord>Discord mereka</qronos_discord>. Baru di {appName}? <register>Buat akun</register> atau <models>lihat modelnya</models>.",
-        "META_DESCRIPTION": "Qronos AI menjalankan gerbang LLM mereka di {appName} dan mengelola komunitas Discord permainan peran AI. Siapa mereka dan cara kerja program mitra kami."
-      },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "Ke mana permintaanmu pergi: label penyedia, penandaan gambar, dan pembaruan privasi",
         "DESCRIPTION": "Setiap halaman model kini menunjukkan di mana setiap penyedia berbasis dan menandai negara tanpa perlindungan data UE. Berikut arti label tersebut, cara memilih rutemu, dan apa lagi yang berubah.",
@@ -686,7 +767,7 @@
         "H_WHAT_HAPPENED": "Apa yang terjadi",
         "P_WHAT_HAPPENED": "LoreLLM adalah model internal LoreBary, didanai oleh para pendukungnya dan ditujukan untuk komunitas LoreBary sendiri. Seorang anggota komunitas kami, dengan niat baik, memberi kami kunci akun LoreBary pribadinya, dan kami menambahkannya sebagai model gratis tanpa membaca ketentuan LoreBary. Dari 25 sampai 29 September, model itu menjawab 1.275 permintaan. Kami tidak memungut biaya apa pun dan tidak mendapat apa pun darinya. Saat LoreBary memberi tahu kami, kami menghapusnya pagi itu juga dan meminta maaf. Kunci itu sudah dihapus di pihak kami.",
         "H_THEIR_DECISION": "Pemblokiran oleh LoreBary",
-        "P_THEIR_DECISION": "Setelah itu LoreBary memblokir {appName} sebagai proxy di situsnya. Itu keputusan mereka, dan kami menghormatinya. Kami tidak akan menawarkan cara mengakalinya, dan tidak akan mencantumkan model LoreBary lagi tanpa izin tertulis dari mereka. Kalau kamu memakai {appName} lewat LoreBary dengan JanitorAI, arahkan JanitorAI langsung ke <c>https://api.unorouter.com/v1/chat/completions</c> dengan kunci {appName} milikmu, atau mengobrol langsung di {appName}.",
+        "P_THEIR_DECISION": "Setelah itu LoreBary memblokir {appName} sebagai proxy di situsnya. Itu keputusan mereka, dan kami menghormatinya. Kami tidak akan menawarkan cara mengakalinya, dan tidak akan mencantumkan model LoreBary lagi tanpa izin tertulis dari mereka. Kalau kamu memakai {appName} lewat LoreBary dengan JanitorAI, arahkan JanitorAI langsung ke <c>{apiUrl}/v1/chat/completions</c> dengan kunci {appName} milikmu, atau mengobrol langsung di {appName}.",
         "H_WHAT_CHANGED": "Apa yang kami ubah",
         "P_WHAT_CHANGED": "Setiap penyedia baru kini diperiksa terhadap ketentuannya sebelum aktif, gratis atau tidak. Kunci yang diberikan seseorang kepada kami adalah akunnya, bukan sumber daya untuk dibagikan. Tanpa izin tertulis, tidak ada model.",
         "H_YOUR_DATA": "Apa yang kami simpan tentang kamu",
@@ -730,7 +811,7 @@
         "H_RANKING": "Versi singkatnya",
         "P_RANKING": "4.8 pertama, 4.6 kedua, 4.7 terakhir. Tidak ada yang pernah memakai 4.7 lalu terkejut. Kejutannya adalah 4.6 dan 4.8 nyaris berlawanan: yang satu bagus di suatu hal, yang lain justru tertinggal di situ. 4.6 punya rasa, 4.8 punya daya dorong. Impiannya adalah keduanya dalam satu, yang pada dasarnya adalah Opus 5, tetapi 5 berada di luar lingkup di sini.",
         "H_MEMORY": "Memori",
-        "P_MEMORY": "4.7 paling lemah: ia melupakan detail di tengah adegan dan perlu diingatkan. 4.6 memegang alur jauh lebih baik. 4.8 melangkah lebih jauh dan mengungkapkan memori dalam karakter, mengubah suasana hati dan gaya bicara saat mengungkit kembali alih-alih sekadar menyebut ulang faktanya. Contoh: sebuah kalimat di awal, “Aku menjagamu dan kau menjagaku, jadi semoga Tuhan mengampuni kita kalau ada yang menghalangi jalan kita. Setuju, kawan?”, muncul kembali jauh kemudian setelah sebuah pertarungan, kedua karakter di batas kemampuan, terengah-engah. Jawabannya: “Hei. Kalau ini sudah berakhir, maksudku amukanmu ini, dan kau kembali ke akal sehatmu yang sialan itu, ayo pulang dan pilih UnoRouter lagi. Bersama. Seperti biasa.” Hening. “Setuju, kawan?” 4.8 menyampaikan pengungkitan itu sebagai momen karakter, bukan sebagai pencarian data.",
+        "P_MEMORY": "4.7 paling lemah: ia melupakan detail di tengah adegan dan perlu diingatkan. 4.6 memegang alur jauh lebih baik. 4.8 melangkah lebih jauh dan mengungkapkan memori dalam karakter, mengubah suasana hati dan gaya bicara saat mengungkit kembali alih-alih sekadar menyebut ulang faktanya. Contoh: sebuah kalimat di awal, “Aku menjagamu dan kau menjagaku, jadi semoga Tuhan mengampuni kita kalau ada yang menghalangi jalan kita. Setuju, kawan?”, muncul kembali jauh kemudian setelah sebuah pertarungan, kedua karakter di batas kemampuan, terengah-engah. Jawabannya: “Hei. Kalau ini sudah berakhir, maksudku amukanmu ini, dan kau kembali ke akal sehatmu yang sialan itu, ayo pulang dan pilih Wanmo lagi. Bersama. Seperti biasa.” Hening. “Setuju, kawan?” 4.8 menyampaikan pengungkitan itu sebagai momen karakter, bukan sebagai pencarian data.",
         "H_EMOTIONAL": "Kedalaman emosi vs daya dorong",
         "P_EMOTIONAL": "Di sinilah pembedanya yang sesungguhnya. 4.6 dalam secara emosi dan puitis, menumpuk ekspresi dan gestur, serta menyesuaikan diri apakah karakter itu OC atau kanon. Tetapi ia berlama-lama: ia berlarut dalam emosi dan jarang mendorong adegan maju, sehingga kau akhirnya menggerakkan setiap momen. 4.8 kebalikannya. Ia mengejutkan kami dengan spontanitas, mandiri dan manusiawi, tanpa kesan ChatGPT lama sedikit pun, dan ia menggerakkan adegan dengan sendirinya. Harganya adalah kedalaman: penulisan emosinya lebih dangkal dan lebih pragmatis. Beri keduanya nilai, dan kau akan menginginkan hati 4.6 dengan inisiatif 4.8.",
         "H_CREATIVE": "Penulisan kreatif",
@@ -740,7 +821,7 @@
         "CTA": "Ingin mencobanya sendiri? <register>Buat akun gratis</register> atau <chat>buka obrolan</chat> dan beralih antar <post_claude_authenticity>versi Opus</post_claude_authenticity> di satu tempat.",
         "META_DESCRIPTION": "Pemain peran memeringkat Claude Opus 4.8, 4.6, dan 4.7 di {appName}: memori, emosi, daya dorong, dan tulisan kreatif. 4.8 menang, 4.6 mengalahkan 4.7."
       },
-      "UNOROUTER_VS_MEGALLM": {
+      "WANMO_VS_MEGALLM": {
         "TITLE": "{appName} vs MegaLLM: gateway koding yang sama, plus klien chat",
         "DESCRIPTION": "MegaLLM adalah gateway model frontier populer untuk agen koding. {appName} melakukan pekerjaan yang sama dan menambahkan klien chat dan karakter bawaan. Bedanya apakah kamu hanya menulis kode atau juga ingin tempat untuk mengobrol.",
         "AUTHOR": "Tim {appName}",
@@ -752,13 +833,13 @@
         "H_CHAT": "Yang tidak dimiliki MegaLLM",
         "P_CHAT": "MegaLLM headless: sebuah API dan dasbor, tak ada tempat mengobrol. {appName} menambahkan <chat>klien chat dan karakter bawaan</chat> (persona, lorebook, preset, impor kartu SillyTavern), dan kunci yang sama cocok ke SillyTavern, Janitor.AI, atau Chub. Kunci yang menggerakkan agen kodemu juga menjalankan chat karakter sungguhan.",
         "H_MIGRATE": "Beralih hanya satu baris",
-        "P_MIGRATE": "Seperti MegaLLM, {appName} <post_what_is_an_llm_gateway>kompatibel dengan OpenAI</post_what_is_an_llm_gateway>. Arahkan klienmu ke <c>https://api.unorouter.com/v1</c> dan pertahankan kodemu. Kunci yang sama juga menjangkau sisi chat, jadi tidak ada akun kedua.",
+        "P_MIGRATE": "Seperti MegaLLM, {appName} <post_what_is_an_llm_gateway>kompatibel dengan OpenAI</post_what_is_an_llm_gateway>. Arahkan klienmu ke <c>{apiUrl}/v1</c> dan pertahankan kodemu. Kunci yang sama juga menjangkau sisi chat, jadi tidak ada akun kedua.",
         "H_VERDICT": "Cara memilih",
         "P_VERDICT": "Hanya menulis kode dan mau gateway model frontier yang ramping dan dioptimalkan untuk biaya token? MegaLLM solid. Mau satu kunci yang menggerakkan agen kodemu dan klien chat bawaan dari saldo yang sama, dengan katalog lebih luas? Itulah {appName}.",
         "CTA": "Ingin gateway dan chat dalam satu? <register>Buat akun gratis</register> atau <models>jelajahi modelnya</models>.",
         "META_DESCRIPTION": "MegaLLM adalah gerbang model terdepan untuk agen pemrograman. {appName} melakukan hal yang sama, plus klien obrolan dan karakter bawaan untuk mengobrol."
       },
-      "UNOROUTER_VS_PORTKEY": {
+      "WANMO_VS_PORTKEY": {
         "TITLE": "{appName} vs Portkey: gateway AI atau platform LLMOps lengkap",
         "DESCRIPTION": "Portkey adalah platform LLMOps enterprise dengan observability, guardrail, dan tata kelola. {appName} adalah gateway terkelola yang lebih ramping dengan klien chat bawaan. Pilihannya adalah seberapa banyak platform yang benar-benar Anda butuhkan.",
         "AUTHOR": "Tim {appName}",
@@ -766,7 +847,7 @@
         "H_AUDIENCE": "Untuk siapa masing-masing",
         "P_AUDIENCE": "Portkey membidik tim platform yang merilis fitur LLM dalam skala. Nilainya ada di bidang kontrol: log, metrik, anggaran, manajemen prompt, guardrail, dan akses berbasis peran; ia meng-open-source gateway-nya di bawah Apache 2.0 pada 2026 dan diakuisisi oleh Palo Alto Networks pada April tahun itu, condong lebih jauh ke keamanan enterprise. {appName} membidik <post_one_api_key_for_claude_code_and_roleplay>pengembang perorangan dan pengguna chat karakter</post_one_api_key_for_claude_code_and_roleplay> yang cuma mau satu kunci yang bekerja di agen kode dan klien chat, tanpa lebih dulu membangun lapisan tata kelola.",
         "H_SETUP": "Penyiapan",
-        "P_SETUP": "Portkey berarti kunci virtual, konfigurasi, aturan routing, dan menginstrumentasi aplikasimu agar dasbor terisi. Layak bila punya tim dan kebutuhan kepatuhan. Dengan {appName} kamu daftar dan <docs>arahkan klien ke</docs> <c>https://api.unorouter.com/v1</c>. Tanpa konfigurasi, tanpa kunci virtual, tanpa tumpukan observabilitas untuk dipelajari.",
+        "P_SETUP": "Portkey berarti kunci virtual, konfigurasi, aturan routing, dan menginstrumentasi aplikasimu agar dasbor terisi. Layak bila punya tim dan kebutuhan kepatuhan. Dengan {appName} kamu daftar dan <docs>arahkan klien ke</docs> <c>{apiUrl}/v1</c>. Tanpa konfigurasi, tanpa kunci virtual, tanpa tumpukan observabilitas untuk dipelajari.",
         "H_INTERFACE": "Portkey tidak punya klien chat",
         "P_INTERFACE": "Portkey adalah infrastruktur: sebuah gateway dan dasbor, antarmukanya kamu bawa. {appName} menambahkan klien chat dan karakter bawaan (persona, lorebook, preset, impor kartu SillyTavern), dan kunci yang sama cocok ke SillyTavern, Janitor.AI, atau Chub. Kamu dapat <chat>tempat untuk sungguh mengobrol</chat>, bukan sekadar bidang kontrol.",
         "H_COST": "Biaya",
@@ -776,7 +857,7 @@
         "CTA": "Ingin gateway tanpa perlu dioperasikan? <register>Buat akun gratis</register> atau <models>jelajahi model</models>.",
         "META_DESCRIPTION": "Portkey adalah platform LLMOps perusahaan dengan pemantauan dan pagar pengaman. {appName} adalah gerbang terkelola yang ramping dengan klien obrolan."
       },
-      "UNOROUTER_VS_NANO_GPT": {
+      "WANMO_VS_NANO_GPT": {
         "TITLE": "{appName} vs nano-gpt: marketplace chat atau satu kunci untuk keduanya",
         "DESCRIPTION": "nano-gpt menawarkan katalog model yang besar di balik UI chat. {appName} memberi Anda akses bayar sesuai pemakaian yang sama plus API developer sungguhan dan klien karakter bawaan, di bawah satu kunci yang bersih.",
         "AUTHOR": "Tim {appName}",
@@ -784,7 +865,7 @@
         "H_CATALOG": "Katalog",
         "P_CATALOG": "Jualan nano-gpt adalah ukuran: ratusan model teks dan gambar untuk dicoba. {appName} menjalankan 200+ model di penyedia yang penting untuk kode dan chat karakter, dikurasi dan dijaga tetap mutakhir alih-alih dimaksimalkan demi angka. Mau keluasan mentah? Itu dimenangkan nano-gpt. Mau <rankings>model yang benar-benar dipakai orang untuk rilis</rankings>? Jaraknya cepat menyempit.",
         "H_DEV": "Sisi pengembang",
-        "P_DEV": "Pasar chat dibangun mengutamakan UI, dengan API sebagai pintu samping. {appName} kompatibel OpenAI secara desain. Arahkan SDK mana pun ke <c>https://api.unorouter.com/v1</c>, pertahankan kodemu, dan kunci yang sama menggerakkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, OpenCode, atau Codex</post_one_api_key_for_claude_code_and_roleplay>. Kamu memakai gateway yang juga punya klien chat, bukan API yang dibaut ke situs chat.",
+        "P_DEV": "Pasar chat dibangun mengutamakan UI, dengan API sebagai pintu samping. {appName} kompatibel OpenAI secara desain. Arahkan SDK mana pun ke <c>{apiUrl}/v1</c>, pertahankan kodemu, dan kunci yang sama menggerakkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, OpenCode, atau Codex</post_one_api_key_for_claude_code_and_roleplay>. Kamu memakai gateway yang juga punya klien chat, bukan API yang dibaut ke situs chat.",
         "H_CHAT": "Sisi chat",
         "P_CHAT": "Keduanya membiarkanmu mengobrol di browser, tetapi klien {appName} dibuat untuk chat karakter: persona, lorebook, preset, impor kartu SillyTavern, dan kunci yang sama cocok ke <post_how_to_connect_any_llm_to_sillytavern>SillyTavern, Janitor.AI, atau Chub</post_how_to_connect_any_llm_to_sillytavern> saat kamu mau frontend lebih berat. Kamu tak pernah terkunci di satu UI, dan kredit mengikutimu.",
         "H_PAY": "Harga dan kunci",
@@ -804,7 +885,7 @@
         "H_OPTIONS": "Pilihan yang realistis",
         "P_OPTIONS": "Anda punya tiga kelas pilihan. Kunci satu penyedia (OpenAI, Anthropic, DeepSeek) paling sederhana tetapi mengunci Anda ke model dan harga satu lab. Gateway dev tanpa antarmuka memberi keluasan tetapi tanpa klien sendiri, yang tidak masalah karena SillyTavern adalah klien Anda. Atau gateway yang sekaligus API dan klien chat, sehingga kunci yang sama bekerja di SillyTavern dan di <chat>UI bawaan</chat> saat Anda tak ingin membuka aplikasi penuh. {appName} adalah jenis ketiga itu.",
         "H_CONNECT": "Menghubungkan {appName} ke SillyTavern",
-        "P_CONNECT": "Di SillyTavern, pilih API Chat Completion dan sumber yang kompatibel dengan OpenAI (Custom). Atur URL dasar ke <c>https://api.unorouter.com/v1</c>, tempel kunci {appName} Anda, dan muat daftar model. Pilih model, dan karakter, lorebook, serta preset Anda berjalan tanpa perubahan. Kunci yang sama juga berfungsi di <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>, RisuAI, dan Chub, jadi Anda tidak mengulangi pengaturan per aplikasi.",
+        "P_CONNECT": "Di SillyTavern, pilih API Chat Completion dan sumber yang kompatibel dengan OpenAI (Custom). Atur URL dasar ke <c>{apiUrl}/v1</c>, tempel kunci {appName} Anda, dan muat daftar model. Pilih model, dan karakter, lorebook, serta preset Anda berjalan tanpa perubahan. Kunci yang sama juga berfungsi di <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>, RisuAI, dan Chub, jadi Anda tidak mengulangi pengaturan per aplikasi.",
         "H_FREE": "Model gratis dan kendali biaya",
         "P_FREE": "{appName} punya tingkat gratis dan lebih dari 200 model, jadi Anda bisa menguji sebuah kartu pada <free>model gratis</free>, lalu beralih ke model berbayar yang lebih kuat hanya saat adegannya sepadan. Kredit tidak kedaluwarsa, penagihan bayar sesuai pemakaian, dan satu saldo mencakup setiap klien dan setiap model. Tak ada kursi bulanan yang harus dibenarkan dan tak ada yang perlu dibatalkan jika Anda istirahat sebulan.",
         "H_VERDICT": "Jawaban singkatnya",
@@ -812,26 +893,26 @@
         "CTA": "Siap menghubungkan SillyTavern? <register>Buat akun gratis</register> atau <models>jelajahi model</models>.",
         "META_DESCRIPTION": "SillyTavern butuh endpoint kompatibel OpenAI dan sebuah kunci. Inilah yang penting saat memilih gerbang AI, dan cara menghubungkannya dalam satu menit."
       },
-      "UNOROUTER_VS_RISUAI": {
+      "WANMO_VS_RISUAI": {
         "TITLE": "{appName} vs RisuAI: kami mem-port mesin obrolan karakter ke 2-dalam-1 yang di-host",
         "DESCRIPTION": "RisuAI adalah front-end obrolan karakter untuk pengguna mahir. {appName} mem-port mesinnya (lorebook, makro CBS, trigger, regex, impor kartu) ke produk yang di-host di mana kunci yang sama juga menggerakkan agen coding. Bukan saingan, melainkan 2-dalam-1.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "RisuAI adalah salah satu frontend chat karakter terbaik yang ada, dan kami mengatakannya setelah mempelajari kodenya dari dekat. Kami tidak mencoba mengunggulinya. {appName} memindahkan mesinnya ke produk terhosting di mana kunci yang sama juga menggerakkan agen kodemu. Jadi ini penjelasan 2 dalam 1, bukan serangan.",
         "H_ENGINE": "Kami memindahkan mesinnya",
-        "P_ENGINE": "Bagian-bagian yang membuat Risu hebat ada di {appName} karena kami mem-port-nya: lorebook pool-tunggal dengan @@decorators (depth, role, probability, priority, recursion, inject-lore) dan anggaran token, bahasa makro CBS dengan sekitar 170 makro, sistem trigger V1 dan V2 dengan Lua, customscript regex lintas editinput, editoutput, dan editdisplay, kartu <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2 dan v3 plus impor .charx, group chat, persona, dan preset. Kalau kamu tahu lorebook dan trigger Risu, semuanya bekerja seperti yang kamu harapkan.",
+        "P_ENGINE": "Bagian-bagian yang membuat Risu hebat ada di {appName} karena kami mem-port-nya: lorebook pool-tunggal dengan @@decorators (depth, role, probability, priority, recursion, inject-lore) dan anggaran token, bahasa makro CBS dengan sekitar 170 makro, sistem trigger V1 dan V2 dengan Lua, customscript regex lintas editinput, editoutput, dan editdisplay, kartu <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2 dan v3 plus impor .charx, group chat, persona, dan preset. Kalau kamu tahu lorebook dan trigger Risu, semuanya bekerja seperti yang kamu harapkan.",
         "H_TWO_IN_ONE": "Satu kunci untuk kode dan chat",
         "P_TWO_IN_ONE": "Inilah yang tidak bisa jadi Risu. Risu memakai kunci milikmu sendiri, murni frontend. {appName} adalah kunci sekaligus klien. Kunci yang sama yang menggerakkan chat karakter juga mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model, dan tetap cocok ke SillyTavern, Janitor.AI, atau Chub bila kamu lebih suka itu. Satu akun, satu saldo, kerja dan hiburan.",
         "H_HOSTING": "Terhosting, tanpa kunci untuk dijuggling",
         "P_HOSTING": "Risu kamu jalankan sendiri dan tempel kunci tiap penyedia. {appName} terhosting: tidak ada yang perlu diinstal, tidak ada kunci untuk dikumpulkan, karena kunci adalah akunnya. Kamu daftar lalu mengobrol. Itu menghapus seluruh langkah penyiapan.",
         "H_RISU_WINS": "Di mana Risu masih menang",
-        "P_RISU_WINS": "Kami tidak akan berpura-pura sebaliknya. HypaMemory V2 dan V3 Risu memasangkan ringkasan bergulir dengan retrieval vektor dan melangkah lebih dalam daripada <post_unorouter_vs_lumiverse>ringkasan-plus-retrieval kami</post_unorouter_vs_lumiverse>. Ia punya ekosistem plugin pengguna sungguhan dan custom provider; kami tidak. Permukaan skripting Lua dan Python-nya lebih luas, dan sebagai aplikasi GPL swakelola dengan WebLLM dan Transformers.js, ia memberimu kendali lokal total dan model di dalam browser yang tak akan pernah diberikan layanan terhosting. Kalau hal-hal itu paling penting bagimu, pakai Risu.",
+        "P_RISU_WINS": "Kami tidak akan berpura-pura sebaliknya. HypaMemory V2 dan V3 Risu memasangkan ringkasan bergulir dengan retrieval vektor dan melangkah lebih dalam daripada <post_wanmo_vs_lumiverse>ringkasan-plus-retrieval kami</post_wanmo_vs_lumiverse>. Ia punya ekosistem plugin pengguna sungguhan dan custom provider; kami tidak. Permukaan skripting Lua dan Python-nya lebih luas, dan sebagai aplikasi GPL swakelola dengan WebLLM dan Transformers.js, ia memberimu kendali lokal total dan model di dalam browser yang tak akan pernah diberikan layanan terhosting. Kalau hal-hal itu paling penting bagimu, pakai Risu.",
         "H_VERDICT": "Cara memilih",
         "P_VERDICT": "Mau frontend swakelola, terbuka, dan sangat dapat diperluas dengan memori terkaya, serta tak masalah membawa kuncimu sendiri? Pakai Risu. Mau fitur lorebook, CBS, dan kartu yang sama dalam bentuk terhosting, di mana satu kunci juga menggerakkan agen kodemu? Itulah {appName}.",
         "CTA": "Coba chat dengan semua yang diporting. <register>Buat akun gratis</register> atau <chat>buka chat</chat>.",
         "METHOD": "Cara kami memverifikasi: klaim fitur RisuAI di sini kami cek terhadap kode sumber terbuka RisuAI sendiri, yaitu modul lorebook, makro CBS, trigger, dan memorinya, bukan materi pemasarannya. Saat kami bilang {appName} mem-port suatu ide, artinya kami membaca kode itu lalu membangun ulang perilakunya.",
         "META_DESCRIPTION": "{appName} memindahkan mesin RisuAI (lorebook, makro CBS, pemicu, regex, impor kartu) ke produk terkelola, di mana kunci yang sama juga untuk pemrograman."
       },
-      "UNOROUTER_VS_LITELLM": {
+      "WANMO_VS_LITELLM": {
         "TITLE": "{appName} vs LiteLLM: gateway terkelola atau proxy swakelola",
         "DESCRIPTION": "LiteLLM adalah proxy LLM swakelola paling populer. {appName} adalah gateway terkelola dengan klien chat bawaan. Pilihan sebenarnya adalah apakah kamu ingin menjalankan infrastruktur sendiri.",
         "AUTHOR": "Tim {appName}",
@@ -839,7 +920,7 @@
         "H_HOSTED": "Swakelola atau terhosting",
         "P_HOSTED": "LiteLLM adalah perangkat lunak yang kamu deploy, jalankan, dan skalakan. Kendali penuh, tanpa perantara, persis yang diinginkan tim platform. {appName} kebalikannya: tidak ada yang perlu di-deploy atau dijaga tetap hidup. Kamu dapat endpoint dan kunci, sedangkan ketersediaan, <post_where_your_requests_go>routing</post_where_your_requests_go>, dan failover jadi masalah kami.",
         "H_SETUP": "Penyiapan",
-        "P_SETUP": "LiteLLM berarti file konfigurasi, kunci tiap penyedia, server yang berjalan, dan pembaruan yang selamanya jadi milikmu. Dengan {appName} kamu daftar dan <docs>arahkan klien ke</docs> <c>https://api.unorouter.com/v1</c>. Tanpa konfigurasi, tanpa kunci penyedia, tanpa server untuk diasuh.",
+        "P_SETUP": "LiteLLM berarti file konfigurasi, kunci tiap penyedia, server yang berjalan, dan pembaruan yang selamanya jadi milikmu. Dengan {appName} kamu daftar dan <docs>arahkan klien ke</docs> <c>{apiUrl}/v1</c>. Tanpa konfigurasi, tanpa kunci penyedia, tanpa server untuk diasuh.",
         "H_INTERFACE": "Tidak ada LiteLLM untuk mengobrol",
         "P_INTERFACE": "LiteLLM headless secara desain: setiap antarmuka kamu bawa sendiri. {appName} menambahkan klien chat dan karakter bawaan (persona, lorebook, preset, impor kartu SillyTavern), dan kunci yang sama cocok ke SillyTavern, Janitor.AI, atau Chub. Satu kunci menggerakkan agen kode dan tempat sungguhan untuk mengobrol.",
         "H_COST": "Biaya",
@@ -848,21 +929,6 @@
         "P_VERDICT": "Punya tim platform dan mau markup nol? LiteLLM. Mau satu kunci tanpa apa pun untuk di-deploy yang bekerja di agen kodemu dan klien chat? {appName}.",
         "CTA": "Ingin gateway tanpa apa pun untuk di-deploy? <register>Buat akun gratis</register> atau <models>jelajahi modelnya</models>.",
         "META_DESCRIPTION": "LiteLLM adalah proksi LLM swakelola terpopuler, {appName} gerbang terkelola dengan klien obrolan bawaan. Pertanyaannya: mau kelola infrastruktur sendiri?"
-      },
-      "FEATURED_ON": {
-        "TITLE": "Tempat menemukan {appName}: daftar direktori kami",
-        "DESCRIPTION": "{appName} terdaftar di berbagai direktori alat AI dan startup. Di sini Anda dapat menemukan kami, memverifikasi daftarnya, dan membaca ulasan independen.",
-        "AUTHOR": "Tim {appName}",
-        "INTRO": "Bagian dari menjadi <post_what_is_an_llm_gateway>gateway AI yang tepercaya</post_what_is_an_llm_gateway> adalah mudah ditemukan dan mudah diverifikasi. {appName} terdaftar di direktori yang benar-benar diperiksa para pengembang sebelum mempercayakan kunci API kepada penyedia baru. Inilah daftar terbarunya.",
-        "H_DIRECTORIES": "Direktori tempat kami terdaftar",
-        "P_DIRECTORIES": "Setiap lencana di bawah ini tertaut ke direktori tempat {appName} ditampilkan. Ini adalah daftar independen, jadi Anda dapat membaca deskripsi dan ulasan pihak ketiga alih-alih hanya percaya pada kata-kata kami.",
-        "H_WHY": "Mengapa ini penting",
-        "P_WHY": "Loyalitas merek di infrastruktur AI itu tipis dan kepercayaan adalah segalanya. Penyedia yang bersembunyi dari direktori publik adalah penyedia yang tidak bisa Anda telaah. Kami terdaftar secara terbuka agar Anda dapat membandingkan {appName} dengan <post_best_openrouter_alternatives_2026>setiap alternatif</post_best_openrouter_alternatives_2026> di tempat yang sama.",
-        "H_VERIFY": "Verifikasi sebelum percaya",
-        "P_VERIFY": "Buka lencana mana pun, pastikan daftarnya mengarah ke domain asli kami, dan periksa deskripsi independennya. Jangan pernah menempelkan kunci API ke layanan yang asal-usulnya tidak dapat Anda lacak ke <post_open_source_openrouter_alternative>sumber publik yang dapat diverifikasi</post_open_source_openrouter_alternative>.",
-        "H_TRY": "Coba sendiri",
-        "CTA": "Sudah cukup melihat? <register>Buat akun gratis</register> atau <models>jelajahi modelnya</models>.",
-        "META_DESCRIPTION": "{appName} terdaftar di berbagai direktori alat AI dan perusahaan rintisan. Di sini Anda dapat menemukan kami, memverifikasi daftarnya, dan membaca ulasan."
       },
       "LAUNCH": {
         "TITLE": "Apa itu {appName} dan kenapa kami membangunnya",
@@ -879,26 +945,6 @@
         "P_NEXT": "Kami merilis mingguan. Harapkan lebih banyak model, <rankings>sinyal kesehatan yang lebih ketat</rankings> menggerakkan fallback yang lebih cerdas, dashboard biaya dan latensi yang lebih kaya, dan integrasi yang lebih dalam dengan terminal dan IDE tempat Anda sudah hidup.",
         "CTA": "Siap mencobanya? <register>Ambil kunci API</register> atau <models>jelajahi katalog model</models>.",
         "META_DESCRIPTION": "{appName} adalah satu kunci API kompatibel OpenAI untuk banyak model AI, dibuat setelah gangguan tiap dua minggu dan model premium yang diam-diam ditukar dengan tiruan murah."
-      },
-      "AGENT_READY": {
-        "TITLE": "Kami mengarahkan agent scanner Cloudflare ke situs kami. Hasilnya 100/100.",
-        "DESCRIPTION": "Cloudflare baru meluncurkan scanner yang menilai seberapa siap situs Anda untuk agen AI. Kami mencapai 100/100 sempurna dan peringkat Level 5 teratas. Inilah persis apa yang diperiksanya dan mengapa sebagian besar situs gagal.",
-        "AUTHOR": "tim {appName}",
-        "INTRO": "Sebuah agen AI mendekati domain Anda. Bisakah ia mencari tahu siapa Anda, <post_launch>apa yang Anda tawarkan</post_launch>, bagaimana berbicara dengan Anda, dan bagaimana membayar Anda? Itulah pertanyaan yang coba dijawab scanner Is Your Site Agent-Ready dari Cloudflare. Kami mengarahkannya ke {appDomain} dan kembali dengan 100/100 sempurna dengan peringkat Level 5 Agent-Native teratas.",
-        "H_SCORE": "Hasilnya",
-        "P_SCORE": "Lima kategori, semua hijau. Discoverability 3/3, Content 1/1, Bot Access Control 3/3, API/Auth/MCP/Skill Discovery 7/7, dan kategori Commerce opsional juga lolos. Sejauh yang berkaitan dengan scanner, setiap standar agen yang muncul yang dia tahu cara mencarinya sudah ada di {appDomain}.",
-        "IMG_ALT": "Laporan Is Your Site Agent-Ready menampilkan {appDomain} dengan skor 100 dan badge Level 5 Agent-Native",
-        "IMG_CAPTION": "Laporan langsung di <scanner>isitagentready.com/{appDomain}</scanner>.",
-        "H_WHAT": "Apa yang sebenarnya diperiksa Is Your Site Agent-Ready",
-        "P_WHAT": "Ini adalah scanner Cloudflare gratis yang memukul domain Anda dan mencari sinyal teknis yang digunakan agen AI untuk menemukan dan berinteraksi dengan situs. Anggap saja sebagai checklist: robots.txt, sitemap, link headers, content-type negotiation untuk markdown, aturan bot AI, kartu server MCP, manifest skill agen, dokumen discovery OAuth, header pembayaran x402, dan beberapa protokol perdagangan yang muncul. Setiap pemeriksaan adalah satu panggilan HTTP kecil terhadap path atau header well-known.",
-        "H_CATEGORIES": "Setiap pemeriksaan, dalam bahasa Indonesia sederhana",
-        "P_CATEGORIES": "Discoverability mencakup robotsTxt (robots.txt yang dapat di-parse), sitemap (sitemap.xml yang dapat diambil scanner), dan linkHeaders (Link: headers yang menunjuk ke manifest yang dapat dibaca mesin). Content mencakup markdownNegotiation (apakah situs merespons dengan markdown saat agen memintanya). Bot Access Control mencakup robotsTxtAiRules (aturan izinkan/tolak agen AI eksplisit), contentSignals (format content-signals Cloudflare) dan webBotAuth (identitas bot bertanda tangan). API/Auth/MCP/Skill Discovery mencakup <docs>apiCatalog</docs> (daftar API yang dapat ditemukan), oauthDiscovery dan oauthProtectedResource (metadata OAuth RFC 9728), mcpServerCard (deskriptor server Model Context Protocol), a2aAgentCard (kartu Agent-to-Agent Google), agentSkills (daftar skill yang dideklarasikan) dan webMcp (MCP terikat HTTP). Commerce mencakup x402 (standar pembayaran HTTP 402), mpp, ucp dan acp (tiga draf perdagangan otonom yang bersaing). {appDomain} menjawab dengan benar pada semuanya.",
-        "H_STUBS": "Penafian jujur",
-        "P_STUBS": "Pemeriksaan ini adalah stub sederhana. Scanner sebagian besar memverifikasi bahwa URL well-known ada, mengembalikan 200, dan berisi bentuk top-level yang benar. Ia tidak menjalankan alur OAuth nyata, ia tidak benar-benar memanggil alat MCP, ia tidak menyelesaikan pembayaran x402. Centang hijau berarti pintu terbuka, bukan ruangan di baliknya sudah selesai. Siapa pun yang bergantung pada protokol di produksi harus tetap melakukan <post_ai_model_verifier>verifikasi ujung ke ujung sendiri</post_ai_model_verifier>: round-trip alur OAuth, panggil alat MCP dari klien nyata, jalankan pembayaran x402 sampai ke penyelesaian. Skor adalah sinyal hebat bahwa area permukaan sudah ada. Itu bukan pengganti pengujian kesesuaian tingkat protokol.",
-        "H_TRY": "Jalankan di situs Anda sendiri",
-        "P_TRY": "Jika Anda membangun apa pun yang mungkin disentuh agen AI suatu hari nanti, scanner benar-benar layak satu menit waktu Anda. Ia memunculkan daftar panjang standar kecil dalam satu tampilan dan memberi tahu Anda persis path well-known mana yang hilang atau tidak benar. Kami menggunakannya sebagai pemeriksaan regresi setiap kali kami merilis apa pun yang menyentuh permukaan discovery, auth, atau commerce.",
-        "CTA": "Pindai situs Anda di <scanner>isitagentready.com</scanner>, atau jika Anda datang untuk {appName}, <register>ambil kunci API</register> dan <post_what_is_an_llm_gateway>mulai routing</post_what_is_an_llm_gateway>.",
-        "META_DESCRIPTION": "Pemindai baru Cloudflare menilai kesiapan situs untuk agen AI. Kami meraih 100/100 dan Level 5. Inilah yang diperiksanya dan mengapa banyak situs gagal."
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Claude palsu: cara tahu apakah model benar-benar Claude",
@@ -1007,28 +1053,28 @@
         "CTA": "Semua 130+ model gratis sudah aktif di balik satu endpoint kompatibel OpenAI. <register>Ambil API key</register> atau <models>jelajahi katalog model</models> dan filter yang gratis. Ingat saja tier yang kamu gunakan saat <c>429</c> atau <c>503</c> muncul.",
         "TLDR": "{appName} mengumpulkan jalur gratis dari sekitar 50 penyedia upstream ke dalam lebih dari 130 model dengan tier gratis sungguhan di balik satu kunci. Setiap model gratis mengizinkan sekitar 1 permintaan per menit per pengguna; jika batas terlampaui, dikembalikan HTTP 429 dengan header Retry-After, dan pool yang habis mengembalikan error eksplisit semua penyedia sibuk dan pulih secara otomatis. Model berbayar ditagih sesuai pemakaian mulai dari $1.",
         "FAQ_1_Q": "Berapa banyak model gratis yang dimiliki {appName}?",
-        "FAQ_1_A": "Lebih dari 130 kapan saja, dari sekitar 50 penyedia upstream. Set pastinya berubah seiring pool gratis upstream habis dan pulih kembali, dan daftar live-nya ada di unorouter.com/models.",
+        "FAQ_1_A": "Lebih dari 130 kapan saja, dari sekitar 50 penyedia upstream. Set pastinya berubah seiring pool gratis upstream habis dan pulih kembali, dan daftar live-nya ada di wanmo.ai/models.",
         "FAQ_2_Q": "Berapa batas laju tier gratis?",
         "FAQ_2_A": "Sekitar 1 permintaan per menit per model per pengguna. Batas ini mengembalikan HTTP 429 dengan header Retry-After. Dengan 130+ model gratis, solusi praktisnya adalah merotasi model alih-alih menunggu.",
         "FAQ_3_Q": "Apakah aku perlu kartu kredit untuk model gratis?",
         "FAQ_3_A": "Tidak. Daftar dengan Discord atau GitHub, buat kunci, dan pakai model mana pun dengan sufiks :free. Bonus verifikasi Discord satu kali sebesar $1 bisa dipakai untuk model berbayar.",
         "META_DESCRIPTION": "Apakah {appName} gratis? Ya: model AI gratis lewat satu endpoint kompatibel OpenAI, $0 per token. Apa saja yang termasuk paket gratis, batas penyedia, dan batas 1 permintaan per menit."
       },
-      "UNOROUTER_VS_OPENROUTER": {
+      "WANMO_VS_OPENROUTER": {
         "TITLE": "{appName} vs OpenRouter: perbandingan yang jujur",
         "DESCRIPTION": "{appName} dan OpenRouter sama-sama menempatkan banyak model di balik satu kunci yang kompatibel dengan OpenAI. Bedanya ada pada apa yang berada di atasnya: API tanpa antarmuka, atau API plus klien chat dan karakter bawaan. Inilah versi jujurnya.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "OpenRouter memberi kamu satu kunci untuk setiap model. {appName} juga. Bedanya muat dalam satu baris: OpenRouter hanya API, sedangkan {appName} adalah API plus klien chat dan karakter bawaan pada kunci yang sama. Itulah seluruh perbandingannya.",
         "H_LANES": "API, atau API plus klien",
-        "P_LANES": "OpenRouter, LiteLLM, dan <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> memberi kamu endpoint lalu berhenti di situ. Antarmukanya kamu bangun sendiri. {appName} memberi keduanya: API bersih untuk agen kode dan klien chat serta karakter bawaan yang berbagi satu kunci, satu katalog, dan satu saldo.",
+        "P_LANES": "OpenRouter, LiteLLM, dan <post_wanmo_vs_portkey>Portkey</post_wanmo_vs_portkey> memberi kamu endpoint lalu berhenti di situ. Antarmukanya kamu bangun sendiri. {appName} memberi keduanya: API bersih untuk agen kode dan klien chat serta karakter bawaan yang berbagi satu kunci, satu katalog, dan satu saldo.",
         "H_MODELS": "Model dan harga",
         "P_MODELS": "Keduanya menaruh 200+ model di balik satu kunci tanpa markup pada token. OpenRouter mengenakan biaya 5.5% saat kamu membeli kredit (dengan minimum $0.80), dan model gratisnya dibatasi 50 permintaan per hari sampai kamu membeli kredit $10. {appName} bersifat bayar sesuai pemakaian, tanpa biaya pembelian, kredit tidak pernah kedaluwarsa, dan <free>tingkat gratis terbuka sejak awal</free>. Katalognya berdekatan, jadi bukan katalog yang menentukan.",
         "H_RP": "Yang ditinggalkan OpenRouter",
         "P_RP": "Arahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, atau Codex</post_one_api_key_for_claude_code_and_roleplay> ke {appName} dan ia bekerja seperti endpoint OpenAI mana pun. Kunci yang sama juga menggerakkan klien karakter lengkap (persona, lorebook, preset, impor kartu SillyTavern) dan cocok ke SillyTavern, Janitor.AI, atau Chub. OpenRouter murni API, jadi setiap antarmuka jadi tanggunganmu.",
         "H_MIGRATE": "Beralih hanya satu baris",
-        "P_MIGRATE": "Arahkan klienmu ke <c>https://api.unorouter.com/v1</c> dan pertahankan kodemu. Kunci yang sama bekerja di kolom endpoint kustom sebuah klien chat, jadi tidak ada akun kedua untuk dikelola.",
+        "P_MIGRATE": "Arahkan klienmu ke <c>{apiUrl}/v1</c> dan pertahankan kodemu. Kunci yang sama bekerja di kolom endpoint kustom sebuah klien chat, jadi tidak ada akun kedua untuk dikelola.",
         "H_VERDICT": "Cara memilih",
-        "P_VERDICT": "Hanya menulis kode dan mau katalog terluas? OpenRouter oke. Routing swakelola tanpa markup? Pakai <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>. Satu kunci yang menggerakkan agen kodemu dan klien chat sungguhan? Itulah {appName}.",
+        "P_VERDICT": "Hanya menulis kode dan mau katalog terluas? OpenRouter oke. Routing swakelola tanpa markup? Pakai <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm>. Satu kunci yang menggerakkan agen kodemu dan klien chat sungguhan? Itulah {appName}.",
         "CTA": "Siap mencoba? <register>Buat akun gratis</register> atau <models>jelajahi modelnya</models>.",
         "TLDR": "{appName} dan OpenRouter sama-sama menempatkan 200+ model di balik satu kunci yang kompatibel dengan OpenAI. OpenRouter hanya API dan berkode tertutup. {appName} menambahkan klien chat dan karakter bawaan pada kunci yang sama, memublikasikan seluruh stack-nya di bawah lisensi OSI, dan melayani sebagian besar model dengan tier gratis sungguhan, sekitar 1 permintaan per menit per model. Pemakaian berbayar dihitung sesuai pemakaian dan kredit tidak pernah kedaluwarsa.",
         "FAQ_1_Q": "Apakah {appName} lebih murah daripada OpenRouter?",
@@ -1036,7 +1082,7 @@
         "FAQ_2_Q": "Bisakah aku memakai kunci yang sama untuk agen coding dan chat roleplay?",
         "FAQ_2_A": "Bisa. Satu kunci {appName} bekerja di Claude Code, Cline, dan OpenCode lewat API yang kompatibel dengan OpenAI, dan akun yang sama menyertakan klien chat karakter lengkap yang juga bisa dipasang di SillyTavern atau JanitorAI.",
         "FAQ_3_Q": "Bagaimana cara pindah dari OpenRouter ke {appName}?",
-        "FAQ_3_A": "Arahkan klienmu ke https://api.unorouter.com/v1 dan pertahankan kodemu. API-nya kompatibel dengan OpenAI, nama model berasal dari GET /v1/models, dan endpoint native Anthropic dan Gemini juga dilayani.",
+        "FAQ_3_A": "Arahkan klienmu ke {apiUrl}/v1 dan pertahankan kodemu. API-nya kompatibel dengan OpenAI, nama model berasal dari GET /v1/models, dan endpoint native Anthropic dan Gemini juga dilayani.",
         "META_DESCRIPTION": "{appName} dan OpenRouter sama-sama menaruh banyak model di balik satu kunci kompatibel OpenAI. Bedanya: API saja, atau API plus klien obrolan dan karakter."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
@@ -1045,23 +1091,23 @@
         "AUTHOR": "Tim {appName}",
         "INTRO": "OpenRouter adalah pilihan default yang solid untuk satu kunci ke banyak model, tetapi bukan satu-satunya opsi, dan bukan yang paling cocok untuk setiap pemakaian. Pilihan yang tepat bergantung pada apa yang paling kamu pentingkan: harga, keluasan, bentuk penagihan, atau punya klien chat sendiri. Ini peta yang jujur, dan di mana {appName} berada.",
         "H_WHY_SWITCH": "Mengapa melihat melampaui OpenRouter",
-        "P_WHY_SWITCH": "Beberapa alasan konkret. Markup: <post_unorouter_vs_openrouter>tiap agregator menambahkan margin</post_unorouter_vs_openrouter>, dan besarannya berbeda. Cakupan: model yang kamu butuhkan bisa hilang atau usang di satu gateway dan mutakhir di gateway lain. Penagihan: paket per kursi atau langganan bertentangan dengan pemakaian yang menyembur. Klien: kebanyakan gateway headless, jadi kamu masih butuh frontend terpisah. Salah satu saja sudah cukup jadi alasan untuk membandingkan.",
+        "P_WHY_SWITCH": "Beberapa alasan konkret. Markup: <post_wanmo_vs_openrouter>tiap agregator menambahkan margin</post_wanmo_vs_openrouter>, dan besarannya berbeda. Cakupan: model yang kamu butuhkan bisa hilang atau usang di satu gateway dan mutakhir di gateway lain. Penagihan: paket per kursi atau langganan bertentangan dengan pemakaian yang menyembur. Klien: kebanyakan gateway headless, jadi kamu masih butuh frontend terpisah. Salah satu saja sudah cukup jadi alasan untuk membandingkan.",
         "H_WHAT_TO_COMPARE": "Apa yang sebenarnya dibandingkan",
         "P_WHAT_TO_COMPARE": "Nilai berdasarkan lima hal: Chat Completions kompatibel OpenAI, agar kodemu terhubung tanpa ditulis ulang; keluasan dan kesegaran model; <pricing>harga bayar sesuai pemakaian yang transparan</pricing> dengan kredit yang tidak kedaluwarsa; cakupan model yang benar-benar kamu pakai, bukan angka mentah besar; dan apakah ia membawa klien yang dapat dipakai atau mengasumsikan kamu membawa milikmu. Nilai berdasarkan itu, bukan pemasaran.",
         "H_ALTERNATIVES": "Alternatif yang layak diketahui",
-        "P_ALTERNATIVES": "Kunci penyedia tunggal (OpenAI, Anthropic, DeepSeek) paling sederhana tetapi mengunci kamu ke satu lab. Gateway pengembang headless seperti <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> dan Portkey memberi keluasan dan tata kelola tetapi tanpa klien. Proxy swakelola menukar kenyamanan dengan kendali. Gateway gabungan memasangkan API luas dengan klien chat bawaan. {appName} adalah jenis terakhir itu: arahkan SDK OpenAI mana pun ke <c>https://api.unorouter.com/v1</c>, jangkau 200+ model, dan pakai kunci yang sama di klien chat atau di alat seperti SillyTavern.",
+        "P_ALTERNATIVES": "Kunci penyedia tunggal (OpenAI, Anthropic, DeepSeek) paling sederhana tetapi mengunci kamu ke satu lab. Gateway pengembang headless seperti <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> dan Portkey memberi keluasan dan tata kelola tetapi tanpa klien. Proxy swakelola menukar kenyamanan dengan kendali. Gateway gabungan memasangkan API luas dengan klien chat bawaan. {appName} adalah jenis terakhir itu: arahkan SDK OpenAI mana pun ke <c>{apiUrl}/v1</c>, jangkau 200+ model, dan pakai kunci yang sama di klien chat atau di alat seperti SillyTavern.",
         "H_FOR_ROLEPLAY": "Jika pemakaianmu adalah chat karakter",
         "P_FOR_ROLEPLAY": "Chat karakter adalah kasus tersendiri. Kamu mau katalog luas untuk berganti antara penulis yang kuat dan kuda beban yang murah, penagihan bayar sesuai pemakaian karena sesi menyembur, dan kunci yang cocok ke <post_best_ai_gateway_for_sillytavern>SillyTavern</post_best_ai_gateway_for_sillytavern>, Janitor.AI, atau Chub. Gateway murni pengembang menutupi separuh API tetapi tak memberi klien, dan paket per kursi bertentangan dengan pola menyembur. {appName} merentang keduanya dengan satu kunci.",
         "H_VERDICT": "Cara memilih",
-        "P_VERDICT": "Hanya memakai satu lab? Kunci penyedia tunggal cukup. Tim yang mau routing dan tata kelola di depan aplikasinya sendiri? <post_unorouter_vs_portkey>Gateway pengembang headless</post_unorouter_vs_portkey>. Mau satu kunci yang menjangkau banyak model mutakhir, menagih sesuai pemakaian, dan bekerja di kode maupun klien chat? Itulah {appName}. Pilih berdasarkan pemakaian nyatamu, bukan jumlah model mentah.",
+        "P_VERDICT": "Hanya memakai satu lab? Kunci penyedia tunggal cukup. Tim yang mau routing dan tata kelola di depan aplikasinya sendiri? <post_wanmo_vs_portkey>Gateway pengembang headless</post_wanmo_vs_portkey>. Mau satu kunci yang menjangkau banyak model mutakhir, menagih sesuai pemakaian, dan bekerja di kode maupun klien chat? Itulah {appName}. Pilih berdasarkan pemakaian nyatamu, bukan jumlah model mentah.",
         "CTA": "Mau satu kunci untuk setiap model? <register>Buat akun gratis</register> atau <models>jelajahi model</models>.",
         "TLDR": "Alternatif OpenRouter yang praktis pada 2026 terbagi tiga kelompok: gateway terkelola dengan satu kunci untuk banyak model seperti {appName}, proxy self-hosted seperti LiteLLM, dan kunci dari satu vendor saja. {appName} melayani 200+ model lewat satu kunci yang kompatibel dengan OpenAI, menjalankan tier gratis di sebagian besar model, menagih sesuai pemakaian, dan memublikasikan seluruh stack-nya sebagai open source.",
         "FAQ_1_Q": "Apa alternatif OpenRouter gratis terbaik?",
         "FAQ_1_A": "{appName} menyajikan lebih dari 130 model dengan tier gratis sungguhan sekitar 1 permintaan per menit per model, tanpa perlu kartu kredit. Tier gratis OpenRouter mencakup jauh lebih sedikit model dengan batas harian.",
         "FAQ_2_Q": "Apakah alternatif OpenRouter bekerja dengan SillyTavern dan JanitorAI?",
-        "FAQ_2_A": "Gateway apa pun yang kompatibel dengan OpenAI bisa. Di SillyTavern gunakan URL dasar https://api.unorouter.com/v1, di JanitorAI gunakan endpoint lengkap https://api.unorouter.com/v1/chat/completions dengan kunci yang sesuai.",
+        "FAQ_2_A": "Gateway apa pun yang kompatibel dengan OpenAI bisa. Di SillyTavern gunakan URL dasar {apiUrl}/v1, di JanitorAI gunakan endpoint lengkap {apiUrl}/v1/chat/completions dengan kunci yang sesuai.",
         "FAQ_3_Q": "Apakah ada alternatif OpenRouter yang open source?",
-        "FAQ_3_A": "{appName} open source dari ujung ke ujung di bawah lisensi OSI, frontend, gateway, bot, dan sinkronisasi provider, di github.com/unorouter. LiteLLM juga open source, tetapi berupa proxy bawa-kunci-sendiri tanpa katalog terkelola.",
+        "FAQ_3_A": "{appName} open source dari ujung ke ujung di bawah lisensi OSI, frontend, gateway, bot, dan sinkronisasi provider, di github.com/MoleAPI. LiteLLM juga open source, tetapi berupa proxy bawa-kunci-sendiri tanpa katalog terkelola.",
         "META_DESCRIPTION": "OpenRouter bukan satu-satunya cara menjangkau banyak model dengan satu kunci. Alternatif yang layak diketahui pada 2026, kegunaannya, dan cara memilih."
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
@@ -1074,17 +1120,17 @@
         "H_WHAT": "Apa yang benar-benar terbuka",
         "P_WHAT": "Semuanya publik di <gh>GitHub</gh> di bawah lisensi OSI: frontend web dengan klien chat, gateway-nya sendiri, bot Discord, dan sinkronisasi provider yang menjaga katalog tetap segar. Ini bukan SDK tipis yang membungkus inti tertutup. Produk yang berjalan adalah repo itu sendiri.",
         "H_COMPARE": "Dibanding pilihan yang biasa",
-        "P_COMPARE": "<post_unorouter_vs_openrouter>OpenRouter punya katalog terluas</post_unorouter_vs_openrouter>, tapi setiap barisnya tertutup. LiteLLM benar-benar terbuka dan proxy self-hosted yang solid, tapi sifatnya bawa kunci sendiri: Anda tetap mengelola akun provider dan tidak ada katalog hosted. {appName} berada di antara keduanya, terbuka seperti LiteLLM, hosted dengan satu kunci dan 200+ model seperti OpenRouter.",
+        "P_COMPARE": "<post_wanmo_vs_openrouter>OpenRouter punya katalog terluas</post_wanmo_vs_openrouter>, tapi setiap barisnya tertutup. LiteLLM benar-benar terbuka dan proxy self-hosted yang solid, tapi sifatnya bawa kunci sendiri: Anda tetap mengelola akun provider dan tidak ada katalog hosted. {appName} berada di antara keduanya, terbuka seperti LiteLLM, hosted dengan satu kunci dan 200+ model seperti OpenRouter.",
         "H_SELF_HOST": "Self-host atau langsung pakai",
-        "P_SELF_HOST": "Clone repo-nya dan jalankan stack sendiri, atau arahkan klien apa pun yang kompatibel OpenAI ke <c>https://api.unorouter.com/v1</c> dan pakai versi hosted. <free>Tier gratis hosted</free> mencakup sebagian besar katalog, jadi Anda bisa mencoba kedua jalur sebelum memutuskan.",
+        "P_SELF_HOST": "Clone repo-nya dan jalankan stack sendiri, atau arahkan klien apa pun yang kompatibel OpenAI ke <c>{apiUrl}/v1</c> dan pakai versi hosted. <free>Tier gratis hosted</free> mencakup sebagian besar katalog, jadi Anda bisa mencoba kedua jalur sebelum memutuskan.",
         "H_VERDICT": "Versi singkatnya",
-        "P_VERDICT": "Kalau yang Anda butuhkan hanya routing lokal dengan kunci provider sendiri, <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> adalah alat yang lebih ramping. Kalau Anda ingin gateway hosted ala OpenRouter yang seluruh stack-nya bisa dibaca, diaudit, dan di-fork, {appName} adalah yang merilis kode sumbernya.",
+        "P_VERDICT": "Kalau yang Anda butuhkan hanya routing lokal dengan kunci provider sendiri, <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> adalah alat yang lebih ramping. Kalau Anda ingin gateway hosted ala OpenRouter yang seluruh stack-nya bisa dibaca, diaudit, dan di-fork, {appName} adalah yang merilis kode sumbernya.",
         "CTA": "Siap mencoba? <register>Buat akun gratis</register> atau <models>jelajahi modelnya</models>.",
-        "TLDR": "{appName} adalah alternatif OpenRouter yang open source: satu kunci yang sama untuk 200+ model, dengan seluruh stack terbuka di bawah lisensi OSI di github.com/unorouter. Kamu bisa membaca cara prompt ditangani, meng-host gateway sendiri, atau memakai versi terkelola, yang melayani sebagian besar model dengan tier gratis sekitar 1 permintaan per menit per model dan menagih pemakaian berbayar sesuai pemakaian.",
+        "TLDR": "{appName} adalah alternatif OpenRouter yang open source: satu kunci yang sama untuk 200+ model, dengan seluruh stack terbuka di bawah lisensi OSI di github.com/MoleAPI. Kamu bisa membaca cara prompt ditangani, meng-host gateway sendiri, atau memakai versi terkelola, yang melayani sebagian besar model dengan tier gratis sekitar 1 permintaan per menit per model dan menagih pemakaian berbayar sesuai pemakaian.",
         "FAQ_1_Q": "Apakah {appName} benar-benar sepenuhnya open source?",
-        "FAQ_1_A": "Ya. Frontend web dengan klien chat, gateway, bot Discord, dan sinkronisasi provider semuanya terbuka di bawah lisensi OSI di github.com/unorouter. Produk terkelolanya berjalan dari kode yang sama.",
+        "FAQ_1_A": "Ya. Frontend web dengan klien chat, gateway, bot Discord, dan sinkronisasi provider semuanya terbuka di bawah lisensi OSI di github.com/MoleAPI. Produk terkelolanya berjalan dari kode yang sama.",
         "FAQ_2_Q": "Bisakah aku self-host {appName}?",
-        "FAQ_2_A": "Bisa. Clone repositorinya dan jalankan stack-nya sendiri, atau arahkan klien apa pun yang kompatibel dengan OpenAI ke endpoint terkelola https://api.unorouter.com/v1 dan lewati urusan operasionalnya.",
+        "FAQ_2_A": "Bisa. Clone repositorinya dan jalankan stack-nya sendiri, atau arahkan klien apa pun yang kompatibel dengan OpenAI ke endpoint terkelola {apiUrl}/v1 dan lewati urusan operasionalnya.",
         "FAQ_3_Q": "Apa bedanya {appName} dengan LiteLLM?",
         "FAQ_3_A": "LiteLLM adalah proxy self-hosted tempat kamu membawa kunci provider dan mengelola akun sendiri. {appName} terkelola dengan satu kunci, 200+ model, dan tier gratis, sambil tetap open source seperti LiteLLM.",
         "META_DESCRIPTION": "OpenRouter tertutup kodenya. {appName} memberi satu kunci untuk 200+ model, seluruh kode publik berlisensi OSI, bisa di-host sendiri, dan ada paket gratis."
@@ -1122,7 +1168,7 @@
         "H_WHAT_YOU_NEED": "Apa yang Anda butuhkan dulu",
         "P_WHAT_YOU_NEED": "Tiga hal: instalasi SillyTavern yang berjalan, <docs>endpoint kompatibel OpenAI</docs>, dan kunci untuknya. Gateway menutup dua yang terakhir sekaligus, karena memberi Anda satu URL dasar dan satu kunci yang menjangkau banyak model. Dengan {appName} Anda membuat akun, mengambil kunci, dan siap; ada tingkat gratis agar Anda bisa menguji karakter sebelum mengeluarkan apa pun. Simpan kunci Anda dekat dan jangan menempelkannya di tempat publik mana pun.",
         "H_STEPS": "Langkah-langkah penyiapan",
-        "P_STEPS": "Di SillyTavern, buka panel API dan pilih Chat Completion, lalu sumber yang kompatibel dengan OpenAI (Custom). Atur URL dasar ke <c>https://api.unorouter.com/v1</c>, tempel kunci {appName} Anda, dan klik untuk memuat daftar model. Pilih model dari dropdown dan kirim pesan uji. Karakter, lorebook, dan preset Anda berfungsi tanpa perubahan, karena SillyTavern hanya butuh endpoint dan kunci. Kunci yang sama juga berfungsi di Janitor.AI, RisuAI, dan <post_unorouter_vs_chub>Chub</post_unorouter_vs_chub>.",
+        "P_STEPS": "Di SillyTavern, buka panel API dan pilih Chat Completion, lalu sumber yang kompatibel dengan OpenAI (Custom). Atur URL dasar ke <c>{apiUrl}/v1</c>, tempel kunci {appName} Anda, dan klik untuk memuat daftar model. Pilih model dari dropdown dan kirim pesan uji. Karakter, lorebook, dan preset Anda berfungsi tanpa perubahan, karena SillyTavern hanya butuh endpoint dan kunci. Kunci yang sama juga berfungsi di Janitor.AI, RisuAI, dan <post_wanmo_vs_chub>Chub</post_wanmo_vs_chub>.",
         "H_SWITCHING_MODELS": "Berganti model nanti",
         "P_SWITCHING_MODELS": "Karena semuanya lewat satu endpoint, berganti model hanya memilih entri lain di menu drop-down model; tanpa akun, kunci, atau URL dasar baru. Itu membuat Anda bisa menjalankan <free>model gratis yang murah</free> sembari menyusun adegan, lalu beralih ke model berbayar yang lebih kuat untuk momen yang penting. Dengan lebih dari 200 model pada satu kunci, Anda bisa mencocokkan model dengan adegan alih-alih puas dengan apa pun yang ditawarkan satu penyedia.",
         "H_TROUBLESHOOTING": "Galat umum dan perbaikannya",
@@ -1138,11 +1184,11 @@
         "AUTHOR": "Tim {appName}",
         "INTRO": "Agen coding dan klien obrolan karakter terasa seperti dunia yang berbeda, tetapi di balik layar mereka berbicara bahasa yang sama: Chat Completions yang kompatibel dengan OpenAI. Artinya satu kunci dan satu endpoint bisa melayani keduanya. Anda dapat menjalankan Claude Code terhadap sebuah gateway untuk pekerjaan nyata Anda, lalu menggunakan kunci yang sama untuk obrolan karakter di malam hari, ditagih dari satu saldo. Inilah cara kerjanya dan mengapa praktis.",
         "H_TWO_WORLDS": "Dua dunia, satu protokol",
-        "P_TWO_WORLDS": "Claude Code, Cline, Codex, dan Kilo Code adalah agen coding; SillyTavern, <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>, dan RisuAI adalah klien obrolan karakter. Tampak tidak berhubungan, tetapi masing-masing terhubung ke endpoint yang kompatibel dengan OpenAI dan sebuah kunci. Sebuah gateway berada di balik keduanya, sehingga kredensial yang sama menggerakkan refactoring di pagi hari dan sebuah cerita di malam hari. Tidak ada alasan untuk menyimpan akun terpisah dan tagihan terpisah untuk dua alat yang berbicara protokol yang sama.",
+        "P_TWO_WORLDS": "Claude Code, Cline, Codex, dan Kilo Code adalah agen coding; SillyTavern, <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>, dan RisuAI adalah klien obrolan karakter. Tampak tidak berhubungan, tetapi masing-masing terhubung ke endpoint yang kompatibel dengan OpenAI dan sebuah kunci. Sebuah gateway berada di balik keduanya, sehingga kredensial yang sama menggerakkan refactoring di pagi hari dan sebuah cerita di malam hari. Tidak ada alasan untuk menyimpan akun terpisah dan tagihan terpisah untuk dua alat yang berbicara protokol yang sama.",
         "H_CLAUDE_CODE": "Memakainya dengan Claude Code",
-        "P_CLAUDE_CODE": "Arahkan agen koding Anda ke gateway dengan menyetel URL dasar ke <c>https://api.unorouter.com/v1</c> dan kunci {appName} Anda, lalu pilih model koding yang kuat. Claude Code, Cline, Codex, dan Kilo Code semuanya menerima URL dasar kompatibel OpenAI, jadi agen bekerja seperti biasa sembari gateway merutekan ke model mana pun yang Anda pilih. Ganti model demi biaya atau kualitas dengan perubahan satu baris, tanpa kunci baru.",
+        "P_CLAUDE_CODE": "Arahkan agen koding Anda ke gateway dengan menyetel URL dasar ke <c>{apiUrl}/v1</c> dan kunci {appName} Anda, lalu pilih model koding yang kuat. Claude Code, Cline, Codex, dan Kilo Code semuanya menerima URL dasar kompatibel OpenAI, jadi agen bekerja seperti biasa sembari gateway merutekan ke model mana pun yang Anda pilih. Ganti model demi biaya atau kualitas dengan perubahan satu baris, tanpa kunci baru.",
         "H_ROLEPLAY": "Menggunakannya untuk obrolan karakter",
-        "P_ROLEPLAY": "Kunci yang sama masuk ke <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>, Janitor.AI, RisuAI, dan Chub: pilih sumber yang kompatibel dengan OpenAI, atur URL dasar ke <c>https://api.unorouter.com/v1</c>, tempel kuncinya, dan muat model. Karakter, lorebook, dan preset Anda berjalan tanpa perubahan. {appName} juga memiliki klien obrolan dan karakter bawaan, jadi ketika Anda tidak ingin meluncurkan aplikasi penuh, kunci dan kredit yang sama berfungsi di sana juga.",
+        "P_ROLEPLAY": "Kunci yang sama masuk ke <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>, Janitor.AI, RisuAI, dan Chub: pilih sumber yang kompatibel dengan OpenAI, atur URL dasar ke <c>{apiUrl}/v1</c>, tempel kuncinya, dan muat model. Karakter, lorebook, dan preset Anda berjalan tanpa perubahan. {appName} juga memiliki klien obrolan dan karakter bawaan, jadi ketika Anda tidak ingin meluncurkan aplikasi penuh, kunci dan kredit yang sama berfungsi di sana juga.",
         "H_ONE_BALANCE": "Satu saldo untuk keduanya",
         "P_ONE_BALANCE": "Karena kedua sisi berjalan pada kunci yang sama, pemakaian coding dan pemakaian obrolan karakter Anda diambil dari <pricing>satu saldo bayar sesuai pemakaian</pricing>. Kredit tidak kedaluwarsa, tidak ada kursi bulanan yang perlu dibenarkan, dan Anda melihat semua pengeluaran di satu tempat alih-alih membaginya di antara penyedia. Tingkat gratis membiarkan Anda menguji salah satu sisi sebelum membayar. Satu akun mencakup seluruh hari Anda, kerja dan bermain.",
         "H_VERDICT": "Intinya",
@@ -1150,35 +1196,35 @@
         "CTA": "Mau satu kunci untuk kode dan chat? <register>Buat akun gratis</register> atau <models>jelajahi model</models>.",
         "META_DESCRIPTION": "Agen pemrograman dan klien obrolan karakter sama-sama memakai API kompatibel OpenAI. Begini satu kunci menjalankan Claude Code dan obrolan dari satu saldo."
       },
-      "UNOROUTER_VS_JANITORAI": {
+      "WANMO_VS_JANITORAI": {
         "TITLE": "{appName} vs Janitor.AI: backend-nya, plus chat milik Anda sendiri",
         "DESCRIPTION": "Janitor.AI adalah front-end character chat yang butuh backend. {appName} adalah backend itu dengan satu key, dan punya character chat sendiri juga, jadi Anda bisa tetap di satu tempat.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Janitor.AI adalah front-end character chat yang besar, tapi tidak menjalankan model. Anda mengarahkannya ke sebuah proxy. {appName} adalah proxy itu, satu key untuk 200+ model, dan juga hadir dengan character chat sendiri serta menggerakkan coding agent dari key yang sama. Jadi ini bukan benar-benar rival. Ini adalah backend yang diminta Janitor untuk Anda bawa, plus tempat untuk chat kalau Anda mau.",
         "H_BACKEND": "Janitor butuh backend",
-        "P_BACKEND": "JanitorLLM milik Janitor sendiri bersifat restriktif, jadi kebanyakan orang menempelkan sebuah proxy, dan pilihan biasa komunitas adalah <post_unorouter_vs_openrouter>OpenRouter</post_unorouter_vs_openrouter>: buat akun, buat key, tempelkan. {appName} adalah proxy kompatibel OpenAI jenis yang sama, hanya saja key-nya sekaligus akunnya dan menjangkau 200+ model, tier gratis termasuk, kredit yang tidak kedaluwarsa, dan ia punya chat-nya sendiri kalau Anda suatu saat ingin meninggalkan Janitor.",
+        "P_BACKEND": "JanitorLLM milik Janitor sendiri bersifat restriktif, jadi kebanyakan orang menempelkan sebuah proxy, dan pilihan biasa komunitas adalah <post_wanmo_vs_openrouter>OpenRouter</post_wanmo_vs_openrouter>: buat akun, buat key, tempelkan. {appName} adalah proxy kompatibel OpenAI jenis yang sama, hanya saja key-nya sekaligus akunnya dan menjangkau 200+ model, tier gratis termasuk, kredit yang tidak kedaluwarsa, dan ia punya chat-nya sendiri kalau Anda suatu saat ingin meninggalkan Janitor.",
         "H_PROXY": "Kami adalah proxy-nya, dan lebih dari itu",
-        "P_PROXY": "Tempelkan key {appName} Anda ke kolom proxy Janitor dengan base URL <c>https://api.unorouter.com/v1</c> dan ia bekerja seperti endpoint OpenAI-compatible mana pun. Key yang sama, <models>200+ model</models>, satu saldo. Tanpa dompet per-provider, tanpa repot berpindah-pindah.",
+        "P_PROXY": "Tempelkan key {appName} Anda ke kolom proxy Janitor dengan base URL <c>{apiUrl}/v1</c> dan ia bekerja seperti endpoint OpenAI-compatible mana pun. Key yang sama, <models>200+ model</models>, satu saldo. Tanpa dompet per-provider, tanpa repot berpindah-pindah.",
         "H_OWN_CHAT": "Plus character chat milik kami sendiri",
-        "P_OWN_CHAT": "Inilah 2-in-1-nya: key yang sama yang menyalakan Janitor juga menjalankan character client bawaan {appName}, persona, lorebook, preset, impor kartu <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>, dan mengarahkan coding agent (Claude Code, Cline, Codex) ke model yang sama. Satu akun untuk character chat dan coding. Janitor adalah chat yang butuh backend; {appName} adalah backend-nya, chat-nya, dan coding-nya.",
+        "P_OWN_CHAT": "Inilah 2-in-1-nya: key yang sama yang menyalakan Janitor juga menjalankan character client bawaan {appName}, persona, lorebook, preset, impor kartu <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern>, dan mengarahkan coding agent (Claude Code, Cline, Codex) ke model yang sama. Satu akun untuk character chat dan coding. Janitor adalah chat yang butuh backend; {appName} adalah backend-nya, chat-nya, dan coding-nya.",
         "H_MIGRATE": "Beralih cukup satu baris",
-        "P_MIGRATE": "Tetap pakai Janitor kalau Anda menyukainya, cukup arahkan ke <c>https://api.unorouter.com/v1</c>. Atau buka chat milik {appName} dengan key yang sama dan impor kartu Anda. Tidak ada yang perlu diinstal, apa pun pilihannya.",
+        "P_MIGRATE": "Tetap pakai Janitor kalau Anda menyukainya, cukup arahkan ke <c>{apiUrl}/v1</c>. Atau buka chat milik {appName} dengan key yang sama dan impor kartu Anda. Tidak ada yang perlu diinstal, apa pun pilihannya.",
         "H_VERDICT": "Cara memilih",
         "P_VERDICT": "Ingin tetap di Janitor dan hanya butuh backend yang solid? {appName} adalah itu dengan satu key. Ingin satu akun yang sekaligus backend, character chat sungguhan, dan <post_one_api_key_for_claude_code_and_roleplay>gateway coding agent Anda</post_one_api_key_for_claude_code_and_roleplay>? Itulah inti dari {appName}.",
         "CTA": "Siap mencoba 2-in-1-nya? <register>Buat akun gratis</register> atau <chat>buka chat</chat>.",
         "META_DESCRIPTION": "Janitor.AI adalah antarmuka obrolan karakter yang butuh layanan di belakangnya. {appName} adalah layanan itu dengan satu kunci, plus obrolan karakternya."
       },
-      "UNOROUTER_VS_CHARACTER_AI": {
+      "WANMO_VS_CHARACTER_AI": {
         "TITLE": "{appName} vs Character.AI: model terbuka dan key sungguhan",
         "DESCRIPTION": "Character.AI adalah chat tertutup dan terfilter tanpa API dan tanpa pilihan model. {appName} terbuka: 200+ model, key OpenAI-compatible sungguhan, data Anda lokal, dan key yang sama juga untuk coding.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Character.AI adalah character chat terbesar, tapi ia adalah taman berpagar: tanpa API publik, satu model internal yang tidak bisa Anda ubah, filter ketat, dan chat Anda tersimpan di server mereka. {appName} adalah kebalikannya di setiap sisi, dan melakukan dua tugas dengan satu key: character chat dan coding agent. Kalau Anda sudah membentur tembok Character.AI, inilah versi terbukanya.",
         "H_WALLED": "Taman berpagar vs key terbuka",
-        "P_WALLED": "Character.AI memberi Anda satu model internal, satu filter, dan tanpa jalan keluar: tanpa API publik untuk dibangun di atasnya, tanpa model untuk ditukar, tanpa ekspor. Paket c.ai+ ($9.99 sebulan) membeli kecepatan dan swipe tak terbatas tapi menjalankan base model yang sama dan filter SFW ketat yang sama seperti tier gratis. {appName} menyerahkan key kompatibel OpenAI ke 200+ model yang Anda pilih per chat, dan key yang sama bisa dipasang ke SillyTavern, <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>, atau Chub kalau Anda mau front end yang berbeda.",
+        "P_WALLED": "Character.AI memberi Anda satu model internal, satu filter, dan tanpa jalan keluar: tanpa API publik untuk dibangun di atasnya, tanpa model untuk ditukar, tanpa ekspor. Paket c.ai+ ($9.99 sebulan) membeli kecepatan dan swipe tak terbatas tapi menjalankan base model yang sama dan filter SFW ketat yang sama seperti tier gratis. {appName} menyerahkan key kompatibel OpenAI ke 200+ model yang Anda pilih per chat, dan key yang sama bisa dipasang ke SillyTavern, <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>, atau Chub kalau Anda mau front end yang berbeda.",
         "H_MODELS": "Anda yang memilih model",
         "P_MODELS": "Alih-alih satu model bawaan, {appName} menjalankan <models>200+ model</models> dari provider-provider besar, bayar sesuai pemakaian, kredit yang tidak kedaluwarsa, tier gratis untuk mencoba. Berganti antara penulis yang kuat dan pekerja murah per percakapan. Character.AI tidak bisa begitu karena hanya ada satu otak.",
         "H_API": "API sungguhan, jadi ia juga bisa coding",
-        "P_API": "Inilah 2-in-1 yang tidak punya jawaban dari Character.AI. Arahkan SDK atau coding agent mana pun ke <c>https://api.unorouter.com/v1</c> dan key yang sama yang menjalankan character chat Anda juga menjalankan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex. Satu akun untuk role-play dan untuk membangun. Character.AI adalah aplikasi konsumen tanpa key sama sekali.",
+        "P_API": "Inilah 2-in-1 yang tidak punya jawaban dari Character.AI. Arahkan SDK atau coding agent mana pun ke <c>{apiUrl}/v1</c> dan key yang sama yang menjalankan character chat Anda juga menjalankan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex. Satu akun untuk role-play dan untuk membangun. Character.AI adalah aplikasi konsumen tanpa key sama sekali.",
         "H_PRIVACY": "Chat Anda tetap milik Anda",
         "P_PRIVACY": "{appName} bersifat local-first: <post_lorebary_and_your_data>chat tersimpan di browser Anda, bukan di server kami</post_lorebary_and_your_data>, dan seluruh stack-nya open source dan bisa diaudit. Character.AI menyimpan semuanya di sisi server di balik filter yang tidak bisa Anda lihat. Kalau kendali dan keterbukaan itu penting, itu adalah garis tegas antara keduanya.",
         "H_VERDICT": "Cara memilih",
@@ -1186,7 +1232,7 @@
         "CTA": "Siap mencoba 2-in-1-nya? <register>Buat akun gratis</register> atau <chat>buka chat</chat>.",
         "META_DESCRIPTION": "Character.AI tertutup, terfilter, tanpa API atau pilihan model. {appName} terbuka: 200+ model, kunci kompatibel OpenAI, data lokal, dan bisa untuk koding."
       },
-      "UNOROUTER_VS_SILLYTAVERN": {
+      "WANMO_VS_SILLYTAVERN": {
         "TITLE": "{appName} vs SillyTavern: kedalaman yang sama, ter-hosting, dengan satu key",
         "DESCRIPTION": "SillyTavern adalah front-end character untuk power-user yang Anda self-host dan Anda beri key sendiri. {appName} punya kedalaman yang sama secara ter-hosting, di mana key-nya sekaligus akunnya dan juga menjalankan coding agent.",
         "AUTHOR": "Tim {appName}",
@@ -1196,7 +1242,7 @@
         "H_DEPTH": "Kedalaman character yang sama",
         "P_DEPTH": "Chat {appName} bukan versi ringan. Lorebook bergaya World Info-nya membawa primary dan secondary key, logika AND/NOT selektif, scan depth, rekursi, injeksi at-depth, serta timer sticky, cooldown, dan delay, mekanika yang sama yang dipelopori SillyTavern. Di atasnya duduk preset, persona, group chat, skrip regex, trigger, dan format kartu SillyTavern v2 dan v3 yang ia lahirkan, yang diimpor {appName} secara langsung. Kalau Anda paham bagaimana lorebook dan preset ST berperilaku, di sini pun berperilaku begitu.",
         "H_ONE_KEY": "Satu key untuk chat dan coding",
-        "P_ONE_KEY": "Inilah 2-dalam-1-nya. Key yang sama yang menjalankan character chat mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>https://api.unorouter.com/v1</c>. SillyTavern tidak menyertakan modelnya sendiri; ia adalah frontend di atas kira-kira dua lusin backend BYOK yang Anda sambungkan dan server Node yang Anda jaga tetap berjalan. {appName} adalah chat, backend, dan kode dalam satu akun.",
+        "P_ONE_KEY": "Inilah 2-dalam-1-nya. Key yang sama yang menjalankan character chat mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>{apiUrl}/v1</c>. SillyTavern tidak menyertakan modelnya sendiri; ia adalah frontend di atas kira-kira dua lusin backend BYOK yang Anda sambungkan dan server Node yang Anda jaga tetap berjalan. {appName} adalah chat, backend, dan kode dalam satu akun.",
         "H_DROPS_IN": "Dan ia tetap bisa dipasang ke SillyTavern",
         "P_DROPS_IN": "Anda tidak sedang memilih salah satu dari keduanya. Tempelkan key {appName} Anda ke SillyTavern dan pakai sebagai backend Anda, atau pakai chat ter-hosting milik {appName} sendiri. Key yang sama, <models>200+ model yang sama</models>, kredit yang sama, di mana pun Anda lebih suka berada.",
         "H_VERDICT": "Cara memilih",
@@ -1205,17 +1251,17 @@
         "METHOD": "Cara kami memverifikasi: klaim SillyTavern di sini kami baca dari kode sumber terbukanya (kode World Info, prompt, dan character-card-nya), bukan diparafrasekan dari dokumentasi. Kalau ada detail yang keliru, itu adalah bug dalam pembacaan kami, jadi beri tahu kami.",
         "META_DESCRIPTION": "SillyTavern harus Anda host sendiri dengan kunci sendiri. {appName} punya kedalaman yang sama secara terkelola, dan kuncinya juga untuk agen pemrograman."
       },
-      "UNOROUTER_VS_CHUB": {
+      "WANMO_VS_CHUB": {
         "TITLE": "{appName} vs Chub / Venus: kedalaman kartunya, plus coding dengan satu key",
         "DESCRIPTION": "Chub (Venus) adalah pustaka kartu dan chat dengan model bertingkat atau BYOK. {appName} punya kedalaman kartu dan lorebook plus 200+ model dengan satu key yang juga menjalankan coding agent.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Chub dan front-end Venus-nya dibangun untuk role-play power-user: kartu, lorebook, world info yang mendalam. Tapi model datang sebagai tier berbayar kecil atau key sendiri yang Anda tempelkan. {appName} mempertahankan kedalaman kartu dan world info, menambahkan 200+ model terkini dengan satu key, dan key yang sama itu juga menjalankan coding agent Anda. Ekosistem kartu yang Anda sukai, tanpa batas tier, plus 2-in-1 di atasnya.",
         "H_CARDS": "Kedalaman kartu dan world info",
-        "P_CARDS": "{appName} mengimpor kartu <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2/v3 dan mengusung lorebook, persona, preset, group chat, dan rolling memory, jadi utak-atik yang membuat Chub dicintai juga bekerja di sini. Anda tidak menukar kedalaman demi kenyamanan.",
+        "P_CARDS": "{appName} mengimpor kartu <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2/v3 dan mengusung lorebook, persona, preset, group chat, dan rolling memory, jadi utak-atik yang membuat Chub dicintai juga bekerja di sini. Anda tidak menukar kedalaman demi kenyamanan.",
         "H_MODELS": "Model tanpa batas tier",
         "P_MODELS": "Tier Chub sendiri adalah jajaran rumahan kecil: Mercury sekitar $5 sebulan (Mistral 7B, MythoMax 13B) dan Mars sekitar $20 sebulan (finetune tanpa-sensornya), atau Anda menempelkan key eksternal untuk apa pun yang lebih besar. {appName} adalah <models>200+ model</models> dari provider besar dengan satu key, bayar sesuai pemakaian, kredit yang tidak kedaluwarsa, tier gratis. Tanpa batas 13B, tanpa akun kedua, dan Anda bisa mengimpor kartu Chub Anda langsung masuk.",
         "H_ONE_KEY": "Satu key untuk chat dan coding",
-        "P_ONE_KEY": "2-in-1-nya: key yang sama yang menjalankan character chat Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>https://api.unorouter.com/v1</c>. Chub hanya untuk role-play. {appName} adalah role-play dan gateway dev Anda dalam satu akun dan satu saldo.",
+        "P_ONE_KEY": "2-in-1-nya: key yang sama yang menjalankan character chat Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>{apiUrl}/v1</c>. Chub hanya untuk role-play. {appName} adalah role-play dan gateway dev Anda dalam satu akun dan satu saldo.",
         "H_COST": "Biaya dan key",
         "P_COST": "Dengan Chub Anda memilih tier untuk model kecil atau membayar provider langsung untuk yang bagus, dua tagihan apa pun caranya. {appName} adalah satu saldo untuk semuanya, kredit yang tidak kedaluwarsa, dan <free>tier gratis untuk memulai</free>. Satu key menjangkau model dan coding agent.",
         "H_VERDICT": "Cara memilih",
@@ -1223,15 +1269,15 @@
         "CTA": "Siap mencoba 2-in-1-nya? <register>Buat akun gratis</register> atau <chat>buka chat</chat>.",
         "META_DESCRIPTION": "Chub (Venus) adalah pustaka kartu dan obrolan dengan model bertingkat atau BYOK. {appName}: kartu dan lorebook mendalam, 200+ model, kunci untuk koding."
       },
-      "UNOROUTER_VS_MARINARA": {
+      "WANMO_VS_MARINARA": {
         "TITLE": "{appName} vs Marinara: kami memindahkan preset engine-nya ke dalam 2-in-1",
         "DESCRIPTION": "Marinara Engine adalah aplikasi role-play, visual-novel, dan game swakelola yang berdiri sendiri, dibangun di sekitar 22 agen bawaan. {appName} mengusung ide agent-pipeline yang sama dalam produk ter-hosting di mana satu key juga menjalankan coding agent Anda.",
         "AUTHOR": "Tim {appName}",
-        "INTRO": "Marinara Engine membangun salah satu sistem agen paling rapi di role-play: 22 agen bawaan, pipeline tiga-fase, dan preset engine bergaya <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>, semuanya dalam aplikasi berdiri sendiri yang Anda jalankan sendiri. Kami mempelajarinya dengan cermat dan membawa ide agent-pipeline ke dalam {appName}, lalu menempatkannya di tempat baru, sebuah produk ter-hosting di mana key yang sama juga menjalankan coding agent Anda. Jadi ini adalah penjelasan 2-dalam-1, ditulis oleh orang-orang yang menghormati engine-nya.",
+        "INTRO": "Marinara Engine membangun salah satu sistem agen paling rapi di role-play: 22 agen bawaan, pipeline tiga-fase, dan preset engine bergaya <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern>, semuanya dalam aplikasi berdiri sendiri yang Anda jalankan sendiri. Kami mempelajarinya dengan cermat dan membawa ide agent-pipeline ke dalam {appName}, lalu menempatkannya di tempat baru, sebuah produk ter-hosting di mana key yang sama juga menjalankan coding agent Anda. Jadi ini adalah penjelasan 2-dalam-1, ditulis oleh orang-orang yang menghormati engine-nya.",
         "H_ENGINE": "Preset engine-nya, dibawa serta",
         "P_ENGINE": "Bagian-bagian yang membuat Marinara kuat hidup di dalam {appName}: sebuah agent pipeline yang menjalankan helper agent di sekitar setiap generasi (kami menyertakan agen summary dan illustrator dalam langkah pre dan post berfase), bagian preset modular dengan role, posisi injeksi, depth, dan urutan, plus lorebook, trigger, dan impor kartu. Marinara menggabungkan agen model-sama ke dalam satu panggilan; {appName} justru <free>meng-race model gratis</free>, sebuah perbedaan yang disengaja, tapi kendali prompt berbasis-bagiannya sama.",
         "H_TWO_IN_ONE": "Satu key untuk chat dan coding",
-        "P_TWO_IN_ONE": "Inilah yang bukan sekadar preset engine berdiri sendiri. Key yang sama yang menyusun prompt character Anda juga mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>https://api.unorouter.com/v1</c>. Satu akun, satu saldo, character chat dan coding agent sekaligus.",
+        "P_TWO_IN_ONE": "Inilah yang bukan sekadar preset engine berdiri sendiri. Key yang sama yang menyusun prompt character Anda juga mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>{apiUrl}/v1</c>. Satu akun, satu saldo, character chat dan coding agent sekaligus.",
         "H_HOSTING": "Ter-hosting, tanpa key yang perlu diurus",
         "P_HOSTING": "{appName} ter-hosting: tidak ada yang perlu dijalankan, tidak ada key provider yang perlu dikumpulkan, karena key-nya sekaligus akunnya. Anda daftar dan langsung chat. Kedalaman engine-nya ada di situ tanpa mendirikan server atau menghubungkan provider sendiri.",
         "H_WINS": "Di mana engine khusus tetap cocok",
@@ -1242,26 +1288,26 @@
         "METHOD": "Cara kami memverifikasi: klaim Marinara Engine di sini (agen bawaan dan pipeline tiga fasenya) kami baca dari kode sumbernya sendiri, bukan dari halaman landing-nya. Saat kami bilang kami mem-port suatu ide, kami membaca kode itu terlebih dahulu.",
         "META_DESCRIPTION": "Marinara Engine adalah aplikasi permainan peran swakelola dengan 22 agen bawaan. {appName} membawa ide alur agen itu ke produk terkelola, plus pemrograman."
       },
-      "UNOROUTER_VS_LUMIVERSE": {
+      "WANMO_VS_LUMIVERSE": {
         "TITLE": "{appName} vs Lumiverse: ide memori-nya, ter-hosting, plus coding",
         "DESCRIPTION": "Lumiverse adalah suite role-play source-available yang Memory Cortex-nya (graf entitas, konsolidasi berjenjang, vault lintas-chat) adalah memori RP terdalam yang ada. {appName} mengusung ide yang sama dalam 2-dalam-1 ter-hosting di mana satu key juga menjalankan coding agent, dan gratis dipakai secara komersial.",
         "AUTHOR": "Tim {appName}",
         "INTRO": "Lumiverse mendorong memori role-play dan transparansi prompt lebih jauh dari kebanyakan: graf memori, pipeline interceptor, rincian berlabel dari setiap segmen prompt. Kami mempelajarinya dan membawa ide-ide itu ke dalam {appName}, dalam produk ter-hosting di mana key yang sama juga menjalankan coding agent Anda. Ini adalah penjelasan 2-in-1, ditulis oleh orang-orang yang mengagumi engine-nya.",
         "H_ENGINE": "Ide memori dan rincian-nya",
-        "P_ENGINE": "{appName} mengusung ide yang membuat Lumiverse menarik: memori rolling-summary dengan semantic retrieval, dan pandangan yang jelas tentang bagaimana setiap prompt disusun dari lorebook, memori, dan riwayat. Lumiverse menamai sistemnya Memory Cortex, sebuah graf entitas dengan konsolidasi berjenjang dan vault lintas-chat. Berdampingan dengan memori kami ada persona, preset, trigger, dan impor kartu <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2 dan v3.",
+        "P_ENGINE": "{appName} mengusung ide yang membuat Lumiverse menarik: memori rolling-summary dengan semantic retrieval, dan pandangan yang jelas tentang bagaimana setiap prompt disusun dari lorebook, memori, dan riwayat. Lumiverse menamai sistemnya Memory Cortex, sebuah graf entitas dengan konsolidasi berjenjang dan vault lintas-chat. Berdampingan dengan memori kami ada persona, preset, trigger, dan impor kartu <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2 dan v3.",
         "H_TWO_IN_ONE": "Satu key untuk chat dan coding",
-        "P_TWO_IN_ONE": "2-in-1 yang tidak bisa dicapai sebuah engine role-play sendirian. Key yang sama yang membangun prompt character Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>https://api.unorouter.com/v1</c>. Satu akun, satu saldo, character chat dan coding agent sekaligus.",
+        "P_TWO_IN_ONE": "2-in-1 yang tidak bisa dicapai sebuah engine role-play sendirian. Key yang sama yang membangun prompt character Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>{apiUrl}/v1</c>. Satu akun, satu saldo, character chat dan coding agent sekaligus.",
         "H_HOSTING": "Ter-hosting, tanpa beban self-host",
         "P_HOSTING": "{appName} ter-hosting: tidak ada yang perlu di-deploy, tidak ada migrasi yang perlu dijalankan, tidak ada provider yang perlu dihubungkan, karena key-nya sekaligus akunnya. Anda daftar dan langsung chat. Kedalaman memori dan prompt ada di situ tanpa mengoperasikan engine-nya sendiri.",
         "H_WINS": "Di mana engine khusus tetap unggul",
-        "P_WINS": "Kami akan berterus terang: Memory Cortex Lumiverse melangkah lebih dalam daripada milik kami. Graf entitasnya melacak karakter, tempat, dan faksi dengan penilaian salience; konsolidasi berjenjangnya meringkas arc; dan vault-nya membiarkan satu chat membaca memori chat lain. <post_unorouter_vs_risuai>Rolling summary plus retrieval kami</post_unorouter_vs_risuai> lebih sederhana. Satu catatan penting yang perlu diketahui: Lumiverse bersifat source-available, dan lisensinya melarang penggunaan komersial dan SaaS publik, jadi Anda self-host untuk penggunaan pribadi atau nirlaba saja. {appName} adalah layanan ter-hosting yang boleh Anda pakai secara komersial. Kalau engine memori self-host adalah prioritas Anda, jalankan Lumiverse.",
+        "P_WINS": "Kami akan berterus terang: Memory Cortex Lumiverse melangkah lebih dalam daripada milik kami. Graf entitasnya melacak karakter, tempat, dan faksi dengan penilaian salience; konsolidasi berjenjangnya meringkas arc; dan vault-nya membiarkan satu chat membaca memori chat lain. <post_wanmo_vs_risuai>Rolling summary plus retrieval kami</post_wanmo_vs_risuai> lebih sederhana. Satu catatan penting yang perlu diketahui: Lumiverse bersifat source-available, dan lisensinya melarang penggunaan komersial dan SaaS publik, jadi Anda self-host untuk penggunaan pribadi atau nirlaba saja. {appName} adalah layanan ter-hosting yang boleh Anda pakai secara komersial. Kalau engine memori self-host adalah prioritas Anda, jalankan Lumiverse.",
         "H_VERDICT": "Cara memilih",
         "P_VERDICT": "Ingin engine self-host dengan graf memori terkaya dan kendali total? Jalankan. Ingin ide memori dan rincian itu secara ter-hosting, dengan key yang juga menjalankan coding agent Anda? Itulah {appName}.",
         "CTA": "Siap mencoba 2-in-1-nya? <register>Buat akun gratis</register> atau <chat>buka chat</chat>.",
         "METHOD": "Cara kami memverifikasi: klaim Lumiverse di sini, termasuk bahwa Memory Cortex-nya melangkah lebih dalam daripada milik kami, kami baca dari kode sumber dan lisensinya sendiri, bukan diasumsikan. Kami lebih memilih menyatakan kekalahan yang jujur ketimbang kemenangan yang tak teruji.",
         "META_DESCRIPTION": "Memory Cortex Lumiverse adalah memori RP terdalam. {appName} membawa ide itu ke 2-dalam-1 terkelola, satu kunci juga untuk koding, gratis untuk komersial."
       },
-      "UNOROUTER_VS_LIBRECHAT": {
+      "WANMO_VS_LIBRECHAT": {
         "TITLE": "{appName} vs LibreChat: chat multi-model, ter-hosting, plus character chat",
         "DESCRIPTION": "LibreChat adalah tiruan ChatGPT yang self-host, MIT, BYOK. {appName} adalah chat multi-model ter-hosting di mana key-nya sekaligus akunnya, plus character client sungguhan, dengan satu key yang juga bisa coding.",
         "AUTHOR": "Tim {appName}",
@@ -1269,9 +1315,9 @@
         "H_HOSTED": "Self-host vs ter-hosting",
         "P_HOSTED": "LibreChat adalah perangkat lunak yang Anda deploy, jalankan, dan jaga tetap hidup, dengan key setiap provider di config Anda. {appName} adalah kebalikannya: tidak ada yang perlu di-deploy, tidak ada key provider yang perlu dikumpulkan, karena key-nya sekaligus akunnya. Anda daftar dan langsung pakai. Uptime dan routing adalah urusan kami.",
         "H_MODELS": "Multi-model yang sama, satu key",
-        "P_MODELS": "Kekuatan LibreChat adalah berganti antara GPT, Claude, Gemini, dan model lokal dalam satu thread, setelah Anda menghubungkan setiap key. {appName} memberi Anda 200+ model dengan satu key langsung siap pakai, <pricing>bayar sesuai pemakaian</pricing>, kredit yang tidak kedaluwarsa. Arahkan SDK mana pun ke <c>https://api.unorouter.com/v1</c> dan pertahankan kode Anda.",
+        "P_MODELS": "Kekuatan LibreChat adalah berganti antara GPT, Claude, Gemini, dan model lokal dalam satu thread, setelah Anda menghubungkan setiap key. {appName} memberi Anda 200+ model dengan satu key langsung siap pakai, <pricing>bayar sesuai pemakaian</pricing>, kredit yang tidak kedaluwarsa. Arahkan SDK mana pun ke <c>{apiUrl}/v1</c> dan pertahankan kode Anda.",
         "H_ONE_KEY": "Asisten, character chat, dan coding",
-        "P_ONE_KEY": "LibreChat adalah platform asisten dan developer yang serius: agen no-code, marketplace agen, Assistants API, tools MCP, code interpreter tersandbox, dan auth enterprise. Yang sama sekali tak dimilikinya adalah character chat: tidak ada character card, tidak ada lorebook, tidak ada persona, tidak ada role-play grup, tidak ada sistem makro. {appName} adalah <post_unorouter_vs_risuai>character client penuh</post_unorouter_vs_risuai>, persona, lorebook, preset, impor kartu, dan key yang sama menjalankan coding agent. Satu akun mencakup chat asisten, character chat, dan gateway dev Anda, 2-dalam-1 yang tak terjangkau oleh cakupan LibreChat yang hanya asisten.",
+        "P_ONE_KEY": "LibreChat adalah platform asisten dan developer yang serius: agen no-code, marketplace agen, Assistants API, tools MCP, code interpreter tersandbox, dan auth enterprise. Yang sama sekali tak dimilikinya adalah character chat: tidak ada character card, tidak ada lorebook, tidak ada persona, tidak ada role-play grup, tidak ada sistem makro. {appName} adalah <post_wanmo_vs_risuai>character client penuh</post_wanmo_vs_risuai>, persona, lorebook, preset, impor kartu, dan key yang sama menjalankan coding agent. Satu akun mencakup chat asisten, character chat, dan gateway dev Anda, 2-dalam-1 yang tak terjangkau oleh cakupan LibreChat yang hanya asisten.",
         "H_COST": "Biaya dan overhead",
         "P_COST": "LibreChat gratis untuk self-host, tapi Anda membayar setiap provider dan menanggung server plus waktu DevOps. {appName} adalah bayar sesuai pemakaian dalam satu saldo tanpa server yang perlu dijalankan. Di bawah skala di mana tim platform sepadan, ter-hosting biasanya lebih murah setelah Anda menghitung jam kerjanya.",
         "H_VERDICT": "Cara memilih",
@@ -1280,7 +1326,7 @@
         "METHOD": "Cara kami memverifikasi: klaim bahwa LibreChat tidak memiliki fitur chat karakter kami cek terhadap kode sumber aslinya (tidak ada character card, lorebook, atau persona di dalamnya), bukan disimpulkan dari pemosisiannya.",
         "META_DESCRIPTION": "LibreChat adalah tiruan ChatGPT yang di-host sendiri, MIT, BYOK. {appName}: obrolan multimodel terkelola dengan klien karakter, satu kunci untuk koding."
       },
-      "UNOROUTER_VS_OPEN_WEBUI": {
+      "WANMO_VS_OPEN_WEBUI": {
         "TITLE": "{appName} vs Open WebUI: 200+ model ter-hosting, tanpa Ollama, plus character chat",
         "DESCRIPTION": "Open WebUI adalah UI chat self-host yang mengutamakan Ollama, yang Anda jalankan dan Anda beri key. {appName} adalah 200+ model ter-hosting dengan satu key, tanpa infra, plus character client sungguhan, dan key-nya juga bisa coding.",
         "AUTHOR": "Tim {appName}",
@@ -1288,9 +1334,9 @@
         "H_HOSTED": "Self-host vs ter-hosting",
         "P_HOSTED": "Open WebUI Anda instal, jalankan, dan perbarui, lalu tambahkan key setiap provider di panel admin, atau jalankan model secara lokal di perangkat keras Anda sendiri. {appName} ter-hosting: tidak ada yang perlu diinstal, tidak ada Ollama yang perlu diberi asupan, tidak ada key yang perlu dikumpulkan. Key-nya sekaligus akunnya. Daftar dan langsung chat.",
         "H_MODELS": "200+ model, tanpa perangkat keras lokal",
-        "P_MODELS": "Open WebUI bersinar dengan model lokal dan key Anda sendiri, yang berarti perangkat keras dan setup Anda. {appName} memberi Anda 200+ model ter-hosting dengan satu key, bayar sesuai pemakaian, <free>tier gratis</free>, tanpa GPU yang perlu dimiliki. Arahkan SDK mana pun ke <c>https://api.unorouter.com/v1</c> dan pertahankan kode Anda.",
+        "P_MODELS": "Open WebUI bersinar dengan model lokal dan key Anda sendiri, yang berarti perangkat keras dan setup Anda. {appName} memberi Anda 200+ model ter-hosting dengan satu key, bayar sesuai pemakaian, <free>tier gratis</free>, tanpa GPU yang perlu dimiliki. Arahkan SDK mana pun ke <c>{apiUrl}/v1</c> dan pertahankan kode Anda.",
         "H_ONE_KEY": "Asisten, character chat, dan coding",
-        "P_ONE_KEY": "Open WebUI adalah platform asisten, bukan character client. Fitur Models-nya adalah preset asisten, sebuah system prompt dengan tools dan knowledge, bukan character RP; ia tidak punya lorebook, persona, greeting, atau depth injection, dan parser kartu Tavern di basis kodenya adalah dead code yang tak terpakai. {appName} menambahkan <post_unorouter_vs_sillytavern>character client sungguhan</post_unorouter_vs_sillytavern>, persona, lorebook, preset, dan impor kartu, dan key yang sama menjalankan coding agent. Satu akun untuk chat asisten, character chat, dan gateway dev Anda. Itulah 2-dalam-1 yang tak dicakup oleh asisten self-host.",
+        "P_ONE_KEY": "Open WebUI adalah platform asisten, bukan character client. Fitur Models-nya adalah preset asisten, sebuah system prompt dengan tools dan knowledge, bukan character RP; ia tidak punya lorebook, persona, greeting, atau depth injection, dan parser kartu Tavern di basis kodenya adalah dead code yang tak terpakai. {appName} menambahkan <post_wanmo_vs_sillytavern>character client sungguhan</post_wanmo_vs_sillytavern>, persona, lorebook, preset, dan impor kartu, dan key yang sama menjalankan coding agent. Satu akun untuk chat asisten, character chat, dan gateway dev Anda. Itulah 2-dalam-1 yang tak dicakup oleh asisten self-host.",
         "H_COST": "Biaya dan overhead",
         "P_COST": "Open WebUI gratis untuk dijalankan, tapi Anda memiliki server, pembaruan, dan perangkat keras untuk model lokal. {appName} adalah bayar sesuai pemakaian dalam satu saldo tanpa infra. Kecuali Anda memang menginginkan inferensi perangkat keras lokal, ter-hosting menuntut lebih sedikit dari Anda dan sering kali lebih murah setelah jam kerjanya dihitung.",
         "H_VERDICT": "Cara memilih",
@@ -1299,7 +1345,7 @@
         "METHOD": "Cara kami memverifikasi: klaim bahwa Open WebUI adalah platform asisten, bukan klien karakter, kami cek terhadap kode sumbernya; parser character-card-nya ada tetapi tidak dipakai, dan tidak ada lorebook maupun persona.",
         "META_DESCRIPTION": "Open WebUI adalah antarmuka obrolan berbasis Ollama yang di-host sendiri. {appName}: 200+ model terkelola, satu kunci, tanpa server, plus klien karakter."
       },
-      "UNOROUTER_VS_AGNAI": {
+      "WANMO_VS_AGNAI": {
         "TITLE": "{appName} vs Agnai: kedalaman RP yang sama, ter-hosting, dengan satu key",
         "DESCRIPTION": "Agnai adalah frontend RP open-source yang unggulannya adalah multiplayer sejati: beberapa manusia dan beberapa bot dalam satu chat. {appName} punya kedalaman RP satu-pengguna secara ter-hosting, di mana key-nya sekaligus akunnya dan juga menjalankan coding agent Anda.",
         "AUTHOR": "Tim {appName}",
@@ -1307,18 +1353,18 @@
         "H_HOSTED": "BYOK dijalankan sendiri vs ter-hosting",
         "P_HOSTED": "Agnai Anda siapkan lalu beri asupan engine dan key, AI Horde, OpenAI, Claude, mana pun. {appName} ter-hosting: tidak ada engine yang perlu dihubungkan, tidak ada key yang perlu dikumpulkan, karena key-nya sekaligus akunnya. Anda daftar dan langsung chat. Untuk pengalaman Agnai tanpa rintangan setup, itu menghapus satu langkah nyata.",
         "H_DEPTH": "Kedalaman role-play yang sama",
-        "P_DEPTH": "{appName} mengusung lorebook memory-book, skenario, persona, preset, group chat satu-pengguna dengan banyak bot, dan impor kartu <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>, jadi kedalaman yang disukai pengguna Agnai ada di sini. Skripting kami melangkah lebih jauh di sisi solo: bahasa makro CBS penuh, Lua, dan sistem trigger V2, sedangkan makro Agnai lebih ringan dan ia tidak punya skripting set-variable yang persisten. Kalau Anda membangun dunia dengan memory book dan skenario, bentuk yang sama bekerja di {appName}.",
+        "P_DEPTH": "{appName} mengusung lorebook memory-book, skenario, persona, preset, group chat satu-pengguna dengan banyak bot, dan impor kartu <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern>, jadi kedalaman yang disukai pengguna Agnai ada di sini. Skripting kami melangkah lebih jauh di sisi solo: bahasa makro CBS penuh, Lua, dan sistem trigger V2, sedangkan makro Agnai lebih ringan dan ia tidak punya skripting set-variable yang persisten. Kalau Anda membangun dunia dengan memory book dan skenario, bentuk yang sama bekerja di {appName}.",
         "H_ONE_KEY": "Satu key untuk chat dan coding",
-        "P_ONE_KEY": "2-in-1 yang tidak terjangkau oleh cakupan Agnai yang hanya frontend: key yang sama yang menjalankan role-play Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>https://api.unorouter.com/v1</c>. Satu akun, satu saldo, role-play dan coding agent sekaligus.",
+        "P_ONE_KEY": "2-in-1 yang tidak terjangkau oleh cakupan Agnai yang hanya frontend: key yang sama yang menjalankan role-play Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>{apiUrl}/v1</c>. Satu akun, satu saldo, role-play dan coding agent sekaligus.",
         "H_COST": "Biaya dan key",
         "P_COST": "Agnai gratis dan bersandar pada antrean AI Horde, tier ter-hosting-nya sendiri, atau key berbayar Anda sendiri per provider. {appName} adalah satu saldo lintas 200+ model, bayar sesuai pemakaian, kredit yang tidak kedaluwarsa, dengan <free>tier gratis</free>, tanpa antrean, dan tanpa dompet per provider.",
         "H_VERDICT": "Cara memilih",
-        "P_VERDICT": "Ingin RP terbuka yang dijalankan sendiri dengan multiplayer nyata untuk sebuah grup dan komputasi Horde gratis? Agnai adalah pilihannya, dan ia benar-benar jago dalam hal itu. Ingin <post_unorouter_vs_risuai>skripting satu-pengguna yang lebih dalam</post_unorouter_vs_risuai> dan 200+ model ter-hosting, dengan satu key yang juga menjalankan coding agent Anda? Itulah {appName}.",
+        "P_VERDICT": "Ingin RP terbuka yang dijalankan sendiri dengan multiplayer nyata untuk sebuah grup dan komputasi Horde gratis? Agnai adalah pilihannya, dan ia benar-benar jago dalam hal itu. Ingin <post_wanmo_vs_risuai>skripting satu-pengguna yang lebih dalam</post_wanmo_vs_risuai> dan 200+ model ter-hosting, dengan satu key yang juga menjalankan coding agent Anda? Itulah {appName}.",
         "CTA": "Siap mencoba 2-in-1-nya? <register>Buat akun gratis</register> atau <chat>buka chat</chat>.",
         "METHOD": "Cara kami memverifikasi: klaim Agnai di sini, termasuk bahwa group chat multiplayer-nya adalah keunggulan sejati yang tidak kami tandingi, kami baca dari kode sumbernya sendiri, bukan dari materi pemasarannya.",
         "META_DESCRIPTION": "Agnai adalah antarmuka RP sumber terbuka dengan mode banyak pemain. {appName} punya kedalaman RP satu pengguna, terkelola, dan kuncinya juga untuk koding."
       },
-      "UNOROUTER_VS_SPICYCHAT": {
+      "WANMO_VS_SPICYCHAT": {
         "TITLE": "{appName} vs SpicyChat: jalur mudahnya, plus kedalaman, model, dan coding",
         "DESCRIPTION": "SpicyChat adalah situs RP tanpa setup yang memori dan konteksnya dikunci di balik tier berbayar. {appName} mempertahankan awalan yang mudah tapi menambahkan 200+ model yang Anda pilih, lorebook yang mendalam, dan key yang juga menjalankan coding agent Anda.",
         "AUTHOR": "Tim {appName}",
@@ -1326,29 +1372,15 @@
         "H_EASE": "Awalan yang sama mudahnya",
         "P_EASE": "SpicyChat dicintai karena langsung jalan, tanpa proxy, tanpa config. {appName} memulai dengan cara yang sama: daftar dan langsung chat, <free>tier gratis</free>, key-nya sekaligus akunnya. Anda tidak perlu menyentuh satu pun pengaturan model untuk memulai.",
         "H_DEPTH": "Tapi dengan kedalaman nyata saat Anda menginginkannya",
-        "P_DEPTH": "SpicyChat kini punya lorebook dan Semantic Memory, tapi tier memori dan konteks yang lebih besarnya adalah upgrade berbayar (tier True Supporter-nya, sekitar $15 sebulan, adalah tempat jendela 8K dan pembuatan gambar dimulai). {appName} memberi Anda lorebook, preset, persona, group chat, trigger, dan impor kartu <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> secara default, dengan konteks yang diatur oleh model yang Anda pilih, bukan sebuah paket. Sederhana untuk memulai, mendalam saat Anda membutuhkannya, tanpa paywall memori.",
+        "P_DEPTH": "SpicyChat kini punya lorebook dan Semantic Memory, tapi tier memori dan konteks yang lebih besarnya adalah upgrade berbayar (tier True Supporter-nya, sekitar $15 sebulan, adalah tempat jendela 8K dan pembuatan gambar dimulai). {appName} memberi Anda lorebook, preset, persona, group chat, trigger, dan impor kartu <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> secara default, dengan konteks yang diatur oleh model yang Anda pilih, bukan sebuah paket. Sederhana untuk memulai, mendalam saat Anda membutuhkannya, tanpa paywall memori.",
         "H_MODELS": "Anda yang memilih model",
         "P_MODELS": "SpicyChat menjalankan model rumahannya sendiri, dengan model SpicyXL-nya yang lebih besar dicadangkan untuk tier berbayar. {appName} menjalankan 200+ dari provider besar dengan satu key, bayar sesuai pemakaian, kredit yang tidak kedaluwarsa. Berganti antara <post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay>penulis yang kuat</post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay> dan pekerja murah per chat alih-alih menerima apa pun yang sudah dipasang situs.",
         "H_ONE_KEY": "Satu key untuk chat dan coding",
-        "P_ONE_KEY": "2-in-1 yang tidak punya jawaban dari SpicyChat: key yang sama yang menjalankan role-play Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>https://api.unorouter.com/v1</c>. Satu akun untuk character chat dan coding agent. SpicyChat adalah situs RP tertutup; {appName} adalah chat, model, dan coding dengan satu key.",
+        "P_ONE_KEY": "2-in-1 yang tidak punya jawaban dari SpicyChat: key yang sama yang menjalankan role-play Anda mengarahkan <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline, atau Codex ke 200+ model via <c>{apiUrl}/v1</c>. Satu akun untuk character chat dan coding agent. SpicyChat adalah situs RP tertutup; {appName} adalah chat, model, dan coding dengan satu key.",
         "H_VERDICT": "Cara memilih",
         "P_VERDICT": "Ingin situs RP tanpa-sensor paling sederhana yang mungkin tanpa hal yang perlu dipelajari, dan Anda tidak keberatan membayar tier untuk memori lebih banyak? SpicyChat adalah itu. Ingin awalan mudah yang sama dengan pilihan model terbuka, lorebook mendalam secara default, dan key yang juga menjalankan kode? Itulah {appName}.",
         "CTA": "Siap mencoba 2-in-1-nya? <register>Buat akun gratis</register> atau <chat>buka chat</chat>.",
         "META_DESCRIPTION": "SpicyChat mengunci memori dan konteks di balik paket berbayar. {appName} tetap mudah, plus 200+ model, lorebook mendalam, dan kunci yang juga untuk koding."
-      },
-      "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
-        "TITLE": "Cara menghubungkan {appName} ke Nevika",
-        "DESCRIPTION": "Nevika menerima endpoint apa pun yang kompatibel dengan OpenAI sebagai custom proxy. Ini setup satu menitnya, model mana yang dipilih, dan dua error yang paling sering muncul.",
-        "AUTHOR": "Tim {appName}",
-        "INTRO": "<nevika>Nevika</nevika> adalah platform roleplay AI dengan memori jangka panjang dan ribuan character buatan komunitas. Ia tidak menghosting model, jadi butuh endpoint untuk mengirim prompt. Nevika membuat <setup>halaman setup untuk {appName}</setup> dengan base URL sudah terisi, jadi ini makan waktu sekitar semenit.",
-        "H_STEPS": "Setupnya",
-        "P_STEPS": "Buka <setup>halaman setup</setup>, tempel API key {appName} Anda, dan daftar model akan termuat langsung dari kami. Pilih sebuah model, simpan, lalu kirim pesan ke character mana pun untuk menguji. Base URL sudah terisi sebagai <c>https://api.unorouter.com/v1</c>. Key yang sama bekerja di SillyTavern, RisuAI, Janitor.AI, dan Chub.",
-        "H_PICKING_A_MODEL": "Model mana",
-        "P_PICKING_A_MODEL": "<c>glm-5.2</c> adalah default yang kuat untuk roleplay: ia bernalar tanpa perlu sufiks khusus, menjaga adegan panjang tetap nyambung, dan biayanya kecil. <post_free_models_aggregated>Model gratis</post_free_models_aggregated> cukup untuk uji coba pertama, tapi sifatnya berbagi dan kena rate limit, jadi pindah ke yang berbayar begitu sebuah cerita mulai berarti.",
-        "H_TROUBLESHOOTING": "Kalau ada yang rusak",
-        "P_TROUBLESHOOTING": "Daftar model kosong berarti key kemasukan spasi saat disalin. 401 berarti key salah atau sudah dicabut, jadi buat yang baru. 404 pada sebuah model berarti namanya diketik manual, bukan dipilih dari daftar. <post_how_to_connect_any_llm_to_sillytavern>Panduan penyiapan SillyTavern</post_how_to_connect_any_llm_to_sillytavern> membahas galat yang sama dengan lebih rinci.",
-        "CTA": "Siap mencoba? <register>Buat akun gratis</register> atau <models>lihat model-modelnya</models>.",
-        "META_DESCRIPTION": "Nevika menerima endpoint kompatibel OpenAI apa pun sebagai proksi kustom. Ini penyiapan satu menitnya, model yang dipilih, dan dua galat paling umum."
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "Tag server kini memangkas waktu tunggu model gratismu",
@@ -1422,7 +1454,7 @@
         "H_FREE": "Gratis atau berbayar?",
         "P_FREE": "Model gratis sudah cukup untuk sebagian besar roleplay. Batasannya ada di kecepatan, bukan kualitas: di {appName} kamu menunggu sekitar satu menit antar pesan ke model yang sama, dan beralih ke model gratis lain mereset waktu tunggunya. Bayar kalau kamu ingin sesi panjang tanpa menunggu, atau model kelas atas seperti Claude. Bayar sesuai pemakaian berarti kamu hanya mengeluarkan uang di malam-malam saat kamu benar-benar chat.",
         "H_SETUP": "Cara mengaturnya",
-        "P_SETUP": "Di Janitor AI buka API Settings, tambahkan konfigurasi, tempel <c>https://api.unorouter.com/v1/chat/completions</c> sebagai Proxy URL, model seperti <c>deepseek-v4.1-flash-1017:free</c> sebagai Model Name, dan key kamu. Simpan, lalu hard refresh halaman. <janitor>Panduan proxy Janitor AI</janitor> membahas setiap kolom dan error yang sering dialami pengguna.",
+        "P_SETUP": "Di Janitor AI buka API Settings, tambahkan konfigurasi, tempel <c>{apiUrl}/v1/chat/completions</c> sebagai Proxy URL, model seperti <c>deepseek-v4.1-flash-1017:free</c> sebagai Model Name, dan key kamu. Simpan, lalu hard refresh halaman. <janitor>Panduan proxy Janitor AI</janitor> membahas setiap kolom dan error yang sering dialami pengguna.",
         "H_PICK": "Mana yang harus dipilih",
         "P_PICK": "Mau roleplay gratis dengan model bagus dan tanpa batas harian? {appName}. Sudah bayar kredit OpenRouter? Tetap pakai itu. Hanya pakai satu model dan chat berjam-jam setiap hari? API resminya atau langganan bisa lebih murah. Apa pun pilihanmu, coba dua atau tiga model gratis dengan karakter yang sama sebelum memutuskan; perbedaan antar model lebih besar daripada perbedaan antar proxy.",
         "CTA": "Siap mencoba? <register>Buat akun gratis</register>, lalu ikuti <janitor>panduan proxy Janitor AI</janitor> atau <models>lihat model gratis</models>.",
@@ -1430,7 +1462,7 @@
         "FAQ_1_Q": "Apa itu proxy di Janitor AI?",
         "FAQ_1_A": "Proxy adalah API eksternal yang kompatibel OpenAI, tempat Janitor AI mengirim chat kamu sebagai pengganti model bawaannya. Kamu menambahkannya di API Settings dengan Proxy URL, nama model, dan API key.",
         "FAQ_2_Q": "Apakah ada proxy Janitor AI gratis?",
-        "FAQ_2_A": "Ada. {appName} menyediakan DeepSeek, GLM gratis, dan lebih dari 100 model lainnya. URL proxy-nya https://api.unorouter.com/v1/chat/completions; pilih model apa pun yang berakhiran :free.",
+        "FAQ_2_A": "Ada. {appName} menyediakan DeepSeek, GLM gratis, dan lebih dari 100 model lainnya. URL proxy-nya {apiUrl}/v1/chat/completions; pilih model apa pun yang berakhiran :free.",
         "FAQ_3_Q": "Model gratis apa yang terbaik untuk roleplay Janitor AI?",
         "FAQ_3_A": "Di antara model gratis, keluarga DeepSeek dan GLM paling baik mengikuti kartu karakter dan menjaga cerita panjang tetap koheren. Coba deepseek-v4.1-flash-1017:free dan glm-5.3-flash:free dengan karakter yang sama, lalu pakai yang kamu suka."
       },
@@ -1445,17 +1477,17 @@
         "H_GET": "Dapatkan key dalam dua menit",
         "P_GET": "<register>Buat akun</register>, cara tercepat adalah masuk dengan Google, Discord, atau GitHub. Buka halaman Tokens dan salin API key kamu. Itu saja pengaturannya: tanpa kartu, tanpa top up. Key ini bisa dipakai dengan library atau klien apa pun yang kompatibel OpenAI.",
         "H_CALL": "Panggil DeepSeek dengan key itu",
-        "P_CALL": "Atur base URL ke <c>https://api.unorouter.com/v1</c>, pakai key kamu sebagai Bearer token, dan pilih model DeepSeek gratis, misalnya <c>model: deepseek-v4.1-flash-1017:free</c> di <c>POST /v1/chat/completions</c>. Streaming dan tool call bekerja sama seperti di API OpenAI, jadi kode yang sudah ada cukup diganti base URL dan nama modelnya.",
+        "P_CALL": "Atur base URL ke <c>{apiUrl}/v1</c>, pakai key kamu sebagai Bearer token, dan pilih model DeepSeek gratis, misalnya <c>model: deepseek-v4.1-flash-1017:free</c> di <c>POST /v1/chat/completions</c>. Streaming dan tool call bekerja sama seperti di API OpenAI, jadi kode yang sudah ada cukup diganti base URL dan nama modelnya.",
         "H_LIMITS": "Batasannya",
         "P_LIMITS": "Model gratis mengizinkan sekitar satu permintaan per menit per model dan akun. Kalau lebih cepat, kamu mendapat HTTP 429 dengan header Retry-After: tunggu selama itu, atau beralih ke model gratis lain yang punya jatahnya sendiri. <docs>Dokumentasi</docs> mencantumkan semua batas dan kode error. Untuk trafik yang stabil, model DeepSeek berbayar di key yang sama mulai dari sekitar $0.16 per juta token input.",
         "H_USE": "Pakai di aplikasi kamu",
         "P_USE": "Key yang sama bisa dipakai untuk coding agent seperti Cline atau OpenCode, untuk roleplay di <janitor>Janitor AI</janitor> dan SillyTavern, dan di <chat>chat</chat> bawaan. Kamu tidak perlu key terpisah untuk tiap aplikasi atau model.",
         "CTA": "<register>Dapatkan key gratis kamu</register> dan <models>lihat model DeepSeek mana yang gratis saat ini</models>.",
-        "TLDR": "API resmi DeepSeek berbayar. Untuk memakai DeepSeek gratis, buat akun {appName}, salin API key, lalu panggil model yang berakhiran :free, seperti deepseek-v4.1-flash-1017:free, di https://api.unorouter.com/v1. Tier gratis mengizinkan sekitar satu permintaan per menit per model.",
+        "TLDR": "API resmi DeepSeek berbayar. Untuk memakai DeepSeek gratis, buat akun {appName}, salin API key, lalu panggil model yang berakhiran :free, seperti deepseek-v4.1-flash-1017:free, di {apiUrl}/v1. Tier gratis mengizinkan sekitar satu permintaan per menit per model.",
         "FAQ_1_Q": "Apakah API DeepSeek gratis?",
         "FAQ_1_A": "Tidak di platform resmi DeepSeek, yang menagih per token. {appName} menyediakan model DeepSeek secara gratis lewat model id apa pun yang berakhiran :free.",
         "FAQ_2_Q": "Bagaimana cara mendapatkan API key DeepSeek gratis?",
-        "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu pakai dengan base URL https://api.unorouter.com/v1 dan model DeepSeek gratis. Tidak perlu kartu kredit.",
+        "FAQ_2_A": "Daftar di {appName} dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu pakai dengan base URL {apiUrl}/v1 dan model DeepSeek gratis. Tidak perlu kartu kredit.",
         "FAQ_3_Q": "Apa batasan API DeepSeek gratis?",
         "FAQ_3_A": "Sekitar satu permintaan per menit per model dan akun. Permintaan yang lebih cepat mendapat HTTP 429 dengan header Retry-After; tunggu atau beralih ke model gratis lain."
       },
@@ -1468,7 +1500,7 @@
         "H_WHAT": "Apa saja yang gratis di API AI ini",
         "P_WHAT": "Setiap ID model yang berakhiran <c>:free</c> tidak dipungut biaya. Saat ini jumlahnya lebih dari 100 model chat, sekitar 30 model gambar, model embedding untuk pencarian dan RAG, serta model suara. Kapasitas gratis datang dari banyak penyedia, jadi daftarnya berubah; <models>halaman model</models> selalu menunjukkan apa yang gratis saat ini.",
         "H_START": "Cara pakai API AI gratis dalam dua menit",
-        "P_START": "<register>Buat akun</register> dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu atur base URL ke <c>https://api.unorouter.com/v1</c>. SDK OpenAI atau klien kompatibel apa pun langsung jalan tanpa diubah: kirim <c>POST /v1/chat/completions</c> dengan model seperti <c>gemini-3.8-flash:free</c>. Tidak perlu kartu kredit.",
+        "P_START": "<register>Buat akun</register> dengan Google, Discord, atau GitHub, salin key kamu dari halaman Tokens, lalu atur base URL ke <c>{apiUrl}/v1</c>. SDK OpenAI atau klien kompatibel apa pun langsung jalan tanpa diubah: kirim <c>POST /v1/chat/completions</c> dengan model seperti <c>gemini-3.8-flash:free</c>. Tidak perlu kartu kredit.",
         "H_IMAGE": "API generate gambar AI gratis",
         "P_IMAGE": "Model gambar memakai key yang sama di <c>POST /v1/images/generations</c>. <c>flux-2-dev:free</c> cocok untuk mulai, dan ada juga model gratis bergaya anime dan foto. Kamu juga bisa mencobanya tanpa kode di <image>studio gambar</image> bawaan.",
         "H_LIMITS": "Berapa batas API AI gratis?",
@@ -1476,7 +1508,7 @@
         "H_PAID": "Kapan perlu bayar",
         "P_PAID": "Bayar saat kamu butuh throughput yang stabil atau model kelas atas. Key yang sama lalu bisa mengakses model berbayar per token, mulai dari top up $1 yang tidak pernah kedaluwarsa, tanpa mengubah apa pun di kode kamu. Lihat <pricing>harga</pricing>.",
         "CTA": "<register>Dapatkan key gratis kamu</register> atau <models>lihat model gratis</models>.",
-        "TLDR": "{appName} adalah API AI gratis dengan lebih dari 150 model gratis (chat, gambar, embedding, dan suara) di balik satu key yang kompatibel OpenAI di https://api.unorouter.com/v1. Setiap model yang berakhiran :free tidak dipungut biaya, dengan sekitar satu request per menit per model.",
+        "TLDR": "{appName} adalah API AI gratis dengan lebih dari 150 model gratis (chat, gambar, embedding, dan suara) di balik satu key yang kompatibel OpenAI di {apiUrl}/v1. Setiap model yang berakhiran :free tidak dipungut biaya, dengan sekitar satu request per menit per model.",
         "FAQ_1_Q": "Apakah ada API AI gratis?",
         "FAQ_1_A": "Ada. {appName} menyediakan lebih dari 150 model gratis lewat satu key yang kompatibel OpenAI. Setiap ID model yang berakhiran :free tidak dipungut biaya; daftar dengan Google, Discord, atau GitHub, tanpa kartu.",
         "FAQ_2_Q": "Apakah ada API generate gambar AI gratis?",
@@ -1649,11 +1681,12 @@
       "Q5": "Apa yang terjadi jika penyedia gagal?",
       "A5": "{appName} me-route permintaan di beberapa penyedia dengan failover otomatis. Jika satu penyedia dibatasi rate atau turun, kami mencoba lagi terhadap upstream sehat berikutnya secara transparan.",
       "Q6": "Bisakah saya mendapatkan pengembalian dana?",
-      "A6": "Kredit prabayar yang tidak terpakai dapat dikembalikan selama 7 hari dari pembelian. Hubungi {supportEmail} untuk permintaan pengembalian dana.",
-      "Q7": "Bisakah saya menggunakan ini dengan SillyTavern, RisuAI, atau klien obrolan AI lain yang kompatibel dengan OpenAI?",
-      "A7": "Ya. Setiap paket berfungsi sebagai sumber kustom yang kompatibel dengan OpenAI di klien obrolan karakter mana pun yang besar. SillyTavern, Janitor.AI, RisuAI, dan Chub masing-masing memiliki panduan pengaturan di dokumentasi.",
+      "A6": "Kebijakan pengembalian dana menjelaskan persyaratan, tenggat, dan cara mengajukan permintaan. Untuk bantuan penagihan, hubungi {supportEmail}.",
+      "Q7": "Bagaimana cara beralih di antara empat grup perutean? (default / discount / relay / temp)",
+      "A7": "Perutean otomatis memilih grup publik termurah yang tersedia. Tentukan grup dan urutan cadangan per kunci API di dasbor atau pilih grup per permintaan dengan X-Group.",
       "Q8": "Berapa panjang sohbet atau riwayat karakter saya?",
-      "A8": "{appName} mendukung jendela konteks penuh setiap model, hingga 1J token di Gemini dan 200rb di Claude. Percakapan karakter yang panjang dan basis kode yang besar sama-sama berfungsi."
+      "A8": "{appName} mendukung jendela konteks penuh setiap model, hingga 1J token di Gemini dan 200rb di Claude. Percakapan karakter yang panjang dan basis kode yang besar sama-sama berfungsi.",
+      "TITLE": "Pricing & Billing FAQ"
     },
     "TIER": {
       "1": "Pemula",
@@ -1673,7 +1706,58 @@
     "PLANS": {
       "STEP": "Nilai terbaik"
     },
-    "DISCORD": "Butuh paket khusus? Tanya di Discord"
+    "DISCORD": "Butuh paket khusus? Tanya di Discord",
+    "FREE_BANNER": {
+      "TITLE": "Want to test your integration before topping up?",
+      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
+      "CTA": "Browse :free Models"
+    },
+    "BADGE": {
+      "ZERO_TRAIN": "Zero-Train",
+      "ZERO_TRAIN_SHORT": "Zero-Train"
+    },
+    "COMPARE": {
+      "OFFICIAL_LIST": "Official List",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "STANDARD_LIST": "Wanmo Standard",
+      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
+      "CACHE_SHORT": "Cache {price}"
+    },
+    "TIERS": {
+      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
+      "TITLE": "Match routing tiers to your workload with full transparency",
+      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
+      "DEFAULT": {
+        "NAME": "Standard Direct",
+        "BADGE": "OFFICIAL TIER",
+        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
+        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
+      },
+      "DISCOUNT": {
+        "NAME": "Discount Pool",
+        "BADGE": "BEST VALUE",
+        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
+        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
+      },
+      "RELAY": {
+        "NAME": "Resilient Relay",
+        "BADGE": "MULTI-NODE",
+        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
+        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
+      },
+      "TEMP": {
+        "NAME": "Elastic Burst",
+        "BADGE": "SPOT / BURST",
+        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
+        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
+      },
+      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
+      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
+      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
+      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
+      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
+      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+    }
   },
   "DOCS_INDEX": {
     "META": {
@@ -2009,28 +2093,6 @@
       "TS_1_DESC": "Jika Anda menetapkan model ringkasan terpisah, beri model itu jendela konteks minimal sebesar milik model utama.",
       "TS_2_DESC": "Jika pemeriksaan `/v1/models` saat mulai gagal, pastikan `model.base_url` diakhiri `/v1` dan `OPENAI_API_KEY` sudah diatur di `~/.hermes/.env`."
     },
-    "MCP": {
-      "META": {
-        "TITLE": "Panduan Penyiapan Server MCP | {appName}",
-        "DESCRIPTION": "Hubungkan klien MCP apa pun ke {appName} dengan server unorouter-mcp. Cari katalog model, periksa harga, dan mengobrol dengan model apa pun.",
-        "KEYWORDS": "server MCP, Model Context Protocol, unorouter-mcp, {appName} MCP, Claude Desktop MCP, Claude Code MCP, katalog model"
-      },
-      "BADGE": "Server MCP",
-      "TITLE": "Panduan Penyiapan Server MCP",
-      "SUBTITLE": "Beri klien MCP apa pun akses langsung ke {appName}: cari katalog model, periksa harga, dan mengobrol dengan model apa pun.",
-      "OVERVIEW_DESC": "unorouter-mcp adalah paket npm yang berjalan sebagai server MCP lewat stdio, terdaftar di registri MCP sebagai com.unorouter/mcp. Ia menyediakan tiga alat: search_models menyaring katalog langsung dan menerima opsi free_only, get_pricing mengembalikan harga resmi USD per 1M token, dan chat mengirim prompt ke model apa pun. Sumber: github.com/0-don/unorouter-mcp.",
-      "STEP_1_TITLE": "Dapatkan kunci API",
-      "STEP_1_DESC": "Buat kunci di unorouter.com/token. Server membaca UNOROUTER_API_KEY. UNOROUTER_BASE_URL adalah penggantian endpoint yang bersifat opsional.",
-      "STEP_2_TITLE": "Tambahkan server ke Claude Desktop",
-      "STEP_2_DESC": "Tambahkan blok ini ke file konfigurasi Claude Desktop Anda. npx mengambil unorouter-mcp saat pertama dijalankan, jadi tidak ada yang perlu diinstal.",
-      "STEP_3_TITLE": "Atau daftarkan di Claude Code",
-      "STEP_3_DESC": "Satu perintah mendaftarkan server beserta kunci Anda.",
-      "STEP_4_TITLE": "Gunakan alat-alatnya",
-      "STEP_4_DESC": "Minta klien Anda mencari model, membandingkan harga, atau mengirim prompt. Ia memanggil search_models, get_pricing, dan chat sesuai kebutuhan. Klien MCP apa pun yang berbicara lewat stdio bisa dipakai.",
-      "GOTCHA_1": "Model berakhiran :free tidak berbiaya dan dibatasi sekitar 1 permintaan per menit untuk masing-masing model.",
-      "GOTCHA_2": "UNOROUTER_API_KEY wajib diisi. Setel UNOROUTER_BASE_URL hanya jika ingin mengarah ke endpoint lain.",
-      "GOTCHA_3": "Klien MCP yang mengenali registri dapat memasang lewat nama registri com.unorouter/mcp alih-alih perintah npx."
-    },
     "SILLYTAVERN": {
       "META": {
         "TITLE": "Panduan Integrasi SillyTavern | {appName}",
@@ -2092,7 +2154,7 @@
     "JANITOR_AI": {
       "META": {
         "TITLE": "Panduan Proxy Janitor AI (2026): URL Gratis dan Pengaturan | {appName}",
-        "DESCRIPTION": "URL proxy: https://api.unorouter.com/v1/chat/completions. DeepSeek dan GLM gratis untuk Janitor AI, pengaturan dua menit, dan langkah muat ulang.",
+        "DESCRIPTION": "URL proxy: {apiUrl}/v1/chat/completions. DeepSeek dan GLM gratis untuk Janitor AI, pengaturan dua menit, dan langkah muat ulang.",
         "KEYWORDS": "proxy gratis Janitor AI, Janitor AI proxy gratis, proxy gratis terbaik untuk Janitor AI, URL proxy Janitor AI, proxy Janitor AI, model gratis Janitor AI, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
@@ -2140,9 +2202,9 @@
       "FAQ_3_Q": "Kenapa saya dapat \"Too many requests\" (429)?",
       "FAQ_3_A": "Model gratis hanya mengizinkan sejumlah permintaan terbatas per akun dan per model, biasanya satu per menit. Mengirim ulang langsung tidak membantu: tunggu hitung mundurnya selesai atau ganti ke model gratis lain. Model berbayar tidak punya batas per menit.",
       "FAQ_4_Q": "Apa URL proxy Janitor AI untuk {appName}?",
-      "FAQ_4_A": "https://api.unorouter.com/v1/chat/completions. Tempel URL lengkap, termasuk /v1/chat/completions, ke kolom Proxy URL, lalu refresh browser sepenuhnya.",
+      "FAQ_4_A": "{apiUrl}/v1/chat/completions. Tempel URL lengkap, termasuk /v1/chat/completions, ke kolom Proxy URL, lalu refresh browser sepenuhnya.",
       "FAQ_5_Q": "Janitor AI menampilkan \"A network error occurred\" atau \"failed to fetch\". Apa yang harus dilakukan?",
-      "FAQ_5_A": "Hampir selalu penyebabnya Proxy URL. Isinya harus persis https://api.unorouter.com/v1/chat/completions tanpa spasi, dan kotak centang ''Add /chat/completions'' di Janitor harus tetap mati. Simpan, lalu lakukan hard refresh dengan Ctrl+Shift+R. Kalau masih gagal, pastikan Model Name sama persis dengan sebuah id model.",
+      "FAQ_5_A": "Hampir selalu penyebabnya Proxy URL. Isinya harus persis {apiUrl}/v1/chat/completions tanpa spasi, dan kotak centang ''Add /chat/completions'' di Janitor harus tetap mati. Simpan, lalu lakukan hard refresh dengan Ctrl+Shift+R. Kalau masih gagal, pastikan Model Name sama persis dengan sebuah id model.",
       "FAQ_6_Q": "Kenapa Janitor AI menampilkan error 401 (Unauthorized)?",
       "FAQ_6_A": "API key kosong, salah ketik, atau dinonaktifkan. Tempel key dari halaman Kunci API {appName} persis seperti yang ditampilkan, tanpa kata Bearer, dan cek di halaman itu bahwa key masih aktif.",
       "FAQ_7_Q": "Kenapa Janitor AI menampilkan error 403 (Forbidden)?",
@@ -2197,7 +2259,7 @@
     "CHUB": {
       "META": {
         "TITLE": "Reverse Proxy Chub AI (Venus): URL dan Model Gratis | {appName}",
-        "DESCRIPTION": "Hubungkan Chub AI (Venus) ke {appName} sebagai reverse proxy: tempel https://api.unorouter.com/v1/chat/completions, pilih model gratis, lalu mengobrol.",
+        "DESCRIPTION": "Hubungkan Chub AI (Venus) ke {appName} sebagai reverse proxy: tempel {apiUrl}/v1/chat/completions, pilih model gratis, lalu mengobrol.",
         "KEYWORDS": "Chub AI, Venus AI, reverse proxy Chub, {appName} Chub, obrolan karakter AI, API kompatibel OpenAI, pengaturan Chub OpenAI"
       },
       "BADGE": "Chub / Venus",
@@ -2298,7 +2360,7 @@
       "STEP_3_TITLE": "Opsional: variabel lingkungan Docker",
       "STEP_3_DESC": "Swa-hosting: setel variabel lingkungan OpenAI saat kontainer berjalan.",
       "TS_1_DESC": "Untuk mempertahankan OpenAI bawaan bersama {appName}, gunakan Add Custom Provider, bukan variabel lingkungan OpenAI.",
-      "TS_2_DESC": "Provider ID harus huruf kecil. unorouter berfungsi, UnoRouter tidak."
+      "TS_2_DESC": "Provider ID harus huruf kecil. wanmo berfungsi, Wanmo tidak."
     },
     "ANYTHINGLLM": {
       "META": {
@@ -2458,7 +2520,6 @@
       "STEP_4_TITLE": "Pilih model",
       "STEP_4_DESC": "Buka pemilih model lalu beralih ke model baru Anda. Adapter menangani streaming dan pemanggilan alat.",
       "GOTCHA_1": "OpenCode tidak memiliki penemuan model langsung untuk penyedia yang kompatibel dengan OpenAI. Setiap model yang Anda inginkan harus dicantumkan di blok \"models\" dengan id persis.",
-      "GOTCHA_2": "Jangan menamai kunci penyedia hanya \"unorouter\". Id itu sudah ada di registri models.dev, dan OpenCode akan memakai daftar mereka alih-alih daftar Anda sehingga model terbaru hilang. Akhiran \"-live\" di atas menghindari benturan itu.",
       "GOTCHA_3": "Gunakan id model yang persis dari katalog {appName}. Hapus awalan penyedia yang ikut tersalin, dan pertahankan akhiran :free bila id memilikinya.",
       "GOTCHA_4": "Kunci penyedia khusus tanpa blok \"models\" memuat nol model, sehingga penyedia hilang sepenuhnya dari pemilih."
     },
@@ -2589,30 +2650,6 @@
     },
     "COPY_LINK": "Salin tautan ke bagian ini",
     "LINK_COPIED": "Tautan disalin",
-    "NEVIKA": {
-      "META": {
-        "TITLE": "Panduan Integrasi Nevika | {appName}",
-        "DESCRIPTION": "Hubungkan Nevika ke {appName} sebagai proxy kustom untuk roleplay AI. Tempel kunci Anda di halaman pengaturan yang sudah terisi, lalu pilih model, termasuk gratis.",
-        "KEYWORDS": "Nevika, custom proxy Nevika, API key Nevika, {appName} Nevika, roleplay AI, chat character"
-      },
-      "BADGE": "Nevika",
-      "TITLE": "Panduan Integrasi Nevika",
-      "SUBTITLE": "Hubungkan {appName} ke Nevika lewat pengaturan Custom Proxy-nya.",
-      "OVERVIEW_DESC": "Nevika adalah platform roleplay AI dengan memori jangka panjang dan ribuan karakter komunitas. Ia menerima endpoint apa pun yang kompatibel dengan OpenAI sebagai proxy kustom, dan menyediakan halaman penyiapan {appName} dengan base URL yang sudah terisi, jadi Anda tinggal menempel kunci dan memilih model.",
-      "STEP_1_TITLE": "Ambil API key Anda",
-      "STEP_1_DESC": "Buat kunci API {appName} di dasbor Anda lalu salin. Rahasiakan kunci itu; siapa pun yang memilikinya bisa menghabiskan saldo Anda.",
-      "STEP_2_TITLE": "Buka halaman setup Nevika",
-      "STEP_2_DESC": "Buka nevika.eu/tutorial/custom-proxy/unorouter. Halaman {appName} milik Nevika sudah berisi base URL yang terisi otomatis.",
-      "STEP_3_TITLE": "Tempel key Anda",
-      "STEP_3_DESC": "Tempel kunci ke kolom API Key. Daftar model dimuat dari {appName}, jadi Anda tidak perlu mengetik nama model.",
-      "STEP_4_TITLE": "Pilih model dan uji",
-      "STEP_4_DESC": "Pilih model dari daftar, simpan, lalu kirim pesan pada karakter mana saja untuk mengujinya.",
-      "TS_1_DESC": "Jika daftar model tetap kosong, pastikan base URL berakhir di /v1 dan kuncinya tidak mengandung spasi tersisa.",
-      "TS_2_DESC": "401 berarti key salah atau sudah dicabut. Buat key baru lalu tempel lagi.",
-      "GOTCHA_1": "Pilih model dari dropdown yang termuat alih-alih mengetiknya. Nama yang diketik manual dan tidak sama persis akan menghasilkan 404.",
-      "GOTCHA_2": "Model gratis dipakai bersama dan dibatasi lajunya, jadi lebih cocok untuk pengujian daripada sesi panjang. Beralihlah ke model berbayar saat cerita Anda penting.",
-      "GOTCHA_3": "Untuk roleplay, glm-5.2 sudah bernalar secara bawaan. Menambahkan -thinking hanya mengunci perilaku yang sudah dimilikinya."
-    },
     "CURSOR": {
       "META": {
         "TITLE": "Panduan Pengaturan Cursor | {appName}",
@@ -2677,27 +2714,6 @@
       "STEP_4_DESC": "Matikan Use Responses API pada node OpenAI Chat Model agar node memanggil Chat Completions, yang didukung setiap model obrolan {appName}.",
       "GOTCHA_1": "Operasi Message a Model pada node aplikasi OpenAI selalu memanggil Responses API, yang tidak dilayani sebagian besar model {appName}. Gunakan AI Agent atau Basic LLM Chain dengan OpenAI Chat Model sebagai gantinya.",
       "GOTCHA_2": "Alat OpenAI bawaan seperti Web Search, File Search, dan Code Interpreter memerlukan Responses API dan tidak berfungsi di sini. Alat yang Anda hubungkan ke node AI Agent berfungsi dengan model apa pun yang mendukung pemanggilan alat."
-    },
-    "DIFY": {
-      "META": {
-        "TITLE": "Panduan Pengaturan Dify | {appName}",
-        "DESCRIPTION": "Hubungkan Dify ke {appName} lewat plugin Marketplace atau penyedia OpenAI-API-compatible. Tambahkan kunci dan model, aktifkan tool call, lalu gunakan di aplikasi.",
-        "KEYWORDS": "Dify, penyedia model Dify, Dify OpenAI-API-compatible, plugin Dify, LLM kustom Dify, {appName} Dify"
-      },
-      "BADGE": "Dify",
-      "TITLE": "Panduan Pengaturan Dify",
-      "SUBTITLE": "Tambahkan {appName} ke Dify dengan plugin marketplace atau sebagai model OpenAI-API-compatible.",
-      "OVERVIEW_DESC": "Dify menawarkan dua cara. Plugin {appName} hanya memerlukan kunci Anda dan sudah dilengkapi model siap pakai. Penyedia OpenAI-API-compatible menerima satu model sekaligus dengan pengaturannya sendiri.",
-      "STEP_1_TITLE": "Pasang plugin {appName}",
-      "STEP_1_DESC": "Buka Plugins, cari {appName} di Marketplace lalu pasang, atau pasang dari halaman marketplace-nya.",
-      "STEP_2_TITLE": "Tambahkan kunci Anda",
-      "STEP_2_DESC": "Buka Model Provider (di bawah Settings atau Integrations, tergantung versi Dify Anda), cari {appName} dan tempel kunci API Anda. Untuk model yang tidak tercantum, klik Add Model dan masukkan id-nya.",
-      "STEP_3_TITLE": "Atau gunakan OpenAI-API-compatible",
-      "STEP_3_DESC": "Sebagai gantinya, pasang penyedia OpenAI-API-compatible, klik Add Model pada kartunya, lalu isi kolom berikut. Atur Function Call Type ke Tool Call untuk agen, dan aktifkan Vision Support hanya untuk model yang menerima gambar.",
-      "STEP_4_TITLE": "Atur model default",
-      "STEP_4_DESC": "Di bawah Default Models di kanan atas Model Provider, pilih model {appName} sebagai System Reasoning Model, lalu gunakan di aplikasi Anda.",
-      "GOTCHA_1": "Hanya pemilik dan admin workspace yang dapat menambahkan penyedia model.",
-      "GOTCHA_2": "Penyedia OpenAI-API-compatible tidak membaca daftar model dan tidak mendeteksi kemampuan. Tambahkan setiap model secara manual dan atur sendiri ukuran konteks serta fiturnya."
     },
     "JAN": {
       "META": {
@@ -2783,6 +2799,7 @@
     }
   },
   "FOOTER": {
+    "SOURCE_CODE": "Kode sumber",
     "PRODUCT": "Produk",
     "MODELS": "Model",
     "PRICING": "Harga",
@@ -2958,20 +2975,17 @@
     "LAST_UPDATED": "Terakhir Diperbarui: 14 Oktober 2026",
     "META": {
       "TITLE": "Informasi Hukum - {appName}",
-      "DESCRIPTION": "Informasi hukum {appName}: penyedia, alamat, kontak, dan nomor identifikasi PPN sesuai § 5 DDG.",
-      "KEYWORDS": "informasi hukum, impressum, penyedia {appName}, kontak, nomor PPN"
+      "DESCRIPTION": "Informasi operator dan kontak {appName}.",
+      "KEYWORDS": "Informasi Hukum, Operator, {appName}"
     },
-    "INTRO": "Informasi hukum ini mengidentifikasi penyedia {appDomain}. Penyedia adalah usaha perseorangan dan tidak terdaftar dalam daftar perusahaan.",
-    "PROVIDER_TITLE": "Informasi sesuai § 5 DDG",
-    "PROVIDER_CONTENT": "{legalName}, beroperasi sebagai {appName} (usaha perseorangan)\n{legalAddress}\nGermany",
+    "INTRO": "Informasi operator dan kontak {appName}.",
+    "PROVIDER_TITLE": "Operator",
+    "PROVIDER_CONTENT": "{operator}",
+    "PROVIDER_PENDING": "Rincian operator sedang menunggu tinjauan hukum.",
     "CONTACT_TITLE": "Kontak",
-    "CONTACT_CONTENT": "Email: {supportEmail}\nDiscord: {discordUrl}",
+    "CONTACT_CONTENT": "{supportEmail}",
     "VAT_TITLE": "Nomor PPN",
-    "VAT_CONTENT": "Nomor identifikasi PPN sesuai § 27a Undang-Undang PPN Jerman (UStG): {vatId}",
-    "RESPONSIBLE_TITLE": "Penanggung jawab konten sesuai § 18 ayat 2 MStV",
-    "RESPONSIBLE_CONTENT": "{legalName}\n{legalAddress}\nGermany",
-    "DISPUTE_TITLE": "Penyelesaian sengketa konsumen",
-    "DISPUTE_CONTENT": "Kami tidak bersedia dan tidak berkewajiban untuk berpartisipasi dalam prosedur penyelesaian sengketa di hadapan badan arbitrase konsumen.",
+    "VAT_CONTENT": "{vatId}",
     "CONTACT_FORM_LINK": "Formulir kontak"
   },
   "MAIN": {
@@ -3073,7 +3087,8 @@
     "TOGGLE_COLUMNS": "Tampilkan atau sembunyikan kolom",
     "TOGGLE_THEME": "Ganti tema",
     "SWITCH_LANGUAGE": "Ganti bahasa",
-    "DRAG_TO_REORDER": "Seret untuk mengurutkan"
+    "DRAG_TO_REORDER": "Seret untuk mengurutkan",
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3138,7 +3153,8 @@
       "SENDING": "Mengirim...",
       "RESEND": "Kirim Ulang",
       "RESEND_IN": "Kirim ulang dalam {seconds}d",
-      "FAILED": "Gagal mengirim kode verifikasi"
+      "FAILED": "Gagal mengirim kode verifikasi",
+      "UNAVAILABLE": "Verification is unavailable. Please try again later."
     },
     "ENUM": {
       "ROOT": "Root",
@@ -3835,6 +3851,7 @@
       "ACTIVE": "Aktif",
       "EXPIRED": "Kedaluwarsa",
       "SUBSCRIBE_NOW": "Berlangganan sekarang",
+      "SUBSCRIBE_WITH": "Berlangganan dengan {method}",
       "VALIDITY": "Validitas",
       "MONTH": "Bulan",
       "MONTHS": "Bulan",
@@ -3863,6 +3880,11 @@
     },
     "TOPUP": {
       "ACTUAL_PAYMENT": "Pembayaran sebenarnya",
+      "LANTU": "Lantu (WeChat Pay)",
+      "SCAN_TO_PAY": "Pindai kode QR dengan WeChat untuk membayar",
+      "MIN_AMOUNT": "Jumlah minimum {amount}",
+      "VIEW_QUOTE": "Lihat jumlah pembayaran",
+      "FETCHING_QUOTE": "Menghitung jumlah pembayaran…",
       "SAVE": "Simpan",
       "CUSTOM_AMOUNT": "Jumlah khusus",
       "PAY": "Bayar",
@@ -4488,7 +4510,7 @@
       "BASE_URL": "URL endpoint",
       "API_KEY": "Kunci API",
       "TOKENIZER": "Tokenizer",
-      "PROXY": "Teruskan lewat UnoRouter",
+      "PROXY": "Teruskan lewat Wanmo",
       "PROXY_HINT": "Hanya perlu jika penyedia memblokir permintaan dari browser. Selain itu biarkan mati: browsermu langsung terhubung ke penyedia. Jika aktif, permintaan dan kuncimu lewat server kami, yang tidak pernah menyimpannya.",
       "TOKENIZER_AUTO": "Otomatis (cocokkan nama)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
@@ -4536,7 +4558,7 @@
       "MODEL_SETTINGS": "Pengaturan model",
       "MANAGE": "Kelola penyedia",
       "ADVANCED": "Lanjutan",
-      "RETRY_PROXY": "Coba lagi lewat UnoRouter"
+      "RETRY_PROXY": "Coba lagi lewat Wanmo"
     },
     "JS_PLUGIN": {
       "TITLE": "Plugin",
@@ -4556,7 +4578,7 @@
       "SCRIPT": "Kode",
       "SCRIPT_PLACEHOLDER": "uno.registerHandler('output', (text) => text.toUpperCase());",
       "SCRIPT_HINT": "Berjalan di lingkungan terisolasi tanpa akses ke obrolan, berkas, atau cookie Anda. Permintaan jaringan melewati host.",
-      "SUMMARY_UNO": "Plugin UnoRouter, aktif",
+      "SUMMARY_NATIVE": "Plugin Wanmo, aktif",
       "SUMMARY_JANITOR": "Skrip JanitorAI, aktif",
       "SUMMARY_PERCHANCE": "Kode karakter Perchance, aktif",
       "SUMMARY_DISABLED": "Nonaktif",
@@ -4584,7 +4606,7 @@
     "DISCORD_CTA": "Butuh preset atau bingung? Tanya di Discord",
     "TRUNCATED_BEFORE_TEXT": "Batas keluaran tercapai saat model masih menalar, sehingga tidak ada balasan yang ditulis. Naikkan token maksimum atau matikan penalaran untuk model ini.",
     "LOCAL_ONLY_NOTICE": "Obrolan Anda tetap di perangkat ini. Kami tidak pernah melihatnya dan tidak menyimpan salinan, jadi cadangkan sendiri.",
-    "DB_HELD": "Tab lain, atau halaman yang baru saja ditutup, masih memegang basis data lokal sehingga obrolan tidak dapat dimuat. Tutup tab UnoRouter lainnya, atau keluar dari peramban lalu buka kembali, kemudian coba lagi.",
+    "DB_HELD": "Tab lain, atau halaman yang baru saja ditutup, masih memegang basis data lokal sehingga obrolan tidak dapat dimuat. Tutup tab Wanmo lainnya, atau keluar dari peramban lalu buka kembali, kemudian coba lagi.",
     "DB_HELD_DOWNLOAD": "Unduh berkas basis data mentah",
     "DB_EMPTIED": "Obrolan Anda tidak termuat: perangkat ini punya obrolan, tetapi basis data lokal terbuka dalam keadaan kosong. Setelah melanjutkan, pulihkan cadangan terbaru Anda lewat Alat, Basis data, Impor file SQLite. Jika Anda sendiri yang menghapus semuanya, lanjutkan saja.",
     "DB_EMPTIED_CONTINUE": "Lanjutkan dengan basis data kosong",
@@ -5003,8 +5025,8 @@
     "CARD_IMPORT_UNSUPPORTED": "Situs itu belum didukung. Tanyakan di Discord dan kami akan melihatnya.",
     "CARD_IMPORT_FETCH_FAILED": "Tidak dapat mengunduh karakter ini. Silakan coba lagi.",
     "PRESET_RISUP": "RisuAI mengacak berkas .risup sehingga hanya RisuAI yang bisa membacanya. Di RisuAI, ekspor preset sebagai JSON lalu impor berkas itu.",
-    "PRESET_NOT_JSON": "Berkas ini bukan preset yang bisa kami baca. Preset adalah berkas JSON dari unorouter, SillyTavern, atau RisuAI.",
-    "PRESET_UNRECOGNIZED": "JSON ini tidak tampak seperti preset. Ekspor ulang dari unorouter, SillyTavern, atau RisuAI.",
+    "PRESET_NOT_JSON": "Berkas ini bukan preset yang bisa kami baca. Preset adalah berkas JSON dari Wanmo, SillyTavern, atau RisuAI.",
+    "PRESET_UNRECOGNIZED": "JSON ini tidak tampak seperti preset. Ekspor ulang dari Wanmo, SillyTavern, atau RisuAI.",
     "CARD_IMPORT_LOREBOOK_PRIVATE": "Penulis merahasiakan lorebook ini, jadi tidak dapat diunduh",
     "CARD_IMPORT_SCRIPTS_PRIVATE": "Pembuat menjadikan skrip ini privat, jadi tidak bisa diimpor. Efeknya dipulihkan ke lorebook bila memungkinkan",
     "UNEXPECTED_ERROR": "Terjadi error tak terduga",
@@ -6280,7 +6302,7 @@
     "INDEX": {
       "META": {
         "TITLE": "Dokumentasi API {appName}: Mulai Cepat, Kunci API, URL Dasar",
-        "DESCRIPTION": "Dapatkan kunci API {appName}, atur URL dasar https://api.unorouter.com/v1, lalu kirim permintaan. Model, harga, batas laju, kode galat, dan penagihan.",
+        "DESCRIPTION": "Dapatkan kunci API {appName}, atur URL dasar {apiUrl}/v1, lalu kirim permintaan. Model, harga, batas laju, kode galat, dan penagihan.",
         "KEYWORDS": "API {appName}, panduan cepat, batas laju, kode kesalahan, penagihan, harga, model gratis"
       },
       "TITLE": "Panduan Platform",
@@ -6666,7 +6688,7 @@
       "LEVEL_REWARD_CELL": "${amount}",
       "H_INVITES": "Mengundang anggota",
       "P_INVITES_1": "Kredit undangan ditentukan oleh tautan mana yang dipakai anggota baru. Discord melaporkan kode itu ke bot saat orang bergabung, dan bot membayar pembuat tautannya.",
-      "P_INVITES_VANITY": "Tautan vanity (discord.gg/unorouterai) tidak punya pembuat, jadi undangan lewat tautan itu tidak pernah dikreditkan. Buat tautan undangan Anda sendiri.",
+      "P_INVITES_VANITY": "Tautan vanity tidak punya pembuat, jadi undangan lewat tautan itu tidak pernah dikreditkan. Buat tautan undangan Anda sendiri.",
       "P_INVITES_2": "Klik kanan nama server atau salah satu kanal lalu pilih Undang ke Kanal (Undang Orang di servernya). Di dialog, buka Edit tautan undangan, atur agar tidak pernah kedaluwarsa dengan penggunaan tak terbatas, lalu salin.",
       "ALT_INVITE_MENU": "Menu klik kanan Discord dengan Undang ke Kanal disorot",
       "P_INVITES_3": "Dua kasus lain tidak dibayar: bergabung ulang setelah keluar, dan bergabung yang bisa dijelaskan sama kuatnya oleh dua tautan Anda. Tautan bot situs listing tidak pernah dikreditkan."
@@ -6724,7 +6746,7 @@
     "PUSH_PROMPT_DESCRIPTION": "Dapatkan peringatan penurunan harga dan ketersediaan meski tab ini ditutup.",
     "PUSH_PROMPT_CONFIRM": "Aktifkan",
     "PUSH_PROMPT_CANCEL": "Nanti saja",
-    "PUSH_IOS_HINT": "Di iPhone atau iPad, tambahkan UnoRouter ke Layar Utama dulu (Bagikan, lalu Tambah ke Layar Utama), kemudian aktifkan notifikasi dari aplikasi yang terpasang.",
+    "PUSH_IOS_HINT": "Di iPhone atau iPad, tambahkan Wanmo ke Layar Utama dulu (Bagikan, lalu Tambah ke Layar Utama), kemudian aktifkan notifikasi dari aplikasi yang terpasang.",
     "EVENT": {
       "MODEL_ONLINE": "{model} kembali online",
       "MODEL_ONLINE_BODY": "Tersedia lagi dengan tarif {ratio}x",

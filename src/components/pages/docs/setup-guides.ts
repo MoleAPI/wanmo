@@ -106,7 +106,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
           value: `endpoints:
   custom:
     - name: '${env.appName}'
-      apiKey: '\${UNOROUTER_API_KEY}'
+      apiKey: '\${WANMO_API_KEY}'
       baseURL: '${env.apiUrl}/v1'
       models:
         fetch: true
@@ -119,7 +119,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         bodyKey: "DOCS.LIBRECHAT.STEP_2_DESC",
         code: {
           lang: "bash",
-          value: `UNOROUTER_API_KEY=YOUR_API_KEY`,
+          value: `WANMO_API_KEY=YOUR_API_KEY`,
         },
       },
       {
@@ -207,7 +207,7 @@ OpenAI API Key: YOUR_API_KEY`,
         code: {
           lang: "text",
           value: `Provider Name: ${env.appName}
-Provider ID: unorouter
+Provider ID: wanmo
 Request Format (SDK Type): openai
 Proxy URL: ${env.apiUrl}/v1
 API Key: YOUR_API_KEY`,
@@ -746,57 +746,6 @@ Base URL: ${env.apiUrl}/v1`,
     gotchaKeys: ["DOCS.N8N.GOTCHA_1", "DOCS.N8N.GOTCHA_2"],
   },
   {
-    slug: "dify",
-    href: { pathname: "/docs/integrations/[slug]", params: { slug: "dify" } },
-    i18nPrefix: "DOCS.DIFY",
-    kind: "general",
-    category: "general",
-    titleKey: "DOCS.DIFY.TITLE",
-    subtitleKey: "DOCS.DIFY.SUBTITLE",
-    badgeKey: "DOCS.DIFY.BADGE",
-    iconKey: "dify",
-    color: guideColor("blue"),
-    baseUrl: `${env.apiUrl}/v1`,
-    compatibility: {
-      chatCompletions: true,
-      streaming: true,
-      toolCalling: true,
-    },
-    recommendedModels: [],
-    steps: [
-      {
-        titleKey: "DOCS.DIFY.STEP_1_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_1_DESC",
-        code: {
-          lang: "text",
-          value: "https://marketplace.dify.ai/plugins/unorouter/unorouter",
-        },
-      },
-      {
-        titleKey: "DOCS.DIFY.STEP_2_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_2_DESC",
-      },
-      {
-        titleKey: "DOCS.DIFY.STEP_3_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_3_DESC",
-        code: {
-          lang: "text",
-          value: `Model Name: ${FREE_GUIDE_MODEL}
-API Key: YOUR_API_KEY
-API Base URL: ${env.apiUrl}/v1
-Model context size: 128000
-Upper bound for max tokens: 16000
-Function Call Type: Tool Call`,
-        },
-      },
-      {
-        titleKey: "DOCS.DIFY.STEP_4_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_4_DESC",
-      },
-    ],
-    gotchaKeys: ["DOCS.DIFY.GOTCHA_1", "DOCS.DIFY.GOTCHA_2"],
-  },
-  {
     slug: "sillytavern",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -1107,54 +1056,6 @@ Function Call Type: Tool Call`,
     ],
   },
   {
-    slug: "nevika",
-    href: { pathname: "/docs/integrations/[slug]", params: { slug: "nevika" } },
-    i18nPrefix: "DOCS.NEVIKA",
-    kind: "rp",
-    category: "roleplay",
-    titleKey: "DOCS.NEVIKA.TITLE",
-    subtitleKey: "DOCS.NEVIKA.SUBTITLE",
-    badgeKey: "DOCS.NEVIKA.BADGE",
-    iconKey: "nevika",
-    logoSrc: "/images/icons/nevika.png",
-    color: guideColor("violet"),
-    baseUrl: `${env.apiUrl}/v1`,
-    apiPath: "/chat/completions",
-    compatibility: {
-      chatCompletions: true,
-      streaming: true,
-    },
-    recommendedModels: [],
-    steps: [
-      {
-        titleKey: "DOCS.NEVIKA.STEP_1_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_1_DESC",
-      },
-      {
-        titleKey: "DOCS.NEVIKA.STEP_2_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_2_DESC",
-      },
-      {
-        titleKey: "DOCS.NEVIKA.STEP_3_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_3_DESC",
-        code: {
-          lang: "text",
-          value: `API Base URL: ${env.apiUrl}/v1
-API Key: YOUR_API_KEY`,
-        },
-      },
-      {
-        titleKey: "DOCS.NEVIKA.STEP_4_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_4_DESC",
-      },
-    ],
-    gotchaKeys: [
-      "DOCS.NEVIKA.GOTCHA_1",
-      "DOCS.NEVIKA.GOTCHA_2",
-      "DOCS.NEVIKA.GOTCHA_3",
-    ],
-  },
-  {
     slug: "agnai",
     href: { pathname: "/docs/integrations/[slug]", params: { slug: "agnai" } },
     i18nPrefix: "DOCS.AGNAI",
@@ -1274,7 +1175,6 @@ __FREE_MODEL_KEYS__
     ],
     gotchaKeys: [
       "DOCS.OPENCODE.GOTCHA_1",
-      "DOCS.OPENCODE.GOTCHA_2",
       "DOCS.OPENCODE.GOTCHA_3",
       "DOCS.OPENCODE.GOTCHA_4",
     ],
@@ -1773,10 +1673,10 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
           lang: "toml",
           value: `# ~/.codex/config.toml
 model = "YOUR_MODEL_ID"
-model_provider = "unorouter"
+model_provider = "wanmo"
 
-[model_providers.unorouter]
-name = "UnoRouter"
+[model_providers.wanmo]
+name = "Wanmo"
 base_url = "${env.apiUrl}/v1"
 wire_api = "responses"
 env_key = "OPENAI_API_KEY"`,
@@ -1802,10 +1702,10 @@ env_key = "OPENAI_API_KEY"`,
           lang: "toml",
           value: `# ~/.codex/config.toml
 model = "YOUR_MODEL_ID"
-model_provider = "unorouter"
+model_provider = "wanmo"
 
-[model_providers.unorouter]
-name = "UnoRouter"
+[model_providers.wanmo]
+name = "Wanmo"
 base_url = "${env.apiUrl}/v1"
 wire_api = "responses"
 experimental_bearer_token = "YOUR_API_KEY"`,
@@ -2048,70 +1948,6 @@ export OPENAI_API_KEY="YOUR_API_KEY"
 
 hermes --tui`,
     },
-  },
-  {
-    slug: "mcp",
-    href: { pathname: "/docs/integrations/[slug]", params: { slug: "mcp" } },
-    i18nPrefix: "DOCS.MCP",
-    kind: "cli",
-    category: "cli",
-    titleKey: "DOCS.MCP.TITLE",
-    subtitleKey: "DOCS.MCP.SUBTITLE",
-    badgeKey: "DOCS.MCP.BADGE",
-    iconKey: "mcp",
-    color: guideColor("purple"),
-    baseUrl: `${env.apiUrl}/v1`,
-    compatibility: {
-      chatCompletions: true,
-    },
-    recommendedModels: [],
-    steps: [
-      {
-        titleKey: "DOCS.MCP.STEP_1_TITLE",
-        bodyKey: "DOCS.MCP.STEP_1_DESC",
-        code: {
-          lang: "bash",
-          value: `UNOROUTER_API_KEY=YOUR_API_KEY
-UNOROUTER_BASE_URL=${env.apiUrl}`,
-        },
-      },
-      {
-        titleKey: "DOCS.MCP.STEP_2_TITLE",
-        bodyKey: "DOCS.MCP.STEP_2_DESC",
-        code: {
-          lang: "json",
-          value: `{
-  "mcpServers": {
-    "unorouter": {
-      "command": "npx",
-      "args": ["-y", "unorouter-mcp"],
-      "env": { "UNOROUTER_API_KEY": "YOUR_API_KEY" }
-    }
-  }
-}`,
-        },
-      },
-      {
-        titleKey: "DOCS.MCP.STEP_3_TITLE",
-        bodyKey: "DOCS.MCP.STEP_3_DESC",
-        code: {
-          lang: "bash",
-          value:
-            "claude mcp add unorouter -e UNOROUTER_API_KEY=YOUR_API_KEY -- npx -y unorouter-mcp",
-        },
-      },
-      {
-        titleKey: "DOCS.MCP.STEP_4_TITLE",
-        bodyKey: "DOCS.MCP.STEP_4_DESC",
-        code: {
-          lang: "text",
-          value: `search_models  filter the live catalog (free_only option)
-get_pricing    USD list prices per 1M tokens
-chat           send a prompt to any model`,
-        },
-      },
-    ],
-    gotchaKeys: ["DOCS.MCP.GOTCHA_1", "DOCS.MCP.GOTCHA_2", "DOCS.MCP.GOTCHA_3"],
   },
 ];
 

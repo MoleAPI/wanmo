@@ -74,7 +74,8 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
     (state.rpDialog !== null && data.menu[state.rpDialog]?.icon) || "database";
 
   return (
-    <div className="bg-card border-border flex h-104 w-full overflow-hidden rounded-xl border font-sans shadow-2xl">
+    // No frame of its own: chat-section wraps it in the terminal window.
+    <div className="bg-card flex h-104 w-full overflow-hidden font-sans">
       <div className="border-border/60 bg-muted/30 hidden w-40 shrink-0 flex-col border-r p-2.5 sm:flex">
         <div className="mb-3 flex items-center gap-1.5 px-1">
           <LogoImage width={16} height={16} className="h-4 w-4" />
@@ -84,7 +85,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
           data-demo="newChat"
           className={`mb-2 flex items-center gap-1.5 rounded border px-2 py-1.5 transition-colors ${
             state.isNewChat
-              ? "text-foreground border-cyan-500/50 bg-cyan-500/10"
+              ? "text-foreground border-primary/50 bg-primary/10"
               : "border-border/50 bg-background/60 text-muted-foreground"
           }`}
         >

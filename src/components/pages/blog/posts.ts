@@ -1,17 +1,13 @@
 import { standardPost } from "@/components/pages/blog/post-sections";
-import { AgentReadyContent } from "@/components/pages/blog/posts/2026-04-25-agent-ready-content";
 import { ClaudeAuthenticityContent } from "@/components/pages/blog/posts/2026-04-26-claude-authenticity-content";
 import { SixInputImageModelsContent } from "@/components/pages/blog/posts/2026-05-18-six-input-image-models-content";
 import { DiscordCommunityContent } from "@/components/pages/blog/posts/2026-06-04-discord-community-content";
 import { FreeModelsAggregatedContent } from "@/components/pages/blog/posts/2026-06-08-free-models-aggregated-content";
-import { FeaturedOnContent } from "@/components/pages/blog/posts/2026-06-12-featured-on-content";
 import { OpenSourceOpenrouterAlternativeContent } from "@/components/pages/blog/posts/2026-07-10-open-source-openrouter-alternative-content";
-import { HowToConnectUnorouterToNevikaContent } from "@/components/pages/blog/posts/2026-08-01-how-to-connect-unorouter-to-nevika-content";
 import { ServerTagCutsFreeModelWaitContent } from "@/components/pages/blog/posts/2026-08-19-server-tag-cuts-free-model-wait-content";
 import { AiModelVerifierContent } from "@/components/pages/blog/posts/2026-09-03-ai-model-verifier-content";
 import { ConsentForFreeModelsContent } from "@/components/pages/blog/posts/2026-10-16-consent-for-free-models-content";
 import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10-21-consent-per-provider-content";
-import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
 import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
 import { BLOG_REGISTRY, type BlogSlug } from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
@@ -25,19 +21,15 @@ import type { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 
 const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
-  "agent-ready": AgentReadyContent,
   "claude-authenticity": ClaudeAuthenticityContent,
   "six-input-image-models": SixInputImageModelsContent,
   "discord-community": DiscordCommunityContent,
   "free-models-aggregated": FreeModelsAggregatedContent,
-  "featured-on": FeaturedOnContent,
   "open-source-openrouter-alternative": OpenSourceOpenrouterAlternativeContent,
-  "how-to-connect-unorouter-to-nevika": HowToConnectUnorouterToNevikaContent,
   "server-tag-cuts-free-model-wait": ServerTagCutsFreeModelWaitContent,
   "ai-model-verifier": AiModelVerifierContent,
   "consent-for-free-models": ConsentForFreeModelsContent,
   "consent-per-provider": ConsentPerProviderContent,
-  "qronos-joins-partners": QronosJoinsPartnersContent,
   "custom-provider-images-videos": CustomProviderImagesVideosContent,
 };
 
@@ -62,7 +54,7 @@ export function getAllPostsSorted(): BlogPost<BlogSlug>[] {
 }
 
 const GEO_SLUGS = [
-  "unorouter-vs-openrouter",
+  "wanmo-vs-openrouter",
   "best-openrouter-alternatives-2026",
   "open-source-openrouter-alternative",
   "what-is-an-llm-gateway",
@@ -89,13 +81,13 @@ export function methodI18nKey(post: BlogPost): MethodI18nKey | null {
 }
 
 const METHOD_POSTS = new Set<string>([
-  "unorouter-vs-risuai",
-  "unorouter-vs-sillytavern",
-  "unorouter-vs-marinara",
-  "unorouter-vs-lumiverse",
-  "unorouter-vs-librechat",
-  "unorouter-vs-open-webui",
-  "unorouter-vs-agnai",
+  "wanmo-vs-risuai",
+  "wanmo-vs-sillytavern",
+  "wanmo-vs-marinara",
+  "wanmo-vs-lumiverse",
+  "wanmo-vs-librechat",
+  "wanmo-vs-open-webui",
+  "wanmo-vs-agnai",
 ]);
 
 export function getPost(slug: string): BlogPost<BlogSlug> | undefined {
@@ -117,7 +109,7 @@ export function getAdjacentPosts(slug: string): {
 
 // Pages that already rank pass readers on to posts on the same search intent.
 const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
-  "unorouter-vs-openrouter": [
+  "wanmo-vs-openrouter": [
     "best-openrouter-alternatives-2026",
     "open-source-openrouter-alternative",
     "what-is-an-llm-gateway",
@@ -132,11 +124,9 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "ai-model-verifier",
     "where-your-requests-go",
   ],
-  "featured-on": ["launch", "unorouter-vs-openrouter", "free-ai-api"],
   "discord-community": [
     "free-models-aggregated",
     "server-tag-cuts-free-model-wait",
-    "qronos-joins-partners",
   ],
   "claude-authenticity": [
     "ai-model-verifier",
@@ -144,12 +134,12 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "where-your-requests-go",
   ],
   "best-janitor-ai-proxy": [
-    "unorouter-vs-janitorai",
+    "wanmo-vs-janitorai",
     "free-deepseek-api-key",
     "free-ai-api",
   ],
-  "unorouter-vs-litellm": [
-    "unorouter-vs-portkey",
+  "wanmo-vs-litellm": [
+    "wanmo-vs-portkey",
     "open-source-openrouter-alternative",
     "what-is-an-llm-gateway",
   ],
@@ -168,19 +158,18 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
 const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
   "janitor-ai": [
     "best-janitor-ai-proxy",
-    "unorouter-vs-janitorai",
+    "wanmo-vs-janitorai",
     "free-deepseek-api-key",
   ],
   sillytavern: [
     "how-to-connect-any-llm-to-sillytavern",
     "best-ai-gateway-for-sillytavern",
-    "unorouter-vs-sillytavern",
+    "wanmo-vs-sillytavern",
   ],
-  chub: ["unorouter-vs-chub", "best-janitor-ai-proxy"],
-  risuai: ["unorouter-vs-risuai"],
-  nevika: ["how-to-connect-unorouter-to-nevika"],
-  librechat: ["unorouter-vs-librechat", "free-ai-api"],
-  "open-webui": ["unorouter-vs-open-webui", "free-ai-api"],
+  chub: ["wanmo-vs-chub", "best-janitor-ai-proxy"],
+  risuai: ["wanmo-vs-risuai"],
+  librechat: ["wanmo-vs-librechat", "free-ai-api"],
+  "open-webui": ["wanmo-vs-open-webui", "free-ai-api"],
   anythingllm: ["free-ai-api", "what-is-an-llm-gateway"],
   chatbox: ["free-ai-api", "free-deepseek-api-key"],
   lobechat: ["free-ai-api", "free-deepseek-api-key"],

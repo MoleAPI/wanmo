@@ -40,7 +40,10 @@
       "CTA_PRIMARY": "ابدأ الآن",
       "CTA_SECONDARY": "عرض النماذج",
       "SEO_HEADING": "مفتاح API واحد لكل نماذج الذكاء الاصطناعي، مع نماذج مجانية",
-      "TITLE_END": "."
+      "TITLE_END": ".",
+      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "ENDPOINT_LABEL": "API BASE",
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {
       "MODELS": "النماذج",
@@ -222,7 +225,9 @@
       "SECONDARY": "تصفّح التكاملات",
       "CHAT": "افتح الدردشة",
       "DISCORD": "ديسكورد",
-      "TITLE_END": "؟"
+      "TITLE_END": "؟",
+      "PRICING": "Inspect Live Pricing",
+      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
     },
     "META": {
       "TITLE": "{appName}: بروكسي مجاني لـ Janitor AI ومفتاح واحد لكل نماذج الذكاء الاصطناعي",
@@ -236,9 +241,94 @@
       "Q2": "هل {appName} آمن؟",
       "A2": "تُحفظ المحادثات في تطبيق الدردشة الخاص بـ {appName} في متصفحك، لا على خوادمنا. بعض المزوّدين يحتفظون بالمدخلات أو يدرّبون نماذجهم عليها؛ ومع هؤلاء ترى إشعارًا أو تمنح موافقتك مرة واحدة لكل مزوّد قبل أن يصل إليه أي طلب. الشيفرة كلها مفتوحة المصدر.",
       "Q3": "كيف أستخدم {appName} مع Janitor AI؟",
-      "A3": "أنشئ مفتاح API، والصق https://api.unorouter.com/v1/chat/completions في حقل Proxy URL في Janitor AI، واختر نموذجًا مجانيًا، ثم أعد تحميل الصفحة تحميلًا كاملًا مع تجاوز ذاكرة التخزين المؤقت. يشرح دليل Janitor AI كل حقل خطوة بخطوة.",
+      "A3": "أنشئ مفتاح API، والصق {apiUrl}/v1/chat/completions في حقل Proxy URL في Janitor AI، واختر نموذجًا مجانيًا، ثم أعد تحميل الصفحة تحميلًا كاملًا مع تجاوز ذاكرة التخزين المؤقت. يشرح دليل Janitor AI كل حقل خطوة بخطوة.",
       "Q4": "هل {appName} متوقف عن العمل؟",
-      "A4": "غالبًا لا: عندما يتوقف نموذج مجاني عن الرد، يكون كل مزوّدي هذا النموذج مشغولين لبضع دقائق. انتقل إلى نموذج مجاني آخر، أو راجع صفحة الحالة التي تعرض كل نموذج مباشرة."
+      "A4": "غالبًا لا: عندما يتوقف نموذج مجاني عن الرد، يكون كل مزوّدي هذا النموذج مشغولين لبضع دقائق. انتقل إلى نموذج مجاني آخر، أو راجع صفحة الحالة التي تعرض كل نموذج مباشرة.",
+      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
+      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
+      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
+      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
+      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
+      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
+      "Q8": "What happens if an upstream provider rate-limits or goes down?",
+      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
+      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
+      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
+      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
+      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+    },
+    "TERMINAL": {
+      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
+      "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
+      "STATE_ACTIVE": "ACTIVE",
+      "STATE_STANDBY": "STANDBY",
+      "STATE_FALLBACK": "FALLBACK",
+      "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
+      "CAP_BILLING": "BILLING",
+      "CAP_VERIFY": "VERIFY"
+    },
+    "TRUST_BAR": {
+      "ITEM_1": "Genuine :free tier · No card required",
+      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
+      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
+      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
+      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
+    },
+    "PRICING_PREVIEW": {
+      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
+      "TITLE": "Start free. Pay per token. Control cost by route.",
+      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "FREE_TITLE": ":free Tier",
+      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
+      "PAYG_TITLE": "Pay-as-You-Go",
+      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
+      "TIERS_TITLE": "4-Tier Elastic Routing",
+      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
+      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
+      "COL_MODEL": "Model",
+      "COL_CACHE": "Cache Read",
+      "COL_POLICY": "Data Policy",
+      "CTA_ALL": "View Full Live Pricing",
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+    },
+    "PROTOCOLS": {
+      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
+      "TITLE": "Native protocols. Ready for your daily stack.",
+      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+    },
+    "AGENT_PROMPT": {
+      "KICKER": "AGENT-READY // LLMS.TXT",
+      "TITLE": "Hand our llms.txt to your coding agent",
+      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
+      "CTA_COPY": "Copy Agent Prompt",
+      "CTA_VIEW": "Inspect /llms.txt"
+    },
+    "TRUST_ARCH": {
+      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
+      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
+      "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
+      "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
+      "CARD2_TITLE": "Per-Key Spend Caps & Scoped Routing",
+      "CARD2_DESC": "Issue isolated API keys per project, teammate, or autonomous agent with hard budget limits, model allowlists, and pinned routing groups to stop runaway loops.",
+      "CARD3_TITLE": "Wanmo Zero-Training Pledge & Upstream Transparency",
+      "CARD3_DESC": "Wanmo never trains on your prompts or completions and encrypts traffic with TLS 1.3. Upstream provider retention and training policies are surfaced per model with explicit opt-out controls.",
+      "CARD4_TITLE": "Public Open Source & Live Verification",
+      "CARD4_DESC": "Both frontend (MoleAPI/wanmo) and gateway (MoleAPI/wanmo-api) are public GitHub repositories. Verify live model health on /status or run deterministic probes in /ai-api-model-tester.",
+      "LINK_STATUS": "Inspect live status & 7-day telemetry (/status)",
+      "LINK_TESTER": "Launch Model Authenticity Tester"
+    },
+    "CLIENTS": {
+      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
+      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
+      "VIEW_ALL": "All 30+ setup guides",
+      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
+      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
+      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
+      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
+      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
     }
   },
   "MODELS": {
@@ -275,7 +365,11 @@
       "AGE_1Y": "سنة واحدة",
       "PRICING": "التسعير",
       "HIDE_FREE": "إخفاء النماذج المجانية",
-      "DISCOUNTED_ONLY": "النماذج المخفّضة فقط"
+      "DISCOUNTED_ONLY": "النماذج المخفّضة فقط",
+      "TIER_GROUP": "Routing Tier Filter",
+      "TIER_ALL": "All / Best",
+      "FREE_ONLY": "Free Only :free",
+      "DISCOUNT_CHIP": "Discounted"
     },
     "DETAIL": {
       "DESCRIPTION": "الوصف",
@@ -435,7 +529,8 @@
       "FLAT_NO_PARAMS": "سعر ثابت لكل طلب. لا تدعم هذه الصيغة المعلمات مثل الحجم والجودة.",
       "UPTIME": "التشغيل",
       "SUCCESS_RATE": "النجاح",
-      "LATENCY": "زمن الاستجابة"
+      "LATENCY": "زمن الاستجابة",
+      "CACHE_READ": "Cache Read"
     },
     "COMPARE": {
       "BADGE": "مقارنة",
@@ -644,20 +739,6 @@
         "CTA": "اقرأ <guide>دليل المزوّدين المخصصين</guide> للتفاصيل، أو <chat>افتح الدردشة</chat> وجرّبها. هل هناك مزوّد لا يعمل؟ أخبرنا على <discord>Discord</discord>.",
         "META_DESCRIPTION": "اختر نماذج الصور والفيديو من مزوّدك المتوافق مع OpenAI في دردشة {appName}: صور ومقاطع فيديو تُنشأ من متصفحك وتُحفظ على جهازك."
       },
-      "QRONOS_JOINS_PARTNERS": {
-        "TITLE": "Qronos تنضم إلى شركاء {appName}",
-        "DESCRIPTION": "تشغّل Qronos AI بوابة نماذج اللغة الخاصة بها على {appName} وتدير مجتمعًا على Discord للعب الأدوار بالذكاء الاصطناعي ورواية القصص. من هم، وكيف يعمل برنامج الشركاء لدينا.",
-        "AUTHOR": "فريق {appName}",
-        "INTRO": "<qronos>Qronos AI</qronos> هو أول مشروع في برنامج الشركاء الجديد لدينا. إليك من هم، وكيف يمكن لأي مشروع مبني على {appName} الانضمام.",
-        "H_WHO": "من هي Qronos",
-        "P_WHO": "تقدّم Qronos AI للمطورين نقطة نهاية واحدة متوافقة مع OpenAI وAnthropic لنماذج مثل Claude وGPT وDeepSeek وMiniMax، وتشغّلها على {appName}. وإلى جانب الواجهة البرمجية، يدير الفريق <qronos_discord>مجتمعًا على Discord</qronos_discord> للعب الأدوار بالذكاء الاصطناعي ورواية القصص وإنشاء الشخصيات، حيث يمكنك الدردشة مع شخصيات الذكاء الاصطناعي وبناء شخصياتك والتعرف على كتّاب آخرين.",
-        "H_PARTNERS": "برنامج الشركاء لدينا",
-        "P_PARTNERS": "الشركاء هم مشاريع وتطبيقات وبوتات ومجتمعات تعمل على {appName}، ونراجع كل واحد منها قبل إدراجه. يحصل الشركاء على منشور خاص بهم في قناة الشركاء على <discord>Discord</discord> الخاص بنا، وعلى دور Partner، وعلى تعريف مثل هذا. وفي المقابل يذكرون {appName} لديهم. إعادة بيع الوصول إلى {appName} مسموحة بموافقتنا وللنماذج المدفوعة فقط. ولا تُعاد أبدًا بيع النماذج المجانية.",
-        "H_APPLY": "كيفية التقديم",
-        "P_APPLY": "هل تبني شيئًا على {appName}؟ راسلنا على <discord>Discord</discord> باسم مشروعك ورابطه، وما يفعله وكيف يستخدم {appName}، واسم المستخدم الخاص بك في {appName}، والعدد التقريبي لمستخدميك.",
-        "CTA": "هل تريد تجربة Qronos؟ زر <qronos>qronos.me</qronos> أو انضم إلى <qronos_discord>خادمهم على Discord</qronos_discord>. جديد على {appName}؟ <register>أنشئ حسابًا</register> أو <models>تصفح النماذج</models>.",
-        "META_DESCRIPTION": "تشغّل Qronos AI بوابة نماذج اللغة الخاصة بها على {appName} وتدير مجتمع Discord للعب الأدوار ورواية القصص بالذكاء الاصطناعي. تعرّف عليها وعلى برنامجنا."
-      },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "إلى أين تذهب طلباتك: تسميات المزوّدين ووسم الصور وتحديثات الخصوصية",
         "DESCRIPTION": "تعرض كل صفحة نموذج الآن البلد الذي يقع فيه كل مزوّد، وتميّز البلدان التي تفتقر إلى ضمانات الاتحاد الأوروبي لحماية البيانات. إليك ما تعنيه هذه التسميات، وكيف تختار مسارك، وما الذي تغيّر أيضًا.",
@@ -686,7 +767,7 @@
         "H_WHAT_HAPPENED": "ما الذي حدث",
         "P_WHAT_HAPPENED": "LoreLLM هو النموذج الخاص بـ LoreBary، يموّله داعموه ومخصّص لمجتمع LoreBary نفسه. أعطانا أحد أعضاء مجتمعنا، بنيّة حسنة، مفتاح حسابه الشخصي على LoreBary، فأضفناه نموذجًا مجانيًا من دون أن نقرأ شروط LoreBary. من 25 إلى 29 سبتمبر أجاب عن 1275 طلبًا. لم نتقاضَ عنه شيئًا ولم نربح منه شيئًا. عندما أبلغتنا LoreBary أزلناه في الصباح نفسه واعتذرنا. وقد حُذف المفتاح من جهتنا.",
         "H_THEIR_DECISION": "حظر LoreBary",
-        "P_THEIR_DECISION": "بعد ذلك حظرت LoreBary {appName} وكيلًا على موقعها. هذا قرارهم ونحن نحترمه. لن نقدّم طرقًا للالتفاف عليه، ولن نُدرج أي نموذج من LoreBary مجددًا من دون إذن مكتوب منهم. إذا كنت تستخدم {appName} عبر LoreBary مع JanitorAI، فوجّه JanitorAI مباشرة إلى <c>https://api.unorouter.com/v1/chat/completions</c> باستخدام مفتاح {appName} الخاص بك، أو تحدّث مباشرة في {appName}.",
+        "P_THEIR_DECISION": "بعد ذلك حظرت LoreBary {appName} وكيلًا على موقعها. هذا قرارهم ونحن نحترمه. لن نقدّم طرقًا للالتفاف عليه، ولن نُدرج أي نموذج من LoreBary مجددًا من دون إذن مكتوب منهم. إذا كنت تستخدم {appName} عبر LoreBary مع JanitorAI، فوجّه JanitorAI مباشرة إلى <c>{apiUrl}/v1/chat/completions</c> باستخدام مفتاح {appName} الخاص بك، أو تحدّث مباشرة في {appName}.",
         "H_WHAT_CHANGED": "ما الذي غيّرناه",
         "P_WHAT_CHANGED": "صار كل مزوّد جديد يُراجَع مقابل شروطه قبل تشغيله، مجانيًا كان أم لا. المفتاح الذي يسلّمه لنا أحدهم هو حسابه، وليس موردًا للمشاركة. لا إذن مكتوب، لا نموذج.",
         "H_YOUR_DATA": "ما الذي نحفظه عنك",
@@ -730,7 +811,7 @@
         "H_RANKING": "باختصار",
         "P_RANKING": "4.8 أولًا، و4.6 ثانيًا، و4.7 أخيرًا. لم يُفاجأ أحد ممن استخدم 4.7. المفاجأة أن 4.6 و4.8 شبه متناقضتين: ما تُتقنه إحداهما تتخلّف فيه الأخرى. لدى 4.6 الإحساس، ولدى 4.8 المبادرة. الحلم أن تجتمعا في نسخة واحدة، وهذا في جوهره Opus 5، لكن 5 خارج نطاق حديثنا هنا.",
         "H_MEMORY": "الذاكرة",
-        "P_MEMORY": "كانت 4.7 الأضعف: نسيت التفاصيل في منتصف المشهد واحتاجت إلى دفع. أمسكت 4.6 بالخيط أفضل بكثير. ومضت 4.8 أبعد فعبّرت عن الذاكرة متقمّصةً الشخصية، مغيّرةً المزاج والصياغة عند الإشارة المرتجعة بدلًا من مجرد تكرار الحقيقة. مثال: عبارة مبكرة، «أحمي ظهرك وتحمي ظهري، فليغفر لنا الله إن اعترض أحد طريقنا. اتفقنا يا شريك؟»، عادت بعد وقت طويل إثر شجار، وكلا الشخصيتين عند حافة الانهيار يلهثان. جاء الرد: «مهلًا. حين ينتهي كل هذا، نوبة غضبك أعني، وتعود إلى رشدك اللعين، لنعُد إلى البيت ونصوّت لـUnoRouter من جديد. معًا. كالعادة.» صمت. «اتفقنا يا شريك؟» قدّمت 4.8 هذه الإشارة المرتجعة كلحظة من الشخصية، لا كبحث في الذاكرة.",
+        "P_MEMORY": "كانت 4.7 الأضعف: نسيت التفاصيل في منتصف المشهد واحتاجت إلى دفع. أمسكت 4.6 بالخيط أفضل بكثير. ومضت 4.8 أبعد فعبّرت عن الذاكرة متقمّصةً الشخصية، مغيّرةً المزاج والصياغة عند الإشارة المرتجعة بدلًا من مجرد تكرار الحقيقة. مثال: عبارة مبكرة، «أحمي ظهرك وتحمي ظهري، فليغفر لنا الله إن اعترض أحد طريقنا. اتفقنا يا شريك؟»، عادت بعد وقت طويل إثر شجار، وكلا الشخصيتين عند حافة الانهيار يلهثان. جاء الرد: «مهلًا. حين ينتهي كل هذا، نوبة غضبك أعني، وتعود إلى رشدك اللعين، لنعُد إلى البيت ونصوّت لـWanmo من جديد. معًا. كالعادة.» صمت. «اتفقنا يا شريك؟» قدّمت 4.8 هذه الإشارة المرتجعة كلحظة من الشخصية، لا كبحث في الذاكرة.",
         "H_EMOTIONAL": "العمق العاطفي مقابل المبادرة",
         "P_EMOTIONAL": "هنا يكمن الانقسام الحقيقي. 4.6 عميقة عاطفيًا وشاعرية، تنسج التعبيرات والإيماءات وتتكيّف مع كون الشخصية OC أو من القصة الأصلية. لكنها تتمهّل: تجلس في العاطفة ونادرًا ما تدفع المشهد إلى الأمام، فينتهي بك الحال تقود كل لحظة بنفسك. أما 4.8 فعلى النقيض. فاجأتنا بعفويتها، مستقلة وإنسانية، دون أثر ChatGPT القديم، وهي تحرّك المشهد من تلقاء نفسها. والثمن هو العمق: كتابتها العاطفية أكثر سطحية وبراغماتية. لو منحت درجات، لتمنّيت قلب 4.6 مع مبادرة 4.8.",
         "H_CREATIVE": "الكتابة الإبداعية",
@@ -740,7 +821,7 @@
         "CTA": "تريد تجربتها بنفسك؟ <register>أنشئ حسابًا مجانيًا</register> أو <chat>افتح المحادثة</chat> وبدّل بين <post_claude_authenticity>نسخ Opus</post_claude_authenticity> في مكان واحد.",
         "META_DESCRIPTION": "لاعب أدوار يرتّب ثلاث نسخ من Claude Opus على {appName} في الذاكرة والعمق العاطفي والمبادرة والكتابة الإبداعية. تفوز 4.8، وتتغلّب 4.6 على 4.7."
       },
-      "UNOROUTER_VS_MEGALLM": {
+      "WANMO_VS_MEGALLM": {
         "TITLE": "{appName} مقابل MegaLLM: نفس بوابة البرمجة، مع عميل دردشة",
         "DESCRIPTION": "MegaLLM بوابة شهيرة لنماذج الحدود لوكلاء البرمجة. يقوم {appName} بنفس العمل ويضيف عميل دردشة وشخصيات مدمج. الفرق هو إن كنت تكتب الشيفرة فقط أم تريد أيضا مكانا للدردشة.",
         "AUTHOR": "فريق {appName}",
@@ -752,13 +833,13 @@
         "H_CHAT": "ما لا يملكه MegaLLM",
         "P_CHAT": "MegaLLM بلا واجهة: واجهة برمجية ولوحة تحكّم، ولا مكان للدردشة. أما {appName} فيضيف <chat>عميل محادثة وشخصيات مدمجًا</chat> (شخصيات، كتب معرفة، إعدادات مسبقة، استيراد بطاقات SillyTavern)، والمفتاح نفسه يندمج في SillyTavern أو Janitor.AI أو Chub. المفتاح الذي يُشغّل وكيل البرمجة لديك يُدير أيضًا محادثة شخصيات حقيقية.",
         "H_MIGRATE": "التبديل سطر واحد",
-        "P_MIGRATE": "مثل MegaLLM، {appName} <post_what_is_an_llm_gateway>متوافق مع OpenAI</post_what_is_an_llm_gateway>. وجّه عميلك إلى <c>https://api.unorouter.com/v1</c> واحتفظ بشِفرتك. المفتاح نفسه يصل إلى جانب الدردشة أيضًا، فلا حساب ثانٍ.",
+        "P_MIGRATE": "مثل MegaLLM، {appName} <post_what_is_an_llm_gateway>متوافق مع OpenAI</post_what_is_an_llm_gateway>. وجّه عميلك إلى <c>{apiUrl}/v1</c> واحتفظ بشِفرتك. المفتاح نفسه يصل إلى جانب الدردشة أيضًا، فلا حساب ثانٍ.",
         "H_VERDICT": "كيف تختار",
         "P_VERDICT": "تكتب شِفرة فقط وتريد بوّابة نماذج طليعية رشيقة مُحسّنة لتكلفة الرموز؟ MegaLLM متين. تريد مفتاحًا واحدًا يُشغّل وكلاء البرمجة لديك وعميل محادثة مدمجًا من الرصيد نفسه، بكتالوج أوسع؟ ذاك هو {appName}.",
         "CTA": "تريد البوابة والدردشة في واحد؟ <register>أنشئ حسابا مجانيا</register> أو <models>تصفح النماذج</models>.",
         "META_DESCRIPTION": "MegaLLM بوابة شهيرة لنماذج الحدود لوكلاء البرمجة. يقوم {appName} بالعمل نفسه ويضيف عميل دردشة وشخصيات مدمجًا. هل تكتب الشيفرة فقط أم تريد الدردشة أيضًا؟"
       },
-      "UNOROUTER_VS_PORTKEY": {
+      "WANMO_VS_PORTKEY": {
         "TITLE": "{appName} مقابل Portkey: بوابة ذكاء اصطناعي أم منصة LLMOps كاملة",
         "DESCRIPTION": "Portkey منصة LLMOps للمؤسسات توفر قابلية المراقبة وحواجز الأمان والحوكمة. {appName} بوابة مستضافة أبسط مع عميل دردشة مدمج. الخيار يتعلق بمقدار المنصة التي تحتاجها فعلا.",
         "AUTHOR": "فريق {appName}",
@@ -766,7 +847,7 @@
         "H_AUDIENCE": "لمن كلٌّ منهما",
         "P_AUDIENCE": "يستهدف Portkey فرق المنصّات التي تُطلق ميزات LLM على نطاق واسع. قيمته في مستوى التحكّم: السجلات، والمقاييس، والميزانيات، وإدارة الموجّهات، وحواجز الأمان، والوصول المبني على الأدوار؛ وقد فتح مصدر بوّابته بترخيص Apache 2.0 في 2026 واستحوذت عليه Palo Alto Networks في أبريل من ذلك العام، متّجهًا أكثر نحو أمن المؤسّسات. أما {appName} فيستهدف <post_one_api_key_for_claude_code_and_roleplay>المطوّر الفرد ومستخدم محادثة الشخصيات</post_one_api_key_for_claude_code_and_roleplay> الذي يريد فقط مفتاحًا واحدًا يعمل في وكيل برمجة وعميل محادثة، بلا طبقة حوكمة أولًا.",
         "H_SETUP": "الإعداد",
-        "P_SETUP": "Portkey يعني مفاتيح افتراضية وإعدادات وقواعد توجيه، وتجهيز تطبيقك ليمتلئ بلوحات التحكّم. يستحق ذلك مع فريق ومتطلبات امتثال. مع {appName} تسجّل الدخول <docs>وتوجّه عميلك إلى</docs> <c>https://api.unorouter.com/v1</c>. لا إعدادات، ولا مفاتيح افتراضية، ولا حزمة رصد لتتعلمها.",
+        "P_SETUP": "Portkey يعني مفاتيح افتراضية وإعدادات وقواعد توجيه، وتجهيز تطبيقك ليمتلئ بلوحات التحكّم. يستحق ذلك مع فريق ومتطلبات امتثال. مع {appName} تسجّل الدخول <docs>وتوجّه عميلك إلى</docs> <c>{apiUrl}/v1</c>. لا إعدادات، ولا مفاتيح افتراضية، ولا حزمة رصد لتتعلمها.",
         "H_INTERFACE": "Portkey ليس فيه عميل محادثة",
         "P_INTERFACE": "Portkey بنية تحتية: بوّابة ولوحة تحكّم، والواجهة تُحضرها أنت. أما {appName} فيضيف عميل محادثة وشخصيات مدمجًا (شخصيات، كتب معرفة، إعدادات مسبقة، استيراد بطاقات SillyTavern)، والمفتاح نفسه يندمج في SillyTavern أو Janitor.AI أو Chub. تحصل على <chat>مكان تدردش فيه فعلًا</chat>، لا مجرد مستوى تحكّم.",
         "H_COST": "التكلفة",
@@ -776,7 +857,7 @@
         "CTA": "تريد بوابة دون أي تشغيل؟ <register>أنشئ حسابا مجانيا</register> أو <models>تصفح النماذج</models>.",
         "META_DESCRIPTION": "Portkey منصة LLMOps للمؤسسات توفر المراقبة وحواجز الأمان والحوكمة. {appName} بوابة مستضافة أبسط مع عميل دردشة مدمج. الخيار يعتمد على ما تحتاجه فعلًا."
       },
-      "UNOROUTER_VS_NANO_GPT": {
+      "WANMO_VS_NANO_GPT": {
         "TITLE": "{appName} مقابل nano-gpt: سوق دردشة أم مفتاح واحد للاثنين",
         "DESCRIPTION": "يقدم nano-gpt كتالوج نماذج ضخما خلف واجهة دردشة. يمنحك {appName} الوصول نفسه بالدفع حسب الاستخدام إضافة إلى واجهة مطورين حقيقية وعميل شخصيات مدمج، تحت مفتاح واحد نظيف.",
         "AUTHOR": "فريق {appName}",
@@ -784,7 +865,7 @@
         "H_CATALOG": "الكتالوج",
         "P_CATALOG": "حجّة nano-gpt هي الحجم: مئات نماذج النصوص والصور لتجربتها. أما {appName} فيُشغّل أكثر من 200 نموذج لدى المزوّدين المهمّين للشِفرة ومحادثة الشخصيات، منتقاة ومحدّثة بدل أن تُضخَّم من أجل رقم. تريد الاتساع الخام؟ يربحه nano-gpt. تريد <rankings>النماذج التي يُطلق الناس عليها فعلًا</rankings>؟ الفجوة تنغلق سريعًا.",
         "H_DEV": "جانب المطوّر",
-        "P_DEV": "يُبنى سوق المحادثة بأولوية الواجهة، والـ API بابه الجانبي. أما {appName} فمتوافق مع OpenAI بحكم التصميم. وجّه أي SDK إلى <c>https://api.unorouter.com/v1</c>، احتفظ بشِفرتك، والمفتاح نفسه يُشغّل <post_one_api_key_for_claude_code_and_roleplay>Claude Code وCline وOpenCode أو Codex</post_one_api_key_for_claude_code_and_roleplay>. أنت تستخدم بوّابة فيها عميل محادثة أيضًا، لا واجهة برمجية مثبّتة على موقع محادثة.",
+        "P_DEV": "يُبنى سوق المحادثة بأولوية الواجهة، والـ API بابه الجانبي. أما {appName} فمتوافق مع OpenAI بحكم التصميم. وجّه أي SDK إلى <c>{apiUrl}/v1</c>، احتفظ بشِفرتك، والمفتاح نفسه يُشغّل <post_one_api_key_for_claude_code_and_roleplay>Claude Code وCline وOpenCode أو Codex</post_one_api_key_for_claude_code_and_roleplay>. أنت تستخدم بوّابة فيها عميل محادثة أيضًا، لا واجهة برمجية مثبّتة على موقع محادثة.",
         "H_CHAT": "جانب المحادثة",
         "P_CHAT": "كلاهما يتيح لك الدردشة في المتصفّح، لكن عميل {appName} مصمَّم لمحادثة الشخصيات: شخصيات، كتب معرفة، إعدادات مسبقة، استيراد بطاقات SillyTavern، والمفتاح نفسه يندمج في <post_how_to_connect_any_llm_to_sillytavern>SillyTavern أو Janitor.AI أو Chub</post_how_to_connect_any_llm_to_sillytavern> حين تريد واجهة أثقل. لا تُحبَس أبدًا في واجهة واحدة، والأرصدة تتبعك.",
         "H_PAY": "السعر والمفاتيح",
@@ -804,7 +885,7 @@
         "H_OPTIONS": "الخيارات الواقعية",
         "P_OPTIONS": "لديك ثلاثة أصناف من الاختيار. مفتاح مزود واحد (OpenAI أو Anthropic أو DeepSeek) هو الأبسط لكنه يقيدك بنماذج مختبر واحد وأسعاره. بوابة مطورين بلا واجهة تمنحك الاتساع لكن بلا عميل خاص بها، وهذا جيد لأن SillyTavern هو عميلك. أو بوابة هي واجهة برمجية وعميل دردشة معا، ليعمل المفتاح نفسه في SillyTavern وفي <chat>واجهة مدمجة</chat> حين لا تريد تشغيل التطبيق كاملا. {appName} هو هذا النوع الثالث.",
         "H_CONNECT": "ربط {appName} بـ SillyTavern",
-        "P_CONNECT": "في SillyTavern، اختر واجهة Chat Completion والمصدر المتوافق مع OpenAI (Custom). اضبط عنوان URL الأساسي على <c>https://api.unorouter.com/v1</c>، والصق مفتاح {appName} وحمّل قائمة النماذج. اختر نموذجًا، وتعمل شخصياتك وكتب المعرفة والإعدادات المسبقة دون تغيير. يعمل المفتاح نفسه أيضًا في <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai> وRisuAI وChub، فلا تعيد الإعداد لكل تطبيق.",
+        "P_CONNECT": "في SillyTavern، اختر واجهة Chat Completion والمصدر المتوافق مع OpenAI (Custom). اضبط عنوان URL الأساسي على <c>{apiUrl}/v1</c>، والصق مفتاح {appName} وحمّل قائمة النماذج. اختر نموذجًا، وتعمل شخصياتك وكتب المعرفة والإعدادات المسبقة دون تغيير. يعمل المفتاح نفسه أيضًا في <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai> وRisuAI وChub، فلا تعيد الإعداد لكل تطبيق.",
         "H_FREE": "النماذج المجانية والتحكم بالتكلفة",
         "P_FREE": "لدى {appName} طبقة مجانية وأكثر من 200 نموذج، فتجرب بطاقة على <free>نموذج مجاني</free>، ثم تنتقل إلى نموذج مدفوع أقوى فقط حين يستحق المشهد ذلك. الرصيد لا تنتهي صلاحيته، والفوترة بالدفع حسب الاستخدام، ورصيد واحد يغطي كل عميل وكل نموذج. لا مقعد شهري تبرره ولا شيء تلغيه إن أخذت شهر راحة.",
         "H_VERDICT": "الجواب المختصر",
@@ -812,26 +893,26 @@
         "CTA": "جاهز لربط SillyTavern؟ <register>أنشئ حسابا مجانيا</register> أو <models>تصفح النماذج</models>.",
         "META_DESCRIPTION": "يحتاج SillyTavern إلى نقطة نهاية متوافقة مع OpenAI ومفتاح. إليك ما يهم فعلا عند اختيار بوابة، وكيف تربط واحدة في أقل من دقيقة."
       },
-      "UNOROUTER_VS_RISUAI": {
+      "WANMO_VS_RISUAI": {
         "TITLE": "{appName} مقابل RisuAI: نقلنا محرك دردشة الشخصيات إلى 2 في 1 مستضاف",
         "DESCRIPTION": "RisuAI هو واجهة دردشة الشخصيات للمستخدمين المتقدمين. نقل {appName} محركه (كتب المعرفة، وماكرو CBS، والمشغّلات، والتعبيرات النمطية، واستيراد البطاقات) إلى منتج مستضاف حيث يقود المفتاح نفسه أيضًا وكلاء البرمجة. ليس منافسًا، بل 2 في 1.",
         "AUTHOR": "فريق {appName}",
         "INTRO": "RisuAI من أفضل واجهات محادثة الشخصيات الموجودة، ونقول ذلك بعد أن درسنا شِفرته عن قرب. لم نحاول التفوّق عليه. نقل {appName} محرّكه إلى منتج مستضاف يُشغّل فيه المفتاح نفسه وكلاء البرمجة لديك أيضًا. فهذا شرح 2 في 1، لا هجوم.",
         "H_ENGINE": "نقلنا المحرّك",
-        "P_ENGINE": "الأجزاء التي تجعل Risu رائعًا موجودة في {appName} لأننا نقلناها: كتاب المعرفة أحادي التجمّع مع @@decorators (العمق، والدور، والاحتمال، والأولوية، والتكرار، وحقن المعرفة) وميزانية رموز، ولغة ماكرو CBS بنحو 170 ماكرو، ونظام المشغّلات V1 وV2 مع Lua، ونصوص regex المخصصة عبر editinput وeditoutput وeditdisplay، وبطاقات <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2 وv3 إضافة إلى استيراد .charx، ومحادثات المجموعات، والشخصيات، والإعدادات المسبقة. إن كنت تعرف كتب معرفة Risu ومشغّلاته، فهي تعمل هنا كما تتوقّع.",
+        "P_ENGINE": "الأجزاء التي تجعل Risu رائعًا موجودة في {appName} لأننا نقلناها: كتاب المعرفة أحادي التجمّع مع @@decorators (العمق، والدور، والاحتمال، والأولوية، والتكرار، وحقن المعرفة) وميزانية رموز، ولغة ماكرو CBS بنحو 170 ماكرو، ونظام المشغّلات V1 وV2 مع Lua، ونصوص regex المخصصة عبر editinput وeditoutput وeditdisplay، وبطاقات <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2 وv3 إضافة إلى استيراد .charx، ومحادثات المجموعات، والشخصيات، والإعدادات المسبقة. إن كنت تعرف كتب معرفة Risu ومشغّلاته، فهي تعمل هنا كما تتوقّع.",
         "H_TWO_IN_ONE": "مفتاح واحد للشِفرة والدردشة",
         "P_TWO_IN_ONE": "هذا ما لا يمكن أن يكونه Risu. Risu يعتمد على مفتاحك الخاص، وهو واجهة أمامية صرفة. أما {appName} فهو المفتاح والعميل معًا. المفتاح نفسه الذي يُشغّل محادثة الشخصيات يوجّه أيضًا <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج، ولا يزال يندمج في SillyTavern أو Janitor.AI أو Chub إن فضّلتها. حساب واحد، رصيد واحد، للعمل واللهو.",
         "H_HOSTING": "مستضاف، بلا مفاتيح تتلاعب بها",
         "P_HOSTING": "Risu تُشغّله بنفسك وتلصق مفتاح كل مزوّد. أما {appName} فمستضاف: لا شيء لتثبيته، ولا مفاتيح لتجمعها، لأن المفتاح هو الحساب. تسجّل الدخول وتدردش. هذا يمحو خطوة الإعداد بأكملها.",
         "H_RISU_WINS": "حيث لا يزال Risu يفوز",
-        "P_RISU_WINS": "لن نتظاهر بغير ذلك. تجمع HypaMemory V2 وV3 في Risu بين التلخيص المتدحرج والاسترجاع المتجهي، وتغوص أعمق من <post_unorouter_vs_lumiverse>تلخيصنا المضاف إليه الاسترجاع</post_unorouter_vs_lumiverse>. له منظومة إضافات مستخدمين حقيقية ومزوّدون مخصّصون، ونحن لا نملك ذلك. وسطح البرمجة النصية فيه بلغتي Lua وPython أوسع، وبوصفه تطبيقًا ذاتي الاستضافة بترخيص GPL مع WebLLM وTransformers.js فهو يمنحك سيطرة محلية كاملة ونماذج تعمل داخل المتصفّح لن تمنحها خدمة مستضافة أبدًا. إن كان ذلك أهم شيء لك، فاستخدم Risu.",
+        "P_RISU_WINS": "لن نتظاهر بغير ذلك. تجمع HypaMemory V2 وV3 في Risu بين التلخيص المتدحرج والاسترجاع المتجهي، وتغوص أعمق من <post_wanmo_vs_lumiverse>تلخيصنا المضاف إليه الاسترجاع</post_wanmo_vs_lumiverse>. له منظومة إضافات مستخدمين حقيقية ومزوّدون مخصّصون، ونحن لا نملك ذلك. وسطح البرمجة النصية فيه بلغتي Lua وPython أوسع، وبوصفه تطبيقًا ذاتي الاستضافة بترخيص GPL مع WebLLM وTransformers.js فهو يمنحك سيطرة محلية كاملة ونماذج تعمل داخل المتصفّح لن تمنحها خدمة مستضافة أبدًا. إن كان ذلك أهم شيء لك، فاستخدم Risu.",
         "H_VERDICT": "كيف تختار",
         "P_VERDICT": "تريد واجهة أمامية ذاتية الاستضافة مفتوحة وقابلة للتوسّع بعمق بأغنى ذاكرة، ولا تمانع إحضار مفاتيحك؟ استخدم Risu. تريد ميزات كتب المعرفة وCBS والبطاقات نفسها بصيغة مستضافة، حيث يُشغّل المفتاح وكلاء البرمجة لديك أيضًا؟ ذاك هو {appName}.",
         "CTA": "جرب الدردشة بكل ما نُقل إليها. <register>أنشئ حسابا مجانيا</register> أو <chat>افتح الدردشة</chat>.",
         "METHOD": "كيف تحقّقنا: راجعنا ما ورد هنا عن ميزات RisuAI بالرجوع إلى شِفرته المفتوحة نفسها، وإلى وحدات كتاب المعرفة وماكرو CBS والمشغّلات والذاكرة فيه، لا إلى موادّه التسويقية. وحين نقول إنّ {appName} نقل فكرة، فنعني أنّنا قرأنا تلك الشِفرة وأعدنا بناء سلوكها.",
         "META_DESCRIPTION": "RisuAI واجهة دردشة الشخصيات للمستخدمين المتقدمين. نقل {appName} محركه (كتب المعرفة، ماكرو CBS، المشغّلات) إلى منتج مستضاف يشغّل مفتاحه وكلاء البرمجة."
       },
-      "UNOROUTER_VS_LITELLM": {
+      "WANMO_VS_LITELLM": {
         "TITLE": "{appName} مقابل LiteLLM: بوابة مستضافة أم وكيل ذاتي الاستضافة",
         "DESCRIPTION": "LiteLLM هو أشهر وكيل LLM ذاتي الاستضافة. {appName} بوابة مستضافة مع عميل دردشة مدمج. الخيار الحقيقي هو ما إذا كنت تريد تشغيل البنية التحتية بنفسك.",
         "AUTHOR": "فريق {appName}",
@@ -839,7 +920,7 @@
         "H_HOSTED": "ذاتي الاستضافة أم مستضاف",
         "P_HOSTED": "LiteLLM برمجية تنشرها وتُشغّلها وتوسّعها. سيطرة كاملة، بلا وسيط، وهو تمامًا ما يريده فريق منصّة. و{appName} هو العكس: لا شيء لنشره أو إبقائه حيًّا. تحصل على نقطة نهاية ومفتاح، والتوافر و<post_where_your_requests_go>التوجيه</post_where_your_requests_go> وتجاوز الأعطال مشكلتنا نحن.",
         "H_SETUP": "الإعداد",
-        "P_SETUP": "LiteLLM يعني ملف إعداد، ومفاتيح كل مزوّد، وخادمًا يعمل، وترقيات تبقى لك إلى الأبد. مع {appName} تسجّل الدخول <docs>وتوجّه عميلك إلى</docs> <c>https://api.unorouter.com/v1</c>. لا إعداد، ولا مفاتيح مزوّدين، ولا خادم لتعتني به.",
+        "P_SETUP": "LiteLLM يعني ملف إعداد، ومفاتيح كل مزوّد، وخادمًا يعمل، وترقيات تبقى لك إلى الأبد. مع {appName} تسجّل الدخول <docs>وتوجّه عميلك إلى</docs> <c>{apiUrl}/v1</c>. لا إعداد، ولا مفاتيح مزوّدين، ولا خادم لتعتني به.",
         "H_INTERFACE": "لا يوجد LiteLLM تدردش داخله",
         "P_INTERFACE": "LiteLLM بلا واجهة بحكم التصميم: كل واجهة تُحضرها أنت. أما {appName} فيضيف عميل محادثة وشخصيات مدمجًا (شخصيات، كتب معرفة، إعدادات مسبقة، استيراد بطاقات SillyTavern)، والمفتاح نفسه يندمج في SillyTavern أو Janitor.AI أو Chub. مفتاح واحد يُشغّل وكيل برمجة ومكانًا حقيقيًا للدردشة.",
         "H_COST": "التكلفة",
@@ -848,21 +929,6 @@
         "P_VERDICT": "لديك فريق منصّة وتريد هامشًا صفرًا؟ LiteLLM. تريد مفتاحًا واحدًا بلا شيء تنشره يعمل في وكيل البرمجة لديك وفي عميل محادثة؟ {appName}.",
         "CTA": "تريد بوابة بلا أي نشر؟ <register>أنشئ حسابا مجانيا</register> أو <models>تصفح النماذج</models>.",
         "META_DESCRIPTION": "LiteLLM هو أشهر وكيل LLM ذاتي الاستضافة. {appName} بوابة مستضافة مع عميل دردشة مدمج. الخيار الحقيقي هو ما إذا كنت تريد تشغيل البنية التحتية بنفسك."
-      },
-      "FEATURED_ON": {
-        "TITLE": "أين تجد {appName}: إدراجاتنا في الأدلة",
-        "DESCRIPTION": "{appName} مُدرَج في أدلة أدوات الذكاء الاصطناعي والشركات الناشئة. هنا يمكنك أن تجدنا وتتحقق من الإدراجات وتقرأ آراء مستقلة.",
-        "AUTHOR": "فريق {appName}",
-        "INTRO": "جزء من كونك <post_what_is_an_llm_gateway>بوابة ذكاء اصطناعي جديرة بالثقة</post_what_is_an_llm_gateway> هو أن يسهل العثور عليك والتحقق منك. {appName} مُدرَج في الأدلة التي يتحقق منها المطورون فعلاً قبل أن يأتمنوا مزوداً جديداً على مفتاح واجهة برمجة التطبيقات. هذه هي القائمة المُحدَّثة.",
-        "H_DIRECTORIES": "الأدلة التي نُدرَج فيها",
-        "P_DIRECTORIES": "كل شارة أدناه ترتبط بالدليل الذي يظهر فيه {appName}. هذه إدراجات مستقلة، فيمكنك قراءة أوصاف ومراجعات طرف ثالث بدلاً من تصديق كلامنا فحسب.",
-        "H_WHY": "لماذا يهم هذا",
-        "P_WHY": "الولاء للعلامة التجارية في بنية الذكاء الاصطناعي ضعيف والثقة هي كل شيء. المزود الذي يختبئ من الأدلة العامة هو مزود لا يمكنك التحقق منه. نُدرِج أنفسنا علناً كي تتمكن من مقارنة {appName} <post_best_openrouter_alternatives_2026>بكل بديل</post_best_openrouter_alternatives_2026> في المكان نفسه.",
-        "H_VERIFY": "تحقق قبل أن تثق",
-        "P_VERIFY": "افتح أي شارة، وتأكد أن الإدراج يشير إلى نطاقنا الحقيقي، وراجع الوصف المستقل. لا تلصق أبداً مفتاح واجهة برمجة التطبيقات في خدمة لا يمكنك تتبع مصدرها إلى <post_open_source_openrouter_alternative>مصدر عام قابل للتحقق</post_open_source_openrouter_alternative>.",
-        "H_TRY": "جرّبه بنفسك",
-        "CTA": "هل رأيت ما يكفي؟ <register>أنشئ حساباً مجانياً</register> أو <models>تصفّح النماذج</models>.",
-        "META_DESCRIPTION": "{appName} مُدرَج في أدلة أدوات الذكاء الاصطناعي والشركات الناشئة. هنا يمكنك أن تجدنا وتتحقق من الإدراجات وتقرأ آراء مستقلة."
       },
       "LAUNCH": {
         "TITLE": "ما هو {appName}، ولماذا بنيناه",
@@ -879,26 +945,6 @@
         "P_NEXT": "نُطلق أسبوعياً. توقّع المزيد من النماذج، و<rankings>إشارات صحّة أدقّ</rankings> تقود تحويلات أذكى، ولوحات تحكّم أغنى للتكلفة وزمن الاستجابة، وتكاملات أعمق مع الطرفيات وبيئات التطوير التي تعيش فيها أصلاً.",
         "CTA": "جاهز للتجربة؟ <register>احصل على مفتاح API</register> أو <models>تصفّح فهرس النماذج</models>.",
         "META_DESCRIPTION": "{appName} مفتاح API واحد متوافق مع OpenAI للعديد من نماذج الذكاء الاصطناعي، بنيناه بعد أعطال كل أسبوعين ونماذج متميزة تُستبدل خفية بنسخ رخيصة."
-      },
-      "AGENT_READY": {
-        "TITLE": "وجّهنا ماسح وكلاء Cloudflare إلى موقعنا. عاد بنتيجة 100/100.",
-        "DESCRIPTION": "أطلقت Cloudflare ماسحاً يُقيّم مدى جاهزية موقعك لوكلاء الذكاء الاصطناعي. حقّقنا 100/100 مثالية وأعلى تصنيف Level 5. هذا بالضبط ما يفحصه ولماذا تفشل معظم المواقع.",
-        "AUTHOR": "فريق {appName}",
-        "INTRO": "يقترب وكيل ذكاء اصطناعي من نطاقك. هل يستطيع معرفة من أنت، و<post_launch>ما تقدّمه</post_launch>، وكيف يتحدّث إليك، وكيف يدفع لك؟ هذا السؤال يحاول ماسح Cloudflare Is Your Site Agent-Ready الإجابة عليه. وجّهناه إلى {appDomain} وحصلنا على 100/100 مثالية مع تصنيف Level 5 Agent-Native الأعلى.",
-        "H_SCORE": "النتيجة",
-        "P_SCORE": "خمس فئات، كلّها خضراء. الاكتشاف 3/3، المحتوى 1/1، التحكّم بوصول البوتات 3/3، اكتشاف API/المصادقة/MCP/المهارات 7/7، وفئة التجارة الاختيارية أيضاً ناجحة. بقدر ما يهمّ الماسح، كل معيار وكلاء ناشئ يعرف كيف يبحث عنه موجود على {appDomain}.",
-        "IMG_ALT": "بطاقة تقرير Is Your Site Agent-Ready تُظهر {appDomain} بنتيجة 100 وشارة Level 5 Agent-Native",
-        "IMG_CAPTION": "التقرير المباشر على <scanner>isitagentready.com/{appDomain}</scanner>.",
-        "H_WHAT": "ما الذي يفحصه Is Your Site Agent-Ready فعلاً",
-        "P_WHAT": "إنّه ماسح Cloudflare مجاني يصل إلى نطاقك ويبحث عن الإشارات التقنية التي تستخدمها وكلاء الذكاء الاصطناعي لاكتشاف موقع والتفاعل معه. فكّر فيه كقائمة تحقّق: robots.txt، خريطة الموقع، رؤوس Link، التفاوض على نوع المحتوى للماركداون، قواعد بوتات الذكاء الاصطناعي، بطاقات خوادم MCP، بيانات مهارات الوكلاء، مستندات اكتشاف OAuth، رؤوس دفع x402، وعدّة بروتوكولات تجارة ناشئة. كل فحص استدعاء HTTP صغير مقابل مسار أو رأس معروف.",
-        "H_CATEGORIES": "كل فحص، بلغة واضحة",
-        "P_CATEGORIES": "الاكتشاف يشمل robotsTxt (ملف robots.txt قابل للقراءة)، sitemap (ملف sitemap.xml يستطيع الماسح جلبه)، وlinkHeaders (رؤوس Link: تشير إلى بيانات قابلة للقراءة آلياً). المحتوى يشمل markdownNegotiation (هل يستجيب الموقع بماركداون عندما يطلبه وكيل). التحكّم بوصول البوتات يشمل robotsTxtAiRules (قواعد سماح/منع صريحة لوكلاء الذكاء الاصطناعي)، contentSignals (صيغة إشارات المحتوى من Cloudflare) وwebBotAuth (هوية بوت موقّعة). اكتشاف API/المصادقة/MCP/المهارات يشمل <docs>apiCatalog</docs> (قائمة API قابلة للاكتشاف)، oauthDiscovery وoauthProtectedResource (بيانات OAuth وفق RFC 9728)، mcpServerCard (واصف خادم Model Context Protocol)، a2aAgentCard (بطاقة Agent-to-Agent من Google)، agentSkills (قائمة مهارات معلنة) وwebMcp (MCP عبر HTTP). التجارة تشمل x402 (معيار دفع HTTP 402)، وmpp وucp وacp (ثلاث مسوّدات تجارة مستقلّة متنافسة). {appDomain} يجيب بشكل صحيح على كلّها.",
-        "H_STUBS": "إخلاء مسؤولية صادق",
-        "P_STUBS": "هذه الفحوصات قطع بسيطة. الماسح يتحقّق غالباً من وجود رابط معروف، وإرجاع 200، واحتوائه على الشكل العلوي الصحيح. لا يُشغّل تدفّق OAuth حقيقياً، ولا يستدعي أداة MCP فعلياً، ولا يُسوّي دفعة x402. علامة خضراء تعني أنّ الباب غير مقفل، لا أنّ الغرفة خلفه جاهزة. من يعتمد على بروتوكول في الإنتاج يجب أن يُجري <post_ai_model_verifier>تحقّقه الشامل</post_ai_model_verifier>: إكمال تدفّق OAuth، استدعاء أداة MCP من عميل حقيقي، تشغيل دفعة x402 حتى التسوية. النتيجة إشارة ممتازة على وجود سطح التغطية. ليست بديلاً عن اختبار التوافق على مستوى البروتوكول.",
-        "H_TRY": "شغّله على موقعك",
-        "P_TRY": "إذا كنت تبني أيّ شيء قد تلمسه وكلاء الذكاء الاصطناعي يوماً، فالماسح يستحق دقيقة من وقتك بصدق. يكشف قائمة طويلة من المعايير الصغيرة في عرض واحد ويخبرك بالضبط أيّ مسارات معروفة مفقودة أو مشوّهة. نستخدمه كفحص انحدار كلّما أطلقنا أيّ شيء يلمس أسطح الاكتشاف أو المصادقة أو التجارة.",
-        "CTA": "افحص موقعك على <scanner>isitagentready.com</scanner>، أو إذا أتيت هنا من أجل {appName}، <register>احصل على مفتاح API</register> و<post_what_is_an_llm_gateway>ابدأ التوجيه</post_what_is_an_llm_gateway>.",
-        "META_DESCRIPTION": "أطلقت Cloudflare ماسحاً يقيّم جاهزية موقعك لوكلاء الذكاء الاصطناعي. حقّقنا 100/100 وأعلى تصنيف Level 5. إليك ما يفحصه بالضبط ولماذا تفشل معظم المواقع."
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Claude المزيف: كيف تعرف أن النموذج هو Claude حقًا",
@@ -1007,28 +1053,28 @@
         "CTA": "جميع النماذج المجانية البالغة أكثر من 130 نموذجاً متاحة خلف نقطة وصول واحدة متوافقة مع OpenAI. <register>احصل على مفتاح API</register> أو <models>تصفح كتالوج النماذج</models> وصفِّه حسب المجاني. فقط تذكر الطبقة التي أنت عليها حين يظهر لك <c>429</c> أو <c>503</c>.",
         "TLDR": "{appName} يجمع المسارات المجانية من نحو 50 مزوداً في أكثر من 130 نموذجاً بطبقة مجانية حقيقية خلف مفتاح واحد. كل نموذج مجاني يتيح نحو طلب واحد في الدقيقة للمستخدم؛ تجاوز هذا الحد يُعيد HTTP 429 مع ترويسة Retry-After، والموارد المستنفدة تُعيد رسالة خطأ صريحة تفيد بأن جميع المزودين مشغولون وتتعافى تلقائياً. النماذج المدفوعة تُفوتر بنظام الدفع حسب الاستهلاك ابتداءً من $1.",
         "FAQ_1_Q": "كم عدد النماذج المجانية لدى {appName}؟",
-        "FAQ_1_A": "أكثر من 130 نموذجاً في أي لحظة، من نحو 50 مزوداً. المجموعة الدقيقة تتغير مع استنفاد الموارد المجانية للمزودين وتعافيها، والقائمة الحية متاحة على unorouter.com/models.",
+        "FAQ_1_A": "أكثر من 130 نموذجاً في أي لحظة، من نحو 50 مزوداً. المجموعة الدقيقة تتغير مع استنفاد الموارد المجانية للمزودين وتعافيها، والقائمة الحية متاحة على wanmo.ai/models.",
         "FAQ_2_Q": "ما حدود المعدل في المستوى المجاني؟",
         "FAQ_2_A": "نحو طلب واحد في الدقيقة لكل نموذج لكل مستخدم. يُعيد الحد HTTP 429 مع ترويسة Retry-After. مع أكثر من 130 نموذجاً مجانياً، الحل العملي هو التناوب بين النماذج بدلاً من الانتظار.",
         "FAQ_3_Q": "هل أحتاج إلى بطاقة ائتمان للنماذج المجانية؟",
         "FAQ_3_A": "لا. سجّل عبر Discord أو GitHub، وأنشئ مفتاحًا، واستخدم أي نموذج بلاحقة :free. ويمكن إنفاق مكافأة التحقق عبر Discord لمرة واحدة بقيمة $1 على النماذج المدفوعة.",
         "META_DESCRIPTION": "هل {appName} مجاني؟ نعم: نماذج ذكاء اصطناعي مجانية عبر نقطة نهاية واحدة متوافقة مع OpenAI، بتكلفة $0 لكل رمز. ما تشمله الباقة المجانية وحدود المزودين وحدّ الطلب الواحد في الدقيقة."
       },
-      "UNOROUTER_VS_OPENROUTER": {
+      "WANMO_VS_OPENROUTER": {
         "TITLE": "{appName} مقابل OpenRouter: مقارنة صادقة",
         "DESCRIPTION": "يضع كل من {appName} وOpenRouter نماذج كثيرة خلف مفتاح واحد متوافق مع OpenAI. الفرق هو ما يأتي فوق ذلك: واجهة برمجة تطبيقات بلا واجهة، أو واجهة برمجة تطبيقات مع عميل محادثة وشخصيات مدمج. هذه هي النسخة الصادقة.",
         "AUTHOR": "فريق {appName}",
         "INTRO": "يمنحك OpenRouter مفتاحًا واحدًا لكل نموذج. و{appName} كذلك. الفرق يتسع في سطر واحد: OpenRouter هو الـ API فقط، أما {appName} فهو الـ API إضافة إلى عميل محادثة وشخصيات مدمج على المفتاح نفسه. هذه هي المقارنة كاملةً.",
         "H_LANES": "API، أم API مع عميل",
-        "P_LANES": "يمنحك OpenRouter وLiteLLM و<post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> نقطة نهاية ثم يتوقفون عند ذلك. الواجهة تبنيها أنت. أما {appName} فيقدّم الاثنين: واجهة برمجية نظيفة لوكلاء البرمجة، وعميل محادثة وشخصيات مدمج يتشاركان مفتاحًا واحدًا وكتالوجًا واحدًا ورصيدًا واحدًا.",
+        "P_LANES": "يمنحك OpenRouter وLiteLLM و<post_wanmo_vs_portkey>Portkey</post_wanmo_vs_portkey> نقطة نهاية ثم يتوقفون عند ذلك. الواجهة تبنيها أنت. أما {appName} فيقدّم الاثنين: واجهة برمجية نظيفة لوكلاء البرمجة، وعميل محادثة وشخصيات مدمج يتشاركان مفتاحًا واحدًا وكتالوجًا واحدًا ورصيدًا واحدًا.",
         "H_MODELS": "النماذج والسعر",
         "P_MODELS": "كلاهما يضع أكثر من 200 نموذج خلف مفتاح واحد بلا هامش على الرموز. يتقاضى OpenRouter رسمًا بنسبة 5.5% عند شرائك أرصدة (بحدّ أدنى $0.80)، ونماذجه المجانية مقيّدة بـ 50 طلبًا في اليوم حتى تشتري أرصدة بقيمة $10. أما {appName} فبالدفع حسب الاستخدام، بلا رسوم شراء، وأرصدة لا تنتهي صلاحيتها، <free>والمستوى المجاني مفتوح منذ البداية</free>. الكتالوجان متقاربان، فالكتالوج ليس ما يحسم الأمر.",
         "H_RP": "ما يتركه OpenRouter خارجًا",
         "P_RP": "وجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code أو Cline أو Codex</post_one_api_key_for_claude_code_and_roleplay> إلى {appName} فيعمل مثل أي نقطة نهاية من OpenAI. المفتاح نفسه يُشغّل أيضًا عميل شخصيات كاملًا (شخصيات، كتب معرفة، إعدادات مسبقة، استيراد بطاقات SillyTavern) ويندمج مباشرة في SillyTavern أو Janitor.AI أو Chub. OpenRouter هو طبقة API صرفة، لذا فكل واجهة على عاتقك.",
         "H_MIGRATE": "التبديل سطر واحد",
-        "P_MIGRATE": "وجّه عميلك إلى <c>https://api.unorouter.com/v1</c> واحتفظ بشِفرتك. المفتاح نفسه يعمل في حقل نقطة النهاية المخصصة لعميل محادثة، فلا حساب ثانٍ لإدارته.",
+        "P_MIGRATE": "وجّه عميلك إلى <c>{apiUrl}/v1</c> واحتفظ بشِفرتك. المفتاح نفسه يعمل في حقل نقطة النهاية المخصصة لعميل محادثة، فلا حساب ثانٍ لإدارته.",
         "H_VERDICT": "كيف تختار",
-        "P_VERDICT": "تكتب شِفرة فقط وتريد أوسع كتالوج؟ OpenRouter يفي بالغرض. توجيه ذاتي الاستضافة بلا هامش؟ استخدم <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>. مفتاح واحد يُشغّل وكيل البرمجة لديك وعميل محادثة حقيقيًا؟ ذاك هو {appName}.",
+        "P_VERDICT": "تكتب شِفرة فقط وتريد أوسع كتالوج؟ OpenRouter يفي بالغرض. توجيه ذاتي الاستضافة بلا هامش؟ استخدم <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm>. مفتاح واحد يُشغّل وكيل البرمجة لديك وعميل محادثة حقيقيًا؟ ذاك هو {appName}.",
         "CTA": "مستعد للتجربة؟ <register>أنشئ حساباً مجانياً</register> أو <models>تصفّح النماذج</models>.",
         "TLDR": "يوفّر كل من {appName} وOpenRouter أكثر من 200+ نموذج خلف مفتاح واحد متوافق مع OpenAI. لكن OpenRouter يقتصر على واجهة API ومغلق المصدر. أما {appName} فيضيف عميل دردشة وشخصيات مدمجًا على المفتاح نفسه، وينشر كامل بنيته التقنية بتراخيص OSI، ويقدّم معظم النماذج ضمن مستوى مجاني حقيقي بمعدل يقارب 1 طلب في الدقيقة لكل نموذج. الاستخدام المدفوع يُحاسب حسب الاستهلاك، والرصيد لا تنتهي صلاحيته أبدًا.",
         "FAQ_1_Q": "هل {appName} أرخص من OpenRouter؟",
@@ -1036,7 +1082,7 @@
         "FAQ_2_Q": "هل يمكنني استخدام المفتاح نفسه لوكلاء البرمجة ودردشة لعب الأدوار؟",
         "FAQ_2_A": "نعم. مفتاح {appName} واحد يعمل في Claude Code وCline وOpenCode عبر واجهة API المتوافقة مع OpenAI، ويشمل الحساب نفسه عميل دردشة شخصيات متكاملًا يمكن ربطه أيضًا بـ SillyTavern أو JanitorAI.",
         "FAQ_3_Q": "كيف أنتقل من OpenRouter إلى {appName}؟",
-        "FAQ_3_A": "وجّه عميلك إلى https://api.unorouter.com/v1 وأبقِ شيفرتك كما هي. الواجهة متوافقة مع OpenAI، وأسماء النماذج تأتي من GET /v1/models، كما تتوفر نقاط النهاية الأصلية لكل من Anthropic وGemini.",
+        "FAQ_3_A": "وجّه عميلك إلى {apiUrl}/v1 وأبقِ شيفرتك كما هي. الواجهة متوافقة مع OpenAI، وأسماء النماذج تأتي من GET /v1/models، كما تتوفر نقاط النهاية الأصلية لكل من Anthropic وGemini.",
         "META_DESCRIPTION": "يضع {appName} وOpenRouter نماذج كثيرة خلف مفتاح واحد متوافق مع OpenAI. الفرق فيما فوق ذلك: واجهة برمجة بلا واجهة، أو مع عميل محادثة وشخصيات مدمج."
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
@@ -1045,23 +1091,23 @@
         "AUTHOR": "فريق {appName}",
         "INTRO": "OpenRouter خيار افتراضي متين لمفتاح واحد يصل إلى نماذج كثيرة، لكنه ليس الخيار الوحيد، ولا الأنسب لكل استخدام. الاختيار الصحيح يتوقّف على ما يهمّك أكثر: السعر، الاتساع، شكل الفوترة، أو امتلاك عميل محادثة خاص بك. إليك خريطة صادقة، وأين يقع {appName}.",
         "H_WHY_SWITCH": "لماذا تنظر إلى ما وراء OpenRouter",
-        "P_WHY_SWITCH": "أسباب ملموسة عدّة. الهامش: <post_unorouter_vs_openrouter>كل مجمّع يضيف هامشًا</post_unorouter_vs_openrouter>، ويختلف حجمه. التغطية: نموذج تحتاجه قد يكون مفقودًا أو قديمًا على بوّابة، وحديثًا على أخرى. الفوترة: خطط المقعد أو الاشتراك تصارع الاستخدام المتقطّع. العميل: معظم البوّابات بلا واجهة، فما زلت تحتاج واجهة منفصلة. أيّ سبب منها كافٍ للمقارنة.",
+        "P_WHY_SWITCH": "أسباب ملموسة عدّة. الهامش: <post_wanmo_vs_openrouter>كل مجمّع يضيف هامشًا</post_wanmo_vs_openrouter>، ويختلف حجمه. التغطية: نموذج تحتاجه قد يكون مفقودًا أو قديمًا على بوّابة، وحديثًا على أخرى. الفوترة: خطط المقعد أو الاشتراك تصارع الاستخدام المتقطّع. العميل: معظم البوّابات بلا واجهة، فما زلت تحتاج واجهة منفصلة. أيّ سبب منها كافٍ للمقارنة.",
         "H_WHAT_TO_COMPARE": "ما الذي تقارنه فعلًا",
         "P_WHAT_TO_COMPARE": "احكم على خمسة أمور: توافق Chat Completions مع OpenAI ليتصل كودك دون إعادة كتابة؛ اتساع النماذج وحداثتها؛ <pricing>تسعير شفّاف بالدفع حسب الاستخدام</pricing> بأرصدة لا تنتهي صلاحيتها؛ تغطية النماذج التي تستخدمها فعلًا، لا رقم خام كبير؛ وهل يقدّم عميلًا صالحًا للاستخدام أم يفترض أن تُحضر عميلك. سجّل بناءً على ذلك، لا على التسويق.",
         "H_ALTERNATIVES": "البدائل الجديرة بالمعرفة",
-        "P_ALTERNATIVES": "مفاتيح المزوّد الواحد (OpenAI، Anthropic، DeepSeek) أبسط الجميع لكنها تربطك بمختبر واحد. البوّابات التطويرية بلا واجهة مثل <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> وPortkey تمنح الاتساع والحوكمة لكن لا عميل. الوكلاء ذاتيّو الاستضافة يبادلون الراحة بالسيطرة. والبوّابات المدمجة تُزاوج واجهة برمجية واسعة مع عميل محادثة مدمج. و{appName} من هذا النوع الأخير: وجّه أي SDK من OpenAI إلى <c>https://api.unorouter.com/v1</c>، وصِل إلى أكثر من 200 نموذج، واستخدم المفتاح نفسه في عميل محادثة أو في أدوات مثل SillyTavern.",
+        "P_ALTERNATIVES": "مفاتيح المزوّد الواحد (OpenAI، Anthropic، DeepSeek) أبسط الجميع لكنها تربطك بمختبر واحد. البوّابات التطويرية بلا واجهة مثل <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> وPortkey تمنح الاتساع والحوكمة لكن لا عميل. الوكلاء ذاتيّو الاستضافة يبادلون الراحة بالسيطرة. والبوّابات المدمجة تُزاوج واجهة برمجية واسعة مع عميل محادثة مدمج. و{appName} من هذا النوع الأخير: وجّه أي SDK من OpenAI إلى <c>{apiUrl}/v1</c>، وصِل إلى أكثر من 200 نموذج، واستخدم المفتاح نفسه في عميل محادثة أو في أدوات مثل SillyTavern.",
         "H_FOR_ROLEPLAY": "إن كان استخدامك محادثة شخصيات",
         "P_FOR_ROLEPLAY": "محادثة الشخصيات حالة قائمة بذاتها. تريد كتالوجًا واسعًا لتبدّل بين كاتب قوي وحصان عمل رخيص، وفوترة بالدفع حسب الاستخدام لأن الجلسات متقطّعة، ومفتاحًا يندمج في <post_best_ai_gateway_for_sillytavern>SillyTavern</post_best_ai_gateway_for_sillytavern> أو Janitor.AI أو Chub. البوّابات التطويرية الصرفة تغطّي نصف الـ API لكنها لا تمنح عميلًا، وخطط المقعد تصارع النمط المتقطّع. و{appName} صُمّم ليمتدّ عبر الاثنين بمفتاح واحد.",
         "H_VERDICT": "كيف تختار",
-        "P_VERDICT": "تستخدم مختبرًا واحدًا فقط؟ يكفي مفتاح مزوّد واحد. فريق يريد توجيهًا وحوكمة أمام تطبيقه؟ <post_unorouter_vs_portkey>بوّابة تطويرية بلا واجهة</post_unorouter_vs_portkey>. تريد مفتاحًا واحدًا يصل إلى نماذج حديثة كثيرة، ويفوتر حسب الاستخدام، ويعمل في الشِفرة وفي عميل محادثة؟ ذاك هو {appName}. اختر بحسب استخدامك الحقيقي، لا بحسب عدد النماذج الخام.",
+        "P_VERDICT": "تستخدم مختبرًا واحدًا فقط؟ يكفي مفتاح مزوّد واحد. فريق يريد توجيهًا وحوكمة أمام تطبيقه؟ <post_wanmo_vs_portkey>بوّابة تطويرية بلا واجهة</post_wanmo_vs_portkey>. تريد مفتاحًا واحدًا يصل إلى نماذج حديثة كثيرة، ويفوتر حسب الاستخدام، ويعمل في الشِفرة وفي عميل محادثة؟ ذاك هو {appName}. اختر بحسب استخدامك الحقيقي، لا بحسب عدد النماذج الخام.",
         "CTA": "أتريد مفتاحا واحدا لكل نموذج؟ <register>أنشئ حسابا مجانيا</register> أو <models>تصفح النماذج</models>.",
         "TLDR": "تنقسم بدائل OpenRouter العملية في 2026 إلى ثلاث مجموعات: بوابات مستضافة بمفتاح واحد لنماذج كثيرة مثل {appName}، ووسطاء ذاتيّو الاستضافة مثل LiteLLM، ومفاتيح المزوّد الواحد. يقدّم {appName} أكثر من 200+ نموذج عبر مفتاح واحد متوافق مع OpenAI، ويوفّر مستوى مجانيًا لمعظمها، ويحاسب حسب الاستهلاك، وينشر بنيته التقنية كاملة كمصدر مفتوح.",
         "FAQ_1_Q": "ما أفضل بديل مجاني لـ OpenRouter؟",
         "FAQ_1_A": "{appName} يقدم أكثر من 130 نموذجاً بطبقة مجانية حقيقية بنحو طلب واحد في الدقيقة لكل نموذج دون الحاجة إلى بطاقة ائتمان. الطبقة المجانية في OpenRouter تغطي نماذج أقل بكثير مع حد يومي.",
         "FAQ_2_Q": "هل تعمل بدائل OpenRouter مع SillyTavern وJanitorAI؟",
-        "FAQ_2_A": "أي بوابة متوافقة مع OpenAI تعمل معهما. في SillyTavern استخدم عنوان الأساس https://api.unorouter.com/v1، وفي JanitorAI استخدم نقطة النهاية الكاملة https://api.unorouter.com/v1/chat/completions مع المفتاح المطابق.",
+        "FAQ_2_A": "أي بوابة متوافقة مع OpenAI تعمل معهما. في SillyTavern استخدم عنوان الأساس {apiUrl}/v1، وفي JanitorAI استخدم نقطة النهاية الكاملة {apiUrl}/v1/chat/completions مع المفتاح المطابق.",
         "FAQ_3_Q": "هل يوجد بديل مفتوح المصدر لـ OpenRouter؟",
-        "FAQ_3_A": "{appName} مفتوح المصدر من البداية إلى النهاية بتراخيص OSI، الواجهة الأمامية والبوابة والبوت ومزامنة المزوّدين، على github.com/unorouter. كذلك LiteLLM مفتوح المصدر، لكنه وسيط تُحضر إليه مفاتيحك الخاصة دون كتالوج مستضاف.",
+        "FAQ_3_A": "{appName} مفتوح المصدر من البداية إلى النهاية بتراخيص OSI، الواجهة الأمامية والبوابة والبوت ومزامنة المزوّدين، على github.com/MoleAPI. كذلك LiteLLM مفتوح المصدر، لكنه وسيط تُحضر إليه مفاتيحك الخاصة دون كتالوج مستضاف.",
         "META_DESCRIPTION": "OpenRouter ليس الطريقة الوحيدة للوصول إلى نماذج كثيرة بمفتاح واحد. إليك البدائل الجديرة بالمعرفة في 2026، وما يبرع فيه كل منها، وكيف تختار."
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
@@ -1074,17 +1120,17 @@
         "H_WHAT": "ما المفتوح فعلًا",
         "P_WHAT": "كل شيء علني على <gh>GitHub</gh> تحت تراخيص OSI: واجهة الويب مع عميل الدردشة، والبوابة نفسها، وبوت Discord، ومزامنة المزودين التي تُبقي الكتالوج محدثًا. هذه ليست SDK رقيقة تلف نواة مغلقة. المنتج الذي يعمل هو المستودع نفسه.",
         "H_COMPARE": "مقارنة بالخيارات المعتادة",
-        "P_COMPARE": "<post_unorouter_vs_openrouter>يملك OpenRouter الكتالوج الأوسع</post_unorouter_vs_openrouter>، لكن كل سطر فيه مغلق. LiteLLM مفتوح فعلًا وهو بروكسي ذاتي الاستضافة متين، لكنه مجرد بنية أحضر مفاتيحك بنفسك: ما زلت تدير حسابات المزودين ولا يوجد كتالوج مستضاف. يقع {appName} بين الاثنين: مفتوح مثل LiteLLM، ومستضاف بمفتاح واحد وأكثر من 200 نموذج مثل OpenRouter.",
+        "P_COMPARE": "<post_wanmo_vs_openrouter>يملك OpenRouter الكتالوج الأوسع</post_wanmo_vs_openrouter>، لكن كل سطر فيه مغلق. LiteLLM مفتوح فعلًا وهو بروكسي ذاتي الاستضافة متين، لكنه مجرد بنية أحضر مفاتيحك بنفسك: ما زلت تدير حسابات المزودين ولا يوجد كتالوج مستضاف. يقع {appName} بين الاثنين: مفتوح مثل LiteLLM، ومستضاف بمفتاح واحد وأكثر من 200 نموذج مثل OpenRouter.",
         "H_SELF_HOST": "استضفه بنفسك أو استخدمه مباشرة",
-        "P_SELF_HOST": "استنسخ المستودعات وشغّل الحزمة بنفسك، أو وجّه أي عميل متوافق مع OpenAI إلى <c>https://api.unorouter.com/v1</c> واستخدم النسخة المستضافة. <free>الخطة المجانية المستضافة</free> تغطي معظم الكتالوج، فيمكنك تجربة المسارين قبل أن تلتزم بأحدهما.",
+        "P_SELF_HOST": "استنسخ المستودعات وشغّل الحزمة بنفسك، أو وجّه أي عميل متوافق مع OpenAI إلى <c>{apiUrl}/v1</c> واستخدم النسخة المستضافة. <free>الخطة المجانية المستضافة</free> تغطي معظم الكتالوج، فيمكنك تجربة المسارين قبل أن تلتزم بأحدهما.",
         "H_VERDICT": "الخلاصة",
-        "P_VERDICT": "إن كان كل ما تحتاجه هو توجيه محلي عبر مفاتيح مزوديك، فإن <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> هو الأداة الأخف. أما إن أردت بوابة مستضافة على طريقة OpenRouter يمكنك قراءة حزمتها كاملة وتدقيقها واشتقاقها، فإن {appName} هو من ينشر مصدره.",
+        "P_VERDICT": "إن كان كل ما تحتاجه هو توجيه محلي عبر مفاتيح مزوديك، فإن <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> هو الأداة الأخف. أما إن أردت بوابة مستضافة على طريقة OpenRouter يمكنك قراءة حزمتها كاملة وتدقيقها واشتقاقها، فإن {appName} هو من ينشر مصدره.",
         "CTA": "جاهز للتجربة؟ <register>أنشئ حسابًا مجانيًا</register> أو <models>تصفح النماذج</models>.",
-        "TLDR": "{appName} بديل مفتوح المصدر لـ OpenRouter: المفتاح الواحد نفسه لأكثر من 200+ نموذج، مع بنية تقنية كاملة منشورة بتراخيص OSI على github.com/unorouter. يمكنك قراءة كيفية معالجة المطالبات، أو استضافة البوابة بنفسك، أو استخدام النسخة المستضافة التي تقدّم معظم النماذج ضمن مستوى مجاني يقارب 1 طلب في الدقيقة لكل نموذج وتحاسب الاستخدام المدفوع حسب الاستهلاك.",
+        "TLDR": "{appName} بديل مفتوح المصدر لـ OpenRouter: المفتاح الواحد نفسه لأكثر من 200+ نموذج، مع بنية تقنية كاملة منشورة بتراخيص OSI على github.com/MoleAPI. يمكنك قراءة كيفية معالجة المطالبات، أو استضافة البوابة بنفسك، أو استخدام النسخة المستضافة التي تقدّم معظم النماذج ضمن مستوى مجاني يقارب 1 طلب في الدقيقة لكل نموذج وتحاسب الاستخدام المدفوع حسب الاستهلاك.",
         "FAQ_1_Q": "هل {appName} مفتوح المصدر بالكامل فعلًا؟",
-        "FAQ_1_A": "نعم. الواجهة الأمامية مع عميل الدردشة، والبوابة، وبوت Discord، ومزامنة المزوّدين، كلها منشورة بتراخيص OSI على github.com/unorouter. والمنتج المستضاف يعمل بالشيفرة نفسها.",
+        "FAQ_1_A": "نعم. الواجهة الأمامية مع عميل الدردشة، والبوابة، وبوت Discord، ومزامنة المزوّدين، كلها منشورة بتراخيص OSI على github.com/MoleAPI. والمنتج المستضاف يعمل بالشيفرة نفسها.",
         "FAQ_2_Q": "هل يمكنني استضافة {appName} بنفسي؟",
-        "FAQ_2_A": "نعم. انسخ المستودعات وشغّل البنية بنفسك، أو وجّه أي عميل متوافق مع OpenAI إلى نقطة النهاية المستضافة https://api.unorouter.com/v1 ووفّر على نفسك عناء التشغيل.",
+        "FAQ_2_A": "نعم. انسخ المستودعات وشغّل البنية بنفسك، أو وجّه أي عميل متوافق مع OpenAI إلى نقطة النهاية المستضافة {apiUrl}/v1 ووفّر على نفسك عناء التشغيل.",
         "FAQ_3_Q": "بمَ يختلف {appName} عن LiteLLM؟",
         "FAQ_3_A": "LiteLLM وسيط ذاتي الاستضافة تُحضر إليه مفاتيح المزوّدين وتدير الحسابات بنفسك. أما {appName} فمستضاف بمفتاح واحد وأكثر من 200+ نموذج ومستوى مجاني، مع بقائه مفتوح المصدر مثل LiteLLM.",
         "META_DESCRIPTION": "OpenRouter مغلق المصدر. يقدم {appName} المهمة نفسها، مفتاح واحد وأكثر من 200 نموذج، مع حزمة كاملة بتراخيص OSI قابلة للاستضافة الذاتية وخطة مجانية للتجربة."
@@ -1122,7 +1168,7 @@
         "H_WHAT_YOU_NEED": "ما تحتاجه أولا",
         "P_WHAT_YOU_NEED": "ثلاثة أشياء: تثبيت SillyTavern قيد التشغيل، و<docs>نقطة نهاية متوافقة مع OpenAI</docs>، ومفتاح لها. تغطي البوابة الأخيرين دفعة واحدة، لأنها تمنحك عنوان قاعدة واحدا ومفتاحا واحدا يصلان إلى نماذج كثيرة. مع {appName} تنشئ حسابا وتأخذ مفتاحك وتكون جاهزا؛ هناك مستوى مجاني لتختبر شخصية قبل إنفاق أي شيء. أبقِ مفتاحك في المتناول ولا تلصقه في أي مكان عام.",
         "H_STEPS": "خطوات الإعداد",
-        "P_STEPS": "في SillyTavern، افتح لوحة API واختر Chat Completion، ثم المصدر المتوافق مع OpenAI (Custom). اضبط عنوان URL الأساسي على <c>https://api.unorouter.com/v1</c>، والصق مفتاح {appName}، وانقر لتحميل قائمة النماذج. اختر نموذجًا من القائمة المنسدلة وأرسل رسالة اختبار. تعمل شخصياتك وكتب المعرفة والإعدادات المسبقة دون تغيير، لأن SillyTavern احتاج فقط نقطة نهاية ومفتاحًا. يعمل المفتاح نفسه أيضًا في Janitor.AI وRisuAI و<post_unorouter_vs_chub>Chub</post_unorouter_vs_chub>.",
+        "P_STEPS": "في SillyTavern، افتح لوحة API واختر Chat Completion، ثم المصدر المتوافق مع OpenAI (Custom). اضبط عنوان URL الأساسي على <c>{apiUrl}/v1</c>، والصق مفتاح {appName}، وانقر لتحميل قائمة النماذج. اختر نموذجًا من القائمة المنسدلة وأرسل رسالة اختبار. تعمل شخصياتك وكتب المعرفة والإعدادات المسبقة دون تغيير، لأن SillyTavern احتاج فقط نقطة نهاية ومفتاحًا. يعمل المفتاح نفسه أيضًا في Janitor.AI وRisuAI و<post_wanmo_vs_chub>Chub</post_wanmo_vs_chub>.",
         "H_SWITCHING_MODELS": "تبديل النماذج لاحقا",
         "P_SWITCHING_MODELS": "لأن كل شيء يمر عبر نقطة نهاية واحدة، فتبديل النماذج مجرد اختيار مدخل آخر في قائمة النماذج المنسدلة؛ بلا حساب أو مفتاح أو عنوان قاعدة جديد. يتيح لك ذلك تشغيل <free>نموذج مجاني رخيص</free> بينما تبني مشهدا، ثم التحول إلى نموذج مدفوع أقوى للحظة التي تهم. بأكثر من 200 نموذج على مفتاح واحد تستطيع مطابقة النموذج للمشهد بدلا من الرضا بما يقدمه مزود واحد.",
         "H_TROUBLESHOOTING": "أخطاء شائعة وإصلاحات",
@@ -1138,11 +1184,11 @@
         "AUTHOR": "فريق {appName}",
         "INTRO": "يبدو وكلاء البرمجة وعملاء دردشة الشخصيات كعالمين مختلفين، لكنهما تحت الغطاء يتحدثان اللغة نفسها: Chat Completions المتوافقة مع OpenAI. هذا يعني أن مفتاحًا واحدًا ونقطة نهاية واحدة يمكنهما خدمة الاثنين. يمكنك تشغيل Claude Code عبر بوابة لعملك الحقيقي، ثم استخدام المفتاح نفسه لدردشة الشخصيات في المساء، مع الفوترة من رصيد واحد. إليك كيف يعمل ذلك ولماذا هو عملي.",
         "H_TWO_WORLDS": "عالمان، بروتوكول واحد",
-        "P_TWO_WORLDS": "Claude Code وCline وCodex وKilo Code هي وكلاء برمجة؛ وSillyTavern و<post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai> وRisuAI هي عملاء دردشة شخصيات. تبدو غير مترابطة، لكن كلًا منها يتصل بنقطة نهاية متوافقة مع OpenAI ومفتاح. تقف بوابة خلف الاثنين، فتقود بيانات الاعتماد نفسها إعادة هيكلة في الصباح وقصة في الليل. لا يوجد سبب للاحتفاظ بحسابات منفصلة وفواتير منفصلة لأداتين تتحدثان البروتوكول نفسه.",
+        "P_TWO_WORLDS": "Claude Code وCline وCodex وKilo Code هي وكلاء برمجة؛ وSillyTavern و<post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai> وRisuAI هي عملاء دردشة شخصيات. تبدو غير مترابطة، لكن كلًا منها يتصل بنقطة نهاية متوافقة مع OpenAI ومفتاح. تقف بوابة خلف الاثنين، فتقود بيانات الاعتماد نفسها إعادة هيكلة في الصباح وقصة في الليل. لا يوجد سبب للاحتفاظ بحسابات منفصلة وفواتير منفصلة لأداتين تتحدثان البروتوكول نفسه.",
         "H_CLAUDE_CODE": "استخدامه مع Claude Code",
-        "P_CLAUDE_CODE": "وجّه وكيل البرمجة إلى البوابة بضبط عنوان القاعدة على <c>https://api.unorouter.com/v1</c> ومفتاح {appName} الخاص بك، ثم اختر نموذج برمجة قويا. يقبل Claude Code وCline وCodex وKilo Code جميعا عنوان قاعدة متوافقا مع OpenAI، فيعمل الوكيل كالمعتاد بينما توجّه البوابة إلى أي نموذج اخترته. بدّل النماذج للتكلفة أو الجودة بتغيير في سطر واحد، دون مفتاح جديد.",
+        "P_CLAUDE_CODE": "وجّه وكيل البرمجة إلى البوابة بضبط عنوان القاعدة على <c>{apiUrl}/v1</c> ومفتاح {appName} الخاص بك، ثم اختر نموذج برمجة قويا. يقبل Claude Code وCline وCodex وKilo Code جميعا عنوان قاعدة متوافقا مع OpenAI، فيعمل الوكيل كالمعتاد بينما توجّه البوابة إلى أي نموذج اخترته. بدّل النماذج للتكلفة أو الجودة بتغيير في سطر واحد، دون مفتاح جديد.",
         "H_ROLEPLAY": "استخدامه في دردشة الشخصيات",
-        "P_ROLEPLAY": "المفتاح نفسه يُدخَل في <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern> وJanitor.AI وRisuAI وChub: اختر المصدر المتوافق مع OpenAI، واضبط عنوان URL الأساسي على <c>https://api.unorouter.com/v1</c>، والصق المفتاح وحمّل النماذج. تعمل شخصياتك وكتب المعرفة والإعدادات المسبقة دون تغيير. لدى {appName} أيضًا عميل دردشة وشخصيات مدمج، فعندما لا تريد تشغيل تطبيق كامل، يعمل المفتاح والأرصدة نفسها هناك أيضًا.",
+        "P_ROLEPLAY": "المفتاح نفسه يُدخَل في <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern> وJanitor.AI وRisuAI وChub: اختر المصدر المتوافق مع OpenAI، واضبط عنوان URL الأساسي على <c>{apiUrl}/v1</c>، والصق المفتاح وحمّل النماذج. تعمل شخصياتك وكتب المعرفة والإعدادات المسبقة دون تغيير. لدى {appName} أيضًا عميل دردشة وشخصيات مدمج، فعندما لا تريد تشغيل تطبيق كامل، يعمل المفتاح والأرصدة نفسها هناك أيضًا.",
         "H_ONE_BALANCE": "رصيد واحد للاثنين",
         "P_ONE_BALANCE": "لأن الجانبين يعملان على المفتاح نفسه، يُسحب استخدامك للبرمجة واستخدامك لدردشة الشخصيات من <pricing>رصيد واحد للدفع حسب الاستخدام</pricing>. لا تنتهي صلاحية الأرصدة، ولا يوجد مقعد شهري لتبريره، وترى كل الإنفاق في مكان واحد بدلًا من تقسيمه بين المزودين. يتيح لك مستوى مجاني اختبار أي من الجانبين قبل الدفع. حساب واحد يغطي يومك كله، عملًا ولهوًا.",
         "H_VERDICT": "الخلاصة",
@@ -1150,35 +1196,35 @@
         "CTA": "أتريد مفتاحا واحدا للشيفرة والمحادثة؟ <register>أنشئ حسابا مجانيا</register> أو <models>تصفح النماذج</models>.",
         "META_DESCRIPTION": "وكلاء البرمجة وعملاء دردشة الشخصيات يتحدثان كلاهما واجهات API متوافقة مع OpenAI. إليك كيف يشغّل مفتاح واحد Claude Code ودردشات شخصياتك من رصيد واحد."
       },
-      "UNOROUTER_VS_JANITORAI": {
+      "WANMO_VS_JANITORAI": {
         "TITLE": "{appName} في مواجهة Janitor.AI: الواجهة الخلفية، مع محادثة خاصة بك",
         "DESCRIPTION": "Janitor.AI واجهة أمامية لمحادثة الشخصيات تحتاج إلى واجهة خلفية. {appName} هو تلك الواجهة الخلفية بمفتاح واحد، وله محادثة شخصيات خاصة به أيضًا، فيمكنك البقاء في مكان واحد.",
         "AUTHOR": "فريق {appName}",
         "INTRO": "Janitor.AI واجهة أمامية ضخمة لمحادثة الشخصيات، لكنها لا تشغّل النماذج. أنت توجّهها إلى وكيل (proxy). {appName} هو ذلك الوكيل، مفتاح واحد إلى أكثر من 200 نموذج، وهو يقدّم أيضًا محادثة الشخصيات الخاصة به ويشغّل وكلاء البرمجة من المفتاح نفسه. لذا فهذا ليس منافسًا حقًا. إنه الواجهة الخلفية التي يطلب منك Janitor إحضارها، بالإضافة إلى مكان للدردشة إن أردت.",
         "H_BACKEND": "Janitor يحتاج إلى واجهة خلفية",
-        "P_BACKEND": "JanitorLLM الخاص بـ Janitor مقيِّد، فيلصق معظم الناس وكيلًا (proxy)، وخيار المجتمع المعتاد هو <post_unorouter_vs_openrouter>OpenRouter</post_unorouter_vs_openrouter>: تنشئ حسابًا، وتنشئ مفتاحًا، وتلصقه. أما {appName} فهو النوع نفسه من الوكيل المتوافق مع OpenAI، إلا أن المفتاح هو الحساب أيضًا ويصل إلى أكثر من 200 نموذج، مع مستوى مجاني، وأرصدة لا تنتهي صلاحيتها، وله محادثته الخاصة إن أردت يومًا مغادرة Janitor.",
+        "P_BACKEND": "JanitorLLM الخاص بـ Janitor مقيِّد، فيلصق معظم الناس وكيلًا (proxy)، وخيار المجتمع المعتاد هو <post_wanmo_vs_openrouter>OpenRouter</post_wanmo_vs_openrouter>: تنشئ حسابًا، وتنشئ مفتاحًا، وتلصقه. أما {appName} فهو النوع نفسه من الوكيل المتوافق مع OpenAI، إلا أن المفتاح هو الحساب أيضًا ويصل إلى أكثر من 200 نموذج، مع مستوى مجاني، وأرصدة لا تنتهي صلاحيتها، وله محادثته الخاصة إن أردت يومًا مغادرة Janitor.",
         "H_PROXY": "نحن الوكيل، وأكثر",
-        "P_PROXY": "الصق مفتاح {appName} في حقول الوكيل لدى Janitor مع عنوان القاعدة <c>https://api.unorouter.com/v1</c> وسيعمل كأي نقطة نهاية متوافقة مع OpenAI. المفتاح نفسه، <models>أكثر من 200 نموذج</models>، رصيد واحد. لا محفظة لكل مزوّد، ولا مناورة.",
+        "P_PROXY": "الصق مفتاح {appName} في حقول الوكيل لدى Janitor مع عنوان القاعدة <c>{apiUrl}/v1</c> وسيعمل كأي نقطة نهاية متوافقة مع OpenAI. المفتاح نفسه، <models>أكثر من 200 نموذج</models>، رصيد واحد. لا محفظة لكل مزوّد، ولا مناورة.",
         "H_OWN_CHAT": "بالإضافة إلى محادثة شخصيات خاصة بنا",
-        "P_OWN_CHAT": "وهنا يأتي المبدأ 2-in-1: المفتاح نفسه الذي يشغّل Janitor يشغّل أيضًا عميل الشخصيات المدمج في {appName}، والشخصيات (personas)، وكتب المعرفة (lorebooks)، والإعدادات المسبقة (presets)، واستيراد بطاقات <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>، ويوجّه وكلاء البرمجة (Claude Code وCline وCodex) إلى النماذج نفسها. حساب واحد لمحادثة الشخصيات والبرمجة. Janitor محادثة تحتاج إلى واجهة خلفية؛ {appName} هو الواجهة الخلفية والمحادثة والبرمجة.",
+        "P_OWN_CHAT": "وهنا يأتي المبدأ 2-in-1: المفتاح نفسه الذي يشغّل Janitor يشغّل أيضًا عميل الشخصيات المدمج في {appName}، والشخصيات (personas)، وكتب المعرفة (lorebooks)، والإعدادات المسبقة (presets)، واستيراد بطاقات <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern>، ويوجّه وكلاء البرمجة (Claude Code وCline وCodex) إلى النماذج نفسها. حساب واحد لمحادثة الشخصيات والبرمجة. Janitor محادثة تحتاج إلى واجهة خلفية؛ {appName} هو الواجهة الخلفية والمحادثة والبرمجة.",
         "H_MIGRATE": "التبديل بسطر واحد",
-        "P_MIGRATE": "استمر في استخدام Janitor إن كنت تحبّه، فقط وجّهه إلى <c>https://api.unorouter.com/v1</c>. أو افتح محادثة {appName} الخاصة بالمفتاح نفسه واستورد بطاقاتك. لا شيء لتثبيته في أيٍّ من الحالتين.",
+        "P_MIGRATE": "استمر في استخدام Janitor إن كنت تحبّه، فقط وجّهه إلى <c>{apiUrl}/v1</c>. أو افتح محادثة {appName} الخاصة بالمفتاح نفسه واستورد بطاقاتك. لا شيء لتثبيته في أيٍّ من الحالتين.",
         "H_VERDICT": "كيف تختار",
         "P_VERDICT": "أتريد البقاء في Janitor وتحتاج فقط إلى واجهة خلفية متينة؟ {appName} هو ذلك بمفتاح واحد. أتريد حسابًا واحدًا يكون الواجهة الخلفية ومحادثة شخصيات حقيقية و<post_one_api_key_for_claude_code_and_roleplay>بوابة وكلاء البرمجة</post_one_api_key_for_claude_code_and_roleplay> معًا؟ هذا هو جوهر {appName}.",
         "CTA": "مستعدّ لتجربة المبدأ 2-in-1؟ <register>أنشئ حسابًا مجانيًا</register> أو <chat>افتح المحادثة</chat>.",
         "META_DESCRIPTION": "Janitor.AI واجهة أمامية لمحادثة الشخصيات تحتاج إلى واجهة خلفية. {appName} هو تلك الواجهة الخلفية بمفتاح واحد، مع محادثة شخصيات خاصة به لتبقى في مكان واحد."
       },
-      "UNOROUTER_VS_CHARACTER_AI": {
+      "WANMO_VS_CHARACTER_AI": {
         "TITLE": "{appName} في مواجهة Character.AI: نماذج مفتوحة ومفتاح حقيقي",
         "DESCRIPTION": "Character.AI محادثة مغلقة ومفلترة بلا API وبلا خيار نماذج. {appName} مفتوح: أكثر من 200 نموذج، ومفتاح حقيقي متوافق مع OpenAI، وبياناتك محلية، والمفتاح نفسه يبرمج أيضًا.",
         "AUTHOR": "فريق {appName}",
         "INTRO": "Character.AI هي أكبر محادثة شخصيات، لكنها حديقة مسوّرة: لا API عام، ونموذج داخلي واحد لا يمكنك تغييره، وفلتر صارم، ومحادثاتك على خوادمهم. {appName} هو النقيض على كل محور، ويؤدي وظيفتين بمفتاح واحد: محادثة الشخصيات ووكلاء البرمجة. إن كنت قد اصطدمت بجدران Character.AI، فها هي النسخة المفتوحة.",
         "H_WALLED": "حديقة مسوّرة في مقابل مفتاح مفتوح",
-        "P_WALLED": "يمنحك Character.AI نموذجًا داخليًا واحدًا، ومرشّحًا واحدًا، ولا مخرج: لا واجهة برمجية عامة تبني عليها، ولا نموذج تبدّله، ولا تصدير. خطته c.ai+ ($9.99 شهريًا) تشتري السرعة والتمرير غير المحدود لكنها تُشغّل النموذج الأساسي نفسه والمرشّح الصارم SFW نفسه كالمستوى المجاني. أما {appName} فيسلّمك مفتاحًا متوافقًا مع OpenAI إلى أكثر من 200 نموذج تختارها لكل محادثة، والمفتاح نفسه يندمج في SillyTavern أو <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai> أو Chub إن أردت واجهة أمامية مختلفة.",
+        "P_WALLED": "يمنحك Character.AI نموذجًا داخليًا واحدًا، ومرشّحًا واحدًا، ولا مخرج: لا واجهة برمجية عامة تبني عليها، ولا نموذج تبدّله، ولا تصدير. خطته c.ai+ ($9.99 شهريًا) تشتري السرعة والتمرير غير المحدود لكنها تُشغّل النموذج الأساسي نفسه والمرشّح الصارم SFW نفسه كالمستوى المجاني. أما {appName} فيسلّمك مفتاحًا متوافقًا مع OpenAI إلى أكثر من 200 نموذج تختارها لكل محادثة، والمفتاح نفسه يندمج في SillyTavern أو <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai> أو Chub إن أردت واجهة أمامية مختلفة.",
         "H_MODELS": "أنت تختار النموذج",
         "P_MODELS": "بدلًا من نموذج داخلي واحد، يشغّل {appName} <models>أكثر من 200 نموذج</models> عبر كبار المزوّدين، بالدفع حسب الاستخدام، وأرصدة لا تنتهي صلاحيتها، وطبقة مجانية للتجربة. بدّل بين كاتب قوي وحصان عمل رخيص لكل محادثة. لا يستطيع Character.AI فعل ذلك لأنه لا يوجد سوى دماغ واحد على الدوام.",
         "H_API": "API حقيقي، فهو يبرمج أيضًا",
-        "P_API": "هذا هو المبدأ 2-in-1 الذي لا جواب لدى Character.AI عليه. وجّه أي SDK أو وكيل برمجة إلى <c>https://api.unorouter.com/v1</c> والمفتاح نفسه الذي يشغّل محادثة شخصياتك يشغّل <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex. حساب واحد للعب الأدوار وللبناء. Character.AI تطبيق للمستهلك بلا أي مفتاح على الإطلاق.",
+        "P_API": "هذا هو المبدأ 2-in-1 الذي لا جواب لدى Character.AI عليه. وجّه أي SDK أو وكيل برمجة إلى <c>{apiUrl}/v1</c> والمفتاح نفسه الذي يشغّل محادثة شخصياتك يشغّل <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex. حساب واحد للعب الأدوار وللبناء. Character.AI تطبيق للمستهلك بلا أي مفتاح على الإطلاق.",
         "H_PRIVACY": "محادثاتك تبقى ملكك",
         "P_PRIVACY": "{appName} محلي أولًا: <post_lorebary_and_your_data>تعيش المحادثات في متصفحك لا على خوادمنا</post_lorebary_and_your_data>، والحزمة بأكملها مفتوحة المصدر وقابلة للتدقيق. Character.AI يخزّن كل شيء على الخادم خلف فلتر لا يمكنك رؤيته. إن كان التحكم والانفتاح يهمّانك، فذلك خط فاصل حاسم بين الاثنين.",
         "H_VERDICT": "كيف تختار",
@@ -1186,7 +1232,7 @@
         "CTA": "مستعدّ لتجربة المبدأ 2-in-1؟ <register>أنشئ حسابًا مجانيًا</register> أو <chat>افتح المحادثة</chat>.",
         "META_DESCRIPTION": "Character.AI محادثة مغلقة ومفلترة بلا API ولا اختيار للنماذج. {appName} مفتوح: أكثر من 200 نموذج، ومفتاح حقيقي متوافق مع OpenAI، والمفتاح نفسه يبرمج أيضًا."
       },
-      "UNOROUTER_VS_SILLYTAVERN": {
+      "WANMO_VS_SILLYTAVERN": {
         "TITLE": "{appName} في مواجهة SillyTavern: العمق نفسه، مستضاف، بمفتاح واحد",
         "DESCRIPTION": "SillyTavern واجهة أمامية للشخصيات لمحترفي الاستخدام تستضيفها بنفسك وتغذّيها بمفاتيحك. {appName} يملك العمق نفسه مستضافًا، حيث المفتاح هو الحساب ويشغّل وكلاء البرمجة أيضًا.",
         "AUTHOR": "فريق {appName}",
@@ -1196,7 +1242,7 @@
         "H_DEPTH": "عمق الشخصيات نفسه",
         "P_DEPTH": "محادثة {appName} ليست نسخة خفيفة. كتاب المعرفة بأسلوب World Info فيها يحمل مفاتيح أساسية وثانوية، ومنطق AND/NOT الانتقائي، وعمق المسح، والتكرار، والحقن عند العمق، ومؤقّتات ثابتة (sticky) وتهدئة (cooldown) وتأخير (delay)، وهي الآليات نفسها التي رسّخها SillyTavern. وفوق ذلك تجلس الإعدادات المسبقة والشخصيات ومحادثات المجموعات ونصوص regex والمشغّلات وصيغة بطاقات SillyTavern v2 وv3 التي ابتكرها، والتي يستوردها {appName} مباشرة. إن كنت تعرف كيف تتصرّف كتب معرفة ST وإعداداتها المسبقة، فهي تتصرّف هكذا هنا.",
         "H_ONE_KEY": "مفتاح واحد للمحادثة والبرمجة",
-        "P_ONE_KEY": "هذا هو 2 في 1. المفتاح نفسه الذي يُشغّل محادثة الشخصية يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>https://api.unorouter.com/v1</c>. لا يأتي SillyTavern بأي نموذج خاص به، فهو واجهة أمامية فوق نحو عشرين خلفية بنظام BYOK توصّلها بنفسك وخادم Node تُبقيه يعمل. أما {appName} فهو المحادثة والخلفية والشِفرة على حساب واحد.",
+        "P_ONE_KEY": "هذا هو 2 في 1. المفتاح نفسه الذي يُشغّل محادثة الشخصية يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>{apiUrl}/v1</c>. لا يأتي SillyTavern بأي نموذج خاص به، فهو واجهة أمامية فوق نحو عشرين خلفية بنظام BYOK توصّلها بنفسك وخادم Node تُبقيه يعمل. أما {appName} فهو المحادثة والخلفية والشِفرة على حساب واحد.",
         "H_DROPS_IN": "وهو يندمج في SillyTavern أيضًا",
         "P_DROPS_IN": "أنت لا تختار أحدهما دون الآخر. الصق مفتاح {appName} في SillyTavern واستخدمه كواجهتك الخلفية، أو استخدم محادثة {appName} المستضافة. المفتاح نفسه، و<models>أكثر من 200 نموذج</models> نفسها، والأرصدة نفسها، أينما فضّلت أن تجلس.",
         "H_VERDICT": "كيف تختار",
@@ -1205,17 +1251,17 @@
         "METHOD": "كيف تحقّقنا: قرأنا ما ورد هنا عن SillyTavern من شِفرته المفتوحة نفسها (شِفرة World Info والمُوجّه وبطاقات الشخصيات فيه)، لا بإعادة صياغة من التوثيق. وإن كانت تفصيلة خاطئة، فهي خلل في قراءتنا، فأخبِرنا بذلك.",
         "META_DESCRIPTION": "SillyTavern واجهة شخصيات للمحترفين تستضيفها بنفسك بمفاتيحك. يقدّم {appName} العمق نفسه مستضافًا، حيث المفتاح هو الحساب ويشغّل وكلاء البرمجة أيضًا."
       },
-      "UNOROUTER_VS_CHUB": {
+      "WANMO_VS_CHUB": {
         "TITLE": "{appName} في مواجهة Chub / Venus: عمق البطاقات، مع البرمجة بمفتاح واحد",
         "DESCRIPTION": "Chub (Venus) مكتبة بطاقات ومحادثة بنماذج متدرّجة أو BYOK. {appName} يملك عمق البطاقات وكتب المعرفة بالإضافة إلى أكثر من 200 نموذج بمفتاح واحد يشغّل وكلاء البرمجة أيضًا.",
         "AUTHOR": "فريق {appName}",
         "INTRO": "Chub وواجهته الأمامية Venus مبنيان للعب الأدوار لمحترفي الاستخدام: بطاقات وكتب معرفة ومعلومات عالم عميقة. لكن النماذج تأتي بطبقات مدفوعة صغيرة أو بمفتاحك الملصق. {appName} يحافظ على عمق البطاقات ومعلومات العالم، ويضيف أكثر من 200 نموذج حديث بمفتاح واحد، والمفتاح نفسه يشغّل وكلاء البرمجة أيضًا. منظومة البطاقات التي تحبها، بلا سقف الطبقات، ومبدأ 2-in-1 فوق ذلك.",
         "H_CARDS": "عمق البطاقات ومعلومات العالم",
-        "P_CARDS": "{appName} يستورد بطاقات <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> الإصدار v2/v3 ويحمل كتب المعرفة والشخصيات والإعدادات المسبقة والمحادثات الجماعية والذاكرة المتدحرجة، فالعبث الذي يُحبّ Chub لأجله يعمل هنا أيضًا. أنت لا تقايض العمق بالراحة.",
+        "P_CARDS": "{appName} يستورد بطاقات <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> الإصدار v2/v3 ويحمل كتب المعرفة والشخصيات والإعدادات المسبقة والمحادثات الجماعية والذاكرة المتدحرجة، فالعبث الذي يُحبّ Chub لأجله يعمل هنا أيضًا. أنت لا تقايض العمق بالراحة.",
         "H_MODELS": "نماذج بلا سقف طبقات",
         "P_MODELS": "مستويات Chub الخاصة تشكيلة بيتية صغيرة: Mercury بنحو $5 شهريًا (Mistral 7B، MythoMax 13B) وMars بنحو $20 شهريًا (نماذجه المضبوطة غير الخاضعة للرقابة)، أو تلصق مفتاحًا خارجيًا لأي شيء أكبر. أما {appName} ف<models>أكثر من 200 نموذج</models> عبر المزوّدين الكبار على مفتاح واحد، بالدفع حسب الاستخدام، بأرصدة لا تنتهي صلاحيتها، ومستوى مجاني. لا سقف عند 13B، ولا حساب ثانٍ، ويمكنك استيراد بطاقات Chub لديك مباشرة.",
         "H_ONE_KEY": "مفتاح واحد للمحادثة والبرمجة",
-        "P_ONE_KEY": "المبدأ 2-in-1: المفتاح نفسه الذي يشغّل محادثة شخصياتك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>https://api.unorouter.com/v1</c>. Chub للعب الأدوار فقط. {appName} هو لعب الأدوار وبوابة التطوير في حساب واحد ورصيد واحد.",
+        "P_ONE_KEY": "المبدأ 2-in-1: المفتاح نفسه الذي يشغّل محادثة شخصياتك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>{apiUrl}/v1</c>. Chub للعب الأدوار فقط. {appName} هو لعب الأدوار وبوابة التطوير في حساب واحد ورصيد واحد.",
         "H_COST": "التكلفة والمفاتيح",
         "P_COST": "مع Chub تختار طبقة للنماذج الصغيرة أو تدفع لمزوّد مباشرة للنماذج الجيدة، فاتورتان في كلتا الحالتين. {appName} رصيد واحد عبر كل شيء، وأرصدة لا تنتهي صلاحيتها، و<free>طبقة مجانية للبدء</free>. مفتاح واحد يصل إلى النماذج ووكلاء البرمجة.",
         "H_VERDICT": "كيف تختار",
@@ -1223,15 +1269,15 @@
         "CTA": "مستعدّ لتجربة المبدأ 2-in-1؟ <register>أنشئ حسابًا مجانيًا</register> أو <chat>افتح المحادثة</chat>.",
         "META_DESCRIPTION": "Chub (Venus) مكتبة بطاقات ومحادثة بنماذج متدرّجة أو BYOK. يجمع {appName} عمق البطاقات وكتب المعرفة مع أكثر من 200 نموذج بمفتاح يشغّل وكلاء البرمجة أيضًا."
       },
-      "UNOROUTER_VS_MARINARA": {
+      "WANMO_VS_MARINARA": {
         "TITLE": "{appName} في مواجهة Marinara: نقلنا محرّك الإعدادات المسبقة إلى مبدأ 2-in-1",
         "DESCRIPTION": "Marinara Engine تطبيق مستقلّ ذاتي الاستضافة للعب الأدوار والروايات المصوّرة والألعاب، مبنيّ حول 22 وكيلًا مدمجًا. يحمل {appName} فكرة خط أنابيب الوكلاء نفسها في منتج مستضاف يُشغّل فيه المفتاح الواحد أيضًا وكلاء البرمجة.",
         "AUTHOR": "فريق {appName}",
-        "INTRO": "بَنَت Marinara Engine واحدًا من أنظف أنظمة الوكلاء في لعب الأدوار: 22 وكيلًا مدمجًا، وخط أنابيب من ثلاث مراحل، ومحرّك إعدادات مسبقة بأسلوب <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>، كلّها في تطبيق مستقلّ تُشغّله بنفسك. درسناه عن قرب ونقلنا فكرة خط أنابيب الوكلاء إلى {appName}، ثم وضعناها في مكان جديد، منتج مستضاف يُشغّل فيه المفتاح نفسه أيضًا وكلاء البرمجة لديك. فهذا شرح 2 في 1، كتبه أناس يحترمون المحرّك.",
+        "INTRO": "بَنَت Marinara Engine واحدًا من أنظف أنظمة الوكلاء في لعب الأدوار: 22 وكيلًا مدمجًا، وخط أنابيب من ثلاث مراحل، ومحرّك إعدادات مسبقة بأسلوب <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern>، كلّها في تطبيق مستقلّ تُشغّله بنفسك. درسناه عن قرب ونقلنا فكرة خط أنابيب الوكلاء إلى {appName}، ثم وضعناها في مكان جديد، منتج مستضاف يُشغّل فيه المفتاح نفسه أيضًا وكلاء البرمجة لديك. فهذا شرح 2 في 1، كتبه أناس يحترمون المحرّك.",
         "H_ENGINE": "محرّك الإعدادات المسبقة، منقولًا",
         "P_ENGINE": "الأجزاء التي تجعل Marinara قوية تعيش في {appName}: خط أنابيب وكلاء يُشغّل وكلاء مساعدين حول كل توليد (نأتي بوكيل تلخيص ووكيل رسم توضيحي في خطوات مسبقة ولاحقة متدرّجة)، وأقسام إعدادات مسبقة معيارية بدور وموضع حقن وعمق وترتيب، إضافة إلى كتب المعرفة والمشغّلات واستيراد البطاقات. تجمع Marinara وكلاء النموذج نفسه في استدعاء واحد؛ أما {appName} ف<free>يسابق النماذج المجانية</free> بدلًا من ذلك، وهو فرق مقصود، لكن التحكّم بالموجّه القائم على الأقسام هو نفسه.",
         "H_TWO_IN_ONE": "مفتاح واحد للمحادثة والبرمجة",
-        "P_TWO_IN_ONE": "هذا ما لا يكونه محرّك إعدادات مسبقة بمفرده. المفتاح نفسه الذي يجمّع موجّه شخصيتك يوجّه أيضًا <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>https://api.unorouter.com/v1</c>. حساب واحد، رصيد واحد، محادثة الشخصيات ووكلاء البرمجة معًا.",
+        "P_TWO_IN_ONE": "هذا ما لا يكونه محرّك إعدادات مسبقة بمفرده. المفتاح نفسه الذي يجمّع موجّه شخصيتك يوجّه أيضًا <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>{apiUrl}/v1</c>. حساب واحد، رصيد واحد، محادثة الشخصيات ووكلاء البرمجة معًا.",
         "H_HOSTING": "مستضاف، بلا مفاتيح تناور بينها",
         "P_HOSTING": "{appName} مستضاف: لا شيء لتشغيله، ولا مفاتيح مزوّدين لجمعها، لأن المفتاح هو الحساب. تسجّل الاشتراك وتبدأ المحادثة. عمق المحرّك موجود دون إقامة خادم أو توصيل المزوّدين بنفسك.",
         "H_WINS": "أين يظل المحرّك المخصّص مناسبًا",
@@ -1242,26 +1288,26 @@
         "METHOD": "كيف تحقّقنا: قرأنا ما ورد هنا عن Marinara Engine (وكلاؤه المدمجون وخطّ المعالجة ثلاثي المراحل) من شِفرته نفسها، لا من صفحته التعريفية. وحين نقول إنّنا نقلنا فكرة، فقد قرأنا تلك الشِفرة أولًا.",
         "META_DESCRIPTION": "Marinara Engine تطبيق ذاتي الاستضافة للعب الأدوار مبنيّ حول 22 وكيلًا. يحمل {appName} فكرة خط أنابيب الوكلاء إلى منتج مستضاف يشغّل مفتاحه البرمجة أيضًا."
       },
-      "UNOROUTER_VS_LUMIVERSE": {
+      "WANMO_VS_LUMIVERSE": {
         "TITLE": "{appName} في مواجهة Lumiverse: أفكار الذاكرة، مستضافة، مع البرمجة",
         "DESCRIPTION": "Lumiverse مجموعة أدوات لعب أدوار متاحة المصدر، وقلبها Memory Cortex (رسم بياني للكيانات، تجميعات متدرّجة، خزائن عابرة للمحادثات) هو أعمق ذاكرة لعب أدوار موجودة. يحمل {appName} الأفكار نفسها في صيغة 2 في 1 مستضافة حيث يُشغّل المفتاح الواحد أيضًا وكلاء البرمجة، وهو حرّ للاستخدام التجاري.",
         "AUTHOR": "فريق {appName}",
         "INTRO": "دفع Lumiverse ذاكرة لعب الأدوار وشفافية الموجّهات أبعد من معظم الأدوات: رسم بياني للذاكرة، وخط أنابيب اعتراض، وتفصيل موسوم لكل جزء من الموجّه. درسناه ونقلنا تلك الأفكار إلى {appName}، في منتج مستضاف حيث يشغّل المفتاح نفسه وكلاء البرمجة أيضًا. هذا شرح لمبدأ 2-in-1، كتبه أناس يعجبون بالمحرّك.",
         "H_ENGINE": "أفكار الذاكرة والتفصيل",
-        "P_ENGINE": "يحمل {appName} الأفكار التي تجعل Lumiverse مثيرًا للاهتمام: ذاكرة تلخيص متدحرج مع استرجاع دلالي، ورؤية واضحة لكيفية تجميع كل موجّه من كتب المعرفة والذاكرة والسجل. يسمّي Lumiverse نظامه Memory Cortex، وهو رسم بياني للكيانات بتجميعات متدرّجة وخزائن عابرة للمحادثات. وإلى جانب ذاكرتنا تجلس الشخصيات والإعدادات المسبقة والمشغّلات واستيراد بطاقات <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2 وv3.",
+        "P_ENGINE": "يحمل {appName} الأفكار التي تجعل Lumiverse مثيرًا للاهتمام: ذاكرة تلخيص متدحرج مع استرجاع دلالي، ورؤية واضحة لكيفية تجميع كل موجّه من كتب المعرفة والذاكرة والسجل. يسمّي Lumiverse نظامه Memory Cortex، وهو رسم بياني للكيانات بتجميعات متدرّجة وخزائن عابرة للمحادثات. وإلى جانب ذاكرتنا تجلس الشخصيات والإعدادات المسبقة والمشغّلات واستيراد بطاقات <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2 وv3.",
         "H_TWO_IN_ONE": "مفتاح واحد للمحادثة والبرمجة",
-        "P_TWO_IN_ONE": "المبدأ 2-in-1 الذي لا يمكن لمحرّك لعب أدوار وحده أن يكونه. المفتاح نفسه الذي يبني موجّه شخصيتك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>https://api.unorouter.com/v1</c>. حساب واحد، رصيد واحد، محادثة الشخصيات ووكلاء البرمجة معًا.",
+        "P_TWO_IN_ONE": "المبدأ 2-in-1 الذي لا يمكن لمحرّك لعب أدوار وحده أن يكونه. المفتاح نفسه الذي يبني موجّه شخصيتك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>{apiUrl}/v1</c>. حساب واحد، رصيد واحد، محادثة الشخصيات ووكلاء البرمجة معًا.",
         "H_HOSTING": "مستضاف، بلا عبء استضافة ذاتية",
         "P_HOSTING": "{appName} مستضاف: لا شيء لنشره، ولا عمليات ترحيل (migrations) لتشغيلها، ولا مزوّدين لتوصيلهم، لأن المفتاح هو الحساب. تسجّل الاشتراك وتبدأ المحادثة. عمق الذاكرة والموجّهات موجود دون تشغيل المحرّك بنفسك.",
         "H_WINS": "أين يظل المحرّك المخصّص يتفوّق",
-        "P_WINS": "سنكون صريحين: يغوص Memory Cortex في Lumiverse أعمق من ذاكرتنا. رسمه البياني للكيانات يتتبّع الشخصيات والأماكن والفصائل مع تسجيل للبروز؛ وتجميعاته المتدرّجة تلخّص الأقواس السردية؛ وخزائنه تتيح لمحادثة قراءة ذاكرة أخرى. <post_unorouter_vs_risuai>تلخيصنا المتدحرج مع الاسترجاع</post_unorouter_vs_risuai> أبسط. ثمة تحفّظ يستحق المعرفة: Lumiverse متاح المصدر، وترخيصه يمنع الاستخدام التجاري واستخدام SaaS العام، فأنت تستضيفه بنفسك للاستعمال الشخصي أو غير الربحي فقط. أما {appName} فخدمة مستضافة يجوز لك استخدامها تجاريًا. إن كان محرّك ذاكرة ذاتي الاستضافة هو أولويتك، فشغّل Lumiverse.",
+        "P_WINS": "سنكون صريحين: يغوص Memory Cortex في Lumiverse أعمق من ذاكرتنا. رسمه البياني للكيانات يتتبّع الشخصيات والأماكن والفصائل مع تسجيل للبروز؛ وتجميعاته المتدرّجة تلخّص الأقواس السردية؛ وخزائنه تتيح لمحادثة قراءة ذاكرة أخرى. <post_wanmo_vs_risuai>تلخيصنا المتدحرج مع الاسترجاع</post_wanmo_vs_risuai> أبسط. ثمة تحفّظ يستحق المعرفة: Lumiverse متاح المصدر، وترخيصه يمنع الاستخدام التجاري واستخدام SaaS العام، فأنت تستضيفه بنفسك للاستعمال الشخصي أو غير الربحي فقط. أما {appName} فخدمة مستضافة يجوز لك استخدامها تجاريًا. إن كان محرّك ذاكرة ذاتي الاستضافة هو أولويتك، فشغّل Lumiverse.",
         "H_VERDICT": "كيف تختار",
         "P_VERDICT": "أتريد محرّكًا مستضافًا ذاتيًا بأغنى رسم بياني للذاكرة وتحكم كامل؟ شغّله. أتريد أفكار الذاكرة والتفصيل تلك مستضافة، بمفتاح يشغّل وكلاء البرمجة أيضًا؟ هذا هو {appName}.",
         "CTA": "مستعدّ لتجربة المبدأ 2-in-1؟ <register>أنشئ حسابًا مجانيًا</register> أو <chat>افتح المحادثة</chat>.",
         "METHOD": "كيف تحقّقنا: قرأنا ما ورد هنا عن Lumiverse، بما في ذلك أنّ Memory Cortex فيه يغوص أعمق من ذاكرتنا، من شِفرته وترخيصه نفسيهما، لا افتراضًا. ونحن نُفضّل أن نُقرّ بخسارة صادقة على أن ندّعي فوزًا لم نتحقّق منه.",
         "META_DESCRIPTION": "Lumiverse مجموعة لعب أدوار، وMemory Cortex فيها أعمق ذاكرة لعب أدوار. يحمل {appName} الأفكار نفسها في صيغة 2 في 1 مستضافة، ومفتاحه يشغّل وكلاء البرمجة."
       },
-      "UNOROUTER_VS_LIBRECHAT": {
+      "WANMO_VS_LIBRECHAT": {
         "TITLE": "{appName} في مواجهة LibreChat: محادثة متعددة النماذج، مستضافة، مع محادثة شخصيات",
         "DESCRIPTION": "LibreChat نسخة ChatGPT مستضافة ذاتيًا برخصة MIT وبمبدأ BYOK. {appName} محادثة متعددة النماذج مستضافة حيث المفتاح هو الحساب، بالإضافة إلى عميل شخصيات حقيقي، بمفتاح واحد يبرمج أيضًا.",
         "AUTHOR": "فريق {appName}",
@@ -1269,9 +1315,9 @@
         "H_HOSTED": "مستضاف ذاتيًا في مقابل مستضاف",
         "P_HOSTED": "LibreChat برمجية تنشرها وتشغّلها وتبقيها حيّة، مع مفتاح كل مزوّد في إعداداتك. {appName} هو النقيض: لا شيء لنشره، ولا مفاتيح مزوّدين لجمعها، لأن المفتاح هو الحساب. تسجّل الاشتراك وتستخدمه. وقت التشغيل والتوجيه مشكلتنا نحن.",
         "H_MODELS": "متعدد النماذج نفسه، بمفتاح واحد",
-        "P_MODELS": "قوة LibreChat هي التبديل بين GPT وClaude وGemini والنماذج المحلية في محادثة واحدة، بعد أن توصّل كل مفتاح. {appName} يمنحك أكثر من 200 نموذج بمفتاح واحد جاهزًا من البداية، <pricing>بالدفع حسب الاستخدام</pricing>، وأرصدة لا تنتهي صلاحيتها. وجّه أي SDK إلى <c>https://api.unorouter.com/v1</c> واحتفظ بشيفرتك.",
+        "P_MODELS": "قوة LibreChat هي التبديل بين GPT وClaude وGemini والنماذج المحلية في محادثة واحدة، بعد أن توصّل كل مفتاح. {appName} يمنحك أكثر من 200 نموذج بمفتاح واحد جاهزًا من البداية، <pricing>بالدفع حسب الاستخدام</pricing>، وأرصدة لا تنتهي صلاحيتها. وجّه أي SDK إلى <c>{apiUrl}/v1</c> واحتفظ بشيفرتك.",
         "H_ONE_KEY": "مساعد، ومحادثة شخصيات، وبرمجة",
-        "P_ONE_KEY": "LibreChat منصّة مساعِد ومطوّرين جادّة: وكلاء بلا شِفرة، وسوق وكلاء، وواجهة Assistants API، وأدوات MCP، ومفسّر شِفرة معزول، ومصادقة مؤسّسية. ما لا يملكه إطلاقًا هو محادثة الشخصيات: لا بطاقات شخصيات، ولا كتب معرفة، ولا شخصيات، ولا لعب أدوار جماعي، ولا نظام ماكرو. أما {appName} فهو <post_unorouter_vs_risuai>عميل شخصيات كامل</post_unorouter_vs_risuai>، وشخصيات، وكتب معرفة، وإعدادات مسبقة، واستيراد بطاقات، والمفتاح نفسه يُشغّل وكلاء البرمجة. حساب واحد يغطّي محادثة المساعِد ومحادثة الشخصيات وبوّابة التطوير لديك، وهو 2 في 1 الذي لا يبلغه نطاق LibreChat المقتصر على المساعِد.",
+        "P_ONE_KEY": "LibreChat منصّة مساعِد ومطوّرين جادّة: وكلاء بلا شِفرة، وسوق وكلاء، وواجهة Assistants API، وأدوات MCP، ومفسّر شِفرة معزول، ومصادقة مؤسّسية. ما لا يملكه إطلاقًا هو محادثة الشخصيات: لا بطاقات شخصيات، ولا كتب معرفة، ولا شخصيات، ولا لعب أدوار جماعي، ولا نظام ماكرو. أما {appName} فهو <post_wanmo_vs_risuai>عميل شخصيات كامل</post_wanmo_vs_risuai>، وشخصيات، وكتب معرفة، وإعدادات مسبقة، واستيراد بطاقات، والمفتاح نفسه يُشغّل وكلاء البرمجة. حساب واحد يغطّي محادثة المساعِد ومحادثة الشخصيات وبوّابة التطوير لديك، وهو 2 في 1 الذي لا يبلغه نطاق LibreChat المقتصر على المساعِد.",
         "H_COST": "التكلفة والعبء",
         "P_COST": "LibreChat مجاني للاستضافة الذاتية، لكنك تدفع لكل مزوّد وتتحمّل الخادم إضافة إلى وقت DevOps. {appName} بالدفع حسب الاستخدام على رصيد واحد بلا خوادم لتشغيلها. تحت المقياس الذي يبرّر فريق منصّة، تكلّف الاستضافة عادة أقل بمجرّد أن تحسب الساعات.",
         "H_VERDICT": "كيف تختار",
@@ -1280,7 +1326,7 @@
         "METHOD": "كيف تحقّقنا: راجعنا القول بأنّ LibreChat لا يملك ميزات دردشة الشخصيات بالرجوع إلى شِفرته الفعلية (لا وجود لبطاقات شخصيات ولا كتب معرفة ولا هويّات فيه)، لا استنتاجًا من طريقة تقديمه لنفسه.",
         "META_DESCRIPTION": "LibreChat نسخة ChatGPT ذاتية الاستضافة برخصة MIT وبمبدأ BYOK. {appName} محادثة متعددة النماذج مستضافة، مع عميل شخصيات حقيقي، بمفتاح واحد يبرمج أيضًا."
       },
-      "UNOROUTER_VS_OPEN_WEBUI": {
+      "WANMO_VS_OPEN_WEBUI": {
         "TITLE": "{appName} في مواجهة Open WebUI: أكثر من 200 نموذج مستضاف، بلا Ollama، مع محادثة شخصيات",
         "DESCRIPTION": "Open WebUI واجهة محادثة مستضافة ذاتيًا وموجّهة لـ Ollama تشغّلها وتزوّدها بالمفاتيح. {appName} أكثر من 200 نموذج مستضاف بمفتاح واحد، بلا بنية تحتية، مع عميل شخصيات حقيقي، والمفتاح يبرمج أيضًا.",
         "AUTHOR": "فريق {appName}",
@@ -1288,9 +1334,9 @@
         "H_HOSTED": "مستضاف ذاتيًا في مقابل مستضاف",
         "P_HOSTED": "Open WebUI تثبّته وتشغّله وتحدّثه، ثم تضيف مفتاح كل مزوّد في لوحة الإدارة، أو تشغّل النماذج محليًا على عتادك الخاص. {appName} مستضاف: لا شيء لتثبيته، ولا Ollama لتغذيته، ولا مفاتيح لجمعها. المفتاح هو الحساب. سجّل الاشتراك وابدأ المحادثة.",
         "H_MODELS": "أكثر من 200 نموذج، بلا عتاد محلي",
-        "P_MODELS": "Open WebUI يتألّق بالنماذج المحلية ومفاتيحك الخاصة، ما يعني عتادك وإعدادك. {appName} يمنحك أكثر من 200 نموذج مستضاف بمفتاح واحد، بالدفع حسب الاستخدام، و<free>طبقة مجانية</free>، بلا GPU تمتلكه. وجّه أي SDK إلى <c>https://api.unorouter.com/v1</c> واحتفظ بشيفرتك.",
+        "P_MODELS": "Open WebUI يتألّق بالنماذج المحلية ومفاتيحك الخاصة، ما يعني عتادك وإعدادك. {appName} يمنحك أكثر من 200 نموذج مستضاف بمفتاح واحد، بالدفع حسب الاستخدام، و<free>طبقة مجانية</free>، بلا GPU تمتلكه. وجّه أي SDK إلى <c>{apiUrl}/v1</c> واحتفظ بشيفرتك.",
         "H_ONE_KEY": "مساعد، ومحادثة شخصيات، وبرمجة",
-        "P_ONE_KEY": "Open WebUI منصّة مساعِد، لا عميل شخصيات. ميزة Models فيه هي إعداد مسبق للمساعِد، أي موجّه نظام بأدوات ومعرفة، لا شخصية لعب أدوار؛ ليس فيه كتب معرفة ولا شخصيات ولا رسائل ترحيب ولا حقن عمق، ومحلّل بطاقات Tavern في شِفرته هو شِفرة ميّتة غير مستخدمة. يضيف {appName} <post_unorouter_vs_sillytavern>عميل شخصيات حقيقيًا</post_unorouter_vs_sillytavern>، وشخصيات، وكتب معرفة، وإعدادات مسبقة، واستيراد بطاقات، والمفتاح نفسه يُشغّل وكلاء البرمجة. حساب واحد لمحادثة المساعِد ومحادثة الشخصيات وبوّابة التطوير لديك. ذاك هو 2 في 1 الذي لا يغطّيه مساعِد ذاتيّ الاستضافة.",
+        "P_ONE_KEY": "Open WebUI منصّة مساعِد، لا عميل شخصيات. ميزة Models فيه هي إعداد مسبق للمساعِد، أي موجّه نظام بأدوات ومعرفة، لا شخصية لعب أدوار؛ ليس فيه كتب معرفة ولا شخصيات ولا رسائل ترحيب ولا حقن عمق، ومحلّل بطاقات Tavern في شِفرته هو شِفرة ميّتة غير مستخدمة. يضيف {appName} <post_wanmo_vs_sillytavern>عميل شخصيات حقيقيًا</post_wanmo_vs_sillytavern>، وشخصيات، وكتب معرفة، وإعدادات مسبقة، واستيراد بطاقات، والمفتاح نفسه يُشغّل وكلاء البرمجة. حساب واحد لمحادثة المساعِد ومحادثة الشخصيات وبوّابة التطوير لديك. ذاك هو 2 في 1 الذي لا يغطّيه مساعِد ذاتيّ الاستضافة.",
         "H_COST": "التكلفة والعبء",
         "P_COST": "Open WebUI مجاني للتشغيل، لكنك تملك الخادم والتحديثات والعتاد للنماذج المحلية. {appName} بالدفع حسب الاستخدام على رصيد واحد بلا بنية تحتية. ما لم ترغب تحديدًا في الاستدلال بعتاد محلي، تطلب منك الاستضافة أقل وتكلّف غالبًا أقل بمجرّد حساب الساعات.",
         "H_VERDICT": "كيف تختار",
@@ -1299,7 +1345,7 @@
         "METHOD": "كيف تحقّقنا: راجعنا القول بأنّ Open WebUI منصّة مساعد لا عميل شخصيات بالرجوع إلى شِفرته؛ فمُحلّل بطاقات الشخصيات فيه موجود لكنّه غير مُستخدَم، ولا وجود لكتب معرفة ولا هويّات.",
         "META_DESCRIPTION": "Open WebUI واجهة محادثة ذاتية الاستضافة موجّهة لـ Ollama. {appName} أكثر من 200 نموذج مستضاف بمفتاح واحد، بلا بنية تحتية، مع عميل شخصيات ومفتاح يبرمج."
       },
-      "UNOROUTER_VS_AGNAI": {
+      "WANMO_VS_AGNAI": {
         "TITLE": "{appName} في مواجهة Agnai: عمق لعب الأدوار نفسه، مستضافًا، بمفتاح واحد",
         "DESCRIPTION": "Agnai واجهة أمامية للعب الأدوار مفتوحة المصدر، وميزتها البارزة هي تعدّد اللاعبين الحقيقي: عدّة بشر وعدّة بوتات في محادثة واحدة. يمتلك {appName} عمق لعب الأدوار لمستخدم واحد بصيغة مستضافة، حيث المفتاح هو الحساب ويُشغّل أيضًا وكلاء البرمجة.",
         "AUTHOR": "فريق {appName}",
@@ -1307,18 +1353,18 @@
         "H_HOSTED": "BYOK بتشغيل ذاتي في مقابل مستضاف",
         "P_HOSTED": "Agnai تعدّه وتغذّيه بالمحرّكات والمفاتيح، AI Horde أو OpenAI أو Claude أو أيًّا كان. {appName} مستضاف: لا محرّكات لتوصيلها، ولا مفاتيح لجمعها، لأن المفتاح هو الحساب. تسجّل الاشتراك وتبدأ المحادثة. لتجربة Agnai دون عقبة الإعداد، هذا يلغي خطوة حقيقية.",
         "H_DEPTH": "عمق لعب الأدوار نفسه",
-        "P_DEPTH": "يحمل {appName} كتب معرفة على هيئة دفاتر ذاكرة، وسيناريوهات، وشخصيات، وإعدادات مسبقة، ومحادثات مجموعات لمستخدم واحد بعدّة بوتات، واستيراد بطاقات <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern>، فالعمق الذي يحبّه مستخدمو Agnai موجود هنا. وتذهب برمجتنا النصية أبعد في جانب الفرد الواحد: لغة ماكرو CBS كاملة، وLua، ونظام مشغّلات V2، بينما ماكرو Agnai أخفّ ولا يملك برمجة متغيّرات ثابتة (set-variable). إن بنيت عوالم بدفاتر ذاكرة وسيناريوهات، فالشكل نفسه يعمل في {appName}.",
+        "P_DEPTH": "يحمل {appName} كتب معرفة على هيئة دفاتر ذاكرة، وسيناريوهات، وشخصيات، وإعدادات مسبقة، ومحادثات مجموعات لمستخدم واحد بعدّة بوتات، واستيراد بطاقات <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern>، فالعمق الذي يحبّه مستخدمو Agnai موجود هنا. وتذهب برمجتنا النصية أبعد في جانب الفرد الواحد: لغة ماكرو CBS كاملة، وLua، ونظام مشغّلات V2، بينما ماكرو Agnai أخفّ ولا يملك برمجة متغيّرات ثابتة (set-variable). إن بنيت عوالم بدفاتر ذاكرة وسيناريوهات، فالشكل نفسه يعمل في {appName}.",
         "H_ONE_KEY": "مفتاح واحد للمحادثة والبرمجة",
-        "P_ONE_KEY": "المبدأ 2-in-1 الذي لا يبلغه نطاق Agnai المقتصر على الواجهة الأمامية: المفتاح نفسه الذي يشغّل لعب أدوارك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>https://api.unorouter.com/v1</c>. حساب واحد، رصيد واحد، لعب الأدوار ووكلاء البرمجة معًا.",
+        "P_ONE_KEY": "المبدأ 2-in-1 الذي لا يبلغه نطاق Agnai المقتصر على الواجهة الأمامية: المفتاح نفسه الذي يشغّل لعب أدوارك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>{apiUrl}/v1</c>. حساب واحد، رصيد واحد، لعب الأدوار ووكلاء البرمجة معًا.",
         "H_COST": "التكلفة والمفاتيح",
         "P_COST": "Agnai مجاني ويتّكئ على طوابير AI Horde، أو مستواه المستضاف الخاص، أو مفاتيحك المدفوعة الخاصة لكل مزوّد. أما {appName} فرصيد واحد عبر أكثر من 200 نموذج، بالدفع حسب الاستخدام، بأرصدة لا تنتهي صلاحيتها، مع <free>مستوى مجاني</free>، بلا طابور، وبلا محفظة لكل مزوّد.",
         "H_VERDICT": "كيف تختار",
-        "P_VERDICT": "تريد لعب أدوار مفتوحًا ذاتيّ التشغيل بتعدّد لاعبين حقيقي لمجموعة وحوسبة Horde مجانية؟ Agnai هو الخيار، وهو بارع في ذلك حقًا. تريد <post_unorouter_vs_risuai>برمجة نصية أعمق لمستخدم واحد</post_unorouter_vs_risuai> وأكثر من 200 نموذج مستضافة، على مفتاح واحد يُشغّل أيضًا وكلاء البرمجة لديك؟ ذاك هو {appName}.",
+        "P_VERDICT": "تريد لعب أدوار مفتوحًا ذاتيّ التشغيل بتعدّد لاعبين حقيقي لمجموعة وحوسبة Horde مجانية؟ Agnai هو الخيار، وهو بارع في ذلك حقًا. تريد <post_wanmo_vs_risuai>برمجة نصية أعمق لمستخدم واحد</post_wanmo_vs_risuai> وأكثر من 200 نموذج مستضافة، على مفتاح واحد يُشغّل أيضًا وكلاء البرمجة لديك؟ ذاك هو {appName}.",
         "CTA": "مستعدّ لتجربة المبدأ 2-in-1؟ <register>أنشئ حسابًا مجانيًا</register> أو <chat>افتح المحادثة</chat>.",
         "METHOD": "كيف تحقّقنا: قرأنا ما ورد هنا عن Agnai، بما في ذلك أنّ دردشة المجموعات متعدّدة اللاعبين فيه قوّة حقيقية لا نُضاهيها، من شِفرته نفسها، لا من موادّه التسويقية.",
         "META_DESCRIPTION": "Agnai واجهة لعب أدوار مفتوحة المصدر تتميّز بتعدّد اللاعبين. يقدّم {appName} عمق لعب الأدوار لمستخدم واحد مستضافًا، والمفتاح هو الحساب ويشغّل وكلاء البرمجة."
       },
-      "UNOROUTER_VS_SPICYCHAT": {
+      "WANMO_VS_SPICYCHAT": {
         "TITLE": "{appName} في مواجهة SpicyChat: المسار السهل، مع العمق والنماذج والبرمجة",
         "DESCRIPTION": "SpicyChat موقع لعب أدوار بلا إعداد، ذاكرته وسياقه محجوبان خلف مستويات مدفوعة. يُبقي {appName} على البداية السهلة لكنه يضيف أكثر من 200 نموذج تختارها، وكتب معرفة عميقة، ومفتاحًا يُشغّل أيضًا وكلاء البرمجة.",
         "AUTHOR": "فريق {appName}",
@@ -1326,29 +1372,15 @@
         "H_EASE": "البداية السهلة نفسها",
         "P_EASE": "SpicyChat محبوب لأنه يعمل ببساطة، بلا وكلاء، بلا إعداد. {appName} يبدأ بالطريقة نفسها: سجّل الاشتراك وابدأ المحادثة، <free>طبقة مجانية</free>، المفتاح هو الحساب. لست بحاجة إلى لمس أي إعداد نموذج واحد للبدء.",
         "H_DEPTH": "لكن بعمق حقيقي حين تريده",
-        "P_DEPTH": "لدى SpicyChat الآن كتب معرفة وSemantic Memory، لكن مستويات ذاكرته وسياقه الأكبر ترقية مدفوعة (مستوى True Supporter لديه، بنحو $15 شهريًا، هو حيث تبدأ نافذة 8K وتوليد الصور). يمنحك {appName} كتب المعرفة والإعدادات المسبقة والشخصيات ومحادثات المجموعات والمشغّلات واستيراد بطاقات <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> افتراضيًا، بسياق يحكمه النموذج الذي تنتقيه، لا خطة. بسيط عند البدء، عميق حين تحتاج، بلا جدار دفع للذاكرة.",
+        "P_DEPTH": "لدى SpicyChat الآن كتب معرفة وSemantic Memory، لكن مستويات ذاكرته وسياقه الأكبر ترقية مدفوعة (مستوى True Supporter لديه، بنحو $15 شهريًا، هو حيث تبدأ نافذة 8K وتوليد الصور). يمنحك {appName} كتب المعرفة والإعدادات المسبقة والشخصيات ومحادثات المجموعات والمشغّلات واستيراد بطاقات <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> افتراضيًا، بسياق يحكمه النموذج الذي تنتقيه، لا خطة. بسيط عند البدء، عميق حين تحتاج، بلا جدار دفع للذاكرة.",
         "H_MODELS": "أنت تختار النموذج",
         "P_MODELS": "يُشغّل SpicyChat نموذجه البيتي الخاص، ونموذجه الأكبر SpicyXL محجوز للمستويات المدفوعة. أما {appName} فيُشغّل أكثر من 200 نموذج عبر المزوّدين الكبار على مفتاح واحد، بالدفع حسب الاستخدام، بأرصدة لا تنتهي صلاحيتها. بدّل بين <post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay>كاتب قوي</post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay> وحصان عمل رخيص لكل محادثة بدل أخذ ما وصّله الموقع.",
         "H_ONE_KEY": "مفتاح واحد للمحادثة والبرمجة",
-        "P_ONE_KEY": "المبدأ 2-in-1 الذي لا جواب لدى SpicyChat عليه: المفتاح نفسه الذي يشغّل لعب أدوارك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>https://api.unorouter.com/v1</c>. حساب واحد لمحادثة الشخصيات ووكلاء البرمجة. SpicyChat موقع لعب أدوار مغلق؛ {appName} هو المحادثة والنماذج والبرمجة بمفتاح واحد.",
+        "P_ONE_KEY": "المبدأ 2-in-1 الذي لا جواب لدى SpicyChat عليه: المفتاح نفسه الذي يشغّل لعب أدوارك يوجّه <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay> أو Cline أو Codex إلى أكثر من 200 نموذج عبر <c>{apiUrl}/v1</c>. حساب واحد لمحادثة الشخصيات ووكلاء البرمجة. SpicyChat موقع لعب أدوار مغلق؛ {appName} هو المحادثة والنماذج والبرمجة بمفتاح واحد.",
         "H_VERDICT": "كيف تختار",
         "P_VERDICT": "تريد أبسط موقع لعب أدوار غير خاضع للرقابة بلا شيء تتعلّمه، ولا تمانع دفع مستويات لمزيد من الذاكرة؟ SpicyChat هو ذاك. تريد البداية السهلة نفسها مع اختيار نماذج مفتوح، وكتب معرفة عميقة افتراضيًا، ومفتاح يبرمج أيضًا؟ ذاك هو {appName}.",
         "CTA": "مستعدّ لتجربة المبدأ 2-in-1؟ <register>أنشئ حسابًا مجانيًا</register> أو <chat>افتح المحادثة</chat>.",
         "META_DESCRIPTION": "SpicyChat موقع لعب أدوار ذاكرته محجوبة خلف مستويات مدفوعة. يُبقي {appName} البداية السهلة ويضيف أكثر من 200 نموذج وكتب معرفة ومفتاحًا يشغّل وكلاء البرمجة."
-      },
-      "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
-        "TITLE": "كيف تربط {appName} بـ Nevika",
-        "DESCRIPTION": "يقبل Nevika أي نقطة نهاية متوافقة مع OpenAI كبروكسي مخصّص. إليك إعداد الدقيقة الواحدة، والنموذج الذي تختاره، والخطأين الأكثر شيوعًا.",
-        "AUTHOR": "فريق {appName}",
-        "INTRO": "<nevika>Nevika</nevika> منصّة لعب أدوار بالذكاء الاصطناعي بذاكرة طويلة المدى وآلاف الشخصيات التي صنعها المجتمع. لا تستضيف النماذج، لذلك تحتاج إلى نقطة نهاية ترسل إليها المطالبات. أعدّ Nevika <setup>صفحة إعداد لـ {appName}</setup> والرابط الأساسي معبّأ فيها مسبقًا، فلا يستغرق الأمر أكثر من دقيقة تقريبًا.",
-        "H_STEPS": "الإعداد",
-        "P_STEPS": "افتح <setup>صفحة الإعداد</setup>، والصق مفتاح API الخاص بك في {appName}، فتُحمّل قائمة النماذج مباشرة من عندنا. اختر نموذجًا، احفظ، ثم راسل أي شخصية للتجربة. الرابط الأساسي معبّأ مسبقًا بالقيمة <c>https://api.unorouter.com/v1</c>. المفتاح نفسه يعمل في SillyTavern وRisuAI وJanitor.AI وChub.",
-        "H_PICKING_A_MODEL": "أي نموذج تختار",
-        "P_PICKING_A_MODEL": "<c>glm-5.2</c> خيار افتراضي قوي للعب الأدوار: يستدلّ بلا حاجة إلى أي لاحقة خاصّة، ويتماسك في المشاهد الطويلة، وتكلفته منخفضة. <post_free_models_aggregated>النماذج المجانية</post_free_models_aggregated> تكفي لتجربة أولى، لكنها مشتركة ومحدودة المعدّل، فانتقل إلى نموذج مدفوع حين تصير القصّة مهمّة.",
-        "H_TROUBLESHOOTING": "إذا تعطّل شيء",
-        "P_TROUBLESHOOTING": "قائمة النماذج الفارغة تعني أنّ المفتاح فيه مسافة زائدة جاءت مع النسخ. الخطأ 401 يعني أنّ المفتاح خاطئ أو ملغى، فأنشئ مفتاحًا جديدًا. أمّا 404 على نموذج فيعني أنّ الاسم كُتب يدويًا بدل اختياره من القائمة. يشرح <post_how_to_connect_any_llm_to_sillytavern>دليل إعداد SillyTavern</post_how_to_connect_any_llm_to_sillytavern> الأخطاء نفسها بتفصيل أكبر.",
-        "CTA": "مستعدّ للتجربة؟ <register>أنشئ حسابًا مجانيًا</register> أو <models>تصفّح النماذج</models>.",
-        "META_DESCRIPTION": "يقبل Nevika أي نقطة نهاية متوافقة مع OpenAI كبروكسي مخصّص. إليك إعداد الدقيقة الواحدة، والنموذج الذي تختاره، والخطأين الأكثر شيوعًا."
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "وسم الخادم يقلّص الآن انتظارك على النماذج المجانية",
@@ -1422,7 +1454,7 @@
         "H_FREE": "مجاني أم مدفوع؟",
         "P_FREE": "النماذج المجانية تكفي لمعظم تقمص الأدوار. حدها هو السرعة لا الجودة: على {appName} تنتظر نحو دقيقة بين الرسائل إلى النموذج نفسه، والانتقال إلى نموذج مجاني آخر يعيد ضبط الانتظار. ادفع حين تريد جلسات طويلة بلا انتظار، أو نموذجا متقدما مثل Claude. الدفع حسب الاستخدام يعني أنك تنفق فقط في الأمسيات التي تدردش فيها فعلا.",
         "H_SETUP": "طريقة الإعداد",
-        "P_SETUP": "في Janitor AI افتح API Settings، وأضف إعدادا، والصق <c>https://api.unorouter.com/v1/chat/completions</c> في Proxy URL، ونموذجا مثل <c>deepseek-v4.1-flash-1017:free</c> في Model Name، ثم مفتاحك. احفظ، ثم حدّث الصفحة تحديثا كاملا. يشرح <janitor>دليل بروكسي Janitor AI</janitor> كل حقل والأخطاء التي يواجهها الناس.",
+        "P_SETUP": "في Janitor AI افتح API Settings، وأضف إعدادا، والصق <c>{apiUrl}/v1/chat/completions</c> في Proxy URL، ونموذجا مثل <c>deepseek-v4.1-flash-1017:free</c> في Model Name، ثم مفتاحك. احفظ، ثم حدّث الصفحة تحديثا كاملا. يشرح <janitor>دليل بروكسي Janitor AI</janitor> كل حقل والأخطاء التي يواجهها الناس.",
         "H_PICK": "أيها تختار",
         "P_PICK": "تريد تقمص أدوار مجانيا بنماذج جيدة وبلا حد يومي؟ {appName}. تدفع أصلا لرصيد OpenRouter؟ احتفظ به. تستخدم نموذجا واحدا فقط وتدردش لساعات يوميا؟ قد تكون واجهته الرسمية أو اشتراك ما أرخص. أيا كان اختيارك، جرّب نموذجين أو ثلاثة مجانية مع الشخصية نفسها قبل أن تستقر، فالفرق بينها أكبر من الفرق بين البروكسيات.",
         "CTA": "جاهز للتجربة؟ <register>أنشئ حسابا مجانيا</register>، ثم اتبع <janitor>دليل بروكسي Janitor AI</janitor> أو <models>تصفح النماذج المجانية</models>.",
@@ -1430,7 +1462,7 @@
         "FAQ_1_Q": "ما هو البروكسي في Janitor AI؟",
         "FAQ_1_A": "هو API خارجية متوافقة مع OpenAI يرسل إليها Janitor AI دردشاتك بدل نموذجه الخاص. تضيفه من API Settings باستخدام Proxy URL واسم النموذج ومفتاح API.",
         "FAQ_2_Q": "هل يوجد بروكسي مجاني لـ Janitor AI؟",
-        "FAQ_2_A": "نعم. يقدم {appName} نماذج DeepSeek وGLM مجانا وأكثر من 100 نموذج آخر. رابط البروكسي هو https://api.unorouter.com/v1/chat/completions، واختر أي نموذج ينتهي بـ :free.",
+        "FAQ_2_A": "نعم. يقدم {appName} نماذج DeepSeek وGLM مجانا وأكثر من 100 نموذج آخر. رابط البروكسي هو {apiUrl}/v1/chat/completions، واختر أي نموذج ينتهي بـ :free.",
         "FAQ_3_Q": "ما أفضل نموذج مجاني لتقمص الأدوار في Janitor AI؟",
         "FAQ_3_A": "عائلتا DeepSeek وGLM هما الأفضل بين النماذج المجانية في الالتزام ببطاقات الشخصيات والحفاظ على تماسك القصص الطويلة. جرّب deepseek-v4.1-flash-1017:free وglm-5.3-flash:free مع الشخصية نفسها واحتفظ بما يعجبك."
       },
@@ -1445,17 +1477,17 @@
         "H_GET": "احصل على المفتاح في دقيقتين",
         "P_GET": "<register>أنشئ حسابا</register>، وأسرع طريقة هي تسجيل الدخول عبر Google أو Discord أو GitHub. افتح صفحة Tokens وانسخ مفتاح API. هذا كل الإعداد: لا بطاقة ولا شحن رصيد. يعمل المفتاح مع أي مكتبة أو عميل متوافق مع OpenAI.",
         "H_CALL": "استدعِ DeepSeek به",
-        "P_CALL": "اضبط الرابط الأساسي على <c>https://api.unorouter.com/v1</c>، واستخدم مفتاحك كتوكن Bearer، واختر نموذج DeepSeek مجانيا، مثل <c>model: deepseek-v4.1-flash-1017:free</c> على <c>POST /v1/chat/completions</c>. البث واستدعاء الأدوات يعملان كما في API الخاصة بـ OpenAI، لذا لا تحتاج الشيفرة الحالية إلا إلى تغيير الرابط الأساسي واسم النموذج.",
+        "P_CALL": "اضبط الرابط الأساسي على <c>{apiUrl}/v1</c>، واستخدم مفتاحك كتوكن Bearer، واختر نموذج DeepSeek مجانيا، مثل <c>model: deepseek-v4.1-flash-1017:free</c> على <c>POST /v1/chat/completions</c>. البث واستدعاء الأدوات يعملان كما في API الخاصة بـ OpenAI، لذا لا تحتاج الشيفرة الحالية إلا إلى تغيير الرابط الأساسي واسم النموذج.",
         "H_LIMITS": "الحدود",
         "P_LIMITS": "تسمح النماذج المجانية بطلب واحد تقريبا في الدقيقة لكل نموذج ولكل حساب. إن تجاوزت ذلك تتلقى HTTP 429 مع ترويسة Retry-After: انتظر تلك المدة، أو انتقل إلى نموذج مجاني آخر له حصته الخاصة. تسرد <docs>الوثائق</docs> كل حد وكل رمز خطأ. للحركة المستمرة، تبدأ نماذج DeepSeek المدفوعة على المفتاح نفسه من نحو $0.16 لكل مليون توكن إدخال.",
         "H_USE": "استخدمه في تطبيقاتك",
         "P_USE": "يعمل المفتاح نفسه مع وكلاء البرمجة مثل Cline أو OpenCode، ولتقمص الأدوار في <janitor>Janitor AI</janitor> وSillyTavern، وفي <chat>الدردشة</chat> المدمجة. لا تحتاج إلى مفتاح منفصل لكل تطبيق أو لكل نموذج.",
         "CTA": "<register>احصل على مفتاحك المجاني</register> و<models>اطّلع على نماذج DeepSeek المجانية الآن</models>.",
-        "TLDR": "واجهة DeepSeek API الرسمية مدفوعة. لاستخدام DeepSeek مجانا، أنشئ حسابا على {appName}، وانسخ مفتاح API، واستدعِ نموذجا ينتهي بـ :free، مثل deepseek-v4.1-flash-1017:free، على https://api.unorouter.com/v1. يسمح المستوى المجاني بطلب واحد تقريبا في الدقيقة لكل نموذج.",
+        "TLDR": "واجهة DeepSeek API الرسمية مدفوعة. لاستخدام DeepSeek مجانا، أنشئ حسابا على {appName}، وانسخ مفتاح API، واستدعِ نموذجا ينتهي بـ :free، مثل deepseek-v4.1-flash-1017:free، على {apiUrl}/v1. يسمح المستوى المجاني بطلب واحد تقريبا في الدقيقة لكل نموذج.",
         "FAQ_1_Q": "هل DeepSeek API مجانية؟",
         "FAQ_1_A": "ليس على منصة DeepSeek الرسمية، فهي تحاسب لكل توكن. يقدم {appName} نماذج DeepSeek مجانا عبر أي معرّف نموذج ينتهي بـ :free.",
         "FAQ_2_Q": "كيف أحصل على مفتاح DeepSeek API مجاني؟",
-        "FAQ_2_A": "سجّل في {appName} عبر Google أو Discord أو GitHub، وانسخ مفتاحك من صفحة Tokens، واستخدمه مع الرابط الأساسي https://api.unorouter.com/v1 ونموذج DeepSeek مجاني. لا تحتاج إلى بطاقة ائتمان.",
+        "FAQ_2_A": "سجّل في {appName} عبر Google أو Discord أو GitHub، وانسخ مفتاحك من صفحة Tokens، واستخدمه مع الرابط الأساسي {apiUrl}/v1 ونموذج DeepSeek مجاني. لا تحتاج إلى بطاقة ائتمان.",
         "FAQ_3_Q": "ما حدود DeepSeek API المجانية؟",
         "FAQ_3_A": "طلب واحد تقريبا في الدقيقة لكل نموذج ولكل حساب. الطلبات الأسرع تتلقى HTTP 429 مع ترويسة Retry-After، فانتظر أو انتقل إلى نموذج مجاني آخر."
       },
@@ -1468,7 +1500,7 @@
         "H_WHAT": "ما المجاني في واجهة API الذكاء الاصطناعي هذه",
         "P_WHAT": "كل معرّف نموذج ينتهي بـ <c>:free</c> لا يكلف شيئا. اليوم يعني ذلك أكثر من 100 نموذج محادثة، ونحو 30 نموذجا للصور، ونماذج تضمين للبحث وRAG، ونماذج صوت. السعة المجانية تأتي من مزوّدين كثيرين، لذا تتغير القائمة؛ وتعرض <models>صفحة النماذج</models> دائما ما هو مجاني الآن.",
         "H_START": "كيف تستخدم API ذكاء اصطناعي مجانية في دقيقتين",
-        "P_START": "<register>أنشئ حسابا</register> عبر Google أو Discord أو GitHub، وانسخ مفتاحك من صفحة Tokens، واضبط عنوان URL الأساسي على <c>https://api.unorouter.com/v1</c>. أي SDK من OpenAI أو عميل متوافق يعمل دون تغيير: أرسل <c>POST /v1/chat/completions</c> مع نموذج مثل <c>gemini-3.8-flash:free</c>. لا حاجة إلى بطاقة ائتمان.",
+        "P_START": "<register>أنشئ حسابا</register> عبر Google أو Discord أو GitHub، وانسخ مفتاحك من صفحة Tokens، واضبط عنوان URL الأساسي على <c>{apiUrl}/v1</c>. أي SDK من OpenAI أو عميل متوافق يعمل دون تغيير: أرسل <c>POST /v1/chat/completions</c> مع نموذج مثل <c>gemini-3.8-flash:free</c>. لا حاجة إلى بطاقة ائتمان.",
         "H_IMAGE": "API مجانية لتوليد الصور بالذكاء الاصطناعي",
         "P_IMAGE": "تستخدم نماذج الصور المفتاح نفسه على <c>POST /v1/images/generations</c>. <c>flux-2-dev:free</c> بداية جيدة، وهناك أيضا نماذج مجانية بأسلوب الأنمي والتصوير الفوتوغرافي. ويمكنك تجربتها دون كتابة كود في <image>استوديو الصور</image> المدمج.",
         "H_LIMITS": "ما حدود API الذكاء الاصطناعي المجانية؟",
@@ -1476,7 +1508,7 @@
         "H_PAID": "متى تدفع",
         "P_PAID": "ادفع عندما تحتاج إلى إنتاجية ثابتة أو إلى نموذج من الصف الأول. حينها يصل المفتاح نفسه إلى النماذج المدفوعة لكل توكن، بدءا من شحن بقيمة $1 لا تنتهي صلاحيته أبدا، دون تغيير أي شيء في الكود. راجع <pricing>الأسعار</pricing>.",
         "CTA": "<register>احصل على مفتاحك المجاني</register> أو <models>تصفّح النماذج المجانية</models>.",
-        "TLDR": "{appName} هي API ذكاء اصطناعي مجانية تضم أكثر من 150 نموذجًا مجانيًا (محادثة وصور وتضمين وصوت) خلف مفتاح واحد متوافق مع OpenAI على https://api.unorouter.com/v1. أي نموذج ينتهي بـ :free لا يكلف شيئا، بمعدل طلب واحد تقريبا في الدقيقة لكل نموذج.",
+        "TLDR": "{appName} هي API ذكاء اصطناعي مجانية تضم أكثر من 150 نموذجًا مجانيًا (محادثة وصور وتضمين وصوت) خلف مفتاح واحد متوافق مع OpenAI على {apiUrl}/v1. أي نموذج ينتهي بـ :free لا يكلف شيئا، بمعدل طلب واحد تقريبا في الدقيقة لكل نموذج.",
         "FAQ_1_Q": "هل توجد API ذكاء اصطناعي مجانية؟",
         "FAQ_1_A": "نعم. يقدم {appName} أكثر من 150 نموذجًا مجانا عبر مفتاح واحد متوافق مع OpenAI. كل معرّف نموذج ينتهي بـ :free لا يكلف شيئا؛ سجّل عبر Google أو Discord أو GitHub دون بطاقة.",
         "FAQ_2_Q": "هل توجد API مجانية لتوليد الصور بالذكاء الاصطناعي؟",
@@ -1649,11 +1681,12 @@
       "Q5": "ماذا يحدث إذا فشل مزوّد؟",
       "A5": "{appName} يوجّه الطلبات عبر عدّة مزوّدين مع تحويل تلقائي. إذا تعرّض مزوّد لحدّ معدّل أو توقّف، نُعيد المحاولة على المصدر العلوي السليم التالي بشفافية.",
       "Q6": "هل يمكنني الحصول على استرداد؟",
-      "A6": "الرصيد المدفوع مسبقاً غير المستخدم قابل للاسترداد لمدّة 7 أيام من الشراء. اتّصل بـ {supportEmail} لطلبات الاسترداد.",
-      "Q7": "هل يمكنني استخدام هذا مع SillyTavern أو RisuAI أو عملاء دردشة ذكاء اصطناعي آخرين متوافقين مع OpenAI؟",
-      "A7": "نعم. تعمل كل خطة كمصدر مخصص متوافق مع OpenAI في أي عميل دردشة شخصيات رئيسي. لدى SillyTavern وJanitor.AI وRisuAI وChub لكل منها دليل إعداد في الوثائق.",
+      "A6": "راجع سياسة الاسترداد لمعرفة الشروط والمواعيد وطريقة تقديم الطلب. للمساعدة في الفوترة، تواصل مع {supportEmail}.",
+      "Q7": "كيف أبدّل بين مجموعات التوجيه الأربع؟ (default / discount / relay / temp)",
+      "A7": "يختار التوجيه التلقائي أقل مجموعة عامة متاحة تكلفةً. يمكنك ضبط المجموعة وترتيب البدائل لكل مفتاح API في لوحة التحكم، أو اختيار مجموعة لكل طلب عبر X-Group.",
       "Q8": "كم يمكن أن يكون طول محادثاتي أو سجل الشخصية؟",
-      "A8": "يدعم {appName} نافذة السياق الكاملة لكل نموذج، حتى مليون رمز على Gemini و200 ألف على Claude. تعمل المحادثات الطويلة مع الشخصيات وقواعد الأكواد الكبيرة على حد سواء."
+      "A8": "يدعم {appName} نافذة السياق الكاملة لكل نموذج، حتى مليون رمز على Gemini و200 ألف على Claude. تعمل المحادثات الطويلة مع الشخصيات وقواعد الأكواد الكبيرة على حد سواء.",
+      "TITLE": "Pricing & Billing FAQ"
     },
     "TIER": {
       "1": "المبتدئ",
@@ -1673,7 +1706,58 @@
     "PLANS": {
       "STEP": "أفضل قيمة"
     },
-    "DISCORD": "تحتاج خطة مخصصة؟ اسأل على ديسكورد"
+    "DISCORD": "تحتاج خطة مخصصة؟ اسأل على ديسكورد",
+    "FREE_BANNER": {
+      "TITLE": "Want to test your integration before topping up?",
+      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
+      "CTA": "Browse :free Models"
+    },
+    "BADGE": {
+      "ZERO_TRAIN": "Zero-Train",
+      "ZERO_TRAIN_SHORT": "Zero-Train"
+    },
+    "COMPARE": {
+      "OFFICIAL_LIST": "Official List",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "STANDARD_LIST": "Wanmo Standard",
+      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
+      "CACHE_SHORT": "Cache {price}"
+    },
+    "TIERS": {
+      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
+      "TITLE": "Match routing tiers to your workload with full transparency",
+      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
+      "DEFAULT": {
+        "NAME": "Standard Direct",
+        "BADGE": "OFFICIAL TIER",
+        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
+        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
+      },
+      "DISCOUNT": {
+        "NAME": "Discount Pool",
+        "BADGE": "BEST VALUE",
+        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
+        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
+      },
+      "RELAY": {
+        "NAME": "Resilient Relay",
+        "BADGE": "MULTI-NODE",
+        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
+        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
+      },
+      "TEMP": {
+        "NAME": "Elastic Burst",
+        "BADGE": "SPOT / BURST",
+        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
+        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
+      },
+      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
+      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
+      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
+      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
+      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
+      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+    }
   },
   "DOCS_INDEX": {
     "META": {
@@ -2009,28 +2093,6 @@
       "TS_1_DESC": "إذا حددت نموذجًا منفصلًا للتلخيص، فامنحه نافذة سياق لا تقل عن نافذة النموذج الأساسي.",
       "TS_2_DESC": "إن فشل فحص `/v1/models` عند الإقلاع، فتأكّد أنّ `model.base_url` ينتهي بـ `/v1` وأنّ `OPENAI_API_KEY` مضبوط في `~/.hermes/.env`."
     },
-    "MCP": {
-      "META": {
-        "TITLE": "دليل إعداد خادم MCP | {appName}",
-        "DESCRIPTION": "اربط أي عميل MCP بـ {appName} عبر خادم unorouter-mcp. ابحث في كتالوج النماذج، وتحقّق من الأسعار، وحاور أي نموذج.",
-        "KEYWORDS": "خادم MCP, Model Context Protocol, unorouter-mcp, {appName} MCP, Claude Desktop MCP, Claude Code MCP, كتالوج النماذج"
-      },
-      "BADGE": "خادم MCP",
-      "TITLE": "دليل إعداد خادم MCP",
-      "SUBTITLE": "امنح أي عميل MCP وصولًا حيًّا إلى {appName}: ابحث في كتالوج النماذج، وتحقّق من الأسعار، وحاور أي نموذج.",
-      "OVERVIEW_DESC": "unorouter-mcp حزمة npm تعمل كخادم MCP عبر stdio، ومدرجة في سجلّ MCP باسم com.unorouter/mcp. تعرض ثلاث أدوات: search_models يرشّح الكتالوج الحيّ ويقبل خيار free_only، وget_pricing يعيد أسعار القائمة بالدولار لكل مليون رمز، وchat يرسل مطالبة إلى أي نموذج. المصدر: github.com/0-don/unorouter-mcp.",
-      "STEP_1_TITLE": "احصل على مفتاح API",
-      "STEP_1_DESC": "أنشئ مفتاحًا من unorouter.com/token. يقرأ الخادم UNOROUTER_API_KEY. أمّا UNOROUTER_BASE_URL فهو تجاوز اختياري لنقطة النهاية.",
-      "STEP_2_TITLE": "أضف الخادم إلى Claude Desktop",
-      "STEP_2_DESC": "أضف هذه الكتلة إلى ملفّ إعداد Claude Desktop. يجلب npx حزمة unorouter-mcp عند أوّل تشغيل، فلا شيء لتثبيته.",
-      "STEP_3_TITLE": "أو سجّله في Claude Code",
-      "STEP_3_DESC": "أمر واحد يسجل الخادم مع مفتاحك.",
-      "STEP_4_TITLE": "استخدم الأدوات",
-      "STEP_4_DESC": "اطلب من عميلك إيجاد نموذج، أو مقارنة الأسعار، أو إرسال مطالبة. سيستدعي search_models وget_pricing وchat حسب الحاجة. أي عميل MCP يتكلّم stdio يعمل.",
-      "GOTCHA_1": "النماذج ذات اللاحقة ‎:free مجانية ومحدودة بنحو طلب واحد في الدقيقة لكلّ نموذج.",
-      "GOTCHA_2": "‏UNOROUTER_API_KEY مطلوب. اضبط UNOROUTER_BASE_URL فقط للتوجيه إلى نقطة نهاية مختلفة.",
-      "GOTCHA_3": "عملاء MCP الذين يدعمون السجلّ يمكنهم التثبيت باسم السجلّ com.unorouter/mcp بدل أمر npx."
-    },
     "SILLYTAVERN": {
       "META": {
         "TITLE": "دليل تكامل SillyTavern | {appName}",
@@ -2092,7 +2154,7 @@
     "JANITOR_AI": {
       "META": {
         "TITLE": "دليل بروكسي Janitor AI (2026): رابط بروكسي مجاني والإعداد | {appName}",
-        "DESCRIPTION": "رابط البروكسي: https://api.unorouter.com/v1/chat/completions. نماذج DeepSeek وGLM مجانية لـ Janitor AI، إعداد في دقيقتين وخطوة التحديث المهمة.",
+        "DESCRIPTION": "رابط البروكسي: {apiUrl}/v1/chat/completions. نماذج DeepSeek وGLM مجانية لـ Janitor AI، إعداد في دقيقتين وخطوة التحديث المهمة.",
         "KEYWORDS": "بروكسي مجاني Janitor AI, Janitor AI بروكسي مجاني, أفضل بروكسي مجاني لـ Janitor AI, رابط بروكسي Janitor AI, بروكسي Janitor AI, نماذج مجانية Janitor AI, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
@@ -2140,9 +2202,9 @@
       "FAQ_3_Q": "لماذا تظهر لي رسالة \"Too many requests\" (429)؟",
       "FAQ_3_A": "تسمح النماذج المجانية بعدد محدود من الطلبات لكل حساب ولكل نموذج، عادةً طلب واحد في الدقيقة. إعادة الإرسال فورًا لا تفيد: انتظر انتهاء العد التنازلي أو انتقل إلى نموذج مجاني آخر. لا يوجد حد بالدقيقة على النماذج المدفوعة.",
       "FAQ_4_Q": "ما رابط بروكسي Janitor AI الخاص بـ {appName}؟",
-      "FAQ_4_A": "https://api.unorouter.com/v1/chat/completions. الصق الرابط كاملًا، بما في ذلك /v1/chat/completions، في حقل Proxy URL، ثم أعد تحميل المتصفح بالكامل.",
+      "FAQ_4_A": "{apiUrl}/v1/chat/completions. الصق الرابط كاملًا، بما في ذلك /v1/chat/completions، في حقل Proxy URL، ثم أعد تحميل المتصفح بالكامل.",
       "FAQ_5_Q": "يعرض Janitor AI رسالة \"A network error occurred\" أو \"failed to fetch\". ماذا أفعل؟",
-      "FAQ_5_A": "السبب في الغالب هو Proxy URL. يجب أن يكون بالضبط https://api.unorouter.com/v1/chat/completions دون أي مسافات، ويجب أن تبقى خانة ''Add /chat/completions'' في Janitor معطّلة. احفظ، ثم حدّث الصفحة بالكامل بالضغط على Ctrl+Shift+R. إن استمر الخطأ، فتحقّق من أن Model Name يطابق معرّف نموذج تمامًا.",
+      "FAQ_5_A": "السبب في الغالب هو Proxy URL. يجب أن يكون بالضبط {apiUrl}/v1/chat/completions دون أي مسافات، ويجب أن تبقى خانة ''Add /chat/completions'' في Janitor معطّلة. احفظ، ثم حدّث الصفحة بالكامل بالضغط على Ctrl+Shift+R. إن استمر الخطأ، فتحقّق من أن Model Name يطابق معرّف نموذج تمامًا.",
       "FAQ_6_Q": "لماذا يعرض Janitor AI الخطأ 401 (Unauthorized)؟",
       "FAQ_6_A": "مفتاح API مفقود أو مكتوب بشكل خاطئ أو معطّل. الصق المفتاح من صفحة مفاتيح API في {appName} كما يظهر تمامًا، دون كلمة Bearer، وتحقّق في الصفحة نفسها من أن المفتاح ما زال مفعّلًا.",
       "FAQ_7_Q": "لماذا يعرض Janitor AI الخطأ 403 (Forbidden)؟",
@@ -2197,7 +2259,7 @@
     "CHUB": {
       "META": {
         "TITLE": "البروكسي العكسي لـ Chub AI (Venus): الرابط ونماذج مجانية | {appName}",
-        "DESCRIPTION": "اربط Chub AI (Venus) بـ {appName} كبروكسي عكسي: الصق https://api.unorouter.com/v1/chat/completions، اختر نموذجًا مجانيًا وابدأ الدردشة فورًا.",
+        "DESCRIPTION": "اربط Chub AI (Venus) بـ {appName} كبروكسي عكسي: الصق {apiUrl}/v1/chat/completions، اختر نموذجًا مجانيًا وابدأ الدردشة فورًا.",
         "KEYWORDS": "Chub AI, Venus AI, وكيل Chub العكسي, {appName} Chub, دردشة شخصيات الذكاء الاصطناعي, API متوافق مع OpenAI, إعداد Chub مع OpenAI"
       },
       "BADGE": "Chub / Venus",
@@ -2298,7 +2360,7 @@
       "STEP_3_TITLE": "اختياري: متغيرات بيئة Docker",
       "STEP_3_DESC": "عند الاستضافة الذاتية: اضبط متغيّرات بيئة OpenAI عند تشغيل الحاوية بدلًا من ذلك.",
       "TS_1_DESC": "للإبقاء على OpenAI الأصلي بجانب {appName}، استخدم Add Custom Provider وليس متغيرات بيئة OpenAI.",
-      "TS_2_DESC": "يجب أن يكون Provider ID بأحرف صغيرة. unorouter يعمل، UnoRouter لا."
+      "TS_2_DESC": "يجب أن يكون Provider ID بأحرف صغيرة. wanmo يعمل، Wanmo لا."
     },
     "ANYTHINGLLM": {
       "META": {
@@ -2458,7 +2520,6 @@
       "STEP_4_TITLE": "اختر نموذجا",
       "STEP_4_DESC": "افتح منتقي النماذج وانتقل إلى نموذجك الجديد. يتكفّل المحوّل بالبثّ واستدعاء الأدوات.",
       "GOTCHA_1": "لا يوفّر OpenCode اكتشافًا حيًّا للنماذج لدى المزوّدين المتوافقين مع OpenAI. كل نموذج تريده يجب إدراجه في كتلة \"models\" بمعرّفه الدقيق.",
-      "GOTCHA_2": "لا تسمِّ مفتاح المزوّد \"unorouter\" وحده. فهذا المعرّف موجود بالفعل في سجل models.dev، وعندها يستخدم OpenCode قائمته بدل قائمتك، فتغيب النماذج الأحدث. اللاحقة \"-live\" أعلاه تتفادى هذا التعارض.",
       "GOTCHA_3": "استخدم معرّفات النماذج الدقيقة من دليل {appName}. احذف أي بادئة مزوّد أضافها النسخ واللصق، وأبقِ اللاحقة :free حيثما وردت في المعرّف.",
       "GOTCHA_4": "مفتاح مزوّد مخصّص بلا كتلة \"models\" يحمّل صفر نماذج، فيختفي المزوّد كليًّا من قائمة الاختيار."
     },
@@ -2589,30 +2650,6 @@
     },
     "COPY_LINK": "نسخ رابط هذا القسم",
     "LINK_COPIED": "تم نسخ الرابط",
-    "NEVIKA": {
-      "META": {
-        "TITLE": "دليل تكامل Nevika | {appName}",
-        "DESCRIPTION": "اربط Nevika بـ {appName} كبروكسي مخصص لتقمص الأدوار بالذكاء الاصطناعي. الصق مفتاحك في صفحة الإعداد المعبأة مسبقًا واختر نموذجًا من القائمة، بما فيها النماذج المجانية.",
-        "KEYWORDS": "Nevika, بروكسي Nevika المخصّص, مفتاح API لـ Nevika, {appName} Nevika, لعب أدوار بالذكاء الاصطناعي, دردشة شخصيات"
-      },
-      "BADGE": "Nevika",
-      "TITLE": "دليل تكامل Nevika",
-      "SUBTITLE": "اربط {appName} بـ Nevika عبر إعدادات Custom Proxy.",
-      "OVERVIEW_DESC": "Nevika منصّة تقمّص أدوار بالذكاء الاصطناعي بذاكرة طويلة المدى وآلاف الشخصيات المجتمعية. تقبل أي نقطة نهاية متوافقة مع OpenAI كبروكسي مخصّص، وتوفّر صفحة إعداد لـ {appName} بالرابط الأساسي معبّأً مسبقًا، فلا يبقى عليك إلّا لصق مفتاح واختيار نموذج.",
-      "STEP_1_TITLE": "احصل على مفتاح API",
-      "STEP_1_DESC": "أنشئ مفتاح API لـ {appName} من لوحة تحكّمك وانسخه. أبقه سريًّا؛ فمن يملك المفتاح يستطيع إنفاق رصيدك.",
-      "STEP_2_TITLE": "افتح صفحة إعداد Nevika",
-      "STEP_2_DESC": "اذهب إلى nevika.eu/tutorial/custom-proxy/unorouter. تأتي صفحة {appName} الخاصّة بـ Nevika بالرابط الأساسي معبّأً مسبقًا.",
-      "STEP_3_TITLE": "الصق مفتاحك",
-      "STEP_3_DESC": "الصق المفتاح في حقل API Key. تُحمّل قائمة النماذج من {appName}، فلا تكتب اسم نموذج أبدًا.",
-      "STEP_4_TITLE": "اختر نموذجًا واختبر",
-      "STEP_4_DESC": "اختر نموذجًا من القائمة، واحفظ، ثمّ أرسل رسالة في أي شخصية للاختبار.",
-      "TS_1_DESC": "إن بقيت قائمة النماذج فارغة، فتحقّق أنّ الرابط الأساسي ينتهي بـ ‎/v1 وأنّ المفتاح خالٍ من مسافات زائدة.",
-      "TS_2_DESC": "الخطأ 401 يعني أنّ المفتاح خاطئ أو ملغى. أنشئ مفتاحًا جديدًا والصقه مرّة أخرى.",
-      "GOTCHA_1": "اختر النموذج من القائمة المحمّلة بدل كتابته. الاسم المكتوب يدويًا وغير المطابق تمامًا يعيد الخطأ 404.",
-      "GOTCHA_2": "النماذج المجانية مشتركة ومحدودة المعدّل، فهي أنسب للاختبار من الجلسات الطويلة. انتقل إلى نموذج مدفوع حين تهمّك القصّة.",
-      "GOTCHA_3": "في تقمّص الأدوار، يستدلّ glm-5.2 افتراضيًا. وإضافة ‎-thinking تثبّت سلوكًا يملكه أصلًا."
-    },
     "CURSOR": {
       "META": {
         "TITLE": "دليل إعداد Cursor | {appName}",
@@ -2677,27 +2714,6 @@
       "STEP_4_DESC": "أوقف Use Responses API على عقدة OpenAI Chat Model لتستدعي Chat Completions، التي يدعمها كل نموذج محادثة في {appName}.",
       "GOTCHA_1": "عملية Message a Model في عقدة تطبيق OpenAI تستدعي دائما Responses API، التي لا تقدمها معظم نماذج {appName}. استخدم بدلا منها AI Agent أو Basic LLM Chain مع OpenAI Chat Model.",
       "GOTCHA_2": "أدوات OpenAI المدمجة مثل Web Search و File Search و Code Interpreter تحتاج إلى Responses API ولا تعمل هنا. أما الأدوات التي تربطها بعقدة AI Agent فتعمل مع أي نموذج يدعم استدعاء الأدوات."
-    },
-    "DIFY": {
-      "META": {
-        "TITLE": "دليل إعداد Dify | {appName}",
-        "DESCRIPTION": "اربط Dify بـ {appName} عبر إضافة Marketplace أو مزوّد OpenAI-API-compatible. أضف مفتاحك ونماذجك، وفعّل استدعاءات الأدوات، واستخدمها في تطبيقاتك.",
-        "KEYWORDS": "Dify, مزوّد نماذج Dify, Dify OpenAI-API-compatible, إضافة Dify, نموذج LLM مخصص في Dify, {appName} Dify"
-      },
-      "BADGE": "Dify",
-      "TITLE": "دليل إعداد Dify",
-      "SUBTITLE": "أضف {appName} إلى Dify عبر إضافة المتجر أو كنموذج OpenAI-API-compatible.",
-      "OVERVIEW_DESC": "يقدم Dify طريقتين. تحتاج إضافة {appName} إلى مفتاحك فقط وتأتي بنماذج جاهزة. أما مزوّد OpenAI-API-compatible فيأخذ نموذجا واحدا في كل مرة بإعداداته الخاصة.",
-      "STEP_1_TITLE": "ثبّت إضافة {appName}",
-      "STEP_1_DESC": "افتح Plugins، وابحث عن {appName} في Marketplace وثبّتها، أو ثبّتها من صفحتها في المتجر.",
-      "STEP_2_TITLE": "أضف مفتاحك",
-      "STEP_2_DESC": "افتح Model Provider (ضمن Settings أو Integrations حسب إصدار Dify)، وابحث عن {appName} والصق مفتاح API. لنموذج غير مدرج، انقر Add Model وأدخل معرّفه.",
-      "STEP_3_TITLE": "أو استخدم OpenAI-API-compatible",
-      "STEP_3_DESC": "ثبّت بدلا من ذلك مزوّد OpenAI-API-compatible، وانقر Add Model على بطاقته واملأ هذه الحقول. اضبط Function Call Type على Tool Call للوكلاء، وفعّل Vision Support فقط للنماذج التي تقبل الصور.",
-      "STEP_4_TITLE": "اضبط نموذجا افتراضيا",
-      "STEP_4_DESC": "ضمن Default Models أعلى يمين Model Provider، اختر نموذجا من {appName} ليكون System Reasoning Model، ثم استخدمه في تطبيقاتك.",
-      "GOTCHA_1": "يمكن لمالكي مساحة العمل ومسؤوليها فقط إضافة مزوّدي النماذج.",
-      "GOTCHA_2": "لا يقرأ مزوّد OpenAI-API-compatible قائمة النماذج ولا يكتشف القدرات. أضف كل نموذج يدويا واضبط حجم السياق والميزات بنفسك."
     },
     "JAN": {
       "META": {
@@ -2783,6 +2799,7 @@
     }
   },
   "FOOTER": {
+    "SOURCE_CODE": "الشفرة المصدرية",
     "PRODUCT": "المنتج",
     "MODELS": "النماذج",
     "PRICING": "الأسعار",
@@ -2958,20 +2975,17 @@
     "LAST_UPDATED": "آخر تحديث: 14 أكتوبر 2026",
     "META": {
       "TITLE": "إشعار قانوني - {appName}",
-      "DESCRIPTION": "الإشعار القانوني لـ {appName}: مقدم الخدمة والعنوان وبيانات الاتصال ورقم تعريف ضريبة القيمة المضافة وفقًا للمادة § 5 DDG.",
-      "KEYWORDS": "إشعار قانوني, impressum, مقدم خدمة {appName}, اتصال, رقم ضريبة القيمة المضافة"
+      "DESCRIPTION": "بيانات الجهة المشغّلة ومعلومات الاتصال لخدمة {appName}.",
+      "KEYWORDS": "إشعار قانوني, الجهة المشغّلة, {appName}"
     },
-    "INTRO": "يحدد هذا الإشعار القانوني مقدم خدمة {appDomain}. مقدم الخدمة منشأة فردية وغير مقيد في أي سجل تجاري.",
-    "PROVIDER_TITLE": "معلومات وفقًا للمادة § 5 DDG",
-    "PROVIDER_CONTENT": "{legalName}، يمارس النشاط باسم {appName} (منشأة فردية)\n{legalAddress}\nGermany",
+    "INTRO": "بيانات الجهة المشغّلة ومعلومات الاتصال لخدمة {appName}.",
+    "PROVIDER_TITLE": "الجهة المشغّلة",
+    "PROVIDER_CONTENT": "{operator}",
+    "PROVIDER_PENDING": "ستُنشر بيانات الجهة المشغّلة بعد مراجعتها قانونيًا.",
     "CONTACT_TITLE": "الاتصال",
-    "CONTACT_CONTENT": "البريد الإلكتروني: {supportEmail}\nDiscord: {discordUrl}",
+    "CONTACT_CONTENT": "{supportEmail}",
     "VAT_TITLE": "رقم ضريبة القيمة المضافة",
-    "VAT_CONTENT": "رقم تعريف ضريبة القيمة المضافة وفقًا للمادة § 27a من قانون ضريبة القيمة المضافة الألماني (UStG): {vatId}",
-    "RESPONSIBLE_TITLE": "المسؤول عن المحتوى وفقًا للمادة § 18 الفقرة 2 MStV",
-    "RESPONSIBLE_CONTENT": "{legalName}\n{legalAddress}\nGermany",
-    "DISPUTE_TITLE": "تسوية نزاعات المستهلكين",
-    "DISPUTE_CONTENT": "لسنا مستعدين ولا ملزمين بالمشاركة في إجراءات تسوية النزاعات أمام هيئة تحكيم المستهلكين.",
+    "VAT_CONTENT": "{vatId}",
     "CONTACT_FORM_LINK": "نموذج التواصل"
   },
   "MAIN": {
@@ -3073,7 +3087,8 @@
     "TOGGLE_COLUMNS": "إظهار الأعمدة أو إخفاؤها",
     "TOGGLE_THEME": "تبديل السمة",
     "SWITCH_LANGUAGE": "تغيير اللغة",
-    "DRAG_TO_REORDER": "اسحب لإعادة الترتيب"
+    "DRAG_TO_REORDER": "اسحب لإعادة الترتيب",
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3138,7 +3153,8 @@
       "SENDING": "جارٍ الإرسال...",
       "RESEND": "إعادة الإرسال",
       "RESEND_IN": "إعادة الإرسال خلال {seconds} ثانية",
-      "FAILED": "فشل إرسال رمز التحقّق"
+      "FAILED": "فشل إرسال رمز التحقّق",
+      "UNAVAILABLE": "Verification is unavailable. Please try again later."
     },
     "ENUM": {
       "ROOT": "Root",
@@ -3835,6 +3851,7 @@
       "ACTIVE": "نشط",
       "EXPIRED": "منتهٍ",
       "SUBSCRIBE_NOW": "اشترك الآن",
+      "SUBSCRIBE_WITH": "الاشتراك باستخدام {method}",
       "VALIDITY": "الصلاحية",
       "MONTH": "شهر",
       "MONTHS": "أشهر",
@@ -3863,6 +3880,11 @@
     },
     "TOPUP": {
       "ACTUAL_PAYMENT": "الدفع الفعلي",
+      "LANTU": "Lantu (WeChat Pay)",
+      "SCAN_TO_PAY": "امسح رمز QR باستخدام WeChat للدفع",
+      "MIN_AMOUNT": "الحد الأدنى للمبلغ {amount}",
+      "VIEW_QUOTE": "عرض المبلغ",
+      "FETCHING_QUOTE": "جارٍ حساب المبلغ…",
       "SAVE": "حفظ",
       "CUSTOM_AMOUNT": "مبلغ مخصص",
       "PAY": "ادفع",
@@ -4488,7 +4510,7 @@
       "BASE_URL": "رابط نقطة النهاية",
       "API_KEY": "مفتاح API",
       "TOKENIZER": "المُرمِّز",
-      "PROXY": "التمرير عبر UnoRouter",
+      "PROXY": "التمرير عبر Wanmo",
       "PROXY_HINT": "لا تحتاجه إلا إذا كان المزود يحظر الطلبات القادمة من المتصفح. وإلا فاتركه معطلًا: عندها يتصل متصفحك بالمزود مباشرة. عند تفعيله تمر الطلبات ومفتاحك عبر خادمنا، الذي لا يخزنها أبدًا.",
       "TOKENIZER_AUTO": "تلقائي (حسب الاسم)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
@@ -4536,7 +4558,7 @@
       "MODEL_SETTINGS": "إعدادات النموذج",
       "MANAGE": "إدارة المزودين",
       "ADVANCED": "متقدم",
-      "RETRY_PROXY": "إعادة المحاولة عبر UnoRouter"
+      "RETRY_PROXY": "إعادة المحاولة عبر Wanmo"
     },
     "JS_PLUGIN": {
       "TITLE": "الإضافات",
@@ -4556,7 +4578,7 @@
       "SCRIPT": "الشيفرة",
       "SCRIPT_PLACEHOLDER": "uno.registerHandler('output', (text) => text.toUpperCase());",
       "SCRIPT_HINT": "تعمل في بيئة معزولة بلا وصول إلى محادثاتك أو ملفاتك أو ملفات تعريف الارتباط. تمر طلبات الشبكة عبر التطبيق المضيف.",
-      "SUMMARY_UNO": "إضافة UnoRouter، مُفعّلة",
+      "SUMMARY_NATIVE": "إضافة Wanmo، مُفعّلة",
       "SUMMARY_JANITOR": "برنامج JanitorAI النصي، مُفعّل",
       "SUMMARY_PERCHANCE": "كود شخصية Perchance، مفعّل",
       "SUMMARY_DISABLED": "معطّلة",
@@ -4584,7 +4606,7 @@
     "DISCORD_CTA": "تحتاج إعدادًا مسبقًا أو مساعدة؟ اسأل على ديسكورد",
     "TRUNCATED_BEFORE_TEXT": "تم الوصول إلى حد الإخراج بينما كان النموذج لا يزال يفكر، لذلك لم تتم كتابة أي رد. ارفع الحد الأقصى للرموز أو أوقف التفكير لهذا النموذج.",
     "LOCAL_ONLY_NOTICE": "محادثاتك تبقى على هذا الجهاز. نحن لا نراها ولا نحتفظ بنسخة منها، لذا احرص على نسخها احتياطيًا بنفسك.",
-    "DB_HELD": "لا يزال تبويب آخر، أو صفحة أُغلقت للتو، يحتفظ بقاعدة البيانات المحلية، لذا يتعذر تحميل المحادثات. أغلق تبويبات UnoRouter الأخرى، أو أغلق المتصفح وأعد فتحه، ثم حاول مرة أخرى.",
+    "DB_HELD": "لا يزال تبويب آخر، أو صفحة أُغلقت للتو، يحتفظ بقاعدة البيانات المحلية، لذا يتعذر تحميل المحادثات. أغلق تبويبات Wanmo الأخرى، أو أغلق المتصفح وأعد فتحه، ثم حاول مرة أخرى.",
     "DB_HELD_DOWNLOAD": "تنزيل ملف قاعدة البيانات الخام",
     "DB_EMPTIED": "لم تُحمَّل محادثاتك: كان على هذا الجهاز محادثات، لكن قاعدة البيانات المحلية فُتحت فارغة. بعد المتابعة، استعد أحدث نسخة احتياطية لديك من الأدوات، ثم قاعدة البيانات، ثم استيراد ملف SQLite. إذا كنت قد حذفت كل شيء بنفسك، فتابع فحسب.",
     "DB_EMPTIED_CONTINUE": "المتابعة بقاعدة بيانات فارغة",
@@ -5003,8 +5025,8 @@
     "CARD_IMPORT_UNSUPPORTED": "هذا الموقع غير مدعوم بعد. اسأل في ديسكورد وسنلقي نظرة عليه.",
     "CARD_IMPORT_FETCH_FAILED": "تعذر تنزيل هذه الشخصية. حاول مرة أخرى.",
     "PRESET_RISUP": "يشفّر RisuAI ملفات ‎.risup‎ بحيث لا يقرأها سوى RisuAI. صدّر الإعداد من RisuAI بصيغة JSON واستورد ذلك الملف.",
-    "PRESET_NOT_JSON": "هذا الملف ليس إعدادًا يمكننا قراءته. الإعدادات ملفات JSON مصدّرة من unorouter أو SillyTavern أو RisuAI.",
-    "PRESET_UNRECOGNIZED": "لا يبدو هذا الملف إعدادًا. صدّره مرة أخرى من unorouter أو SillyTavern أو RisuAI.",
+    "PRESET_NOT_JSON": "هذا الملف ليس إعدادًا يمكننا قراءته. الإعدادات ملفات JSON مصدّرة من Wanmo أو SillyTavern أو RisuAI.",
+    "PRESET_UNRECOGNIZED": "لا يبدو هذا الملف إعدادًا. صدّره مرة أخرى من Wanmo أو SillyTavern أو RisuAI.",
     "CARD_IMPORT_LOREBOOK_PRIVATE": "أبقى المؤلف هذه الكتب المرجعية خاصة، لذا لا يمكن تنزيلها",
     "CARD_IMPORT_SCRIPTS_PRIVATE": "أبقى المؤلف هذه السكربتات خاصة، لذا لا يمكن استيرادها. تمت استعادة أثرها في الكتاب المرجعي حيثما أمكن",
     "UNEXPECTED_ERROR": "حدث خطأ غير متوقّع",
@@ -6280,7 +6302,7 @@
     "INDEX": {
       "META": {
         "TITLE": "توثيق API لـ {appName}: بدء سريع، مفتاح، رابط أساسي، حدود",
-        "DESCRIPTION": "احصل على مفتاح API من {appName}، واضبط الرابط الأساسي https://api.unorouter.com/v1 وأرسل أول طلب. النماذج والأسعار والحدود ورموز الأخطاء والفوترة.",
+        "DESCRIPTION": "احصل على مفتاح API من {appName}، واضبط الرابط الأساسي {apiUrl}/v1 وأرسل أول طلب. النماذج والأسعار والحدود ورموز الأخطاء والفوترة.",
         "KEYWORDS": "واجهة برمجة تطبيقات {appName}، البدء السريع، حدود المعدل، رموز الأخطاء، الفوترة، التسعير، النماذج المجانية"
       },
       "TITLE": "دليل المنصة",
@@ -6666,7 +6688,7 @@
       "LEVEL_REWARD_CELL": "{amount} دولار",
       "H_INVITES": "دعوة الأعضاء",
       "P_INVITES_1": "يُنسب رصيد الدعوة بحسب الرابط الذي استخدمه العضو الجديد. يبلّغ Discord البوت بذلك الرمز عند الانضمام، فيدفع البوت لمن أنشأه.",
-      "P_INVITES_VANITY": "الرابط المخصّص (discord.gg/unorouterai) لا منشئ له، فالدعوات عبره لا تُنسب أبدًا. أنشئ رابط دعوة خاصًّا بك.",
+      "P_INVITES_VANITY": "الرابط المخصّص لا منشئ له، فالدعوات عبره لا تُنسب أبدًا. أنشئ رابط دعوة خاصًّا بك.",
       "P_INVITES_2": "انقر بزر الفأرة الأيمن على اسم الخادم أو على أي قناة واختر دعوة إلى القناة (دعوة أشخاص على الخادم نفسه). في النافذة، افتح تعديل رابط الدعوة، واضبطه بحيث لا ينتهي أبدًا مع عدد استخدامات غير محدود، ثم انسخه.",
       "ALT_INVITE_MENU": "قائمة النقر الأيمن في ديسكورد مع تمييز خيار دعوة إلى القناة",
       "P_INVITES_3": "حالتان أخريان لا تدفعان شيئًا: إعادة الانضمام بعد المغادرة، وانضمام يمكن أن يفسّره رابطان من روابطك بالقدر نفسه. وروابط بوتات مواقع الإدراج لا تُنسب أبدًا."
@@ -6724,7 +6746,7 @@
     "PUSH_PROMPT_DESCRIPTION": "احصل على تنبيهات بانخفاض الأسعار والتوفر حتى عند إغلاق هذا التبويب.",
     "PUSH_PROMPT_CONFIRM": "تفعيل",
     "PUSH_PROMPT_CANCEL": "ليس الآن",
-    "PUSH_IOS_HINT": "على iPhone أو iPad، أضف UnoRouter أولًا إلى الشاشة الرئيسية (مشاركة ثم إضافة إلى الشاشة الرئيسية)، ثم فعّل الإشعارات من التطبيق المثبّت.",
+    "PUSH_IOS_HINT": "على iPhone أو iPad، أضف Wanmo أولًا إلى الشاشة الرئيسية (مشاركة ثم إضافة إلى الشاشة الرئيسية)، ثم فعّل الإشعارات من التطبيق المثبّت.",
     "EVENT": {
       "MODEL_ONLINE": "{model} عاد للعمل",
       "MODEL_ONLINE_BODY": "متاح مجددًا بمعدل {ratio}x",

@@ -42,6 +42,7 @@ export function RegisterForm() {
   const verificationMutation = useSendVerificationMutation();
   const statusQuery = useStatusQuery();
   const status = statusQuery.data;
+  const turnstileRequired = status?.turnstile_check === true;
   const termsShown = useTermsShown("register");
 
   const form = useForm({
@@ -69,19 +70,37 @@ export function RegisterForm() {
   function handleSendCode() {
     const email = form.getValues("email");
     if (!email?.trim()) return;
+    if (
+      verificationMutation.isPending ||
+      registerMutation.isPending ||
+      resendSeconds > 0
+    )
+      return;
+    if (turnstileRequired && (!status?.turnstile_site_key || !turnstileToken))
+      return;
     verificationMutation.mutate(
-      { query: { email: email.trim(), turnstile: turnstileToken } },
+      {
+        query: {
+          email: email.trim(),
+          turnstile: turnstileRequired ? turnstileToken : undefined,
+        },
+      },
       {
         onSuccess: () => {
+          setResendSeconds(RESEND_COOLDOWN_SECONDS);
+        },
+        onSettled: () => {
           turnstileRef.current?.reset();
           setTurnstileToken(undefined);
-          setResendSeconds(RESEND_COOLDOWN_SECONDS);
         },
       },
     );
   }
 
   async function onSubmit(data: RegisterSchema) {
+    if (verificationMutation.isPending || registerMutation.isPending) return;
+    if (turnstileRequired && (!status?.turnstile_site_key || !turnstileToken))
+      return;
     try {
       const affCodeRaw = data.aff_code?.trim() || getCookie(AFF_CODE_KEY);
       const affCode = typeof affCodeRaw === "string" ? affCodeRaw : undefined;
@@ -97,7 +116,7 @@ export function RegisterForm() {
           verification_code: data.verification_code?.trim() || undefined,
           aff_code: affCode,
           customer_type: "consumer",
-          turnstile: turnstileToken,
+          turnstile: turnstileRequired ? turnstileToken : undefined,
           ...termsShown,
         },
       });
@@ -106,6 +125,7 @@ export function RegisterForm() {
     } catch (e) {
       const detail = extractErrorDetail(e);
       logChatDebug("auth.register_error", { error: detail });
+    } finally {
       turnstileRef.current?.reset();
       setTurnstileToken(undefined);
     }
@@ -113,7 +133,6 @@ export function RegisterForm() {
 
   const showPasswordForm = status?.password_register_enabled !== false;
   const emailAsUsername = status?.email_verification === true;
-  const turnstileRequired = status?.turnstile_check === true;
 
   const formValues = form.watch();
   const trimmedEmail = formValues.email?.trim() || "";
@@ -134,7 +153,8 @@ export function RegisterForm() {
   const submitDisabled =
     !isValid ||
     registerMutation.isPending ||
-    (turnstileRequired && !turnstileToken) ||
+    verificationMutation.isPending ||
+    (turnstileRequired && (!status?.turnstile_site_key || !turnstileToken)) ||
     (emailAsUsername && !trimmedCode);
 
   return (
@@ -229,7 +249,10 @@ export function RegisterForm() {
                         disabled={
                           !trimmedEmail ||
                           verificationMutation.isPending ||
-                          resendSeconds > 0
+                          registerMutation.isPending ||
+                          resendSeconds > 0 ||
+                          (turnstileRequired &&
+                            (!status?.turnstile_site_key || !turnstileToken))
                         }
                         className="h-11 shrink-0 rounded-2xl px-4 text-xs"
                       >
@@ -256,6 +279,9 @@ export function RegisterForm() {
                     ref={turnstileRef}
                     siteKey={status.turnstile_site_key}
                     onSuccess={setTurnstileToken}
+                    onExpire={() => setTurnstileToken(undefined)}
+                    onError={() => setTurnstileToken(undefined)}
+                    onTimeout={() => setTurnstileToken(undefined)}
                   />
                 </div>
               )}
@@ -283,9 +309,18 @@ export function RegisterForm() {
                 ref={turnstileRef}
                 siteKey={status.turnstile_site_key}
                 onSuccess={setTurnstileToken}
+                onExpire={() => setTurnstileToken(undefined)}
+                onError={() => setTurnstileToken(undefined)}
+                onTimeout={() => setTurnstileToken(undefined)}
               />
             </div>
           )}
+
+        {turnstileRequired && !status?.turnstile_site_key && (
+          <p role="alert" className="text-destructive text-sm">
+            {t("AUTH.VERIFICATION.UNAVAILABLE")}
+          </p>
+        )}
 
         {status && (
           <OAuthButtons

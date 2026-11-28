@@ -1,6 +1,7 @@
 "use client";
 
 import { OUTPUT_MODALITIES } from "@/lib/api/model-modality";
+import { PUBLIC_PRICING_TIERS } from "@/lib/api/pricing";
 import {
   INITIAL_MODELS_STATE,
   modelsStoreAtom,
@@ -33,8 +34,10 @@ const PARSERS = {
   max_output_price: parseAsFloat,
   max_age_days: parseAsInteger,
   modality: parseAsStringLiteral(OUTPUT_MODALITIES),
+  group: parseAsStringLiteral(PUBLIC_PRICING_TIERS),
   order: parseAsArrayOf(parseAsStringLiteral(SORT_VALUES)),
   tools: parseAsBoolean,
+  free: parseAsBoolean,
   paid: parseAsBoolean,
   discounted: parseAsBoolean,
   q: parseAsString,
@@ -44,14 +47,10 @@ const PARSERS = {
 export function ModelsUrlSync() {
   const store = useStore();
   const [params, setParams] = useQueryStates(PARSERS);
-  // The link's values, read once at mount.
   const readSeed = useEffectEvent(() => params);
   const pushParams = useEffectEvent(setParams);
 
   useEffect(() => {
-    // setParams writes the URL and the atom's own setItem re-notifies this
-    // subscriber. Both guards below break that loop, which overflowed the stack
-    // on iOS: mute during the seed's writes, and only push a NEW value.
     let seeding = false;
     let lastPushed = "";
     const writeback = () => {
@@ -73,18 +72,18 @@ export function ModelsUrlSync() {
           s.outputPriceMax < PRICE_MAX ? s.outputPriceMax : null,
         max_age_days: s.maxAgeDays > 0 ? s.maxAgeDays : null,
         modality: s.outputModality !== "all" ? s.outputModality : null,
-        // Runs against the RAW cookie value: one written before sortKeys
-        // existed has no such field.
+        group: s.selectedTier !== "all" ? s.selectedTier : null,
         order: nonEmptyArray<string>(s.sortKeys)
           ? s.sortKeys
           : s.sortOrder !== "newest"
             ? [s.sortOrder]
             : null,
         tools: s.toolsOnly ? true : null,
+        free: s.freeOnly ? true : null,
         paid: s.hideFree ? true : null,
         discounted: s.discountedOnly ? true : null,
         q: s.search ? s.search : null,
-        view: s.viewMode !== "table" ? s.viewMode : null,
+        view: s.viewMode !== "auto" ? s.viewMode : null,
       };
       const key = JSON.stringify(nextParams);
       if (key === lastPushed) return;
@@ -93,13 +92,8 @@ export function ModelsUrlSync() {
     };
     const unsub = store.sub(modelsStoreAtom, writeback);
 
-    // Read before the tick: subscribing above mounts the storage atom, whose
-    // cookie-hydration fires the writeback and rewrites the URL first.
     const seed = readSeed();
 
-    // Deferred one tick: this effect runs BEFORE the page components' own
-    // subscription effects (child before parent), and jotai does not reconcile
-    // a value that changed between their render and subscribe.
     const timer = setTimeout(() => {
       const cur = store.get(modelsStoreAtom);
       const next: ModelsStoreState = { ...cur };
@@ -138,14 +132,19 @@ export function ModelsUrlSync() {
         next.maxAgeDays = seed.max_age_days;
       if (seed.modality && cur.outputModality === "all")
         next.outputModality = seed.modality;
+      if (seed.group && cur.selectedTier === "all")
+        next.selectedTier = seed.group;
       if (seed.order?.length && !nonEmptyArray(cur.sortKeys))
         next.sortKeys = seed.order;
       if (seed.tools && !cur.toolsOnly) next.toolsOnly = true;
-      if (seed.paid && !cur.hideFree) next.hideFree = true;
+      if (seed.free && !cur.freeOnly) {
+        next.freeOnly = true;
+        next.hideFree = false;
+      }
+      if (seed.paid && !cur.hideFree && !next.freeOnly) next.hideFree = true;
       if (seed.discounted && !cur.discountedOnly) next.discountedOnly = true;
-      if (seed.q && !cur.search) next.search = seed.q;
-      if (seed.view === "list" && cur.viewMode === "table")
-        next.viewMode = "list";
+      if (seed.q !== null) next.search = seed.q;
+      if (seed.view && cur.viewMode === "auto") next.viewMode = seed.view;
 
       seeding = true;
       try {

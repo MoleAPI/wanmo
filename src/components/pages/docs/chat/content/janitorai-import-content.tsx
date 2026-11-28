@@ -13,7 +13,7 @@ const P = "DOCS_CHAT.JANITORAI_IMPORT";
 const TAMPERMONKEY_URL = "https://www.tampermonkey.net/";
 const SCRIPT_URL =
   "https://greasyfork.org/en/scripts/593605-janitorai-full-export";
-const SOURCE_URL = "https://github.com/unorouter/janitorai-full-export";
+const SOURCE_URL = `${SCRIPT_URL}/code`;
 
 function ExternalLink(props: { href: string; children: React.ReactNode }) {
   return (

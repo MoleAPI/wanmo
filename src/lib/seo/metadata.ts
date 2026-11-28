@@ -20,18 +20,18 @@ import {
   type Theme,
 } from "../validation/badge";
 
-// Model and vendor pages are thin and near identical across languages: only the
-// languages with their own search traffic are indexed, sitemapped and linked as
-// alternates, or the other 10 stay discoverable through hreflang.
+// Keep metadata and sitemap alternates on the same indexable locales.
 export const MODEL_PAGE_LOCALES = [
   "en",
-  "id",
-  "ru",
-  "pt-BR",
-  "vi",
-  "es",
-  "pl",
+  "zh-CN",
+  "zh-TW",
+  "ja",
+  "ko",
   "de",
+  "es",
+  "fr",
+  "pt-BR",
+  "ru",
 ] as const satisfies readonly Locale[];
 
 function buildAlternateLanguages(
@@ -159,7 +159,9 @@ export function getPageMetadata(params: MetadataParams): Metadata {
     ...(env.googleSiteVerification && {
       verification: { google: env.googleSiteVerification },
     }),
-    other: { "google-adsense-account": "ca-pub-8476786816449555" },
+    ...(env.adsenseAccount && {
+      other: { "google-adsense-account": env.adsenseAccount },
+    }),
     alternates: {
       canonical: canonicalPath,
       languages: buildAlternateLanguages(canonicalTarget, params.locales),

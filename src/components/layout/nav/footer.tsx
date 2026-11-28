@@ -4,7 +4,7 @@ import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
 import { BreakoutDialog } from "@/components/ui/breakout/breakout-dialog";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
-import { APP_VALUES, msg } from "@/lib/config/constants";
+import { APP_VALUES, msg, SOURCE_CODE_URL } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { cn } from "@/lib/utils";
 import { dayjs } from "@/lib/utils/format/date";
@@ -99,7 +99,7 @@ export function Footer() {
   const socialLinks = [
     {
       id: "github",
-      href: env.githubUrl,
+      href: SOURCE_CODE_URL,
       icon: "brand-github",
       label: "GitHub",
     },
@@ -143,12 +143,8 @@ export function Footer() {
   ] as const;
 
   return (
-    <footer className="bg-footer relative overflow-hidden rounded-t-3xl border-t md:rounded-t-[4rem]">
-      <div className="absolute inset-0 -z-10">
-        <div className="bg-primary/30 dark:bg-primary/10 absolute bottom-0 left-0 h-64 w-64 rounded-full blur-3xl"></div>
-        <div className="bg-primary/30 dark:bg-primary/10 absolute top-1/4 right-0 h-72 w-72 rounded-full blur-3xl"></div>
-      </div>
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-8">
+    <footer className="bg-footer border-border relative overflow-hidden border-t">
+      <div className="mx-auto max-w-[1280px] px-4 pt-14 pb-8 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-5">
           <div className="col-span-1 text-center md:col-span-2 md:text-left">
             <div className="mb-4 flex items-center justify-center gap-2 md:justify-start">
@@ -214,6 +210,14 @@ export function Footer() {
               <h2 className="mb-4 font-semibold">{t("FOOTER.LEGAL")}</h2>
               <ul className="space-y-2">
                 <FooterLinks links={LEGAL_LINKS} pathname={pathname} />
+                <li>
+                  <NextLink
+                    href={SOURCE_CODE_URL}
+                    className="text-foreground/70 hover:text-foreground transition-colors"
+                  >
+                    {t("FOOTER.SOURCE_CODE")}
+                  </NextLink>
+                </li>
               </ul>
             </div>
           </div>
@@ -237,7 +241,7 @@ export function Footer() {
             They are sponsored nofollow because a required badge is a link exchange
             under Google's link spam policy; `follow` badges are the exceptions whose
             directory delists on a nofollow link. */}
-        {isHome && (
+        {isHome && badgeItems.length > 0 && (
           <div className="border-muted/50 space-y-4 border-t pt-8 pb-4">
             {badgeRows.map((row, rowIndex) => (
               <div

@@ -1,6 +1,7 @@
 "use client";
 
 import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
+import { TopUpQuoteDialog } from "@/components/elements/billing/topup-quote-dialog";
 import { PageHeader } from "@/components/elements/content/page-header";
 import {
   PricingCard,
@@ -12,13 +13,14 @@ import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useSubscriptionPlansQuery } from "@/hooks/billing/subscription-hook";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
 import { PERIOD_WORD_KEYS } from "@/lib/api/subscription";
 import { type TranslationKey } from "@/lib/config/constants";
 import { useState } from "react";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import { useTranslations } from "next-intl";
+import { TierOverviewGrid } from "./tier-overview-grid";
 
 type TopUpOption = {
   key: string;
@@ -63,6 +65,7 @@ export function Pricing() {
 
   const cryptoCustomEnabled =
     billing.paymentMethod === "crypto" && billing.enableNowPayments;
+  const customMin = cryptoCustomEnabled ? billing.nowPaymentsMin : CUSTOM_MIN;
   const showCustomField = !!customTopUpProductId || cryptoCustomEnabled;
 
   const payCustom = authed(() =>
@@ -75,8 +78,8 @@ export function Pricing() {
   const customValid =
     customAmount.trim() !== "" &&
     Number.isFinite(parsedCustom) &&
-    (!cryptoCustomEnabled || Number.isInteger(parsedCustom)) &&
-    parsedCustom >= CUSTOM_MIN &&
+    (!cryptoCustomEnabled || Number.isSafeInteger(parsedCustom)) &&
+    parsedCustom >= customMin &&
     parsedCustom <= CUSTOM_MAX;
 
   const handleSubscribe = (plan: SubscriptionPlanDTO) =>
@@ -90,11 +93,13 @@ export function Pricing() {
     if (!topUpInfo) return [];
 
     if (billing.paymentMethod === "crypto" && billing.enableNowPayments) {
-      return (topUpInfo.amount_options ?? []).map((amount) => ({
-        key: `nowpayments-${amount}`,
-        amount,
-        handler: authed(() => billing.payNowPayments(amount)),
-      }));
+      return (topUpInfo.amount_options ?? [])
+        .filter((amount) => amount >= billing.nowPaymentsMin)
+        .map((amount) => ({
+          key: `nowpayments-${amount}`,
+          amount,
+          handler: authed(() => billing.payNowPayments(amount)),
+        }));
     }
 
     if (billing.paymentMethod === "paypal" && billing.enablePayPal) {
@@ -124,11 +129,13 @@ export function Pricing() {
     }
 
     if (billing.enableStripe && (topUpInfo.amount_options ?? []).length > 0) {
-      return (topUpInfo.amount_options ?? []).map((amount) => ({
-        key: `stripe-${amount}`,
-        amount,
-        handler: authed(() => billing.payStripe(amount)),
-      }));
+      return (topUpInfo.amount_options ?? [])
+        .filter((amount) => amount >= billing.stripeMin)
+        .map((amount) => ({
+          key: `stripe-${amount}`,
+          amount,
+          handler: authed(() => billing.payStripe(amount)),
+        }));
     }
 
     return [];
@@ -166,26 +173,56 @@ export function Pricing() {
   const topUpOptions = buildTopUpOptions();
 
   return (
-    <section className="border-border/50 relative z-10 border-t pt-24 pb-16">
-      <div className="mx-auto max-w-360 px-6">
+    <section className="relative z-10 pt-24 pb-16">
+      <TopUpQuoteDialog billing={billing} />
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <PageHeader
           badge={t("HOME.PRICING.LABEL")}
           badgeIcon="zap"
           title={t("PRICING.TITLE")}
           subtitle={t("PRICING.SUBTITLE")}
-          className="mb-16"
+          className="mb-12"
         />
 
-        {topUpOptions.length > 0 && (
-          <div className="mx-auto mb-12 max-w-2xl">
-            <div className="mb-4 text-center">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-emerald-700 uppercase dark:text-emerald-400">
+        {/* Zero-commitment :free tier callout */}
+        <div className="matrix-hud-card mb-12 flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="rounded-[2px] bg-(--wm-free-bg) px-1.5 py-0.5 font-mono text-[10px] font-semibold text-(--wm-free-text) uppercase">
+                :free
+              </span>
+              <h2 className="font-display text-base font-bold text-foreground">
+                {t("PRICING.FREE_BANNER.TITLE")}
+              </h2>
+            </div>
+            <p className="max-w-2xl font-sans text-xs leading-relaxed text-(--wm-text-secondary) sm:text-sm">
+              {t("PRICING.FREE_BANNER.DESC")}
+            </p>
+          </div>
+          <Link
+            href="/models"
+            className="matrix-cta-ghost inline-flex h-10 shrink-0 items-center gap-2 px-5 font-mono text-xs font-bold tracking-wider uppercase"
+          >
+            <Icon name="gift" className="matrix-ink h-3.5 w-3.5" />
+            <span>{t("PRICING.FREE_BANNER.CTA")}</span>
+          </Link>
+        </div>
+
+        {/* Four-Tier Transparent Comparison Grid */}
+        <TierOverviewGrid />
+
+        {(topUpOptions.length > 0 ||
+          showCustomField ||
+          billing.availableMethods.length > 1) && (
+          <div className="matrix-hud-card mx-auto mb-12 max-w-2xl p-6 sm:p-8">
+            <div className="mb-5 text-center">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-(--mx-ink) uppercase">
                 {t("PRICING.TOPUP.STEP")}
               </p>
-              <h2 className="text-foreground mt-2 font-mono text-sm font-bold tracking-widest uppercase">
+              <h2 className="text-foreground font-display mt-2 text-lg font-bold tracking-tight">
                 {t("PRICING.TOPUP.LABEL")}
               </h2>
-              <p className="text-muted-foreground mt-2 font-mono text-xs">
+              <p className="text-(--wm-text-secondary) mt-2 font-sans text-xs leading-relaxed sm:text-sm">
                 {t("PRICING.TOPUP.DESC")}
               </p>
             </div>
@@ -199,7 +236,7 @@ export function Pricing() {
                   type="button"
                   onClick={option.handler}
                   disabled={billing.isTopUpMutating}
-                  className="border-border hover:border-foreground/50 text-foreground flex min-w-20 cursor-pointer items-center justify-center border px-4 py-2.5 font-mono text-sm font-bold tabular-nums transition-colors disabled:opacity-50"
+                  className="matrix-cta-ghost flex min-w-20 cursor-pointer items-center justify-center rounded-[2px] px-4 py-2.5 font-mono text-sm font-bold tabular-nums disabled:opacity-50"
                 >
                   ${option.amount}
                 </button>
@@ -212,20 +249,20 @@ export function Pricing() {
                 </p>
               )}
             {showCustomField && (
-              <div className="mx-auto mt-2 flex max-w-xl items-center justify-center gap-2">
-                <div className="border-border focus-within:border-foreground/50 flex items-center border px-3 py-2 transition-colors">
+              <div className="mx-auto mt-3 flex max-w-xl items-center justify-center gap-2">
+                <div className="border-border focus-within:border-(--mx-accent) bg-background flex items-center rounded-[2px] border px-3 py-2 transition-colors">
                   <span className="text-muted-foreground font-mono text-sm">
                     $
                   </span>
                   <input
                     type="number"
                     inputMode="decimal"
-                    min={CUSTOM_MIN}
+                    min={customMin}
                     max={CUSTOM_MAX}
                     step={cryptoCustomEnabled ? "1" : "0.01"}
                     value={customAmount}
                     onChange={(e) => setCustomAmount(e.target.value)}
-                    placeholder={String(CUSTOM_MIN)}
+                    placeholder={String(customMin)}
                     className="text-foreground w-24 bg-transparent pl-1 font-mono text-sm font-bold tabular-nums outline-none"
                   />
                 </div>
@@ -233,14 +270,17 @@ export function Pricing() {
                   type="button"
                   disabled={!customValid || billing.isTopUpMutating}
                   onClick={payCustom}
-                  className="border-border hover:border-foreground/50 text-foreground flex cursor-pointer items-center justify-center border px-4 py-2.5 font-mono text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                  className="matrix-cta flex cursor-pointer items-center justify-center rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {t("BILLING.TOPUP.PAY")}
                 </button>
               </div>
             )}
-            <p className="text-muted-foreground mt-3 text-center font-mono text-[10px] tracking-wider uppercase">
-              {t("PRICING.TOPUP.FOOTNOTE")}
+            <p className="text-muted-foreground mt-4 text-center font-mono text-[11px]">
+              {t("PRICING.TOPUP.FOOTNOTE")}{" "}
+              <Link href="/refund" className="matrix-link">
+                {t("FOOTER.REFUND")}
+              </Link>
             </p>
             {env.discordUrl && (
               <a
@@ -261,44 +301,46 @@ export function Pricing() {
             <h2 className="text-foreground font-mono text-sm font-bold tracking-wide">
               {t("PRICING.BRIDGE.TITLE")}
             </h2>
-            <p className="text-muted-foreground mx-auto mt-2 max-w-md font-mono text-xs leading-relaxed">
+            <p className="text-(--wm-text-secondary) mx-auto mt-2 max-w-md font-sans text-xs leading-relaxed sm:text-sm">
               {t("PRICING.BRIDGE.DESC")}
             </p>
             <Icon
               name="chevron-down"
-              className="mx-auto mt-4 h-5 w-5 animate-bounce text-emerald-500/70"
+              className="matrix-ink mx-auto mt-4 h-5 w-5"
             />
           </div>
         )}
 
         {plans.length > 0 && (
-          <p className="mb-6 text-center font-mono text-[10px] tracking-[0.2em] text-emerald-700 uppercase dark:text-emerald-400">
+          <p className="mb-6 text-center font-mono text-[10px] tracking-[0.2em] text-(--mx-ink) uppercase">
             {t("PRICING.PLANS.STEP")}
           </p>
         )}
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {plans.map((plan, i) => {
-            const tierKey = TIER_KEYS[i];
-            const name = tierKey ? t(tierKey) : plan.plan.title;
+        {plans.length > 0 && (
+          <div className="grid gap-6 md:grid-cols-3">
+            {plans.map((plan, i) => {
+              const tierKey = TIER_KEYS[i];
+              const name = tierKey ? t(tierKey) : plan.plan.title;
 
-            return (
-              <PricingCard
-                key={plan.plan.id}
-                name={name}
-                price={plan.plan.price_amount}
-                value={plan.estimated_total_usd}
-                deliveryLabel={deliveryLabelFor(plan)}
-                resetNote={resetNoteFor(plan)}
-                popular={i === 1}
-                features={buildFeatures(i)}
-                cta={t("PRICING.CTA")}
-                onSubscribe={handleSubscribe(plan)}
-                disabled={billing.isSubMutating}
-              />
-            );
-          })}
-        </div>
+              return (
+                <PricingCard
+                  key={plan.plan.id}
+                  name={name}
+                  price={plan.plan.price_amount}
+                  value={plan.estimated_total_usd}
+                  deliveryLabel={deliveryLabelFor(plan)}
+                  resetNote={resetNoteFor(plan)}
+                  popular={i === 1}
+                  features={buildFeatures(i)}
+                  cta={t("PRICING.CTA")}
+                  onSubscribe={handleSubscribe(plan)}
+                  disabled={billing.isSubMutating}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -40,7 +40,10 @@
       "CTA_SECONDARY": "查看模型",
       "TITLE_ROTATE": "API,聊天,角色,故事,程式碼,智慧",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
-      "TITLE_END": "。"
+      "TITLE_END": "。",
+      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "ENDPOINT_LABEL": "API BASE",
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {
       "MODELS": "模型",
@@ -200,7 +203,9 @@
       "SECONDARY": "查看整合",
       "CHAT": "開啟聊天",
       "DISCORD": "Discord",
-      "TITLE_END": "？"
+      "TITLE_END": "？",
+      "PRICING": "Inspect Live Pricing",
+      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
     },
     "META": {
       "TITLE": "{appName}：免費 Janitor AI 代理，一組金鑰通用所有 AI 模型",
@@ -236,9 +241,94 @@
       "Q2": "{appName} 安全嗎？",
       "A2": "{appName} 聊天應用程式中的對話儲存在你的瀏覽器裡，而不是我們的伺服器上。部分供應商會保留輸入或用來訓練模型；對於這些供應商，在任何請求送達之前，你會看到提示，或對每個供應商同意一次。所有程式碼皆為開源。",
       "Q3": "如何在 Janitor AI 使用 {appName}？",
-      "A3": "建立 API 金鑰，在 Janitor AI 的 Proxy URL 貼上 https://api.unorouter.com/v1/chat/completions，選擇免費模型，然後強制重新整理頁面。Janitor AI 指南會逐一說明每個欄位。",
+      "A3": "建立 API 金鑰，在 Janitor AI 的 Proxy URL 貼上 {apiUrl}/v1/chat/completions，選擇免費模型，然後強制重新整理頁面。Janitor AI 指南會逐一說明每個欄位。",
       "Q4": "{appName} 掛了嗎？",
-      "A4": "通常沒有：某個免費模型不再回應時，代表該模型的所有供應商正忙碌中，會持續幾分鐘。請改用其他免費模型，或查看狀態頁面，即時顯示每個模型的狀態。"
+      "A4": "通常沒有：某個免費模型不再回應時，代表該模型的所有供應商正忙碌中，會持續幾分鐘。請改用其他免費模型，或查看狀態頁面，即時顯示每個模型的狀態。",
+      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
+      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
+      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
+      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
+      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
+      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
+      "Q8": "What happens if an upstream provider rate-limits or goes down?",
+      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
+      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
+      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
+      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
+      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+    },
+    "TERMINAL": {
+      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
+      "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
+      "STATE_ACTIVE": "ACTIVE",
+      "STATE_STANDBY": "STANDBY",
+      "STATE_FALLBACK": "FALLBACK",
+      "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
+      "CAP_BILLING": "BILLING",
+      "CAP_VERIFY": "VERIFY"
+    },
+    "TRUST_BAR": {
+      "ITEM_1": "Genuine :free tier · No card required",
+      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
+      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
+      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
+      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
+    },
+    "PRICING_PREVIEW": {
+      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
+      "TITLE": "Start free. Pay per token. Control cost by route.",
+      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "FREE_TITLE": ":free Tier",
+      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
+      "PAYG_TITLE": "Pay-as-You-Go",
+      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
+      "TIERS_TITLE": "4-Tier Elastic Routing",
+      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
+      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
+      "COL_MODEL": "Model",
+      "COL_CACHE": "Cache Read",
+      "COL_POLICY": "Data Policy",
+      "CTA_ALL": "View Full Live Pricing",
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+    },
+    "PROTOCOLS": {
+      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
+      "TITLE": "Native protocols. Ready for your daily stack.",
+      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+    },
+    "AGENT_PROMPT": {
+      "KICKER": "AGENT-READY // LLMS.TXT",
+      "TITLE": "Hand our llms.txt to your coding agent",
+      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
+      "CTA_COPY": "Copy Agent Prompt",
+      "CTA_VIEW": "Inspect /llms.txt"
+    },
+    "TRUST_ARCH": {
+      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
+      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
+      "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
+      "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
+      "CARD2_TITLE": "Per-Key Spend Caps & Scoped Routing",
+      "CARD2_DESC": "Issue isolated API keys per project, teammate, or autonomous agent with hard budget limits, model allowlists, and pinned routing groups to stop runaway loops.",
+      "CARD3_TITLE": "Wanmo Zero-Training Pledge & Upstream Transparency",
+      "CARD3_DESC": "Wanmo never trains on your prompts or completions and encrypts traffic with TLS 1.3. Upstream provider retention and training policies are surfaced per model with explicit opt-out controls.",
+      "CARD4_TITLE": "Public Open Source & Live Verification",
+      "CARD4_DESC": "Both frontend (MoleAPI/wanmo) and gateway (MoleAPI/wanmo-api) are public GitHub repositories. Verify live model health on /status or run deterministic probes in /ai-api-model-tester.",
+      "LINK_STATUS": "Inspect live status & 7-day telemetry (/status)",
+      "LINK_TESTER": "Launch Model Authenticity Tester"
+    },
+    "CLIENTS": {
+      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
+      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
+      "VIEW_ALL": "All 30+ setup guides",
+      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
+      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
+      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
+      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
+      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
     }
   },
   "MODELS": {
@@ -275,7 +365,11 @@
       "AGE_1Y": "1年",
       "PRICING": "價格",
       "HIDE_FREE": "隱藏免費模型",
-      "DISCOUNTED_ONLY": "僅顯示折扣模型"
+      "DISCOUNTED_ONLY": "僅顯示折扣模型",
+      "TIER_GROUP": "Routing Tier Filter",
+      "TIER_ALL": "All / Best",
+      "FREE_ONLY": "Free Only :free",
+      "DISCOUNT_CHIP": "Discounted"
     },
     "DETAIL": {
       "DESCRIPTION": "說明",
@@ -435,7 +529,8 @@
       "FLAT_NO_PARAMS": "按次固定計費。此變體不支援尺寸、品質等參數。",
       "UPTIME": "可用率",
       "SUCCESS_RATE": "成功率",
-      "LATENCY": "延遲"
+      "LATENCY": "延遲",
+      "CACHE_READ": "Cache Read"
     },
     "COMPARE": {
       "BADGE": "對比",
@@ -644,20 +739,6 @@
         "CTA": "詳情請閱讀<guide>自訂提供商指南</guide>，或<chat>開啟聊天</chat>試試看。有提供商無法使用？在 <discord>Discord</discord> 上告訴我們。",
         "META_DESCRIPTION": "在 {appName} 聊天中選擇你自己的 OpenAI 相容提供商的圖像與影片模型：在瀏覽器中產生，並儲存在你的裝置上。"
       },
-      "QRONOS_JOINS_PARTNERS": {
-        "TITLE": "Qronos 成為 {appName} 合作夥伴",
-        "DESCRIPTION": "Qronos AI 在 {appName} 上運行其 LLM 閘道，並經營一個以 AI 角色扮演和故事創作為主的 Discord 社群。介紹他們是誰，以及我們的合作夥伴計畫如何運作。",
-        "AUTHOR": "{appName} 團隊",
-        "INTRO": "<qronos>Qronos AI</qronos> 是我們新合作夥伴計畫中的第一個專案。以下介紹他們是誰，以及任何建立在 {appName} 上的專案如何加入。",
-        "H_WHO": "Qronos 是誰",
-        "P_WHO": "Qronos AI 為開發者提供一個相容 OpenAI 和 Anthropic 的統一端點，可呼叫 Claude、GPT、DeepSeek 和 MiniMax 等模型，並運行在 {appName} 上。除了 API，團隊還經營一個以 AI 角色扮演、故事創作和角色建立為主的 <qronos_discord>Discord 社群</qronos_discord>，你可以在那裡與 AI 角色聊天、建立自己的角色，並認識其他寫作者。",
-        "H_PARTNERS": "我們的合作夥伴計畫",
-        "P_PARTNERS": "合作夥伴是運行在 {appName} 上的專案、應用程式、機器人和社群，我們會在收錄前逐一審核。合作夥伴將在我們 <discord>Discord</discord> 的合作夥伴頻道獲得專屬貼文、Partner 身分組，以及像這樣的推薦介紹。作為回報，他們會在自己那邊提及 {appName}。經我們核准，可以轉售 {appName} 的存取權限，但僅限付費模型。免費模型絕不轉售。",
-        "H_APPLY": "如何申請",
-        "P_APPLY": "正在以 {appName} 開發專案嗎？請在 <discord>Discord</discord> 上聯絡我們，提供專案名稱和連結、專案用途以及如何使用 {appName}、你的 {appName} 使用者名稱，以及大致的使用者數量。",
-        "CTA": "想試試 Qronos 嗎？造訪 <qronos>qronos.me</qronos>，或加入<qronos_discord>他們的 Discord</qronos_discord>。第一次使用 {appName}？<register>建立帳戶</register>或<models>瀏覽模型</models>。",
-        "META_DESCRIPTION": "Qronos AI 在 {appName} 上運行 LLM 閘道，並經營 AI 角色扮演 Discord 社群。介紹他們以及我們的合作夥伴計畫。"
-      },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "你的請求去了哪裡：供應商標籤、圖像標示與隱私更新",
         "DESCRIPTION": "每個模型頁面現在都會顯示各供應商的所在地，並標出缺乏歐盟資料保護保障的國家。以下說明這些標籤的意義、如何選擇你的路線，以及其他變更。",
@@ -686,7 +767,7 @@
         "H_WHAT_HAPPENED": "發生了什麼",
         "P_WHAT_HAPPENED": "LoreLLM 是 LoreBary 的自有模型，由支持者出資營運，服務 LoreBary 自己的社群。我們社群的一位成員出於好意，把自己 LoreBary 個人帳號的金鑰交給我們，而我們沒有閱讀 LoreBary 的條款，就把它當作免費模型接上了。9 月 25 日至 29 日期間，它回應了 1,275 次請求。我們沒有為此收取任何費用，也沒有從中獲利。LoreBary 通知我們後，我們當天上午就將它下架並道歉。金鑰已在我們這邊刪除。",
         "H_THEIR_DECISION": "LoreBary 的封鎖",
-        "P_THEIR_DECISION": "隨後 LoreBary 在其網站上封鎖了 {appName} 作為代理。這是他們的決定，我們尊重。我們不會提供任何繞過的方法，沒有他們的書面許可，也不會再上架任何 LoreBary 的模型。如果你之前在 JanitorAI 中透過 LoreBary 使用 {appName}，請在 JanitorAI 直接填入 <c>https://api.unorouter.com/v1/chat/completions</c> 並使用你的 {appName} 金鑰，或直接在 {appName} 裡聊天。",
+        "P_THEIR_DECISION": "隨後 LoreBary 在其網站上封鎖了 {appName} 作為代理。這是他們的決定，我們尊重。我們不會提供任何繞過的方法，沒有他們的書面許可，也不會再上架任何 LoreBary 的模型。如果你之前在 JanitorAI 中透過 LoreBary 使用 {appName}，請在 JanitorAI 直接填入 <c>{apiUrl}/v1/chat/completions</c> 並使用你的 {appName} 金鑰，或直接在 {appName} 裡聊天。",
         "H_WHAT_CHANGED": "我們做了哪些改變",
         "P_WHAT_CHANGED": "現在每個新的供應商在上線前都會先核對其條款，無論是否免費。別人交給我們的金鑰是對方的帳號，不是可以共享的資源。沒有書面許可，就不上模型。",
         "H_YOUR_DATA": "我們會保存你的哪些資料",
@@ -730,7 +811,7 @@
         "H_RANKING": "簡短版",
         "P_RANKING": "4.8 第一，4.6 第二，4.7 墊底。用過 4.7 的人沒有誰會感到意外。意外之處在於 4.6 和 4.8 幾乎是對立面：一個擅長的，另一個就落後。4.6 有情感，4.8 有推進力。夢想是把兩者合而為一，那基本上就是 Opus 5，但 5 不在本文範圍之內。",
         "H_MEMORY": "記憶力",
-        "P_MEMORY": "4.7 最弱：它在場景中途忘掉細節，需要旁人提點。4.6 把線索抓得牢得多。4.8 更進一步，把記憶以角色的身分表達出來，在回收伏筆時不是單純複述事實，而是隨之改變情緒與措辭。舉個例子，開場早早有一句「我罩著你，你罩著我，所以要是有誰敢擋我們的路，願上帝都別原諒我們。怎麼樣，搭檔？」在很久之後一場打鬥結束時又回來了，兩個角色都到了極限，喘著粗氣。那句回應是：「嘿。等這一切結束，我是說等你鬧夠了這場脾氣，等你他媽的恢復理智，咱們就回家，再去給 UnoRouter 投一票。一起。像往常一樣。」沉默。「怎麼樣，搭檔？」4.8 把這次伏筆回收當作一個角色的高光時刻來呈現，而不是一次查表。",
+        "P_MEMORY": "4.7 最弱：它在場景中途忘掉細節，需要旁人提點。4.6 把線索抓得牢得多。4.8 更進一步，把記憶以角色的身分表達出來，在回收伏筆時不是單純複述事實，而是隨之改變情緒與措辭。舉個例子，開場早早有一句「我罩著你，你罩著我，所以要是有誰敢擋我們的路，願上帝都別原諒我們。怎麼樣，搭檔？」在很久之後一場打鬥結束時又回來了，兩個角色都到了極限，喘著粗氣。那句回應是：「嘿。等這一切結束，我是說等你鬧夠了這場脾氣，等你他媽的恢復理智，咱們就回家，再去給 Wanmo 投一票。一起。像往常一樣。」沉默。「怎麼樣，搭檔？」4.8 把這次伏筆回收當作一個角色的高光時刻來呈現，而不是一次查表。",
         "H_EMOTIONAL": "情感深度 對 推進力",
         "P_EMOTIONAL": "這才是真正的分水嶺。4.6 情感深沉且富有詩意，層層疊加表情與動作，還會根據角色是 OC 還是原作角色而作出調整。但它愛停留：它沉浸在情感裡，很少把場景往前推，於是每一步都得由你來驅動。4.8 則恰恰相反。它的自發性讓我們吃驚，獨立而有人味，沒有一點舊日 ChatGPT 的味道，還會自己推動場景。代價是深度：它的情感描寫更淺、更務實。給它們打分，你會想要 4.6 的心加上 4.8 的主動。",
         "H_CREATIVE": "創意寫作",
@@ -740,7 +821,7 @@
         "CTA": "想親自試試嗎？<register>建立一個免費帳戶</register>或<chat>開啟聊天</chat>，在同一個地方切換<post_claude_authenticity>各個 Opus 版本</post_claude_authenticity>。",
         "META_DESCRIPTION": "一位玩家在 {appName} 上從記憶力、情感深度等面向為 Claude Opus 4.8、4.6、4.7 排名：4.8 勝出，4.6 力壓 4.7。"
       },
-      "UNOROUTER_VS_MEGALLM": {
+      "WANMO_VS_MEGALLM": {
         "TITLE": "{appName} 對比 MegaLLM：同樣的編程閘道，外加一個聊天用戶端",
         "DESCRIPTION": "MegaLLM 是面向編程智能體的熱門前沿模型閘道。{appName} 做同樣的事，並加上一個內建的聊天與角色用戶端。區別在於你只寫程式碼，還是也想要一個聊天的地方。",
         "AUTHOR": "{appName}團隊",
@@ -752,13 +833,13 @@
         "H_CHAT": "MegaLLM沒有的部分",
         "P_CHAT": "MegaLLM是無介面的：一套API和一個儀表板，沒地方聊天。{appName}加了<chat>一個內建的聊天與角色用戶端</chat>（人設、世界書、預設、SillyTavern卡片匯入），同一把鑰匙還能接入SillyTavern、Janitor.AI或Chub。驅動你編碼代理的那把鑰匙，也帶動一場真正的角色聊天。",
         "H_MIGRATE": "切換只需一行",
-        "P_MIGRATE": "和MegaLLM一樣，{appName}<post_what_is_an_llm_gateway>相容OpenAI</post_what_is_an_llm_gateway>。把你的用戶端指向<c>https://api.unorouter.com/v1</c>，程式碼照舊。同一把鑰匙也搆得到聊天那一側，所以沒有第二個帳號。",
+        "P_MIGRATE": "和MegaLLM一樣，{appName}<post_what_is_an_llm_gateway>相容OpenAI</post_what_is_an_llm_gateway>。把你的用戶端指向<c>{apiUrl}/v1</c>，程式碼照舊。同一把鑰匙也搆得到聊天那一側，所以沒有第二個帳號。",
         "H_VERDICT": "怎麼選",
         "P_VERDICT": "只寫程式碼、想要一個為token成本最佳化過的精簡前沿模型閘道？MegaLLM很扎實。想要一把鑰匙從同一筆餘額驅動你的編碼代理和內建聊天用戶端，且目錄更廣？那就是{appName}。",
         "CTA": "想要閘道和聊天合二為一？<register>建立免費帳戶</register>或<models>瀏覽模型</models>。",
         "META_DESCRIPTION": "MegaLLM 是面向程式設計代理的熱門模型閘道。{appName} 做同樣的事，還內建聊天與角色用戶端。"
       },
-      "UNOROUTER_VS_PORTKEY": {
+      "WANMO_VS_PORTKEY": {
         "TITLE": "{appName} 對比 Portkey：AI 閘道，還是完整的 LLMOps 平台",
         "DESCRIPTION": "Portkey 是一個面向企業的 LLMOps 平台，具備可觀測性、護欄與治理能力。{appName} 是一個更精簡的託管閘道，內建聊天用戶端。關鍵在於你究竟需要多少平台能力。",
         "AUTHOR": "{appName}團隊",
@@ -766,7 +847,7 @@
         "H_AUDIENCE": "各自為誰而生",
         "P_AUDIENCE": "Portkey 瞄準的是大規模交付 LLM 功能的平台團隊。它的價值在控制面：日誌、指標、預算、prompt 管理、護欄，以及基於角色的存取；它在 2026 年以 Apache 2.0 把自己的閘道開源，並在那年四月被 Palo Alto Networks 收購，更進一步倒向企業級安全。{appName} 瞄準的是<post_one_api_key_for_claude_code_and_roleplay>個人開發者和角色聊天使用者</post_one_api_key_for_claude_code_and_roleplay>，他們只想要一把在編碼代理和聊天客戶端裡都能用的金鑰，而不必先搭起一層治理。",
         "H_SETUP": "搭建",
-        "P_SETUP": "Portkey意味著虛擬金鑰、各種設定、路由規則，以及給你的應用埋點以便儀表板充實起來。有團隊和合規需求時它值得。用{appName}，你註冊後<docs>把用戶端指向</docs><c>https://api.unorouter.com/v1</c>即可。沒有設定，沒有虛擬金鑰，沒有要學的可觀測性堆疊。",
+        "P_SETUP": "Portkey意味著虛擬金鑰、各種設定、路由規則，以及給你的應用埋點以便儀表板充實起來。有團隊和合規需求時它值得。用{appName}，你註冊後<docs>把用戶端指向</docs><c>{apiUrl}/v1</c>即可。沒有設定，沒有虛擬金鑰，沒有要學的可觀測性堆疊。",
         "H_INTERFACE": "Portkey沒有聊天用戶端",
         "P_INTERFACE": "Portkey是基礎設施：一個閘道和一個儀表板，介面由你自帶。{appName}加了一個內建的聊天與角色用戶端（人設、世界書、預設、SillyTavern卡片匯入），同一把鑰匙還能接入SillyTavern、Janitor.AI或Chub。你得到的是<chat>一個真正能聊天的地方</chat>，而不只是一個控制面。",
         "H_COST": "成本",
@@ -776,7 +857,7 @@
         "CTA": "想要一個無需維運的閘道？<register>建立免費帳戶</register>，或<models>瀏覽模型</models>。",
         "META_DESCRIPTION": "Portkey 是面向企業的 LLMOps 平台，具備可觀測性與治理能力。{appName} 是內建聊天用戶端的精簡託管閘道。"
       },
-      "UNOROUTER_VS_NANO_GPT": {
+      "WANMO_VS_NANO_GPT": {
         "TITLE": "{appName} 對比 nano-gpt：聊天市集，還是一把金鑰兩頭通吃",
         "DESCRIPTION": "nano-gpt 在聊天介面背後提供一個龐大的模型目錄。{appName} 給你同樣的按量付費存取，外加一套真正的開發者 API 與內建的角色用戶端，都在一把乾淨的金鑰之下。",
         "AUTHOR": "{appName}團隊",
@@ -784,7 +865,7 @@
         "H_CATALOG": "目錄",
         "P_CATALOG": "nano-gpt主打的是規模：數百個可以試的文字與圖像模型。{appName}在對程式碼和角色聊天要緊的供應商上執行200多個模型，是精選並保持最新，而非為湊數字去堆。想要純粹的廣度？那nano-gpt贏。想要<rankings>人們真正拿去發布用的模型</rankings>？差距很快就縮小。",
         "H_DEV": "開發者這一側",
-        "P_DEV": "一個聊天市集是UI優先建起來的，API是側門。{appName}按設計就相容OpenAI。把任意SDK指向<c>https://api.unorouter.com/v1</c>，程式碼照舊，同一把鑰匙驅動<post_one_api_key_for_claude_code_and_roleplay>Claude Code、Cline、OpenCode或Codex</post_one_api_key_for_claude_code_and_roleplay>。你用的是一個也帶聊天用戶端的閘道，而不是擰在聊天站上的一套API。",
+        "P_DEV": "一個聊天市集是UI優先建起來的，API是側門。{appName}按設計就相容OpenAI。把任意SDK指向<c>{apiUrl}/v1</c>，程式碼照舊，同一把鑰匙驅動<post_one_api_key_for_claude_code_and_roleplay>Claude Code、Cline、OpenCode或Codex</post_one_api_key_for_claude_code_and_roleplay>。你用的是一個也帶聊天用戶端的閘道，而不是擰在聊天站上的一套API。",
         "H_CHAT": "聊天這一側",
         "P_CHAT": "兩者都讓你在瀏覽器裡聊天，但{appName}的用戶端是為角色聊天而造：人設、世界書、預設、SillyTavern卡片匯入，當你想要更重的前端時，同一把鑰匙還能接入<post_how_to_connect_any_llm_to_sillytavern>SillyTavern、Janitor.AI或Chub</post_how_to_connect_any_llm_to_sillytavern>。你從不被鎖在一個UI裡，額度也跟著你走。",
         "H_PAY": "價格與鑰匙",
@@ -804,7 +885,7 @@
         "H_OPTIONS": "現實的選項",
         "P_OPTIONS": "你有三類選擇。單一供應商金鑰（OpenAI、Anthropic、DeepSeek）最簡單，但把你鎖在一家實驗室的模型和定價上。無頭的開發者閘道給你廣度，卻沒有自己的用戶端，這沒關係，因為 SillyTavern 就是你的用戶端。或者一個既是 API 又是聊天用戶端的閘道，這樣當你不想啟動整個應用程式時，同一把金鑰在 SillyTavern 和<chat>內建 UI</chat> 中都能用。{appName} 就是第三種。",
         "H_CONNECT": "把 {appName} 連接到 SillyTavern",
-        "P_CONNECT": "在 SillyTavern 中，選擇 Chat Completion API 和 OpenAI 相容（Custom）來源。將基礎 URL 設為 <c>https://api.unorouter.com/v1</c>，貼上你的 {appName} 金鑰並載入模型清單。選一個模型，你的角色、世界書和預設照常執行。同一把金鑰在 <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>、RisuAI 和 Chub 中同樣有效，因此你無需為每個應用重做設定。",
+        "P_CONNECT": "在 SillyTavern 中，選擇 Chat Completion API 和 OpenAI 相容（Custom）來源。將基礎 URL 設為 <c>{apiUrl}/v1</c>，貼上你的 {appName} 金鑰並載入模型清單。選一個模型，你的角色、世界書和預設照常執行。同一把金鑰在 <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>、RisuAI 和 Chub 中同樣有效，因此你無需為每個應用重做設定。",
         "H_FREE": "免費模型與成本控制",
         "P_FREE": "{appName} 有免費方案和 200 多個模型，所以你可以先用<free>免費模型</free>試一張角色卡，等場景值得了再換到更強的付費模型。額度不過期，計費是按量付費，一個餘額涵蓋每個用戶端和每個模型。沒有需要為之辯護的按月席位，歇一個月也沒有什麼要取消。",
         "H_VERDICT": "簡短的答案",
@@ -812,26 +893,26 @@
         "CTA": "準備好連接 SillyTavern 了嗎？<register>建立免費帳戶</register>，或<models>瀏覽模型</models>。",
         "META_DESCRIPTION": "SillyTavern 需要一個 OpenAI 相容端點和一把金鑰。挑選閘道時真正重要的是什麼，以及如何在一分鐘內連上。"
       },
-      "UNOROUTER_VS_RISUAI": {
+      "WANMO_VS_RISUAI": {
         "TITLE": "{appName} 對比 RisuAI：我們把角色聊天引擎移植進了一個託管式 2 合 1",
         "DESCRIPTION": "RisuAI 是面向進階使用者的角色聊天前端。{appName} 把它的引擎（世界書、CBS 巨集、觸發器、正則、卡片匯入）移植進了一個託管式產品，在那裡同一把金鑰也能驅動程式設計代理。不是對手，而是 2 合 1。",
         "AUTHOR": "{appName}團隊",
         "INTRO": "RisuAI是現有最好的角色聊天前端之一，我們是在近距離研究過它的原始碼後這麼說的。我們沒想著蓋過它。{appName}把它的引擎移植進了一個託管產品，在那裡同一把鑰匙也驅動你的編碼代理。所以這是一份2合1的說明，而不是攻擊。",
         "H_ENGINE": "我們移植了引擎",
-        "P_ENGINE": "讓 Risu 出色的那些部分之所以在 {appName} 裡，是因為我們把它們移植了過來：帶 @@decorators（深度、role、機率、優先級、遞迴、inject-lore）和 token 預算的單一池世界書、約有 170 個巨集的 CBS 巨集語言、帶 Lua 的 V1 與 V2 觸發器系統、橫跨 editinput、editoutput 和 editdisplay 的 regex customscript、<post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> 卡片 v2 與 v3 外加 .charx 匯入、群組聊天、personas 和 presets。如果你懂 Risu 的世界書和觸發器，它們在這裡就照你預期的方式運作。",
+        "P_ENGINE": "讓 Risu 出色的那些部分之所以在 {appName} 裡，是因為我們把它們移植了過來：帶 @@decorators（深度、role、機率、優先級、遞迴、inject-lore）和 token 預算的單一池世界書、約有 170 個巨集的 CBS 巨集語言、帶 Lua 的 V1 與 V2 觸發器系統、橫跨 editinput、editoutput 和 editdisplay 的 regex customscript、<post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> 卡片 v2 與 v3 外加 .charx 匯入、群組聊天、personas 和 presets。如果你懂 Risu 的世界書和觸發器，它們在這裡就照你預期的方式運作。",
         "H_TWO_IN_ONE": "一把鑰匙用於程式碼和聊天",
         "P_TWO_IN_ONE": "這正是Risu做不到的。Risu要你自帶鑰匙，純粹是個前端。{appName}既是鑰匙又是用戶端。驅動角色聊天的同一把鑰匙，也把<post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline或Codex指向200多個模型，若你更喜歡那些，也仍能接入SillyTavern、Janitor.AI或Chub。一個帳號，一筆餘額，工作與娛樂皆宜。",
         "H_HOSTING": "託管，無需在鑰匙間騰挪",
         "P_HOSTING": "Risu要你自己執行，並貼上每家供應商的金鑰。{appName}是託管的：沒有要裝的東西，沒有要蒐集的金鑰，因為鑰匙就是帳號。你註冊後就聊天。這樣整個搭建步驟都被抹掉了。",
         "H_RISU_WINS": "Risu仍然勝出之處",
-        "P_RISU_WINS": "我們不會裝作不是這樣。Risu 的 HypaMemory V2 和 V3 把滾動摘要和向量檢索配對，比<post_unorouter_vs_lumiverse>我們的摘要加檢索</post_unorouter_vs_lumiverse>鑽得更深。它有一個真正的使用者外掛生態和自訂供應商，我們沒有。它的 Lua 和 Python 腳本介面更大，而作為一個帶 WebLLM 和 Transformers.js 的自架 GPL 應用，它給你託管服務永遠給不了的完全本地掌控和瀏覽器內建模型。如果這些對你最重要，就用 Risu。",
+        "P_RISU_WINS": "我們不會裝作不是這樣。Risu 的 HypaMemory V2 和 V3 把滾動摘要和向量檢索配對，比<post_wanmo_vs_lumiverse>我們的摘要加檢索</post_wanmo_vs_lumiverse>鑽得更深。它有一個真正的使用者外掛生態和自訂供應商，我們沒有。它的 Lua 和 Python 腳本介面更大，而作為一個帶 WebLLM 和 Transformers.js 的自架 GPL 應用，它給你託管服務永遠給不了的完全本地掌控和瀏覽器內建模型。如果這些對你最重要，就用 Risu。",
         "H_VERDICT": "怎麼選",
         "P_VERDICT": "想要一個自架、開放、可深度擴充、記憶最豐富的前端，又不介意自帶鑰匙？用Risu。想要同樣的世界書、CBS和卡片功能，只是以託管形式呈現，且一把鑰匙也驅動你的編碼代理？那就是{appName}。",
         "CTA": "試試把一切都移植進來的聊天。<register>建立免費帳戶</register>或<chat>開啟聊天</chat>。",
         "METHOD": "我們如何查證：這裡對 RisuAI 功能的說法，是對照 RisuAI 自家的開源碼查證的，它的 lorebook、CBS 巨集、觸發器和記憶模組，而不是它的行銷文案。凡是我們說 {appName} 移植了某個想法，意思就是我們讀過那段程式碼，並把那個行為重建了出來。",
         "META_DESCRIPTION": "{appName} 把 RisuAI 的引擎（世界書、CBS 巨集、觸發器、正則）移植進託管產品，同一把金鑰還能驅動程式設計代理。"
       },
-      "UNOROUTER_VS_LITELLM": {
+      "WANMO_VS_LITELLM": {
         "TITLE": "{appName} 對比 LiteLLM：託管閘道還是自架代理",
         "DESCRIPTION": "LiteLLM 是最受歡迎的自架 LLM 代理。{appName} 是內建聊天用戶端的託管閘道。真正的選擇在於你是否想自己維運基礎設施。",
         "AUTHOR": "{appName}團隊",
@@ -839,7 +920,7 @@
         "H_HOSTED": "自架還是託管",
         "P_HOSTED": "LiteLLM是你要部署、執行並擴容的軟體。完全掌控，沒有中間人，正是平台團隊想要的。{appName}恰恰相反：沒有什麼要部署或維持存活。你拿到一個端點和一把鑰匙，可用性、<post_where_your_requests_go>路由</post_where_your_requests_go>和故障切換是我們的事。",
         "H_SETUP": "搭建",
-        "P_SETUP": "LiteLLM意味著一個設定檔、每家供應商的金鑰、一台在跑的伺服器，以及永遠歸你的升級維護。用{appName}，你註冊後<docs>把用戶端指向</docs><c>https://api.unorouter.com/v1</c>即可。沒有設定，沒有供應商金鑰，沒有要照看的伺服器。",
+        "P_SETUP": "LiteLLM意味著一個設定檔、每家供應商的金鑰、一台在跑的伺服器，以及永遠歸你的升級維護。用{appName}，你註冊後<docs>把用戶端指向</docs><c>{apiUrl}/v1</c>即可。沒有設定，沒有供應商金鑰，沒有要照看的伺服器。",
         "H_INTERFACE": "沒有一個可以聊天的LiteLLM",
         "P_INTERFACE": "LiteLLM按設計就是無介面的：每個介面都由你自帶。{appName}加了一個內建的聊天與角色用戶端（人設、世界書、預設、SillyTavern卡片匯入），同一把鑰匙還能接入SillyTavern、Janitor.AI或Chub。一把鑰匙既驅動編碼代理，又提供一個真正可以聊天的地方。",
         "H_COST": "成本",
@@ -848,21 +929,6 @@
         "P_VERDICT": "有平台團隊、想要零加價？LiteLLM。想要一把無需部署、能在你的編碼代理和聊天用戶端裡用的鑰匙？{appName}。",
         "CTA": "想要一個無需部署的閘道嗎？<register>建立免費帳戶</register>或<models>瀏覽模型</models>。",
         "META_DESCRIPTION": "LiteLLM 是最受歡迎的自架 LLM 代理，{appName} 是內建聊天用戶端的託管閘道。關鍵在於是否想自己維運基礎設施。"
-      },
-      "FEATURED_ON": {
-        "TITLE": "在哪裡找到{appName}：我們的目錄收錄",
-        "DESCRIPTION": "{appName}已收錄於各大 AI 工具與新創產品目錄。您可以在這裡找到我們、核實收錄資訊並閱讀獨立評價。",
-        "AUTHOR": "{appName}團隊",
-        "INTRO": "成為<post_what_is_an_llm_gateway>值得信賴的 AI 閘道</post_what_is_an_llm_gateway>，意味著易於查找、易於核實。{appName}已收錄在開發者真正會查看的目錄中，他們會在把 API 金鑰交付給新服務商之前先行核實。以下是持續更新的清單。",
-        "H_DIRECTORIES": "收錄我們的目錄",
-        "P_DIRECTORIES": "下方每個徽章都連結到收錄{appName}的目錄。這些都是獨立收錄，因此您可以閱讀第三方的描述與評價，而不必只聽我們的片面之詞。",
-        "H_WHY": "為什麼這很重要",
-        "P_WHY": "AI 基礎設施領域的品牌忠誠度很薄弱，信任就是一切。一個躲避公開目錄的服務商，就是一個您無法考察的服務商。我們公開收錄，方便您在同一處將{appName}與<post_best_openrouter_alternatives_2026>每一個替代方案</post_best_openrouter_alternatives_2026>進行比較。",
-        "H_VERIFY": "信任之前先核實",
-        "P_VERIFY": "開啟任一徽章，確認收錄指向我們真實的網域，並查看獨立描述。切勿將 API 金鑰貼入無法追溯至<post_open_source_openrouter_alternative>可核實公開來源</post_open_source_openrouter_alternative>的服務中。",
-        "H_TRY": "親自試一試",
-        "CTA": "看夠了嗎？<register>建立免費帳戶</register>或<models>瀏覽模型</models>。",
-        "META_DESCRIPTION": "{appName}已收錄於各大 AI 工具與新創產品目錄。在這裡找到我們、核實收錄資訊並閱讀獨立評價。"
       },
       "LAUNCH": {
         "TITLE": "{appName} 是什麼？我們為什麼打造它",
@@ -879,26 +945,6 @@
         "P_NEXT": "我們每週都推出更新。您可以期待更多模型、<rankings>更緊密的健康訊號</rankings>驅動更聰明的備援、更豐富的成本與延遲儀表板，以及與您日常使用的終端機和 IDE 更深的整合。",
         "CTA": "準備好試試看了嗎？<register>取得 API 金鑰</register>或<models>瀏覽模型目錄</models>。",
         "META_DESCRIPTION": "{appName} 用一把 OpenAI 相容的 API 金鑰接入眾多 AI 模型。我們在經歷隔週一次的故障，以及高階模型被悄悄換成廉價仿品之後打造了它。"
-      },
-      "AGENT_READY": {
-        "TITLE": "我們讓 Cloudflare 的 AI Agent 掃描器掃了我們的站。結果：100/100。",
-        "DESCRIPTION": "Cloudflare 剛上線了一款掃描器，用來評估你的網站對 AI Agent 的就緒程度。我們拿到了滿分 100/100 和最高 Level 5。它到底在檢查什麼，以及為何大多數網站都過不了關。",
-        "AUTHOR": "{appName} 團隊",
-        "INTRO": "一個 AI 代理走到你的網域前。它能不能搞清楚你是誰、<post_launch>提供什麼</post_launch>、要怎麼跟你對話、又該怎麼向你付款？這正是 Cloudflare 的 Is Your Site Agent-Ready 掃描器想回答的問題。我們把它指向 {appDomain}，拿回一份完美的 100/100，加上最高的第 5 級 Agent-Native 評等。",
-        "H_SCORE": "結果",
-        "P_SCORE": "五個類別，全部亮綠。可被發現性 3/3，內容 1/1，機器人存取控制 3/3，API/Auth/MCP/Skill 探索 7/7，連同可選的商務類別也通過。從掃描器的角度看，它認得的所有新興代理標準都已穩穩落在 {appDomain} 上。",
-        "IMG_ALT": "Is Your Site Agent-Ready 報告顯示 {appDomain} 取得 100 分以及第 5 級 Agent-Native 徽章",
-        "IMG_CAPTION": "即時報告位於 <scanner>isitagentready.com/{appDomain}</scanner>。",
-        "H_WHAT": "Is Your Site Agent-Ready 究竟在檢查什麼",
-        "P_WHAT": "這是一個由 Cloudflare 提供的免費掃描器，會對你的網域發出請求，尋找 AI 代理用來探索並與網站互動的技術訊號。可以把它當成一份清單：robots.txt、sitemap、Link 標頭、針對 markdown 的內容協商、AI 機器人規則、MCP 伺服器卡、代理技能清單、OAuth 探索文件、x402 付款標頭，以及若干新興的商務協定。每一項檢查都只是對一個 well-known 路徑或標頭的一次小小 HTTP 呼叫。",
-        "H_CATEGORIES": "把每一項檢查講清楚",
-        "P_CATEGORIES": "可被發現性涵蓋 robotsTxt（一個能正確解析的 robots.txt）、sitemap（掃描器能取得的 sitemap.xml）、linkHeaders（指向機器可讀清單的 Link 標頭）。內容涵蓋 markdownNegotiation（當代理請求 markdown 時，網站是否以 markdown 回應）。機器人存取控制涵蓋 robotsTxtAiRules（針對 AI 代理的明確允許或拒絕規則）、contentSignals（Cloudflare 的 Content-Signals 格式）、webBotAuth（帶簽名的機器人身分）。API/Auth/MCP/Skill 探索涵蓋 <docs>apiCatalog</docs>（可被探索的 API 目錄）、oauthDiscovery 與 oauthProtectedResource（RFC 9728 的 OAuth 中繼資料）、mcpServerCard（Model Context Protocol 伺服器描述符）、a2aAgentCard（Google 的 Agent-to-Agent 卡片）、agentSkills（宣告的技能清單）、webMcp（架在 HTTP 上的 MCP）。商務涵蓋 x402（HTTP 402 付款標準）、mpp、ucp 與 acp（三份在自主商務方向上彼此競爭的草案）。{appDomain} 在以上每一項都給出正確回應。",
-        "H_STUBS": "一段老實話",
-        "P_STUBS": "這些檢查都只是簡單的樁。掃描器主要在確認 well-known URL 存在、回傳 200，且頂層結構正確。它不會真的跑完一次 OAuth 流程，不會真的呼叫 MCP 工具，也不會真的結算一筆 x402 付款。綠色勾代表門是開著的，並不代表門後那間房間已經完工。任何在生產環境裡依賴某項協定的人，仍然應該<post_ai_model_verifier>自行做端到端驗證</post_ai_model_verifier>：把 OAuth 流程完整跑過，從真實的用戶端呼叫 MCP 工具，把一筆 x402 付款一路走到結算。分數是一個強烈的訊號，說明表面已經就位，但它無法取代協定層面的相容性測試。",
-        "H_TRY": "在自己的站點上跑一次",
-        "P_TRY": "如果你正在做的東西未來可能被 AI 代理碰到，這個掃描器真的值得花上一分鐘。它把一長串瑣碎的標準集中在同一個畫面，並明確告訴你哪些 well-known 路徑缺漏或格式錯誤。每當我們改動到探索、認證或商務相關的介面，就會拿它跑一次回歸。",
-        "CTA": "到 <scanner>isitagentready.com</scanner> 掃一掃自己的站點；如果你是為了 {appName} 而來，那就 <register>領一把 API 金鑰</register>，<post_what_is_an_llm_gateway>開始路由</post_what_is_an_llm_gateway>。",
-        "META_DESCRIPTION": "我們在 Cloudflare 的 AI 代理就緒掃描器拿到 100/100 和最高 5 級。它檢查什麼，為何大多數網站過不了關。"
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "假 Claude：如何判斷模型是不是真的 Claude",
@@ -1007,28 +1053,28 @@
         "CTA": "全部 130 多個免費模型均已透過單一相容 OpenAI 的端點上線。<register>取得 API 金鑰</register>或<models>瀏覽模型目錄</models>並篩選免費方案。只要記得當出現 <c>429</c> 或 <c>503</c> 時，確認自己目前使用的是哪個方案即可。",
         "TLDR": "{appName} 將約 50 家上游供應商的免費額度整合為超過 130 個模型，透過一組金鑰提供真正的免費方案。每個免費模型每位使用者每分鐘約允許 1 次請求；達到上限時回傳 HTTP 429 並附帶 Retry-After 標頭，資源池耗盡時則回傳明確的「所有供應商繁忙」錯誤並自動恢復。付費模型依 $1 起的隨用隨付方式計費。",
         "FAQ_1_Q": "{appName} 有多少個免費模型？",
-        "FAQ_1_A": "任何時刻均超過 130 個，來自約 50 家上游供應商。確切的模型組合會隨著上游免費資源池的消耗與恢復而變動，即時清單請見 unorouter.com/models。",
+        "FAQ_1_A": "任何時刻均超過 130 個，來自約 50 家上游供應商。確切的模型組合會隨著上游免費資源池的消耗與恢復而變動，即時清單請見 wanmo.ai/models。",
         "FAQ_2_Q": "免費額度的速率限制是多少？",
         "FAQ_2_A": "每位使用者每個模型每分鐘約 1 次請求。達到上限時回傳 HTTP 429 並附帶 Retry-After 標頭。有了 130 多個免費模型，實際上更好的做法是輪替使用不同模型，而非等待冷卻。",
         "FAQ_3_Q": "使用免費模型需要信用卡嗎？",
         "FAQ_3_A": "不需要。用 Discord 或 GitHub 註冊、建立金鑰，就能使用任何帶 :free 字尾的模型。一次性的 $1 Discord 驗證獎勵可以用在付費模型上。",
         "META_DESCRIPTION": "{appName} 免費嗎？是的：一個 OpenAI 相容端點即可使用免費 AI 模型，每 token $0。說明免費額度範圍、上游限制以及每分鐘 1 次的上限。"
       },
-      "UNOROUTER_VS_OPENROUTER": {
+      "WANMO_VS_OPENROUTER": {
         "TITLE": "{appName} 對比 OpenRouter：一次誠實的比較",
         "DESCRIPTION": "{appName} 和 OpenRouter 都把眾多模型放在一個 OpenAI 相容金鑰之後。差別在於上層是什麼：一個無介面的 API，還是 API 加上內建的聊天與角色用戶端。這是誠實的版本。",
         "AUTHOR": "{appName} 團隊",
         "INTRO": "OpenRouter給你一把通往所有模型的鑰匙。{appName}也是。差別只需一句話：OpenRouter只是API，而{appName}是API加上同一把鑰匙上內建的聊天與角色用戶端。這就是全部的比較。",
         "H_LANES": "API，還是API加用戶端",
-        "P_LANES": "OpenRouter、LiteLLM和<post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey>給你一個端點，然後就到此為止。介面要你自己搭。{appName}兩樣都給：一套乾淨的、面向編碼代理的API，加上共用同一把鑰匙、同一份目錄、同一筆餘額的內建聊天與角色用戶端。",
+        "P_LANES": "OpenRouter、LiteLLM和<post_wanmo_vs_portkey>Portkey</post_wanmo_vs_portkey>給你一個端點，然後就到此為止。介面要你自己搭。{appName}兩樣都給：一套乾淨的、面向編碼代理的API，加上共用同一把鑰匙、同一份目錄、同一筆餘額的內建聊天與角色用戶端。",
         "H_MODELS": "模型與價格",
         "P_MODELS": "兩者都把 200+ 個模型放在一把金鑰後面，token 不加價。OpenRouter 在你買額度時收 5.5% 的費用（有 $0.80 的最低額），而它的免費模型在你買滿 $10 的額度之前，被限制在每天 50 次請求。{appName} 是用多少付多少，沒有購買手續費，額度永不過期，<free>免費級距從一開始就開放</free>。兩邊的目錄很接近，所以目錄不是決勝負的東西。",
         "H_RP": "OpenRouter漏掉的那部分",
         "P_RP": "把<post_one_api_key_for_claude_code_and_roleplay>Claude Code、Cline或Codex</post_one_api_key_for_claude_code_and_roleplay>指向{appName}，它就像任何OpenAI端點一樣運作。同一把鑰匙也驅動一個完整的角色用戶端（人設、世界書、預設、SillyTavern卡片匯入），並能直接接入SillyTavern、Janitor.AI或Chub。OpenRouter純是API層，所以每一個介面都得你自己帶。",
         "H_MIGRATE": "切換只需一行",
-        "P_MIGRATE": "把你的用戶端指向<c>https://api.unorouter.com/v1</c>，程式碼照舊。同一把鑰匙在聊天用戶端的自訂端點欄裡就能用，所以沒有第二個帳號要打理。",
+        "P_MIGRATE": "把你的用戶端指向<c>{apiUrl}/v1</c>，程式碼照舊。同一把鑰匙在聊天用戶端的自訂端點欄裡就能用，所以沒有第二個帳號要打理。",
         "H_VERDICT": "怎麼選",
-        "P_VERDICT": "只寫程式碼、想要最廣的目錄？OpenRouter夠用。想要零加價的自架路由？用<post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>。想要一把鑰匙既驅動你的編碼代理，又驅動一個真正的聊天用戶端？那就是{appName}。",
+        "P_VERDICT": "只寫程式碼、想要最廣的目錄？OpenRouter夠用。想要零加價的自架路由？用<post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm>。想要一把鑰匙既驅動你的編碼代理，又驅動一個真正的聊天用戶端？那就是{appName}。",
         "CTA": "準備好試試了嗎？<register>建立免費帳戶</register> 或 <models>瀏覽模型</models>。",
         "TLDR": "{appName} 和 OpenRouter 都能用一把 OpenAI 相容金鑰呼叫 200+ 個模型。OpenRouter 只有 API，而且是閉源的。{appName} 在同一把金鑰上額外內建聊天與角色客戶端，整個技術堆疊以 OSI 授權公開，並為大多數模型提供貨真價實的免費額度，約為每個模型每分鐘 1 次請求。付費使用採按量計費，點數永不過期。",
         "FAQ_1_Q": "{appName} 比 OpenRouter 便宜嗎？",
@@ -1036,7 +1082,7 @@
         "FAQ_2_Q": "同一把金鑰能同時用於程式編寫代理和角色扮演聊天嗎？",
         "FAQ_2_A": "可以。一把 {appName} 金鑰透過 OpenAI 相容 API 就能在 Claude Code、Cline 和 OpenCode 中使用，同一帳號還內建完整的角色聊天客戶端，也能直接接入 SillyTavern 或 JanitorAI。",
         "FAQ_3_Q": "如何從 OpenRouter 切換到 {appName}？",
-        "FAQ_3_A": "把客戶端指向 https://api.unorouter.com/v1，程式碼保持不變。API 與 OpenAI 相容，模型名稱透過 GET /v1/models 取得，Anthropic 和 Gemini 的原生端點同樣可用。",
+        "FAQ_3_A": "把客戶端指向 {apiUrl}/v1，程式碼保持不變。API 與 OpenAI 相容，模型名稱透過 GET /v1/models 取得，Anthropic 和 Gemini 的原生端點同樣可用。",
         "META_DESCRIPTION": "{appName} 和 OpenRouter 都用一把 OpenAI 相容金鑰接入眾多模型。差別在於是否內建聊天與角色用戶端。"
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
@@ -1045,23 +1091,23 @@
         "AUTHOR": "{appName}團隊",
         "INTRO": "OpenRouter是用一把鑰匙觸及眾多模型的一個扎實的預設選擇，但它不是唯一的選項，也不是每種用途的最佳匹配。正確的選擇取決於你最在意什麼：價格、廣度、計費形態，還是擁有一個屬於自己的聊天用戶端。這裡是一份誠實的地圖，以及{appName}落在何處。",
         "H_WHY_SWITCH": "為什麼要看向OpenRouter之外",
-        "P_WHY_SWITCH": "有幾個具體的理由。加價：<post_unorouter_vs_openrouter>每個聚合方都會加上一層利潤</post_unorouter_vs_openrouter>，幅度各不相同。覆蓋：你需要的某個模型，在一個閘道上可能缺失或過時，在另一個上卻是最新。計費：按席位或按訂閱的方案與突發式使用相衝。用戶端：多數閘道是無介面的，所以你仍需要一個單獨的前端。這幾點中任意一點，都足以成為比較的理由。",
+        "P_WHY_SWITCH": "有幾個具體的理由。加價：<post_wanmo_vs_openrouter>每個聚合方都會加上一層利潤</post_wanmo_vs_openrouter>，幅度各不相同。覆蓋：你需要的某個模型，在一個閘道上可能缺失或過時，在另一個上卻是最新。計費：按席位或按訂閱的方案與突發式使用相衝。用戶端：多數閘道是無介面的，所以你仍需要一個單獨的前端。這幾點中任意一點，都足以成為比較的理由。",
         "H_WHAT_TO_COMPARE": "到底該比什麼",
         "P_WHAT_TO_COMPARE": "從五點來判斷：相容OpenAI的Chat Completions，好讓你現有的程式碼無需重寫就能接上；模型的廣度與新鮮度；透明的、額度不過期的<pricing>按用量付費價格</pricing>；對你真正會用到的模型的覆蓋，而非一個很大的原始數字；以及它是自帶一個可用的用戶端，還是預設要你自己帶。按這些來打分，別按行銷。",
         "H_ALTERNATIVES": "值得了解的那些替代",
-        "P_ALTERNATIVES": "單一供應商的金鑰（OpenAI、Anthropic、DeepSeek）最簡單，但把你鎖在一家實驗室。像<post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm>和Portkey這樣的無介面開發閘道給出廣度與治理，卻沒有用戶端。自架代理以便利換掌控。而組合式閘道把一套寬廣的API與一個內建聊天用戶端配在一起。{appName}就是最後這一種：把任意OpenAI SDK指向<c>https://api.unorouter.com/v1</c>，觸及200多個模型，並在一個聊天用戶端或像SillyTavern這樣的工具裡用同一把鑰匙。",
+        "P_ALTERNATIVES": "單一供應商的金鑰（OpenAI、Anthropic、DeepSeek）最簡單，但把你鎖在一家實驗室。像<post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm>和Portkey這樣的無介面開發閘道給出廣度與治理，卻沒有用戶端。自架代理以便利換掌控。而組合式閘道把一套寬廣的API與一個內建聊天用戶端配在一起。{appName}就是最後這一種：把任意OpenAI SDK指向<c>{apiUrl}/v1</c>，觸及200多個模型，並在一個聊天用戶端或像SillyTavern這樣的工具裡用同一把鑰匙。",
         "H_FOR_ROLEPLAY": "如果你的用途是角色聊天",
         "P_FOR_ROLEPLAY": "角色聊天自成一類。你想要一份寬廣的目錄，好在一個強筆力的寫手和一匹便宜的馱馬之間切換；想要按用量付費的計費，因為工作階段是突發式的；還想要一把能直接接入<post_best_ai_gateway_for_sillytavern>SillyTavern</post_best_ai_gateway_for_sillytavern>、Janitor.AI或Chub的鑰匙。純開發閘道覆蓋了API那一半卻不給用戶端，而按席位的方案與突發的節奏相衝。{appName}生來就用一把鑰匙橫跨兩者。",
         "H_VERDICT": "怎麼選",
-        "P_VERDICT": "只用一家實驗室？一把單一供應商的金鑰就夠。是一個想在自家應用前面放上路由與治理的團隊？用<post_unorouter_vs_portkey>一個無介面的開發閘道</post_unorouter_vs_portkey>。想要一把能觸及眾多最新模型、按用量計費、在程式碼和聊天用戶端裡都能用的鑰匙？那就是{appName}。按你真實的用途來選，別按原始的模型數量。",
+        "P_VERDICT": "只用一家實驗室？一把單一供應商的金鑰就夠。是一個想在自家應用前面放上路由與治理的團隊？用<post_wanmo_vs_portkey>一個無介面的開發閘道</post_wanmo_vs_portkey>。想要一把能觸及眾多最新模型、按用量計費、在程式碼和聊天用戶端裡都能用的鑰匙？那就是{appName}。按你真實的用途來選，別按原始的模型數量。",
         "CTA": "想要一把金鑰用於每個模型嗎？<register>建立免費帳戶</register>，或<models>瀏覽模型</models>。",
         "TLDR": "2026 年真正可行的 OpenRouter 替代方案分為三類：像 {appName} 這樣一把金鑰呼叫眾多模型的託管閘道、像 LiteLLM 這樣的自架代理，以及單一廠商的金鑰。{appName} 用一把 OpenAI 相容金鑰提供 200+ 個模型，其中大多數有免費額度，按量計費，並把整個技術堆疊以開源方式公開。",
         "FAQ_1_Q": "最好的免費 OpenRouter 替代方案是什麼？",
         "FAQ_1_A": "{appName} 提供超過 130 個模型，附帶每位使用者每個模型每分鐘約 1 次請求的真正免費方案，無需綁定信用卡。OpenRouter 的免費方案涵蓋的模型數量少得多，且設有每日上限。",
         "FAQ_2_Q": "OpenRouter 的替代方案能用於 SillyTavern 和 JanitorAI 嗎？",
-        "FAQ_2_A": "任何 OpenAI 相容閘道都可以。在 SillyTavern 中使用基礎 URL https://api.unorouter.com/v1，在 JanitorAI 中使用完整端點 https://api.unorouter.com/v1/chat/completions，並搭配對應的金鑰。",
+        "FAQ_2_A": "任何 OpenAI 相容閘道都可以。在 SillyTavern 中使用基礎 URL {apiUrl}/v1，在 JanitorAI 中使用完整端點 {apiUrl}/v1/chat/completions，並搭配對應的金鑰。",
         "FAQ_3_Q": "有開源的 OpenRouter 替代方案嗎？",
-        "FAQ_3_A": "{appName} 從頭到尾以 OSI 授權開源，前端、閘道、機器人和供應商同步都在 github.com/unorouter。LiteLLM 也是開源的，但它是自帶金鑰的代理，沒有託管的模型目錄。",
+        "FAQ_3_A": "{appName} 從頭到尾以 OSI 授權開源，前端、閘道、機器人和供應商同步都在 github.com/MoleAPI。LiteLLM 也是開源的，但它是自帶金鑰的代理，沒有託管的模型目錄。",
         "META_DESCRIPTION": "一把金鑰觸達眾多模型，OpenRouter 並非唯一選擇。2026 年值得了解的替代方案、各自擅長什麼，以及如何挑選。"
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
@@ -1074,17 +1120,17 @@
         "H_WHAT": "究竟開放了什麼",
         "P_WHAT": "一切都以 OSI 授權公開在 <gh>GitHub</gh> 上：帶聊天客戶端的網頁前端、閘道本體、Discord 機器人，以及讓目錄保持最新的供應商同步。這不是包著閉源核心的薄薄一層 SDK。線上運行的產品就是這個儲存庫。",
         "H_COMPARE": "對比常見選擇",
-        "P_COMPARE": "<post_unorouter_vs_openrouter>OpenRouter 的目錄最齊全</post_unorouter_vs_openrouter>，但每一行程式碼都是閉源的。LiteLLM 是真正的開源，也是紮實的自架代理，但它只是自帶金鑰的管線：供應商帳號仍要你自己管理，也沒有託管目錄。{appName} 介於兩者之間：像 LiteLLM 一樣開源，又像 OpenRouter 一樣託管，一把金鑰、200 多個模型。",
+        "P_COMPARE": "<post_wanmo_vs_openrouter>OpenRouter 的目錄最齊全</post_wanmo_vs_openrouter>，但每一行程式碼都是閉源的。LiteLLM 是真正的開源，也是紮實的自架代理，但它只是自帶金鑰的管線：供應商帳號仍要你自己管理，也沒有託管目錄。{appName} 介於兩者之間：像 LiteLLM 一樣開源，又像 OpenRouter 一樣託管，一把金鑰、200 多個模型。",
         "H_SELF_HOST": "自架，或者直接用",
-        "P_SELF_HOST": "複製儲存庫自己運行整套技術堆疊，或者把任何相容 OpenAI 的客戶端指向 <c>https://api.unorouter.com/v1</c> 使用託管版。<free>託管版免費額度</free>涵蓋目錄的大部分模型，你可以在下決定之前把兩條路都試一遍。",
+        "P_SELF_HOST": "複製儲存庫自己運行整套技術堆疊，或者把任何相容 OpenAI 的客戶端指向 <c>{apiUrl}/v1</c> 使用託管版。<free>託管版免費額度</free>涵蓋目錄的大部分模型，你可以在下決定之前把兩條路都試一遍。",
         "H_VERDICT": "一句話總結",
-        "P_VERDICT": "如果你只需要用自己的供應商金鑰做本地路由，<post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> 更輕量。如果你想要一個 OpenRouter 式的託管閘道，並且可以閱讀、稽核、fork 它的整個技術堆疊，那麼公開原始碼的就是 {appName}。",
+        "P_VERDICT": "如果你只需要用自己的供應商金鑰做本地路由，<post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> 更輕量。如果你想要一個 OpenRouter 式的託管閘道，並且可以閱讀、稽核、fork 它的整個技術堆疊，那麼公開原始碼的就是 {appName}。",
         "CTA": "準備好試試了嗎？<register>建立免費帳號</register>，或<models>瀏覽模型列表</models>。",
-        "TLDR": "{appName} 是開源的 OpenRouter 替代方案：同樣一把金鑰呼叫 200+ 個模型，整個技術堆疊以 OSI 授權公開在 github.com/unorouter。你可以查看提示詞的處理方式、自架閘道，或直接使用託管版本。託管版本為大多數模型提供約每個模型每分鐘 1 次請求的免費額度，付費使用按量計費。",
+        "TLDR": "{appName} 是開源的 OpenRouter 替代方案：同樣一把金鑰呼叫 200+ 個模型，整個技術堆疊以 OSI 授權公開在 github.com/MoleAPI。你可以查看提示詞的處理方式、自架閘道，或直接使用託管版本。託管版本為大多數模型提供約每個模型每分鐘 1 次請求的免費額度，付費使用按量計費。",
         "FAQ_1_Q": "{appName} 真的是完全開源嗎？",
-        "FAQ_1_A": "是的。含聊天客戶端的網頁前端、閘道、Discord 機器人和供應商同步全部以 OSI 授權公開在 github.com/unorouter。託管產品跑的正是同一套程式碼。",
+        "FAQ_1_A": "是的。含聊天客戶端的網頁前端、閘道、Discord 機器人和供應商同步全部以 OSI 授權公開在 github.com/MoleAPI。託管產品跑的正是同一套程式碼。",
         "FAQ_2_Q": "我可以自架 {appName} 嗎？",
-        "FAQ_2_A": "可以。複製儲存庫自己跑整個技術堆疊，或者把任何 OpenAI 相容客戶端指向託管端點 https://api.unorouter.com/v1，省下維運工作。",
+        "FAQ_2_A": "可以。複製儲存庫自己跑整個技術堆疊，或者把任何 OpenAI 相容客戶端指向託管端點 {apiUrl}/v1，省下維運工作。",
         "FAQ_3_Q": "{appName} 和 LiteLLM 有什麼不同？",
         "FAQ_3_A": "LiteLLM 是自架代理，需要你自備供應商金鑰並自行管理帳號。{appName} 是託管服務，一把金鑰、200+ 個模型和免費額度，同時和 LiteLLM 一樣維持開源。",
         "META_DESCRIPTION": "OpenRouter 是閉源的。{appName} 一把金鑰呼叫 200 多個模型，全堆疊以 OSI 授權開源，可自架，另有免費額度。"
@@ -1122,7 +1168,7 @@
         "H_WHAT_YOU_NEED": "你首先需要什麼",
         "P_WHAT_YOU_NEED": "三樣東西：一個執行中的 SillyTavern 安裝、<docs>一個相容 OpenAI 的端點</docs>，以及給它的一把金鑰。閘道把後兩樣一併涵蓋，因為它給你一個基礎 URL 和一把觸達眾多模型的金鑰。用 {appName}，你建立帳戶、取得金鑰，便準備就緒；有一個免費方案，讓你在花任何錢之前先試一個角色。把金鑰放在手邊，別把它貼到任何公開的地方。",
         "H_STEPS": "設定步驟",
-        "P_STEPS": "在 SillyTavern 中，開啟 API 面板並選擇 Chat Completion，然後選擇 OpenAI 相容（Custom）來源。將基礎 URL 設為 <c>https://api.unorouter.com/v1</c>，貼上你的 {appName} 金鑰，按一下載入模型清單。從下拉選單中選一個模型並傳送一條測試訊息。你的角色、世界書和預設照常執行，因為 SillyTavern 只需要一個端點和一把金鑰。同一把金鑰在 Janitor.AI、RisuAI 和 <post_unorouter_vs_chub>Chub</post_unorouter_vs_chub> 中同樣有效。",
+        "P_STEPS": "在 SillyTavern 中，開啟 API 面板並選擇 Chat Completion，然後選擇 OpenAI 相容（Custom）來源。將基礎 URL 設為 <c>{apiUrl}/v1</c>，貼上你的 {appName} 金鑰，按一下載入模型清單。從下拉選單中選一個模型並傳送一條測試訊息。你的角色、世界書和預設照常執行，因為 SillyTavern 只需要一個端點和一把金鑰。同一把金鑰在 Janitor.AI、RisuAI 和 <post_wanmo_vs_chub>Chub</post_wanmo_vs_chub> 中同樣有效。",
         "H_SWITCHING_MODELS": "之後換模型",
         "P_SWITCHING_MODELS": "因為一切都經由一個端點，換模型只是在模型下拉裡選另一項；沒有新帳戶、新金鑰或新基礎 URL。這讓你在搭建一個場景時跑<free>一個便宜的免費模型</free>，再在關鍵時刻切到一個更強的付費模型。一把金鑰上有 200 多個模型，你便能讓模型貼合場景，而不必將就單一供應商所提供的東西。",
         "H_TROUBLESHOOTING": "常見錯誤與修復",
@@ -1138,11 +1184,11 @@
         "AUTHOR": "{appName}團隊",
         "INTRO": "程式設計代理和角色聊天用戶端感覺像是兩個不同的世界，但在底層它們講同一種語言：OpenAI 相容的 Chat Completions。這意味著一把金鑰、一個端點就能同時服務兩者。你可以讓 Claude Code 接入一個閘道來處理真正的工作，晚上再用同一把金鑰進行角色聊天，全部從同一份餘額中扣費。下面講講它如何運作，以及為何如此便利。",
         "H_TWO_WORLDS": "兩個世界，一個協定",
-        "P_TWO_WORLDS": "Claude Code、Cline、Codex 和 Kilo Code 是程式設計代理；SillyTavern、<post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai> 和 RisuAI 是角色聊天用戶端。它們看似毫不相關，但每一個都連接到一個 OpenAI 相容端點和一把金鑰。一個閘道位於兩者背後，因此同一份憑證既能在早上驅動一次重構，也能在夜裡驅動一段故事。沒有理由為兩個講同一協定的工具保留各自的帳戶和各自的帳單。",
+        "P_TWO_WORLDS": "Claude Code、Cline、Codex 和 Kilo Code 是程式設計代理；SillyTavern、<post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai> 和 RisuAI 是角色聊天用戶端。它們看似毫不相關，但每一個都連接到一個 OpenAI 相容端點和一把金鑰。一個閘道位於兩者背後，因此同一份憑證既能在早上驅動一次重構，也能在夜裡驅動一段故事。沒有理由為兩個講同一協定的工具保留各自的帳戶和各自的帳單。",
         "H_CLAUDE_CODE": "搭配 Claude Code 使用",
-        "P_CLAUDE_CODE": "把你的編碼代理指向閘道：將基礎 URL 設為 <c>https://api.unorouter.com/v1</c> 並填上你的 {appName} 金鑰，然後挑一個強的編碼模型。Claude Code、Cline、Codex 和 Kilo Code 都接受一個相容 OpenAI 的基礎 URL，於是代理照常工作，而閘道把請求路由到你所選的模型。為了成本或品質換模型，只是一行改動，無需新金鑰。",
+        "P_CLAUDE_CODE": "把你的編碼代理指向閘道：將基礎 URL 設為 <c>{apiUrl}/v1</c> 並填上你的 {appName} 金鑰，然後挑一個強的編碼模型。Claude Code、Cline、Codex 和 Kilo Code 都接受一個相容 OpenAI 的基礎 URL，於是代理照常工作，而閘道把請求路由到你所選的模型。為了成本或品質換模型，只是一行改動，無需新金鑰。",
         "H_ROLEPLAY": "用於角色聊天",
-        "P_ROLEPLAY": "同一把金鑰可接入 <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>、Janitor.AI、RisuAI 和 Chub：選擇 OpenAI 相容來源，將基礎 URL 設為 <c>https://api.unorouter.com/v1</c>，貼上金鑰並載入模型。你的角色、世界書和預設照常執行。{appName} 還自帶一個聊天與角色用戶端，因此當你不想啟動完整應用時，同一把金鑰和額度在那裡也能用。",
+        "P_ROLEPLAY": "同一把金鑰可接入 <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>、Janitor.AI、RisuAI 和 Chub：選擇 OpenAI 相容來源，將基礎 URL 設為 <c>{apiUrl}/v1</c>，貼上金鑰並載入模型。你的角色、世界書和預設照常執行。{appName} 還自帶一個聊天與角色用戶端，因此當你不想啟動完整應用時，同一把金鑰和額度在那裡也能用。",
         "H_ONE_BALANCE": "兩邊共用一個餘額",
         "P_ONE_BALANCE": "由於兩邊都跑在同一把金鑰上，你的程式設計用量和角色聊天用量都從<pricing>同一份按量付費餘額</pricing>中扣除。額度不會過期，沒有需要去衡量是否值得的月度席位，你在一處就能看到全部支出，而不必把它們分散到各個供應商。免費級讓你在付費前先試用兩邊。一個帳戶涵蓋你一整天，工作與娛樂皆然。",
         "H_VERDICT": "要點",
@@ -1150,35 +1196,35 @@
         "CTA": "想要一把金鑰用於程式碼和聊天嗎？<register>建立免費帳戶</register>，或<models>瀏覽模型</models>。",
         "META_DESCRIPTION": "程式設計代理和角色聊天用戶端都支援 OpenAI 相容 API。一把金鑰、一份餘額即可同時驅動 Claude Code 和角色聊天。"
       },
-      "UNOROUTER_VS_JANITORAI": {
+      "WANMO_VS_JANITORAI": {
         "TITLE": "{appName} vs Janitor.AI：後端加上一個屬於你自己的聊天",
         "DESCRIPTION": "Janitor.AI 是一個需要後端的角色聊天前端。{appName} 就是那個後端，一把金鑰搞定，而且它本身也有角色聊天，讓你可以待在同一個地方。",
         "AUTHOR": "{appName} 團隊",
         "INTRO": "Janitor.AI 是一個龐大的角色聊天前端，但它並不跑模型，你得幫它接上一個代理。{appName} 就是那個代理，一把金鑰通往 200 多個模型，而且它還內建自己的角色聊天，同一把金鑰也能驅動編碼代理。所以這其實不算對手，它就是 Janitor 要你自備的那個後端，還附帶一個你想聊天時可以用的地方。",
         "H_BACKEND": "Janitor 需要一個後端",
-        "P_BACKEND": "Janitor 自家的 JanitorLLM 限制多，所以多數人會貼上一個代理，而社群慣常的選擇是 <post_unorouter_vs_openrouter>OpenRouter</post_unorouter_vs_openrouter>：開一個帳號、建一把金鑰、貼進去。{appName} 是同一類相容 OpenAI 的代理，只不過金鑰同時也是帳號，通往 200+ 個模型，含免費級距，額度不會過期，而且如果你哪天想離開 Janitor，它還有自己的聊天。",
+        "P_BACKEND": "Janitor 自家的 JanitorLLM 限制多，所以多數人會貼上一個代理，而社群慣常的選擇是 <post_wanmo_vs_openrouter>OpenRouter</post_wanmo_vs_openrouter>：開一個帳號、建一把金鑰、貼進去。{appName} 是同一類相容 OpenAI 的代理，只不過金鑰同時也是帳號，通往 200+ 個模型，含免費級距，額度不會過期，而且如果你哪天想離開 Janitor，它還有自己的聊天。",
         "H_PROXY": "我們就是代理，而且不只如此",
-        "P_PROXY": "把你的 {appName} 金鑰貼進 Janitor 的代理欄位，基底網址填 <c>https://api.unorouter.com/v1</c>，它就像任何 OpenAI-compatible 端點一樣運作。同一把金鑰、<models>200 多個模型</models>、一個餘額。不用每家供應商各記一個錢包，不用來回切換。",
+        "P_PROXY": "把你的 {appName} 金鑰貼進 Janitor 的代理欄位，基底網址填 <c>{apiUrl}/v1</c>，它就像任何 OpenAI-compatible 端點一樣運作。同一把金鑰、<models>200 多個模型</models>、一個餘額。不用每家供應商各記一個錢包，不用來回切換。",
         "H_OWN_CHAT": "還附帶一個我們自己的角色聊天",
-        "P_OWN_CHAT": "這就是 2合1：同一把驅動 Janitor 的金鑰也能跑 {appName} 內建的角色聊天客戶端、personas、lorebooks、presets、<post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> 卡片匯入，還能讓編碼代理（Claude Code、Cline、Codex）指向同一批模型。一個帳號同時搞定角色聊天和寫程式。Janitor 是需要後端的聊天，{appName} 是後端、聊天，還有程式碼。",
+        "P_OWN_CHAT": "這就是 2合1：同一把驅動 Janitor 的金鑰也能跑 {appName} 內建的角色聊天客戶端、personas、lorebooks、presets、<post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> 卡片匯入，還能讓編碼代理（Claude Code、Cline、Codex）指向同一批模型。一個帳號同時搞定角色聊天和寫程式。Janitor 是需要後端的聊天，{appName} 是後端、聊天，還有程式碼。",
         "H_MIGRATE": "切換只要一行",
-        "P_MIGRATE": "喜歡 Janitor 就繼續用，只要把它指向 <c>https://api.unorouter.com/v1</c> 就好。或者用同一把金鑰打開 {appName} 自己的聊天，把你的卡片匯入。兩種方式都不用安裝任何東西。",
+        "P_MIGRATE": "喜歡 Janitor 就繼續用，只要把它指向 <c>{apiUrl}/v1</c> 就好。或者用同一把金鑰打開 {appName} 自己的聊天，把你的卡片匯入。兩種方式都不用安裝任何東西。",
         "H_VERDICT": "怎麼選",
         "P_VERDICT": "想留在 Janitor，只是需要一個穩固的後端？{appName} 就是那個，一把金鑰搞定。想要一個帳號同時是後端、是一個真正的角色聊天，還是<post_one_api_key_for_claude_code_and_roleplay>編碼代理的通道</post_one_api_key_for_claude_code_and_roleplay>？這正是 {appName} 的全部重點。",
         "CTA": "準備好試試這個 2合1 了嗎？<register>建立免費帳號</register>，或<chat>打開聊天</chat>。",
         "META_DESCRIPTION": "Janitor.AI 是需要後端的角色聊天前端。{appName} 就是那個後端，一把金鑰搞定，本身也有角色聊天，一站到位。"
       },
-      "UNOROUTER_VS_CHARACTER_AI": {
+      "WANMO_VS_CHARACTER_AI": {
         "TITLE": "{appName} vs Character.AI：開放的模型與一把真正的金鑰",
         "DESCRIPTION": "Character.AI 是一個封閉、有過濾的聊天，沒有 API，也沒有模型選擇。{appName} 是開放的：200 多個模型、一把真正的 OpenAI-compatible 金鑰、你的資料留在本地，而且同一把金鑰還能寫程式。",
         "AUTHOR": "{appName} 團隊",
         "INTRO": "Character.AI 是最大的角色聊天，但它是一座封閉花園：沒有公開 API、只有一個你動不了的自家模型、嚴格的過濾，而且你的對話都放在他們的伺服器上。{appName} 在每一個面向上都相反，而且一把金鑰做兩件事：角色聊天和編碼代理。如果你撞上了 Character.AI 的高牆，這就是它的開放版本。",
         "H_WALLED": "封閉花園 vs 一把開放的金鑰",
-        "P_WALLED": "Character.AI 給你一個自家模型、一套過濾器，沒有出路：沒有可供打造的公開 API、沒有可換的模型、沒有匯出。它的 c.ai+ 方案（每月 $9.99）買到的是速度和無限滑動，但跑的是和免費級距一樣的基礎模型、一樣嚴格的 SFW 過濾器。{appName} 遞給你一把相容 OpenAI 的金鑰，通往 200+ 個由你每場聊天自選的模型，而且同一把金鑰若你想要不同的前端，也能接進 SillyTavern、<post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai> 或 Chub。",
+        "P_WALLED": "Character.AI 給你一個自家模型、一套過濾器，沒有出路：沒有可供打造的公開 API、沒有可換的模型、沒有匯出。它的 c.ai+ 方案（每月 $9.99）買到的是速度和無限滑動，但跑的是和免費級距一樣的基礎模型、一樣嚴格的 SFW 過濾器。{appName} 遞給你一把相容 OpenAI 的金鑰，通往 200+ 個由你每場聊天自選的模型，而且同一把金鑰若你想要不同的前端，也能接進 SillyTavern、<post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai> 或 Chub。",
         "H_MODELS": "由你挑模型",
         "P_MODELS": "{appName} 不是只給一個自家模型，而是跑 <models>200 多個</models>橫跨主要供應商的模型，用多少付多少，額度不會過期，還有免費額度可以試。每一場對話都能在文筆強的模型和便宜耐用的模型之間切換。Character.AI 做不到這點，因為它永遠只有一顆腦。",
         "H_API": "一把真正的 API，所以它也能寫程式",
-        "P_API": "這就是 Character.AI 無從回應的 2合1。把任何 SDK 或編碼代理指向 <c>https://api.unorouter.com/v1</c>，同一把跑你角色聊天的金鑰也能跑 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex。一個帳號同時做角色扮演和開發。Character.AI 是一個消費者 App，根本沒有金鑰。",
+        "P_API": "這就是 Character.AI 無從回應的 2合1。把任何 SDK 或編碼代理指向 <c>{apiUrl}/v1</c>，同一把跑你角色聊天的金鑰也能跑 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex。一個帳號同時做角色扮演和開發。Character.AI 是一個消費者 App，根本沒有金鑰。",
         "H_PRIVACY": "你的對話仍屬於你",
         "P_PRIVACY": "{appName} 是 local-first：<post_lorebary_and_your_data>對話存在你的瀏覽器裡，不在我們的伺服器上</post_lorebary_and_your_data>，而且整套技術棧開源、可稽核。Character.AI 把一切都存在伺服器端，藏在一道你看不見的過濾後面。如果掌控權和開放性對你重要，這就是兩者之間一條很硬的界線。",
         "H_VERDICT": "怎麼選",
@@ -1186,7 +1232,7 @@
         "CTA": "準備好試試這個 2合1 了嗎？<register>建立免費帳號</register>，或<chat>打開聊天</chat>。",
         "META_DESCRIPTION": "Character.AI 封閉又有過濾，沒有 API。{appName} 是開放的：200 多個模型、一把真正的 OpenAI 相容金鑰。"
       },
-      "UNOROUTER_VS_SILLYTAVERN": {
+      "WANMO_VS_SILLYTAVERN": {
         "TITLE": "{appName} vs SillyTavern：一樣的深度，代管好，一把金鑰搞定",
         "DESCRIPTION": "SillyTavern 是那個你自架、餵自己金鑰的高手向角色前端。{appName} 有一樣的深度但已代管，這裡金鑰就是帳號，而且還能跑編碼代理。",
         "AUTHOR": "{appName} 團隊",
@@ -1196,7 +1242,7 @@
         "H_DEPTH": "一樣的角色深度",
         "P_DEPTH": "{appName} 的聊天不是精簡版。它的 World Info 風格世界書承載主鍵和次鍵、selective AND/NOT 邏輯、掃描深度、遞迴、at-depth 注入，以及 sticky、cooldown 和 delay 計時器，正是 SillyTavern 開創的那套機制。在其之上坐著 presets、personas、群組聊天、regex 腳本、觸發器，以及它首創、{appName} 直接匯入的 SillyTavern 卡片 v2 和 v3 格式。如果你懂 ST 的 lorebooks 和 presets 怎麼運作，它們在這裡就照那樣運作。",
         "H_ONE_KEY": "一把金鑰同時管聊天和程式碼",
-        "P_ONE_KEY": "這就是 2合1。同一把跑角色聊天的金鑰，透過 <c>https://api.unorouter.com/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200+ 個模型。SillyTavern 自己不附任何模型；它只是一個前端，罩在大約二十來個要你自己接線的 BYOK 後端上，還得你自己一直開著一台 Node 伺服器。{appName} 是聊天、後端和程式碼，集於一個帳號。",
+        "P_ONE_KEY": "這就是 2合1。同一把跑角色聊天的金鑰，透過 <c>{apiUrl}/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200+ 個模型。SillyTavern 自己不附任何模型；它只是一個前端，罩在大約二十來個要你自己接線的 BYOK 後端上，還得你自己一直開著一台 Node 伺服器。{appName} 是聊天、後端和程式碼，集於一個帳號。",
         "H_DROPS_IN": "而且它仍然能接進 SillyTavern",
         "P_DROPS_IN": "你不是非得二選一。把你的 {appName} 金鑰貼進 SillyTavern，拿它當後端，或者用 {appName} 自己的代管聊天。同一把金鑰、<models>同樣 200 多個模型</models>、同樣的額度，你想坐在哪都行。",
         "H_VERDICT": "怎麼選",
@@ -1205,17 +1251,17 @@
         "METHOD": "我們如何查證：這裡對 SillyTavern 的說法，是讀它的開源碼得來的（它的 World Info、prompt 和角色卡程式碼），而不是照文件轉述的。如果有哪個細節錯了，那是我們讀錯了的 bug，請告訴我們。",
         "META_DESCRIPTION": "SillyTavern 要自己架設、自己接金鑰。{appName} 有一樣的深度但已託管，金鑰就是帳號，還能跑程式設計代理。"
       },
-      "UNOROUTER_VS_CHUB": {
+      "WANMO_VS_CHUB": {
         "TITLE": "{appName} vs Chub / Venus：卡片深度，加上一把金鑰跑程式碼",
         "DESCRIPTION": "Chub（Venus）是一個卡片庫兼聊天，模型分級或 BYOK。{appName} 有一樣的卡片和 lorebook 深度，外加一把金鑰通往 200 多個模型，還能跑編碼代理。",
         "AUTHOR": "{appName} 團隊",
         "INTRO": "Chub 和它的 Venus 前端是為高手向角色扮演打造的：卡片、lorebooks、深度的世界設定。但模型不是付費小級距，就是你自己貼上的金鑰。{appName} 保留了卡片和世界設定的深度，加上 200 多個當紅模型集於一把金鑰，而且同一把金鑰還能跑你的編碼代理。你喜歡的卡片生態，沒有級距天花板，上頭再加一個 2合1。",
         "H_CARDS": "卡片與世界設定的深度",
-        "P_CARDS": "{appName} 匯入 <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2/v3 卡片，並帶有 lorebooks、personas、presets、群組聊天，以及滾動式記憶，所以大家愛 Chub 的那種折騰空間在這裡一樣有。你不必用深度去換方便。",
+        "P_CARDS": "{appName} 匯入 <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2/v3 卡片，並帶有 lorebooks、personas、presets、群組聊天，以及滾動式記憶，所以大家愛 Chub 的那種折騰空間在這裡一樣有。你不必用深度去換方便。",
         "H_MODELS": "沒有級距天花板的模型",
         "P_MODELS": "Chub 自家的級距是一個小小的自家陣容：Mercury 約每月 $5（Mistral 7B、MythoMax 13B），Mars 約每月 $20（它的無審查微調），再大的就得貼上一把外部金鑰。{appName} 是 <models>200+ 個橫跨主要供應商的模型</models>，集於一把金鑰，用多少付多少，額度不會過期，還有免費級距。沒有 13B 天花板，不用第二個帳號，而且你能把 Chub 卡片直接匯入進來。",
         "H_ONE_KEY": "一把金鑰同時管聊天和程式碼",
-        "P_ONE_KEY": "2合1：同一把跑角色聊天的金鑰，透過 <c>https://api.unorouter.com/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。Chub 只有角色扮演。{appName} 是角色扮演，也是你的開發通道，一個帳號、一個餘額。",
+        "P_ONE_KEY": "2合1：同一把跑角色聊天的金鑰，透過 <c>{apiUrl}/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。Chub 只有角色扮演。{appName} 是角色扮演，也是你的開發通道，一個帳號、一個餘額。",
         "H_COST": "成本與金鑰",
         "P_COST": "用 Chub，你要嘛挑一個級距換那些小模型，要嘛直接付錢給供應商換好的那些，兩種都是兩份帳單。{appName} 是一個餘額涵蓋一切，額度不會過期，還有<free>免費額度可以開始</free>。一把金鑰通往那些模型和那些編碼代理。",
         "H_VERDICT": "怎麼選",
@@ -1223,15 +1269,15 @@
         "CTA": "準備好試試這個 2合1 了嗎？<register>建立免費帳號</register>，或<chat>打開聊天</chat>。",
         "META_DESCRIPTION": "Chub（Venus）是卡片庫兼聊天。{appName} 有卡片和世界書的深度，一把金鑰通往 200 多個模型，還能寫程式。"
       },
-      "UNOROUTER_VS_MARINARA": {
+      "WANMO_VS_MARINARA": {
         "TITLE": "{appName} vs Marinara：我們把 preset 引擎移植進了一個 2合1",
         "DESCRIPTION": "Marinara Engine 是一套獨立、自架的角色扮演、視覺小說和遊戲應用，圍繞 22 個內建代理打造。{appName} 把同樣的代理管線想法帶進一個託管產品，這裡一把金鑰還能跑編碼代理。",
         "AUTHOR": "{appName} 團隊",
-        "INTRO": "Marinara Engine 打造了角色扮演界較為俐落的代理系統之一：22 個內建代理、一套三階段管線，還有一套 <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> 風格的 preset 引擎，全都裝在一個你自己跑的獨立應用裡。我們仔細研究過它，把那套代理管線的想法帶進了 {appName}，然後放到一個新地方，一個託管產品，這裡同一把金鑰還能跑你的編碼代理。所以這是一篇 2合1 的說明，由尊敬這套引擎的人寫的。",
+        "INTRO": "Marinara Engine 打造了角色扮演界較為俐落的代理系統之一：22 個內建代理、一套三階段管線，還有一套 <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> 風格的 preset 引擎，全都裝在一個你自己跑的獨立應用裡。我們仔細研究過它，把那套代理管線的想法帶進了 {appName}，然後放到一個新地方，一個託管產品，這裡同一把金鑰還能跑你的編碼代理。所以這是一篇 2合1 的說明，由尊敬這套引擎的人寫的。",
         "H_ENGINE": "preset 引擎，原樣搬過來",
         "P_ENGINE": "讓 Marinara 強大的那些部分都活在 {appName} 裡：一套在每次生成周圍跑輔助代理的代理管線（我們在分階段的前後步驟裡附上摘要代理和插畫代理）、帶 role、注入位置、深度和順序的模組化 preset 區段，外加 lorebooks、觸發器和卡片匯入。Marinara 把同模型的代理批進一次呼叫；{appName} 則是<free>讓免費模型互相競速</free>，這是刻意的差別，但以區段為本的 prompt 掌控是一樣的。",
         "H_TWO_IN_ONE": "一把金鑰同時管聊天和程式碼",
-        "P_TWO_IN_ONE": "這正是一套獨立的 preset 引擎所不是的東西。同一把組出你角色 prompt 的金鑰，也能透過 <c>https://api.unorouter.com/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號、一個餘額，角色聊天和編碼代理同在。",
+        "P_TWO_IN_ONE": "這正是一套獨立的 preset 引擎所不是的東西。同一把組出你角色 prompt 的金鑰，也能透過 <c>{apiUrl}/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號、一個餘額，角色聊天和編碼代理同在。",
         "H_HOSTING": "代管，沒有金鑰要來回切換",
         "P_HOSTING": "{appName} 是代管的：沒有東西要跑、沒有供應商金鑰要蒐集，因為金鑰就是帳號。你註冊完就開聊。引擎的深度就在那裡，不用自己架伺服器或接線供應商。",
         "H_WINS": "專用引擎仍然適合的地方",
@@ -1242,26 +1288,26 @@
         "METHOD": "我們如何查證：這裡對 Marinara Engine 的說法（它的內建代理和三階段管線），是讀它自家的原始碼得來的，而不是它的著陸頁。凡是我們說移植了某個想法，都是先讀過那段程式碼的。",
         "META_DESCRIPTION": "Marinara Engine 是圍繞 22 個代理打造的自架角色扮演應用。{appName} 把這個想法帶進託管產品，金鑰還能寫程式。"
       },
-      "UNOROUTER_VS_LUMIVERSE": {
+      "WANMO_VS_LUMIVERSE": {
         "TITLE": "{appName} vs Lumiverse：記憶的想法，代管好，還加上程式碼",
         "DESCRIPTION": "Lumiverse 是一套 source-available 的角色扮演套件，它的 Memory Cortex（實體圖、分層彙整、跨聊天保險庫）是目前最深的角色扮演記憶。{appName} 把同樣的想法帶進一個託管的 2合1，這裡一把金鑰還能跑編碼代理，而且商用免費。",
         "AUTHOR": "{appName} 團隊",
         "INTRO": "Lumiverse 把角色扮演的記憶和 prompt 透明度推得比多數人都遠：一張記憶圖、一條攔截器管線、每個 prompt 片段帶標籤的拆解。我們研究過它，把那些想法帶進了 {appName}，放在一個代管產品裡，這裡同一把金鑰還能跑你的編碼代理。這是一篇 2合1 的說明，由欣賞這套引擎的人寫的。",
         "H_ENGINE": "記憶與拆解的想法",
-        "P_ENGINE": "{appName} 帶著讓 Lumiverse 有趣的那些想法：帶語意檢索的滾動摘要記憶，以及清楚呈現每個 prompt 如何從 lorebooks、記憶和歷史組合出來的視圖。Lumiverse 把它的系統命名為 Memory Cortex，一張帶分層彙整和跨聊天保險庫的實體圖。與我們的記憶並列的還有 personas、presets、觸發器，以及 <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> 卡片 v2 和 v3 匯入。",
+        "P_ENGINE": "{appName} 帶著讓 Lumiverse 有趣的那些想法：帶語意檢索的滾動摘要記憶，以及清楚呈現每個 prompt 如何從 lorebooks、記憶和歷史組合出來的視圖。Lumiverse 把它的系統命名為 Memory Cortex，一張帶分層彙整和跨聊天保險庫的實體圖。與我們的記憶並列的還有 personas、presets、觸發器，以及 <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> 卡片 v2 和 v3 匯入。",
         "H_TWO_IN_ONE": "一把金鑰同時管聊天和程式碼",
-        "P_TWO_IN_ONE": "這是一套獨立的角色扮演引擎成不了的 2合1。同一把組出你角色 prompt 的金鑰，透過 <c>https://api.unorouter.com/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號、一個餘額，角色聊天和編碼代理同在。",
+        "P_TWO_IN_ONE": "這是一套獨立的角色扮演引擎成不了的 2合1。同一把組出你角色 prompt 的金鑰，透過 <c>{apiUrl}/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號、一個餘額，角色聊天和編碼代理同在。",
         "H_HOSTING": "代管，沒有自架負擔",
         "P_HOSTING": "{appName} 是代管的：沒有東西要部署、沒有遷移要跑、沒有供應商要接線，因為金鑰就是帳號。你註冊完就開聊。記憶和 prompt 的深度就在那裡，不用自己操作引擎。",
         "H_WINS": "專用引擎仍然勝出的地方",
-        "P_WINS": "我們就直說：Lumiverse 的 Memory Cortex 比我們的鑽得更深。它的實體圖用顯著度評分追蹤角色、地點和陣營；它的分層彙整會把故事線彙整起來；它的保險庫讓一場聊天能讀取另一場的記憶。<post_unorouter_vs_risuai>我們的滾動摘要加檢索</post_unorouter_vs_risuai>比較簡單。有一點值得知道：Lumiverse 是 source-available，它的授權禁止商用和公開 SaaS 用途，所以你只能為個人或非營利用途自架。{appName} 是一個你可以商用的託管服務。如果自架的記憶引擎是你的優先，就跑 Lumiverse。",
+        "P_WINS": "我們就直說：Lumiverse 的 Memory Cortex 比我們的鑽得更深。它的實體圖用顯著度評分追蹤角色、地點和陣營；它的分層彙整會把故事線彙整起來；它的保險庫讓一場聊天能讀取另一場的記憶。<post_wanmo_vs_risuai>我們的滾動摘要加檢索</post_wanmo_vs_risuai>比較簡單。有一點值得知道：Lumiverse 是 source-available，它的授權禁止商用和公開 SaaS 用途，所以你只能為個人或非營利用途自架。{appName} 是一個你可以商用的託管服務。如果自架的記憶引擎是你的優先，就跑 Lumiverse。",
         "H_VERDICT": "怎麼選",
         "P_VERDICT": "想要一套自架引擎，配上最豐富的記憶圖和完全的掌控？跑它。想要那些記憶與拆解的想法但已代管，用一把還能跑你編碼代理的金鑰？那就是 {appName}。",
         "CTA": "準備好試試這個 2合1 了嗎？<register>建立免費帳號</register>，或<chat>打開聊天</chat>。",
         "METHOD": "我們如何查證：這裡對 Lumiverse 的說法，包括它的 Memory Cortex 比我們鑽得更深這一點，都是讀它自家的原始碼和授權條款得來的，而不是憑空假設的。我們寧可誠實承認一個劣勢，也不願誇一個沒查證過的優勢。",
         "META_DESCRIPTION": "Lumiverse 的 Memory Cortex 是最深的角色扮演記憶。{appName} 把同樣想法帶進託管 2合1，還能寫程式，商用免費。"
       },
-      "UNOROUTER_VS_LIBRECHAT": {
+      "WANMO_VS_LIBRECHAT": {
         "TITLE": "{appName} vs LibreChat：多模型聊天，代管好，還加上角色聊天",
         "DESCRIPTION": "LibreChat 是一個自架、MIT、BYOK 的 ChatGPT 複製品。{appName} 是代管的多模型聊天，這裡金鑰就是帳號，外加一個真正的角色客戶端，一把金鑰還能寫程式。",
         "AUTHOR": "{appName} 團隊",
@@ -1269,9 +1315,9 @@
         "H_HOSTED": "自架 vs 代管",
         "P_HOSTED": "LibreChat 是你要部署、要跑、要維持存活的軟體，設定檔裡放著每家供應商的金鑰。{appName} 相反：沒有東西要部署、沒有供應商金鑰要蒐集，因為金鑰就是帳號。你註冊完就用。運行時間和路由是我們的問題。",
         "H_MODELS": "同樣的多模型，一把金鑰",
-        "P_MODELS": "LibreChat 的強項是在同一串對話裡切換 GPT、Claude、Gemini 和本地模型，前提是你把每把金鑰都接好了。{appName} 開箱就給你 200 多個模型集於單一金鑰，<pricing>用多少付多少</pricing>，額度不會過期。把任何 SDK 指向 <c>https://api.unorouter.com/v1</c>，程式碼原封不動。",
+        "P_MODELS": "LibreChat 的強項是在同一串對話裡切換 GPT、Claude、Gemini 和本地模型，前提是你把每把金鑰都接好了。{appName} 開箱就給你 200 多個模型集於單一金鑰，<pricing>用多少付多少</pricing>，額度不會過期。把任何 SDK 指向 <c>{apiUrl}/v1</c>，程式碼原封不動。",
         "H_ONE_KEY": "助理、角色聊天，還有程式碼",
-        "P_ONE_KEY": "LibreChat 是一個認真的助理與開發者平台：no-code 代理、一個代理市集、Assistants API、MCP 工具、一個沙箱化的程式碼直譯器，還有企業級認證。它完全沒有的是角色聊天：沒有角色卡、沒有 lorebooks、沒有 personas、沒有群組角色扮演、沒有巨集系統。{appName} 是<post_unorouter_vs_risuai>一個完整的角色客戶端</post_unorouter_vs_risuai>、personas、lorebooks、presets、卡片匯入，而且同一把金鑰還能跑編碼代理。一個帳號涵蓋助理聊天、角色聊天，還有你的開發通道，正是 LibreChat 那種只管助理的範疇搆不到的 2合1。",
+        "P_ONE_KEY": "LibreChat 是一個認真的助理與開發者平台：no-code 代理、一個代理市集、Assistants API、MCP 工具、一個沙箱化的程式碼直譯器，還有企業級認證。它完全沒有的是角色聊天：沒有角色卡、沒有 lorebooks、沒有 personas、沒有群組角色扮演、沒有巨集系統。{appName} 是<post_wanmo_vs_risuai>一個完整的角色客戶端</post_wanmo_vs_risuai>、personas、lorebooks、presets、卡片匯入，而且同一把金鑰還能跑編碼代理。一個帳號涵蓋助理聊天、角色聊天，還有你的開發通道，正是 LibreChat 那種只管助理的範疇搆不到的 2合1。",
         "H_COST": "成本與額外開銷",
         "P_COST": "LibreChat 自架免費，但你要付錢給每家供應商，還要扛伺服器加上維運的時間。{appName} 是用多少付多少，一個餘額，沒有伺服器要跑。在還不到需要一整個平台團隊才划算的規模之下，把時間算進去後，代管通常更省。",
         "H_VERDICT": "怎麼選",
@@ -1280,7 +1326,7 @@
         "METHOD": "我們如何查證：關於 LibreChat 沒有角色聊天功能的說法，是對照它實際的原始碼查證的（裡頭並不存在角色卡、lorebooks 或 personas），而不是從它的市場定位推斷來的。",
         "META_DESCRIPTION": "LibreChat 是自架、BYOK 的 ChatGPT 複製品。{appName} 是託管的多模型聊天，金鑰就是帳號，還有真正的角色用戶端。"
       },
-      "UNOROUTER_VS_OPEN_WEBUI": {
+      "WANMO_VS_OPEN_WEBUI": {
         "TITLE": "{appName} vs Open WebUI：200 多個代管模型，不用 Ollama，還加上角色聊天",
         "DESCRIPTION": "Open WebUI 是一個自架、Ollama 優先的聊天 UI，你要自己跑並接上金鑰。{appName} 是 200 多個代管模型集於一把金鑰，沒有基礎設施，外加一個真正的角色客戶端，金鑰也能寫程式。",
         "AUTHOR": "{appName} 團隊",
@@ -1288,9 +1334,9 @@
         "H_HOSTED": "自架 vs 代管",
         "P_HOSTED": "Open WebUI 你要安裝、跑、更新，然後在管理面板裡加上每家供應商的金鑰，或者在自己的硬體上跑本地模型。{appName} 是代管的：不用安裝、沒有 Ollama 要餵、沒有金鑰要蒐集。金鑰就是帳號。註冊完就開聊。",
         "H_MODELS": "200 多個模型，不用本地硬體",
-        "P_MODELS": "Open WebUI 靠本地模型和你自己的金鑰發光，這意味著你的硬體、你的設定。{appName} 給你 200 多個代管模型集於一把金鑰，用多少付多少，有<free>免費額度</free>，不用擁有 GPU。把任何 SDK 指向 <c>https://api.unorouter.com/v1</c>，程式碼原封不動。",
+        "P_MODELS": "Open WebUI 靠本地模型和你自己的金鑰發光，這意味著你的硬體、你的設定。{appName} 給你 200 多個代管模型集於一把金鑰，用多少付多少，有<free>免費額度</free>，不用擁有 GPU。把任何 SDK 指向 <c>{apiUrl}/v1</c>，程式碼原封不動。",
         "H_ONE_KEY": "助理、角色聊天，還有程式碼",
-        "P_ONE_KEY": "Open WebUI 是一個助理平台，不是角色客戶端。它的 Models 功能是一個助理 preset，一段帶工具和知識的系統提示，不是角色扮演角色；它沒有 lorebooks、personas、開場白或深度注入，而它程式碼裡的 Tavern 卡片解析器是沒被用到的死碼。{appName} 加上<post_unorouter_vs_sillytavern>一個真正的角色客戶端</post_unorouter_vs_sillytavern>、personas、lorebooks、presets 和卡片匯入，而且同一把金鑰還能跑編碼代理。一個帳號同時管助理聊天、角色聊天，還有你的開發通道。這就是一個自架助理搆不到的 2合1。",
+        "P_ONE_KEY": "Open WebUI 是一個助理平台，不是角色客戶端。它的 Models 功能是一個助理 preset，一段帶工具和知識的系統提示，不是角色扮演角色；它沒有 lorebooks、personas、開場白或深度注入，而它程式碼裡的 Tavern 卡片解析器是沒被用到的死碼。{appName} 加上<post_wanmo_vs_sillytavern>一個真正的角色客戶端</post_wanmo_vs_sillytavern>、personas、lorebooks、presets 和卡片匯入，而且同一把金鑰還能跑編碼代理。一個帳號同時管助理聊天、角色聊天，還有你的開發通道。這就是一個自架助理搆不到的 2合1。",
         "H_COST": "成本與額外開銷",
         "P_COST": "Open WebUI 跑起來免費，但你要擁有伺服器、更新，以及本地模型所需的硬體。{appName} 是用多少付多少，一個餘額，沒有基礎設施。除非你就是想要本地硬體推論，代管對你要求的更少，把時間算進去後往往也更省。",
         "H_VERDICT": "怎麼選",
@@ -1299,7 +1345,7 @@
         "METHOD": "我們如何查證：關於 Open WebUI 是一個助理平台、而非角色客戶端的說法，是對照它的原始碼查證的；它的角色卡解析器雖然在，卻沒被用到，而且沒有 lorebooks 或 personas。",
         "META_DESCRIPTION": "Open WebUI 是自架、Ollama 優先的聊天介面。{appName} 一把金鑰接上 200 多個託管模型，不需要基礎設施。"
       },
-      "UNOROUTER_VS_AGNAI": {
+      "WANMO_VS_AGNAI": {
         "TITLE": "{appName} vs Agnai：一樣的角色扮演深度，代管好，一把金鑰搞定",
         "DESCRIPTION": "Agnai 是一個開源角色扮演前端，它的亮點是真正的多人：好幾個真人和好幾個機器人共處一場聊天。{appName} 有託管的單人角色扮演深度，這裡金鑰就是帳號，而且還能跑編碼代理。",
         "AUTHOR": "{appName} 團隊",
@@ -1307,18 +1353,18 @@
         "H_HOSTED": "BYOK 自跑 vs 代管",
         "P_HOSTED": "Agnai 你要設定、餵引擎和金鑰，AI Horde、OpenAI、Claude，隨你挑。{appName} 是代管的：沒有引擎要接線、沒有金鑰要蒐集，因為金鑰就是帳號。你註冊完就開聊。想要 Agnai 的體驗又不想跨過設定那道坎，這就省掉了實實在在的一步。",
         "H_DEPTH": "一樣的角色扮演深度",
-        "P_DEPTH": "{appName} 帶有記憶書式的 lorebooks、情境、personas、presets、帶多個機器人的單人群組聊天，以及 <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> 卡片匯入，所以 Agnai 使用者喜歡的那份深度在這裡都有。我們的腳本在單人這一側走得更遠：一套完整的 CBS 巨集語言、Lua，還有一套 V2 觸發器系統，而 Agnai 的巨集比較輕，也沒有持久的 set-variable 腳本。如果你曾用記憶書和情境打造世界，同樣的形態在 {appName} 裡照樣行得通。",
+        "P_DEPTH": "{appName} 帶有記憶書式的 lorebooks、情境、personas、presets、帶多個機器人的單人群組聊天，以及 <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> 卡片匯入，所以 Agnai 使用者喜歡的那份深度在這裡都有。我們的腳本在單人這一側走得更遠：一套完整的 CBS 巨集語言、Lua，還有一套 V2 觸發器系統，而 Agnai 的巨集比較輕，也沒有持久的 set-variable 腳本。如果你曾用記憶書和情境打造世界，同樣的形態在 {appName} 裡照樣行得通。",
         "H_ONE_KEY": "一把金鑰同時管聊天和程式碼",
-        "P_ONE_KEY": "這是 Agnai 那種只管前端的範疇搆不到的 2合1：同一把跑你角色扮演的金鑰，透過 <c>https://api.unorouter.com/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號、一個餘額，角色扮演和編碼代理同在。",
+        "P_ONE_KEY": "這是 Agnai 那種只管前端的範疇搆不到的 2合1：同一把跑你角色扮演的金鑰，透過 <c>{apiUrl}/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號、一個餘額，角色扮演和編碼代理同在。",
         "H_COST": "成本與金鑰",
         "P_COST": "Agnai 免費，靠 AI Horde 的排隊、它自己的託管級距，或你自己每家供應商的付費金鑰。{appName} 是一個餘額橫跨 200+ 個模型，用多少付多少，額度不會過期，有<free>免費級距</free>，沒有排隊，也不用每家供應商各記一個錢包。",
         "H_VERDICT": "怎麼選",
-        "P_VERDICT": "想要一個開放、自跑、給一群人真正多人玩，還有免費 Horde 算力的角色扮演？Agnai 是那個選擇，而且它真的很擅長這件事。想要<post_unorouter_vs_risuai>更深的單人腳本</post_unorouter_vs_risuai>和 200+ 個託管模型，用一把還能跑你編碼代理的金鑰？那就是 {appName}。",
+        "P_VERDICT": "想要一個開放、自跑、給一群人真正多人玩，還有免費 Horde 算力的角色扮演？Agnai 是那個選擇，而且它真的很擅長這件事。想要<post_wanmo_vs_risuai>更深的單人腳本</post_wanmo_vs_risuai>和 200+ 個託管模型，用一把還能跑你編碼代理的金鑰？那就是 {appName}。",
         "CTA": "準備好試試這個 2合1 了嗎？<register>建立免費帳號</register>，或<chat>打開聊天</chat>。",
         "METHOD": "我們如何查證：這裡對 Agnai 的說法，包括它的多人群組聊天是一個我們比不上的真本事這一點，都是讀它自家的原始碼得來的，而不是它的行銷文案。",
         "META_DESCRIPTION": "Agnai 是以多人聊天見長的開源角色扮演前端。{appName} 提供託管的單人角色扮演深度，金鑰就是帳號，還能寫程式。"
       },
-      "UNOROUTER_VS_SPICYCHAT": {
+      "WANMO_VS_SPICYCHAT": {
         "TITLE": "{appName} vs SpicyChat：輕鬆上手，還加上深度、模型和程式碼",
         "DESCRIPTION": "SpicyChat 是一個零設定的角色扮演網站，它的記憶和上下文被關在付費級距後面。{appName} 保留了輕鬆的起步，但加上 200+ 個由你挑的模型、深度的 lorebooks，還有一把也能跑編碼代理的金鑰。",
         "AUTHOR": "{appName} 團隊",
@@ -1326,29 +1372,15 @@
         "H_EASE": "一樣輕鬆的起步",
         "P_EASE": "大家愛 SpicyChat 是因為它就是能用，沒有代理、沒有設定。{appName} 起步一樣：註冊完就開聊，有<free>免費額度</free>，金鑰就是帳號。你不用碰任何一個模型設定就能開始。",
         "H_DEPTH": "但想要時就有真正的深度",
-        "P_DEPTH": "SpicyChat 現在有了 lorebooks 和 Semantic Memory，但它的記憶級距和更大的上下文是付費升級（它的 True Supporter 級距，約每月 $15，才是 8K 視窗和圖像生成開始的地方）。{appName} 預設就給你 lorebooks、presets、personas、群組聊天、觸發器，還有 <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> 卡片匯入，上下文由你挑的模型決定，而不是由方案決定。開始時簡單，需要時有深度，沒有記憶付費牆。",
+        "P_DEPTH": "SpicyChat 現在有了 lorebooks 和 Semantic Memory，但它的記憶級距和更大的上下文是付費升級（它的 True Supporter 級距，約每月 $15，才是 8K 視窗和圖像生成開始的地方）。{appName} 預設就給你 lorebooks、presets、personas、群組聊天、觸發器，還有 <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> 卡片匯入，上下文由你挑的模型決定，而不是由方案決定。開始時簡單，需要時有深度，沒有記憶付費牆。",
         "H_MODELS": "由你挑模型",
         "P_MODELS": "SpicyChat 跑它自己的自家模型，較大的 SpicyXL 模型保留給付費級距。{appName} 跑 200+ 個橫跨主要供應商的模型，集於一把金鑰，用多少付多少，額度不會過期。每一場聊天都能在<post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay>文筆強的模型</post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay>和便宜耐用的模型之間切換，而不是接受網站接進去的那一個。",
         "H_ONE_KEY": "一把金鑰同時管聊天和程式碼",
-        "P_ONE_KEY": "這是 SpicyChat 無從回應的 2合1：同一把跑你角色扮演的金鑰，透過 <c>https://api.unorouter.com/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號同時管角色聊天和編碼代理。SpicyChat 是一個封閉的角色扮演網站，{appName} 是聊天、模型和程式碼，一把金鑰全包。",
+        "P_ONE_KEY": "這是 SpicyChat 無從回應的 2合1：同一把跑你角色扮演的金鑰，透過 <c>{apiUrl}/v1</c> 把 <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>、Cline 或 Codex 指向 200 多個模型。一個帳號同時管角色聊天和編碼代理。SpicyChat 是一個封閉的角色扮演網站，{appName} 是聊天、模型和程式碼，一把金鑰全包。",
         "H_VERDICT": "怎麼選",
         "P_VERDICT": "想要最簡單、什麼都不用學的無審查角色扮演網站，而且你不介意為更多記憶付級距費用？SpicyChat 就是那個。想要一樣輕鬆的起步，配上開放的模型選擇、預設就有的深度 lorebooks，還有一把也能寫程式的金鑰？那就是 {appName}。",
         "CTA": "準備好試試這個 2合1 了嗎？<register>建立免費帳號</register>，或<chat>打開聊天</chat>。",
         "META_DESCRIPTION": "SpicyChat 的記憶和上下文鎖在付費級距後。{appName} 一樣輕鬆上手，還有 200+ 個模型、深度世界書 和能寫程式的金鑰。"
-      },
-      "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
-        "TITLE": "如何把 {appName} 接上 Nevika",
-        "DESCRIPTION": "Nevika 接受任意 OpenAI 相容端點作為自訂代理。這裡給出一分鐘的設定流程、該挑哪個模型，以及大家最常撞到的兩個錯誤。",
-        "AUTHOR": "{appName} 團隊",
-        "INTRO": "<nevika>Nevika</nevika> 是一個帶長期記憶和上千個社群角色的 AI 角色扮演平台。它不代管模型，所以需要一個端點來送出提示詞。Nevika 做了一個 <setup>{appName} 設定頁面</setup>，base URL 已經預先填好，所以大約一分鐘就能完成。",
-        "H_STEPS": "設定流程",
-        "P_STEPS": "打開<setup>設定頁面</setup>，貼上你的 {appName} API 金鑰，模型清單就會直接從我們這邊載入。挑一個模型、儲存，然後給任意角色送訊息測試。base URL 已預先填成 <c>https://api.unorouter.com/v1</c>。同一把金鑰在 SillyTavern、RisuAI、Janitor.AI 和 Chub 裡同樣可用。",
-        "H_PICKING_A_MODEL": "該挑哪個模型",
-        "P_PICKING_A_MODEL": "做角色扮演時，<c>glm-5.2</c> 是個很穩的預設選擇：不需要特殊後綴就會推理，能撐住長場景，而且成本很低。<post_free_models_aggregated>免費模型</post_free_models_aggregated>拿來做第一次測試沒問題，但它們是共用的而且有速率限制，所以一旦某個故事對你重要起來，就換成付費的。",
-        "H_TROUBLESHOOTING": "如果出問題",
-        "P_TROUBLESHOOTING": "模型清單是空的，表示複製金鑰時帶到了多餘的空白。401 表示金鑰錯了或已被撤銷，重新產生一把即可。模型出現 404，表示名稱是手打的，而不是從清單裡挑的。<post_how_to_connect_any_llm_to_sillytavern>SillyTavern 設定指南</post_how_to_connect_any_llm_to_sillytavern>更詳細地說明了同樣的錯誤。",
-        "CTA": "準備好試試了嗎？<register>建立免費帳號</register>，或<models>瀏覽模型</models>。",
-        "META_DESCRIPTION": "Nevika 接受任意 OpenAI 相容端點作為自訂代理。一分鐘設定流程、該挑哪個模型，以及兩個最常見的錯誤。"
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "伺服器標籤現在能縮短你的免費模型等待時間",
@@ -1422,7 +1454,7 @@
         "H_FREE": "免費還是付費？",
         "P_FREE": "對大多數角色扮演來說，免費模型就夠用了。它們的限制在速度而不是品質：在 {appName} 上，同一個模型的兩則訊息之間大約要等一分鐘，換成另一個免費模型等待就會重新計算。想要不必等待的長時間對話，或想用 Claude 這類前沿模型時再付費。按用量付費代表你只在真正聊天的晚上花錢。",
         "H_SETUP": "如何設定",
-        "P_SETUP": "在 Janitor AI 中開啟 API Settings，新增一個設定，在 Proxy URL 貼上 <c>https://api.unorouter.com/v1/chat/completions</c>，在 Model Name 填入模型，例如 <c>deepseek-v4.1-flash-1017:free</c>，再填上你的金鑰。儲存後強制重新整理頁面。<janitor>Janitor AI 代理教學</janitor>會逐一說明每個欄位以及大家常遇到的錯誤。",
+        "P_SETUP": "在 Janitor AI 中開啟 API Settings，新增一個設定，在 Proxy URL 貼上 <c>{apiUrl}/v1/chat/completions</c>，在 Model Name 填入模型，例如 <c>deepseek-v4.1-flash-1017:free</c>，再填上你的金鑰。儲存後強制重新整理頁面。<janitor>Janitor AI 代理教學</janitor>會逐一說明每個欄位以及大家常遇到的錯誤。",
         "H_PICK": "該選哪一個",
         "P_PICK": "想要免費、模型好、沒有每日上限的角色扮演？選 {appName}。已經買了 OpenRouter 額度？那就繼續用。只用一個模型，每天聊好幾個小時？它的官方 API 或訂閱可能更便宜。不管選哪個，決定之前先用同一個角色試兩三個免費模型；模型之間的差異比代理之間的差異大得多。",
         "CTA": "準備好試試了嗎？<register>建立免費帳號</register>，然後依照<janitor>Janitor AI 代理教學</janitor>操作，或<models>瀏覽免費模型</models>。",
@@ -1430,7 +1462,7 @@
         "FAQ_1_Q": "Janitor AI 的代理是什麼？",
         "FAQ_1_A": "它是一個外部的相容 OpenAI 的 API，Janitor AI 會把你的對話送給它，而不是送給自己的模型。你在 API Settings 中填入 Proxy URL、模型名稱和 API 金鑰即可新增。",
         "FAQ_2_Q": "Janitor AI 有免費代理嗎？",
-        "FAQ_2_A": "有。{appName} 提供免費的 DeepSeek、GLM 以及 100 多個其他模型。代理 URL 是 https://api.unorouter.com/v1/chat/completions，選擇任何以 :free 結尾的模型即可。",
+        "FAQ_2_A": "有。{appName} 提供免費的 DeepSeek、GLM 以及 100 多個其他模型。代理 URL 是 {apiUrl}/v1/chat/completions，選擇任何以 :free 結尾的模型即可。",
         "FAQ_3_Q": "Janitor AI 角色扮演用哪個免費模型最好？",
         "FAQ_3_A": "在免費模型中，DeepSeek 和 GLM 系列最能遵循角色卡，長篇劇情也最連貫。用同一個角色試試 deepseek-v4.1-flash-1017:free 和 glm-5.3-flash:free，留下你喜歡的那個。"
       },
@@ -1445,17 +1477,17 @@
         "H_GET": "兩分鐘拿到金鑰",
         "P_GET": "<register>建立帳號</register>，最快的方式是用 Google、Discord 或 GitHub 登入。開啟 Tokens 頁面，複製你的 API 金鑰。設定就這樣：不用綁卡，不用儲值。這把金鑰適用於任何相容 OpenAI 的函式庫或用戶端。",
         "H_CALL": "用它呼叫 DeepSeek",
-        "P_CALL": "把 base URL 設為 <c>https://api.unorouter.com/v1</c>，把金鑰當作 Bearer token，再選一個免費的 DeepSeek 模型，例如在 <c>POST /v1/chat/completions</c> 上使用 <c>model: deepseek-v4.1-flash-1017:free</c>。串流輸出和工具呼叫的用法與 OpenAI API 完全相同，所以現有程式碼只需要改 base URL 和模型名稱。",
+        "P_CALL": "把 base URL 設為 <c>{apiUrl}/v1</c>，把金鑰當作 Bearer token，再選一個免費的 DeepSeek 模型，例如在 <c>POST /v1/chat/completions</c> 上使用 <c>model: deepseek-v4.1-flash-1017:free</c>。串流輸出和工具呼叫的用法與 OpenAI API 完全相同，所以現有程式碼只需要改 base URL 和模型名稱。",
         "H_LIMITS": "有哪些限制",
         "P_LIMITS": "免費模型每個帳號每個模型每分鐘約可請求一次。請求太快會收到帶 Retry-After 標頭的 HTTP 429：等待對應的時間，或改用另一個免費模型，每個模型都有各自的額度。<docs>文件</docs>列出了所有限制和錯誤碼。如果流量穩定，同一把金鑰上的付費 DeepSeek 模型起價約為每百萬輸入 token $0.16。",
         "H_USE": "在你的應用程式中使用",
         "P_USE": "同一把金鑰可用於 Cline、OpenCode 等編碼代理，可用於 <janitor>Janitor AI</janitor> 和 SillyTavern 的角色扮演，也能用在內建的<chat>聊天</chat>。不需要為每個應用程式或每個模型另外準備金鑰。",
         "CTA": "<register>取得免費金鑰</register>，並<models>查看目前有哪些 DeepSeek 模型免費</models>。",
-        "TLDR": "DeepSeek 官方 API 要付費。想免費用 DeepSeek，就建立 {appName} 帳號，複製 API 金鑰，在 https://api.unorouter.com/v1 呼叫以 :free 結尾的模型，例如 deepseek-v4.1-flash-1017:free。免費方案每個模型每分鐘約可請求一次。",
+        "TLDR": "DeepSeek 官方 API 要付費。想免費用 DeepSeek，就建立 {appName} 帳號，複製 API 金鑰，在 {apiUrl}/v1 呼叫以 :free 結尾的模型，例如 deepseek-v4.1-flash-1017:free。免費方案每個模型每分鐘約可請求一次。",
         "FAQ_1_Q": "DeepSeek API 是免費的嗎？",
         "FAQ_1_A": "在 DeepSeek 官方平台上不免費，它按 token 計費。{appName} 透過所有以 :free 結尾的模型 ID 免費提供 DeepSeek 模型。",
         "FAQ_2_Q": "如何免費取得 DeepSeek API 金鑰？",
-        "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 Tokens 頁面複製金鑰，搭配 base URL https://api.unorouter.com/v1 和一個免費 DeepSeek 模型使用即可。不需要信用卡。",
+        "FAQ_2_A": "用 Google、Discord 或 GitHub 註冊 {appName}，在 Tokens 頁面複製金鑰，搭配 base URL {apiUrl}/v1 和一個免費 DeepSeek 模型使用即可。不需要信用卡。",
         "FAQ_3_Q": "免費 DeepSeek API 有什麼限制？",
         "FAQ_3_A": "每個帳號每個模型每分鐘約一次請求。請求太快會收到帶 Retry-After 標頭的 HTTP 429；請等待，或改用另一個免費模型。"
       },
@@ -1468,7 +1500,7 @@
         "H_WHAT": "這個 AI API 有哪些免費內容",
         "P_WHAT": "所有以 <c>:free</c> 結尾的模型 ID 都不用錢。目前包括 100 多個聊天模型、約 30 個圖像模型、用於搜尋和 RAG 的嵌入模型，以及語音模型。免費算力來自許多供應商，所以清單會變動；<models>模型頁面</models>隨時顯示目前免費的模型。",
         "H_START": "免費 AI API 怎麼用：兩分鐘上手",
-        "P_START": "用 Google、Discord 或 GitHub <register>建立帳號</register>，在 Tokens 頁面複製金鑰，並把 base URL 設為 <c>https://api.unorouter.com/v1</c>。任何 OpenAI SDK 或相容用戶端都不需修改：用 <c>gemini-3.8-flash:free</c> 這類模型送出 <c>POST /v1/chat/completions</c> 即可。不需要信用卡。",
+        "P_START": "用 Google、Discord 或 GitHub <register>建立帳號</register>，在 Tokens 頁面複製金鑰，並把 base URL 設為 <c>{apiUrl}/v1</c>。任何 OpenAI SDK 或相容用戶端都不需修改：用 <c>gemini-3.8-flash:free</c> 這類模型送出 <c>POST /v1/chat/completions</c> 即可。不需要信用卡。",
         "H_IMAGE": "免費 AI 圖片生成 API",
         "P_IMAGE": "圖像模型使用同一把金鑰呼叫 <c>POST /v1/images/generations</c>。<c>flux-2-dev:free</c> 是不錯的起點，另外也有免費的動漫風格和寫實照片風格模型。你也可以不寫程式，直接在內建的<image>圖像工作室</image>裡試用。",
         "H_LIMITS": "免費 AI API 有什麼限制？",
@@ -1476,7 +1508,7 @@
         "H_PAID": "什麼時候該付費",
         "P_PAID": "當你需要穩定的吞吐量或頂級模型時再付費。到時同一把金鑰就能按 token 計費呼叫付費模型，最低儲值 $1 且永不過期，程式碼完全不用改。詳見<pricing>價格</pricing>。",
         "CTA": "<register>取得免費金鑰</register>，或<models>瀏覽免費模型</models>。",
-        "TLDR": "{appName} 是免費 AI API，在 https://api.unorouter.com/v1 用一把相容 OpenAI 的金鑰即可使用超過 150 個免費模型（聊天、圖像、嵌入和語音）。所有以 :free 結尾的模型都不用錢，每個模型每分鐘約可請求一次。",
+        "TLDR": "{appName} 是免費 AI API，在 {apiUrl}/v1 用一把相容 OpenAI 的金鑰即可使用超過 150 個免費模型（聊天、圖像、嵌入和語音）。所有以 :free 結尾的模型都不用錢，每個模型每分鐘約可請求一次。",
         "FAQ_1_Q": "有免費的 AI API 嗎？",
         "FAQ_1_A": "有。{appName} 透過一把相容 OpenAI 的金鑰免費提供超過 150 個模型。所有以 :free 結尾的模型 ID 都不用錢；用 Google、Discord 或 GitHub 註冊，不需信用卡。",
         "FAQ_2_Q": "有免費的 AI 圖片生成 API 嗎？",
@@ -1649,11 +1681,12 @@
       "Q5": "若供應商出問題會怎樣？",
       "A5": "{appName} 會跨多家供應商路由請求並自動容錯。若某家供應商被限流或故障，我們會透明地改向下一家健康的上游重試。",
       "Q6": "我可以退款嗎？",
-      "A6": "未使用的預付額度自購買起 7 天內可退款。退款請聯絡 {supportEmail}。",
-      "Q7": "我可以把它與 SillyTavern、RisuAI 或其他 OpenAI 相容的 AI 聊天用戶端一起使用嗎？",
-      "A7": "可以。每個方案都能在任意主流角色聊天用戶端中作為自訂的 OpenAI 相容來源使用。SillyTavern、Janitor.AI、RisuAI 和 Chub 在文件中各有一份設定指南。",
+      "A6": "退款資格、期限與申請方式請參閱退款政策。若有帳務問題，請聯絡 {supportEmail}。",
+      "Q7": "如何切換四個路由分組？ (default / discount / relay / temp)",
+      "A7": "自動路由會選擇目前可用且費用最低的公開分組。你可以在控制台為每把 API 金鑰指定分組與容錯順序，也可以用 X-Group 為單次請求指定分組。",
       "Q8": "對話或角色歷史可以保留多長？",
-      "A8": "{appName} 支援每個模型的完整脈絡視窗，Gemini 最高 100 萬 token，Claude 最高 20 萬 token。長篇角色對話和大型程式碼庫都能正常執行。"
+      "A8": "{appName} 支援每個模型的完整脈絡視窗，Gemini 最高 100 萬 token，Claude 最高 20 萬 token。長篇角色對話和大型程式碼庫都能正常執行。",
+      "TITLE": "Pricing & Billing FAQ"
     },
     "TIER": {
       "1": "入門版",
@@ -1673,7 +1706,58 @@
     "PLANS": {
       "STEP": "最超值"
     },
-    "DISCORD": "需要客製方案？在 Discord 上詢問"
+    "DISCORD": "需要客製方案？在 Discord 上詢問",
+    "FREE_BANNER": {
+      "TITLE": "Want to test your integration before topping up?",
+      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
+      "CTA": "Browse :free Models"
+    },
+    "BADGE": {
+      "ZERO_TRAIN": "Zero-Train",
+      "ZERO_TRAIN_SHORT": "Zero-Train"
+    },
+    "COMPARE": {
+      "OFFICIAL_LIST": "Official List",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "STANDARD_LIST": "Wanmo Standard",
+      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
+      "CACHE_SHORT": "Cache {price}"
+    },
+    "TIERS": {
+      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
+      "TITLE": "Match routing tiers to your workload with full transparency",
+      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
+      "DEFAULT": {
+        "NAME": "Standard Direct",
+        "BADGE": "OFFICIAL TIER",
+        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
+        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
+      },
+      "DISCOUNT": {
+        "NAME": "Discount Pool",
+        "BADGE": "BEST VALUE",
+        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
+        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
+      },
+      "RELAY": {
+        "NAME": "Resilient Relay",
+        "BADGE": "MULTI-NODE",
+        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
+        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
+      },
+      "TEMP": {
+        "NAME": "Elastic Burst",
+        "BADGE": "SPOT / BURST",
+        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
+        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
+      },
+      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
+      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
+      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
+      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
+      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
+      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+    }
   },
   "DOCS_INDEX": {
     "META": {
@@ -2009,28 +2093,6 @@
       "TS_1_DESC": "如果你另外指定了用於摘要的模型，請給它至少與主要模型一樣大的上下文視窗。",
       "TS_2_DESC": "若啟動時的 `/v1/models` 檢查失敗，請確認 `model.base_url` 以 `/v1` 結尾，且 `~/.hermes/.env` 中已設定 `OPENAI_API_KEY`。"
     },
-    "MCP": {
-      "META": {
-        "TITLE": "MCP 伺服器設定指南 | {appName}",
-        "DESCRIPTION": "用 unorouter-mcp 伺服器把任何 MCP 用戶端連到 {appName}。可搜尋模型目錄、查看價格並與任意模型對話。",
-        "KEYWORDS": "MCP 伺服器，Model Context Protocol，unorouter-mcp，{appName} MCP，Claude Desktop MCP，Claude Code MCP，模型目錄"
-      },
-      "BADGE": "MCP 伺服器",
-      "TITLE": "MCP 伺服器設定指南",
-      "SUBTITLE": "讓任何 MCP 用戶端即時使用 {appName}：搜尋模型目錄、查看價格、與任意模型對話。",
-      "OVERVIEW_DESC": "unorouter-mcp 是一個 npm 套件，以 stdio 方式執行 MCP 伺服器，在 MCP 註冊表中的名稱為 com.unorouter/mcp。它提供三個工具：search_models 篩選即時目錄並支援 free_only 選項，get_pricing 回傳每 100 萬 tokens 的美元定價，chat 則把提示送給任意模型。原始碼：github.com/0-don/unorouter-mcp。",
-      "STEP_1_TITLE": "取得 API 金鑰",
-      "STEP_1_DESC": "在 unorouter.com/token 建立金鑰。伺服器會讀取 UNOROUTER_API_KEY。UNOROUTER_BASE_URL 是選用的端點覆寫項。",
-      "STEP_2_TITLE": "把伺服器加入 Claude Desktop",
-      "STEP_2_DESC": "把這段設定加入 Claude Desktop 的設定檔。npx 會在首次執行時抓取 unorouter-mcp，不必事先安裝。",
-      "STEP_3_TITLE": "或在 Claude Code 中註冊",
-      "STEP_3_DESC": "一道指令即可連同金鑰註冊伺服器。",
-      "STEP_4_TITLE": "使用這些工具",
-      "STEP_4_DESC": "請你的用戶端去尋找模型、比較價格或送出提示。它會視需要呼叫 search_models、get_pricing 與 chat。任何支援 stdio 的 MCP 用戶端都可以。",
-      "GOTCHA_1": "帶 :free 後綴的模型不收費，每個模型大約限制每分鐘 1 次請求。",
-      "GOTCHA_2": "UNOROUTER_API_KEY 是必填的。只有要指向其他端點時才需要設定 UNOROUTER_BASE_URL。",
-      "GOTCHA_3": "支援註冊表的 MCP 用戶端可以用註冊表名稱 com.unorouter/mcp 安裝，而不必使用 npx 指令。"
-    },
     "SILLYTAVERN": {
       "META": {
         "TITLE": "SillyTavern 整合指南 | {appName}",
@@ -2092,7 +2154,7 @@
     "JANITOR_AI": {
       "META": {
         "TITLE": "Janitor AI 代理教學（2026）：免費 URL 與設定 | {appName}",
-        "DESCRIPTION": "URL：https://api.unorouter.com/v1/chat/completions。Janitor AI 免費 DeepSeek、GLM。",
+        "DESCRIPTION": "URL：{apiUrl}/v1/chat/completions。Janitor AI 免費 DeepSeek、GLM。",
         "KEYWORDS": "Janitor AI 免費代理, Janitor AI 代理 免費, Janitor AI 最好的免費代理, Janitor AI 代理 URL, Janitor AI 代理, Janitor AI 免費模型, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
@@ -2140,9 +2202,9 @@
       "FAQ_3_Q": "為什麼會出現「Too many requests」（429）？",
       "FAQ_3_A": "免費模型對每個帳號、每個模型的請求次數有限制，通常每分鐘一次。立刻重送沒有用：請等倒數結束，或改用其他免費模型。付費模型沒有每分鐘限制。",
       "FAQ_4_Q": "{appName} 的 Janitor AI 代理 URL 是什麼？",
-      "FAQ_4_A": "https://api.unorouter.com/v1/chat/completions。把包含 /v1/chat/completions 的完整 URL 貼到 Proxy URL 欄位，然後完全重新整理瀏覽器。",
+      "FAQ_4_A": "{apiUrl}/v1/chat/completions。把包含 /v1/chat/completions 的完整 URL 貼到 Proxy URL 欄位，然後完全重新整理瀏覽器。",
       "FAQ_5_Q": "Janitor AI 顯示「A network error occurred」或「failed to fetch」，該怎麼辦？",
-      "FAQ_5_A": "幾乎都是 Proxy URL 的問題。它必須完全是 https://api.unorouter.com/v1/chat/completions，不能有空格，而且 Janitor 的「Add /chat/completions」核取方塊必須保持關閉。儲存後按 Ctrl+Shift+R 強制重新整理。如果還是失敗，請確認 Model Name 與模型 id 完全相同。",
+      "FAQ_5_A": "幾乎都是 Proxy URL 的問題。它必須完全是 {apiUrl}/v1/chat/completions，不能有空格，而且 Janitor 的「Add /chat/completions」核取方塊必須保持關閉。儲存後按 Ctrl+Shift+R 強制重新整理。如果還是失敗，請確認 Model Name 與模型 id 完全相同。",
       "FAQ_6_Q": "為什麼 Janitor AI 顯示 401（Unauthorized）錯誤？",
       "FAQ_6_A": "API 金鑰缺少、輸入錯誤或已停用。請從 {appName} 的 API 金鑰頁面照原樣貼上金鑰，不要加上 Bearer 字樣，並在該頁面確認金鑰仍為啟用狀態。",
       "FAQ_7_Q": "為什麼 Janitor AI 顯示 403（Forbidden）錯誤？",
@@ -2197,7 +2259,7 @@
     "CHUB": {
       "META": {
         "TITLE": "Chub AI（Venus）反向代理設定：URL 與免費模型 | {appName}",
-        "DESCRIPTION": "在 Chub AI 中將{appName}設為反向代理：https://api.unorouter.com/v1/chat/completions。",
+        "DESCRIPTION": "在 Chub AI 中將{appName}設為反向代理：{apiUrl}/v1/chat/completions。",
         "KEYWORDS": "Chub AI, Venus AI, Chub 反向代理, {appName} Chub, AI 角色聊天, OpenAI 相容 API, Chub OpenAI 設定"
       },
       "BADGE": "Chub / Venus",
@@ -2298,7 +2360,7 @@
       "STEP_3_TITLE": "選用：Docker 環境變數",
       "STEP_3_DESC": "自架時：改在容器執行階段設定 OpenAI 的環境變數。",
       "TS_1_DESC": "若要在 {appName} 之外保留原生 OpenAI，請使用 Add Custom Provider，而不是 OpenAI 環境變數。",
-      "TS_2_DESC": "Provider ID 必須為小寫。unorouter 可用，UnoRouter 不可用。"
+      "TS_2_DESC": "Provider ID 必須為小寫。wanmo 可用，Wanmo 不可用。"
     },
     "ANYTHINGLLM": {
       "META": {
@@ -2458,7 +2520,6 @@
       "STEP_4_TITLE": "選擇模型",
       "STEP_4_DESC": "開啟模型選擇器並切換到新模型。轉接器會處理串流與工具呼叫。",
       "GOTCHA_1": "OpenCode 對相容 OpenAI 的 provider 並沒有即時模型探索功能。你想使用的每個模型，都必須以正確的 id 寫入 \"models\" 區塊。",
-      "GOTCHA_2": "不要把 provider 鍵直接命名為 \"unorouter\"。該 id 已存在於 models.dev 註冊表，OpenCode 會改用註冊表的清單而非你的清單，導致較新的模型不見。上面的 \"-live\" 後綴可以避開衝突。",
       "GOTCHA_3": "請使用 {appName} 目錄中正確的模型 id。移除複製貼上時附帶的 provider 前綴，若 id 帶有 :free 後綴則保留。",
       "GOTCHA_4": "自訂 provider 鍵若缺少 \"models\" 區塊，載入的模型數會是零，該 provider 會完全從選擇器中消失。"
     },
@@ -2589,30 +2650,6 @@
     },
     "COPY_LINK": "複製此章節的連結",
     "LINK_COPIED": "連結已複製",
-    "NEVIKA": {
-      "META": {
-        "TITLE": "Nevika 整合指南 | {appName}",
-        "DESCRIPTION": "把 Nevika 當作自訂代理連到 {appName}，用於 AI 角色扮演。在預先填好的設定頁貼上金鑰，再從清單中挑選一個模型，含免費模型。",
-        "KEYWORDS": "Nevika, Nevika 自訂代理, Nevika API 金鑰, {appName} Nevika, AI 角色扮演, 角色聊天"
-      },
-      "BADGE": "Nevika",
-      "TITLE": "Nevika 整合指南",
-      "SUBTITLE": "透過 Custom Proxy 設定把 {appName} 連接到 Nevika。",
-      "OVERVIEW_DESC": "Nevika 是具備長期記憶與數千個社群角色的 AI 角色扮演平台。它接受任何 OpenAI 相容端點作為自訂代理，並提供一個已預填基礎網址的 {appName} 設定頁面，你只要貼上金鑰並挑選模型。",
-      "STEP_1_TITLE": "取得你的 API 金鑰",
-      "STEP_1_DESC": "在主控台建立一把 {appName} API 金鑰並複製。請妥善保管，任何拿到金鑰的人都能花掉你的餘額。",
-      "STEP_2_TITLE": "打開 Nevika 設定頁面",
-      "STEP_2_DESC": "前往 nevika.eu/tutorial/custom-proxy/unorouter。Nevika 自己的 {appName} 頁面已經預填好基礎網址。",
-      "STEP_3_TITLE": "貼上你的金鑰",
-      "STEP_3_DESC": "把金鑰貼到 API Key 欄位。模型清單會從 {appName} 載入，你不必手動輸入模型名稱。",
-      "STEP_4_TITLE": "挑一個模型並測試",
-      "STEP_4_DESC": "從清單中挑一個模型並儲存，再到任一角色中送出訊息測試。",
-      "TS_1_DESC": "如果模型清單一直是空的，請檢查基礎網址是否以 /v1 結尾，以及金鑰有沒有多餘空白。",
-      "TS_2_DESC": "401 表示金鑰錯了或已被撤銷。重新產生一把金鑰再貼一次。",
-      "GOTCHA_1": "請從載入好的下拉選單挑選模型，而不是自己輸入。手打的名稱只要不完全相符就會回傳 404。",
-      "GOTCHA_2": "免費模型是共用的且有速率限制，比較適合測試而不是長時間的對話。故事重要時請換成付費模型。",
-      "GOTCHA_3": "在角色扮演情境中，glm-5.2 預設就會推理。加上 -thinking 只是固定它原本就有的行為。"
-    },
     "CURSOR": {
       "META": {
         "TITLE": "Cursor 設定指南 | {appName}",
@@ -2677,27 +2714,6 @@
       "STEP_4_DESC": "在 OpenAI Chat Model 節點上關閉 Use Responses API，讓它呼叫 Chat Completions，所有 {appName} 聊天模型都支援這個介面。",
       "GOTCHA_1": "OpenAI 應用程式節點的 Message a Model 操作一律呼叫 Responses API，而大多數 {appName} 模型不提供這個介面。請改用 AI Agent 或 Basic LLM Chain 搭配 OpenAI Chat Model。",
       "GOTCHA_2": "Web Search、File Search 和 Code Interpreter 等 OpenAI 內建工具需要 Responses API，在這裡無法使用。你連接到 AI Agent 節點的工具可在任何支援工具呼叫的模型上使用。"
-    },
-    "DIFY": {
-      "META": {
-        "TITLE": "Dify 設定指南 | {appName}",
-        "DESCRIPTION": "透過 Marketplace 外掛或 OpenAI-API-compatible 供應商把 Dify 連到 {appName}。加入金鑰與模型，啟用工具呼叫，即可在應用程式中使用。",
-        "KEYWORDS": "Dify，Dify 模型供應商，Dify OpenAI-API-compatible，Dify 外掛，Dify 自訂 LLM，{appName} Dify"
-      },
-      "BADGE": "Dify",
-      "TITLE": "Dify 設定指南",
-      "SUBTITLE": "透過市集外掛或以 OpenAI-API-compatible 模型的形式，把 {appName} 加入 Dify。",
-      "OVERVIEW_DESC": "Dify 提供兩種方式。{appName} 外掛只需要你的金鑰，並附帶現成的模型。OpenAI-API-compatible 供應商一次新增一個模型，每個模型各有自己的設定。",
-      "STEP_1_TITLE": "安裝 {appName} 外掛",
-      "STEP_1_DESC": "開啟 Plugins，在 Marketplace 中搜尋 {appName} 並安裝，或從它的市集頁面安裝。",
-      "STEP_2_TITLE": "加入金鑰",
-      "STEP_2_DESC": "開啟 Model Provider（依 Dify 版本位於 Settings 或 Integrations 下），找到 {appName} 並貼上你的 API 金鑰。若模型不在清單中，點選 Add Model 並輸入其 ID。",
-      "STEP_3_TITLE": "或使用 OpenAI-API-compatible",
-      "STEP_3_DESC": "改為安裝 OpenAI-API-compatible 供應商，在其卡片上點選 Add Model 並填寫以下欄位。為代理程式把 Function Call Type 設為 Tool Call，並且只為接受圖片的模型開啟 Vision Support。",
-      "STEP_4_TITLE": "設定預設模型",
-      "STEP_4_DESC": "在 Model Provider 右上角的 Default Models 中，選擇一個 {appName} 模型作為 System Reasoning Model，然後在你的應用程式中使用它。",
-      "GOTCHA_1": "只有工作區擁有者和管理員可以新增模型供應商。",
-      "GOTCHA_2": "OpenAI-API-compatible 供應商不會讀取模型清單，也不會偵測能力。請手動新增每個模型，並自行設定上下文大小與功能。"
     },
     "JAN": {
       "META": {
@@ -2783,6 +2799,7 @@
     }
   },
   "FOOTER": {
+    "SOURCE_CODE": "原始碼",
     "PRODUCT": "產品",
     "MODELS": "模型",
     "PRICING": "價格",
@@ -2958,20 +2975,17 @@
     "LAST_UPDATED": "最後更新：2026 年 10 月 14 日",
     "META": {
       "TITLE": "法律聲明 - {appName}",
-      "DESCRIPTION": "{appName} 的法律聲明：依據 § 5 DDG 載明服務提供者、地址、聯絡方式及增值稅識別號。",
-      "KEYWORDS": "法律聲明，impressum，{appName} 服務提供者，聯絡方式，增值稅識別號"
+      "DESCRIPTION": "{appName} 的營運主體及聯絡方式。",
+      "KEYWORDS": "法律聲明, 營運主體, {appName}"
     },
-    "INTRO": "本法律聲明載明 {appDomain} 的服務提供者。服務提供者為獨資經營，未於商業登記簿登記。",
-    "PROVIDER_TITLE": "依據 § 5 DDG 之資訊",
-    "PROVIDER_CONTENT": "{legalName}，以 {appName} 名義經營（獨資經營）\n{legalAddress}\nGermany",
+    "INTRO": "{appName} 的營運主體及聯絡方式。",
+    "PROVIDER_TITLE": "營運主體",
+    "PROVIDER_CONTENT": "{operator}",
+    "PROVIDER_PENDING": "營運主體資訊將在法務確認後公布。",
     "CONTACT_TITLE": "聯絡方式",
-    "CONTACT_CONTENT": "電子郵件：{supportEmail}\nDiscord：{discordUrl}",
+    "CONTACT_CONTENT": "{supportEmail}",
     "VAT_TITLE": "增值稅識別號",
-    "VAT_CONTENT": "依據德國《增值稅法》（UStG）§ 27a 之增值稅識別號：{vatId}",
-    "RESPONSIBLE_TITLE": "依據 § 18 第 2 項 MStV 之內容負責人",
-    "RESPONSIBLE_CONTENT": "{legalName}\n{legalAddress}\nGermany",
-    "DISPUTE_TITLE": "消費爭議處理",
-    "DISPUTE_CONTENT": "我們既不願意也無義務參與消費者調解機構的爭議處理程序。",
+    "VAT_CONTENT": "{vatId}",
     "CONTACT_FORM_LINK": "聯絡表單"
   },
   "MAIN": {
@@ -3073,7 +3087,8 @@
     "TOGGLE_COLUMNS": "顯示或隱藏欄位",
     "TOGGLE_THEME": "切換主題",
     "SWITCH_LANGUAGE": "切換語言",
-    "DRAG_TO_REORDER": "拖曳以重新排序"
+    "DRAG_TO_REORDER": "拖曳以重新排序",
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3138,7 +3153,8 @@
       "SENDING": "傳送中...",
       "RESEND": "重新發送",
       "RESEND_IN": "{seconds} 秒後可重寄",
-      "FAILED": "驗證碼傳送失敗"
+      "FAILED": "驗證碼傳送失敗",
+      "UNAVAILABLE": "驗證暫時無法使用，請稍後再試。"
     },
     "ENUM": {
       "ROOT": "Root",
@@ -3835,6 +3851,7 @@
       "ACTIVE": "啟用中",
       "EXPIRED": "已到期",
       "SUBSCRIBE_NOW": "立即訂閱",
+      "SUBSCRIBE_WITH": "使用{method}訂閱",
       "VALIDITY": "有效期",
       "MONTH": "月",
       "MONTHS": "個月",
@@ -3863,6 +3880,11 @@
     },
     "TOPUP": {
       "ACTUAL_PAYMENT": "實付金額",
+      "LANTU": "藍兔（微信支付）",
+      "SCAN_TO_PAY": "請用微信掃描 QR Code 付款",
+      "MIN_AMOUNT": "最低儲值金額 {amount}",
+      "VIEW_QUOTE": "查看報價",
+      "FETCHING_QUOTE": "正在取得報價…",
       "SAVE": "儲存",
       "CUSTOM_AMOUNT": "自訂金額",
       "PAY": "支付",
@@ -4488,7 +4510,7 @@
       "BASE_URL": "端點網址",
       "API_KEY": "API 金鑰",
       "TOKENIZER": "分詞器",
-      "PROXY": "透過 UnoRouter 中轉",
+      "PROXY": "透過 Wanmo 中轉",
       "PROXY_HINT": "僅在提供商封鎖來自瀏覽器的請求時才需要。否則請保持關閉：此時瀏覽器直接連線提供商。開啟後，請求和你的金鑰會經過我們的伺服器，但伺服器從不儲存它們。",
       "TOKENIZER_AUTO": "自動（依名稱比對）",
       "TOKENIZER_CL100K": "GPT（cl100k）",
@@ -4536,7 +4558,7 @@
       "MODEL_SETTINGS": "模型設定",
       "MANAGE": "管理提供商",
       "ADVANCED": "進階",
-      "RETRY_PROXY": "透過 UnoRouter 重試"
+      "RETRY_PROXY": "透過 Wanmo 重試"
     },
     "JS_PLUGIN": {
       "TITLE": "外掛",
@@ -4556,7 +4578,7 @@
       "SCRIPT": "程式碼",
       "SCRIPT_PLACEHOLDER": "uno.registerHandler('output', (text) => text.toUpperCase());",
       "SCRIPT_HINT": "在沙箱中執行，無法存取你的對話、檔案或 Cookie。網路請求會透過主程式轉送。",
-      "SUMMARY_UNO": "UnoRouter 外掛，已啟用",
+      "SUMMARY_NATIVE": "Wanmo 外掛，已啟用",
       "SUMMARY_JANITOR": "JanitorAI 指令碼，已啟用",
       "SUMMARY_PERCHANCE": "Perchance 角色程式碼，已啟用",
       "SUMMARY_DISABLED": "已停用",
@@ -4584,7 +4606,7 @@
     "DISCORD_CTA": "需要預設或遇到問題？在 Discord 上提問",
     "TRUNCATED_BEFORE_TEXT": "模型仍在思考時就達到了輸出上限，因此沒有寫出回覆。請提高最大權杖數，或關閉該模型的推理。",
     "LOCAL_ONLY_NOTICE": "你的對話留在這台裝置上。我們看不到，也不保留副本，所以請自己做好備份。",
-    "DB_HELD": "另一個分頁或剛關閉的頁面仍佔用著本機資料庫，因此無法載入聊天。請關閉其他 UnoRouter 分頁，或結束瀏覽器後重新開啟，然後再試一次。",
+    "DB_HELD": "另一個分頁或剛關閉的頁面仍佔用著本機資料庫，因此無法載入聊天。請關閉其他 Wanmo 分頁，或結束瀏覽器後重新開啟，然後再試一次。",
     "DB_HELD_DOWNLOAD": "下載原始資料庫檔案",
     "DB_EMPTIED": "你的聊天沒有載入：這台裝置上原本有聊天，但本機資料庫開啟時是空的。繼續後，請依序開啟工具、資料庫、匯入 SQLite 檔案，還原你最新的備份。如果是你自己刪除了所有內容，直接繼續即可。",
     "DB_EMPTIED_CONTINUE": "以空資料庫繼續",
@@ -5003,8 +5025,8 @@
     "CARD_IMPORT_UNSUPPORTED": "暫不支援該站點。在 Discord 上告訴我們，我們會看看。",
     "CARD_IMPORT_FETCH_FAILED": "無法下載該角色，請重試。",
     "PRESET_RISUP": "RisuAI 會把 .risup 檔案打亂，只有 RisuAI 讀得懂。請在 RisuAI 中將預設匯出為 JSON，再匯入該檔案。",
-    "PRESET_NOT_JSON": "這個檔案不是我們能讀取的預設。預設是從 unorouter、SillyTavern 或 RisuAI 匯出的 JSON 檔案。",
-    "PRESET_UNRECOGNIZED": "這段 JSON 看起來不像預設。請從 unorouter、SillyTavern 或 RisuAI 重新匯出。",
+    "PRESET_NOT_JSON": "這個檔案不是我們能讀取的預設。預設是從 Wanmo、SillyTavern 或 RisuAI 匯出的 JSON 檔案。",
+    "PRESET_UNRECOGNIZED": "這段 JSON 看起來不像預設。請從 Wanmo、SillyTavern 或 RisuAI 重新匯出。",
     "CARD_IMPORT_LOREBOOK_PRIVATE": "作者將這些世界書設為私密，因此無法下載",
     "CARD_IMPORT_SCRIPTS_PRIVATE": "作者將這些腳本設為私密，因此無法匯入。已盡可能將其效果還原到世界書中",
     "UNEXPECTED_ERROR": "發生未預期的錯誤",
@@ -6280,7 +6302,7 @@
     "INDEX": {
       "META": {
         "TITLE": "{appName} API 文件：金鑰、基礎 URL 與限制",
-        "DESCRIPTION": "取得 {appName} API 金鑰，設定基礎 URL https://api.unorouter.com/v1，送出第一個請求。含價格、限制與計費。",
+        "DESCRIPTION": "取得 {appName} API 金鑰，設定基礎 URL {apiUrl}/v1，送出第一個請求。含價格、限制與計費。",
         "KEYWORDS": "{appName} API，快速上手，速率限制，錯誤碼，帳務，定價，免費模型"
       },
       "TITLE": "平台指南",
@@ -6666,7 +6688,7 @@
       "LEVEL_REWARD_CELL": "{amount} 美元",
       "H_INVITES": "邀請成員",
       "P_INVITES_1": "邀請歸屬取決於新成員使用了哪個連結。Discord 會在加入時把該邀請碼告訴機器人，機器人再支付給建立者。",
-      "P_INVITES_VANITY": "自訂網址連結（discord.gg/unorouterai）沒有建立者，因此透過它加入的邀請永遠不會計入。請建立你自己的邀請連結。",
+      "P_INVITES_VANITY": "自訂網址連結沒有建立者，因此透過它加入的邀請永遠不會計入。請建立你自己的邀請連結。",
       "P_INVITES_2": "在伺服器名稱或任一頻道上按右鍵，選擇「邀請加入頻道」（在伺服器上則是「邀請朋友」）。在對話框中開啟「編輯邀請連結」，設定為永不過期、使用次數不限，然後複製。",
       "ALT_INVITE_MENU": "以「邀請加入頻道」為醒目標示的 Discord 右鍵選單",
       "P_INVITES_3": "還有兩種情況不計酬：離開後重新加入，以及一次加入同時能由你的兩個連結解釋。收錄站機器人的連結永遠不會計入。"
@@ -6724,7 +6746,7 @@
     "PUSH_PROMPT_DESCRIPTION": "即使關閉此分頁，也能收到降價與可用性提醒。",
     "PUSH_PROMPT_CONFIRM": "開啟",
     "PUSH_PROMPT_CANCEL": "暫不",
-    "PUSH_IOS_HINT": "在 iPhone 或 iPad 上，請先將 UnoRouter 加入主畫面（分享，然後加入主畫面），再於安裝的應用程式中開啟通知。",
+    "PUSH_IOS_HINT": "在 iPhone 或 iPad 上，請先將 Wanmo 加入主畫面（分享，然後加入主畫面），再於安裝的應用程式中開啟通知。",
     "EVENT": {
       "MODEL_ONLINE": "{model} 已恢復上線",
       "MODEL_ONLINE_BODY": "已重新可用，費率 {ratio}x",

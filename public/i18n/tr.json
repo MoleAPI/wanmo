@@ -40,7 +40,10 @@
       "CTA_PRIMARY": "Başla",
       "CTA_SECONDARY": "Modelleri Görüntüle",
       "SEO_HEADING": "Tüm yapay zeka modelleri için tek API anahtarı, ücretsiz modeller dahil",
-      "TITLE_END": "."
+      "TITLE_END": ".",
+      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "ENDPOINT_LABEL": "API BASE",
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {
       "MODELS": "Modeller",
@@ -222,7 +225,9 @@
       "SECONDARY": "Entegrasyonlara Göz At",
       "CHAT": "Sohbeti aç",
       "DISCORD": "Discord",
-      "TITLE_END": "?"
+      "TITLE_END": "?",
+      "PRICING": "Inspect Live Pricing",
+      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
     },
     "META": {
       "TITLE": "{appName}: Ücretsiz Janitor AI proxy'si, tüm yapay zeka modelleri için tek anahtar",
@@ -236,9 +241,94 @@
       "Q2": "{appName} güvenli mi?",
       "A2": "{appName} sohbet uygulamasındaki sohbetler sunucularımızda değil, tarayıcınızda saklanır. Bazı sağlayıcılar girdileri saklar veya onlarla model eğitir; bu sağlayıcılarda, herhangi bir istek onlara ulaşmadan önce bir bildirim görürsünüz ya da sağlayıcı başına bir kez onay verirsiniz. Kodun tamamı açık kaynaktır.",
       "Q3": "{appName} Janitor AI ile nasıl kullanılır?",
-      "A3": "Bir API anahtarı oluşturun, Janitor AI içinde Proxy URL alanına https://api.unorouter.com/v1/chat/completions adresini yapıştırın, ücretsiz bir model seçin ve sayfayı önbelleği temizleyerek yenileyin. Janitor AI rehberi her alanı tek tek anlatır.",
+      "A3": "Bir API anahtarı oluşturun, Janitor AI içinde Proxy URL alanına {apiUrl}/v1/chat/completions adresini yapıştırın, ücretsiz bir model seçin ve sayfayı önbelleği temizleyerek yenileyin. Janitor AI rehberi her alanı tek tek anlatır.",
       "Q4": "{appName} çöktü mü?",
-      "A4": "Genellikle hayır: ücretsiz bir model yanıt vermeyi bıraktığında, o modelin tüm sağlayıcıları birkaç dakikalığına meşguldür. Başka bir ücretsiz modele geçin veya her modeli canlı gösteren durum sayfasına bakın."
+      "A4": "Genellikle hayır: ücretsiz bir model yanıt vermeyi bıraktığında, o modelin tüm sağlayıcıları birkaç dakikalığına meşguldür. Başka bir ücretsiz modele geçin veya her modeli canlı gösteren durum sayfasına bakın.",
+      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
+      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
+      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
+      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
+      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
+      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
+      "Q8": "What happens if an upstream provider rate-limits or goes down?",
+      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
+      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
+      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
+      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
+      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+    },
+    "TERMINAL": {
+      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
+      "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
+      "STATE_ACTIVE": "ACTIVE",
+      "STATE_STANDBY": "STANDBY",
+      "STATE_FALLBACK": "FALLBACK",
+      "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
+      "CAP_BILLING": "BILLING",
+      "CAP_VERIFY": "VERIFY"
+    },
+    "TRUST_BAR": {
+      "ITEM_1": "Genuine :free tier · No card required",
+      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
+      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
+      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
+      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
+    },
+    "PRICING_PREVIEW": {
+      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
+      "TITLE": "Start free. Pay per token. Control cost by route.",
+      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "FREE_TITLE": ":free Tier",
+      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
+      "PAYG_TITLE": "Pay-as-You-Go",
+      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
+      "TIERS_TITLE": "4-Tier Elastic Routing",
+      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
+      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
+      "COL_MODEL": "Model",
+      "COL_CACHE": "Cache Read",
+      "COL_POLICY": "Data Policy",
+      "CTA_ALL": "View Full Live Pricing",
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+    },
+    "PROTOCOLS": {
+      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
+      "TITLE": "Native protocols. Ready for your daily stack.",
+      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+    },
+    "AGENT_PROMPT": {
+      "KICKER": "AGENT-READY // LLMS.TXT",
+      "TITLE": "Hand our llms.txt to your coding agent",
+      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
+      "CTA_COPY": "Copy Agent Prompt",
+      "CTA_VIEW": "Inspect /llms.txt"
+    },
+    "TRUST_ARCH": {
+      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
+      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
+      "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
+      "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
+      "CARD2_TITLE": "Per-Key Spend Caps & Scoped Routing",
+      "CARD2_DESC": "Issue isolated API keys per project, teammate, or autonomous agent with hard budget limits, model allowlists, and pinned routing groups to stop runaway loops.",
+      "CARD3_TITLE": "Wanmo Zero-Training Pledge & Upstream Transparency",
+      "CARD3_DESC": "Wanmo never trains on your prompts or completions and encrypts traffic with TLS 1.3. Upstream provider retention and training policies are surfaced per model with explicit opt-out controls.",
+      "CARD4_TITLE": "Public Open Source & Live Verification",
+      "CARD4_DESC": "Both frontend (MoleAPI/wanmo) and gateway (MoleAPI/wanmo-api) are public GitHub repositories. Verify live model health on /status or run deterministic probes in /ai-api-model-tester.",
+      "LINK_STATUS": "Inspect live status & 7-day telemetry (/status)",
+      "LINK_TESTER": "Launch Model Authenticity Tester"
+    },
+    "CLIENTS": {
+      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
+      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
+      "VIEW_ALL": "All 30+ setup guides",
+      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
+      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
+      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
+      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
+      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
     }
   },
   "MODELS": {
@@ -275,7 +365,11 @@
       "AGE_1Y": "1 yıl",
       "PRICING": "Fiyatlandırma",
       "HIDE_FREE": "Ücretsiz modelleri gizle",
-      "DISCOUNTED_ONLY": "Yalnızca indirimli modeller"
+      "DISCOUNTED_ONLY": "Yalnızca indirimli modeller",
+      "TIER_GROUP": "Routing Tier Filter",
+      "TIER_ALL": "All / Best",
+      "FREE_ONLY": "Free Only :free",
+      "DISCOUNT_CHIP": "Discounted"
     },
     "DETAIL": {
       "DESCRIPTION": "Açıklama",
@@ -435,7 +529,8 @@
       "FLAT_NO_PARAMS": "Çağrı başına sabit fiyat. Boyut, kalite ve diğer parametreler bu varyantta desteklenmez.",
       "UPTIME": "Çalışma",
       "SUCCESS_RATE": "Başarı",
-      "LATENCY": "Gecikme"
+      "LATENCY": "Gecikme",
+      "CACHE_READ": "Cache Read"
     },
     "COMPARE": {
       "BADGE": "Karşılaştır",
@@ -644,20 +739,6 @@
         "CTA": "Ayrıntılar için <guide>özel sağlayıcılar rehberini</guide> oku ya da <chat>sohbeti aç</chat> ve dene. Çalışmayan bir sağlayıcı mı var? <discord>Discord</discord>'da bize haber ver.",
         "META_DESCRIPTION": "{appName} sohbetinde kendi OpenAI uyumlu sağlayıcının görsel ve video modellerini seç: tarayıcından üretilen ve cihazına kaydedilen görseller ve videolar."
       },
-      "QRONOS_JOINS_PARTNERS": {
-        "TITLE": "Qronos, {appName} ortaklarına katıldı",
-        "DESCRIPTION": "Qronos AI, LLM ağ geçidini {appName} üzerinde çalıştırıyor ve yapay zeka rol yapma ile hikaye anlatımı için bir Discord topluluğu yürütüyor. Kim olduklarını ve ortaklık programımızın nasıl işlediğini anlatıyoruz.",
-        "AUTHOR": "{appName} ekibi",
-        "INTRO": "<qronos>Qronos AI</qronos>, yeni ortaklık programımızdaki ilk proje. İşte kim oldukları ve {appName} üzerine kurulu her projenin nasıl katılabileceği.",
-        "H_WHO": "Qronos kimdir",
-        "P_WHO": "Qronos AI, geliştiricilere Claude, GPT, DeepSeek ve MiniMax gibi modeller için OpenAI ve Anthropic uyumlu tek bir uç nokta sunuyor ve bunu {appName} üzerinde çalıştırıyor. API'nin yanında ekip, yapay zeka rol yapma, hikaye anlatımı ve karakter oluşturma için <qronos_discord>bir Discord topluluğu</qronos_discord> yürütüyor; orada yapay zeka karakterleriyle sohbet edebilir, kendi karakterini oluşturabilir ve diğer yazarlarla tanışabilirsin.",
-        "H_PARTNERS": "Ortaklık programımız",
-        "P_PARTNERS": "Ortaklar, {appName} üzerinde çalışan projeler, uygulamalar, botlar ve topluluklardır; her birini listelemeden önce kontrol ediyoruz. Ortaklar <discord>Discord</discord> sunucumuzun ortaklar kanalında kendi gönderilerini, Partner rolünü ve bunun gibi bir tanıtım alır. Karşılığında kendi taraflarında {appName}'dan bahsederler. {appName} erişiminin yeniden satışı onayımızla ve yalnızca ücretli modeller için serbesttir. Ücretsiz modeller asla yeniden satılmaz.",
-        "H_APPLY": "Nasıl başvurulur",
-        "P_APPLY": "{appName} üzerinde bir şey mi geliştiriyorsun? Bize <discord>Discord</discord> üzerinden projenin adı ve bağlantısı, ne yaptığı ve {appName}'ı nasıl kullandığı, {appName} kullanıcı adın ve yaklaşık kullanıcı sayınla yaz.",
-        "CTA": "Qronos'u denemek ister misin? <qronos>qronos.me</qronos> adresini ziyaret et ya da <qronos_discord>Discord sunucularına</qronos_discord> katıl. {appName}'da yeni misin? <register>Hesap oluştur</register> ya da <models>modellere göz at</models>.",
-        "META_DESCRIPTION": "Qronos AI, LLM ağ geçidini {appName} üzerinde çalıştırıyor ve rol yapma ile hikaye anlatımı için Discord topluluğu yürütüyor. Ortaklık programı da burada."
-      },
       "WHERE_YOUR_REQUESTS_GO": {
         "TITLE": "İsteklerin nereye gidiyor: sağlayıcı etiketleri, görsel işaretleme ve gizlilik güncellemeleri",
         "DESCRIPTION": "Her model sayfası artık her sağlayıcının nerede bulunduğunu gösteriyor ve AB veri koruma güvencesi olmayan ülkeleri işaretliyor. Etiketlerin ne anlama geldiğini, rotanı nasıl seçeceğini ve başka nelerin değiştiğini burada bulabilirsin.",
@@ -686,7 +767,7 @@
         "H_WHAT_HAPPENED": "Ne oldu",
         "P_WHAT_HAPPENED": "LoreLLM, LoreBary'nin kendi modeli; destekçilerinin katkılarıyla çalışıyor ve LoreBary topluluğu için yapılmış. Topluluğumuzdan biri iyi niyetle bize kendi LoreBary hesabının anahtarını verdi, biz de LoreBary'nin şartlarını okumadan onu ücretsiz bir model olarak ekledik. 25-29 Eylül arasında 1.275 isteğe yanıt verdi. Bunun için hiç ücret almadık ve hiçbir şey kazanmadık. LoreBary bize haber verdiğinde aynı sabah kaldırdık ve özür diledik. Anahtar bizim tarafımızda silindi.",
         "H_THEIR_DECISION": "LoreBary'nin engeli",
-        "P_THEIR_DECISION": "Ardından LoreBary, {appName}'ı sitesinde proxy olarak engelledi. Bu onların kararı ve saygı duyuyoruz. Engeli aşmanın yollarını önermeyeceğiz ve yazılı izinleri olmadan hiçbir LoreBary modelini bir daha listelemeyeceğiz. {appName}'ı JanitorAI'da LoreBary üzerinden kullanıyorsan, JanitorAI'ı {appName} anahtarınla doğrudan <c>https://api.unorouter.com/v1/chat/completions</c> adresine yönlendir ya da doğrudan {appName}'da sohbet et.",
+        "P_THEIR_DECISION": "Ardından LoreBary, {appName}'ı sitesinde proxy olarak engelledi. Bu onların kararı ve saygı duyuyoruz. Engeli aşmanın yollarını önermeyeceğiz ve yazılı izinleri olmadan hiçbir LoreBary modelini bir daha listelemeyeceğiz. {appName}'ı JanitorAI'da LoreBary üzerinden kullanıyorsan, JanitorAI'ı {appName} anahtarınla doğrudan <c>{apiUrl}/v1/chat/completions</c> adresine yönlendir ya da doğrudan {appName}'da sohbet et.",
         "H_WHAT_CHANGED": "Neyi değiştirdik",
         "P_WHAT_CHANGED": "Artık her yeni sağlayıcı, ücretsiz olsun ya da olmasın, yayına girmeden önce şartlarına göre kontrol ediliyor. Birinin bize verdiği anahtar onun hesabıdır, paylaşılacak bir kaynak değil. Yazılı izin yoksa model de yok.",
         "H_YOUR_DATA": "Senin hakkında ne saklıyoruz",
@@ -730,7 +811,7 @@
         "H_RANKING": "Kısa özet",
         "P_RANKING": "4.8 birinci, 4.6 ikinci, 4.7 sonuncu. 4.7'yi kullanan hiç kimse şaşırmadı. Asıl sürpriz, 4.6 ile 4.8'in neredeyse zıt olması: birinin iyi yaptığı şeyde diğeri geri kalıyor. 4.6'da duygu var, 4.8'de itici güç var. Hayal, ikisinin tek bir sürümde toplanması, ki bu aslında Opus 5 demek, ama 5 burada kapsam dışı.",
         "H_MEMORY": "Bellek",
-        "P_MEMORY": "4.7 en zayıfıydı: sahne ortasında ayrıntıları unutuyor ve dürtüklenmeye ihtiyaç duyuyordu. 4.6 ipin ucunu çok daha iyi tuttu. 4.8 daha da ileri gitti ve belleği karakterde ifade etti; bir geri çağırmada olguyu sadece tekrar etmek yerine ruh halini ve söyleyişi değiştirdi. Örnek: baştaki bir replik, “Ben senin arkanı kollarım, sen de benimkini, o yüzden biri yolumuza çıkarsa Tanrı bizi affetsin. Anlaştık mı, ortak?”, çok sonra bir kavganın ardından geri geldi; iki karakter de sınırında, nefes nefese. Yanıt: “Hey. Bu iş bitince, yani şu öfke nöbetin bitince ve o lanet aklını başına toplayınca, hadi eve gidip yine UnoRouter'a oy verelim. Birlikte. Her zamanki gibi.” Sessizlik. “Anlaştık mı, ortak?” 4.8 bu geri çağırmayı bir sorgulama olarak değil, bir karakter anı olarak sundu.",
+        "P_MEMORY": "4.7 en zayıfıydı: sahne ortasında ayrıntıları unutuyor ve dürtüklenmeye ihtiyaç duyuyordu. 4.6 ipin ucunu çok daha iyi tuttu. 4.8 daha da ileri gitti ve belleği karakterde ifade etti; bir geri çağırmada olguyu sadece tekrar etmek yerine ruh halini ve söyleyişi değiştirdi. Örnek: baştaki bir replik, “Ben senin arkanı kollarım, sen de benimkini, o yüzden biri yolumuza çıkarsa Tanrı bizi affetsin. Anlaştık mı, ortak?”, çok sonra bir kavganın ardından geri geldi; iki karakter de sınırında, nefes nefese. Yanıt: “Hey. Bu iş bitince, yani şu öfke nöbetin bitince ve o lanet aklını başına toplayınca, hadi eve gidip yine Wanmo'a oy verelim. Birlikte. Her zamanki gibi.” Sessizlik. “Anlaştık mı, ortak?” 4.8 bu geri çağırmayı bir sorgulama olarak değil, bir karakter anı olarak sundu.",
         "H_EMOTIONAL": "Duygusal derinlik ile itici güç karşılaştırması",
         "P_EMOTIONAL": "Asıl ayrım burada. 4.6 duygusal olarak derin ve şiirsel; ifadeleri ve jestleri katman katman ekliyor ve karakterin OC mi yoksa kanon mu olduğuna göre uyum sağlıyor. Ama oyalanıyor: duyguya gömülüp kalıyor ve sahneyi nadiren ileri taşıyor, böylece her anı sen sürüklüyorsun. 4.8 tam tersi. Kendiliğindenliğiyle, bağımsız ve insansı yapısıyla bizi şaşırttı, eski ChatGPT havasından eser yok, ve sahneyi kendi başına ilerletiyor. Bedeli derinlik: duygusal yazımı daha sığ ve daha pragmatik. İkisini puanladığında, 4.6'nın kalbini 4.8'in inisiyatifiyle bir arada istiyorsun.",
         "H_CREATIVE": "Yaratıcı yazım",
@@ -740,7 +821,7 @@
         "CTA": "Kendin denemek ister misin? <register>Ücretsiz hesap oluştur</register> ya da <chat>sohbeti aç</chat> ve <post_claude_authenticity>Opus sürümleri</post_claude_authenticity> arasında tek bir yerden geçiş yap.",
         "META_DESCRIPTION": "{appName} üzerinde Claude Opus 4.8, 4.6 ve 4.7 rol yapmada sıralandı: bellek, duygu derinliği, itici güç, yaratıcılık. 4.8 birinci, 4.6 da 4.7'yi geçiyor."
       },
-      "UNOROUTER_VS_MEGALLM": {
+      "WANMO_VS_MEGALLM": {
         "TITLE": "{appName} vs MegaLLM: aynı kodlama ağ geçidi, artı bir sohbet istemcisi",
         "DESCRIPTION": "MegaLLM, kodlama ajanları için popüler bir öncü model ağ geçididir. {appName} aynı işi yapar ve dahili bir sohbet ve karakter istemcisi ekler. Fark, yalnızca kod mu yazdığınız yoksa sohbet edecek bir yer de mi istediğinizdir.",
         "AUTHOR": "{appName} ekibi",
@@ -752,13 +833,13 @@
         "H_CHAT": "MegaLLM'de olmayan",
         "P_CHAT": "MegaLLM başsızdır: bir API ve bir panel, sohbet edilecek yer yok. {appName} <chat>yerleşik bir sohbet ve karakter istemcisi</chat> ekler (persona, lorebook, preset, SillyTavern kart içe aktarımı) ve aynı anahtar SillyTavern, Janitor.AI ya da Chub'a oturur. Kod ajanınızı süren anahtar, gerçek bir karakter sohbetini de yürütür.",
         "H_MIGRATE": "Geçiş tek satır",
-        "P_MIGRATE": "MegaLLM gibi {appName} de <post_what_is_an_llm_gateway>OpenAI uyumlu</post_what_is_an_llm_gateway>dur. İstemcinizi <c>https://api.unorouter.com/v1</c> adresine yönlendirin ve kodunuzu koruyun. Aynı anahtar sohbet tarafına da ulaşır, dolayısıyla ikinci bir hesap yoktur.",
+        "P_MIGRATE": "MegaLLM gibi {appName} de <post_what_is_an_llm_gateway>OpenAI uyumlu</post_what_is_an_llm_gateway>dur. İstemcinizi <c>{apiUrl}/v1</c> adresine yönlendirin ve kodunuzu koruyun. Aynı anahtar sohbet tarafına da ulaşır, dolayısıyla ikinci bir hesap yoktur.",
         "H_VERDICT": "Nasıl seçilir",
         "P_VERDICT": "Yalnızca kod yazıyor ve token maliyetine göre ayarlanmış yalın bir sınır model ağ geçidi mi istiyorsunuz? MegaLLM sağlamdır. Kod ajanlarınızı ve yerleşik bir sohbet istemcisini aynı bakiyeden süren, daha geniş kataloglu tek bir anahtar mı istiyorsunuz? İşte o {appName}.",
         "CTA": "Ağ geçidini ve sohbeti tek arada mı istiyorsun? <register>Ücretsiz hesap oluştur</register> ya da <models>modellere göz at</models>.",
         "META_DESCRIPTION": "MegaLLM, kodlama ajanları için popüler bir öncü model ağ geçididir. {appName} aynı işi yapar ve dahili bir sohbet ve karakter istemcisi ekler."
       },
-      "UNOROUTER_VS_PORTKEY": {
+      "WANMO_VS_PORTKEY": {
         "TITLE": "{appName} ile Portkey karşılaştırması: AI ağ geçidi mi, tam bir LLMOps platformu mu",
         "DESCRIPTION": "Portkey; gözlemlenebilirlik, koruma bariyerleri ve yönetişim sunan kurumsal bir LLMOps platformudur. {appName} ise dahili sohbet istemcisi olan, daha sade barındırılan bir ağ geçididir. Seçim, gerçekte ne kadar platforma ihtiyaç duyduğunuza bağlıdır.",
         "AUTHOR": "{appName} ekibi",
@@ -766,7 +847,7 @@
         "H_AUDIENCE": "Her biri kimin için",
         "P_AUDIENCE": "Portkey, LLM özelliklerini ölçekli yayınlayan platform ekiplerini hedefler. Değeri denetim düzlemidir: loglar, metrikler, bütçeler, prompt yönetimi, guardrail'ler ve role dayalı erişim; ağ geçidini 2026'da Apache 2.0 altında açık kaynak yaptı ve o yıl nisanda Palo Alto Networks tarafından satın alındı, kurumsal güvenliğe daha da yaslandı. {appName} ise bir kodlama ajanında ve bir sohbet istemcisinde çalışan, önce bir yönetişim katmanı olmadan tek bir anahtar isteyen <post_one_api_key_for_claude_code_and_roleplay>tekil geliştiriciyi ve karakter sohbeti kullanıcısını</post_one_api_key_for_claude_code_and_roleplay> hedefler.",
         "H_SETUP": "Kurulum",
-        "P_SETUP": "Portkey sanal anahtarlar, yapılandırmalar, yönlendirme kuralları ve panellerin dolması için uygulamanızı enstrümante etmek demektir. Bir ekibiniz ve uyumluluk ihtiyaçlarınız varsa değer. {appName} ile kaydolur ve <docs>istemcinizi</docs> <c>https://api.unorouter.com/v1</c> adresine yönlendirirsiniz. Yapılandırma yok, sanal anahtar yok, öğrenilecek gözlemlenebilirlik yığını yok.",
+        "P_SETUP": "Portkey sanal anahtarlar, yapılandırmalar, yönlendirme kuralları ve panellerin dolması için uygulamanızı enstrümante etmek demektir. Bir ekibiniz ve uyumluluk ihtiyaçlarınız varsa değer. {appName} ile kaydolur ve <docs>istemcinizi</docs> <c>{apiUrl}/v1</c> adresine yönlendirirsiniz. Yapılandırma yok, sanal anahtar yok, öğrenilecek gözlemlenebilirlik yığını yok.",
         "H_INTERFACE": "Portkey'in sohbet istemcisi yok",
         "P_INTERFACE": "Portkey altyapıdır: bir ağ geçidi ve bir panel, arayüzü siz getirirsiniz. {appName} yerleşik bir sohbet ve karakter istemcisi ekler (persona, lorebook, preset, SillyTavern kart içe aktarımı) ve aynı anahtar SillyTavern, Janitor.AI ya da Chub'a oturur. Yalnızca bir denetim düzlemi değil, <chat>gerçekten sohbet edeceğiniz bir yer</chat> edinirsiniz.",
         "H_COST": "Maliyet",
@@ -776,7 +857,7 @@
         "CTA": "İşletilecek hiçbir şeyi olmayan bir ağ geçidi mi istiyorsunuz? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
         "META_DESCRIPTION": "Portkey; gözlemlenebilirlik, koruma bariyerleri ve yönetişim sunan kurumsal LLMOps platformudur. {appName} dahili sohbet istemcili sade bir ağ geçididir."
       },
-      "UNOROUTER_VS_NANO_GPT": {
+      "WANMO_VS_NANO_GPT": {
         "TITLE": "{appName} ile nano-gpt karşılaştırması: sohbet pazaryeri mi, ikisi için tek anahtar mı",
         "DESCRIPTION": "nano-gpt, bir sohbet arayüzünün arkasında kocaman bir model kataloğu sunar. {appName} aynı kullandıkça öde erisimini, üstüne gerçek bir geliştirici API'si ve dahili bir karakter istemcisini, tek temiz bir anahtar altında verir.",
         "AUTHOR": "{appName} ekibi",
@@ -784,7 +865,7 @@
         "H_CATALOG": "Katalog",
         "P_CATALOG": "nano-gpt'nin savı boyuttur: denemek için yüzlerce metin ve görsel modeli. {appName} kod ve karakter sohbeti için önemli sağlayıcılarda 200'den fazla model işletir; bir sayıya göre şişirilmek yerine seçilmiş ve güncel tutulmuş. Ham genişlik mi istiyorsunuz? Onu nano-gpt kazanır. <rankings>İnsanların gerçekten yayınladığı modelleri</rankings> mi istiyorsunuz? Aradaki fark hızla kapanır.",
         "H_DEV": "Geliştirici tarafı",
-        "P_DEV": "Bir sohbet pazarı önce UI için kurulur, API yan kapı olur. {appName} tasarımı gereği OpenAI uyumludur. Herhangi bir SDK'yı <c>https://api.unorouter.com/v1</c> adresine yönlendirin, kodunuzu koruyun ve aynı anahtar <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, OpenCode ya da Codex</post_one_api_key_for_claude_code_and_roleplay>'i sürer. Bir sohbet sitesine cıvatalanmış bir API değil, sohbet istemcisi de olan bir ağ geçidi kullanırsınız.",
+        "P_DEV": "Bir sohbet pazarı önce UI için kurulur, API yan kapı olur. {appName} tasarımı gereği OpenAI uyumludur. Herhangi bir SDK'yı <c>{apiUrl}/v1</c> adresine yönlendirin, kodunuzu koruyun ve aynı anahtar <post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline, OpenCode ya da Codex</post_one_api_key_for_claude_code_and_roleplay>'i sürer. Bir sohbet sitesine cıvatalanmış bir API değil, sohbet istemcisi de olan bir ağ geçidi kullanırsınız.",
         "H_CHAT": "Sohbet tarafı",
         "P_CHAT": "İkisi de tarayıcıda sohbet ettirir, ama {appName}'ın istemcisi karakter sohbeti için yapılmıştır: persona, lorebook, preset, SillyTavern kart içe aktarımı ve daha ağır bir önyüz istediğinizde aynı anahtar <post_how_to_connect_any_llm_to_sillytavern>SillyTavern, Janitor.AI ya da Chub</post_how_to_connect_any_llm_to_sillytavern>'a oturur. Tek bir UI'ye asla kilitlenmezsiniz ve krediler sizi izler.",
         "H_PAY": "Fiyat ve anahtarlar",
@@ -804,7 +885,7 @@
         "H_OPTIONS": "Gerçekçi seçenekler",
         "P_OPTIONS": "Uç tür seçiminiz var. Tek sağlayıcı anahtarı (OpenAI, Anthropic, DeepSeek) en basittir ama sizi tek bir laboratuvarın modellerine ve fiyatlarına bağlar. Başsız bir geliştirici ağ geçidi size genişlik verir ama kendi istemcisi yoktur, ki SillyTavern sizin istemciniz olduğu için bu sorun değil. Ya da hem API hem sohbet istemcisi olan bir ağ geçidi, böylece tüm uygulamayı açmak istemediğinizde aynı anahtar SillyTavern'de ve <chat>dahili bir arayüz</chat>de çalışır. {appName} bu üçüncü türdür.",
         "H_CONNECT": "{appName}'i SillyTavern'e bağlamak",
-        "P_CONNECT": "SillyTavern'de Chat Completion API'sini ve OpenAI uyumlu (Custom) kaynağı seçin. Temel URL'yi <c>https://api.unorouter.com/v1</c> olarak ayarlayın, {appName} anahtarınızı yapıştırın ve model listesini yükleyin. Bir model seçin; karakterleriniz, lorebook'larınız ve presetleriniz değişmeden çalışır. Aynı anahtar <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai>, RisuAI ve Chub'da da çalışır, böylece kurulumu uygulama başına tekrarlamazsınız.",
+        "P_CONNECT": "SillyTavern'de Chat Completion API'sini ve OpenAI uyumlu (Custom) kaynağı seçin. Temel URL'yi <c>{apiUrl}/v1</c> olarak ayarlayın, {appName} anahtarınızı yapıştırın ve model listesini yükleyin. Bir model seçin; karakterleriniz, lorebook'larınız ve presetleriniz değişmeden çalışır. Aynı anahtar <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai>, RisuAI ve Chub'da da çalışır, böylece kurulumu uygulama başına tekrarlamazsınız.",
         "H_FREE": "Ücretsiz modeller ve maliyet denetimi",
         "P_FREE": "{appName}'in bir ücretsiz katmanı ve 200 üstü modeli var, böylece bir kartı <free>ücretsiz bir modelde</free> deneyebilir, sahne buna değdiğinde daha güçlü bir ücretli modele geçebilirsiniz. Krediler dolmaz, faturalandırma kullandıkça ödedir ve tek bir bakiye her istemciyi ve her modeli kapsar. Gerekçe gösterilecek aylık bir koltuk yok ve bir ay ara verirseniz iptal edilecek bir şey yok.",
         "H_VERDICT": "Kısa yanıt",
@@ -812,26 +893,26 @@
         "CTA": "SillyTavern'i bağlamaya hazır mısınız? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
         "META_DESCRIPTION": "SillyTavern, OpenAI uyumlu bir uç nokta ve anahtar ister. Ağ geçidi seçerken gerçekten önemli olanlar ve bir dakikada nasıl bağlanacağınız burada."
       },
-      "UNOROUTER_VS_RISUAI": {
+      "WANMO_VS_RISUAI": {
         "TITLE": "{appName} vs RisuAI: karakter sohbeti motorunu barındırılan bir 2-si-1-arada'ya taşıdık",
         "DESCRIPTION": "RisuAI, ileri düzey kullanıcı karakter sohbeti ön yüzüdür. {appName} motorunu (lorebook'lar, CBS makroları, trigger'lar, regex, kart içe aktarımı) aynı anahtarın kodlama ajanlarını da sürdüğü barındırılan bir ürüne taşıdı. Rakip değil, bir 2-si-1-arada.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "RisuAI var olan en iyi karakter sohbeti önyüzlerinden biridir ve bunu kaynağını yakından inceleyerek söylüyoruz. Onu geçmeye çalışmadık. {appName}, motorunu aynı anahtarın kod ajanlarınızı da sürdüğü barındırılan bir ürüne taşıdı. Yani bu bir saldırı değil, 2'si 1 arada bir açıklama.",
         "H_ENGINE": "Motoru taşıdık",
-        "P_ENGINE": "Risu'yu harika kılan parçalar {appName}'da, çünkü onları taşıdık: @@decorators (depth, role, probability, priority, recursion, inject-lore) ve bir token bütçesiyle tek havuzlu lorebook, yaklaşık 170 makrolu CBS makro dili, Lua'lı V1 ve V2 tetikleyici sistemi, editinput, editoutput ve editdisplay boyunca regex customscript'ler, <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> kart v2 ve v3 artı .charx içe aktarımı, grup sohbetleri, personalar ve presetler. Risu'nun lorebook ve tetikleyicilerini biliyorsanız, beklediğiniz gibi çalışırlar.",
+        "P_ENGINE": "Risu'yu harika kılan parçalar {appName}'da, çünkü onları taşıdık: @@decorators (depth, role, probability, priority, recursion, inject-lore) ve bir token bütçesiyle tek havuzlu lorebook, yaklaşık 170 makrolu CBS makro dili, Lua'lı V1 ve V2 tetikleyici sistemi, editinput, editoutput ve editdisplay boyunca regex customscript'ler, <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> kart v2 ve v3 artı .charx içe aktarımı, grup sohbetleri, personalar ve presetler. Risu'nun lorebook ve tetikleyicilerini biliyorsanız, beklediğiniz gibi çalışırlar.",
         "H_TWO_IN_ONE": "Kod ve sohbet için tek anahtar",
         "P_TWO_IN_ONE": "İşte Risu'nun olamayacağı şey bu. Risu kendi anahtarınızı getirir, salt bir önyüzdür. {appName} hem anahtar hem istemcidir. Karakter sohbetini süren aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i de 200'den fazla modele yönlendirir ve tercih ederseniz yine SillyTavern, Janitor.AI ya da Chub'a oturur. Tek hesap, tek bakiye, iş ve keyif.",
         "H_HOSTING": "Barındırılan, hokkabazlık edilecek anahtar yok",
         "P_HOSTING": "Risu'yu kendiniz çalıştırır ve her sağlayıcının anahtarını yapıştırırsınız. {appName} barındırılır: kurulacak bir şey yok, toplanacak anahtar yok, çünkü anahtar hesabın kendisidir. Kaydolur ve sohbet edersiniz. Bu, tüm kurulum adımını ortadan kaldırır.",
         "H_RISU_WINS": "Risu'nun hâlâ kazandığı yer",
-        "P_RISU_WINS": "Aksini iddia etmeyeceğiz. Risu'nun HypaMemory V2 ve V3'ü kayan özeti vektör erişimiyle eşler ve <post_unorouter_vs_lumiverse>bizim özet-artı-erişimimizden</post_unorouter_vs_lumiverse> daha derine iner. Gerçek bir kullanıcı eklenti ekosistemi ve özel sağlayıcıları vardır, bizde yok. Lua ve Python betikleme yüzeyi daha geniştir ve WebLLM ile Transformers.js içeren, kendi kendine barındırılan GPL bir uygulama olarak, barındırılan bir hizmetin asla veremeyeceği tam yerel denetimi ve tarayıcı içi modelleri verir. En çok bunlar önemliyse, Risu'yu kullanın.",
+        "P_RISU_WINS": "Aksini iddia etmeyeceğiz. Risu'nun HypaMemory V2 ve V3'ü kayan özeti vektör erişimiyle eşler ve <post_wanmo_vs_lumiverse>bizim özet-artı-erişimimizden</post_wanmo_vs_lumiverse> daha derine iner. Gerçek bir kullanıcı eklenti ekosistemi ve özel sağlayıcıları vardır, bizde yok. Lua ve Python betikleme yüzeyi daha geniştir ve WebLLM ile Transformers.js içeren, kendi kendine barındırılan GPL bir uygulama olarak, barındırılan bir hizmetin asla veremeyeceği tam yerel denetimi ve tarayıcı içi modelleri verir. En çok bunlar önemliyse, Risu'yu kullanın.",
         "H_VERDICT": "Nasıl seçilir",
         "P_VERDICT": "En zengin bellekle, kendi kendine barındırılan, açık ve derinlemesine genişletilebilir bir önyüz istiyor ve kendi anahtarlarınızı getirmeye razı mısınız? Risu'yu kullanın. Aynı lorebook, CBS ve kart özelliklerini, bir anahtarın kod ajanlarınızı da sürdüğü barındırılan bir üründe mi istiyorsunuz? İşte o {appName}.",
         "CTA": "Her şeyi taşınmış sohbeti deneyin. <register>Ücretsiz hesap oluşturun</register> ya da <chat>sohbeti açın</chat>.",
         "METHOD": "Nasıl doğruladık: buradaki RisuAI özellik iddiaları, pazarlama metnine değil, RisuAI'nin kendi açık kaynağına, lorebook, CBS makro, trigger ve bellek modüllerine bakılarak denetlendi. {appName} bir fikri taşıdı dediğimizde, o kodu okuyup davranışı yeniden kurduğumuzu kastediyoruz.",
         "META_DESCRIPTION": "{appName}, RisuAI motorunu (bilgi kitapları, CBS makroları, tetikleyiciler, düzenli ifadeler, kart aktarımı) kodlama ajanlarını da süren bir ürüne taşıdı."
       },
-      "UNOROUTER_VS_LITELLM": {
+      "WANMO_VS_LITELLM": {
         "TITLE": "{appName} vs LiteLLM: barındırılan ağ geçidi mi yoksa kendin barındıran vekil mi",
         "DESCRIPTION": "LiteLLM en popüler kendin barındıran LLM vekilidir. {appName} dahili sohbet istemcili barındırılan bir ağ geçididir. Asil seçim altyapıyı kendin mi çalıştırmak istediğin.",
         "AUTHOR": "{appName} ekibi",
@@ -839,7 +920,7 @@
         "H_HOSTED": "Kendi kendine barındırma mı, barındırma mı",
         "P_HOSTED": "LiteLLM dağıttığınız, çalıştırdığınız ve ölçeklediğiniz bir yazılımdır. Tam denetim, aracı yok, bir platform ekibinin tam da istediği şey. {appName} bunun tersidir: dağıtılacak ya da ayakta tutulacak bir şey yok. Bir uç nokta ve bir anahtar alırsınız; erişilebilirlik, <post_where_your_requests_go>yönlendirme</post_where_your_requests_go> ve devralma bizim sorunumuzdur.",
         "H_SETUP": "Kurulum",
-        "P_SETUP": "LiteLLM bir yapılandırma dosyası, her sağlayıcının anahtarları, çalışan bir sunucu ve sonsuza dek size ait yükseltmeler demektir. {appName} ile kaydolur ve <docs>istemcinizi</docs> <c>https://api.unorouter.com/v1</c> adresine yönlendirirsiniz. Yapılandırma yok, sağlayıcı anahtarı yok, bakılacak sunucu yok.",
+        "P_SETUP": "LiteLLM bir yapılandırma dosyası, her sağlayıcının anahtarları, çalışan bir sunucu ve sonsuza dek size ait yükseltmeler demektir. {appName} ile kaydolur ve <docs>istemcinizi</docs> <c>{apiUrl}/v1</c> adresine yönlendirirsiniz. Yapılandırma yok, sağlayıcı anahtarı yok, bakılacak sunucu yok.",
         "H_INTERFACE": "İçinde sohbet edebileceğiniz bir LiteLLM yok",
         "P_INTERFACE": "LiteLLM tasarımı gereği başsızdır: her arayüzü siz getirirsiniz. {appName} yerleşik bir sohbet ve karakter istemcisi ekler (persona, lorebook, preset, SillyTavern kart içe aktarımı) ve aynı anahtar SillyTavern, Janitor.AI ya da Chub'a oturur. Tek anahtar hem bir kod ajanını hem de sohbet edilecek gerçek bir yeri sürer.",
         "H_COST": "Maliyet",
@@ -848,21 +929,6 @@
         "P_VERDICT": "Bir platform ekibiniz var ve sıfır ek ücret mi istiyorsunuz? LiteLLM. Dağıtılacak hiçbir şeyi olmayan, kod ajanınızda ve bir sohbet istemcisinde çalışan tek bir anahtar mı? {appName}.",
         "CTA": "Dağıtılacak hiçbir şey olmayan bir ağ geçidi mi istiyorsun? <register>Ücretsiz hesap oluştur</register> ya da <models>modellere göz at</models>.",
         "META_DESCRIPTION": "LiteLLM, kendi sunucunda çalışan en popüler LLM vekilidir; {appName} ise dahili sohbetli barındırılan bir ağ geçididir. Asıl soru: altyapıyı kim yönetecek?"
-      },
-      "FEATURED_ON": {
-        "TITLE": "{appName} nerede bulunur: dizin kayıtlarımız",
-        "DESCRIPTION": "{appName}, yapay zeka aracı ve girişim dizinlerinde listelenmistir. Bizi burada bulabilir, kayıtları doğrulayabilir ve bağımsız değerlendirmeleri okuyabilirsiniz.",
-        "AUTHOR": "{appName} ekibi",
-        "INTRO": "<post_what_is_an_llm_gateway>Güvenilir bir yapay zeka geçidi</post_what_is_an_llm_gateway> olmanin bir parçası da kolay bulunmak ve kolay doğrulanmaktır. {appName}, geliştiricilerin yeni bir sağlayıcıya API anahtarı emanet etmeden önce gerçekten kontrol ettiği dizinlerde yer alır. Güncel liste aşağıdadır.",
-        "H_DIRECTORIES": "Listelendiğimiz dizinler",
-        "P_DIRECTORIES": "Aşağıdaki her rozet, {appName} oge olarak yer aldığı dizine bağlanır. Bunlar bağımsız kayıtlardır, bu yüzden sadece bize inanmak yerine üçüncü taraf açıklamalarını ve incelemelerini okuyabilirsiniz.",
-        "H_WHY": "Bu neden önemli",
-        "P_WHY": "Yapay zeka altyapısında marka sadakati zayıftır ve güven her şeydir. Halka açık dizinlerden saklanan bir sağlayıcı, değerlendiremeyeceğiniz bir sağlayıcıdır. Açıkça listeleniyoruz ki {appName} uygulamasını <post_best_openrouter_alternatives_2026>her alternatifle</post_best_openrouter_alternatives_2026> aynı yerde karşılaştırabilesiniz.",
-        "H_VERIFY": "Güvenmeden önce doğrulayın",
-        "P_VERIFY": "Herhangi bir rozeti açın, kaydın gerçek alan adımıza işaret ettiğini doğrulayın ve bağımsız açıklamayı inceleyin. Kaynağını <post_open_source_openrouter_alternative>doğrulanabilir, herkese açık bir kaynağa</post_open_source_openrouter_alternative> kadar izleyemediğiniz bir hizmete asla API anahtarı yapıştırmayın.",
-        "H_TRY": "Kendiniz deneyin",
-        "CTA": "Yeterince gördünüz mu? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
-        "META_DESCRIPTION": "{appName}, yapay zeka aracı ve girişim dizinlerinde listelenmiştir. Bizi burada bulun, kayıtları doğrulayın ve bağımsız değerlendirmeleri okuyun."
       },
       "LAUNCH": {
         "TITLE": "{appName} nedir ve neden geliştirdik",
@@ -879,26 +945,6 @@
         "P_NEXT": "Haftalık olarak yayınlıyoruz. Daha fazla model, daha akıllı fallback'leri yönlendiren <rankings>daha sıkı sağlık sinyalleri</rankings>, daha zengin maliyet ve gecikme dashboardları ve zaten yaşadığınız terminaller ve IDE'lerle daha derin entegrasyonlar bekleyin.",
         "CTA": "Denemeye hazır mısın? <register>API anahtarı al</register> veya <models>model kataloğuna göz at</models>.",
         "META_DESCRIPTION": "{appName}, birçok yapay zekâ modeli için tek bir OpenAI uyumlu API anahtarı. İki haftada bir yaşanan kesintiler ve sessizce ucuz kopyalarla değiştirilen premium modellerden sonra geliştirildi."
-      },
-      "AGENT_READY": {
-        "TITLE": "Cloudflare'in ajan tarayıcısını sitemize yönelttik. 100/100 ile döndü.",
-        "DESCRIPTION": "Cloudflare sitenizin AI ajanları için ne kadar hazır olduğunu derecelendiren bir tarayıcı yayınladı. Mükemmel 100/100 ve en üst Level 5 derecesini aldık. İşte tam olarak ne kontrol ettiği ve çoğu sitenin neden başarısız olduğu.",
-        "AUTHOR": "{appName} ekibi",
-        "INTRO": "Bir AI ajanı alan adınıza geliyor. Kim olduğunuzu, <post_launch>ne sunduğunuzu</post_launch>, sizinle nasıl konuşacağını ve sizi nasıl ödeyeceğini anlayabiliyor mu? Cloudflare'in Is Your Site Agent-Ready tarayıcısının cevaplamaya çalıştığı soru bu. {appDomain}'e yönelttik ve en üst seviye Level 5 Agent-Native derecesi ile mükemmel 100/100 aldık.",
-        "H_SCORE": "Sonuç",
-        "P_SCORE": "Beş kategori, hepsi yeşil. Discoverability 3/3, Content 1/1, Bot Access Control 3/3, API/Auth/MCP/Skill Discovery 7/7 ve isteğe bağlı Commerce kategorisi de geçti. Tarayıcının bildiği her ortaya çıkan ajan standardı {appDomain}'de yerinde.",
-        "IMG_ALT": "100 puan ve Level 5 Agent-Native rozeti ile {appDomain}'i gösteren Is Your Site Agent-Ready karnesi",
-        "IMG_CAPTION": "Canlı rapor: <scanner>isitagentready.com/{appDomain}</scanner>.",
-        "H_WHAT": "Is Your Site Agent-Ready aslında neyi kontrol eder",
-        "P_WHAT": "Alan adınıza vurarak AI ajanlarının bir siteyi keşfetmek ve etkileşim kurmak için kullandığı teknik sinyalleri arayan ücretsiz bir Cloudflare tarayıcısıdır. Bir kontrol listesi gibi düşünün: robots.txt, sitemap, link headerları, markdown için content-type negotiation, AI bot kuralları, MCP server kartları, ajan skill manifestoları, OAuth discovery belgeleri, x402 ödeme headerları ve birkaç ortaya çıkan ticaret protokolü. Her kontrol, iyi bilinen bir yola veya header'a karşı küçük bir HTTP çağrısıdır.",
-        "H_CATEGORIES": "Her kontrol, sade Türkçe ile",
-        "P_CATEGORIES": "Discoverability robotsTxt (ayrıştırılan bir robots.txt), sitemap (tarayıcının çekebileceği bir sitemap.xml) ve linkHeaders (makine tarafından okunabilir manifestlere işaret eden Link: headerları) kapsar. Content markdownNegotiation (bir ajan istediğinde sitenin markdown ile yanıt verip vermediği) kapsar. Bot Access Control robotsTxtAiRules (açık AI ajan izin/red kuralları), contentSignals (Cloudflare'in content-signals formatı) ve webBotAuth (imzalı bot kimliği) kapsar. API/Auth/MCP/Skill Discovery <docs>apiCatalog</docs> (keşfedilebilir bir API listesi), oauthDiscovery ve oauthProtectedResource (RFC 9728 OAuth metadata), mcpServerCard (bir Model Context Protocol sunucu tanımlayıcısı), a2aAgentCard (Google'ın Agent-to-Agent kartı), agentSkills (beyan edilen skill listesi) ve webMcp (HTTP bağlı MCP) kapsar. Commerce x402 (HTTP 402 ödeme standardı), mpp, ucp ve acp (üç rakip otonom ticaret taslağı) kapsar. {appDomain} hepsinde doğru yanıt verir.",
-        "H_STUBS": "Dürüst bir feragatname",
-        "P_STUBS": "Bu kontroller basit stub'lardır. Tarayıcı çoğunlukla iyi bilinen bir URL'nin var olduğunu, 200 döndürdüğünü ve doğru üst düzey şekli içerdiğini doğrular. Gerçek bir OAuth akışı çalıştırmaz, gerçekten bir MCP aracı çağırmaz, x402 ödemesini sonuçlandırmaz. Yeşil bir onay kapının kilitsiz olduğu anlamına gelir, arkasındaki odanın bitmiş olduğu anlamına gelmez. Üretimde bir protokole bağımlı olan herkes yine de <post_ai_model_verifier>kendi uçtan uca doğrulamasını</post_ai_model_verifier> yapmalıdır: OAuth akışını gidip gelip yapın, gerçek bir istemciden MCP aracını çağırın, x402 ödemesini tamamen sonuçlandırın. Skor, yüzey alanının yerinde olduğuna dair harika bir sinyaldir. Protokol seviyesinde uyumluluk testinin yerini almaz.",
-        "H_TRY": "Kendi sitenizde çalıştırın",
-        "P_TRY": "AI ajanlarının bir gün dokunabileceği herhangi bir şey inşa ediyorsanız, tarayıcı gerçekten zamanınıza değer. Tek bir görünümde uzun bir küçük standart listesini yüzeye çıkarır ve hangi iyi bilinen yolların eksik veya hatalı olduğunu tam olarak söyler. Keşif, kimlik doğrulama veya ticaret yüzeylerine dokunan herhangi bir şey yayınladığımızda gerileme kontrolü olarak kullanırız.",
-        "CTA": "Sitenizi <scanner>isitagentready.com</scanner>'de tarayın veya {appName} için buraya geldiyseniz, <register>API anahtarı alın</register> ve <post_what_is_an_llm_gateway>yönlendirmeye başlayın</post_what_is_an_llm_gateway>.",
-        "META_DESCRIPTION": "Cloudflare, sitelerin AI ajanlarına hazırlığını ölçen bir tarayıcı yayınladı. 100/100 ve Level 5 aldık. Neyi kontrol ettiği ve çoğu sitenin neden kaldığı."
       },
       "CLAUDE_AUTHENTICITY": {
         "TITLE": "Sahte Claude: bir modelin gerçekten Claude olup olmadığı nasıl anlaşılır",
@@ -1007,28 +1053,28 @@
         "CTA": "130'dan fazla ücretsiz modelin tamamı tek bir OpenAI uyumlu uç noktanın arkasında canlı. <register>API anahtarı alın</register> ya da <models>model kataloğuna göz atın</models> ve ücretsiz filtresi uygulayın. Sadece bir <c>429</c> veya <c>503</c> aldığınızda hangi katmanda olduğunuzu unutmayın.",
         "TLDR": "{appName}, yaklaşık 50 kaynak sağlayıcıdan ücretsiz kapasite toplayarak tek bir anahtarın arkasında gerçek bir ücretsiz katmanla 130'dan fazla model sunar. Her ücretsiz model kullanıcı başına dakikada yaklaşık 1 isteğe izin verir; sınıra ulaşıldığında Retry-After başlığıyla birlikte HTTP 429 döner, tükenen havuzlar ise açık bir tüm sağlayıcılar meşgul hatası verir ve otomatik olarak toparlanır. Ücretli modeller $1'dan başlayarak kullandıkça öde modeliyle faturalandırılır.",
         "FAQ_1_Q": "{appName}'in kaç ücretsiz modeli var?",
-        "FAQ_1_A": "Herhangi bir anda yaklaşık 50 kaynak sağlayıcıdan 130'dan fazla model. Kaynak ücretsiz havuzlar tükenip toparlandıkça tam liste değişir; güncel liste unorouter.com/models adresindedir.",
+        "FAQ_1_A": "Herhangi bir anda yaklaşık 50 kaynak sağlayıcıdan 130'dan fazla model. Kaynak ücretsiz havuzlar tükenip toparlandıkça tam liste değişir; güncel liste wanmo.ai/models adresindedir.",
         "FAQ_2_Q": "Ücretsiz katmanın hız sınırları nedir?",
         "FAQ_2_A": "Kullanıcı başına model başına dakikada yaklaşık 1 istek. Sınır aşıldığında Retry-After başlığıyla birlikte HTTP 429 döner. 130'dan fazla ücretsiz modelle pratik çözüm, beklmek yerine modeller arasında geçiş yapmaktır.",
         "FAQ_3_Q": "Ücretsiz modeller için kredi kartı gerekiyor mu?",
         "FAQ_3_A": "Hayır. Discord veya GitHub ile kaydolun, bir anahtar oluşturun ve :free son ekine sahip herhangi bir modeli kullanın. Tek seferlik $1 Discord doğrulama bonusu ücretli modellerde harcanabilir.",
         "META_DESCRIPTION": "{appName} ücretsiz mi? Evet: tek bir OpenAI uyumlu uç noktada ücretsiz yapay zekâ modelleri, token başına $0. Ücretsiz katman, limitler ve dakikada 1 istek sınırımız."
       },
-      "UNOROUTER_VS_OPENROUTER": {
+      "WANMO_VS_OPENROUTER": {
         "TITLE": "{appName} ve OpenRouter: dürüst bir karşılaştırma",
         "DESCRIPTION": "{appName} ve OpenRouter, birçok modeli tek bir OpenAI uyumlu anahtarın arkasına koyar. Fark, üstte ne olduğudur: arayüzsüz bir API mi, yoksa API artı yerleşik bir sohbet ve karakter istemcisi mi. İşte dürüst sürüm.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "OpenRouter her model için tek bir anahtar verir. {appName} de öyle. Fark tek satıra sığar: OpenRouter yalnızca API'dir, {appName} ise aynı anahtar üzerinde API artı yerleşik bir sohbet ve karakter istemcisidir. Karşılaştırmanın tamamı bu.",
         "H_LANES": "API, ya da API artı istemci",
-        "P_LANES": "OpenRouter, LiteLLM ve <post_unorouter_vs_portkey>Portkey</post_unorouter_vs_portkey> size bir uç nokta verir ve orada durur. Arayüzü siz kurarsınız. {appName} ikisini birden sunar: kod ajanları için temiz bir API ve tek anahtarı, tek kataloğu ve tek bakiyeyi paylaşan yerleşik bir sohbet ve karakter istemcisi.",
+        "P_LANES": "OpenRouter, LiteLLM ve <post_wanmo_vs_portkey>Portkey</post_wanmo_vs_portkey> size bir uç nokta verir ve orada durur. Arayüzü siz kurarsınız. {appName} ikisini birden sunar: kod ajanları için temiz bir API ve tek anahtarı, tek kataloğu ve tek bakiyeyi paylaşan yerleşik bir sohbet ve karakter istemcisi.",
         "H_MODELS": "Modeller ve fiyat",
         "P_MODELS": "İkisi de 200'den fazla modeli tek anahtarın ardına, token üzerinde ek ücret olmadan koyar. OpenRouter kredi satın aldığınızda 5,5% ücret alır ($0.80 asgariyle) ve ücretsiz modelleri, $10 kredi satın alana kadar günde 50 istekle sınırlıdır. {appName} kullandıkça ödedir, satın alma ücreti yok, krediler asla dolmaz ve <free>ücretsiz katman baştan açıktır</free>. Kataloglar yakındır, dolayısıyla kararı belirleyen şey katalog değildir.",
         "H_RP": "OpenRouter'ın dışarıda bıraktığı",
         "P_RP": "<post_one_api_key_for_claude_code_and_roleplay>Claude Code, Cline ya da Codex</post_one_api_key_for_claude_code_and_roleplay>'i {appName}'a yönlendirin, herhangi bir OpenAI uç noktası gibi çalışır. Aynı anahtar tam bir karakter istemcisini de sürer (persona, lorebook, preset, SillyTavern kart içe aktarımı) ve SillyTavern, Janitor.AI ya da Chub'a oturur. OpenRouter salt API'dir, dolayısıyla her arayüz sizin sırtınızdadır.",
         "H_MIGRATE": "Geçiş tek satır",
-        "P_MIGRATE": "İstemcinizi <c>https://api.unorouter.com/v1</c> adresine yönlendirin ve kodunuzu koruyun. Aynı anahtar bir sohbet istemcisinin özel uç nokta alanında çalışır, dolayısıyla yönetilecek ikinci bir hesap yoktur.",
+        "P_MIGRATE": "İstemcinizi <c>{apiUrl}/v1</c> adresine yönlendirin ve kodunuzu koruyun. Aynı anahtar bir sohbet istemcisinin özel uç nokta alanında çalışır, dolayısıyla yönetilecek ikinci bir hesap yoktur.",
         "H_VERDICT": "Nasıl seçilir",
-        "P_VERDICT": "Yalnızca kod yazıyor ve en geniş kataloğu mu istiyorsunuz? OpenRouter iş görür. Ek ücretsiz, kendi kendine barındırılan yönlendirme mi? <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> kullanın. Kod ajanınızı ve gerçek bir sohbet istemcisini süren tek bir anahtar mı? İşte o {appName}.",
+        "P_VERDICT": "Yalnızca kod yazıyor ve en geniş kataloğu mu istiyorsunuz? OpenRouter iş görür. Ek ücretsiz, kendi kendine barındırılan yönlendirme mi? <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> kullanın. Kod ajanınızı ve gerçek bir sohbet istemcisini süren tek bir anahtar mı? İşte o {appName}.",
         "CTA": "Denemeye hazır mısınız? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
         "TLDR": "{appName} ve OpenRouter, 200+ modeli tek bir OpenAI uyumlu anahtarın arkasına koyar. OpenRouter yalnızca API sunar ve kapalı kaynaklıdır. {appName} aynı anahtar üzerinde yerleşik bir sohbet ve karakter istemcisi ekler, tüm yığınını OSI lisanslarıyla yayımlar ve modellerin çoğunu model başına dakikada yaklaşık 1 istek olan gerçek bir ücretsiz katmanda sunar. Ücretli kullanım kullandıkça öde şeklindedir ve krediler asla sona ermez.",
         "FAQ_1_Q": "{appName}, OpenRouter'dan daha mı ucuz?",
@@ -1036,7 +1082,7 @@
         "FAQ_2_Q": "Aynı anahtarı hem kodlama ajanları hem de rol yapma sohbeti için kullanabilir miyim?",
         "FAQ_2_A": "Evet. Tek bir {appName} anahtarı, OpenAI uyumlu API üzerinden Claude Code, Cline ve OpenCode'da çalışır; aynı hesap, SillyTavern veya JanitorAI'ye de takılabilen eksiksiz bir karakter sohbet istemcisi içerir.",
         "FAQ_3_Q": "OpenRouter'dan {appName}'e nasıl geçerim?",
-        "FAQ_3_A": "İstemcinizi https://api.unorouter.com/v1 adresine yönlendirin ve kodunuzu koruyun. API, OpenAI uyumludur, model adları GET /v1/models üzerinden gelir ve Anthropic ile Gemini yerel uç noktaları da sunulur.",
+        "FAQ_3_A": "İstemcinizi {apiUrl}/v1 adresine yönlendirin ve kodunuzu koruyun. API, OpenAI uyumludur, model adları GET /v1/models üzerinden gelir ve Anthropic ile Gemini yerel uç noktaları da sunulur.",
         "META_DESCRIPTION": "{appName} ve OpenRouter birçok modeli tek OpenAI uyumlu anahtarla sunar. Fark üstte: arayüzsüz bir API mi, yoksa yerleşik sohbet ve karakter istemcisi mi?"
       },
       "BEST_OPENROUTER_ALTERNATIVES_2026": {
@@ -1045,23 +1091,23 @@
         "AUTHOR": "{appName} ekibi",
         "INTRO": "OpenRouter, tek anahtarla birçok modele ulaşmak için sağlam bir varsayılandır, ama tek seçenek değil ve her kullanım için en iyi uyum değil. Doğru seçim, sizin için en çok neyin önemli olduğuna bağlıdır: fiyat, genişlik, faturalandırma biçimi ya da kendi sohbet istemciniz. İşte dürüst bir harita ve {appName}'ın nereye oturduğu.",
         "H_WHY_SWITCH": "Neden OpenRouter'ın ötesine bakmalı",
-        "P_WHY_SWITCH": "Birkaç somut neden. Ek ücret: <post_unorouter_vs_openrouter>her toplayıcı bir marj ekler</post_unorouter_vs_openrouter> ve büyüklüğü değişir. Kapsam: ihtiyaç duyduğunuz bir model bir ağ geçidinde eksik ya da eski, bir diğerinde güncel olabilir. Faturalandırma: koltuk ya da abonelik planları ani kullanımla savaşır. İstemci: çoğu ağ geçidi başsızdır, yani hâlâ ayrı bir önyüze ihtiyacınız olur. Bunlardan herhangi biri karşılaştırmak için yeterli sebep.",
+        "P_WHY_SWITCH": "Birkaç somut neden. Ek ücret: <post_wanmo_vs_openrouter>her toplayıcı bir marj ekler</post_wanmo_vs_openrouter> ve büyüklüğü değişir. Kapsam: ihtiyaç duyduğunuz bir model bir ağ geçidinde eksik ya da eski, bir diğerinde güncel olabilir. Faturalandırma: koltuk ya da abonelik planları ani kullanımla savaşır. İstemci: çoğu ağ geçidi başsızdır, yani hâlâ ayrı bir önyüze ihtiyacınız olur. Bunlardan herhangi biri karşılaştırmak için yeterli sebep.",
         "H_WHAT_TO_COMPARE": "Aslında ne karşılaştırmalı",
         "P_WHAT_TO_COMPARE": "Beş şeye göre değerlendirin: kodunuzun yeniden yazmadan bağlanması için OpenAI uyumlu Chat Completions; model genişliği ve tazeliği; süresi dolmayan kredilerle <pricing>şeffaf kullandıkça öde fiyatlandırması</pricing>; büyük ham bir sayı değil, gerçekten kullandığınız modellerin kapsamı; ve kullanılabilir bir istemci getiriyor mu yoksa kendinizinkini getirmenizi mi varsayıyor. Pazarlamaya göre değil, bunlara göre puanlayın.",
         "H_ALTERNATIVES": "Bilmeye değer alternatifler",
-        "P_ALTERNATIVES": "Tek sağlayıcı anahtarları (OpenAI, Anthropic, DeepSeek) en basitidir ama sizi tek bir laboratuvara bağlar. <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> ve Portkey gibi başsız geliştirici ağ geçitleri genişlik ve yönetişim verir ama istemci vermez. Kendi kendine barındırılan proxy'ler rahatlığı denetimle takas eder. Birleşik ağ geçitleri geniş bir API'yi yerleşik bir sohbet istemcisiyle eşler. {appName} bu sonuncusudur: herhangi bir OpenAI SDK'sını <c>https://api.unorouter.com/v1</c> adresine yönlendirin, 200'den fazla modele ulaşın ve aynı anahtarı bir sohbet istemcisinde ya da SillyTavern gibi araçlarda kullanın.",
+        "P_ALTERNATIVES": "Tek sağlayıcı anahtarları (OpenAI, Anthropic, DeepSeek) en basitidir ama sizi tek bir laboratuvara bağlar. <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> ve Portkey gibi başsız geliştirici ağ geçitleri genişlik ve yönetişim verir ama istemci vermez. Kendi kendine barındırılan proxy'ler rahatlığı denetimle takas eder. Birleşik ağ geçitleri geniş bir API'yi yerleşik bir sohbet istemcisiyle eşler. {appName} bu sonuncusudur: herhangi bir OpenAI SDK'sını <c>{apiUrl}/v1</c> adresine yönlendirin, 200'den fazla modele ulaşın ve aynı anahtarı bir sohbet istemcisinde ya da SillyTavern gibi araçlarda kullanın.",
         "H_FOR_ROLEPLAY": "Kullanımınız karakter sohbetiyse",
         "P_FOR_ROLEPLAY": "Karakter sohbeti ayrı bir durumdur. Güçlü bir yazar ile ucuz bir yük atı arasında geçiş yapmak için geniş bir katalog, oturumlar ani olduğundan kullandıkça öde faturalandırması ve <post_best_ai_gateway_for_sillytavern>SillyTavern</post_best_ai_gateway_for_sillytavern>, Janitor.AI ya da Chub'a oturan bir anahtar istersiniz. Salt geliştirici ağ geçitleri API yarısını kapsar ama istemci vermez ve koltuk planları ani örüntüyle savaşır. {appName} ikisini tek anahtarla kapsar.",
         "H_VERDICT": "Nasıl seçilir",
-        "P_VERDICT": "Yalnızca tek bir laboratuvar mı kullanıyorsunuz? Tek sağlayıcı anahtarı yeter. Kendi uygulamasının önünde yönlendirme ve yönetişim isteyen bir ekip mi? <post_unorouter_vs_portkey>Başsız bir geliştirici ağ geçidi</post_unorouter_vs_portkey>. Birçok güncel modele ulaşan, kullandıkça faturalandıran ve hem kodda hem bir sohbet istemcisinde çalışan tek bir anahtar mı istiyorsunuz? İşte o {appName}. Ham model sayısına göre değil, gerçek kullanımınıza göre seçin.",
+        "P_VERDICT": "Yalnızca tek bir laboratuvar mı kullanıyorsunuz? Tek sağlayıcı anahtarı yeter. Kendi uygulamasının önünde yönlendirme ve yönetişim isteyen bir ekip mi? <post_wanmo_vs_portkey>Başsız bir geliştirici ağ geçidi</post_wanmo_vs_portkey>. Birçok güncel modele ulaşan, kullandıkça faturalandıran ve hem kodda hem bir sohbet istemcisinde çalışan tek bir anahtar mı istiyorsunuz? İşte o {appName}. Ham model sayısına göre değil, gerçek kullanımınıza göre seçin.",
         "CTA": "Her model için tek anahtar mı istiyorsunuz? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
         "TLDR": "2026'da pratik OpenRouter alternatifleri üç gruba ayrılır: {appName} gibi birçok model için tek anahtarlı barındırılan ağ geçitleri, LiteLLM gibi kendi barındırdığınız proxy'ler ve tek sağlayıcı anahtarları. {appName}, tek bir OpenAI uyumlu anahtarla 200+ model sunar, çoğunda ücretsiz katman çalıştırır, kullandıkça öde ile faturalandırır ve tüm yığınını açık kaynak olarak yayımlar.",
         "FAQ_1_Q": "En iyi ücretsiz OpenRouter alternatifi hangisi?",
         "FAQ_1_A": "{appName}, kart gerekmeksizin model başına dakikada yaklaşık 1 istek sunan gerçek bir ücretsiz katmanla 130'dan fazla model barındırır. OpenRouter'ın ücretsiz katmanı çok daha az modeli günlük sınırla kapsar.",
         "FAQ_2_Q": "OpenRouter alternatifleri SillyTavern ve JanitorAI ile çalışır mı?",
-        "FAQ_2_A": "OpenAI uyumlu her ağ geçidi çalışır. SillyTavern'de temel URL olarak https://api.unorouter.com/v1 kullanın, JanitorAI'de eşleşen bir anahtarla tam https://api.unorouter.com/v1/chat/completions uç noktasını kullanın.",
+        "FAQ_2_A": "OpenAI uyumlu her ağ geçidi çalışır. SillyTavern'de temel URL olarak {apiUrl}/v1 kullanın, JanitorAI'de eşleşen bir anahtarla tam {apiUrl}/v1/chat/completions uç noktasını kullanın.",
         "FAQ_3_Q": "Açık kaynaklı bir OpenRouter alternatifi var mı?",
-        "FAQ_3_A": "{appName}, github.com/unorouter adresinde ön yüz, ağ geçidi, bot ve sağlayıcı senkronizasyonu dahil uçtan uca OSI lisanslı açık kaynaktır. LiteLLM de açık kaynaktır ama barındırılan bir katalog olmadan kendi anahtarlarınızı getirdiğiniz bir proxy'dir.",
+        "FAQ_3_A": "{appName}, github.com/MoleAPI adresinde ön yüz, ağ geçidi, bot ve sağlayıcı senkronizasyonu dahil uçtan uca OSI lisanslı açık kaynaktır. LiteLLM de açık kaynaktır ama barındırılan bir katalog olmadan kendi anahtarlarınızı getirdiğiniz bir proxy'dir.",
         "META_DESCRIPTION": "OpenRouter, tek anahtarla çok sayıda modele ulaşmanın tek yolu değil. 2026'da bilmeye değer alternatifler, her birinin güçlü yanı ve nasıl seçileceği."
       },
       "OPEN_SOURCE_OPENROUTER_ALTERNATIVE": {
@@ -1074,17 +1120,17 @@
         "H_WHAT": "Gerçekten açık olan ne",
         "P_WHAT": "Her şey OSI lisansları altında <gh>GitHub</gh> üzerinde halka açık: sohbet istemcili web arayüzü, gateway'in kendisi, Discord botu ve kataloğu güncel tutan sağlayıcı senkronizasyonu. Bu, kapalı bir çekirdeğin etrafına sarılmış ince bir SDK değil. Çalışan ürün, reponun ta kendisi.",
         "H_COMPARE": "Alışıldık seçeneklere karşı",
-        "P_COMPARE": "<post_unorouter_vs_openrouter>OpenRouter en geniş kataloğa sahip</post_unorouter_vs_openrouter>, ama her satırı kapalı. LiteLLM gerçekten açık ve sağlam bir self-hosted proxy, ama kendi anahtarını getir tesisatından ibaret: sağlayıcı hesaplarını yine siz yönetiyorsunuz ve barındırılan bir katalog yok. {appName} ikisinin arasında duruyor: LiteLLM gibi açık, OpenRouter gibi tek anahtar ve 200'den fazla modelle barındırılıyor.",
+        "P_COMPARE": "<post_wanmo_vs_openrouter>OpenRouter en geniş kataloğa sahip</post_wanmo_vs_openrouter>, ama her satırı kapalı. LiteLLM gerçekten açık ve sağlam bir self-hosted proxy, ama kendi anahtarını getir tesisatından ibaret: sağlayıcı hesaplarını yine siz yönetiyorsunuz ve barındırılan bir katalog yok. {appName} ikisinin arasında duruyor: LiteLLM gibi açık, OpenRouter gibi tek anahtar ve 200'den fazla modelle barındırılıyor.",
         "H_SELF_HOST": "Kendiniz barındırın ya da doğrudan kullanın",
-        "P_SELF_HOST": "Repoları klonlayıp stack'i kendiniz çalıştırın ya da OpenAI uyumlu herhangi bir istemciyi <c>https://api.unorouter.com/v1</c> adresine yönlendirip barındırılan sürümü kullanın. <free>Barındırılan ücretsiz katman</free> kataloğun çoğunu kapsıyor, yani karar vermeden önce iki yolu da deneyebilirsiniz.",
+        "P_SELF_HOST": "Repoları klonlayıp stack'i kendiniz çalıştırın ya da OpenAI uyumlu herhangi bir istemciyi <c>{apiUrl}/v1</c> adresine yönlendirip barındırılan sürümü kullanın. <free>Barındırılan ücretsiz katman</free> kataloğun çoğunu kapsıyor, yani karar vermeden önce iki yolu da deneyebilirsiniz.",
         "H_VERDICT": "Kısacası",
-        "P_VERDICT": "Tek ihtiyacınız kendi sağlayıcı anahtarlarınız üzerinde yerel yönlendirmeyse, <post_unorouter_vs_litellm>LiteLLM</post_unorouter_vs_litellm> daha yalın araç. Tüm stack'ini okuyabileceğiniz, denetleyebileceğiniz ve forklayabileceğiniz OpenRouter tarzı barındırılan bir gateway istiyorsanız, kaynağını yayınlayan {appName}.",
+        "P_VERDICT": "Tek ihtiyacınız kendi sağlayıcı anahtarlarınız üzerinde yerel yönlendirmeyse, <post_wanmo_vs_litellm>LiteLLM</post_wanmo_vs_litellm> daha yalın araç. Tüm stack'ini okuyabileceğiniz, denetleyebileceğiniz ve forklayabileceğiniz OpenRouter tarzı barındırılan bir gateway istiyorsanız, kaynağını yayınlayan {appName}.",
         "CTA": "Denemeye hazır mısınız? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
-        "TLDR": "{appName}, açık kaynaklı bir OpenRouter alternatifidir: 200+ model için aynı tek anahtar, tüm yığın github.com/unorouter adresinde OSI lisanslarıyla herkese açık. İstemlerin nasıl işlendiğini okuyabilir, ağ geçidini kendiniz barındırabilir veya modellerin çoğunu model başına dakikada yaklaşık 1 istek olan ücretsiz katmanda sunan ve ücretli kullanımı kullandıkça öde ile faturalandıran barındırılan sürümü kullanabilirsiniz.",
+        "TLDR": "{appName}, açık kaynaklı bir OpenRouter alternatifidir: 200+ model için aynı tek anahtar, tüm yığın github.com/MoleAPI adresinde OSI lisanslarıyla herkese açık. İstemlerin nasıl işlendiğini okuyabilir, ağ geçidini kendiniz barındırabilir veya modellerin çoğunu model başına dakikada yaklaşık 1 istek olan ücretsiz katmanda sunan ve ücretli kullanımı kullandıkça öde ile faturalandıran barındırılan sürümü kullanabilirsiniz.",
         "FAQ_1_Q": "{appName} gerçekten tamamen açık kaynak mı?",
-        "FAQ_1_A": "Evet. Sohbet istemcili web ön yüzü, ağ geçidi, Discord botu ve sağlayıcı senkronizasyonu, hepsi github.com/unorouter adresinde OSI lisanslarıyla herkese açık. Barındırılan ürün aynı koddan çalışır.",
+        "FAQ_1_A": "Evet. Sohbet istemcili web ön yüzü, ağ geçidi, Discord botu ve sağlayıcı senkronizasyonu, hepsi github.com/MoleAPI adresinde OSI lisanslarıyla herkese açık. Barındırılan ürün aynı koddan çalışır.",
         "FAQ_2_Q": "{appName}'i kendim barındırabilir miyim?",
-        "FAQ_2_A": "Evet. Depoları klonlayıp yığını kendiniz çalıştırın ya da OpenAI uyumlu herhangi bir istemciyi barındırılan https://api.unorouter.com/v1 uç noktasına yönlendirip operasyon işini atlayın.",
+        "FAQ_2_A": "Evet. Depoları klonlayıp yığını kendiniz çalıştırın ya da OpenAI uyumlu herhangi bir istemciyi barındırılan {apiUrl}/v1 uç noktasına yönlendirip operasyon işini atlayın.",
         "FAQ_3_Q": "{appName} ile LiteLLM arasındaki fark nedir?",
         "FAQ_3_A": "LiteLLM, sağlayıcı anahtarlarını sizin getirdiğiniz ve hesapları kendinizin yönettiği, kendi barındırdığınız bir proxy'dir. {appName} ise tek anahtar, 200+ model ve ücretsiz katmanla barındırılır ve LiteLLM gibi açık kaynak kalır.",
         "META_DESCRIPTION": "OpenRouter kapalı kaynak. {appName} tek anahtarla 200+ model sunar ve yazılım yığını OSI lisanslarıyla açıktır; kendiniz barındırın veya ücretsiz deneyin."
@@ -1122,7 +1168,7 @@
         "H_WHAT_YOU_NEED": "Önce neye ihtiyacınız var",
         "P_WHAT_YOU_NEED": "Uç şey: çalışan bir SillyTavern kurulumu, <docs>OpenAI uyumlu bir uç nokta</docs> ve bunun için bir anahtar. Bir ağ geçidi son ikisini birden kapsar, çünkü size çok sayıda modele ulaşan bir temel URL ve bir anahtar verir. {appName} ile bir hesap oluşturur, anahtarınızı alır ve hazırsınız; ücretsiz bir katman var, böylece bir şey harcamadan önce bir karakteri test edebilirsiniz. Anahtarınızı el altında tutun ve hiçbir yerde herkese açık yapıştırmayın.",
         "H_STEPS": "Kurulum adımları",
-        "P_STEPS": "SillyTavern'de API panelini açın ve Chat Completion'ı, sonra OpenAI uyumlu (Custom) kaynağı seçin. Temel URL'yi <c>https://api.unorouter.com/v1</c> olarak ayarlayın, {appName} anahtarınızı yapıştırın ve model listesini yüklemek için tıklayın. Açılır menüden bir model seçin ve bir test mesajı gönderin. Karakterleriniz, lorebook'larınız ve presetleriniz değişmeden çalışır, çünkü SillyTavern'in yalnızca bir uç nokta ve bir anahtara ihtiyacı vardı. Aynı anahtar Janitor.AI, RisuAI ve <post_unorouter_vs_chub>Chub</post_unorouter_vs_chub>'da da çalışır.",
+        "P_STEPS": "SillyTavern'de API panelini açın ve Chat Completion'ı, sonra OpenAI uyumlu (Custom) kaynağı seçin. Temel URL'yi <c>{apiUrl}/v1</c> olarak ayarlayın, {appName} anahtarınızı yapıştırın ve model listesini yüklemek için tıklayın. Açılır menüden bir model seçin ve bir test mesajı gönderin. Karakterleriniz, lorebook'larınız ve presetleriniz değişmeden çalışır, çünkü SillyTavern'in yalnızca bir uç nokta ve bir anahtara ihtiyacı vardı. Aynı anahtar Janitor.AI, RisuAI ve <post_wanmo_vs_chub>Chub</post_wanmo_vs_chub>'da da çalışır.",
         "H_SWITCHING_MODELS": "Modelleri sonra değiştirmek",
         "P_SWITCHING_MODELS": "Her şey tek bir uç noktadan geçtiği için modelleri değiştirmek yalnızca model açılır menüsünden başka bir girdi seçmektir; yeni hesap, anahtar ya da temel URL yok. Bu, bir sahne kurarken <free>ucuz ücretsiz bir modeli</free> çalıştırmanıza, sonra önemli an için daha güçlü ücretli bir modele geçmenize olanak tanır. Tek anahtarda 200'den fazla modelle, tek bir sağlayıcının sunduğu seye razı olmak yerine modeli sahneye eşleştirebilirsiniz.",
         "H_TROUBLESHOOTING": "Sık hatalar ve çözümleri",
@@ -1138,11 +1184,11 @@
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Kodlama ajanları ve karakter sohbet istemcileri farklı dünyalar gibi hissettirir ama kaputun altında aynı dili konuşurlar: OpenAI uyumlu Chat Completions. Bu, tek bir anahtar ve tek bir uç noktanın ikisine de hizmet edebileceği anlamına gelir. Gerçek işiniz için Claude Code'u bir ağ geçidine karşı çalıştırabilir, sonra aynı anahtarı akşam karakter sohbeti için kullanabilirsiniz; hepsi tek bakiyeden faturalanır. İşte nasıl çalıştığı ve neden pratik olduğu.",
         "H_TWO_WORLDS": "İki dünya, tek protokol",
-        "P_TWO_WORLDS": "Claude Code, Cline, Codex ve Kilo Code kodlama ajanlarıdır; SillyTavern, <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai> ve RisuAI karakter sohbet istemcileridir. İlgisiz görünürler ama her biri OpenAI uyumlu bir uç noktaya ve bir anahtara bağlanır. Bir ağ geçidi ikisinin de arkasında durur, böylece aynı kimlik bilgileri sabah bir yeniden düzenlemeyi, gece bir hikayeyi sürer. Aynı protokolü konuşan iki araç için ayrı hesaplar ve ayrı faturalar tutmanın hiçbir nedeni yoktur.",
+        "P_TWO_WORLDS": "Claude Code, Cline, Codex ve Kilo Code kodlama ajanlarıdır; SillyTavern, <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai> ve RisuAI karakter sohbet istemcileridir. İlgisiz görünürler ama her biri OpenAI uyumlu bir uç noktaya ve bir anahtara bağlanır. Bir ağ geçidi ikisinin de arkasında durur, böylece aynı kimlik bilgileri sabah bir yeniden düzenlemeyi, gece bir hikayeyi sürer. Aynı protokolü konuşan iki araç için ayrı hesaplar ve ayrı faturalar tutmanın hiçbir nedeni yoktur.",
         "H_CLAUDE_CODE": "Claude Code ile kullanmak",
-        "P_CLAUDE_CODE": "Kod ajanınızı ağ geçidine yöneltin: temel URL'yi <c>https://api.unorouter.com/v1</c> ve {appName} anahtarınızı ayarlayın, sonra güçlü bir kod modeli seçin. Claude Code, Cline, Codex ve Kilo Code hepsi OpenAI uyumlu bir temel URL'yi kabul eder, böylece ağ geçidi seçtiğiniz modele yönlendirirken ajan her zamanki gibi çalışır. Maliyet ya da kalite için tek satirlik bir değişiklikle modelleri değiştirin, yeni anahtar gerekmez.",
+        "P_CLAUDE_CODE": "Kod ajanınızı ağ geçidine yöneltin: temel URL'yi <c>{apiUrl}/v1</c> ve {appName} anahtarınızı ayarlayın, sonra güçlü bir kod modeli seçin. Claude Code, Cline, Codex ve Kilo Code hepsi OpenAI uyumlu bir temel URL'yi kabul eder, böylece ağ geçidi seçtiğiniz modele yönlendirirken ajan her zamanki gibi çalışır. Maliyet ya da kalite için tek satirlik bir değişiklikle modelleri değiştirin, yeni anahtar gerekmez.",
         "H_ROLEPLAY": "Karakter sohbeti için kullanmak",
-        "P_ROLEPLAY": "Aynı anahtar <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>, Janitor.AI, RisuAI ve Chub'a girer: OpenAI uyumlu kaynağı seçin, temel URL'yi <c>https://api.unorouter.com/v1</c> olarak ayarlayın, anahtarı yapıştırın ve modelleri yükleyin. Karakterleriniz, lorebook'larınız ve presetleriniz değişmeden çalışır. {appName}'in ayrıca yerleşik bir sohbet ve karakter istemcisi vardır, böylece tam bir uygulama başlatmak istemediğinizde aynı anahtar ve krediler orada da çalışır.",
+        "P_ROLEPLAY": "Aynı anahtar <post_how_to_connect_any_llm_to_sillytavern>SillyTavern</post_how_to_connect_any_llm_to_sillytavern>, Janitor.AI, RisuAI ve Chub'a girer: OpenAI uyumlu kaynağı seçin, temel URL'yi <c>{apiUrl}/v1</c> olarak ayarlayın, anahtarı yapıştırın ve modelleri yükleyin. Karakterleriniz, lorebook'larınız ve presetleriniz değişmeden çalışır. {appName}'in ayrıca yerleşik bir sohbet ve karakter istemcisi vardır, böylece tam bir uygulama başlatmak istemediğinizde aynı anahtar ve krediler orada da çalışır.",
         "H_ONE_BALANCE": "İkisi için tek bakiye",
         "P_ONE_BALANCE": "Her iki taraf da aynı anahtar üzerinde çalıştığı için kodlama kullanımınız ve karakter sohbeti kullanımınız <pricing>tek bir kullandıkça öde bakiyesi</pricing>nden çekilir. Krediler süresi dolmaz, gerekçelendirilecek aylık bir koltuk yoktur ve tüm harcamanızı sağlayıcılara bölmek yerine tek bir yerde görürsünüz. Ücretsiz bir katman, ödemeden önce her iki tarafı da test etmenizi sağlar. Tek hesap tüm gününüzü kapsar, iş ve eğlence.",
         "H_VERDICT": "Çıkarım",
@@ -1150,35 +1196,35 @@
         "CTA": "Kod ve sohbet için tek anahtar mı istiyorsunuz? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
         "META_DESCRIPTION": "Kodlama ajanları ve karakter sohbet istemcileri OpenAI uyumlu API konuşur. Tek anahtarla Claude Code ve karakter sohbetlerinizi aynı bakiyeden çalıştırın."
       },
-      "UNOROUTER_VS_JANITORAI": {
+      "WANMO_VS_JANITORAI": {
         "TITLE": "{appName} ve Janitor.AI: backend, üstüne kendi sohbetiniz",
         "DESCRIPTION": "Janitor.AI, bir backend'e ihtiyaç duyan bir karakter sohbeti ön yüzüdür. {appName} ise tek anahtarla o backend'in ta kendisidir ve kendi karakter sohbetine de sahiptir, böylece tek yerde kalabilirsiniz.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Janitor.AI kocaman bir karakter sohbeti ön yüzü, ama model çalıştırmıyor. Onu bir proxy'ye yönlendiriyorsunuz. {appName} o proxy: tek anahtarla 200+ modele erişim, üstüne kendi karakter sohbeti ve aynı anahtarla kodlama ajanlarını çalıştırma. Yani bu aslında bir rakip değil. Janitor'ın getirmenizi istediği backend, dilerseniz bir de sohbet edilecek yer.",
         "H_BACKEND": "Janitor bir backend'e ihtiyaç duyar",
-        "P_BACKEND": "Janitor'ın kendi JanitorLLM'i kısıtlayıcıdır, bu yüzden çoğu kişi bir proxy yapıştırır ve topluluğun her zamanki tercihi <post_unorouter_vs_openrouter>OpenRouter</post_unorouter_vs_openrouter>'dır: bir hesap açın, bir anahtar oluşturun, yapıştırın. {appName} aynı türde OpenAI uyumlu bir proxy'dir, tek farkla ki anahtar aynı zamanda hesaptır ve 200'den fazla modele ulaşır, ücretsiz katman dahil, süresi dolmayan krediler ve Janitor'dan ayrılmak isterseniz kendi sohbeti vardır.",
+        "P_BACKEND": "Janitor'ın kendi JanitorLLM'i kısıtlayıcıdır, bu yüzden çoğu kişi bir proxy yapıştırır ve topluluğun her zamanki tercihi <post_wanmo_vs_openrouter>OpenRouter</post_wanmo_vs_openrouter>'dır: bir hesap açın, bir anahtar oluşturun, yapıştırın. {appName} aynı türde OpenAI uyumlu bir proxy'dir, tek farkla ki anahtar aynı zamanda hesaptır ve 200'den fazla modele ulaşır, ücretsiz katman dahil, süresi dolmayan krediler ve Janitor'dan ayrılmak isterseniz kendi sohbeti vardır.",
         "H_PROXY": "Biz proxy'yiz, dahası da var",
-        "P_PROXY": "{appName} anahtarınızı Janitor'ın proxy alanlarına <c>https://api.unorouter.com/v1</c> temel URL'siyle yapıştırın, herhangi bir OpenAI uyumlu uç nokta gibi çalışır. Aynı anahtar, <models>200+ model</models>, tek bakiye. Sağlayıcı başına cüzdan yok, uğraş yok.",
+        "P_PROXY": "{appName} anahtarınızı Janitor'ın proxy alanlarına <c>{apiUrl}/v1</c> temel URL'siyle yapıştırın, herhangi bir OpenAI uyumlu uç nokta gibi çalışır. Aynı anahtar, <models>200+ model</models>, tek bakiye. Sağlayıcı başına cüzdan yok, uğraş yok.",
         "H_OWN_CHAT": "Üstüne kendi karakter sohbetimiz",
-        "P_OWN_CHAT": "İşte 2 in 1: Janitor'ı besleyen anahtar, {appName}'in yerleşik karakter istemcisini, persona'ları, lorebook'ları, preset'leri, <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> kart içe aktarımını da çalıştırır ve kodlama ajanlarını (Claude Code, Cline, Codex) aynı modellere yönlendirir. Karakter sohbeti ve kod için tek hesap. Janitor, backend'e muhtaç bir sohbettir; {appName} ise backend, sohbet ve kodun kendisidir.",
+        "P_OWN_CHAT": "İşte 2 in 1: Janitor'ı besleyen anahtar, {appName}'in yerleşik karakter istemcisini, persona'ları, lorebook'ları, preset'leri, <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> kart içe aktarımını da çalıştırır ve kodlama ajanlarını (Claude Code, Cline, Codex) aynı modellere yönlendirir. Karakter sohbeti ve kod için tek hesap. Janitor, backend'e muhtaç bir sohbettir; {appName} ise backend, sohbet ve kodun kendisidir.",
         "H_MIGRATE": "Geçiş tek satır",
-        "P_MIGRATE": "Janitor'ı seviyorsanız kullanmaya devam edin, sadece onu <c>https://api.unorouter.com/v1</c> adresine yönlendirin. Ya da aynı anahtarla {appName}'in kendi sohbetini açıp kartlarınızı içe aktarın. İki durumda da kurulacak bir şey yok.",
+        "P_MIGRATE": "Janitor'ı seviyorsanız kullanmaya devam edin, sadece onu <c>{apiUrl}/v1</c> adresine yönlendirin. Ya da aynı anahtarla {appName}'in kendi sohbetini açıp kartlarınızı içe aktarın. İki durumda da kurulacak bir şey yok.",
         "H_VERDICT": "Nasıl seçilir",
         "P_VERDICT": "Janitor'da kalıp yalnızca sağlam bir backend mi istiyorsunuz? {appName} tek anahtarla bunu verir. Hem backend hem gerçek bir karakter sohbeti hem de <post_one_api_key_for_claude_code_and_roleplay>kodlama ajanlarınızın geçidi</post_one_api_key_for_claude_code_and_roleplay> olan tek bir hesap mı istiyorsunuz? {appName}'in bütün olayı budur.",
         "CTA": "2 in 1'i denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register> ya da <chat>sohbeti açın</chat>.",
         "META_DESCRIPTION": "Janitor.AI, arka uç gerektiren bir karakter sohbeti ön yüzüdür. {appName} tek anahtarla o arka uç olur ve kendi karakter sohbetini de sunar."
       },
-      "UNOROUTER_VS_CHARACTER_AI": {
+      "WANMO_VS_CHARACTER_AI": {
         "TITLE": "{appName} ve Character.AI: açık modeller ve gerçek bir anahtar",
         "DESCRIPTION": "Character.AI; API'siz, model seçeneğsiz, kapalı ve filtreli bir sohbet. {appName} ise açık: 200+ model, gerçek bir OpenAI uyumlu anahtar, verileriniz yerelde ve aynı anahtar kod da yazar.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Character.AI en büyük karakter sohbeti, ama bir kapalı bahçe: herkese açık API yok, değiştiremeyeceğiniz tek bir kendi modeli var, katı bir filtre var ve sohbetleriniz onların sunucularında. {appName} her açıdan tam tersi ve tek anahtarla iki iş yapar: karakter sohbeti ve kodlama ajanları. Character.AI'nin duvarlarına tosladıysanız, işte açık versiyonu.",
         "H_WALLED": "Kapalı bahçeye karşı açık anahtar",
-        "P_WALLED": "Character.AI size tek bir kurum içi model, tek bir filtre ve çıkış yolu vermez: üstüne inşa edilecek genel bir API yok, değiştirilecek bir model yok, dışa aktarım yok. c.ai+ planı (ayda $9.99) hız ve sınırsız swipe alır ama ücretsiz katmanla aynı temel modeli ve aynı katı SFW filtresini çalıştırır. {appName} size sohbet başına seçtiğiniz 200'den fazla modele OpenAI uyumlu bir anahtar verir ve aynı anahtar, farklı bir önyüz isterseniz SillyTavern, <post_unorouter_vs_janitorai>Janitor.AI</post_unorouter_vs_janitorai> ya da Chub'a oturur.",
+        "P_WALLED": "Character.AI size tek bir kurum içi model, tek bir filtre ve çıkış yolu vermez: üstüne inşa edilecek genel bir API yok, değiştirilecek bir model yok, dışa aktarım yok. c.ai+ planı (ayda $9.99) hız ve sınırsız swipe alır ama ücretsiz katmanla aynı temel modeli ve aynı katı SFW filtresini çalıştırır. {appName} size sohbet başına seçtiğiniz 200'den fazla modele OpenAI uyumlu bir anahtar verir ve aynı anahtar, farklı bir önyüz isterseniz SillyTavern, <post_wanmo_vs_janitorai>Janitor.AI</post_wanmo_vs_janitorai> ya da Chub'a oturur.",
         "H_MODELS": "Modeli siz seçersiniz",
         "P_MODELS": "Tek bir kendi modeli yerine {appName} başlıca sağlayıcılardan <models>200+ model</models> çalıştırır; kullandıkça öde, süresi dolmayan krediler, denemek için ücretsiz kademe. Her konuşma için güçlü bir yazar ile ucuz bir iş beygiri arasında geçiş yapın. Character.AI bunu yapamaz çünkü hep tek bir beyin vardır.",
         "H_API": "Gerçek bir API, yani kod da yazar",
-        "P_API": "Character.AI'nin karşılık veremediği 2 in 1 işte bu. Herhangi bir SDK'yı ya da kodlama ajanını <c>https://api.unorouter.com/v1</c> adresine yönlendirin ve karakter sohbetinizi çalıştıran aynı anahtar <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i çalıştırsın. Rol yapma ve geliştirme için tek hesap. Character.AI, hiç anahtarı olmayan bir tüketici uygulamasıdır.",
+        "P_API": "Character.AI'nin karşılık veremediği 2 in 1 işte bu. Herhangi bir SDK'yı ya da kodlama ajanını <c>{apiUrl}/v1</c> adresine yönlendirin ve karakter sohbetinizi çalıştıran aynı anahtar <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i çalıştırsın. Rol yapma ve geliştirme için tek hesap. Character.AI, hiç anahtarı olmayan bir tüketici uygulamasıdır.",
         "H_PRIVACY": "Sohbetleriniz size ait kalır",
         "P_PRIVACY": "{appName} yerel öncelikli: <post_lorebary_and_your_data>sohbetler bizim sunucularımızda değil, tarayıcınızda yaşar</post_lorebary_and_your_data> ve tüm yığın açık kaynak ve denetlenebilir. Character.AI her şeyi göremediğiniz bir filtrenin ardında, sunucu tarafında saklar. Kontrol ve açıklık sizin için önemliyse, ikisi arasındaki keskin çizgi budur.",
         "H_VERDICT": "Nasıl seçilir",
@@ -1186,7 +1232,7 @@
         "CTA": "2 in 1'i denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register> ya da <chat>sohbeti açın</chat>.",
         "META_DESCRIPTION": "Character.AI; API'siz, model seçeneksiz, kapalı ve filtreli bir sohbettir. {appName} ise açık: 200+ model, OpenAI uyumlu anahtar, yerel veri ve kodlama."
       },
-      "UNOROUTER_VS_SILLYTAVERN": {
+      "WANMO_VS_SILLYTAVERN": {
         "TITLE": "{appName} ve SillyTavern: aynı derinlik, barındırılmış, tek anahtarla",
         "DESCRIPTION": "SillyTavern, kendiniz barındırıp kendi anahtarlarınızı beslediğiniz güç kullanıcısı karakter ön yüzüdür. {appName} aynı derinliği barındırılmış olarak sunar; burada anahtar hem hesaptır hem de kodlama ajanlarını çalıştırır.",
         "AUTHOR": "{appName} ekibi",
@@ -1196,7 +1242,7 @@
         "H_DEPTH": "Aynı karakter derinliği",
         "P_DEPTH": "{appName}'ın sohbeti lite bir sürüm değildir. World Info tarzı lorebook'u; birincil ve ikincil anahtarlar, seçici AND/NOT mantığı, tarama derinliği, özyineleme, belirtilen derinlikte enjeksiyon ve sticky, cooldown ile delay zamanlayıcıları taşır; bunlar SillyTavern'in öncülük ettiği aynı mekanizmalardır. Üstünde presetler, personalar, grup sohbetleri, regex betikleri, tetikleyiciler ve kendi ortaya koyduğu, {appName}'ın doğrudan içe aktardığı SillyTavern kart v2 ve v3 formatı oturur. ST lorebook ve presetlerinin nasıl davrandığını biliyorsanız, burada da öyle davranırlar.",
         "H_ONE_KEY": "Sohbet ve kod için tek anahtar",
-        "P_ONE_KEY": "İşte 2-si-1-arada. Karakter sohbetini süren aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>https://api.unorouter.com/v1</c> üzerinden 200'den fazla modele yönlendirir. SillyTavern kendi modeliyle gelmez; bağladığınız yaklaşık iki düzine BYOK arka ucun ve çalışır tuttuğunuz bir Node sunucusunun üstündeki bir önyüzdür. {appName} ise tek hesapta sohbet, arka uç ve koddur.",
+        "P_ONE_KEY": "İşte 2-si-1-arada. Karakter sohbetini süren aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>{apiUrl}/v1</c> üzerinden 200'den fazla modele yönlendirir. SillyTavern kendi modeliyle gelmez; bağladığınız yaklaşık iki düzine BYOK arka ucun ve çalışır tuttuğunuz bir Node sunucusunun üstündeki bir önyüzdür. {appName} ise tek hesapta sohbet, arka uç ve koddur.",
         "H_DROPS_IN": "Üstüne yine SillyTavern'e düşer",
         "P_DROPS_IN": "Birini ya da diğerini seçmiyorsunuz. {appName} anahtarınızı SillyTavern'e yapıştırıp onu backend olarak kullanın ya da {appName}'in kendi barındırılmış sohbetini kullanın. Aynı anahtar, <models>aynı 200+ model</models>, aynı krediler, nerede oturmayı tercih ederseniz.",
         "H_VERDICT": "Nasıl seçilir",
@@ -1205,17 +1251,17 @@
         "METHOD": "Nasıl doğruladık: buradaki SillyTavern iddiaları, belgelerden aktarılmadı; kendi açık kaynağından (World Info, prompt ve karakter kartı kodundan) okundu. Bir ayrıntı yanlışsa, bu bizim okumamızdaki bir hatadır, o yüzden bize söyleyin.",
         "META_DESCRIPTION": "SillyTavern, kendiniz barındırdığınız güçlü bir karakter ön yüzüdür. {appName} aynı derinliği barındırılmış sunar; anahtar hesabınızdır ve kod da yazar."
       },
-      "UNOROUTER_VS_CHUB": {
+      "WANMO_VS_CHUB": {
         "TITLE": "{appName} ve Chub / Venus: kart derinliği, üstüne tek anahtarla kod",
         "DESCRIPTION": "Chub (Venus), kademeli modeller ya da BYOK ile bir kart kütüphanesi ve sohbettir. {appName} kart ve lorebook derinliğine sahiptir, üstüne kodlama ajanlarını da çalıştıran tek anahtarla 200+ model.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Chub ve Venus ön yüzü güç kullanıcısı rol yapma için kurulmuş: kartlar, lorebook'lar, derin dünya bilgisi. Ama modeller küçük ücretli kademeler ya da kendi yapıştırdığınız anahtar olarak gelir. {appName} kart ve dünya bilgisi derinliğini korur, tek anahtarla 200+ güncel model ekler ve aynı anahtar kodlama ajanlarınızı da çalıştırır. Sevdiğiniz kart ekosistemi, kademe tavanı olmadan ve üstüne bir 2 in 1.",
         "H_CARDS": "Kart ve dünya bilgisi derinliği",
-        "P_CARDS": "{appName} <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> v2/v3 kartlarını içe aktarır ve lorebook'ları, persona'ları, preset'leri, grup sohbetlerini ve akan hafızayı taşır, böylece Chub'ın uğruna sevildiği kurcalama burada da mümkün. Kolaylık için derinlikten vazgeçmiyorsunuz.",
+        "P_CARDS": "{appName} <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> v2/v3 kartlarını içe aktarır ve lorebook'ları, persona'ları, preset'leri, grup sohbetlerini ve akan hafızayı taşır, böylece Chub'ın uğruna sevildiği kurcalama burada da mümkün. Kolaylık için derinlikten vazgeçmiyorsunuz.",
         "H_MODELS": "Kademe tavanı olmadan modeller",
         "P_MODELS": "Chub'ın kendi katmanları küçük bir kurum içi dizidir: ayda yaklaşık $5 ile Mercury (Mistral 7B, MythoMax 13B) ve ayda yaklaşık $20 ile Mars (sansürsüz ince ayarları), ya da daha büyük bir şey için harici bir anahtar yapıştırırsınız. {appName} ise önemli sağlayıcılarda <models>200'den fazla modeli</models> tek anahtarda sunar, kullandıkça öde, süresi dolmayan krediler, ücretsiz katman. 13B tavanı yok, ikinci hesap yok ve Chub kartlarınızı doğrudan içe aktarabilirsiniz.",
         "H_ONE_KEY": "Sohbet ve kod için tek anahtar",
-        "P_ONE_KEY": "2 in 1: karakter sohbetinizi çalıştıran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>https://api.unorouter.com/v1</c> üzerinden 200+ modele yönlendirir. Chub yalnızca rol yapmadır. {appName} tek hesapta ve tek bakiyede hem rol yapma hem de geliştirici geçidinizdir.",
+        "P_ONE_KEY": "2 in 1: karakter sohbetinizi çalıştıran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>{apiUrl}/v1</c> üzerinden 200+ modele yönlendirir. Chub yalnızca rol yapmadır. {appName} tek hesapta ve tek bakiyede hem rol yapma hem de geliştirici geçidinizdir.",
         "H_COST": "Maliyet ve anahtarlar",
         "P_COST": "Chub'da küçük modeller için bir kademe seçer ya da iyi olanlar için doğrudan bir sağlayıcıya ödersiniz; iki durumda da iki fatura. {appName} her şey için tek bakiye, süresi dolmayan krediler ve <free>başlamak için bir ücretsiz kademe</free>. Tek anahtar hem modellere hem de kodlama ajanlarına ulaşır.",
         "H_VERDICT": "Nasıl seçilir",
@@ -1223,15 +1269,15 @@
         "CTA": "2 in 1'i denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register> ya da <chat>sohbeti açın</chat>.",
         "META_DESCRIPTION": "Chub (Venus), kademeli modeller ya da BYOK sunan kart kütüphanesi ve sohbettir. {appName} kart ve bilgi kitabı derinliğine tek anahtarla 200+ model ekler."
       },
-      "UNOROUTER_VS_MARINARA": {
+      "WANMO_VS_MARINARA": {
         "TITLE": "{appName} ve Marinara: preset motorunu bir 2 in 1'e taşıdık",
         "DESCRIPTION": "Marinara Engine, 22 yerleşik ajan etrafında kurulmuş, bağımsız ve kendi kendine barındırılan bir rol yapma, görsel roman ve oyun uygulamasıdır. {appName} aynı ajan-hattı fikrini, bir anahtarın kodlama ajanlarını da sürdüğü barındırılan bir üründe taşır.",
         "AUTHOR": "{appName} ekibi",
-        "INTRO": "Marinara Engine, rol yapmada daha temiz ajan sistemlerinden birini kurdu: 22 yerleşik ajan, üç aşamalı bir hat ve <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> tarzı bir preset motoru, hepsi kendiniz çalıştırdığınız bağımsız bir uygulamada. Onu yakından inceledik ve ajan-hattı fikrini {appName}'a taşıdık, sonra yeni bir yere koyduk: aynı anahtarın kodlama ajanlarınızı da sürdüğü barındırılan bir ürün. Yani bu, motora saygı duyan insanların yazdığı bir 2-si-1-arada açıklamadır.",
+        "INTRO": "Marinara Engine, rol yapmada daha temiz ajan sistemlerinden birini kurdu: 22 yerleşik ajan, üç aşamalı bir hat ve <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> tarzı bir preset motoru, hepsi kendiniz çalıştırdığınız bağımsız bir uygulamada. Onu yakından inceledik ve ajan-hattı fikrini {appName}'a taşıdık, sonra yeni bir yere koyduk: aynı anahtarın kodlama ajanlarınızı da sürdüğü barındırılan bir ürün. Yani bu, motora saygı duyan insanların yazdığı bir 2-si-1-arada açıklamadır.",
         "H_ENGINE": "Preset motoru, taşındı",
         "P_ENGINE": "Marinara'yı güçlü kılan parçalar {appName}'da yaşar: her üretimin çevresinde yardımcı ajanlar çalıştıran bir ajan hattı (aşamalı öncesi ve sonrası adımlarda özet ve illüstratör ajanları gönderiyoruz), role, enjeksiyon konumu, derinlik ve sıraya sahip modüler preset bölümleri, artı lorebook'lar, tetikleyiciler ve kart içe aktarımı. Marinara aynı modelli ajanları tek bir çağrıda gruplar; {appName} ise bunun yerine <free>ücretsiz modelleri yarıştırır</free>, kasıtlı bir fark, ama bölüm tabanlı prompt denetimi aynıdır.",
         "H_TWO_IN_ONE": "Sohbet ve kod için tek anahtar",
-        "P_TWO_IN_ONE": "İşte tek başına bir preset motorunun olamayacağı şey. Karakter isteminizi kuran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>https://api.unorouter.com/v1</c> üzerinden 200+ modele yönlendirir. Tek hesap, tek bakiye, karakter sohbeti ve kodlama ajanları bir arada.",
+        "P_TWO_IN_ONE": "İşte tek başına bir preset motorunun olamayacağı şey. Karakter isteminizi kuran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>{apiUrl}/v1</c> üzerinden 200+ modele yönlendirir. Tek hesap, tek bakiye, karakter sohbeti ve kodlama ajanları bir arada.",
         "H_HOSTING": "Barındırılmış, uğraşacağınız anahtar yok",
         "P_HOSTING": "{appName} barındırılmıştır: çalıştıracak bir şey yok, toplanacak sağlayıcı anahtarı yok, çünkü anahtar hesabın kendisidir. Kaydolur ve sohbet edersiniz. Motor derinliği, kendiniz sunucu ayağa kaldırmadan ya da sağlayıcı bağlamadan orada.",
         "H_WINS": "Özel bir motorun hâlâ yerinin olduğu yer",
@@ -1242,26 +1288,26 @@
         "METHOD": "Nasıl doğruladık: buradaki Marinara Engine iddiaları (yerleşik ajanları ve üç aşamalı boru hattı), açılış sayfasından değil, kendi kaynağından okundu. Bir fikri taşıdık dediğimizde, önce o kodu okuduk.",
         "META_DESCRIPTION": "Marinara Engine, 22 yerleşik ajanlı, kendi sunucunuzda çalışan rol yapma uygulamasıdır. {appName} aynı ajan hattı fikrini barındırılan bir üründe sunar."
       },
-      "UNOROUTER_VS_LUMIVERSE": {
+      "WANMO_VS_LUMIVERSE": {
         "TITLE": "{appName} ve Lumiverse: hafıza fikirleri, barındırılmış, üstüne kod",
         "DESCRIPTION": "Lumiverse, Memory Cortex'i (varlık grafiği, katmanlı konsolidasyonlar, sohbetler arası kasalar) etraftaki en derin RP belleği olan, kaynağı erişilebilir bir rol yapma paketidir. {appName} aynı fikirleri, bir anahtarın kodlama ajanlarını da sürdüğü barındırılan bir 2-si-1-arada'da taşır ve ticari kullanımı serbesttir.",
         "AUTHOR": "{appName} ekibi",
         "INTRO": "Lumiverse, rol yapma hafızasını ve istem şeffaflığını çoğundan daha ileri götürdü: bir hafıza grafiği, bir engelleyici hattı, her istem parçasının etiketli dökümü. Onu inceledik ve bu fikirleri {appName}'e taşıdık; aynı anahtarın kodlama ajanlarınızı da çalıştırdığı barındırılmış bir üründe. Bu, motora hayranlık duyan kişilerce yazılmış bir 2 in 1 açıklaması.",
         "H_ENGINE": "Hafıza ve döküm fikirleri",
-        "P_ENGINE": "{appName}, Lumiverse'i ilginç kılan fikirleri taşır: anlamsal erişimli kayan özet belleği ve her promptun lorebook'lardan, bellekten ve geçmişten nasıl kurulduğuna dair net bir görüş. Lumiverse sistemine Memory Cortex adını verir; katmanlı konsolidasyonlar ve sohbetler arası kasalarla bir varlık grafiği. Belleğimizin yanında personalar, presetler, tetikleyiciler ve <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> kart v2 ve v3 içe aktarımı oturur.",
+        "P_ENGINE": "{appName}, Lumiverse'i ilginç kılan fikirleri taşır: anlamsal erişimli kayan özet belleği ve her promptun lorebook'lardan, bellekten ve geçmişten nasıl kurulduğuna dair net bir görüş. Lumiverse sistemine Memory Cortex adını verir; katmanlı konsolidasyonlar ve sohbetler arası kasalarla bir varlık grafiği. Belleğimizin yanında personalar, presetler, tetikleyiciler ve <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> kart v2 ve v3 içe aktarımı oturur.",
         "H_TWO_IN_ONE": "Sohbet ve kod için tek anahtar",
-        "P_TWO_IN_ONE": "Tek başına bir rol yapma motorunun olamayacağı 2 in 1. Karakter isteminizi kuran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>https://api.unorouter.com/v1</c> üzerinden 200+ modele yönlendirir. Tek hesap, tek bakiye, karakter sohbeti ve kodlama ajanları bir arada.",
+        "P_TWO_IN_ONE": "Tek başına bir rol yapma motorunun olamayacağı 2 in 1. Karakter isteminizi kuran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>{apiUrl}/v1</c> üzerinden 200+ modele yönlendirir. Tek hesap, tek bakiye, karakter sohbeti ve kodlama ajanları bir arada.",
         "H_HOSTING": "Barındırılmış, kendi barındırma yükü yok",
         "P_HOSTING": "{appName} barındırılmıştır: dağıtacak bir şey yok, çalıştırılacak göç yok, bağlanacak sağlayıcı yok, çünkü anahtar hesabın kendisidir. Kaydolur ve sohbet edersiniz. Hafıza ve istem derinliği, motoru kendiniz işletmeden orada.",
         "H_WINS": "Özel bir motorun hâlâ kazandığı yer",
-        "P_WINS": "Açık konuşacağız: Lumiverse'in Memory Cortex'i bizimkinden daha derine iner. Varlık grafiği karakterleri, yerleri ve fraksiyonları önem puanlamasıyla izler; katmanlı konsolidasyonları arkları özetler; kasaları ise bir sohbetin başka bir sohbetin belleğini okumasına izin verir. <post_unorouter_vs_risuai>Bizim kayan özet artı erişimimiz</post_unorouter_vs_risuai> daha basittir. Bilinmeye değer bir uyarı: Lumiverse kaynağı erişilebilirdir ve lisansı ticari ve genel SaaS kullanımını yasaklar, bu yüzden onu yalnızca kişisel ya da kâr amacı gütmeyen kullanım için kendiniz barındırırsınız. {appName} ise ticari olarak kullanabileceğiniz barındırılan bir hizmettir. Önceliğiniz kendi kendine barındırılan bir bellek motoruysa, Lumiverse'i çalıştırın.",
+        "P_WINS": "Açık konuşacağız: Lumiverse'in Memory Cortex'i bizimkinden daha derine iner. Varlık grafiği karakterleri, yerleri ve fraksiyonları önem puanlamasıyla izler; katmanlı konsolidasyonları arkları özetler; kasaları ise bir sohbetin başka bir sohbetin belleğini okumasına izin verir. <post_wanmo_vs_risuai>Bizim kayan özet artı erişimimiz</post_wanmo_vs_risuai> daha basittir. Bilinmeye değer bir uyarı: Lumiverse kaynağı erişilebilirdir ve lisansı ticari ve genel SaaS kullanımını yasaklar, bu yüzden onu yalnızca kişisel ya da kâr amacı gütmeyen kullanım için kendiniz barındırırsınız. {appName} ise ticari olarak kullanabileceğiniz barındırılan bir hizmettir. Önceliğiniz kendi kendine barındırılan bir bellek motoruysa, Lumiverse'i çalıştırın.",
         "H_VERDICT": "Nasıl seçilir",
         "P_VERDICT": "En zengin hafıza grafiği ve tam kontrolle kendiniz barındırılan bir motor mu istiyorsunuz? Onu çalıştırın. O hafıza ve döküm fikirlerini barındırılmış olarak ve kodlama ajanlarınızı da çalıştıran bir anahtarla mı istiyorsunuz? İşte o {appName}.",
         "CTA": "2 in 1'i denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register> ya da <chat>sohbeti açın</chat>.",
         "METHOD": "Nasıl doğruladık: buradaki Lumiverse iddiaları, Memory Cortex'inin bizimkinden daha derine indiği dahil, varsayılmadı; kendi kaynağından ve lisansından okundu. Denetlenmemiş bir kazanç yerine dürüst bir kaybı belirtmeyi tercih ederiz.",
         "META_DESCRIPTION": "Lumiverse içindeki Memory Cortex en derin RP belleğidir. {appName} bu fikirleri, kodlama ajanlarını da süren ve ticari kullanımı serbest bir üründe sunar."
       },
-      "UNOROUTER_VS_LIBRECHAT": {
+      "WANMO_VS_LIBRECHAT": {
         "TITLE": "{appName} ve LibreChat: çok modelli sohbet, barındırılmış, üstüne karakter sohbeti",
         "DESCRIPTION": "LibreChat; kendiniz barındırılan, MIT lisanslı, BYOK bir ChatGPT klonudur. {appName} ise anahtarın hesap olduğu barındırılmış çok modelli bir sohbettir, üstüne gerçek bir karakter istemcisi, kod da yazan tek anahtarla.",
         "AUTHOR": "{appName} ekibi",
@@ -1269,9 +1315,9 @@
         "H_HOSTED": "Kendiniz barındırılana karşı barındırılmış",
         "P_HOSTED": "LibreChat dağıttığınız, çalıştırdığınız ve ayakta tuttuğunuz bir yazılımdır; her sağlayıcının anahtarı yapılandırmanızda. {appName} tam tersi: dağıtacak bir şey yok, toplanacak sağlayıcı anahtarı yok, çünkü anahtar hesabın kendisidir. Kaydolur ve kullanırsınız. Çalışır durumda kalma ve yönlendirme bizim derdimiz.",
         "H_MODELS": "Aynı çok modellilik, tek anahtar",
-        "P_MODELS": "LibreChat'in gücü, her anahtarı bağladıktan sonra tek bir konuşmada GPT, Claude, Gemini ve yerel modeller arasında geçiş yapmaktır. {appName} kutudan çıkar çıkmaz tek anahtarla 200+ model verir; <pricing>kullandıkça öde</pricing>, süresi dolmayan krediler. Herhangi bir SDK'yı <c>https://api.unorouter.com/v1</c> adresine yönlendirin ve kodunuzu koruyun.",
+        "P_MODELS": "LibreChat'in gücü, her anahtarı bağladıktan sonra tek bir konuşmada GPT, Claude, Gemini ve yerel modeller arasında geçiş yapmaktır. {appName} kutudan çıkar çıkmaz tek anahtarla 200+ model verir; <pricing>kullandıkça öde</pricing>, süresi dolmayan krediler. Herhangi bir SDK'yı <c>{apiUrl}/v1</c> adresine yönlendirin ve kodunuzu koruyun.",
         "H_ONE_KEY": "Asistan, karakter sohbeti ve kod",
-        "P_ONE_KEY": "LibreChat ciddi bir asistan ve geliştirici platformudur: kodsuz ajanlar, bir ajan pazaryeri, Assistants API, MCP araçları, sandbox'lı bir kod yorumlayıcı ve kurumsal kimlik doğrulama. Hiç sahip olmadığı şey karakter sohbetidir: karakter kartları yok, lorebook yok, persona yok, grup rol yapma yok, makro sistemi yok. {appName} ise <post_unorouter_vs_risuai>tam bir karakter istemcisi</post_unorouter_vs_risuai>, personalar, lorebook'lar, presetler, kart içe aktarımıdır ve aynı anahtar kodlama ajanları sürer. Tek hesap; asistan sohbeti, karakter sohbeti ve geliştirici ağ geçidinizi kapsar, LibreChat'in yalnızca-asistan kapsamının ulaşamadığı 2-si-1-arada.",
+        "P_ONE_KEY": "LibreChat ciddi bir asistan ve geliştirici platformudur: kodsuz ajanlar, bir ajan pazaryeri, Assistants API, MCP araçları, sandbox'lı bir kod yorumlayıcı ve kurumsal kimlik doğrulama. Hiç sahip olmadığı şey karakter sohbetidir: karakter kartları yok, lorebook yok, persona yok, grup rol yapma yok, makro sistemi yok. {appName} ise <post_wanmo_vs_risuai>tam bir karakter istemcisi</post_wanmo_vs_risuai>, personalar, lorebook'lar, presetler, kart içe aktarımıdır ve aynı anahtar kodlama ajanları sürer. Tek hesap; asistan sohbeti, karakter sohbeti ve geliştirici ağ geçidinizi kapsar, LibreChat'in yalnızca-asistan kapsamının ulaşamadığı 2-si-1-arada.",
         "H_COST": "Maliyet ve ek yük",
         "P_COST": "LibreChat kendiniz barındırmak için ücretsizdir, ama her sağlayıcıya ödersiniz ve sunucuyla birlikte DevOps zamanını taşırsınız. {appName} tek bakiyede kullandıkça ödedir, çalıştırılacak sunucu yoktur. Bir platform ekibinin karşılık verdiği ölçeğin altında, saatler sayıldığında barındırılmış genellikle daha ucuza gelir.",
         "H_VERDICT": "Nasıl seçilir",
@@ -1280,7 +1326,7 @@
         "METHOD": "Nasıl doğruladık: LibreChat'in karakter sohbeti özelliği bulunmadığı iddiası, konumlandırmasından çıkarsanmadı; gerçek kaynağına bakılarak denetlendi (içinde karakter kartı, lorebook ya da persona yok).",
         "META_DESCRIPTION": "LibreChat, kendi sunucunuzda çalışan MIT lisanslı BYOK bir ChatGPT klonudur. {appName} barındırılan çok modelli sohbet, karakter istemcisi ve kod sunar."
       },
-      "UNOROUTER_VS_OPEN_WEBUI": {
+      "WANMO_VS_OPEN_WEBUI": {
         "TITLE": "{appName} ve Open WebUI: 200+ barındırılmış model, Ollama yok, üstüne karakter sohbeti",
         "DESCRIPTION": "Open WebUI; kendiniz çalıştırıp anahtarladığınız, Ollama öncelikli, kendiniz barındırılan bir sohbet arayüzüdür. {appName} tek anahtarla 200+ barındırılmış modeldir, altyapı yok, üstüne gerçek bir karakter istemcisi ve anahtar kod da yazar.",
         "AUTHOR": "{appName} ekibi",
@@ -1288,9 +1334,9 @@
         "H_HOSTED": "Kendiniz barındırılana karşı barındırılmış",
         "P_HOSTED": "Open WebUI'yi kurar, çalıştırır ve güncellersiniz, sonra yönetici panelinden her sağlayıcının anahtarını eklersiniz ya da kendi donanımınızda modelleri yerel olarak çalıştırırsınız. {appName} barındırılmıştır: kurulacak bir şey yok, beslenecek Ollama yok, toplanacak anahtar yok. Anahtar hesabın kendisidir. Kaydolun ve sohbet edin.",
         "H_MODELS": "200+ model, yerel donanım yok",
-        "P_MODELS": "Open WebUI yerel modeller ve kendi anahtarlarınızla parlar, ki bu sizin donanımınız ve sizin kurulumunuz demektir. {appName} tek anahtarla 200+ barındırılmış model verir; kullandıkça öde, <free>ücretsiz kademe</free>, sahip olunacak GPU yok. Herhangi bir SDK'yı <c>https://api.unorouter.com/v1</c> adresine yönlendirin ve kodunuzu koruyun.",
+        "P_MODELS": "Open WebUI yerel modeller ve kendi anahtarlarınızla parlar, ki bu sizin donanımınız ve sizin kurulumunuz demektir. {appName} tek anahtarla 200+ barındırılmış model verir; kullandıkça öde, <free>ücretsiz kademe</free>, sahip olunacak GPU yok. Herhangi bir SDK'yı <c>{apiUrl}/v1</c> adresine yönlendirin ve kodunuzu koruyun.",
         "H_ONE_KEY": "Asistan, karakter sohbeti ve kod",
-        "P_ONE_KEY": "Open WebUI bir asistan platformudur, karakter istemcisi değil. Models özelliği bir asistan presetidir, araçlar ve bilgiyle bir sistem promptu, bir RP karakteri değil; lorebook'u, personaları, karşılamaları ya da derinlik enjeksiyonu yoktur ve kod tabanındaki Tavern kart ayrıştırıcısı kullanılmayan ölü koddur. {appName} <post_unorouter_vs_sillytavern>gerçek bir karakter istemcisi</post_unorouter_vs_sillytavern>, personalar, lorebook'lar, presetler ve kart içe aktarımı ekler ve aynı anahtar kodlama ajanları sürer. Asistan sohbeti, karakter sohbeti ve geliştirici ağ geçidiniz için tek hesap. Kendi kendine barındırılan bir asistanın kapsamadığı 2-si-1-arada işte budur.",
+        "P_ONE_KEY": "Open WebUI bir asistan platformudur, karakter istemcisi değil. Models özelliği bir asistan presetidir, araçlar ve bilgiyle bir sistem promptu, bir RP karakteri değil; lorebook'u, personaları, karşılamaları ya da derinlik enjeksiyonu yoktur ve kod tabanındaki Tavern kart ayrıştırıcısı kullanılmayan ölü koddur. {appName} <post_wanmo_vs_sillytavern>gerçek bir karakter istemcisi</post_wanmo_vs_sillytavern>, personalar, lorebook'lar, presetler ve kart içe aktarımı ekler ve aynı anahtar kodlama ajanları sürer. Asistan sohbeti, karakter sohbeti ve geliştirici ağ geçidiniz için tek hesap. Kendi kendine barındırılan bir asistanın kapsamadığı 2-si-1-arada işte budur.",
         "H_COST": "Maliyet ve ek yük",
         "P_COST": "Open WebUI çalıştırmak için ücretsizdir, ama sunucuya, güncellemelere ve yerel modeller için donanıma siz sahip olursunuz. {appName} tek bakiyede kullandıkça ödedir, altyapı yoktur. Özellikle yerel donanımda çıkarım istemiyorsanız, barındırılmış sizden daha azını ister ve saatler sayıldığında genellikle daha ucuza gelir.",
         "H_VERDICT": "Nasıl seçilir",
@@ -1299,7 +1345,7 @@
         "METHOD": "Nasıl doğruladık: Open WebUI'nin bir karakter istemcisi değil, bir asistan platformu olduğu iddiası kaynağına bakılarak denetlendi; karakter kartı ayrıştırıcısı mevcut ama kullanılmıyor ve lorebook ya da persona yok.",
         "META_DESCRIPTION": "Open WebUI, kendiniz kurduğunuz Ollama öncelikli sohbet arayüzüdür. {appName} altyapısız, tek anahtarla 200+ model, karakter istemcisi ve kodlama sunar."
       },
-      "UNOROUTER_VS_AGNAI": {
+      "WANMO_VS_AGNAI": {
         "TITLE": "{appName} ve Agnai: aynı RP derinliği, barındırılmış, tek anahtarla",
         "DESCRIPTION": "Agnai, öne çıkan yanı gerçek çok oyunculu olan açık kaynak bir RP önyüzüdür: tek sohbette birkaç insan ve birkaç bot. {appName} ise tek kullanıcılı RP derinliğini barındırılmış olarak sunar; anahtar hesabın kendisidir ve kodlama ajanlarını da sürer.",
         "AUTHOR": "{appName} ekibi",
@@ -1307,18 +1353,18 @@
         "H_HOSTED": "BYOK kendi çalıştırılana karşı barındırılmış",
         "P_HOSTED": "Agnai'yi kurar ve motorlarla anahtarları beslersiniz; AI Horde, OpenAI, Claude, hangisiyse. {appName} barındırılmıştır: bağlanacak motor yok, toplanacak anahtar yok, çünkü anahtar hesabın kendisidir. Kaydolur ve sohbet edersiniz. Kurulum engeli olmadan Agnai deneyimini istiyorsanız, bu gerçek bir adımı ortadan kaldırır.",
         "H_DEPTH": "Aynı rol yapma derinliği",
-        "P_DEPTH": "{appName}; bellek-kitabı lorebook'ları, senaryolar, personalar, presetler, birden çok botlu tek kullanıcılı grup sohbetleri ve <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> kart içe aktarımı taşır, dolayısıyla Agnai kullanıcılarının sevdiği derinlik burada. Betiklememiz tekil tarafta daha ileri gider: tam bir CBS makro dili, Lua ve bir V2 tetikleyici sistemi; Agnai'nin makroları ise daha hafiftir ve kalıcı set-variable betiklemesi yoktur. Bellek kitapları ve senaryolarla dünyalar kurduysanız, aynı biçim {appName}'da da çalışır.",
+        "P_DEPTH": "{appName}; bellek-kitabı lorebook'ları, senaryolar, personalar, presetler, birden çok botlu tek kullanıcılı grup sohbetleri ve <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> kart içe aktarımı taşır, dolayısıyla Agnai kullanıcılarının sevdiği derinlik burada. Betiklememiz tekil tarafta daha ileri gider: tam bir CBS makro dili, Lua ve bir V2 tetikleyici sistemi; Agnai'nin makroları ise daha hafiftir ve kalıcı set-variable betiklemesi yoktur. Bellek kitapları ve senaryolarla dünyalar kurduysanız, aynı biçim {appName}'da da çalışır.",
         "H_ONE_KEY": "Sohbet ve kod için tek anahtar",
-        "P_ONE_KEY": "Agnai'nin yalnızca ön yüz kapsamının ulaşamadığı 2 in 1: rol yapmanızı çalıştıran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>https://api.unorouter.com/v1</c> üzerinden 200+ modele yönlendirir. Tek hesap, tek bakiye, rol yapma ve kodlama ajanları bir arada.",
+        "P_ONE_KEY": "Agnai'nin yalnızca ön yüz kapsamının ulaşamadığı 2 in 1: rol yapmanızı çalıştıran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>{apiUrl}/v1</c> üzerinden 200+ modele yönlendirir. Tek hesap, tek bakiye, rol yapma ve kodlama ajanları bir arada.",
         "H_COST": "Maliyet ve anahtarlar",
         "P_COST": "Agnai ücretsizdir ve AI Horde kuyruklarına, kendi barındırdığı katmanına ya da sağlayıcı başına kendi ücretli anahtarlarınıza yaslanır. {appName} ise 200'den fazla modelde tek bir bakiyedir, kullandıkça öde, süresi dolmayan krediler, <free>ücretsiz katman</free>, kuyruk yok ve sağlayıcı başına cüzdan yok.",
         "H_VERDICT": "Nasıl seçilir",
-        "P_VERDICT": "Bir grup için gerçek çok oyunculu ve ücretsiz Horde işlem gücüyle açık, kendi çalıştırdığınız RP mi istiyorsunuz? Agnai bu seçim ve bunda gerçekten iyidir. <post_unorouter_vs_risuai>Daha derin tek kullanıcılı betikleme</post_unorouter_vs_risuai> ve barındırılan 200'den fazla model mi, üstelik kodlama ajanlarınızı da süren tek bir anahtarda mı istiyorsunuz? İşte o {appName}.",
+        "P_VERDICT": "Bir grup için gerçek çok oyunculu ve ücretsiz Horde işlem gücüyle açık, kendi çalıştırdığınız RP mi istiyorsunuz? Agnai bu seçim ve bunda gerçekten iyidir. <post_wanmo_vs_risuai>Daha derin tek kullanıcılı betikleme</post_wanmo_vs_risuai> ve barındırılan 200'den fazla model mi, üstelik kodlama ajanlarınızı da süren tek bir anahtarda mı istiyorsunuz? İşte o {appName}.",
         "CTA": "2 in 1'i denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register> ya da <chat>sohbeti açın</chat>.",
         "METHOD": "Nasıl doğruladık: buradaki Agnai iddiaları, çok oyunculu grup sohbetinin bizim eşleyemediğimiz gerçek bir güç olduğu dahil, pazarlamasından değil, kendi kaynağından okundu.",
         "META_DESCRIPTION": "Agnai gerçek çok oyunculu sohbetiyle öne çıkar. {appName} ise derin tek kişilik RP'yi barındırılmış sunar ve anahtarı kodlama ajanlarını da çalıştırır."
       },
-      "UNOROUTER_VS_SPICYCHAT": {
+      "WANMO_VS_SPICYCHAT": {
         "TITLE": "{appName} ve SpicyChat: kolay yol, üstüne derinlik, modeller ve kod",
         "DESCRIPTION": "SpicyChat, belleği ve bağlamı ücretli katmanların ardına kapatılmış, kurulumsuz bir RP sitesidir. {appName} kolay başlangıcı korur ama seçtiğiniz 200'den fazla model, derin lorebook'lar ve kodlama ajanları da süren bir anahtar ekler.",
         "AUTHOR": "{appName} ekibi",
@@ -1326,29 +1372,15 @@
         "H_EASE": "Aynı kolay başlangıç",
         "P_EASE": "SpicyChat sadece çalıştığı için sevilir; proxy yok, yapılandırma yok. {appName} aynı şekilde başlar: kaydolun ve sohbet edin, <free>ücretsiz kademe</free>, anahtar hesabın kendisidir. Başlamak için tek bir model ayarına bile dokunmanıza gerek yok.",
         "H_DEPTH": "Ama istediğinizde gerçek derinlikle",
-        "P_DEPTH": "SpicyChat'in artık lorebook'ları ve Semantic Memory'si var, ama bellek katmanları ve daha büyük bağlam ücretli bir yükseltmedir (True Supporter katmanı, ayda yaklaşık $15, 8K pencerenin ve görsel üretiminin başladığı yerdir). {appName} size öntanımlı olarak lorebook'lar, presetler, personalar, grup sohbetleri, tetikleyiciler ve <post_unorouter_vs_sillytavern>SillyTavern</post_unorouter_vs_sillytavern> kart içe aktarımı verir; bağlamı bir plan değil, seçtiğiniz model yönetir. Başlaması basit, ihtiyaç duyduğunuzda derin, bellek ödeme duvarı olmadan.",
+        "P_DEPTH": "SpicyChat'in artık lorebook'ları ve Semantic Memory'si var, ama bellek katmanları ve daha büyük bağlam ücretli bir yükseltmedir (True Supporter katmanı, ayda yaklaşık $15, 8K pencerenin ve görsel üretiminin başladığı yerdir). {appName} size öntanımlı olarak lorebook'lar, presetler, personalar, grup sohbetleri, tetikleyiciler ve <post_wanmo_vs_sillytavern>SillyTavern</post_wanmo_vs_sillytavern> kart içe aktarımı verir; bağlamı bir plan değil, seçtiğiniz model yönetir. Başlaması basit, ihtiyaç duyduğunuzda derin, bellek ödeme duvarı olmadan.",
         "H_MODELS": "Modeli siz seçersiniz",
         "P_MODELS": "SpicyChat kendi kurum içi modelini çalıştırır ve daha büyük SpicyXL modeli ücretli katmanlara ayrılmıştır. {appName} önemli sağlayıcılarda 200'den fazlasını tek anahtarda çalıştırır, kullandıkça öde, süresi dolmayan krediler. Sitenin bağladığını almak yerine, sohbet başına <post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay>güçlü bir yazarla</post_claude_opus_4_8_vs_4_6_vs_4_7_roleplay> ucuz bir iş atı arasında geçiş yapın.",
         "H_ONE_KEY": "Sohbet ve kod için tek anahtar",
-        "P_ONE_KEY": "SpicyChat'in karşılık veremediği 2 in 1: rol yapmanızı çalıştıran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>https://api.unorouter.com/v1</c> üzerinden 200+ modele yönlendirir. Karakter sohbeti ve kodlama ajanları için tek hesap. SpicyChat kapalı bir RP sitesidir; {appName} tek anahtarla sohbet, modeller ve koddur.",
+        "P_ONE_KEY": "SpicyChat'in karşılık veremediği 2 in 1: rol yapmanızı çalıştıran aynı anahtar, <post_one_api_key_for_claude_code_and_roleplay>Claude Code</post_one_api_key_for_claude_code_and_roleplay>, Cline ya da Codex'i <c>{apiUrl}/v1</c> üzerinden 200+ modele yönlendirir. Karakter sohbeti ve kodlama ajanları için tek hesap. SpicyChat kapalı bir RP sitesidir; {appName} tek anahtarla sohbet, modeller ve koddur.",
         "H_VERDICT": "Nasıl seçilir",
         "P_VERDICT": "Öğrenilecek hiçbir şeyi olmayan, mümkün olan en basit sansürsüz RP sitesini mi istiyorsunuz ve daha fazla bellek için katmanlara ödemeye aldırmıyor musunuz? SpicyChat budur. Açık model seçimiyle, öntanımlı derin lorebook'larla ve kod da yazan bir anahtarla aynı kolay başlangıcı mı istiyorsunuz? İşte o {appName}.",
         "CTA": "2 in 1'i denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register> ya da <chat>sohbeti açın</chat>.",
         "META_DESCRIPTION": "SpicyChat'te bellek ve bağlam ücretli katmanlarda. {appName} kolay başlangıcı korur, üstüne 200+ model, bilgi kitapları ve kodlama ajanı anahtarı ekler."
-      },
-      "HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA": {
-        "TITLE": "{appName} Nevika''ya nasıl bağlanır",
-        "DESCRIPTION": "Nevika, OpenAI uyumlu herhangi bir uç noktayı özel proxy olarak kabul eder. İşte bir dakikalık kurulum, hangi modeli seçmeniz gerektiği ve herkesin takıldığı iki hata.",
-        "AUTHOR": "{appName} ekibi",
-        "INTRO": "<nevika>Nevika</nevika>, uzun süreli belleğe ve binlerce topluluk karakterine sahip bir yapay zeka rol yapma platformu. Model barındırmadığı için promptları göndereceği bir uç noktaya ihtiyaç duyar. Nevika, temel URL''si baştan doldurulmuş bir <setup>{appName} kurulum sayfası</setup> hazırladı, yani bu iş yaklaşık bir dakika sürer.",
-        "H_STEPS": "Kurulum",
-        "P_STEPS": "<setup>Kurulum sayfasını</setup> açın, {appName} API anahtarınızı yapıştırın; model listesi doğrudan bizden yüklenir. Bir model seçin, kaydedin, sonra test için herhangi bir karaktere mesaj gönderin. Temel URL <c>https://api.unorouter.com/v1</c> olarak önceden doldurulmuştur. Aynı anahtar SillyTavern, RisuAI, Janitor.AI ve Chub''da da çalışır.",
-        "H_PICKING_A_MODEL": "Hangi model",
-        "P_PICKING_A_MODEL": "Rol yapma için <c>glm-5.2</c> güçlü bir varsayılan: özel bir ek gerekmeden akıl yürütür, uzun sahneleri bir arada tutar ve az maliyetlidir. <post_free_models_aggregated>Ücretsiz modeller</post_free_models_aggregated> ilk deneme için yeterli, ancak paylaşımlı ve hız sınırlı olduklarından bir hikaye önem kazandığında ücretli bir modele geçin.",
-        "H_TROUBLESHOOTING": "Bir şey bozulursa",
-        "P_TROUBLESHOOTING": "Boş model listesi, kopyalarken anahtara bir boşluk karıştığı anlamına gelir. 401, anahtarın yanlış ya da iptal edilmiş olduğunu gösterir, yenisini üretin. Bir modelde 404 ise adın listeden seçilmek yerine elle yazıldığı anlamına gelir. <post_how_to_connect_any_llm_to_sillytavern>SillyTavern kurulum rehberi</post_how_to_connect_any_llm_to_sillytavern> aynı hataları daha ayrıntılı ele alır.",
-        "CTA": "Denemeye hazır mısınız? <register>Ücretsiz hesap oluşturun</register> ya da <models>modellere göz atın</models>.",
-        "META_DESCRIPTION": "Nevika, OpenAI uyumlu her uç noktayı özel vekil sunucu olarak kabul eder. Bir dakikalık kurulum, model seçimi ve herkesin takıldığı iki hata."
       },
       "SERVER_TAG_CUTS_FREE_MODEL_WAIT": {
         "TITLE": "Sunucu etiketi artık ücretsiz model bekleme süreni kısaltıyor",
@@ -1422,7 +1454,7 @@
         "H_FREE": "Ücretsiz mi, ücretli mi?",
         "P_FREE": "Rol yapmanın çoğu için ücretsiz modeller yeterlidir. Sınırları kalite değil hızdır: {appName}'de aynı modele gönderilen mesajlar arasında yaklaşık bir dakika beklersiniz ve başka bir ücretsiz modele geçmek bekleme süresini sıfırlar. Beklemeden uzun oturumlar ya da Claude gibi en üst düzey bir model istediğinizde ödeme yapın. Kullandıkça öde, yalnızca gerçekten sohbet ettiğiniz akşamlar için harcama yapmanız demektir.",
         "H_SETUP": "Nasıl kurulur",
-        "P_SETUP": "Janitor AI'da API Settings'i açın, bir yapılandırma ekleyin, Proxy URL olarak <c>https://api.unorouter.com/v1/chat/completions</c>, Model Name olarak <c>deepseek-v4.1-flash-1017:free</c> gibi bir model ve anahtarınızı yapıştırın. Kaydedin, ardından sayfayı önbelleği temizleyerek yenileyin. <janitor>Janitor AI proxy rehberi</janitor> her alanı ve kullanıcıların karşılaştığı hataları adım adım anlatır.",
+        "P_SETUP": "Janitor AI'da API Settings'i açın, bir yapılandırma ekleyin, Proxy URL olarak <c>{apiUrl}/v1/chat/completions</c>, Model Name olarak <c>deepseek-v4.1-flash-1017:free</c> gibi bir model ve anahtarınızı yapıştırın. Kaydedin, ardından sayfayı önbelleği temizleyerek yenileyin. <janitor>Janitor AI proxy rehberi</janitor> her alanı ve kullanıcıların karşılaştığı hataları adım adım anlatır.",
         "H_PICK": "Hangisini seçmeli",
         "P_PICK": "İyi modellerle ve günlük sınır olmadan ücretsiz rol yapmak mı istiyorsunuz? {appName}. Zaten OpenRouter kredisi mi ödüyorsunuz? Onda kalın. Yalnızca tek bir model mi kullanıyor ve her gün saatlerce mi sohbet ediyorsunuz? Onun resmi API'si ya da bir abonelik daha ucuz olabilir. Hangisini seçerseniz seçin, karar vermeden önce aynı karakterle iki ya da üç ücretsiz modeli deneyin; modeller arasındaki fark, proxy'ler arasındaki farktan daha büyüktür.",
         "CTA": "Denemeye hazır mısınız? <register>Ücretsiz bir hesap oluşturun</register>, ardından <janitor>Janitor AI proxy rehberini</janitor> izleyin ya da <models>ücretsiz modellere göz atın</models>.",
@@ -1430,7 +1462,7 @@
         "FAQ_1_Q": "Janitor AI proxy nedir?",
         "FAQ_1_A": "Janitor AI'ın sohbetlerinizi kendi modeli yerine gönderdiği harici, OpenAI uyumlu bir API'dir. API Settings altında bir Proxy URL, bir model adı ve bir API anahtarıyla eklenir.",
         "FAQ_2_Q": "Ücretsiz Janitor AI proxy var mı?",
-        "FAQ_2_A": "Evet. {appName} ücretsiz DeepSeek, GLM ve 100'den fazla başka model sunar. Proxy URL'si https://api.unorouter.com/v1/chat/completions; sonu :free ile biten herhangi bir modeli seçin.",
+        "FAQ_2_A": "Evet. {appName} ücretsiz DeepSeek, GLM ve 100'den fazla başka model sunar. Proxy URL'si {apiUrl}/v1/chat/completions; sonu :free ile biten herhangi bir modeli seçin.",
         "FAQ_3_Q": "Janitor AI rol yapma için en iyi ücretsiz model hangisi?",
         "FAQ_3_A": "Ücretsiz modeller arasında karakter kartlarına en iyi uyan ve uzun hikayeleri en tutarlı sürdüren DeepSeek ve GLM aileleridir. Aynı karakterle deepseek-v4.1-flash-1017:free ve glm-5.3-flash:free modellerini deneyin, beğendiğinizi kullanın."
       },
@@ -1445,17 +1477,17 @@
         "H_GET": "Anahtarı iki dakikada alın",
         "P_GET": "<register>Bir hesap oluşturun</register>; en hızlı yol Google, Discord veya GitHub ile giriş yapmaktır. Tokens sayfasını açın ve API anahtarınızı kopyalayın. Kurulumun tamamı bu: kart yok, bakiye yükleme yok. Anahtar, OpenAI uyumlu her kütüphane veya istemciyle çalışır.",
         "H_CALL": "Anahtarla DeepSeek'i çağırın",
-        "P_CALL": "Base URL'yi <c>https://api.unorouter.com/v1</c> olarak ayarlayın, anahtarınızı Bearer token olarak kullanın ve ücretsiz bir DeepSeek modeli seçin, örneğin <c>POST /v1/chat/completions</c> üzerinde <c>model: deepseek-v4.1-flash-1017:free</c>. Akış ve araç çağrıları OpenAI API'sindekiyle aynı şekilde çalışır, bu yüzden mevcut kodda yalnızca base URL ve model adını değiştirmeniz yeterlidir.",
+        "P_CALL": "Base URL'yi <c>{apiUrl}/v1</c> olarak ayarlayın, anahtarınızı Bearer token olarak kullanın ve ücretsiz bir DeepSeek modeli seçin, örneğin <c>POST /v1/chat/completions</c> üzerinde <c>model: deepseek-v4.1-flash-1017:free</c>. Akış ve araç çağrıları OpenAI API'sindekiyle aynı şekilde çalışır, bu yüzden mevcut kodda yalnızca base URL ve model adını değiştirmeniz yeterlidir.",
         "H_LIMITS": "Sınırlar",
         "P_LIMITS": "Ücretsiz modeller model ve hesap başına dakikada yaklaşık bir istek kabul eder. Daha hızlı giderseniz Retry-After başlığıyla HTTP 429 alırsınız: o kadar bekleyin ya da kendi kotası olan başka bir ücretsiz modele geçin. <docs>Belgeler</docs> tüm sınırları ve hata kodlarını listeler. Sürekli trafik için aynı anahtardaki ücretli DeepSeek modelleri milyon girdi token başına yaklaşık $0.16'dan başlar.",
         "H_USE": "Uygulamalarınızda kullanın",
         "P_USE": "Aynı anahtar Cline veya OpenCode gibi kodlama ajanlarında, <janitor>Janitor AI</janitor> ve SillyTavern'de rol yapmak için ve yerleşik <chat>sohbette</chat> çalışır. Her uygulama veya model için ayrı bir anahtara ihtiyacınız yok.",
         "CTA": "<register>Ücretsiz anahtarınızı alın</register> ve <models>şu anda hangi DeepSeek modellerinin ücretsiz olduğuna bakın</models>.",
-        "TLDR": "DeepSeek'in kendi API'si ücretli. DeepSeek'i ücretsiz kullanmak için bir {appName} hesabı oluşturun, API anahtarını kopyalayın ve https://api.unorouter.com/v1 adresinde deepseek-v4.1-flash-1017:free gibi sonu :free ile biten bir modeli çağırın. Ücretsiz katman model başına dakikada yaklaşık bir istek sunar.",
+        "TLDR": "DeepSeek'in kendi API'si ücretli. DeepSeek'i ücretsiz kullanmak için bir {appName} hesabı oluşturun, API anahtarını kopyalayın ve {apiUrl}/v1 adresinde deepseek-v4.1-flash-1017:free gibi sonu :free ile biten bir modeli çağırın. Ücretsiz katman model başına dakikada yaklaşık bir istek sunar.",
         "FAQ_1_Q": "DeepSeek API ücretsiz mi?",
         "FAQ_1_A": "Token başına ücret alan DeepSeek'in kendi platformunda değil. {appName}, sonu :free ile biten her model id'si üzerinden DeepSeek modellerini ücretsiz sunar.",
         "FAQ_2_Q": "Ücretsiz DeepSeek API anahtarı nasıl alınır?",
-        "FAQ_2_A": "{appName}'e Google, Discord veya GitHub ile kaydolun, anahtarınızı Tokens sayfasından kopyalayın ve https://api.unorouter.com/v1 base URL'si ile ücretsiz bir DeepSeek modeliyle kullanın. Kredi kartı gerekmez.",
+        "FAQ_2_A": "{appName}'e Google, Discord veya GitHub ile kaydolun, anahtarınızı Tokens sayfasından kopyalayın ve {apiUrl}/v1 base URL'si ile ücretsiz bir DeepSeek modeliyle kullanın. Kredi kartı gerekmez.",
         "FAQ_3_Q": "Ücretsiz DeepSeek API'nin sınırları neler?",
         "FAQ_3_A": "Model ve hesap başına dakikada yaklaşık bir istek. Daha hızlı istekler Retry-After başlığıyla HTTP 429 alır; bekleyin ya da başka bir ücretsiz modele geçin."
       },
@@ -1468,7 +1500,7 @@
         "H_WHAT": "Bu yapay zeka API ile neler ücretsiz",
         "P_WHAT": "<c>:free</c> ile biten her model kimliği ücretsizdir. Bugün bu, 100 üzeri sohbet modeli, yaklaşık 30 görsel modeli, arama ve RAG için embedding modelleri ve ses modelleri demek. Ücretsiz kapasite birçok sağlayıcıdan geldiği için liste değişir; şu an neyin ücretsiz olduğunu her zaman <models>modeller sayfası</models> gösterir.",
         "H_START": "Ücretsiz yapay zeka API nasıl kullanılır: iki dakikada başlayın",
-        "P_START": "Google, Discord veya GitHub ile <register>bir hesap oluşturun</register>, anahtarınızı Tokens sayfasından kopyalayın ve temel URL olarak <c>https://api.unorouter.com/v1</c> ayarlayın. Her OpenAI SDK ve uyumlu istemci değişiklik olmadan çalışır: <c>gemini-3.8-flash:free</c> gibi bir modelle <c>POST /v1/chat/completions</c> gönderin. Kredi kartı gerekmez.",
+        "P_START": "Google, Discord veya GitHub ile <register>bir hesap oluşturun</register>, anahtarınızı Tokens sayfasından kopyalayın ve temel URL olarak <c>{apiUrl}/v1</c> ayarlayın. Her OpenAI SDK ve uyumlu istemci değişiklik olmadan çalışır: <c>gemini-3.8-flash:free</c> gibi bir modelle <c>POST /v1/chat/completions</c> gönderin. Kredi kartı gerekmez.",
         "H_IMAGE": "Ücretsiz yapay zeka görsel oluşturma API",
         "P_IMAGE": "Görsel modelleri aynı anahtarı <c>POST /v1/images/generations</c> üzerinde kullanır. <c>flux-2-dev:free</c> iyi bir başlangıçtır, ayrıca ücretsiz anime ve fotoğraf tarzı modeller de var. Bunları kod yazmadan yerleşik <image>görsel stüdyosunda</image> da deneyebilirsiniz.",
         "H_LIMITS": "Ücretsiz yapay zeka API limitleri nelerdir?",
@@ -1476,7 +1508,7 @@
         "H_PAID": "Ne zaman ödeme yapmalı",
         "P_PAID": "Sabit bir verim veya en üst düzey bir model gerektiğinde ödeyin. Aynı anahtar o zaman token başına ücretli modellere de ulaşır, hiç sona ermeyen $1 bakiye yüklemesinden başlayarak, ve kodunuzda hiçbir şey değişmez. <pricing>Fiyatlandırmaya</pricing> göz atın.",
         "CTA": "<register>Ücretsiz anahtarınızı alın</register> veya <models>ücretsiz modellere göz atın</models>.",
-        "TLDR": "{appName}, https://api.unorouter.com/v1 adresinde tek bir OpenAI uyumlu anahtarın arkasında 150'den fazla ücretsiz model (sohbet, görsel, embedding ve ses) sunan ücretsiz bir yapay zeka API hizmetidir. :free ile biten her model ücretsizdir, model başına dakikada yaklaşık bir istekle.",
+        "TLDR": "{appName}, {apiUrl}/v1 adresinde tek bir OpenAI uyumlu anahtarın arkasında 150'den fazla ücretsiz model (sohbet, görsel, embedding ve ses) sunan ücretsiz bir yapay zeka API hizmetidir. :free ile biten her model ücretsizdir, model başına dakikada yaklaşık bir istekle.",
         "FAQ_1_Q": "Ücretsiz yapay zeka API var mı?",
         "FAQ_1_A": "Evet. {appName}, tek bir OpenAI uyumlu anahtar üzerinden 150'den fazla modeli ücretsiz sunar. :free ile biten her model kimliği ücretsizdir; Google, Discord veya GitHub ile kaydolun, kart gerekmez.",
         "FAQ_2_Q": "Ücretsiz yapay zeka görsel oluşturma API var mı?",
@@ -1649,11 +1681,12 @@
       "Q5": "Bir sağlayıcı başarısız olursa ne olur?",
       "A5": "{appName} otomatik failover ile birden çok sağlayıcı arasında istekleri yönlendirir. Bir sağlayıcı hız sınırına ulaşmışsa veya çökmüşse, sonraki sağlıklı upstream'e şeffaf bir şekilde yeniden deneriz.",
       "Q6": "İade alabilir miyim?",
-      "A6": "Kullanılmayan ön ödemeli kredi satın alma tarihinden itibaren 7 gün boyunca iade edilebilir. İade istekleri için {supportEmail} ile iletişime geçin.",
-      "Q7": "Bunu SillyTavern, RisuAI veya OpenAI uyumlu diğer yapay zeka sohbet istemcileriyle kullanabilir miyim?",
-      "A7": "Evet. Her plan, büyük karakter sohbet istemcilerinin herhangi birinde özel OpenAI uyumlu kaynak olarak çalışır. SillyTavern, Janitor.AI, RisuAI ve Chub'ın her birinin dokümanlarda bir kurulum kılavuzu vardır.",
+      "A6": "İade politikası uygunluk koşullarını, süreleri ve başvuru adımlarını açıklar. Faturalandırma konusunda {supportEmail} adresine yazabilirsiniz.",
+      "Q7": "Dört yönlendirme grubu arasında nasıl geçiş yapabilirim? (default / discount / relay / temp)",
+      "A7": "Otomatik yönlendirme, kullanılabilir herkese açık gruplar arasından en düşük maliyetli olanı seçer. Panelde API anahtarı başına grupları ve yedek sırasını belirleyebilir veya tek bir istek için X-Group kullanabilirsiniz.",
       "Q8": "Sohbetlerim veya karakter geçmişim ne kadar uzun olabilir?",
-      "A8": "{appName}, her modelin tam bağlam penceresini destekler; Gemini'de 1M token'a ve Claude'da 200k'ya kadar. Uzun karakter konuşmaları ve büyük kod tabanları ikisi de çalışır."
+      "A8": "{appName}, her modelin tam bağlam penceresini destekler; Gemini'de 1M token'a ve Claude'da 200k'ya kadar. Uzun karakter konuşmaları ve büyük kod tabanları ikisi de çalışır.",
+      "TITLE": "Pricing & Billing FAQ"
     },
     "TIER": {
       "1": "Başlangıç",
@@ -1673,7 +1706,58 @@
     "PLANS": {
       "STEP": "En iyi değer"
     },
-    "DISCORD": "Özel bir plana mı ihtiyacın var? Discord'da sor"
+    "DISCORD": "Özel bir plana mı ihtiyacın var? Discord'da sor",
+    "FREE_BANNER": {
+      "TITLE": "Want to test your integration before topping up?",
+      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
+      "CTA": "Browse :free Models"
+    },
+    "BADGE": {
+      "ZERO_TRAIN": "Zero-Train",
+      "ZERO_TRAIN_SHORT": "Zero-Train"
+    },
+    "COMPARE": {
+      "OFFICIAL_LIST": "Official List",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "STANDARD_LIST": "Wanmo Standard",
+      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
+      "CACHE_SHORT": "Cache {price}"
+    },
+    "TIERS": {
+      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
+      "TITLE": "Match routing tiers to your workload with full transparency",
+      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
+      "DEFAULT": {
+        "NAME": "Standard Direct",
+        "BADGE": "OFFICIAL TIER",
+        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
+        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
+      },
+      "DISCOUNT": {
+        "NAME": "Discount Pool",
+        "BADGE": "BEST VALUE",
+        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
+        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
+      },
+      "RELAY": {
+        "NAME": "Resilient Relay",
+        "BADGE": "MULTI-NODE",
+        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
+        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
+      },
+      "TEMP": {
+        "NAME": "Elastic Burst",
+        "BADGE": "SPOT / BURST",
+        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
+        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
+      },
+      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
+      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
+      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
+      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
+      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
+      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+    }
   },
   "DOCS_INDEX": {
     "META": {
@@ -2009,28 +2093,6 @@
       "TS_1_DESC": "Özetleme için ayrı bir model belirlerseniz, ona en az ana model kadar geniş bir bağlam penceresi verin.",
       "TS_2_DESC": "Başlangıçtaki `/v1/models` kontrolü başarısız olursa `model.base_url` değerinin `/v1` ile bittiğini ve `OPENAI_API_KEY` değerinin `~/.hermes/.env` içinde tanımlı olduğunu doğrulayın."
     },
-    "MCP": {
-      "META": {
-        "TITLE": "MCP Sunucusu Kurulum Rehberi | {appName}",
-        "DESCRIPTION": "unorouter-mcp sunucusuyla herhangi bir MCP istemcisini {appName} hizmetine bağlayın. Model kataloğunda arayın, fiyatlara bakın ve her modelle sohbet edin.",
-        "KEYWORDS": "MCP sunucusu, Model Context Protocol, unorouter-mcp, {appName} MCP, Claude Desktop MCP, Claude Code MCP, model kataloğu"
-      },
-      "BADGE": "MCP Sunucusu",
-      "TITLE": "MCP Sunucusu Kurulum Rehberi",
-      "SUBTITLE": "Herhangi bir MCP istemcisine {appName}''e canlı erişim verin: model kataloğunda arayın, fiyatlara bakın ve herhangi bir modelle sohbet edin.",
-      "OVERVIEW_DESC": "unorouter-mcp, stdio üzerinden MCP sunucusu olarak çalışan ve MCP kayıt defterinde com.unorouter/mcp adıyla listelenen bir npm paketidir. Üç araç sunar: search_models canlı kataloğu filtreler ve free_only seçeneği alır, get_pricing 1M token başına USD liste fiyatlarını döndürür, chat ise herhangi bir modele prompt gönderir. Kaynak: github.com/0-don/unorouter-mcp.",
-      "STEP_1_TITLE": "API anahtarı alın",
-      "STEP_1_DESC": "unorouter.com/token adresinde bir anahtar oluşturun. Sunucu UNOROUTER_API_KEY değerini okur. UNOROUTER_BASE_URL isteğe bağlı bir endpoint geçersiz kılmasıdır.",
-      "STEP_2_TITLE": "Sunucuyu Claude Desktop'a ekleyin",
-      "STEP_2_DESC": "Bu bloğu Claude Desktop yapılandırma dosyanıza ekleyin. npx ilk çalıştırmada unorouter-mcp paketini çeker, kurulacak bir şey yoktur.",
-      "STEP_3_TITLE": "Ya da Claude Code'a kaydedin",
-      "STEP_3_DESC": "Tek bir komut sunucuyu anahtarınızla kaydeder.",
-      "STEP_4_TITLE": "Araçları kullanın",
-      "STEP_4_DESC": "İstemcinizden bir model bulmasını, fiyatları karşılaştırmasını veya bir prompt göndermesini isteyin. Gerektiğinde search_models, get_pricing ve chat araçlarını çağırır. stdio konuşan her MCP istemcisi çalışır.",
-      "GOTCHA_1": ":free ekli modeller ücretsizdir ve her biri dakikada yaklaşık 1 istekle sınırlıdır.",
-      "GOTCHA_2": "UNOROUTER_API_KEY zorunludur. UNOROUTER_BASE_URL değerini yalnızca farklı bir endpointe yönlendirmek için tanımlayın.",
-      "GOTCHA_3": "Kayıt defteri destekli MCP istemcileri npx komutu yerine com.unorouter/mcp kayıt adıyla kurulum yapabilir."
-    },
     "SILLYTAVERN": {
       "META": {
         "TITLE": "SillyTavern Entegrasyon Kılavuzu | {appName}",
@@ -2092,7 +2154,7 @@
     "JANITOR_AI": {
       "META": {
         "TITLE": "Janitor AI Proxy Rehberi (2026): Ücretsiz URL ve Kurulum | {appName}",
-        "DESCRIPTION": "Proxy URL'si: https://api.unorouter.com/v1/chat/completions. Janitor AI için ücretsiz DeepSeek ve GLM modelleri, iki dakikada kurulum ve yenileme adımı.",
+        "DESCRIPTION": "Proxy URL'si: {apiUrl}/v1/chat/completions. Janitor AI için ücretsiz DeepSeek ve GLM modelleri, iki dakikada kurulum ve yenileme adımı.",
         "KEYWORDS": "Janitor AI ücretsiz proxy, Janitor AI için ücretsiz proxy, en iyi ücretsiz Janitor AI proxy, Janitor AI proxy URL, Janitor AI proxy, ücretsiz Janitor AI modelleri, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
@@ -2140,9 +2202,9 @@
       "FAQ_3_Q": "Neden \"Too many requests\" (429) hatası alıyorum?",
       "FAQ_3_A": "Ücretsiz modeller hesap ve model başına sınırlı sayıda isteğe izin verir, genellikle dakikada bir. Hemen yeniden göndermek işe yaramaz: geri sayımın bitmesini bekleyin veya başka bir ücretsiz modele geçin. Ücretli modellerde dakika sınırı yoktur.",
       "FAQ_4_Q": "{appName} için Janitor AI proxy URL’si nedir?",
-      "FAQ_4_A": "https://api.unorouter.com/v1/chat/completions. /v1/chat/completions dahil tam URL’yi Proxy URL alanına yapıştırın, ardından tarayıcıyı tamamen yenileyin.",
+      "FAQ_4_A": "{apiUrl}/v1/chat/completions. /v1/chat/completions dahil tam URL’yi Proxy URL alanına yapıştırın, ardından tarayıcıyı tamamen yenileyin.",
       "FAQ_5_Q": "Janitor AI \"A network error occurred\" veya \"failed to fetch\" diyor. Ne yapmalıyım?",
-      "FAQ_5_A": "Sorun neredeyse her zaman Proxy URL''dedir. Boşluk olmadan tam olarak https://api.unorouter.com/v1/chat/completions olmalı ve Janitor''daki ''Add /chat/completions'' kutusu kapalı kalmalıdır. Kaydedin, ardından Ctrl+Shift+R ile sayfayı zorla yenileyin. Hâlâ başarısız oluyorsa Model Name''in bir model id''siyle birebir eşleştiğini kontrol edin.",
+      "FAQ_5_A": "Sorun neredeyse her zaman Proxy URL''dedir. Boşluk olmadan tam olarak {apiUrl}/v1/chat/completions olmalı ve Janitor''daki ''Add /chat/completions'' kutusu kapalı kalmalıdır. Kaydedin, ardından Ctrl+Shift+R ile sayfayı zorla yenileyin. Hâlâ başarısız oluyorsa Model Name''in bir model id''siyle birebir eşleştiğini kontrol edin.",
       "FAQ_6_Q": "Janitor AI neden 401 (Unauthorized) hatası gösteriyor?",
       "FAQ_6_A": "API anahtarı eksik, yanlış yazılmış veya devre dışı. Anahtarı {appName} API Anahtarları sayfasında göründüğü gibi, Bearer kelimesi olmadan yapıştırın ve aynı sayfada anahtarın hâlâ etkin olduğunu kontrol edin.",
       "FAQ_7_Q": "Janitor AI neden 403 (Forbidden) hatası gösteriyor?",
@@ -2197,7 +2259,7 @@
     "CHUB": {
       "META": {
         "TITLE": "Chub AI (Venus) Ters Proxy: URL ve Ücretsiz Modeller | {appName}",
-        "DESCRIPTION": "Chub AI'ı (Venus) ters proxy olarak {appName}'a bağlayın: https://api.unorouter.com/v1/chat/completions adresini yapıştırın, ücretsiz model seçin.",
+        "DESCRIPTION": "Chub AI'ı (Venus) ters proxy olarak {appName}'a bağlayın: {apiUrl}/v1/chat/completions adresini yapıştırın, ücretsiz model seçin.",
         "KEYWORDS": "Chub AI, Venus AI, Chub ters proxy, {appName} Chub, yapay zeka karakter sohbeti, OpenAI uyumlu API, Chub OpenAI kurulumu"
       },
       "BADGE": "Chub / Venus",
@@ -2298,7 +2360,7 @@
       "STEP_3_TITLE": "İsteğe bağlı: Docker ortam değişkenleri",
       "STEP_3_DESC": "Kendi sunucunuzda barındırıyorsanız: OpenAI ortam değişkenlerini konteyner çalışma zamanında tanımlayın.",
       "TS_1_DESC": "{appName} ile birlikte yerel OpenAI''yi tutmak için OpenAI ortam değişkenlerini değil Add Custom Provider''i kullanın.",
-      "TS_2_DESC": "Provider ID küçük harfli olmalıdır. unorouter çalışır, UnoRouter çalışmaz."
+      "TS_2_DESC": "Provider ID küçük harfli olmalıdır. wanmo çalışır, Wanmo çalışmaz."
     },
     "ANYTHINGLLM": {
       "META": {
@@ -2458,7 +2520,6 @@
       "STEP_4_TITLE": "Bir model seçin",
       "STEP_4_DESC": "Model seçiciyi açın ve yeni modelinize geçin. Adaptör akış ve araç çağırma işlerini üstlenir.",
       "GOTCHA_1": "OpenCode, OpenAI uyumlu sağlayıcılar için canlı model keşfi sunmaz. İstediğin her model, tam kimliğiyle \"models\" bloğunda yer almalıdır.",
-      "GOTCHA_2": "Sağlayıcı anahtarına yalnızca \"unorouter\" adını verme. Bu kimlik models.dev kaydında zaten var ve OpenCode seninki yerine oradaki listeyi kullanır, böylece yeni modeller eksik kalır. Yukarıdaki \"-live\" soneki çakışmayı önler.",
       "GOTCHA_3": "{appName} kataloğundaki tam model kimliklerini kullan. Kopyala yapıştır sırasında eklenen sağlayıcı ön ekini kaldır ve kimlikte varsa :free sonekini koru.",
       "GOTCHA_4": "\"models\" bloğu olmayan özel bir sağlayıcı anahtarı sıfır model yükler, bu yüzden sağlayıcı seçiciden tamamen kaybolur."
     },
@@ -2589,30 +2650,6 @@
     },
     "COPY_LINK": "Bu bölümün bağlantısını kopyala",
     "LINK_COPIED": "Bağlantı kopyalandı",
-    "NEVIKA": {
-      "META": {
-        "TITLE": "Nevika Entegrasyon Rehberi | {appName}",
-        "DESCRIPTION": "Nevika'yı AI rol yapma için özel proxy olarak {appName} ile kullanın. Hazır doldurulmuş kurulum sayfasına anahtarınızı yapıştırın, ücretsizler dahil bir model seçin.",
-        "KEYWORDS": "Nevika, Nevika özel proxy, Nevika API anahtarı, {appName} Nevika, yapay zeka rol yapma, karakter sohbeti"
-      },
-      "BADGE": "Nevika",
-      "TITLE": "Nevika Entegrasyon Rehberi",
-      "SUBTITLE": "{appName}''i Custom Proxy ayarları üzerinden Nevika''ya bağlayın.",
-      "OVERVIEW_DESC": "Nevika, uzun süreli hafızaya ve binlerce topluluk karakterine sahip bir AI rol yapma platformudur. OpenAI uyumlu her endpointi özel proxy olarak kabul eder ve temel URL''si önceden doldurulmuş bir {appName} kurulum sayfası sunar, böylece yalnızca anahtar yapıştırıp model seçersiniz.",
-      "STEP_1_TITLE": "API anahtarınızı alın",
-      "STEP_1_DESC": "Panelinizde bir {appName} API anahtarı oluşturun ve kopyalayın. Gizli tutun; anahtara sahip olan herkes bakiyenizi harcayabilir.",
-      "STEP_2_TITLE": "Nevika kurulum sayfasını açın",
-      "STEP_2_DESC": "nevika.eu/tutorial/custom-proxy/unorouter adresine gidin. Nevika''nın kendi {appName} sayfası temel URL önceden doldurulmuş gelir.",
-      "STEP_3_TITLE": "Anahtarınızı yapıştırın",
-      "STEP_3_DESC": "Anahtarı API Key alanına yapıştırın. Model listesi {appName}''den yüklenir, bu yüzden hiç model adı yazmazsınız.",
-      "STEP_4_TITLE": "Bir model seçip test edin",
-      "STEP_4_DESC": "Listeden bir model seçin, kaydedin, ardından test için herhangi bir karaktere mesaj gönderin.",
-      "TS_1_DESC": "Model listesi boş kalıyorsa temel URL'nin /v1 ile bittiğini ve anahtarda fazladan boşluk olmadığını kontrol edin.",
-      "TS_2_DESC": "401, anahtarın yanlış ya da iptal edilmiş olduğu anlamına gelir. Yeni bir anahtar oluşturup tekrar yapıştırın.",
-      "GOTCHA_1": "Modeli yazmak yerine yüklenen açılır listeden seçin. Birebir eşleşmeyen, elle yazılmış bir ad 404 döndürür.",
-      "GOTCHA_2": "Ücretsiz modeller paylaşımlıdır ve hız sınırlıdır, bu yüzden uzun oturumlardan çok teste uygundur. Bir hikaye önemliyse ücretli bir modele geçin.",
-      "GOTCHA_3": "Rol yapmada glm-5.2 varsayılan olarak akıl yürütür. -thinking eklemek yalnızca zaten var olan davranışı sabitler."
-    },
     "CURSOR": {
       "META": {
         "TITLE": "Cursor Kurulum Kılavuzu | {appName}",
@@ -2677,27 +2714,6 @@
       "STEP_4_DESC": "OpenAI Chat Model düğümünde Use Responses API seçeneğini kapatın; böylece her {appName} sohbet modelinin desteklediği Chat Completions çağrılır.",
       "GOTCHA_1": "OpenAI uygulama düğümünün Message a Model işlemi her zaman Responses API''yi çağırır ve çoğu {appName} modeli bunu sunmaz. Bunun yerine OpenAI Chat Model ile AI Agent veya Basic LLM Chain kullanın.",
       "GOTCHA_2": "Web Search, File Search ve Code Interpreter gibi yerleşik OpenAI araçları Responses API gerektirir ve burada çalışmaz. AI Agent düğümüne bağladığınız araçlar, araç çağırmayı destekleyen her modelle çalışır."
-    },
-    "DIFY": {
-      "META": {
-        "TITLE": "Dify Kurulum Kılavuzu | {appName}",
-        "DESCRIPTION": "Dify'ı Marketplace eklentisi ya da OpenAI-API-compatible sağlayıcısıyla {appName} ile bağlayın. Anahtar ve model ekleyin, araç çağrılarını açıp uygulamada kullanın.",
-        "KEYWORDS": "Dify, Dify model sağlayıcı, Dify OpenAI-API-compatible, Dify eklentisi, Dify özel LLM, {appName} Dify"
-      },
-      "BADGE": "Dify",
-      "TITLE": "Dify Kurulum Kılavuzu",
-      "SUBTITLE": "{appName} hizmetini Dify''a marketplace eklentisiyle ya da OpenAI-API-compatible model olarak ekleyin.",
-      "OVERVIEW_DESC": "Dify iki yol sunar. {appName} eklentisi yalnızca anahtarınızı ister ve hazır modellerle gelir. OpenAI-API-compatible sağlayıcısı her seferinde kendi ayarlarıyla tek bir model alır.",
-      "STEP_1_TITLE": "{appName} eklentisini yükleyin",
-      "STEP_1_DESC": "Plugins''i açın, Marketplace''te {appName} araması yapın ve yükleyin ya da eklentiyi marketplace sayfasından yükleyin.",
-      "STEP_2_TITLE": "Anahtarınızı ekleyin",
-      "STEP_2_DESC": "Model Provider''ı açın (Dify sürümünüze göre Settings veya Integrations altında), {appName} sağlayıcısını bulun ve API anahtarınızı yapıştırın. Listede olmayan bir model için Add Model''e tıklayın ve kimliğini girin.",
-      "STEP_3_TITLE": "Ya da OpenAI-API-compatible kullanın",
-      "STEP_3_DESC": "Bunun yerine OpenAI-API-compatible sağlayıcısını yükleyin, kartındaki Add Model'e tıklayın ve bu alanları doldurun. Ajanlar için Function Call Type'ı Tool Call yapın, Vision Support'u yalnızca görsel kabul eden modellerde açın.",
-      "STEP_4_TITLE": "Varsayılan model belirleyin",
-      "STEP_4_DESC": "Model Provider''ın sağ üstündeki Default Models altında bir {appName} modelini System Reasoning Model olarak seçin, ardından uygulamalarınızda kullanın.",
-      "GOTCHA_1": "Model sağlayıcılarını yalnızca çalışma alanı sahipleri ve yöneticileri ekleyebilir.",
-      "GOTCHA_2": "OpenAI-API-compatible sağlayıcısı model listesini okumaz ve yetenekleri algılamaz. Her modeli elle ekleyin, bağlam boyutunu ve özelliklerini kendiniz ayarlayın."
     },
     "JAN": {
       "META": {
@@ -2783,6 +2799,7 @@
     }
   },
   "FOOTER": {
+    "SOURCE_CODE": "Kaynak kodu",
     "PRODUCT": "Ürün",
     "MODELS": "Modeller",
     "PRICING": "Fiyatlandırma",
@@ -2958,20 +2975,17 @@
     "LAST_UPDATED": "Son Güncelleme: 14 Ekim 2026",
     "META": {
       "TITLE": "Künye - {appName}",
-      "DESCRIPTION": "{appName} künyesi: § 5 DDG uyarınca hizmet sağlayıcı, adres, iletişim bilgileri ve KDV numarası.",
-      "KEYWORDS": "künye, impressum, {appName} hizmet sağlayıcı, iletişim, KDV numarası"
+      "DESCRIPTION": "{appName} işletmeci ve iletişim bilgileri.",
+      "KEYWORDS": "Künye, İşletmeci, {appName}"
     },
-    "INTRO": "Bu künye, {appDomain} hizmet sağlayıcısını tanımlar. Hizmet sağlayıcı bir şahıs işletmesidir ve ticaret siciline kayıtlı değildir.",
-    "PROVIDER_TITLE": "§ 5 DDG uyarınca bilgiler",
-    "PROVIDER_CONTENT": "{legalName}, {appName} adı altında faaliyet gösteren şahıs işletmesi\n{legalAddress}\nGermany",
+    "INTRO": "{appName} işletmeci ve iletişim bilgileri.",
+    "PROVIDER_TITLE": "İşletmeci",
+    "PROVIDER_CONTENT": "{operator}",
+    "PROVIDER_PENDING": "İşletmeci bilgileri hukuki incelemenin ardından yayımlanacaktır.",
     "CONTACT_TITLE": "İletişim",
-    "CONTACT_CONTENT": "E-posta: {supportEmail}\nDiscord: {discordUrl}",
+    "CONTACT_CONTENT": "{supportEmail}",
     "VAT_TITLE": "KDV numarası",
-    "VAT_CONTENT": "Alman Katma Değer Vergisi Kanunu (UStG) § 27a uyarınca KDV kimlik numarası: {vatId}",
-    "RESPONSIBLE_TITLE": "§ 18 fıkra 2 MStV uyarınca içerikten sorumlu kişi",
-    "RESPONSIBLE_CONTENT": "{legalName}\n{legalAddress}\nGermany",
-    "DISPUTE_TITLE": "Tüketici uyuşmazlıklarının çözümü",
-    "DISPUTE_CONTENT": "Bir tüketici hakem kurulu önündeki uyuşmazlık çözüm süreçlerine katılmaya istekli veya yükümlü değiliz.",
+    "VAT_CONTENT": "{vatId}",
     "CONTACT_FORM_LINK": "İletişim formu"
   },
   "MAIN": {
@@ -3073,7 +3087,8 @@
     "TOGGLE_COLUMNS": "Sütunları göster veya gizle",
     "TOGGLE_THEME": "Tema değiştir",
     "SWITCH_LANGUAGE": "Dili değiştir",
-    "DRAG_TO_REORDER": "Sıralamak için sürükleyin"
+    "DRAG_TO_REORDER": "Sıralamak için sürükleyin",
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3138,7 +3153,8 @@
       "SENDING": "Gönderiliyor...",
       "RESEND": "Yeniden Gönder",
       "RESEND_IN": "{seconds}s içinde yeniden gönder",
-      "FAILED": "Doğrulama kodu gönderilemedi"
+      "FAILED": "Doğrulama kodu gönderilemedi",
+      "UNAVAILABLE": "Verification is unavailable. Please try again later."
     },
     "ENUM": {
       "ROOT": "Root",
@@ -3835,6 +3851,7 @@
       "ACTIVE": "Aktif",
       "EXPIRED": "Süresi Doldu",
       "SUBSCRIBE_NOW": "Şimdi abone ol",
+      "SUBSCRIBE_WITH": "{method} ile abone ol",
       "VALIDITY": "Geçerlilik",
       "MONTH": "Ay",
       "MONTHS": "Aylar",
@@ -3863,6 +3880,11 @@
     },
     "TOPUP": {
       "ACTUAL_PAYMENT": "Gerçek ödeme",
+      "LANTU": "Lantu (WeChat Pay)",
+      "SCAN_TO_PAY": "Ödeme yapmak için QR kodunu WeChat ile tarayın",
+      "MIN_AMOUNT": "Minimum tutar {amount}",
+      "VIEW_QUOTE": "Tutarı görüntüle",
+      "FETCHING_QUOTE": "Tutar hesaplanıyor…",
       "SAVE": "Kaydet",
       "CUSTOM_AMOUNT": "Özel tutar",
       "PAY": "Öde",
@@ -4488,7 +4510,7 @@
       "BASE_URL": "Uç nokta URL'si",
       "API_KEY": "API anahtarı",
       "TOKENIZER": "Belirteçleyici",
-      "PROXY": "UnoRouter üzerinden ilet",
+      "PROXY": "Wanmo üzerinden ilet",
       "PROXY_HINT": "Yalnızca sağlayıcı tarayıcıdan gelen istekleri engelliyorsa gerekir. Aksi halde kapalı bırak: tarayıcın sağlayıcıyla doğrudan konuşur. Açıkken istekler ve anahtarın, bunları asla saklamayan sunucumuzdan geçer.",
       "TOKENIZER_AUTO": "Otomatik (ada göre eşleştir)",
       "TOKENIZER_CL100K": "GPT (cl100k)",
@@ -4536,7 +4558,7 @@
       "MODEL_SETTINGS": "Model ayarları",
       "MANAGE": "Sağlayıcıları yönet",
       "ADVANCED": "Gelişmiş",
-      "RETRY_PROXY": "UnoRouter üzerinden yeniden dene"
+      "RETRY_PROXY": "Wanmo üzerinden yeniden dene"
     },
     "JS_PLUGIN": {
       "TITLE": "Eklentiler",
@@ -4556,7 +4578,7 @@
       "SCRIPT": "Kod",
       "SCRIPT_PLACEHOLDER": "uno.registerHandler('output', (text) => text.toUpperCase());",
       "SCRIPT_HINT": "Sohbetlerinize, dosyalarınıza veya çerezlerinize erişimi olmayan bir korumalı alanda çalışır. Ağ istekleri ana uygulama üzerinden gider.",
-      "SUMMARY_UNO": "UnoRouter eklentisi, etkin",
+      "SUMMARY_NATIVE": "Wanmo eklentisi, etkin",
       "SUMMARY_JANITOR": "JanitorAI betiği, etkin",
       "SUMMARY_PERCHANCE": "Perchance karakter kodu, etkin",
       "SUMMARY_DISABLED": "Devre dışı",
@@ -4584,7 +4606,7 @@
     "DISCORD_CTA": "Preset mi lazım yoksa takıldın mı? Discord'da sor",
     "TRUNCATED_BEFORE_TEXT": "Model hâlâ düşünürken çıktı sınırına ulaşıldı, bu yüzden hiçbir yanıt yazılmadı. Maksimum token sayısını artırın veya bu model için akıl yürütmeyi kapatın.",
     "LOCAL_ONLY_NOTICE": "Sohbetleriniz bu cihazda kalır. Onları hiç görmeyiz ve kopyasını saklamayız, bu yüzden yedeği kendiniz alın.",
-    "DB_HELD": "Başka bir sekme ya da az önce kapatılan bir sayfa yerel veritabanını hâlâ tutuyor, bu yüzden sohbetler yüklenemiyor. Diğer UnoRouter sekmelerini kapatın veya tarayıcıdan çıkıp yeniden açın, ardından tekrar deneyin.",
+    "DB_HELD": "Başka bir sekme ya da az önce kapatılan bir sayfa yerel veritabanını hâlâ tutuyor, bu yüzden sohbetler yüklenemiyor. Diğer Wanmo sekmelerini kapatın veya tarayıcıdan çıkıp yeniden açın, ardından tekrar deneyin.",
     "DB_HELD_DOWNLOAD": "Ham veritabanı dosyasını indir",
     "DB_EMPTIED": "Sohbetleriniz yüklenmedi: bu cihazda sohbetler vardı ama yerel veritabanı boş açıldı. Devam ettikten sonra en son yedeğinizi Araçlar, Veritabanı, SQLite dosyasını içe aktar üzerinden geri yükleyin. Her şeyi kendiniz sildiyseniz devam etmeniz yeterli.",
     "DB_EMPTIED_CONTINUE": "Boş veritabanıyla devam et",
@@ -5003,8 +5025,8 @@
     "CARD_IMPORT_UNSUPPORTED": "Bu site henüz desteklenmiyor. Discord'da sor, bakalım.",
     "CARD_IMPORT_FETCH_FAILED": "Bu karakter indirilemedi. Lütfen tekrar deneyin.",
     "PRESET_RISUP": "RisuAI, .risup dosyalarını yalnızca kendisinin okuyabileceği şekilde karıştırır. RisuAI içinde ön ayarı JSON olarak dışa aktarın ve o dosyayı içe aktarın.",
-    "PRESET_NOT_JSON": "Bu dosya okuyabileceğimiz bir ön ayar değil. Ön ayarlar unorouter, SillyTavern veya RisuAI'den dışa aktarılan JSON dosyalarıdır.",
-    "PRESET_UNRECOGNIZED": "Bu JSON bir ön ayara benzemiyor. unorouter, SillyTavern veya RisuAI'den yeniden dışa aktarın.",
+    "PRESET_NOT_JSON": "Bu dosya okuyabileceğimiz bir ön ayar değil. Ön ayarlar Wanmo, SillyTavern veya RisuAI'den dışa aktarılan JSON dosyalarıdır.",
+    "PRESET_UNRECOGNIZED": "Bu JSON bir ön ayara benzemiyor. Wanmo, SillyTavern veya RisuAI'den yeniden dışa aktarın.",
     "CARD_IMPORT_LOREBOOK_PRIVATE": "Yazar bu lorebook'ları gizli tuttu, bu yüzden indirilemiyorlar",
     "CARD_IMPORT_SCRIPTS_PRIVATE": "Yazar bu betikleri gizli tuttu, bu yüzden içe aktarılamıyorlar. Etkileri mümkün olduğunda lorebook'a kurtarıldı",
     "UNEXPECTED_ERROR": "Beklenmedik bir hata oluştu",
@@ -6280,7 +6302,7 @@
     "INDEX": {
       "META": {
         "TITLE": "{appName} API Belgeleri: Başlangıç, API Anahtarı, Temel URL",
-        "DESCRIPTION": "{appName} API anahtarı alın, temel URL'yi https://api.unorouter.com/v1 yapın ve ilk isteği gönderin. Modeller, fiyatlar, limitler, hatalar, faturalama.",
+        "DESCRIPTION": "{appName} API anahtarı alın, temel URL'yi {apiUrl}/v1 yapın ve ilk isteği gönderin. Modeller, fiyatlar, limitler, hatalar, faturalama.",
         "KEYWORDS": "{appName} API, hızlı başlangıç, hız sınırları, hata kodları, faturalandırma, fiyatlandırma, ücretsiz modeller"
       },
       "TITLE": "Platform Kılavuzu",
@@ -6666,7 +6688,7 @@
       "LEVEL_REWARD_CELL": "{amount} $",
       "H_INVITES": "Uye davet etmek",
       "P_INVITES_1": "Davet kredisi, yeni üyenin hangi bağlantıyı kullandığından gelir. Discord katılımda bu kodu bota bildirir ve bot bağlantıyı oluşturana öder.",
-      "P_INVITES_VANITY": "Özel bağlantının (discord.gg/unorouterai) bir oluşturucusu yoktur, bu yüzden onun üzerinden gelen davetler hiç kredilendirilmez. Kendi davet bağlantınızı oluşturun.",
+      "P_INVITES_VANITY": "Özel bağlantının bir oluşturucusu yoktur, bu yüzden onun üzerinden gelen davetler hiç kredilendirilmez. Kendi davet bağlantınızı oluşturun.",
       "P_INVITES_2": "Sunucu adına veya herhangi bir kanala sağ tıklayıp Kanala davet et (sunucuda İnsanları davet et) seçeneğini seçin. Açılan pencerede Davet bağlantısını düzenle bölümünü açın, süresiz ve sınırsız kullanım olarak ayarlayıp kopyalayın.",
       "ALT_INVITE_MENU": "Kanala davet et seçeneğinin vurgulandığı Discord sağ tık menüsü",
       "P_INVITES_3": "İki durum daha hiçbir şey ödemez: ayrıldıktan sonra yeniden katılma ve iki bağlantınızın eşit olarak açıklayabileceği bir katılım. Listeleme sitesi bot bağlantıları hiç kredilendirilmez."
@@ -6724,7 +6746,7 @@
     "PUSH_PROMPT_DESCRIPTION": "Bu sekme kapalıyken bile fiyat düşüşü ve erişilebilirlik uyarıları alın.",
     "PUSH_PROMPT_CONFIRM": "Aç",
     "PUSH_PROMPT_CANCEL": "Şimdi değil",
-    "PUSH_IOS_HINT": "iPhone veya iPad'de önce UnoRouter'ı Ana Ekrana ekleyin (Paylaş, ardından Ana Ekrana Ekle), sonra yüklü uygulamadan bildirimleri açın.",
+    "PUSH_IOS_HINT": "iPhone veya iPad'de önce Wanmo'ı Ana Ekrana ekleyin (Paylaş, ardından Ana Ekrana Ekle), sonra yüklü uygulamadan bildirimleri açın.",
     "EVENT": {
       "MODEL_ONLINE": "{model} yeniden çevrimiçi",
       "MODEL_ONLINE_BODY": "{ratio}x ile yeniden kullanılabilir",

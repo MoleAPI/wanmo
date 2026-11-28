@@ -10,7 +10,7 @@ type Props = {
 
 export default async function NavbarLayout(props: Props) {
   return (
-    <>
+    <div className="wanmo-shell flex min-h-svh flex-col">
       <Navbar authSlot={<NavAuth />} />
       {/* bg-background is what the wallpaper theme tints down to panelOpacity.
           Without it these pages have no surface at all and the image runs
@@ -26,6 +26,6 @@ export default async function NavbarLayout(props: Props) {
       <div className="bg-background">
         <Footer />
       </div>
-    </>
+    </div>
   );
 }
