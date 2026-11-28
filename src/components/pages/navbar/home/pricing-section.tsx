@@ -9,15 +9,12 @@ export async function PricingSection() {
   const t = await getTranslations();
 
   return (
-    <section className="border-border/50 relative z-10 border-t py-10 lg:py-16">
+    <section className="matrix-rule relative z-10 py-10 lg:py-16">
       <div className="mx-auto max-w-360 px-6">
         <div className="mb-8 text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-sm border border-purple-500/30 bg-purple-500/10 px-3 py-1.5">
-            <Icon
-              name="zap"
-              className="h-3 w-3 text-purple-700 dark:text-purple-400"
-            />
-            <span className="font-mono text-[10px] tracking-[0.2em] text-purple-700 uppercase dark:text-purple-400">
+          <div className="matrix-badge mb-3 inline-flex items-center gap-2 border px-3 py-1.5">
+            <Icon name="zap" className="h-3 w-3" />
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase">
               {t("HOME.HOW_IT_WORKS.LABEL")}
             </span>
           </div>
@@ -67,12 +64,12 @@ export async function PricingSection() {
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 font-mono text-xs sm:flex-row">
           <GetStartedLink
-            className="bg-primary text-primary-foreground hover:bg-primary/80 flex h-11 w-full items-center justify-center gap-2 px-8 font-bold tracking-widest uppercase transition-colors sm:w-auto"
+            className="matrix-cta flex h-11 w-full items-center justify-center gap-2 px-8 font-bold tracking-widest uppercase sm:w-auto"
             translationKey="HOME.HOW_IT_WORKS.CTA_PRIMARY"
           />
           <Link
             href="/pricing"
-            className="border-border text-foreground hover:border-foreground flex h-11 w-full items-center justify-center gap-2 border bg-transparent px-8 font-bold tracking-widest uppercase transition-all sm:w-auto"
+            className="matrix-cta-ghost flex h-11 w-full items-center justify-center gap-2 px-8 font-bold tracking-widest uppercase sm:w-auto"
           >
             {t("HOME.HOW_IT_WORKS.CTA_SECONDARY")}
           </Link>
@@ -90,9 +87,9 @@ function StepCard(props: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-card/40 border-border/60 flex flex-col gap-3 rounded-lg border p-4 backdrop-blur-sm transition-colors hover:border-purple-500/40 lg:p-5">
+    <div className="matrix-hud-card matrix-hover flex flex-col gap-3 p-4 backdrop-blur-sm lg:p-5">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-purple-500/40 bg-purple-500/10 font-mono text-xs font-bold text-purple-700 dark:text-purple-400">
+        <span className="matrix-ink border-primary/40 bg-primary/10 flex h-7 w-7 items-center justify-center border font-mono text-xs font-bold">
           {props.num}
         </span>
         {props.icon}
@@ -105,7 +102,7 @@ function StepCard(props: {
           {props.desc}
         </p>
       </div>
-      <div className="border-border/40 bg-muted/60 mt-auto rounded-md border p-3 dark:bg-black/40">
+      <div className="border-border/60 bg-muted/60 mt-auto border p-3 dark:bg-black/40">
         {props.children}
       </div>
     </div>
@@ -149,22 +146,22 @@ async function TopUpDemo() {
   return (
     <div className="space-y-2.5 font-mono text-[11px]">
       <div className="flex items-center gap-3">
-        <span className="w-12 shrink-0 text-green-700 dark:text-green-400">
+        <span className="matrix-ink w-12 shrink-0">
           {t("HOME.HOW_IT_WORKS.TOPUP_FREE_LABEL")}
         </span>
-        <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-green-500/20">
-          <div className="h-full w-full bg-linear-to-r from-green-500 to-green-400" />
+        <div className="bg-primary/20 relative h-1.5 flex-1 overflow-hidden">
+          <div className="bg-primary h-full w-full" />
         </div>
-        <span className="w-10 shrink-0 text-right font-bold text-green-700 tabular-nums dark:text-green-400">
+        <span className="matrix-readout w-10 shrink-0 text-right font-bold">
           {t("HOME.HOW_IT_WORKS.TOPUP_FREE_AMOUNT")}
         </span>
       </div>
       {rows.map((row) => (
         <div key={row.label} className="flex items-center gap-3">
           <span className="text-foreground/70 w-12 shrink-0">{row.label}</span>
-          <div className="bg-secondary/60 relative h-1.5 flex-1 overflow-hidden rounded-full">
+          <div className="bg-primary/10 relative h-1.5 flex-1 overflow-hidden">
             <div
-              className="h-full bg-linear-to-r from-purple-500 to-purple-400"
+              className="bg-primary/55 h-full"
               style={{ width: `${row.widthPct}%` }}
             />
           </div>
@@ -182,7 +179,7 @@ async function ApiKeyDemo() {
   const envVarLabel = `${APP_VALUES.appName.toUpperCase()}_API_KEY`;
   return (
     <div className="space-y-2">
-      <div className="text-foreground/70 font-mono text-[10px] tracking-[0.2em] uppercase">
+      <div className="matrix-ink font-mono text-[10px] tracking-[0.2em] uppercase">
         {envVarLabel}
       </div>
       <div className="bg-secondary/60 border-border/40 flex items-center justify-between gap-3 rounded border px-3 py-2.5">

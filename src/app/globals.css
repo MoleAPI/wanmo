@@ -3,11 +3,17 @@
 @import "shadcn/tailwind.css";
 
 /* Vendor theme classes, built from parts in lib/config/vendor-registry.ts. */
-@source inline("{bg,border}-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-500/{5,10,20}");
+@source inline(
+  "{bg,border}-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-500/{5,10,20}"
+);
 @source inline("{bg,border}-{blue,cyan,violet}-600/{5,10,20}");
 @source inline("{bg,border}-green-700/{5,10,20}");
-@source inline("text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-700");
-@source inline("dark:text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-300");
+@source inline(
+  "text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-700"
+);
+@source inline(
+  "dark:text-{amber,blue,cyan,emerald,fuchsia,green,indigo,lime,orange,pink,purple,red,rose,sky,slate,stone,teal,violet,yellow,zinc}-300"
+);
 
 @custom-variant dark (&:is(.dark *));
 
@@ -480,5 +486,441 @@ mjx-container[display="true"] {
   textarea,
   select {
     font-size: max(16px, 1rem);
+  }
+}
+
+/* ==========================================================================
+   Matrix homepage. Every rule below is scoped to .wanmo-matrix-home, the
+   wrapper in components/pages/navbar/home/home.tsx, so nothing here reaches
+   the dashboard, chat, legal pages or any dialog (those portal to <body>,
+   outside the wrapper). The wrapper redefines the shadcn tokens for its own
+   subtree, which is why the sections keep their ordinary bg-card /
+   text-muted-foreground utilities. Unlayered on purpose: these must outrank
+   a token utility left on the same element.
+   Contrast (WCAG AA): light ink #065f46 and accent #047857 on #f3f9f5 are
+   7.0:1 and 5.2:1, muted #456152 is 6.3:1. Dark accent #00ff88 on #030805
+   is 14.9:1, muted #8fb8a3 is 9.1:1.
+   ========================================================================== */
+@property --mx-corner {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 12px;
+}
+
+.wanmo-matrix-home {
+  --background: #f3f9f5;
+  --foreground: #06140d;
+  --card: #ffffff;
+  --card-foreground: #06140d;
+  --popover: #ffffff;
+  --popover-foreground: #06140d;
+  --primary: #047857;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f2eb;
+  --secondary-foreground: #06140d;
+  --muted: #e6f2eb;
+  --muted-foreground: #456152;
+  --accent: #dff0e7;
+  --accent-foreground: #06140d;
+  --border: #c3dbce;
+  --input: #c3dbce;
+  --ring: rgb(4 120 87 / 0.5);
+
+  /* accent paints graphics, large type and fills; ink is the small-text
+     green, dark enough to hold AA on the tinted surfaces too. */
+  --mx-accent: #047857;
+  --mx-ink: #065f46;
+  --mx-cta-hover: #065f46;
+  --mx-cta-shadow: rgb(4 120 87 / 0.32);
+  --mx-soft: rgb(4 120 87 / 0.08);
+  --mx-line: rgb(4 120 87 / 0.26);
+  --mx-line-strong: rgb(4 120 87 / 0.5);
+  --mx-glow: rgb(4 120 87 / 0.2);
+  --mx-text-glow: rgb(4 120 87 / 0.14);
+  --mx-dot: rgb(4 120 87 / 0.13);
+  --mx-scan: rgb(4 120 87 / 0.022);
+  --mx-aura: rgb(16 185 129 / 0.13);
+  --mx-bar: #e6f2eb;
+  --mx-rain: 0.12;
+
+  /* color is inherited as a computed value, so body's text-foreground would
+     otherwise carry the app foreground into the wrapper. */
+  color: var(--foreground);
+}
+
+.dark .wanmo-matrix-home {
+  --background: #030805;
+  --foreground: #e8fff3;
+  --card: #07130d;
+  --card-foreground: #e8fff3;
+  --popover: #07130d;
+  --popover-foreground: #e8fff3;
+  --primary: #00ff88;
+  --primary-foreground: #021208;
+  --secondary: rgb(0 255 136 / 0.06);
+  --secondary-foreground: #d1fae5;
+  --muted: rgb(0 255 136 / 0.05);
+  --muted-foreground: #8fb8a3;
+  --accent: rgb(0 255 136 / 0.08);
+  --accent-foreground: #e8fff3;
+  --border: rgb(16 185 129 / 0.2);
+  --input: rgb(16 185 129 / 0.2);
+  --ring: rgb(0 255 136 / 0.45);
+
+  --mx-accent: #00ff88;
+  --mx-ink: #00ff88;
+  --mx-cta-hover: #6dffb8;
+  --mx-cta-shadow: rgb(0 255 136 / 0.38);
+  --mx-soft: rgb(0 255 136 / 0.07);
+  --mx-line: rgb(16 185 129 / 0.3);
+  --mx-line-strong: rgb(16 185 129 / 0.55);
+  --mx-glow: rgb(0 255 136 / 0.34);
+  --mx-text-glow: rgb(0 255 136 / 0.42);
+  --mx-dot: rgb(16 185 129 / 0.16);
+  --mx-scan: rgb(0 255 136 / 0.028);
+  --mx-aura: rgb(0 255 136 / 0.09);
+  --mx-bar: rgb(0 255 136 / 0.06);
+  --mx-rain: 0.26;
+}
+
+/* Fixed backdrop behind every section: matrix colour, a dot lattice, a faint
+   aura at the top and scanlines. It sits under the content, so none of it is
+   ever drawn across text. */
+.wanmo-matrix-home .matrix-backdrop {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      ellipse 70% 50% at 50% -10%,
+      var(--mx-aura),
+      transparent 70%
+    ),
+    radial-gradient(circle, var(--mx-dot) 1px, transparent 1.5px);
+  background-size:
+    100% 100%,
+    28px 28px;
+}
+
+.wanmo-matrix-home .matrix-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    var(--mx-scan) 3px,
+    var(--mx-scan) 4px
+  );
+}
+
+/* The rain fades in once the canvas has drawn, and stays this quiet. */
+.wanmo-matrix-home .matrix-rain-canvas {
+  opacity: 0;
+  transition: opacity 1.4s ease-out;
+}
+
+.wanmo-matrix-home .matrix-rain-canvas[data-ready="true"] {
+  opacity: var(--mx-rain);
+}
+
+/* Pulls the rain back toward the page colour at the edges and the foot. */
+.wanmo-matrix-home .matrix-veil {
+  background-image:
+    linear-gradient(to bottom, transparent 70%, var(--background) 100%),
+    radial-gradient(ellipse at center, transparent 30%, var(--background) 115%);
+}
+
+/* Section seam: a hairline that fades out toward both edges. */
+.wanmo-matrix-home .matrix-rule {
+  border-top: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--mx-line) 18%,
+    var(--mx-line) 82%,
+    transparent
+  );
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.wanmo-matrix-home .matrix-surface {
+  background-color: color-mix(in srgb, var(--background) 86%, transparent);
+}
+
+.wanmo-matrix-home .matrix-ink {
+  color: var(--mx-ink);
+}
+
+.wanmo-matrix-home .matrix-accent {
+  color: var(--mx-accent);
+  text-shadow: 0 0 22px var(--mx-text-glow);
+}
+
+/* Small label above a section title. */
+.wanmo-matrix-home .matrix-kicker {
+  color: var(--mx-ink);
+}
+
+.wanmo-matrix-home .matrix-kicker::before {
+  content: "// ";
+  opacity: 0.6;
+}
+
+/* The rotating hero word: ScrambleText already dims the letters that have
+   not settled yet, the glow makes it read as a decode. */
+.wanmo-matrix-home .matrix-decode {
+  color: var(--mx-accent);
+  text-shadow:
+    0 0 28px var(--mx-text-glow),
+    0 0 2px var(--mx-text-glow);
+}
+
+.wanmo-matrix-home .matrix-readout {
+  color: var(--mx-accent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 16px var(--mx-text-glow);
+}
+
+/* Status chip. */
+.wanmo-matrix-home .matrix-badge {
+  border-color: var(--mx-line-strong);
+  background-color: var(--mx-soft);
+  color: var(--mx-ink);
+  box-shadow: inset 0 0 14px -6px var(--mx-glow);
+}
+
+@keyframes matrix-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 0 0 0 var(--mx-glow),
+      0 0 8px 1px var(--mx-glow);
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow:
+      0 0 0 5px transparent,
+      0 0 2px 0 transparent;
+  }
+}
+
+.wanmo-matrix-home .matrix-pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--mx-accent);
+  animation: matrix-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes matrix-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.wanmo-matrix-home .matrix-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background-color: var(--mx-accent);
+  animation: matrix-blink 1.1s steps(1, end) infinite;
+}
+
+/* Card with four HUD corner ticks. The ticks sit on the border itself, so the
+   element must not clip its overflow. */
+.wanmo-matrix-home .matrix-hud-card {
+  position: relative;
+  border: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--card) 85%, transparent);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.wanmo-matrix-home .matrix-hud-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--mx-accent), var(--mx-accent)),
+    linear-gradient(var(--mx-accent), var(--mx-accent)),
+    linear-gradient(var(--mx-accent), var(--mx-accent)),
+    linear-gradient(var(--mx-accent), var(--mx-accent)),
+    linear-gradient(var(--mx-accent), var(--mx-accent)),
+    linear-gradient(var(--mx-accent), var(--mx-accent)),
+    linear-gradient(var(--mx-accent), var(--mx-accent)),
+    linear-gradient(var(--mx-accent), var(--mx-accent));
+  background-repeat: no-repeat;
+  background-position:
+    top left,
+    top left,
+    top right,
+    top right,
+    bottom left,
+    bottom left,
+    bottom right,
+    bottom right;
+  background-size:
+    var(--mx-corner) 1px,
+    1px var(--mx-corner),
+    var(--mx-corner) 1px,
+    1px var(--mx-corner),
+    var(--mx-corner) 1px,
+    1px var(--mx-corner),
+    var(--mx-corner) 1px,
+    1px var(--mx-corner);
+  opacity: 0.75;
+  transition:
+    --mx-corner 0.3s var(--expo-out),
+    opacity 0.25s ease;
+}
+
+.wanmo-matrix-home .matrix-hover:hover,
+.wanmo-matrix-home .matrix-hover:focus-visible {
+  border-color: var(--mx-line-strong);
+  box-shadow:
+    0 0 0 1px var(--mx-soft),
+    0 0 30px -8px var(--mx-glow);
+}
+
+.wanmo-matrix-home .matrix-hud-card.matrix-hover:hover::before,
+.wanmo-matrix-home .matrix-hud-card.matrix-hover:focus-visible::before {
+  --mx-corner: 20px;
+  opacity: 1;
+}
+
+/* Title bar of a terminal window. */
+.wanmo-matrix-home .matrix-term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--mx-bar);
+  padding: 0.5rem 0.875rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1rem;
+  letter-spacing: 0.16em;
+  color: var(--mx-ink);
+}
+
+/* Primary action: solid accent, black on green in the dark theme. Hover lifts
+   it off a hard-edged shadow instead of a soft fade. */
+.wanmo-matrix-home .matrix-cta {
+  border: 1px solid var(--mx-accent);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow:
+    0 0 0 0 var(--mx-cta-shadow),
+    0 0 24px -8px var(--mx-glow);
+  transition:
+    transform 0.16s var(--expo-out),
+    box-shadow 0.16s var(--expo-out),
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.wanmo-matrix-home .matrix-cta:hover {
+  border-color: var(--mx-cta-hover);
+  background-color: var(--mx-cta-hover);
+  transform: translate(-2px, -2px);
+  box-shadow:
+    4px 4px 0 0 var(--mx-cta-shadow),
+    0 0 34px -6px var(--mx-glow);
+}
+
+.wanmo-matrix-home .matrix-cta:active {
+  transform: translate(0, 0);
+  box-shadow:
+    0 0 0 0 var(--mx-cta-shadow),
+    0 0 18px -8px var(--mx-glow);
+}
+
+/* Secondary action: a sharp dark-green outline. */
+.wanmo-matrix-home .matrix-cta-ghost {
+  border: 1px solid var(--mx-line-strong);
+  background-color: color-mix(in srgb, var(--card) 45%, transparent);
+  color: var(--foreground);
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.wanmo-matrix-home .matrix-cta-ghost:hover {
+  border-color: var(--mx-accent);
+  background-color: var(--mx-soft);
+  color: var(--mx-ink);
+  box-shadow: inset 0 0 0 1px var(--mx-line);
+}
+
+.wanmo-matrix-home .matrix-cta:focus-visible,
+.wanmo-matrix-home .matrix-cta-ghost:focus-visible,
+.wanmo-matrix-home .matrix-link:focus-visible,
+.wanmo-matrix-home .matrix-hover:focus-visible {
+  outline: 2px solid var(--mx-accent);
+  outline-offset: 3px;
+}
+
+/* Inline text link. */
+.wanmo-matrix-home .matrix-link {
+  color: var(--mx-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--mx-line-strong);
+  text-underline-offset: 4px;
+  transition:
+    text-decoration-color 0.16s ease,
+    text-shadow 0.16s ease;
+}
+
+.wanmo-matrix-home .matrix-link:hover {
+  text-decoration-color: var(--mx-accent);
+  text-shadow: 0 0 14px var(--mx-text-glow);
+}
+
+/* Closing call to action: a framed panel over a tighter lattice. */
+.wanmo-matrix-home .matrix-outro {
+  background-image:
+    radial-gradient(
+      ellipse 60% 70% at 50% 100%,
+      var(--mx-aura),
+      transparent 70%
+    ),
+    linear-gradient(var(--mx-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mx-soft) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px;
+  background-position: center, center, center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wanmo-matrix-home .matrix-pulse,
+  .wanmo-matrix-home .matrix-caret {
+    animation: none;
+  }
+  .wanmo-matrix-home .matrix-rain-canvas,
+  .wanmo-matrix-home .matrix-cta,
+  .wanmo-matrix-home .matrix-hud-card::before {
+    transition: none;
+  }
+  .wanmo-matrix-home .matrix-cta:hover {
+    transform: none;
   }
 }

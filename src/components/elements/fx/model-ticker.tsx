@@ -23,13 +23,15 @@ export function ModelTicker(props: Props) {
   return (
     <div
       className={cn(
-        "border-border bg-background relative z-10 hidden border-t py-5 md:flex",
+        "border-border bg-background matrix-rule matrix-surface relative z-10 hidden border-t py-5 md:flex",
         props.className,
       )}
     >
       <div className="mx-auto flex w-full max-w-360 items-center gap-6 px-6">
-        <div className="text-foreground border-border bg-secondary flex shrink-0 items-center gap-3 border px-3 py-1 font-mono text-xs font-medium tracking-widest uppercase">
-          <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
+        {/* The matrix-* classes only resolve inside the homepage scope; the
+            token utilities next to them are the look everywhere else. */}
+        <div className="text-foreground border-border bg-secondary matrix-badge flex shrink-0 items-center gap-3 border px-3 py-1 font-mono text-xs font-medium tracking-widest uppercase">
+          <div className="matrix-pulse h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
           <span>{t("HOME.TICKER.LIVE_INFERENCE")}</span>
         </div>
 
@@ -43,14 +45,14 @@ export function ModelTicker(props: Props) {
                   // every ticker entry is in the viewport, so the default prefetch
                   // rendered three model pages per listed model on each home view
                   prefetch={false}
-                  className="flex items-center gap-3 opacity-60 transition-opacity hover:opacity-100"
+                  className="hover:text-primary flex items-center gap-3 opacity-60 transition-opacity hover:opacity-100"
                 >
                   <VendorIcon
                     vendor={model.vendor}
                     size={16}
                     className="shrink-0"
                   />
-                  <span className="text-foreground text-[11px] font-medium tracking-wide uppercase">
+                  <span className="text-[11px] font-medium tracking-wide uppercase">
                     {model.model_name}
                   </span>
                 </Link>
@@ -63,7 +65,9 @@ export function ModelTicker(props: Props) {
 
         <div className="text-foreground/70 shrink-0 font-mono text-xs font-medium">
           <span>{t("HOME.TICKER.TPS")}</span>:{" "}
-          <span className="text-foreground font-bold">{tps}</span>
+          <span className="text-foreground matrix-readout font-bold">
+            {tps}
+          </span>
         </div>
       </div>
     </div>

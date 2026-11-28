@@ -21,34 +21,41 @@ export async function FaqSection() {
   }));
 
   return (
-    <section className="relative z-10 mx-auto max-w-3xl px-6 py-16">
-      <JsonLd id="home-faq" data={buildFAQPageSchema(entries)} />
-      <h2 className="mb-8 text-2xl font-bold tracking-tight">
-        {t("HOME.FAQ.TITLE", APP_VALUES)}
-      </h2>
-      <dl className="space-y-6">
-        {entries.map((e) => (
-          <div key={e.question}>
-            <dt className="font-semibold">{e.question}</dt>
-            <dd className="text-muted-foreground mt-1 text-sm leading-relaxed">
-              {e.answer}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
-        <Link
-          href={{
-            pathname: "/docs/integrations/[slug]",
-            params: { slug: "janitor-ai" },
-          }}
-          className="underline underline-offset-4"
-        >
-          {t("DOCS.JANITOR_AI.TITLE")}
-        </Link>
-        <Link href="/docs/platform" className="underline underline-offset-4">
-          {t("DOCS_PLATFORM.INDEX.META.TITLE", APP_VALUES)}
-        </Link>
+    <section className="matrix-rule relative z-10">
+      <div className="mx-auto max-w-3xl px-6 py-16">
+        <JsonLd id="home-faq" data={buildFAQPageSchema(entries)} />
+        <h2 className="mb-8 text-2xl font-bold tracking-tight">
+          {t("HOME.FAQ.TITLE", APP_VALUES)}
+        </h2>
+        <dl className="space-y-3">
+          {entries.map((e) => (
+            <div key={e.question} className="matrix-hud-card matrix-hover p-5">
+              <dt className="flex gap-3 font-semibold">
+                <span aria-hidden className="matrix-ink font-mono">
+                  &gt;
+                </span>
+                {e.question}
+              </dt>
+              <dd className="text-muted-foreground mt-2 pl-6 text-sm leading-relaxed">
+                {e.answer}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
+          <Link
+            href={{
+              pathname: "/docs/integrations/[slug]",
+              params: { slug: "janitor-ai" },
+            }}
+            className="matrix-link"
+          >
+            {t("DOCS.JANITOR_AI.TITLE")}
+          </Link>
+          <Link href="/docs/platform" className="matrix-link">
+            {t("DOCS_PLATFORM.INDEX.META.TITLE", APP_VALUES)}
+          </Link>
+        </div>
       </div>
     </section>
   );
