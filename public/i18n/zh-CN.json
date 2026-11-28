@@ -3138,7 +3138,8 @@
       "SENDING": "发送中...",
       "RESEND": "重新发送",
       "RESEND_IN": "{seconds} 秒后可重发",
-      "FAILED": "发送验证码失败"
+      "FAILED": "发送验证码失败",
+      "UNAVAILABLE": "验证暂时不可用，请稍后重试。"
     },
     "ENUM": {
       "ROOT": "超级管理员",

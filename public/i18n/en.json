@@ -3138,7 +3138,8 @@
       "SENDING": "Sending...",
       "RESEND": "Resend",
       "RESEND_IN": "Resend in {seconds}s",
-      "FAILED": "Failed to send verification code"
+      "FAILED": "Failed to send verification code",
+      "UNAVAILABLE": "Verification is unavailable. Please try again later."
     },
     "ENUM": {
       "ROOT": "Root",

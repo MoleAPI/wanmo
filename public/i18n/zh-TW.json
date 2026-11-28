@@ -3138,7 +3138,8 @@
       "SENDING": "傳送中...",
       "RESEND": "重新發送",
       "RESEND_IN": "{seconds} 秒後可重寄",
-      "FAILED": "驗證碼傳送失敗"
+      "FAILED": "驗證碼傳送失敗",
+      "UNAVAILABLE": "驗證暫時無法使用，請稍後再試。"
     },
     "ENUM": {
       "ROOT": "Root",
