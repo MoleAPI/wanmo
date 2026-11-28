@@ -40,7 +40,10 @@
       "CTA_PRIMARY": "Rozpocznij",
       "CTA_SECONDARY": "Zobacz modele",
       "SEO_HEADING": "Jeden klucz API do każdego modelu AI, darmowe modele w zestawie",
-      "TITLE_END": "."
+      "TITLE_END": ".",
+      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "ENDPOINT_LABEL": "API BASE",
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {
       "MODELS": "Modele",
@@ -222,7 +225,9 @@
       "SECONDARY": "Przeglądaj integracje",
       "CHAT": "Otwórz czat",
       "DISCORD": "Discord",
-      "TITLE_END": "?"
+      "TITLE_END": "?",
+      "PRICING": "Inspect Live Pricing",
+      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
     },
     "META": {
       "TITLE": "{appName}: Darmowe proxy do Janitor AI, jeden klucz do każdego modelu AI",
@@ -238,7 +243,92 @@
       "Q3": "Jak używać {appName} z Janitor AI?",
       "A3": "Utwórz klucz API, wklej {apiUrl}/v1/chat/completions jako Proxy URL w Janitor AI, wybierz darmowy model i odśwież stronę z pominięciem pamięci podręcznej. Poradnik do Janitor AI omawia każde pole.",
       "Q4": "Czy {appName} ma awarię?",
-      "A4": "Zwykle nie: gdy darmowy model przestaje odpowiadać, wszyscy dostawcy tego modelu są przez kilka minut zajęci. Przełącz się na inny darmowy model albo sprawdź stronę statusu, która pokazuje każdy model na żywo."
+      "A4": "Zwykle nie: gdy darmowy model przestaje odpowiadać, wszyscy dostawcy tego modelu są przez kilka minut zajęci. Przełącz się na inny darmowy model albo sprawdź stronę statusu, która pokazuje każdy model na żywo.",
+      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
+      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
+      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
+      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
+      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
+      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
+      "Q8": "What happens if an upstream provider rate-limits or goes down?",
+      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
+      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
+      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
+      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
+      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+    },
+    "TERMINAL": {
+      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
+      "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
+      "STATE_ACTIVE": "ACTIVE",
+      "STATE_STANDBY": "STANDBY",
+      "STATE_FALLBACK": "FALLBACK",
+      "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
+      "CAP_BILLING": "BILLING",
+      "CAP_VERIFY": "VERIFY"
+    },
+    "TRUST_BAR": {
+      "ITEM_1": "Genuine :free tier · No card required",
+      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
+      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
+      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
+      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
+    },
+    "PRICING_PREVIEW": {
+      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
+      "TITLE": "Start free. Pay per token. Control cost by route.",
+      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "FREE_TITLE": ":free Tier",
+      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
+      "PAYG_TITLE": "Pay-as-You-Go",
+      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
+      "TIERS_TITLE": "4-Tier Elastic Routing",
+      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
+      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
+      "COL_MODEL": "Model",
+      "COL_CACHE": "Cache Read",
+      "COL_POLICY": "Data Policy",
+      "CTA_ALL": "View Full Live Pricing",
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+    },
+    "PROTOCOLS": {
+      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
+      "TITLE": "Native protocols. Ready for your daily stack.",
+      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+    },
+    "AGENT_PROMPT": {
+      "KICKER": "AGENT-READY // LLMS.TXT",
+      "TITLE": "Hand our llms.txt to your coding agent",
+      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
+      "CTA_COPY": "Copy Agent Prompt",
+      "CTA_VIEW": "Inspect /llms.txt"
+    },
+    "TRUST_ARCH": {
+      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
+      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
+      "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
+      "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
+      "CARD2_TITLE": "Per-Key Spend Caps & Scoped Routing",
+      "CARD2_DESC": "Issue isolated API keys per project, teammate, or autonomous agent with hard budget limits, model allowlists, and pinned routing groups to stop runaway loops.",
+      "CARD3_TITLE": "Wanmo Zero-Training Pledge & Upstream Transparency",
+      "CARD3_DESC": "Wanmo never trains on your prompts or completions and encrypts traffic with TLS 1.3. Upstream provider retention and training policies are surfaced per model with explicit opt-out controls.",
+      "CARD4_TITLE": "Public Open Source & Live Verification",
+      "CARD4_DESC": "Both frontend (MoleAPI/wanmo) and gateway (MoleAPI/wanmo-api) are public GitHub repositories. Verify live model health on /status or run deterministic probes in /ai-api-model-tester.",
+      "LINK_STATUS": "Inspect live status & 7-day telemetry (/status)",
+      "LINK_TESTER": "Launch Model Authenticity Tester"
+    },
+    "CLIENTS": {
+      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
+      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
+      "VIEW_ALL": "All 30+ setup guides",
+      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
+      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
+      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
+      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
+      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
     }
   },
   "MODELS": {
@@ -275,7 +365,11 @@
       "AGE_1Y": "1 rok",
       "PRICING": "Ceny",
       "HIDE_FREE": "Ukryj darmowe modele",
-      "DISCOUNTED_ONLY": "Tylko przecenione modele"
+      "DISCOUNTED_ONLY": "Tylko przecenione modele",
+      "TIER_GROUP": "Routing Tier Filter",
+      "TIER_ALL": "All / Best",
+      "FREE_ONLY": "Free Only :free",
+      "DISCOUNT_CHIP": "Discounted"
     },
     "DETAIL": {
       "DESCRIPTION": "Opis",
@@ -435,7 +529,8 @@
       "FLAT_NO_PARAMS": "Stała cena za wywołanie. Rozmiar, jakość i inne parametry nie są obsługiwane w tym wariancie.",
       "UPTIME": "Dostępność",
       "SUCCESS_RATE": "Sukces",
-      "LATENCY": "Opóźnienie"
+      "LATENCY": "Opóźnienie",
+      "CACHE_READ": "Cache Read"
     },
     "COMPARE": {
       "BADGE": "Porównaj",
@@ -1590,7 +1685,8 @@
       "Q7": "Czy mogę używać tego z SillyTavern, RisuAI lub innymi klientami czatu AI zgodnymi z OpenAI?",
       "A7": "Tak. Każdy plan działa jako niestandardowe źródło zgodne z OpenAI w dowolnym większym kliencie czatu z postaciami. SillyTavern, Janitor.AI, RisuAI i Chub mają każdy przewodnik konfiguracji w dokumentacji.",
       "Q8": "Jak długie mogą być moje rozmowy lub historia postaci?",
-      "A8": "{appName} obsługuje pełne okno kontekstowe każdego modelu, do 1M tokenów w Gemini i 200k w Claude. Długie rozmowy z postaciami i duże bazy kodu działają tak samo."
+      "A8": "{appName} obsługuje pełne okno kontekstowe każdego modelu, do 1M tokenów w Gemini i 200k w Claude. Długie rozmowy z postaciami i duże bazy kodu działają tak samo.",
+      "TITLE": "Pricing & Billing FAQ"
     },
     "TIER": {
       "1": "Początkowy",
@@ -1610,7 +1706,58 @@
     "PLANS": {
       "STEP": "Najlepsza wartość"
     },
-    "DISCORD": "Potrzebujesz planu na miarę? Zapytaj na Discordzie"
+    "DISCORD": "Potrzebujesz planu na miarę? Zapytaj na Discordzie",
+    "FREE_BANNER": {
+      "TITLE": "Want to test your integration before topping up?",
+      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
+      "CTA": "Browse :free Models"
+    },
+    "BADGE": {
+      "ZERO_TRAIN": "Zero-Train",
+      "ZERO_TRAIN_SHORT": "Zero-Train"
+    },
+    "COMPARE": {
+      "OFFICIAL_LIST": "Official List",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "STANDARD_LIST": "Wanmo Standard",
+      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
+      "CACHE_SHORT": "Cache {price}"
+    },
+    "TIERS": {
+      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
+      "TITLE": "Match routing tiers to your workload with full transparency",
+      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
+      "DEFAULT": {
+        "NAME": "Standard Direct",
+        "BADGE": "OFFICIAL TIER",
+        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
+        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
+      },
+      "DISCOUNT": {
+        "NAME": "Discount Pool",
+        "BADGE": "BEST VALUE",
+        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
+        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
+      },
+      "RELAY": {
+        "NAME": "Resilient Relay",
+        "BADGE": "MULTI-NODE",
+        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
+        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
+      },
+      "TEMP": {
+        "NAME": "Elastic Burst",
+        "BADGE": "SPOT / BURST",
+        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
+        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
+      },
+      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
+      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
+      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
+      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
+      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
+      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+    }
   },
   "DOCS_INDEX": {
     "META": {
@@ -2940,7 +3087,8 @@
     "TOGGLE_COLUMNS": "Pokaż lub ukryj kolumny",
     "TOGGLE_THEME": "Przełącz motyw",
     "SWITCH_LANGUAGE": "Zmień język",
-    "DRAG_TO_REORDER": "Przeciągnij, aby zmienić kolejność"
+    "DRAG_TO_REORDER": "Przeciągnij, aby zmienić kolejność",
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3005,7 +3153,8 @@
       "SENDING": "Wysyłanie...",
       "RESEND": "Wyślij ponownie",
       "RESEND_IN": "Wyślij ponownie za {seconds}s",
-      "FAILED": "Nie udało się wysłać kodu weryfikacyjnego"
+      "FAILED": "Nie udało się wysłać kodu weryfikacyjnego",
+      "UNAVAILABLE": "Verification is unavailable. Please try again later."
     },
     "ENUM": {
       "ROOT": "Root",

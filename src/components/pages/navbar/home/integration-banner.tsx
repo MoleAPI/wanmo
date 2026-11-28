@@ -1,102 +1,152 @@
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
-import {
-  CATEGORY_ORDER,
-  type SetupCategory,
-} from "@/components/pages/docs/setup-guides";
 import { APP_VALUES, type TranslationKey } from "@/lib/config/constants";
+import type { IconName } from "@/lib/config/icon-map";
 import { getTranslations } from "next-intl/server";
 
-const CATEGORY_CARDS: Record<
-  SetupCategory,
-  { titleKey: TranslationKey; descKey: TranslationKey }
-> = {
-  coding: {
-    titleKey: "DOCS_INDEX.PATH_CODING_TITLE",
-    descKey: "DOCS_INDEX.PATH_CODING_DESC",
-  },
-  roleplay: {
-    titleKey: "DOCS_INDEX.PATH_ROLEPLAY_TITLE",
-    descKey: "DOCS_INDEX.PATH_ROLEPLAY_DESC",
-  },
-  general: {
-    titleKey: "DOCS_INDEX.PATH_GENERAL_TITLE",
-    descKey: "DOCS_INDEX.PATH_GENERAL_DESC",
-  },
-  cli: {
-    titleKey: "DOCS_INDEX.PATH_CLI_TITLE",
-    descKey: "DOCS_INDEX.PATH_CLI_DESC",
-  },
+type ClientCard = {
+  slug:
+    | "claude-code"
+    | "codex"
+    | "cursor"
+    | "cherry-studio"
+    | "openclaw"
+    | "opencode";
+  name: string;
+  protocol: string;
+  icon: IconName;
+  descKey: TranslationKey;
 };
 
-const CATEGORY_ICON: Record<SetupCategory, string> = {
-  coding: "code",
-  roleplay: "drama",
-  general: "message-circle",
-  cli: "terminal",
-};
+// Strictly 6 clients that all have real setup guide pages in setup-guides.ts (no dead links).
+const FEATURED_CLIENTS: readonly ClientCard[] = [
+  {
+    slug: "claude-code",
+    name: "Claude Code",
+    protocol: "Anthropic /v1/messages",
+    icon: "terminal",
+    descKey: "HOME.CLIENTS.CLAUDE_CODE_DESC",
+  },
+  {
+    slug: "codex",
+    name: "Codex CLI",
+    protocol: "OpenAI /v1/responses",
+    icon: "code",
+    descKey: "HOME.CLIENTS.CODEX_DESC",
+  },
+  {
+    slug: "cursor",
+    name: "Cursor",
+    protocol: "OpenAI /v1",
+    icon: "zap",
+    descKey: "HOME.CLIENTS.CURSOR_DESC",
+  },
+  {
+    slug: "cherry-studio",
+    name: "Cherry Studio",
+    protocol: "Multi-Protocol Desktop",
+    icon: "message-circle",
+    descKey: "HOME.CLIENTS.CHERRY_STUDIO_DESC",
+  },
+  {
+    slug: "openclaw",
+    name: "OpenClaw",
+    protocol: "Autonomous Agent",
+    icon: "layers",
+    descKey: "HOME.CLIENTS.OPENCLAW_DESC",
+  },
+  {
+    slug: "opencode",
+    name: "OpenCode",
+    protocol: "Terminal Coding Agent",
+    icon: "terminal",
+    descKey: "HOME.CLIENTS.OPENCODE_DESC",
+  },
+];
 
 export async function IntegrationBanner() {
   const t = await getTranslations();
 
   return (
-    <section className="matrix-rule relative py-12">
-      <div className="mx-auto max-w-360 px-6">
-        <div className="mb-8 text-center">
-          <span className="matrix-kicker font-mono text-[10px] tracking-[0.3em] uppercase">
-            {t("DOCS_INDEX.PATHS_TITLE")}
-          </span>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
-            {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}
-          </h2>
-          <p className="text-muted-foreground mx-auto mt-2 max-w-2xl text-sm">
-            {t("HOME.INTEGRATION.PICK_DESC", APP_VALUES)}
-          </p>
+    <section className="matrix-rule relative z-10 py-16 lg:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
+              {t("HOME.CLIENTS.KICKER")}
+            </span>
+            <h2 className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-foreground sm:text-3xl">
+              {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}
+            </h2>
+            <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+              {t("HOME.INTEGRATION.PICK_DESC", APP_VALUES)}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
+            <Link
+              href="/chat"
+              className="matrix-link inline-flex items-center gap-1.5"
+            >
+              <Icon name="message-circle" className="h-3.5 w-3.5" />
+              <span>{t("HOME.CLIENTS.PLAYGROUND_LINK")}</span>
+            </Link>
+            <Link
+              href="/docs/integrations"
+              className="matrix-link inline-flex items-center gap-1.5 font-semibold"
+            >
+              <span>{t("HOME.CLIENTS.VIEW_ALL")}</span>
+              <Icon name="arrow-right" className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {CATEGORY_ORDER.map((category, index) => {
-            const card = CATEGORY_CARDS[category];
-            return (
-              <Link
-                key={category}
-                href={{
-                  pathname: "/docs/integrations",
-                  hash: `category-${category}`,
-                }}
-                className="matrix-hud-card matrix-hover group flex flex-col gap-3 px-6 py-5 backdrop-blur-sm"
-              >
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED_CLIENTS.map((client, index) => (
+            <Link
+              key={client.slug}
+              href={{
+                pathname: "/docs/integrations/[slug]",
+                params: { slug: client.slug },
+              }}
+              className="matrix-hud-card matrix-hover group flex flex-col gap-3 p-5"
+            >
+              <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="border-primary/30 bg-primary/10 flex h-10 w-10 shrink-0 items-center justify-center border">
-                    <Icon
-                      name={CATEGORY_ICON[category]}
-                      className="matrix-ink h-5 w-5"
-                    />
+                  <div className="border-primary/30 bg-primary/10 flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border">
+                    <Icon name={client.icon} className="matrix-ink h-4 w-4" />
                   </div>
-                  <h3 className="text-foreground text-base leading-tight font-bold tracking-tight md:text-lg">
-                    {t(card.titleKey, APP_VALUES)}
-                  </h3>
-                  <span
-                    aria-hidden
-                    className="text-muted-foreground ml-auto self-start font-mono text-[10px] tracking-widest"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-foreground">
+                      {client.name}
+                    </h3>
+                    <span className="font-mono text-[10px] tracking-wider text-(--mx-ink)">
+                      {client.protocol}
+                    </span>
+                  </div>
                 </div>
-                <p className="text-muted-foreground font-mono text-sm leading-relaxed">
-                  {t(card.descKey, APP_VALUES)}
-                </p>
-                <div className="mt-auto flex items-center gap-2 pt-2">
-                  <span className="matrix-ink font-mono text-sm">
-                    {t("HOME.INTEGRATION.VIEW_GUIDE")}
-                  </span>
-                  <Icon
-                    name="arrow-right"
-                    className="matrix-ink h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                  />
-                </div>
-              </Link>
-            );
-          })}
+                <span
+                  aria-hidden
+                  className="font-mono text-[10px] tracking-widest text-muted-foreground"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <p className="font-sans text-xs leading-relaxed text-(--wm-text-secondary) sm:text-sm">
+                {t(client.descKey, APP_VALUES)}
+              </p>
+
+              <div className="mt-auto flex items-center gap-1.5 pt-2 font-mono text-xs">
+                <span className="matrix-ink font-medium">
+                  {t("HOME.INTEGRATION.VIEW_GUIDE")}
+                </span>
+                <Icon
+                  name="arrow-right"
+                  className="matrix-ink h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                />
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

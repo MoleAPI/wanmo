@@ -143,12 +143,8 @@ export function Footer() {
   ] as const;
 
   return (
-    <footer className="bg-footer relative overflow-hidden rounded-t-3xl border-t md:rounded-t-[4rem]">
-      <div className="absolute inset-0 -z-10">
-        <div className="bg-primary/30 dark:bg-primary/10 absolute bottom-0 left-0 h-64 w-64 rounded-full blur-3xl"></div>
-        <div className="bg-primary/30 dark:bg-primary/10 absolute top-1/4 right-0 h-72 w-72 rounded-full blur-3xl"></div>
-      </div>
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-8">
+    <footer className="bg-footer border-border relative overflow-hidden border-t">
+      <div className="mx-auto max-w-[1280px] px-4 pt-14 pb-8 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-5">
           <div className="col-span-1 text-center md:col-span-2 md:text-left">
             <div className="mb-4 flex items-center justify-center gap-2 md:justify-start">

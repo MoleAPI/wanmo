@@ -1,11 +1,28 @@
 "use client";
 
-import { buildGroupEntries } from "@/lib/api/pricing";
+import {
+  buildGroupEntries,
+  getAvailablePublicTiers,
+  type ModelWithPublicPricing,
+  type PublicPricingTier,
+} from "@/lib/api/pricing";
 import { useElysiaQuery } from "@/lib/react-query/hooks";
 import { queryKeys } from "@/lib/react-query/keys";
 import { rpc } from "@/lib/rpc";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
+import type { PricingCatalogModel } from "@/openapi";
 import { useEffect, useEffectEvent } from "react";
+
+export function usePublicPricingTiers(
+  models?: readonly ModelWithPublicPricing<PricingCatalogModel>[],
+): PublicPricingTier[] {
+  const browse = usePricingBrowseQuery(!models);
+  const source =
+    models ??
+    ((browse.data?.models ??
+      []) as ModelWithPublicPricing<PricingCatalogModel>[]);
+  return getAvailablePublicTiers(source);
+}
 
 export function usePricingBrowseQuery(enabled = true) {
   return useElysiaQuery(

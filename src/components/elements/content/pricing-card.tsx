@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/icon";
 import { InfoPopover } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 export type PricingFeature = {
   label: string;
@@ -30,15 +30,15 @@ export function PricingCard(props: Props) {
   return (
     <div
       className={cn(
-        "bg-card group relative flex flex-col rounded-lg border p-6 transition-all",
+        "matrix-hud-card group relative flex flex-col rounded-[2px] border p-6 transition-all",
         props.popular
-          ? "border-emerald-500/50"
-          : "border-border hover:border-foreground/30",
+          ? "border-(--mx-accent)/60 border-t-2 border-t-(--mx-accent)"
+          : "border-border hover:border-(--mx-line-strong)",
       )}
     >
       {props.popular && (
-        <div className="bg-card absolute -top-4.5 left-1/2 z-10 -translate-x-1/2 rounded-sm border border-emerald-500/40 px-3 py-1 shadow-[0_4px_0_var(--color-card)]">
-          <span className="font-mono text-[10px] tracking-[0.2em] text-emerald-700 uppercase dark:text-emerald-400">
+        <div className="bg-card absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 rounded-[2px] border border-(--mx-accent)/50 px-3 py-0.5">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-(--mx-ink) uppercase">
             {t("PRICING.CARD.POPULAR")}
           </span>
         </div>
@@ -49,7 +49,7 @@ export function PricingCard(props: Props) {
       </h2>
 
       <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="text-foreground text-4xl font-bold tracking-tight">
+        <span className="text-foreground font-mono text-4xl font-bold tracking-tight tabular-nums">
           ${props.price}
         </span>
         <span className="text-muted-foreground font-mono text-xs">
@@ -57,16 +57,16 @@ export function PricingCard(props: Props) {
         </span>
       </div>
 
-      <div className="mt-4 flex items-baseline gap-2.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-2">
-        <span className="text-3xl font-bold tracking-tight text-emerald-700 tabular-nums dark:text-emerald-400">
+      <div className="mt-4 flex items-baseline gap-2.5 rounded-[2px] border border-emerald-500/30 bg-(--mx-soft) px-3 py-2">
+        <span className="font-mono text-3xl font-bold tracking-tight text-(--mx-accent) tabular-nums">
           ${props.value}
         </span>
-        <span className="font-mono text-[11px] leading-tight tracking-wide text-emerald-700 uppercase dark:text-emerald-300">
+        <span className="font-mono text-[11px] leading-tight tracking-wide text-(--mx-ink) uppercase">
           {t("PRICING.CARD.VALUE_HERO")}
         </span>
       </div>
 
-      <p className="text-muted-foreground mt-3 font-mono text-[11px] leading-relaxed">
+      <p className="text-(--wm-text-secondary) mt-3 font-sans text-xs leading-relaxed">
         {t("PRICING.CARD.VALUE_EXPLAIN", {
           paid: `$${props.price}`,
           credit: `$${props.value}`,
@@ -89,11 +89,11 @@ export function PricingCard(props: Props) {
           {props.features.map((feature) => (
             <li
               key={feature.label}
-              className="flex items-center gap-2.5 font-mono text-xs"
+              className="flex items-center gap-2.5 font-sans text-xs"
             >
               <Icon
                 name="check"
-                className="h-3.5 w-3.5 shrink-0 text-emerald-500/70"
+                className="matrix-ink h-3.5 w-3.5 shrink-0"
               />
               <span className="text-foreground">{feature.label}</span>
               {feature.note ? <InfoPopover text={feature.note} /> : null}
@@ -108,20 +108,14 @@ export function PricingCard(props: Props) {
           onClick={props.onSubscribe}
           disabled={props.disabled}
           className={cn(
-            "flex h-11 w-full cursor-pointer items-center justify-center gap-2 font-mono text-xs font-bold tracking-widest uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-            props.popular
-              ? "bg-primary text-primary-foreground hover:bg-primary/80"
-              : "border-border text-foreground hover:border-foreground border bg-transparent",
+            "flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] font-mono text-xs font-bold tracking-widest uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+            props.popular ? "matrix-cta" : "matrix-cta-ghost",
           )}
         >
           {props.popular && <Icon name="zap" className="h-3.5 w-3.5" />}
           {props.cta}
         </button>
       </div>
-
-      {props.popular && (
-        <div className="absolute -inset-px -z-10 rounded-lg bg-emerald-500/5 blur-xl" />
-      )}
     </div>
   );
 }

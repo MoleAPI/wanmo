@@ -1,8 +1,8 @@
 {
   "METADATA": {
-    "TITLE": "{appName}：免费 Janitor AI 代理，一个密钥用遍所有 AI 模型",
-    "DESCRIPTION": "一个兼容 OpenAI 的密钥，可用于 GPT、Claude、Gemini、DeepSeek 和 GLM，另有适用于 Janitor AI 和 SillyTavern 的免费代理。提供免费模型，无需信用卡。",
-    "KEYWORDS": "免费 AI 代理, Janitor AI 免费代理, Janitor AI 代理, SillyTavern API, 免费 AI API, AI API, OpenAI 替代, Claude API, GPT API, Gemini API, DeepSeek API, AI 路由, AI 网关",
+    "TITLE": "{appName} — 多协议 AI 模型路由网关｜免费试用与透明按量计费",
+    "DESCRIPTION": "一把 API Key 接入 OpenAI、Anthropic、Gemini、Vertex 与多模态模型。原生兼容 Claude Code、Codex、Cursor、Cherry Studio、OpenClaw 与 OpenCode；提供 :free 免费档、按量余额永不过期、四分组弹性定价与模型级自动熔断。",
+    "KEYWORDS": "AI API 网关, 多协议 AI 路由, Claude Code API, Codex API, Cursor 自定义 API, 统一大模型 API, 按量计费 AI API, 免费 AI API, OpenAI 兼容网关, Anthropic Messages API, Gemini API 网关, Wanmo",
     "ACCOUNT": {
       "TITLE": "{appName} 账户",
       "DESC": "管理您的 {appName} 账户、令牌、用量和账单。",
@@ -33,14 +33,17 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "路由器在线",
-      "TITLE_LINE1": "统一",
-      "SUBTITLE": "{appName} 用一把密钥，把你连接到 {modelCount}+ 个 AI 模型。用它来构建应用、运行智能体，或者跳过设置，直接在本站与角色聊天。同一把密钥，同样的速度，同样的价格。",
-      "CTA_PRIMARY": "立即开始",
-      "CTA_SECONDARY": "查看模型",
-      "TITLE_ROTATE": "API,聊天,角色,故事,代码,智能",
-      "SEO_HEADING": "一个 API 密钥用遍所有 AI 模型，含免费模型",
-      "TITLE_END": "。"
+      "BADGE": "多协议路由在线 · OPENAI / ANTHROPIC / GEMINI / VERTEX",
+      "TITLE_LINE1": "一把密钥，路由全部",
+      "SUBTITLE": "通过单一端点原生接入 OpenAI、Anthropic、Gemini、Vertex 与 Imagen 等 {modelCount}+ 模型。开箱适配 Claude Code、Codex、Cursor 与 OpenCode；:free 模型零门槛起步，按量付费余额永不过期，四分组弹性路由让成本与稳定性可控可验证。",
+      "CTA_PRIMARY": "免费获取 API Key",
+      "CTA_SECONDARY": "查看模型与实时价格",
+      "TITLE_ROTATE": "模型,代码,智能体,多模态,协议,算力",
+      "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
+      "TITLE_END": "_",
+      "SUBTITLE_COLD": "通过单一端点原生接入 OpenAI、Anthropic、Gemini、Vertex 与 Imagen 主流模型。开箱适配 Claude Code、Codex、Cursor 与 OpenCode；:free 模型零门槛起步，按量付费余额永不过期，四分组弹性路由让成本与稳定性可控可验证。",
+      "ENDPOINT_LABEL": "默认端点",
+      "ENDPOINT_HINT": "OpenAI 协议带 /v1 · Anthropic 协议填根域名（不带 /v1）"
     },
     "STATS": {
       "MODELS": "模型",
@@ -65,7 +68,7 @@
       "TPS": "TPS"
     },
     "INTEGRATION": {
-      "VIEW_GUIDE": "查看指南",
+      "VIEW_GUIDE": "查看接入指南",
       "CLAUDE_CODE": {
         "BADGE": "Anthropic API",
         "TITLE": "完美适配 Claude Code",
@@ -106,8 +109,8 @@
         "TITLE": "兼容角色聊天客户端",
         "DESCRIPTION": "在你喜爱的角色聊天客户端中，将 {appName} 连接为第一方反向代理。一个 URL，一把密钥，所有模型。"
       },
-      "PICK_TITLE": "选择你真正使用的客户端。",
-      "PICK_DESC": "{appName} 可作为自定义的 OpenAI 兼容 API，在编程智能体、角色聊天客户端、AI 聊天客户端和 CLI 工具之间通用。"
+      "PICK_TITLE": "原生兼容你的开发与 Agent 工作流",
+      "PICK_DESC": "点击任意主力客户端查看分步配置命令与防踩坑说明，两分钟内完成接入。"
     },
     "PRICING": {
       "LABEL": "价格"
@@ -185,27 +188,29 @@
       "TITLE_1": "秒级接入。",
       "TITLE_2": "无限扩展。",
       "DESCRIPTION": "完全兼容 OpenAI 的端点。从任何提供方切换都无需改动代码。一个 API 密钥，所有模型。",
-      "FEATURE_1": "兼容 OpenAI 的端点",
-      "FEATURE_2": "自动提供方容灾",
-      "FEATURE_3": "多协议支持",
-      "FEATURE_4": "无需代码，在站内聊天",
-      "READ_DOCS": "阅读完整 API 文档",
+      "FEATURE_1": "原生透传 OpenAI /v1、Anthropic /v1/messages 与 Gemini /v1beta",
+      "FEATURE_2": "完整支持流式输出、函数调用、结构化返回与 Prompt Caching",
+      "FEATURE_3": "支持按密钥固定分组或单次请求头 X-Group 精确控制路由与成本",
+      "FEATURE_4": "提供 :free 免费模型零成本联调，失败请求自动熔断且不计费",
+      "READ_DOCS": "查看全部客户端接入指南",
       "NO_CODE_CHAT_LINK": "打开聊天"
     },
     "CTA": {
-      "TITLE_1": "准备好",
-      "TITLE_2": "连接",
-      "SUBTITLE": "每一个 AI 模型，一把密钥。构建、聊天、编程或讲故事，由你决定。",
-      "PRIMARY": "开始使用",
-      "SECONDARY": "查看集成",
+      "TITLE_1": "接入一次，",
+      "TITLE_2": "路由全部模型",
+      "SUBTITLE": "从 :free 免费模型零门槛验证，到四分组弹性路由承载生产流量——只需一把密钥。",
+      "PRIMARY": "创建 API Key",
+      "SECONDARY": "浏览接入指南",
       "CHAT": "打开聊天",
       "DISCORD": "Discord",
-      "TITLE_END": "？"
+      "TITLE_END": "。",
+      "PRICING": "查看实时价格",
+      "FOOTNOTE": "支持 :free 免费模型即刻测试 · 无需绑定信用卡 · 按量计费余额永不过期"
     },
     "META": {
-      "TITLE": "{appName}：免费 Janitor AI 代理，一个密钥用遍所有 AI 模型",
-      "DESCRIPTION": "一个兼容 OpenAI 的密钥，可用于 GPT、Claude、Gemini、DeepSeek 和 GLM，另有适用于 Janitor AI 和 SillyTavern 的免费代理。提供免费模型，无需信用卡。",
-      "KEYWORDS": "免费 AI 代理, Janitor AI 免费代理, Janitor AI 代理, SillyTavern API, 免费 AI API, AI API, OpenAI 替代, Claude API, GPT API, Gemini API, DeepSeek API, AI 路由, AI 网关"
+      "TITLE": "{appName} — 多协议 AI 模型路由网关｜免费试用与透明按量计费",
+      "DESCRIPTION": "一把 API Key 接入 OpenAI、Anthropic、Gemini、Vertex 与多模态模型。原生兼容 Claude Code、Codex、Cursor、Cherry Studio、OpenClaw 与 OpenCode；提供 :free 免费档、按量余额永不过期、四分组弹性定价与模型级自动熔断。",
+      "KEYWORDS": "AI API 网关, 多协议 AI 路由, Claude Code API, Codex API, Cursor 自定义 API, 统一大模型 API, 按量计费 AI API, 免费 AI API, OpenAI 兼容网关, Anthropic Messages API, Gemini API 网关, Wanmo"
     },
     "HOW_IT_WORKS": {
       "LABEL": "开始使用",
@@ -231,14 +236,99 @@
     },
     "FAQ": {
       "TITLE": "关于 {appName} 的常见问题",
-      "Q1": "{appName} 免费吗？",
-      "A1": "是的。所有以 :free 结尾的模型都免费，每个模型每分钟大约可请求一次。付费模型按量计费，最低充值 $1，余额永不过期。开始使用无需信用卡。",
-      "Q2": "{appName} 安全吗？",
-      "A2": "{appName} 聊天应用中的对话保存在你的浏览器里，而不是我们的服务器上。部分提供方会保留输入或用其训练模型；对于这些提供方，在任何请求到达之前，你会看到提示，或对每个提供方同意一次。全部代码均已开源。",
-      "Q3": "如何在 Janitor AI 中使用 {appName}？",
-      "A3": "创建 API 密钥，在 Janitor AI 的 Proxy URL 中粘贴 {apiUrl}/v1/chat/completions，选择一个免费模型，然后强制刷新页面。Janitor AI 指南会逐项讲解每个字段。",
-      "Q4": "{appName} 挂了吗？",
-      "A4": "通常没有：某个免费模型不再回复时，说明该模型的所有提供方都在繁忙中，持续几分钟。请换用其他免费模型，或查看状态页面，那里实时显示每个模型的状态。"
+      "Q1": "{appName} 是什么？和直接调用厂商官方 API 有什么区别？",
+      "A1": "{appName} 是一个面向开发者与 AI Agent 的多协议大模型路由网关，用一把 API Key 和一份余额统一接入 OpenAI、Anthropic、Gemini、Vertex 与 Imagen 等主流模型。相比分别维护多家官方账号与账单，{appName} 提供原生多协议兼容、模型级自动故障切换以及四分组弹性定价。",
+      "Q2": "如何在 Claude Code、Codex CLI、Cursor、Cherry Studio、OpenClaw 或 OpenCode 中接入 {appName}？",
+      "A2": "在控制台创建 API Key 后按协议填入端点即可：OpenAI 兼容工具（Codex CLI、Cursor、Cherry Studio、OpenClaw、OpenCode）将 Base URL 设为 {apiUrl}/v1；Anthropic 原生工具（Claude Code）将 ANTHROPIC_BASE_URL 设为 {apiUrl}（不带 /v1）并填入 ANTHROPIC_AUTH_TOKEN；Gemini CLI 使用 {apiUrl} 下的原生 /v1beta 路径。完整步骤见 /docs/integrations。",
+      "Q3": "{appName} 提供免费模型吗？:free 免费档有什么限制？",
+      "A3": "提供。目录中所有带 :free 后缀的模型均免费调用，仅路由至免费上游通道，绝不会消耗付费余额，也无需绑定信用卡。免费档受共享上游额度与单用户频率限制（触发上限时返回 HTTP 429 及 Retry-After 响应头），适合原型验证与联调；去掉 :free 后缀即可切至付费生产路由。",
+      "Q4": "什么是四分组弹性定价（default、discount、relay、temp）？我应该怎么选？",
+      "A4": "{appName} 将同一模型的公开上游通道划分为四个透明分组：标准直连（default）主打稳定与原生一致；特惠优选（discount）提供更具性价比的折扣费率；稳定中转（relay）侧重多节点冗余容灾；弹性按需（temp）提供阶段性补充算力用于测试或批处理。默认 auto 模式会自动选择健康且划算的分组，也可在密钥配置中固定分组或通过 X-Group 请求头单次指定。",
+      "Q5": "{appName} 如何计费？有月租吗？充值余额会过期吗？",
+      "A5": "{appName} 采用透明按量计费（Pay-as-You-Go），不设强制月租，按量充值的账户余额永久有效、不会月底清零。文本模型按实际输入、输出与缓存 Token 结算，图像等媒体模型按次或规格计费；调用失败不扣费。支持按需小额起充与多种主流在线支付方式，具体以控制台账单页实时选项为准。",
+      "Q6": "如何确认 {appName} 没有偷换模型或静默降级？",
+      "A6": "{appName} 绝不以低价模型冒充高阶模型，也不做静默降级。除在调用日志中记录每次请求命中的模型 ID 与实际路由分组外，你还可以使用站内开源的「模型真伪检测器（/ai-api-model-tester）」在浏览器本地直接发起确定性探针，校验模型归属、推理签名与 Token 计数一致性。",
+      "Q7": "支持提示词缓存（Prompt Caching）吗？在 Agent 编程场景下如何省钱？",
+      "A7": "支持。在 Claude、GPT、Gemini、DeepSeek 等原生支持缓存的模型上，{appName} 完整透传 Prompt Caching，命中的长上下文前缀按更低的缓存读取费率结算。对于 Claude Code 等依赖长系统提示词的编程 Agent，建议配合分组固定（Group Pinning）锁定单一稳定分组，提升缓存命中率。",
+      "Q8": "上游厂商限流或宕机时，{appName} 会直接中断我的任务吗？",
+      "A8": "不会单点死等。{appName} 网关内置模型级自动熔断机制：能精准区分客户端 4xx 错误与上游 5xx/429 异常，当某条上游通道超时或限流时，请求自动故障转移至下一个健康通道，故障通道经冷却探测恢复后再回归。你可以在 /status 实时查看各模型可用率与 7 日指标。",
+      "Q9": "我的提示词、代码和 API Key 安全吗？数据会被用于训练模型吗？",
+      "A9": "{appName} 自身绝不将你的提示词、代码或补全内容用于 AI 模型训练，也不出售用户数据；API Key 支持随时吊销与轮换。由于不同上游厂商（尤其是部分免费通道）的数据保留条款存在差异，目录页对上游策略逐一明示，并支持事前知情同意与一键拦截。",
+      "Q10": "未用完的余额支持退款吗？如何防止自动化 Agent 跑飞导致超额扣费？",
+      "A10": "余额退款条件与申请流程请以本平台公示的退款政策（/refund）为准，如需账单协助请联系 {supportEmail}。风控方面，建议为每个项目或自动化 Agent 签发独立 API Key 并配置消费上限与模型白名单，随时在日志中核对按请求维度的 Token 明细。"
+    },
+    "TERMINAL": {
+      "ROUTING_LABEL": "四分组实时路由链",
+      "FAILOVER_READY": "自动熔断就绪",
+      "STATE_ACTIVE": "优先路由",
+      "STATE_STANDBY": "标准热备",
+      "STATE_FALLBACK": "多节点容灾",
+      "CAP_PROTOCOLS": "原生多协议",
+      "CAP_BILLING": "透明计费",
+      "CAP_VERIFY": "真伪自证"
+    },
+    "TRUST_BAR": {
+      "ITEM_1": ":free 真实免费档 · 无需绑卡",
+      "ITEM_2": "按量计费 · 无月租 · 余额永不过期",
+      "ITEM_3": "四分组弹性定价 · 透明基准对比",
+      "ITEM_4": "模型级自动熔断 · 失败请求不扣费",
+      "ITEM_5": "Wanmo 零训练承诺 · 开源可审计"
+    },
+    "PRICING_PREVIEW": {
+      "KICKER": "TRANSPARENT BILLING // 透明计费",
+      "TITLE": "从免费起步，按实际 Token 付费，按分组掌控成本",
+      "SUBTITLE": "没有强制月租，没有月底清零。按公开分组实时展示费率，并与标准基准价或经核验的官方指导价清晰对照，每一笔请求走了哪条通道、花了多少钱都可核验。",
+      "FREE_TITLE": ":free 免费档",
+      "FREE_DESC": "模型名后加 :free 即可零成本调用，仅路由至免费上游，绝不扣减付费余额。适合原型验证与接口联调，注册即用，无需绑卡。",
+      "PAYG_TITLE": "按量计费（Pay-as-You-Go）",
+      "PAYG_DESC": "用多少扣多少，按真实 Token 精确结算，失败请求不计费。支持按需小额起充（以账单页实时选项为准），无月租、余额永不过期。",
+      "TIERS_TITLE": "四分组弹性路由",
+      "TIERS_DESC": "默认 auto 按性价比自动路由，也可在单个 Key 或请求头（X-Group）中指定标准直连、特惠优选、稳定中转或弹性按需分组。",
+      "TABLE_NOTE": "价格单位：USD / 1M Tokens（动态同步实时目录费率，以发起请求时生效的分组费率为准；带划线价仅在存在标准基准或经核验的官方指导价时显示）。",
+      "COL_MODEL": "模型",
+      "COL_CACHE": "缓存读取",
+      "COL_POLICY": "数据策略",
+      "CTA_ALL": "查看全部实时价格",
+      "EMPTY_FALLBACK": "正在同步实时模型价格，请点击下方按钮查看完整目录。"
+    },
+    "PROTOCOLS": {
+      "KICKER": "PROTOCOLS & CLIENTS // 多协议直连",
+      "TITLE": "原生多协议，直连你的主力开发工具",
+      "SUBTITLE": "不必重写现有 SDK，也不必为不同模型维护多套密钥。按客户端习惯选择对应协议端点，两行配置即可跑通。"
+    },
+    "AGENT_PROMPT": {
+      "KICKER": "AGENT-READY // LLMS.TXT",
+      "TITLE": "把文档交给你的编程 Agent，自动完成集成",
+      "DESC": "复制下方提示词发给 Claude Code、Codex 或 Cursor，Agent 会自动读取 /llms.txt 中的协议地址、鉴权方式与实时模型目录，为你生成零错误接入代码。",
+      "SNIPPET": "请阅读 {siteOrigin}/llms.txt，使用 Wanmo 的统一 API 网关为当前项目配置模型调用（OpenAI 协议用 {apiUrl}/v1，Anthropic 协议用 {apiUrl} 不带 /v1，密钥从环境变量 WANMO_API_KEY 读取），并默认启用流式输出与错误处理。",
+      "CTA_COPY": "复制 Agent 提示词",
+      "CTA_VIEW": "查看 /llms.txt"
+    },
+    "TRUST_ARCH": {
+      "KICKER": "ENGINEERING TRUST // 工程级可靠性与透明治理",
+      "TITLE": "不靠口头承诺，用可验证的架构赢得信任",
+      "SUBTITLE": "针对生产环境与高频编程 Agent 最在意的稳定性、真实性与数据安全，Wanmo 把每一层保护机制都做成可观测、可审计的工程能力。",
+      "CARD1_TITLE": "模型级自动熔断与冷却恢复",
+      "CARD1_DESC": "严格区分客户端参数错误（4xx）与上游通道故障（5xx/429）。单个通道异常时自动隔离并切换至健康节点，冷却探测恢复后再重新纳入路由。",
+      "CARD2_TITLE": "单 Key 额度封顶与分组固定",
+      "CARD2_DESC": "支持按项目、成员或 Agent 签发独立 API Key，设置消费上限、可用模型白名单与固定路由分组，防止自动化任务死循环导致预算失控。",
+      "CARD3_TITLE": "Wanmo 零训练承诺与上游透明策略",
+      "CARD3_DESC": "Wanmo 自身绝不将你的提示词与补全内容用于模型训练，全链路 TLS 加密。对上游厂商的数据留存与训练条款逐一明示，支持事前知情同意与一键拦截。",
+      "CARD4_TITLE": "公开开源代码与实时真伪自证",
+      "CARD4_DESC": "核心前台（MoleAPI/wanmo）与网关（MoleAPI/wanmo-api）均为 GitHub Public 开源仓库；实时状态页 /status 与浏览器端模型真伪检测器随时可验。",
+      "LINK_STATUS": "查看实时状态与 7 日遥测 (/status)",
+      "LINK_TESTER": "打开模型真伪检测器 (Model Tester)"
+    },
+    "CLIENTS": {
+      "KICKER": "INTEGRATIONS // 主流工具即插即用",
+      "PLAYGROUND_LINK": "免配置浏览器 Playground",
+      "VIEW_ALL": "全部 30+ 接入指南",
+      "CLAUDE_CODE_DESC": "设置 ANTHROPIC_BASE_URL（不带 /v1）与 ANTHROPIC_AUTH_TOKEN 两个环境变量即连，原生支持 Prompt Caching 与按 Key 预算封顶。",
+      "CODEX_DESC": "原生兼容 OpenAI Responses 与 Chat Completions，一把余额统一结算，按实际 Token 透明扣费。",
+      "CURSOR_DESC": "在 Custom OpenAI Base URL 填入 {apiUrl}/v1，一把密钥自由切换 Claude、GPT、Gemini 与 DeepSeek。",
+      "CHERRY_STUDIO_DESC": "添加自定义供应商并一键拉取完整模型列表，支持免费 :free 模型日常对话与付费旗舰模型随时切换。",
+      "OPENCLAW_DESC": "作为统一模型后端接入自动化 Agent，配合单 Key 限额与自动熔断，防止无人值守任务中断或超额。",
+      "OPENCODE_DESC": "终端开源编程 Agent 原生对接，支持多厂商代码模型按分组灵活切换，兼顾编码质量与 Token 成本。"
     }
   },
   "MODELS": {
@@ -275,7 +365,11 @@
       "AGE_1Y": "1年",
       "PRICING": "价格",
       "HIDE_FREE": "隐藏免费模型",
-      "DISCOUNTED_ONLY": "仅显示折扣模型"
+      "DISCOUNTED_ONLY": "仅显示折扣模型",
+      "TIER_GROUP": "路由分组筛选",
+      "TIER_ALL": "全部/最优",
+      "FREE_ONLY": "仅看免费 :free",
+      "DISCOUNT_CHIP": "特惠折扣"
     },
     "DETAIL": {
       "DESCRIPTION": "描述",
@@ -369,14 +463,14 @@
       "TABLE": "表格视图"
     },
     "META": {
-      "TITLE": "AI 模型与免费大模型：价格、上下文与限制 | {appName}",
-      "DESCRIPTION": "GPT、Claude、Gemini、DeepSeek 等所有 AI 模型集于一处。代码中或任意 OpenAI 兼容聊天客户端中使用，价格相同。",
+      "TITLE": "AI 模型目录与实时价格：免费模型、四分组费率与性能遥测 | {appName}",
+      "DESCRIPTION": "一站对比 OpenAI、Anthropic、Gemini、DeepSeek、Qwen、GLM 与多模态模型的实时每百万 Token 价格、四分组费率、上下文窗口、缓存读取费率与 7 日可用率遥测。",
       "KEYWORDS": "AI 模型，模型库，AI 价格，GPT 模型，Claude 模型，Gemini 模型，DeepSeek 模型，AI 模型对比，多模型 API，AI 聊天模型"
     },
     "BADGE": "模型库",
-    "TITLE": "AI 模型库",
-    "SUBTITLE": "每一个模型，一把密钥。既被构建应用的开发者使用，也被打造角色体验的创作者使用，两者价格相同。",
-    "SEARCH_PLACEHOLDER": "搜索模型...",
+    "TITLE": "AI 模型目录与实时费率",
+    "SUBTITLE": "一把密钥调用全部模型。实时展示四分组费率、缓存读取价格、上下文窗口与可用率遥测，按需筛选直连。",
+    "SEARCH_PLACEHOLDER": "搜索模型 ID、厂商或能力（如 claude、gpt、gemini、:free）...",
     "MODEL_COUNT": "个模型",
     "EMPTY": "没有匹配搜索的模型。",
     "EMPTY_FILTERED": "已启用 {count} 个筛选条件，隐藏了所有模型。",
@@ -427,15 +521,16 @@
       "OUTPUT": "输出",
       "CONTEXT": "上下文",
       "RELEASED": "发布日期",
-      "OFF": "{pct}% 优惠",
-      "FREE": "免费",
+      "OFF": "省 {pct}%",
+      "FREE": "免费 :free",
       "SORT_ASC": "升序",
       "SORT_DESC": "降序",
       "SORT_RESET": "重置",
       "FLAT_NO_PARAMS": "按次固定计费。此变体不支持尺寸、质量等参数。",
       "UPTIME": "可用率",
       "SUCCESS_RATE": "成功率",
-      "LATENCY": "延迟"
+      "LATENCY": "延迟",
+      "CACHE_READ": "缓存读"
     },
     "COMPARE": {
       "BADGE": "对比",
@@ -1567,12 +1662,12 @@
       "RESET_NOTE": "未用完的额度不会结转到下一{period}。"
     },
     "META": {
-      "TITLE": "{appName} 价格：免费模型、按量付费与订阅",
-      "DESCRIPTION": "所有 AI 模型价格简单：免费模型、按量付费，或更划算的订阅。适用于你的代码、Claude Code、SillyTavern 和 RisuAI。",
+      "TITLE": "{appName} 定价：免费档、按量计费与四分组透明费率",
+      "DESCRIPTION": "无月租、无隐藏费、余额永不过期。通过 :free 免费模型零成本试用，按实际 Token 透明扣费，并按四个路由分组自由平衡直连稳定性与折扣性价比。",
       "KEYWORDS": "AI API 价格，AI 订阅，按 token 付费，AI 模型价格，便宜 AI API，实惠 AI，OpenAI 兼容价格，多模型 API 价格"
     },
-    "TITLE": "AI API 价格",
-    "SUBTITLE": "无论你是在发布应用，还是在进行长时间的角色聊天会话。一个套餐，所有模型。",
+    "TITLE": "透明定价，无月租束缚",
+    "SUBTITLE": "从 :free 免费档零门槛起步，按实际消耗的 Token 付费。所有模型均按公开分组公示实时费率与清晰对照基准，按量余额永久有效。",
     "CTA": "订阅",
     "FAQ": {
       "Q1": "{appName} 如何计费？",
@@ -1585,12 +1680,13 @@
       "A4": "每个套餐均可访问所有支持的模型（Claude、GPT、Gemini、DeepSeek 等）。我们不会按等级限制模型。",
       "Q5": "提供方故障怎么办？",
       "A5": "{appName} 会在多个提供方之间路由请求并自动容灾。若某个提供方被限流或宕机，我们会透明地重试下一个健康的上游。",
-      "Q6": "可以退款吗？",
-      "A6": "未使用的预付额度在购买后 7 天内可退款。退款请求请联系 {supportEmail}。",
-      "Q7": "我可以将它与 SillyTavern、RisuAI 或其他 OpenAI 兼容的 AI 聊天客户端一起使用吗？",
-      "A7": "可以。每个套餐都能在任意主流角色聊天客户端中作为自定义的 OpenAI 兼容源使用。SillyTavern、Janitor.AI、RisuAI 和 Chub 在文档中各有一份设置指南。",
-      "Q8": "对话或角色历史最长能保留多久？",
-      "A8": "{appName} 支持每个模型的完整上下文窗口，Gemini 最高 100 万 token，Claude 最高 20 万 token。长篇角色对话和大型代码库都能正常运行。"
+      "Q6": "未用完的余额可以退款吗？",
+      "A6": "具体退款资格、时间窗口与处理流程请以本平台公示的退款政策（/refund）为准。如有账单或退款疑问，请随时联系 {supportEmail}。",
+      "Q7": "四分组（default / discount / relay / temp）如何切换与控制？",
+      "A7": "默认情况下 API Key 使用 auto 自动选择当前健康且性价比最高的公开分组。你也可以在控制台的密钥设置中为模型固定分组与故障转移顺序，或在单次请求中通过 X-Group 请求头精确指定目标分组。",
+      "Q8": "支持 Prompt Caching（提示词缓存）和超长上下文窗口吗？",
+      "A8": "支持。{appName} 保留每个模型的完整上下文窗口，并在 Claude、GPT、Gemini、DeepSeek 等支持的模型上原生透传 Prompt Caching，重复前缀按更低的缓存读取费率计费。配合单 Key 分组固定可进一步提高编程 Agent 的缓存命中率。",
+      "TITLE": "定价与计费常见问题"
     },
     "TIER": {
       "1": "入门版",
@@ -1598,19 +1694,70 @@
       "3": "规模版"
     },
     "TOPUP": {
-      "STEP": "从这里开始",
-      "LABEL": "按量付费",
-      "DESC": "充值额度，畅用任意模型。",
-      "FOOTNOTE": "按量付费额度永不过期。"
+      "STEP": "STEP 01 // 按量充值",
+      "LABEL": "一份余额，通用全部模型与协议",
+      "DESC": "充值金额直接计入通用余额，可在 OpenAI、Anthropic、Gemini、Vertex 与多模态模型间自由消耗。按量余额永不过期，失败请求不扣费。",
+      "FOOTNOTE": "按需小额起充（以账单页实时选项为准） · 余额永久有效 · 退款细则见"
     },
     "BRIDGE": {
-      "TITLE": "经常使用？订阅可每月获得更多额度。",
-      "DESC": "想要灵活就充值。用量稳定后订阅，在支付金额之外额外获得额度。"
+      "TITLE": "团队用量稳定或需要高频并发？",
+      "DESC": "按量计费余额永不过期、灵活度最高；周期订阅套餐按期重置额度以换取更高月度配额，请按自身用量节奏选择。"
     },
     "PLANS": {
       "STEP": "最超值"
     },
-    "DISCORD": "需要定制方案？在 Discord 上咨询"
+    "DISCORD": "需要定制方案？在 Discord 上咨询",
+    "FREE_BANNER": {
+      "TITLE": "想先跑通代码再决定充值？",
+      "DESC": "注册后即可调用带 :free 后缀的免费模型，无需绑定银行卡。免费档运行在共享上游免费额度上，高峰期可能触发频率限制；生产或高频编码请使用付费模型。",
+      "CTA": "浏览免费 :free 模型"
+    },
+    "BADGE": {
+      "ZERO_TRAIN": "不用于训练",
+      "ZERO_TRAIN_SHORT": "零训练"
+    },
+    "COMPARE": {
+      "OFFICIAL_LIST": "官方指导价",
+      "OFFICIAL_TOOLTIP": "经核验的厂商公开指导价（核验日期：{date}），实付价按当前生效路由分组计算。",
+      "STANDARD_LIST": "Wanmo 标准价",
+      "STANDARD_TOOLTIP": "划线价为 Wanmo 标准分组（default 1.0x）基准费率；实付价按当前优惠分组计算。",
+      "CACHE_SHORT": "缓存 {price}"
+    },
+    "TIERS": {
+      "KICKER": "FOUR-TIER ROUTING // 四分组弹性定价",
+      "TITLE": "按任务场景选择路由分组，透明平衡成本与稳健",
+      "SUBTITLE": "页面仅展示当前公开可用的路由分组。你可以在控制台为单把 Key 固定分组顺序，或在单次请求中通过 X-Group 请求头精确指定。",
+      "DEFAULT": {
+        "NAME": "标准直连",
+        "BADGE": "官方标准",
+        "SUMMARY": "标准主通道，优先保障稳定性与原生特性完整度。",
+        "DETAIL": "延迟可预期、协议参数与缓存行为与原厂高度一致。推荐用于核心生产服务、关键代码生成与对一致性要求极高的链路。"
+      },
+      "DISCOUNT": {
+        "NAME": "特惠优选",
+        "BADGE": "高性价比",
+        "SUMMARY": "精选规模折扣通道，以更具优势的费率调用同款模型。",
+        "DETAIL": "依托聚合规模与渠道优化降低单位 Token 成本。推荐用于高频编程 Agent（Claude Code / Codex）、长上下文会话与规模化处理。"
+      },
+      "RELAY": {
+        "NAME": "稳定中转",
+        "BADGE": "多节点容灾",
+        "SUMMARY": "多上游冗余中转链路，主打跨区连通性与高峰自动兜底。",
+        "DETAIL": "聚合多组健康中转上游并启用自动故障切换，在区域波动或官方限流高峰期提供平稳兜底，适合团队共享密钥与持续自动化任务。"
+      },
+      "TEMP": {
+        "NAME": "弹性按需",
+        "BADGE": "阶段特惠",
+        "SUMMARY": "阶段性补充算力与临时特价通道，适合弹性批处理与评测。",
+        "DETAIL": "动态接入的阶段性算力通道，价格极具弹性但容量可能随上游波动。适合离线批处理与实验验证；核心生产流量建议开启 auto 兜底或切至 default / relay。"
+      },
+      "CONTROL_AUTO_TITLE": "auto 自动路由（默认）",
+      "CONTROL_AUTO_DESC": "按成本从低到高自动选择当前健康的公开分组；遇限流或熔断立即无缝切往链路中的下一个健康分组。",
+      "CONTROL_PIN_TITLE": "单 Key 分组固定（Group Pinning）",
+      "CONTROL_PIN_DESC": "在控制台编辑 API Key，可为任意模型勾选允许使用的分组并自定义故障转移顺序（如 default > relay）。",
+      "CONTROL_HEADER_TITLE": "单次请求覆盖（X-Group）",
+      "CONTROL_HEADER_DESC": "无需修改密钥，在单次 HTTP 请求头中添加 X-Group: default（或 discount / relay / temp）即可精准指定分组。"
+    }
   },
   "DOCS_INDEX": {
     "META": {
@@ -2940,7 +3087,8 @@
     "TOGGLE_COLUMNS": "显示或隐藏列",
     "TOGGLE_THEME": "切换主题",
     "SWITCH_LANGUAGE": "切换语言",
-    "DRAG_TO_REORDER": "拖动以重新排序"
+    "DRAG_TO_REORDER": "拖动以重新排序",
+    "COPY": "复制"
   },
   "LANGUAGE": {
     "EN": "English",

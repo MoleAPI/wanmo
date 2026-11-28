@@ -1,38 +1,60 @@
 "use client";
 
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { CopyButton } from "@/components/elements/code/copy-button";
 import { OwnPurposeBadge } from "@/components/elements/model/group-data-policy";
+import {
+  DiscountBadge,
+  ZeroTrainBadge,
+} from "@/components/elements/pricing/discount-badge";
+import { PriceCompareCell } from "@/components/elements/pricing/price-compare-cell";
 import { Icon } from "@/components/ui/icon";
-import { isFlatVariant } from "@/lib/api/model-modality";
-import type { PricingCatalogModel, RankedModel } from "@/openapi";
+import {
+  deriveOutputModality,
+  inputPriceUnit,
+  isFlatVariant,
+  outputPriceUnit,
+} from "@/lib/api/model-modality";
+import {
+  resolveModelPricing,
+  type ModelWithPublicPricing,
+  type PublicPricingTier,
+} from "@/lib/api/pricing";
 import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { cn } from "@/lib/utils";
 import { formatMsDate } from "@/lib/utils/format/date";
-import { formatTokenCount, formatTokens } from "@/lib/utils/format/number";
-import { ModelPriceMetas } from "../model-price-meta";
-import { ModelPageLink } from "./model-page-link";
+import {
+  formatPct,
+  formatPrice,
+  formatTokenCount,
+  formatTokens,
+} from "@/lib/utils/format/number";
+import type { PricingCatalogModel, RankedModel } from "@/openapi";
 import { useLocale, useTranslations } from "next-intl";
+import { ModelPageLink } from "./model-page-link";
 
 export function ModelListCard(props: {
-  model: PricingCatalogModel;
+  model: ModelWithPublicPricing<PricingCatalogModel>;
+  selectedTier?: PublicPricingTier | "all";
   rank?: RankedModel;
   onClick: () => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const model = props.model;
+  const resolved = resolveModelPricing(model, props.selectedTier ?? "all");
+  const modality = deriveOutputModality(model);
+  const isFixed =
+    model.is_fixed_price ||
+    resolved.unit === "usd_per_call" ||
+    resolved.unit === "usd_per_image";
+  const inUnit = inputPriceUnit(modality, isFixed);
+  const outUnit = outputPriceUnit(modality, isFixed);
   const ctx = model.metadata?.contextWindow ?? model.metadata?.maxInputTokens;
   const released = model.release_ts;
-  const category = model.tags.find(
-    (tag) =>
-      !["text", "image", "video", "audio", "embedding"].includes(
-        tag.toLowerCase(),
-      ),
-  );
 
   return (
-    // Not a <button>: it contains the model page link, and an <a> inside a
-    // button is invalid HTML that crawlers and screen readers drop.
+    // Not a <button>: contains <a> and CopyButton (interactive descendants).
     <div
       role="button"
       tabIndex={0}
@@ -44,43 +66,150 @@ export function ModelListCard(props: {
           props.onClick();
         }
       }}
-      className="border-border/60 hover:bg-muted/30 w-full cursor-pointer border-b px-2 py-5 text-left transition-colors"
+      className="matrix-hud-card matrix-hover w-full cursor-pointer p-3.5 text-left transition-colors sm:p-4"
     >
-      <div className="flex items-start justify-between gap-4">
-        <ModelCardTitle model={model} interceptLink />
+      {/* Row 1: Vendor Icon + Model Name + Discount/Free Badge + Copy ID */}
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <VendorIcon vendor={model.vendor} size={18} className="shrink-0" />
+          <ModelPageLink
+            model={model}
+            intercept
+            className="truncate font-mono text-sm font-semibold text-foreground hover:text-(--mx-ink)"
+          >
+            {model.model_name}
+          </ModelPageLink>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <DiscountBadge
+            isFree={resolved.isFree}
+            discountPct={resolved.discountPct}
+          />
+          <CopyButton
+            text={model.model_name}
+            iconSize="h-3.5 w-3.5"
+            className="text-muted-foreground hover:text-(--mx-accent) flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-border/70 transition-colors"
+          />
+        </div>
+      </div>
+
+      {/* Row 2: Compact metadata + Positive ZeroTrain (only when explicit) */}
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-muted-foreground">
+        <span>{model.vendor}</span>
+        {ctx ? (
+          <>
+            <span>·</span>
+            <span>
+              {formatTokenCount(ctx, locale)} {t("MODELS.LIST.CONTEXT")}
+            </span>
+          </>
+        ) : null}
+        {released > 0 && (
+          <>
+            <span>·</span>
+            <span>{formatMsDate(released)}</span>
+          </>
+        )}
         {props.rank && (
-          <span className="text-muted-foreground shrink-0 font-mono text-sm">
-            {formatTokens(props.rank.total_tokens, locale)}{" "}
-            {t("MODELS.LIST.TOKENS")}
+          <>
+            <span>·</span>
+            <span>
+              {formatTokens(props.rank.total_tokens, locale)}{" "}
+              {t("MODELS.LIST.TOKENS")}
+            </span>
+          </>
+        )}
+        <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
+        <OwnPurposeBadge ownPurpose={model.own_purpose} />
+        {isFlatVariant(model) && (
+          <span
+            className="text-muted-foreground/70 flex shrink-0 items-center"
+            aria-label={t("MODELS.TABLE.FLAT_NO_PARAMS")}
+            title={t("MODELS.TABLE.FLAT_NO_PARAMS")}
+          >
+            <Icon name="circle-help" className="h-3.5 w-3.5" />
           </span>
         )}
       </div>
 
-      {category && (
-        <span className="text-muted-foreground mt-2 inline-flex items-center gap-1 font-mono text-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
-          {category}
-        </span>
-      )}
-
-      {model.description && (
-        <p className="text-muted-foreground mt-2 line-clamp-2 text-sm">
-          {model.description}
-        </p>
-      )}
-
-      <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-        <span>
-          {t("MODELS.LIST.BY")} {model.vendor}
-        </span>
-        {released > 0 && <span>{formatMsDate(released)}</span>}
-        {ctx ? (
-          <span>
-            {formatTokenCount(ctx, locale)} {t("MODELS.LIST.CONTEXT")}
-          </span>
-        ) : null}
-        <ModelPriceMetas model={model} />
+      {/* Row 3: 2-Column Equal-Width Price Box (zero horizontal overflow at 375px) */}
+      <div className="border-border bg-background/70 mt-3 grid grid-cols-2 divide-x divide-border rounded-[2px] border">
+        {isFixed ? (
+          <div className="col-span-2 px-3 py-2">
+            <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+              {t("MODELS.DETAIL.PRICING")}
+            </div>
+            <PriceCompareCell
+              value={resolved.fixed}
+              original={resolved.comparisonFixed}
+              comparisonKind={resolved.comparisonKind}
+              sourceUrl={resolved.comparisonSourceUrl}
+              checkedAt={resolved.comparisonCheckedAt}
+              unit={outUnit === "dash" ? inUnit : outUnit}
+              perCall
+              isFree={resolved.isFree}
+              align="left"
+            />
+          </div>
+        ) : (
+          <>
+            <div className="px-3 py-2">
+              <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                {t("MODELS.TABLE.INPUT")}
+              </div>
+              <PriceCompareCell
+                value={resolved.input}
+                original={resolved.comparisonInput}
+                comparisonKind={resolved.comparisonKind}
+                sourceUrl={resolved.comparisonSourceUrl}
+                checkedAt={resolved.comparisonCheckedAt}
+                unit={inUnit}
+                isFree={resolved.isFree}
+                align="left"
+              />
+            </div>
+            <div className="px-3 py-2">
+              <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                {t("MODELS.TABLE.OUTPUT")}
+              </div>
+              <PriceCompareCell
+                value={resolved.output}
+                original={resolved.comparisonOutput}
+                comparisonKind={resolved.comparisonKind}
+                sourceUrl={resolved.comparisonSourceUrl}
+                checkedAt={resolved.comparisonCheckedAt}
+                unit={outUnit}
+                isFree={resolved.isFree}
+                align="left"
+              />
+            </div>
+          </>
+        )}
       </div>
+
+      {/* Row 4: Optional Cache Read & 24h Uptime (strictly omitted when unknown) */}
+      {(resolved.cacheRead != null && resolved.cacheRead > 0) ||
+      model.uptime_24h != null ? (
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground tabular-nums">
+          {resolved.cacheRead != null && resolved.cacheRead > 0 ? (
+            <span>
+              {t("PRICING.COMPARE.CACHE_SHORT", {
+                price: formatPrice(resolved.cacheRead),
+              })}
+            </span>
+          ) : (
+            <span />
+          )}
+          {model.uptime_24h != null && (
+            <span>
+              {t("MODELS.TABLE.UPTIME")}{" "}
+              <span className="text-foreground">
+                {formatPct(model.uptime_24h, 1)}
+              </span>
+            </span>
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -104,7 +233,7 @@ export function ModelCardTitle(props: {
       </ModelPageLink>
       <span
         className={cn(
-          "shrink-0 rounded px-1 py-0.5 font-mono text-[10px] uppercase",
+          "shrink-0 rounded-[2px] px-1 py-0.5 font-mono text-[10px] uppercase",
           theme.tagBg,
           theme.text,
         )}

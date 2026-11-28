@@ -43,6 +43,12 @@ export default async function HomePage(props: {
     ),
     prefetchElysia(
       queryClient,
+      queryKeys.pricingBrowse(),
+      () => rpc.api.models.pricing.browse.get(),
+      { public: true },
+    ),
+    prefetchElysia(
+      queryClient,
       queryKeys.statsHistory(),
       () => rpc.api.ops.stats.history.get(),
       { public: true },

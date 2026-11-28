@@ -1,120 +1,184 @@
 import { highlightCode } from "@/components/elements/code/code-block";
-import { CopyButton } from "@/components/elements/code/copy-button";
-import { Link } from "@/i18n/navigation";
-import { env } from "@/lib/config/env";
-import { getDocsApiKey } from "@/lib/api/page-data";
-import { getTranslations } from "next-intl/server";
 import { Icon } from "@/components/ui/icon";
+import { Link } from "@/i18n/navigation";
+import { getDocsApiKey } from "@/lib/api/page-data";
+import { APP_VALUES } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
+import { getTranslations } from "next-intl/server";
+import { CodeTabsClient, type CodeTabItem } from "./code-tabs-client";
 
 export async function CodeSection() {
   const t = await getTranslations();
-  const docs = await getDocsApiKey();
-  const code = `curl -X POST ${env.apiUrl}/v1/chat/completions \\
+  const docs = await getDocsApiKey().catch(() => ({
+    apiUrl: env.apiUrl,
+    placeholder: "YOUR_API_KEY",
+    anthropicModel: "claude-sonnet-4-5",
+    topTextModel: "gpt-5.2",
+  }));
+
+  const apiUrl = env.apiUrl;
+  const siteOrigin = env.siteOrigin;
+
+  const rawTabs: Array<{
+    id: string;
+    label: string;
+    filename: string;
+    lang: string;
+    code: string;
+  }> = [
+    {
+      id: "claude-code",
+      label: "Claude Code",
+      filename: "bash · ~/.claude/settings.json (Anthropic root host)",
+      lang: "bash",
+      code: `# Note: ANTHROPIC_BASE_URL uses root host (no /v1 suffix)
+export ANTHROPIC_BASE_URL="${apiUrl}"
+export ANTHROPIC_AUTH_TOKEN="sk-wanmo-your-api-key"
+
+claude`,
+    },
+    {
+      id: "codex",
+      label: "Codex",
+      filename: "bash · Codex CLI (OpenAI /v1/responses)",
+      lang: "bash",
+      code: `export OPENAI_BASE_URL="${apiUrl}/v1"
+export OPENAI_API_KEY="sk-wanmo-your-api-key"
+
+codex`,
+    },
+    {
+      id: "cursor",
+      label: "Cursor",
+      filename: "Cursor Settings → Models → OpenAI API Key",
+      lang: "text",
+      code: `1. Enable "Override OpenAI Base URL"
+   Base URL: ${apiUrl}/v1
+
+2. Paste your Wanmo API key in "OpenAI API Key"
+
+3. Add any catalog model ID (e.g. ${docs.anthropicModel} or :free)`,
+    },
+    {
+      id: "openai-sdk",
+      label: "OpenAI SDK",
+      filename: "typescript · openai-sdk.ts",
+      lang: "typescript",
+      code: `import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "${apiUrl}/v1",
+  apiKey: process.env.WANMO_API_KEY,
+  defaultHeaders: { "X-Group": "auto" }, // default | discount | relay | temp
+});
+
+const res = await client.chat.completions.create({
+  model: "${docs.topTextModel}",
+  messages: [{ role: "user", content: "Summarize this diff." }],
+  stream: true,
+});`,
+    },
+    {
+      id: "anthropic-sdk",
+      label: "Anthropic SDK",
+      filename: "typescript · anthropic-sdk.ts",
+      lang: "typescript",
+      code: `import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  baseURL: "${apiUrl}", // root host without /v1
+  apiKey: process.env.WANMO_API_KEY,
+});
+
+const msg = await client.messages.create({
+  model: "${docs.anthropicModel}",
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Review this module." }],
+});`,
+    },
+    {
+      id: "gemini-sdk",
+      label: "Gemini SDK",
+      filename: "bash · native /v1beta passthrough",
+      lang: "bash",
+      code: `curl -sS "${apiUrl}/v1beta/models/gemini-2.5-pro:generateContent" \\
   -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "x-goog-api-key: $WANMO_API_KEY" \\
   -d '{
-    "model": "${docs.anthropicModel}",
-    "messages": [
-      {"role": "user", "content": "Hello!"}
-    ],
-    "stream": true
-  }'`;
-  const html = await highlightCode(code, "bash");
+    "contents": [{ "parts": [{ "text": "Explain circuit breaking." }] }]
+  }'`,
+    },
+  ];
+
+  const tabs: CodeTabItem[] = await Promise.all(
+    rawTabs.map(async (tab) => ({
+      id: tab.id,
+      label: tab.label,
+      filename: tab.filename,
+      code: tab.code,
+      html: await highlightCode(tab.code, tab.lang),
+    })),
+  );
+
+  const agentPrompt = t("HOME.AGENT_PROMPT.SNIPPET", {
+    ...APP_VALUES,
+    siteOrigin,
+  });
+
+  const features = [
+    t("HOME.CODE.FEATURE_1"),
+    t("HOME.CODE.FEATURE_2"),
+    t("HOME.CODE.FEATURE_3"),
+    t("HOME.CODE.FEATURE_4"),
+  ];
 
   return (
-    <section className="matrix-rule matrix-surface relative z-10 py-16 lg:py-32">
-      <div className="mx-auto flex max-w-360 flex-col gap-10 px-6 lg:flex-row lg:gap-20">
-        <div className="flex-1 space-y-6 lg:space-y-10">
-          <h2 className="text-foreground text-3xl leading-[1.1] font-bold tracking-tight md:text-5xl">
-            {t("HOME.CODE.TITLE_1")}
-            <br />
-            <span className="text-muted-foreground">
-              {t("HOME.CODE.TITLE_2")}
-            </span>
+    <section className="matrix-rule relative z-10 py-16 lg:py-24">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="space-y-6 lg:col-span-5">
+          <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
+            {t("HOME.PROTOCOLS.KICKER")}
+          </span>
+          <h2 className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+            {t("HOME.PROTOCOLS.TITLE")}
           </h2>
-          <p className="text-muted-foreground max-w-md font-mono text-sm leading-relaxed">
-            {t("HOME.CODE.DESCRIPTION")}
+          <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary) sm:text-base">
+            {t("HOME.PROTOCOLS.SUBTITLE")}
           </p>
 
-          <div className="space-y-4 pt-4">
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-primary/40 bg-primary/10 group-hover:border-primary flex h-6 w-6 items-center justify-center border transition-colors">
-                <Icon name="check" className="matrix-ink h-3 w-3" />
-              </div>
-              <span className="font-mono text-xs tracking-wide uppercase">
-                {t("HOME.CODE.FEATURE_1")}
-              </span>
-            </div>
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-primary/40 bg-primary/10 group-hover:border-primary flex h-6 w-6 items-center justify-center border transition-colors">
-                <Icon name="check" className="matrix-ink h-3 w-3" />
-              </div>
-              <span className="font-mono text-xs tracking-wide uppercase">
-                {t("HOME.CODE.FEATURE_2")}
-              </span>
-            </div>
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-primary/40 bg-primary/10 group-hover:border-primary flex h-6 w-6 items-center justify-center border transition-colors">
-                <Icon name="check" className="matrix-ink h-3 w-3" />
-              </div>
-              <span className="font-mono text-xs tracking-wide uppercase">
-                {t("HOME.CODE.FEATURE_3")}
-              </span>
-            </div>
-            <div className="text-foreground group flex items-center gap-4 text-sm">
-              <div className="border-primary/40 bg-primary/10 group-hover:border-primary flex h-6 w-6 items-center justify-center border transition-colors">
-                <Icon name="check" className="matrix-ink h-3 w-3" />
-              </div>
-              <span className="font-mono text-xs tracking-wide uppercase">
-                {t("HOME.CODE.FEATURE_4")}
-              </span>
-            </div>
-          </div>
+          <ul className="space-y-3 pt-2">
+            {features.map((feat) => (
+              <li key={feat} className="flex items-start gap-3">
+                <span className="border-primary/40 bg-primary/10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border">
+                  <Icon name="check" className="matrix-ink h-3 w-3" />
+                </span>
+                <span className="font-sans text-sm leading-snug text-foreground">
+                  {feat}
+                </span>
+              </li>
+            ))}
+          </ul>
 
-          <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:gap-6">
+          <div className="flex flex-wrap items-center gap-5 pt-2 font-mono text-xs">
             <Link
-              href="/docs/integrations/claude-code"
-              className="matrix-link flex w-fit items-center gap-2 font-mono text-xs font-bold tracking-widest uppercase"
+              href="/docs/integrations"
+              className="matrix-link inline-flex items-center gap-1.5 font-bold tracking-wider uppercase"
             >
-              {t("HOME.CODE.READ_DOCS")}
+              <span>{t("HOME.CODE.READ_DOCS")}</span>
               <Icon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
             <Link
-              href="/chat"
-              className="matrix-link flex w-fit items-center gap-2 font-mono text-xs font-bold tracking-widest uppercase"
+              href="/docs/platform"
+              className="matrix-link inline-flex items-center gap-1.5 font-bold tracking-wider uppercase"
             >
-              <Icon name="message-circle" className="h-3.5 w-3.5" />
-              {t("HOME.CODE.NO_CODE_CHAT_LINK")}
+              <span>{t("FOOTER.DOCUMENTATION")}</span>
+              <Icon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
 
-        <div className="relative flex-1 pt-8 lg:pt-0">
-          {/* Same highlighter and copy control as CodeBlock, inside a
-              terminal window instead of its plain frame. */}
-          <div className="matrix-hud-card matrix-hover w-full font-mono text-sm">
-            <div className="matrix-term-bar">
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span aria-hidden className="flex shrink-0 gap-1">
-                  <span className="bg-primary/40 size-1.5" />
-                  <span className="bg-primary/70 size-1.5" />
-                  <span className="bg-primary size-1.5" />
-                </span>
-                <span aria-hidden className="truncate">
-                  {`${env.appName.toLowerCase()}@matrix:~$`}
-                </span>
-                <span aria-hidden className="matrix-caret" />
-              </span>
-              <CopyButton
-                text={code}
-                className="hover:bg-primary/10 -my-1 flex size-6 shrink-0 items-center justify-center transition-colors"
-              />
-            </div>
-            <div
-              className="p-5 sm:p-8 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:break-all [&_pre]:whitespace-pre-wrap md:[&_pre]:text-sm"
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-          </div>
+        <div className="min-w-0 lg:col-span-7">
+          <CodeTabsClient tabs={tabs} agentPrompt={agentPrompt} />
         </div>
       </div>
     </section>

@@ -18,57 +18,64 @@ export function ModelTicker(props: Props) {
   const tps = useLiveStats().tps;
   const models = (data?.model_vendors ?? []).filter((m) => m.chat);
 
-  const tripled = [...models, ...models, ...models];
+  if (models.length === 0) return null;
 
   return (
     <div
       className={cn(
-        "border-border bg-background matrix-rule matrix-surface relative z-10 hidden border-t py-5 md:flex",
+        "border-border bg-background matrix-rule matrix-surface relative z-10 hidden border-t py-4 md:flex",
         props.className,
       )}
     >
-      <div className="mx-auto flex w-full max-w-360 items-center gap-6 px-6">
-        {/* The matrix-* classes only resolve inside the homepage scope; the
-            token utilities next to them are the look everywhere else. */}
-        <div className="text-foreground border-border bg-secondary matrix-badge flex shrink-0 items-center gap-3 border px-3 py-1 font-mono text-xs font-medium tracking-widest uppercase">
-          <div className="matrix-pulse h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
+      <div className="mx-auto flex w-full max-w-[1280px] items-center gap-6 px-4 sm:px-6 lg:px-8">
+        <div className="text-foreground border-border bg-secondary matrix-badge flex shrink-0 items-center gap-2.5 border px-3 py-1 font-mono text-[11px] font-medium tracking-[0.16em] uppercase">
+          <div className="matrix-pulse" />
           <span>{t("HOME.TICKER.LIVE_INFERENCE")}</span>
         </div>
 
-        <div className="relative flex-1 overflow-hidden">
-          <div className="animate-marquee flex gap-6 font-mono text-xs whitespace-nowrap">
-            {tripled.map((model, i) => {
-              return (
-                <Link
-                  key={`${model.model_name}-${i}`}
-                  href={modelHref(model.model_name, model.vendor)}
-                  // every ticker entry is in the viewport, so the default prefetch
-                  // rendered three model pages per listed model on each home view
-                  prefetch={false}
-                  className="hover:text-primary flex items-center gap-3 opacity-60 transition-opacity hover:opacity-100"
-                >
-                  <VendorIcon
-                    vendor={model.vendor}
-                    size={16}
-                    className="shrink-0"
-                  />
-                  <span className="text-[11px] font-medium tracking-wide uppercase">
-                    {model.model_name}
-                  </span>
-                </Link>
-              );
-            })}
+        <div className="marquee-row relative flex-1 overflow-hidden">
+          <div className="animate-marquee flex w-max gap-6 font-mono text-xs whitespace-nowrap">
+            {[false, true].map((isDup) => (
+              <div
+                key={String(isDup)}
+                className={cn(
+                  "flex shrink-0 items-center gap-6",
+                  isDup && "marquee-dup",
+                )}
+                aria-hidden={isDup || undefined}
+                inert={isDup}
+              >
+                {models.map((model, i) => (
+                  <Link
+                    key={`${model.model_name}-${i}`}
+                    href={modelHref(model.model_name, model.vendor)}
+                    prefetch={false}
+                    tabIndex={isDup ? -1 : undefined}
+                    className="hover:text-(--mx-accent) flex items-center gap-2.5 text-(--wm-text-secondary) transition-colors"
+                  >
+                    <VendorIcon
+                      vendor={model.vendor}
+                      size={16}
+                      className="shrink-0"
+                    />
+                    <span className="text-[11px] font-medium tracking-wide uppercase">
+                      {model.model_name}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
           <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r to-transparent" />
           <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l to-transparent" />
         </div>
 
-        <div className="text-foreground/70 shrink-0 font-mono text-xs font-medium">
-          <span>{t("HOME.TICKER.TPS")}</span>:{" "}
-          <span className="text-foreground matrix-readout font-bold">
-            {tps}
-          </span>
-        </div>
+        {Number.parseFloat(tps) > 0 && (
+          <div className="text-muted-foreground shrink-0 font-mono text-xs font-medium">
+            <span>{t("HOME.TICKER.TPS")}</span>:{" "}
+            <span className="matrix-readout font-bold">{tps}</span>
+          </div>
+        )}
       </div>
     </div>
   );
