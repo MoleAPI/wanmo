@@ -1,7 +1,6 @@
 import { t, type Static, type TSchema } from "elysia";
 import { Value } from "@sinclair/typebox/value";
 import type { PriceBandPresetId } from "@/lib/api/price-band";
-import type { WanmoPalette } from "@/lib/theme/theme-types";
 
 /**
  * The ONLY door to the traffic tracker (self-hosted Umami, spec Layer 2).
@@ -112,15 +111,6 @@ export const analyticsPalette = t.Union([
 ]);
 export type AnalyticsPalette = Static<typeof analyticsPalette>;
 
-/** Theme palette -> dictionary name ("green" ships as Terminal Green, reported as phosphor). */
-export const PALETTE_ANALYTICS: Readonly<
-  Record<WanmoPalette, AnalyticsPalette>
-> = {
-  mono: "mono",
-  blue: "blue",
-  green: "phosphor",
-};
-
 /** Event dictionary v1 (spec §3.3). Each property is a strict allowlist. */
 export const ANALYTICS_EVENTS = {
   cta_register_click: t.Object({ location: ctaLocation }),
@@ -141,6 +131,8 @@ export const ANALYTICS_EVENTS = {
     model: t.String({ minLength: 1, maxLength: 128 }),
     tools_enabled: t.Boolean(),
   }),
+  /** Retired with the palette switcher (light = blue, dark = phosphor is
+   *  fixed now). Kept so the Umami dictionary and dashboards stay stable. */
   palette_switch: t.Object({ palette: analyticsPalette }),
 } as const;
 

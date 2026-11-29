@@ -92,8 +92,9 @@
   --card-foreground: #09090b;
   --popover: #ffffff;
   --popover-foreground: #09090b;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
+  /* Modular Wan blue accent app-wide (auth, sidebar, chat buttons). */
+  --primary: #005efa;
+  --primary-foreground: #ffffff;
   --secondary: #f4f4f5;
   --secondary-foreground: #18181b;
   --muted: #f4f4f5;
@@ -106,7 +107,7 @@
   --info: #3b82f6;
   --border: #e4e4e7;
   --input: #e4e4e7;
-  --ring: #a1a1aa;
+  --ring: rgb(0 94 250 / 0.45);
   --chart-1: oklch(0.55 0.2 250);
   --chart-2: oklch(0.55 0.18 160);
   --chart-3: oklch(0.52 0.18 300);
@@ -129,8 +130,9 @@
   --card-foreground: #f8fafc;
   --popover: #0a0a0a;
   --popover-foreground: #f8fafc;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
+  /* Matrix phosphor green accent app-wide in dark mode. */
+  --primary: #00ff88;
+  --primary-foreground: #02140a;
   --secondary: rgba(255, 255, 255, 0.05);
   --secondary-foreground: #f8fafc;
   --muted: rgba(255, 255, 255, 0.05);
@@ -143,7 +145,7 @@
   --info: #3b82f6;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.1);
-  --ring: rgba(255, 255, 255, 0.2);
+  --ring: rgb(0 255 136 / 0.5);
   --chart-1: oklch(0.75 0.15 250);
   --chart-2: oklch(0.72 0.18 160);
   --chart-3: oklch(0.7 0.15 300);
@@ -492,11 +494,12 @@ mjx-container[display="true"] {
 }
 
 /* ==========================================================================
-   Wanmo public terminal shell with three selectable accent palettes on top of
-   light/dark mode (html[data-wanmo-palette="mono" | "blue" | "green"]):
-   1. Default ("mono"): neutral monochrome black & white
-   2. Blue ("blue"): official Modular Wan blue (#005efa) & deep navy (#031846)
-   3. Green ("green"): phosphor-green Matrix terminal (#00ff88 / #047857)
+   Wanmo public terminal shell. Exactly two looks, picked by light/dark mode:
+   1. Light: official Modular Wan blue (#005efa) on a crisp #f7faff canvas
+      with deep navy (#031846) text and wordmark, rain kept faint (0.06).
+   2. Dark: Matrix phosphor green (#00ff88 / #10b981) on obsidian-emerald
+      (#030806 / #050c08), green rain clearly visible (0.18).
+   There is no separate palette switcher; the theme toggle is the only knob.
    ========================================================================== */
 @property --mx-corner {
   syntax: "<length>";
@@ -504,172 +507,30 @@ mjx-container[display="true"] {
   initial-value: 12px;
 }
 
-/* Official Modular Wan mark visibility rules (using /images/logo/*.svg):
-   - Default (mono) & Green: mark-black.svg on light, mark-white.svg on dark (never green)
-   - Blue: mark-blue.svg (#005efa) on light, logo.svg (white-on-#03194a navy) on dark */
+/* Official Modular Wan mark (public/images/logo/*.svg): mark-blue.svg on
+   light, mark-white.svg on dark. Never recoloured to the green accent. */
 .wanmo-logo-variant {
   display: none;
 }
 
-html:not(.dark):not([data-wanmo-palette="blue"]) .wanmo-logo-mono-light,
-html.dark:not([data-wanmo-palette="blue"]) .wanmo-logo-mono-dark,
-html[data-wanmo-palette="blue"]:not(.dark) .wanmo-logo-blue-light,
-html.dark[data-wanmo-palette="blue"] .wanmo-logo-blue-dark {
+html:not(.dark) .wanmo-logo-light,
+html.dark .wanmo-logo-dark {
   display: block;
 }
 
 .wanmo-brand-wordmark {
-  color: var(--foreground);
-}
-
-html[data-wanmo-palette="blue"]:not(.dark) .wanmo-brand-wordmark {
   color: #031846;
 }
 
-/* App-level primary accent sync for auth/sidebar surfaces when Blue or Green is active */
-html[data-wanmo-palette="blue"] {
-  --primary: #005efa;
-  --primary-foreground: #ffffff;
-  --ring: rgb(0 94 250 / 0.45);
+html.dark .wanmo-brand-wordmark {
+  color: #ffffff;
 }
 
-html.dark[data-wanmo-palette="blue"] {
-  --primary: #005efa;
-  --primary-foreground: #ffffff;
-  --ring: rgb(59 130 246 / 0.55);
-}
-
-html[data-wanmo-palette="green"] {
-  --primary: #047857;
-  --primary-foreground: #ffffff;
-  --ring: rgb(4 120 87 / 0.5);
-}
-
-html.dark[data-wanmo-palette="green"] {
-  --primary: #00ff88;
-  --primary-foreground: #02140a;
-  --ring: rgb(0 255 136 / 0.5);
-}
-
-/* 1. Default palette ("mono"): pure neutral monochrome black & white */
+/* Light: Modular Wan blue */
 .wanmo-shell,
 .wanmo-matrix-home {
   --radius: 2px;
-  --background: #fafafa;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --primary: #09090b;
-  --primary-foreground: #fafafa;
-  --secondary: #f1f1f3;
-  --secondary-foreground: #09090b;
-  --muted: #f1f1f3;
-  --muted-foreground: #52525b;
-  --accent: #eaecef;
-  --accent-foreground: #09090b;
-  --border: #d4d4d8;
-  --input: #d4d4d8;
-  --ring: rgb(24 24 27 / 0.4);
-  --header: #fafafa;
-  --footer: #f2f2f4;
-
-  --wm-text-secondary: #3f3f46;
-  --wm-bg-elevated: #f4f4f5;
-  --wm-discount-bg: #e4e4e7;
-  --wm-discount-text: #18181b;
-  --wm-free-bg: rgb(24 24 27 / 0.08);
-  --wm-free-text: #18181b;
-  --wm-tier-relay: #52525b;
-  --wm-tier-temp: #71717a;
-  /* Status trio (lane health, test results only; never decoration). WCAG AA
-     text contrast, light: --wm-ok 5.07:1, --wm-warn 4.97:1, --wm-down 6.30:1
-     on #fafafa (4.97 / 4.87 / 6.17 on the blue palette's #f5f8fc). Dark:
-     11.70 / 12.21 / 7.37 on #050505. The blue and green palettes inherit
-     these from the base blocks; retune here, components never change. */
-  --wm-ok: #0f7b4f;
-  --wm-ok-bg: rgb(15 123 79 / 0.1);
-  --wm-warn: #a15c07;
-  --wm-warn-bg: rgb(161 92 7 / 0.1);
-  --wm-down: #b42318;
-  --wm-down-bg: rgb(180 35 24 / 0.1);
-
-  --mx-accent: #09090b;
-  --mx-ink: #27272a;
-  --mx-cta-hover: #27272a;
-  --mx-cta-shadow: rgb(9 9 11 / 0.22);
-  --mx-soft: rgb(9 9 11 / 0.05);
-  --mx-line: rgb(9 9 11 / 0.16);
-  --mx-line-strong: rgb(9 9 11 / 0.36);
-  --mx-glow: rgb(9 9 11 / 0.12);
-  --mx-text-glow: transparent;
-  --mx-dot: rgb(9 9 11 / 0.09);
-  --mx-scan: rgb(9 9 11 / 0.012);
-  --mx-aura: rgb(9 9 11 / 0.04);
-  --mx-bar: #f1f1f3;
-  --mx-rain: 0.05;
-
-  color: var(--foreground);
-}
-
-.dark .wanmo-shell,
-.dark .wanmo-matrix-home {
-  --radius: 2px;
-  --background: #050505;
-  --foreground: #fafafa;
-  --card: #0c0c0e;
-  --card-foreground: #fafafa;
-  --popover: #121215;
-  --popover-foreground: #fafafa;
-  --primary: #ffffff;
-  --primary-foreground: #09090b;
-  --secondary: rgb(255 255 255 / 0.07);
-  --secondary-foreground: #fafafa;
-  --muted: rgb(255 255 255 / 0.05);
-  --muted-foreground: #a1a1aa;
-  --accent: rgb(255 255 255 / 0.09);
-  --accent-foreground: #fafafa;
-  --border: rgb(255 255 255 / 0.14);
-  --input: rgb(255 255 255 / 0.18);
-  --ring: rgb(255 255 255 / 0.45);
-  --header: #050505;
-  --footer: #08080a;
-
-  --wm-text-secondary: #d4d4d8;
-  --wm-bg-elevated: #141417;
-  --wm-discount-bg: rgb(255 255 255 / 0.12);
-  --wm-discount-text: #f4f4f5;
-  --wm-free-bg: rgb(255 255 255 / 0.1);
-  --wm-free-text: #e4e4e7;
-  --wm-tier-relay: #a1a1aa;
-  --wm-tier-temp: #d4d4d8;
-  --wm-ok: #4ade80;
-  --wm-ok-bg: rgb(74 222 128 / 0.12);
-  --wm-warn: #fbbf24;
-  --wm-warn-bg: rgb(251 191 36 / 0.12);
-  --wm-down: #f87171;
-  --wm-down-bg: rgb(248 113 113 / 0.12);
-
-  --mx-accent: #ffffff;
-  --mx-ink: #d4d4d8;
-  --mx-cta-hover: #e4e4e7;
-  --mx-cta-shadow: rgb(255 255 255 / 0.25);
-  --mx-soft: rgb(255 255 255 / 0.06);
-  --mx-line: rgb(255 255 255 / 0.18);
-  --mx-line-strong: rgb(255 255 255 / 0.38);
-  --mx-glow: rgb(255 255 255 / 0.2);
-  --mx-text-glow: rgb(255 255 255 / 0.16);
-  --mx-dot: rgb(255 255 255 / 0.1);
-  --mx-scan: rgb(255 255 255 / 0.015);
-  --mx-aura: rgb(255 255 255 / 0.05);
-  --mx-bar: rgb(255 255 255 / 0.06);
-  --mx-rain: 0.1;
-}
-
-/* 2. Blue palette ("blue"): Official Modular Wan blue (#005efa) & deep navy (#031846) */
-html[data-wanmo-palette="blue"] :is(.wanmo-shell, .wanmo-matrix-home) {
-  --background: #f5f8fc;
+  --background: #f7faff;
   --foreground: #031846;
   --card: #ffffff;
   --card-foreground: #031846;
@@ -686,7 +547,7 @@ html[data-wanmo-palette="blue"] :is(.wanmo-shell, .wanmo-matrix-home) {
   --border: #cbd8ee;
   --input: #cbd8ee;
   --ring: rgb(0 94 250 / 0.45);
-  --header: #f5f8fc;
+  --header: #f7faff;
   --footer: #ecf2fb;
 
   --wm-text-secondary: #243b66;
@@ -695,8 +556,18 @@ html[data-wanmo-palette="blue"] :is(.wanmo-shell, .wanmo-matrix-home) {
   --wm-discount-text: #0047c2;
   --wm-free-bg: rgb(0 94 250 / 0.11);
   --wm-free-text: #0047c2;
-  --wm-tier-relay: #0d9488;
+  --wm-tier-relay: #0f766e;
   --wm-tier-temp: #b45309;
+  /* Status trio (lane health, test results only; never decoration). WCAG AA
+     text contrast, light: --wm-ok 5.06:1, --wm-warn 4.96:1, --wm-down 6.28:1
+     on #f7faff. Dark: 11.57 / 12.08 / 7.29 on #030806. Retune here, components
+     never change. */
+  --wm-ok: #0f7b4f;
+  --wm-ok-bg: rgb(15 123 79 / 0.1);
+  --wm-warn: #a15c07;
+  --wm-warn-bg: rgb(161 92 7 / 0.1);
+  --wm-down: #b42318;
+  --wm-down-bg: rgb(180 35 24 / 0.1);
 
   --mx-accent: #005efa;
   --mx-ink: #004ac7;
@@ -707,135 +578,53 @@ html[data-wanmo-palette="blue"] :is(.wanmo-shell, .wanmo-matrix-home) {
   --mx-line-strong: rgb(0 94 250 / 0.42);
   --mx-glow: rgb(0 94 250 / 0.18);
   --mx-text-glow: rgb(0 94 250 / 0.12);
-  --mx-dot: rgb(3 25 74 / 0.1);
+  --mx-dot: rgb(3 24 70 / 0.1);
   --mx-scan: rgb(0 94 250 / 0.016);
   --mx-aura: rgb(0 94 250 / 0.09);
   --mx-bar: #e8effa;
-  --mx-rain: 0.07;
+  --mx-rain: 0.06;
+
+  color: var(--foreground);
 }
 
-html.dark[data-wanmo-palette="blue"] :is(.wanmo-shell, .wanmo-matrix-home) {
-  --background: #04070e;
-  --foreground: #eef4ff;
-  --card: #080f1d;
-  --card-foreground: #eef4ff;
-  --popover: #0b1528;
-  --popover-foreground: #eef4ff;
-  --primary: #005efa;
-  --primary-foreground: #ffffff;
-  --secondary: rgb(59 130 246 / 0.09);
-  --secondary-foreground: #eef4ff;
-  --muted: rgb(59 130 246 / 0.07);
-  --muted-foreground: #8399bd;
-  --accent: rgb(59 130 246 / 0.11);
-  --accent-foreground: #eef4ff;
-  --border: rgb(96 165 250 / 0.17);
-  --input: rgb(96 165 250 / 0.22);
-  --ring: rgb(59 130 246 / 0.55);
-  --header: #04070e;
-  --footer: #050a14;
-
-  --wm-text-secondary: #b5c7e6;
-  --wm-bg-elevated: #0c172b;
-  --wm-discount-bg: rgb(0 94 250 / 0.2);
-  --wm-discount-text: #7cb4ff;
-  --wm-free-bg: rgb(59 130 246 / 0.16);
-  --wm-free-text: #93c5fd;
-  --wm-tier-relay: #2dd4bf;
-  --wm-tier-temp: #fbbf24;
-
-  --mx-accent: #3b82f6;
-  --mx-ink: #60a5fa;
-  --mx-cta-hover: #1d6fff;
-  --mx-cta-shadow: rgb(0 94 250 / 0.42);
-  --mx-soft: rgb(0 94 250 / 0.11);
-  --mx-line: rgb(59 130 246 / 0.24);
-  --mx-line-strong: rgb(59 130 246 / 0.46);
-  --mx-glow: rgb(0 94 250 / 0.34);
-  --mx-text-glow: rgb(59 130 246 / 0.32);
-  --mx-dot: rgb(59 130 246 / 0.14);
-  --mx-scan: rgb(0 94 250 / 0.022);
-  --mx-aura: rgb(0 94 250 / 0.12);
-  --mx-bar: rgb(59 130 246 / 0.09);
-  --mx-rain: 0.15;
-}
-
-/* 3. Green palette ("green"): Phosphor-green Matrix terminal (live test.wanmo.ai look) */
-html[data-wanmo-palette="green"] :is(.wanmo-shell, .wanmo-matrix-home) {
-  --background: #f4faf6;
-  --foreground: #061810;
-  --card: #ffffff;
-  --card-foreground: #061810;
-  --popover: #ffffff;
-  --popover-foreground: #061810;
-  --primary: #047857;
-  --primary-foreground: #ffffff;
-  --secondary: #e6f2eb;
-  --secondary-foreground: #061810;
-  --muted: #e6f2eb;
-  --muted-foreground: #4a695a;
-  --accent: #dff0e7;
-  --accent-foreground: #061810;
-  --border: #c7ddd0;
-  --input: #c7ddd0;
-  --ring: rgb(4 120 87 / 0.5);
-  --header: #f4faf6;
-  --footer: #eaf4ee;
-
-  --wm-text-secondary: #2c4a3b;
-  --wm-bg-elevated: #ecf7f0;
-  --wm-discount-bg: #d1fae5;
-  --wm-discount-text: #065f46;
-  --wm-free-bg: rgb(16 185 129 / 0.14);
-  --wm-free-text: #065f46;
-  --wm-tier-relay: #0284c7;
-  --wm-tier-temp: #b45309;
-
-  --mx-accent: #047857;
-  --mx-ink: #065f46;
-  --mx-cta-hover: #065f46;
-  --mx-cta-shadow: rgb(4 120 87 / 0.28);
-  --mx-soft: rgb(4 120 87 / 0.08);
-  --mx-line: rgb(4 120 87 / 0.22);
-  --mx-line-strong: rgb(4 120 87 / 0.45);
-  --mx-glow: rgb(4 120 87 / 0.18);
-  --mx-text-glow: rgb(4 120 87 / 0.12);
-  --mx-dot: rgb(4 120 87 / 0.11);
-  --mx-scan: rgb(4 120 87 / 0.018);
-  --mx-aura: rgb(16 185 129 / 0.1);
-  --mx-bar: #e6f2eb;
-  --mx-rain: 0.08;
-}
-
-html.dark[data-wanmo-palette="green"] :is(.wanmo-shell, .wanmo-matrix-home) {
-  --background: #030805;
+/* Dark: Matrix phosphor green */
+.dark .wanmo-shell,
+.dark .wanmo-matrix-home {
+  --radius: 2px;
+  --background: #030806;
   --foreground: #edfbf3;
-  --card: #07120c;
+  --card: #050c08;
   --card-foreground: #edfbf3;
-  --popover: #0b1c13;
+  --popover: #0a1a11;
   --popover-foreground: #edfbf3;
   --primary: #00ff88;
   --primary-foreground: #02140a;
   --secondary: rgb(52 211 153 / 0.07);
   --secondary-foreground: #edfbf3;
   --muted: rgb(52 211 153 / 0.05);
-  --muted-foreground: #7fa390;
+  --muted-foreground: #85a897;
   --accent: rgb(52 211 153 / 0.09);
   --accent-foreground: #edfbf3;
   --border: rgb(52 211 153 / 0.16);
   --input: rgb(52 211 153 / 0.2);
   --ring: rgb(0 255 136 / 0.5);
-  --header: #030805;
-  --footer: #050d08;
+  --header: #030806;
+  --footer: #050c08;
 
   --wm-text-secondary: #b2d1c1;
-  --wm-bg-elevated: #0b1c13;
+  --wm-bg-elevated: #0a1a11;
   --wm-discount-bg: rgb(0 255 136 / 0.12);
   --wm-discount-text: #5effb2;
   --wm-free-bg: rgb(16 185 129 / 0.16);
   --wm-free-text: #6ee7b7;
   --wm-tier-relay: #38bdf8;
   --wm-tier-temp: #fbbf24;
+  --wm-ok: #4ade80;
+  --wm-ok-bg: rgb(74 222 128 / 0.12);
+  --wm-warn: #fbbf24;
+  --wm-warn-bg: rgb(251 191 36 / 0.12);
+  --wm-down: #f87171;
+  --wm-down-bg: rgb(248 113 113 / 0.12);
 
   --mx-accent: #00ff88;
   --mx-ink: #34d399;
@@ -846,11 +635,11 @@ html.dark[data-wanmo-palette="green"] :is(.wanmo-shell, .wanmo-matrix-home) {
   --mx-line-strong: rgb(52 211 153 / 0.44);
   --mx-glow: rgb(0 255 136 / 0.26);
   --mx-text-glow: rgb(0 255 136 / 0.3);
-  --mx-dot: rgb(16 185 129 / 0.13);
+  --mx-dot: rgb(16 185 129 / 0.14);
   --mx-scan: rgb(0 255 136 / 0.02);
-  --mx-aura: rgb(0 255 136 / 0.07);
+  --mx-aura: rgb(0 255 136 / 0.08);
   --mx-bar: rgb(52 211 153 / 0.07);
-  --mx-rain: 0.16;
+  --mx-rain: 0.18;
 }
 
 /* Fixed backdrop behind every section: matrix colour, a dot lattice, a faint

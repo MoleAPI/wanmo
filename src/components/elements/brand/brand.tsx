@@ -19,11 +19,11 @@ type LogoImageProps = {
   priority?: boolean;
 };
 
-const LOGO_VARIANTS = [
-  { src: "/images/logo/mark-black.svg", cls: "wanmo-logo-mono-light" },
-  { src: "/images/logo/mark-white.svg", cls: "wanmo-logo-mono-dark" },
-  { src: "/images/logo/mark-blue.svg", cls: "wanmo-logo-blue-light" },
-  { src: "/images/logo/logo.svg", cls: "wanmo-logo-blue-dark" },
+// Light shows the Modular Wan blue mark, dark the white mark. The mark is
+// never recoloured to the Matrix green accent.
+export const LOGO_VARIANTS = [
+  { src: "/images/logo/mark-blue.svg", cls: "wanmo-logo-light" },
+  { src: "/images/logo/mark-white.svg", cls: "wanmo-logo-dark" },
 ] as const;
 
 export function LogoImage(props: LogoImageProps) {

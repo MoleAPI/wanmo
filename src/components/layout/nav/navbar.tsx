@@ -5,7 +5,6 @@ import { LoginLink } from "@/components/elements/brand/login-link";
 import { NotifyBell } from "@/components/elements/notify/notify-bell";
 import { Icon } from "@/components/ui/icon";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
-import { PaletteSwitcher } from "@/components/toggle/palette-switcher";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import {
   NavigationMenu,
@@ -207,7 +206,6 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
             </a>
           )}
           <NotifyBell />
-          <PaletteSwitcher className="hidden sm:inline-flex" />
           <LanguageToggle />
           <ThemeToggle />
           {props.authSlot ?? (

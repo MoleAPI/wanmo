@@ -1,11 +1,6 @@
 "use client";
 
 import { ThemeCustomizerSheet } from "@/components/elements/theme/customizer-sheet";
-import {
-  PALETTE_META,
-  paletteLabel,
-  switchPalette,
-} from "@/components/toggle/palette-switcher";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,8 +15,7 @@ import {
   getRandomAnimation,
 } from "@/components/ui/theme-animations";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
-import { useWanmoPalette } from "@/lib/theme/wanmo-palette";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useState } from "react";
 
@@ -33,10 +27,8 @@ const THEME_OPTIONS = [
 
 export function ThemeToggle() {
   const t = useTranslations();
-  const locale = useLocale();
   const hydrated = useHydrated();
   const { theme: activeMode, setTheme } = useTheme();
-  const [palette, setPalette] = useWanmoPalette();
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const handleThemeChange = (theme: string) => {
@@ -86,27 +78,6 @@ export function ThemeToggle() {
                 <span className="flex items-center gap-2">
                   <Icon name={option.icon} className="h-4 w-4" />
                   {t(option.label)}
-                </span>
-                {isSelected && <Icon name="check" className="h-3.5 w-3.5" />}
-              </DropdownMenuItem>
-            );
-          })}
-          <DropdownMenuSeparator />
-          {PALETTE_META.map((item) => {
-            const isSelected = hydrated && palette === item.id;
-            return (
-              <DropdownMenuItem
-                key={item.id}
-                onClick={() => switchPalette(palette, item.id, setPalette)}
-                className="cursor-pointer justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <span
-                    aria-hidden
-                    className="border-foreground/25 inline-block size-3.5 shrink-0 rounded-full border"
-                    style={item.swatchStyle}
-                  />
-                  <span>{paletteLabel(item, locale)}</span>
                 </span>
                 {isSelected && <Icon name="check" className="h-3.5 w-3.5" />}
               </DropdownMenuItem>

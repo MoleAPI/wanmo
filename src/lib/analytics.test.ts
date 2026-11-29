@@ -2,14 +2,12 @@ import { afterEach, describe, expect, test } from "bun:test";
 import {
   ANALYTICS_EVENTS,
   creditPackTier,
-  PALETTE_ANALYTICS,
   PII_KEYS,
   PRICE_BAND_ANALYTICS,
   sanitizeEventProps,
   trackEvent,
 } from "@/lib/analytics";
 import { PRICE_BAND_PRESETS } from "@/lib/api/price-band";
-import { WANMO_PALETTES } from "@/lib/theme/theme-types";
 
 type Call = [string, Record<string, unknown> | undefined];
 
@@ -304,20 +302,6 @@ describe("mappings into the dictionary", () => {
           band: PRICE_BAND_ANALYTICS[preset.id],
         }),
       ).toEqual({ band: PRICE_BAND_ANALYTICS[preset.id] });
-  });
-
-  test("palettes map green to phosphor", () => {
-    expect(PALETTE_ANALYTICS).toEqual({
-      mono: "mono",
-      blue: "blue",
-      green: "phosphor",
-    });
-    for (const palette of WANMO_PALETTES)
-      expect(
-        sanitizeEventProps("palette_switch", {
-          palette: PALETTE_ANALYTICS[palette],
-        }),
-      ).toEqual({ palette: PALETTE_ANALYTICS[palette] });
   });
 
   test("credit pack amounts map to pack tiers, others to null", () => {

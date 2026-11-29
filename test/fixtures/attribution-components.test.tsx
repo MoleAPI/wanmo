@@ -1,7 +1,7 @@
 import { mock } from "bun:test";
 import assert from "node:assert/strict";
 import { parseHTML } from "linkedom";
-import { act, useSyncExternalStore, type ReactNode } from "react";
+import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   QueryClient,
@@ -239,26 +239,6 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
       }),
   }));
   mock.module("@/hooks/ui/use-hydrated", () => ({ useHydrated: () => true }));
-  // Reactive like the real useSyncExternalStore-backed hook.
-  let palette = "mono";
-  const appliedPalettes: string[] = [];
-  const paletteListeners = new Set<() => void>();
-  mock.module("@/lib/theme/wanmo-palette", () => ({
-    useWanmoPalette: () => [
-      useSyncExternalStore(
-        (listener) => {
-          paletteListeners.add(listener);
-          return () => paletteListeners.delete(listener);
-        },
-        () => palette,
-      ),
-      (next: string) => {
-        appliedPalettes.push(next);
-        palette = next;
-        paletteListeners.forEach((listener) => listener());
-      },
-    ],
-  }));
 
   const { AttributionCapture, resetAttributionCaptureForTests } =
     await import("../../src/components/pages/auth/attribution-capture");
@@ -268,8 +248,6 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
     await import("../../src/components/pages/auth/register-form");
   const { OAuthButtons } =
     await import("../../src/components/pages/auth/oauth-buttons");
-  const { PaletteSwitcher } =
-    await import("../../src/components/toggle/palette-switcher");
   const { GetStartedLink } =
     await import("../../src/components/elements/brand/get-started-link");
   const { LoginLink } =
@@ -472,22 +450,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
   assert.equal(assigned.length, 2);
   jar = savedJar;
 
-  // ---- 5. Palette switch reports green as phosphor, only on change ----
-  reset();
-  palette = "mono";
-  await render(<PaletteSwitcher />);
-  const swatches = [...container.querySelectorAll("button[role=radio]")];
-  assert.equal(swatches.length, 3);
-  await click(swatches[2]);
-  await click(swatches[2]);
-  await click(swatches[1]);
-  assert.deepEqual(appliedPalettes, ["green", "green", "blue"]);
-  assert.deepEqual(tracked, [
-    ["palette_switch", { palette: "phosphor" }],
-    ["palette_switch", { palette: "blue" }],
-  ]);
-
-  // ---- 6. Register CTAs report their location (logged out only) ----
+  // ---- 5. Register CTAs report their location (logged out only) ----
   reset();
   authed = null;
   await render(<GetStartedLink ctaLocation="hero" />);
@@ -517,6 +480,6 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
 
   await act(async () => root.unmount());
   console.log(
-    "Attribution component checks passed: URL preserved, first/last touches, aff intact, register attribution + signup_complete, OAuth attr, palette_switch, register CTAs.",
+    "Attribution component checks passed: URL preserved, first/last touches, aff intact, register attribution + signup_complete, OAuth attr, register CTAs.",
   );
 }
