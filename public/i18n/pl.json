@@ -34,15 +34,15 @@
   "HOME": {
     "HERO": {
       "BADGE": "Router online",
-      "TITLE_LINE1": "WSZYSTKO W JEDNYM",
-      "TITLE_ROTATE": "API,CZAT,POSTACIE,OPOWIEŚCI,KOD,INTELIGENCJA",
-      "SUBTITLE": "{appName} łączy Cię z ponad {modelCount} modelami AI za pomocą jednego klucza. Twórz aplikacje i uruchamiaj agentów albo pomiń konfigurację i rozmawiaj z postaciami tutaj, na stronie. Ten sam klucz, ta sama szybkość, ta sama cena.",
+      "TITLE_LINE1": "Zunifikowana bramka",
+      "TITLE_ROTATE": "Bramka AI,Router modeli,API agentów,Darmowe modele",
+      "SUBTITLE": "Dostęp do {modelCount}+ modeli OpenAI, Anthropic i Gemini przez jeden endpoint. Zacznij za darmo z :free lub płać za tokeny bez wygasania środków.",
       "CTA_PRIMARY": "Rozpocznij",
       "CTA_SECONDARY": "Zobacz modele",
       "SEO_HEADING": "Jeden klucz API do każdego modelu AI, darmowe modele w zestawie",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "Dostęp do modeli OpenAI, Anthropic i Gemini przez jeden endpoint. Zacznij za darmo z :free lub płać za tokeny bez wygasania środków.",
+      "ENDPOINT_LABEL": "BAZA API",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

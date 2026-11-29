@@ -4,7 +4,7 @@ import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { APP_VALUES } from "@/lib/config/constants";
 import { useTranslations } from "next-intl";
 
-const COLD_START_MIN_MODELS = 20;
+const COLD_START_MIN_MODELS = 10;
 
 export function HeroSubtitle() {
   const t = useTranslations();
@@ -14,7 +14,7 @@ export function HeroSubtitle() {
   return (
     <p
       suppressHydrationWarning
-      className="mx-auto max-w-xl font-sans text-base leading-relaxed font-normal text-(--wm-text-secondary) lg:mx-0"
+      className="max-w-xl font-sans text-sm leading-relaxed font-normal text-(--wm-text-secondary) sm:text-[15px]"
     >
       {showModelCount
         ? t("HOME.HERO.SUBTITLE", {

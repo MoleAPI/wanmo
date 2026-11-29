@@ -34,15 +34,15 @@
   "HOME": {
     "HERO": {
       "BADGE": "الموجّه يعمل",
-      "TITLE_LINE1": "الكل في واحد",
-      "TITLE_ROTATE": "API,دردشة,شخصيات,قصص,كود,ذكاء",
-      "SUBTITLE": "يربطك {appName} بأكثر من {modelCount} نموذج ذكاء اصطناعي عبر مفتاح واحد. ابنِ التطبيقات وشغّل الوكلاء به، أو تجاوز الإعداد ودردش مع الشخصيات هنا مباشرة على الموقع. المفتاح نفسه، والسرعة نفسها، والسعر نفسه.",
+      "TITLE_LINE1": "بوابة ذكاء اصطناعي موحّدة",
+      "TITLE_ROTATE": "بوابة AI,موجّه النماذج,واجهة الوكلاء,نماذج مجانية",
+      "SUBTITLE": "وصول إلى {modelCount}+ نموذجاً من OpenAI وAnthropic وGemini عبر نقطة اتصال واحدة. ابدأ مجاناً مع نماذج :free أو ادفع حسب الاستهلاك برصيد لا تنتهي صلاحيته.",
       "CTA_PRIMARY": "ابدأ الآن",
       "CTA_SECONDARY": "عرض النماذج",
       "SEO_HEADING": "مفتاح API واحد لكل نماذج الذكاء الاصطناعي، مع نماذج مجانية",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "وصول إلى نماذج OpenAI وAnthropic وGemini عبر نقطة اتصال واحدة. ابدأ مجاناً مع نماذج :free أو ادفع حسب الاستهلاك برصيد لا تنتهي صلاحيته.",
+      "ENDPOINT_LABEL": "عنوان API",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

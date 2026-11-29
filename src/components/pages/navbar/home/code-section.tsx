@@ -133,16 +133,16 @@ const msg = await client.messages.create({
   ];
 
   return (
-    <section className="matrix-rule relative z-10 py-16 lg:py-24">
-      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <div className="space-y-6 lg:col-span-5">
+    <section className="matrix-rule relative z-10 py-12 lg:py-16">
+      <div className="mx-auto grid max-w-[1280px] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <div className="space-y-5 lg:col-span-5">
           <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
             {t("HOME.PROTOCOLS.KICKER")}
           </span>
-          <h2 className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+          <h2 className="font-display text-foreground text-2xl leading-[1.15] font-bold tracking-tight sm:text-3xl">
             {t("HOME.PROTOCOLS.TITLE")}
           </h2>
-          <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary) sm:text-base">
+          <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
             {t("HOME.PROTOCOLS.SUBTITLE")}
           </p>
 
@@ -152,7 +152,7 @@ const msg = await client.messages.create({
                 <span className="border-primary/40 bg-primary/10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border">
                   <Icon name="check" className="matrix-ink h-3 w-3" />
                 </span>
-                <span className="font-sans text-sm leading-snug text-foreground">
+                <span className="text-foreground font-sans text-sm leading-snug">
                   {feat}
                 </span>
               </li>

@@ -34,15 +34,15 @@
   "HOME": {
     "HERO": {
       "BADGE": "Router Çevrimiçi",
-      "TITLE_LINE1": "BİRLEŞİK",
-      "TITLE_ROTATE": "API,SOHBET,KARAKTERLER,HİKÂYELER,KOD,ZEKA",
-      "SUBTITLE": "{appName} sizi tek bir anahtarla {modelCount}'den fazla yapay zeka modeline bağlar. Onunla uygulamalar geliştirin ve ajanlar çalıştırın ya da kurulumu atlayıp doğrudan burada sitede karakterlerle sohbet edin. Aynı anahtar, aynı hız, aynı fiyat.",
+      "TITLE_LINE1": "Birleşik Çok Protokollü",
+      "TITLE_ROTATE": "YZ Ağ Geçidi,Model Yönlendirici,Ajan API,Ücretsiz Modeller",
+      "SUBTITLE": "Tek uç noktadan {modelCount}+ OpenAI, Anthropic ve Gemini modeline erişin. :free modellerle ücretsiz başlayın veya süresi dolmayan bakiyeyle kullandıkça ödeyin.",
       "CTA_PRIMARY": "Başla",
       "CTA_SECONDARY": "Modelleri Görüntüle",
       "SEO_HEADING": "Tüm yapay zeka modelleri için tek API anahtarı, ücretsiz modeller dahil",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "Tek uç noktadan OpenAI, Anthropic ve Gemini modellerine erişin. :free modellerle ücretsiz başlayın veya süresi dolmayan bakiyeyle kullandıkça ödeyin.",
+      "ENDPOINT_LABEL": "API TABANI",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

@@ -7,7 +7,6 @@ import { FaqSection } from "./faq-section";
 import { FeaturedPricingSection } from "./featured-pricing-section";
 import { HeroSection } from "./hero-section";
 import { IntegrationBanner } from "./integration-banner";
-import { TrustArchitectureSection } from "./trust-architecture-section";
 
 export const Home: React.FC = () => {
   return (
@@ -21,18 +20,16 @@ export const Home: React.FC = () => {
         <MatrixRainCanvasLazy />
         <div className="matrix-veil absolute inset-0" />
       </div>
-      {/* Screen 1: Hero + Routing Terminal Preview + 5-Item Trust Strip */}
       <HeroSection />
-      {/* Screen 2: Interactive 4-Tier & :free Live Price Comparator */}
-      <FeaturedPricingSection />
-      {/* Screen 3: 6-Tab SSR Shiki Terminal + Agent llms.txt Prompt */}
-      <CodeSection />
-      {/* Screen 4: 4-Cell Engineering Trust HUD */}
-      <TrustArchitectureSection />
-      {/* Screen 5: Live Model Ticker + 6 Verified Client Integration Cards */}
       <ModelTicker />
+      <FeaturedPricingSection
+        showPillars={false}
+        maxCards={6}
+        maxTableRows={0}
+        className="py-12 lg:py-16"
+      />
+      <CodeSection />
       <IntegrationBanner />
-      {/* Screen 6: 10-Question Native <details> GEO FAQ + Dual CTA */}
       <FaqSection />
       <CtaSection />
     </div>

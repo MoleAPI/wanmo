@@ -34,14 +34,14 @@
   "HOME": {
     "HERO": {
       "BADGE": "Router đang hoạt động",
-      "TITLE_LINE1": "TẤT CẢ TRONG MỘT",
-      "SUBTITLE": "{appName} kết nối bạn với hơn {modelCount} mô hình AI qua một khóa duy nhất. Xây ứng dụng và chạy tác nhân với nó, hoặc bỏ qua phần thiết lập và trò chuyện với nhân vật ngay tại đây trên trang. Cùng một khóa, cùng tốc độ, cùng giá.",
+      "TITLE_LINE1": "Cổng AI Đa Giao Thức",
+      "SUBTITLE": "Kết nối {modelCount}+ mô hình OpenAI, Anthropic và Gemini qua một endpoint duy nhất. Bắt đầu miễn phí với :free hoặc trả theo token không hết hạn.",
       "CTA_PRIMARY": "Bắt đầu",
       "CTA_SECONDARY": "Xem mô hình",
-      "TITLE_ROTATE": "API,TRÒ CHUYỆN,NHÂN VẬT,KỂ CHUYỆN,MÃ,TRÍ TUỆ",
+      "TITLE_ROTATE": "AI Gateway,Định tuyến mô hình,Agent API,Mô hình miễn phí",
       "SEO_HEADING": "Một khóa API cho mọi mô hình AI, có sẵn mô hình miễn phí",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "SUBTITLE_COLD": "Kết nối các mô hình OpenAI, Anthropic và Gemini qua một endpoint duy nhất. Bắt đầu miễn phí với :free hoặc trả theo token không hết hạn.",
       "ENDPOINT_LABEL": "API BASE",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },

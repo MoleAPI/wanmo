@@ -8,9 +8,9 @@ export async function CtaSection() {
   const t = await getTranslations();
 
   return (
-    <section className="matrix-rule relative z-10 py-16 lg:py-24">
+    <section className="matrix-rule relative z-10 py-12 lg:py-16">
       <div className="mx-auto max-w-[1280px] px-4 text-center sm:px-6 lg:px-8">
-        <div className="matrix-hud-card matrix-outro space-y-6 px-5 py-12 sm:px-10 lg:py-16">
+        <div className="matrix-hud-card matrix-outro space-y-5 px-5 py-10 sm:px-10 lg:py-12">
           <div
             aria-hidden
             className="matrix-ink flex items-center justify-center gap-2 font-mono text-xs tracking-widest"
@@ -18,7 +18,7 @@ export async function CtaSection() {
             {`${env.appName.toLowerCase()}@matrix:~$ init --key --protocol=all`}
             <span className="matrix-caret" />
           </div>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+          <h2 className="font-display text-foreground text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
             {t("HOME.CTA.TITLE_1")}{" "}
             <span className="matrix-accent">{t("HOME.CTA.TITLE_2")}</span>
             {t("HOME.CTA.TITLE_END")}
@@ -43,7 +43,7 @@ export async function CtaSection() {
               />
             </Link>
           </div>
-          <p className="font-mono text-[11px] text-muted-foreground">
+          <p className="text-muted-foreground font-mono text-[11px]">
             {t("HOME.CTA.FOOTNOTE")}
           </p>
         </div>

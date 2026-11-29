@@ -34,15 +34,15 @@
   "HOME": {
     "HERO": {
       "BADGE": "Маршрутизатор в сети",
-      "TITLE_LINE1": "ВСЁ В ОДНОМ",
-      "SUBTITLE": "{appName} связывает вас с более чем {modelCount} моделями ИИ через один ключ. Создавайте приложения и запускайте агентов с ним или пропустите настройку и общайтесь с персонажами прямо здесь, на сайте. Тот же ключ, та же скорость, та же цена.",
+      "TITLE_LINE1": "Единый мультипротокольный",
+      "SUBTITLE": "Доступ к {modelCount}+ моделям OpenAI, Anthropic и Gemini через единый эндпоинт. Бесплатные модели :free и оплата за токены с несгораемым балансом.",
       "CTA_PRIMARY": "Начать",
       "CTA_SECONDARY": "Смотреть модели",
-      "TITLE_ROTATE": "API,ЧАТ,ПЕРСОНАЖИ,ИСТОРИИ,КОД,ИНТЕЛЛЕКТ",
+      "TITLE_ROTATE": "ИИ-шлюз,роутер моделей,API для агентов,бесплатный тариф",
       "SEO_HEADING": "Один API-ключ для любых ИИ-моделей, бесплатные модели включены",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "Доступ к моделям OpenAI, Anthropic и Gemini через единый эндпоинт. Бесплатные модели :free и оплата за токены с несгораемым балансом.",
+      "ENDPOINT_LABEL": "API URL",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

@@ -34,15 +34,15 @@
   "HOME": {
     "HERO": {
       "BADGE": "राउटर ऑनलाइन",
-      "TITLE_LINE1": "सब एक में",
-      "TITLE_ROTATE": "API,चैट,किरदार,कहानियाँ,कोड,बुद्धिमत्ता",
-      "SUBTITLE": "{appName} एक ही कुंजी के जरिए आपको {modelCount}+ AI मॉडलों से जोड़ता है। इससे ऐप बनाएं और एजेंट चलाएं, या सेटअप छोड़कर यहीं साइट पर सीधे किरदारों से चैट करें। वही कुंजी, वही रफ्तार, वही कीमत।",
+      "TITLE_LINE1": "एकीकृत मल्टी-प्रोटोकॉल",
+      "TITLE_ROTATE": "AI गेटवे,मॉडल राउटर,एजेंट API,मुफ़्त मॉडल",
+      "SUBTITLE": "एक ही एंडपॉइंट से {modelCount}+ OpenAI, Anthropic और Gemini मॉडलों से जुड़ें। :free मॉडलों के साथ मुफ़्त शुरू करें या बिना एक्सपायरी वाले क्रेडिट से प्रति-टोकन भुगतान करें।",
       "CTA_PRIMARY": "शुरू करें",
       "CTA_SECONDARY": "मॉडल देखें",
       "SEO_HEADING": "हर AI मॉडल के लिए एक API कुंजी, मुफ़्त मॉडल शामिल",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "TITLE_END": "।",
+      "SUBTITLE_COLD": "एक ही एंडपॉइंट से OpenAI, Anthropic और Gemini मॉडलों से जुड़ें। :free मॉडलों के साथ मुफ़्त शुरू करें या बिना एक्सपायरी वाले क्रेडिट से प्रति-टोकन भुगतान करें।",
+      "ENDPOINT_LABEL": "API बेस",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

@@ -83,8 +83,8 @@ export function FeaturedPricingSection(props: {
 
   const models = useMemo(
     () =>
-      ((browse.data?.models ??
-        []) as ModelWithPublicPricing<PricingCatalogModel>[]),
+      (browse.data?.models ??
+        []) as ModelWithPublicPricing<PricingCatalogModel>[],
     [browse.data?.models],
   );
 
@@ -157,22 +157,25 @@ export function FeaturedPricingSection(props: {
 
   return (
     <section
-      className={cn("matrix-rule matrix-surface relative z-10 py-16 lg:py-24", props.className)}
+      className={cn(
+        "matrix-rule matrix-surface relative z-10 py-16 lg:py-24",
+        props.className,
+      )}
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-3">
+        <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-2">
             <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
               {t("HOME.PRICING_PREVIEW.KICKER")}
             </span>
-            <h2 className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+            <h2 className="font-display text-foreground text-2xl leading-[1.15] font-bold tracking-tight sm:text-3xl">
               {t("HOME.PRICING_PREVIEW.TITLE")}
             </h2>
-            <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary) sm:text-base">
+            <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
               {t("HOME.PRICING_PREVIEW.SUBTITLE")}
             </p>
           </div>
-          <span className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+          <span className="text-muted-foreground font-mono text-[11px] tracking-[0.12em] uppercase">
             USD / 1M Tokens
           </span>
         </div>
@@ -181,7 +184,7 @@ export function FeaturedPricingSection(props: {
           <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="matrix-hud-card p-5">
               <div className="mb-2 flex items-center justify-between">
-                <h3 className="font-display text-base font-bold text-foreground">
+                <h3 className="font-display text-foreground text-base font-bold">
                   {t("HOME.PRICING_PREVIEW.FREE_TITLE")}
                 </h3>
                 <span className="rounded-[2px] bg-(--wm-free-bg) px-1.5 py-0.5 font-mono text-[10px] font-semibold text-(--wm-free-text)">
@@ -194,7 +197,7 @@ export function FeaturedPricingSection(props: {
             </div>
             <div className="matrix-hud-card p-5">
               <div className="mb-2 flex items-center justify-between">
-                <h3 className="font-display text-base font-bold text-foreground">
+                <h3 className="font-display text-foreground text-base font-bold">
                   {t("HOME.PRICING_PREVIEW.PAYG_TITLE")}
                 </h3>
                 <span className="font-mono text-[10px] tracking-wider text-(--mx-ink) uppercase">
@@ -207,7 +210,7 @@ export function FeaturedPricingSection(props: {
             </div>
             <div className="matrix-hud-card p-5">
               <div className="mb-2 flex items-center justify-between">
-                <h3 className="font-display text-base font-bold text-foreground">
+                <h3 className="font-display text-foreground text-base font-bold">
                   {t("HOME.PRICING_PREVIEW.TIERS_TITLE")}
                 </h3>
                 <span className="font-mono text-[10px] tracking-wider text-(--mx-ink) uppercase">
@@ -241,7 +244,7 @@ export function FeaturedPricingSection(props: {
                     "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-[2px] border px-3.5 py-2 font-mono text-xs transition-colors",
                     active
                       ? "border-(--mx-accent) bg-(--wm-free-bg) font-semibold text-(--wm-free-text)"
-                      : "border-border bg-card text-(--wm-text-secondary) hover:border-(--mx-line-strong) hover:text-foreground",
+                      : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
                   )}
                 >
                   <Icon name="gift" className="h-3.5 w-3.5" />
@@ -261,13 +264,15 @@ export function FeaturedPricingSection(props: {
                 className={cn(
                   "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-[2px] border px-3.5 py-2 font-mono text-xs transition-colors",
                   active
-                    ? "border-(--mx-accent) bg-(--mx-soft) font-semibold text-foreground"
-                    : "border-border bg-card text-(--wm-text-secondary) hover:border-(--mx-line-strong) hover:text-foreground",
+                    ? "text-foreground border-(--mx-accent) bg-(--mx-soft) font-semibold"
+                    : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
                 )}
               >
-                <span className={cn("h-1.5 w-1.5 rounded-full", meta.dotClass)} />
+                <span
+                  className={cn("h-1.5 w-1.5 rounded-full", meta.dotClass)}
+                />
                 <span>{t(meta.nameKey)}</span>
-                <span className="text-[10px] text-muted-foreground">{tab}</span>
+                <span className="text-muted-foreground text-[10px]">{tab}</span>
               </button>
             );
           })}
@@ -303,14 +308,14 @@ export function FeaturedPricingSection(props: {
                       <Link
                         href={modelHref(model.model_name, model.vendor)}
                         prefetch={false}
-                        className="truncate font-mono text-xs font-semibold text-foreground hover:text-(--mx-ink) sm:text-sm"
+                        className="text-foreground truncate font-mono text-xs font-semibold hover:text-(--mx-ink) sm:text-sm"
                       >
                         {model.model_name}
                       </Link>
                       <CopyButton
                         text={model.model_name}
                         iconSize="h-3 w-3"
-                        className="text-muted-foreground hover:text-(--mx-accent) flex size-6 shrink-0 items-center justify-center rounded-[2px] transition-colors"
+                        className="text-muted-foreground flex size-6 shrink-0 items-center justify-center rounded-[2px] transition-colors hover:text-(--mx-accent)"
                       />
                     </div>
                     <DiscountBadge
@@ -319,7 +324,7 @@ export function FeaturedPricingSection(props: {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
+                  <div className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
                     <span>{model.vendor}</span>
                     {ctx ? (
                       <>
@@ -333,7 +338,7 @@ export function FeaturedPricingSection(props: {
                     {resolved.tier && resolved.tier !== "free" && (
                       <>
                         <span>·</span>
-                        <span className="rounded-[2px] border border-border px-1 py-0.5 text-foreground/80">
+                        <span className="border-border text-foreground/80 rounded-[2px] border px-1 py-0.5">
                           {resolved.tier}
                         </span>
                       </>
@@ -345,7 +350,7 @@ export function FeaturedPricingSection(props: {
                   <div className="border-border mt-auto grid grid-cols-2 gap-3 border-t pt-3">
                     {isFixed ? (
                       <div className="col-span-2">
-                        <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                        <div className="text-muted-foreground mb-1 font-mono text-[10px] tracking-wider uppercase">
                           {t("MODELS.DETAIL.PRICING")}
                         </div>
                         <PriceCompareCell
@@ -364,7 +369,7 @@ export function FeaturedPricingSection(props: {
                     ) : (
                       <>
                         <div>
-                          <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                          <div className="text-muted-foreground mb-1 font-mono text-[10px] tracking-wider uppercase">
                             {t("MODELS.TABLE.INPUT")}
                           </div>
                           <PriceCompareCell
@@ -381,7 +386,7 @@ export function FeaturedPricingSection(props: {
                           />
                         </div>
                         <div>
-                          <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                          <div className="text-muted-foreground mb-1 font-mono text-[10px] tracking-wider uppercase">
                             {t("MODELS.TABLE.OUTPUT")}
                           </div>
                           <PriceCompareCell
@@ -404,7 +409,7 @@ export function FeaturedPricingSection(props: {
             })}
           </div>
         ) : (
-          <div className="matrix-hud-card p-6 text-center font-mono text-xs text-muted-foreground">
+          <div className="matrix-hud-card text-muted-foreground p-6 text-center font-mono text-xs">
             {t("HOME.PRICING_PREVIEW.EMPTY_FALLBACK")}
           </div>
         )}
@@ -415,7 +420,7 @@ export function FeaturedPricingSection(props: {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left font-mono text-xs">
                 <thead>
-                  <tr className="border-border bg-(--mx-bar) border-b text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                  <tr className="border-border text-muted-foreground border-b bg-(--mx-bar) text-[10px] tracking-[0.14em] uppercase">
                     <th className="px-4 py-3 font-medium">
                       {t("HOME.PRICING_PREVIEW.COL_MODEL")}
                     </th>
@@ -458,14 +463,14 @@ export function FeaturedPricingSection(props: {
                             <Link
                               href={modelHref(model.model_name, model.vendor)}
                               prefetch={false}
-                              className="max-w-60 truncate font-semibold text-foreground hover:text-(--mx-ink)"
+                              className="text-foreground max-w-60 truncate font-semibold hover:text-(--mx-ink)"
                             >
                               {model.model_name}
                             </Link>
                             <CopyButton
                               text={model.model_name}
                               iconSize="h-3 w-3"
-                              className="text-muted-foreground hover:text-(--mx-accent) flex size-5 shrink-0 items-center justify-center"
+                              className="text-muted-foreground flex size-5 shrink-0 items-center justify-center hover:text-(--mx-accent)"
                             />
                             <DiscountBadge
                               isFree={resolved.isFree}
@@ -473,7 +478,7 @@ export function FeaturedPricingSection(props: {
                             />
                           </div>
                         </td>
-                        <td className="px-3 py-3 text-right text-muted-foreground tabular-nums">
+                        <td className="text-muted-foreground px-3 py-3 text-right tabular-nums">
                           {formatTokenCount(ctx, locale)}
                         </td>
                         <td className="px-3 py-3 text-right">
@@ -506,7 +511,7 @@ export function FeaturedPricingSection(props: {
                             isFree={resolved.isFree}
                           />
                         </td>
-                        <td className="px-3 py-3 text-right text-muted-foreground tabular-nums">
+                        <td className="text-muted-foreground px-3 py-3 text-right tabular-nums">
                           {resolved.cacheRead != null && resolved.cacheRead > 0
                             ? formatPrice(resolved.cacheRead)
                             : "-"}
@@ -530,7 +535,7 @@ export function FeaturedPricingSection(props: {
         )}
 
         <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="max-w-2xl font-sans text-xs leading-relaxed text-muted-foreground">
+          <p className="text-muted-foreground max-w-2xl font-sans text-xs leading-relaxed">
             {t("HOME.PRICING_PREVIEW.TABLE_NOTE")}
           </p>
           <Link

@@ -34,15 +34,15 @@
   "HOME": {
     "HERO": {
       "BADGE": "הנתב פעיל",
-      "TITLE_LINE1": "הכול במקום אחד",
-      "TITLE_ROTATE": "API,צ'אט,דמויות,סיפורים,קוד,אינטליגנציה",
-      "SUBTITLE": "{appName} מחבר אתכם ליותר מ-{modelCount} מודלי AI דרך מפתח אחד. בנו אפליקציות והריצו סוכנים איתו, או דלגו על ההגדרה ושוחחו עם דמויות ממש כאן באתר. אותו מפתח, אותה מהירות, אותו מחיר.",
+      "TITLE_LINE1": "שער AI רב-פרוטוקולי",
+      "TITLE_ROTATE": "שער AI,נתב מודלים,API לסוכנים,מודלים חינמיים",
+      "SUBTITLE": "גישה ל-{modelCount}+ מודלים של OpenAI, Anthropic ו-Gemini דרך נקודת קצה אחת. התחילו בחינם עם מודלי :free או שלמו לפי שימוש עם יתרה ללא תפוגה.",
       "CTA_PRIMARY": "התחל עכשיו",
       "CTA_SECONDARY": "צפייה במודלים",
       "SEO_HEADING": "מפתח API אחד לכל מודל AI, כולל מודלים חינמיים",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "גישה למודלים של OpenAI, Anthropic ו-Gemini דרך נקודת קצה אחת. התחילו בחינם עם מודלי :free או שלמו לפי שימוש עם יתרה ללא תפוגה.",
+      "ENDPOINT_LABEL": "כתובת API",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

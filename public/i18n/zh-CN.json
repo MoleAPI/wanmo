@@ -33,16 +33,16 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "多协议路由在线 · OPENAI / ANTHROPIC / GEMINI / VERTEX",
-      "TITLE_LINE1": "一把密钥，路由全部",
-      "SUBTITLE": "通过单一端点原生接入 OpenAI、Anthropic、Gemini、Vertex 与 Imagen 等 {modelCount}+ 模型。开箱适配 Claude Code、Codex、Cursor 与 OpenCode；:free 模型零门槛起步，按量付费余额永不过期，四分组弹性路由让成本与稳定性可控可验证。",
-      "CTA_PRIMARY": "免费获取 API Key",
-      "CTA_SECONDARY": "查看模型与实时价格",
-      "TITLE_ROTATE": "模型,代码,智能体,多模态,协议,算力",
+      "BADGE": "路由在线 · OPENAI / ANTHROPIC / GEMINI",
+      "TITLE_LINE1": "统一多协议",
+      "SUBTITLE": "单一端点接入 {modelCount}+ 主流模型，原生支持 OpenAI、Anthropic 与 Gemini 协议。提供 :free 免费模型，按量计费余额永不过期。",
+      "CTA_PRIMARY": "获取 API Key",
+      "CTA_SECONDARY": "浏览模型",
+      "TITLE_ROTATE": "模型网关,推理接口,Agent 路由,免费模型",
       "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
-      "TITLE_END": "_",
-      "SUBTITLE_COLD": "通过单一端点原生接入 OpenAI、Anthropic、Gemini、Vertex 与 Imagen 主流模型。开箱适配 Claude Code、Codex、Cursor 与 OpenCode；:free 模型零门槛起步，按量付费余额永不过期，四分组弹性路由让成本与稳定性可控可验证。",
-      "ENDPOINT_LABEL": "默认端点",
+      "TITLE_END": "。",
+      "SUBTITLE_COLD": "单一端点接入主流大模型，原生支持 OpenAI、Anthropic 与 Gemini 协议。提供 :free 免费模型，按量计费余额永不过期。",
+      "ENDPOINT_LABEL": "API 端点",
       "ENDPOINT_HINT": "OpenAI 协议带 /v1 · Anthropic 协议填根域名（不带 /v1）"
     },
     "STATS": {
@@ -196,9 +196,9 @@
       "NO_CODE_CHAT_LINK": "打开聊天"
     },
     "CTA": {
-      "TITLE_1": "接入一次，",
-      "TITLE_2": "路由全部模型",
-      "SUBTITLE": "从 :free 免费模型零门槛验证，到四分组弹性路由承载生产流量——只需一把密钥。",
+      "TITLE_1": "统一端点，",
+      "TITLE_2": "即刻接入",
+      "SUBTITLE": "先用 :free 免费模型零成本联调，再按实际 Token 用量弹性扩展。",
       "PRIMARY": "创建 API Key",
       "SECONDARY": "浏览接入指南",
       "CHAT": "打开聊天",
@@ -277,7 +277,7 @@
     "PRICING_PREVIEW": {
       "KICKER": "TRANSPARENT BILLING // 透明计费",
       "TITLE": "从免费起步，按实际 Token 付费，按分组掌控成本",
-      "SUBTITLE": "没有强制月租，没有月底清零。按公开分组实时展示费率，并与标准基准价或经核验的官方指导价清晰对照，每一笔请求走了哪条通道、花了多少钱都可核验。",
+      "SUBTITLE": "无强制月租、余额不过期。按公开路由分组实时同步目录费率。",
       "FREE_TITLE": ":free 免费档",
       "FREE_DESC": "模型名后加 :free 即可零成本调用，仅路由至免费上游，绝不扣减付费余额。适合原型验证与接口联调，注册即用，无需绑卡。",
       "PAYG_TITLE": "按量计费（Pay-as-You-Go）",
@@ -294,7 +294,7 @@
     "PROTOCOLS": {
       "KICKER": "PROTOCOLS & CLIENTS // 多协议直连",
       "TITLE": "原生多协议，直连你的主力开发工具",
-      "SUBTITLE": "不必重写现有 SDK，也不必为不同模型维护多套密钥。按客户端习惯选择对应协议端点，两行配置即可跑通。"
+      "SUBTITLE": "无需重写现有 SDK，填入对应协议端点即可直连。"
     },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",

@@ -33,16 +33,16 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ルーター稼働中",
-      "TITLE_LINE1": "統合された",
-      "SUBTITLE": "{appName} は、ひとつの鍵であなたを {modelCount}以上のAIモデルにつなぎます。それでアプリを作りエージェントを動かすもよし、セットアップを省いてこのサイト上で直接キャラクターとチャットするもよし。同じ鍵、同じ速度、同じ価格。",
+      "BADGE": "ルーター稼働中 · OPENAI / ANTHROPIC / GEMINI",
+      "TITLE_LINE1": "統合マルチプロトコル",
+      "SUBTITLE": "単一エンドポイントから {modelCount}+ の OpenAI・Anthropic・Gemini モデルへ接続。:free 無料モデルと無期限の従量課金に対応。",
       "CTA_PRIMARY": "はじめる",
       "CTA_SECONDARY": "モデルを見る",
-      "TITLE_ROTATE": "API,チャット,キャラクター,ストーリー,コード,知能",
+      "TITLE_ROTATE": "AIゲートウェイ,モデルルーター,Agent API,無料モデル",
       "SEO_HEADING": "すべてのAIモデルに使える1つのAPIキー、無料モデル付き",
       "TITLE_END": "。",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "単一エンドポイントから OpenAI・Anthropic・Gemini の主要モデルへ接続。:free 無料モデルと無期限の従量課金に対応。",
+      "ENDPOINT_LABEL": "API エンドポイント",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

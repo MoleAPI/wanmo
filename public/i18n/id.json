@@ -34,14 +34,14 @@
   "HOME": {
     "HERO": {
       "BADGE": "Router Online",
-      "TITLE_LINE1": "SEMUA DALAM SATU",
-      "TITLE_ROTATE": "API,OBROLAN,KARAKTER,CERITA,KODE,KECERDASAN",
-      "SUBTITLE": "{appName} menghubungkan Anda ke {modelCount}+ model AI melalui satu kunci. Bangun aplikasi dan jalankan agen dengannya, atau lewati pengaturan dan mengobrol dengan karakter langsung di situs ini. Kunci sama, kecepatan sama, harga sama.",
+      "TITLE_LINE1": "Gateway AI Multiprotokol",
+      "TITLE_ROTATE": "Gateway AI,Router Model,API Agen,Model Gratis",
+      "SUBTITLE": "Akses {modelCount}+ model OpenAI, Anthropic, dan Gemini dari satu endpoint. Mulai gratis dengan model :free atau bayar per token tanpa masa kedaluwarsa.",
       "CTA_PRIMARY": "Mulai",
       "CTA_SECONDARY": "Lihat Model",
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "SUBTITLE_COLD": "Akses model OpenAI, Anthropic, dan Gemini dari satu endpoint. Mulai gratis dengan model :free atau bayar per token tanpa masa kedaluwarsa.",
       "ENDPOINT_LABEL": "API BASE",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },

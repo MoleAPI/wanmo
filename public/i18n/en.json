@@ -33,15 +33,15 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "MULTI-PROTOCOL GATEWAY ONLINE · OPENAI / ANTHROPIC / GEMINI / VERTEX",
-      "TITLE_LINE1": "ONE KEY. ROUTE EVERY",
-      "TITLE_ROTATE": "MODEL,CODEBASE,AGENT,MODALITY,PROTOCOL,WORKLOAD",
-      "SUBTITLE": "Connect to {modelCount}+ models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "CTA_PRIMARY": "Get Free API Key",
-      "CTA_SECONDARY": "Explore Models & Pricing",
+      "BADGE": "ROUTER ONLINE · OPENAI / ANTHROPIC / GEMINI",
+      "TITLE_LINE1": "Unified Multi-Protocol",
+      "TITLE_ROTATE": "AI Gateway,Model Router,Agent API,Free Models",
+      "SUBTITLE": "Access {modelCount}+ models across OpenAI, Anthropic, and Gemini from one endpoint. Start on :free models at $0, or pay per token with non-expiring credit.",
+      "CTA_PRIMARY": "Get API Key",
+      "CTA_SECONDARY": "Browse Models",
       "SEO_HEADING": "Unified multi-protocol AI model gateway for developers and coding agents",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
+      "SUBTITLE_COLD": "Access OpenAI, Anthropic, Gemini, and open-weight models from one endpoint. Start on :free models at $0, or pay per token with non-expiring credit.",
       "ENDPOINT_LABEL": "API BASE",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
@@ -218,9 +218,9 @@
       "NO_CODE_CHAT_LINK": "Open the chat"
     },
     "CTA": {
-      "TITLE_1": "Wire once.",
-      "TITLE_2": "Route every model",
-      "SUBTITLE": "Start free on :free models, scale on four transparent routing tiers—all behind one API key.",
+      "TITLE_1": "One endpoint.",
+      "TITLE_2": "Ready to ship",
+      "SUBTITLE": "Prototype on :free models with zero setup, then scale per token as needed.",
       "PRIMARY": "Create API Key",
       "SECONDARY": "Browse Setup Guides",
       "CHAT": "Open Chat",
@@ -277,7 +277,7 @@
     "PRICING_PREVIEW": {
       "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
       "TITLE": "Start free. Pay per token. Control cost by route.",
-      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "SUBTITLE": "No monthly lock-in and no expiring credits. Live per-token rates synced across routing groups.",
       "FREE_TITLE": ":free Tier",
       "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
       "PAYG_TITLE": "Pay-as-You-Go",
@@ -294,7 +294,7 @@
     "PROTOCOLS": {
       "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
       "TITLE": "Native protocols. Ready for your daily stack.",
-      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+      "SUBTITLE": "Keep your existing SDKs and tools—point to the matching protocol endpoint in two lines."
     },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",

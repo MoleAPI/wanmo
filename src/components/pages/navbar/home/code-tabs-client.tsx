@@ -42,7 +42,7 @@ export function CodeTabsClient(props: {
         <div
           role="tablist"
           aria-label="Quick Start Integrations"
-          className="border-border bg-(--mx-bar) flex items-center gap-1 overflow-x-auto border-b px-2 pt-2"
+          className="border-border flex items-center gap-1 overflow-x-auto border-b bg-(--mx-bar) px-2 pt-2"
         >
           {props.tabs.map((tab, idx) => {
             const selected = tab.id === activeTab?.id;
@@ -63,8 +63,8 @@ export function CodeTabsClient(props: {
                 className={cn(
                   "min-h-9 shrink-0 rounded-t-[2px] border-b-2 px-3 py-1.5 text-xs transition-colors",
                   selected
-                    ? "border-(--mx-accent) bg-card font-semibold text-(--mx-accent)"
-                    : "border-transparent text-(--wm-text-secondary) hover:text-foreground",
+                    ? "bg-card border-(--mx-accent) font-semibold text-(--mx-accent)"
+                    : "hover:text-foreground border-transparent text-(--wm-text-secondary)",
                 )}
               >
                 {tab.label}
@@ -103,9 +103,9 @@ export function CodeTabsClient(props: {
         )}
       </div>
 
-      {/* Agent llms.txt one-click prompt card */}
-      <div className="matrix-hud-card p-4 sm:p-5">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+      {/* Compact Agent llms.txt bar */}
+      <div className="matrix-hud-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="matrix-kicker font-mono text-[10px] tracking-[0.16em] uppercase">
             {t("HOME.AGENT_PROMPT.KICKER")}
           </span>
@@ -113,29 +113,16 @@ export function CodeTabsClient(props: {
             href="/llms.txt"
             target="_blank"
             rel="noopener noreferrer"
-            className="matrix-link inline-flex items-center gap-1 font-mono text-[11px]"
+            className="matrix-link inline-flex items-center gap-1 font-mono text-xs"
           >
             <span>{t("HOME.AGENT_PROMPT.CTA_VIEW")}</span>
             <Icon name="external-link" className="h-3 w-3" />
           </a>
         </div>
-        <h3 className="font-display text-sm font-bold text-foreground sm:text-base">
-          {t("HOME.AGENT_PROMPT.TITLE")}
-        </h3>
-        <p className="mt-1 font-sans text-xs leading-relaxed text-(--wm-text-secondary)">
-          {t("HOME.AGENT_PROMPT.DESC")}
-        </p>
-        <div className="border-border bg-background/80 mt-3 flex flex-col gap-3 rounded-[2px] border p-3 sm:flex-row sm:items-center sm:justify-between">
-          <code className="font-mono text-[11px] leading-relaxed text-foreground">
-            {props.agentPrompt}
-          </code>
-          <div className="shrink-0">
-            <CopyButton
-              text={props.agentPrompt}
-              label={t("HOME.AGENT_PROMPT.CTA_COPY")}
-            />
-          </div>
-        </div>
+        <CopyButton
+          text={props.agentPrompt}
+          label={t("HOME.AGENT_PROMPT.CTA_COPY")}
+        />
       </div>
     </div>
   );

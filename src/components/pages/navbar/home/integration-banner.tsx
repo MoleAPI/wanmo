@@ -68,14 +68,14 @@ export async function IntegrationBanner() {
   const t = await getTranslations();
 
   return (
-    <section className="matrix-rule relative z-10 py-16 lg:py-24">
+    <section className="matrix-rule relative z-10 py-12 lg:py-16">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-2">
             <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
               {t("HOME.CLIENTS.KICKER")}
             </span>
-            <h2 className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 className="font-display text-foreground text-2xl leading-[1.15] font-bold tracking-tight sm:text-3xl">
               {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}
             </h2>
             <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
@@ -116,7 +116,7 @@ export async function IntegrationBanner() {
                     <Icon name={client.icon} className="matrix-ink h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="font-display text-base font-bold text-foreground">
+                    <h3 className="font-display text-foreground text-base font-bold">
                       {client.name}
                     </h3>
                     <span className="font-mono text-[10px] tracking-wider text-(--mx-ink)">
@@ -126,7 +126,7 @@ export async function IntegrationBanner() {
                 </div>
                 <span
                   aria-hidden
-                  className="font-mono text-[10px] tracking-widest text-muted-foreground"
+                  className="text-muted-foreground font-mono text-[10px] tracking-widest"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>

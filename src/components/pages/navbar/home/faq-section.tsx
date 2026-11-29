@@ -28,27 +28,23 @@ export async function FaqSection() {
   }));
 
   return (
-    <section className="matrix-rule matrix-surface relative z-10 py-16 lg:py-24">
+    <section className="matrix-rule matrix-surface relative z-10 py-12 lg:py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <JsonLd id="home-faq" data={buildFAQPageSchema(entries)} />
 
-        <div className="mb-8 space-y-2">
+        <div className="mb-6 space-y-2">
           <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
             FAQ // DIRECT ANSWERS
           </span>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <h2 className="font-display text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
             {t("HOME.FAQ.TITLE", APP_VALUES)}
           </h2>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {entries.map((entry, idx) => (
-            <details
-              key={entry.question}
-              open={idx < 2}
-              className="matrix-hud-card group"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-sans text-sm font-semibold text-foreground sm:text-base [&::-webkit-details-marker]:hidden">
+            <details key={entry.question} className="matrix-hud-card group">
+              <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-sans text-sm font-semibold sm:text-base [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start gap-3">
                   <span
                     aria-hidden

@@ -33,16 +33,16 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "라우터 온라인",
-      "TITLE_LINE1": "통합",
-      "TITLE_ROTATE": "API,채팅,캐릭터,스토리,코드,지능",
-      "SUBTITLE": "{appName}은(는) 하나의 키로 당신을 {modelCount}개 이상의 AI 모델에 연결합니다. 그것으로 앱을 만들고 에이전트를 돌리거나, 설정을 건너뛰고 이 사이트에서 바로 캐릭터와 채팅하세요. 같은 키, 같은 속도, 같은 가격.",
+      "BADGE": "라우터 온라인 · OPENAI / ANTHROPIC / GEMINI",
+      "TITLE_LINE1": "통합 멀티 프로토콜",
+      "TITLE_ROTATE": "AI 게이트웨이,모델 라우터,에이전트 API,무료 모델",
+      "SUBTITLE": "단일 엔드포인트로 {modelCount}+개의 OpenAI, Anthropic, Gemini 모델을 연결합니다. :free 무료 모델과 만료 없는 종량제를 지원합니다.",
       "CTA_PRIMARY": "시작하기",
       "CTA_SECONDARY": "모델 보기",
       "SEO_HEADING": "모든 AI 모델을 위한 하나의 API 키, 무료 모델 포함",
       "TITLE_END": ".",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "단일 엔드포인트로 OpenAI, Anthropic, Gemini 주요 모델을 연결합니다. :free 무료 모델과 만료 없는 종량제를 지원합니다.",
+      "ENDPOINT_LABEL": "API 엔드포인트",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {

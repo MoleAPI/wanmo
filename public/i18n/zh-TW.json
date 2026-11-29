@@ -33,16 +33,16 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "路由器在線",
-      "TITLE_LINE1": "統一",
-      "SUBTITLE": "{appName} 用一把金鑰，把你連接到 {modelCount}+ 個 AI 模型。用它來建構應用、執行代理，或者跳過設定，直接在本站與角色聊天。同一把金鑰，同樣的速度，同樣的價格。",
-      "CTA_PRIMARY": "立即開始",
-      "CTA_SECONDARY": "查看模型",
-      "TITLE_ROTATE": "API,聊天,角色,故事,程式碼,智慧",
+      "BADGE": "路由在線 · OPENAI / ANTHROPIC / GEMINI",
+      "TITLE_LINE1": "統一多協議",
+      "SUBTITLE": "單一端點接入 {modelCount}+ 主流模型，原生支援 OpenAI、Anthropic 與 Gemini 協議。提供 :free 免費模型，按量計費餘額永不過期。",
+      "CTA_PRIMARY": "取得 API Key",
+      "CTA_SECONDARY": "瀏覽模型",
+      "TITLE_ROTATE": "模型閘道,推理介面,Agent 路由,免費模型",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
       "TITLE_END": "。",
-      "SUBTITLE_COLD": "Connect to flagship models across OpenAI, Anthropic, Gemini, Vertex, and Imagen through one unified gateway. Ready out of the box for Claude Code, Codex, Cursor, and OpenCode. Start on :free models with zero commitment, scale with non-expiring pay-as-you-go credit, and route across four transparent pricing tiers.",
-      "ENDPOINT_LABEL": "API BASE",
+      "SUBTITLE_COLD": "單一端點接入主流大模型，原生支援 OpenAI、Anthropic 與 Gemini 協議。提供 :free 免費模型，按量計費餘額永不過期。",
+      "ENDPOINT_LABEL": "API 端點",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
     },
     "STATS": {
@@ -196,9 +196,9 @@
       "NO_CODE_CHAT_LINK": "開啟聊天"
     },
     "CTA": {
-      "TITLE_1": "準備好",
-      "TITLE_2": "連接",
-      "SUBTITLE": "每一個 AI 模型，一把金鑰。建構、聊天、寫程式或說故事，由你決定。",
+      "TITLE_1": "統一端點，",
+      "TITLE_2": "即刻接入",
+      "SUBTITLE": "先用 :free 免費模型零成本聯調，再按實際 Token 用量彈性擴展。",
       "PRIMARY": "開始使用",
       "SECONDARY": "查看整合",
       "CHAT": "開啟聊天",
@@ -277,7 +277,7 @@
     "PRICING_PREVIEW": {
       "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
       "TITLE": "Start free. Pay per token. Control cost by route.",
-      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "SUBTITLE": "無強制月租、餘額不過期。按公開路由分組即時同步目錄費率。",
       "FREE_TITLE": ":free Tier",
       "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
       "PAYG_TITLE": "Pay-as-You-Go",
@@ -294,7 +294,7 @@
     "PROTOCOLS": {
       "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
       "TITLE": "Native protocols. Ready for your daily stack.",
-      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
+      "SUBTITLE": "無需改寫現有 SDK，填入對應協議端點即可直連。"
     },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",
