@@ -57,6 +57,9 @@ type ModelSelectorProps = {
   group: string | null;
   onGroupChange: (group: string | null) => void;
   bestDeal?: { active: boolean; onOpen: () => void };
+  /** Controlled open state, for callers that open the picker from elsewhere. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 type CustomProvider = NonNullable<
@@ -352,7 +355,12 @@ function GroupSubmenu(props: {
 export function ModelSelector(props: ModelSelectorProps) {
   const t = useTranslations();
   const loginRedirect = useLoginRedirect();
-  const [open, setOpen] = useState(false);
+  const [localOpen, setLocalOpen] = useState(false);
+  const open = props.open ?? localOpen;
+  const setOpen = (next: boolean) => {
+    setLocalOpen(next);
+    props.onOpenChange?.(next);
+  };
   const [typeFilter, setTypeFilter] = useState<string | null>(null);
   // Kept across close: picking a model closes the popover, and comparing
   // several models of one family otherwise means retyping the query each time.

@@ -50,7 +50,7 @@ export async function HeroSection() {
               icon={<Icon name="zap" className="h-3.5 w-3.5" />}
             />
             <Link
-              href="/models"
+              href="/pricing"
               className="matrix-cta-ghost group inline-flex h-10 items-center justify-center gap-2 px-5 font-bold tracking-[0.12em] uppercase"
             >
               <span>{t("HOME.HERO.CTA_SECONDARY")}</span>
@@ -64,7 +64,7 @@ export async function HeroSection() {
               className="matrix-link inline-flex h-10 items-center gap-1.5 px-2 font-medium"
             >
               <Icon name="message-circle" className="h-3.5 w-3.5" />
-              <span>{t("HOME.CHAT.CTA_OPEN")}</span>
+              <span>{t("HOME.HERO.CTA_WORKSPACE")}</span>
             </Link>
           </div>
         </div>

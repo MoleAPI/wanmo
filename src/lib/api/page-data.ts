@@ -21,6 +21,19 @@ export async function getCachedFreeChatModels(limit?: number) {
   return limit == null ? free : free.slice(0, limit);
 }
 
+// Newest paid chat models, for marketing mocks that must not show :free ids.
+export async function getCachedPaidChatModels(limit: number) {
+  const catalog = await getCatalog();
+  return catalog.models
+    .filter((m) => !m.is_free && m.chat && m.type === "text")
+    .sort((a, b) => {
+      const diff = b.release_ts - a.release_ts;
+      return diff !== 0 ? diff : a.model_name.localeCompare(b.model_name);
+    })
+    .slice(0, limit)
+    .map((m) => ({ name: m.model_name, vendor: m.vendor || m.model_name }));
+}
+
 // Only the full catalog carries metadata; models without a known window are left out.
 export async function getModelTokenLimits(names: string[]) {
   const catalog = await getCatalog(true);

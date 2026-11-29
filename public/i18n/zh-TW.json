@@ -24,7 +24,7 @@
     "BLOG": "部落格",
     "DASHBOARD": "儀表板",
     "LOG_IN": "登入",
-    "CHAT": "對話",
+    "CHAT": "工作台",
     "IMAGE": "圖像",
     "STATUS": "狀態",
     "LANGUAGE": "語言",
@@ -33,17 +33,18 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "路由在線 · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "統一多協議",
-      "SUBTITLE": "單一端點接入 {modelCount}+ 主流模型，原生支援 OpenAI、Anthropic 與 Gemini 協議。提供 :free 免費模型，按量計費餘額永不過期。",
+      "BADGE": "路由上線 · OPENAI / ANTHROPIC / GEMINI",
+      "TITLE_LINE1": "生產級模型閘道，服務於",
+      "SUBTITLE": "{modelCount}+ 模型，原生 OpenAI / Anthropic / Gemini 協定。多上游自動切換，單 Key 預算上限，價格對照官方公開價。",
       "CTA_PRIMARY": "取得 API Key",
-      "CTA_SECONDARY": "瀏覽模型",
-      "TITLE_ROTATE": "模型閘道,推理介面,Agent 路由,免費模型",
+      "CTA_SECONDARY": "查看方案",
+      "TITLE_ROTATE": "Claude Code,Codex,Cursor,你的 Agent",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
       "TITLE_END": "。",
-      "SUBTITLE_COLD": "單一端點接入主流大模型，原生支援 OpenAI、Anthropic 與 Gemini 協議。提供 :free 免費模型，按量計費餘額永不過期。",
+      "SUBTITLE_COLD": "原生 OpenAI / Anthropic / Gemini 協定。多上游自動切換，單 Key 預算上限，價格對照官方公開價。",
       "ENDPOINT_LABEL": "API 端點",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
+      "CTA_WORKSPACE": "開啟工作台"
     },
     "STATS": {
       "MODELS": "模型",
@@ -59,8 +60,8 @@
       "INDICATOR": {
         "GLOBAL": "可路由",
         "INTEGRATED": "上游節點",
-        "FREE": "無需費用",
-        "PAID": "按量計費"
+        "FREE": "評估用",
+        "PAID": "生產可用"
       }
     },
     "TICKER": {
@@ -116,30 +117,7 @@
       "LABEL": "價格"
     },
     "CHAT": {
-      "BADGE": "內建聊天",
-      "TITLE_1": "不只是一個 API。",
-      "TITLE_2": "也是一個聊天用戶端。",
-      "DESCRIPTION": "打開就能聊。免費模型已經接好，無需註冊、無需鑰匙、無需設定。挑一個角色或匯入你自己的，聊天紀錄留在你的瀏覽器裡。",
-      "CARD1": {
-        "TITLE": "免設定",
-        "DESC": "免費模型在後端接好。打開就聊，無需帳戶。"
-      },
-      "CARD2": {
-        "TITLE": "角色",
-        "DESC": "內建人設、預設、提示詞範本和 SillyTavern 卡片匯入。"
-      },
-      "CARD3": {
-        "TITLE": "私密與 BYOK",
-        "DESC": "對話存在你的瀏覽器裡，絕不在我們的伺服器上。也可接入你自己的 OpenAI 相容端點與金鑰，直接從瀏覽器發起。"
-      },
-      "CARD4": {
-        "TITLE": "角色聊天",
-        "DESC": "世界書、群聊、滑動重生成，還有一個真正的角色聊天引擎，而不是玩具盒。"
-      },
-      "CTA_OPEN": "開啟聊天",
-      "CTA_CONNECT": "接入你的用戶端",
       "MOCK": {
-        "MODEL": "免費",
         "MSG_AI": "報到，新兵。收好裝備，十秒後躍遷。",
         "INPUT": "輸入訊息...",
         "NEW_CHAT": "新增聊天",
@@ -150,7 +128,7 @@
         "TOKENS": "輸入 {in} ／ 輸出 {out}",
         "MENU_LABEL": "角色聊天",
         "MSG_AI_2": "坩堝燒得正好。幫我把那個小瓶遞過來，好嗎？",
-        "MSG_AI_3": "歡迎回來！還是老樣子，燕麥拿鐵多加奶泡？",
+        "MSG_AI_3": "歡迎回來。還是老樣子，燕麥拿鐵多加奶泡？",
         "NEW_CHAT_EMPTY": "開始新的對話……",
         "DEMO_USER": "艦長，說說你自己吧。",
         "DEMO_AI": "埃拉拉·沃斯艦長，在深空闖蕩了十五年。緊跟著我，你就能平安回家。",
@@ -191,21 +169,21 @@
       "FEATURE_1": "OpenAI 相容端點",
       "FEATURE_2": "供應商自動容錯",
       "FEATURE_3": "多協定支援",
-      "FEATURE_4": "無需程式碼，在站內聊天",
+      "FEATURE_4": "單 Key 預算上限 · X-Group 通道固定",
       "READ_DOCS": "閱讀完整 API 文件",
       "NO_CODE_CHAT_LINK": "開啟聊天"
     },
     "CTA": {
-      "TITLE_1": "統一端點，",
-      "TITLE_2": "即刻接入",
-      "SUBTITLE": "先用 :free 免費模型零成本聯調，再按實際 Token 用量彈性擴展。",
-      "PRIMARY": "開始使用",
+      "TITLE_1": "用 {appName}",
+      "TITLE_2": "上線",
+      "SUBTITLE": "一把 Key，涵蓋團隊生產環境的全部模型。",
+      "PRIMARY": "取得 API Key",
       "SECONDARY": "查看整合",
       "CHAT": "開啟聊天",
       "DISCORD": "Discord",
-      "TITLE_END": "？",
-      "PRICING": "Inspect Live Pricing",
-      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
+      "TITLE_END": "。",
+      "PRICING": "查看方案",
+      "FOOTNOTE": "餘額永不過期 · 失敗不扣費 · 隨時取消"
     },
     "META": {
       "TITLE": "{appName}：免費 Janitor AI 代理，一組金鑰通用所有 AI 模型",
@@ -236,26 +214,22 @@
     },
     "FAQ": {
       "TITLE": "關於 {appName} 的常見問題",
-      "Q1": "{appName} 是免費的嗎？",
-      "A1": "是的。所有以 :free 結尾的模型都免費，每個模型每分鐘約可請求一次。付費模型依用量計費，最低儲值 $1，餘額永不過期。開始使用不需要信用卡。",
-      "Q2": "{appName} 安全嗎？",
-      "A2": "{appName} 聊天應用程式中的對話儲存在你的瀏覽器裡，而不是我們的伺服器上。部分供應商會保留輸入或用來訓練模型；對於這些供應商，在任何請求送達之前，你會看到提示，或對每個供應商同意一次。所有程式碼皆為開源。",
-      "Q3": "如何在 Janitor AI 使用 {appName}？",
-      "A3": "建立 API 金鑰，在 Janitor AI 的 Proxy URL 貼上 {apiUrl}/v1/chat/completions，選擇免費模型，然後強制重新整理頁面。Janitor AI 指南會逐一說明每個欄位。",
-      "Q4": "{appName} 掛了嗎？",
-      "A4": "通常沒有：某個免費模型不再回應時，代表該模型的所有供應商正忙碌中，會持續幾分鐘。請改用其他免費模型，或查看狀態頁面，即時顯示每個模型的狀態。",
-      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
-      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
-      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
-      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
-      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
-      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
-      "Q8": "What happens if an upstream provider rate-limits or goes down?",
-      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
-      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
-      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
-      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
-      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+      "Q1": "{appName} 是什麼？和直接呼叫廠商 API 有什麼區別？",
+      "A1": "{appName} 是一個模型閘道，用一把 API Key 和一份餘額接入 OpenAI、Anthropic、Gemini 等模型。原生協定、依模型自動切換上游、單 Key 預算上限，無需分別維護各家帳號。",
+      "Q2": "如何接入 Claude Code、Codex 或 Cursor？",
+      "A2": "建立 Key 後，Claude Code 設定 ANTHROPIC_BASE_URL={apiUrl}（不帶 /v1），Codex、Cursor 等 OpenAI 相容用戶端使用 {apiUrl}/v1。完整步驟見 /docs/integrations。",
+      "Q3": "如何計費？",
+      "A3": "可選方案取得週期補充的額度，也可按量儲值，餘額永不過期。每次呼叫依通道費率按 Token 結算，失敗請求不扣費。",
+      "Q4": "方案額度用完會怎樣？",
+      "A4": "自動改用帳戶餘額繼續呼叫，對話不中斷。建議保留少量餘額或開啟餘額提醒。",
+      "Q5": "什麼是路由通道（default、discount、relay、temp）？",
+      "A5": "同一模型最多由四條公開通道提供，從官方費率直連到更低倍率的規模與彈性通道。Key 預設 auto 路由，也可依 Key 固定通道或價格區間，或在單次請求中傳送 X-Group。",
+      "Q6": "如何確認模型沒有被偷換或靜默降級？",
+      "A6": "每筆呼叫日誌都記錄實際命中的模型 ID 與通道。開源的模型檢測器（/ai-api-model-tester）可在瀏覽器中校驗模型身分、推理簽章與 Token 計數。",
+      "Q7": "我的提示詞和程式碼會被用於訓練嗎？",
+      "A7": "{appName} 絕不使用或出售你的提示詞、程式碼與補全內容。目錄逐一標註各上游的資料政策，並支援事前同意與攔截可能訓練的上游。",
+      "Q8": "如何防止 Agent 超額消費？",
+      "A8": "為每個專案或 Agent 簽發獨立 Key 並設定預算上限，隨時查看按請求的 Token 明細。退款條款見退款政策（/refund），或聯絡 {supportEmail}。"
     },
     "TERMINAL": {
       "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
@@ -275,9 +249,9 @@
       "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
     },
     "PRICING_PREVIEW": {
-      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
-      "TITLE": "Start free. Pay per token. Control cost by route.",
-      "SUBTITLE": "無強制月租、餘額不過期。按公開路由分組即時同步目錄費率。",
+      "KICKER": "// 即時價格",
+      "TITLE": "逐項對照官方公開價。",
+      "SUBTITLE": "已核驗的劃線價直接連結至廠商官方頁面。",
       "FREE_TITLE": ":free Tier",
       "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
       "PAYG_TITLE": "Pay-as-You-Go",
@@ -289,7 +263,8 @@
       "COL_CACHE": "Cache Read",
       "COL_POLICY": "Data Policy",
       "CTA_ALL": "View Full Live Pricing",
-      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates.",
+      "UPDATED": "價格即時更新 · 最近變更 {date}"
     },
     "PROTOCOLS": {
       "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
@@ -326,9 +301,36 @@
       "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
       "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
       "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
-      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "CHERRY_STUDIO_DESC": "新增 {appName} 為自訂供應商，一鍵拉取即時模型目錄，旗艦模型隨時切換。",
       "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
       "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
+    },
+    "FAILOVER": {
+      "KICKER": "// 路由",
+      "TITLE": "每個請求，都有第二條路。",
+      "SUBTITLE": "依模型在多條上游通道間自動切換，只計費一次。",
+      "P1": "失敗請求不扣費",
+      "P2": "{appName} 零訓練承諾",
+      "P3": "公開狀態頁與模型檢測器",
+      "LIVE": "即時 · 更新於{ago}",
+      "ILLUSTRATIVE": "示意",
+      "REROUTED": "已切換 {ms} · 只計費一次",
+      "LANES_UP": "{up}/{total} 條上游通道上線 · {model}"
+    },
+    "PLANS": {
+      "KICKER": "// 方案",
+      "COMPARE": "比較方案"
+    },
+    "WORKSPACE": {
+      "KICKER": "// AI 工作台",
+      "TITLE": "一個工作台，全部模型，你的 Agent。",
+      "PILLAR_CHAT": "多模型對話 · 對話中隨時切換",
+      "PILLAR_AGENT": "Agent 模式 · 規劃、檢索、執行、交付檔案",
+      "PILLAR_IMPORT": "預設與角色卡 · 拖入即匯入",
+      "PRIVACY": "對話僅保存在你的瀏覽器，伺服器不留副本。",
+      "CTA": "開啟工作台",
+      "CTA_IMPORT": "匯入預設或角色卡",
+      "MOCK_BADGE": "Agent"
     }
   },
   "MODELS": {
@@ -1645,73 +1647,58 @@
   },
   "PRICING": {
     "FEATURE": {
-      "CREDIT": "支付金額兩倍的 API 額度",
       "FREE_WAIT": "免費模型等待時間減少 {percent}%",
       "NO_FREE_WAIT": "免費模型請求之間無需等待",
       "FREE_WAIT_NOTE": "這解除的是我們這邊的限制，而非上游供應商的限制。免費模型執行在共享的上游免費額度上，仍可能繁忙、變慢或失敗；需要穩定性請使用付費模型。"
     },
     "CARD": {
-      "POPULAR": "熱門",
+      "POPULAR": "最受歡迎",
       "PER_MONTH": "／月",
       "PERIOD_DAY": "天",
       "PERIOD_WEEK": "週",
       "PERIOD_MONTH": "月",
-      "VALUE_HERO": "API 額度 / 月",
-      "VALUE_EXPLAIN": "支付 {paid}／月，獲得 {credit} API 額度。可用於任意模型。",
-      "DELIVERED": "每{period}補充 {amount}。",
-      "RESET_NOTE": "未用完的額度不會結轉到下一{period}。"
+      "PER_YEAR": "／年",
+      "CREDIT_LINE": "每月 {credit} 方案額度",
+      "CREDIT_TOOLTIP": "每{period}補充 {amount}，按每月 {count} 次計。",
+      "EQUIV": "≈ {model} 在 {lane} 通道 {tokens} 輸入 Token",
+      "EQUIV_TOOLTIP": "即時計算：{credit} ÷ {lane} 通道每百萬輸入 Token {rate}。費率會變動，此為估算而非額度承諾。",
+      "FOOT_REFILL": "每{period}補充",
+      "FOOT_ROLLOVER": "未用方案額度不結轉",
+      "FOOT_OVERFLOW": "超出走餘額"
     },
     "META": {
-      "TITLE": "{appName} 價格：免費模型、依用量付費與訂閱",
-      "DESCRIPTION": "所有 AI 模型價格簡單：免費模型、依用量付費，或更划算的訂閱。適用於你的程式碼、Claude Code、SillyTavern 和 RisuAI。",
-      "KEYWORDS": "AI API 價格，AI 訂閱，依 token 計費，AI 模型價格，便宜 AI API，實惠 AI，OpenAI 相容價格，多模型 API 價格"
+      "TITLE": "{appName} 定價：方案、按量儲值與路由通道",
+      "DESCRIPTION": "三檔方案額度用完自動轉餘額，按量儲值永不過期，四條路由通道對照官方公開價。失敗請求不扣費。",
+      "KEYWORDS": "AI API 價格，AI API 方案，Claude Code 方案，按 Token 付費，AI 模型價格，OpenAI 相容價格，多模型 API 價格"
     },
-    "TITLE": "AI API 價格",
-    "SUBTITLE": "無論你是在發布應用，還是在進行長時間的角色聊天工作階段。一個方案，所有模型。",
-    "CTA": "訂閱",
+    "TITLE": "為持續交付的團隊而設。",
+    "SUBTITLE": "方案額度優先，用完自動轉餘額，呼叫不中斷。",
     "FAQ": {
-      "Q1": "{appName} 的計費方式是什麼？",
-      "A1": "您依消耗的 token 付費。每個模型都有各自的輸入、輸出與快取費率，從您帳戶的額度中扣除。按用量付費方案無需任何月費訂閱。",
-      "Q2": "我需要訂閱嗎？",
-      "A2": "不用。按用量付費完全自助，儲值一次就可使用任何模型。若您的用量穩定可預期，訂閱可獲得更高價值（最高 1.75 倍額度倍率）。",
-      "Q3": "API 是否相容 OpenAI？",
-      "A3": "是。{appName} 提供一個 OpenAI 相容的 chat completions 端點，以及 Anthropic 與 Gemini 相容的端點。將任一 OpenAI SDK 指向我們的基礎 URL，並搭配 {appName} API 金鑰即可。",
-      "Q4": "包含哪些模型？",
-      "A4": "每個方案皆可存取所有支援的模型（Claude、GPT、Gemini、DeepSeek 等）。我們不會依方案等級限制模型。",
-      "Q5": "若供應商出問題會怎樣？",
-      "A5": "{appName} 會跨多家供應商路由請求並自動容錯。若某家供應商被限流或故障，我們會透明地改向下一家健康的上游重試。",
-      "Q6": "我可以退款嗎？",
-      "A6": "退款資格、期限與申請方式請參閱退款政策。若有帳務問題，請聯絡 {supportEmail}。",
-      "Q7": "如何切換四個路由分組？ (default / discount / relay / temp)",
-      "A7": "自動路由會選擇目前可用且費用最低的公開分組。你可以在控制台為每把 API 金鑰指定分組與容錯順序，也可以用 X-Group 為單次請求指定分組。",
-      "Q8": "對話或角色歷史可以保留多長？",
-      "A8": "{appName} 支援每個模型的完整脈絡視窗，Gemini 最高 100 萬 token，Claude 最高 20 萬 token。長篇角色對話和大型程式碼庫都能正常執行。",
+      "Q1": "{appName} 如何計費？",
+      "A1": "選擇方案取得依週期補充的額度，或按量儲值，餘額永不過期。每次呼叫依模型頁公示的通道費率按 Token 結算。",
+      "Q2": "方案額度用完會怎樣？",
+      "A2": "自動改用帳戶餘額繼續呼叫，對話不中斷。建議保留少量餘額或開啟餘額提醒。",
+      "Q3": "未用完的方案額度會結轉嗎？",
+      "A3": "不會。方案額度依週期補充，每次補充時未用部分作廢；按量儲值的餘額則永不過期。",
+      "Q4": "方案卡片上的額度如何計算？",
+      "A4": "卡片直接讀取即時方案資料，用每月額度除以價格得出倍數。Token 估算則用該額度除以當日 discount 通道的輸入費率。",
+      "Q5": "包含哪些模型和協定？",
+      "A5": "所有方案與儲值餘額均可用於全部模型，支援原生 OpenAI、Anthropic、Gemini 協定。模型不依方案分級限制。",
+      "Q6": "上游廠商故障怎麼辦？",
+      "A6": "請求會自動切換到同一模型的下一條健康上游通道。失敗請求不扣費。",
+      "Q7": "如何選擇路由通道？",
+      "A7": "Key 預設使用 auto 路由。可在控制台為每把 Key 固定價格區間或通道順序，或在單次請求中傳送 X-Group。",
+      "Q8": "未用完的餘額可以退款嗎？",
+      "A8": "退款資格與時限以公示的退款政策（/refund）為準。帳單問題請聯絡 {supportEmail}。",
       "TITLE": "Pricing & Billing FAQ"
     },
-    "TIER": {
-      "1": "入門版",
-      "2": "專業版",
-      "3": "規模版"
-    },
     "TOPUP": {
-      "STEP": "從這裡開始",
-      "LABEL": "按量付費",
+      "STEP": "// 按量計費",
+      "LABEL": "按量儲值包 · 永不過期",
       "DESC": "儲值額度，暢用任意模型。",
       "FOOTNOTE": "按量付費額度永不過期。"
     },
-    "BRIDGE": {
-      "TITLE": "經常使用？訂閱可每月獲得更多額度。",
-      "DESC": "想要彈性就儲值。用量穩定後訂閱，在支付金額之外額外獲得額度。"
-    },
-    "PLANS": {
-      "STEP": "最超值"
-    },
     "DISCORD": "需要客製方案？在 Discord 上詢問",
-    "FREE_BANNER": {
-      "TITLE": "Want to test your integration before topping up?",
-      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
-      "CTA": "Browse :free Models"
-    },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
@@ -1719,6 +1706,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs 官方原價",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -1726,37 +1714,76 @@
     "TIERS": {
       "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
       "TITLE": "Match routing tiers to your workload with full transparency",
-      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
       "DEFAULT": {
         "NAME": "Standard Direct",
-        "BADGE": "OFFICIAL TIER",
         "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
         "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
       },
       "DISCOUNT": {
         "NAME": "Discount Pool",
-        "BADGE": "BEST VALUE",
         "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
         "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
       },
       "RELAY": {
         "NAME": "Resilient Relay",
-        "BADGE": "MULTI-NODE",
         "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
         "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
       },
       "TEMP": {
         "NAME": "Elastic Burst",
-        "BADGE": "SPOT / BURST",
         "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
         "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
       },
-      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
-      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
-      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
-      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
-      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
-      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+      "BANDS_TITLE": "價格區間",
+      "BANDS_CTA": "為每把 Key 固定價格區間",
+      "MORE": "通道詳情"
+    },
+    "TITLE_PAYG": "按實際用量付費。",
+    "SUBTITLE_PAYG": "按量餘額永不過期，失敗請求不扣費。",
+    "INTERVAL": {
+      "MONTHLY": "按月",
+      "ANNUAL": "按年",
+      "LABEL": "計費週期"
+    },
+    "FOOTNOTE_FREE": "評估中？目錄中的 :free 模型可用於測試",
+    "PLAN": {
+      "STARTER": {
+        "NAME": "入門版",
+        "OUTCOME": "個人開發者的日常主力",
+        "L1": "一把 Key 接入 Claude Code、Codex、Cursor",
+        "L2": "額度每週自動補充",
+        "L3": "超出部分自動走餘額，不中斷",
+        "L4": "每次呼叫都有多上游自動切換"
+      },
+      "PRO": {
+        "NAME": "專業版",
+        "OUTCOME": "整週不斷檔的 Agent 編碼對話",
+        "L1": "約 {mult} 倍於支付金額的額度",
+        "L2": "工作台 Agent 模式：檢索、執行、交付",
+        "L3": "每把 Key 可固定價格區間",
+        "L4": "超出部分自動走餘額，不中斷"
+      },
+      "TEAM": {
+        "NAME": "團隊與企業版",
+        "OUTCOME": "全團隊一張帳單",
+        "L1": "月度共享額度，每人一把上限 Key",
+        "L2": "依 Key 固定通道與回退順序",
+        "L3": "對公發票與優先支援",
+        "L4": "零訓練承諾 · 上游合規授權控制",
+        "TALK": "聯絡我們"
+      },
+      "CTA": "開通{name}"
+    },
+    "BILLING_FLOW": {
+      "KICKER": "// 計費方式",
+      "N1_TITLE": "方案額度",
+      "N1_DESC": "優先扣除，按週期補充",
+      "N2_TITLE": "帳戶餘額",
+      "N2_DESC": "儲值永不過期",
+      "N3_TITLE": "呼叫不中斷",
+      "N3_DESC": "自動溢出，無需操作",
+      "ARROW": "用完後",
+      "PREFERENCE": "計費偏好"
     }
   },
   "DOCS_INDEX": {
@@ -2821,7 +2848,8 @@
     "BADGE_VERIFIED_ON": "已在 {name} 驗證",
     "AUP": "使用政策",
     "IMPRESSUM": "法律聲明",
-    "CONSENTS": "同意"
+    "CONSENTS": "同意",
+    "EVALUATE_FREE": "用 :free 模型評估"
   },
   "PRIVACY": {
     "META": {
@@ -3389,6 +3417,14 @@
       "BAND_CLEAR": "清除區間",
       "BAND_MIN": "最低價格倍率",
       "BAND_MAX": "最高價格倍率",
+      "BAND_PRESET": {
+        "AUTO": "自動",
+        "TEMP": "特惠",
+        "DISCOUNT": "折扣",
+        "RELAY": "穩定",
+        "DEFAULT": "官方",
+        "LANES": "{count} 條線上通道"
+      },
       "ORDER_LABEL": "容錯移轉順序",
       "ORDER_PRICE": "最便宜優先",
       "ORDER_CUSTOM": "我的順序",
@@ -4680,6 +4716,37 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "發言人物"
+    },
+    "AGENT": {
+      "TOGGLE": "Agent",
+      "ON": "Agent 模式已開啟 · 規劃、檢索、執行程式碼、產生檔案",
+      "OFF": "Agent 模式已關閉",
+      "NEEDS_TOOLS": "目前模型不支援工具呼叫，請切換模型以使用 Agent 模式。",
+      "NUDGE": "Agent 執行消耗方案額度。查看方案 →",
+      "NUDGE_DISMISS": "關閉",
+      "PLAN": "計畫",
+      "PLAN_PROGRESS": "已完成 {done}/{total}"
+    },
+    "WELCOME": {
+      "AGENT": "開始 Agent 任務",
+      "COMPARE": "比較兩個模型",
+      "IMPORT": "匯入預設或角色卡"
+    },
+    "WORKSPACE": {
+      "TITLE": "工作台",
+      "PROVIDERS": "供應商"
+    },
+    "CONNECT": {
+      "TITLE": "接入你的 Agent",
+      "DESC": "為該用戶端建立帶預算上限的專用 Key，然後貼上設定。",
+      "CREATE_KEY": "建立專用 Key",
+      "CAP": "預算上限 {amount}",
+      "CAP_LABEL": "預算上限（USD）",
+      "CREATED": "Key 已建立，通道預設為 auto。請複製下方設定。",
+      "SIGN_IN": "登入後建立 Key",
+      "GUIDE": "完整接入指南",
+      "MCP": "支援 MCP 的用戶端可讀取",
+      "ERROR": "Key 已建立但讀取失敗，請前往 API Key 頁面複製。"
     }
   },
   "ROOM": {

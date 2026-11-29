@@ -5,6 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { Icon } from "@/components/ui/icon";
 import { fmtUnit, type PriceUnit } from "@/lib/api/model-modality";
 import type { PublicPriceComparisonKind } from "@/lib/api/pricing";
 import { cn } from "@/lib/utils";
@@ -107,6 +108,18 @@ export function PriceCompareCell(props: {
             </TooltipContent>
           </Tooltip>
           <DiscountBadge discountPct={pct} />
+          {props.comparisonKind === "provider_official" && props.sourceUrl && (
+            <a
+              href={props.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-muted-foreground hover:text-foreground relative z-10 inline-flex items-center gap-0.5 underline decoration-dotted underline-offset-2"
+            >
+              {t("PRICING.COMPARE.VS_OFFICIAL")}
+              <Icon name="external-link" className="size-2.5 shrink-0" />
+            </a>
+          )}
         </span>
       )}
 

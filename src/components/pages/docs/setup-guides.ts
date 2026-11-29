@@ -53,6 +53,8 @@ export interface SetupGuide {
   faq?: { questionKey: TranslationKey; answerKey: TranslationKey }[];
   quickStart?: Record<OS, string>;
   quickConfig?: string;
+  /** Ready-to-paste client config for the chat "Connect your agent" sheet. */
+  agentConfig?: { lang: string; label: string; value: string };
   customComponent?: "cc-switch" | "claude-code";
 }
 
@@ -73,6 +75,31 @@ const FREE_GUIDE_MODEL = "glm-5.3-flash:free";
 const PAID_GUIDE_MODEL = "claude-sonnet-5-5";
 const GUIDE_MODEL_IDS = `${FREE_GUIDE_MODEL}
 ${PAID_GUIDE_MODEL}`;
+
+// Shared by a guide's steps and its agentConfig, so the two never drift.
+const CURSOR_SETTINGS = `OpenAI API Key: YOUR_API_KEY
+Override OpenAI Base URL: ${env.apiUrl}/v1`;
+
+const CODEX_CONFIG_TOML = `# ~/.codex/config.toml
+model = "YOUR_MODEL_ID"
+model_provider = "wanmo"
+
+[model_providers.wanmo]
+name = "Wanmo"
+base_url = "${env.apiUrl}/v1"
+wire_api = "responses"
+env_key = "OPENAI_API_KEY"`;
+
+// Mirrors the settings.json in the Claude Code guide (claude-code-content.tsx).
+const CLAUDE_CODE_SETTINGS = `{
+  "env": {
+    "ANTHROPIC_BASE_URL": "${env.apiUrl}",
+    "ANTHROPIC_API_KEY": "YOUR_API_KEY",
+    "MAX_THINKING_TOKENS": "0",
+    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}`;
 
 export const SETUP_GUIDES: SetupGuide[] = [
   {
@@ -1473,6 +1500,11 @@ model: openai/YOUR_MODEL_ID`,
   },
   {
     slug: "cursor",
+    agentConfig: {
+      lang: "text",
+      label: "Cursor Settings → Models",
+      value: CURSOR_SETTINGS,
+    },
     href: { pathname: "/docs/integrations/[slug]", params: { slug: "cursor" } },
     i18nPrefix: "DOCS.CURSOR",
     kind: "general",
@@ -1497,11 +1529,7 @@ model: openai/YOUR_MODEL_ID`,
       {
         titleKey: "DOCS.CURSOR.STEP_2_TITLE",
         bodyKey: "DOCS.CURSOR.STEP_2_DESC",
-        code: {
-          lang: "text",
-          value: `OpenAI API Key: YOUR_API_KEY
-Override OpenAI Base URL: ${env.apiUrl}/v1`,
-        },
+        code: { lang: "text", value: CURSOR_SETTINGS },
       },
       {
         titleKey: "DOCS.CURSOR.STEP_3_TITLE",
@@ -1639,6 +1667,11 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
     },
     recommendedModels: [],
     steps: [],
+    agentConfig: {
+      lang: "json",
+      label: "~/.claude/settings.json",
+      value: CLAUDE_CODE_SETTINGS,
+    },
     customComponent: "claude-code",
   },
   {
@@ -1669,18 +1702,7 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
       {
         titleKey: "DOCS.CODEX.STEP_2_TITLE",
         bodyKey: "DOCS.CODEX.STEP_2_DESC",
-        code: {
-          lang: "toml",
-          value: `# ~/.codex/config.toml
-model = "YOUR_MODEL_ID"
-model_provider = "wanmo"
-
-[model_providers.wanmo]
-name = "Wanmo"
-base_url = "${env.apiUrl}/v1"
-wire_api = "responses"
-env_key = "OPENAI_API_KEY"`,
-        },
+        code: { lang: "toml", value: CODEX_CONFIG_TOML },
       },
       {
         titleKey: "DOCS.CODEX.STEP_3_TITLE",
@@ -1712,6 +1734,14 @@ experimental_bearer_token = "YOUR_API_KEY"`,
         },
       },
     ],
+    agentConfig: {
+      lang: "toml",
+      label: "~/.codex/config.toml",
+      value: `${CODEX_CONFIG_TOML}
+
+# shell
+export OPENAI_API_KEY="YOUR_API_KEY"`,
+    },
     gotchaKeys: [
       "DOCS.CODEX.TS_1_DESC",
       "DOCS.CODEX.TS_2_DESC",

@@ -3,10 +3,13 @@ import { ModelTicker } from "@/components/elements/fx/model-ticker";
 import React from "react";
 import { CodeSection } from "./code-section";
 import { CtaSection } from "./cta-section";
+import { FailoverSection } from "./failover-section";
 import { FaqSection } from "./faq-section";
 import { FeaturedPricingSection } from "./featured-pricing-section";
 import { HeroSection } from "./hero-section";
 import { IntegrationBanner } from "./integration-banner";
+import { PlansStrip } from "./plans-strip";
+import { WorkspaceSection } from "./workspace-section";
 
 export const Home: React.FC = () => {
   return (
@@ -22,12 +25,15 @@ export const Home: React.FC = () => {
       </div>
       <HeroSection />
       <ModelTicker />
+      <FailoverSection />
       <FeaturedPricingSection
         showPillars={false}
         maxCards={6}
         maxTableRows={0}
         className="py-12 lg:py-16"
       />
+      <PlansStrip />
+      <WorkspaceSection />
       <CodeSection />
       <IntegrationBanner />
       <FaqSection />

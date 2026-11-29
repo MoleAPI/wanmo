@@ -17,6 +17,14 @@ import {
 } from "@/components/ui/popover";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { groupDisplayLabel } from "@/lib/api/pricing";
+import {
+  matchPriceBandPreset,
+  presetBand,
+  PRICE_BAND_PRESET_LABEL_KEYS,
+  PRICE_BAND_PRESETS,
+  priceBandRangeLabel,
+  ratioInBand,
+} from "@/lib/api/price-band";
 import { cn } from "@/lib/utils";
 import type { PricingVendorModel } from "@/openapi";
 import type { GroupDataPolicy, UserGroup } from "@/lib/validation/data-policy";
@@ -77,11 +85,7 @@ function groupsInBand(
 ): GroupOption[] {
   if (min === undefined && max === undefined) return [];
   return options.filter(
-    (o) =>
-      o.ratio != null &&
-      o.online &&
-      (min === undefined || o.ratio >= min) &&
-      (max === undefined || o.ratio <= max),
+    (o) => o.ratio != null && o.online && ratioInBand(o.ratio, min, max),
   );
 }
 
@@ -386,6 +390,7 @@ function ModelGroupPanel(props: {
     props.entry.min !== undefined || props.entry.max !== undefined;
   const bandLow = props.entry.min ?? 0;
   const bandHigh = props.entry.max ?? BAND_MAX;
+  const activePreset = matchPriceBandPreset(props.entry);
   const allShownSelected =
     options.length > 0 && options.every((o) => selected.includes(o.group));
 
@@ -438,6 +443,49 @@ function ModelGroupPanel(props: {
             props.onChange({ ...props.entry, auto: checked || undefined })
           }
         />
+      </div>
+      <div className="flex flex-wrap gap-1 px-3 pt-2">
+        {PRICE_BAND_PRESETS.map((preset) => {
+          const active = activePreset === preset.id;
+          const range = priceBandRangeLabel(preset);
+          const count =
+            preset.id === "auto"
+              ? null
+              : groupsInBand(props.options, preset.min, preset.max).length;
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() =>
+                props.onChange({ ...props.entry, ...presetBand(preset) })
+              }
+              className={cn(
+                "flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-4 transition-colors",
+                active
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-input text-muted-foreground hover:text-foreground",
+                count === 0 && !active && "opacity-50",
+              )}
+            >
+              <span className="font-medium">
+                {t(PRICE_BAND_PRESET_LABEL_KEYS[preset.id])}
+              </span>
+              {range && <span className="font-mono text-[10px]">{range}</span>}
+              {count !== null && (
+                <span
+                  className={cn(
+                    "rounded-full px-1 font-mono text-[10px]",
+                    active ? "bg-primary-foreground/20" : "bg-muted",
+                  )}
+                  title={t("TOKEN.FORM.BAND_PRESET.LANES", { count })}
+                >
+                  {count}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
       <div className={cn("border-b px-3 py-2", isAuto && "opacity-50")}>
         {/* The two ends are one field: the boxes ARE the readout, so a drag and a
@@ -585,9 +633,7 @@ function ModelGroupPanel(props: {
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span
                       className="font-mono text-xs break-all"
-                      title={
-                        offline ? `${option.group} - ${offline}` : option.group
-                      }
+                      title={offline ?? undefined}
                     >
                       {groupDisplayLabel(
                         option.group,

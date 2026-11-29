@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   getAvailablePublicTiers,
+  groupDisplayLabel,
   normalizeModelPublicPricing,
   parsePublicPriceOffer,
   resolveModelPricing,
@@ -58,12 +59,12 @@ describe("public pricing contract adapter", () => {
     });
     const models = [a, b];
     const ranks = new Map();
-    expect(sortModels(models, (m) => m, ["priceAsc"], ranks, "discount")).toEqual([
-      b,
-      a,
-    ]);
-    expect(sortModels([b, a], (m) => m, ["discountDesc"], ranks, "discount"))
-      .toEqual([a, b]);
+    expect(
+      sortModels(models, (m) => m, ["priceAsc"], ranks, "discount"),
+    ).toEqual([b, a]);
+    expect(
+      sortModels([b, a], (m) => m, ["discountDesc"], ranks, "discount"),
+    ).toEqual([a, b]);
   });
 
   it("strips provider_official comparison when source_url or source_checked_at is missing", () => {
@@ -192,5 +193,34 @@ describe("public pricing contract adapter", () => {
       }),
     );
     expect(getAvailablePublicTiers([m])).toEqual(["default", "relay"]);
+  });
+});
+
+describe("groupDisplayLabel", () => {
+  it("strips the trailing model name", () => {
+    expect(groupDisplayLabel("openrouter-gpt-5", "gpt-5")).toBe("openrouter");
+  });
+
+  it("strips the internal ims-lane prefix and the model suffix", () => {
+    expect(
+      groupDisplayLabel("ims-lane-0a1b2c3d-openrouter-gpt-5", "gpt-5"),
+    ).toBe("openrouter");
+  });
+
+  it("strips the ims-lane prefix when no model is given", () => {
+    expect(groupDisplayLabel("ims-lane-0a1b2c3d-openrouter", null)).toBe(
+      "openrouter",
+    );
+  });
+
+  it("never falls back to the raw sync id when only the model remains", () => {
+    expect(groupDisplayLabel("ims-lane-deadbeef-gpt-5", "gpt-5")).toBe("gpt-5");
+  });
+
+  it("leaves names that only resemble the prefix alone", () => {
+    expect(groupDisplayLabel("ims-lane-xyz-openrouter", null)).toBe(
+      "ims-lane-xyz-openrouter",
+    );
+    expect(groupDisplayLabel("default", "gpt-5")).toBe("default");
   });
 });

@@ -66,6 +66,10 @@ import {
 } from "@/lib/ai/chat/custom-provider-id";
 import { partsToItems, type MessagePart } from "@/lib/ai/chat/messages";
 import { ToolFallback } from "@/components/ui/assistant-ui/tool-fallback";
+import { ComposerAgentToggle } from "@/components/pages/sidebar/chat/agent/agent-toggle";
+import { AgentModeNudge } from "@/components/pages/sidebar/chat/agent/agent-nudge";
+import { AgentPlanHeader } from "@/components/pages/sidebar/chat/agent/plan-header";
+import { WorkspaceStarterTiles } from "@/components/pages/sidebar/chat/agent/starter-tiles";
 import { CHAT_TOOLS } from "@/components/pages/sidebar/chat/runtime/tools/registry";
 import { DocumentFileCard } from "@/components/pages/sidebar/chat/runtime/tools/documents/document-card";
 import { PythonOutputCard } from "@/components/pages/sidebar/chat/runtime/tools/python/output-card";
@@ -509,6 +513,7 @@ const ThreadWelcome: FC = () => {
             <span>{t("CHAT.LOCAL_ONLY_NOTICE")}</span>
           </Link>
           <StorageBlockedNotice />
+          <WorkspaceStarterTiles />
           <ChatLoadout />
           <GreetingPreview />
           {env.discordUrl && (
@@ -621,6 +626,7 @@ const Composer: FC = () => {
           <ComposerAction />
         </div>
       </ComposerPrimitive.AttachmentDropzone>
+      <AgentModeNudge />
     </ComposerPrimitive.Root>
   );
 };
@@ -882,6 +888,7 @@ const ComposerAction: FC = () => {
         <ComposerAddAttachment />
         <ComposerWebSearchToggle />
         <ComposerToolsMenu />
+        <ComposerAgentToggle />
         <ComposerContinueButton />
         <ComposerImpersonateButton />
       </div>
@@ -1169,6 +1176,7 @@ const AssistantMessage: FC = () => {
                 footer stay outside it, matching the user side. */}
             <div className="aui-assistant-message-content bg-bubble-assistant text-foreground mx-2 rounded-2xl px-4 py-2.5 leading-relaxed wrap-break-word empty:hidden">
               <StreamingIndicator />
+              <AgentPlanHeader />
               {/* Per MESSAGE, not per thread: a reply whose markdown throws
                   used to unmount the whole thread through the outer boundary,
                   so the conversation stayed blank on every later visit and the

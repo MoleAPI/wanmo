@@ -95,3 +95,45 @@ export function useDeleteTokenMutation() {
     invalidates: [queryKey],
   });
 }
+
+/**
+ * Creates a capped key for one coding client and returns it in `sk-` form.
+ * The create call answers without the key, so the newest token by that name
+ * is read back and its key fetched. Lane preset `auto` carries no band:
+ * group "auto" with an empty mapping.
+ */
+export function useCreateScopedKeyMutation() {
+  const queryKey = useTokenTableQueryKey();
+  return useApiMutation({
+    mutationFn: async (args: { name: string; capQuota: number }) => {
+      handleElysia(
+        await rpc.api.billing.token.post({
+          name: args.name,
+          remain_quota: args.capQuota,
+          unlimited_quota: false,
+          expired_time: -1,
+          model_limits_enabled: false,
+          model_limits: "",
+          allow_ips: "",
+          group: "auto",
+          group_mapping: "",
+          cross_group_retry: true,
+        }),
+      );
+      const page = handleElysia(
+        await rpc.api.billing.token.search.get({
+          query: { keyword: args.name, page_size: 20 },
+        }),
+      );
+      const newest = (page.items ?? [])
+        .filter((token) => token.name === args.name)
+        .sort((a, b) => b.id - a.id)[0];
+      if (!newest) return null;
+      const key = handleElysia(
+        await rpc.api.billing.token({ id: newest.id }).key.post(),
+      );
+      return key.key ? `sk-${key.key}` : null;
+    },
+    invalidates: [queryKey, queryKeys.bestKey()],
+  });
+}

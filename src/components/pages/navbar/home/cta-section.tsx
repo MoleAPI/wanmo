@@ -1,6 +1,7 @@
 import { GetStartedLink } from "@/components/elements/brand/get-started-link";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
+import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { getTranslations } from "next-intl/server";
 
@@ -19,8 +20,10 @@ export async function CtaSection() {
             <span className="matrix-caret" />
           </div>
           <h2 className="font-display text-foreground text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            {t("HOME.CTA.TITLE_1")}{" "}
-            <span className="matrix-accent">{t("HOME.CTA.TITLE_2")}</span>
+            {t("HOME.CTA.TITLE_1", APP_VALUES)}{" "}
+            <span className="matrix-accent">
+              {t("HOME.CTA.TITLE_2", APP_VALUES)}
+            </span>
             {t("HOME.CTA.TITLE_END")}
           </h2>
           <p className="mx-auto max-w-xl font-sans text-sm leading-relaxed text-(--wm-text-secondary) sm:text-base">

@@ -220,7 +220,7 @@ export function ChatMockAnimated(props: { data: MockData }) {
           >
             <path
               d="M5 3l14 7-6 2-2 6-6-15z"
-              className="fill-emerald-700 stroke-white dark:fill-white dark:stroke-emerald-900"
+              className="fill-(--mx-accent) stroke-(--background)"
               strokeWidth="1.5"
               strokeLinejoin="round"
             />

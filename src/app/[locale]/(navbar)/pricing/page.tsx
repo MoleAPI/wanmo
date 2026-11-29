@@ -1,5 +1,4 @@
 import { FeaturedPricingSection } from "@/components/pages/navbar/home/featured-pricing-section";
-import { IntegrationBanner } from "@/components/pages/navbar/home/integration-banner";
 import { Pricing } from "@/components/pages/navbar/pricing/pricing";
 import { Icon } from "@/components/ui/icon";
 import { Link, localeUrl } from "@/i18n/navigation";
@@ -125,10 +124,17 @@ export default async function PricingPage(props: {
           >
             {t("FOOTER.REFUND")} →
           </Link>
+          {/* The page's only :free mention: one line, bottom of the page. */}
+          <p className="text-muted-foreground mt-10 font-mono text-[11px]">
+            <Link
+              href={{ pathname: "/models", query: { free: "true" } }}
+              className="hover:text-foreground transition-colors"
+            >
+              {t("PRICING.FOOTNOTE_FREE")} →
+            </Link>
+          </p>
         </div>
       </section>
-
-      <IntegrationBanner />
     </>
   );
 }

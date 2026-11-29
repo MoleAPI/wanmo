@@ -583,6 +583,17 @@ html.dark[data-wanmo-palette="green"] {
   --wm-free-text: #18181b;
   --wm-tier-relay: #52525b;
   --wm-tier-temp: #71717a;
+  /* Status trio (lane health, test results only; never decoration). WCAG AA
+     text contrast, light: --wm-ok 5.07:1, --wm-warn 4.97:1, --wm-down 6.30:1
+     on #fafafa (4.97 / 4.87 / 6.17 on the blue palette's #f5f8fc). Dark:
+     11.70 / 12.21 / 7.37 on #050505. The blue and green palettes inherit
+     these from the base blocks; retune here, components never change. */
+  --wm-ok: #0f7b4f;
+  --wm-ok-bg: rgb(15 123 79 / 0.1);
+  --wm-warn: #a15c07;
+  --wm-warn-bg: rgb(161 92 7 / 0.1);
+  --wm-down: #b42318;
+  --wm-down-bg: rgb(180 35 24 / 0.1);
 
   --mx-accent: #09090b;
   --mx-ink: #27272a;
@@ -633,6 +644,12 @@ html.dark[data-wanmo-palette="green"] {
   --wm-free-text: #e4e4e7;
   --wm-tier-relay: #a1a1aa;
   --wm-tier-temp: #d4d4d8;
+  --wm-ok: #4ade80;
+  --wm-ok-bg: rgb(74 222 128 / 0.12);
+  --wm-warn: #fbbf24;
+  --wm-warn-bg: rgb(251 191 36 / 0.12);
+  --wm-down: #f87171;
+  --wm-down-bg: rgb(248 113 113 / 0.12);
 
   --mx-accent: #ffffff;
   --mx-ink: #d4d4d8;
@@ -1162,10 +1179,31 @@ html.dark[data-wanmo-palette="green"] :is(.wanmo-shell, .wanmo-matrix-home) {
   background-position: center, center, center;
 }
 
+/* Home failover diagram: one pulse runs the active route every 6s. Static
+   under reduced motion (the diagram reads the same without it). */
+@keyframes wm-route-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: -256;
+  }
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-route-flow {
+  stroke-dasharray: 18 238;
+  animation: wm-route-flow 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-pulse,
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-caret {
     animation: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-route-flow {
+    animation: none;
+    visibility: hidden;
   }
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas,
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta,

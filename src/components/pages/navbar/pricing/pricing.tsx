@@ -2,24 +2,37 @@
 
 import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
 import { TopUpQuoteDialog } from "@/components/elements/billing/topup-quote-dialog";
-import { PageHeader } from "@/components/elements/content/page-header";
-import {
-  PricingCard,
-  type PricingFeature,
-} from "@/components/elements/content/pricing-card";
+import { PricingCard } from "@/components/elements/content/pricing-card";
 import { Icon } from "@/components/ui/icon";
 import { env } from "@/lib/config/env";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useSubscriptionPlansQuery } from "@/hooks/billing/subscription-hook";
+import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
-import { PERIOD_WORD_KEYS } from "@/lib/api/subscription";
-import { type TranslationKey } from "@/lib/config/constants";
-import { useState } from "react";
+import {
+  formatMultiplier,
+  isAnnualPlan,
+  PERIOD_WORD_KEYS,
+  pickReferenceDiscountOffer,
+  PLAN_TIER_COPY,
+  POPULAR_PLAN_TIER,
+  planCreditMultiplier,
+  planMonthlyCredit,
+  planTokenEquivalence,
+  resolvePlanTierKey,
+  sortPlansByMonthlyPrice,
+  type PlanTierKey,
+} from "@/lib/api/subscription";
+import { cn } from "@/lib/utils";
+import { formatLongDate } from "@/lib/utils/format/date";
+import { formatPrice, formatTokenCount } from "@/lib/utils/format/number";
+import { useMemo, useState } from "react";
 import type { SubscriptionPlanDTO } from "@/openapi";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { BillingFlow } from "./billing-flow";
 import { TierOverviewGrid } from "./tier-overview-grid";
 
 type TopUpOption = {
@@ -28,27 +41,29 @@ type TopUpOption = {
   handler: () => void;
 };
 
-// Must match the rate-limit discount the subscription writes, or the card promises a speed
-// the gateway does not give.
-const FREE_RATE_LIMIT_PCT_BY_TIER = [50, 75, 100];
-const TIER_KEYS = [
-  "PRICING.TIER.1",
-  "PRICING.TIER.2",
-  "PRICING.TIER.3",
-] as const satisfies TranslationKey[];
+type PlanEntry = { plan: SubscriptionPlanDTO; tier: PlanTierKey | null };
 
 const CUSTOM_MIN = 1;
 const CUSTOM_MAX = 100000;
 
+function formatUsd(amount: number): string {
+  return `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+}
+
 export function Pricing() {
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
   const loginRedirect = useLoginRedirect();
   const redirectToLogin = () => loginRedirect("/pricing");
   const authQuery = useAuthQuery();
   const plansQuery = useSubscriptionPlansQuery();
   const billing = useBillingActions();
-  const plans = plansQuery.data ?? [];
+  const plans = useMemo(() => plansQuery.data ?? [], [plansQuery.data]);
+  const browse = usePricingBrowseQuery();
+  const [billingInterval, setBillingInterval] = useState<"month" | "year">(
+    "month",
+  );
   const hydrated = useHydrated();
   const isLoggedIn = hydrated && !!authQuery.data;
   const topUpInfo = billing.topUpInfo;
@@ -141,206 +156,297 @@ export function Pricing() {
     return [];
   }
 
-  function buildFeatures(index: number): PricingFeature[] {
-    const pct = FREE_RATE_LIMIT_PCT_BY_TIER[index];
-    return [
-      { label: t("PRICING.FEATURE.CREDIT") },
-      {
-        label:
-          pct === 100
-            ? t("PRICING.FEATURE.NO_FREE_WAIT")
-            : t("PRICING.FEATURE.FREE_WAIT", { percent: String(pct) }),
-        note: t("PRICING.FEATURE.FREE_WAIT_NOTE"),
-      },
-    ];
+  // Monthly rows map to tiers by tier_key, else by cheapest-first index.
+  // Annual rows need a real tier_key: an index guess could put a yearly Team
+  // row on the Starter card.
+  const monthlyEntries: PlanEntry[] = sortPlansByMonthlyPrice(
+    plans.filter((plan) => !isAnnualPlan(plan)),
+  ).map((plan, index) => ({ plan, tier: resolvePlanTierKey(plan, index) }));
+  const annualByTier = new Map<PlanTierKey, SubscriptionPlanDTO>();
+  for (const plan of plans.filter(isAnnualPlan)) {
+    const tier = resolvePlanTierKey(plan, -1);
+    if (tier && !annualByTier.has(tier)) annualByTier.set(tier, plan);
   }
+  // The toggle only exists when yearly rows exist, and never claims savings.
+  const hasAnnual = annualByTier.size > 0;
+  const showAnnual = hasAnnual && billingInterval === "year";
+  const entries: PlanEntry[] = monthlyEntries.map((entry) => {
+    const annual =
+      showAnnual && entry.tier ? annualByTier.get(entry.tier) : undefined;
+    return annual ? { plan: annual, tier: entry.tier } : entry;
+  });
+  const hasPlans = entries.length > 0;
 
-  function deliveryLabelFor(plan: SubscriptionPlanDTO): string | undefined {
-    const periodKey = PERIOD_WORD_KEYS[plan.plan.quota_reset_period];
-    if (plan.quota_per_reset_usd <= 0 || !periodKey) return undefined;
-    return t("PRICING.CARD.DELIVERED", {
-      amount: `$${plan.quota_per_reset_usd}`,
-      period: t(periodKey),
+  const reference = useMemo(
+    () => pickReferenceDiscountOffer(browse.data?.models ?? []),
+    [browse.data?.models],
+  );
+
+  function cardProps(entry: PlanEntry) {
+    const { plan, tier } = entry;
+    const copy = tier ? PLAN_TIER_COPY[tier] : null;
+    const name = copy ? t(copy.name) : plan.plan.title;
+    const overflowAllowed = plan.plan.allow_wallet_overflow !== false;
+    const mult = planCreditMultiplier(plan);
+    const lines = (copy?.lines ?? []).flatMap((line) => {
+      if (line.overflow && !overflowAllowed) return [];
+      if (line.mult) {
+        return mult === null
+          ? []
+          : [t(line.key, { mult: formatMultiplier(mult) })];
+      }
+      return [t(line.key)];
     });
-  }
 
-  function resetNoteFor(plan: SubscriptionPlanDTO): string | undefined {
     const periodKey = PERIOD_WORD_KEYS[plan.plan.quota_reset_period];
-    if (plan.quota_per_reset_usd <= 0 || !periodKey) return undefined;
-    return t("PRICING.CARD.RESET_NOTE", { period: t(periodKey) });
+    const period = periodKey ? t(periodKey) : null;
+    const monthlyCredit = planMonthlyCredit(plan);
+    const refills =
+      monthlyCredit !== null && plan.quota_per_reset_usd > 0
+        ? Math.round(monthlyCredit / plan.quota_per_reset_usd)
+        : null;
+
+    const tokens = planTokenEquivalence(plan, reference?.offer);
+    const rate = reference?.offer.rates.input;
+    const rateDate = reference?.offer.price_updated_at;
+
+    const pct = plan.plan.free_rate_limit_window_pct;
+
+    return {
+      anchorId: tier ? `plan-${tier}` : undefined,
+      name,
+      price: plan.plan.price_amount,
+      perLabel: t(
+        isAnnualPlan(plan) ? "PRICING.CARD.PER_YEAR" : "PRICING.CARD.PER_MONTH",
+      ),
+      credit:
+        monthlyCredit !== null
+          ? {
+              label: t("PRICING.CARD.CREDIT_LINE", {
+                credit: formatUsd(monthlyCredit),
+              }),
+              tooltip:
+                period && refills
+                  ? t("PRICING.CARD.CREDIT_TOOLTIP", {
+                      amount: formatUsd(plan.quota_per_reset_usd),
+                      period,
+                      count: refills,
+                    })
+                  : undefined,
+            }
+          : undefined,
+      equivalence:
+        tokens !== null && reference && rate && monthlyCredit !== null
+          ? {
+              label: t("PRICING.CARD.EQUIV", {
+                tokens: formatTokenCount(tokens, locale),
+                model: reference.model.model_name,
+                lane: reference.offer.tier,
+              }),
+              tooltip:
+                t("PRICING.CARD.EQUIV_TOOLTIP", {
+                  credit: formatUsd(monthlyCredit),
+                  rate: formatPrice(rate),
+                  lane: reference.offer.tier,
+                }) + (rateDate ? ` (${formatLongDate(rateDate)})` : ""),
+            }
+          : undefined,
+      outcome: copy ? t(copy.outcome) : plan.plan.subtitle || undefined,
+      lines,
+      foot: period
+        ? {
+            refill: t("PRICING.CARD.FOOT_REFILL", { period }),
+            rollover: t("PRICING.CARD.FOOT_ROLLOVER"),
+            overflow: overflowAllowed
+              ? t("PRICING.CARD.FOOT_OVERFLOW")
+              : undefined,
+          }
+        : undefined,
+      perk:
+        pct > 0
+          ? {
+              label:
+                pct >= 100
+                  ? t("PRICING.FEATURE.NO_FREE_WAIT")
+                  : t("PRICING.FEATURE.FREE_WAIT", { percent: String(pct) }),
+              tooltip: t("PRICING.FEATURE.FREE_WAIT_NOTE"),
+            }
+          : undefined,
+      popular: tier === POPULAR_PLAN_TIER,
+      cta: t("PRICING.PLAN.CTA", { name }),
+      talk:
+        tier === "team" && env.supportEmail
+          ? {
+              href: `mailto:${env.supportEmail}`,
+              label: t("PRICING.PLAN.TEAM.TALK"),
+            }
+          : undefined,
+    };
   }
 
   const topUpOptions = buildTopUpOptions();
+  const showTopUp =
+    topUpOptions.length > 0 ||
+    showCustomField ||
+    billing.availableMethods.length > 1;
+
+  const planRow = hasPlans && (
+    <>
+      <div className="grid gap-4 md:grid-cols-3">
+        {entries.map((entry) => (
+          <PricingCard
+            key={entry.plan.plan.id}
+            {...cardProps(entry)}
+            onSubscribe={handleSubscribe(entry.plan)}
+            disabled={billing.isSubMutating}
+          />
+        ))}
+      </div>
+      <div className="mt-6">
+        <BillingFlow />
+      </div>
+    </>
+  );
+
+  const topUpBlock = showTopUp && (
+    <div className="matrix-hud-card mx-auto mb-12 max-w-2xl p-6 sm:p-8">
+      <div className="mb-5 text-center">
+        <p className="font-mono text-[10px] tracking-[0.2em] text-(--mx-ink) uppercase">
+          {t("PRICING.TOPUP.STEP")}
+        </p>
+        <h2 className="text-foreground font-display mt-2 text-lg font-bold tracking-tight">
+          {t("PRICING.TOPUP.LABEL")}
+        </h2>
+        <p className="mt-2 font-sans text-xs leading-relaxed text-(--wm-text-secondary) sm:text-sm">
+          {t("PRICING.TOPUP.DESC")}
+        </p>
+      </div>
+      <div className="mb-6 flex justify-center">
+        <PaymentMethodToggle centered />
+      </div>
+      <div className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
+        {topUpOptions.map((option) => (
+          <button
+            key={option.key}
+            type="button"
+            onClick={option.handler}
+            disabled={billing.isTopUpMutating}
+            className="matrix-cta-ghost flex min-w-20 cursor-pointer items-center justify-center rounded-[2px] px-4 py-2.5 font-mono text-sm font-bold tabular-nums disabled:opacity-50"
+          >
+            ${option.amount}
+          </button>
+        ))}
+      </div>
+      {billing.paymentMethod === "digistore" && billing.enableDigistore && (
+        <p className="text-muted-foreground mt-3 text-center font-mono text-[10px]">
+          {t("BILLING.TOPUP.DIGISTORE_VAT")}
+        </p>
+      )}
+      {showCustomField && (
+        <div className="mx-auto mt-3 flex max-w-xl items-center justify-center gap-2">
+          <div className="border-border bg-background flex items-center rounded-[2px] border px-3 py-2 transition-colors focus-within:border-(--mx-accent)">
+            <span className="text-muted-foreground font-mono text-sm">$</span>
+            <input
+              type="number"
+              inputMode="decimal"
+              min={customMin}
+              max={CUSTOM_MAX}
+              step={cryptoCustomEnabled ? "1" : "0.01"}
+              value={customAmount}
+              onChange={(e) => setCustomAmount(e.target.value)}
+              placeholder={String(customMin)}
+              className="text-foreground w-24 bg-transparent pl-1 font-mono text-sm font-bold tabular-nums outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            disabled={!customValid || billing.isTopUpMutating}
+            onClick={payCustom}
+            className="matrix-cta flex cursor-pointer items-center justify-center rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {t("BILLING.TOPUP.PAY")}
+          </button>
+        </div>
+      )}
+      <p className="text-muted-foreground mt-4 text-center font-mono text-[11px]">
+        {t("PRICING.TOPUP.FOOTNOTE")}{" "}
+        <Link href="/refund" className="matrix-link">
+          {t("FOOTER.REFUND")}
+        </Link>
+      </p>
+      {env.discordUrl && (
+        <a
+          href={env.discordUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted-foreground hover:text-foreground mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs transition-colors"
+        >
+          <Icon name="brand-discord" className="h-3.5 w-3.5" />
+          {t("PRICING.DISCORD")}
+        </a>
+      )}
+    </div>
+  );
 
   return (
-    <section className="relative z-10 pt-24 pb-16">
+    <section className="relative z-10 pt-4 pb-12">
       <TopUpQuoteDialog billing={billing} />
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <PageHeader
-          badge={t("HOME.PRICING.LABEL")}
-          badgeIcon="zap"
-          title={t("PRICING.TITLE")}
-          subtitle={t("PRICING.SUBTITLE")}
-          className="mb-12"
-        />
-
-        {/* Zero-commitment :free tier callout */}
-        <div className="matrix-hud-card mb-12 flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="rounded-[2px] bg-(--wm-free-bg) px-1.5 py-0.5 font-mono text-[10px] font-semibold text-(--wm-free-text) uppercase">
-                :free
-              </span>
-              <h2 className="font-display text-base font-bold text-foreground">
-                {t("PRICING.FREE_BANNER.TITLE")}
-              </h2>
-            </div>
-            <p className="max-w-2xl font-sans text-xs leading-relaxed text-(--wm-text-secondary) sm:text-sm">
-              {t("PRICING.FREE_BANNER.DESC")}
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2">
+            <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
+              {t("HOME.PRICING.LABEL")}
+            </span>
+            <h1 className="font-display text-foreground text-3xl leading-[1.1] font-bold tracking-tight sm:text-4xl">
+              {t(hasPlans ? "PRICING.TITLE" : "PRICING.TITLE_PAYG")}
+            </h1>
+            <p className="font-sans text-sm text-(--wm-text-secondary) sm:text-base">
+              {t(hasPlans ? "PRICING.SUBTITLE" : "PRICING.SUBTITLE_PAYG")}
             </p>
           </div>
-          <Link
-            href="/models"
-            className="matrix-cta-ghost inline-flex h-10 shrink-0 items-center gap-2 px-5 font-mono text-xs font-bold tracking-wider uppercase"
-          >
-            <Icon name="gift" className="matrix-ink h-3.5 w-3.5" />
-            <span>{t("PRICING.FREE_BANNER.CTA")}</span>
-          </Link>
-        </div>
-
-        {/* Four-Tier Transparent Comparison Grid */}
-        <TierOverviewGrid />
-
-        {(topUpOptions.length > 0 ||
-          showCustomField ||
-          billing.availableMethods.length > 1) && (
-          <div className="matrix-hud-card mx-auto mb-12 max-w-2xl p-6 sm:p-8">
-            <div className="mb-5 text-center">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-(--mx-ink) uppercase">
-                {t("PRICING.TOPUP.STEP")}
-              </p>
-              <h2 className="text-foreground font-display mt-2 text-lg font-bold tracking-tight">
-                {t("PRICING.TOPUP.LABEL")}
-              </h2>
-              <p className="text-(--wm-text-secondary) mt-2 font-sans text-xs leading-relaxed sm:text-sm">
-                {t("PRICING.TOPUP.DESC")}
-              </p>
-            </div>
-            <div className="mb-6 flex justify-center">
-              <PaymentMethodToggle centered />
-            </div>
-            <div className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
-              {topUpOptions.map((option) => (
+          {hasAnnual && (
+            <div
+              role="radiogroup"
+              aria-label={t("PRICING.INTERVAL.LABEL")}
+              className="border-border bg-card inline-flex shrink-0 rounded-[2px] border p-0.5 font-mono text-xs"
+            >
+              {(["month", "year"] as const).map((value) => (
                 <button
-                  key={option.key}
+                  key={value}
                   type="button"
-                  onClick={option.handler}
-                  disabled={billing.isTopUpMutating}
-                  className="matrix-cta-ghost flex min-w-20 cursor-pointer items-center justify-center rounded-[2px] px-4 py-2.5 font-mono text-sm font-bold tabular-nums disabled:opacity-50"
+                  role="radio"
+                  aria-checked={billingInterval === value}
+                  onClick={() => setBillingInterval(value)}
+                  className={cn(
+                    "cursor-pointer rounded-[2px] px-3 py-1.5 transition-colors",
+                    billingInterval === value
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
                 >
-                  ${option.amount}
+                  {t(
+                    value === "month"
+                      ? "PRICING.INTERVAL.MONTHLY"
+                      : "PRICING.INTERVAL.ANNUAL",
+                  )}
                 </button>
               ))}
             </div>
-            {billing.paymentMethod === "digistore" &&
-              billing.enableDigistore && (
-                <p className="text-muted-foreground mt-3 text-center font-mono text-[10px]">
-                  {t("BILLING.TOPUP.DIGISTORE_VAT")}
-                </p>
-              )}
-            {showCustomField && (
-              <div className="mx-auto mt-3 flex max-w-xl items-center justify-center gap-2">
-                <div className="border-border focus-within:border-(--mx-accent) bg-background flex items-center rounded-[2px] border px-3 py-2 transition-colors">
-                  <span className="text-muted-foreground font-mono text-sm">
-                    $
-                  </span>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min={customMin}
-                    max={CUSTOM_MAX}
-                    step={cryptoCustomEnabled ? "1" : "0.01"}
-                    value={customAmount}
-                    onChange={(e) => setCustomAmount(e.target.value)}
-                    placeholder={String(customMin)}
-                    className="text-foreground w-24 bg-transparent pl-1 font-mono text-sm font-bold tabular-nums outline-none"
-                  />
-                </div>
-                <button
-                  type="button"
-                  disabled={!customValid || billing.isTopUpMutating}
-                  onClick={payCustom}
-                  className="matrix-cta flex cursor-pointer items-center justify-center rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {t("BILLING.TOPUP.PAY")}
-                </button>
-              </div>
-            )}
-            <p className="text-muted-foreground mt-4 text-center font-mono text-[11px]">
-              {t("PRICING.TOPUP.FOOTNOTE")}{" "}
-              <Link href="/refund" className="matrix-link">
-                {t("FOOTER.REFUND")}
-              </Link>
-            </p>
-            {env.discordUrl && (
-              <a
-                href={env.discordUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs transition-colors"
-              >
-                <Icon name="brand-discord" className="h-3.5 w-3.5" />
-                {t("PRICING.DISCORD")}
-              </a>
-            )}
-          </div>
+          )}
+        </div>
+
+        {/* Empty-state rule: with no published plans, credit packs lead and
+            no empty anchor row renders. */}
+        {hasPlans ? (
+          <>
+            {planRow}
+            {topUpBlock}
+          </>
+        ) : (
+          topUpBlock
         )}
 
-        {topUpOptions.length > 0 && plans.length > 0 && (
-          <div className="border-border/50 mx-auto mb-12 max-w-2xl border-t pt-10 text-center">
-            <h2 className="text-foreground font-mono text-sm font-bold tracking-wide">
-              {t("PRICING.BRIDGE.TITLE")}
-            </h2>
-            <p className="text-(--wm-text-secondary) mx-auto mt-2 max-w-md font-sans text-xs leading-relaxed sm:text-sm">
-              {t("PRICING.BRIDGE.DESC")}
-            </p>
-            <Icon
-              name="chevron-down"
-              className="matrix-ink mx-auto mt-4 h-5 w-5"
-            />
-          </div>
-        )}
-
-        {plans.length > 0 && (
-          <p className="mb-6 text-center font-mono text-[10px] tracking-[0.2em] text-(--mx-ink) uppercase">
-            {t("PRICING.PLANS.STEP")}
-          </p>
-        )}
-
-        {plans.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-3">
-            {plans.map((plan, i) => {
-              const tierKey = TIER_KEYS[i];
-              const name = tierKey ? t(tierKey) : plan.plan.title;
-
-              return (
-                <PricingCard
-                  key={plan.plan.id}
-                  name={name}
-                  price={plan.plan.price_amount}
-                  value={plan.estimated_total_usd}
-                  deliveryLabel={deliveryLabelFor(plan)}
-                  resetNote={resetNoteFor(plan)}
-                  popular={i === 1}
-                  features={buildFeatures(i)}
-                  cta={t("PRICING.CTA")}
-                  onSubscribe={handleSubscribe(plan)}
-                  disabled={billing.isSubMutating}
-                />
-              );
-            })}
-          </div>
-        )}
+        <TierOverviewGrid />
       </div>
     </section>
   );

@@ -24,7 +24,7 @@
     "BLOG": "ब्लॉग",
     "DASHBOARD": "डैशबोर्ड",
     "LOG_IN": "लॉग इन",
-    "CHAT": "चैट",
+    "CHAT": "Workspace",
     "IMAGE": "इमेज",
     "STATUS": "स्थिति",
     "LANGUAGE": "भाषा",
@@ -33,17 +33,18 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "राउटर ऑनलाइन",
-      "TITLE_LINE1": "एकीकृत मल्टी-प्रोटोकॉल",
-      "TITLE_ROTATE": "AI गेटवे,मॉडल राउटर,एजेंट API,मुफ़्त मॉडल",
-      "SUBTITLE": "एक ही एंडपॉइंट से {modelCount}+ OpenAI, Anthropic और Gemini मॉडलों से जुड़ें। :free मॉडलों के साथ मुफ़्त शुरू करें या बिना एक्सपायरी वाले क्रेडिट से प्रति-टोकन भुगतान करें।",
-      "CTA_PRIMARY": "शुरू करें",
-      "CTA_SECONDARY": "मॉडल देखें",
+      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
+      "TITLE_LINE1": "The production model gateway for",
+      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
+      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "CTA_PRIMARY": "Get API key",
+      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "हर AI मॉडल के लिए एक API कुंजी, मुफ़्त मॉडल शामिल",
-      "TITLE_END": "।",
-      "SUBTITLE_COLD": "एक ही एंडपॉइंट से OpenAI, Anthropic और Gemini मॉडलों से जुड़ें। :free मॉडलों के साथ मुफ़्त शुरू करें या बिना एक्सपायरी वाले क्रेडिट से प्रति-टोकन भुगतान करें।",
+      "TITLE_END": ".",
+      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
       "ENDPOINT_LABEL": "API बेस",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic"
+      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
+      "CTA_WORKSPACE": "Open Workspace"
     },
     "STATS": {
       "MODELS": "मॉडल",
@@ -59,8 +60,8 @@
       "INDICATOR": {
         "GLOBAL": "रूट करने योग्य",
         "INTEGRATED": "अपस्ट्रीम",
-        "FREE": "कोई शुल्क नहीं",
-        "PAID": "उपयोग के अनुसार भुगतान"
+        "FREE": "Evaluation",
+        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -138,30 +139,7 @@
       "LABEL": "मूल्य निर्धारण"
     },
     "CHAT": {
-      "BADGE": "अंतर्निहित चैट",
-      "TITLE_1": "सिर्फ़ एक API नहीं।",
-      "TITLE_2": "एक चैट क्लाइंट भी।",
-      "DESCRIPTION": "इसे खोलें और बात करना शुरू करें। मुफ़्त मॉडल पहले से जुड़े हैं, तो कोई साइन-अप नहीं, कोई कुंजी नहीं, कोई सेटअप नहीं। एक किरदार चुनें या अपना आयात करें, और आपकी चैट आपके ब्राउज़र में रहती है।",
-      "CARD1": {
-        "TITLE": "कोई सेटअप नहीं",
-        "DESC": "मुफ़्त मॉडल बैकएंड में जुड़े। बस खोलें और चैट करें, खाता नहीं चाहिए।"
-      },
-      "CARD2": {
-        "TITLE": "किरदार",
-        "DESC": "पर्सोना, प्रीसेट, प्रॉम्प्ट टेम्पलेट और SillyTavern कार्ड इंपोर्ट अंतर्निहित।"
-      },
-      "CARD3": {
-        "TITLE": "निजी और BYOK",
-        "DESC": "बातचीत आपके ब्राउज़र में रहती है, हमारे सर्वर पर कभी नहीं। अपना खुद का OpenAI-compatible endpoint और key भी जोड़ें, सीधे ब्राउज़र से।"
-      },
-      "CARD4": {
-        "TITLE": "कैरेक्टर चैट",
-        "DESC": "लोरबुक, ग्रुप चैट, स्वाइप और एक असली कैरेक्टर चैट इंजन, कोई खिलौना नहीं।"
-      },
-      "CTA_OPEN": "चैट खोलें",
-      "CTA_CONNECT": "अपना क्लाइंट जोड़ें",
       "MOCK": {
-        "MODEL": "मुफ़्त",
         "MSG_AI": "रिपोर्ट करो, रंगरूट। सामान रखो, दस में छलांग है।",
         "INPUT": "संदेश लिखें...",
         "NEW_CHAT": "नई चैट",
@@ -213,21 +191,21 @@
       "FEATURE_1": "OpenAI-संगत एंडपॉइंट्स",
       "FEATURE_2": "स्वचालित प्रदाता failover",
       "FEATURE_3": "मल्टी-प्रोटोकॉल समर्थन",
-      "FEATURE_4": "कोड नहीं? साइट पर चैट करें",
+      "FEATURE_4": "Per-key spend caps · X-Group lane pinning",
       "READ_DOCS": "पूर्ण API दस्तावेज़ पढ़ें",
       "NO_CODE_CHAT_LINK": "चैट खोलें"
     },
     "CTA": {
-      "TITLE_1": "तैयार हैं",
-      "TITLE_2": "कनेक्ट करने के लिए",
-      "SUBTITLE": "हर AI मॉडल, एक कुंजी। बनाएं, चैट करें, कोड लिखें या कहानी कहें। आपकी मर्जी।",
-      "PRIMARY": "शुरू करें",
+      "TITLE_1": "Ship on",
+      "TITLE_2": "{appName}",
+      "SUBTITLE": "One key for every model your team runs in production.",
+      "PRIMARY": "Get API key",
       "SECONDARY": "एकीकरण ब्राउज़ करें",
       "CHAT": "चैट खोलें",
       "DISCORD": "Discord",
-      "TITLE_END": "?",
-      "PRICING": "Inspect Live Pricing",
-      "FOOTNOTE": "Test immediately on :free models · No credit card required · Non-expiring PAYG credits"
+      "TITLE_END": ".",
+      "PRICING": "See plans",
+      "FOOTNOTE": "Credits never expire · Failed calls cost $0 · Cancel anytime"
     },
     "META": {
       "TITLE": "{appName}: Janitor AI के लिए मुफ़्त प्रॉक्सी, हर AI मॉडल के लिए एक कुंजी",
@@ -236,26 +214,22 @@
     },
     "FAQ": {
       "TITLE": "{appName} के बारे में अक्सर पूछे जाने वाले सवाल",
-      "Q1": "क्या {appName} मुफ़्त है?",
-      "A1": "हाँ। जिस भी मॉडल के नाम के अंत में :free है, वह मुफ़्त है, और हर मॉडल पर लगभग एक अनुरोध प्रति मिनट की सीमा है। पेड मॉडल के लिए $1 के टॉप अप से शुरू करके जितना इस्तेमाल करें उतना भुगतान करें, और यह क्रेडिट कभी एक्सपायर नहीं होता। शुरू करने के लिए क्रेडिट कार्ड की ज़रूरत नहीं है।",
-      "Q2": "क्या {appName} इस्तेमाल करना सुरक्षित है?",
-      "A2": "{appName} चैट ऐप की बातचीत हमारे सर्वर पर नहीं, बल्कि आपके ब्राउज़र में सेव होती है। कुछ प्रदाता इनपुट रखते हैं या उन पर ट्रेनिंग करते हैं; ऐसे प्रदाताओं के लिए, कोई भी अनुरोध उन तक पहुँचने से पहले आपको एक सूचना दिखती है या आप हर प्रदाता के लिए एक बार सहमति देते हैं। पूरा कोड ओपन सोर्स है।",
-      "Q3": "Janitor AI के साथ {appName} कैसे इस्तेमाल करें?",
-      "A3": "एक API की बनाएँ, Janitor AI में Proxy URL के रूप में {apiUrl}/v1/chat/completions पेस्ट करें, कोई मुफ़्त मॉडल चुनें और पेज को हार्ड रिफ़्रेश करें। Janitor AI गाइड हर फ़ील्ड को एक एक करके समझाती है।",
-      "Q4": "क्या {appName} डाउन है?",
-      "A4": "आमतौर पर नहीं: जब कोई मुफ़्त मॉडल जवाब देना बंद कर देता है, तो उस मॉडल के सभी प्रदाता कुछ मिनटों के लिए व्यस्त होते हैं। किसी दूसरे मुफ़्त मॉडल पर स्विच करें, या स्टेटस पेज देखें, जो हर मॉडल की स्थिति लाइव दिखाता है।",
-      "Q5": "How does billing work? Is there a monthly fee, and do credits expire?",
-      "A5": "{appName} uses transparent pay-as-you-go billing with no mandatory monthly fee, and prepaid pay-as-you-go credits never expire. Text models bill per actual input, output, and cached token; image and media models bill per call or parameter grid, with zero charge on failed requests. Flexible small top-ups and multiple online payment methods are available on your live billing page.",
-      "Q6": "How can I verify that {appName} never substitutes or silently downgrades models?",
-      "A6": "{appName} never substitutes cheaper models or silently downgrades requests. Every log entry records the exact model ID and routing group that served the call, and you can independently verify any endpoint anytime using our open in-browser Model Tester (/ai-api-model-tester) for deterministic identity, thinking-signature, and token-accounting checks.",
-      "Q7": "Does {appName} support Prompt Caching? How do I save in coding agents?",
-      "A7": "Yes. For models that natively support prompt caching (including Claude, GPT, Gemini, and DeepSeek), {appName} passes caching through transparently so repeated prefixes bill at discounted cache-read rates. For coding agents like Claude Code with long system prompts, pinning your key to a consistent routing group helps preserve cache affinity.",
-      "Q8": "What happens if an upstream provider rate-limits or goes down?",
-      "A8": "No single-point stalls. {appName} runs model-level circuit breaking that separates client 4xx errors from upstream incidents. When an upstream times out, errors, or rate-limits, traffic automatically fails over to the next healthy route while the degraded channel enters cooldown and is probed before recovering. Live metrics are always visible at /status.",
-      "Q9": "Are my prompts, code, and API keys secure? Is data used for training?",
-      "A9": "{appName} never uses your prompts, code, or completions to train models and never sells user data. API keys can be rotated or revoked anytime. Because upstream providers—especially free tiers—differ in their own retention rules, {appName} labels each provider's data policy in the catalog and lets you require consent or block training-enabled upstreams.",
-      "Q10": "Can I get a refund on unused credits, and how do I prevent runaway agent spend?",
-      "A10": "For unused credit refund eligibility and timelines, please review our published Refund Policy (/refund) or contact {supportEmail} for billing support. To prevent runaway spend from autonomous agents, issue a dedicated API key per project or agent with a hard spend cap and monitor real-time per-request token logs."
+      "Q1": "What is {appName}, and how is it different from calling providers directly?",
+      "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
+      "Q2": "How do I connect Claude Code, Codex or Cursor?",
+      "A2": "Create a key, then set ANTHROPIC_BASE_URL={apiUrl} (no /v1) for Claude Code or {apiUrl}/v1 for OpenAI-compatible clients such as Codex and Cursor. Step-by-step guides live at /docs/integrations.",
+      "Q3": "How does billing work?",
+      "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at its lane rate, and failed calls cost $0.",
+      "Q4": "What happens when my plan credit runs out?",
+      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "Q5": "What are the routing lanes (default, discount, relay, temp)?",
+      "A5": "Each model is served by up to four public lanes, from official-rate direct channels to lower-ratio volume and burst lanes. Keys run on auto by default; pin a lane or price band per key, or send X-Group on one request.",
+      "Q6": "How can I verify that models are never swapped or downgraded?",
+      "A6": "Every log entry records the exact model ID and lane that served the call. The open Model Inspector (/ai-api-model-tester) checks identity, thinking signatures and token accounting from your browser.",
+      "Q7": "Are my prompts and code used for training?",
+      "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
+      "Q8": "How do I stop an agent from overspending?",
+      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
     },
     "TERMINAL": {
       "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
@@ -275,9 +249,9 @@
       "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
     },
     "PRICING_PREVIEW": {
-      "KICKER": "TRANSPARENT BILLING // ZERO LOCK-IN",
-      "TITLE": "Start free. Pay per token. Control cost by route.",
-      "SUBTITLE": "No mandatory subscriptions and no month-end credit expiry. Live rates are published by routing group alongside Wanmo standard or verified official benchmarks so every request is auditable.",
+      "KICKER": "// LIVE PRICING",
+      "TITLE": "Checked against official list prices.",
+      "SUBTITLE": "Strikethrough links to the provider's own page when verified.",
       "FREE_TITLE": ":free Tier",
       "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
       "PAYG_TITLE": "Pay-as-You-Go",
@@ -289,7 +263,8 @@
       "COL_CACHE": "Cache Read",
       "COL_POLICY": "Data Policy",
       "CTA_ALL": "View Full Live Pricing",
-      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates."
+      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates.",
+      "UPDATED": "Prices update live · last change {date}"
     },
     "PROTOCOLS": {
       "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
@@ -326,9 +301,36 @@
       "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
       "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
       "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
-      "CHERRY_STUDIO_DESC": "Add Wanmo as a custom provider, fetch the live catalog, and toggle between :free models and paid flagship tiers anytime.",
+      "CHERRY_STUDIO_DESC": "Add {appName} as a custom provider, fetch the live catalog and switch between flagship models anytime.",
       "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
       "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
+    },
+    "FAILOVER": {
+      "KICKER": "// ROUTING",
+      "TITLE": "Every request has a second path.",
+      "SUBTITLE": "Per-model failover across upstream lanes. Billed once.",
+      "P1": "Failed calls cost $0",
+      "P2": "Zero-training pledge on {appName}",
+      "P3": "Open status page and model inspector",
+      "LIVE": "live · updated {ago}",
+      "ILLUSTRATIVE": "Illustrative",
+      "REROUTED": "rerouted {ms} · billed once",
+      "LANES_UP": "{up}/{total} upstream lanes up · {model}"
+    },
+    "PLANS": {
+      "KICKER": "// PLANS",
+      "COMPARE": "Compare plans"
+    },
+    "WORKSPACE": {
+      "KICKER": "// AI WORKSPACE",
+      "TITLE": "One workspace. Every model. Your agents.",
+      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
+      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
+      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
+      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "CTA": "Open Workspace",
+      "CTA_IMPORT": "Import a preset or character card",
+      "MOCK_BADGE": "Agent"
     }
   },
   "MODELS": {
@@ -1645,73 +1647,58 @@
   },
   "PRICING": {
     "FEATURE": {
-      "CREDIT": "आप जितना भुगतान करते हैं उसका दोगुना API क्रेडिट",
       "FREE_WAIT": "मुफ़्त मॉडल पर {percent}% कम प्रतीक्षा",
       "NO_FREE_WAIT": "मुफ़्त मॉडल अनुरोधों के बीच कोई प्रतीक्षा नहीं",
       "FREE_WAIT_NOTE": "यह हमारी सीमा हटाता है, प्रदाता की नहीं। मुफ़्त मॉडल साझा मुफ़्त कोटा पर चलते हैं, इसलिए वे अब भी व्यस्त, धीमे या विफल हो सकते हैं; विश्वसनीयता के लिए सशुल्क मॉडल चुनें।"
     },
     "CARD": {
-      "POPULAR": "लोकप्रिय",
+      "POPULAR": "Most popular",
       "PER_MONTH": " · माह",
       "PERIOD_DAY": "दिन",
       "PERIOD_WEEK": "सप्ताह",
       "PERIOD_MONTH": "महीने",
-      "VALUE_HERO": "एपीआई क्रेडिट / माह",
-      "VALUE_EXPLAIN": "{paid}/माह चुकाएँ, {credit} एपीआई क्रेडिट पाएँ। किसी भी मॉडल पर उपयोग करें।",
-      "DELIVERED": "हर {period} {amount} फिर से भरता है।",
-      "RESET_NOTE": "बचा हुआ क्रेडिट अगले {period} में आगे नहीं बढ़ता।"
+      "PER_YEAR": " · yr",
+      "CREDIT_LINE": "{credit} plan credit / mo",
+      "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
+      "EQUIV": "≈ {tokens} input tokens of {model} on {lane}",
+      "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens on {lane}. Rates change, so this is an estimate, not a quota.",
+      "FOOT_REFILL": "Refills every {period}",
+      "FOOT_ROLLOVER": "unused plan credit doesn't roll over",
+      "FOOT_OVERFLOW": "overflow to balance"
     },
     "META": {
-      "TITLE": "{appName} कीमतें: मुफ़्त मॉडल, उपयोग पर भुगतान, प्लान",
-      "DESCRIPTION": "हर AI मॉडल के लिए सरल कीमत: मुफ़्त मॉडल, उपयोग के अनुसार भुगतान या किफ़ायती सब्सक्रिप्शन। आपके कोड, Claude Code, SillyTavern और RisuAI में चलता है।",
-      "KEYWORDS": "AI API मूल्य निर्धारण, AI सब्सक्रिप्शन, प्रति टोकन भुगतान, AI मॉडल मूल्य निर्धारण, सस्ता AI API, किफायती AI, OpenAI-संगत मूल्य निर्धारण, मल्टी-मॉडल API मूल्य निर्धारण"
+      "TITLE": "{appName} Pricing: Plans, Credit Packs & Routing Lanes",
+      "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and four routing lanes priced against official lists. Failed calls cost $0.",
+      "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
-    "TITLE": "AI API की कीमतें",
-    "SUBTITLE": "चाहे आप कोई ऐप लॉन्च कर रहे हों या लंबे कैरेक्टर चैट सेशन चला रहे हों। एक प्लान, हर मॉडल।",
-    "CTA": "सब्सक्राइब करें",
+    "TITLE": "Plans for teams that ship.",
+    "SUBTITLE": "One plan credit. Overflow to balance. Never cut off.",
     "FAQ": {
-      "Q1": "{appName} मूल्य निर्धारण कैसे काम करता है?",
-      "A1": "आप उपभोग किए गए प्रति टोकन भुगतान करते हैं। प्रत्येक मॉडल की अपनी input, output और cache दर होती है, जो आपके अकाउंट क्रेडिट से बिल की जाती है। Pay As You Go के लिए कोई मासिक सब्सक्रिप्शन आवश्यक नहीं है।",
-      "Q2": "क्या मुझे सब्सक्रिप्शन की आवश्यकता है?",
-      "A2": "नहीं। Pay As You Go पूरी तरह से self-serve है, एक बार top up करें और कोई भी मॉडल उपयोग करें। यदि आपका उपयोग पूर्वानुमेय है तो सब्सक्रिप्शन बेहतर मूल्य देते हैं (1.75x क्रेडिट गुणक तक)।",
-      "Q3": "क्या API OpenAI के साथ संगत है?",
-      "A3": "हां। {appName} chat completions के लिए एक OpenAI-संगत एंडपॉइंट प्रदर्शित करता है, साथ ही Anthropic और Gemini संगत एंडपॉइंट्स। किसी भी OpenAI SDK को हमारे base URL पर इंगित करें और अपनी {appName} API key का उपयोग करें।",
-      "Q4": "कौन से मॉडल शामिल हैं?",
-      "A4": "हर प्लान में सभी समर्थित मॉडलों (Claude, GPT, Gemini, DeepSeek और अधिक) का एक्सेस शामिल है। हम tier द्वारा मॉडलों को gate नहीं करते।",
-      "Q5": "यदि कोई प्रदाता विफल हो जाए तो क्या होगा?",
-      "A5": "{appName} स्वचालित failover के साथ कई प्रदाताओं में अनुरोध रूट करता है। यदि एक प्रदाता rate-limited है या डाउन है, तो हम अगले स्वस्थ अपस्ट्रीम पर पारदर्शी रूप से पुनः प्रयास करते हैं।",
-      "Q6": "क्या मुझे refund मिल सकता है?",
-      "A6": "रिफंड नीति में पात्रता, समय-सीमा और आवेदन के चरण दिए गए हैं। बिलिंग में मदद के लिए {supportEmail} से संपर्क करें।",
-      "Q7": "चार रूटिंग समूहों के बीच कैसे बदलें? (default / discount / relay / temp)",
-      "A7": "स्वचालित रूटिंग सबसे कम लागत वाला उपलब्ध सार्वजनिक समूह चुनती है। डैशबोर्ड में हर API कुंजी के लिए समूह और बैकअप क्रम तय करें, या किसी अनुरोध के लिए X-Group सेट करें।",
-      "Q8": "मेरी बातचीत या चरित्र इतिहास कितना लंबा हो सकता है?",
-      "A8": "{appName} हर मॉडल की पूरी कॉन्टेक्स्ट विंडो का समर्थन करता है, Gemini पर 1M टोकन तक और Claude पर 200k तक। लंबी कैरेक्टर बातचीत और बड़े कोडबेस दोनों काम करते हैं।",
+      "Q1": "How does {appName} pricing work?",
+      "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the lane rate shown on the model page.",
+      "Q2": "What happens when my plan credit runs out?",
+      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "Q3": "Does unused plan credit roll over?",
+      "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
+      "Q4": "How is the credit on each plan card calculated?",
+      "A4": "The card divides the plan's monthly credit by its price, straight from the live plan row. The token estimate divides that credit by today's discount-lane input rate.",
+      "Q5": "Which models and protocols are included?",
+      "A5": "Every plan and credit pack works on every model over native OpenAI, Anthropic and Gemini protocols. Models are never gated by plan.",
+      "Q6": "What happens if an upstream provider fails?",
+      "A6": "Requests fail over to the next healthy upstream lane for the same model. Failed calls cost $0.",
+      "Q7": "How do I choose a routing lane?",
+      "A7": "Keys run on auto routing by default. Pin a price band or lane order per key in the dashboard, or send X-Group on a single request.",
+      "Q8": "Can I get a refund on unused credit?",
+      "A8": "Refund eligibility and timelines follow the published Refund Policy (/refund). Contact {supportEmail} for billing help.",
       "TITLE": "Pricing & Billing FAQ"
     },
-    "TIER": {
-      "1": "स्टार्टर",
-      "2": "प्रो",
-      "3": "स्केल"
-    },
     "TOPUP": {
-      "STEP": "यहाँ से शुरू करें",
-      "LABEL": "उपयोग अनुसार भुगतान",
+      "STEP": "// PAY AS YOU GO",
+      "LABEL": "Credit packs · never expire",
       "DESC": "क्रेडिट जोड़ें, कोई भी मॉडल उपयोग करें।",
       "FOOTNOTE": "पे-एज़-यू-गो क्रेडिट कभी समाप्त नहीं होता।"
     },
-    "BRIDGE": {
-      "TITLE": "नियमित उपयोग करते हैं? सब्सक्राइब करें और हर महीने अधिक क्रेडिट पाएँ।",
-      "DESC": "लचीलेपन के लिए टॉप अप करें। उपयोग अनुमानित होने पर सब्सक्राइब करें और भुगतान के ऊपर अतिरिक्त क्रेडिट पाएँ।"
-    },
-    "PLANS": {
-      "STEP": "सर्वोत्तम मूल्य"
-    },
     "DISCORD": "कस्टम प्लान चाहिए? Discord पर पूछें",
-    "FREE_BANNER": {
-      "TITLE": "Want to test your integration before topping up?",
-      "DESC": "Sign up and call any :free model right away with no card required. Free tiers run on shared upstream capacity and may rate-limit under peak load; switch to paid models for production reliability.",
-      "CTA": "Browse :free Models"
-    },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
@@ -1719,6 +1706,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs आधिकारिक",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -1726,37 +1714,76 @@
     "TIERS": {
       "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
       "TITLE": "Match routing tiers to your workload with full transparency",
-      "SUBTITLE": "Only currently public, healthy tiers are shown. Pin group order per API key in the dashboard or override any single request with the X-Group header.",
       "DEFAULT": {
         "NAME": "Standard Direct",
-        "BADGE": "OFFICIAL TIER",
         "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
         "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
       },
       "DISCOUNT": {
         "NAME": "Discount Pool",
-        "BADGE": "BEST VALUE",
         "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
         "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
       },
       "RELAY": {
         "NAME": "Resilient Relay",
-        "BADGE": "MULTI-NODE",
         "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
         "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
       },
       "TEMP": {
         "NAME": "Elastic Burst",
-        "BADGE": "SPOT / BURST",
         "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
         "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
       },
-      "CONTROL_AUTO_TITLE": "Auto Routing (auto, default)",
-      "CONTROL_AUTO_DESC": "Automatically selects the lowest-cost healthy public tier and fails over seamlessly if a tier hits rate limits or circuit breaking.",
-      "CONTROL_PIN_TITLE": "Per-Key Group Pinning",
-      "CONTROL_PIN_DESC": "Lock any model on an API key to specific tiers and define your own failover order (for example, default > relay).",
-      "CONTROL_HEADER_TITLE": "Per-Request Override (X-Group)",
-      "CONTROL_HEADER_DESC": "Pass X-Group: default (or discount, relay, temp) on any request to override key defaults without editing key settings."
+      "BANDS_TITLE": "Price bands",
+      "BANDS_CTA": "Pin a band per key",
+      "MORE": "Lane details"
+    },
+    "TITLE_PAYG": "Pay for what you run.",
+    "SUBTITLE_PAYG": "Credit packs never expire. Failed calls cost $0.",
+    "INTERVAL": {
+      "MONTHLY": "Monthly",
+      "ANNUAL": "Annual",
+      "LABEL": "Billing interval"
+    },
+    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
+    "PLAN": {
+      "STARTER": {
+        "NAME": "Starter",
+        "OUTCOME": "Daily driver for one developer",
+        "L1": "Claude Code, Codex and Cursor on one key",
+        "L2": "Credit refills every week",
+        "L3": "Overflow to balance, never cut off",
+        "L4": "Multi-upstream failover on every call"
+      },
+      "PRO": {
+        "NAME": "Pro",
+        "OUTCOME": "Uninterrupted agent sessions, all week",
+        "L1": "~{mult}× credit for what you pay",
+        "L2": "Agent Mode in Workspace: search, run, deliver",
+        "L3": "Pin each key to a price band",
+        "L4": "Overflow to balance, never cut off"
+      },
+      "TEAM": {
+        "NAME": "Team & Enterprise",
+        "OUTCOME": "One bill for the whole team",
+        "L1": "Pooled monthly credit, capped key per developer",
+        "L2": "Lane pinning and fallback order per key",
+        "L3": "Invoice billing and priority support",
+        "L4": "Zero-training pledge · provider consent controls",
+        "TALK": "Talk to us"
+      },
+      "CTA": "Start {name}"
+    },
+    "BILLING_FLOW": {
+      "KICKER": "// HOW BILLING WORKS",
+      "N1_TITLE": "Plan credit",
+      "N1_DESC": "Used first, refills on schedule",
+      "N2_TITLE": "Your balance",
+      "N2_DESC": "Top-ups never expire",
+      "N3_TITLE": "Never cut off",
+      "N3_DESC": "Overflow is automatic",
+      "ARROW": "used up",
+      "PREFERENCE": "Billing preference"
     }
   },
   "DOCS_INDEX": {
@@ -2821,7 +2848,8 @@
     "BADGE_VERIFIED_ON": "{name} पर सत्यापित",
     "AUP": "स्वीकार्य उपयोग नीति",
     "IMPRESSUM": "कानूनी सूचना",
-    "CONSENTS": "सहमतियाँ"
+    "CONSENTS": "सहमतियाँ",
+    "EVALUATE_FREE": "Evaluate with :free models"
   },
   "PRIVACY": {
     "META": {
@@ -3389,6 +3417,14 @@
       "BAND_CLEAR": "सीमा हटाएं",
       "BAND_MIN": "न्यूनतम मूल्य अनुपात",
       "BAND_MAX": "अधिकतम मूल्य अनुपात",
+      "BAND_PRESET": {
+        "AUTO": "ऑटो",
+        "TEMP": "प्रोमो",
+        "DISCOUNT": "छूट",
+        "RELAY": "स्थिर",
+        "DEFAULT": "आधिकारिक",
+        "LANES": "{count} ऑनलाइन"
+      },
       "ORDER_LABEL": "फ़ॉलबैक क्रम",
       "ORDER_PRICE": "सबसे सस्ता पहले",
       "ORDER_CUSTOM": "मेरा क्रम",
@@ -4680,6 +4716,37 @@
     },
     "PERSONA_SWITCH": {
       "SPEAK_AS": "इस रूप में बोलें"
+    },
+    "AGENT": {
+      "TOGGLE": "Agent",
+      "ON": "Agent Mode on · plans, searches, runs code, creates files",
+      "OFF": "Agent Mode off",
+      "NEEDS_TOOLS": "This model can't call tools. Pick another to use Agent Mode.",
+      "NUDGE": "Agent runs use your plan credit. See plans →",
+      "NUDGE_DISMISS": "Dismiss",
+      "PLAN": "Plan",
+      "PLAN_PROGRESS": "{done}/{total} done"
+    },
+    "WELCOME": {
+      "AGENT": "Start an agent task",
+      "COMPARE": "Compare two models",
+      "IMPORT": "Import a preset or card"
+    },
+    "WORKSPACE": {
+      "TITLE": "Workspace",
+      "PROVIDERS": "Providers"
+    },
+    "CONNECT": {
+      "TITLE": "Connect your agent",
+      "DESC": "Create a key with a spend cap for this client, then paste the config.",
+      "CREATE_KEY": "Create scoped key",
+      "CAP": "Spend cap {amount}",
+      "CAP_LABEL": "Spend cap (USD)",
+      "CREATED": "Key created with lane preset auto. Copy the config below.",
+      "SIGN_IN": "Sign in to create a key",
+      "GUIDE": "Full setup guide",
+      "MCP": "MCP-aware clients can read",
+      "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     }
   },
   "ROOM": {
