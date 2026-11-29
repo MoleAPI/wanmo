@@ -1,5 +1,6 @@
 "use client";
 
+import { useWanmoPalette, type WanmoPalette } from "@/lib/theme/wanmo-palette";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 
@@ -24,8 +25,20 @@ const MAX_DPR_MOBILE = 1.5;
 
 type Palette = { head: string; trail: readonly string[] };
 
-const DARK: Palette = { head: "#a7f3d0", trail: ["#00ff88", "#10b981"] };
-const LIGHT: Palette = { head: "#047857", trail: ["#059669", "#10b981"] };
+const RAIN_PALETTES: Record<WanmoPalette, { dark: Palette; light: Palette }> = {
+  mono: {
+    dark: { head: "#f4f4f5", trail: ["#a1a1aa", "#71717a"] },
+    light: { head: "#18181b", trail: ["#52525b", "#71717a"] },
+  },
+  blue: {
+    dark: { head: "#bfdbfe", trail: ["#005efa", "#3b82f6"] },
+    light: { head: "#03194a", trail: ["#005efa", "#2563eb"] },
+  },
+  green: {
+    dark: { head: "#a7f3d0", trail: ["#00ff88", "#10b981"] },
+    light: { head: "#047857", trail: ["#059669", "#10b981"] },
+  },
+};
 
 type Column = {
   row: number;
@@ -59,6 +72,7 @@ function isLowPowerDevice(): boolean {
 export function MatrixRainCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const resolvedTheme = useTheme().resolvedTheme;
+  const [wanmoPalette] = useWanmoPalette();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -66,7 +80,9 @@ export function MatrixRainCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const palette = resolvedTheme === "dark" ? DARK : LIGHT;
+    const paletteSet = RAIN_PALETTES[wanmoPalette] ?? RAIN_PALETTES.mono;
+    const palette =
+      resolvedTheme === "dark" ? paletteSet.dark : paletteSet.light;
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fontFamily = getComputedStyle(canvas).fontFamily || "monospace";
     const lowPower = isLowPowerDevice();
@@ -252,7 +268,7 @@ export function MatrixRainCanvas() {
       reducedQuery.removeEventListener("change", rebuild);
       dprQuery?.removeEventListener("change", onDprChange);
     };
-  }, [resolvedTheme]);
+  }, [resolvedTheme, wanmoPalette]);
 
   return (
     <canvas

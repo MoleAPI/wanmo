@@ -7,7 +7,12 @@ import { Providers } from "@/components/provider/providers";
 import { buildThemeCss, googleFontHref } from "@/lib/theme/build-css";
 import { allFontVariablesClass } from "@/lib/theme/fonts";
 import { migrateTheme } from "@/lib/theme/migrate";
-import { INITIAL_USER_THEME, USER_THEME_KEY } from "@/lib/theme/theme-types";
+import {
+  INITIAL_USER_THEME,
+  USER_THEME_KEY,
+  WANMO_PALETTE_KEY,
+  normalizeWanmoPalette,
+} from "@/lib/theme/theme-types";
 import { APP_VALUES } from "@/lib/config/constants";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { getPageMetadata } from "@/lib/seo/metadata";
@@ -98,18 +103,24 @@ const DEFAULT_THEME_CSS = buildThemeCss(INITIAL_USER_THEME);
 export default async function LocaleLayout(props: Props) {
   const params = await props.params;
   const rawTheme = await getCookieValue<unknown>(USER_THEME_KEY);
+  const rawPalette = await getCookieValue<unknown>(WANMO_PALETTE_KEY);
+  const initialPalette = normalizeWanmoPalette(rawPalette);
   const userTheme = rawTheme === undefined ? undefined : migrateTheme(rawTheme);
   const themeCss = userTheme ? buildThemeCss(userTheme) : DEFAULT_THEME_CSS;
   const fontHref = userTheme ? googleFontHref(userTheme) : null;
 
   return (
-    <html lang={params.locale} suppressHydrationWarning>
+    <html
+      lang={params.locale}
+      data-wanmo-palette={initialPalette}
+      suppressHydrationWarning
+    >
       <head>
         {/* A second head-level next-themes provider emits this script twice:
             next-themes does not dedupe across React trees. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&matchMedia("(prefers-color-scheme: dark)").matches);var c=document.documentElement.classList;c.toggle("dark",d);c.toggle("light",!d)}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&matchMedia("(prefers-color-scheme: dark)").matches);var el=document.documentElement;el.classList.toggle("dark",d);el.classList.toggle("light",!d);var p=localStorage.getItem("wanmo-palette");if(p==="blue"||p==="green"||p==="mono")el.dataset.wanmoPalette=p}catch(e){}`,
           }}
         />
         {/* Plain style, no href/precedence: React's float cache discards the
