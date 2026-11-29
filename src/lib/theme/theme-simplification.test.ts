@@ -64,7 +64,7 @@ describe("one light/dark theme, no palette switcher", () => {
     expect(dark).toContain("--primary: #00ff88;");
     expect(dark).toContain("--background: #030806;");
     expect(dark).toContain("--card: #050c08;");
-    expect(dark).toContain("--mx-rain: 0.18;");
+    expect(dark).toContain("--mx-rain: 0.12;");
   });
 
   test("both shells keep the status and tier tokens", () => {
@@ -101,5 +101,7 @@ describe("one light/dark theme, no palette switcher", () => {
   test("rain is blue in light mode and phosphor green in dark mode", () => {
     expect(RAIN_PALETTES.light.trail).toContain("#005efa");
     expect(RAIN_PALETTES.dark.trail).toContain("#00ff88");
+    // Softened for critic v2: a mint head, not a near-white one.
+    expect(RAIN_PALETTES.dark.head).toBe("#a7f3d0");
   });
 });

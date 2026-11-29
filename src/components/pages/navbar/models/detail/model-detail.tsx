@@ -231,7 +231,7 @@ export async function ModelDetail(props: ModelDetailProps) {
         <div className="flex min-w-0 items-start gap-3">
           <div
             className={cn(
-              "flex size-12 shrink-0 items-center justify-center rounded-xl border",
+              "flex size-12 shrink-0 items-center justify-center rounded-lg border",
               theme.bg,
               theme.border,
             )}
@@ -331,7 +331,10 @@ export async function ModelDetail(props: ModelDetailProps) {
 
         {props.offline && <AtCapacityBanner />}
         {usesInputsForOwnPurposes(m) && (
-          <OwnPurposeNotice groupProviders={m.group_providers ?? {}} />
+          <OwnPurposeNotice
+            model={m.model_name}
+            groupProviders={m.group_providers ?? {}}
+          />
         )}
       </section>
 

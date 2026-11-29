@@ -39,12 +39,16 @@
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
       "TITLE_END": "一路直達。",
       "CTA_WORKSPACE": "線上體驗",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ 模型</b> 三協定原生",
-        "MODELS_COLD": "<b>主流模型</b> 三協定原生",
-        "PASSTHROUGH": "<b>原樣直通</b> 不改一字",
-        "FAILOVER": "<b>自動容災</b> 多上游切換"
-      }
+      "CTA_MODELS": "查看模型",
+      "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生協定 · 官方原版不摻水 · 多上游自動容災",
+      "TAGLINE_COLD": "主流前沿模型 · 三大原生協定 · 官方原版不摻水 · 多上游自動容災"
+    },
+    "GALLERY": {
+      "TITLE": "模型與即時價格",
+      "SUBTITLE": "圖像、影片、音訊與前沿文字模型同屏呈現，價格即目前實付單價。",
+      "BROWSE_ALL": "瀏覽全部 {modelCount}+ 模型",
+      "BROWSE_ALL_COLD": "瀏覽全部模型",
+      "SAVE": "省 {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "一鍵接入",
@@ -66,10 +70,6 @@
         "TOKENS_MIN": "Tokens／分鐘",
         "STATUS_LABEL": "查看服務狀態"
       }
-    },
-    "TICKER": {
-      "LIVE_INFERENCE": "即時推論",
-      "TPS": "TPS"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "查看指南",
@@ -300,7 +300,7 @@
       "ANY": "任意",
       "SERIES": "系列",
       "OUTPUT_PRICING": "輸出價格",
-      "MODEL_AGE": "模型時長",
+      "MODEL_AGE": "發布時間",
       "AGE_7D": "7天",
       "AGE_30D": "30天",
       "AGE_90D": "90天",
@@ -551,7 +551,6 @@
       "H1": "AI 模型市集 — {count}+ 個模型 API",
       "H1_NO_COUNT": "AI 模型市集",
       "SUBTITLE": "一組 API 金鑰呼叫 LLM、圖像、影片和音訊模型，每個模型一個即時公開價。",
-      "BROWSE_LABEL": "依類別瀏覽",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "圖像 API",
       "CHIP_VIDEO": "影片 API",
@@ -572,7 +571,16 @@
       "TAG_IMAGE_TO_VIDEO": "圖生影片",
       "TAG_SPEECH_TO_TEXT": "語音轉寫",
       "TAG_TEXT_TO_SPEECH": "語音合成",
-      "TAG_NATIVE_AUDIO": "原生音訊"
+      "TAG_NATIVE_AUDIO": "原生音訊",
+      "IMAGE_TOKEN_CUE": "按輸出 Token 計費，不按張計價",
+      "ACTION_COPY_ID": "複製 ID",
+      "ACTION_COPIED": "已複製",
+      "ACTION_TRY": "線上試用",
+      "ACTION_DOCS": "查看文件",
+      "MOD_TEXT": "文字",
+      "MOD_IMAGE": "圖像",
+      "MOD_VIDEO": "影片",
+      "MOD_AUDIO": "音訊"
     },
     "CLEAR_FILTERS": "清除篩選"
   },
@@ -1767,7 +1775,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "如果你提出反對，此模型將無法使用，因為它的所有供應商都會將輸入用於自身目的。",
     "PER_MILLION_IN_OUT_UNIT": "／ 100 萬 token（輸入 / 輸出）",
     "BILLING_LABEL": "計費方式",
-    "BILLING_METHOD": "{method, select, image {按張固定計費，每生成一張圖計一次} second {按秒固定計費，依生成影片的時長計} request {按次固定計費，每次請求一個價} tokens_image {按 Token 計費：生成的圖片計入輸出 Token，以每 100 萬 Token 計價} tokens_video {按 Token 計費：生成的影片計入輸出 Token，以每 100 萬 Token 計價} tokens_audio {按 Token 計費：音訊計入 Token，以每 100 萬 Token 計價} other {按輸入與輸出 Token 計費，以每 100 萬 Token 計價}}"
+    "BILLING_METHOD": "{method, select, image {按張固定計費，每生成一張圖計一次} second {按秒固定計費，依生成影片的時長計} request {按次固定計費，每次請求一個價} tokens_image {按 Token 計費：生成的圖片計入輸出 Token，以每 100 萬 Token 計價} tokens_video {按 Token 計費：生成的影片計入輸出 Token，以每 100 萬 Token 計價} tokens_audio {按 Token 計費：音訊計入 Token，以每 100 萬 Token 計價} other {按輸入與輸出 Token 計費，以每 100 萬 Token 計價}}",
+    "OWN_PURPOSE_EXPAND": "展開風險詳情",
+    "OWN_PURPOSE_COLLAPSE": "收合風險詳情"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1833,8 @@
       "POINT_NEVER_EXPIRE": "餘額永不過期",
       "POINT_USAGE": "依實際用量計費",
       "POINT_NO_FEE": "無月費",
-      "SOON": "線上支付通道即將開放。",
-      "SIGN_IN": "登入後儲值",
-      "GO_BILLING": "前往帳單頁"
+      "PREVIEW_NOTICE": "按量儲值即將開放（目前展示起充檔位）",
+      "OPENING_SOON": "即將開放"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1901,8 @@
       "SUB_TITLE": "訂閱方案",
       "SUB_ANCHORS": "{list} 每月額度",
       "SUB_RULE": "{period, select, daily {每天補充} weekly {每週補充} monthly {每月補充} other {依週期補充}} · 不結轉",
-      "SUB_CTA": "比較方案"
+      "SUB_CTA": "比較方案",
+      "PAYG_PREVIEW_CTA": "查看起充檔位"
     }
   },
   "DOCS_INDEX": {

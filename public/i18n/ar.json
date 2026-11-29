@@ -39,12 +39,16 @@
       "SEO_HEADING": "مفتاح API واحد لكل نماذج الذكاء الاصطناعي، مع نماذج مجانية",
       "TITLE_END": "مسار واحد.",
       "CTA_WORKSPACE": "جرّب عبر الإنترنت",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ نموذج</b>، بروتوكولات أصلية",
-        "MODELS_COLD": "<b>النماذج الرائدة</b>، بروتوكولات أصلية",
-        "PASSTHROUGH": "<b>تمرير كما هو</b>، دون أي تعديل",
-        "FAILOVER": "<b>تحويل تلقائي عند الأعطال</b> بين عدة مزوّدين"
-      }
+      "CTA_MODELS": "استكشف النماذج",
+      "TAGLINE": "{modelCount}+ نموذجًا متقدمًا · بروتوكولات أصلية · نماذج رسمية بلا تخفيف · تحويل تلقائي عند الأعطال",
+      "TAGLINE_COLD": "نماذج متقدمة · بروتوكولات أصلية · نماذج رسمية بلا تخفيف · تحويل تلقائي عند الأعطال"
+    },
+    "GALLERY": {
+      "TITLE": "النماذج والأسعار الحالية",
+      "SUBTITLE": "نماذج الصور والفيديو والصوت إلى جانب أحدث نماذج النصوص، بالسعر الذي تدفعه اليوم.",
+      "BROWSE_ALL": "تصفّح كل النماذج ({modelCount}+)",
+      "BROWSE_ALL_COLD": "تصفّح كل النماذج",
+      "SAVE": "وفّر {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "اتصال سريع",
@@ -66,10 +70,6 @@
         "TOKENS_MIN": "tokens / دقيقة",
         "STATUS_LABEL": "عرض حالة الخدمة"
       }
-    },
-    "TICKER": {
-      "LIVE_INFERENCE": "استدلال مباشر",
-      "TPS": "TPS"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "عرض الدليل",
@@ -551,7 +551,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +571,16 @@
       "TAG_IMAGE_TO_VIDEO": "صورة إلى فيديو",
       "TAG_SPEECH_TO_TEXT": "تحويل الكلام إلى نص",
       "TAG_TEXT_TO_SPEECH": "تحويل النص إلى كلام",
-      "TAG_NATIVE_AUDIO": "صوت أصلي"
+      "TAG_NATIVE_AUDIO": "صوت أصلي",
+      "IMAGE_TOKEN_CUE": "يُحتسب لكل رمز إخراج، لا لكل صورة",
+      "ACTION_COPY_ID": "نسخ المعرّف",
+      "ACTION_COPIED": "تم النسخ",
+      "ACTION_TRY": "جرّب في الدردشة",
+      "ACTION_DOCS": "وثائق API",
+      "MOD_TEXT": "نص",
+      "MOD_IMAGE": "صورة",
+      "MOD_VIDEO": "فيديو",
+      "MOD_AUDIO": "صوت"
     },
     "CLEAR_FILTERS": "مسح عوامل التصفية"
   },
@@ -1767,7 +1775,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "إذا اعترضت، لن يكون هذا النموذج متاحًا لك، لأن جميع مزوديه يستخدمون المدخلات لأغراضهم الخاصة.",
     "PER_MILLION_IN_OUT_UNIT": "/ مليون رمز (إدخال / إخراج)",
     "BILLING_LABEL": "الفوترة",
-    "BILLING_METHOD": "{method, select, image {سعر ثابت لكل صورة مُولَّدة} second {سعر ثابت لكل ثانية فيديو مُولَّد} request {سعر ثابت لكل طلب} tokens_image {فوترة بالرموز: الصور المُولَّدة تُحتسب رموز إخراج، والسعر لكل مليون رمز} tokens_video {فوترة بالرموز: الفيديو المُولَّد يُحتسب رموز إخراج، والسعر لكل مليون رمز} tokens_audio {فوترة بالرموز: الصوت يُحتسب رموزًا، والسعر لكل مليون رمز} other {فوترة برموز الإدخال والإخراج، والسعر لكل مليون رمز}}"
+    "BILLING_METHOD": "{method, select, image {سعر ثابت لكل صورة مُولَّدة} second {سعر ثابت لكل ثانية فيديو مُولَّد} request {سعر ثابت لكل طلب} tokens_image {فوترة بالرموز: الصور المُولَّدة تُحتسب رموز إخراج، والسعر لكل مليون رمز} tokens_video {فوترة بالرموز: الفيديو المُولَّد يُحتسب رموز إخراج، والسعر لكل مليون رمز} tokens_audio {فوترة بالرموز: الصوت يُحتسب رموزًا، والسعر لكل مليون رمز} other {فوترة برموز الإدخال والإخراج، والسعر لكل مليون رمز}}",
+    "OWN_PURPOSE_EXPAND": "عرض تفاصيل المخاطر",
+    "OWN_PURPOSE_COLLAPSE": "إخفاء تفاصيل المخاطر"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1833,8 @@
       "POINT_NEVER_EXPIRE": "الرصيد لا تنتهي صلاحيته",
       "POINT_USAGE": "ادفع مقابل الاستخدام الفعلي فقط",
       "POINT_NO_FEE": "بلا رسوم شهرية",
-      "SOON": "قنوات الدفع الإلكتروني ستُفتح قريبًا.",
-      "SIGN_IN": "سجّل الدخول للشحن",
-      "GO_BILLING": "الانتقال إلى الفوترة"
+      "PREVIEW_NOTICE": "شحن الرصيد حسب الاستخدام سيُتاح قريبًا (المبالغ للمعاينة)",
+      "OPENING_SOON": "قريبًا"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1901,8 @@
       "SUB_TITLE": "الاشتراكات",
       "SUB_ANCHORS": "{list} رصيد شهريًا",
       "SUB_RULE": "{period, select, daily {يُجدَّد يوميًا} weekly {يُجدَّد أسبوعيًا} monthly {يُجدَّد شهريًا} other {يُجدَّد دوريًا}} · بلا ترحيل",
-      "SUB_CTA": "قارن الخطط"
+      "SUB_CTA": "قارن الخطط",
+      "PAYG_PREVIEW_CTA": "عرض المبالغ"
     }
   },
   "DOCS_INDEX": {

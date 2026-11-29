@@ -39,12 +39,16 @@
       "SEO_HEADING": "Jeden klucz API do każdego modelu AI, darmowe modele w zestawie",
       "TITLE_END": "Jedna trasa.",
       "CTA_WORKSPACE": "Wypróbuj online",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ modeli</b>, natywne protokoły",
-        "MODELS_COLD": "<b>Czołowe modele</b>, natywne protokoły",
-        "PASSTHROUGH": "<b>Czyste przekazywanie</b>, bez zmian",
-        "FAILOVER": "<b>Automatyczny failover</b> między dostawcami"
-      }
+      "CTA_MODELS": "Zobacz modele",
+      "TAGLINE": "{modelCount}+ czołowych modeli · Natywne protokoły · Oficjalne modele, bez rozwadniania · Automatyczny failover",
+      "TAGLINE_COLD": "Czołowe modele · Natywne protokoły · Oficjalne modele, bez rozwadniania · Automatyczny failover"
+    },
+    "GALLERY": {
+      "TITLE": "Modele i aktualne ceny",
+      "SUBTITLE": "Modele obrazu, wideo i audio obok czołowych modeli tekstowych, w cenie, którą płacisz dziś.",
+      "BROWSE_ALL": "Zobacz wszystkie {modelCount}+ modeli",
+      "BROWSE_ALL_COLD": "Zobacz wszystkie modele",
+      "SAVE": "Oszczędzasz {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "Szybkie połączenie",
@@ -66,10 +70,6 @@
         "TOKENS_MIN": "Tokeny / min",
         "STATUS_LABEL": "Zobacz status usługi"
       }
-    },
-    "TICKER": {
-      "LIVE_INFERENCE": "Inferencja na żywo",
-      "TPS": "TPS"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "Zobacz przewodnik",
@@ -551,7 +551,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +571,16 @@
       "TAG_IMAGE_TO_VIDEO": "Obraz do wideo",
       "TAG_SPEECH_TO_TEXT": "Mowa na tekst",
       "TAG_TEXT_TO_SPEECH": "Tekst na mowę",
-      "TAG_NATIVE_AUDIO": "Natywne audio"
+      "TAG_NATIVE_AUDIO": "Natywne audio",
+      "IMAGE_TOKEN_CUE": "Rozliczane za tokeny wyjściowe, nie za obraz",
+      "ACTION_COPY_ID": "Kopiuj ID",
+      "ACTION_COPIED": "Skopiowano",
+      "ACTION_TRY": "Wypróbuj w czacie",
+      "ACTION_DOCS": "Dokumentacja",
+      "MOD_TEXT": "Tekst",
+      "MOD_IMAGE": "Obraz",
+      "MOD_VIDEO": "Wideo",
+      "MOD_AUDIO": "Audio"
     },
     "CLEAR_FILTERS": "Wyczyść filtry"
   },
@@ -1767,7 +1775,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "Jeśli wniesiesz sprzeciw, ten model nie będzie dla Ciebie dostępny, ponieważ wszyscy jego dostawcy wykorzystują dane wejściowe do własnych celów.",
     "PER_MILLION_IN_OUT_UNIT": "/ 1 mln tokenów (wej. / wyj.)",
     "BILLING_LABEL": "Rozliczenie",
-    "BILLING_METHOD": "{method, select, image {Stała cena za wygenerowany obraz} second {Stała cena za sekundę wygenerowanego wideo} request {Stała cena za żądanie} tokens_image {Rozliczenie za tokeny: wygenerowane obrazy liczą się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_video {Rozliczenie za tokeny: wygenerowane wideo liczy się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_audio {Rozliczenie za tokeny: dźwięk liczy się jako tokeny, cena za 1 mln tokenów} other {Rozliczenie za tokeny wejściowe i wyjściowe, cena za 1 mln tokenów}}"
+    "BILLING_METHOD": "{method, select, image {Stała cena za wygenerowany obraz} second {Stała cena za sekundę wygenerowanego wideo} request {Stała cena za żądanie} tokens_image {Rozliczenie za tokeny: wygenerowane obrazy liczą się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_video {Rozliczenie za tokeny: wygenerowane wideo liczy się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_audio {Rozliczenie za tokeny: dźwięk liczy się jako tokeny, cena za 1 mln tokenów} other {Rozliczenie za tokeny wejściowe i wyjściowe, cena za 1 mln tokenów}}",
+    "OWN_PURPOSE_EXPAND": "Pokaż szczegóły ryzyka",
+    "OWN_PURPOSE_COLLAPSE": "Ukryj szczegóły ryzyka"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1833,8 @@
       "POINT_NEVER_EXPIRE": "Środki nigdy nie wygasają",
       "POINT_USAGE": "Płacisz tylko za faktyczne użycie",
       "POINT_NO_FEE": "Bez opłaty miesięcznej",
-      "SOON": "Płatności online już wkrótce.",
-      "SIGN_IN": "Zaloguj się, aby doładować",
-      "GO_BILLING": "Przejdź do rozliczeń"
+      "PREVIEW_NOTICE": "Doładowanie pay-as-you-go wkrótce (podgląd kwot)",
+      "OPENING_SOON": "Wkrótce"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1901,8 @@
       "SUB_TITLE": "Subskrypcje",
       "SUB_ANCHORS": "{list} kredytu miesięcznie",
       "SUB_RULE": "{period, select, daily {Odnawiane codziennie} weekly {Odnawiane co tydzień} monthly {Odnawiane co miesiąc} other {Odnawiane cyklicznie}} · Bez przenoszenia",
-      "SUB_CTA": "Porównaj plany"
+      "SUB_CTA": "Porównaj plany",
+      "PAYG_PREVIEW_CTA": "Zobacz kwoty"
     }
   },
   "DOCS_INDEX": {

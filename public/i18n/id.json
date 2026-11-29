@@ -39,12 +39,16 @@
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
       "TITLE_END": "Satu rute.",
       "CTA_WORKSPACE": "Coba online",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ model</b>, protokol native",
-        "MODELS_COLD": "<b>Model terdepan</b>, protokol native",
-        "PASSTHROUGH": "<b>Pass-through murni</b>, tanpa diubah",
-        "FAILOVER": "<b>Failover otomatis</b> lintas upstream"
-      }
+      "CTA_MODELS": "Lihat model",
+      "TAGLINE": "{modelCount}+ model terdepan · Protokol native · Model resmi, tanpa campuran · Failover otomatis",
+      "TAGLINE_COLD": "Model terdepan · Protokol native · Model resmi, tanpa campuran · Failover otomatis"
+    },
+    "GALLERY": {
+      "TITLE": "Model dan harga terkini",
+      "SUBTITLE": "Model gambar, video, dan audio berdampingan dengan model teks terdepan, dengan harga yang Anda bayar hari ini.",
+      "BROWSE_ALL": "Lihat semua {modelCount}+ model",
+      "BROWSE_ALL_COLD": "Lihat semua model",
+      "SAVE": "Hemat {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "Koneksi cepat",
@@ -66,10 +70,6 @@
         "TOKENS_MIN": "Token / mnt",
         "STATUS_LABEL": "Lihat status layanan"
       }
-    },
-    "TICKER": {
-      "LIVE_INFERENCE": "Inferensi Langsung",
-      "TPS": "TPS"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "Lihat Panduan",
@@ -551,7 +551,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +571,16 @@
       "TAG_IMAGE_TO_VIDEO": "Gambar ke video",
       "TAG_SPEECH_TO_TEXT": "Ucapan ke teks",
       "TAG_TEXT_TO_SPEECH": "Teks ke ucapan",
-      "TAG_NATIVE_AUDIO": "Audio native"
+      "TAG_NATIVE_AUDIO": "Audio native",
+      "IMAGE_TOKEN_CUE": "Ditagih per token output, bukan per gambar",
+      "ACTION_COPY_ID": "Salin ID",
+      "ACTION_COPIED": "Disalin",
+      "ACTION_TRY": "Coba di Chat",
+      "ACTION_DOCS": "Dokumentasi API",
+      "MOD_TEXT": "Teks",
+      "MOD_IMAGE": "Gambar",
+      "MOD_VIDEO": "Video",
+      "MOD_AUDIO": "Audio"
     },
     "CLEAR_FILTERS": "Hapus filter"
   },
@@ -1767,7 +1775,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "Jika Anda mengajukan keberatan, model ini tidak tersedia untuk Anda, karena semua penyedianya menggunakan input untuk tujuan mereka sendiri.",
     "PER_MILLION_IN_OUT_UNIT": "/ 1 jt token (masuk / keluar)",
     "BILLING_LABEL": "Penagihan",
-    "BILLING_METHOD": "{method, select, image {Harga tetap per gambar yang dihasilkan} second {Harga tetap per detik video yang dihasilkan} request {Harga tetap per permintaan} tokens_image {Ditagih per token: gambar yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_video {Ditagih per token: video yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_audio {Ditagih per token: audio dihitung sebagai token, harga per 1 jt token} other {Ditagih per token masukan dan keluaran, harga per 1 jt token}}"
+    "BILLING_METHOD": "{method, select, image {Harga tetap per gambar yang dihasilkan} second {Harga tetap per detik video yang dihasilkan} request {Harga tetap per permintaan} tokens_image {Ditagih per token: gambar yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_video {Ditagih per token: video yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_audio {Ditagih per token: audio dihitung sebagai token, harga per 1 jt token} other {Ditagih per token masukan dan keluaran, harga per 1 jt token}}",
+    "OWN_PURPOSE_EXPAND": "Lihat detail risiko",
+    "OWN_PURPOSE_COLLAPSE": "Sembunyikan detail risiko"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1833,8 @@
       "POINT_NEVER_EXPIRE": "Saldo tidak pernah kedaluwarsa",
       "POINT_USAGE": "Bayar hanya sesuai pemakaian",
       "POINT_NO_FEE": "Tanpa biaya bulanan",
-      "SOON": "Kanal pembayaran online segera dibuka.",
-      "SIGN_IN": "Masuk untuk isi saldo",
-      "GO_BILLING": "Buka halaman tagihan"
+      "PREVIEW_NOTICE": "Isi saldo bayar sesuai pemakaian segera dibuka (pratinjau nominal)",
+      "OPENING_SOON": "Segera hadir"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1901,8 @@
       "SUB_TITLE": "Langganan",
       "SUB_ANCHORS": "{list} kredit per bulan",
       "SUB_RULE": "{period, select, daily {Diisi ulang setiap hari} weekly {Diisi ulang setiap minggu} monthly {Diisi ulang setiap bulan} other {Diisi ulang berkala}} · Tidak diakumulasi",
-      "SUB_CTA": "Bandingkan paket"
+      "SUB_CTA": "Bandingkan paket",
+      "PAYG_PREVIEW_CTA": "Lihat nominal"
     }
   },
   "DOCS_INDEX": {

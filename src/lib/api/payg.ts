@@ -20,16 +20,13 @@ export function paygReferenceAmounts(
 /**
  * "checkout" while at least one rail can actually charge (a priced amount or
  * the custom field), else "reference". Either way the block renders: /pricing
- * always shows pay-as-you-go next to the plans.
+ * always shows pay-as-you-go next to the plans. In "reference" the tiers are a
+ * read-only preview and the button is disabled, never a sign-in or billing
+ * link that cannot take a payment.
  */
 export function paygMode(input: {
   liveOptions: number;
   customField: boolean;
 }): "checkout" | "reference" {
   return input.liveOptions > 0 || input.customField ? "checkout" : "reference";
-}
-
-/** Where the reference block's button goes: sign in first, then billing. */
-export function paygReferenceAction(isLoggedIn: boolean): "login" | "billing" {
-  return isLoggedIn ? "billing" : "login";
 }

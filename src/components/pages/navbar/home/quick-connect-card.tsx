@@ -13,9 +13,9 @@ import {
 } from "./quick-connect";
 
 /**
- * Hero Quick Connect (charter 4.4): one prompt the user pastes into their
- * coding agent (it reads /llms.txt and configures itself) and ONE Copy
- * button. The prompt is clamped to four lines; the Base URL and the manual
+ * Hero Quick Connect (charter 4.4), directly under the live card: one prompt
+ * the user pastes into their coding agent (it reads /llms.txt and configures
+ * itself) and ONE Copy button. The prompt is clamped to four lines; the Base URL and the manual
  * env lines sit in a closed disclosure so the hero column stays clean.
  */
 export function QuickConnectCard() {
@@ -50,7 +50,7 @@ export function QuickConnectCard() {
           type="button"
           onClick={onCopy}
           aria-live="polite"
-          className="text-muted-foreground hover:text-foreground -mr-2 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm transition-colors sm:h-9"
+          className="text-muted-foreground hover:text-foreground -me-2 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm transition-colors sm:h-9"
         >
           <Icon name={copied ? "check" : "copy"} className="size-4" />
           {copied

@@ -1,12 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import {
-  PAYG_PRESET_AMOUNTS,
-  paygMode,
-  paygReferenceAction,
-  paygReferenceAmounts,
-} from "./payg";
+import { PAYG_PRESET_AMOUNTS, paygMode, paygReferenceAmounts } from "./payg";
 
 describe("paygReferenceAmounts", () => {
   it("falls back to $5 / $10 / $20 / $50 / $100 with no configured amounts", () => {
@@ -35,13 +30,6 @@ describe("paygMode", () => {
   });
 });
 
-describe("paygReferenceAction", () => {
-  it("signs in first, then goes to billing", () => {
-    expect(paygReferenceAction(false)).toBe("login");
-    expect(paygReferenceAction(true)).toBe("billing");
-  });
-});
-
 describe("/pricing renders pay-as-you-go permanently", () => {
   const source = readFileSync(
     join(import.meta.dir, "../../components/pages/navbar/pricing/pricing.tsx"),
@@ -60,12 +48,32 @@ describe("/pricing renders pay-as-you-go permanently", () => {
     expect(source).toMatch(/\) : \(\s*topUpBlock\s*\)/);
   });
 
-  it("reference mode has a working button and the opening-soon notice", () => {
-    expect(source).toContain('"PRICING.TOPUP.SIGN_IN"');
-    expect(source).toContain('"PRICING.TOPUP.GO_BILLING"');
-    expect(source).toContain('href="/billing"');
-    expect(source).toContain('"PRICING.TOPUP.SOON"');
+  // The PAYG card's two branches: checkout while a rail can charge, preview
+  // otherwise.
+  const start = source.indexOf("{paygLive ? (");
+  const split = source.indexOf(") : (", start);
+  const live = source.slice(start, split);
+  const preview = source.slice(split, source.indexOf("</section>", split));
+
+  it("reference mode is an honest preview: notice, read-only tiers, disabled button", () => {
+    expect(preview).toContain('"PRICING.TOPUP.PREVIEW_NOTICE"');
+    expect(preview).toContain('"PRICING.TOPUP.OPENING_SOON"');
+    expect(preview).toMatch(/disabled\s+aria-disabled="true"/);
+    // No fake checkout path while no rail can charge.
+    expect(preview).not.toContain("redirectToLogin");
+    expect(preview).not.toContain('href="/billing"');
+    expect(preview).not.toContain('role="radio"');
+    expect(preview).not.toContain("onClick");
+    expect(source).not.toContain('"PRICING.TOPUP.SIGN_IN"');
+    expect(source).not.toContain('"PRICING.TOPUP.GO_BILLING"');
     for (const key of ["POINT_NEVER_EXPIRE", "POINT_USAGE", "POINT_NO_FEE"])
       expect(source).toContain(`"PRICING.TOPUP.${key}"`);
+  });
+
+  it("live mode keeps the real checkout button", () => {
+    expect(live).toContain('"BILLING.TOPUP.PAY"');
+    expect(live).toContain("onClick={paySelected}");
+    expect(live).toContain("disabled={payDisabled}");
+    expect(live).toContain('role="radio"');
   });
 });

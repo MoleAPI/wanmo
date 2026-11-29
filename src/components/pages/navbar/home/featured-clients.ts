@@ -4,6 +4,7 @@ import {
   type SetupCategory,
   type SetupGuide,
 } from "@/components/pages/docs/setup-guides";
+import type { Tint } from "@/components/elements/brand/tint";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { IconName } from "@/lib/config/icon-map";
 
@@ -47,36 +48,35 @@ export function featuredClients(
   });
 }
 
-/** The hero's compact client strip: six high-intent clients, in this order. */
-export const HERO_STRIP_SLUGS = [
-  "claude-code",
-  "codex",
-  "cursor",
-  "dsh",
-  "workbuddy",
-  "open-webui",
-] as const;
+/**
+ * The hero's floating client band, in this order. Each client carries the
+ * functional colour its pill glows in: the vendor colour where the product
+ * has one, the nearest functional colour for a coloured mark (Cherry Studio),
+ * and the theme accent for single-colour marks.
+ */
+export const HERO_STRIP: readonly { slug: string; tint: Tint }[] = [
+  { slug: "claude-code", tint: "anthropic" },
+  { slug: "codex", tint: "openai" },
+  { slug: "cursor", tint: "accent" },
+  { slug: "dsh", tint: "deepseek" },
+  { slug: "workbuddy", tint: "google" },
+  { slug: "opencode", tint: "accent" },
+  { slug: "cherry-studio", tint: "image" },
+  { slug: "open-webui", tint: "accent" },
+  { slug: "cline", tint: "accent" },
+];
 
-/** Protocol names are brands, not copy, so they are not translated. */
-export type ClientProtocol = "Anthropic" | "OpenAI";
+export const HERO_STRIP_SLUGS = HERO_STRIP.map((c) => c.slug);
 
-export type HeroStripClient = FeaturedClient & { protocol: ClientProtocol };
-
-/** The protocol a client speaks to us, read from its guide: a client on
- *  /v1/messages is Anthropic, everything else OpenAI-compatible. */
-export function clientProtocol(guide: SetupGuide): ClientProtocol {
-  return guide.compatibility.messages ? "Anthropic" : "OpenAI";
-}
+export type HeroStripClient = FeaturedClient & { tint: Tint };
 
 export function heroStripClients(
   guides: readonly SetupGuide[] = SETUP_GUIDES,
 ): HeroStripClient[] {
   const bySlug = new Map(featuredClients(guides).map((c) => [c.guide.slug, c]));
-  return HERO_STRIP_SLUGS.flatMap((slug) => {
+  return HERO_STRIP.flatMap(({ slug, tint }) => {
     const client = bySlug.get(slug);
-    return client
-      ? [{ ...client, protocol: clientProtocol(client.guide) }]
-      : [];
+    return client ? [{ ...client, tint }] : [];
   });
 }
 

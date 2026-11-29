@@ -64,7 +64,7 @@ export function ResetFiltersButton(props: {
       <Icon name="filter-x" className="h-4 w-4 lg:mr-1.5" />
       <span className="hidden lg:inline">{t("MODELS.FILTER.RESET")}</span>
       {props.activeFilterCount > 0 && (
-        <span className="bg-background/25 ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-xs leading-none font-semibold">
+        <span className="bg-background/25 ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-sm px-1 text-xs leading-none font-semibold">
           {props.activeFilterCount}
         </span>
       )}

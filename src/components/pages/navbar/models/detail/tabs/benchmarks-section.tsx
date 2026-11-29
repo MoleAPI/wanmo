@@ -121,10 +121,10 @@ function ScoreBar(props: { label: string; score: number; accent?: boolean }) {
       >
         {props.label}
       </span>
-      <div className="bg-muted/40 relative h-2 flex-1 overflow-hidden rounded-full">
+      <div className="bg-muted/40 relative h-2 flex-1 overflow-hidden rounded-sm">
         <div
           className={cn(
-            "absolute inset-y-0 left-0 rounded-full",
+            "absolute inset-y-0 left-0 rounded-sm",
             props.accent ? "bg-foreground" : "bg-muted-foreground/50",
           )}
           style={{ width: `${pct}%` }}

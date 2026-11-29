@@ -35,6 +35,49 @@ describe("/pricing dual track (P0-3)", () => {
     expect(page).toContain("sharedResetPeriod(plans)");
   });
 
+  it("the H1 clears the fixed h-14 navbar on its own (critic v2 P1-1)", () => {
+    // The (navbar) layout adds no top padding: ContentBoundary's className
+    // only reaches its error fallback.
+    const boundary = readFileSync(
+      join(
+        import.meta.dir,
+        "../../../elements/feedback/content-boundary.tsx",
+      ),
+      "utf8",
+    );
+    expect(boundary).toContain("className={props.className}");
+    expect(boundary).toMatch(/<ErrorFallback[\s\S]*className=\{props\.className\}/);
+    const root = page.match(
+      /<section className="relative z-10 ([^"]*)">\s*<TopUpQuoteDialog/,
+    );
+    expect(root).not.toBeNull();
+    const classes = root?.[1] ?? "";
+    const pt = (prefix: string) =>
+      Number(classes.match(new RegExp(`(?:^| )${prefix}pt-(\\d+)`))?.[1] ?? 0);
+    // Navbar is h-14 (3.5rem); keep at least 2.5rem of air below it.
+    expect(pt("")).toBeGreaterThanOrEqual(24);
+    expect(pt("sm:")).toBeGreaterThanOrEqual(pt(""));
+  });
+
+  it("PAYG: live checkout when a rail can charge, an honest preview when none can", () => {
+    expect(page).toContain("const paygLive =");
+    expect(page).toContain("{paygLive ? (");
+    expect(page).toContain('"BILLING.TOPUP.PAY"');
+    expect(page).toContain('"PRICING.TOPUP.PREVIEW_NOTICE"');
+    expect(page).toContain('"PRICING.TOPUP.OPENING_SOON"');
+    expect(page).toContain('"PRICING.TRACKS.PAYG_PREVIEW_CTA"');
+    expect(page).not.toContain('"PRICING.TOPUP.SIGN_IN"');
+    const t = createTranslator({ locale: "zh-CN", messages: zh });
+    expect(t("PRICING.TOPUP.PREVIEW_NOTICE")).toBe(
+      "按量充值即将开放（当前展示起充档位）",
+    );
+    expect(t("PRICING.TOPUP.OPENING_SOON")).toBe("即将开放");
+    const e = createTranslator({ locale: "en", messages: en });
+    expect(e("PRICING.TOPUP.PREVIEW_NOTICE")).toBe(
+      "Pay-as-you-go top-up opening soon (preview tiers)",
+    );
+  });
+
   it("one footnote line in text-sm, no micro mono footnotes", () => {
     expect(page).not.toMatch(/text-\[\d+px\]/);
     expect(page).not.toContain("matrix-kicker");

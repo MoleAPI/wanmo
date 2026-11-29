@@ -42,6 +42,7 @@ git worktree remove --force /tmp/uno-build
 - No COOP/COEP anywhere (opfs-sahpool needs none, COEP forced full reloads and broke embeds). Badge route sets CORP on its own responses.
 - `cacheComponents` OFF, no `use cache` (it double-rendered every cookie-reading route). React `cache()` is per-request dedup. The only TTL caches are module state. Anything feeding a module cache must NOT fetch with `customFetch` defaults. It attaches the caller's cookies, so a URL key serves one user's data to all.
 - ZERO `<Suspense>` in `src/`. A suspending hook or `next/dynamic` chunk suspends to the ROOT. If that bites, one targeted boundary at the component, never a layout gate.
+- Layout chrome (Navbar, Footer) never reads a query a page prefetches in its first render. The server renders it while the page still awaits data, the query then exists empty, `HydrationBoundary` defers it to an effect that never runs server-side, and the page SSRs without its data (home React #418, 2026-11-29). Read it after `useHydrated()` (`footer-free-link.tsx`).
 - `(sidebar)` layout IS the auth gate (awaits self lookup, `redirectToLogin()`). It stays a plain async layout, a Suspense wrapper commits 200 before the redirect.
 - Next 16 does not fire `[locale]/not-found.tsx` for child `notFound()`. Each route group needs its own.
 

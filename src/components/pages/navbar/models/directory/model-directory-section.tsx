@@ -51,7 +51,7 @@ export async function ModelDirectorySection(props: {
                     prefetch={false}
                     className="border-border bg-card hover:border-foreground/30 flex items-center gap-2 rounded-md border px-3 py-2.5 transition-colors"
                   >
-                    <VendorIcon vendor={f.vendor} size={18} />
+                    <VendorIcon vendor={f.vendor} size={18} color />
                     <span className="min-w-0">
                       <span className="text-foreground block truncate text-sm font-medium">
                         {t("MODELS.MARKET.FAMILY_LINK", { family: f.family })}
@@ -95,7 +95,7 @@ export async function ModelDirectorySection(props: {
                       prefetch={false}
                       className="border-border bg-card hover:border-foreground/30 flex items-center gap-2.5 rounded-md border px-3 py-2.5 transition-colors"
                     >
-                      <VendorIcon vendor={m.icon ?? m.vendor} size={18} />
+                      <VendorIcon vendor={m.icon ?? m.vendor} size={18} color />
                       <span className="min-w-0 flex-1">
                         <span className="text-foreground block truncate font-mono text-xs font-medium">
                           {m.model_name}

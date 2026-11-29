@@ -31,7 +31,7 @@ export function VendorModelCard(props: { model: PricingCatalogModel }) {
       href={modelHref(model.model_name, model.vendor)}
       prefetch={false}
       className={cn(
-        "flex flex-col gap-3 rounded-xl border p-4 transition-all hover:-translate-y-0.5",
+        "flex flex-col gap-3 rounded-lg border p-4 transition-all hover:-translate-y-0.5",
         theme.bg,
         theme.border,
         !model.online && "opacity-70",

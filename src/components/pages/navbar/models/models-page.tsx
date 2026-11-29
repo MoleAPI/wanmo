@@ -16,11 +16,12 @@ import {
   activeFilterCountAtom,
   clearFiltersAtom,
   isDirtyAtom,
+  toolsOnlyAtom,
 } from "@/store/models-store";
-import { useAtomValue, useSetAtom } from "jotai";
+import type { OutputModality } from "@/lib/api/model-modality";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
-import { CategoryChips } from "./browse/category-chips";
 import { buildModelColumns } from "./browse/model-columns";
 import { ModelListCard } from "./browse/model-list-card";
 import { ModelsEmpty } from "./browse/models-empty";
@@ -30,6 +31,7 @@ import {
   ModelsToolbar,
   SearchBox,
 } from "./browse/models-toolbar";
+import { CapabilityShortcuts } from "./filters/capability-shortcuts";
 import { ModalityTabs } from "./filters/modality-tabs";
 import { ModelsFilterSidebar } from "./filters/models-filter-sidebar";
 import { ModelsUrlSync } from "./models-url-sync";
@@ -45,7 +47,15 @@ export function ModelsPage() {
   const activeFilterCount = useAtomValue(activeFilterCountAtom);
   const columnSorting = useAtomValue(modelsTableAtoms.sortingAtom);
   const setColumnSorting = useSetAtom(modelsTableAtoms.sortingAtom);
+  const [toolsOnly, setToolsOnly] = useAtom(toolsOnlyAtom);
   const showReset = isDirty || columnSorting.length > 0;
+
+  // Function calling only narrows text models; carried onto an image, video
+  // or audio tab it would empty the grid.
+  function selectModality(next: OutputModality) {
+    if (isMultimodalModality(next) && toolsOnly) setToolsOnly(false);
+    m.setOutputModality(next);
+  }
 
   function resetAll() {
     clearFilters();
@@ -59,8 +69,9 @@ export function ModelsPage() {
         offLabel: (pct) => t("MODELS.TABLE.OFF", { pct }),
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
+        badgeSlot: m.discountedCount > 0,
       }),
-    [m.rankMap, t],
+    [m.rankMap, m.discountedCount, t],
   );
 
   const renderCardList = () => (
@@ -70,6 +81,7 @@ export function ModelsPage() {
           key={model.model_name}
           model={model}
           rank={m.rankMap.get(model.model_name)}
+          badgeSlot={m.discountedCount > 0}
         />
       ))}
     </div>
@@ -116,8 +128,6 @@ export function ModelsPage() {
             onReset={resetAll}
           />
 
-          <CategoryChips />
-
           {/* Tabs + table header stick together as one unit under the navbar
               so the column labels stay flush below the tab row. h pinned to avoid CLS. */}
           <div className="scroll-surface sticky top-14 z-20 flex h-9.75 items-center gap-2 overflow-hidden">
@@ -128,8 +138,10 @@ export function ModelsPage() {
             <ModalityTabs
               models={m.tabModels}
               value={m.outputModality}
-              onChange={m.setOutputModality}
-            />
+              onChange={selectModality}
+            >
+              <CapabilityShortcuts />
+            </ModalityTabs>
           </div>
 
           <SearchBox className="relative mt-3 w-full lg:hidden" />

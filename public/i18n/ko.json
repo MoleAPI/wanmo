@@ -39,12 +39,16 @@
       "SEO_HEADING": "모든 AI 모델을 위한 하나의 API 키, 무료 모델 포함",
       "TITLE_END": "하나의 경로로.",
       "CTA_WORKSPACE": "온라인 체험",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ 모델</b>, 네이티브 프로토콜",
-        "MODELS_COLD": "<b>주요 모델</b>, 네이티브 프로토콜",
-        "PASSTHROUGH": "<b>그대로 전달</b>, 변경 없음",
-        "FAILOVER": "<b>자동 장애 조치</b>, 다중 업스트림"
-      }
+      "CTA_MODELS": "모델 보기",
+      "TAGLINE": "{modelCount}+ 최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버",
+      "TAGLINE_COLD": "최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버"
+    },
+    "GALLERY": {
+      "TITLE": "모델과 실시간 가격",
+      "SUBTITLE": "이미지·영상·오디오 모델과 최신 텍스트 모델을 오늘 실제 결제 가격으로 보여 줍니다.",
+      "BROWSE_ALL": "{modelCount}+ 모델 모두 보기",
+      "BROWSE_ALL_COLD": "모든 모델 보기",
+      "SAVE": "{pct}% 절약"
     },
     "QUICK_CONNECT": {
       "TITLE": "빠른 연결",
@@ -66,10 +70,6 @@
         "TOKENS_MIN": "토큰 / 분",
         "STATUS_LABEL": "서비스 상태 보기"
       }
-    },
-    "TICKER": {
-      "LIVE_INFERENCE": "실시간 추론",
-      "TPS": "TPS"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "가이드 보기",
@@ -551,7 +551,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +571,16 @@
       "TAG_IMAGE_TO_VIDEO": "이미지 기반 동영상",
       "TAG_SPEECH_TO_TEXT": "음성 인식",
       "TAG_TEXT_TO_SPEECH": "음성 합성",
-      "TAG_NATIVE_AUDIO": "네이티브 오디오"
+      "TAG_NATIVE_AUDIO": "네이티브 오디오",
+      "IMAGE_TOKEN_CUE": "출력 토큰 기준 과금이며 이미지 장당 과금이 아닙니다",
+      "ACTION_COPY_ID": "ID 복사",
+      "ACTION_COPIED": "복사됨",
+      "ACTION_TRY": "채팅에서 체험",
+      "ACTION_DOCS": "API 문서",
+      "MOD_TEXT": "텍스트",
+      "MOD_IMAGE": "이미지",
+      "MOD_VIDEO": "영상",
+      "MOD_AUDIO": "오디오"
     },
     "CLEAR_FILTERS": "필터 지우기"
   },
@@ -1767,7 +1775,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "이의를 제기하면 이 모델을 사용할 수 없습니다. 모든 공급자가 입력을 자체 목적으로 사용하기 때문입니다.",
     "PER_MILLION_IN_OUT_UNIT": "/ 100만 토큰 (입력 / 출력)",
     "BILLING_LABEL": "과금 방식",
-    "BILLING_METHOD": "{method, select, image {생성 이미지 1장당 고정 가격} second {생성 동영상 1초당 고정 가격} request {요청당 고정 가격} tokens_image {토큰 과금: 생성 이미지는 출력 토큰으로 계산되며 100만 토큰 단위로 책정} tokens_video {토큰 과금: 생성 동영상은 출력 토큰으로 계산되며 100만 토큰 단위로 책정} tokens_audio {토큰 과금: 오디오는 토큰으로 계산되며 100만 토큰 단위로 책정} other {입력·출력 토큰 과금, 100만 토큰 단위로 책정}}"
+    "BILLING_METHOD": "{method, select, image {생성 이미지 1장당 고정 가격} second {생성 동영상 1초당 고정 가격} request {요청당 고정 가격} tokens_image {토큰 과금: 생성 이미지는 출력 토큰으로 계산되며 100만 토큰 단위로 책정} tokens_video {토큰 과금: 생성 동영상은 출력 토큰으로 계산되며 100만 토큰 단위로 책정} tokens_audio {토큰 과금: 오디오는 토큰으로 계산되며 100만 토큰 단위로 책정} other {입력·출력 토큰 과금, 100만 토큰 단위로 책정}}",
+    "OWN_PURPOSE_EXPAND": "위험 세부 정보 보기",
+    "OWN_PURPOSE_COLLAPSE": "위험 세부 정보 숨기기"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1833,8 @@
       "POINT_NEVER_EXPIRE": "크레딧 만료 없음",
       "POINT_USAGE": "실제 사용량만 결제",
       "POINT_NO_FEE": "월 요금 없음",
-      "SOON": "온라인 결제 채널이 곧 열립니다.",
-      "SIGN_IN": "로그인하고 충전하기",
-      "GO_BILLING": "결제 페이지로 이동"
+      "PREVIEW_NOTICE": "종량제 충전은 곧 열립니다(현재는 충전 금액 미리보기)",
+      "OPENING_SOON": "곧 오픈"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1901,8 @@
       "SUB_TITLE": "구독",
       "SUB_ANCHORS": "{list} 월 크레딧",
       "SUB_RULE": "{period, select, daily {매일 충전} weekly {매주 충전} monthly {매월 충전} other {주기적으로 충전}} · 이월 없음",
-      "SUB_CTA": "플랜 비교"
+      "SUB_CTA": "플랜 비교",
+      "PAYG_PREVIEW_CTA": "충전 금액 보기"
     }
   },
   "DOCS_INDEX": {

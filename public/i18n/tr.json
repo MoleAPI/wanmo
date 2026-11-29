@@ -39,12 +39,16 @@
       "SEO_HEADING": "Tüm yapay zeka modelleri için tek API anahtarı, ücretsiz modeller dahil",
       "TITLE_END": "Tek rota.",
       "CTA_WORKSPACE": "Çevrimiçi dene",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ model</b>, yerel protokoller",
-        "MODELS_COLD": "<b>Öncü modeller</b>, yerel protokoller",
-        "PASSTHROUGH": "<b>Doğrudan iletim</b>, dokunulmadan",
-        "FAILOVER": "<b>Otomatik yük devri</b>, birden çok kaynak"
-      }
+      "CTA_MODELS": "Modelleri incele",
+      "TAGLINE": "{modelCount}+ öncü model · Yerel protokoller · Resmî modeller, sulandırılmadan · Otomatik yük devretme",
+      "TAGLINE_COLD": "Öncü modeller · Yerel protokoller · Resmî modeller, sulandırılmadan · Otomatik yük devretme"
+    },
+    "GALLERY": {
+      "TITLE": "Modeller ve güncel fiyatlar",
+      "SUBTITLE": "Görsel, video ve ses modelleri öncü metin modelleriyle yan yana, bugün ödediğiniz fiyatla.",
+      "BROWSE_ALL": "{modelCount}+ modelin tümüne göz atın",
+      "BROWSE_ALL_COLD": "Tüm modellere göz atın",
+      "SAVE": "%{pct} tasarruf"
     },
     "QUICK_CONNECT": {
       "TITLE": "Hızlı bağlantı",
@@ -66,10 +70,6 @@
         "TOKENS_MIN": "Token / dk",
         "STATUS_LABEL": "Hizmet durumunu görüntüle"
       }
-    },
-    "TICKER": {
-      "LIVE_INFERENCE": "Canlı Çıkarım",
-      "TPS": "TPS"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "Kılavuzu Görüntüle",
@@ -551,7 +551,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +571,16 @@
       "TAG_IMAGE_TO_VIDEO": "Görselden videoya",
       "TAG_SPEECH_TO_TEXT": "Konuşmadan metne",
       "TAG_TEXT_TO_SPEECH": "Metinden konuşmaya",
-      "TAG_NATIVE_AUDIO": "Yerel ses"
+      "TAG_NATIVE_AUDIO": "Yerel ses",
+      "IMAGE_TOKEN_CUE": "Görsel başına değil, çıktı tokenı başına ücretlendirilir",
+      "ACTION_COPY_ID": "ID’yi kopyala",
+      "ACTION_COPIED": "Kopyalandı",
+      "ACTION_TRY": "Sohbette dene",
+      "ACTION_DOCS": "API belgeleri",
+      "MOD_TEXT": "Metin",
+      "MOD_IMAGE": "Görsel",
+      "MOD_VIDEO": "Video",
+      "MOD_AUDIO": "Ses"
     },
     "CLEAR_FILTERS": "Filtreleri temizle"
   },
@@ -1767,7 +1775,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "İtiraz ederseniz bu model sizin için kullanılamaz, çünkü tüm sağlayıcıları girdileri kendi amaçları için kullanır.",
     "PER_MILLION_IN_OUT_UNIT": "/ 1 M token (giriş / çıkış)",
     "BILLING_LABEL": "Faturalandırma",
-    "BILLING_METHOD": "{method, select, image {Üretilen görsel başına sabit fiyat} second {Üretilen videonun saniyesi başına sabit fiyat} request {İstek başına sabit fiyat} tokens_image {Token bazlı: üretilen görseller çıkış token'ı sayılır, 1 M token başına fiyatlanır} tokens_video {Token bazlı: üretilen video çıkış token'ı sayılır, 1 M token başına fiyatlanır} tokens_audio {Token bazlı: ses token olarak sayılır, 1 M token başına fiyatlanır} other {Giriş ve çıkış token'larına göre, 1 M token başına fiyatlanır}}"
+    "BILLING_METHOD": "{method, select, image {Üretilen görsel başına sabit fiyat} second {Üretilen videonun saniyesi başına sabit fiyat} request {İstek başına sabit fiyat} tokens_image {Token bazlı: üretilen görseller çıkış token'ı sayılır, 1 M token başına fiyatlanır} tokens_video {Token bazlı: üretilen video çıkış token'ı sayılır, 1 M token başına fiyatlanır} tokens_audio {Token bazlı: ses token olarak sayılır, 1 M token başına fiyatlanır} other {Giriş ve çıkış token'larına göre, 1 M token başına fiyatlanır}}",
+    "OWN_PURPOSE_EXPAND": "Risk ayrıntılarını göster",
+    "OWN_PURPOSE_COLLAPSE": "Risk ayrıntılarını gizle"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1833,8 @@
       "POINT_NEVER_EXPIRE": "Krediler asla sona ermez",
       "POINT_USAGE": "Yalnızca gerçek kullanım kadar ödeyin",
       "POINT_NO_FEE": "Aylık ücret yok",
-      "SOON": "Çevrim içi ödeme kanalları yakında açılıyor.",
-      "SIGN_IN": "Yükleme için giriş yapın",
-      "GO_BILLING": "Faturalandırmaya git"
+      "PREVIEW_NOTICE": "Kullandıkça öde yüklemesi yakında açılıyor (önizleme tutarları)",
+      "OPENING_SOON": "Yakında"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1901,8 @@
       "SUB_TITLE": "Abonelikler",
       "SUB_ANCHORS": "Aylık {list} kredi",
       "SUB_RULE": "{period, select, daily {Her gün yenilenir} weekly {Her hafta yenilenir} monthly {Her ay yenilenir} other {Düzenli yenilenir}} · Devretmez",
-      "SUB_CTA": "Planları karşılaştır"
+      "SUB_CTA": "Planları karşılaştır",
+      "PAYG_PREVIEW_CTA": "Tutarları gör"
     }
   },
   "DOCS_INDEX": {

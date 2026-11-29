@@ -148,37 +148,40 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
     }
   });
 
-  test("the three anchors and Quick Connect copy are locked for en and zh-CN", () => {
+  test("the one-line tagline, Explore models and Quick Connect copy are locked for en and zh-CN", () => {
     const en = hero("en").map;
-    expect(en.get("HOME.HERO.PILLARS.MODELS")).toBe(
-      "<b>{modelCount}+ models</b>, native protocols",
+    expect(en.get("HOME.HERO.TAGLINE")).toBe(
+      "{modelCount}+ frontier models · Native protocols · Official models, zero dilution · Automatic failover",
     );
-    expect(en.get("HOME.HERO.PILLARS.MODELS_COLD")).toBe(
-      "<b>Leading models</b>, native protocols",
+    expect(en.get("HOME.HERO.TAGLINE_COLD")).toBe(
+      "Frontier models · Native protocols · Official models, zero dilution · Automatic failover",
     );
-    expect(en.get("HOME.HERO.PILLARS.PASSTHROUGH")).toBe(
-      "<b>Pure pass-through</b>, untouched",
-    );
+    expect(en.get("HOME.HERO.CTA_MODELS")).toBe("Explore models");
     expect(en.get("HOME.QUICK_CONNECT.MANUAL")).toBe("View manual setup");
     expect(en.get("HOME.QUICK_CONNECT.PROMPT")).toBe(
       "Read {siteUrl}/llms.txt and set up {appName} as my model provider with my API key.",
     );
     const zh = hero("zh-CN").map;
-    expect(zh.get("HOME.HERO.PILLARS.MODELS")).toBe(
-      "<b>{modelCount}+ 模型</b> 三协议原生",
+    expect(zh.get("HOME.HERO.TAGLINE")).toBe(
+      "{modelCount}+ 前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
     );
-    expect(zh.get("HOME.HERO.PILLARS.MODELS_COLD")).toBe(
-      "<b>主流模型</b> 三协议原生",
+    expect(zh.get("HOME.HERO.TAGLINE_COLD")).toBe(
+      "主流前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
     );
-    expect(zh.get("HOME.HERO.PILLARS.PASSTHROUGH")).toBe(
-      "<b>原样直通</b> 不改一字",
-    );
+    expect(zh.get("HOME.HERO.CTA_MODELS")).toBe("查看模型");
     expect(zh.get("HOME.QUICK_CONNECT.MANUAL")).toBe("查看手动配置");
     expect(zh.get("HOME.QUICK_CONNECT.PROMPT")).toBe(
       "阅读 {siteUrl}/llms.txt，用我的 API Key 把 {appName} 配置为模型服务商。",
     );
     expect(zh.get("HOME.QUICK_CONNECT.COPY")).toBe("复制");
     expect(zh.get("HOME.QUICK_CONNECT.COPIED")).toBe("已复制");
+    // The stiff "原样直通 不改一字" phrasing is gone with the three cells.
+    for (const locale of LOCALES)
+      expect(
+        [...hero(locale).map.keys()].some((k) =>
+          k.startsWith("HOME.HERO.PILLARS."),
+        ),
+      ).toBe(false);
   });
 
   test("charter 9 replacements land in zh-CN and en", () => {
@@ -236,7 +239,7 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
   });
 
   for (const locale of LOCALES)
-    test(`${locale}: Quick Connect prompt, anchors and DSH/WorkBuddy guides`, () => {
+    test(`${locale}: Quick Connect prompt, tagline, gallery and DSH/WorkBuddy guides`, () => {
       const { map } = hero(locale);
       const prompt = map.get("HOME.QUICK_CONNECT.PROMPT") ?? "";
       expect(prompt).toContain("{siteUrl}/llms.txt");
@@ -253,22 +256,37 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
         expect(map.get("HOME.QUICK_CONNECT.MANUAL")).not.toBe(
           hero("en").map.get("HOME.QUICK_CONNECT.MANUAL"),
         );
-      expect(map.get("HOME.HERO.PILLARS.MODELS")).toContain("{modelCount}");
-      expect(map.get("HOME.HERO.PILLARS.MODELS_COLD")).not.toContain(
+      // One natural line of four phrases, the count only in the warm form.
+      const tagline = map.get("HOME.HERO.TAGLINE") ?? "";
+      const cold = map.get("HOME.HERO.TAGLINE_COLD") ?? "";
+      expect(tagline).toContain("{modelCount}+");
+      expect(cold).not.toContain("{modelCount}");
+      for (const line of [tagline, cold]) {
+        expect(line.split(" · ")).toHaveLength(4);
+        expect(line).not.toContain("<b>");
+      }
+      expect(
+        format(tagline, locale, { modelCount: "300" }).startsWith("300+"),
+      ).toBe(true);
+      if (locale !== "en") {
+        expect(tagline).not.toBe(hero("en").map.get("HOME.HERO.TAGLINE"));
+        expect(map.get("HOME.HERO.CTA_MODELS")).not.toBe(
+          hero("en").map.get("HOME.HERO.CTA_MODELS"),
+        );
+        expect(map.get("HOME.GALLERY.TITLE")).not.toBe(
+          hero("en").map.get("HOME.GALLERY.TITLE"),
+        );
+      }
+      expect(map.get("HOME.GALLERY.BROWSE_ALL")).toContain("{modelCount}+");
+      expect(map.get("HOME.GALLERY.BROWSE_ALL_COLD")).not.toContain(
         "{modelCount}",
       );
-      // Every anchor has exactly one bold lead phrase.
-      for (const leaf of ["MODELS", "MODELS_COLD", "PASSTHROUGH", "FAILOVER"]) {
-        const text = map.get(`HOME.HERO.PILLARS.${leaf}`) ?? "";
-        expect(text.match(/<b>/g) ?? []).toHaveLength(1);
-        expect(
-          format(text, locale, { modelCount: "300" }).startsWith("[b:"),
-        ).toBe(true);
-      }
+      expect(map.get("HOME.GALLERY.SAVE")).toContain("{pct}");
       for (const [key, message] of map) {
         if (
           ![
-            "HOME.HERO.PILLARS.",
+            "HOME.HERO.",
+            "HOME.GALLERY.",
             "HOME.QUICK_CONNECT.",
             "DOCS.DSH.",
             "DOCS.WORKBUDDY.",
@@ -282,6 +300,7 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
             apiUrl: "https://api.wanmo.ai",
             siteUrl: "https://wanmo.ai",
             modelCount: "300",
+            pct: "35",
           }),
         ).not.toThrow();
       }

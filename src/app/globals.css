@@ -297,10 +297,6 @@
 }
 
 /* Utility animations */
-@utility animate-marquee {
-  animation: marquee 50s linear infinite;
-}
-
 @keyframes marquee-reverse {
   0% {
     transform: translateX(-50%);
@@ -310,9 +306,8 @@
   }
 }
 
-/* Footer badge rows. Slower than the model ticker because these are logos the
-   eye has to resolve, not a glanceable stream. The track is duplicated in the
-   markup, so -50% lands exactly on the seam. */
+/* Footer badge rows: slow, because these are logos the eye has to resolve.
+   The track is duplicated in the markup, so -50% lands exactly on the seam. */
 @utility animate-marquee-slow {
   animation: marquee 80s linear infinite;
 }
@@ -321,29 +316,16 @@
   animation: marquee-reverse 80s linear infinite;
 }
 
-/* Pause on hover so a badge or ticker item can actually be clicked. */
+/* Pause on hover so a badge can actually be clicked. */
 .marquee-row:hover .animate-marquee-slow,
-.marquee-row:hover .animate-marquee-slow-reverse,
-.marquee-row:hover .animate-marquee {
+.marquee-row:hover .animate-marquee-slow-reverse {
   animation-play-state: paused;
-}
-
-/* 24px fade at both ends of a borderless marquee (hero client strip). */
-.marquee-fade {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 24px,
-    black calc(100% - 24px),
-    transparent
-  );
 }
 
 /* Motion-sensitive users get the full static block instead of a moving one:
    stop the animation AND let the track wrap, or half the badges sit off-screen
    with no way to reach them. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
   .animate-marquee-slow,
   .animate-marquee-slow-reverse {
     animation: none;
@@ -534,9 +516,9 @@ html.dark .wanmo-brand-wordmark {
 /* Light: Modular Wan blue */
 .wanmo-shell,
 .wanmo-matrix-home {
-  /* Charter radii: rounded-lg 8px cards, rounded-md 6px controls, rounded-sm
-     4px badges. */
-  --radius: 8px;
+  /* v2.3: crisp 0px corners on every card, control and badge in the public
+     shell. Only small circular status dots stay rounded-full. */
+  --radius: 0px;
   --background: #f7faff;
   --foreground: #031846;
   --card: #ffffff;
@@ -575,6 +557,19 @@ html.dark .wanmo-brand-wordmark {
   --wm-warn-bg: rgb(161 92 7 / 0.1);
   --wm-down: #b42318;
   --wm-down-bg: rgb(180 35 24 / 0.1);
+  /* Functional colour (v2.3): vendor marks and modality pills only, never
+     body text or a second brand. Each is AA (>= 4.5:1) as text on --card.
+     Soft fills and borders are derived from these by the .wm-tint-* rules
+     below, so a retune happens here and nowhere else. */
+  --wm-vendor-anthropic: #c2481a;
+  --wm-vendor-openai: #0b7a64;
+  --wm-vendor-google: #1a5fd6;
+  --wm-vendor-bytedance: #4338ca;
+  --wm-vendor-deepseek: #5b3fd9;
+  --wm-mod-text: #1d63d8;
+  --wm-mod-image: #b0268f;
+  --wm-mod-video: #b45309;
+  --wm-mod-audio: #0e7c74;
 
   --mx-accent: #005efa;
   --mx-ink: #004ac7;
@@ -598,7 +593,7 @@ html.dark .wanmo-brand-wordmark {
    instead of reading as a flat neon wash. */
 .dark .wanmo-shell,
 .dark .wanmo-matrix-home {
-  --radius: 8px;
+  --radius: 0px;
   --background: #030806;
   --foreground: #f0f4f2;
   --card: #050c08;
@@ -633,6 +628,15 @@ html.dark .wanmo-brand-wordmark {
   --wm-warn-bg: rgb(251 191 36 / 0.12);
   --wm-down: #f87171;
   --wm-down-bg: rgb(248 113 113 / 0.12);
+  --wm-vendor-anthropic: #ff8a5c;
+  --wm-vendor-openai: #34d6b0;
+  --wm-vendor-google: #5ea2ff;
+  --wm-vendor-bytedance: #8c8cff;
+  --wm-vendor-deepseek: #a08bff;
+  --wm-mod-text: #6aa8ff;
+  --wm-mod-image: #f07ad8;
+  --wm-mod-video: #fbb04a;
+  --wm-mod-audio: #3ee0c8;
 
   --mx-accent: #00ff88;
   --mx-ink: #34d399;
@@ -644,7 +648,7 @@ html.dark .wanmo-brand-wordmark {
   --mx-scan: rgb(0 255 136 / 0.02);
   --mx-aura: rgb(0 255 136 / 0.08);
   --mx-bar: rgb(52 211 153 / 0.07);
-  --mx-rain: 0.18;
+  --mx-rain: 0.12;
 }
 
 /* Fixed backdrop behind every section: matrix colour, a dot lattice and a
@@ -768,11 +772,11 @@ html.dark .wanmo-brand-wordmark {
   border-color: var(--mx-line-strong);
   background-color: var(--mx-soft);
   color: var(--mx-ink);
-  border-radius: calc(var(--radius) - 4px);
+  border-radius: var(--radius);
 }
 
-/* Legacy live dot: a static 6px accent dot. The charter (2.4) bans the
-   breathing animation, so nothing here moves. */
+/* Legacy live dot: a static 6px accent dot. The hero's live dot is
+   .wm-live-pulse instead. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-pulse {
   display: inline-block;
   width: 6px;
@@ -816,7 +820,7 @@ html.dark .wanmo-brand-wordmark {
    glow and no lift, only a colour change on hover. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
   border: 1px solid var(--mx-accent);
-  border-radius: calc(var(--radius) - 2px);
+  border-radius: var(--radius);
   background-color: var(--primary);
   color: var(--primary-foreground);
   transition:
@@ -832,7 +836,7 @@ html.dark .wanmo-brand-wordmark {
 /* Secondary action: 1px --border outline, foreground text, no fill. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta-ghost {
   border: 1px solid var(--border);
-  border-radius: calc(var(--radius) - 2px);
+  border-radius: var(--radius);
   background-color: transparent;
   color: var(--foreground);
   transition:
@@ -866,6 +870,175 @@ html.dark .wanmo-brand-wordmark {
   text-decoration-color: var(--mx-accent);
 }
 
+/* Spec v2.3 §6.6: in the public shell every corner follows --radius, so one
+   variable (0px today) or a custom theme sets them all. Bare `rounded` and
+   `rounded-xs` compile to fixed rem values and rounded-xl and up to --radius
+   plus an offset; fold them onto --radius here instead of editing the
+   primitives under src/components/ui/. */
+:is(.wanmo-shell, .wanmo-matrix-home)
+  :is(
+    .rounded,
+    .rounded-xs,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl,
+    .rounded-4xl
+  ) {
+  border-radius: var(--radius);
+}
+
+/* Functional tints (v2.3). A .wm-tint-* class names the colour, .wm-pill /
+   .wm-glow / .wm-bar decide how it is drawn, so components never carry a hex
+   value or a palette class. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-anthropic {
+  --wm-tint: var(--wm-vendor-anthropic);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-openai {
+  --wm-tint: var(--wm-vendor-openai);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-google {
+  --wm-tint: var(--wm-vendor-google);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-bytedance {
+  --wm-tint: var(--wm-vendor-bytedance);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-deepseek {
+  --wm-tint: var(--wm-vendor-deepseek);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-text {
+  --wm-tint: var(--wm-mod-text);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-image {
+  --wm-tint: var(--wm-mod-image);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-video {
+  --wm-tint: var(--wm-mod-video);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-audio {
+  --wm-tint: var(--wm-mod-audio);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-accent {
+  --wm-tint: var(--mx-accent);
+}
+
+/* Pill: tinted text on a soft fill with a matching hairline. The fill is
+   mixed into --card, so it stays opaque (and legible) over cover art. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-pill {
+  border: 1px solid
+    color-mix(in srgb, var(--wm-tint, var(--mx-accent)) 32%, var(--card));
+  background-color: color-mix(
+    in srgb,
+    var(--wm-tint, var(--mx-accent)) 10%,
+    var(--card)
+  );
+  color: var(--wm-tint, var(--mx-ink));
+}
+
+/* Glow: a faintly tinted border that lights up in the tint on hover/focus. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-glow {
+  border-color: color-mix(
+    in srgb,
+    var(--wm-tint, var(--mx-accent)) 22%,
+    var(--border)
+  );
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-glow:hover,
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-glow:focus-visible,
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-glow:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--wm-tint, var(--mx-accent)) 65%,
+    transparent
+  );
+  box-shadow: 0 10px 28px -16px
+    color-mix(in srgb, var(--wm-tint, var(--mx-accent)) 70%, transparent);
+}
+
+/* Bar: a 2px vendor-coloured line across the top of a card. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-bar {
+  box-shadow: inset 0 2px 0 var(--wm-tint, var(--mx-accent));
+}
+
+/* Hero live card: a hairline in the three protocol colours across the top. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-card {
+  position: relative;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 2px;
+  background-image: linear-gradient(
+    90deg,
+    var(--wm-vendor-openai),
+    var(--wm-vendor-anthropic) 50%,
+    var(--wm-vendor-google)
+  );
+}
+
+/* The live dot breathes a soft ring (v2.3 restores motion here only). */
+@keyframes wm-live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mx-accent) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
+  animation: wm-live-pulse 2s ease-out infinite;
+}
+
+/* Hero client band (hero-client-strip.tsx). The track holds the list twice,
+   so -50% lands exactly on the seam. The mask feathers both edges, so a logo
+   fades out instead of being cut in half. Hover or keyboard focus pauses it.
+   The band is dir="ltr" in every locale (brand names, and an RTL track would
+   drift away from its own start and leave a gap). */
+@keyframes wm-client-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-client-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-client-track {
+  display: flex;
+  width: max-content;
+  animation: wm-client-drift 45s linear infinite;
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home)
+  .wm-client-marquee:is(:hover, :focus-within)
+  .wm-client-track {
+  animation-play-state: paused;
+}
+
 /* Home failover diagram: one pulse runs the active route every 6s. Static
    under reduced motion (the diagram reads the same without it). */
 @keyframes wm-route-flow {
@@ -890,6 +1063,29 @@ html.dark .wanmo-brand-wordmark {
   }
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas,
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
+    transition: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
+    animation: none;
+  }
+  /* Motion-sensitive users get every client at once: no drift, no fade, the
+     list wraps and the duplicate copy is dropped. */
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-client-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-client-track {
+    width: auto;
+    animation: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-client-track > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-client-track > [data-dup] {
+    display: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-glow {
     transition: none;
   }
 }

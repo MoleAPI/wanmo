@@ -1,4 +1,4 @@
-import { formatPrice, formatPriceCompact } from "@/lib/utils/format/number";
+import { formatPrice } from "@/lib/utils/format/number";
 import type { ModelMetadata } from "@/openapi";
 
 type ModalityModel = {
@@ -40,6 +40,8 @@ export type InferredModality =
 // Canonical-name families, checked in this order. Embedding first, so
 // "gemini-embedding" never reads as Gemini text; video before image, so a
 // "wan-2.5-i2v" or "seedance" id is not caught by a generic image pattern.
+// Brand families also match behind a vendor prefix ("doubao-seedream-5-5",
+// "gemini-nano-banana-2.1"): anchoring them at ^ filed those as text.
 // `wan-` only counts as video with a video marker: Wan also ships image ids.
 const NAME_MODALITY_RULES: readonly [InferredModality, RegExp][] = [
   [
@@ -48,11 +50,11 @@ const NAME_MODALITY_RULES: readonly [InferredModality, RegExp][] = [
   ],
   [
     "video",
-    /^(veo|sora|kling|runway|luma|pika|hailuo)[-\d]|^seedance|^minimax-video|-video|(^|\/)wan[-\d.].*(t2v|i2v|video)/,
+    /^(veo|sora|kling|runway|luma|pika|hailuo)[-\d]|(^|-)seedance|^minimax-video|-video|(^|\/)wan[-\d.].*(t2v|i2v|video)/,
   ],
   [
     "image",
-    /-image|^seedream|^imagen-|^dall-e|^gpt-image|^flux|^midjourney|^ideogram|^recraft|^sdxl|^stable-diffusion|^qwen-image|^nano-banana/,
+    /-image|(^|-)seedream|^imagen-|^dall-e|^gpt-image|^flux|^midjourney|^ideogram|^recraft|^sdxl|^stable-diffusion|^qwen-image|(^|-)nano-banana/,
   ],
   ["audio", /-audio|-transcribe|^whisper|^tts-|-tts|^eleven|^suno/],
 ];
@@ -144,25 +146,6 @@ function unitSuffix(unit: Exclude<PriceUnit, "dash">, perCall?: boolean) {
   if (unit === "perImage") return "/img";
   if (unit === "perSecond") return "/s";
   return perCall ? "/call" : "/M";
-}
-
-/** One short price for a scrolling row (home ModelTicker), always with its
- *  unit: "$1.25 / $10 /M" (input / output per 1M tokens), "$0.04/img",
- *  "$0.10/s", "$0.01/call". A free model reads "$0/M" (or "$0/img"...), never
- *  a bare "$0". */
-export function compactUnitPrice(
-  model: PricedModel & { is_free: boolean },
-): string {
-  const unit = model.is_fixed_price ? fixedPriceCompactUnit(model) : "perM";
-  if (unit === "dash") return "-";
-  const suffix = unitSuffix(unit, model.is_fixed_price);
-  if (model.is_free) return `$0${suffix}`;
-  if (model.is_fixed_price)
-    return model.fixed_price > 0
-      ? fmtFixedPrice(model.fixed_price, model)
-      : "-";
-  if (model.input_price <= 0 && model.output_price <= 0) return "-";
-  return `${formatPriceCompact(model.input_price)} / ${formatPriceCompact(model.output_price)} ${suffix}`;
 }
 
 /** The compact unit a fixed price is quoted in, by modality. */

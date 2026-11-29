@@ -92,7 +92,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                               render={
                                 <PrefetchLink
                                   href={sub.href}
-                                  className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-[2px] px-2.5 py-1.5 transition-colors"
+                                  className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-sm px-2.5 py-1.5 transition-colors"
                                 >
                                   {sub.iconName ? (
                                     <Icon
@@ -161,7 +161,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                               render={
                                 <PrefetchLink
                                   href={link.href}
-                                  className="border-border/70 bg-card/60 hover:border-primary/40 hover:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-[2px] border px-3 py-2 transition-colors"
+                                  className="border-border/70 bg-card/60 hover:border-primary/40 hover:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-sm border px-3 py-2 transition-colors"
                                 >
                                   <span className="row-span-2 flex size-5 shrink-0 items-center justify-center self-center">
                                     {link.iconName && (
