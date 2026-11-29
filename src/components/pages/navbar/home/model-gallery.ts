@@ -2,10 +2,9 @@ import { vendorTint, type VendorTint } from "@/components/elements/brand/tint";
 import { deriveOutputModality } from "@/lib/api/model-modality";
 import { withResolvedVendor } from "@/lib/api/model-vendor";
 import {
+  modelCoverSlug,
   multimodalModality,
-  resolveMultimodalCover,
   type MultimodalModality,
-  type SharedCoverKey,
 } from "@/lib/api/multimodal-cover";
 import {
   isVerifiedOfficialComparison,
@@ -32,14 +31,12 @@ export type GallerySelection = {
   text: GalleryText[];
 };
 
-/** Cover order for the visual row: video, image, image, audio first, so four
- *  cards span three modalities and three vendors when the catalog has them. */
-export const GALLERY_COVER_ORDER: readonly SharedCoverKey[] = [
-  "google-video",
-  "openai-image",
-  "bytedance-image",
-  "openai-audio",
-  "google-image",
+/** Modality order of the visual row's first pass, so four cards span video,
+ *  image and audio when the catalog has them. */
+export const GALLERY_MODALITY_ORDER: readonly MultimodalModality[] = [
+  "video",
+  "image",
+  "audio",
 ];
 
 export const GALLERY_MULTIMODAL_MAX = 4;
@@ -85,39 +82,44 @@ function byFlagship(a: GalleryModel, b: GalleryModel): number {
   );
 }
 
+// A model with its own raster artwork leads a model drawn procedurally.
+function byArtwork(a: GalleryModel, b: GalleryModel): number {
+  const art = (m: GalleryModel) => (modelCoverSlug(m.model_name) ? 0 : 1);
+  return art(a) - art(b) || byNewest(a, b);
+}
+
 function pickMultimodal(models: GalleryModel[]): GalleryMultimodal[] {
   const candidates = models
     .flatMap((model) => {
       const modality = multimodalModality(model);
       return modality && isPaid(model) ? [{ model, modality }] : [];
     })
-    .sort((a, b) => byNewest(a.model, b.model));
+    .sort((a, b) => byArtwork(a.model, b.model));
 
-  const coverKey = (c: GalleryMultimodal) => {
-    const cover = resolveMultimodalCover(
-      c.model.vendor,
-      c.modality,
-      c.model.model_name,
-    );
-    return cover.kind === "raster" ? cover.key : null;
+  const picked: GalleryMultimodal[] = [];
+  const vendors = new Set<string>();
+  const pairs = new Set<string>();
+  const take = (c: GalleryMultimodal) => {
+    picked.push(c);
+    vendors.add(c.model.vendor);
+    pairs.add(`${c.model.vendor}:${c.modality}`);
   };
 
-  // One model per shared cover first, so each vendor shows its own artwork.
-  const picked: GalleryMultimodal[] = [];
-  for (const key of GALLERY_COVER_ORDER) {
+  // One per modality first, each from a vendor not shown yet when possible.
+  for (const modality of GALLERY_MODALITY_ORDER) {
     if (picked.length >= GALLERY_MULTIMODAL_MAX) break;
-    const hit = candidates.find((c) => coverKey(c) === key);
-    if (hit) picked.push(hit);
+    const of = candidates.filter((c) => c.modality === modality);
+    const hit = of.find((c) => !vendors.has(c.model.vendor)) ?? of[0];
+    if (hit) take(hit);
   }
 
-  // Then any vendor x modality not shown yet (CSS covers), newest first.
-  const seen = new Set(picked.map((c) => `${c.model.vendor}:${c.modality}`));
+  // Then any vendor x modality not shown yet. Every model has its own cover,
+  // so no two cards can show the same picture.
   for (const c of candidates) {
     if (picked.length >= GALLERY_MULTIMODAL_MAX) break;
-    const pair = `${c.model.vendor}:${c.modality}`;
-    if (seen.has(pair)) continue;
-    seen.add(pair);
-    picked.push(c);
+    if (picked.includes(c) || pairs.has(`${c.model.vendor}:${c.modality}`))
+      continue;
+    take(c);
   }
   return picked;
 }
@@ -136,7 +138,8 @@ function pickText(models: GalleryModel[]): GalleryText[] {
 
 /**
  * The home gallery's cards, read only from the prefetched browse catalog: up
- * to four image / video / audio models spread across the shared covers, and
+ * to four image / video / audio models spread across modalities and vendors
+ * (own artwork first), and
  * one flagship text model per vendor. Free and unpriced models are left out
  * (the gallery is a price list). Pure and deterministic.
  */

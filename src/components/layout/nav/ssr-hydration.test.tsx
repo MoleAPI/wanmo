@@ -110,7 +110,7 @@ describe("SSR hydration safety (React #418)", () => {
     expect(html).not.toContain("主流前沿模型");
     // The gallery renders on the server from the prefetched catalog.
     expect(html).toContain("claude-opus-5");
-    expect(html).toContain("/images/models/openai-image.webp");
+    expect(html).toContain("/images/models/gpt-image-2.webp");
   });
 
   test("control: layout chrome reading the query first breaks the server HTML", () => {

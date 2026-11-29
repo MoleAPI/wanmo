@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { resolveMultimodalCover } from "@/lib/api/multimodal-cover";
+import {
+  proceduralSignature,
+  resolveMultimodalCover,
+} from "@/lib/api/multimodal-cover";
 import { resolveModelPricing } from "@/lib/api/pricing";
 import {
-  GALLERY_COVER_ORDER,
   GALLERY_MULTIMODAL_MAX,
   selectGallery,
   verifiedSavingsPct,
@@ -155,36 +157,47 @@ const CATALOG: GalleryModel[] = [
 describe("home gallery: multimodal row", () => {
   const { multimodal } = selectGallery(CATALOG);
 
-  test("one model per shared cover, in cover order, capped at four", () => {
+  test("capped at four, own artwork first, one per modality then new pairs", () => {
     expect(multimodal).toHaveLength(GALLERY_MULTIMODAL_MAX);
-    const covers = multimodal.map(({ model: m, modality }) => {
-      const cover = resolveMultimodalCover(m.vendor, modality, m.model_name);
-      return cover.kind === "raster" ? cover.key : null;
-    });
-    expect(covers).toEqual([...GALLERY_COVER_ORDER.slice(0, 4)]);
-    expect(new Set(covers).size).toBe(4);
-  });
-
-  test("spans video, image and audio across three vendors", () => {
     expect(multimodal.map((c) => c.model.model_name)).toEqual([
-      "veo-3.1",
-      "gpt-image-2",
-      "doubao-seedream-5-5-261028",
+      // video: no video has artwork, so the newest one
+      "kling-v3",
+      // image: artwork first, newest, from a vendor not shown yet
+      "gemini-3-pro-image",
+      // audio
       "gpt-audio-2",
+      // then the newest unseen vendor x modality with artwork
+      "gpt-image-2",
     ]);
     expect(new Set(multimodal.map((c) => c.modality))).toEqual(
       new Set(["video", "image", "audio"]),
     );
-    // "Unknown" vendors are resolved from the id before anything renders.
-    expect(multimodal.map((c) => c.model.vendor)).toEqual([
-      "Google",
-      "OpenAI",
-      "ByteDance",
-      "OpenAI",
+    expect(new Set(multimodal.map((c) => c.model.vendor)).size).toBe(3);
+  });
+
+  test("no two cards ever show the same picture (spec v2.3 §6.9)", () => {
+    const pictures = multimodal.map(({ model: m, modality }) => {
+      const cover = resolveMultimodalCover(m.model_name, modality);
+      return cover.kind === "raster"
+        ? cover.webp
+        : proceduralSignature(cover.art);
+    });
+    expect(new Set(pictures).size).toBe(pictures.length);
+  });
+
+  test("'Unknown' vendors are resolved from the id before anything renders", () => {
+    const { multimodal: picked } = selectGallery(
+      CATALOG.filter((m) =>
+        ["doubao-seedream-5-5-261028", "veo-3.1"].includes(m.model_name),
+      ),
+    );
+    expect(picked.map((c) => [c.model.model_name, c.model.vendor])).toEqual([
+      ["veo-3.1", "Google"],
+      ["doubao-seedream-5-5-261028", "ByteDance"],
     ]);
   });
 
-  test("without shared covers it falls back to unseen vendor x modality pairs", () => {
+  test("without artwork it falls back to unseen vendor x modality pairs", () => {
     const { multimodal: only } = selectGallery([
       model({
         model_name: "kling-v3",

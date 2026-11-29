@@ -3,7 +3,6 @@ import {
   deriveOutputModality,
   fixedPriceUnitLabel,
 } from "@/lib/api/model-modality";
-import { inferVendorFromName } from "@/lib/api/model-vendor";
 import {
   isVerifiedOfficialComparison,
   type PublicPriceUnit,
@@ -28,118 +27,171 @@ export function isMultimodalModality(
 }
 
 /**
- * The shared vendor x modality covers in public/images/models/ (480x270, one
- * AVIF + one WebP each, 150 KB total budget). Never one per SKU: anything not
- * listed gets the CSS cover from `fallbackCoverStyle`.
+ * One bespoke cover per model (spec v2.3 §6.9): each slug below owns its own
+ * 480x270 AVIF + WebP pair in public/images/models/ (AVIF <= 14 KB, WebP <=
+ * 22 KB, pinned by multimodal-cover.test.ts). No two models share a file, so
+ * a slug is listed only with its own artwork. Every other model gets
+ * `proceduralArt`, hashed from its own id.
  */
-export const SHARED_COVER_KEYS = t.Union([
-  t.Literal("openai-image"),
-  t.Literal("openai-audio"),
-  t.Literal("google-image"),
-  t.Literal("google-video"),
-  t.Literal("bytedance-image"),
+export const MODEL_COVER_SLUGS = t.Union([
+  t.Literal("doubao-seedream-5-5-261028"),
+  t.Literal("gemini-2.5-flash-image"),
+  t.Literal("gemini-3-pro-image"),
+  t.Literal("gemini-3-pro-image-preview"),
+  t.Literal("gemini-3.1-flash-image"),
+  t.Literal("gemini-3.1-flash-image-preview"),
+  t.Literal("gemini-3.1-flash-lite-image"),
+  t.Literal("gemini-nano-banana-2.1"),
+  t.Literal("veo-3.0-fast-generate-001"),
+  t.Literal("veo-3.0-generate-001"),
+  t.Literal("veo-3.1-fast-generate-preview"),
+  t.Literal("veo-3.1-generate-preview"),
+  t.Literal("gpt-4o-mini-transcribe"),
+  t.Literal("gpt-4o-transcribe-diarize"),
+  t.Literal("gpt-audio"),
+  t.Literal("gpt-audio-1.5"),
+  t.Literal("gpt-image-1.5"),
+  t.Literal("gpt-image-2"),
+  t.Literal("gpt-image-2.5-flare"),
+  t.Literal("gpt-image-2.5-sunburst"),
+  t.Literal("gpt-image-2.6-flare"),
+  t.Literal("gpt-image-2.6-sunburst"),
 ]);
-export type SharedCoverKey = Static<typeof SHARED_COVER_KEYS>;
+export type ModelCoverSlug = Static<typeof MODEL_COVER_SLUGS>;
 
-export const SHARED_COVER_ORDER: readonly SharedCoverKey[] =
-  SHARED_COVER_KEYS.anyOf.map((schema) => schema.const);
+export const MODEL_COVER_ORDER: readonly ModelCoverSlug[] =
+  MODEL_COVER_SLUGS.anyOf.map((schema) => schema.const);
 
 export const COVER_WIDTH = 480;
 export const COVER_HEIGHT = 270;
 
-// Vendor names and brand aliases as the gateway spells them, folded to the
-// cover family. Keys are `vendorKey` output (lowercase, alphanumerics only).
-const VENDOR_FAMILY: Record<string, string> = {
-  openai: "openai",
-  google: "google",
-  googleai: "google",
-  googlevertex: "google",
-  googledeepmind: "google",
-  vertex: "google",
-  vertexai: "google",
-  gemini: "google",
-  imagen: "google",
-  veo: "google",
-  bytedance: "bytedance",
-  bytedanceseed: "bytedance",
-  doubao: "bytedance",
-  seedream: "bytedance",
-  volcengine: "bytedance",
-  volcanoengine: "bytedance",
-};
-
-/** The cover family for a vendor string, else for the model id's owner
- *  (`gpt-image-*`, `imagen-*`, `doubao-seedream-*`). The id backstops a vendor
- *  the gateway sent as "Unknown" or under an alias missing above. */
-export function coverFamily(
-  vendor: string,
-  modelName?: string,
-): string | undefined {
-  const byVendor = VENDOR_FAMILY[vendorKey(vendor)];
-  if (byVendor) return byVendor;
-  const owner = inferVendorFromName(modelName);
-  return owner ? VENDOR_FAMILY[vendorKey(owner)] : undefined;
+/** The cover key for a model id: trimmed and lowercased, nothing else. A
+ *  `:free` / `:flat` variant or a routed `vendor/id` is a different model and
+ *  keeps its own procedural art, so a raster file never serves two rows. */
+export function coverSlug(modelName: string): string {
+  return modelName.trim().toLowerCase();
 }
 
-function vendorKey(vendor: string): string {
-  return vendor.toLowerCase().replace(/[^a-z0-9]/g, "");
+export function modelCoverSlug(modelName: string): ModelCoverSlug | null {
+  const slug = coverSlug(modelName);
+  return MODEL_COVER_ORDER.find((s) => s === slug) ?? null;
 }
 
-export type MultimodalCover =
-  | { kind: "raster"; key: SharedCoverKey; avif: string; webp: string }
-  | { kind: "fallback"; variant: number };
+/** Geometry families of the procedural cover. */
+export const PROCEDURAL_PATTERNS = t.Union([
+  t.Literal("prism"),
+  t.Literal("orbit"),
+  t.Literal("facet"),
+  t.Literal("horizon"),
+  t.Literal("lattice"),
+  t.Literal("pulse"),
+]);
+export type ProceduralPattern = Static<typeof PROCEDURAL_PATTERNS>;
 
-/** Gradient / accent variants for the CSS fallback cover. */
-export const FALLBACK_VARIANTS = 5;
-
-/** djb2 over the string: stable across server, client and deploys. */
-function stableHash(input: string): number {
-  let hash = 5381;
-  for (let i = 0; i < input.length; i++)
-    hash = ((hash << 5) + hash + input.charCodeAt(i)) >>> 0;
-  return hash;
-}
-
-/** One of the shared raster covers for a known vendor x modality, else a
- *  deterministic CSS fallback keyed by vendor and modality. Pass the model id
- *  so an aliased or "Unknown" vendor still lands on its owner's cover. */
-export function resolveMultimodalCover(
-  vendor: string,
-  modality: MultimodalModality,
-  modelName?: string,
-): MultimodalCover {
-  const family = coverFamily(vendor, modelName);
-  const candidate = family ? `${family}-${modality}` : "";
-  const key = SHARED_COVER_ORDER.find((k) => k === candidate);
-  if (key)
-    return {
-      kind: "raster",
-      key,
-      avif: `/images/models/${key}.avif`,
-      webp: `/images/models/${key}.webp`,
-    };
-  return {
-    kind: "fallback",
-    variant: stableHash(`${vendorKey(vendor)}:${modality}`) % FALLBACK_VARIANTS,
-  };
-}
+const PATTERN_ORDER: readonly ProceduralPattern[] =
+  PROCEDURAL_PATTERNS.anyOf.map((schema) => schema.const);
 
 /**
- * Theme tokens per fallback variant. Only semantic variables, so the cover
- * follows the light (Modular Wan blue) and dark (Matrix green) themes.
+ * Everything the procedural cover draws, derived from the model id alone.
+ * Colours are theme variables only (`--wm-mod-*` for the modality, the
+ * card's `--wm-tint` for the vendor), so the art follows light and dark.
  */
-export function fallbackCoverStyle(variant: number): {
-  from: string;
-  to: string;
+export type ProceduralArt = {
+  seed: number;
+  pattern: ProceduralPattern;
+  /** Rotation of the geometry layer, degrees. */
   angle: number;
-} {
-  const v =
-    ((variant % FALLBACK_VARIANTS) + FALLBACK_VARIANTS) % FALLBACK_VARIANTS;
+  /** Background gradient direction, degrees. */
+  sweep: number;
+  scale: number;
+  dx: number;
+  dy: number;
+  /** Element count of the pattern. */
+  density: number;
+  /** Stroke opacity of the geometry layer. */
+  opacity: number;
+  /** The modality colour variable, e.g. `var(--wm-mod-video)`. */
+  tint: string;
+};
+
+export type MultimodalCover =
+  | { kind: "raster"; slug: ModelCoverSlug; avif: string; webp: string }
+  | { kind: "procedural"; art: ProceduralArt };
+
+/** FNV-1a 32-bit: stable across server, client and deploys. */
+export function fnv1a32(input: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash >>> 0;
+}
+
+/** An independent 32-bit draw from the seed (murmur3 finaliser), so each
+ *  parameter reads its own bits instead of overlapping slices of one hash. */
+export function seedBits(seed: number, salt: number): number {
+  let h = (seed ^ Math.imul(salt + 1, 0x9e3779b9)) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** The deterministic, per-model procedural cover parameters. */
+export function proceduralArt(
+  modelName: string,
+  modality: MultimodalModality,
+): ProceduralArt {
+  const seed = fnv1a32(coverSlug(modelName));
+  const draw = (salt: number) => seedBits(seed, salt);
   return {
-    from: `var(--chart-${v + 1})`,
-    to: "var(--mx-accent)",
-    angle: 115 + v * 35,
+    seed,
+    pattern: PATTERN_ORDER[draw(0) % PATTERN_ORDER.length],
+    angle: draw(1) % 360,
+    sweep: 90 + (draw(2) % 180),
+    scale: round2(0.8 + (draw(3) % 61) / 100),
+    dx: (draw(4) % 97) - 48,
+    dy: (draw(5) % 55) - 27,
+    density: 5 + (draw(6) % 6),
+    opacity: round2(0.2 + (draw(7) % 26) / 100),
+    tint: `var(--wm-mod-${modality})`,
   };
+}
+
+/** A compact fingerprint of what the procedural cover draws. Two models with
+ *  the same signature would render the same picture. */
+export function proceduralSignature(art: ProceduralArt): string {
+  return [
+    art.seed.toString(16),
+    art.pattern,
+    art.angle,
+    art.sweep,
+    art.scale,
+    art.dx,
+    art.dy,
+    art.density,
+    art.opacity,
+    art.tint,
+  ].join(":");
+}
+
+/** The model's own raster cover, else its procedural art. Keyed by the model
+ *  id only: a vendor never decides which picture a model gets. */
+export function resolveMultimodalCover(
+  modelName: string,
+  modality: MultimodalModality,
+): MultimodalCover {
+  const slug = modelCoverSlug(modelName);
+  if (slug)
+    return {
+      kind: "raster",
+      slug,
+      avif: `/images/models/${slug}.avif`,
+      webp: `/images/models/${slug}.webp`,
+    };
+  return { kind: "procedural", art: proceduralArt(modelName, modality) };
 }
 
 /**

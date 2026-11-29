@@ -23,9 +23,11 @@ import {
 } from "@/lib/api/model-modality";
 import {
   resolveModelPricing,
+  vendorDisplayName,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
 import type { TableFeats } from "@/lib/config/table-features";
+import { hasRealVendor } from "@/lib/utils/base";
 import { formatMsDate } from "@/lib/utils/format/date";
 import {
   formatLatency,
@@ -61,38 +63,49 @@ export function ModelNameCell(props: {
   const m = props.model;
   const resolved = resolveModelPricing(m);
 
+  // Vendor colour mark + name on every row (spec v2.3 §6.9), the name on a
+  // second line so the id keeps its width.
   return (
-    <span className="group/mc flex min-w-0 items-center gap-1.5">
-      <VendorIcon vendor={m.vendor} size={18} className="shrink-0" />
-      <ModelPageLink
-        model={m}
-        intercept={props.interceptLink}
-        className="max-w-52 truncate font-mono text-xs lg:max-w-64 lg:text-sm"
-      >
-        {m.model_name}
-      </ModelPageLink>
-      <CopyButton
-        text={m.model_name}
-        iconSize="h-3 w-3"
-        className="text-muted-foreground flex size-5 shrink-0 items-center justify-center rounded-md opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
-      />
-      {m.is_free && <DiscountBadge isFree discountPct={0} compact />}
-      <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
-      <OwnPurposeBadge ownPurpose={m.own_purpose} />
-      {isFlatVariant(m) && (
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <span className="text-muted-foreground/70 hover:text-muted-foreground flex shrink-0 items-center" />
-            }
+    <span className="group/mc flex min-w-0 items-center gap-2">
+      <VendorIcon vendor={m.vendor} size={20} color className="shrink-0" />
+      <span className="flex min-w-0 flex-col">
+        <span className="flex min-w-0 items-center gap-1.5">
+          <ModelPageLink
+            model={m}
+            intercept={props.interceptLink}
+            className="max-w-52 truncate font-mono text-xs lg:max-w-64 lg:text-sm"
           >
-            <Icon name="circle-help" className="h-3.5 w-3.5" />
-          </TooltipTrigger>
-          <TooltipContent className="max-w-60 text-xs">
-            {props.flatNoParamsLabel}
-          </TooltipContent>
-        </Tooltip>
-      )}
+            {m.model_name}
+          </ModelPageLink>
+          <CopyButton
+            text={m.model_name}
+            iconSize="h-3 w-3"
+            className="text-muted-foreground flex size-5 shrink-0 items-center justify-center rounded-md opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
+          />
+          {m.is_free && <DiscountBadge isFree discountPct={0} compact />}
+          <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
+          <OwnPurposeBadge ownPurpose={m.own_purpose} />
+          {isFlatVariant(m) && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <span className="text-muted-foreground/70 hover:text-muted-foreground flex shrink-0 items-center" />
+                }
+              >
+                <Icon name="circle-help" className="h-3.5 w-3.5" />
+              </TooltipTrigger>
+              <TooltipContent className="max-w-60 text-xs">
+                {props.flatNoParamsLabel}
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </span>
+        {hasRealVendor(m.vendor) && (
+          <span className="text-muted-foreground truncate text-xs">
+            {vendorDisplayName(m.vendor)}
+          </span>
+        )}
+      </span>
     </span>
   );
 }

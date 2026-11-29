@@ -1,7 +1,7 @@
 "use client";
 
 import { tintClass } from "@/components/elements/brand/tint";
-import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { VendorBrand } from "@/components/elements/brand/vendor-brand";
 import { MultimodalCardActions } from "@/components/pages/navbar/models/browse/multimodal-card-actions";
 import { MultimodalModelCard } from "@/components/pages/navbar/models/browse/multimodal-model-card";
 import { Icon } from "@/components/ui/icon";
@@ -10,7 +10,7 @@ import {
   usePricingCountsQuery,
 } from "@/hooks/models/pricing-hook";
 import { Link } from "@/i18n/navigation";
-import { resolveModelPricing, vendorDisplayName } from "@/lib/api/pricing";
+import { resolveModelPricing } from "@/lib/api/pricing";
 import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
 import { formatPrice } from "@/lib/utils/format/number";
@@ -25,8 +25,9 @@ import {
 
 /**
  * Home model gallery (spec v2.3 §6.4), right under the hero: image / video /
- * audio models on their shared vendor covers, then one flagship text model
- * per vendor with its live price. Everything comes from the browse catalog
+ * audio models, each on its own cover (§6.9), then one flagship text model
+ * per vendor with its live price. Every card carries the vendor's colour mark
+ * and name. Everything comes from the browse catalog
  * the home page prefetches, so the server and the first client render match
  * (React #418). With nothing to show, the section is not rendered.
  */
@@ -95,8 +96,8 @@ export function ModelGallerySection() {
 }
 
 /**
- * A flagship text model: a 2px line in its vendor colour, the vendor mark,
- * name, input / output price per 1M tokens and, only against a verified
+ * A flagship text model: a 2px line in its vendor colour, the vendor's colour
+ * mark + name, the model name, input / output price per 1M tokens and, only against a verified
  * provider_official list price, a "Save X%" pill. The body is the detail
  * link; Copy ID and Try in Chat sit below it as siblings.
  */
@@ -119,10 +120,12 @@ function FlagshipCard(props: { item: GalleryText }) {
         className="flex flex-1 flex-col gap-3 p-4 pt-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--mx-accent)"
       >
         <div className="flex items-center gap-2">
-          <VendorIcon vendor={model.vendor} size={20} />
-          <span className="truncate text-sm font-medium text-(--wm-tint)">
-            {vendorDisplayName(model.vendor)}
-          </span>
+          <VendorBrand
+            vendor={model.vendor}
+            modelName={model.model_name}
+            size={20}
+            className="text-sm"
+          />
           <span className="wm-tint-text wm-pill ms-auto inline-flex h-6 shrink-0 items-center rounded-sm px-2 text-xs font-medium">
             {t("MODELS.MULTIMODAL.MOD_TEXT")}
           </span>

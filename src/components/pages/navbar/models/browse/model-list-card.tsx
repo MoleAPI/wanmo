@@ -17,10 +17,12 @@ import {
 } from "@/lib/api/model-modality";
 import {
   resolveModelPricing,
+  vendorDisplayName,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
 import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { cn } from "@/lib/utils";
+import { hasRealVendor } from "@/lib/utils/base";
 import { formatMsDate } from "@/lib/utils/format/date";
 import {
   formatPct,
@@ -57,7 +59,12 @@ export function ModelListCard(props: {
       {/* Row 1: Vendor Icon + Model Name + Discount/Free Badge + Copy ID */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <VendorIcon vendor={model.vendor} size={18} className="shrink-0" />
+          <VendorIcon
+            vendor={model.vendor}
+            size={18}
+            color
+            className="shrink-0"
+          />
           <ModelPageLink
             model={model}
             className="text-foreground truncate font-mono text-sm font-semibold after:absolute after:inset-0 hover:text-(--mx-ink)"
@@ -80,7 +87,11 @@ export function ModelListCard(props: {
 
       {/* Row 2: Compact metadata + Positive ZeroTrain (only when explicit) */}
       <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-sm">
-        <span>{model.vendor}</span>
+        {hasRealVendor(model.vendor) && (
+          <span className="text-foreground font-sans font-medium">
+            {vendorDisplayName(model.vendor)}
+          </span>
+        )}
         {ctx ? (
           <>
             <span>·</span>
@@ -211,7 +222,7 @@ export function ModelCardTitle(props: {
   const theme = getVendorTheme(model.vendor);
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <VendorIcon vendor={model.vendor} size={22} />
+      <VendorIcon vendor={model.vendor} size={22} color />
       <ModelPageLink
         model={model}
         intercept={props.interceptLink}
