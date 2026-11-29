@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { Link } from "@/i18n/navigation";
+import type { CtaLocation } from "@/lib/analytics";
 import { TranslationKey } from "@/lib/config/constants";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -13,6 +14,8 @@ export function GetStartedLink(props: {
   className?: string;
   icon?: ReactNode;
   translationKey?: TranslationKey;
+  /** Funnel bucket for the logged-out signup click. */
+  ctaLocation?: CtaLocation;
 }) {
   const t = useTranslations();
   const authQuery = useAuthQuery();
@@ -30,7 +33,7 @@ export function GetStartedLink(props: {
   }
 
   return (
-    <LoginLink className={props.className}>
+    <LoginLink className={props.className} ctaLocation={props.ctaLocation}>
       {props.icon}
       {label}
     </LoginLink>

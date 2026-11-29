@@ -1,6 +1,7 @@
 "use client";
 
 import { useHydrated } from "@/hooks/ui/use-hydrated";
+import { PALETTE_ANALYTICS, trackEvent } from "@/lib/analytics";
 import { useWanmoPalette, type WanmoPalette } from "@/lib/theme/wanmo-palette";
 import { cn } from "@/lib/utils";
 import { useLocale } from "next-intl";
@@ -36,6 +37,17 @@ export const PALETTE_META: readonly {
     swatchStyle: { backgroundColor: "#10b981" },
   },
 ];
+
+/** Applies a palette and reports the switch (only when it changes). */
+export function switchPalette(
+  current: WanmoPalette,
+  next: WanmoPalette,
+  apply: (palette: WanmoPalette) => void,
+) {
+  if (current !== next)
+    trackEvent("palette_switch", { palette: PALETTE_ANALYTICS[next] });
+  apply(next);
+}
 
 export function paletteLabel(
   item: (typeof PALETTE_META)[number],
@@ -77,7 +89,7 @@ export function PaletteSwitcher(props: { className?: string }) {
             aria-checked={active}
             aria-label={label}
             title={label}
-            onClick={() => setPalette(item.id)}
+            onClick={() => switchPalette(palette, item.id, setPalette)}
             className={cn(
               "border-foreground/25 relative size-3.5 rounded-full border transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent,var(--ring))",
               active &&

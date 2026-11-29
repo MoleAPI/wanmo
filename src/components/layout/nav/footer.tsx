@@ -13,6 +13,8 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
+import { useStatusQuery } from "@/hooks/ops/status-hook";
+import { readStatusVersionFields } from "@/lib/api/status-version";
 import { FOOTER_BADGES, FOOTER_TEXT_LINKS } from "./footer-badges";
 import { isActiveLink } from "./navigation";
 
@@ -42,6 +44,48 @@ const LEGAL_LINKS = [
 // These directories delist us when their plain text backlink is removed.
 // Same scroll speed on every row: the duration scales with the row length.
 const BADGE_ROWS = 3;
+
+const NEW_API_URL = "https://github.com/QuantumNous/new-api";
+const UNOROUTER_URL = "https://github.com/unorouter/unorouter";
+const ATTRIBUTION_LINK =
+  "hover:text-foreground/80 underline-offset-2 transition-colors hover:underline";
+
+// AGPL-3.0 attribution for the two upstreams this site derives from (New API by
+// QuantumNous for the gateway, UnoRouter for this frontend). Do not remove it.
+// The gateway versions come from /api/status and simply drop out until the
+// gateway serves them. Left in English like any licence notice.
+function VersionAttribution() {
+  const statusQuery = useStatusQuery();
+  const versions = readStatusVersionFields(statusQuery.data);
+  return (
+    <p className="text-foreground/50 mt-3 text-center font-mono text-[11px] text-balance">
+      {env.appName}
+      {env.appVersion && ` ${env.appVersion}`}
+      {env.gitSha && ` · ${env.gitSha}`}
+      {` · Powered by ${env.appName} API`}
+      {versions.project_version && ` ${versions.project_version}`}
+      {" · Based on "}
+      <a
+        href={NEW_API_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={ATTRIBUTION_LINK}
+      >
+        New API
+        {versions.upstream_version && ` ${versions.upstream_version}`}
+      </a>
+      {" & "}
+      <a
+        href={UNOROUTER_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={ATTRIBUTION_LINK}
+      >
+        UnoRouter
+      </a>
+    </p>
+  );
+}
 
 function FooterLinks(props: {
   links: typeof NAV_LINKS | typeof LEGAL_LINKS;
@@ -363,6 +407,7 @@ export function Footer() {
               ▞
             </button>
           </div>
+          <VersionAttribution />
         </div>
       </div>
       <BreakoutDialog open={breakoutOpen} onOpenChange={setBreakoutOpen} />

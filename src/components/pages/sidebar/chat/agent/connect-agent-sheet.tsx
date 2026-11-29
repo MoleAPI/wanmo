@@ -1,6 +1,7 @@
 "use client";
 
 import { CopyButton } from "@/components/elements/code/copy-button";
+import { trackEvent } from "@/lib/analytics";
 import { getSetupGuide } from "@/components/pages/docs/setup-guides";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -177,6 +178,11 @@ function ClientPanel(props: { client: ClientId }) {
             <span className="truncate">{config.label}</span>
             <CopyButton
               text={snippet}
+              onCopied={
+                key
+                  ? () => trackEvent("api_key_copy", { surface: "onboarding" })
+                  : undefined
+              }
               iconSize="h-3.5 w-3.5"
               className="hover:text-foreground flex size-6 shrink-0 items-center justify-center rounded-md transition-colors"
             />

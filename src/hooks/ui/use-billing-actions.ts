@@ -13,6 +13,8 @@ import {
   topUpMinimum,
   validateLantuCheckout,
 } from "@/lib/api/payment-checkout";
+import { resolvePlanTierKey } from "@/lib/api/subscription";
+import { creditPackTier, trackEvent, type CheckoutMode } from "@/lib/analytics";
 import { useApiMutation } from "@/lib/react-query/hooks";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
@@ -21,7 +23,21 @@ import { paymentMethodAtom, type PaymentMethod } from "@/store/client-store";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 
-type SubscribeOptions = { onUnauthorized?: () => void };
+type SubscribeOptions = {
+  onUnauthorized?: () => void;
+  /** The tier the caller already resolved (index fallback); else the row's tier_key. */
+  tier?: string;
+};
+
+// Funnel event only: provider is our own gateway name, tier a dictionary key
+// or "custom"/"other". No amounts, ids or user data.
+function trackCheckout(mode: CheckoutMode, tier: string, provider: string) {
+  trackEvent("checkout_start", { mode, tier, provider });
+}
+
+function packTier(amount: number, custom?: boolean): string {
+  return (!custom && creditPackTier(amount)) || "custom";
+}
 
 const core = rpc.api.billing.core;
 
@@ -153,6 +169,11 @@ export function useBillingActions() {
   function subscribe(plan: SubscriptionPlanDTO, opts?: SubscribeOptions) {
     const gateway = subscriptionGateway(plan);
     if (!gateway) return opts?.onUnauthorized?.();
+    trackCheckout(
+      "subscription",
+      opts?.tier ?? resolvePlanTierKey(plan, -1) ?? "other",
+      gateway.replace(/-pay$/, ""),
+    );
     const body = { plan_id: plan.plan.id };
     subMutation.mutate(async () => {
       if (gateway === "creem-pay")
@@ -181,6 +202,7 @@ export function useBillingActions() {
   function confirmTopUp() {
     if (!topUpQuote || topUpMutation.isPending) return;
     const { amount, provider } = topUpQuote;
+    trackCheckout("credit_pack", packTier(amount), provider);
     topUpMutation.mutate(async () => {
       if (provider === "stripe") return startStripe(amount);
       if (provider === "nowpayments")
@@ -216,6 +238,7 @@ export function useBillingActions() {
   }
 
   function payCreem(productId: string, amount?: number, custom?: boolean) {
+    trackCheckout("credit_pack", packTier(amount ?? 0, custom), "creem");
     topUpMutation.mutate(
       async () =>
         handleElysia(
@@ -229,6 +252,7 @@ export function useBillingActions() {
   }
 
   function payPayPal(amount: number) {
+    trackCheckout("credit_pack", packTier(amount), "freemius");
     topUpMutation.mutate(
       async () =>
         handleElysia(
@@ -241,6 +265,7 @@ export function useBillingActions() {
   }
 
   function payDigistore(amount: number) {
+    trackCheckout("credit_pack", packTier(amount), "digistore");
     topUpMutation.mutate(
       async () =>
         handleElysia(
@@ -274,8 +299,10 @@ export function useBillingActions() {
     isTopUpMutating: topUpMutation.isPending,
     subscribe,
     canSubscribe: (plan: SubscriptionPlanDTO) => !!subscriptionGateway(plan),
-    subscribeEpay: (planId: number, method: string) =>
-      epaySubMutation.mutate({ plan_id: planId, payment_method: method }),
+    subscribeEpay: (planId: number, method: string) => {
+      trackCheckout("subscription", "other", "epay");
+      epaySubMutation.mutate({ plan_id: planId, payment_method: method });
+    },
     topUpQuote,
     closeTopUpQuote: () => setTopUpQuote(null),
     lantuCheckout,

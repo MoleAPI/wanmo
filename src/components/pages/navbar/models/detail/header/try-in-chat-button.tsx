@@ -4,6 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useRouter } from "@/i18n/navigation";
+import { trackEvent } from "@/lib/analytics";
 import { AUTH_REDIRECT_COOKIE } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { chooseChatModelAtom } from "@/store/chat-store";
@@ -26,6 +27,7 @@ export function TryInChatButton(props: {
     if (isLoggedIn) {
       router.push("/chat");
     } else {
+      trackEvent("cta_register_click", { location: "models" });
       setCookie(AUTH_REDIRECT_COOKIE, "/chat", { maxAge: 300 });
       router.push("/login");
     }

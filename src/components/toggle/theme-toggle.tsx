@@ -4,6 +4,7 @@ import { ThemeCustomizerSheet } from "@/components/elements/theme/customizer-she
 import {
   PALETTE_META,
   paletteLabel,
+  switchPalette,
 } from "@/components/toggle/palette-switcher";
 import { Button } from "@/components/ui/button";
 import {
@@ -96,7 +97,7 @@ export function ThemeToggle() {
             return (
               <DropdownMenuItem
                 key={item.id}
-                onClick={() => setPalette(item.id)}
+                onClick={() => switchPalette(palette, item.id, setPalette)}
                 className="cursor-pointer justify-between"
               >
                 <span className="flex items-center gap-2">

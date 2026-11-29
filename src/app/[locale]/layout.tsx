@@ -1,4 +1,6 @@
+import { UmamiScript } from "@/components/analytics/umami-script";
 import { AffiliateCapture } from "@/components/pages/auth/affiliate-capture";
+import { AttributionCapture } from "@/components/pages/auth/attribution-capture";
 import { AuthRedirectCapture } from "@/components/pages/auth/auth-redirect-capture";
 import { ClientRuntimeGuards } from "@/components/provider/app/client-runtime-guards";
 import { InteractiveWidgetMeta } from "@/components/provider/app/interactive-widget-meta";
@@ -142,9 +144,11 @@ export default async function LocaleLayout(props: Props) {
           <NotifyProvider />
           <ClientRuntimeGuards />
           <AffiliateCapture />
+          <AttributionCapture />
           <AuthRedirectCapture />
           {props.children}
         </Providers>
+        <UmamiScript />
       </body>
     </html>
   );

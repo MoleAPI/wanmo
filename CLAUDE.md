@@ -29,6 +29,7 @@ git worktree remove --force /tmp/uno-build
 - Any remote fetch of a URL a user or provider chooses goes through `src/lib/config/safe-fetch.ts`. The cluster refuses them too (Cilium `private-egress-deny` in infra `services/cluster-egress.yaml`). Local dev has no such guard.
 - nuqs owns URL filter state, never `useSearchParams` + `router.replace`. `/models` bridges nuqs to jotai at the store level (cookie hydration lands after first-commit subscribers).
 - jotai `chatStore.set(atom, fn)` runs fn as an updater. Use `set(atom, () => fn)`.
+- Analytics goes through `trackEvent` (`src/lib/analytics.ts`, strict event dictionary), never the Umami global. `AttributionCapture` never rewrites the URL (Umami reads utm_* after it). `wanmo_attr` is a contract with the gateway's `user_attributions` (`first` write-once), and attribution must never block signup or OAuth.
 
 ## Brand
 
