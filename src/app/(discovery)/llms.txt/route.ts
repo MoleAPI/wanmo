@@ -12,6 +12,8 @@ export const dynamic = "force-dynamic";
 const { apiUrl, siteOrigin } = env;
 const page = (href: Pathname) =>
   siteOrigin + getPathname({ locale: routing.defaultLocale, href });
+const guide = (slug: string) =>
+  page({ pathname: "/docs/integrations/[slug]", params: { slug } });
 
 const quickstart = page({
   pathname: "/docs/platform/[slug]",
@@ -29,10 +31,7 @@ const limits = page({
   pathname: "/docs/platform/[slug]",
   params: { slug: "errors-and-rate-limits" },
 });
-const openCode = page({
-  pathname: "/docs/integrations/[slug]",
-  params: { slug: "opencode" },
-});
+const openCode = guide("opencode");
 const frontend = "https://github.com/MoleAPI/wanmo";
 const gateway = "https://github.com/MoleAPI/wanmo-api";
 
@@ -74,7 +73,7 @@ const questions = [
   ],
   [
     "Which coding tools can I configure?",
-    "Wanmo publishes setup guides for Claude Code, Codex, Cursor, Cline, and OpenCode. Use the guide for your tool to pick the protocol and base URL.",
+    "Wanmo publishes setup guides for Claude Code, Codex, Cursor, Cline, OpenCode, DSH (DeepSeek Harness), and WorkBuddy. Use the guide for your tool to pick the protocol and base URL.",
     openCode,
   ],
   [
@@ -133,11 +132,29 @@ export async function GET(request: Request) {
     "> Independent AI API gateway. Not affiliated with OpenAI, Anthropic, Google, or DeepSeek.",
     "> Use one API key across supported model providers, with a free tier and pay-as-you-go billing.",
     "",
-    "## Base URLs and routing",
+    // Read first by agents handed "Read <site>/llms.txt and configure ...".
+    "## Quick Connect (For AI Agents & Coding CLIs)",
     "",
-    `- OpenAI-compatible SDK base URL: \`${apiUrl}/v1\`.`,
-    `- Anthropic SDK base URL: \`${apiUrl}\`; do NOT append \`/v1\`.`,
-    `- Gemini native HTTP API prefix: \`${apiUrl}/v1beta\`. Gemini CLI uses the bare origin as its SDK base URL.`,
+    `When a user asks you to configure ${env.appName}, apply these rules exactly. Use the user's ${env.appName} API key (created at ${page("/token")}) from \`$WANMO_API_KEY\`; never invent or log it.`,
+    "",
+    "### Protocol rules",
+    "",
+    `- OpenAI-compatible (\`/v1/chat/completions\`, \`/v1/responses\`, \`/v1/images/generations\`, \`/v1/audio/*\`, \`/v1/embeddings\`): base URL \`${apiUrl}/v1\`, header \`Authorization: Bearer $WANMO_API_KEY\`.`,
+    `- Anthropic Messages native (\`/v1/messages\`): base URL \`${apiUrl}\` (root host, do NOT append \`/v1\`), header \`x-api-key: $WANMO_API_KEY\`.`,
+    `- Google Gemini native (\`/v1beta/models/{model}:generateContent\`): base URL \`${apiUrl}\`, header \`x-goog-api-key: $WANMO_API_KEY\`.`,
+    `- Model IDs: \`GET ${apiUrl}/v1/models\` with the bearer header.`,
+    "- Pure pass-through: each request and response travels in its native protocol, untouched, with automatic multi-upstream failover.",
+    "",
+    "### Client setup",
+    "",
+    `- Claude Code: \`ANTHROPIC_BASE_URL=${apiUrl}\` and \`ANTHROPIC_API_KEY=$WANMO_API_KEY\` (shell or the \`env\` block of \`~/.claude/settings.json\`). ${guide("claude-code")}`,
+    `- Codex: in \`~/.codex/config.toml\` add \`[model_providers.wanmo]\` with \`base_url = "${apiUrl}/v1"\`, \`wire_api = "responses"\`, \`env_key = "OPENAI_API_KEY"\` (export the key there), then \`model_provider = "wanmo"\`. ${guide("codex")}`,
+    `- OpenCode: a provider in \`~/.config/opencode/opencode.json\` with \`"npm": "@ai-sdk/openai-compatible"\` and \`options.baseURL = "${apiUrl}/v1"\`. ${openCode}`,
+    `- DSH (DeepSeek Harness): Settings > Models > Add a custom provider, base URL \`${apiUrl}/v1\`, API protocol \`openai-completions\`. ${guide("dsh")}`,
+    `- WorkBuddy: Configure Custom Model > Custom, URL \`${apiUrl}/v1/chat/completions\` (OpenAI-compatible only). ${guide("workbuddy")}`,
+    "",
+    "## Routing",
+    "",
     "- One public price per model. Upstream choice and failover are automatic; an API key can optionally cap the discount rate it routes at.",
     `- [Quickstart](${quickstart}) · [Model pricing guide](${modelPricing}) · [Routing groups](${groupPinning})`,
     "",

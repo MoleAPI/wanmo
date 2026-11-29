@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "모든 모델을,",
       "SUBTITLE": "Claude Code, Codex, 프로덕션 코드에 키 하나만 넣으세요. {modelCount}+개 모델, 네이티브 프로토콜, 실시간 라우팅 — 응답은 가공 없이 그대로 전달됩니다.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "모든 AI 모델을 위한 하나의 API 키, 무료 모델 포함",
       "TITLE_END": "하나의 경로로.",
       "SUBTITLE_COLD": "Claude Code, Codex, 프로덕션 코드에 키 하나만 넣으세요. 네이티브 프로토콜, 실시간 라우팅 — 응답은 가공 없이 그대로 전달됩니다.",
-      "ENDPOINT_LABEL": "API 엔드포인트",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "온라인 체험",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "전 모델 지원",
+          "DESC": "{modelCount}+ 최신 모델 · 3대 네이티브 프로토콜",
+          "DESC_COLD": "최신 모델 전면 지원 · 3대 네이티브 프로토콜"
+        },
+        "PURE": {
+          "TITLE": "순수 패스스루",
+          "DESC": "응답 원본 그대로 · 변조 제로"
+        },
+        "FAILOVER": {
+          "TITLE": "자동 장애 조치",
+          "DESC": "다중 업스트림 자동 라우팅"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "빠른 연결",
+      "TAB_AGENT": "AI에게 보내기",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "{siteUrl}/llms.txt 파일을 읽고 내 API 키로 {appName} 모델 연결을 설정해 줘."
     },
     "STATS": {
       "MODELS": "모델",
@@ -55,12 +72,6 @@
         "REQUESTS": "요청 수",
         "TOKENS_MIN": "토큰 / 분",
         "LIVE": "실시간"
-      },
-      "INDICATOR": {
-        "GLOBAL": "라우팅 가능",
-        "INTEGRATED": "업스트림",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "온라인 체험",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "모델 선택기에서 {appName} 제공자를 고르고 모델을 선택하세요.",
       "GOTCHA_1": "available_models의 각 모델에는 name과 max_tokens가 필요합니다. Zed의 Add Provider 양식은 컨텍스트 창도 함께 묻습니다.",
       "GOTCHA_2": "Zed는 API 키를 settings.json이 아니라 자체 키체인에 저장합니다. 공급자는 Agent Settings에서 추가하고 키는 파일에 넣지 마세요."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "DeepSeek Harness(DSH) 설정 가이드 | {appName}",
+        "DESCRIPTION": "DeepSeek Harness(dsh)를 사용자 지정 OpenAI 호환 공급자로 {appName}에 연결하세요. Base URL 하나, API 키 하나로 카탈로그의 모든 모델을 씁니다.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DSH 설정, {appName} DSH, 사용자 지정 공급자, OpenAI 호환 에이전트"
+      },
+      "BADGE": "DSH",
+      "TITLE": "DeepSeek Harness(DSH) 설정 가이드",
+      "SUBTITLE": "DSH에 {appName}을 사용자 지정 OpenAI 호환 공급자로 추가합니다.",
+      "OVERVIEW_DESC": "DeepSeek Harness(dsh)는 DeepSeek의 에이전트 하네스입니다. {appName}을 사용자 지정 공급자로 추가하면 카탈로그의 어떤 모델로도 실행할 수 있습니다.",
+      "STEP_1_TITLE": "DSH 실행",
+      "STEP_1_DESC": "npx로 DSH를 실행하고(Node.js 22.19 이상) 웹 UI를 엽니다.",
+      "STEP_2_TITLE": "사용자 지정 공급자 추가",
+      "STEP_2_DESC": "Settings → Models → Add a custom provider 순서로 이동합니다.",
+      "STEP_3_TITLE": "공급자 설정",
+      "STEP_3_DESC": "프로토콜은 OpenAI Chat Completions를 선택하고 아래 값을 입력합니다. YOUR_MODEL_ID는 카탈로그의 모델 ID로 바꾸세요.",
+      "STEP_4_TITLE": "모델 선택",
+      "STEP_4_DESC": "모델 선택기에서 {appName} 공급자를 고르고 세션을 시작합니다.",
+      "GOTCHA_1": "Base URL은 /v1에서 끝내고 뒤에 경로를 붙이지 마세요. /models와 /chat/completions는 DSH가 직접 붙입니다.",
+      "GOTCHA_2": "키를 ~/.dsh/settings.yaml에 적지 않으려면 환경 변수로 내보내고 공급자 설정에서 그 변수를 참조하세요."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "WorkBuddy 설정 가이드 | {appName}",
+        "DESCRIPTION": "사용자 지정 OpenAI 호환 모델로 WorkBuddy에서 {appName} 모델을 쓰세요. 엔드포인트 URL, API 키, 모델 ID만 넣으면 1분이면 끝납니다.",
+        "KEYWORDS": "WorkBuddy, WorkBuddy 사용자 지정 모델, {appName} WorkBuddy, OpenAI 호환, AI 업무 비서"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "WorkBuddy 설정 가이드",
+      "SUBTITLE": "WorkBuddy에 {appName}을 사용자 지정 모델로 추가합니다.",
+      "OVERVIEW_DESC": "WorkBuddy는 Tencent의 데스크톱 AI 업무 비서입니다. 사용자 지정 모델 창은 어떤 OpenAI 호환 엔드포인트든 받으므로 {appName}을 바로 연결할 수 있습니다.",
+      "STEP_1_TITLE": "모델 메뉴 열기",
+      "STEP_1_DESC": "WorkBuddy를 실행하고 채팅창 하단의 모델 전환 메뉴를 엽니다.",
+      "STEP_2_TITLE": "사용자 지정 모델 추가",
+      "STEP_2_DESC": "Configure Custom Model을 클릭하고 공급자로 Custom을 선택합니다.",
+      "STEP_3_TITLE": "엔드포인트 입력",
+      "STEP_3_DESC": "chat completions 전체 URL, API 키, 카탈로그의 모델 ID를 붙여 넣습니다.",
+      "STEP_4_TITLE": "모델 선택",
+      "STEP_4_DESC": "전환 메뉴에서 새 모델을 고릅니다. 에이전트 작업에는 도구 호출을 지원하는 모델을 선택하세요.",
+      "GOTCHA_1": "사용자 지정 창은 OpenAI 호환 프로토콜만 지원합니다. Claude와 Gemini 모델도 chat completions 방식으로 사용할 수 있습니다.",
+      "GOTCHA_2": "404는 보통 URL의 /v1이 중복되거나 빠진 경우입니다. 401은 키가 잘못되었거나 삭제된 경우입니다."
     },
     "CLINE": {
       "META": {

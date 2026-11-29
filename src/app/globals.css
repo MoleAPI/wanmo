@@ -1003,3 +1003,42 @@ html.dark .wanmo-brand-wordmark {
     transform: none;
   }
 }
+
+/* Hero "Works with" product line (hero-product-rotator.tsx). All items share
+   one grid cell; each is visible for one fifth of the 12.5s cycle, offset by
+   an inline animation-delay of i * 2.5s. Timed for exactly five items. */
+.hero-rotator {
+  display: inline-grid;
+}
+
+.hero-rotator > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: hero-rotator 12.5s ease-in-out infinite both;
+}
+
+@keyframes hero-rotator {
+  0% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  3%,
+  17% {
+    opacity: 1;
+    transform: none;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rotator > * {
+    animation: none;
+  }
+  .hero-rotator > :first-child {
+    opacity: 1;
+  }
+}

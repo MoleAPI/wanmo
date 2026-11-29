@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "Tüm modeller.",
       "SUBTITLE": "Claude Code, Codex veya üretim kodunuzda tek bir anahtar yeter. {modelCount}+ model, yerel protokoller, canlı yönlendirme — yanıtlar olduğu gibi iletilir, sıfır müdahale.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "Tüm yapay zeka modelleri için tek API anahtarı, ücretsiz modeller dahil",
       "TITLE_END": "Tek rota.",
       "SUBTITLE_COLD": "Claude Code, Codex veya üretim kodunuzda tek bir anahtar yeter. Yerel protokoller, canlı yönlendirme — yanıtlar olduğu gibi iletilir, sıfır müdahale.",
-      "ENDPOINT_LABEL": "API TABANI",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "Çevrimiçi dene",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "Tam katalog",
+          "DESC": "{modelCount}+ öncü model · 3 yerel protokol",
+          "DESC_COLD": "Öncü modellerin tamamı · 3 yerel protokol"
+        },
+        "PURE": {
+          "TITLE": "Saf aktarım",
+          "DESC": "Dokunulmamış yanıtlar · sıfır müdahale"
+        },
+        "FAILOVER": {
+          "TITLE": "Yerleşik yedekleme",
+          "DESC": "Birden çok kaynak arasında otomatik yönlendirme"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "Hızlı bağlantı",
+      "TAB_AGENT": "Yapay zekâna gönder",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "{siteUrl}/llms.txt dosyasını oku ve API anahtarımla {appName} hizmetini yapay zekâ API sağlayıcım olarak yapılandır."
     },
     "STATS": {
       "MODELS": "Modeller",
@@ -55,12 +72,6 @@
         "REQUESTS": "İstekler",
         "TOKENS_MIN": "Token / dk",
         "LIVE": "Canlı"
-      },
-      "INDICATOR": {
-        "GLOBAL": "Yönlendirilebilir",
-        "INTEGRATED": "Upstreamler",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "Çevrimiçi dene",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "Model seçicide {appName} sağlayıcınızı seçin ve bir model belirleyin.",
       "GOTCHA_1": "available_models içindeki her modelin name ve max_tokens değerleri olmalıdır. Zed'in Add Provider formu ayrıca bağlam penceresini de sorar.",
       "GOTCHA_2": "Zed, API anahtarını settings.json içinde değil kendi anahtar zincirinde saklar. Sağlayıcıyı Agent Settings üzerinden ekleyin ve anahtarı dosyaya yazmayın."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "DeepSeek Harness (DSH) Kurulum Rehberi | {appName}",
+        "DESCRIPTION": "DeepSeek Harness'ı (dsh) özel OpenAI uyumlu sağlayıcı olarak {appName}'a bağlayın. Tek base URL, tek API anahtarı, katalogdaki tüm modeller.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DSH kurulumu, {appName} DSH, özel sağlayıcı, OpenAI uyumlu ajan"
+      },
+      "BADGE": "DSH",
+      "TITLE": "DeepSeek Harness (DSH) Kurulum Rehberi",
+      "SUBTITLE": "DSH'de {appName}'ı özel OpenAI uyumlu sağlayıcı olarak ekleyin.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh), DeepSeek'in ajan çalıştırma ortamıdır. {appName}'ı özel sağlayıcı olarak ekleyip katalogdaki herhangi bir modelle çalıştırın.",
+      "STEP_1_TITLE": "DSH'yi başlatın",
+      "STEP_1_DESC": "DSH'yi npx ile çalıştırın (Node.js 22.19 veya üstü) ve web arayüzünü açın.",
+      "STEP_2_TITLE": "Özel sağlayıcı ekleyin",
+      "STEP_2_DESC": "Settings, ardından Models, ardından Add a custom provider'a gidin.",
+      "STEP_3_TITLE": "Sağlayıcıyı yapılandırın",
+      "STEP_3_DESC": "OpenAI Chat Completions protokolünü seçip bu değerleri girin. YOUR_MODEL_ID yerine katalogdan bir model kimliği yazın.",
+      "STEP_4_TITLE": "Bir model seçin",
+      "STEP_4_DESC": "Model seçicide {appName} sağlayıcınızı seçip bir oturum başlatın.",
+      "GOTCHA_1": "Base URL /v1 ile bitmeli, sonuna başka yol eklemeyin. /models ve /chat/completions'ı DSH kendisi ekler.",
+      "GOTCHA_2": "Anahtarı ~/.dsh/settings.yaml dosyasına yazmamak için ortam değişkeni olarak dışa aktarın ve sağlayıcıda bu değişkene başvurun."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "WorkBuddy Kurulum Rehberi | {appName}",
+        "DESCRIPTION": "{appName} modellerini WorkBuddy'de özel OpenAI uyumlu model olarak kullanın. Uç nokta URL'si, API anahtarı ve model kimliği; bir dakikada hazır.",
+        "KEYWORDS": "WorkBuddy, WorkBuddy özel model, {appName} WorkBuddy, OpenAI uyumlu, yapay zekâ iş asistanı"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "WorkBuddy Kurulum Rehberi",
+      "SUBTITLE": "WorkBuddy'de {appName}'ı özel model olarak ekleyin.",
+      "OVERVIEW_DESC": "WorkBuddy, Tencent'in masaüstü yapay zekâ iş asistanıdır. Özel model penceresi her OpenAI uyumlu uç noktayı kabul eder, bu yüzden {appName} doğrudan bağlanır.",
+      "STEP_1_TITLE": "Model menüsünü açın",
+      "STEP_1_DESC": "WorkBuddy'yi başlatın ve sohbet kutusunun altındaki model değiştiriciyi açın.",
+      "STEP_2_TITLE": "Özel model ekleyin",
+      "STEP_2_DESC": "Configure Custom Model'e tıklayın ve sağlayıcı olarak Custom'ı seçin.",
+      "STEP_3_TITLE": "Uç noktayı girin",
+      "STEP_3_DESC": "Tam chat completions URL'sini, API anahtarınızı ve katalogdan bir model kimliğini yapıştırın.",
+      "STEP_4_TITLE": "Modeli seçin",
+      "STEP_4_DESC": "Değiştiricide yeni modeli seçin. Ajan görevleri için araç çağırmayı destekleyen bir model seçin.",
+      "GOTCHA_1": "Özel pencere yalnızca OpenAI uyumlu protokolü destekler. Claude ve Gemini modelleri yine de chat completions olarak çalışır.",
+      "GOTCHA_2": "404 genellikle URL'de yinelenen veya eksik /v1 anlamına gelir. 401, anahtarın yanlış ya da silinmiş olduğunu gösterir."
     },
     "CLINE": {
       "META": {

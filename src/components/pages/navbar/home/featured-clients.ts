@@ -12,6 +12,8 @@ export const FEATURED_CLIENT_NAMES: Readonly<Record<string, string>> = {
   "claude-code": "Claude Code",
   codex: "Codex",
   opencode: "OpenCode",
+  dsh: "DSH",
+  workbuddy: "WorkBuddy",
   cline: "Cline",
   "roo-code": "Roo Code",
   "cherry-studio": "Cherry Studio",
@@ -42,6 +44,29 @@ export function featuredClients(
   return Object.entries(FEATURED_CLIENT_NAMES).flatMap(([slug, name]) => {
     const guide = bySlug.get(slug);
     return guide ? [{ name, guide }] : [];
+  });
+}
+
+/** The hero's "Works with" line steps through these, in this order. */
+export const HERO_ROTATOR_SLUGS = [
+  "claude-code",
+  "codex",
+  "opencode",
+  "dsh",
+  "workbuddy",
+] as const;
+
+/** Seconds each rotator item stays up. globals.css `.hero-rotator` runs one
+ *  cycle in HERO_ROTATOR_SLUGS.length * this (12.5s). */
+export const HERO_ROTATOR_STEP_S = 2.5;
+
+export function heroRotatorClients(
+  guides: readonly SetupGuide[] = SETUP_GUIDES,
+): FeaturedClient[] {
+  const bySlug = new Map(featuredClients(guides).map((c) => [c.guide.slug, c]));
+  return HERO_ROTATOR_SLUGS.flatMap((slug) => {
+    const client = bySlug.get(slug);
+    return client ? [client] : [];
   });
 }
 

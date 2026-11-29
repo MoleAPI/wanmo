@@ -1,6 +1,5 @@
 "use client";
 
-import { CopyButton } from "@/components/elements/code/copy-button";
 import { Icon } from "@/components/ui/icon";
 import { useLiveStats } from "@/hooks/ui/use-live-stats";
 import { Link } from "@/i18n/navigation";
@@ -8,13 +7,11 @@ import { env } from "@/lib/config/env";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
-const NODE_LABEL = `${env.appName.toUpperCase()}.NODE // TELEMETRY`;
 const BAR_SEGMENTS = 24;
 
 export function StatsPanel() {
   const t = useTranslations();
   const liveStats = useLiveStats();
-  const baseUrl = `${env.apiUrl}/v1`;
   const tpsNum = Number.parseFloat(liveStats.tps);
 
   const activeSegments =
@@ -33,22 +30,16 @@ export function StatsPanel() {
       <div className="matrix-term-bar">
         <span className="flex min-w-0 items-center gap-2">
           <span className="matrix-pulse" />
-          <span className="truncate">{NODE_LABEL}</span>
-        </span>
-        <div className="flex shrink-0 items-center gap-2.5">
-          <Link
-            href="/status"
-            className="matrix-ink text-[10px] tracking-[0.14em] uppercase hover:underline"
-          >
-            /status
-          </Link>
-          <span aria-hidden className="flex items-end gap-0.5">
-            <span className="bg-primary/50 h-1.5 w-0.5" />
-            <span className="bg-primary/70 h-2 w-0.5" />
-            <span className="bg-primary h-2.5 w-0.5" />
-            <span className="bg-primary h-3 w-0.5" />
+          <span className="truncate">
+            {env.appName} · {t("HOME.STATS.PANEL.LIVE")}
           </span>
-        </div>
+        </span>
+        <Link
+          href="/status"
+          className="matrix-ink shrink-0 text-[10px] tracking-[0.14em] uppercase hover:underline"
+        >
+          /status
+        </Link>
       </div>
 
       <div className="bg-border flex flex-col gap-px">
@@ -115,14 +106,9 @@ export function StatsPanel() {
           </div>
 
           <div className="bg-card/90 flex flex-col justify-between px-4 py-3.5 sm:px-5">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] tracking-[0.14em] text-(--wm-text-secondary) uppercase">
-                {t("HOME.STATS.PANEL.TOKENS_MIN")}
-              </span>
-              <span className="matrix-ink font-mono text-[10px]">
-                {t("HOME.STATS.PANEL.LIVE")}
-              </span>
-            </div>
+            <span className="mb-1 font-mono text-[10px] tracking-[0.14em] text-(--wm-text-secondary) uppercase">
+              {t("HOME.STATS.PANEL.TOKENS_MIN")}
+            </span>
             <div
               suppressHydrationWarning
               className="matrix-readout text-lg font-bold sm:text-2xl"
@@ -130,19 +116,6 @@ export function StatsPanel() {
               {liveStats.tpm.toLocaleString()}
             </div>
           </div>
-        </div>
-
-        <div className="bg-background/85 flex items-center justify-between gap-2.5 px-4 py-2 font-mono text-xs sm:px-5">
-          <span className="text-muted-foreground shrink-0 text-[10px] tracking-[0.14em] uppercase">
-            {t("HOME.HERO.ENDPOINT_LABEL")}
-          </span>
-          <code className="text-foreground min-w-0 flex-1 truncate text-[11px]">
-            {baseUrl}
-          </code>
-          <CopyButton
-            text={baseUrl}
-            className="text-muted-foreground flex size-6 shrink-0 items-center justify-center rounded-[2px] transition-colors hover:text-(--mx-accent)"
-          />
         </div>
       </div>
     </div>

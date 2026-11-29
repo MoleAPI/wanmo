@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "Jedes Modell.",
       "SUBTITLE": "Ein Schlüssel für Claude Code, Codex oder Ihren Produktionscode. {modelCount}+ Modelle, native Protokolle, Live-Routing – reines Durchreichen, nichts wird verändert.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "Ein API-Schlüssel für jedes KI-Modell, kostenlose Modelle inklusive",
       "TITLE_END": "Eine Route.",
       "SUBTITLE_COLD": "Ein Schlüssel für Claude Code, Codex oder Ihren Produktionscode. Native Protokolle, Live-Routing – reines Durchreichen, nichts wird verändert.",
-      "ENDPOINT_LABEL": "API-BASIS",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "Online testen",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "Voller Katalog",
+          "DESC": "{modelCount}+ Frontier-Modelle · 3 native Protokolle",
+          "DESC_COLD": "Alle Frontier-Modelle · 3 native Protokolle"
+        },
+        "PURE": {
+          "TITLE": "Reines Pass-Through",
+          "DESC": "Unveränderte Antworten · null Manipulation"
+        },
+        "FAILOVER": {
+          "TITLE": "Eingebautes Failover",
+          "DESC": "Automatisches Routing über mehrere Upstreams"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "Schnellverbindung",
+      "TAB_AGENT": "An deine KI senden",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "Lies {siteUrl}/llms.txt und richte {appName} mit meinem API-Key als meinen KI-API-Anbieter ein."
     },
     "STATS": {
       "MODELS": "Modelle",
@@ -55,12 +72,6 @@
         "REQUESTS": "Anfragen",
         "TOKENS_MIN": "Tokens / min",
         "LIVE": "Live"
-      },
-      "INDICATOR": {
-        "GLOBAL": "Routingfähig",
-        "INTEGRATED": "Upstreams",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "Online testen",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "In der Modellauswahl den Provider {appName} auswählen und ein Modell wählen.",
       "GOTCHA_1": "Jedes Modell in available_models braucht name und max_tokens. Das Formular Add Provider in Zed fragt zusätzlich nach dem Kontextfenster.",
       "GOTCHA_2": "Zed speichert den API-Schlüssel im eigenen Schlüsselbund, nicht in settings.json. Fügen Sie den Provider über Agent Settings hinzu und lassen Sie den Schlüssel aus der Datei heraus."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "DeepSeek Harness (DSH) Einrichtung | {appName}",
+        "DESCRIPTION": "Verbinde DeepSeek Harness (dsh) mit {appName} als eigenen OpenAI-kompatiblen Anbieter. Eine Base-URL, ein API-Key, jedes Modell im Katalog.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DSH Einrichtung, {appName} DSH, eigener Anbieter, OpenAI-kompatibler Agent"
+      },
+      "BADGE": "DSH",
+      "TITLE": "DeepSeek Harness (DSH) Einrichtung",
+      "SUBTITLE": "{appName} in DSH als eigenen OpenAI-kompatiblen Anbieter hinzufügen.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) ist der Agent-Harness von DeepSeek. Füge {appName} als eigenen Anbieter hinzu und betreibe ihn mit jedem Modell aus dem Katalog.",
+      "STEP_1_TITLE": "DSH starten",
+      "STEP_1_DESC": "Starte DSH mit npx (Node.js 22.19 oder neuer) und öffne die Web-Oberfläche.",
+      "STEP_2_TITLE": "Eigenen Anbieter hinzufügen",
+      "STEP_2_DESC": "Öffne Settings, dann Models, dann Add a custom provider.",
+      "STEP_3_TITLE": "Anbieter konfigurieren",
+      "STEP_3_DESC": "Wähle das Protokoll OpenAI Chat Completions und trage diese Werte ein. Ersetze YOUR_MODEL_ID durch eine Modell-ID aus dem Katalog.",
+      "STEP_4_TITLE": "Modell wählen",
+      "STEP_4_DESC": "Wähle deinen {appName}-Anbieter in der Modellauswahl und starte eine Sitzung.",
+      "GOTCHA_1": "Die Base-URL endet auf /v1, ohne weiteren Pfad. /models und /chat/completions hängt DSH selbst an.",
+      "GOTCHA_2": "Damit der Key nicht in ~/.dsh/settings.yaml steht, exportiere ihn als Umgebungsvariable und verweise im Anbieter auf diese Variable."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "WorkBuddy Einrichtung | {appName}",
+        "DESCRIPTION": "Nutze {appName}-Modelle in WorkBuddy über ein eigenes OpenAI-kompatibles Modell. Endpunkt-URL, API-Key und Modell-ID, in einer Minute eingerichtet.",
+        "KEYWORDS": "WorkBuddy, WorkBuddy eigenes Modell, {appName} WorkBuddy, OpenAI-kompatibel, KI-Arbeitsassistent"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "WorkBuddy Einrichtung",
+      "SUBTITLE": "{appName} in WorkBuddy als eigenes Modell hinzufügen.",
+      "OVERVIEW_DESC": "WorkBuddy ist der Desktop-KI-Arbeitsassistent von Tencent. Der Dialog für eigene Modelle akzeptiert jeden OpenAI-kompatiblen Endpunkt, also passt {appName} direkt.",
+      "STEP_1_TITLE": "Modellmenü öffnen",
+      "STEP_1_DESC": "Starte WorkBuddy und öffne die Modellauswahl unten im Chatfeld.",
+      "STEP_2_TITLE": "Eigenes Modell hinzufügen",
+      "STEP_2_DESC": "Klicke auf Configure Custom Model und wähle Custom als Anbieter.",
+      "STEP_3_TITLE": "Endpunkt eintragen",
+      "STEP_3_DESC": "Füge die vollständige Chat-Completions-URL, deinen API-Key und eine Modell-ID aus dem Katalog ein.",
+      "STEP_4_TITLE": "Modell wählen",
+      "STEP_4_DESC": "Wähle das neue Modell in der Auswahl. Für Agent-Aufgaben nimm ein Modell mit Tool-Calling.",
+      "GOTCHA_1": "Der Dialog spricht nur das OpenAI-kompatible Protokoll. Claude- und Gemini-Modelle funktionieren darüber trotzdem, als Chat Completions.",
+      "GOTCHA_2": "Ein 404 bedeutet meist ein doppeltes oder fehlendes /v1 in der URL. Ein 401 heißt, der Key ist falsch oder wurde gelöscht."
     },
     "CLINE": {
       "META": {

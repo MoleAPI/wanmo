@@ -130,12 +130,6 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
   expect(body).toContain(
     "Independent AI API gateway. Not affiliated with OpenAI, Anthropic, Google, or DeepSeek.",
   );
-  expect(body).toContain(
-    `OpenAI-compatible SDK base URL: \`${env.apiUrl}/v1\``,
-  );
-  expect(body).toContain(
-    `Anthropic SDK base URL: \`${env.apiUrl}\`; do NOT append \`/v1\``,
-  );
   expect(body).toContain(`${env.apiUrl}/v1beta`);
   expect(body).toContain("One public price per model.");
   expect(body).not.toContain("X-Group: default | discount | relay | temp");
@@ -163,7 +157,44 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
   expect(body).not.toContain("$99");
   expect(body).not.toContain("hidden_group");
   expect(Buffer.byteLength(body)).toBeGreaterThan(6_000);
-  expect(Buffer.byteLength(body)).toBeLessThan(8_192);
+  // Quick Connect manual added ~1.5 KB on top of the old 8 KB ceiling.
+  expect(Buffer.byteLength(body)).toBeLessThan(10_240);
+});
+
+test("llms.txt opens with the agent Quick Connect protocol rules", async () => {
+  mockCatalog();
+  const body = await (await llms(new Request(origin))).text();
+  const quick = body.indexOf("## Quick Connect (For AI Agents & Coding CLIs)");
+  // Right after the title and summary, before everything else.
+  expect(quick).toBeGreaterThan(-1);
+  expect(quick).toBeLessThan(body.indexOf("## Routing"));
+  expect(quick).toBeLessThan(body.indexOf("## Questions & Answers"));
+  const section = body.slice(quick, body.indexOf("## Routing"));
+  expect(section).toContain(
+    `OpenAI-compatible (\`/v1/chat/completions\`, \`/v1/responses\`, \`/v1/images/generations\`, \`/v1/audio/*\`, \`/v1/embeddings\`): base URL \`${env.apiUrl}/v1\`, header \`Authorization: Bearer $WANMO_API_KEY\``,
+  );
+  expect(section).toContain(
+    `Anthropic Messages native (\`/v1/messages\`): base URL \`${env.apiUrl}\` (root host, do NOT append \`/v1\`), header \`x-api-key: $WANMO_API_KEY\``,
+  );
+  expect(section).toContain(
+    `base URL \`${env.apiUrl}\`, header \`x-goog-api-key: $WANMO_API_KEY\``,
+  );
+  expect(section).toContain("Google Gemini native");
+  expect(section).toContain("Pure pass-through");
+  for (const [client, slug] of [
+    ["Claude Code", "claude-code"],
+    ["Codex", "codex"],
+    ["OpenCode", "opencode"],
+    ["DSH (DeepSeek Harness)", "dsh"],
+    ["WorkBuddy", "workbuddy"],
+  ]) {
+    expect(section).toContain(`- ${client}:`);
+    expect(section).toContain(`/docs/integrations/${slug}`);
+  }
+  // The 20-model cap still holds.
+  expect(
+    body.split("## Featured Models")[1].match(/^- \[.+$/gm) ?? [],
+  ).toHaveLength(20);
 });
 
 test("llms-full.txt includes all public model IDs, documentation and blogs", async () => {

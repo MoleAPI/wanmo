@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "Every model.",
       "SUBTITLE": "Drop one key into Claude Code, Codex, or production code. {modelCount}+ models, native protocols, live routing—pure pass-through, zero tampering.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "Unified multi-protocol AI model gateway for developers and coding agents",
       "TITLE_END": "One route.",
       "SUBTITLE_COLD": "Drop one key into Claude Code, Codex, or production code. Native protocols, live routing—pure pass-through, zero tampering.",
-      "ENDPOINT_LABEL": "API BASE",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "Playground",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "Full Catalog",
+          "DESC": "{modelCount}+ frontier models · 3 native protocols",
+          "DESC_COLD": "Frontier models, fully covered · 3 native protocols"
+        },
+        "PURE": {
+          "TITLE": "Pure Pass-Through",
+          "DESC": "Untouched responses · zero tampering"
+        },
+        "FAILOVER": {
+          "TITLE": "Built-In Failover",
+          "DESC": "Automatic multi-upstream routing"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "Quick Connect",
+      "TAB_AGENT": "Send to your AI",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "Read {siteUrl}/llms.txt and configure {appName} as my AI API provider using my API key."
     },
     "STATS": {
       "MODELS": "Models",
@@ -55,12 +72,6 @@
         "REQUESTS": "Requests",
         "TOKENS_MIN": "Tokens / min",
         "LIVE": "Live"
-      },
-      "INDICATOR": {
-        "GLOBAL": "Routable",
-        "INTEGRATED": "Upstreams",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "Playground",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "Select your {appName} provider in the model picker and choose a model.",
       "GOTCHA_1": "Each model in available_models needs a name and max_tokens. Zed's Add Provider form also asks for the context window.",
       "GOTCHA_2": "Zed stores the API key in its keychain, not settings.json. Add the provider through Agent Settings and leave the key out of the file."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "DeepSeek Harness (DSH) Setup Guide | {appName}",
+        "DESCRIPTION": "Connect DeepSeek Harness (dsh) to {appName} as a custom OpenAI-compatible provider. One base URL, one API key, every model in the catalog.",
+        "KEYWORDS": "DeepSeek Harness, dsh, DSH setup, {appName} DSH, custom provider, OpenAI-compatible agent"
+      },
+      "BADGE": "DSH",
+      "TITLE": "DeepSeek Harness (DSH) Setup Guide",
+      "SUBTITLE": "Add {appName} as a custom OpenAI-compatible provider in DSH.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) is DeepSeek's agent harness. Add {appName} as a custom provider to run it on any model in the catalog.",
+      "STEP_1_TITLE": "Start DSH",
+      "STEP_1_DESC": "Run DSH with npx (Node.js 22.19 or later) and open its web UI.",
+      "STEP_2_TITLE": "Add a custom provider",
+      "STEP_2_DESC": "Go to Settings, then Models, then Add a custom provider.",
+      "STEP_3_TITLE": "Configure the provider",
+      "STEP_3_DESC": "Use the OpenAI Chat Completions protocol and these values. Replace YOUR_MODEL_ID with a model ID from the catalog.",
+      "STEP_4_TITLE": "Pick a model",
+      "STEP_4_DESC": "Select your {appName} provider in the model picker and start a session.",
+      "GOTCHA_1": "Keep the base URL at /v1 with no trailing path. DSH appends /models and /chat/completions itself.",
+      "GOTCHA_2": "To keep the key out of ~/.dsh/settings.yaml, export it as an environment variable and reference that variable from the provider."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "WorkBuddy Setup Guide | {appName}",
+        "DESCRIPTION": "Use {appName} models in WorkBuddy through a custom OpenAI-compatible model. Endpoint URL, API key and model ID, set up in a minute.",
+        "KEYWORDS": "WorkBuddy, WorkBuddy custom model, {appName} WorkBuddy, OpenAI-compatible, AI work assistant"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "WorkBuddy Setup Guide",
+      "SUBTITLE": "Add {appName} as a custom model in WorkBuddy.",
+      "OVERVIEW_DESC": "WorkBuddy is Tencent's desktop AI work assistant. Its custom model dialog accepts any OpenAI-compatible endpoint, so {appName} plugs in directly.",
+      "STEP_1_TITLE": "Open the model menu",
+      "STEP_1_DESC": "Launch WorkBuddy and open the model switcher at the bottom of the chat box.",
+      "STEP_2_TITLE": "Add a custom model",
+      "STEP_2_DESC": "Click Configure Custom Model, then choose Custom as the provider.",
+      "STEP_3_TITLE": "Enter the endpoint",
+      "STEP_3_DESC": "Paste the full chat completions URL, your API key and a model ID from the catalog.",
+      "STEP_4_TITLE": "Pick the model",
+      "STEP_4_DESC": "Select the new model in the switcher. For agent tasks, choose a model that supports tool calling.",
+      "GOTCHA_1": "The custom dialog speaks the OpenAI-compatible protocol only. Claude and Gemini models still work through it, as chat completions.",
+      "GOTCHA_2": "A 404 usually means a doubled or missing /v1 in the URL. A 401 means the key is wrong or was deleted."
     },
     "CLINE": {
       "META": {

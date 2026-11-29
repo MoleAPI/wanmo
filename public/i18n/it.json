@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "Ogni modello.",
       "SUBTITLE": "Una sola chiave in Claude Code, Codex o nel codice di produzione. {modelCount}+ modelli, protocolli nativi, routing in tempo reale — inoltro così com’è, zero manomissioni.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "Una chiave API per ogni modello di IA, modelli gratuiti inclusi",
       "TITLE_END": "Un solo percorso.",
       "SUBTITLE_COLD": "Una sola chiave in Claude Code, Codex o nel codice di produzione. Protocolli nativi, routing in tempo reale — inoltro così com’è, zero manomissioni.",
-      "ENDPOINT_LABEL": "BASE API",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "Prova online",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "Catalogo completo",
+          "DESC": "{modelCount}+ modelli di frontiera · 3 protocolli nativi",
+          "DESC_COLD": "Tutti i modelli di frontiera · 3 protocolli nativi"
+        },
+        "PURE": {
+          "TITLE": "Pass-through puro",
+          "DESC": "Risposte intatte · zero manomissioni"
+        },
+        "FAILOVER": {
+          "TITLE": "Failover integrato",
+          "DESC": "Instradamento automatico su più upstream"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "Connessione rapida",
+      "TAB_AGENT": "Invia alla tua IA",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "Leggi {siteUrl}/llms.txt e configura {appName} come mio provider di API IA usando la mia chiave API."
     },
     "STATS": {
       "MODELS": "Modelli",
@@ -55,12 +72,6 @@
         "REQUESTS": "Richieste",
         "TOKENS_MIN": "Token / min",
         "LIVE": "Live"
-      },
-      "INDICATOR": {
-        "GLOBAL": "Instradabile",
-        "INTEGRATED": "Upstream",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "Prova online",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "Seleziona il tuo provider {appName} nel selettore dei modelli e scegli un modello.",
       "GOTCHA_1": "Ogni modello in available_models richiede name e max_tokens. Il modulo Add Provider di Zed chiede anche la finestra di contesto.",
       "GOTCHA_2": "Zed conserva la chiave API nel proprio portachiavi, non in settings.json. Aggiungi il provider tramite Agent Settings e lascia la chiave fuori dal file."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "Guida alla configurazione di DeepSeek Harness (DSH) | {appName}",
+        "DESCRIPTION": "Collega DeepSeek Harness (dsh) a {appName} come provider personalizzato compatibile con OpenAI. Una base URL, una chiave API, tutti i modelli del catalogo.",
+        "KEYWORDS": "DeepSeek Harness, dsh, configurazione DSH, {appName} DSH, provider personalizzato, agente compatibile OpenAI"
+      },
+      "BADGE": "DSH",
+      "TITLE": "Guida alla configurazione di DeepSeek Harness (DSH)",
+      "SUBTITLE": "Aggiungi {appName} come provider personalizzato compatibile con OpenAI in DSH.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) è l’harness per agenti di DeepSeek. Aggiungi {appName} come provider personalizzato per usarlo con qualsiasi modello del catalogo.",
+      "STEP_1_TITLE": "Avvia DSH",
+      "STEP_1_DESC": "Avvia DSH con npx (Node.js 22.19 o successivo) e apri la sua interfaccia web.",
+      "STEP_2_TITLE": "Aggiungi un provider personalizzato",
+      "STEP_2_DESC": "Vai su Settings, poi Models, poi Add a custom provider.",
+      "STEP_3_TITLE": "Configura il provider",
+      "STEP_3_DESC": "Scegli il protocollo OpenAI Chat Completions e inserisci questi valori. Sostituisci YOUR_MODEL_ID con un ID modello del catalogo.",
+      "STEP_4_TITLE": "Scegli un modello",
+      "STEP_4_DESC": "Seleziona il provider {appName} nel selettore dei modelli e avvia una sessione.",
+      "GOTCHA_1": "Ferma la base URL a /v1, senza altri percorsi. DSH aggiunge da solo /models e /chat/completions.",
+      "GOTCHA_2": "Per non scrivere la chiave in ~/.dsh/settings.yaml, esportala come variabile d’ambiente e richiama quella variabile dal provider."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "Guida alla configurazione di WorkBuddy | {appName}",
+        "DESCRIPTION": "Usa i modelli {appName} in WorkBuddy tramite un modello personalizzato compatibile con OpenAI. URL dell’endpoint, chiave API e ID modello, pronto in un minuto.",
+        "KEYWORDS": "WorkBuddy, modello personalizzato WorkBuddy, {appName} WorkBuddy, compatibile OpenAI, assistente di lavoro IA"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "Guida alla configurazione di WorkBuddy",
+      "SUBTITLE": "Aggiungi {appName} come modello personalizzato in WorkBuddy.",
+      "OVERVIEW_DESC": "WorkBuddy è l’assistente di lavoro IA desktop di Tencent. La finestra dei modelli personalizzati accetta qualsiasi endpoint compatibile con OpenAI, quindi {appName} si collega direttamente.",
+      "STEP_1_TITLE": "Apri il menu dei modelli",
+      "STEP_1_DESC": "Avvia WorkBuddy e apri il selettore dei modelli in fondo alla casella di chat.",
+      "STEP_2_TITLE": "Aggiungi un modello personalizzato",
+      "STEP_2_DESC": "Fai clic su Configure Custom Model e scegli Custom come provider.",
+      "STEP_3_TITLE": "Inserisci l’endpoint",
+      "STEP_3_DESC": "Incolla l’URL completo di chat completions, la tua chiave API e un ID modello del catalogo.",
+      "STEP_4_TITLE": "Scegli il modello",
+      "STEP_4_DESC": "Seleziona il nuovo modello nel selettore. Per i compiti da agente scegli un modello con chiamata di strumenti.",
+      "GOTCHA_1": "La finestra personalizzata supporta solo il protocollo compatibile con OpenAI. I modelli Claude e Gemini funzionano comunque, come chat completions.",
+      "GOTCHA_2": "Un 404 di solito indica un /v1 doppio o mancante nell’URL. Un 401 significa che la chiave è errata o è stata eliminata."
     },
     "CLINE": {
       "META": {

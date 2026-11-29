@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "路由上線 · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "萬模歸一，",
       "SUBTITLE": "把一把 Key 填進 Claude Code、Codex 或正式環境程式碼。{modelCount}+ 模型，原生協定，即時路由——原樣轉發，不灌一滴水。",
       "CTA_PRIMARY": "取得 API Key",
-      "CTA_SECONDARY": "查看方案",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
       "TITLE_END": "一路直達。",
       "SUBTITLE_COLD": "把一把 Key 填進 Claude Code、Codex 或正式環境程式碼。原生協定，即時路由——原樣轉發，不灌一滴水。",
-      "ENDPOINT_LABEL": "API 端點",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "開啟工作台"
+      "CTA_WORKSPACE": "線上體驗",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "模型全",
+          "DESC": "{modelCount}+ 前沿模型 · 原生三大協定",
+          "DESC_COLD": "前沿模型全覆蓋 · 原生三大協定"
+        },
+        "PURE": {
+          "TITLE": "不摻水",
+          "DESC": "原樣直通 · 零竄改零降智"
+        },
+        "FAILOVER": {
+          "TITLE": "高穩定",
+          "DESC": "多上游自動容災 · 持續在線"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "一鍵接入",
+      "TAB_AGENT": "發給你的 AI",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "閱讀 {siteUrl}/llms.txt，使用我的 API Key 自動幫我配置 {appName} 模型接入。"
     },
     "STATS": {
       "MODELS": "模型",
@@ -55,12 +72,6 @@
         "REQUESTS": "請求數",
         "TOKENS_MIN": "Tokens／分鐘",
         "LIVE": "即時"
-      },
-      "INDICATOR": {
-        "GLOBAL": "可路由",
-        "INTEGRATED": "上游節點",
-        "FREE": "評估用",
-        "PAID": "生產可用"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent 模式 · 規劃、檢索、執行、交付檔案",
       "PILLAR_IMPORT": "預設與角色卡 · 拖入即匯入",
       "PRIVACY": "對話僅保存在你的瀏覽器，伺服器不留副本。",
-      "CTA": "開啟工作台",
+      "CTA": "線上體驗",
       "CTA_IMPORT": "匯入預設或角色卡",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "在模型選擇器中選擇你的 {appName} 供應商並挑一個模型。",
       "GOTCHA_1": "available_models 中的每個模型都需要 name 與 max_tokens。Zed 的 Add Provider 表單還會要求填寫上下文視窗。",
       "GOTCHA_2": "Zed 會把 API 金鑰存放在自己的鑰匙圈裡，而不是 settings.json 中。請透過 Agent Settings 新增供應商，不要把金鑰寫進檔案。"
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "DeepSeek Harness（DSH）接入教學 | {appName}",
+        "DESCRIPTION": "把 DeepSeek Harness（dsh）接入 {appName}：作為自訂 OpenAI 相容提供者，一個 Base URL、一把 API Key，呼叫目錄中的全部模型。",
+        "KEYWORDS": "DeepSeek Harness, dsh, DSH 設定, {appName} DSH, 自訂提供者, OpenAI 相容 Agent"
+      },
+      "BADGE": "DSH",
+      "TITLE": "DeepSeek Harness（DSH）接入教學",
+      "SUBTITLE": "在 DSH 中把 {appName} 新增為自訂 OpenAI 相容提供者。",
+      "OVERVIEW_DESC": "DeepSeek Harness（dsh）是 DeepSeek 的 Agent 執行框架。把 {appName} 新增為自訂提供者，即可用目錄中的任意模型驅動它。",
+      "STEP_1_TITLE": "啟動 DSH",
+      "STEP_1_DESC": "用 npx 執行 DSH（需 Node.js 22.19 以上），然後開啟它的 Web 介面。",
+      "STEP_2_TITLE": "新增自訂提供者",
+      "STEP_2_DESC": "依序進入 Settings → Models → Add a custom provider。",
+      "STEP_3_TITLE": "填寫提供者設定",
+      "STEP_3_DESC": "協定選擇 OpenAI Chat Completions，並填入以下值。把 YOUR_MODEL_ID 換成目錄中的模型 ID。",
+      "STEP_4_TITLE": "選擇模型",
+      "STEP_4_DESC": "在模型選擇器中選取你的 {appName} 提供者，開始工作階段。",
+      "GOTCHA_1": "Base URL 停在 /v1，後面不要再加路徑。DSH 會自行拼接 /models 和 /chat/completions。",
+      "GOTCHA_2": "不想把 Key 寫進 ~/.dsh/settings.yaml，可以把它設為環境變數，並在提供者設定中引用該變數。"
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "WorkBuddy 接入教學 | {appName}",
+        "DESCRIPTION": "透過自訂 OpenAI 相容模型，在 WorkBuddy 中使用 {appName} 的模型。填好介面網址、API Key 和模型 ID，一分鐘完成。",
+        "KEYWORDS": "WorkBuddy, WorkBuddy 自訂模型, {appName} WorkBuddy, OpenAI 相容, AI 辦公助理"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "WorkBuddy 接入教學",
+      "SUBTITLE": "在 WorkBuddy 中把 {appName} 新增為自訂模型。",
+      "OVERVIEW_DESC": "WorkBuddy 是騰訊推出的桌面 AI 辦公助理。它的自訂模型對話框接受任意 OpenAI 相容介面，{appName} 可以直接接入。",
+      "STEP_1_TITLE": "開啟模型選單",
+      "STEP_1_DESC": "啟動 WorkBuddy，在對話框底部開啟模型切換入口。",
+      "STEP_2_TITLE": "新增自訂模型",
+      "STEP_2_DESC": "點擊「配置自訂模型」，提供者選擇「自訂」。",
+      "STEP_3_TITLE": "填寫介面",
+      "STEP_3_DESC": "貼上完整的 chat completions 網址、你的 API Key 和目錄中的模型 ID。",
+      "STEP_4_TITLE": "選擇模型",
+      "STEP_4_DESC": "在切換器中選取新模型。執行 Agent 任務時，請選擇支援工具呼叫的模型。",
+      "GOTCHA_1": "自訂對話框只支援 OpenAI 相容協定。Claude、Gemini 模型同樣可以透過它以 chat completions 方式呼叫。",
+      "GOTCHA_2": "404 通常是 URL 中 /v1 重複或缺少；401 表示 Key 錯誤或已被刪除。"
     },
     "CLINE": {
       "META": {

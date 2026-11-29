@@ -4,7 +4,8 @@ import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { APP_VALUES } from "@/lib/config/constants";
 import { useTranslations } from "next-intl";
 
-const COLD_START_MIN_MODELS = 10;
+/** Below this the catalog is cold-starting, so copy drops the count. */
+export const COLD_START_MIN_MODELS = 10;
 
 export function HeroSubtitle() {
   const t = useTranslations();

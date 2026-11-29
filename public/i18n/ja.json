@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "すべてのモデルを、",
       "SUBTITLE": "Claude Code、Codex、本番コードにキーをひとつ設定するだけ。{modelCount}+ のモデル、ネイティブプロトコル、リアルタイムルーティング——レスポンスは一切手を加えずそのまま転送。",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "すべてのAIモデルに使える1つのAPIキー、無料モデル付き",
       "TITLE_END": "ひとつのルートで。",
       "SUBTITLE_COLD": "Claude Code、Codex、本番コードにキーをひとつ設定するだけ。ネイティブプロトコル、リアルタイムルーティング——レスポンスは一切手を加えずそのまま転送。",
-      "ENDPOINT_LABEL": "API エンドポイント",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "オンラインで試す",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "全モデル対応",
+          "DESC": "{modelCount}+ の最先端モデル · 3 つのネイティブプロトコル",
+          "DESC_COLD": "最先端モデルを網羅 · 3 つのネイティブプロトコル"
+        },
+        "PURE": {
+          "TITLE": "純粋なパススルー",
+          "DESC": "レスポンスは無加工 · 改ざんゼロ"
+        },
+        "FAILOVER": {
+          "TITLE": "自動フェイルオーバー",
+          "DESC": "複数のアップストリームへ自動ルーティング"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "クイック接続",
+      "TAB_AGENT": "AI に送る",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "{siteUrl}/llms.txt を読んで、私の API キーで {appName} を AI API プロバイダーとして設定してください。"
     },
     "STATS": {
       "MODELS": "モデル",
@@ -55,12 +72,6 @@
         "REQUESTS": "リクエスト",
         "TOKENS_MIN": "トークン / 分",
         "LIVE": "ライブ"
-      },
-      "INDICATOR": {
-        "GLOBAL": "ルーティング可能",
-        "INTEGRATED": "アップストリーム",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "オンラインで試す",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "モデル選択で {appName} のプロバイダーを選び、モデルを選択します。",
       "GOTCHA_1": "available_models の各モデルには name と max_tokens が必要です。Zed の Add Provider フォームではさらにコンテキストウィンドウも尋ねられます。",
       "GOTCHA_2": "Zed は API キーを settings.json ではなく独自のキーチェーンに保存します。プロバイダーは Agent Settings から追加し、キーはファイルに書かないでください。"
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "DeepSeek Harness（DSH）設定ガイド | {appName}",
+        "DESCRIPTION": "DeepSeek Harness（dsh）を {appName} にカスタム OpenAI 互換プロバイダーとして接続。ベース URL と API キーひとつで、カタログの全モデルを利用できます。",
+        "KEYWORDS": "DeepSeek Harness, dsh, DSH 設定, {appName} DSH, カスタムプロバイダー, OpenAI 互換エージェント"
+      },
+      "BADGE": "DSH",
+      "TITLE": "DeepSeek Harness（DSH）設定ガイド",
+      "SUBTITLE": "DSH に {appName} をカスタム OpenAI 互換プロバイダーとして追加します。",
+      "OVERVIEW_DESC": "DeepSeek Harness（dsh）は DeepSeek のエージェントハーネスです。{appName} をカスタムプロバイダーとして追加すれば、カタログの任意のモデルで動かせます。",
+      "STEP_1_TITLE": "DSH を起動",
+      "STEP_1_DESC": "npx で DSH を実行し（Node.js 22.19 以降）、Web UI を開きます。",
+      "STEP_2_TITLE": "カスタムプロバイダーを追加",
+      "STEP_2_DESC": "Settings → Models → Add a custom provider の順に開きます。",
+      "STEP_3_TITLE": "プロバイダーを設定",
+      "STEP_3_DESC": "プロトコルは OpenAI Chat Completions を選び、以下の値を入力します。YOUR_MODEL_ID はカタログのモデル ID に置き換えてください。",
+      "STEP_4_TITLE": "モデルを選択",
+      "STEP_4_DESC": "モデルピッカーで {appName} プロバイダーを選び、セッションを開始します。",
+      "GOTCHA_1": "ベース URL は /v1 で止め、後ろにパスを付けないでください。/models と /chat/completions は DSH が自動で付けます。",
+      "GOTCHA_2": "キーを ~/.dsh/settings.yaml に書きたくない場合は、環境変数に設定してプロバイダー側からその変数を参照します。"
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "WorkBuddy 設定ガイド | {appName}",
+        "DESCRIPTION": "カスタム OpenAI 互換モデルとして、WorkBuddy で {appName} のモデルを使えます。エンドポイント URL、API キー、モデル ID を入れるだけで 1 分で完了。",
+        "KEYWORDS": "WorkBuddy, WorkBuddy カスタムモデル, {appName} WorkBuddy, OpenAI 互換, AI 業務アシスタント"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "WorkBuddy 設定ガイド",
+      "SUBTITLE": "WorkBuddy に {appName} をカスタムモデルとして追加します。",
+      "OVERVIEW_DESC": "WorkBuddy は Tencent のデスクトップ AI 業務アシスタントです。カスタムモデルのダイアログは OpenAI 互換エンドポイントなら何でも受け付けるので、{appName} をそのまま接続できます。",
+      "STEP_1_TITLE": "モデルメニューを開く",
+      "STEP_1_DESC": "WorkBuddy を起動し、チャット欄の下部にあるモデル切り替えを開きます。",
+      "STEP_2_TITLE": "カスタムモデルを追加",
+      "STEP_2_DESC": "Configure Custom Model をクリックし、プロバイダーに Custom を選びます。",
+      "STEP_3_TITLE": "エンドポイントを入力",
+      "STEP_3_DESC": "chat completions の完全な URL、API キー、カタログのモデル ID を貼り付けます。",
+      "STEP_4_TITLE": "モデルを選択",
+      "STEP_4_DESC": "切り替えメニューで新しいモデルを選びます。エージェント作業にはツール呼び出し対応のモデルを選んでください。",
+      "GOTCHA_1": "カスタムダイアログは OpenAI 互換プロトコルのみ対応です。Claude や Gemini のモデルも chat completions として利用できます。",
+      "GOTCHA_2": "404 はたいてい URL の /v1 の重複か欠落です。401 はキーが誤っているか削除されています。"
     },
     "CLINE": {
       "META": {

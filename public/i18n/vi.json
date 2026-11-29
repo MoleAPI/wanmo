@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "Mọi mô hình.",
       "SUBTITLE": "Chỉ cần một khóa cho Claude Code, Codex hay mã production. {modelCount}+ mô hình, giao thức gốc, định tuyến thời gian thực — chuyển tiếp nguyên vẹn, không can thiệp.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "Một khóa API cho mọi mô hình AI, có sẵn mô hình miễn phí",
       "TITLE_END": "Một lộ trình.",
       "SUBTITLE_COLD": "Chỉ cần một khóa cho Claude Code, Codex hay mã production. Giao thức gốc, định tuyến thời gian thực — chuyển tiếp nguyên vẹn, không can thiệp.",
-      "ENDPOINT_LABEL": "API BASE",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "Dùng thử trực tuyến",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "Đầy đủ mô hình",
+          "DESC": "{modelCount}+ mô hình hàng đầu · 3 giao thức gốc",
+          "DESC_COLD": "Phủ trọn mô hình hàng đầu · 3 giao thức gốc"
+        },
+        "PURE": {
+          "TITLE": "Chuyển tiếp nguyên bản",
+          "DESC": "Phản hồi giữ nguyên · không can thiệp"
+        },
+        "FAILOVER": {
+          "TITLE": "Dự phòng tích hợp",
+          "DESC": "Tự động định tuyến qua nhiều nguồn"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "Kết nối nhanh",
+      "TAB_AGENT": "Gửi cho AI của bạn",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "Đọc {siteUrl}/llms.txt và cấu hình {appName} làm nhà cung cấp API AI của tôi bằng API key của tôi."
     },
     "STATS": {
       "MODELS": "Mô hình",
@@ -55,12 +72,6 @@
         "REQUESTS": "Yêu cầu",
         "TOKENS_MIN": "Token / phút",
         "LIVE": "Trực tiếp"
-      },
-      "INDICATOR": {
-        "GLOBAL": "Có thể định tuyến",
-        "INTEGRATED": "Upstream",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "Dùng thử trực tuyến",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "Chọn nhà cung cấp {appName} của bạn trong bộ chọn mô hình và chọn một mô hình.",
       "GOTCHA_1": "Mỗi model trong available_models cần có name và max_tokens. Biểu mẫu Add Provider của Zed còn hỏi thêm cửa sổ ngữ cảnh.",
       "GOTCHA_2": "Zed lưu khoá API trong keychain của nó chứ không phải trong settings.json. Hãy thêm nhà cung cấp qua Agent Settings và đừng đặt khoá vào tệp."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "Hướng dẫn cài đặt DeepSeek Harness (DSH) | {appName}",
+        "DESCRIPTION": "Kết nối DeepSeek Harness (dsh) với {appName} dưới dạng nhà cung cấp tùy chỉnh tương thích OpenAI. Một base URL, một API key, mọi mô hình trong danh mục.",
+        "KEYWORDS": "DeepSeek Harness, dsh, cài đặt DSH, {appName} DSH, nhà cung cấp tùy chỉnh, agent tương thích OpenAI"
+      },
+      "BADGE": "DSH",
+      "TITLE": "Hướng dẫn cài đặt DeepSeek Harness (DSH)",
+      "SUBTITLE": "Thêm {appName} làm nhà cung cấp tùy chỉnh tương thích OpenAI trong DSH.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) là bộ khung chạy agent của DeepSeek. Thêm {appName} làm nhà cung cấp tùy chỉnh để chạy nó với bất kỳ mô hình nào trong danh mục.",
+      "STEP_1_TITLE": "Khởi động DSH",
+      "STEP_1_DESC": "Chạy DSH bằng npx (Node.js 22.19 trở lên) rồi mở giao diện web.",
+      "STEP_2_TITLE": "Thêm nhà cung cấp tùy chỉnh",
+      "STEP_2_DESC": "Vào Settings, rồi Models, rồi Add a custom provider.",
+      "STEP_3_TITLE": "Cấu hình nhà cung cấp",
+      "STEP_3_DESC": "Chọn giao thức OpenAI Chat Completions và điền các giá trị sau. Thay YOUR_MODEL_ID bằng một ID mô hình trong danh mục.",
+      "STEP_4_TITLE": "Chọn mô hình",
+      "STEP_4_DESC": "Chọn nhà cung cấp {appName} trong bộ chọn mô hình và bắt đầu phiên làm việc.",
+      "GOTCHA_1": "Base URL dừng ở /v1, không thêm đường dẫn phía sau. DSH tự nối /models và /chat/completions.",
+      "GOTCHA_2": "Để không ghi key vào ~/.dsh/settings.yaml, hãy export nó thành biến môi trường và tham chiếu biến đó trong cấu hình nhà cung cấp."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "Hướng dẫn cài đặt WorkBuddy | {appName}",
+        "DESCRIPTION": "Dùng các mô hình của {appName} trong WorkBuddy qua một mô hình tùy chỉnh tương thích OpenAI. URL endpoint, API key và ID mô hình, xong trong một phút.",
+        "KEYWORDS": "WorkBuddy, mô hình tùy chỉnh WorkBuddy, {appName} WorkBuddy, tương thích OpenAI, trợ lý công việc AI"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "Hướng dẫn cài đặt WorkBuddy",
+      "SUBTITLE": "Thêm {appName} làm mô hình tùy chỉnh trong WorkBuddy.",
+      "OVERVIEW_DESC": "WorkBuddy là trợ lý công việc AI trên máy tính của Tencent. Hộp thoại mô hình tùy chỉnh nhận mọi endpoint tương thích OpenAI, nên {appName} kết nối được ngay.",
+      "STEP_1_TITLE": "Mở menu mô hình",
+      "STEP_1_DESC": "Mở WorkBuddy và mở bộ chuyển mô hình ở cuối khung chat.",
+      "STEP_2_TITLE": "Thêm mô hình tùy chỉnh",
+      "STEP_2_DESC": "Bấm Configure Custom Model rồi chọn Custom làm nhà cung cấp.",
+      "STEP_3_TITLE": "Nhập endpoint",
+      "STEP_3_DESC": "Dán URL chat completions đầy đủ, API key của bạn và một ID mô hình trong danh mục.",
+      "STEP_4_TITLE": "Chọn mô hình",
+      "STEP_4_DESC": "Chọn mô hình mới trong bộ chuyển. Với tác vụ agent, hãy chọn mô hình hỗ trợ gọi công cụ.",
+      "GOTCHA_1": "Hộp thoại tùy chỉnh chỉ hỗ trợ giao thức tương thích OpenAI. Các mô hình Claude và Gemini vẫn dùng được qua đó dưới dạng chat completions.",
+      "GOTCHA_2": "Lỗi 404 thường do /v1 bị lặp hoặc thiếu trong URL. Lỗi 401 nghĩa là key sai hoặc đã bị xóa."
     },
     "CLINE": {
       "META": {

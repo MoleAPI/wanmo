@@ -22,6 +22,8 @@ export type IntegrationIconKey =
   | "chatbox"
   | "big-agi"
   | "opencode"
+  | "dsh"
+  | "workbuddy"
   | "kilo-code"
   | "cline"
   | "roo-code"

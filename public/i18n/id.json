@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "Semua model.",
       "SUBTITLE": "Pasang satu kunci di Claude Code, Codex, atau kode produksi. {modelCount}+ model, protokol native, routing real-time — diteruskan apa adanya, tanpa diutak-atik.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
       "TITLE_END": "Satu rute.",
       "SUBTITLE_COLD": "Pasang satu kunci di Claude Code, Codex, atau kode produksi. Protokol native, routing real-time — diteruskan apa adanya, tanpa diutak-atik.",
-      "ENDPOINT_LABEL": "API BASE",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "Coba online",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "Katalog lengkap",
+          "DESC": "{modelCount}+ model terdepan · 3 protokol native",
+          "DESC_COLD": "Semua model terdepan · 3 protokol native"
+        },
+        "PURE": {
+          "TITLE": "Pass-through murni",
+          "DESC": "Respons utuh · nol manipulasi"
+        },
+        "FAILOVER": {
+          "TITLE": "Failover bawaan",
+          "DESC": "Routing otomatis lintas upstream"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "Koneksi cepat",
+      "TAB_AGENT": "Kirim ke AI Anda",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "Baca {siteUrl}/llms.txt lalu konfigurasikan {appName} sebagai penyedia API AI saya menggunakan API key saya."
     },
     "STATS": {
       "MODELS": "Model",
@@ -55,12 +72,6 @@
         "REQUESTS": "Permintaan",
         "TOKENS_MIN": "Token / mnt",
         "LIVE": "Langsung"
-      },
-      "INDICATOR": {
-        "GLOBAL": "Dapat Diroute",
-        "INTEGRATED": "Upstream",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "Coba online",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "Pilih penyedia {appName} Anda di pemilih model lalu pilih sebuah model.",
       "GOTCHA_1": "Setiap model di available_models memerlukan name dan max_tokens. Formulir Add Provider di Zed juga menanyakan jendela konteks.",
       "GOTCHA_2": "Zed menyimpan kunci API di keychain miliknya, bukan di settings.json. Tambahkan penyedia lewat Agent Settings dan jangan menaruh kunci di berkas itu."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "Panduan Setup DeepSeek Harness (DSH) | {appName}",
+        "DESCRIPTION": "Hubungkan DeepSeek Harness (dsh) ke {appName} sebagai penyedia kustom yang kompatibel dengan OpenAI. Satu base URL, satu API key, semua model di katalog.",
+        "KEYWORDS": "DeepSeek Harness, dsh, setup DSH, {appName} DSH, penyedia kustom, agen kompatibel OpenAI"
+      },
+      "BADGE": "DSH",
+      "TITLE": "Panduan Setup DeepSeek Harness (DSH)",
+      "SUBTITLE": "Tambahkan {appName} sebagai penyedia kustom kompatibel OpenAI di DSH.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) adalah harness agen dari DeepSeek. Tambahkan {appName} sebagai penyedia kustom untuk menjalankannya dengan model apa pun di katalog.",
+      "STEP_1_TITLE": "Jalankan DSH",
+      "STEP_1_DESC": "Jalankan DSH dengan npx (Node.js 22.19 atau lebih baru) lalu buka UI web-nya.",
+      "STEP_2_TITLE": "Tambahkan penyedia kustom",
+      "STEP_2_DESC": "Buka Settings, lalu Models, lalu Add a custom provider.",
+      "STEP_3_TITLE": "Konfigurasikan penyedia",
+      "STEP_3_DESC": "Pilih protokol OpenAI Chat Completions dan isi nilai berikut. Ganti YOUR_MODEL_ID dengan ID model dari katalog.",
+      "STEP_4_TITLE": "Pilih model",
+      "STEP_4_DESC": "Pilih penyedia {appName} di pemilih model lalu mulai sesi.",
+      "GOTCHA_1": "Base URL berhenti di /v1 tanpa path tambahan. DSH menambahkan /models dan /chat/completions sendiri.",
+      "GOTCHA_2": "Agar key tidak tersimpan di ~/.dsh/settings.yaml, ekspor sebagai variabel lingkungan dan rujuk variabel itu dari penyedia."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "Panduan Setup WorkBuddy | {appName}",
+        "DESCRIPTION": "Gunakan model {appName} di WorkBuddy lewat model kustom yang kompatibel dengan OpenAI. URL endpoint, API key, dan ID model, beres dalam semenit.",
+        "KEYWORDS": "WorkBuddy, model kustom WorkBuddy, {appName} WorkBuddy, kompatibel OpenAI, asisten kerja AI"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "Panduan Setup WorkBuddy",
+      "SUBTITLE": "Tambahkan {appName} sebagai model kustom di WorkBuddy.",
+      "OVERVIEW_DESC": "WorkBuddy adalah asisten kerja AI desktop dari Tencent. Dialog model kustomnya menerima endpoint apa pun yang kompatibel dengan OpenAI, jadi {appName} langsung tersambung.",
+      "STEP_1_TITLE": "Buka menu model",
+      "STEP_1_DESC": "Jalankan WorkBuddy lalu buka pengalih model di bagian bawah kotak chat.",
+      "STEP_2_TITLE": "Tambahkan model kustom",
+      "STEP_2_DESC": "Klik Configure Custom Model, lalu pilih Custom sebagai penyedia.",
+      "STEP_3_TITLE": "Isi endpoint",
+      "STEP_3_DESC": "Tempel URL chat completions lengkap, API key Anda, dan ID model dari katalog.",
+      "STEP_4_TITLE": "Pilih model",
+      "STEP_4_DESC": "Pilih model baru di pengalih. Untuk tugas agen, pilih model yang mendukung pemanggilan tool.",
+      "GOTCHA_1": "Dialog kustom hanya mendukung protokol kompatibel OpenAI. Model Claude dan Gemini tetap bisa dipakai lewat dialog ini sebagai chat completions.",
+      "GOTCHA_2": "404 biasanya berarti /v1 ganda atau hilang di URL. 401 berarti key salah atau sudah dihapus."
     },
     "CLINE": {
       "META": {

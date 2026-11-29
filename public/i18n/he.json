@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "כל המודלים.",
       "SUBTITLE": "מפתח אחד ל-Claude Code, ל-Codex או לקוד הפרודקשן. {modelCount}+ מודלים, פרוטוקולים מקוריים, ניתוב חי — העברה כפי שהיא, בלי שום התערבות.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "מפתח API אחד לכל מודל AI, כולל מודלים חינמיים",
       "TITLE_END": "נתיב אחד.",
       "SUBTITLE_COLD": "מפתח אחד ל-Claude Code, ל-Codex או לקוד הפרודקשן. פרוטוקולים מקוריים, ניתוב חי — העברה כפי שהיא, בלי שום התערבות.",
-      "ENDPOINT_LABEL": "כתובת API",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "נסו אונליין",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "קטלוג מלא",
+          "DESC": "{modelCount}+ מודלים מובילים · 3 פרוטוקולים מקוריים",
+          "DESC_COLD": "כל המודלים המובילים · 3 פרוטוקולים מקוריים"
+        },
+        "PURE": {
+          "TITLE": "העברה נקייה",
+          "DESC": "תשובות ללא שינוי · אפס התערבות"
+        },
+        "FAILOVER": {
+          "TITLE": "גיבוי מובנה",
+          "DESC": "ניתוב אוטומטי בין כמה ספקים"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "חיבור מהיר",
+      "TAB_AGENT": "שלחו ל-AI שלכם",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "קרא את {siteUrl}/llms.txt והגדר את {appName} כספק ה-API של ה-AI שלי באמצעות מפתח ה-API שלי."
     },
     "STATS": {
       "MODELS": "מודלים",
@@ -55,12 +72,6 @@
         "REQUESTS": "בקשות",
         "TOKENS_MIN": "טוקנים / דקה",
         "LIVE": "חי"
-      },
-      "INDICATOR": {
-        "GLOBAL": "ניתן לניתוב",
-        "INTEGRATED": "ספקים עליונים",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "נסו אונליין",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "בחרו את ספק {appName} שלכם בבורר המודלים ובחרו מודל.",
       "GOTCHA_1": "כל דגם ב-available_models זקוק ל-name ול-max_tokens. הטופס Add Provider של Zed מבקש בנוסף גם את חלון ההקשר.",
       "GOTCHA_2": "‏Zed שומר את מפתח ה-API במחזיק המפתחות שלו, ולא בקובץ settings.json. הוסיפו את הספק דרך Agent Settings והשאירו את המפתח מחוץ לקובץ."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "מדריך הגדרה ל-DeepSeek Harness (DSH) | {appName}",
+        "DESCRIPTION": "חברו את DeepSeek Harness (dsh) ל-{appName} כספק מותאם אישית תואם OpenAI. כתובת base URL אחת, מפתח API אחד, כל המודלים בקטלוג.",
+        "KEYWORDS": "DeepSeek Harness, dsh, הגדרת DSH, {appName} DSH, ספק מותאם אישית, סוכן תואם OpenAI"
+      },
+      "BADGE": "DSH",
+      "TITLE": "מדריך הגדרה ל-DeepSeek Harness (DSH)",
+      "SUBTITLE": "הוסיפו את {appName} ל-DSH כספק מותאם אישית תואם OpenAI.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) הוא סביבת הרצת הסוכנים של DeepSeek. הוסיפו את {appName} כספק מותאם אישית כדי להריץ אותו על כל מודל בקטלוג.",
+      "STEP_1_TITLE": "הפעילו את DSH",
+      "STEP_1_DESC": "הריצו את DSH עם npx (Node.js 22.19 ומעלה) ופתחו את ממשק הווב שלו.",
+      "STEP_2_TITLE": "הוסיפו ספק מותאם אישית",
+      "STEP_2_DESC": "עברו ל-Settings, אחר כך Models, ואז Add a custom provider.",
+      "STEP_3_TITLE": "הגדירו את הספק",
+      "STEP_3_DESC": "בחרו בפרוטוקול OpenAI Chat Completions והזינו את הערכים האלה. החליפו את YOUR_MODEL_ID במזהה מודל מהקטלוג.",
+      "STEP_4_TITLE": "בחרו מודל",
+      "STEP_4_DESC": "בחרו את ספק {appName} בבורר המודלים והתחילו סשן.",
+      "GOTCHA_1": "כתובת ה-base URL מסתיימת ב-/v1 בלי נתיב נוסף. DSH מוסיף בעצמו את /models ואת /chat/completions.",
+      "GOTCHA_2": "כדי לא לשמור את המפתח ב-~/.dsh/settings.yaml, ייצאו אותו כמשתנה סביבה והפנו אליו מהגדרות הספק."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "מדריך הגדרה ל-WorkBuddy | {appName}",
+        "DESCRIPTION": "השתמשו במודלים של {appName} ב-WorkBuddy דרך מודל מותאם אישית תואם OpenAI. כתובת endpoint, מפתח API ומזהה מודל, מוכן תוך דקה.",
+        "KEYWORDS": "WorkBuddy, מודל מותאם אישית WorkBuddy, {appName} WorkBuddy, תואם OpenAI, עוזר עבודה מבוסס AI"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "מדריך הגדרה ל-WorkBuddy",
+      "SUBTITLE": "הוסיפו את {appName} כמודל מותאם אישית ב-WorkBuddy.",
+      "OVERVIEW_DESC": "WorkBuddy הוא עוזר העבודה השולחני מבוסס ה-AI של Tencent. חלון המודל המותאם מקבל כל endpoint תואם OpenAI, כך ש-{appName} מתחבר ישירות.",
+      "STEP_1_TITLE": "פתחו את תפריט המודלים",
+      "STEP_1_DESC": "הפעילו את WorkBuddy ופתחו את בורר המודלים בתחתית תיבת הצ'אט.",
+      "STEP_2_TITLE": "הוסיפו מודל מותאם אישית",
+      "STEP_2_DESC": "לחצו על Configure Custom Model ובחרו Custom כספק.",
+      "STEP_3_TITLE": "הזינו את ה-endpoint",
+      "STEP_3_DESC": "הדביקו את כתובת ה-chat completions המלאה, את מפתח ה-API שלכם ומזהה מודל מהקטלוג.",
+      "STEP_4_TITLE": "בחרו את המודל",
+      "STEP_4_DESC": "בחרו את המודל החדש בבורר. למשימות סוכן, בחרו מודל שתומך בקריאה לכלים.",
+      "GOTCHA_1": "החלון המותאם תומך רק בפרוטוקול תואם OpenAI. מודלים של Claude ו-Gemini עובדים דרכו בכל זאת, כ-chat completions.",
+      "GOTCHA_2": "שגיאת 404 נובעת בדרך כלל מ-/v1 כפול או חסר בכתובת. שגיאת 401 פירושה שהמפתח שגוי או נמחק."
     },
     "CLINE": {
       "META": {

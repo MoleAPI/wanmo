@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "كل النماذج.",
       "SUBTITLE": "ضع مفتاحًا واحدًا في Claude Code أو Codex أو كود الإنتاج. أكثر من {modelCount} نموذج، بروتوكولات أصلية، توجيه مباشر — تمرير كما هو، دون أي تلاعب.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "مفتاح API واحد لكل نماذج الذكاء الاصطناعي، مع نماذج مجانية",
       "TITLE_END": "مسار واحد.",
       "SUBTITLE_COLD": "ضع مفتاحًا واحدًا في Claude Code أو Codex أو كود الإنتاج. بروتوكولات أصلية، توجيه مباشر — تمرير كما هو، دون أي تلاعب.",
-      "ENDPOINT_LABEL": "عنوان API",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "جرّب عبر الإنترنت",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "كتالوج كامل",
+          "DESC": "{modelCount}+ نموذج رائد · 3 بروتوكولات أصلية",
+          "DESC_COLD": "جميع النماذج الرائدة · 3 بروتوكولات أصلية"
+        },
+        "PURE": {
+          "TITLE": "تمرير نقي",
+          "DESC": "ردود كما هي · بلا أي تلاعب"
+        },
+        "FAILOVER": {
+          "TITLE": "تحويل تلقائي مدمج",
+          "DESC": "توجيه تلقائي عبر مزوّدين متعددين"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "اتصال سريع",
+      "TAB_AGENT": "أرسله إلى الذكاء الاصطناعي",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "اقرأ {siteUrl}/llms.txt واضبط {appName} كمزوّد API للذكاء الاصطناعي باستخدام مفتاح API الخاص بي."
     },
     "STATS": {
       "MODELS": "النماذج",
@@ -55,12 +72,6 @@
         "REQUESTS": "الطلبات",
         "TOKENS_MIN": "tokens / دقيقة",
         "LIVE": "مباشر"
-      },
-      "INDICATOR": {
-        "GLOBAL": "قابل للتوجيه",
-        "INTEGRATED": "مصادر علوية",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "جرّب عبر الإنترنت",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "اختر مزوّد {appName} من منتقي النماذج واختر نموذجًا.",
       "GOTCHA_1": "يحتاج كل نموذج في available_models إلى name و max_tokens. كما يطلب نموذج Add Provider في Zed نافذة السياق أيضًا.",
       "GOTCHA_2": "يحفظ Zed مفتاح الـ API في سلسلة مفاتيحه الخاصة، لا في settings.json. أضف المزوّد عبر Agent Settings واترك المفتاح خارج الملف."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "دليل إعداد DeepSeek Harness (DSH) | {appName}",
+        "DESCRIPTION": "اربط DeepSeek Harness (dsh) بـ {appName} كمزوّد مخصص متوافق مع OpenAI. عنوان base URL واحد ومفتاح API واحد وكل نماذج الكتالوج.",
+        "KEYWORDS": "DeepSeek Harness, dsh, إعداد DSH, {appName} DSH, مزوّد مخصص, وكيل متوافق مع OpenAI"
+      },
+      "BADGE": "DSH",
+      "TITLE": "دليل إعداد DeepSeek Harness (DSH)",
+      "SUBTITLE": "أضف {appName} في DSH كمزوّد مخصص متوافق مع OpenAI.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) هو إطار تشغيل الوكلاء من DeepSeek. أضف {appName} كمزوّد مخصص لتشغيله على أي نموذج في الكتالوج.",
+      "STEP_1_TITLE": "شغّل DSH",
+      "STEP_1_DESC": "شغّل DSH عبر npx (Node.js 22.19 أو أحدث) وافتح واجهته على الويب.",
+      "STEP_2_TITLE": "أضف مزوّدًا مخصصًا",
+      "STEP_2_DESC": "انتقل إلى Settings ثم Models ثم Add a custom provider.",
+      "STEP_3_TITLE": "اضبط المزوّد",
+      "STEP_3_DESC": "اختر بروتوكول OpenAI Chat Completions وأدخل هذه القيم. استبدل YOUR_MODEL_ID بمعرّف نموذج من الكتالوج.",
+      "STEP_4_TITLE": "اختر نموذجًا",
+      "STEP_4_DESC": "اختر مزوّد {appName} من قائمة النماذج وابدأ جلسة.",
+      "GOTCHA_1": "اجعل base URL ينتهي عند /v1 دون أي مسار بعده. يضيف DSH المسارين /models و/chat/completions بنفسه.",
+      "GOTCHA_2": "لإبقاء المفتاح خارج ~/.dsh/settings.yaml، صدّره كمتغير بيئة وأشر إلى هذا المتغير من إعدادات المزوّد."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "دليل إعداد WorkBuddy | {appName}",
+        "DESCRIPTION": "استخدم نماذج {appName} في WorkBuddy عبر نموذج مخصص متوافق مع OpenAI. عنوان نقطة النهاية ومفتاح API ومعرّف النموذج، وينتهي الإعداد في دقيقة.",
+        "KEYWORDS": "WorkBuddy, نموذج مخصص WorkBuddy, {appName} WorkBuddy, متوافق مع OpenAI, مساعد عمل بالذكاء الاصطناعي"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "دليل إعداد WorkBuddy",
+      "SUBTITLE": "أضف {appName} كنموذج مخصص في WorkBuddy.",
+      "OVERVIEW_DESC": "WorkBuddy هو مساعد العمل المكتبي بالذكاء الاصطناعي من Tencent. تقبل نافذة النموذج المخصص أي نقطة نهاية متوافقة مع OpenAI، لذا يتصل {appName} مباشرة.",
+      "STEP_1_TITLE": "افتح قائمة النماذج",
+      "STEP_1_DESC": "شغّل WorkBuddy وافتح مبدّل النماذج أسفل مربع الدردشة.",
+      "STEP_2_TITLE": "أضف نموذجًا مخصصًا",
+      "STEP_2_DESC": "انقر Configure Custom Model ثم اختر Custom كمزوّد.",
+      "STEP_3_TITLE": "أدخل نقطة النهاية",
+      "STEP_3_DESC": "الصق عنوان chat completions الكامل ومفتاح API الخاص بك ومعرّف نموذج من الكتالوج.",
+      "STEP_4_TITLE": "اختر النموذج",
+      "STEP_4_DESC": "اختر النموذج الجديد من المبدّل. لمهام الوكيل، اختر نموذجًا يدعم استدعاء الأدوات.",
+      "GOTCHA_1": "تدعم النافذة المخصصة بروتوكول OpenAI المتوافق فقط. وتعمل نماذج Claude وGemini عبرها أيضًا بصيغة chat completions.",
+      "GOTCHA_2": "يعني الخطأ 404 غالبًا تكرار /v1 أو غيابه في العنوان. ويعني 401 أن المفتاح خاطئ أو محذوف."
     },
     "CLINE": {
       "META": {

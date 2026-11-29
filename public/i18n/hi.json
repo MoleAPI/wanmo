@@ -33,17 +33,34 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
       "TITLE_LINE1": "हर मॉडल।",
       "SUBTITLE": "Claude Code, Codex या प्रोडक्शन कोड में बस एक कुंजी डालें। {modelCount}+ मॉडल, नेटिव प्रोटोकॉल, लाइव रूटिंग — शुद्ध पास-थ्रू, कोई छेड़छाड़ नहीं।",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "हर AI मॉडल के लिए एक API कुंजी, मुफ़्त मॉडल शामिल",
       "TITLE_END": "एक ही रूट।",
       "SUBTITLE_COLD": "Claude Code, Codex या प्रोडक्शन कोड में बस एक कुंजी डालें। नेटिव प्रोटोकॉल, लाइव रूटिंग — शुद्ध पास-थ्रू, कोई छेड़छाड़ नहीं।",
-      "ENDPOINT_LABEL": "API बेस",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "CTA_WORKSPACE": "ऑनलाइन आज़माएँ",
+      "VALUE": {
+        "CATALOG": {
+          "TITLE": "पूरा कैटलॉग",
+          "DESC": "{modelCount}+ अग्रणी मॉडल · 3 नेटिव प्रोटोकॉल",
+          "DESC_COLD": "सभी अग्रणी मॉडल · 3 नेटिव प्रोटोकॉल"
+        },
+        "PURE": {
+          "TITLE": "शुद्ध पास-थ्रू",
+          "DESC": "जवाब बिना बदलाव · शून्य छेड़छाड़"
+        },
+        "FAILOVER": {
+          "TITLE": "बिल्ट-इन फ़ेलओवर",
+          "DESC": "कई अपस्ट्रीम पर स्वचालित रूटिंग"
+        }
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "त्वरित कनेक्ट",
+      "TAB_AGENT": "अपने AI को भेजें",
+      "TAB_CLI": "CLI / SDK",
+      "PROMPT": "{siteUrl}/llms.txt पढ़ें और मेरी API key से {appName} को मेरे AI API प्रोवाइडर के रूप में कॉन्फ़िगर करें।"
     },
     "STATS": {
       "MODELS": "मॉडल",
@@ -55,12 +72,6 @@
         "REQUESTS": "अनुरोध",
         "TOKENS_MIN": "टोकन / मिनट",
         "LIVE": "लाइव"
-      },
-      "INDICATOR": {
-        "GLOBAL": "रूट करने योग्य",
-        "INTEGRATED": "अपस्ट्रीम",
-        "FREE": "Evaluation",
-        "PAID": "Production"
       }
     },
     "TICKER": {
@@ -266,7 +277,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "ऑनलाइन आज़माएँ",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -2515,6 +2526,48 @@
       "STEP_4_DESC": "मॉडल चयनकर्ता में अपना {appName} प्रदाता चुनें और एक मॉडल चुनें।",
       "GOTCHA_1": "available_models में हर मॉडल के लिए name और max_tokens ज़रूरी हैं। Zed का Add Provider फ़ॉर्म कॉन्टेक्स्ट विंडो भी पूछता है।",
       "GOTCHA_2": "Zed API कुंजी को settings.json में नहीं, बल्कि अपनी कीचेन में रखता है। प्रदाता को Agent Settings से जोड़ें और कुंजी को फ़ाइल से बाहर ही रखें।"
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "DeepSeek Harness (DSH) सेटअप गाइड | {appName}",
+        "DESCRIPTION": "DeepSeek Harness (dsh) को कस्टम OpenAI-कम्पैटिबल प्रोवाइडर के रूप में {appName} से जोड़ें। एक base URL, एक API key, कैटलॉग का हर मॉडल।",
+        "KEYWORDS": "DeepSeek Harness, dsh, DSH सेटअप, {appName} DSH, कस्टम प्रोवाइडर, OpenAI-कम्पैटिबल एजेंट"
+      },
+      "BADGE": "DSH",
+      "TITLE": "DeepSeek Harness (DSH) सेटअप गाइड",
+      "SUBTITLE": "DSH में {appName} को कस्टम OpenAI-कम्पैटिबल प्रोवाइडर के रूप में जोड़ें।",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) DeepSeek का एजेंट हार्नेस है। {appName} को कस्टम प्रोवाइडर के रूप में जोड़ें और इसे कैटलॉग के किसी भी मॉडल पर चलाएँ।",
+      "STEP_1_TITLE": "DSH शुरू करें",
+      "STEP_1_DESC": "npx से DSH चलाएँ (Node.js 22.19 या नया) और उसका वेब UI खोलें।",
+      "STEP_2_TITLE": "कस्टम प्रोवाइडर जोड़ें",
+      "STEP_2_DESC": "Settings, फिर Models, फिर Add a custom provider पर जाएँ।",
+      "STEP_3_TITLE": "प्रोवाइडर कॉन्फ़िगर करें",
+      "STEP_3_DESC": "OpenAI Chat Completions प्रोटोकॉल चुनें और ये मान भरें। YOUR_MODEL_ID की जगह कैटलॉग का कोई मॉडल ID लिखें।",
+      "STEP_4_TITLE": "मॉडल चुनें",
+      "STEP_4_DESC": "मॉडल पिकर में अपना {appName} प्रोवाइडर चुनें और सेशन शुरू करें।",
+      "GOTCHA_1": "Base URL को /v1 पर ही रोकें, आगे कोई पाथ न जोड़ें। /models और /chat/completions DSH खुद जोड़ता है।",
+      "GOTCHA_2": "Key को ~/.dsh/settings.yaml में न लिखने के लिए उसे एनवायरनमेंट वेरिएबल के रूप में export करें और प्रोवाइडर में उसी वेरिएबल का हवाला दें।"
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "WorkBuddy सेटअप गाइड | {appName}",
+        "DESCRIPTION": "कस्टम OpenAI-कम्पैटिबल मॉडल के ज़रिए WorkBuddy में {appName} के मॉडल इस्तेमाल करें। Endpoint URL, API key और मॉडल ID, एक मिनट में सेटअप।",
+        "KEYWORDS": "WorkBuddy, WorkBuddy कस्टम मॉडल, {appName} WorkBuddy, OpenAI-कम्पैटिबल, AI वर्क असिस्टेंट"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "WorkBuddy सेटअप गाइड",
+      "SUBTITLE": "WorkBuddy में {appName} को कस्टम मॉडल के रूप में जोड़ें।",
+      "OVERVIEW_DESC": "WorkBuddy, Tencent का डेस्कटॉप AI वर्क असिस्टेंट है। इसका कस्टम मॉडल डायलॉग कोई भी OpenAI-कम्पैटिबल endpoint स्वीकार करता है, इसलिए {appName} सीधे जुड़ जाता है।",
+      "STEP_1_TITLE": "मॉडल मेन्यू खोलें",
+      "STEP_1_DESC": "WorkBuddy शुरू करें और चैट बॉक्स के नीचे मॉडल स्विचर खोलें।",
+      "STEP_2_TITLE": "कस्टम मॉडल जोड़ें",
+      "STEP_2_DESC": "Configure Custom Model पर क्लिक करें और प्रोवाइडर के रूप में Custom चुनें।",
+      "STEP_3_TITLE": "Endpoint भरें",
+      "STEP_3_DESC": "पूरा chat completions URL, अपनी API key और कैटलॉग का कोई मॉडल ID पेस्ट करें।",
+      "STEP_4_TITLE": "मॉडल चुनें",
+      "STEP_4_DESC": "स्विचर में नया मॉडल चुनें। एजेंट कामों के लिए tool calling सपोर्ट करने वाला मॉडल चुनें।",
+      "GOTCHA_1": "कस्टम डायलॉग केवल OpenAI-कम्पैटिबल प्रोटोकॉल सपोर्ट करता है। Claude और Gemini मॉडल भी इसके ज़रिए chat completions के रूप में चलते हैं।",
+      "GOTCHA_2": "404 का मतलब आमतौर पर URL में /v1 दोहराया गया या छूट गया है। 401 का मतलब key गलत है या हटा दी गई है।"
     },
     "CLINE": {
       "META": {
