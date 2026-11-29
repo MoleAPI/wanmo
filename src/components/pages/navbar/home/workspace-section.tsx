@@ -12,8 +12,9 @@ const PILLARS = [
   { icon: "upload", key: "HOME.WORKSPACE.PILLAR_IMPORT" },
 ] as const;
 
-// Second conversion pillar: /chat positioned as the AI Workspace. The mock is
-// the lazy chunk; the poster is its static fallback (no Suspense boundary).
+// Second conversion pillar: /chat, the web chat client that ships with the
+// router. The mock is the lazy chunk; the poster is its static fallback (no
+// Suspense boundary).
 export async function WorkspaceSection() {
   const t = await getTranslations();
   const demoModels: MockModel[] = await getCachedPaidChatModels(4).catch(
@@ -150,11 +151,18 @@ export async function WorkspaceSection() {
 
   return (
     <section className="matrix-surface relative z-10 py-16 lg:py-24">
-      <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 lg:grid-cols-12 lg:gap-16 lg:px-10">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-5 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <div className="space-y-6 lg:col-span-5">
-          <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
-            {t("HOME.WORKSPACE.TITLE")}
-          </h2>
+          {/* Spec v2.4 §7: say plainly that it is a router AND a ready web
+              chat client, one heading and one sentence. */}
+          <div className="space-y-3">
+            <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
+              {t("HOME.WORKSPACE.TITLE")}
+            </h2>
+            <p className="text-base text-(--wm-text-secondary) md:text-lg">
+              {t("HOME.WORKSPACE.SUBTITLE")}
+            </p>
+          </div>
 
           <ul className="space-y-3">
             {PILLARS.map((pillar) => (

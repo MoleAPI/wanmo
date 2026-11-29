@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "Every model.",
+      "TITLE_LINE1": "UNIFIED",
+      "TITLE_ROTATE": "CODE.,AGENTS.,MEDIA.,MODELS.",
       "SUBTITLE": "One key for <product></product> and your production code.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "Unified multi-protocol AI model gateway for developers and coding agents",
-      "TITLE_END": "One route.",
       "CTA_WORKSPACE": "Playground",
       "CTA_MODELS": "Explore models",
       "TAGLINE": "{modelCount}+ frontier models · Native protocols · Official models, zero dilution · Automatic failover",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "Models and live prices",
-      "SUBTITLE": "Image, video and audio models next to frontier text models, at the price you pay today.",
+      "SUBTITLE": "Frontier text flagships and popular video and image models, at the price you pay today.",
       "BROWSE_ALL": "Browse all {modelCount}+ models",
       "BROWSE_ALL_COLD": "Browse all models",
-      "SAVE": "Save {pct}%"
+      "SAVE": "Save {pct}%",
+      "ROW_TEXT": "Frontier text models",
+      "ROW_MEDIA": "Video and image models",
+      "PREV": "Previous models",
+      "NEXT": "Next models",
+      "GO_TO": "Go to model {index}",
+      "CAROUSEL": "carousel",
+      "SLIDE": "slide",
+      "SLIDE_OF": "{index} of {total}",
+      "TAG": {
+        "FAST": "Fast, light everyday tasks",
+        "CLAUDE_CODE": "Top pick for Claude Code",
+        "CODEX": "Powers Codex and agent workflows",
+        "REASONING": "Deep reasoning and math",
+        "VALUE_REASONING": "Low-cost long-context reasoning",
+        "LONG_CONTEXT": "Long-context multimodal understanding",
+        "GENERAL": "General chat and writing",
+        "CINEMA_VIDEO": "Cinema-grade text-to-video",
+        "IMAGE_TO_VIDEO": "Bring still images to motion",
+        "NATIVE_IMAGE": "Native multimodal image generation",
+        "IMAGE_EDIT": "Precise image editing",
+        "IMAGE_GEN": "High-quality text-to-image"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "Quick Connect",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "Tokens Served",
         "REQUESTS": "Requests",
         "TOKENS_MIN": "Tokens / min",
+        "LIVE": "Live",
         "STATUS_LABEL": "View service status"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "Live call receipt · estimated from public rates",
+      "TOKENS": "{input} in · {output} out",
+      "OFFICIAL": "Official list price",
+      "SAVED": "{count, plural, one {Saved {saved} on this call ({percent}% off)} other {Saved {saved} on these # calls ({percent}% off)}}",
+      "TOTAL": "{count, plural, one {Billed {total} for this call} other {Billed {total} for these # calls}}",
+      "EMPTY": "Prices load from the live catalog."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "View setup guide",
@@ -105,13 +136,13 @@
         "TITLE": "Character chat clients",
         "DESCRIPTION": "Connect {appName} as a first-party reverse proxy in your favorite character chat client. One URL, one key, every model."
       },
-      "PICK_TITLE": "Pick the client you are actually using.",
+      "PICK_TITLE": "Works with your clients.",
       "PICK_DESC": "{appName} works as a custom OpenAI-compatible API across coding agents, character chat clients, AI chat clients, and CLI tools."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Get started",
-      "TITLE": "Three steps.",
-      "SUBTITLE": "From zero to first request.",
+      "TITLE": "For developers:",
+      "SUBTITLE": "from sign-up to your first request.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Sign up",
       "STEP1_DESC": "Create an account in under a minute. No credit card needed to start.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "A unified router—and an instant web chat client.",
+      "SUBTITLE": "Chat, compare, and test every frontier model right in your browser—no setup, no wait.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

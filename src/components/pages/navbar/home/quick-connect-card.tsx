@@ -13,10 +13,11 @@ import {
 } from "./quick-connect";
 
 /**
- * Hero Quick Connect (charter 4.4), directly under the live card: one prompt
+ * Quick Connect (charter 4.4; spec v2.4 §6 moved it from the hero to right
+ * under the four client category paths in IntegrationBanner): one prompt
  * the user pastes into their coding agent (it reads /llms.txt and configures
- * itself) and ONE Copy button. The prompt is clamped to four lines; the Base URL and the manual
- * env lines sit in a closed disclosure so the hero column stays clean.
+ * itself) and ONE Copy button. The prompt is clamped to four lines; the Base
+ * URL and the manual env lines sit in a closed disclosure.
  */
 export function QuickConnectCard() {
   const t = useTranslations();

@@ -1,114 +1,89 @@
 "use client";
 
-import { tintClass, type Tint } from "@/components/elements/brand/tint";
 import { Icon } from "@/components/ui/icon";
 import { useLiveStats } from "@/hooks/ui/use-live-stats";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 
-/** The three wire formats we speak natively. Brand names, not copy. */
-const PROTOCOLS: readonly { name: string; tint: Tint }[] = [
-  { name: "OpenAI", tint: "openai" },
-  { name: "Anthropic", tint: "anthropic" },
-  { name: "Gemini", tint: "google" },
-];
-
 /**
- * Hero live card (spec v2.3 §6.1), top of the right column: tokens served,
- * requests and tokens per minute, a breathing live dot and the three native
- * protocols as coloured pills. The whole card links to /status.
+ * Hero live card (spec v2.4 §2), top of the right column, in its original
+ * two-tier layout: Tokens served across the full width with a breathing live
+ * dot, then Requests and Tokens / min side by side, split by 1px rules (the
+ * `gap-px` over a border-coloured fill). Nothing else in the box.
+ *
+ * Always rendered, a cold or test catalog included: a count of 0 shows as 0,
+ * it never hides the card. The receipt printer (call-receipt-printer.tsx)
+ * docks under its bottom edge.
  *
  * Hydration (React #418): useLiveStats renders the prefetched snapshot on the
  * server and on the first client render, and only starts ticking inside its
- * effect, after hydration. A count that is 0 or unavailable is hidden, and
- * with none left the card is not rendered: no invented numbers on a cold
- * start. Mobile keeps only Tokens served.
+ * effect, after hydration. Numbers format with the explicit page locale, so
+ * the server runtime and the browser agree.
  */
 export function StatsPanel() {
   const t = useTranslations();
   const locale = useLocale();
   const liveStats = useLiveStats();
-
-  const columns = [
-    {
-      key: "tokens",
-      label: t("HOME.STATS.PANEL.TOKENS_SERVED"),
-      value: liveStats.tokens,
-    },
-    {
-      key: "requests",
-      label: t("HOME.STATS.PANEL.REQUESTS"),
-      value: liveStats.requests,
-    },
-    {
-      key: "tpm",
-      label: t("HOME.STATS.PANEL.TOKENS_MIN"),
-      value: liveStats.tpm,
-    },
-  ].filter((c) => Number.isFinite(c.value) && c.value > 0);
-
-  if (columns.length === 0) return null;
-  // Mobile shows Tokens served alone, so without it the card is desktop-only.
-  const hasTokens = columns.some((c) => c.key === "tokens");
+  const format = (n: number) =>
+    (Number.isFinite(n) && n > 0 ? Math.round(n) : 0).toLocaleString(locale);
 
   return (
-    <Link
-      href="/status"
-      aria-label={t("HOME.STATS.PANEL.STATUS_LABEL")}
-      className={cn(
-        "wm-live-card group border-border bg-card w-full flex-col gap-4 rounded-lg border px-5 pt-5 pb-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-(--mx-line-strong) hover:shadow-lg motion-reduce:hover:translate-y-0",
-        hasTokens ? "flex" : "hidden sm:flex",
-      )}
-    >
-      <div className="flex gap-6">
-        {columns.map((c, i) => (
-          <div
-            key={c.key}
-            className={cn(
-              "min-w-0",
-              c.key === "tokens" ? "flex-[1.4]" : "hidden flex-1 sm:block",
-            )}
-          >
-            <span className="text-muted-foreground flex items-center gap-2 text-sm">
-              {i === 0 && (
-                <span
-                  aria-hidden
-                  className="wm-live-pulse size-1.5 shrink-0 rounded-full bg-(--mx-accent)"
-                />
-              )}
-              <span className="truncate">{c.label}</span>
-            </span>
+    <div className="wm-stats-panel wm-phosphor bg-border border-border flex w-full flex-col gap-px overflow-hidden rounded-(--radius) border">
+      <div className="bg-card flex flex-col justify-center px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <span className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
             <span
-              suppressHydrationWarning
-              className="text-foreground mt-1 block truncate font-mono text-xl font-semibold tabular-nums sm:text-2xl"
-            >
-              {/* Explicit locale: without one, number formatting follows the
-                  server runtime in SSR and the browser on the client. */}
-              {c.value.toLocaleString(locale)}
-            </span>
-          </div>
-        ))}
+              aria-hidden
+              className="wm-live-dot wm-live-pulse size-1.5 shrink-0 rounded-full"
+            />
+            {t("HOME.STATS.PANEL.TOKENS_SERVED")}
+          </span>
+          <Link
+            href="/status"
+            prefetch={false}
+            aria-label={t("HOME.STATS.PANEL.STATUS_LABEL")}
+            className="text-muted-foreground -m-2 inline-flex size-8 items-center justify-center rounded-(--radius) transition-colors hover:text-(--mx-accent) focus-visible:outline-2 focus-visible:outline-(--mx-accent)"
+          >
+            <Icon name="activity" className="size-4" />
+          </Link>
+        </div>
+        <div
+          suppressHydrationWarning
+          className="text-foreground truncate text-4xl font-bold tracking-tight tabular-nums sm:text-5xl lg:text-4xl xl:text-5xl"
+        >
+          {format(liveStats.tokens)}
+        </div>
       </div>
 
-      <div className="border-border flex items-center gap-2 border-t pt-3">
-        {PROTOCOLS.map((p) => (
-          <span
-            key={p.name}
-            className={cn(
-              tintClass(p.tint),
-              "wm-pill inline-flex h-6 items-center rounded-sm px-2 text-xs font-medium",
-            )}
-          >
-            {p.name}
+      <div className="bg-border grid grid-cols-2 gap-px">
+        <div className="bg-card flex h-full flex-col justify-between gap-2 px-6 py-5 sm:px-8 sm:py-6">
+          <span className="text-muted-foreground font-mono text-xs">
+            {t("HOME.STATS.PANEL.REQUESTS")}
           </span>
-        ))}
-        <Icon
-          name="arrow-right"
-          aria-hidden
-          className="text-muted-foreground ms-auto size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-(--mx-accent) rtl:rotate-180"
-        />
+          <div
+            suppressHydrationWarning
+            className="text-foreground truncate text-xl font-bold tabular-nums sm:text-2xl"
+          >
+            {format(liveStats.requests)}
+          </div>
+        </div>
+        <div className="bg-card flex h-full flex-col justify-between gap-2 px-6 py-5 sm:px-8 sm:py-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-muted-foreground truncate font-mono text-xs">
+              {t("HOME.STATS.PANEL.TOKENS_MIN")}
+            </span>
+            <span className="wm-live-text shrink-0 font-mono text-xs font-medium">
+              {t("HOME.STATS.PANEL.LIVE")}
+            </span>
+          </div>
+          <div
+            suppressHydrationWarning
+            className="text-foreground truncate text-xl font-bold tabular-nums sm:text-2xl"
+          >
+            {format(liveStats.tpm)}
+          </div>
+        </div>
       </div>
-    </Link>
+    </div>
   );
 }

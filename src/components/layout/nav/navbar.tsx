@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { LoginLink } from "@/components/elements/brand/login-link";
 import { NotifyBell } from "@/components/elements/notify/notify-bell";
 import { Icon } from "@/components/ui/icon";
@@ -63,13 +63,14 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
       >
         <div className="flex items-center gap-2">
           <MobileNav />
-          <Link
-            href="/"
-            prefetch={false}
-            className="group flex items-center gap-2.5"
-          >
-            <LogoImage alt="" width={28} height={28} />
-            <CompanyName className="text-foreground text-base transition-colors group-hover:text-(--mx-ink) sm:text-lg" />
+          <Link href="/" prefetch={false} className="flex items-center">
+            {/* Spec v2.4 §9: mark and WAN/MO wordmark at one visual height on
+                one centre line; an 18px box on phones keeps the old footprint (the
+                bar is full there), 28px from sm. */}
+            <BrandLockup
+              size="var(--wanmo-mark)"
+              className="[--wanmo-mark:18px] sm:[--wanmo-mark:28px]"
+            />
           </Link>
         </div>
 

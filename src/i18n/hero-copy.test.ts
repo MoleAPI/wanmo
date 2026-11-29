@@ -23,7 +23,7 @@ const hero = (locale: string) => {
   const map = new Map(leaves(load(locale)));
   return {
     line1: map.get("HOME.HERO.TITLE_LINE1") ?? "",
-    end: map.get("HOME.HERO.TITLE_END") ?? "",
+    rotate: map.get("HOME.HERO.TITLE_ROTATE") ?? "",
     subtitle: map.get("HOME.HERO.SUBTITLE") ?? "",
     map,
   };
@@ -60,23 +60,42 @@ const format = (
     )
     .join("");
 
-describe("hero copy (charter 9)", () => {
+/** The rotating line's phrases, as hero-section.tsx splits them. */
+const phrases = (list: string) =>
+  list
+    .split(",")
+    .map((w) => w.trim())
+    .filter(Boolean);
+
+describe("hero copy (charter 9, spec v2.4 §1)", () => {
   test("source copy is locked for en and zh-CN", () => {
-    expect(`${EN.line1} ${EN.end}`).toBe("Every model. One route.");
+    expect(EN.line1).toBe("UNIFIED");
+    expect(phrases(EN.rotate)).toEqual([
+      "CODE.",
+      "AGENTS.",
+      "MEDIA.",
+      "MODELS.",
+    ]);
     expect(EN.subtitle).toBe(
       "One key for <product></product> and your production code.",
     );
     const zh = hero("zh-CN");
-    expect(`${zh.line1}${zh.end}`).toBe("万模归一，一路直达。");
+    expect(zh.line1).toBe("万模归一，");
+    expect(phrases(zh.rotate)).toEqual([
+      "写代码。",
+      "跑 Agent。",
+      "生图视频。",
+      "直达生产。",
+    ]);
     expect(zh.subtitle).toBe(
       "一把 Key，接入 <product></product> 和你的生产代码。",
     );
   });
 
-  test("the rotating title key, cold subtitle and home plans keys are gone everywhere", () => {
+  test("the static second line, cold subtitle and home plans keys are gone everywhere", () => {
     for (const locale of LOCALES) {
       const { map } = hero(locale);
-      expect(map.has("HOME.HERO.TITLE_ROTATE")).toBe(false);
+      expect(map.has("HOME.HERO.TITLE_END")).toBe(false);
       expect(map.has("HOME.HERO.SUBTITLE_COLD")).toBe(false);
       expect([...map.keys()].some((k) => k.startsWith("HOME.PLANS."))).toBe(
         false,
@@ -87,7 +106,15 @@ describe("hero copy (charter 9)", () => {
   for (const locale of LOCALES)
     test(`${locale}: native hero with the product slot, valid ICU`, () => {
       const h = hero(locale);
-      for (const text of [h.line1, h.end, h.subtitle]) {
+      // Four short phrases: each fits one display line, no wrap, no shift.
+      const words = phrases(h.rotate);
+      expect(words).toHaveLength(4);
+      expect(new Set(words).size).toBe(4);
+      for (const w of words) {
+        expect(w.length).toBeLessThanOrEqual(12);
+        expect(w).not.toMatch(/[,，]/);
+      }
+      for (const text of [h.line1, h.rotate, h.subtitle]) {
         expect(text.trim().length).toBeGreaterThan(0);
         expect(text).not.toContain("Cursor");
         expect(text).not.toContain("—");
@@ -102,7 +129,7 @@ describe("hero copy (charter 9)", () => {
       if (locale !== "en") {
         expect(h.subtitle).not.toBe(EN.subtitle);
         expect(h.line1).not.toBe(EN.line1);
-        expect(h.end).not.toBe(EN.end);
+        expect(h.rotate).not.toBe(EN.rotate);
       }
     });
 });
@@ -223,7 +250,6 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
         "HOME.QUICK_CONNECT.TAB_AGENT",
         "HOME.QUICK_CONNECT.TAB_AI",
         "HOME.QUICK_CONNECT.TAB_CLI",
-        "HOME.STATS.PANEL.LIVE",
         "HOME.CLIENTS.WORKS_WITH",
       ])
         expect(keys).not.toContain(gone);
@@ -301,6 +327,8 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
             siteUrl: "https://wanmo.ai",
             modelCount: "300",
             pct: "35",
+            index: 2,
+            total: 6,
           }),
         ).not.toThrow();
       }

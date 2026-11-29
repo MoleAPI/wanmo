@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "Mọi mô hình.",
+      "TITLE_LINE1": "HỢP NHẤT",
+      "TITLE_ROTATE": "MÃ NGUỒN.,AGENT.,MEDIA.,MÔ HÌNH.",
       "SUBTITLE": "Một key cho <product></product> và mã production của bạn.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "Một khóa API cho mọi mô hình AI, có sẵn mô hình miễn phí",
-      "TITLE_END": "Một lộ trình.",
       "CTA_WORKSPACE": "Dùng thử trực tuyến",
       "CTA_MODELS": "Xem mô hình",
       "TAGLINE": "{modelCount}+ mô hình tiên tiến · Giao thức gốc · Mô hình chính hãng, không pha loãng · Tự động chuyển dự phòng",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "Mô hình và giá trực tiếp",
-      "SUBTITLE": "Mô hình hình ảnh, video và âm thanh cạnh các mô hình văn bản hàng đầu, theo mức giá bạn trả hôm nay.",
+      "SUBTITLE": "Các mô hình văn bản hàng đầu cùng mô hình video và hình ảnh phổ biến, theo giá bạn trả hôm nay.",
       "BROWSE_ALL": "Xem tất cả {modelCount}+ mô hình",
       "BROWSE_ALL_COLD": "Xem tất cả mô hình",
-      "SAVE": "Tiết kiệm {pct}%"
+      "SAVE": "Tiết kiệm {pct}%",
+      "ROW_TEXT": "Mô hình văn bản hàng đầu",
+      "ROW_MEDIA": "Mô hình video và hình ảnh",
+      "PREV": "Mô hình trước",
+      "NEXT": "Mô hình tiếp theo",
+      "GO_TO": "Đến mô hình {index}",
+      "CAROUSEL": "băng chuyền",
+      "SLIDE": "trang",
+      "SLIDE_OF": "{index} / {total}",
+      "TAG": {
+        "FAST": "Nhanh, nhẹ cho việc hằng ngày",
+        "CLAUDE_CODE": "Lựa chọn hàng đầu cho Claude Code",
+        "CODEX": "Động lực của Codex và agent",
+        "REASONING": "Suy luận sâu và toán học",
+        "VALUE_REASONING": "Suy luận ngữ cảnh dài chi phí thấp",
+        "LONG_CONTEXT": "Hiểu đa phương thức ngữ cảnh dài",
+        "GENERAL": "Trò chuyện và viết lách chung",
+        "CINEMA_VIDEO": "Tạo video từ văn bản chất lượng điện ảnh",
+        "IMAGE_TO_VIDEO": "Biến ảnh tĩnh thành chuyển động",
+        "NATIVE_IMAGE": "Tạo ảnh đa phương thức gốc",
+        "IMAGE_EDIT": "Chỉnh sửa ảnh chính xác",
+        "IMAGE_GEN": "Tạo ảnh từ văn bản chất lượng cao"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "Kết nối nhanh",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "Token đã phục vụ",
         "REQUESTS": "Yêu cầu",
         "TOKENS_MIN": "Token / phút",
+        "LIVE": "Trực tiếp",
         "STATUS_LABEL": "Xem trạng thái dịch vụ"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "Biên lai lượt gọi trực tiếp · ước tính theo giá công khai",
+      "TOKENS": "{input} vào · {output} ra",
+      "OFFICIAL": "Giá niêm yết chính thức",
+      "SAVED": "{count, plural, other {Tiết kiệm {saved} cho # lượt gọi này (giảm {percent}%)}}",
+      "TOTAL": "{count, plural, other {Đã tính {total} cho # lượt gọi này}}",
+      "EMPTY": "Giá được tải từ danh mục trực tiếp."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "Xem hướng dẫn",
@@ -105,7 +136,7 @@
         "TITLE": "Ứng dụng chat nhân vật",
         "DESCRIPTION": "Kết nối {appName} làm reverse proxy bên thứ nhất trong ứng dụng chat nhân vật yêu thích của bạn. Một URL, một khóa, mọi mô hình."
       },
-      "PICK_TITLE": "Chọn ứng dụng khách bạn thực sự đang dùng.",
+      "PICK_TITLE": "Dùng được với ứng dụng của bạn.",
       "PICK_DESC": "{appName} hoạt động như một API tùy chỉnh tương thích OpenAI trên các tác nhân lập trình, ứng dụng chat nhân vật, ứng dụng chat AI và công cụ CLI."
     },
     "PRICING": {
@@ -180,8 +211,8 @@
     },
     "HOW_IT_WORKS": {
       "LABEL": "Bắt đầu",
-      "TITLE": "Ba bước.",
-      "SUBTITLE": "Từ con số 0 đến request đầu tiên.",
+      "TITLE": "Dành cho nhà phát triển:",
+      "SUBTITLE": "từ đăng ký đến yêu cầu đầu tiên.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Đăng ký",
       "STEP1_DESC": "Tạo tài khoản trong chưa tới một phút. Không cần thẻ để bắt đầu.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "Vừa là bộ định tuyến mô hình, vừa là ứng dụng chat web dùng ngay.",
+      "SUBTITLE": "Trò chuyện, so sánh và thử mọi mô hình hàng đầu ngay trong trình duyệt, không cài đặt, không chờ đợi.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

@@ -5,8 +5,10 @@ import {
 } from "@/lib/api/multimodal-cover";
 import { resolveModelPricing } from "@/lib/api/pricing";
 import {
-  GALLERY_MULTIMODAL_MAX,
+  GALLERY_ROW_MAX,
+  mediaTag,
   selectGallery,
+  textTag,
   verifiedSavingsPct,
   type GalleryModel,
 } from "./model-gallery";
@@ -154,29 +156,29 @@ const CATALOG: GalleryModel[] = [
   }),
 ];
 
-describe("home gallery: multimodal row", () => {
-  const { multimodal } = selectGallery(CATALOG);
+describe("home gallery v2.4: video & image row", () => {
+  const { media } = selectGallery(CATALOG);
 
-  test("capped at four, own artwork first, one per modality then new pairs", () => {
-    expect(multimodal).toHaveLength(GALLERY_MULTIMODAL_MAX);
-    expect(multimodal.map((c) => c.model.model_name)).toEqual([
+  test("up to six, video and image in turn, new vendors first, never audio", () => {
+    expect(media).toHaveLength(GALLERY_ROW_MAX);
+    expect(media.map((c) => [c.model.model_name, c.modality])).toEqual([
       // video: no video has artwork, so the newest one
-      "kling-v3",
+      ["kling-v3", "video"],
       // image: artwork first, newest, from a vendor not shown yet
-      "gemini-3-pro-image",
-      // audio
-      "gpt-audio-2",
-      // then the newest unseen vendor x modality with artwork
-      "gpt-image-2",
+      ["gemini-3-pro-image", "image"],
+      // then an unseen vendor x modality pair for each modality
+      ["veo-3.1", "video"],
+      ["gpt-image-2", "image"],
+      ["doubao-seedream-5-5-261028", "image"],
+      // then whatever is left
+      ["gemini-2-image", "image"],
     ]);
-    expect(new Set(multimodal.map((c) => c.modality))).toEqual(
-      new Set(["video", "image", "audio"]),
-    );
-    expect(new Set(multimodal.map((c) => c.model.vendor)).size).toBe(3);
+    expect(media.map((c) => c.model.model_name)).not.toContain("gpt-audio-2");
+    for (const c of media) expect(["video", "image"]).toContain(c.modality);
   });
 
   test("no two cards ever show the same picture (spec v2.3 §6.9)", () => {
-    const pictures = multimodal.map(({ model: m, modality }) => {
+    const pictures = media.map(({ model: m, modality }) => {
       const cover = resolveMultimodalCover(m.model_name, modality);
       return cover.kind === "raster"
         ? cover.webp
@@ -186,7 +188,7 @@ describe("home gallery: multimodal row", () => {
   });
 
   test("'Unknown' vendors are resolved from the id before anything renders", () => {
-    const { multimodal: picked } = selectGallery(
+    const { media: picked } = selectGallery(
       CATALOG.filter((m) =>
         ["doubao-seedream-5-5-261028", "veo-3.1"].includes(m.model_name),
       ),
@@ -197,54 +199,48 @@ describe("home gallery: multimodal row", () => {
     ]);
   });
 
-  test("without artwork it falls back to unseen vendor x modality pairs", () => {
-    const { multimodal: only } = selectGallery([
-      model({
-        model_name: "kling-v3",
-        vendor: "Kling",
-        type: "video",
-        is_fixed_price: true,
-        fixed_price: 0.3,
-        release_ts: 2,
-      }),
-      model({
-        model_name: "kling-v2",
-        vendor: "Kling",
-        type: "video",
-        is_fixed_price: true,
-        fixed_price: 0.2,
-        release_ts: 1,
-      }),
-      model({
-        model_name: "flux-2",
-        vendor: "Black Forest Labs",
-        type: "image",
-        is_fixed_price: true,
-        fixed_price: 0.05,
-        release_ts: 1,
-      }),
-    ]);
-    expect(only.map((c) => c.model.model_name)).toEqual(["kling-v3", "flux-2"]);
+  test("free and unpriced models never appear", () => {
+    const names = media.map((c) => c.model.model_name);
+    expect(names).not.toContain("free-image:free");
   });
 
-  test("free and unpriced models never appear", () => {
-    const names = selectGallery(CATALOG).multimodal.map(
-      (c) => c.model.model_name,
+  test("each card's one-line tag is read off the model (≤ 3 lines per card)", () => {
+    expect(
+      Object.fromEntries(media.map((c) => [c.model.model_name, c.tag])),
+    ).toEqual({
+      "kling-v3": "HOME.GALLERY.TAG.CINEMA_VIDEO",
+      "gemini-3-pro-image": "HOME.GALLERY.TAG.NATIVE_IMAGE",
+      "veo-3.1": "HOME.GALLERY.TAG.CINEMA_VIDEO",
+      "gpt-image-2": "HOME.GALLERY.TAG.NATIVE_IMAGE",
+      "doubao-seedream-5-5-261028": "HOME.GALLERY.TAG.IMAGE_GEN",
+      "gemini-2-image": "HOME.GALLERY.TAG.NATIVE_IMAGE",
+    });
+    expect(mediaTag(model({ model_name: "wan-2.5-i2v" }), "video")).toBe(
+      "HOME.GALLERY.TAG.IMAGE_TO_VIDEO",
     );
-    expect(names).not.toContain("free-image:free");
+    expect(
+      mediaTag(
+        model({ model_name: "flux-kontext-edit", type: "image" }),
+        "image",
+      ),
+    ).toBe("HOME.GALLERY.TAG.IMAGE_EDIT");
   });
 });
 
-describe("home gallery: flagship text row", () => {
+describe("home gallery v2.4: flagship text row", () => {
   const { text } = selectGallery(CATALOG);
 
-  test("one flagship per vendor: Claude, GPT, Gemini, DeepSeek", () => {
+  test("one flagship per coloured vendor, then other vendors, then runners-up, six at most", () => {
     expect(text.map((t) => [t.model.model_name, t.tint])).toEqual([
       ["claude-opus-5", "anthropic"],
       ["gpt-6", "openai"],
       ["gemini-3-pro", "google"],
       ["deepseek-v4", "deepseek"],
+      // a vendor without a colour of its own takes the accent
+      ["qwen-4", "accent"],
+      ["claude-sonnet-5", "anthropic"],
     ]);
+    expect(text.length).toBeLessThanOrEqual(GALLERY_ROW_MAX);
   });
 
   test("a light tier never beats the full model, however new", () => {
@@ -259,26 +255,47 @@ describe("home gallery: flagship text row", () => {
         (m) => !m.model_name.startsWith("deepseek-v4") || m.is_free,
       ),
     );
-    expect(partial.map((t) => t.tint)).toEqual([
-      "anthropic",
-      "openai",
-      "google",
+    expect(partial.map((t) => t.model.vendor)).not.toContain("DeepSeek");
+    expect(partial.map((t) => t.model.model_name)).not.toContain(
+      "deepseek-v4:free",
+    );
+  });
+
+  test("audience tags come from tier, vendor and the reasoning flag", () => {
+    expect(text.map((t) => t.tag)).toEqual([
+      "HOME.GALLERY.TAG.CLAUDE_CODE",
+      "HOME.GALLERY.TAG.CODEX",
+      "HOME.GALLERY.TAG.LONG_CONTEXT",
+      "HOME.GALLERY.TAG.VALUE_REASONING",
+      "HOME.GALLERY.TAG.GENERAL",
+      "HOME.GALLERY.TAG.CLAUDE_CODE",
     ]);
+    expect(
+      textTag(model({ model_name: "claude-haiku-5", vendor: "Anthropic" })),
+    ).toBe("HOME.GALLERY.TAG.FAST");
+    expect(textTag(model({ model_name: "o5-pro", vendor: "OpenAI" }))).toBe(
+      "HOME.GALLERY.TAG.REASONING",
+    );
+    expect(
+      textTag(
+        model({
+          model_name: "kimi-k3",
+          vendor: "Moonshot",
+          metadata: { isReasoning: true, releaseTs: 0 },
+        }),
+      ),
+    ).toBe("HOME.GALLERY.TAG.REASONING");
   });
 });
 
 describe("home gallery: determinism and empty catalog", () => {
   test("input order does not change the pick (server and client agree)", () => {
     const reversed = selectGallery([...CATALOG].reverse());
-    const names = (s: ReturnType<typeof selectGallery>) => [
-      ...s.multimodal.map((c) => c.model.model_name),
-      ...s.text.map((c) => c.model.model_name),
-    ];
-    expect(names(reversed)).toEqual(names(selectGallery(CATALOG)));
+    expect(reversed).toEqual(selectGallery(CATALOG));
   });
 
   test("an empty catalog selects nothing", () => {
-    expect(selectGallery([])).toEqual({ multimodal: [], text: [] });
+    expect(selectGallery([])).toEqual({ text: [], media: [] });
   });
 });
 

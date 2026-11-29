@@ -12,11 +12,31 @@ export const Home: React.FC = () => {
   return (
     <div className="wanmo-matrix-home relative">
       {/* Server-rendered so the matrix backdrop is in the first paint; only
-          the rain itself waits for the lazy canvas chunk. */}
+          the rain itself waits for the lazy canvas chunk. Light mode shows
+          the metallic ribbons instead of rain (v2.4 §12): the canvas is
+          display:none there and never starts its loop, and the ribbons are
+          display:none in dark, where loading="lazy" keeps them unfetched. */}
       <div
         aria-hidden
         className="matrix-backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
+        <picture className="matrix-ribbons absolute inset-0 dark:hidden">
+          <source
+            srcSet="/images/home/light-metallic-ribbons.avif"
+            type="image/avif"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static decorative backdrop; next/image would add an optimizer round trip for one fixed asset */}
+          <img
+            src="/images/home/light-metallic-ribbons.webp"
+            alt=""
+            aria-hidden="true"
+            width={1376}
+            height={768}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </picture>
         <MatrixRainCanvasLazy />
         <div className="matrix-veil absolute inset-0" />
       </div>

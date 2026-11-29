@@ -491,7 +491,7 @@ mjx-container[display="true"] {
    1. Light: official Modular Wan blue (#005efa) on a crisp #f7faff canvas
       with deep navy (#031846) text and wordmark, rain kept faint (0.06).
    2. Dark: Matrix phosphor green (#00ff88 / #10b981) on obsidian-emerald
-      (#030806 / #050c08), green rain clearly visible (0.18).
+      (#030806 / #050c08), green rain clearly visible (0.24, v2.4 §11).
    There is no separate palette switcher; the theme toggle is the only knob.
    ========================================================================== */
 /* Official Modular Wan mark (public/images/logo/*.svg): mark-blue.svg on
@@ -511,6 +511,18 @@ html.dark .wanmo-logo-dark {
 
 html.dark .wanmo-brand-wordmark {
   color: #ffffff;
+}
+
+/* Two-tone wordmark (spec v2.4 §9): WAN follows the ink above, MO is the
+   brand blue on light and the Matrix phosphor green on dark. Literal values,
+   like the ink, so the lockup reads the same outside the public shell
+   (app sidebar, auth pages). */
+.wanmo-wordmark-mo {
+  fill: #005efa;
+}
+
+html.dark .wanmo-wordmark-mo {
+  fill: #00ff88;
 }
 
 /* Light: Modular Wan blue */
@@ -570,6 +582,20 @@ html.dark .wanmo-brand-wordmark {
   --wm-mod-image: #b0268f;
   --wm-mod-video: #b45309;
   --wm-mod-audio: #0e7c74;
+  /* Client category colours (v2.4 §6), the four path cards on home. AA as
+     text on --card. */
+  --wm-cat-coding: #1d63d8;
+  --wm-cat-roleplay: #b0268f;
+  --wm-cat-general: #0b7a64;
+  --wm-cat-cli: #b45309;
+  /* Live status (v2.4 §2): the hero card's dot and "Live" label. */
+  --wm-live: #0f7b4f;
+  /* Receipt printer (v2.4 §4): thermal paper, its edge line, the bezel. */
+  --wm-paper: #fffefb;
+  --wm-paper-edge: #cbd8ee;
+  --wm-paper-rule: rgb(3 24 70 / 0.24);
+  --wm-printer: #0b1630;
+  --wm-printer-lip: #2a3a5c;
 
   --mx-accent: #005efa;
   --mx-ink: #004ac7;
@@ -580,7 +606,6 @@ html.dark .wanmo-brand-wordmark {
   --mx-dot: rgb(3 24 70 / 0.1);
   --mx-aura: rgb(0 94 250 / 0.09);
   --mx-bar: #e8effa;
-  --mx-rain: 0.06;
 
   color: var(--foreground);
 }
@@ -637,6 +662,16 @@ html.dark .wanmo-brand-wordmark {
   --wm-mod-image: #f07ad8;
   --wm-mod-video: #fbb04a;
   --wm-mod-audio: #3ee0c8;
+  --wm-cat-coding: #6aa8ff;
+  --wm-cat-roleplay: #f07ad8;
+  --wm-cat-general: #34d6b0;
+  --wm-cat-cli: #fbb04a;
+  --wm-live: #00ff88;
+  --wm-paper: #07110b;
+  --wm-paper-edge: rgb(0 255 136 / 0.3);
+  --wm-paper-rule: rgb(0 255 136 / 0.26);
+  --wm-printer: #000000;
+  --wm-printer-lip: #14281c;
 
   --mx-accent: #00ff88;
   --mx-ink: #34d399;
@@ -648,7 +683,13 @@ html.dark .wanmo-brand-wordmark {
   --mx-scan: rgb(0 255 136 / 0.02);
   --mx-aura: rgb(0 255 136 / 0.08);
   --mx-bar: rgb(52 211 153 / 0.07);
-  --mx-rain: 0.12;
+  /* v2.4 §11: fine phosphor hairline on the home's core surfaces. */
+  --mx-phosphor: rgb(0 255 136 / 0.26);
+  --mx-phosphor-glow: rgb(0 255 136 / 0.42);
+  /* v2.4 §11: the rain reads at first glance (0.30-0.36 band), with
+     per-column depth in the canvas (matrix-rain-canvas.tsx). Dark only: light
+     mode shows the metallic ribbons instead (v2.4 §12). */
+  --mx-rain: 0.34;
 }
 
 /* Fixed backdrop behind every section: matrix colour, a dot lattice and a
@@ -682,21 +723,81 @@ html.dark .wanmo-brand-wordmark {
   );
 }
 
-/* The rain fades in once the canvas has drawn, and stays this quiet. */
+/* The rain is dark only (v2.4 §12) and fades in once the canvas has drawn.
+   In light mode it stays display:none and the canvas never starts its loop. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas {
+  display: none;
   opacity: 0;
   transition: opacity 1.4s ease-out;
+}
+
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas {
+  display: block;
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas[data-ready="true"] {
   opacity: var(--mx-rain);
 }
 
-/* Pulls the rain back toward the page colour at the edges and the foot. */
+/* Light only (v2.4 §12): blue, ice-silver and champagne-gold metallic
+   ribbons on an ice-white field with no dark pixel. Multiply over #f7faff
+   keeps the field white, and the feathered mask melts the raster's edges
+   into the page so no rectangle ever shows. A very slow breath, off for
+   reduced motion. Hidden in dark (dark:hidden in home.tsx). */
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons {
+  opacity: 0.76;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 56% 46%,
+    #000 52%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 56% 46%,
+    #000 52%,
+    transparent 100%
+  );
+  transform-origin: 60% 45%;
+  animation: wm-ribbon-breathe 32s ease-in-out infinite alternate;
+}
+
+@keyframes wm-ribbon-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.035) translate3d(-0.6%, -0.5%, 0);
+  }
+}
+
+/* Light: a page-colour wash toward the upper left keeps the H1 and subtitle
+   crisp over the ribbons, plus a soft foot. Dark: the rain stays vivid at
+   the edges and margins (v2.4 §11), the veil only takes a light edge off;
+   the hero copy has its own pool (.hero-copy::before) and cards are solid
+   --card. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
   background-image:
-    linear-gradient(to bottom, transparent 70%, var(--background) 100%),
-    radial-gradient(ellipse at center, transparent 30%, var(--background) 115%);
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--background) 62%, transparent) 0%,
+      color-mix(in srgb, var(--background) 34%, transparent) 40%,
+      transparent 66%
+    ),
+    linear-gradient(to bottom, transparent 72%, var(--background) 100%);
+}
+
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 80%,
+      color-mix(in srgb, var(--background) 70%, transparent) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      color-mix(in srgb, var(--background) 55%, transparent) 135%
+    );
 }
 
 /* Section seam: a hairline that fades out toward both edges. */
@@ -731,14 +832,15 @@ html.dark .wanmo-brand-wordmark {
   color: var(--mx-ink);
 }
 
-/* The hero's second title line ("One route."). Accent only; the dark theme
-   adds the one glow the charter allows (2.3), never the light theme. */
+/* The hero's rotating second title line (v2.4 §1, ScrambleRotate). Accent
+   only; the dark theme adds the one text glow on the page, a little stronger
+   since v2.4 §11, never the light theme. */
 :is(.wanmo-shell, .wanmo-matrix-home) .hero-accent {
   color: var(--mx-accent);
 }
 
 .dark :is(.wanmo-shell, .wanmo-matrix-home) .hero-accent {
-  text-shadow: 0 0 16px rgb(0 255 136 / 0.25);
+  text-shadow: 0 0 18px rgb(0 255 136 / 0.38);
 }
 
 /* Dark only: a soft page-colour pool behind the hero copy, so the rain stays
@@ -817,7 +919,8 @@ html.dark .wanmo-brand-wordmark {
 }
 
 /* Primary action: solid accent, dark text on green in the dark theme. No
-   glow and no lift, only a colour change on hover. */
+   lift, a colour change on hover; the dark theme adds a soft phosphor halo
+   (v2.4 §11) so #00ff88 reads as lit, not flat. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
   border: 1px solid var(--mx-accent);
   border-radius: var(--radius);
@@ -831,6 +934,10 @@ html.dark .wanmo-brand-wordmark {
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta:hover {
   border-color: var(--mx-cta-hover);
   background-color: var(--mx-cta-hover);
+}
+
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
+  box-shadow: 0 8px 28px -12px var(--mx-phosphor-glow);
 }
 
 /* Secondary action: 1px --border outline, foreground text, no fill. */
@@ -917,6 +1024,18 @@ html.dark .wanmo-brand-wordmark {
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-audio {
   --wm-tint: var(--wm-mod-audio);
 }
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-coding {
+  --wm-tint: var(--wm-cat-coding);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-roleplay {
+  --wm-tint: var(--wm-cat-roleplay);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-general {
+  --wm-tint: var(--wm-cat-general);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-cli {
+  --wm-tint: var(--wm-cat-cli);
+}
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-tint-accent {
   --wm-tint: var(--mx-accent);
 }
@@ -963,27 +1082,70 @@ html.dark .wanmo-brand-wordmark {
   box-shadow: inset 0 2px 0 var(--wm-tint, var(--mx-accent));
 }
 
-/* Hero live card: a hairline in the three protocol colours across the top. */
-:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-card {
-  position: relative;
-}
-:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px -1px auto;
-  height: 2px;
-  background-image: linear-gradient(
-    90deg,
-    var(--wm-vendor-openai),
-    var(--wm-vendor-anthropic) 50%,
-    var(--wm-vendor-google)
+/* Client category path card (v2.4 §6): the tinted hairline is stronger than
+   a plain .wm-glow rest state; the top bar (.wm-bar) stays on hover. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-cat-card {
+  border-color: color-mix(
+    in srgb,
+    var(--wm-tint, var(--mx-accent)) 38%,
+    var(--border)
   );
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-cat-card:is(:hover, :focus-visible) {
+  box-shadow:
+    inset 0 2px 0 var(--wm-tint, var(--mx-accent)),
+    0 10px 28px -16px
+      color-mix(in srgb, var(--wm-tint, var(--mx-accent)) 70%, transparent);
+}
+
+/* Phosphor (v2.4 §11), dark only: a fine #00ff88 hairline and a faint halo on
+   the home's core surfaces (live card, receipt, client cards, showcase
+   cards). A tinted .wm-glow card still lights up in its own colour on hover,
+   with the green halo underneath. */
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .wm-phosphor {
+  border-color: var(--mx-phosphor);
+  box-shadow: 0 0 32px -20px var(--mx-phosphor-glow);
+}
+.dark
+  :is(.wanmo-shell, .wanmo-matrix-home)
+  .wm-phosphor:not(.wm-glow):is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--mx-accent) 55%, transparent);
+  box-shadow: 0 0 36px -14px var(--mx-phosphor-glow);
+}
+.dark
+  :is(.wanmo-shell, .wanmo-matrix-home)
+  .wm-glow.wm-phosphor:is(:hover, :focus-visible, :focus-within) {
+  border-color: color-mix(
+    in srgb,
+    var(--wm-tint, var(--mx-accent)) 70%,
+    transparent
+  );
+  box-shadow:
+    0 10px 28px -16px
+      color-mix(in srgb, var(--wm-tint, var(--mx-accent)) 70%, transparent),
+    0 0 30px -14px var(--mx-phosphor-glow);
+}
+
+/* Hero live card (v2.4 §2): the 1px rules between the tiers glow faintly
+   green in the dark theme too. */
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .wm-stats-panel,
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .wm-stats-panel > .bg-border {
+  background-color: color-mix(in srgb, var(--mx-accent) 16%, var(--card));
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-dot {
+  --wm-pulse: var(--wm-live);
+  background-color: var(--wm-live);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-text {
+  color: var(--wm-live);
 }
 
 /* The live dot breathes a soft ring (v2.3 restores motion here only). */
 @keyframes wm-live-pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mx-accent) 55%, transparent);
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--wm-pulse, var(--mx-accent)) 55%, transparent);
   }
   70%,
   100% {
@@ -993,6 +1155,135 @@ html.dark .wanmo-brand-wordmark {
 
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
   animation: wm-live-pulse 2s ease-out infinite;
+}
+
+/* Receipt printer (v2.4 §4, call-receipt-printer.tsx). A dark bezel with a
+   recessed slit, thermal paper feeding out from under it, dashed rules and a
+   serrated tear-off edge drawn by a conic gradient (crisp at any width, in
+   both themes, no image). One row is 3.5rem, so a feed step is one row. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-printer-slot {
+  position: relative;
+  z-index: 2;
+  height: 1.25rem;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background-image: linear-gradient(
+    to bottom,
+    var(--wm-printer-lip),
+    var(--wm-printer)
+  );
+  box-shadow: 0 8px 12px -8px rgb(0 0 0 / 0.45);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-printer-slit {
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0.3rem;
+  height: 3px;
+  background-color: rgb(0 0 0 / 0.9);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.9),
+    0 1px 0 rgb(255 255 255 / 0.12);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-printer-led {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  top: 0.3rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--wm-live);
+  box-shadow: 0 0 6px var(--wm-live);
+  transition: opacity 0.3s ease;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-printer[data-paused] .wm-printer-led {
+  opacity: 0.35;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt {
+  z-index: 1;
+  margin-top: -0.25rem;
+  margin-bottom: 0.5rem;
+  border-inline: 1px solid var(--wm-paper-edge);
+  background-color: var(--wm-paper);
+  /* The paper comes out of the dark slot: a short shade at its top. */
+  background-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.16),
+    transparent 0.9rem
+  );
+  filter: drop-shadow(0 1px 0 var(--wm-paper-edge))
+    drop-shadow(0 12px 14px rgb(3 24 70 / 0.1));
+}
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt.wm-phosphor {
+  box-shadow: none;
+  filter: drop-shadow(0 1px 0 var(--wm-paper-edge))
+    drop-shadow(0 0 14px rgb(0 255 136 / 0.12));
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-edge {
+  position: absolute;
+  inset-inline: -1px;
+  top: 100%;
+  height: 0.5rem;
+  background: conic-gradient(
+      from -45deg at bottom,
+      var(--wm-paper) 90deg,
+      transparent 0
+    )
+    0 0 / 1rem 0.5rem repeat-x;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-rule {
+  border-top: 1px dashed var(--wm-paper-rule);
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-row {
+  height: 3.5rem;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-row + .wm-receipt-row {
+  border-top: 1px dotted
+    color-mix(in srgb, var(--wm-paper-rule) 70%, transparent);
+}
+@keyframes wm-receipt-feed {
+  from {
+    transform: translateY(-3.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes wm-receipt-ink {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 1;
+  }
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-feed[data-feed] {
+  animation: wm-receipt-feed 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+:is(.wanmo-shell, .wanmo-matrix-home)
+  .wm-receipt-feed[data-feed]
+  > :first-child {
+  animation: wm-receipt-ink 1.4s ease-out both;
+}
+
+/* Model showcase (v2.4 §5, model-gallery-section.tsx). The scroll-snap track
+   hides its scrollbar (Prev / Next and the progress segments replace it);
+   the lit segments are the cards on screen. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-showcase-track {
+  scrollbar-width: none;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-showcase-track::-webkit-scrollbar {
+  display: none;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-showcase-seg-on {
+  background-color: var(--mx-accent);
+}
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .wm-showcase-seg-on {
+  box-shadow: 0 0 8px var(--mx-phosphor-glow);
+}
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .wm-showcase-emblem {
+  border-color: var(--mx-phosphor);
+  box-shadow: 0 0 28px -12px var(--mx-phosphor-glow);
 }
 
 /* Hero client band (hero-client-strip.tsx). The track holds the list twice,
@@ -1033,6 +1324,13 @@ html.dark .wanmo-brand-wordmark {
   animation: wm-client-drift 45s linear infinite;
 }
 
+/* v2.4 §10: the second row drifts the other way, a little slower, so the
+   two rows never line up. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-client-track[data-reverse] {
+  animation-direction: reverse;
+  animation-duration: 52s;
+}
+
 :is(.wanmo-shell, .wanmo-matrix-home)
   .wm-client-marquee:is(:hover, :focus-within)
   .wm-client-track {
@@ -1065,6 +1363,9 @@ html.dark .wanmo-brand-wordmark {
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
   }
+  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons {
+    animation: none;
+  }
   :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
     animation: none;
   }
@@ -1087,6 +1388,15 @@ html.dark .wanmo-brand-wordmark {
   }
   :is(.wanmo-shell, .wanmo-matrix-home) .wm-glow {
     transition: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-feed[data-feed],
+  :is(.wanmo-shell, .wanmo-matrix-home)
+    .wm-receipt-feed[data-feed]
+    > :first-child {
+    animation: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-showcase-track {
+    scroll-behavior: auto;
   }
 }
 

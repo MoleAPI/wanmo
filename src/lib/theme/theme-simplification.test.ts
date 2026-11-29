@@ -56,7 +56,8 @@ describe("one light/dark theme, no palette switcher", () => {
     expect(light).toContain("--primary: #005efa;");
     expect(light).toContain("--foreground: #031846;");
     expect(light).toContain("--background: #f7faff;");
-    expect(light).toContain("--mx-rain: 0.06;");
+    // v2.4 §12: no rain in light mode, the metallic ribbons replace it.
+    expect(light).not.toContain("--mx-rain");
   });
 
   test("dark shell is Matrix phosphor green on obsidian", () => {
@@ -64,7 +65,9 @@ describe("one light/dark theme, no palette switcher", () => {
     expect(dark).toContain("--primary: #00ff88;");
     expect(dark).toContain("--background: #030806;");
     expect(dark).toContain("--card: #050c08;");
-    expect(dark).toContain("--mx-rain: 0.12;");
+    // v2.4 §11: the rain reads at first glance, inside the 0.30-0.36 band.
+    expect(dark).toContain("--mx-rain: 0.34;");
+    expect(dark).toContain("--mx-phosphor: rgb(0 255 136 / 0.26);");
   });
 
   test("both shells keep the status and tier tokens", () => {
@@ -98,10 +101,10 @@ describe("one light/dark theme, no palette switcher", () => {
     expect(css).toContain("html.dark .wanmo-logo-dark");
   });
 
-  test("rain is blue in light mode and phosphor green in dark mode", () => {
-    expect(RAIN_PALETTES.light.trail).toContain("#005efa");
+  test("rain is dark only: phosphor green with near-white heads", () => {
+    expect(Object.keys(RAIN_PALETTES)).toEqual(["dark"]);
     expect(RAIN_PALETTES.dark.trail).toContain("#00ff88");
-    // Softened for critic v2: a mint head, not a near-white one.
-    expect(RAIN_PALETTES.dark.head).toBe("#a7f3d0");
+    // v2.4 §11: crisp phosphor near-white heads.
+    expect(RAIN_PALETTES.dark.head).toBe("#e6fff2");
   });
 });

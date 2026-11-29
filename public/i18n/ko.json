@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "모든 모델을,",
+      "TITLE_LINE1": "모델은 하나로,",
+      "TITLE_ROTATE": "코드 작성.,에이전트 실행.,이미지와 영상.,프로덕션까지.",
       "SUBTITLE": "<product></product>도, 프로덕션 코드도 키 하나로.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "모든 AI 모델을 위한 하나의 API 키, 무료 모델 포함",
-      "TITLE_END": "하나의 경로로.",
       "CTA_WORKSPACE": "온라인 체험",
       "CTA_MODELS": "모델 보기",
       "TAGLINE": "{modelCount}+ 최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "모델과 실시간 가격",
-      "SUBTITLE": "이미지·영상·오디오 모델과 최신 텍스트 모델을 오늘 실제 결제 가격으로 보여 줍니다.",
+      "SUBTITLE": "최신 텍스트 플래그십과 인기 영상·이미지 모델을 지금 결제하는 가격으로 보여 줍니다.",
       "BROWSE_ALL": "{modelCount}+ 모델 모두 보기",
       "BROWSE_ALL_COLD": "모든 모델 보기",
-      "SAVE": "{pct}% 절약"
+      "SAVE": "{pct}% 절약",
+      "ROW_TEXT": "최신 텍스트 모델",
+      "ROW_MEDIA": "영상·이미지 모델",
+      "PREV": "이전 모델",
+      "NEXT": "다음 모델",
+      "GO_TO": "{index}번째 모델로 이동",
+      "CAROUSEL": "캐러셀",
+      "SLIDE": "슬라이드",
+      "SLIDE_OF": "{total}개 중 {index}번째",
+      "TAG": {
+        "FAST": "빠르고 가벼운 일상 작업",
+        "CLAUDE_CODE": "Claude Code 설계·코딩 주력",
+        "CODEX": "Codex와 에이전트 작업 주력",
+        "REASONING": "깊은 추론과 수학",
+        "VALUE_REASONING": "저비용 장문 추론",
+        "LONG_CONTEXT": "긴 컨텍스트 멀티모달 이해",
+        "GENERAL": "일반 대화와 글쓰기",
+        "CINEMA_VIDEO": "영화 같은 텍스트-영상 생성",
+        "IMAGE_TO_VIDEO": "정지 이미지를 영상으로",
+        "NATIVE_IMAGE": "네이티브 멀티모달 이미지 생성",
+        "IMAGE_EDIT": "정밀한 이미지 편집",
+        "IMAGE_GEN": "고품질 텍스트-이미지 생성"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "빠른 연결",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "처리한 토큰",
         "REQUESTS": "요청 수",
         "TOKENS_MIN": "토큰 / 분",
+        "LIVE": "실시간",
         "STATUS_LABEL": "서비스 상태 보기"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "실시간 호출 영수증 · 공개 요금 기준 추정",
+      "TOKENS": "입력 {input} · 출력 {output}",
+      "OFFICIAL": "공식 정가",
+      "SAVED": "{count, plural, other {이 #건에서 {saved} 절약 ({percent}% 할인)}}",
+      "TOTAL": "{count, plural, other {이 #건 청구액 {total}}}",
+      "EMPTY": "요금은 실시간 모델 목록에서 불러옵니다."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "가이드 보기",
@@ -105,13 +136,13 @@
         "TITLE": "캐릭터 채팅 클라이언트",
         "DESCRIPTION": "{appName}을(를) 좋아하는 캐릭터 채팅 클라이언트에 퍼스트파티 리버스 프록시로 연결하세요. 하나의 URL, 하나의 키, 모든 모델."
       },
-      "PICK_TITLE": "실제로 사용하는 클라이언트를 선택하세요。",
+      "PICK_TITLE": "쓰던 클라이언트 그대로 연결하세요.",
       "PICK_DESC": "{appName}은(는) 코딩 에이전트, 캐릭터 채팅 클라이언트, AI 채팅 클라이언트, CLI 도구 전반에서 커스텀 OpenAI 호환 API로 작동합니다."
     },
     "HOW_IT_WORKS": {
       "LABEL": "시작하기",
-      "TITLE": "세 단계.",
-      "SUBTITLE": "처음부터 첫 요청까지.",
+      "TITLE": "개발자를 위한 빠른 연결:",
+      "SUBTITLE": "가입부터 첫 요청까지.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "회원가입",
       "STEP1_DESC": "1분도 안 되어 계정을 만드세요. 시작에 신용카드가 필요 없습니다.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "모델 라우터이자, 바로 쓰는 웹 채팅 클라이언트입니다.",
+      "SUBTITLE": "브라우저에서 바로 최신 모델을 바꿔 가며 대화하고 비교하고 테스트하세요. 설치도 대기도 없습니다.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

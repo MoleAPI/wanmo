@@ -76,14 +76,18 @@ describe("SEO / home keys", () => {
     });
   }
 
-  test("the restored headlines are back", () => {
+  test("v2.4 §6/§8 headlines: short client line, quickstart addressed to developers", () => {
     expect(en.get("HOME.INTEGRATION.PICK_TITLE")).toBe(
-      "Pick the client you are actually using.",
+      "Works with your clients.",
     );
     const home = new Map(leaves(load("en")));
-    expect(home.get("HOME.HOW_IT_WORKS.TITLE")).toBe("Three steps.");
+    expect(home.get("HOME.HOW_IT_WORKS.TITLE")).toBe("For developers:");
     expect(home.get("HOME.HOW_IT_WORKS.SUBTITLE")).toBe(
-      "From zero to first request.",
+      "from sign-up to your first request.",
     );
+    const zh = new Map(leaves(load("zh-CN")));
+    expect(zh.get("HOME.INTEGRATION.PICK_TITLE")).toBe("兼容你常用的客户端");
+    expect(zh.get("HOME.HOW_IT_WORKS.TITLE")).toBe("给开发者的极速接入：");
+    expect(zh.get("HOME.HOW_IT_WORKS.SUBTITLE")).toBe("从注册到首个请求。");
   });
 });

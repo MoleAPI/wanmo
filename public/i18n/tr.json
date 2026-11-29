@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "Tüm modeller.",
+      "TITLE_LINE1": "TEK ÇATI:",
+      "TITLE_ROTATE": "KOD.,AJANLAR.,MEDYA.,MODELLER.",
       "SUBTITLE": "<product></product> ve üretim kodunuz için tek anahtar.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "Tüm yapay zeka modelleri için tek API anahtarı, ücretsiz modeller dahil",
-      "TITLE_END": "Tek rota.",
       "CTA_WORKSPACE": "Çevrimiçi dene",
       "CTA_MODELS": "Modelleri incele",
       "TAGLINE": "{modelCount}+ öncü model · Yerel protokoller · Resmî modeller, sulandırılmadan · Otomatik yük devretme",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "Modeller ve güncel fiyatlar",
-      "SUBTITLE": "Görsel, video ve ses modelleri öncü metin modelleriyle yan yana, bugün ödediğiniz fiyatla.",
+      "SUBTITLE": "Öncü metin modelleri ve popüler video ile görsel modelleri, bugün ödediğin fiyatla.",
       "BROWSE_ALL": "{modelCount}+ modelin tümüne göz atın",
       "BROWSE_ALL_COLD": "Tüm modellere göz atın",
-      "SAVE": "%{pct} tasarruf"
+      "SAVE": "%{pct} tasarruf",
+      "ROW_TEXT": "Öncü metin modelleri",
+      "ROW_MEDIA": "Video ve görsel modelleri",
+      "PREV": "Önceki modeller",
+      "NEXT": "Sonraki modeller",
+      "GO_TO": "{index}. modele git",
+      "CAROUSEL": "karusel",
+      "SLIDE": "slayt",
+      "SLIDE_OF": "{index} / {total}",
+      "TAG": {
+        "FAST": "Günlük işler için hızlı ve hafif",
+        "CLAUDE_CODE": "Claude Code için ilk tercih",
+        "CODEX": "Codex ve ajanların gücü",
+        "REASONING": "Derin akıl yürütme ve matematik",
+        "VALUE_REASONING": "Uzun bağlamda düşük maliyetli akıl yürütme",
+        "LONG_CONTEXT": "Uzun bağlamda çok kipli anlama",
+        "GENERAL": "Genel sohbet ve yazı",
+        "CINEMA_VIDEO": "Sinema kalitesinde metinden videoya",
+        "IMAGE_TO_VIDEO": "Durağan görselleri hareketlendirir",
+        "NATIVE_IMAGE": "Yerel çok kipli görsel üretimi",
+        "IMAGE_EDIT": "Hassas görsel düzenleme",
+        "IMAGE_GEN": "Yüksek kaliteli metinden görsele"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "Hızlı bağlantı",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "Sunulan Tokenler",
         "REQUESTS": "İstekler",
         "TOKENS_MIN": "Token / dk",
+        "LIVE": "Canlı",
         "STATUS_LABEL": "Hizmet durumunu görüntüle"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "Canlı çağrı fişi · herkese açık fiyatlarla tahmini",
+      "TOKENS": "{input} giriş · {output} çıkış",
+      "OFFICIAL": "Resmi liste fiyatı",
+      "SAVED": "{count, plural, other {Bu # çağrıda {saved} tasarruf (%{percent} daha ucuz)}}",
+      "TOTAL": "{count, plural, other {Bu # çağrı için {total} ücretlendirildi}}",
+      "EMPTY": "Fiyatlar canlı katalogdan yüklenir."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "Kılavuzu Görüntüle",
@@ -105,13 +136,13 @@
         "TITLE": "Karakter sohbet istemcileri",
         "DESCRIPTION": "{appName}'i favori karakter sohbet istemcinize birinci taraf ters proxy olarak bağlayın. Tek URL, tek anahtar, tüm modeller."
       },
-      "PICK_TITLE": "Gerçekten kullandığınız istemciyi seçin.",
+      "PICK_TITLE": "Kullandığın istemcilerle çalışır.",
       "PICK_DESC": "{appName}, kodlama ajanları, karakter sohbet istemcileri, yapay zeka sohbet istemcileri ve CLI araçları arasında özel OpenAI uyumlu bir API olarak çalışır."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Başla",
-      "TITLE": "Üç adım.",
-      "SUBTITLE": "Sıfırdan ilk isteğe.",
+      "TITLE": "Geliştiriciler için:",
+      "SUBTITLE": "kayıttan ilk isteğine.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Kaydol",
       "STEP1_DESC": "Bir dakikadan kısa sürede hesap oluşturun. Başlamak için kredi kartı gerekmez.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "Hem model yönlendirici hem de hazır bir web sohbet istemcisi.",
+      "SUBTITLE": "Öncü modellerle tarayıcında sohbet et, karşılaştır ve test et; kurulum yok, bekleme yok.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

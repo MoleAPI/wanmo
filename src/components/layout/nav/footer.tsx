@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { BreakoutDialog } from "@/components/ui/breakout/breakout-dialog";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
@@ -192,9 +192,8 @@ export function Footer() {
       <div className="mx-auto max-w-[1280px] px-4 pt-14 pb-8 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-5">
           <div className="col-span-1 text-center md:col-span-2 md:text-left">
-            <div className="mb-4 flex items-center justify-center gap-2 md:justify-start">
-              <LogoImage alt="" />
-              <CompanyName className="text-2xl" />
+            <div className="mb-4 flex items-center justify-center md:justify-start">
+              <BrandLockup size={32} />
             </div>
             <p className="text-foreground/70 mx-auto mb-6 max-w-md md:mx-0">
               {t("FOOTER.DESCRIPTION")}

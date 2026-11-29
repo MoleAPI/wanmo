@@ -7,9 +7,10 @@ import {
   featuredClients,
   HERO_ROTATOR_SLUGS,
   HERO_ROTATOR_STEP_S,
+  HERO_STRIP_ROWS,
   HERO_STRIP_SLUGS,
   heroRotatorClients,
-  heroStripClients,
+  heroStripRows,
 } from "./featured-clients";
 import {
   quickConnectBaseUrl,
@@ -73,66 +74,80 @@ describe("home section order", () => {
     expect(hero).toContain("overflow-x-clip");
   });
 
-  test("hero DOM order is the mobile stack order (charter 4.5, spec v2.3)", () => {
+  test("hero DOM order is the mobile stack order (charter 4.5, spec v2.4)", () => {
     const hero = read("hero-section.tsx");
     const order = [
       'HOME.HERO.TITLE_LINE1")',
+      "<ScrambleRotate words={rotate} />",
       "<HeroSubtitle />",
       "<HeroValueStrip />",
       "<GetStartedLink",
       'href="/models"',
       'href="/chat"',
       "<HeroStatsGrid />",
-      // Right column: the live card first, Quick Connect directly under it.
+      // Right column: the live card, the receipt printer docked under it.
       "<StatsPanel />",
-      "<QuickConnectCard />",
-      // The floating client band runs full width under both columns.
+      "<CallReceiptPrinter />",
+      // The two-row client band runs full width under both columns.
       "<HeroClientStrip />",
     ];
     const positions = order.map((tag) => hero.indexOf(tag));
     for (const pos of positions) expect(pos).toBeGreaterThan(-1);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    // Spec v2.4 §6: Quick Connect left the hero for the client section.
+    expect(hero).not.toContain("QuickConnectCard");
   });
 
-  test("hero title is static, standard sizes, glow only via hero-accent", () => {
+  test("v2.4 §1: bold two-line display title, the second line rotates in a fixed line box", () => {
     const hero = read("hero-section.tsx");
-    expect(hero).not.toContain("ScrambleRotate");
-    expect(hero).not.toContain("TITLE_ROTATE");
-    expect(hero).not.toContain("matrix-decode");
     expect(hero).toContain('t("HOME.HERO.TITLE_LINE1")');
-    expect(hero).toContain('t("HOME.HERO.TITLE_END")');
+    expect(hero).toContain('rotateWords(t("HOME.HERO.TITLE_ROTATE"))');
+    expect(hero).not.toContain("TITLE_END");
     expect(hero).toContain(
-      "text-4xl font-semibold tracking-tight md:text-5xl md:leading-[1.05] lg:text-6xl",
+      "font-display text-foreground text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl",
     );
-    expect(hero).toContain('className="hero-accent block"');
+    // Reserved line height: a word switch never moves the subtitle.
+    expect(hero).toContain('className="hero-accent block min-h-[1.15em]"');
     const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
     // The only text glow on the page, and only in the dark theme.
     expect(css.match(/text-shadow:/g) ?? []).toHaveLength(1);
     expect(css).toMatch(
-      /\.dark :is\(\.wanmo-shell, \.wanmo-matrix-home\) \.hero-accent \{\s*text-shadow: 0 0 16px rgb\(0 255 136 \/ 0\.25\);/,
+      /\.dark :is\(\.wanmo-shell, \.wanmo-matrix-home\) \.hero-accent \{\s*text-shadow: 0 0 18px rgb\(0 255 136 \/ 0\.38\);/,
     );
+    const rotate = readFileSync(
+      join(dir, "../../../elements/fx/scramble-rotate.tsx"),
+      "utf8",
+    );
+    // Timer only in an effect; reduced motion pins the first phrase.
+    expect(rotate).toMatch(/useEffect\(\(\) => \{[\s\S]*setInterval/);
+    expect(rotate).toContain("useMediaQuery(REDUCED_MOTION)");
+    expect(rotate).toContain("reduced || step === 0 ? current");
+    expect(rotate).not.toContain("Math.random");
   });
 
-  test("hero: two 48px CTA buttons (API key, Explore models) plus a light Playground link", () => {
+  test("v2.4 §3: three equal 48px square CTAs, Playground is an outline button with the chat icon", () => {
     const hero = read("hero-section.tsx");
     expect(hero.match(/matrix-cta\b(?!-)/g) ?? []).toHaveLength(1);
-    expect(hero.match(/matrix-cta-ghost/g) ?? []).toHaveLength(1);
+    expect(hero.match(/matrix-cta-ghost/g) ?? []).toHaveLength(2);
     expect(hero.indexOf("matrix-cta ")).toBeLessThan(
       hero.indexOf("matrix-cta-ghost"),
     );
+    // One shared class: same 48px height, square corners from --radius.
     expect(hero).toContain(
-      '"inline-flex h-12 w-full items-center justify-center gap-2 px-6 text-base font-semibold sm:w-auto"',
+      '"inline-flex h-12 w-full items-center justify-center gap-2 rounded-(--radius) px-6 text-base font-semibold whitespace-nowrap sm:w-auto"',
     );
-    expect(hero).toContain("flex flex-col gap-3 sm:mt-10 sm:flex-row");
+    expect(hero.match(/\$\{HERO_CTA_CLASS\}/g) ?? []).toHaveLength(3);
+    expect(hero).toContain(
+      "flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center",
+    );
     expect(hero).toContain('ctaLocation="hero"');
-    // Spec v2.3 §6.7: the secondary button is the model market.
     expect(hero).toMatch(
-      /href="\/models"\s+className=\{`matrix-cta-ghost[\s\S]*?t\("HOME\.HERO\.CTA_MODELS"\)/,
+      /href="\/models"\s+className=\{`matrix-cta-ghost \$\{HERO_CTA_CLASS\}`\}[\s\S]*?t\("HOME\.HERO\.CTA_MODELS"\)/,
     );
-    // Playground stays, as a text link rather than a third button.
     expect(hero).toMatch(
-      /href="\/chat"\s+className="matrix-link[\s\S]*?t\("HOME\.HERO\.CTA_WORKSPACE"\)/,
+      /href="\/chat" className=\{`matrix-cta-ghost \$\{HERO_CTA_CLASS\}`\}>\s*<Icon name="message-circle" className="size-4" \/>\s*\{t\("HOME\.HERO\.CTA_WORKSPACE"\)\}/,
     );
+    expect(hero).not.toContain("matrix-link");
     expect(hero.match(/<Link\b/g) ?? []).toHaveLength(2);
     expect(hero).not.toContain('href="/pricing"');
     expect(hero).not.toContain("CTA_SECONDARY");
@@ -183,7 +198,7 @@ describe("home section order", () => {
     expect(grid).not.toContain('"-"');
   });
 
-  test("live card: ticking counts, pulse dot, coloured protocol pills, links to /status", () => {
+  test("v2.4 §2: live card is the original two tiers, always rendered, nothing else in the box", () => {
     const panel = read("stats-panel.tsx");
     expect(panel).not.toContain("ENDPOINT_LABEL");
     expect(panel).not.toContain("CopyButton");
@@ -191,23 +206,32 @@ describe("home section order", () => {
     expect(panel).not.toContain("NODE // TELEMETRY");
     expect(panel).not.toContain("matrix-");
     expect(panel).not.toContain("BAR_SEGMENTS");
-    expect(panel).not.toContain("HOME.STATS.PANEL.LIVE");
-    for (const key of ["TOKENS_SERVED", "REQUESTS", "TOKENS_MIN"])
+    for (const key of ["TOKENS_SERVED", "REQUESTS", "TOKENS_MIN", "LIVE"])
       expect(panel).toContain(`"HOME.STATS.PANEL.${key}"`);
-    expect(panel).toMatch(/<Link\s+href="\/status"/);
-    expect(panel).toContain('"HOME.STATS.PANEL.STATUS_LABEL"');
-    expect(panel).toContain("if (columns.length === 0) return null;");
-    expect(panel).toContain('"hidden flex-1 sm:block"');
-    // The live dot breathes through .wm-live-pulse (globals.css), never the
-    // banned HUD pulse class.
+    // Tier one full width, tier two a 2-column grid split by 1px rules.
     expect(panel).toContain(
-      "wm-live-pulse size-1.5 shrink-0 rounded-full bg-(--mx-accent)",
+      "wm-stats-panel wm-phosphor bg-border border-border flex w-full flex-col gap-px overflow-hidden rounded-(--radius) border",
     );
-    expect(panel).toContain("wm-live-card");
-    // Protocol pills in their vendor colours, brand names untranslated.
-    for (const name of ['"OpenAI"', '"Anthropic"', '"Gemini"'])
-      expect(panel).toContain(name);
-    expect(panel).toContain("wm-pill");
+    expect(panel).toContain('"bg-border grid grid-cols-2 gap-px"');
+    expect(panel).toContain('<Icon name="activity"');
+    expect(panel).toContain("font-bold tracking-tight tabular-nums");
+    // Never hidden: no early return, a zero shows as 0.
+    expect(panel).not.toContain("return null");
+    expect(panel).not.toContain(".filter(");
+    expect(panel).not.toContain("hidden sm:flex");
+    // The v2.3 protocol pills and their colour strip are gone.
+    for (const name of ['"OpenAI"', '"Anthropic"', '"Gemini"', "wm-pill"])
+      expect(panel).not.toContain(name);
+    expect(panel).not.toContain("wm-live-card");
+    // Status semantic tokens only: no palette classes, no tiny or wide caps.
+    expect(panel).toContain("wm-live-dot wm-live-pulse");
+    expect(panel).toContain("wm-live-text");
+    expect(panel).not.toMatch(/(bg|text)-(green|emerald)-\d/);
+    expect(panel).not.toContain("uppercase");
+    expect(panel).not.toContain("tracking-widest");
+    expect(panel).not.toMatch(/text-\[\d+px\]/);
+    expect(panel).toContain('"HOME.STATS.PANEL.STATUS_LABEL"');
+    expect(panel).toMatch(/<Link\s+href="\/status"/);
     // Counts tick in useLiveStats' effect, never during render.
     expect(panel).toContain("useLiveStats()");
     const hook = readFileSync(
@@ -271,9 +295,13 @@ describe("home section order", () => {
     );
   });
 
-  test("client band: nine brand pills, feathered edges, pauses on hover, static under reduced motion", () => {
+  test("v2.4 §10: two client rows drift in opposite directions, feathered, paused on hover, static under reduced motion", () => {
     const strip = read("hero-client-strip.tsx");
-    expect(strip).toContain("heroStripClients()");
+    expect(strip).toContain("heroStripRows()");
+    expect(strip).toContain("reverse={i % 2 === 1}");
+    expect(strip).toContain('data-reverse={props.reverse ? "" : undefined}');
+    expect(strip).toContain("rounded-(--radius)");
+    expect(strip).toContain("wm-phosphor");
     expect(strip).toContain("href={guide.href}");
     expect(strip).toContain("<GuideIcon");
     expect(strip).toContain("wm-client-marquee");
@@ -297,8 +325,11 @@ describe("home section order", () => {
       /\.wm-client-marquee:is\(:hover, :focus-within\)\s*\.wm-client-track \{\s*animation-play-state: paused;/,
     );
     expect(css).toMatch(/\.wm-client-track > \[data-dup\] \{\s*display: none;/);
+    expect(css).toMatch(
+      /\.wm-client-track\[data-reverse\] \{\s*animation-direction: reverse;/,
+    );
     expect(existsSync(join(dir, "hero-client-marquee.tsx"))).toBe(false);
-    expect(heroStripClients()).toHaveLength(9);
+    expect(heroStripRows().map((r) => r.clients.length)).toEqual([9, 9]);
   });
 
   test("no live model ticker on home (critic v2: it competed with Quick Connect)", () => {
@@ -312,7 +343,6 @@ describe("home section order", () => {
 
   test("home sections carry no kickers and no terminal chrome", () => {
     for (const file of [
-      "hero-section.tsx",
       "model-gallery-section.tsx",
       "integration-banner.tsx",
       "workspace-section.tsx",
@@ -329,15 +359,65 @@ describe("home section order", () => {
       expect(src).not.toContain("@matrix:~$");
       expect(src).not.toContain("font-bold");
     }
+    // v2.4 §1/§2: bold only on the display H1 and the live card's counts.
+    const hero = read("hero-section.tsx");
+    expect(hero).not.toContain("KICKER");
+    expect(hero).not.toContain("matrix-kicker");
+    expect(hero.match(/font-bold/g) ?? []).toHaveLength(1);
     expect(existsSync(join(dir, "pricing-section.tsx"))).toBe(false);
   });
 
-  test("integration banner: four category cards, no client icon wall", () => {
+  test("v2.4 §6: four coloured category cards, then Quick Connect directly below, no icon wall", () => {
     const banner = read("integration-banner.tsx");
     expect(banner).toContain("categoryPaths()");
     expect(banner).not.toContain("featuredClients");
     expect(banner).not.toContain("GuideIcon");
     expect(categoryPaths()).toHaveLength(4);
+    // Each card: its tint class, a tinted hairline + top bar, a coloured icon.
+    expect(banner).toContain("tintClass(path.tint)");
+    expect(banner).toContain("wm-glow wm-bar wm-cat-card");
+    expect(banner).toContain('className="size-5 text-(--wm-tint)"');
+    expect(new Set(categoryPaths().map((p) => p.tint)).size).toBe(4);
+    // Quick Connect sits after the grid, inside the same section.
+    expect(banner).toContain("<QuickConnectCard />");
+    expect(banner.indexOf("<QuickConnectCard />")).toBeGreaterThan(
+      banner.indexOf("paths.map("),
+    );
+    expect(banner.indexOf("<QuickConnectCard />")).toBeLessThan(
+      banner.indexOf("</section>"),
+    );
+    // Semantic tokens in globals.css, never palette classes.
+    expect(banner).not.toMatch(
+      /(bg|text|border)-(blue|pink|green|amber|emerald|violet|orange)-\d/,
+    );
+    const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+    for (const cat of ["coding", "roleplay", "general", "cli"]) {
+      expect(
+        css.match(new RegExp(`--wm-cat-${cat}: #[0-9a-f]{6};`, "g")),
+      ).toHaveLength(2);
+      expect(css).toContain(
+        `.wm-tint-${cat} {\n  --wm-tint: var(--wm-cat-${cat});`,
+      );
+    }
+  });
+
+  test("v2.4 §7: the workspace heading says router AND web chat client, with one sentence under it", () => {
+    const ws = read("workspace-section.tsx");
+    expect(ws).toContain('t("HOME.WORKSPACE.TITLE")');
+    expect(ws).toContain('t("HOME.WORKSPACE.SUBTITLE")');
+    expect(ws.indexOf("HOME.WORKSPACE.TITLE")).toBeLessThan(
+      ws.indexOf("HOME.WORKSPACE.SUBTITLE"),
+    );
+  });
+
+  test("v2.4 §8: the quickstart heading is two lines addressed to developers", () => {
+    const code = read("code-section.tsx");
+    expect(code).toContain(
+      '<span className="block">{t("HOME.HOW_IT_WORKS.TITLE")}</span>',
+    );
+    expect(code).toMatch(
+      /<span className="block text-\(--wm-text-secondary\)">\s*\{t\("HOME\.HOW_IT_WORKS\.SUBTITLE"\)\}/,
+    );
   });
 
   test("restored modules carry no upstream branding", () => {
@@ -354,6 +434,10 @@ describe("home section order", () => {
       "stats-panel.tsx",
       "model-gallery-section.tsx",
       "model-gallery.ts",
+      "call-receipt.ts",
+      "call-receipt-printer.tsx",
+      "showcase-cover.tsx",
+      "../../../elements/fx/scramble-rotate.tsx",
     ]) {
       expect(read(file).toLowerCase()).not.toContain(
         ["uno", "router"].join(""),
@@ -440,26 +524,57 @@ describe("client picker", () => {
     }
   });
 
-  test("the hero band is nine clients, each with a colour and its real guide", () => {
-    expect(HERO_STRIP_SLUGS).toHaveLength(9);
-    expect(heroStripClients().map((c) => [c.name, c.tint])).toEqual([
-      ["Claude Code", "anthropic"],
-      ["Codex", "openai"],
-      ["Cursor", "accent"],
-      ["DSH", "deepseek"],
-      ["WorkBuddy", "google"],
-      ["OpenCode", "accent"],
-      ["Cherry Studio", "image"],
-      ["Open WebUI", "accent"],
-      ["Cline", "accent"],
+  test("v2.4 §10: row one is nine coding agents and CLIs, row two nine desktop and ecosystem clients", () => {
+    const rows = heroStripRows();
+    expect(rows.map((r) => r.id)).toEqual(["agents", "desktop"]);
+    expect(rows[0]?.clients.map((c) => c.name)).toEqual([
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "DSH",
+      "WorkBuddy",
+      "OpenCode",
+      "Cline",
+      "Aider",
+      "Zed",
     ]);
-    for (const c of heroStripClients())
+    expect(rows[1]?.clients.map((c) => c.name)).toEqual([
+      "Cherry Studio",
+      "Open WebUI",
+      "SillyTavern",
+      "Chatbox",
+      "LobeHub",
+      "DSH Desktop",
+      "Goose",
+      "Amp",
+      "Pi",
+    ]);
+  });
+
+  test("all eighteen band slugs resolve in SETUP_GUIDES and link to their own guide", () => {
+    expect(HERO_STRIP_SLUGS).toHaveLength(18);
+    expect(new Set(HERO_STRIP_SLUGS).size).toBe(18);
+    const slugs = new Set(SETUP_GUIDES.map((g) => g.slug));
+    for (const slug of HERO_STRIP_SLUGS) expect(slugs.has(slug)).toBe(true);
+    const clients = heroStripRows().flatMap((r) => r.clients);
+    expect(clients).toHaveLength(18);
+    for (const c of clients) {
       expect(c.guide.href).toEqual({
         pathname: "/docs/integrations/[slug]",
         params: { slug: c.guide.slug },
       });
+      expect(c.tint).toBeTruthy();
+    }
+    // Colourful: the band is not one accent.
+    expect(new Set(clients.map((c) => c.tint)).size).toBeGreaterThanOrEqual(8);
+    // Rows come straight from the declared lists.
+    expect(
+      HERO_STRIP_ROWS.flatMap((r) => r.clients.map((c) => c.slug)),
+    ).toEqual(clients.map((c) => c.guide.slug));
     const guides = SETUP_GUIDES.filter((g) => g.slug !== "cursor");
-    expect(heroStripClients(guides).map((c) => c.name)).not.toContain("Cursor");
+    expect(
+      heroStripRows(guides).flatMap((r) => r.clients.map((c) => c.name)),
+    ).not.toContain("Cursor");
   });
 
   test("the rotator list is Claude Code / Codex / OpenCode / DSH / WorkBuddy", () => {
@@ -570,6 +685,9 @@ describe("v2.3 shell: square corners and functional colour", () => {
       "stats-panel.tsx",
       "model-gallery-section.tsx",
       "hero-value-strip.tsx",
+      "call-receipt-printer.tsx",
+      "showcase-cover.tsx",
+      "integration-banner.tsx",
     ]) {
       const src = read(file);
       // A colour literal, not an issue number like "React #418".
@@ -581,19 +699,39 @@ describe("v2.3 shell: square corners and functional colour", () => {
     }
   });
 
-  test("the gallery reuses the multimodal card and the shared covers", () => {
+  test("v2.4 §5: two self-advancing rows, text covers on top, the shared one-model covers below", () => {
     const gallery = read("model-gallery-section.tsx");
-    expect(gallery).toContain(
-      "<MultimodalModelCard model={model} docs={false} />",
-    );
+    // Row two draws the very same cover component as /models.
+    expect(gallery).toContain("<MultimodalCover");
+    expect(gallery).toContain("<TextShowcaseCover");
     expect(gallery).toContain("usePricingBrowseQuery()");
     expect(gallery).toContain("verifiedSavingsPct(price)");
     expect(gallery).toContain('"HOME.GALLERY.BROWSE_ALL"');
     expect(gallery).toContain('href="/models"');
-    expect(gallery).toContain("wm-bar");
+    // Every card and cover carries the vendor mark (spec v2.3 §6.9).
+    expect(gallery).toContain("<VendorBrand");
+    expect(gallery).toContain("<VendorIcon");
+    // Carousel: auto-advance in an effect, paused on hover / focus, reduced
+    // motion respected, Prev / Next and progress segments.
+    expect(gallery).toContain("useMediaQuery(REDUCED_MOTION)");
+    expect(gallery).toContain(
+      "const autoplay = !reduced && !hovered && !focused && n > view.count;",
+    );
+    expect(gallery).toContain('"HOME.GALLERY.PREV"');
+    expect(gallery).toContain('"HOME.GALLERY.NEXT"');
+    expect(gallery).toContain('"HOME.GALLERY.GO_TO"');
+    expect(gallery).toContain(
+      'aria-roledescription={t("HOME.GALLERY.CAROUSEL")}',
+    );
+    expect(gallery).toContain("snap-x snap-mandatory");
+    expect(gallery).toContain("setInterval(tick, SHOWCASE_INTERVAL_MS)");
+    // Geometry is never read during render: card 0 on the server.
+    expect(gallery).toContain("useState<View>({ first: 0, count: 1 })");
+    // The /models table is untouched: the text cover lives in home/.
+    expect(existsSync(join(dir, "showcase-cover.tsx"))).toBe(true);
     // Hidden, not a skeleton, when the catalog is empty.
     expect(gallery).toContain(
-      "if (gallery.multimodal.length === 0 && gallery.text.length === 0)",
+      "if (gallery.text.length === 0 && gallery.media.length === 0) return null;",
     );
     // The page prefetches the catalog the gallery reads (React #418).
     const page = readFileSync(
@@ -601,5 +739,59 @@ describe("v2.3 shell: square corners and functional colour", () => {
       "utf8",
     );
     expect(page).toContain("queryKeys.pricingBrowse()");
+  });
+});
+
+describe("server / client boundary (v2.4 regression)", () => {
+  const ROOT = join(dir, "../../../..");
+  const resolve = (spec: string, from: string): string | null => {
+    const base = spec.startsWith("@/")
+      ? join(ROOT, spec.slice(2))
+      : spec.startsWith(".")
+        ? join(from, "..", spec)
+        : null;
+    if (!base) return null;
+    for (const ext of [".tsx", ".ts", "/index.ts", "/index.tsx"])
+      if (existsSync(base + ext)) return base + ext;
+    return null;
+  };
+  const isClient = (file: string) =>
+    /^\s*["']use client["']/.test(readFileSync(file, "utf8"));
+
+  test("no server-rendered home component calls a function exported from a 'use client' module", () => {
+    // A server component may RENDER a client component (PascalCase) but not
+    // call one of its functions: rotateWords() in scramble-rotate.tsx was a
+    // 500 on /en in the production build until it moved to rotate-words.ts.
+    const offenders: string[] = [];
+    for (const name of [
+      "hero-section.tsx",
+      "hero-client-strip.tsx",
+      "hero-subtitle.tsx",
+      "hero-product-rotator.tsx",
+      "integration-banner.tsx",
+      "workspace-section.tsx",
+      "code-section.tsx",
+      "home.tsx",
+    ]) {
+      const file = join(dir, name);
+      if (isClient(file)) continue;
+      const src = readFileSync(file, "utf8");
+      for (const m of src.matchAll(
+        /import\s+\{([^}]+)\}\s+from\s+"([^"]+)"/g,
+      )) {
+        const target = resolve(m[2] ?? "", file);
+        if (!target || !isClient(target)) continue;
+        for (const raw of (m[1] ?? "").split(",")) {
+          const id = raw.trim();
+          if (!id || id.startsWith("type ")) continue;
+          if (/^[a-z]/.test(id) && new RegExp(`\\b${id}\\(`).test(src))
+            offenders.push(`${name}: ${id}() from ${m[2]}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+    expect(isClient(join(dir, "../../../elements/fx/rotate-words.ts"))).toBe(
+      false,
+    );
   });
 });
