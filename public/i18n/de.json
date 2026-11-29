@@ -39,12 +39,16 @@
       "SEO_HEADING": "Ein API-Schlüssel für jedes KI-Modell, kostenlose Modelle inklusive",
       "TITLE_END": "Eine Route.",
       "CTA_WORKSPACE": "Online testen",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ Modelle</b>, native Protokolle",
-        "MODELS_COLD": "<b>Führende Modelle</b>, native Protokolle",
-        "PASSTHROUGH": "<b>Reines Durchreichen</b>, unverändert",
-        "FAILOVER": "<b>Automatisches Failover</b> über mehrere Upstreams"
-      }
+      "CTA_MODELS": "Modelle ansehen",
+      "TAGLINE": "{modelCount}+ Spitzenmodelle · Native Protokolle · Offizielle Modelle, unverwässert · Automatisches Failover",
+      "TAGLINE_COLD": "Spitzenmodelle · Native Protokolle · Offizielle Modelle, unverwässert · Automatisches Failover"
+    },
+    "GALLERY": {
+      "TITLE": "Modelle und aktuelle Preise",
+      "SUBTITLE": "Bild-, Video- und Audiomodelle neben führenden Textmodellen, zum Preis, den Sie heute zahlen.",
+      "BROWSE_ALL": "Alle {modelCount}+ Modelle ansehen",
+      "BROWSE_ALL_COLD": "Alle Modelle ansehen",
+      "SAVE": "{pct}% sparen"
     },
     "QUICK_CONNECT": {
       "TITLE": "Schnellverbindung",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "ID kopieren",
       "ACTION_COPIED": "Kopiert",
       "ACTION_TRY": "Im Chat testen",
-      "ACTION_DOCS": "API-Doku"
+      "ACTION_DOCS": "API-Doku",
+      "MOD_TEXT": "Text",
+      "MOD_IMAGE": "Bild",
+      "MOD_VIDEO": "Video",
+      "MOD_AUDIO": "Audio"
     },
     "CLEAR_FILTERS": "Filter zurücksetzen"
   },

@@ -39,12 +39,16 @@
       "SEO_HEADING": "Jeden klucz API do każdego modelu AI, darmowe modele w zestawie",
       "TITLE_END": "Jedna trasa.",
       "CTA_WORKSPACE": "Wypróbuj online",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ modeli</b>, natywne protokoły",
-        "MODELS_COLD": "<b>Czołowe modele</b>, natywne protokoły",
-        "PASSTHROUGH": "<b>Czyste przekazywanie</b>, bez zmian",
-        "FAILOVER": "<b>Automatyczny failover</b> między dostawcami"
-      }
+      "CTA_MODELS": "Zobacz modele",
+      "TAGLINE": "{modelCount}+ czołowych modeli · Natywne protokoły · Oficjalne modele, bez rozwadniania · Automatyczny failover",
+      "TAGLINE_COLD": "Czołowe modele · Natywne protokoły · Oficjalne modele, bez rozwadniania · Automatyczny failover"
+    },
+    "GALLERY": {
+      "TITLE": "Modele i aktualne ceny",
+      "SUBTITLE": "Modele obrazu, wideo i audio obok czołowych modeli tekstowych, w cenie, którą płacisz dziś.",
+      "BROWSE_ALL": "Zobacz wszystkie {modelCount}+ modeli",
+      "BROWSE_ALL_COLD": "Zobacz wszystkie modele",
+      "SAVE": "Oszczędzasz {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "Szybkie połączenie",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "Kopiuj ID",
       "ACTION_COPIED": "Skopiowano",
       "ACTION_TRY": "Wypróbuj w czacie",
-      "ACTION_DOCS": "Dokumentacja"
+      "ACTION_DOCS": "Dokumentacja",
+      "MOD_TEXT": "Tekst",
+      "MOD_IMAGE": "Obraz",
+      "MOD_VIDEO": "Wideo",
+      "MOD_AUDIO": "Audio"
     },
     "CLEAR_FILTERS": "Wyczyść filtry"
   },

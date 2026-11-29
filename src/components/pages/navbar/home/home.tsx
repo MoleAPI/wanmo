@@ -5,6 +5,7 @@ import { CtaSection } from "./cta-section";
 import { FaqSection } from "./faq-section";
 import { HeroSection } from "./hero-section";
 import { IntegrationBanner } from "./integration-banner";
+import { ModelGallerySection } from "./model-gallery-section";
 import { WorkspaceSection } from "./workspace-section";
 
 export const Home: React.FC = () => {
@@ -19,11 +20,12 @@ export const Home: React.FC = () => {
         <MatrixRainCanvasLazy />
         <div className="matrix-veil absolute inset-0" />
       </div>
-      {/* Order is part of the spec: hero, client categories, workspace,
-          quickstart, FAQ, CTA. No live model ticker (critic v2: it competed
-          with Quick Connect) and no plans on home: nav and CTAs lead to
-          /pricing. */}
+      {/* Order is part of the spec (v2.3): hero, model gallery, client
+          categories, workspace, quickstart, FAQ, CTA. No live model ticker
+          (critic v2: it competed with Quick Connect) and no plans on home:
+          nav and CTAs lead to /pricing. */}
       <HeroSection />
+      <ModelGallerySection />
       <IntegrationBanner />
       <WorkspaceSection />
       <CodeSection />

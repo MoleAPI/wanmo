@@ -39,12 +39,16 @@
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
       "TITLE_END": "Satu rute.",
       "CTA_WORKSPACE": "Coba online",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ model</b>, protokol native",
-        "MODELS_COLD": "<b>Model terdepan</b>, protokol native",
-        "PASSTHROUGH": "<b>Pass-through murni</b>, tanpa diubah",
-        "FAILOVER": "<b>Failover otomatis</b> lintas upstream"
-      }
+      "CTA_MODELS": "Lihat model",
+      "TAGLINE": "{modelCount}+ model terdepan · Protokol native · Model resmi, tanpa campuran · Failover otomatis",
+      "TAGLINE_COLD": "Model terdepan · Protokol native · Model resmi, tanpa campuran · Failover otomatis"
+    },
+    "GALLERY": {
+      "TITLE": "Model dan harga terkini",
+      "SUBTITLE": "Model gambar, video, dan audio berdampingan dengan model teks terdepan, dengan harga yang Anda bayar hari ini.",
+      "BROWSE_ALL": "Lihat semua {modelCount}+ model",
+      "BROWSE_ALL_COLD": "Lihat semua model",
+      "SAVE": "Hemat {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "Koneksi cepat",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "Salin ID",
       "ACTION_COPIED": "Disalin",
       "ACTION_TRY": "Coba di Chat",
-      "ACTION_DOCS": "Dokumentasi API"
+      "ACTION_DOCS": "Dokumentasi API",
+      "MOD_TEXT": "Teks",
+      "MOD_IMAGE": "Gambar",
+      "MOD_VIDEO": "Video",
+      "MOD_AUDIO": "Audio"
     },
     "CLEAR_FILTERS": "Hapus filter"
   },

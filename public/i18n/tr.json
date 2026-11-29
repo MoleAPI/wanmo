@@ -39,12 +39,16 @@
       "SEO_HEADING": "Tüm yapay zeka modelleri için tek API anahtarı, ücretsiz modeller dahil",
       "TITLE_END": "Tek rota.",
       "CTA_WORKSPACE": "Çevrimiçi dene",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ model</b>, yerel protokoller",
-        "MODELS_COLD": "<b>Öncü modeller</b>, yerel protokoller",
-        "PASSTHROUGH": "<b>Doğrudan iletim</b>, dokunulmadan",
-        "FAILOVER": "<b>Otomatik yük devri</b>, birden çok kaynak"
-      }
+      "CTA_MODELS": "Modelleri incele",
+      "TAGLINE": "{modelCount}+ öncü model · Yerel protokoller · Resmî modeller, sulandırılmadan · Otomatik yük devretme",
+      "TAGLINE_COLD": "Öncü modeller · Yerel protokoller · Resmî modeller, sulandırılmadan · Otomatik yük devretme"
+    },
+    "GALLERY": {
+      "TITLE": "Modeller ve güncel fiyatlar",
+      "SUBTITLE": "Görsel, video ve ses modelleri öncü metin modelleriyle yan yana, bugün ödediğiniz fiyatla.",
+      "BROWSE_ALL": "{modelCount}+ modelin tümüne göz atın",
+      "BROWSE_ALL_COLD": "Tüm modellere göz atın",
+      "SAVE": "%{pct} tasarruf"
     },
     "QUICK_CONNECT": {
       "TITLE": "Hızlı bağlantı",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "ID’yi kopyala",
       "ACTION_COPIED": "Kopyalandı",
       "ACTION_TRY": "Sohbette dene",
-      "ACTION_DOCS": "API belgeleri"
+      "ACTION_DOCS": "API belgeleri",
+      "MOD_TEXT": "Metin",
+      "MOD_IMAGE": "Görsel",
+      "MOD_VIDEO": "Video",
+      "MOD_AUDIO": "Ses"
     },
     "CLEAR_FILTERS": "Filtreleri temizle"
   },

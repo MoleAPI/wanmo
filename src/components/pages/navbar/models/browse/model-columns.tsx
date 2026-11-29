@@ -102,6 +102,9 @@ export function buildModelColumns(opts: {
   offLabel?: (pct: number) => string;
   freeLabel: string;
   flatNoParamsLabel: string;
+  /** Some model in the catalog has a verified comparison: reserve the badge
+   *  slot in every price cell (spec v2.3 §6.8). */
+  badgeSlot?: boolean;
 }): ColumnDef<TableFeats, ModelWithPublicPricing<PricingCatalogModel>>[] {
   const rankTokens = (m: PricingCatalogModel) =>
     opts.rankMap.get(m.model_name)?.total_tokens ?? 0;
@@ -186,6 +189,7 @@ export function buildModelColumns(opts: {
             unit={inputPriceUnit(modality, isFixed)}
             perCall={isFixed}
             isFree={r.isFree}
+            badgeSlot={opts.badgeSlot}
           />
         );
       },
@@ -232,6 +236,7 @@ export function buildModelColumns(opts: {
             unit={outputPriceUnit(modality, isFixed)}
             perCall={isFixed}
             isFree={r.isFree}
+            badgeSlot={opts.badgeSlot}
           />
         );
       },

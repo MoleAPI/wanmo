@@ -39,12 +39,16 @@
       "SEO_HEADING": "모든 AI 모델을 위한 하나의 API 키, 무료 모델 포함",
       "TITLE_END": "하나의 경로로.",
       "CTA_WORKSPACE": "온라인 체험",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ 모델</b>, 네이티브 프로토콜",
-        "MODELS_COLD": "<b>주요 모델</b>, 네이티브 프로토콜",
-        "PASSTHROUGH": "<b>그대로 전달</b>, 변경 없음",
-        "FAILOVER": "<b>자동 장애 조치</b>, 다중 업스트림"
-      }
+      "CTA_MODELS": "모델 보기",
+      "TAGLINE": "{modelCount}+ 최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버",
+      "TAGLINE_COLD": "최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버"
+    },
+    "GALLERY": {
+      "TITLE": "모델과 실시간 가격",
+      "SUBTITLE": "이미지·영상·오디오 모델과 최신 텍스트 모델을 오늘 실제 결제 가격으로 보여 줍니다.",
+      "BROWSE_ALL": "{modelCount}+ 모델 모두 보기",
+      "BROWSE_ALL_COLD": "모든 모델 보기",
+      "SAVE": "{pct}% 절약"
     },
     "QUICK_CONNECT": {
       "TITLE": "빠른 연결",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "ID 복사",
       "ACTION_COPIED": "복사됨",
       "ACTION_TRY": "채팅에서 체험",
-      "ACTION_DOCS": "API 문서"
+      "ACTION_DOCS": "API 문서",
+      "MOD_TEXT": "텍스트",
+      "MOD_IMAGE": "이미지",
+      "MOD_VIDEO": "영상",
+      "MOD_AUDIO": "오디오"
     },
     "CLEAR_FILTERS": "필터 지우기"
   },

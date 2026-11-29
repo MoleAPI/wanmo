@@ -208,7 +208,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-background hover:bg-muted rounded-full p-2 transition-colors"
+                      className="bg-background hover:bg-muted rounded-md p-2 transition-colors"
                       aria-label={social.label}
                     >
                       <Icon name={social.icon} className="h-5 w-5" />
@@ -243,7 +243,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="text-foreground/70 hover:text-foreground inline-flex items-center justify-center gap-2 transition-colors md:justify-start"
                     >
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-(--wm-ok)" />
                       {t(item.key)}
                     </NextLink>
                   </li>

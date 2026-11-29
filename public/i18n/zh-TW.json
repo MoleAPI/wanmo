@@ -39,12 +39,16 @@
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
       "TITLE_END": "一路直達。",
       "CTA_WORKSPACE": "線上體驗",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ 模型</b> 三協定原生",
-        "MODELS_COLD": "<b>主流模型</b> 三協定原生",
-        "PASSTHROUGH": "<b>原樣直通</b> 不改一字",
-        "FAILOVER": "<b>自動容災</b> 多上游切換"
-      }
+      "CTA_MODELS": "查看模型",
+      "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生協定 · 官方原版不摻水 · 多上游自動容災",
+      "TAGLINE_COLD": "主流前沿模型 · 三大原生協定 · 官方原版不摻水 · 多上游自動容災"
+    },
+    "GALLERY": {
+      "TITLE": "模型與即時價格",
+      "SUBTITLE": "圖像、影片、音訊與前沿文字模型同屏呈現，價格即目前實付單價。",
+      "BROWSE_ALL": "瀏覽全部 {modelCount}+ 模型",
+      "BROWSE_ALL_COLD": "瀏覽全部模型",
+      "SAVE": "省 {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "一鍵接入",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "複製 ID",
       "ACTION_COPIED": "已複製",
       "ACTION_TRY": "線上試用",
-      "ACTION_DOCS": "查看文件"
+      "ACTION_DOCS": "查看文件",
+      "MOD_TEXT": "文字",
+      "MOD_IMAGE": "圖像",
+      "MOD_VIDEO": "影片",
+      "MOD_AUDIO": "音訊"
     },
     "CLEAR_FILTERS": "清除篩選"
   },

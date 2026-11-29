@@ -39,12 +39,16 @@
       "SEO_HEADING": "すべてのAIモデルに使える1つのAPIキー、無料モデル付き",
       "TITLE_END": "ひとつのルートで。",
       "CTA_WORKSPACE": "オンラインで試す",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ モデル</b>、ネイティブプロトコル",
-        "MODELS_COLD": "<b>主要モデル</b>、ネイティブプロトコル",
-        "PASSTHROUGH": "<b>そのまま転送</b>、一切改変なし",
-        "FAILOVER": "<b>自動フェイルオーバー</b>、複数アップストリーム"
-      }
+      "CTA_MODELS": "モデルを見る",
+      "TAGLINE": "{modelCount}+ 最先端モデル · ネイティブプロトコル · 公式モデルを混ぜものなしで · 自動フェイルオーバー",
+      "TAGLINE_COLD": "最先端モデル · ネイティブプロトコル · 公式モデルを混ぜものなしで · 自動フェイルオーバー"
+    },
+    "GALLERY": {
+      "TITLE": "モデルと最新価格",
+      "SUBTITLE": "画像・動画・音声モデルと最先端のテキストモデルを、今日の実際の価格で。",
+      "BROWSE_ALL": "{modelCount}+ のモデルをすべて見る",
+      "BROWSE_ALL_COLD": "すべてのモデルを見る",
+      "SAVE": "{pct}% お得"
     },
     "QUICK_CONNECT": {
       "TITLE": "クイック接続",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "IDをコピー",
       "ACTION_COPIED": "コピーしました",
       "ACTION_TRY": "チャットで試す",
-      "ACTION_DOCS": "APIドキュメント"
+      "ACTION_DOCS": "APIドキュメント",
+      "MOD_TEXT": "テキスト",
+      "MOD_IMAGE": "画像",
+      "MOD_VIDEO": "動画",
+      "MOD_AUDIO": "音声"
     },
     "CLEAR_FILTERS": "絞り込みをクリア"
   },

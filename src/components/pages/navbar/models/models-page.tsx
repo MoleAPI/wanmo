@@ -69,8 +69,9 @@ export function ModelsPage() {
         offLabel: (pct) => t("MODELS.TABLE.OFF", { pct }),
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
+        badgeSlot: m.discountedCount > 0,
       }),
-    [m.rankMap, t],
+    [m.rankMap, m.discountedCount, t],
   );
 
   const renderCardList = () => (
@@ -80,6 +81,7 @@ export function ModelsPage() {
           key={model.model_name}
           model={model}
           rank={m.rankMap.get(model.model_name)}
+          badgeSlot={m.discountedCount > 0}
         />
       ))}
     </div>

@@ -35,6 +35,8 @@ import { ModelPageLink } from "./model-page-link";
 export function ModelListCard(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
   rank?: RankedModel;
+  /** Reserve the fixed "Save X%" slot after each price (spec v2.3 §6.8). */
+  badgeSlot?: boolean;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -132,6 +134,7 @@ export function ModelListCard(props: {
               perCall
               isFree={resolved.isFree}
               align="left"
+              badgeSlot={props.badgeSlot}
             />
           </div>
         ) : (
@@ -149,6 +152,7 @@ export function ModelListCard(props: {
                 unit={inUnit}
                 isFree={resolved.isFree}
                 align="left"
+                badgeSlot={props.badgeSlot}
               />
             </div>
             <div className="px-3 py-2">
@@ -164,6 +168,7 @@ export function ModelListCard(props: {
                 unit={outUnit}
                 isFree={resolved.isFree}
                 align="left"
+                badgeSlot={props.badgeSlot}
               />
             </div>
           </>

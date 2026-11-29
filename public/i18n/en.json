@@ -39,12 +39,16 @@
       "SEO_HEADING": "Unified multi-protocol AI model gateway for developers and coding agents",
       "TITLE_END": "One route.",
       "CTA_WORKSPACE": "Playground",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ models</b>, native protocols",
-        "MODELS_COLD": "<b>Leading models</b>, native protocols",
-        "PASSTHROUGH": "<b>Pure pass-through</b>, untouched",
-        "FAILOVER": "<b>Automatic failover</b> across upstreams"
-      }
+      "CTA_MODELS": "Explore models",
+      "TAGLINE": "{modelCount}+ frontier models · Native protocols · Official models, zero dilution · Automatic failover",
+      "TAGLINE_COLD": "Frontier models · Native protocols · Official models, zero dilution · Automatic failover"
+    },
+    "GALLERY": {
+      "TITLE": "Models and live prices",
+      "SUBTITLE": "Image, video and audio models next to frontier text models, at the price you pay today.",
+      "BROWSE_ALL": "Browse all {modelCount}+ models",
+      "BROWSE_ALL_COLD": "Browse all models",
+      "SAVE": "Save {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "Quick Connect",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "Copy ID",
       "ACTION_COPIED": "Copied",
       "ACTION_TRY": "Try in Chat",
-      "ACTION_DOCS": "API Docs"
+      "ACTION_DOCS": "API Docs",
+      "MOD_TEXT": "Text",
+      "MOD_IMAGE": "Image",
+      "MOD_VIDEO": "Video",
+      "MOD_AUDIO": "Audio"
     },
     "CLEAR_FILTERS": "Clear filters"
   },

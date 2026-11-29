@@ -1,3 +1,8 @@
+import {
+  tintClass,
+  vendorTint,
+  type Tint,
+} from "@/components/elements/brand/tint";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
@@ -19,6 +24,7 @@ import {
 } from "@/lib/api/multimodal-cover";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { IconName } from "@/lib/config/icon-map";
+import { cn } from "@/lib/utils";
 import { hasRealVendor, modelHref } from "@/lib/utils/base";
 import { formatPrice } from "@/lib/utils/format/number";
 import type { PricingCatalogModel } from "@/openapi";
@@ -27,11 +33,11 @@ import { MultimodalCardActions } from "./multimodal-card-actions";
 
 const MODALITY_META: Record<
   MultimodalModality,
-  { icon: IconName; label: TranslationKey }
+  { icon: IconName; label: TranslationKey; tint: Tint }
 > = {
-  image: { icon: "image", label: "MODELS.MARKET.CHIP_IMAGE" },
-  video: { icon: "video", label: "MODELS.MARKET.CHIP_VIDEO" },
-  audio: { icon: "mic", label: "MODELS.MARKET.CHIP_AUDIO" },
+  image: { icon: "image", label: "MODELS.MULTIMODAL.MOD_IMAGE", tint: "image" },
+  video: { icon: "video", label: "MODELS.MULTIMODAL.MOD_VIDEO", tint: "video" },
+  audio: { icon: "mic", label: "MODELS.MULTIMODAL.MOD_AUDIO", tint: "audio" },
 };
 
 const TAG_LABEL: Record<CapabilityTag, TranslationKey> = {
@@ -52,15 +58,17 @@ export const PRICE_UNIT_LABEL: Record<MultimodalPriceUnit, TranslationKey> = {
 };
 
 /**
- * Visual card for image / video / audio models (Charter §5.2): a 16:9 cover
- * with ONE modality icon, then the model name, vendor + one capability, and
- * the public price with its explicit unit. A token-priced image model also
- * says so in words: it is never billed per image. Cover and text are the
- * detail link; the three quick actions sit below it as siblings, so nothing
- * interactive nests. Text models keep the table / list views.
+ * Visual card for image / video / audio models (Charter §5.2, spec v2.3): a
+ * 16:9 cover with ONE modality pill in its functional colour, then the model
+ * name, vendor (in its vendor colour) + one capability, and the public price
+ * with its explicit unit. A token-priced image model also says so in words:
+ * it is never billed per image. Cover and text are the detail link; the quick
+ * actions sit below it as siblings, so nothing interactive nests. Text models
+ * keep the table / list views. The home gallery reuses it with `docs={false}`.
  */
 export function MultimodalModelCard(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
+  docs?: boolean;
 }) {
   const t = useTranslations();
   const model = props.model;
@@ -69,14 +77,17 @@ export function MultimodalModelCard(props: {
   const vendor = hasRealVendor(model.vendor)
     ? vendorDisplayName(model.vendor)
     : null;
+  const vTint = vendorTint(model.vendor, model.model_name);
   const price = cardPrice(model, resolveModelPricing(model));
   const tag = capabilityTags(model)[0];
-  const subline = [vendor, tag ? t(TAG_LABEL[tag]) : null]
-    .filter((part) => part !== null)
-    .join(" · ");
 
   return (
-    <article className="group border-border bg-card flex h-full flex-col overflow-hidden rounded-lg border transition-colors hover:border-(--mx-line-strong)">
+    <article
+      className={cn(
+        tintClass(meta.tint),
+        "wm-glow group bg-card flex h-full flex-col overflow-hidden rounded-lg border",
+      )}
+    >
       <Link
         href={modelHref(model.model_name, model.vendor)}
         prefetch={false}
@@ -88,12 +99,9 @@ export function MultimodalModelCard(props: {
             modelName={model.model_name}
             modality={modality}
           />
-          <span
-            className="bg-background/90 border-border absolute top-2 left-2 flex size-7 items-center justify-center rounded-sm border"
-            title={t(meta.label)}
-          >
-            <Icon name={meta.icon} className="size-4 text-(--mx-accent)" />
-            <span className="sr-only">{t(meta.label)}</span>
+          <span className="wm-pill absolute top-2 left-2 inline-flex h-6 items-center gap-1 rounded-sm px-2 text-xs font-medium">
+            <Icon name={meta.icon} className="size-3.5 shrink-0" />
+            {t(meta.label)}
           </span>
         </div>
 
@@ -101,8 +109,21 @@ export function MultimodalModelCard(props: {
           <h3 className="text-foreground truncate text-base font-semibold">
             {model.model_name}
           </h3>
-          {subline && (
-            <p className="text-muted-foreground truncate text-sm">{subline}</p>
+          {(vendor || tag) && (
+            <p className="text-muted-foreground truncate text-sm">
+              {vendor && (
+                <span
+                  className={cn(
+                    vTint && tintClass(vTint),
+                    vTint && "font-medium text-(--wm-tint)",
+                  )}
+                >
+                  {vendor}
+                </span>
+              )}
+              {vendor && tag && " · "}
+              {tag && t(TAG_LABEL[tag])}
+            </p>
           )}
           <p className="mt-auto flex flex-wrap items-baseline gap-x-1.5 pt-1">
             <span className="text-foreground font-mono text-lg font-semibold tabular-nums">
@@ -129,6 +150,7 @@ export function MultimodalModelCard(props: {
       <MultimodalCardActions
         modelName={model.model_name}
         vendor={model.vendor}
+        docs={props.docs}
       />
     </article>
   );

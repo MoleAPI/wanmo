@@ -39,12 +39,16 @@
       "SEO_HEADING": "Uma chave de API para todos os modelos de IA, com modelos grátis incluídos",
       "TITLE_END": "Uma só rota.",
       "CTA_WORKSPACE": "Testar online",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ modelos</b>, protocolos nativos",
-        "MODELS_COLD": "<b>Modelos líderes</b>, protocolos nativos",
-        "PASSTHROUGH": "<b>Repasse direto</b>, sem alterações",
-        "FAILOVER": "<b>Failover automático</b> entre upstreams"
-      }
+      "CTA_MODELS": "Ver modelos",
+      "TAGLINE": "{modelCount}+ modelos de ponta · Protocolos nativos · Modelos oficiais, sem diluição · Failover automático",
+      "TAGLINE_COLD": "Modelos de ponta · Protocolos nativos · Modelos oficiais, sem diluição · Failover automático"
+    },
+    "GALLERY": {
+      "TITLE": "Modelos e preços ao vivo",
+      "SUBTITLE": "Modelos de imagem, vídeo e áudio ao lado dos modelos de texto de ponta, pelo preço que você paga hoje.",
+      "BROWSE_ALL": "Ver todos os {modelCount}+ modelos",
+      "BROWSE_ALL_COLD": "Ver todos os modelos",
+      "SAVE": "Economize {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "Conexão rápida",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "Copiar ID",
       "ACTION_COPIED": "Copiado",
       "ACTION_TRY": "Testar no chat",
-      "ACTION_DOCS": "Docs da API"
+      "ACTION_DOCS": "Docs da API",
+      "MOD_TEXT": "Texto",
+      "MOD_IMAGE": "Imagem",
+      "MOD_VIDEO": "Vídeo",
+      "MOD_AUDIO": "Áudio"
     },
     "CLEAR_FILTERS": "Limpar filtros"
   },

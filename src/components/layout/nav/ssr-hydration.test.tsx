@@ -15,6 +15,7 @@ import zh from "../../../../public/i18n/zh-CN.json";
 import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { HeroStatsGrid } from "@/components/pages/navbar/home/hero-stats-grid";
 import { HeroValueStrip } from "@/components/pages/navbar/home/hero-value-strip";
+import { ModelGallerySection } from "@/components/pages/navbar/home/model-gallery-section";
 import { queryKeys } from "@/lib/react-query/keys";
 import { FooterFreeLink } from "./footer-free-link";
 
@@ -32,9 +33,35 @@ import { FooterFreeLink } from "./footer-free-link";
 
 const COUNTS = { models: 87, free: 0, paid: 87, vendors: 5 };
 
+const catalogModel = (model_name: string, vendor: string) => ({
+  model_name,
+  vendor,
+  vendor_id: 1,
+  type: "text",
+  tags: [],
+  release_ts: 1,
+  is_free: false,
+  online: true,
+  input_price: 3,
+  output_price: 15,
+  fixed_price: 0,
+  is_fixed_price: false,
+  chat: true,
+  supported_endpoint_types: [],
+});
+
+// The home gallery reads the same prefetched browse catalog.
+const BROWSE = {
+  models: [
+    catalogModel("claude-opus-5", "Anthropic"),
+    catalogModel("gpt-image-2", "OpenAI"),
+  ],
+};
+
 function pageState(): DehydratedState {
   const server = new QueryClient();
   server.setQueryData(queryKeys.pricingCounts(), COUNTS);
+  server.setQueryData(queryKeys.pricingBrowse(), BROWSE);
   return dehydrate(server);
 }
 
@@ -43,6 +70,7 @@ function HeroCounts() {
     <>
       <HeroValueStrip />
       <HeroStatsGrid />
+      <ModelGallerySection />
     </>
   );
 }
@@ -79,14 +107,18 @@ describe("SSR hydration safety (React #418)", () => {
     const html = clientFirstRender();
     expect(html).toContain("87+");
     expect(html).toContain(">87<");
-    expect(html).not.toContain("主流模型");
+    expect(html).not.toContain("主流前沿模型");
+    // The gallery renders on the server from the prefetched catalog.
+    expect(html).toContain("claude-opus-5");
+    expect(html).toContain("/images/models/openai-image.webp");
   });
 
   test("control: layout chrome reading the query first breaks the server HTML", () => {
-    // This is the bug: the server HTML says "主流模型" while the client says
-    // "87+ 模型", so React throws #418. Kept as a guard on the mechanism.
+    // This is the bug: the server HTML says "主流前沿模型" while the client
+    // says "87+ 前沿模型", so React throws #418. Kept as a guard on the
+    // mechanism.
     const html = main(render(<EagerCountsReader />, pageState()));
-    expect(html).toContain("主流模型");
+    expect(html).toContain("主流前沿模型");
     expect(html).not.toBe(clientFirstRender());
   });
 

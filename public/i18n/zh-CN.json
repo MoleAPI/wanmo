@@ -39,12 +39,16 @@
       "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
       "TITLE_END": "一路直达。",
       "CTA_WORKSPACE": "在线体验",
-      "PILLARS": {
-        "MODELS": "<b>{modelCount}+ 模型</b> 三协议原生",
-        "MODELS_COLD": "<b>主流模型</b> 三协议原生",
-        "PASSTHROUGH": "<b>原样直通</b> 不改一字",
-        "FAILOVER": "<b>自动容灾</b> 多上游切换"
-      }
+      "CTA_MODELS": "查看模型",
+      "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
+      "TAGLINE_COLD": "主流前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾"
+    },
+    "GALLERY": {
+      "TITLE": "模型与实时价格",
+      "SUBTITLE": "图像、视频、音频与前沿文本模型同屏展示，价格即当前实付单价。",
+      "BROWSE_ALL": "浏览全部 {modelCount}+ 模型",
+      "BROWSE_ALL_COLD": "浏览全部模型",
+      "SAVE": "省 {pct}%"
     },
     "QUICK_CONNECT": {
       "TITLE": "一键接入",
@@ -572,7 +576,11 @@
       "ACTION_COPY_ID": "复制 ID",
       "ACTION_COPIED": "已复制",
       "ACTION_TRY": "在线试用",
-      "ACTION_DOCS": "查看文档"
+      "ACTION_DOCS": "查看文档",
+      "MOD_TEXT": "文本",
+      "MOD_IMAGE": "图像",
+      "MOD_VIDEO": "视频",
+      "MOD_AUDIO": "音频"
     },
     "CLEAR_FILTERS": "清除筛选"
   },
