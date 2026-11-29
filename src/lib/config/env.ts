@@ -1,4 +1,5 @@
 import { ParamError } from "../types";
+import { resolveAppVersion, resolveGitSha } from "./version";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 const appUrl = process.env.NEXT_PUBLIC_URL;
@@ -28,6 +29,16 @@ export const env = {
   apiOrigin: new URL(apiUrl).origin,
   statusUrl: process.env.NEXT_PUBLIC_STATUS_URL || "/status",
   supportEmail,
+  // Footer build identity. NEXT_PUBLIC_APP_VERSION overrides package.json
+  // "version", which next.config.ts injects as NEXT_PUBLIC_PACKAGE_VERSION
+  // (importing package.json here ships the whole file to the browser). Both
+  // normalise to one leading "v" (v0.1.0-dev.1).
+  appVersion: resolveAppVersion(
+    process.env.NEXT_PUBLIC_APP_VERSION,
+    process.env.NEXT_PUBLIC_PACKAGE_VERSION ?? "",
+  ),
+  // Short commit from the Dockerfile's GIT_SHA build arg, "" when unset.
+  gitSha: resolveGitSha(process.env.NEXT_PUBLIC_GIT_SHA),
   githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL,
   glitchtipDsn: process.env.NEXT_PUBLIC_GLITCHTIP_DSN,
   discordUrl: process.env.NEXT_PUBLIC_DISCORD_URL,
