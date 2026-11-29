@@ -14,10 +14,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
-import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
-import { showFreeSurfaces } from "@/lib/api/pricing";
 import { readStatusVersionFields } from "@/lib/api/status-version";
 import { FOOTER_BADGES, FOOTER_TEXT_LINKS } from "./footer-badges";
+import { FooterFreeLink } from "./footer-free-link";
 import { isActiveLink } from "./navigation";
 
 const NAV_LINKS = [
@@ -51,21 +50,6 @@ const NEW_API_URL = "https://github.com/QuantumNous/new-api";
 const UNOROUTER_URL = "https://github.com/unorouter/unorouter";
 const ATTRIBUTION_LINK =
   "hover:text-foreground/80 underline-offset-2 transition-colors hover:underline";
-
-function EvaluateFreeLink(props: { label: string }) {
-  const freeCount = usePricingCountsQuery().data?.free;
-  if (!showFreeSurfaces(freeCount)) return null;
-  return (
-    <li>
-      <Link
-        href={{ pathname: "/models", query: { free: "true" } }}
-        className="text-foreground/70 hover:text-foreground transition-colors"
-      >
-        {props.label}
-      </Link>
-    </li>
-  );
-}
 
 // AGPL-3.0 attribution for the two upstreams this site derives from (New API by
 // QuantumNous for the gateway, UnoRouter for this frontend). Do not remove it.
@@ -265,8 +249,9 @@ export function Footer() {
                   </li>
                 ))}
                 {/* The one :free entry point outside the /models chip, shown
-                    only while the catalog has free models. */}
-                <EvaluateFreeLink label={t("FOOTER.EVALUATE_FREE")} />
+                    only while the catalog has free models. Post-hydration
+                    only: see footer-free-link.tsx (React #418). */}
+                <FooterFreeLink label={t("FOOTER.EVALUATE_FREE")} />
               </ul>
             </div>
 

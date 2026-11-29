@@ -3,7 +3,7 @@
 import { useLiveStats } from "@/hooks/ui/use-live-stats";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 /**
  * Hero telemetry (charter 4.4): a plain card, one row of live counts, the
@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
  */
 export function StatsPanel() {
   const t = useTranslations();
+  const locale = useLocale();
   const liveStats = useLiveStats();
 
   const columns = [
@@ -67,7 +68,9 @@ export function StatsPanel() {
             suppressHydrationWarning
             className="text-foreground mt-1 block truncate font-mono text-xl font-semibold tabular-nums sm:text-2xl"
           >
-            {c.value.toLocaleString()}
+            {/* Explicit locale: without one, number formatting follows the
+                server runtime in SSR and the browser on the client. */}
+            {c.value.toLocaleString(locale)}
           </span>
         </div>
       ))}
