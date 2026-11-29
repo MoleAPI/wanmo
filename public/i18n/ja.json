@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "すべてのモデルを、",
+      "TITLE_LINE1": "万モデル統合、",
+      "TITLE_ROTATE": "コードを書く。,Agentを動かす。,画像も動画も。,本番へ直行。",
       "SUBTITLE": "<product></product> にも本番コードにも、キーはひとつ。",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "すべてのAIモデルに使える1つのAPIキー、無料モデル付き",
-      "TITLE_END": "ひとつのルートで。",
       "CTA_WORKSPACE": "オンラインで試す",
       "CTA_MODELS": "モデルを見る",
       "TAGLINE": "{modelCount}+ 最先端モデル · ネイティブプロトコル · 公式モデルを混ぜものなしで · 自動フェイルオーバー",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "モデルと最新価格",
-      "SUBTITLE": "画像・動画・音声モデルと最先端のテキストモデルを、今日の実際の価格で。",
+      "SUBTITLE": "最先端テキストモデルと人気の動画・画像モデルを、今の実際の料金で。",
       "BROWSE_ALL": "{modelCount}+ のモデルをすべて見る",
       "BROWSE_ALL_COLD": "すべてのモデルを見る",
-      "SAVE": "{pct}% お得"
+      "SAVE": "{pct}% お得",
+      "ROW_TEXT": "最先端テキストモデル",
+      "ROW_MEDIA": "動画・画像モデル",
+      "PREV": "前のモデル",
+      "NEXT": "次のモデル",
+      "GO_TO": "モデル {index} へ移動",
+      "CAROUSEL": "カルーセル",
+      "SLIDE": "スライド",
+      "SLIDE_OF": "{total} 件中 {index} 件目",
+      "TAG": {
+        "FAST": "速くて軽い日常タスク向け",
+        "CLAUDE_CODE": "Claude Code の設計・実装の主力",
+        "CODEX": "Codex とエージェント作業の主力",
+        "REASONING": "深い推論と数学",
+        "VALUE_REASONING": "低コストな長文推論",
+        "LONG_CONTEXT": "長文脈のマルチモーダル理解",
+        "GENERAL": "汎用チャットと文章作成",
+        "CINEMA_VIDEO": "映画品質のテキストから動画",
+        "IMAGE_TO_VIDEO": "静止画を動画に",
+        "NATIVE_IMAGE": "ネイティブなマルチモーダル画像生成",
+        "IMAGE_EDIT": "精密な画像編集",
+        "IMAGE_GEN": "高品質なテキストから画像"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "クイック接続",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "処理済みトークン",
         "REQUESTS": "リクエスト",
         "TOKENS_MIN": "トークン / 分",
+        "LIVE": "ライブ",
         "STATUS_LABEL": "サービスの稼働状況を見る"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "リアルタイム呼び出しレシート · 公開料金で試算",
+      "TOKENS": "入力 {input} · 出力 {output}",
+      "OFFICIAL": "公式定価",
+      "SAVED": "{count, plural, other {この # 件で {saved} 節約（{percent}% オフ）}}",
+      "TOTAL": "{count, plural, other {この # 件の請求額 {total}}}",
+      "EMPTY": "料金はリアルタイムのモデル一覧から読み込みます。"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "ガイドを見る",
@@ -105,7 +136,7 @@
         "TITLE": "キャラクターチャットクライアント",
         "DESCRIPTION": "{appName} をお気に入りのキャラクターチャットクライアントにファーストパーティのリバースプロキシとして接続。1つのURL、1つのキー、すべてのモデル。"
       },
-      "PICK_TITLE": "実際に使っているクライアントを選んでください。",
+      "PICK_TITLE": "いつものクライアントでそのまま使えます。",
       "PICK_DESC": "{appName} は、コーディングエージェント、キャラクターチャットクライアント、AIチャットクライアント、CLIツールにまたがって、カスタムのOpenAI互換APIとして動作します。"
     },
     "PRICING": {
@@ -180,7 +211,7 @@
     },
     "HOW_IT_WORKS": {
       "LABEL": "はじめに",
-      "TITLE": "3ステップ。",
+      "TITLE": "開発者向けクイック接続：",
       "SUBTITLE": "登録から最初のリクエストまで。",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "サインアップ",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "モデルルーターであり、すぐ使えるWebチャットクライアントでもあります。",
+      "SUBTITLE": "ブラウザを開くだけで、世界の最先端モデルを切り替えて会話・比較・検証。インストールも待ち時間も不要です。",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

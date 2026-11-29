@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "Semua model.",
+      "TITLE_LINE1": "TERPADU",
+      "TITLE_ROTATE": "KODE.,AGEN.,MEDIA.,MODEL.",
       "SUBTITLE": "Satu key untuk <product></product> dan kode produksi Anda.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
-      "TITLE_END": "Satu rute.",
       "CTA_WORKSPACE": "Coba online",
       "CTA_MODELS": "Lihat model",
       "TAGLINE": "{modelCount}+ model terdepan · Protokol native · Model resmi, tanpa campuran · Failover otomatis",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "Model dan harga terkini",
-      "SUBTITLE": "Model gambar, video, dan audio berdampingan dengan model teks terdepan, dengan harga yang Anda bayar hari ini.",
+      "SUBTITLE": "Model teks unggulan serta model video dan gambar populer, dengan harga yang Anda bayar hari ini.",
       "BROWSE_ALL": "Lihat semua {modelCount}+ model",
       "BROWSE_ALL_COLD": "Lihat semua model",
-      "SAVE": "Hemat {pct}%"
+      "SAVE": "Hemat {pct}%",
+      "ROW_TEXT": "Model teks terdepan",
+      "ROW_MEDIA": "Model video dan gambar",
+      "PREV": "Model sebelumnya",
+      "NEXT": "Model berikutnya",
+      "GO_TO": "Ke model {index}",
+      "CAROUSEL": "carousel",
+      "SLIDE": "slide",
+      "SLIDE_OF": "{index} dari {total}",
+      "TAG": {
+        "FAST": "Cepat dan ringan untuk tugas harian",
+        "CLAUDE_CODE": "Pilihan utama untuk Claude Code",
+        "CODEX": "Penggerak Codex dan agen",
+        "REASONING": "Penalaran mendalam dan matematika",
+        "VALUE_REASONING": "Penalaran konteks panjang berbiaya rendah",
+        "LONG_CONTEXT": "Pemahaman multimodal konteks panjang",
+        "GENERAL": "Chat dan menulis umum",
+        "CINEMA_VIDEO": "Teks ke video kualitas sinema",
+        "IMAGE_TO_VIDEO": "Menggerakkan gambar diam",
+        "NATIVE_IMAGE": "Pembuatan gambar multimodal native",
+        "IMAGE_EDIT": "Edit gambar yang presisi",
+        "IMAGE_GEN": "Teks ke gambar berkualitas tinggi"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "Koneksi cepat",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "Token Dilayani",
         "REQUESTS": "Permintaan",
         "TOKENS_MIN": "Token / mnt",
+        "LIVE": "Langsung",
         "STATUS_LABEL": "Lihat status layanan"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "Struk panggilan langsung · estimasi dari tarif publik",
+      "TOKENS": "{input} masuk · {output} keluar",
+      "OFFICIAL": "Harga resmi",
+      "SAVED": "{count, plural, other {Hemat {saved} untuk # panggilan ini ({percent}% lebih murah)}}",
+      "TOTAL": "{count, plural, other {Ditagih {total} untuk # panggilan ini}}",
+      "EMPTY": "Harga dimuat dari katalog langsung."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "Lihat Panduan",
@@ -105,13 +136,13 @@
         "TITLE": "Klien obrolan karakter",
         "DESCRIPTION": "Hubungkan {appName} sebagai reverse proxy pihak pertama di klien obrolan karakter favorit Anda. Satu URL, satu kunci, semua model."
       },
-      "PICK_TITLE": "Pilih klien yang benar-benar Anda gunakan.",
+      "PICK_TITLE": "Jalan dengan klien Anda.",
       "PICK_DESC": "{appName} berfungsi sebagai API kustom yang kompatibel dengan OpenAI di agen coding, klien obrolan karakter, klien obrolan AI, dan alat CLI."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Mulai",
-      "TITLE": "Tiga langkah.",
-      "SUBTITLE": "Dari nol ke permintaan pertama.",
+      "TITLE": "Untuk developer:",
+      "SUBTITLE": "dari daftar sampai permintaan pertama.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Daftar",
       "STEP1_DESC": "Buat akun dalam kurang dari satu menit. Tidak perlu kartu kredit untuk memulai.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "Router model sekaligus klien chat web yang siap pakai.",
+      "SUBTITLE": "Chat, bandingkan, dan uji setiap model terdepan langsung di browser, tanpa instalasi, tanpa menunggu.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

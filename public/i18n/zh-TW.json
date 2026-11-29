@@ -34,10 +34,10 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "萬模歸一，",
+      "TITLE_ROTATE": "寫程式。,跑 Agent。,生圖影片。,直達生產。",
       "SUBTITLE": "一把 Key，接入 <product></product> 和你的正式環境程式碼。",
       "CTA_PRIMARY": "取得 API Key",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
-      "TITLE_END": "一路直達。",
       "CTA_WORKSPACE": "線上體驗",
       "CTA_MODELS": "查看模型",
       "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生協定 · 官方原版不摻水 · 多上游自動容災",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "模型與即時價格",
-      "SUBTITLE": "圖像、影片、音訊與前沿文字模型同屏呈現，價格即目前實付單價。",
+      "SUBTITLE": "前沿文字旗艦與熱門影片、圖像模型同屏展示，價格即目前實付單價。",
       "BROWSE_ALL": "瀏覽全部 {modelCount}+ 模型",
       "BROWSE_ALL_COLD": "瀏覽全部模型",
-      "SAVE": "省 {pct}%"
+      "SAVE": "省 {pct}%",
+      "ROW_TEXT": "前沿文字旗艦",
+      "ROW_MEDIA": "影片與圖像模型",
+      "PREV": "上一組模型",
+      "NEXT": "下一組模型",
+      "GO_TO": "跳到第 {index} 個模型",
+      "CAROUSEL": "輪播",
+      "SLIDE": "卡片",
+      "SLIDE_OF": "第 {index} 個，共 {total} 個",
+      "TAG": {
+        "FAST": "快速輕量日常任務",
+        "CLAUDE_CODE": "Claude Code 架構程式設計主力",
+        "CODEX": "Codex 與 Agent 工作流主力",
+        "REASONING": "深度推理與數學",
+        "VALUE_REASONING": "高性價比長文本推理",
+        "LONG_CONTEXT": "超長上下文多模態理解",
+        "GENERAL": "通用對話與寫作",
+        "CINEMA_VIDEO": "電影級文生影片",
+        "IMAGE_TO_VIDEO": "讓靜態圖片動起來",
+        "NATIVE_IMAGE": "原生多模態圖像生成",
+        "IMAGE_EDIT": "精準圖像編輯",
+        "IMAGE_GEN": "高品質文生圖"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "一鍵接入",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "已服務 tokens",
         "REQUESTS": "請求數",
         "TOKENS_MIN": "Tokens／分鐘",
+        "LIVE": "即時",
         "STATUS_LABEL": "查看服務狀態"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "即時呼叫小票 · 依公開報價估算",
+      "TOKENS": "輸入 {input} · 輸出 {output}",
+      "OFFICIAL": "官方原價",
+      "SAVED": "{count, plural, other {這 # 筆共省下 {saved}（省 {percent}%）}}",
+      "TOTAL": "{count, plural, other {這 # 筆合計實付 {total}}}",
+      "EMPTY": "價格從即時模型目錄載入。"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "查看指南",
@@ -105,7 +136,7 @@
         "TITLE": "角色聊天用戶端",
         "DESCRIPTION": "在你喜愛的角色聊天用戶端中，將 {appName} 連接為第一方反向代理。一個 URL，一把金鑰，所有模型。"
       },
-      "PICK_TITLE": "選擇你真正使用的用戶端。",
+      "PICK_TITLE": "相容你常用的用戶端",
       "PICK_DESC": "{appName} 可作為自訂的 OpenAI 相容 API，在程式設計代理、角色聊天用戶端、AI 聊天用戶端與 CLI 工具之間通用。"
     },
     "PRICING": {
@@ -180,8 +211,8 @@
     },
     "HOW_IT_WORKS": {
       "LABEL": "開始使用",
-      "TITLE": "三步完成。",
-      "SUBTITLE": "從註冊到發出第一個請求。",
+      "TITLE": "給開發者的極速接入：",
+      "SUBTITLE": "從註冊到第一個請求。",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "註冊帳號",
       "STEP1_DESC": "一分鐘內完成註冊，開始時無需信用卡。",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "一個工作台，全部模型，你的 Agent。",
+      "TITLE": "不只是模型路由，也是開箱即用的線上聊天用戶端。",
+      "SUBTITLE": "打開瀏覽器就能切換全球前沿模型對話、比較與除錯——不需本機安裝，不必等待。",
       "PILLAR_CHAT": "多模型對話 · 對話中隨時切換",
       "PILLAR_AGENT": "Agent 模式 · 規劃、檢索、執行、交付檔案",
       "PILLAR_IMPORT": "預設與角色卡 · 拖入即匯入",

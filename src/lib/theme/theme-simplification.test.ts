@@ -64,7 +64,9 @@ describe("one light/dark theme, no palette switcher", () => {
     expect(dark).toContain("--primary: #00ff88;");
     expect(dark).toContain("--background: #030806;");
     expect(dark).toContain("--card: #050c08;");
-    expect(dark).toContain("--mx-rain: 0.12;");
+    // v2.4 §11: the rain doubles in the dark theme, light stays faint.
+    expect(dark).toContain("--mx-rain: 0.24;");
+    expect(dark).toContain("--mx-phosphor: rgb(0 255 136 / 0.26);");
   });
 
   test("both shells keep the status and tier tokens", () => {

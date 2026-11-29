@@ -149,7 +149,8 @@ export function MultimodalModelCard(props: {
 }
 
 // Decorative: the corner pills and the text lines name the modality and vendor.
-function MultimodalCover(props: {
+// The home showcase (model-gallery-section.tsx) draws the same cover.
+export function MultimodalCover(props: {
   vendor: string;
   modelName: string;
   modality: MultimodalModality;

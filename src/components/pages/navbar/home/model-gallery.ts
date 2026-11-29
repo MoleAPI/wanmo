@@ -1,7 +1,12 @@
-import { vendorTint, type VendorTint } from "@/components/elements/brand/tint";
+import {
+  vendorTint,
+  type Tint,
+  type VendorTint,
+} from "@/components/elements/brand/tint";
 import { deriveOutputModality } from "@/lib/api/model-modality";
 import { withResolvedVendor } from "@/lib/api/model-vendor";
 import {
+  capabilityTags,
   modelCoverSlug,
   multimodalModality,
   type MultimodalModality,
@@ -12,70 +17,86 @@ import {
   type ModelWithPublicPricing,
   type ResolvedModelPricing,
 } from "@/lib/api/pricing";
+import type { TranslationKey } from "@/lib/config/constants";
 import type { PricingCatalogModel } from "@/openapi";
 
 export type GalleryModel = ModelWithPublicPricing<PricingCatalogModel>;
 
-export type GalleryMultimodal = {
+/** Row two shows the visual modalities only (spec v2.4 §5). */
+export type GalleryMediaModality = Extract<
+  MultimodalModality,
+  "video" | "image"
+>;
+
+export type GalleryMedia = {
   model: GalleryModel;
-  modality: MultimodalModality;
+  modality: GalleryMediaModality;
+  tag: TranslationKey;
 };
 
 export type GalleryText = {
   model: GalleryModel;
-  tint: VendorTint;
+  tint: Tint;
+  tag: TranslationKey;
 };
 
 export type GallerySelection = {
-  multimodal: GalleryMultimodal[];
   text: GalleryText[];
+  media: GalleryMedia[];
 };
 
-/** Modality order of the visual row's first pass, so four cards span video,
- *  image and audio when the catalog has them. */
-export const GALLERY_MODALITY_ORDER: readonly MultimodalModality[] = [
+/** Cards per row. Three are on screen at a time on desktop, so each row has
+ *  two pages to flip through. */
+export const GALLERY_ROW_MAX = 6;
+
+/** Video and image alternate on the first pass, so the row opens with both. */
+export const GALLERY_MEDIA_ORDER: readonly GalleryMediaModality[] = [
   "video",
   "image",
-  "audio",
 ];
 
-export const GALLERY_MULTIMODAL_MAX = 4;
-
-/** One flagship per vendor, in this order. */
+/** One flagship per vendor, in this order, before any other vendor. */
 export const GALLERY_TEXT_VENDORS: readonly VendorTint[] = [
   "anthropic",
   "openai",
   "google",
   "deepseek",
+  "bytedance",
 ];
 
 // Light tiers lose to the full model of the same vendor, whatever their date.
-const LIGHT_TIER =
+export const LIGHT_TIER =
   /(^|[-_.])(mini|nano|lite|haiku|flash|small|tiny|instant|air)([-_.\d]|$)/;
 
-function isPaid(model: GalleryModel): boolean {
+const REASONING = /(^|[-_.])(reason|reasoner|thinking|think|r1|o\d)([-_.\d]|$)/;
+const NATIVE_IMAGE = /gpt-image|gemini-[\w.-]*image|nano-banana/;
+const IMAGE_TO_VIDEO = /(^|[-_.])i2v([-_.]|$)/;
+
+export function isPaid(model: GalleryModel): boolean {
   if (model.is_free || /:free$/i.test(model.model_name)) return false;
   const price = resolveModelPricing(model);
   return price.input > 0 || price.output > 0 || price.fixed > 0;
 }
 
 // Code-unit order, not localeCompare: the server and the browser must agree.
-function byId(a: GalleryModel, b: GalleryModel): number {
+export function byId(a: GalleryModel, b: GalleryModel): number {
   if (a.model_name === b.model_name) return 0;
   return a.model_name < b.model_name ? -1 : 1;
 }
 
 /** Newest release first, then the model id, so the pick is stable across the
  *  server render, hydration and every client. */
-function byNewest(a: GalleryModel, b: GalleryModel): number {
+export function byNewest(a: GalleryModel, b: GalleryModel): number {
   return b.release_ts - a.release_ts || byId(a, b);
 }
 
-function byFlagship(a: GalleryModel, b: GalleryModel): number {
-  const light = (m: GalleryModel) =>
-    LIGHT_TIER.test(m.model_name.toLowerCase()) ? 1 : 0;
+const isLight = (m: GalleryModel) =>
+  LIGHT_TIER.test(m.model_name.toLowerCase()) ? 1 : 0;
+
+/** Full tier first, then newest, then the dearer output, then the id. */
+export function byFlagship(a: GalleryModel, b: GalleryModel): number {
   return (
-    light(a) - light(b) ||
+    isLight(a) - isLight(b) ||
     b.release_ts - a.release_ts ||
     resolveModelPricing(b).output - resolveModelPricing(a).output ||
     byId(a, b)
@@ -88,64 +109,149 @@ function byArtwork(a: GalleryModel, b: GalleryModel): number {
   return art(a) - art(b) || byNewest(a, b);
 }
 
-function pickMultimodal(models: GalleryModel[]): GalleryMultimodal[] {
+/**
+ * The one-line audience tag under a text card, read off traits the catalog
+ * states (tier, vendor, the reasoning flag), never a benchmark.
+ */
+export function textTag(model: GalleryModel): TranslationKey {
+  const id = model.model_name.toLowerCase();
+  if (LIGHT_TIER.test(id)) return "HOME.GALLERY.TAG.FAST";
+  switch (vendorTint(model.vendor, model.model_name)) {
+    case "anthropic":
+      return "HOME.GALLERY.TAG.CLAUDE_CODE";
+    case "openai":
+      return REASONING.test(id)
+        ? "HOME.GALLERY.TAG.REASONING"
+        : "HOME.GALLERY.TAG.CODEX";
+    case "deepseek":
+      return "HOME.GALLERY.TAG.VALUE_REASONING";
+    case "google":
+      return "HOME.GALLERY.TAG.LONG_CONTEXT";
+    default:
+      return model.metadata?.isReasoning || REASONING.test(id)
+        ? "HOME.GALLERY.TAG.REASONING"
+        : "HOME.GALLERY.TAG.GENERAL";
+  }
+}
+
+/** The one-line tag under a video / image card, from its capability tags. */
+export function mediaTag(
+  model: GalleryModel,
+  modality: GalleryMediaModality,
+): TranslationKey {
+  const id = model.model_name.toLowerCase();
+  if (modality === "video")
+    return IMAGE_TO_VIDEO.test(id)
+      ? "HOME.GALLERY.TAG.IMAGE_TO_VIDEO"
+      : "HOME.GALLERY.TAG.CINEMA_VIDEO";
+  if (NATIVE_IMAGE.test(id)) return "HOME.GALLERY.TAG.NATIVE_IMAGE";
+  return capabilityTags(model).includes("image-edit")
+    ? "HOME.GALLERY.TAG.IMAGE_EDIT"
+    : "HOME.GALLERY.TAG.IMAGE_GEN";
+}
+
+function pickMedia(models: GalleryModel[]): GalleryMedia[] {
   const candidates = models
     .flatMap((model) => {
       const modality = multimodalModality(model);
-      return modality && isPaid(model) ? [{ model, modality }] : [];
+      return (modality === "video" || modality === "image") && isPaid(model)
+        ? [{ model, modality }]
+        : [];
     })
     .sort((a, b) => byArtwork(a.model, b.model));
 
-  const picked: GalleryMultimodal[] = [];
+  const picked: { model: GalleryModel; modality: GalleryMediaModality }[] = [];
   const vendors = new Set<string>();
   const pairs = new Set<string>();
-  const take = (c: GalleryMultimodal) => {
+  const has = (m: GalleryModel) => picked.some((p) => p.model === m);
+  const take = (c: (typeof candidates)[number]) => {
     picked.push(c);
     vendors.add(c.model.vendor);
     pairs.add(`${c.model.vendor}:${c.modality}`);
   };
 
-  // One per modality first, each from a vendor not shown yet when possible.
-  for (const modality of GALLERY_MODALITY_ORDER) {
-    if (picked.length >= GALLERY_MULTIMODAL_MAX) break;
-    const of = candidates.filter((c) => c.modality === modality);
-    const hit = of.find((c) => !vendors.has(c.model.vendor)) ?? of[0];
-    if (hit) take(hit);
+  // Video and image in turn, each from a vendor not shown yet when possible.
+  for (let round = 0; picked.length < GALLERY_ROW_MAX; round++) {
+    let progressed = false;
+    for (const modality of GALLERY_MEDIA_ORDER) {
+      if (picked.length >= GALLERY_ROW_MAX) break;
+      const open = candidates.filter(
+        (c) => c.modality === modality && !has(c.model),
+      );
+      const hit =
+        open.find((c) => !vendors.has(c.model.vendor)) ??
+        open.find((c) => !pairs.has(`${c.model.vendor}:${c.modality}`));
+      if (hit) {
+        take(hit);
+        progressed = true;
+      }
+    }
+    if (!progressed || round > GALLERY_ROW_MAX) break;
   }
 
-  // Then any vendor x modality not shown yet. Every model has its own cover,
+  // Then anything left, newest artwork first. Every model has its own cover,
   // so no two cards can show the same picture.
   for (const c of candidates) {
-    if (picked.length >= GALLERY_MULTIMODAL_MAX) break;
-    if (picked.includes(c) || pairs.has(`${c.model.vendor}:${c.modality}`))
-      continue;
-    take(c);
+    if (picked.length >= GALLERY_ROW_MAX) break;
+    if (!has(c.model)) take(c);
   }
-  return picked;
+  return picked.map((c) => ({ ...c, tag: mediaTag(c.model, c.modality) }));
 }
 
 function pickText(models: GalleryModel[]): GalleryText[] {
   const text = models.filter(
     (m) => deriveOutputModality(m) === "text" && isPaid(m),
   );
-  return GALLERY_TEXT_VENDORS.flatMap((tint) => {
-    const best = text
-      .filter((m) => vendorTint(m.vendor, m.model_name) === tint)
-      .sort(byFlagship)[0];
-    return best ? [{ model: best, tint }] : [];
-  });
+  const picked: GalleryModel[] = [];
+  const take = (m: GalleryModel | undefined) => {
+    if (m && picked.length < GALLERY_ROW_MAX && !picked.includes(m))
+      picked.push(m);
+  };
+
+  // 1. The five coloured vendors, one flagship each, in order.
+  for (const tint of GALLERY_TEXT_VENDORS)
+    take(
+      text
+        .filter((m) => vendorTint(m.vendor, m.model_name) === tint)
+        .sort(byFlagship)[0],
+    );
+
+  // 2. Every other vendor's flagship, newest first.
+  const others = new Map<string, GalleryModel>();
+  for (const m of [...text].sort(byFlagship)) {
+    if (vendorTint(m.vendor, m.model_name)) continue;
+    if (!others.has(m.vendor)) others.set(m.vendor, m);
+  }
+  for (const m of [...others.values()].sort(byNewest)) take(m);
+
+  // 3. A small catalog fills up with each coloured vendor's runner-up.
+  for (const tint of GALLERY_TEXT_VENDORS)
+    take(
+      text
+        .filter(
+          (m) =>
+            vendorTint(m.vendor, m.model_name) === tint && !picked.includes(m),
+        )
+        .sort(byFlagship)[0],
+    );
+
+  return picked.map((model) => ({
+    model,
+    tint: vendorTint(model.vendor, model.model_name) ?? "accent",
+    tag: textTag(model),
+  }));
 }
 
 /**
- * The home gallery's cards, read only from the prefetched browse catalog: up
- * to four image / video / audio models spread across modalities and vendors
- * (own artwork first), and
- * one flagship text model per vendor. Free and unpriced models are left out
- * (the gallery is a price list). Pure and deterministic.
+ * The home showcase's two rows, read only from the prefetched browse
+ * catalog: up to six flagship text models (one per coloured vendor first) and
+ * up to six video / image models alternating modality and spread across
+ * vendors (own artwork first). Free and unpriced models are left out (the
+ * gallery is a price list). Pure and deterministic.
  */
 export function selectGallery(raw: readonly GalleryModel[]): GallerySelection {
   const models = raw.map(withResolvedVendor);
-  return { multimodal: pickMultimodal(models), text: pickText(models) };
+  return { text: pickText(models), media: pickMedia(models) };
 }
 
 /** "Save X%" only against a verified provider_official list price, else null.

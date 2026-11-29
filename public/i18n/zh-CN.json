@@ -34,10 +34,10 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "万模归一，",
+      "TITLE_ROTATE": "写代码。,跑 Agent。,生图视频。,直达生产。",
       "SUBTITLE": "一把 Key，接入 <product></product> 和你的生产代码。",
       "CTA_PRIMARY": "获取 API Key",
       "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
-      "TITLE_END": "一路直达。",
       "CTA_WORKSPACE": "在线体验",
       "CTA_MODELS": "查看模型",
       "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "模型与实时价格",
-      "SUBTITLE": "图像、视频、音频与前沿文本模型同屏展示，价格即当前实付单价。",
+      "SUBTITLE": "前沿文本旗舰与热门视频、图像模型同屏展示，价格即当前实付单价。",
       "BROWSE_ALL": "浏览全部 {modelCount}+ 模型",
       "BROWSE_ALL_COLD": "浏览全部模型",
-      "SAVE": "省 {pct}%"
+      "SAVE": "省 {pct}%",
+      "ROW_TEXT": "前沿文本旗舰",
+      "ROW_MEDIA": "视频与图像模型",
+      "PREV": "上一组模型",
+      "NEXT": "下一组模型",
+      "GO_TO": "跳到第 {index} 个模型",
+      "CAROUSEL": "轮播",
+      "SLIDE": "卡片",
+      "SLIDE_OF": "第 {index} 个，共 {total} 个",
+      "TAG": {
+        "FAST": "快速轻量日常任务",
+        "CLAUDE_CODE": "Claude Code 架构编程主力",
+        "CODEX": "Codex 与 Agent 工作流主力",
+        "REASONING": "深度推理与数学",
+        "VALUE_REASONING": "高性价比长文本推理",
+        "LONG_CONTEXT": "超长上下文多模态理解",
+        "GENERAL": "通用对话与写作",
+        "CINEMA_VIDEO": "电影级文生视频",
+        "IMAGE_TO_VIDEO": "让静态图片动起来",
+        "NATIVE_IMAGE": "原生多模态图像生成",
+        "IMAGE_EDIT": "精准图像编辑",
+        "IMAGE_GEN": "高质量文生图"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "一键接入",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "已处理 Token",
         "REQUESTS": "请求数",
         "TOKENS_MIN": "Token / 分钟",
+        "LIVE": "实时",
         "STATUS_LABEL": "查看服务状态"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "实时调用小票 · 按公开报价估算",
+      "TOKENS": "输入 {input} · 输出 {output}",
+      "OFFICIAL": "官方原价",
+      "SAVED": "{count, plural, other {这 # 笔共省下 {saved}（省 {percent}%）}}",
+      "TOTAL": "{count, plural, other {这 # 笔合计实付 {total}}}",
+      "EMPTY": "价格从实时模型目录加载。"
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "查看接入指南",
@@ -105,7 +136,7 @@
         "TITLE": "角色聊天客户端",
         "DESCRIPTION": "在你喜爱的角色聊天客户端中，将 {appName} 连接为第一方反向代理。一个 URL，一把密钥，所有模型。"
       },
-      "PICK_TITLE": "选择你真正使用的客户端。",
+      "PICK_TITLE": "兼容你常用的客户端",
       "PICK_DESC": "{appName} 可作为自定义的 OpenAI 兼容 API，在编程智能体、角色聊天客户端、AI 聊天客户端和 CLI 工具之间通用。"
     },
     "PRICING": {
@@ -180,8 +211,8 @@
     },
     "HOW_IT_WORKS": {
       "LABEL": "开始使用",
-      "TITLE": "三步完成。",
-      "SUBTITLE": "从注册到发出首个请求。",
+      "TITLE": "给开发者的极速接入：",
+      "SUBTITLE": "从注册到首个请求。",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "注册账号",
       "STEP1_DESC": "一分钟内完成注册，开始时无需信用卡。",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "全部 30+ 接入指南"
     },
     "WORKSPACE": {
-      "TITLE": "一个工作台，全部模型，你的 Agent。",
+      "TITLE": "不止是模型路由，也是开箱即用的在线聊天客户端。",
+      "SUBTITLE": "打开浏览器直接切换全球前沿模型对话、对比与调试——无需本地安装，无需等待。",
       "PILLAR_CHAT": "多模型对话 · 会话中随时切换",
       "PILLAR_AGENT": "Agent 模式 · 规划、检索、执行、交付文件",
       "PILLAR_IMPORT": "预设与角色卡 · 拖入即导入",

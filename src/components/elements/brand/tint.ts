@@ -3,7 +3,8 @@ import { inferVendorFromName } from "@/lib/api/model-vendor";
 
 /**
  * Functional colours of the public shell (globals.css `.wm-tint-*`): five
- * vendor marks, four modalities and the theme accent. A component picks one
+ * vendor marks, four modalities, the four client categories and the theme
+ * accent. A component picks one
  * and draws it with `.wm-pill`, `.wm-glow` or `.wm-bar`, so no hex value or
  * palette class ever lands in TSX.
  */
@@ -17,6 +18,10 @@ export const TINTS = t.Union([
   t.Literal("image"),
   t.Literal("video"),
   t.Literal("audio"),
+  t.Literal("coding"),
+  t.Literal("roleplay"),
+  t.Literal("general"),
+  t.Literal("cli"),
   t.Literal("accent"),
 ]);
 export type Tint = Static<typeof TINTS>;
@@ -32,6 +37,10 @@ const TINT_CLASS: Record<Tint, string> = {
   image: "wm-tint-image",
   video: "wm-tint-video",
   audio: "wm-tint-audio",
+  coding: "wm-tint-coding",
+  roleplay: "wm-tint-roleplay",
+  general: "wm-tint-general",
+  cli: "wm-tint-cli",
   accent: "wm-tint-accent",
 };
 

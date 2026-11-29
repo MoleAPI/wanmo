@@ -64,6 +64,16 @@ const TEXT_MARKS: Partial<Record<IntegrationIconKey, string>> = {
   pi: "Pi",
 };
 
+/** The text stand-in for a client without a cleared brand mark, else
+ *  undefined. Compact surfaces (the home client band) draw it as their own
+ *  monogram tile instead of squeezing the word into an icon square. */
+export function guideTextMark(
+  iconKey: IntegrationIconKey,
+  logoSrc?: string,
+): string | undefined {
+  return logoSrc ? undefined : TEXT_MARKS[iconKey];
+}
+
 // Single-colour (currentColor) variants for places that want the mark to
 // follow the text colour, e.g. the hero "Works with" line.
 const MONO_COMPONENTS: Partial<Record<IntegrationIconKey, LobeIcon>> = {

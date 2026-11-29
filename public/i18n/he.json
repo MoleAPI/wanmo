@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "כל המודלים.",
+      "TITLE_LINE1": "הכול במקום אחד:",
+      "TITLE_ROTATE": "קוד.,סוכנים.,מדיה.,מודלים.",
       "SUBTITLE": "מפתח אחד ל-<product></product> ולקוד הפרודקשן שלכם.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "מפתח API אחד לכל מודל AI, כולל מודלים חינמיים",
-      "TITLE_END": "נתיב אחד.",
       "CTA_WORKSPACE": "נסו אונליין",
       "CTA_MODELS": "לצפייה במודלים",
       "TAGLINE": "{modelCount}+ מודלים מתקדמים · פרוטוקולים מקוריים · מודלים רשמיים, בלי דילול · מעבר אוטומטי בתקלות",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "מודלים ומחירים עדכניים",
-      "SUBTITLE": "מודלי תמונה, וידאו ואודיו לצד מודלי הטקסט המובילים, במחיר שמשלמים היום.",
+      "SUBTITLE": "מודלי טקסט מובילים ומודלי וידאו ותמונה פופולריים, במחיר שמשלמים היום.",
       "BROWSE_ALL": "לכל {modelCount}+ המודלים",
       "BROWSE_ALL_COLD": "לכל המודלים",
-      "SAVE": "חיסכון של {pct}%"
+      "SAVE": "חיסכון של {pct}%",
+      "ROW_TEXT": "מודלי טקסט מובילים",
+      "ROW_MEDIA": "מודלי וידאו ותמונה",
+      "PREV": "המודלים הקודמים",
+      "NEXT": "המודלים הבאים",
+      "GO_TO": "מעבר למודל {index}",
+      "CAROUSEL": "קרוסלה",
+      "SLIDE": "שקופית",
+      "SLIDE_OF": "{index} מתוך {total}",
+      "TAG": {
+        "FAST": "מהיר וקל למשימות יומיומיות",
+        "CLAUDE_CODE": "הבחירה הראשונה ל-Claude Code",
+        "CODEX": "מניע את Codex וזרימות סוכנים",
+        "REASONING": "חשיבה עמוקה ומתמטיקה",
+        "VALUE_REASONING": "חשיבה בהקשר ארוך בעלות נמוכה",
+        "LONG_CONTEXT": "הבנה מולטימודלית בהקשר ארוך",
+        "GENERAL": "צ׳אט וכתיבה כלליים",
+        "CINEMA_VIDEO": "טקסט לווידאו באיכות קולנועית",
+        "IMAGE_TO_VIDEO": "מכניס תנועה לתמונות סטילס",
+        "NATIVE_IMAGE": "יצירת תמונות מולטימודלית מובנית",
+        "IMAGE_EDIT": "עריכת תמונות מדויקת",
+        "IMAGE_GEN": "טקסט לתמונה באיכות גבוהה"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "חיבור מהיר",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "טוקנים שהוגשו",
         "REQUESTS": "בקשות",
         "TOKENS_MIN": "טוקנים / דקה",
+        "LIVE": "חי",
         "STATUS_LABEL": "צפייה בסטטוס השירות"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "קבלת קריאות בזמן אמת · הערכה לפי מחירון ציבורי",
+      "TOKENS": "{input} קלט · {output} פלט",
+      "OFFICIAL": "מחיר מחירון רשמי",
+      "SAVED": "{count, plural, one {חיסכון של {saved} בקריאה זו ({percent}% פחות)} other {חיסכון של {saved} ב-# הקריאות האלה ({percent}% פחות)}}",
+      "TOTAL": "{count, plural, one {חויב {total} על קריאה זו} other {חויב {total} על # הקריאות האלה}}",
+      "EMPTY": "המחירים נטענים מהקטלוג החי."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "צפייה במדריך",
@@ -105,13 +136,13 @@
         "TITLE": "לקוחות צ'אט דמויות",
         "DESCRIPTION": "חברו את {appName} כפרוקסי הפוך מהצד הראשון בלקוח צ'אט הדמויות המועדף עליכם. כתובת URL אחת, מפתח אחד, כל המודלים."
       },
-      "PICK_TITLE": "בחרו את הלקוח שאתם באמת משתמשים בו.",
+      "PICK_TITLE": "עובד עם הלקוחות שלך.",
       "PICK_DESC": "{appName} עובד כ-API מותאם אישית תואם OpenAI על פני סוכני קוד, לקוחות צ'אט דמויות, לקוחות צ'אט AI וכלי CLI."
     },
     "HOW_IT_WORKS": {
       "LABEL": "התחל עכשיו",
-      "TITLE": "שלושה שלבים.",
-      "SUBTITLE": "מאפס לבקשה הראשונה.",
+      "TITLE": "למפתחים:",
+      "SUBTITLE": "מההרשמה ועד הבקשה הראשונה.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "הירשמו",
       "STEP1_DESC": "צרו חשבון בפחות מדקה. אין צורך בכרטיס אשראי כדי להתחיל.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "נתב מודלים, וגם לקוח צ׳אט ווב שמוכן לשימוש מיד.",
+      "SUBTITLE": "שוחחו, השוו ובדקו כל מודל מוביל ישירות בדפדפן, בלי התקנה ובלי המתנה.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

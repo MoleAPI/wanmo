@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "Ogni modello.",
+      "TITLE_LINE1": "UNIFICATO",
+      "TITLE_ROTATE": "CODICE.,AGENTI.,MEDIA.,MODELLI.",
       "SUBTITLE": "Una chiave per <product></product> e il tuo codice di produzione.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "Una chiave API per ogni modello di IA, modelli gratuiti inclusi",
-      "TITLE_END": "Un solo percorso.",
       "CTA_WORKSPACE": "Prova online",
       "CTA_MODELS": "Esplora i modelli",
       "TAGLINE": "{modelCount}+ modelli di frontiera · Protocolli nativi · Modelli ufficiali, senza diluizioni · Failover automatico",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "Modelli e prezzi in tempo reale",
-      "SUBTITLE": "Modelli di immagini, video e audio accanto ai modelli di testo di frontiera, al prezzo che paghi oggi.",
+      "SUBTITLE": "Modelli di testo di punta e modelli video e immagine più usati, al prezzo che paghi oggi.",
       "BROWSE_ALL": "Sfoglia tutti i {modelCount}+ modelli",
       "BROWSE_ALL_COLD": "Sfoglia tutti i modelli",
-      "SAVE": "Risparmi {pct}%"
+      "SAVE": "Risparmi {pct}%",
+      "ROW_TEXT": "Modelli di testo di frontiera",
+      "ROW_MEDIA": "Modelli video e immagine",
+      "PREV": "Modelli precedenti",
+      "NEXT": "Modelli successivi",
+      "GO_TO": "Vai al modello {index}",
+      "CAROUSEL": "carosello",
+      "SLIDE": "slide",
+      "SLIDE_OF": "{index} di {total}",
+      "TAG": {
+        "FAST": "Veloce e leggero per ogni giorno",
+        "CLAUDE_CODE": "La scelta per Claude Code",
+        "CODEX": "Alimenta Codex e gli agenti",
+        "REASONING": "Ragionamento profondo e matematica",
+        "VALUE_REASONING": "Ragionamento su contesti lunghi a basso costo",
+        "LONG_CONTEXT": "Comprensione multimodale su contesti lunghi",
+        "GENERAL": "Chat e scrittura generali",
+        "CINEMA_VIDEO": "Da testo a video in qualità cinema",
+        "IMAGE_TO_VIDEO": "Dà movimento alle immagini statiche",
+        "NATIVE_IMAGE": "Generazione di immagini multimodale nativa",
+        "IMAGE_EDIT": "Modifica delle immagini precisa",
+        "IMAGE_GEN": "Da testo a immagine di alta qualità"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "Connessione rapida",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "Token elaborati",
         "REQUESTS": "Richieste",
         "TOKENS_MIN": "Token / min",
+        "LIVE": "Live",
         "STATUS_LABEL": "Vedi lo stato del servizio"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "Scontrino delle chiamate in tempo reale · stima sui prezzi pubblici",
+      "TOKENS": "{input} in ingresso · {output} in uscita",
+      "OFFICIAL": "Prezzo di listino ufficiale",
+      "SAVED": "{count, plural, one {Risparmiati {saved} su questa chiamata (−{percent}%)} other {Risparmiati {saved} su queste # chiamate (−{percent}%)}}",
+      "TOTAL": "{count, plural, one {{total} addebitati per questa chiamata} other {{total} addebitati per queste # chiamate}}",
+      "EMPTY": "I prezzi arrivano dal catalogo in tempo reale."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "Vedi guida",
@@ -105,13 +136,13 @@
         "TITLE": "Client di chat con personaggi",
         "DESCRIPTION": "Collega {appName} come reverse proxy di prima parte nel tuo client di chat con personaggi preferito. Un URL, una chiave, ogni modello."
       },
-      "PICK_TITLE": "Scegli il client che usi davvero.",
+      "PICK_TITLE": "Funziona con i tuoi client.",
       "PICK_DESC": "{appName} funziona come API personalizzata compatibile con OpenAI in agenti di coding, client di chat con personaggi, client di chat IA e strumenti CLI."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Inizia",
-      "TITLE": "Tre passi.",
-      "SUBTITLE": "Da zero alla prima richiesta.",
+      "TITLE": "Per gli sviluppatori:",
+      "SUBTITLE": "dalla registrazione alla prima richiesta.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Registrati",
       "STEP1_DESC": "Crea un account in meno di un minuto. Nessuna carta di credito per iniziare.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "Un router di modelli e insieme un client di chat web pronto da usare.",
+      "SUBTITLE": "Chatta, confronta e prova ogni modello di frontiera nel browser, senza installare nulla e senza attese.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

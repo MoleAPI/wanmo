@@ -33,11 +33,11 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "كل النماذج.",
+      "TITLE_LINE1": "منصة موحّدة:",
+      "TITLE_ROTATE": "للبرمجة.,للوكلاء.,للوسائط.,للنماذج.",
       "SUBTITLE": "مفتاح واحد لـ <product></product> ولشيفرة الإنتاج لديك.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "مفتاح API واحد لكل نماذج الذكاء الاصطناعي، مع نماذج مجانية",
-      "TITLE_END": "مسار واحد.",
       "CTA_WORKSPACE": "جرّب عبر الإنترنت",
       "CTA_MODELS": "استكشف النماذج",
       "TAGLINE": "{modelCount}+ نموذجًا متقدمًا · بروتوكولات أصلية · نماذج رسمية بلا تخفيف · تحويل تلقائي عند الأعطال",
@@ -45,10 +45,32 @@
     },
     "GALLERY": {
       "TITLE": "النماذج والأسعار الحالية",
-      "SUBTITLE": "نماذج الصور والفيديو والصوت إلى جانب أحدث نماذج النصوص، بالسعر الذي تدفعه اليوم.",
+      "SUBTITLE": "أبرز نماذج النصوص ونماذج الفيديو والصور الأكثر طلبًا، بالسعر الذي تدفعه اليوم.",
       "BROWSE_ALL": "تصفّح كل النماذج ({modelCount}+)",
       "BROWSE_ALL_COLD": "تصفّح كل النماذج",
-      "SAVE": "وفّر {pct}%"
+      "SAVE": "وفّر {pct}%",
+      "ROW_TEXT": "نماذج النصوص المتقدمة",
+      "ROW_MEDIA": "نماذج الفيديو والصور",
+      "PREV": "النماذج السابقة",
+      "NEXT": "النماذج التالية",
+      "GO_TO": "الانتقال إلى النموذج {index}",
+      "CAROUSEL": "عرض دوّار",
+      "SLIDE": "شريحة",
+      "SLIDE_OF": "{index} من {total}",
+      "TAG": {
+        "FAST": "سريع وخفيف للمهام اليومية",
+        "CLAUDE_CODE": "الخيار الأول لـ Claude Code",
+        "CODEX": "يشغّل Codex ومهام الوكلاء",
+        "REASONING": "استدلال عميق ورياضيات",
+        "VALUE_REASONING": "استدلال منخفض التكلفة بسياق طويل",
+        "LONG_CONTEXT": "فهم متعدد الوسائط بسياق طويل",
+        "GENERAL": "دردشة وكتابة عامة",
+        "CINEMA_VIDEO": "تحويل النص إلى فيديو بجودة سينمائية",
+        "IMAGE_TO_VIDEO": "يحرّك الصور الثابتة",
+        "NATIVE_IMAGE": "توليد صور أصيل متعدد الوسائط",
+        "IMAGE_EDIT": "تحرير صور دقيق",
+        "IMAGE_GEN": "تحويل النص إلى صورة بجودة عالية"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "اتصال سريع",
@@ -68,8 +90,17 @@
         "TOKENS_SERVED": "tokens مُقدَّمة",
         "REQUESTS": "الطلبات",
         "TOKENS_MIN": "tokens / دقيقة",
+        "LIVE": "مباشر",
         "STATUS_LABEL": "عرض حالة الخدمة"
       }
+    },
+    "RECEIPT": {
+      "TITLE": "إيصال الاستدعاءات المباشر · تقدير وفق الأسعار المعلنة",
+      "TOKENS": "{input} إدخال · {output} إخراج",
+      "OFFICIAL": "السعر الرسمي المعلن",
+      "SAVED": "{count, plural, other {توفير {saved} على هذه الاستدعاءات ({percent}% أقل)}}",
+      "TOTAL": "{count, plural, other {إجمالي المدفوع {total} لهذه الاستدعاءات}}",
+      "EMPTY": "تُحمَّل الأسعار من الكتالوج المباشر."
     },
     "INTEGRATION": {
       "VIEW_GUIDE": "عرض الدليل",
@@ -105,13 +136,13 @@
         "TITLE": "عملاء دردشة الشخصيات",
         "DESCRIPTION": "اربط {appName} كوكيل عكسي من الطرف الأول في عميل دردشة الشخصيات المفضل لديك. عنوان URL واحد، مفتاح واحد، كل النماذج."
       },
-      "PICK_TITLE": "اختر العميل الذي تستخدمه فعليًا.",
+      "PICK_TITLE": "يعمل مع تطبيقاتك.",
       "PICK_DESC": "يعمل {appName} كواجهة API مخصصة متوافقة مع OpenAI عبر وكلاء البرمجة وعملاء دردشة الشخصيات وعملاء دردشة الذكاء الاصطناعي وأدوات سطر الأوامر."
     },
     "HOW_IT_WORKS": {
       "LABEL": "ابدأ الآن",
-      "TITLE": "ثلاث خطوات.",
-      "SUBTITLE": "من الصفر إلى أوّل طلب.",
+      "TITLE": "للمطورين:",
+      "SUBTITLE": "من التسجيل إلى أول طلب.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "سجّل حساباً",
       "STEP1_DESC": "أنشئ حساباً في أقلّ من دقيقة. لا حاجة لبطاقة ائتمان للبدء.",
@@ -253,7 +284,8 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "One workspace. Every model. Your agents.",
+      "TITLE": "موجّه للنماذج، وعميل دردشة ويب جاهز للاستخدام في آن واحد.",
+      "SUBTITLE": "دردش وقارن واختبر كل نموذج متقدم من متصفحك مباشرة، بلا تثبيت ولا انتظار.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",

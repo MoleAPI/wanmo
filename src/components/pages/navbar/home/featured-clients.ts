@@ -27,8 +27,14 @@ export const FEATURED_CLIENT_NAMES: Readonly<Record<string, string>> = {
   aider: "Aider",
   "gemini-cli": "Gemini CLI",
   openclaw: "OpenClaw",
-  lobechat: "LobeChat",
+  // The product now ships as LobeHub; the guide slug keeps its old name.
+  lobechat: "LobeHub",
   risuai: "RisuAI",
+  chatbox: "Chatbox",
+  "dsh-desktop": "DSH Desktop",
+  goose: "Goose",
+  amp: "Amp",
+  pi: "Pi",
 };
 
 export type FeaturedClient = {
@@ -49,34 +55,73 @@ export function featuredClients(
 }
 
 /**
- * The hero's floating client band, in this order. Each client carries the
- * functional colour its pill glows in: the vendor colour where the product
- * has one, the nearest functional colour for a coloured mark (Cherry Studio),
- * and the theme accent for single-colour marks.
+ * The hero's floating client band (spec v2.4 §10): two rows that drift in
+ * opposite directions. Row one is coding agents and CLIs, row two desktop
+ * chat apps and the wider agent ecosystem. Each client carries the
+ * functional colour its card glows in: the vendor colour where the product
+ * has one, the nearest functional colour for a coloured mark, and the theme
+ * accent for single-colour marks. Every slug must resolve in SETUP_GUIDES
+ * (home-sections.test.ts checks all eighteen).
  */
-export const HERO_STRIP: readonly { slug: string; tint: Tint }[] = [
-  { slug: "claude-code", tint: "anthropic" },
-  { slug: "codex", tint: "openai" },
-  { slug: "cursor", tint: "accent" },
-  { slug: "dsh", tint: "deepseek" },
-  { slug: "workbuddy", tint: "google" },
-  { slug: "opencode", tint: "accent" },
-  { slug: "cherry-studio", tint: "image" },
-  { slug: "open-webui", tint: "accent" },
-  { slug: "cline", tint: "accent" },
-];
+export const HERO_STRIP_ROWS = [
+  {
+    id: "agents",
+    clients: [
+      { slug: "claude-code", tint: "anthropic" },
+      { slug: "codex", tint: "openai" },
+      { slug: "cursor", tint: "accent" },
+      { slug: "dsh", tint: "deepseek" },
+      { slug: "workbuddy", tint: "google" },
+      { slug: "opencode", tint: "accent" },
+      { slug: "cline", tint: "text" },
+      { slug: "aider", tint: "audio" },
+      { slug: "zed", tint: "google" },
+    ],
+  },
+  {
+    id: "desktop",
+    clients: [
+      { slug: "cherry-studio", tint: "image" },
+      { slug: "open-webui", tint: "accent" },
+      { slug: "sillytavern", tint: "bytedance" },
+      { slug: "chatbox", tint: "text" },
+      { slug: "lobechat", tint: "video" },
+      { slug: "dsh-desktop", tint: "deepseek" },
+      { slug: "goose", tint: "accent" },
+      { slug: "amp", tint: "anthropic" },
+      { slug: "pi", tint: "audio" },
+    ],
+  },
+] as const satisfies readonly {
+  id: string;
+  clients: readonly { slug: string; tint: Tint }[];
+}[];
 
-export const HERO_STRIP_SLUGS = HERO_STRIP.map((c) => c.slug);
+export type HeroStripRowId = (typeof HERO_STRIP_ROWS)[number]["id"];
+
+export const HERO_STRIP_SLUGS: readonly string[] = HERO_STRIP_ROWS.flatMap(
+  (row) => row.clients.map((c) => c.slug),
+);
 
 export type HeroStripClient = FeaturedClient & { tint: Tint };
 
-export function heroStripClients(
+export type HeroStripRow = {
+  id: HeroStripRowId;
+  clients: HeroStripClient[];
+};
+
+/** Both rows, each client backed by its real guide. A client whose guide is
+ *  missing is dropped, an empty row with it. */
+export function heroStripRows(
   guides: readonly SetupGuide[] = SETUP_GUIDES,
-): HeroStripClient[] {
+): HeroStripRow[] {
   const bySlug = new Map(featuredClients(guides).map((c) => [c.guide.slug, c]));
-  return HERO_STRIP.flatMap(({ slug, tint }) => {
-    const client = bySlug.get(slug);
-    return client ? [{ ...client, tint }] : [];
+  return HERO_STRIP_ROWS.flatMap(({ id, clients }) => {
+    const resolved = clients.flatMap(({ slug, tint }) => {
+      const client = bySlug.get(slug);
+      return client ? [{ ...client, tint }] : [];
+    });
+    return resolved.length > 0 ? [{ id, clients: resolved }] : [];
   });
 }
 
@@ -106,27 +151,34 @@ export function heroRotatorClients(
 export type CategoryPath = {
   category: SetupCategory;
   icon: IconName;
+  /** Spec v2.4 §6: each path card has its own colour (icon, hairline, top
+   *  bar), from the `--wm-cat-*` tokens in globals.css. */
+  tint: Tint;
   titleKey: TranslationKey;
   descKey: TranslationKey;
 };
 
 const CATEGORY_META: Record<SetupCategory, Omit<CategoryPath, "category">> = {
   coding: {
+    tint: "coding",
     icon: "code",
     titleKey: "DOCS_INDEX.PATH_CODING_TITLE",
     descKey: "DOCS_INDEX.PATH_CODING_DESC",
   },
   cli: {
+    tint: "cli",
     icon: "terminal",
     titleKey: "DOCS_INDEX.PATH_CLI_TITLE",
     descKey: "DOCS_INDEX.PATH_CLI_DESC",
   },
   general: {
+    tint: "general",
     icon: "message-circle",
     titleKey: "DOCS_INDEX.PATH_GENERAL_TITLE",
     descKey: "DOCS_INDEX.PATH_GENERAL_DESC",
   },
   roleplay: {
+    tint: "roleplay",
     icon: "drama",
     titleKey: "DOCS_INDEX.PATH_ROLEPLAY_TITLE",
     descKey: "DOCS_INDEX.PATH_ROLEPLAY_DESC",

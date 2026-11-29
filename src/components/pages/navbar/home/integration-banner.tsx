@@ -1,11 +1,18 @@
+import { tintClass } from "@/components/elements/brand/tint";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
+import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
 import { categoryPaths } from "./featured-clients";
+import { QuickConnectCard } from "./quick-connect-card";
 
-/** Compact heading plus the four client category paths. The per-client
- *  icons live in the hero strip, so no icon wall here. */
+/**
+ * Spec v2.4 §6: a short heading, the four client category paths, each in its
+ * own colour (icon tile, hairline and top bar from the `--wm-cat-*` tokens),
+ * and Quick Connect (the one prompt you paste into your agent) directly under
+ * them. The per-client icons live in the hero band, so no icon wall here.
+ */
 export async function IntegrationBanner() {
   const t = await getTranslations();
   const paths = categoryPaths();
@@ -27,7 +34,7 @@ export async function IntegrationBanner() {
             className="matrix-link inline-flex shrink-0 items-center gap-1.5 text-sm font-medium"
           >
             <span>{t("HOME.CLIENTS.VIEW_ALL")}</span>
-            <Icon name="arrow-right" className="h-3.5 w-3.5" />
+            <Icon name="arrow-right" className="h-3.5 w-3.5 rtl:rotate-180" />
           </Link>
         </div>
 
@@ -39,11 +46,15 @@ export async function IntegrationBanner() {
                 pathname: "/docs/integrations",
                 hash: `category-${path.category}`,
               }}
-              className="border-border bg-card matrix-hover group flex flex-col gap-3 rounded-lg border p-5"
+              data-category={path.category}
+              className={cn(
+                tintClass(path.tint),
+                "wm-glow wm-bar wm-cat-card bg-card group flex flex-col gap-3 rounded-(--radius) border p-5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent) motion-reduce:hover:translate-y-0",
+              )}
             >
               <div className="flex items-center gap-3">
-                <span className="bg-primary/10 flex size-9 shrink-0 items-center justify-center rounded-md">
-                  <Icon name={path.icon} className="matrix-ink h-4 w-4" />
+                <span className="wm-pill flex size-10 shrink-0 items-center justify-center rounded-(--radius)">
+                  <Icon name={path.icon} className="size-5 text-(--wm-tint)" />
                 </span>
                 <h3 className="font-display text-foreground text-base leading-tight font-semibold">
                   {t(path.titleKey, APP_VALUES)}
@@ -53,16 +64,22 @@ export async function IntegrationBanner() {
                 {t(path.descKey, APP_VALUES)}
               </p>
               <div className="mt-auto flex items-center gap-1.5 pt-1 text-sm">
-                <span className="matrix-ink font-medium">
+                <span className="font-medium text-(--wm-tint)">
                   {t("HOME.INTEGRATION.VIEW_GUIDE")}
                 </span>
                 <Icon
                   name="arrow-right"
-                  className="matrix-ink h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                  className="h-3.5 w-3.5 text-(--wm-tint) transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                 />
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* Quick Connect sits right under the paths (spec v2.4 §6), which
+            leaves the hero's right column to the live card and receipt. */}
+        <div className="mt-6">
+          <QuickConnectCard />
         </div>
       </div>
     </section>

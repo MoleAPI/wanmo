@@ -32,12 +32,39 @@ export const RAIN_PALETTES: { dark: Palette; light: Palette } = {
   light: { head: "#031846", trail: ["#005efa", "#2563eb"] },
 };
 
+/**
+ * Depth (spec v2.4 §11): each column falls on one of three planes. A far
+ * column is dimmer and slower, a near one full strength, and in the dark
+ * theme only the near heads get a soft phosphor bloom. The parallax gives the
+ * rain volume instead of one flat sheet. Weights are how often each plane is
+ * drawn (far planes are the most common, like real depth).
+ */
+export const RAIN_DEPTH_LAYERS = [
+  { alpha: 0.38, slow: 2, weight: 0.4 },
+  { alpha: 0.68, slow: 1, weight: 0.35 },
+  { alpha: 1, slow: 0, weight: 0.25 },
+] as const;
+
+/** Bloom radius (px) of a near head in the dark theme; 0 elsewhere. */
+export const RAIN_NEAR_GLOW = 8;
+
+/** The depth plane for a uniform draw in [0, 1). */
+export function rainDepth(draw: number): number {
+  let acc = 0;
+  for (let i = 0; i < RAIN_DEPTH_LAYERS.length; i++) {
+    acc += RAIN_DEPTH_LAYERS[i]?.weight ?? 0;
+    if (draw < acc) return i;
+  }
+  return RAIN_DEPTH_LAYERS.length - 1;
+}
+
 type Column = {
   row: number;
   period: number;
   wait: number;
   tone: number;
   prev: string;
+  depth: number;
 };
 
 type NavigatorWithConnection = Navigator & {
@@ -71,8 +98,8 @@ export function MatrixRainCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const palette =
-      resolvedTheme === "dark" ? RAIN_PALETTES.dark : RAIN_PALETTES.light;
+    const dark = resolvedTheme === "dark";
+    const palette = dark ? RAIN_PALETTES.dark : RAIN_PALETTES.light;
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fontFamily = getComputedStyle(canvas).fontFamily || "monospace";
     const lowPower = isLowPowerDevice();
@@ -95,7 +122,9 @@ export function MatrixRainCanvas() {
       col.row = initial
         ? Math.floor(rows - Math.random() * rows * (1 + gap()))
         : -1 - Math.floor(Math.random() * rows * gap());
-      col.period = 1 + Math.floor(Math.random() * 3);
+      col.depth = rainDepth(Math.random());
+      const layer = RAIN_DEPTH_LAYERS[col.depth] ?? RAIN_DEPTH_LAYERS[2];
+      col.period = 1 + Math.floor(Math.random() * 3) + layer.slow;
       col.wait = 1 + Math.floor(Math.random() * col.period);
       col.tone = Math.floor(Math.random() * palette.trail.length);
       col.prev = "";
@@ -119,7 +148,14 @@ export function MatrixRainCanvas() {
       ctx.textBaseline = "middle";
 
       columns = Array.from({ length: Math.ceil(width / cellW) }, () => {
-        const col: Column = { row: 0, period: 1, wait: 1, tone: 0, prev: "" };
+        const col: Column = {
+          row: 0,
+          period: 1,
+          wait: 1,
+          tone: 0,
+          prev: "",
+          depth: 0,
+        };
         respawn(col, true);
         return col;
       });
@@ -139,6 +175,8 @@ export function MatrixRainCanvas() {
         col.wait = col.period;
 
         const x = i * cellW + cellW / 2;
+        const layer = RAIN_DEPTH_LAYERS[col.depth] ?? RAIN_DEPTH_LAYERS[2];
+        ctx.globalAlpha = layer.alpha;
         if (col.prev && col.row >= 0) {
           ctx.clearRect(i * cellW, col.row * CELL_H, cellW, CELL_H);
           ctx.fillStyle = palette.trail[col.tone] ?? palette.head;
@@ -154,8 +192,15 @@ export function MatrixRainCanvas() {
 
         col.prev = glyph();
         ctx.fillStyle = palette.head;
+        const bloom = dark && layer.slow === 0;
+        if (bloom) {
+          ctx.shadowColor = palette.trail[0] ?? palette.head;
+          ctx.shadowBlur = RAIN_NEAR_GLOW;
+        }
         ctx.fillText(col.prev, x, col.row * CELL_H + CELL_H / 2);
+        if (bloom) ctx.shadowBlur = 0;
       }
+      ctx.globalAlpha = 1;
     };
 
     const drawStatic = () => {
@@ -166,10 +211,13 @@ export function MatrixRainCanvas() {
         const head = Math.floor(Math.random() * (rows + length));
         const x = i * cellW + cellW / 2;
         const tone = Math.floor(Math.random() * palette.trail.length);
+        const depth =
+          RAIN_DEPTH_LAYERS[rainDepth(Math.random())] ?? RAIN_DEPTH_LAYERS[2];
         for (let n = 0; n < length; n++) {
           const row = head - n;
           if (row < 0 || row >= rows) continue;
-          ctx.globalAlpha = n === 0 ? 0.8 : 0.6 * (1 - n / length);
+          ctx.globalAlpha =
+            depth.alpha * (n === 0 ? 0.8 : 0.6 * (1 - n / length));
           ctx.fillStyle =
             n === 0 ? palette.head : (palette.trail[tone] ?? palette.head);
           ctx.fillText(glyph(), x, row * CELL_H + CELL_H / 2);
