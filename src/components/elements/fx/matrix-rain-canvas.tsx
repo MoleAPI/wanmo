@@ -24,8 +24,8 @@ const MAX_DPR_MOBILE = 1.5;
 
 type Palette = { head: string; trail: readonly string[] };
 
-const DARK: Palette = { head: "#a7f3d0", trail: ["#00ff88", "#10b981"] };
-const LIGHT: Palette = { head: "#047857", trail: ["#059669", "#10b981"] };
+const DARK: Palette = { head: "#bfdbfe", trail: ["#005efa", "#3b82f6"] };
+const LIGHT: Palette = { head: "#03194a", trail: ["#005efa", "#2563eb"] };
 
 type Column = {
   row: number;

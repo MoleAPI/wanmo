@@ -32,7 +32,7 @@ export function PricingCard(props: Props) {
       className={cn(
         "matrix-hud-card group relative flex flex-col rounded-[2px] border p-6 transition-all",
         props.popular
-          ? "border-(--mx-accent)/60 border-t-2 border-t-(--mx-accent)"
+          ? "border-t-2 border-(--mx-accent)/60 border-t-(--mx-accent)"
           : "border-border hover:border-(--mx-line-strong)",
       )}
     >
@@ -57,7 +57,7 @@ export function PricingCard(props: Props) {
         </span>
       </div>
 
-      <div className="mt-4 flex items-baseline gap-2.5 rounded-[2px] border border-emerald-500/30 bg-(--mx-soft) px-3 py-2">
+      <div className="mt-4 flex items-baseline gap-2.5 rounded-[2px] border border-(--mx-line-strong) bg-(--mx-soft) px-3 py-2">
         <span className="font-mono text-3xl font-bold tracking-tight text-(--mx-accent) tabular-nums">
           ${props.value}
         </span>
@@ -66,7 +66,7 @@ export function PricingCard(props: Props) {
         </span>
       </div>
 
-      <p className="text-(--wm-text-secondary) mt-3 font-sans text-xs leading-relaxed">
+      <p className="mt-3 font-sans text-xs leading-relaxed text-(--wm-text-secondary)">
         {t("PRICING.CARD.VALUE_EXPLAIN", {
           paid: `$${props.price}`,
           credit: `$${props.value}`,
@@ -91,10 +91,7 @@ export function PricingCard(props: Props) {
               key={feature.label}
               className="flex items-center gap-2.5 font-sans text-xs"
             >
-              <Icon
-                name="check"
-                className="matrix-ink h-3.5 w-3.5 shrink-0"
-              />
+              <Icon name="check" className="matrix-ink h-3.5 w-3.5 shrink-0" />
               <span className="text-foreground">{feature.label}</span>
               {feature.note ? <InfoPopover text={feature.note} /> : null}
             </li>

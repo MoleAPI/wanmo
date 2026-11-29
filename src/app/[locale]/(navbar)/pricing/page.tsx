@@ -88,40 +88,41 @@ export default async function PricingPage(props: {
             <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
               PRICING FAQ
             </span>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 className="font-display text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
               {t("PRICING.FAQ.TITLE", APP_VALUES)}
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="divide-border/70 border-border/70 divide-y border-y">
             {faqEntries.map((entry, idx) => (
-              <details
-                key={entry.question}
-                open={idx < 2}
-                className="matrix-hud-card group"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-sans text-sm font-semibold text-foreground sm:text-base [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-start gap-3">
+              <details key={entry.question} open={idx < 2} className="group">
+                <summary className="text-foreground flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-left font-sans text-sm font-semibold transition-colors hover:text-(--mx-ink) focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent) sm:py-4.5 sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-baseline gap-3">
                     <span
                       aria-hidden
-                      className="matrix-ink mt-0.5 shrink-0 font-mono text-xs"
+                      className="text-muted-foreground w-5 shrink-0 font-mono text-[11px] font-normal tabular-nums transition-colors group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span>{entry.question}</span>
+                    <span className="group-open:text-foreground leading-snug">
+                      {entry.question}
+                    </span>
                   </span>
                   <Icon
                     name="chevron-down"
-                    className="text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0 transition-all duration-200 group-open:rotate-180 group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
                   />
                 </summary>
-                <div className="border-border/60 border-t px-5 pt-3 pb-5 pl-12 font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+                <div className="pr-6 pb-5 pl-8 font-sans text-sm leading-relaxed text-(--wm-text-secondary) sm:pr-10">
                   <p>{entry.answer}</p>
                 </div>
               </details>
             ))}
           </div>
-          <Link href="/refund" className="matrix-link mt-4 inline-block text-sm">
+          <Link
+            href="/refund"
+            className="matrix-link mt-6 inline-block text-sm"
+          >
             {t("FOOTER.REFUND")} →
           </Link>
         </div>

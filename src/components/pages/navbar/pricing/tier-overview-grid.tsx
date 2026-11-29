@@ -32,7 +32,7 @@ const TIER_CONFIGS: Record<PublicPricingTier, TierCardConfig> = {
     summaryKey: "PRICING.TIERS.DEFAULT.SUMMARY",
     detailKey: "PRICING.TIERS.DEFAULT.DETAIL",
     dotClass: "bg-(--mx-ink)",
-    accentClass: "border-emerald-500/35",
+    accentClass: "border-(--mx-line-strong)",
   },
   discount: {
     tier: "discount",
@@ -50,7 +50,7 @@ const TIER_CONFIGS: Record<PublicPricingTier, TierCardConfig> = {
     summaryKey: "PRICING.TIERS.RELAY.SUMMARY",
     detailKey: "PRICING.TIERS.RELAY.DETAIL",
     dotClass: "bg-(--wm-tier-relay)",
-    accentClass: "border-sky-400/35",
+    accentClass: "border-teal-400/35",
   },
   temp: {
     tier: "temp",
@@ -68,8 +68,8 @@ export function TierOverviewGrid() {
   const browse = usePricingBrowseQuery();
   const models = useMemo(
     () =>
-      ((browse.data?.models ??
-        []) as ModelWithPublicPricing<PricingCatalogModel>[]),
+      (browse.data?.models ??
+        []) as ModelWithPublicPricing<PricingCatalogModel>[],
     [browse.data?.models],
   );
 
@@ -107,14 +107,14 @@ export function TierOverviewGrid() {
           <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
             {t("PRICING.TIERS.KICKER")}
           </span>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <h2 className="font-display text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
             {t("PRICING.TIERS.TITLE")}
           </h2>
           <p className="max-w-2xl font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
             {t("PRICING.TIERS.SUBTITLE")}
           </p>
         </div>
-        <span className="font-mono text-[11px] text-muted-foreground">
+        <span className="text-muted-foreground font-mono text-[11px]">
           Header: X-Group
         </span>
       </div>
@@ -144,19 +144,22 @@ export function TierOverviewGrid() {
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span
-                    className={cn("h-2 w-2 shrink-0 rounded-full", cfg.dotClass)}
+                    className={cn(
+                      "h-2 w-2 shrink-0 rounded-full",
+                      cfg.dotClass,
+                    )}
                   />
-                  <h3 className="font-display text-base font-bold text-foreground">
+                  <h3 className="font-display text-foreground text-base font-bold">
                     {t(cfg.nameKey)}
                   </h3>
                 </div>
-                <span className="rounded-[2px] border border-border bg-(--mx-soft) px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-(--mx-ink) uppercase">
+                <span className="border-border rounded-[2px] border bg-(--mx-soft) px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-(--mx-ink) uppercase">
                   {t(cfg.badgeKey)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                <code className="rounded-[2px] border border-border bg-background/80 px-2 py-0.5 text-foreground">
+                <code className="border-border bg-background/80 text-foreground rounded-[2px] border px-2 py-0.5">
                   {tier}
                 </code>
                 {stat && (
@@ -168,7 +171,7 @@ export function TierOverviewGrid() {
                 )}
               </div>
 
-              <p className="font-sans text-xs font-medium leading-relaxed text-foreground/90">
+              <p className="text-foreground/90 font-sans text-xs leading-relaxed font-medium">
                 {t(cfg.summaryKey)}
               </p>
 
@@ -177,13 +180,13 @@ export function TierOverviewGrid() {
               </p>
 
               <div className="border-border bg-background/70 mt-auto flex items-center justify-between gap-2 rounded-[2px] border px-2.5 py-1.5 font-mono text-[11px]">
-                <code className="truncate text-muted-foreground">
+                <code className="text-muted-foreground truncate">
                   {headerSnippet}
                 </code>
                 <CopyButton
                   text={headerSnippet}
                   iconSize="h-3 w-3"
-                  className="text-muted-foreground hover:text-(--mx-accent) flex size-6 shrink-0 items-center justify-center rounded-[2px]"
+                  className="text-muted-foreground flex size-6 shrink-0 items-center justify-center rounded-[2px] hover:text-(--mx-accent)"
                 />
               </div>
             </div>
@@ -192,7 +195,7 @@ export function TierOverviewGrid() {
       </div>
 
       {/* Routing control modes */}
-      <div className="matrix-hud-card grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div className="matrix-hud-card divide-border grid grid-cols-1 divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
         <div className="p-4">
           <div className="font-mono text-[11px] font-semibold text-(--mx-ink)">
             {t("PRICING.TIERS.CONTROL_AUTO_TITLE")}
