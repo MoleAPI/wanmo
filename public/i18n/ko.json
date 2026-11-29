@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "The production model gateway for",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
-      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_LINE1": "모든 모델을,",
+      "SUBTITLE": "Claude Code, Codex, 프로덕션 코드에 키 하나만 넣으세요. {modelCount}+개 모델, 네이티브 프로토콜, 실시간 라우팅 — 응답은 가공 없이 그대로 전달됩니다.",
       "CTA_PRIMARY": "Get API key",
       "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "모든 AI 모델을 위한 하나의 API 키, 무료 모델 포함",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_END": "하나의 경로로.",
+      "SUBTITLE_COLD": "Claude Code, Codex, 프로덕션 코드에 키 하나만 넣으세요. 네이티브 프로토콜, 실시간 라우팅 — 응답은 가공 없이 그대로 전달됩니다.",
       "ENDPOINT_LABEL": "API 엔드포인트",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
       "CTA_WORKSPACE": "Open Workspace"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides"
-    },
-    "PLANS": {
-      "KICKER": "// PLANS",
-      "COMPARE": "Compare plans"
+      "VIEW_ALL": "All 30+ setup guides",
+      "WORKS_WITH": "지원 클라이언트"
     },
     "WORKSPACE": {
       "KICKER": "// AI WORKSPACE",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
       "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "이미지 생성",
+      "TAG_IMAGE_EDIT": "이미지 편집",
+      "TAG_VIDEO_GENERATION": "동영상 생성",
+      "TAG_IMAGE_TO_VIDEO": "이미지 기반 동영상",
+      "TAG_SPEECH_TO_TEXT": "음성 인식",
+      "TAG_TEXT_TO_SPEECH": "음성 합성",
+      "TAG_NATIVE_AUDIO": "네이티브 오디오"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
       "DESC": "크레딧을 추가하고 어떤 모델이든 사용하세요.",
-      "FOOTNOTE": "종량제 크레딧은 만료되지 않습니다."
+      "FOOTNOTE": "종량제 크레딧은 만료되지 않습니다.",
+      "POINT_NEVER_EXPIRE": "크레딧 만료 없음",
+      "POINT_USAGE": "실제 사용량만 결제",
+      "POINT_NO_FEE": "월 요금 없음",
+      "SOON": "온라인 결제 채널이 곧 열립니다.",
+      "SIGN_IN": "로그인하고 충전하기",
+      "GO_BILLING": "결제 페이지로 이동"
     },
     "DISCORD": "맞춤 요금제가 필요하신가요? Discord에서 문의하세요",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "Team & Enterprise",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",

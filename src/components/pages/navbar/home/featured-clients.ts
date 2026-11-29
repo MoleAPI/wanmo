@@ -10,14 +10,15 @@ import type { IconName } from "@/lib/config/icon-map";
 /** Product names are brands, not copy, so they are not translated. */
 export const FEATURED_CLIENT_NAMES: Readonly<Record<string, string>> = {
   "claude-code": "Claude Code",
-  cursor: "Cursor",
   codex: "Codex",
   opencode: "OpenCode",
   cline: "Cline",
   "roo-code": "Roo Code",
-  "kilo-code": "Kilo Code",
   "cherry-studio": "Cherry Studio",
   sillytavern: "SillyTavern",
+  cursor: "Cursor",
+  zed: "Zed",
+  "kilo-code": "Kilo Code",
   "open-webui": "Open WebUI",
   "continue-dev": "Continue",
   aider: "Aider",
@@ -74,13 +75,14 @@ const CATEGORY_META: Record<SetupCategory, Omit<CategoryPath, "category">> = {
   },
 };
 
-/** Home order is Coding / CLI / General / Roleplay; any category the docs
- *  index adds later is appended rather than dropped. */
+/** Home order is Coding agents / Character & fiction / Chat clients / CLI
+ *  tools; any category the docs index adds later is appended rather than
+ *  dropped. */
 const HOME_CATEGORY_ORDER: SetupCategory[] = [
   "coding",
-  "cli",
-  "general",
   "roleplay",
+  "general",
+  "cli",
 ];
 
 export function categoryPaths(): CategoryPath[] {

@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "The production model gateway for",
-      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_LINE1": "Tous les modèles.",
+      "SUBTITLE": "Une seule clé dans Claude Code, Codex ou votre code de production. {modelCount}+ modèles, protocoles natifs, routage en direct — relayé tel quel, sans la moindre altération.",
       "CTA_PRIMARY": "Get API key",
       "CTA_SECONDARY": "See plans",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
       "SEO_HEADING": "Une clé API pour tous les modèles d'IA, modèles gratuits inclus",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_END": "Une seule route.",
+      "SUBTITLE_COLD": "Une seule clé dans Claude Code, Codex ou votre code de production. Protocoles natifs, routage en direct — relayé tel quel, sans la moindre altération.",
       "ENDPOINT_LABEL": "BASE API",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
       "CTA_WORKSPACE": "Open Workspace"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides"
-    },
-    "PLANS": {
-      "KICKER": "// PLANS",
-      "COMPARE": "Compare plans"
+      "VIEW_ALL": "All 30+ setup guides",
+      "WORKS_WITH": "Compatible avec"
     },
     "WORKSPACE": {
       "KICKER": "// AI WORKSPACE",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
       "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "Génération d’images",
+      "TAG_IMAGE_EDIT": "Retouche d’images",
+      "TAG_VIDEO_GENERATION": "Génération vidéo",
+      "TAG_IMAGE_TO_VIDEO": "Image vers vidéo",
+      "TAG_SPEECH_TO_TEXT": "Transcription vocale",
+      "TAG_TEXT_TO_SPEECH": "Synthèse vocale",
+      "TAG_NATIVE_AUDIO": "Audio natif"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
       "DESC": "Ajoutez du crédit, utilisez n'importe quel modèle.",
-      "FOOTNOTE": "Le crédit à l'usage n'expire jamais."
+      "FOOTNOTE": "Le crédit à l'usage n'expire jamais.",
+      "POINT_NEVER_EXPIRE": "Crédits sans date d’expiration",
+      "POINT_USAGE": "Vous ne payez que ce que vous consommez",
+      "POINT_NO_FEE": "Aucun abonnement mensuel",
+      "SOON": "Le paiement en ligne ouvre bientôt.",
+      "SIGN_IN": "Se connecter pour recharger",
+      "GO_BILLING": "Aller à la facturation"
     },
     "DISCORD": "Besoin d'un plan sur mesure ? Demandez sur Discord",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "Team & Enterprise",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",

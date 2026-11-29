@@ -726,8 +726,8 @@ html.dark .wanmo-brand-wordmark {
   opacity: 0.65;
 }
 
-/* The rotating hero word: ScrambleText already dims the letters that have
-   not settled yet, the glow makes it read as a decode. */
+/* The hero's second title line ("One route."): accent plus a soft glow so
+   it reads as the decoded half of the line. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-decode {
   color: var(--mx-accent);
   text-shadow:

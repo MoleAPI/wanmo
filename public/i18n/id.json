@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "The production model gateway for",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
-      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_LINE1": "Semua model.",
+      "SUBTITLE": "Pasang satu kunci di Claude Code, Codex, atau kode produksi. {modelCount}+ model, protokol native, routing real-time — diteruskan apa adanya, tanpa diutak-atik.",
       "CTA_PRIMARY": "Get API key",
       "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_END": "Satu rute.",
+      "SUBTITLE_COLD": "Pasang satu kunci di Claude Code, Codex, atau kode produksi. Protokol native, routing real-time — diteruskan apa adanya, tanpa diutak-atik.",
       "ENDPOINT_LABEL": "API BASE",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
       "CTA_WORKSPACE": "Open Workspace"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides"
-    },
-    "PLANS": {
-      "KICKER": "// PLANS",
-      "COMPARE": "Compare plans"
+      "VIEW_ALL": "All 30+ setup guides",
+      "WORKS_WITH": "Kompatibel dengan"
     },
     "WORKSPACE": {
       "KICKER": "// AI WORKSPACE",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
       "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "Pembuatan gambar",
+      "TAG_IMAGE_EDIT": "Edit gambar",
+      "TAG_VIDEO_GENERATION": "Pembuatan video",
+      "TAG_IMAGE_TO_VIDEO": "Gambar ke video",
+      "TAG_SPEECH_TO_TEXT": "Ucapan ke teks",
+      "TAG_TEXT_TO_SPEECH": "Teks ke ucapan",
+      "TAG_NATIVE_AUDIO": "Audio native"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
       "DESC": "Tambah kredit, gunakan model apa pun.",
-      "FOOTNOTE": "Kredit bayar sesuai pemakaian tidak pernah hangus."
+      "FOOTNOTE": "Kredit bayar sesuai pemakaian tidak pernah hangus.",
+      "POINT_NEVER_EXPIRE": "Saldo tidak pernah kedaluwarsa",
+      "POINT_USAGE": "Bayar hanya sesuai pemakaian",
+      "POINT_NO_FEE": "Tanpa biaya bulanan",
+      "SOON": "Kanal pembayaran online segera dibuka.",
+      "SIGN_IN": "Masuk untuk isi saldo",
+      "GO_BILLING": "Buka halaman tagihan"
     },
     "DISCORD": "Butuh paket khusus? Tanya di Discord",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "Team & Enterprise",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",

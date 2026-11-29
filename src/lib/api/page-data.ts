@@ -2,6 +2,7 @@ import { env } from "@/lib/config/env";
 import { getRankings, getTopUpInfo } from "@/openapi";
 import { queryKeys } from "@/lib/react-query/keys";
 import { modelMatchesSlug, unwrap } from "@/lib/utils/base";
+import { resolveModelVendor, withResolvedVendor } from "@/lib/api/model-vendor";
 import { fetchPerfSummary } from "@/server/models/perf-metrics/perf-metrics.service";
 import {
   getCatalog,
@@ -100,18 +101,21 @@ export async function getModelsPageData() {
   return {
     dehydrated: dehydrate(seeded.qc),
     // Feeds the server-rendered directory under the table (crawlable links).
-    catalogModels: seeded.browse.models,
+    // Vendor fallback (veo-* -> Google) is display-side, never in the BFF.
+    catalogModels: seeded.browse.models.map(withResolvedVendor),
     topModels: seeded.browse.models
       .filter((m) => m.type === "text")
       .slice(0, 24)
       .map((m) => ({
         name: m.model_name,
-        vendorName: m.vendor,
+        vendorName: resolveModelVendor(m.vendor, m.model_name),
         description: m.description ?? null,
       })),
     vendorNames: [
       ...new Set(
-        (everyVendor?.models ?? seeded.browse.models).map((m) => m.vendor),
+        (everyVendor?.models ?? seeded.browse.models).map((m) =>
+          resolveModelVendor(m.vendor, m.model_name),
+        ),
       ),
     ].sort((a, b) => a.localeCompare(b)),
   };

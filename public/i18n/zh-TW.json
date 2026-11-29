@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "路由上線 · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "生產級模型閘道，服務於",
-      "SUBTITLE": "{modelCount}+ 模型，原生 OpenAI / Anthropic / Gemini 協定。多上游自動切換，單 Key 預算上限，價格對照官方公開價。",
+      "TITLE_LINE1": "萬模歸一，",
+      "SUBTITLE": "把一把 Key 填進 Claude Code、Codex 或正式環境程式碼。{modelCount}+ 模型，原生協定，即時路由——原樣轉發，不灌一滴水。",
       "CTA_PRIMARY": "取得 API Key",
       "CTA_SECONDARY": "查看方案",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,你的 Agent",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
-      "TITLE_END": "。",
-      "SUBTITLE_COLD": "原生 OpenAI / Anthropic / Gemini 協定。多上游自動切換，單 Key 預算上限，價格對照官方公開價。",
+      "TITLE_END": "一路直達。",
+      "SUBTITLE_COLD": "把一把 Key 填進 Claude Code、Codex 或正式環境程式碼。原生協定，即時路由——原樣轉發，不灌一滴水。",
       "ENDPOINT_LABEL": "API 端點",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
       "CTA_WORKSPACE": "開啟工作台"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides"
-    },
-    "PLANS": {
-      "KICKER": "// 方案",
-      "COMPARE": "比較方案"
+      "VIEW_ALL": "All 30+ setup guides",
+      "WORKS_WITH": "支援用戶端"
     },
     "WORKSPACE": {
       "KICKER": "// AI 工作台",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count} 個模型",
       "POPULAR_DESC": "{modality} 熱門模型，顯示即時目錄價格（每百萬 token 輸入 / 輸出，或按次）。"
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "文生圖",
+      "TAG_IMAGE_EDIT": "圖像編輯",
+      "TAG_VIDEO_GENERATION": "文生影片",
+      "TAG_IMAGE_TO_VIDEO": "圖生影片",
+      "TAG_SPEECH_TO_TEXT": "語音轉寫",
+      "TAG_TEXT_TO_SPEECH": "語音合成",
+      "TAG_NATIVE_AUDIO": "原生音訊"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// 按量計費",
       "LABEL": "按量儲值包 · 永不過期",
       "DESC": "儲值額度，暢用任意模型。",
-      "FOOTNOTE": "按量付費額度永不過期。"
+      "FOOTNOTE": "按量付費額度永不過期。",
+      "POINT_NEVER_EXPIRE": "餘額永不過期",
+      "POINT_USAGE": "依實際用量計費",
+      "POINT_NO_FEE": "無月費",
+      "SOON": "線上支付通道即將開放。",
+      "SIGN_IN": "登入後儲值",
+      "GO_BILLING": "前往帳單頁"
     },
     "DISCORD": "需要客製方案？在 Discord 上詢問",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "超出部分自動走餘額，不中斷"
       },
       "TEAM": {
-        "NAME": "團隊與企業版",
+        "NAME": "Scale / 團隊版",
         "OUTCOME": "全團隊一張帳單",
         "L1": "月度共享額度，每人一把上限 Key",
         "L2": "自動多上游故障切換",

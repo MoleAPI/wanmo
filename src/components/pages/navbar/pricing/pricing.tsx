@@ -13,6 +13,11 @@ import {
   usePricingCountsQuery,
 } from "@/hooks/models/pricing-hook";
 import { showFreeSurfaces } from "@/lib/api/pricing";
+import {
+  paygMode,
+  paygReferenceAction,
+  paygReferenceAmounts,
+} from "@/lib/api/payg";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
@@ -21,6 +26,7 @@ import {
   isAnnualPlan,
   PERIOD_WORD_KEYS,
   pickReferenceOffer,
+  planDisplayName,
   PLAN_TIER_COPY,
   POPULAR_PLAN_TIER,
   planCreditMultiplier,
@@ -77,6 +83,7 @@ export function Pricing() {
   const isLoggedIn = hydrated && !!authQuery.data;
   const topUpInfo = billing.topUpInfo;
   const [customAmount, setCustomAmount] = useState("");
+  const [referenceAmount, setReferenceAmount] = useState<number | null>(null);
   const authed = (pay: () => void) => (isLoggedIn ? pay : redirectToLogin);
 
   // Creem still requires a product_id even for a custom amount.
@@ -210,7 +217,7 @@ export function Pricing() {
   function cardProps(entry: PlanEntry) {
     const { plan, tier } = entry;
     const copy = tier ? PLAN_TIER_COPY[tier] : null;
-    const name = copy ? t(copy.name) : plan.plan.title;
+    const name = planDisplayName(plan, tier, copy ? t(copy.name) : null);
     const overflowAllowed = plan.plan.allow_wallet_overflow !== false;
     const mult = planCreditMultiplier(plan);
     const lines = (copy?.lines ?? []).flatMap((line) => {
@@ -308,10 +315,20 @@ export function Pricing() {
   }
 
   const topUpOptions = buildTopUpOptions();
-  const showTopUp =
-    topUpOptions.length > 0 ||
-    showCustomField ||
-    billing.availableMethods.length > 1;
+  // Pay-as-you-go always renders. With no rail able to charge, the presets
+  // become reference tiers and the button routes to sign-in or /billing.
+  const paygLive =
+    paygMode({
+      liveOptions: topUpOptions.length,
+      customField: showCustomField,
+    }) === "checkout";
+  const referenceAmounts = paygReferenceAmounts(topUpInfo?.amount_options);
+  const referenceAction = paygReferenceAction(isLoggedIn);
+  const paygPoints = [
+    t("PRICING.TOPUP.POINT_NEVER_EXPIRE"),
+    t("PRICING.TOPUP.POINT_USAGE"),
+    t("PRICING.TOPUP.POINT_NO_FEE"),
+  ];
 
   const planRow = hasPlans && (
     <>
@@ -331,8 +348,11 @@ export function Pricing() {
     </>
   );
 
-  const topUpBlock = showTopUp && (
-    <div className="matrix-hud-card mx-auto mb-12 max-w-2xl p-6 sm:p-8">
+  const topUpBlock = (
+    <div
+      id="payg"
+      className="matrix-hud-card mx-auto mb-12 max-w-2xl scroll-mt-24 p-6 sm:p-8"
+    >
       <div className="mb-5 text-center">
         <p className="font-mono text-[10px] tracking-[0.2em] text-(--mx-ink) uppercase">
           {t("PRICING.TOPUP.STEP")}
@@ -343,10 +363,74 @@ export function Pricing() {
         <p className="mt-2 font-sans text-xs leading-relaxed text-(--wm-text-secondary) sm:text-sm">
           {t("PRICING.TOPUP.DESC")}
         </p>
+        <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-(--wm-text-secondary)">
+          {paygPoints.map((point) => (
+            <li key={point} className="inline-flex items-center gap-1.5">
+              <Icon name="check" className="h-3 w-3 text-(--mx-accent)" />
+              {point}
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="mb-6 flex justify-center">
+      <div className="mb-6 flex justify-center empty:hidden">
         <PaymentMethodToggle centered />
       </div>
+      {!paygLive && (
+        <div className="mx-auto max-w-xl">
+          <div
+            role="radiogroup"
+            aria-label={t("PRICING.TOPUP.LABEL")}
+            className="flex flex-wrap justify-center gap-2"
+          >
+            {referenceAmounts.map((amount) => {
+              const selected = referenceAmount === amount;
+              return (
+                <button
+                  key={amount}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setReferenceAmount(amount)}
+                  className={cn(
+                    "flex min-w-20 cursor-pointer items-center justify-center rounded-[2px] border px-4 py-2.5 font-mono text-sm font-bold tabular-nums transition-colors",
+                    selected
+                      ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-accent)"
+                      : "border-border bg-card text-foreground hover:border-(--mx-line-strong)",
+                  )}
+                >
+                  {formatUsd(amount)}
+                </button>
+              );
+            })}
+          </div>
+          <p
+            role="status"
+            className="text-muted-foreground mt-4 text-center font-mono text-[11px]"
+          >
+            {t("PRICING.TOPUP.SOON")}
+          </p>
+          <div className="mt-3 flex justify-center">
+            {referenceAction === "login" ? (
+              <button
+                type="button"
+                onClick={redirectToLogin}
+                className="matrix-cta flex cursor-pointer items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold"
+              >
+                {t("PRICING.TOPUP.SIGN_IN")}
+                <Icon name="arrow-right" className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <Link
+                href="/billing"
+                className="matrix-cta flex items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold"
+              >
+                {t("PRICING.TOPUP.GO_BILLING")}
+                <Icon name="arrow-right" className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
       <div className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
         {topUpOptions.map((option) => (
           <button

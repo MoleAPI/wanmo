@@ -223,3 +223,20 @@ export const POPULAR_PLAN_TIER: PlanTierKey = "pro";
 export function formatMultiplier(mult: number): string {
   return String(Math.round(mult * 10) / 10);
 }
+
+/**
+ * Card heading. Starter and Pro use their localized tier name. The third tier
+ * shows the gateway's own title when it sets one ("Scale", "Team"), since that
+ * row is renamed per channel; its outcome copy still comes from `team`. A row
+ * with no tier always shows its title.
+ */
+export function planDisplayName(
+  dto: SubscriptionPlanDTO,
+  tier: PlanTierKey | null,
+  localizedName: string | null,
+): string {
+  const title = dto.plan.title.trim();
+  if (!tier || localizedName === null) return title || (localizedName ?? "");
+  if (tier === "team" && title) return title;
+  return localizedName;
+}

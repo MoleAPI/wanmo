@@ -6,6 +6,8 @@ import type { TranslationKey } from "@/lib/config/constants";
 import { modelHref, vendorSlug } from "@/lib/utils/base";
 import type { PricingCatalogModel } from "@/openapi";
 import { getTranslations } from "next-intl/server";
+import { isMultimodalModality } from "@/lib/api/multimodal-cover";
+import { MultimodalModelCard } from "../browse/multimodal-model-card";
 import { buildModelDirectory, type DirectoryModality } from "./model-directory";
 
 const MODALITY_HEADING: Record<DirectoryModality, TranslationKey> = {
@@ -76,27 +78,37 @@ export async function ModelDirectorySection(props: {
                 modality: t(MODALITY_HEADING[group.modality]),
               })}
             </p>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {group.models.map((m) => (
-                <li key={m.model_name}>
-                  <Link
-                    href={modelHref(m.model_name, m.vendor)}
-                    prefetch={false}
-                    className="border-border bg-card hover:border-foreground/30 flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 transition-colors"
-                  >
-                    <VendorIcon vendor={m.icon ?? m.vendor} size={18} />
-                    <span className="min-w-0 flex-1">
-                      <span className="text-foreground block truncate font-mono text-xs font-medium">
-                        {m.model_name}
+            {isMultimodalModality(group.modality) ? (
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {group.models.map((m) => (
+                  <li key={m.model_name}>
+                    <MultimodalModelCard model={m} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {group.models.map((m) => (
+                  <li key={m.model_name}>
+                    <Link
+                      href={modelHref(m.model_name, m.vendor)}
+                      prefetch={false}
+                      className="border-border bg-card hover:border-foreground/30 flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 transition-colors"
+                    >
+                      <VendorIcon vendor={m.icon ?? m.vendor} size={18} />
+                      <span className="min-w-0 flex-1">
+                        <span className="text-foreground block truncate font-mono text-xs font-medium">
+                          {m.model_name}
+                        </span>
+                        <span className="text-muted-foreground block truncate font-mono text-[10px]">
+                          {vendorDisplayName(m.vendor)} · {priceSummary(m)}
+                        </span>
                       </span>
-                      <span className="text-muted-foreground block truncate font-mono text-[10px]">
-                        {vendorDisplayName(m.vendor)} · {priceSummary(m)}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </div>

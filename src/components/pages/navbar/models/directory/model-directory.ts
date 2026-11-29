@@ -1,4 +1,5 @@
 import { deriveOutputModality } from "@/lib/api/model-modality";
+import { withResolvedVendor } from "@/lib/api/model-vendor";
 import { vendorSlug } from "@/lib/utils/base";
 import type { ModelMetadata } from "@/openapi";
 
@@ -71,12 +72,14 @@ const POPULAR_LIMIT: Record<DirectoryModality, number> = {
 export function buildModelDirectory<T extends DirectoryModel>(
   models: readonly T[],
 ): ModelDirectory<T> {
-  const live = models.filter(
-    (m) =>
-      m.online !== false &&
-      !m.model_name.endsWith(":free") &&
-      !m.model_name.endsWith(":flat"),
-  );
+  const live = models
+    .filter(
+      (m) =>
+        m.online !== false &&
+        !m.model_name.endsWith(":free") &&
+        !m.model_name.endsWith(":flat"),
+    )
+    .map(withResolvedVendor);
 
   const textByVendor = new Map<string, { vendor: string; count: number }>();
   for (const m of live) {

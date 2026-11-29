@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "The production model gateway for",
-      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_LINE1": "Mọi mô hình.",
+      "SUBTITLE": "Chỉ cần một khóa cho Claude Code, Codex hay mã production. {modelCount}+ mô hình, giao thức gốc, định tuyến thời gian thực — chuyển tiếp nguyên vẹn, không can thiệp.",
       "CTA_PRIMARY": "Get API key",
       "CTA_SECONDARY": "See plans",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
       "SEO_HEADING": "Một khóa API cho mọi mô hình AI, có sẵn mô hình miễn phí",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_END": "Một lộ trình.",
+      "SUBTITLE_COLD": "Chỉ cần một khóa cho Claude Code, Codex hay mã production. Giao thức gốc, định tuyến thời gian thực — chuyển tiếp nguyên vẹn, không can thiệp.",
       "ENDPOINT_LABEL": "API BASE",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
       "CTA_WORKSPACE": "Open Workspace"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides"
-    },
-    "PLANS": {
-      "KICKER": "// PLANS",
-      "COMPARE": "Compare plans"
+      "VIEW_ALL": "All 30+ setup guides",
+      "WORKS_WITH": "Tương thích"
     },
     "WORKSPACE": {
       "KICKER": "// AI WORKSPACE",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
       "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "Tạo ảnh",
+      "TAG_IMAGE_EDIT": "Chỉnh sửa ảnh",
+      "TAG_VIDEO_GENERATION": "Tạo video",
+      "TAG_IMAGE_TO_VIDEO": "Ảnh thành video",
+      "TAG_SPEECH_TO_TEXT": "Giọng nói thành văn bản",
+      "TAG_TEXT_TO_SPEECH": "Văn bản thành giọng nói",
+      "TAG_NATIVE_AUDIO": "Âm thanh gốc"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
       "DESC": "Thêm tín dụng, dùng mọi mô hình.",
-      "FOOTNOTE": "Tín dụng trả theo mức dùng không bao giờ hết hạn."
+      "FOOTNOTE": "Tín dụng trả theo mức dùng không bao giờ hết hạn.",
+      "POINT_NEVER_EXPIRE": "Số dư không bao giờ hết hạn",
+      "POINT_USAGE": "Chỉ trả theo mức sử dụng thực tế",
+      "POINT_NO_FEE": "Không phí hàng tháng",
+      "SOON": "Kênh thanh toán trực tuyến sắp ra mắt.",
+      "SIGN_IN": "Đăng nhập để nạp tiền",
+      "GO_BILLING": "Đến trang thanh toán"
     },
     "DISCORD": "Cần gói tùy chỉnh? Hỏi trên Discord",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "Team & Enterprise",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",

@@ -7,10 +7,12 @@ import {
   pickReferenceOffer,
   PLAN_TIER_ORDER,
   planCreditMultiplier,
+  planDisplayName,
   planDurationMonths,
   planMonthlyCredit,
   planMonthlyPrice,
   planTokenEquivalence,
+  PLAN_TIER_COPY,
   resolvePlanTierKey,
   sortPlansByMonthlyPrice,
 } from "./subscription";
@@ -281,5 +283,82 @@ describe("pickReferenceOffer", () => {
       ],
     });
     expect(pickReferenceOffer([m])?.offer.rates.input).toBe(3);
+  });
+});
+
+// UnoRouter-aligned rows: weekly reset, no rollover, overflow to wallet.
+// $20 -> $10/week, $50 -> $25/week, $100 -> $50/week (2x a month).
+const UNO_TIERS = [
+  { tier_key: "starter", title: "Starter", price: 20, week: 10 },
+  { tier_key: "pro", title: "Pro", price: 50, week: 25 },
+  { tier_key: "team", title: "Scale", price: 100, week: 50 },
+] as const;
+const unoRows = UNO_TIERS.map((row, i) =>
+  dto(
+    {
+      id: i + 1,
+      tier_key: row.tier_key,
+      title: row.title,
+      price_amount: row.price,
+      quota_reset_period: "weekly",
+      allow_wallet_overflow: true,
+    },
+    { estimated_total_usd: row.week * 4, quota_per_reset_usd: row.week },
+  ),
+);
+
+describe("UnoRouter three-tier alignment", () => {
+  it("keeps tier_key starter | pro | team", () => {
+    expect(unoRows.map((row, i) => resolvePlanTierKey(row, i))).toEqual([
+      "starter",
+      "pro",
+      "team",
+    ]);
+  });
+
+  it("computes the 2x credit multiplier from the DTO, not a constant", () => {
+    for (const row of unoRows) expect(planCreditMultiplier(row)).toBeCloseTo(2);
+    expect(unoRows.map((row) => planMonthlyCredit(row))).toEqual([
+      40, 100, 200,
+    ]);
+    expect(unoRows.map((row) => row.quota_per_reset_usd)).toEqual([10, 25, 50]);
+  });
+
+  it("follows a later price change without a code change", () => {
+    const repriced = dto(
+      { tier_key: "pro", price_amount: 60 },
+      { estimated_total_usd: 150 },
+    );
+    expect(planCreditMultiplier(repriced)).toBeCloseTo(2.5);
+  });
+});
+
+describe("planDisplayName", () => {
+  it("third tier shows the gateway title (Scale or Team) as-is", () => {
+    expect(planDisplayName(unoRows[2]!, "team", "Scale / Team")).toBe("Scale");
+    expect(
+      planDisplayName(dto({ title: "Team" }), "team", "Scale / Team"),
+    ).toBe("Team");
+  });
+
+  it("third tier falls back to the localized name without a title", () => {
+    expect(
+      planDisplayName(dto({ title: "  " }), "team", "Scale / 团队版"),
+    ).toBe("Scale / 团队版");
+  });
+
+  it("starter and pro keep their localized names", () => {
+    expect(planDisplayName(unoRows[0]!, "starter", "入门版")).toBe("入门版");
+    expect(planDisplayName(unoRows[1]!, "pro", "专业版")).toBe("专业版");
+  });
+
+  it("a row with no tier shows its own title", () => {
+    expect(planDisplayName(dto({ title: "Custom" }), null, null)).toBe(
+      "Custom",
+    );
+  });
+
+  it("the team tier keeps its own outcome copy", () => {
+    expect(PLAN_TIER_COPY.team.outcome).toBe("PRICING.PLAN.TEAM.OUTCOME");
   });
 });

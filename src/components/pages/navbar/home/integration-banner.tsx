@@ -1,19 +1,19 @@
-import { GuideIcon } from "@/components/pages/docs/guide-icon";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
-import { categoryPaths, featuredClients } from "./featured-clients";
+import { categoryPaths } from "./featured-clients";
 
+/** Compact heading plus the four client category paths. The per-client
+ *  icons live in the hero strip, so no icon wall here. */
 export async function IntegrationBanner() {
   const t = await getTranslations();
-  const clients = featuredClients();
   const paths = categoryPaths();
 
   return (
-    <section className="matrix-rule relative z-10 py-12 lg:py-16">
+    <section className="matrix-rule relative z-10 py-10 lg:py-14">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-2">
             <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
               {t("DOCS_INDEX.PATHS_TITLE")}
@@ -33,32 +33,6 @@ export async function IntegrationBanner() {
             <Icon name="arrow-right" className="h-3.5 w-3.5" />
           </Link>
         </div>
-
-        <ul className="mb-8 grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3 lg:grid-cols-8">
-          {clients.map(({ name, guide }) => (
-            <li key={guide.slug}>
-              <Link
-                href={guide.href}
-                title={name}
-                className="matrix-hud-card matrix-hover group flex h-full flex-col items-center gap-2 px-2 py-3 text-center"
-              >
-                <span className="flex h-9 w-9 items-center justify-center">
-                  <GuideIcon
-                    iconKey={guide.iconKey}
-                    logoSrc={guide.logoSrc}
-                    logoBg={guide.logoBg}
-                    logoMono={guide.logoMono}
-                    accentClass="text-foreground"
-                    size={28}
-                  />
-                </span>
-                <span className="text-foreground line-clamp-1 font-mono text-[11px] leading-tight group-hover:text-(--mx-accent)">
-                  {name}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {paths.map((path) => (

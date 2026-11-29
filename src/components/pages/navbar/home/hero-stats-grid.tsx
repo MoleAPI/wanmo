@@ -17,17 +17,21 @@ export function HeroStatsGrid() {
       : String(data.vendors)
     : "-";
   // No :free models in the catalog: drop the cell rather than show "Free 0".
-  // Three cells then share the row (3 columns from sm, never a 2+1 gap).
+  // Three cells then share the row (never a 2+1 gap).
   const showFree = showFreeSurfaces(data?.free);
 
+  // Compact strip at the foot of the hero's left column, never full width.
   return (
-    <div className="matrix-hud-card w-full">
+    <div
+      className={cn(
+        "matrix-hud-card w-full",
+        showFree ? "max-w-xl" : "max-w-md",
+      )}
+    >
       <div
         className={cn(
           "bg-border grid gap-px",
-          showFree
-            ? "grid-cols-2 md:grid-cols-4"
-            : "grid-cols-1 sm:grid-cols-3",
+          showFree ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3",
         )}
       >
         <StatCard
@@ -71,12 +75,16 @@ function StatCard(props: {
   return (
     <Link
       href={props.href}
-      className="group bg-card/90 hover:bg-accent flex flex-col justify-between p-4 text-left transition-colors duration-200 sm:px-5 sm:py-4"
+      className="group bg-card/90 hover:bg-accent flex min-w-0 flex-col justify-between px-3 py-2.5 text-left transition-colors duration-200"
     >
-      <div className="flex min-h-5 items-center justify-between gap-2">
-        <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-(--wm-text-secondary) uppercase">
+      <div className="flex min-h-4 items-center justify-between gap-1.5">
+        <span className="truncate font-mono text-[10px] font-medium tracking-[0.14em] text-(--wm-text-secondary) uppercase">
           {props.label}
         </span>
+        <Icon
+          name="arrow-right"
+          className="text-muted-foreground h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-(--mx-ink)"
+        />
       </div>
 
       {/* Counts come from the 5min pricing snapshot, which can refresh between
@@ -85,23 +93,17 @@ function StatCard(props: {
           value wins. */}
       <span
         suppressHydrationWarning
-        className="matrix-readout mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl"
+        className="matrix-readout mt-1 text-xl leading-none font-bold tracking-tight sm:text-2xl"
       >
         {props.value}
       </span>
 
-      <div className="mt-1.5 flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2">
-          <span className="bg-primary h-1.5 w-1.5 rounded-full" />
-          <span className="text-muted-foreground font-mono text-[11px]">
-            {props.indicator}
-          </span>
+      <span className="mt-1.5 flex min-w-0 items-center gap-1.5">
+        <span className="bg-primary h-1 w-1 shrink-0 rounded-full" />
+        <span className="text-muted-foreground truncate font-mono text-[10px]">
+          {props.indicator}
         </span>
-        <Icon
-          name="arrow-right"
-          className="text-muted-foreground h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:text-(--mx-ink)"
-        />
-      </div>
+      </span>
     </Link>
   );
 }

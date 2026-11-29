@@ -4,6 +4,7 @@ import { getTrendingModels } from "@/lib/api/page-data";
 import { env } from "@/lib/config/env";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
 import { hasRealVendor, modelHref } from "@/lib/utils/base";
+import { resolveModelVendor } from "@/lib/api/model-vendor";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
 
 export const dynamic = "force-dynamic";
@@ -111,7 +112,7 @@ export async function GET(request: Request) {
     .filter(
       (model) =>
         model.online &&
-        hasRealVendor(model.vendor) &&
+        hasRealVendor(resolveModelVendor(model.vendor, model.model_name)) &&
         !(
           model.model_name.endsWith(":free") &&
           names.has(model.model_name.slice(0, -5))

@@ -7,6 +7,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { useModelsFilter } from "@/hooks/ui/use-models-hook";
+import { isMultimodalModality } from "@/lib/api/multimodal-cover";
 import { useRouter } from "@/i18n/navigation";
 import { DataTableId } from "@/lib/types/enums";
 import { modelHref } from "@/lib/utils/base";
@@ -23,6 +24,7 @@ import { CategoryChips } from "./browse/category-chips";
 import { buildModelColumns } from "./browse/model-columns";
 import { ModelListCard } from "./browse/model-list-card";
 import { ModelsEmpty } from "./browse/models-empty";
+import { MultimodalModelCard } from "./browse/multimodal-model-card";
 import {
   ModelsQuickFilterBar,
   ModelsToolbar,
@@ -71,6 +73,17 @@ export function ModelsPage() {
         />
       ))}
     </div>
+  );
+
+  // Image / video / audio get the visual cover grid; text stays table / list.
+  const renderMultimodalGrid = () => (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 @4xl:grid-cols-3 @6xl:grid-cols-4">
+      {m.filtered.map((model) => (
+        <li key={model.model_name}>
+          <MultimodalModelCard model={model} />
+        </li>
+      ))}
+    </ul>
   );
 
   const renderTable = () => (
@@ -134,6 +147,8 @@ export function ModelsPage() {
                 count={activeFilterCount}
                 onReset={resetAll}
               />
+            ) : isMultimodalModality(m.outputModality) ? (
+              renderMultimodalGrid()
             ) : m.viewMode === "list" ? (
               renderCardList()
             ) : m.viewMode === "table" ? (

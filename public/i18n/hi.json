@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "The production model gateway for",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
-      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_LINE1": "हर मॉडल।",
+      "SUBTITLE": "Claude Code, Codex या प्रोडक्शन कोड में बस एक कुंजी डालें। {modelCount}+ मॉडल, नेटिव प्रोटोकॉल, लाइव रूटिंग — शुद्ध पास-थ्रू, कोई छेड़छाड़ नहीं।",
       "CTA_PRIMARY": "Get API key",
       "CTA_SECONDARY": "See plans",
       "SEO_HEADING": "हर AI मॉडल के लिए एक API कुंजी, मुफ़्त मॉडल शामिल",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_END": "एक ही रूट।",
+      "SUBTITLE_COLD": "Claude Code, Codex या प्रोडक्शन कोड में बस एक कुंजी डालें। नेटिव प्रोटोकॉल, लाइव रूटिंग — शुद्ध पास-थ्रू, कोई छेड़छाड़ नहीं।",
       "ENDPOINT_LABEL": "API बेस",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
       "CTA_WORKSPACE": "Open Workspace"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides"
-    },
-    "PLANS": {
-      "KICKER": "// PLANS",
-      "COMPARE": "Compare plans"
+      "VIEW_ALL": "All 30+ setup guides",
+      "WORKS_WITH": "इनके साथ काम करता है"
     },
     "WORKSPACE": {
       "KICKER": "// AI WORKSPACE",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
       "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "इमेज जनरेशन",
+      "TAG_IMAGE_EDIT": "इमेज एडिटिंग",
+      "TAG_VIDEO_GENERATION": "वीडियो जनरेशन",
+      "TAG_IMAGE_TO_VIDEO": "इमेज से वीडियो",
+      "TAG_SPEECH_TO_TEXT": "स्पीच-टू-टेक्स्ट",
+      "TAG_TEXT_TO_SPEECH": "टेक्स्ट-टू-स्पीच",
+      "TAG_NATIVE_AUDIO": "नेटिव ऑडियो"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
       "DESC": "क्रेडिट जोड़ें, कोई भी मॉडल उपयोग करें।",
-      "FOOTNOTE": "पे-एज़-यू-गो क्रेडिट कभी समाप्त नहीं होता।"
+      "FOOTNOTE": "पे-एज़-यू-गो क्रेडिट कभी समाप्त नहीं होता।",
+      "POINT_NEVER_EXPIRE": "क्रेडिट कभी एक्सपायर नहीं होते",
+      "POINT_USAGE": "सिर्फ़ असल इस्तेमाल का भुगतान",
+      "POINT_NO_FEE": "कोई मासिक शुल्क नहीं",
+      "SOON": "ऑनलाइन भुगतान जल्द शुरू हो रहा है।",
+      "SIGN_IN": "टॉप-अप के लिए साइन इन करें",
+      "GO_BILLING": "बिलिंग पर जाएँ"
     },
     "DISCORD": "कस्टम प्लान चाहिए? Discord पर पूछें",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "Team & Enterprise",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",

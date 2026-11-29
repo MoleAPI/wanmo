@@ -3,6 +3,7 @@
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useRankingsQuery } from "@/hooks/models/rankings-hook";
 import { matchesModality } from "@/lib/api/model-modality";
+import { withResolvedVendor } from "@/lib/api/model-vendor";
 import { effectivePrice, sortModels } from "@/lib/api/model-sort";
 import {
   resolveModelPricing,
@@ -89,8 +90,13 @@ export function useModelsFilter() {
     if (next && hideFree) setHideFreeRaw(false);
   };
 
+  // An "Unknown" vendor is filled from the model id (veo-* -> Google) before
+  // anything renders, filters or links on it.
   const models = useMemo(
-    () => (data?.models ?? []) as ModelWithPublicPricing<PricingCatalogModel>[],
+    () =>
+      (
+        (data?.models ?? []) as ModelWithPublicPricing<PricingCatalogModel>[]
+      ).map(withResolvedVendor),
     [data?.models],
   );
 

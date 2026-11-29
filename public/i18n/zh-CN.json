@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "路由在线 · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "生产级模型网关，服务于",
-      "SUBTITLE": "{modelCount}+ 模型，原生 OpenAI / Anthropic / Gemini 协议。多上游自动切换，单 Key 预算封顶，价格对照官方公开价。",
+      "TITLE_LINE1": "万模归一，",
+      "SUBTITLE": "把一把 Key 填进 Claude Code、Codex 或生产代码。{modelCount}+ 模型，原生协议，实时路由——原样转发，不加一滴水。",
       "CTA_PRIMARY": "获取 API Key",
       "CTA_SECONDARY": "查看套餐",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,你的 Agent",
       "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
-      "TITLE_END": "。",
-      "SUBTITLE_COLD": "原生 OpenAI / Anthropic / Gemini 协议。多上游自动切换，单 Key 预算封顶，价格对照官方公开价。",
+      "TITLE_END": "一路直达。",
+      "SUBTITLE_COLD": "把一把 Key 填进 Claude Code、Codex 或生产代码。原生协议，实时路由——原样转发，不加一滴水。",
       "ENDPOINT_LABEL": "API 端点",
       "ENDPOINT_HINT": "OpenAI 协议带 /v1 · Anthropic 协议填根域名（不带 /v1）",
       "CTA_WORKSPACE": "打开工作台"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "打开模型真伪检测器 (Model Tester)"
     },
     "CLIENTS": {
-      "VIEW_ALL": "全部 30+ 接入指南"
-    },
-    "PLANS": {
-      "KICKER": "// 套餐",
-      "COMPARE": "对比套餐"
+      "VIEW_ALL": "全部 30+ 接入指南",
+      "WORKS_WITH": "适配客户端"
     },
     "WORKSPACE": {
       "KICKER": "// AI 工作台",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count} 个模型",
       "POPULAR_DESC": "{modality} 热门模型，显示实时目录价格（每百万 Token 输入 / 输出，或按次）。"
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "文生图",
+      "TAG_IMAGE_EDIT": "图像编辑",
+      "TAG_VIDEO_GENERATION": "文生视频",
+      "TAG_IMAGE_TO_VIDEO": "图生视频",
+      "TAG_SPEECH_TO_TEXT": "语音转写",
+      "TAG_TEXT_TO_SPEECH": "语音合成",
+      "TAG_NATIVE_AUDIO": "原生音频"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// 按量计费",
       "LABEL": "按量充值包 · 永不过期",
       "DESC": "充值金额直接计入通用余额，可在 OpenAI、Anthropic、Gemini、Vertex 与多模态模型间自由消耗。按量余额永不过期，失败请求不扣费。",
-      "FOOTNOTE": "按需小额起充（以账单页实时选项为准） · 余额永久有效 · 退款细则见"
+      "FOOTNOTE": "按需小额起充（以账单页实时选项为准） · 余额永久有效 · 退款细则见",
+      "POINT_NEVER_EXPIRE": "余额永不过期",
+      "POINT_USAGE": "按实际消耗计费",
+      "POINT_NO_FEE": "无月费",
+      "SOON": "在线支付通道即将开放。",
+      "SIGN_IN": "登录后充值",
+      "GO_BILLING": "前往账单页"
     },
     "DISCORD": "需要定制方案？在 Discord 上咨询",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "超出部分自动走余额，不中断"
       },
       "TEAM": {
-        "NAME": "团队与企业版",
+        "NAME": "Scale / 团队版",
         "OUTCOME": "全团队一张账单",
         "L1": "月度共享额度，每人一把封顶 Key",
         "L2": "自动多上游故障切换",

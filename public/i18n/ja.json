@@ -34,14 +34,13 @@
   "HOME": {
     "HERO": {
       "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "The production model gateway for",
-      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_LINE1": "すべてのモデルを、",
+      "SUBTITLE": "Claude Code、Codex、本番コードにキーをひとつ設定するだけ。{modelCount}+ のモデル、ネイティブプロトコル、リアルタイムルーティング——レスポンスは一切手を加えずそのまま転送。",
       "CTA_PRIMARY": "Get API key",
       "CTA_SECONDARY": "See plans",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
       "SEO_HEADING": "すべてのAIモデルに使える1つのAPIキー、無料モデル付き",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_END": "ひとつのルートで。",
+      "SUBTITLE_COLD": "Claude Code、Codex、本番コードにキーをひとつ設定するだけ。ネイティブプロトコル、リアルタイムルーティング——レスポンスは一切手を加えずそのまま転送。",
       "ENDPOINT_LABEL": "API エンドポイント",
       "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
       "CTA_WORKSPACE": "Open Workspace"
@@ -257,11 +256,8 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides"
-    },
-    "PLANS": {
-      "KICKER": "// PLANS",
-      "COMPARE": "Compare plans"
+      "VIEW_ALL": "All 30+ setup guides",
+      "WORKS_WITH": "対応クライアント"
     },
     "WORKSPACE": {
       "KICKER": "// AI WORKSPACE",
@@ -576,6 +572,15 @@
       "FAMILY_LINK": "{family} API",
       "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
       "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "画像生成",
+      "TAG_IMAGE_EDIT": "画像編集",
+      "TAG_VIDEO_GENERATION": "動画生成",
+      "TAG_IMAGE_TO_VIDEO": "画像から動画",
+      "TAG_SPEECH_TO_TEXT": "音声文字起こし",
+      "TAG_TEXT_TO_SPEECH": "音声合成",
+      "TAG_NATIVE_AUDIO": "ネイティブ音声"
     }
   },
   "RANKINGS": {
@@ -1635,7 +1640,13 @@
       "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
       "DESC": "クレジットを追加して、どのモデルでも利用。",
-      "FOOTNOTE": "従量課金のクレジットは失効しません。"
+      "FOOTNOTE": "従量課金のクレジットは失効しません。",
+      "POINT_NEVER_EXPIRE": "クレジットは無期限",
+      "POINT_USAGE": "実際の使用量だけお支払い",
+      "POINT_NO_FEE": "月額料金なし",
+      "SOON": "オンライン決済は近日公開予定です。",
+      "SIGN_IN": "ログインしてチャージ",
+      "GO_BILLING": "請求ページへ"
     },
     "DISCORD": "カスタムプランが必要ですか？Discord で相談",
     "BADGE": {
@@ -1674,7 +1685,7 @@
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "Team & Enterprise",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",
