@@ -3,6 +3,7 @@
 import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
 import { Icon } from "@/components/ui/icon";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
+import { PaletteSwitcher } from "@/components/toggle/palette-switcher";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import {
   Sheet,
@@ -111,6 +112,7 @@ export function MobileNav() {
           <div className="mt-auto flex items-center gap-2 border-t pt-4 pb-2">
             <LanguageToggle />
             <ThemeToggle />
+            <PaletteSwitcher className="ml-auto" />
           </div>
         </div>
       </SheetContent>

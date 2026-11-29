@@ -1,5 +1,6 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
 import { env } from "@/lib/config/env";
 import { cn } from "@/lib/utils";
 import type { CSSProperties } from "react";
@@ -18,7 +19,13 @@ type LogoImageProps = {
   priority?: boolean;
 };
 
-// Official Modular Wan mark: bright blue (#005efa) on light surfaces, crisp white on dark surfaces.
+const LOGO_VARIANTS = [
+  { src: "/images/logo/mark-black.svg", cls: "wanmo-logo-mono-light" },
+  { src: "/images/logo/mark-white.svg", cls: "wanmo-logo-mono-dark" },
+  { src: "/images/logo/mark-blue.svg", cls: "wanmo-logo-blue-light" },
+  { src: "/images/logo/logo.svg", cls: "wanmo-logo-blue-dark" },
+] as const;
+
 export function LogoImage(props: LogoImageProps) {
   const w = Number(props.width ?? 32);
   const h = Number(props.height ?? w);
@@ -26,21 +33,31 @@ export function LogoImage(props: LogoImageProps) {
   const isDecorative = alt === "";
 
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 250 250"
-      width={w}
-      height={h}
+    <span
       role={isDecorative ? undefined : "img"}
       aria-label={isDecorative ? undefined : alt}
       aria-hidden={isDecorative || undefined}
       style={{ width: w, height: h, ...props.style }}
-      className={cn("shrink-0 fill-[#005efa] dark:fill-white", props.className)}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center",
+        props.className,
+      )}
     >
-      <path d="M56.49 36.48 A7.22 7.22 0 0 1 62.92 32.55 L232.23 32.55 A6.02 6.02 0 0 1 237.55 41.39 L224.39 66.19 A7.22 7.22 0 0 1 218.01 70.03 L49.17 70.03 A6.02 6.02 0 0 1 43.82 61.27 Z" />
-      <path d="M84.42 84.01 A7.22 7.22 0 0 1 90.63 80.47 L128.65 80.47 A6.02 6.02 0 0 1 133.89 89.46 L65.39 210.24 A7.22 7.22 0 0 1 59.11 213.89 L16.68 213.89 A5.29 5.29 0 0 1 12.12 205.90 Z" />
-      <path d="M141.67 105.87 A7.22 7.22 0 0 1 148.06 102.02 L208.25 102.02 A11.55 11.55 0 0 1 219.80 113.57 L219.80 168.14 A49.34 49.34 0 0 1 170.46 217.48 L110.61 217.48 A5.29 5.29 0 0 1 105.88 209.80 L117.14 187.46 A6.74 6.74 0 0 1 123.16 183.75 L163.23 183.75 A15.16 15.16 0 0 0 178.39 168.59 L178.39 141.06 A3.37 3.37 0 0 0 175.02 137.69 L134.06 137.69 A5.54 5.54 0 0 1 129.16 129.58 Z" />
-    </svg>
+      {LOGO_VARIANTS.map((v) => (
+        <img
+          key={v.cls}
+          src={v.src}
+          alt=""
+          width={w}
+          height={h}
+          decoding="async"
+          className={cn(
+            "wanmo-logo-variant h-full w-full object-contain",
+            v.cls,
+          )}
+        />
+      ))}
+    </span>
   );
 }
 
@@ -49,7 +66,7 @@ export function CompanyName(props: { className?: string }) {
     return (
       <span
         className={cn(
-          "inline-flex items-center text-[#031846] dark:text-white",
+          "wanmo-brand-wordmark text-foreground inline-flex items-center",
           props.className,
         )}
       >

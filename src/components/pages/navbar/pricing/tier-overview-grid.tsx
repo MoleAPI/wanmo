@@ -50,7 +50,7 @@ const TIER_CONFIGS: Record<PublicPricingTier, TierCardConfig> = {
     summaryKey: "PRICING.TIERS.RELAY.SUMMARY",
     detailKey: "PRICING.TIERS.RELAY.DETAIL",
     dotClass: "bg-(--wm-tier-relay)",
-    accentClass: "border-teal-400/35",
+    accentClass: "border-(--wm-tier-relay)/40",
   },
   temp: {
     tier: "temp",
@@ -59,7 +59,7 @@ const TIER_CONFIGS: Record<PublicPricingTier, TierCardConfig> = {
     summaryKey: "PRICING.TIERS.TEMP.SUMMARY",
     detailKey: "PRICING.TIERS.TEMP.DETAIL",
     dotClass: "bg-(--wm-tier-temp)",
-    accentClass: "border-amber-400/35",
+    accentClass: "border-(--wm-tier-temp)/40",
   },
 };
 

@@ -5,6 +5,7 @@ import { LoginLink } from "@/components/elements/brand/login-link";
 import { NotifyBell } from "@/components/elements/notify/notify-bell";
 import { Icon } from "@/components/ui/icon";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
+import { PaletteSwitcher } from "@/components/toggle/palette-switcher";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import {
   NavigationMenu,
@@ -58,7 +59,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
   }
 
   return (
-    <nav className="navbar-scroll fixed top-0 right-0 left-0 z-50 border-b border-border/70 bg-header/75 backdrop-blur-md">
+    <nav className="navbar-scroll border-border/70 bg-header/75 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md">
       <div
         ref={navRowRef}
         className="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-4 font-mono sm:px-6 lg:px-8"
@@ -71,7 +72,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
             className="group flex items-center gap-2.5"
           >
             <LogoImage alt="" width={28} height={28} />
-            <CompanyName className="text-foreground group-hover:text-(--mx-ink) text-base transition-colors sm:text-lg" />
+            <CompanyName className="text-foreground text-base transition-colors group-hover:text-(--mx-ink) sm:text-lg" />
           </Link>
         </div>
 
@@ -83,8 +84,8 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
               className={cn(
                 "text-xs font-medium tracking-[0.12em] uppercase transition-colors",
                 isActiveLink(pathname, link.href, link.exact)
-                  ? "text-(--mx-ink) font-semibold"
-                  : "text-(--wm-text-secondary) hover:text-foreground",
+                  ? "font-semibold text-(--mx-ink)"
+                  : "hover:text-foreground text-(--wm-text-secondary)",
               )}
             >
               {t(link.name)}
@@ -97,7 +98,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <NavigationMenuItem className="flex items-center">
                   <NavigationMenuTrigger
                     nativeButton={false}
-                    className="text-(--wm-text-secondary) hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                    className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
                     render={<Link href={item.href}>{t(item.name)}</Link>}
                   />
                   <NavigationMenuContent>
@@ -142,7 +143,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <NavigationMenuItem className="flex items-center">
                   <NavigationMenuTrigger
                     nativeButton={false}
-                    className="text-(--wm-text-secondary) hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                    className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
                     render={
                       <Link href={docsItem.href}>{t(docsItem.name)}</Link>
                     }
@@ -202,18 +203,19 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("NAV.DISCORD")}
-              className="text-(--wm-text-secondary) hover:text-foreground transition-colors"
+              className="hover:text-foreground text-(--wm-text-secondary) transition-colors"
             >
               <Icon name="brand-discord" className="h-5 w-5" />
             </a>
           )}
           <NotifyBell />
+          <PaletteSwitcher className="hidden sm:inline-flex" />
           <LanguageToggle />
           <ThemeToggle />
           {props.authSlot ?? (
             <LoginLink
               aria-label={t("NAV.LOG_IN")}
-              className="text-(--wm-text-secondary) hover:text-foreground text-xs font-bold tracking-[0.12em] uppercase transition-colors"
+              className="hover:text-foreground text-xs font-bold tracking-[0.12em] text-(--wm-text-secondary) uppercase transition-colors"
             >
               <Icon name="log-in" className="h-5 w-5 sm:hidden" />
               <span className="hidden sm:inline">{t("NAV.LOG_IN")}</span>
