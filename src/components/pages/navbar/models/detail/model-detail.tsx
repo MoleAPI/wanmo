@@ -7,6 +7,7 @@ import {
   findContextTag,
   findSimilarModels,
   modelDisplayName,
+  resolveModelPricing,
   vendorDisplayName,
 } from "@/lib/api/pricing";
 import { deriveOutputModality } from "@/lib/api/model-modality";
@@ -55,7 +56,7 @@ import {
   SEO_CAPABILITY_LABEL,
   seoCapabilities,
 } from "./seo/model-seo";
-import { OfficialReference, PriceBands } from "./seo/price-bands";
+import { OfficialReference } from "./seo/official-reference";
 import { SeoHeading } from "./seo/seo-heading";
 import { UseCasesSection } from "./seo/use-cases-section";
 import { WhyWanmoSection } from "./seo/why-wanmo-section";
@@ -102,6 +103,8 @@ export async function ModelDetail(props: ModelDetailProps) {
   const meta = m.metadata ?? EMPTY_METADATA;
   const name = modelDisplayName(m);
   const contextTag = findContextTag(m);
+  // Strikethrough reads a verified official list price only, never original_*.
+  const official = resolveModelPricing(m);
   const siblings = pickSiblingModels(m, props.models);
   const similar = findSimilarModels(props.models, {
     model_name: m.model_name,
@@ -305,7 +308,7 @@ export async function ModelDetail(props: ModelDetailProps) {
             <PriceCell
               label={t("MODEL_PAGE.FIXED_PRICE")}
               value={m.fixed_price}
-              original={m.original_fixed_price ?? null}
+              original={official.comparisonFixed}
               unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
               theme={theme}
             />
@@ -314,14 +317,14 @@ export async function ModelDetail(props: ModelDetailProps) {
               <PriceCell
                 label={t("MODEL_PAGE.INPUT_PRICE")}
                 value={m.input_price}
-                original={m.original_input_price ?? null}
+                original={official.comparisonInput}
                 unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
                 theme={theme}
               />
               <PriceCell
                 label={t("MODEL_PAGE.OUTPUT_PRICE")}
                 value={m.output_price}
-                original={m.original_output_price ?? null}
+                original={official.comparisonOutput}
                 unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
                 theme={theme}
               />
@@ -343,7 +346,6 @@ export async function ModelDetail(props: ModelDetailProps) {
             <span className="text-foreground/80">{endpointsDisplay}</span>
           </span>
         </div>
-        <PriceBands model={m} />
         {m.grid_pricing && (
           <div className="mt-6">
             <h3 className="mb-3 text-sm font-semibold">

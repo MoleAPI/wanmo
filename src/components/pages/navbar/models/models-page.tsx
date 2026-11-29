@@ -54,12 +54,11 @@ export function ModelsPage() {
     () =>
       buildModelColumns({
         rankMap: m.rankMap,
-        selectedTier: m.selectedTier,
         offLabel: (pct) => t("MODELS.TABLE.OFF", { pct }),
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
       }),
-    [m.rankMap, m.selectedTier, t],
+    [m.rankMap, t],
   );
 
   const renderCardList = () => (
@@ -68,7 +67,6 @@ export function ModelsPage() {
         <ModelListCard
           key={model.model_name}
           model={model}
-          selectedTier={m.selectedTier}
           rank={m.rankMap.get(model.model_name)}
         />
       ))}
@@ -123,7 +121,7 @@ export function ModelsPage() {
 
           <SearchBox className="relative mt-3 w-full lg:hidden" />
 
-          {/* Four-tier switcher + Free only (:free) + Discounted quick chips */}
+          {/* Free only (:free) and Discounted chips, each hidden when it would match nothing */}
           <ModelsQuickFilterBar />
 
           {/* min-h reserves space pre-hydration. In "auto" mode we use pure CSS

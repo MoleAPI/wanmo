@@ -179,9 +179,9 @@
       "FOOTNOTE": "餘額永不過期 · 失敗不扣費 · 隨時取消"
     },
     "META": {
-      "TITLE": "{appName}：免費 Janitor AI 代理，一組金鑰通用所有 AI 模型",
-      "DESCRIPTION": "一組相容 OpenAI 的金鑰，可用於 GPT、Claude、Gemini、DeepSeek 和 GLM，另有適用於 Janitor AI 與 SillyTavern 的免費代理。提供免費模型，無需信用卡。",
-      "KEYWORDS": "免費 AI 代理, Janitor AI 免費代理, Janitor AI 代理, SillyTavern API, 免費 AI API, AI API, OpenAI 替代, Claude API, GPT API, Gemini API, DeepSeek API, AI 路由, AI 閘道"
+      "TITLE": "{appName}：Janitor AI 代理，一組金鑰通用所有 AI 模型",
+      "DESCRIPTION": "一組相容 OpenAI 的金鑰，可用於 GPT、Claude、Gemini、DeepSeek 和 GLM，另有適用於 Janitor AI 與 SillyTavern 的代理。每個模型一個公開單價，提供訂閱方案與永不過期的儲值餘額。",
+      "KEYWORDS": "Janitor AI 代理, SillyTavern API, AI API, OpenAI 替代, Claude API, GPT API, Gemini API, DeepSeek API, AI 路由, AI 閘道"
     },
     "HOW_IT_WORKS": {
       "LABEL": "開始使用",
@@ -212,11 +212,11 @@
       "Q2": "如何接入 Claude Code、Codex 或 Cursor？",
       "A2": "建立 Key 後，Claude Code 設定 ANTHROPIC_BASE_URL={apiUrl}（不帶 /v1），Codex、Cursor 等 OpenAI 相容用戶端使用 {apiUrl}/v1。完整步驟見 /docs/integrations。",
       "Q3": "如何計費？",
-      "A3": "可選方案取得週期補充的額度，也可按量儲值，餘額永不過期。每次呼叫依通道費率按 Token 結算，失敗請求不扣費。",
+      "A3": "可選擇方案取得週期補充的額度，也可按量儲值，餘額永不過期。每次呼叫依模型公開單價按 Token 計費，失敗請求不扣費。",
       "Q4": "方案額度用完會怎樣？",
       "A4": "自動改用帳戶餘額繼續呼叫，對話不中斷。建議保留少量餘額或開啟餘額提醒。",
-      "Q5": "什麼是路由通道（default、discount、relay、temp）？",
-      "A5": "同一模型最多由四條公開通道提供，從官方費率直連到更低倍率的規模與彈性通道。Key 預設 auto 路由，也可依 Key 固定通道或價格區間，或在單次請求中傳送 X-Group。",
+      "Q5": "每個模型如何定價？",
+      "A5": "每個模型只有一個公開單價。背後依優先級與健康度在多個上游之間自動路由並故障切換，無需選擇通道。如有需要，可在控制台為每組金鑰設定折扣率上限。",
       "Q6": "如何確認模型沒有被偷換或靜默降級？",
       "A6": "每筆呼叫日誌都記錄實際命中的模型 ID 與通道。開源的模型檢測器（/ai-api-model-tester）可在瀏覽器中校驗模型身分、推理簽章與 Token 計數。",
       "Q7": "我的提示詞和程式碼會被用於訓練嗎？",
@@ -225,7 +225,6 @@
       "A8": "為每個專案或 Agent 簽發獨立 Key 並設定預算上限，隨時查看按請求的 Token 明細。退款條款見退款政策（/refund），或聯絡 {supportEmail}。"
     },
     "TERMINAL": {
-      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
       "STATE_ACTIVE": "ACTIVE",
       "STATE_STANDBY": "STANDBY",
@@ -233,31 +232,6 @@
       "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
       "CAP_BILLING": "BILLING",
       "CAP_VERIFY": "VERIFY"
-    },
-    "TRUST_BAR": {
-      "ITEM_1": "Genuine :free tier · No card required",
-      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
-      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
-      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
-      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
-    },
-    "PRICING_PREVIEW": {
-      "KICKER": "// 即時價格",
-      "TITLE": "逐項對照官方公開價。",
-      "SUBTITLE": "已核驗的劃線價直接連結至廠商官方頁面。",
-      "FREE_TITLE": ":free Tier",
-      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
-      "PAYG_TITLE": "Pay-as-You-Go",
-      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
-      "TIERS_TITLE": "4-Tier Elastic Routing",
-      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
-      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
-      "COL_MODEL": "Model",
-      "COL_CACHE": "Cache Read",
-      "COL_POLICY": "Data Policy",
-      "CTA_ALL": "View Full Live Pricing",
-      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates.",
-      "UPDATED": "價格即時更新 · 最近變更 {date}"
     },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",
@@ -346,8 +320,6 @@
       "PRICING": "價格",
       "HIDE_FREE": "隱藏免費模型",
       "DISCOUNTED_ONLY": "僅顯示折扣模型",
-      "TIER_GROUP": "Routing Tier Filter",
-      "TIER_ALL": "All / Best",
       "FREE_ONLY": "Free Only :free",
       "DISCOUNT_CHIP": "Discounted"
     },
@@ -590,7 +562,7 @@
     "MARKET": {
       "H1": "AI 模型市集 — {count}+ 個模型 API",
       "H1_NO_COUNT": "AI 模型市集",
-      "SUBTITLE": "一組 API 金鑰呼叫 LLM、圖像、影片與音訊模型，四檔價格即時更新。",
+      "SUBTITLE": "一組 API 金鑰呼叫 LLM、圖像、影片和音訊模型，每個模型一個即時公開價。",
       "BROWSE_LABEL": "依類別瀏覽",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "圖像 API",
@@ -1627,34 +1599,34 @@
       "PER_YEAR": "／年",
       "CREDIT_LINE": "每月 {credit} 方案額度",
       "CREDIT_TOOLTIP": "每{period}補充 {amount}，按每月 {count} 次計。",
-      "EQUIV": "≈ {model} 在 {lane} 通道 {tokens} 輸入 Token",
-      "EQUIV_TOOLTIP": "即時計算：{credit} ÷ {lane} 通道每百萬輸入 Token {rate}。費率會變動，此為估算而非額度承諾。",
+      "EQUIV": "≈ {model} {tokens} 輸入 Token",
+      "EQUIV_TOOLTIP": "即時計算：{credit} ÷ 每百萬輸入 Token {rate}。價格會變動，此為估算而非配額。",
       "FOOT_REFILL": "每{period}補充",
       "FOOT_ROLLOVER": "未用方案額度不結轉",
       "FOOT_OVERFLOW": "超出走餘額"
     },
     "META": {
-      "TITLE": "{appName} 定價：方案、按量儲值與路由通道",
-      "DESCRIPTION": "三檔方案額度用完自動轉餘額，按量儲值永不過期，四條路由通道對照官方公開價。失敗請求不扣費。",
+      "TITLE": "{appName} 定價：訂閱方案、儲值包與計費說明",
+      "DESCRIPTION": "三種訂閱方案，用完自動切換餘額；儲值餘額永不過期；每個模型一個公開單價。失敗請求不扣費。",
       "KEYWORDS": "AI API 價格，AI API 方案，Claude Code 方案，按 Token 付費，AI 模型價格，OpenAI 相容價格，多模型 API 價格"
     },
     "TITLE": "為持續交付的團隊而設。",
     "SUBTITLE": "方案額度優先，用完自動轉餘額，呼叫不中斷。",
     "FAQ": {
       "Q1": "{appName} 如何計費？",
-      "A1": "選擇方案取得依週期補充的額度，或按量儲值，餘額永不過期。每次呼叫依模型頁公示的通道費率按 Token 結算。",
+      "A1": "可選擇按月補充額度的訂閱方案，或購買永不過期的儲值包。每次呼叫依模型頁顯示的公開單價按 Token 計費。",
       "Q2": "方案額度用完會怎樣？",
       "A2": "自動改用帳戶餘額繼續呼叫，對話不中斷。建議保留少量餘額或開啟餘額提醒。",
       "Q3": "未用完的方案額度會結轉嗎？",
       "A3": "不會。方案額度依週期補充，每次補充時未用部分作廢；按量儲值的餘額則永不過期。",
       "Q4": "方案卡片上的額度如何計算？",
-      "A4": "卡片直接讀取即時方案資料，用每月額度除以價格得出倍數。Token 估算則用該額度除以當日 discount 通道的輸入費率。",
+      "A4": "卡片上的額度來自即時方案資料：月度額度除以方案價格。Token 估算則以該額度除以參考模型目前的輸入單價。",
       "Q5": "包含哪些模型和協定？",
       "A5": "所有方案與儲值餘額均可用於全部模型，支援原生 OpenAI、Anthropic、Gemini 協定。模型不依方案分級限制。",
       "Q6": "上游廠商故障怎麼辦？",
       "A6": "請求會自動切換到同一模型的下一條健康上游通道。失敗請求不扣費。",
-      "Q7": "如何選擇路由通道？",
-      "A7": "Key 預設使用 auto 路由。可在控制台為每把 Key 固定價格區間或通道順序，或在單次請求中傳送 X-Group。",
+      "Q7": "需要自己選擇上游或路由通道嗎？",
+      "A7": "不需要。每個模型只有一個公開單價，每次呼叫自動選擇健康的上游並故障切換。如有需要，可在控制台為每組金鑰設定折扣率或預算上限。",
       "Q8": "未用完的餘額可以退款嗎？",
       "A8": "退款資格與時限以公示的退款政策（/refund）為準。帳單問題請聯絡 {supportEmail}。",
       "TITLE": "Pricing & Billing FAQ"
@@ -1672,38 +1644,9 @@
     },
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
-      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "OFFICIAL_TOOLTIP": "經核驗的廠商公開定價（核驗日期：{date}）。",
       "VS_OFFICIAL": "vs 官方原價",
-      "STANDARD_LIST": "Wanmo Standard",
-      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
-    },
-    "TIERS": {
-      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
-      "TITLE": "Match routing tiers to your workload with full transparency",
-      "DEFAULT": {
-        "NAME": "Standard Direct",
-        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
-        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
-      },
-      "DISCOUNT": {
-        "NAME": "Discount Pool",
-        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
-        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
-      },
-      "RELAY": {
-        "NAME": "Resilient Relay",
-        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
-        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
-      },
-      "TEMP": {
-        "NAME": "Elastic Burst",
-        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
-        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
-      },
-      "BANDS_TITLE": "價格區間",
-      "BANDS_CTA": "為每把 Key 固定價格區間",
-      "MORE": "通道詳情"
     },
     "TITLE_PAYG": "按實際用量付費。",
     "SUBTITLE_PAYG": "按量餘額永不過期，失敗請求不扣費。",
@@ -1727,14 +1670,14 @@
         "OUTCOME": "整週不斷檔的 Agent 編碼對話",
         "L1": "約 {mult} 倍於支付金額的額度",
         "L2": "工作台 Agent 模式：檢索、執行、交付",
-        "L3": "每把 Key 可固定價格區間",
+        "L3": "單一金鑰折扣與預算上限",
         "L4": "超出部分自動走餘額，不中斷"
       },
       "TEAM": {
         "NAME": "團隊與企業版",
         "OUTCOME": "全團隊一張帳單",
         "L1": "月度共享額度，每人一把上限 Key",
-        "L2": "依 Key 固定通道與回退順序",
+        "L2": "自動多上游故障切換",
         "L3": "對公發票與優先支援",
         "L4": "零訓練承諾 · 上游合規授權控制",
         "TALK": "聯絡我們"
@@ -3377,21 +3320,23 @@
       "GROUP_OFFLINE": "該分組的所有供應商目前均無法使用",
       "GROUP_MISSING": "已不再提供，取消勾選即可移除",
       "GROUP_MISSING_SHORT": "已下架",
-      "BAND_LABEL": "價格區間",
+      "DISCOUNT": {
+        "TITLE": "限制折扣率",
+        "HINT_OFF": "不限折扣：自動選擇最佳路由",
+        "HINT_ON": "僅使用費率在此範圍內的通道",
+        "RANGE_MODE": "區間模式（同時設定下限）",
+        "PREMIUM": "允許高於官方原價（>1.0x）",
+        "CAP": "最高 {zhe} 折（至少省 {pct}% · ≤ {max}x）",
+        "CAP_LIST": "不超過官方原價（≤ {max}x）",
+        "CAP_PREMIUM": "最高原價 {mult} 倍（≤ {max}x）",
+        "RANGE": "{minZhe} 折 – {maxZhe} 折（{min}x – {max}x）",
+        "RANGE_RATIO": "原價的 {min}x – {max}x",
+        "FLOOR": "不低於原價的 {min}x（≥ {min}x）",
+        "MATCHES": "目前折扣條件符合 {count} 條線上通道",
+        "NO_MATCH": "目前限制下沒有可用的線上通道，呼叫此模型會失敗。請先放寬限制再儲存。"
+      },
       "BAND_AUTO": "自動",
       "BAND_AUTO_HINT": "按常規鏈路由，優先選擇最便宜的通道",
-      "BAND_HINT": "拖曳以僅透過某一價格區間內的通道路由",
-      "BAND_CLEAR": "清除區間",
-      "BAND_MIN": "最低價格倍率",
-      "BAND_MAX": "最高價格倍率",
-      "BAND_PRESET": {
-        "AUTO": "自動",
-        "TEMP": "特惠",
-        "DISCOUNT": "折扣",
-        "RELAY": "穩定",
-        "DEFAULT": "官方",
-        "LANES": "{count} 條線上通道"
-      },
       "ORDER_LABEL": "容錯移轉順序",
       "ORDER_PRICE": "最便宜優先",
       "ORDER_CUSTOM": "我的順序",
@@ -7189,12 +7134,6 @@
     "CTA_CODE": "取得呼叫程式碼",
     "CTA_COMPARE": "比較同系列",
     "PRICING_H2": "{name} API 價格",
-    "PRICING_BANDS_H3": "價格帶",
-    "PRICING_BANDS_DESC": "每個價格帶路由到對應價格區間的線路。可依 API 金鑰固定一個價格帶，或交給自動選擇。",
-    "PRICING_BANDS_LINK": "價格帶說明",
-    "BAND_COL_BAND": "價格帶",
-    "BAND_COL_RATIO": "倍率",
-    "BAND_COL_PRICE": "價格",
     "COL_INPUT": "輸入 / 百萬",
     "COL_OUTPUT": "輸出 / 百萬",
     "OFFICIAL_CHECKED": "核驗於 {date}",
@@ -7241,8 +7180,8 @@
     "WHY_H2": "為什麼透過 {appName} 呼叫 {name}",
     "WHY_1_TITLE": "一組金鑰，呼叫全部模型",
     "WHY_1_DESC": "用同一組 {appName} 金鑰與同一份餘額呼叫 {name} 以及目錄中的其他所有模型。",
-    "WHY_2_TITLE": "四檔透明價格帶",
-    "WHY_2_DESC": "促銷、折扣、穩定與官方四檔線路價格公開透明。可依金鑰固定價格帶，或交給自動路由。",
+    "WHY_2_TITLE": "一模型一公開單價",
+    "WHY_2_DESC": "每個模型只有一個公開售價，背後多上游自動故障切換。需要時可為每組金鑰設定折扣率上限。",
     "WHY_3_TITLE": "OpenAI 與 Anthropic SDK 零修改接入",
     "WHY_3_DESC": "保留現有程式碼，只需更換 Base URL 與金鑰。",
     "WHY_4_TITLE": "先在 AI Workspace 中試用",

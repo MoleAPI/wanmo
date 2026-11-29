@@ -179,9 +179,9 @@
       "FOOTNOTE": "余额永不过期 · 失败不扣费 · 随时取消"
     },
     "META": {
-      "TITLE": "{appName} — 多协议 AI 模型路由网关｜免费试用与透明按量计费",
-      "DESCRIPTION": "一把 API Key 接入 OpenAI、Anthropic、Gemini、Vertex 与多模态模型。原生兼容 Claude Code、Codex、Cursor、Cherry Studio、OpenClaw 与 OpenCode；提供 :free 免费档、按量余额永不过期、四分组弹性定价与模型级自动熔断。",
-      "KEYWORDS": "AI API 网关, 多协议 AI 路由, Claude Code API, Codex API, Cursor 自定义 API, 统一大模型 API, 按量计费 AI API, 免费 AI API, OpenAI 兼容网关, Anthropic Messages API, Gemini API 网关, Wanmo"
+      "TITLE": "{appName} — 多协议 AI 模型路由网关｜订阅套餐与透明按量计费",
+      "DESCRIPTION": "一把 API Key 接入 OpenAI、Anthropic、Gemini、Vertex 与多模态模型。原生兼容 Claude Code、Codex、Cursor、Cherry Studio、OpenClaw 与 OpenCode；一模型一公开单价，订阅套餐与按量余额永不过期，多上游自动故障切换。",
+      "KEYWORDS": "AI API 网关, 多协议 AI 路由, Claude Code API, Codex API, Cursor 自定义 API, 统一大模型 API, 按量计费 AI API, OpenAI 兼容网关, Anthropic Messages API, Gemini API 网关, Wanmo"
     },
     "HOW_IT_WORKS": {
       "LABEL": "开始使用",
@@ -212,11 +212,11 @@
       "Q2": "如何接入 Claude Code、Codex 或 Cursor？",
       "A2": "创建 Key 后，Claude Code 设置 ANTHROPIC_BASE_URL={apiUrl}（不带 /v1），Codex、Cursor 等 OpenAI 兼容客户端使用 {apiUrl}/v1。完整步骤见 /docs/integrations。",
       "Q3": "如何计费？",
-      "A3": "可选套餐获得周期补充的额度，也可按量充值，余额永不过期。每次调用按通道费率按 Token 结算，失败请求不扣费。",
+      "A3": "可选套餐获得周期补充的额度，也可按量充值，余额永不过期。每次调用按模型公开单价按 Token 结算，失败请求不扣费。",
       "Q4": "套餐额度用完会怎样？",
       "A4": "自动改用账户余额继续调用，会话不中断。建议保留少量余额或开启余额提醒。",
-      "Q5": "什么是路由通道（default、discount、relay、temp）？",
-      "A5": "同一模型最多由四条公开通道提供，从官方费率直连到更低倍率的规模与弹性通道。Key 默认 auto 路由，也可按 Key 固定通道或价格区间，或在单次请求中发送 X-Group。",
+      "Q5": "每个模型怎么定价？",
+      "A5": "每个模型只有一个公开单价。背后由优先级与健康度在多个上游之间自动路由并故障切换，无需选择通道。如有需要，可在控制台为每把 Key 设置折扣率上限。",
       "Q6": "如何确认模型没有被偷换或静默降级？",
       "A6": "每条调用日志都记录实际命中的模型 ID 与通道。开源的模型检测器（/ai-api-model-tester）可在浏览器中校验模型身份、推理签名与 Token 计数。",
       "Q7": "我的提示词和代码会被用于训练吗？",
@@ -225,7 +225,6 @@
       "A8": "为每个项目或 Agent 签发独立 Key 并设置预算上限，随时查看按请求的 Token 明细。退款条款见退款政策（/refund），或联系 {supportEmail}。"
     },
     "TERMINAL": {
-      "ROUTING_LABEL": "四分组实时路由链",
       "FAILOVER_READY": "自动熔断就绪",
       "STATE_ACTIVE": "优先路由",
       "STATE_STANDBY": "标准热备",
@@ -233,31 +232,6 @@
       "CAP_PROTOCOLS": "原生多协议",
       "CAP_BILLING": "透明计费",
       "CAP_VERIFY": "真伪自证"
-    },
-    "TRUST_BAR": {
-      "ITEM_1": ":free 真实免费档 · 无需绑卡",
-      "ITEM_2": "按量计费 · 无月租 · 余额永不过期",
-      "ITEM_3": "四分组弹性定价 · 透明基准对比",
-      "ITEM_4": "模型级自动熔断 · 失败请求不扣费",
-      "ITEM_5": "Wanmo 零训练承诺 · 开源可审计"
-    },
-    "PRICING_PREVIEW": {
-      "KICKER": "// 实时价格",
-      "TITLE": "逐项对照官方公开价。",
-      "SUBTITLE": "已核验的划线价直接链接至厂商官方页面。",
-      "FREE_TITLE": ":free 免费档",
-      "FREE_DESC": "模型名后加 :free 即可零成本调用，仅路由至免费上游，绝不扣减付费余额。适合原型验证与接口联调，注册即用，无需绑卡。",
-      "PAYG_TITLE": "按量计费（Pay-as-You-Go）",
-      "PAYG_DESC": "用多少扣多少，按真实 Token 精确结算，失败请求不计费。支持按需小额起充（以账单页实时选项为准），无月租、余额永不过期。",
-      "TIERS_TITLE": "四分组弹性路由",
-      "TIERS_DESC": "默认 auto 按性价比自动路由，也可在单个 Key 或请求头（X-Group）中指定标准直连、特惠优选、稳定中转或弹性按需分组。",
-      "TABLE_NOTE": "价格单位：USD / 1M Tokens（动态同步实时目录费率，以发起请求时生效的分组费率为准；带划线价仅在存在标准基准或经核验的官方指导价时显示）。",
-      "COL_MODEL": "模型",
-      "COL_CACHE": "缓存读取",
-      "COL_POLICY": "数据策略",
-      "CTA_ALL": "查看全部实时价格",
-      "EMPTY_FALLBACK": "正在同步实时模型价格，请点击下方按钮查看完整目录。",
-      "UPDATED": "价格实时更新 · 最近变更 {date}"
     },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",
@@ -346,8 +320,6 @@
       "PRICING": "价格",
       "HIDE_FREE": "隐藏免费模型",
       "DISCOUNTED_ONLY": "仅显示折扣模型",
-      "TIER_GROUP": "路由分组筛选",
-      "TIER_ALL": "全部/最优",
       "FREE_ONLY": "仅看免费 :free",
       "DISCOUNT_CHIP": "特惠折扣"
     },
@@ -443,13 +415,13 @@
       "TABLE": "表格视图"
     },
     "META": {
-      "TITLE": "AI 模型目录与实时价格：免费模型、四分组费率与性能遥测 | {appName}",
-      "DESCRIPTION": "一站对比 OpenAI、Anthropic、Gemini、DeepSeek、Qwen、GLM 与多模态模型的实时每百万 Token 价格、四分组费率、上下文窗口、缓存读取费率与 7 日可用率遥测。",
+      "TITLE": "AI 模型目录与实时价格：一模型一公开价与性能遥测 | {appName}",
+      "DESCRIPTION": "一站对比 OpenAI、Anthropic、Gemini、DeepSeek、Qwen、GLM 与多模态模型的实时每百万 Token 价格、上下文窗口、缓存读取费率与 7 日可用率遥测。",
       "KEYWORDS": "AI 模型，模型库，AI 价格，GPT 模型，Claude 模型，Gemini 模型，DeepSeek 模型，AI 模型对比，多模型 API，AI 聊天模型"
     },
     "BADGE": "模型库",
     "TITLE": "AI 模型目录与实时费率",
-    "SUBTITLE": "一把密钥调用全部模型。实时展示四分组费率、缓存读取价格、上下文窗口与可用率遥测，按需筛选直连。",
+    "SUBTITLE": "一把密钥调用全部模型。实时展示每个模型的公开价格、缓存读取价格、上下文窗口与可用率遥测，按需筛选直连。",
     "SEARCH_PLACEHOLDER": "搜索模型 ID、厂商或能力（如 claude、gpt、gemini、:free）...",
     "MODEL_COUNT": "个模型",
     "EMPTY": "没有匹配搜索的模型。",
@@ -590,7 +562,7 @@
     "MARKET": {
       "H1": "AI 模型市场 — {count}+ 个模型 API",
       "H1_NO_COUNT": "AI 模型市场",
-      "SUBTITLE": "一个 API 密钥调用 LLM、图像、视频和音频模型，四档价格实时更新。",
+      "SUBTITLE": "一个 API 密钥调用 LLM、图像、视频和音频模型，每个模型一个实时公开价。",
       "BROWSE_LABEL": "按类别浏览",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "图像 API",
@@ -1627,34 +1599,34 @@
       "PER_YEAR": " · 年",
       "CREDIT_LINE": "每月 {credit} 套餐额度",
       "CREDIT_TOOLTIP": "每{period}补充 {amount}，按每月 {count} 次计。",
-      "EQUIV": "≈ {model} 在 {lane} 通道 {tokens} 输入 Token",
-      "EQUIV_TOOLTIP": "实时计算：{credit} ÷ {lane} 通道每百万输入 Token {rate}。费率会变动，此为估算而非额度承诺。",
+      "EQUIV": "≈ {model} {tokens} 输入 Token",
+      "EQUIV_TOOLTIP": "实时计算：{credit} ÷ 每百万输入 Token {rate}。价格会变动，此为估算而非配额。",
       "FOOT_REFILL": "每{period}补充",
       "FOOT_ROLLOVER": "未用套餐额度不结转",
       "FOOT_OVERFLOW": "超出走余额"
     },
     "META": {
-      "TITLE": "{appName} 定价：套餐、按量充值与路由通道",
-      "DESCRIPTION": "三档套餐额度用完自动转余额，按量充值永不过期，四条路由通道对照官方公开价。失败请求不扣费。",
+      "TITLE": "{appName} 定价：订阅套餐、充值包与计费说明",
+      "DESCRIPTION": "三档订阅套餐，用完自动切换余额；充值余额永不过期；每个模型一个公开单价。失败请求不扣费。",
       "KEYWORDS": "AI API 价格，AI API 套餐，Claude Code 套餐，按 Token 付费，AI 模型价格，OpenAI 兼容价格，多模型 API 价格"
     },
     "TITLE": "为持续交付的团队而设。",
     "SUBTITLE": "套餐额度优先，用完自动转余额，调用不中断。",
     "FAQ": {
       "Q1": "{appName} 如何计费？",
-      "A1": "选择套餐获得按周期补充的额度，或按量充值，余额永不过期。每次调用按模型页公示的通道费率按 Token 结算。",
+      "A1": "可选择按月补充额度的订阅套餐，或购买永不过期的充值包。每次调用按模型页展示的公开单价按 Token 计费。",
       "Q2": "套餐额度用完会怎样？",
       "A2": "自动改用账户余额继续调用，会话不中断。建议保留少量余额或开启余额提醒。",
       "Q3": "未用完的套餐额度会结转吗？",
       "A3": "不会。套餐额度按周期补充，每次补充时未用部分作废；按量充值的余额则永不过期。",
       "Q4": "套餐卡片上的额度如何计算？",
-      "A4": "卡片直接读取实时套餐数据，用每月额度除以价格得出倍数。Token 估算则用该额度除以当日 discount 通道的输入费率。",
+      "A4": "卡片上的额度来自实时套餐数据：月度额度除以套餐价格。Token 估算则用该额度除以参考模型当前的输入单价。",
       "Q5": "包含哪些模型和协议？",
       "A5": "所有套餐与充值余额均可用于全部模型，支持原生 OpenAI、Anthropic、Gemini 协议。模型不按套餐分级限制。",
       "Q6": "上游厂商故障怎么办？",
       "A6": "请求会自动切换到同一模型的下一条健康上游通道。失败请求不扣费。",
-      "Q7": "如何选择路由通道？",
-      "A7": "Key 默认使用 auto 路由。可在控制台为每把 Key 固定价格区间或通道顺序，或在单次请求中发送 X-Group。",
+      "Q7": "需要自己选择上游或路由通道吗？",
+      "A7": "不需要。每个模型只有一个公开单价，每次调用自动选择健康的上游并故障切换。如有需要，可在控制台为每把 Key 设置折扣率或预算上限。",
       "Q8": "未用完的余额可以退款吗？",
       "A8": "退款资格与时限以公示的退款政策（/refund）为准。账单问题请联系 {supportEmail}。",
       "TITLE": "定价与计费常见问题"
@@ -1672,38 +1644,9 @@
     },
     "COMPARE": {
       "OFFICIAL_LIST": "官方指导价",
-      "OFFICIAL_TOOLTIP": "经核验的厂商公开指导价（核验日期：{date}），实付价按当前生效路由分组计算。",
+      "OFFICIAL_TOOLTIP": "经核验的厂商公开指导价（核验日期：{date}）。",
       "VS_OFFICIAL": "vs 官方原价",
-      "STANDARD_LIST": "Wanmo 标准价",
-      "STANDARD_TOOLTIP": "划线价为 Wanmo 标准分组（default 1.0x）基准费率；实付价按当前优惠分组计算。",
       "CACHE_SHORT": "缓存 {price}"
-    },
-    "TIERS": {
-      "KICKER": "FOUR-TIER ROUTING // 四分组弹性定价",
-      "TITLE": "按任务场景选择路由分组，透明平衡成本与稳健",
-      "DEFAULT": {
-        "NAME": "标准直连",
-        "SUMMARY": "标准主通道，优先保障稳定性与原生特性完整度。",
-        "DETAIL": "延迟可预期、协议参数与缓存行为与原厂高度一致。推荐用于核心生产服务、关键代码生成与对一致性要求极高的链路。"
-      },
-      "DISCOUNT": {
-        "NAME": "特惠优选",
-        "SUMMARY": "精选规模折扣通道，以更具优势的费率调用同款模型。",
-        "DETAIL": "依托聚合规模与渠道优化降低单位 Token 成本。推荐用于高频编程 Agent（Claude Code / Codex）、长上下文会话与规模化处理。"
-      },
-      "RELAY": {
-        "NAME": "稳定中转",
-        "SUMMARY": "多上游冗余中转链路，主打跨区连通性与高峰自动兜底。",
-        "DETAIL": "聚合多组健康中转上游并启用自动故障切换，在区域波动或官方限流高峰期提供平稳兜底，适合团队共享密钥与持续自动化任务。"
-      },
-      "TEMP": {
-        "NAME": "弹性按需",
-        "SUMMARY": "阶段性补充算力与临时特价通道，适合弹性批处理与评测。",
-        "DETAIL": "动态接入的阶段性算力通道，价格极具弹性但容量可能随上游波动。适合离线批处理与实验验证；核心生产流量建议开启 auto 兜底或切至 default / relay。"
-      },
-      "BANDS_TITLE": "价格区间",
-      "BANDS_CTA": "为每把 Key 固定价格区间",
-      "MORE": "通道详情"
     },
     "TITLE_PAYG": "按实际用量付费。",
     "SUBTITLE_PAYG": "按量余额永不过期，失败请求不扣费。",
@@ -1727,14 +1670,14 @@
         "OUTCOME": "整周不断档的 Agent 编码会话",
         "L1": "约 {mult} 倍于支付金额的额度",
         "L2": "工作台 Agent 模式：检索、执行、交付",
-        "L3": "每把 Key 可固定价格区间",
+        "L3": "单 Key 折扣与预算封顶",
         "L4": "超出部分自动走余额，不中断"
       },
       "TEAM": {
         "NAME": "团队与企业版",
         "OUTCOME": "全团队一张账单",
         "L1": "月度共享额度，每人一把封顶 Key",
-        "L2": "按 Key 固定通道与回退顺序",
+        "L2": "自动多上游故障切换",
         "L3": "对公发票与优先支持",
         "L4": "零训练承诺 · 上游合规授权控制",
         "TALK": "联系我们"
@@ -3377,21 +3320,23 @@
       "GROUP_OFFLINE": "该分组的所有供应商当前均不可用",
       "GROUP_MISSING": "已不再提供，取消勾选即可移除",
       "GROUP_MISSING_SHORT": "已下架",
-      "BAND_LABEL": "价格区间",
+      "DISCOUNT": {
+        "TITLE": "限制折扣率",
+        "HINT_OFF": "不限折扣：自动选择最优路由",
+        "HINT_ON": "仅使用费率在此范围内的通道",
+        "RANGE_MODE": "区间模式（同时设置下限）",
+        "PREMIUM": "允许高于官方原价（>1.0x）",
+        "CAP": "最高 {zhe} 折（至少省 {pct}% · ≤ {max}x）",
+        "CAP_LIST": "不超过官方原价（≤ {max}x）",
+        "CAP_PREMIUM": "最高原价 {mult} 倍（≤ {max}x）",
+        "RANGE": "{minZhe} 折 – {maxZhe} 折（{min}x – {max}x）",
+        "RANGE_RATIO": "原价的 {min}x – {max}x",
+        "FLOOR": "不低于原价的 {min}x（≥ {min}x）",
+        "MATCHES": "当前折扣条件匹配 {count} 条在线通道",
+        "NO_MATCH": "当前限制下没有可用的在线通道，调用该模型会失败。请先放宽限制再保存。"
+      },
       "BAND_AUTO": "自动",
       "BAND_AUTO_HINT": "按常规链路由，优先选择最便宜的通道",
-      "BAND_HINT": "拖动以仅通过某一价格区间内的通道路由",
-      "BAND_CLEAR": "清除区间",
-      "BAND_MIN": "最低价格倍率",
-      "BAND_MAX": "最高价格倍率",
-      "BAND_PRESET": {
-        "AUTO": "自动",
-        "TEMP": "特惠",
-        "DISCOUNT": "折扣",
-        "RELAY": "稳定",
-        "DEFAULT": "官方",
-        "LANES": "{count} 条在线通道"
-      },
       "ORDER_LABEL": "故障转移顺序",
       "ORDER_PRICE": "最便宜优先",
       "ORDER_CUSTOM": "我的顺序",
@@ -7189,12 +7134,6 @@
     "CTA_CODE": "获取调用代码",
     "CTA_COMPARE": "对比同系列",
     "PRICING_H2": "{name} API 价格",
-    "PRICING_BANDS_H3": "价格带",
-    "PRICING_BANDS_DESC": "每个价格带路由到对应价格区间的线路。可按 API 密钥固定一个价格带，或交给自动选择。",
-    "PRICING_BANDS_LINK": "价格带说明",
-    "BAND_COL_BAND": "价格带",
-    "BAND_COL_RATIO": "倍率",
-    "BAND_COL_PRICE": "价格",
     "COL_INPUT": "输入 / 百万",
     "COL_OUTPUT": "输出 / 百万",
     "OFFICIAL_CHECKED": "核验于 {date}",
@@ -7241,8 +7180,8 @@
     "WHY_H2": "为什么通过 {appName} 调用 {name}",
     "WHY_1_TITLE": "一个密钥，调用全部模型",
     "WHY_1_DESC": "用同一个 {appName} 密钥和同一份余额调用 {name} 以及目录中的其他所有模型。",
-    "WHY_2_TITLE": "四档透明价格带",
-    "WHY_2_DESC": "促销、折扣、稳定和官方四档线路价格公开透明。可按密钥固定价格带，或交给自动路由。",
+    "WHY_2_TITLE": "一模型一公开单价",
+    "WHY_2_DESC": "每个模型只有一个公开售价，背后多上游自动故障切换。需要时可为每把 Key 设置折扣率上限。",
     "WHY_3_TITLE": "OpenAI 与 Anthropic SDK 零改动接入",
     "WHY_3_DESC": "保留现有代码，只需更换 Base URL 和密钥。",
     "WHY_4_TITLE": "先在 AI Workspace 中试用",

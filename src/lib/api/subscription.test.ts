@@ -4,7 +4,7 @@ import type { PublicPriceOffer } from "./pricing";
 import {
   isAnnualPlan,
   isPlanTierKey,
-  pickReferenceDiscountOffer,
+  pickReferenceOffer,
   PLAN_TIER_ORDER,
   planCreditMultiplier,
   planDurationMonths,
@@ -228,11 +228,11 @@ describe("sortPlansByMonthlyPrice", () => {
   });
 });
 
-describe("pickReferenceDiscountOffer", () => {
+describe("pickReferenceOffer", () => {
   const model = (
     name: string,
     extra: Record<string, unknown> = {},
-  ): Parameters<typeof pickReferenceDiscountOffer>[0][number] => ({
+  ): Parameters<typeof pickReferenceOffer>[0][number] => ({
     model_name: name,
     release_ts: 1,
     is_free: false,
@@ -247,9 +247,9 @@ describe("pickReferenceDiscountOffer", () => {
     ...extra,
   });
 
-  it("returns null when no model has a discount offer", () => {
-    expect(pickReferenceDiscountOffer([model("a")])).toBeNull();
-    expect(pickReferenceDiscountOffer([])).toBeNull();
+  it("returns null when no model publishes a per-token offer", () => {
+    expect(pickReferenceOffer([model("a")])).toBeNull();
+    expect(pickReferenceOffer([])).toBeNull();
   });
 
   it("skips free, media and per-call offers", () => {
@@ -264,24 +264,22 @@ describe("pickReferenceDiscountOffer", () => {
     const perCall = model("call", {
       public_offers: [offer({ unit: "usd_per_call", rates: { fixed: 1 } })],
     });
-    expect(pickReferenceDiscountOffer([free, image, perCall])).toBeNull();
+    expect(pickReferenceOffer([free, image, perCall])).toBeNull();
   });
 
-  it("prefers the newest model among equal discounts", () => {
+  it("prefers the newest model", () => {
     const old = model("old", { release_ts: 1, public_offers: [offer()] });
     const fresh = model("fresh", { release_ts: 9, public_offers: [offer()] });
-    expect(pickReferenceDiscountOffer([old, fresh])?.model.model_name).toBe(
-      "fresh",
-    );
+    expect(pickReferenceOffer([old, fresh])?.model.model_name).toBe("fresh");
   });
 
-  it("returns the discount offer, not the default lane", () => {
+  it("quotes the single public price: the cheapest offer without public_price", () => {
     const m = model("m", {
       public_offers: [
         offer({ tier: "default", ratio: 1, rates: { input: 6 } }),
         offer({ tier: "discount", ratio: 0.5, rates: { input: 3 } }),
       ],
     });
-    expect(pickReferenceDiscountOffer([m])?.offer.rates.input).toBe(3);
+    expect(pickReferenceOffer([m])?.offer.rates.input).toBe(3);
   });
 });

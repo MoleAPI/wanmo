@@ -1,8 +1,8 @@
-import { FeaturedPricingSection } from "@/components/pages/navbar/home/featured-pricing-section";
 import { Pricing } from "@/components/pages/navbar/pricing/pricing";
 import { Icon } from "@/components/ui/icon";
 import { Link, localeUrl } from "@/i18n/navigation";
 import { getPlansData } from "@/lib/api/page-data";
+import { showFreeSurfaces } from "@/lib/api/pricing";
 import { APP_VALUES } from "@/lib/config/constants";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
@@ -52,7 +52,9 @@ export default async function PricingPage(props: {
   queryClient.setQueryData(queryKeys.topUpInfo(), topUpInfo);
   if (browse) {
     queryClient.setQueryData(queryKeys.pricingBrowse(), browse);
+    queryClient.setQueryData(queryKeys.pricingCounts(), browse.counts);
   }
+  const hasFreeModels = showFreeSurfaces(browse?.counts.free);
 
   return (
     <>
@@ -73,11 +75,6 @@ export default async function PricingPage(props: {
       />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Pricing />
-        <FeaturedPricingSection
-          showPillars={false}
-          maxCards={6}
-          maxTableRows={8}
-        />
       </HydrationBoundary>
 
       {/* Visible Pricing FAQ synchronized 1:1 with FAQPage JSON-LD */}
@@ -124,15 +121,17 @@ export default async function PricingPage(props: {
           >
             {t("FOOTER.REFUND")} →
           </Link>
-          {/* The page's only :free mention: one line, bottom of the page. */}
-          <p className="text-muted-foreground mt-10 font-mono text-[11px]">
-            <Link
-              href={{ pathname: "/models", query: { free: "true" } }}
-              className="hover:text-foreground transition-colors"
-            >
-              {t("PRICING.FOOTNOTE_FREE")} →
-            </Link>
-          </p>
+          {/* The page's only :free mention, and only while free models exist. */}
+          {hasFreeModels && (
+            <p className="text-muted-foreground mt-10 font-mono text-[11px]">
+              <Link
+                href={{ pathname: "/models", query: { free: "true" } }}
+                className="hover:text-foreground transition-colors"
+              >
+                {t("PRICING.FOOTNOTE_FREE")} →
+              </Link>
+            </p>
+          )}
         </div>
       </section>
     </>

@@ -8,7 +8,11 @@ import { env } from "@/lib/config/env";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useSubscriptionPlansQuery } from "@/hooks/billing/subscription-hook";
-import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
+import {
+  usePricingBrowseQuery,
+  usePricingCountsQuery,
+} from "@/hooks/models/pricing-hook";
+import { showFreeSurfaces } from "@/lib/api/pricing";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
@@ -16,7 +20,7 @@ import {
   formatMultiplier,
   isAnnualPlan,
   PERIOD_WORD_KEYS,
-  pickReferenceDiscountOffer,
+  pickReferenceOffer,
   PLAN_TIER_COPY,
   POPULAR_PLAN_TIER,
   planCreditMultiplier,
@@ -34,7 +38,6 @@ import { useMemo, useState } from "react";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import { useLocale, useTranslations } from "next-intl";
 import { BillingFlow } from "./billing-flow";
-import { TierOverviewGrid } from "./tier-overview-grid";
 
 type TopUpOption = {
   key: string;
@@ -65,6 +68,8 @@ export function Pricing() {
   const billing = useBillingActions();
   const plans = useMemo(() => plansQuery.data ?? [], [plansQuery.data]);
   const browse = usePricingBrowseQuery();
+  // Free-model perks only render while the catalog actually has :free models.
+  const hasFreeModels = showFreeSurfaces(usePricingCountsQuery().data?.free);
   const [billingInterval, setBillingInterval] = useState<"month" | "year">(
     "month",
   );
@@ -198,7 +203,7 @@ export function Pricing() {
   const hasPlans = entries.length > 0;
 
   const reference = useMemo(
-    () => pickReferenceDiscountOffer(browse.data?.models ?? []),
+    () => pickReferenceOffer(browse.data?.models ?? []),
     [browse.data?.models],
   );
 
@@ -261,13 +266,11 @@ export function Pricing() {
               label: t("PRICING.CARD.EQUIV", {
                 tokens: formatTokenCount(tokens, locale),
                 model: reference.model.model_name,
-                lane: reference.offer.tier,
               }),
               tooltip:
                 t("PRICING.CARD.EQUIV_TOOLTIP", {
                   credit: formatUsd(monthlyCredit),
                   rate: formatPrice(rate),
-                  lane: reference.offer.tier,
                 }) + (rateDate ? ` (${formatLongDate(rateDate)})` : ""),
             }
           : undefined,
@@ -283,7 +286,7 @@ export function Pricing() {
           }
         : undefined,
       perk:
-        pct > 0
+        pct > 0 && hasFreeModels
           ? {
               label:
                 pct >= 100
@@ -465,8 +468,6 @@ export function Pricing() {
         ) : (
           topUpBlock
         )}
-
-        <TierOverviewGrid />
       </div>
     </section>
   );

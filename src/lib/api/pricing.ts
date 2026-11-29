@@ -22,7 +22,13 @@ export type PublicPriceRates = {
   fixed?: number;
 };
 
-export type PublicPriceComparisonKind = "wanmo_standard" | "provider_official";
+/**
+ * Honesty redline: the only comparison ever shown is a verified provider list
+ * price. The gateway's old `wanmo_standard` kind compared our own 0.65x lane
+ * with our own 1.0x lane and painted "Save 35%" across the catalog; it is
+ * dropped at parse time and never reaches a strikethrough or badge.
+ */
+export type PublicPriceComparisonKind = "provider_official";
 
 export type PublicPriceComparison = {
   kind: PublicPriceComparisonKind;
@@ -133,14 +139,26 @@ function parseComparison(raw: unknown): PublicPriceComparison | undefined {
     return undefined;
   }
 
-  if (c.kind === "wanmo_standard") {
-    return {
-      kind: "wanmo_standard",
-      rates,
-    };
-  }
-
   return undefined;
+}
+
+/** A strikethrough / "Save X%" may render only for a verified official price. */
+export function isVerifiedOfficialComparison(
+  kind: PublicPriceComparisonKind | null | undefined,
+  sourceUrl: string | null | undefined,
+): boolean {
+  return kind === "provider_official" && !!sourceUrl?.startsWith("https://");
+}
+
+/**
+ * Every `:free` surface (filter chip, footer link, plan perk, stat cell,
+ * footnote) renders only when the catalog actually has free models. An empty
+ * `counts.free` must not keep advertising them.
+ */
+export function showFreeSurfaces(
+  freeCount: number | null | undefined,
+): boolean {
+  return typeof freeCount === "number" && freeCount > 0;
 }
 
 export function parsePublicPriceOffer(raw: unknown): PublicPriceOffer | null {
@@ -270,29 +288,11 @@ export function getDefaultPublicOffer(
   );
 }
 
-export function catalogHasExplicitPublicOffers(
-  models: readonly ModelWithPublicPricing<PricingCatalogModel>[],
-): boolean {
-  return models.some(
-    (m) => (m.public_offers && m.public_offers.length > 0) || !!m.public_price,
-  );
-}
-
-export function getAvailablePublicTiers(
-  models: readonly ModelWithPublicPricing<PricingCatalogModel>[],
-): PublicPricingTier[] {
-  const present = new Set<PublicPricingTier>();
-  for (const m of models) {
-    for (const offer of getPublicOffers(m)) {
-      present.add(offer.tier);
-    }
-  }
-  if (present.size === 0) {
-    return [...PUBLIC_PRICING_TIERS];
-  }
-  return PUBLIC_PRICING_TIERS.filter((tier) => present.has(tier));
-}
-
+/**
+ * One public price per model: the gateway's `public_price`, else its cheapest
+ * offer. Upstream lanes stay behind priority routing and are never a choice
+ * the catalog asks the reader to make.
+ */
 export function resolveModelPricing(
   model: ModelWithPublicPricing<
     Pick<
@@ -308,7 +308,6 @@ export function resolveModelPricing(
       | "type"
     >
   >,
-  selectedTier: PublicPricingTier | "all" = "all",
 ): ResolvedModelPricing {
   const offers = getPublicOffers(model);
   const hasExplicitOffers = offers.length > 0;
@@ -320,12 +319,7 @@ export function resolveModelPricing(
 
   if (model.is_free) {
     // Honesty redline: :free models NEVER report a 100% OFF discount badge.
-    const freeOffer =
-      (selectedTier !== "all"
-        ? offers.find((o) => o.tier === selectedTier)
-        : undefined) ??
-      parsePublicPriceOffer(model.public_price) ??
-      offers[0];
+    const freeOffer = parsePublicPriceOffer(model.public_price) ?? offers[0];
     return {
       isFree: true,
       tier: "free",
@@ -352,10 +346,7 @@ export function resolveModelPricing(
     };
   }
 
-  const matchedOffer =
-    selectedTier === "all"
-      ? getDefaultPublicOffer(model, offers)
-      : offers.find((o) => o.tier === selectedTier);
+  const matchedOffer = getDefaultPublicOffer(model, offers);
 
   if (matchedOffer) {
     const isFixed =
@@ -406,23 +397,12 @@ export function resolveModelPricing(
     };
   }
 
-  // Graceful fallback when legacy gateway omits public_price / public_offers.
-  // Never claims provider_official without verifiable source_url + source_checked_at,
-  // never fabricates cache_read or training_policy.
-  const cmpInput = model.original_input_price ?? null;
-  const cmpOutput = model.original_output_price ?? null;
-  const cmpFixed = model.original_fixed_price ?? null;
-  const inputPct = model.is_fixed_price
-    ? discountPercent(model.fixed_price, cmpFixed)
-    : discountPercent(model.input_price, cmpInput);
-  const outputPct = model.is_fixed_price
-    ? 0
-    : discountPercent(model.output_price, cmpOutput);
-  const bestPct = Math.max(inputPct, outputPct);
-
+  // Legacy gateway without public_price / public_offers: the catalog price is
+  // the public price. original_* is our own 1.0x baseline, not an official
+  // list price, so it never becomes a comparison or a discount.
   return {
     isFree: false,
-    tier: bestPct > 0 ? "discount" : "default",
+    tier: "default",
     ratio: null,
     unit: fallbackUnit,
     input: model.is_fixed_price ? 0 : model.input_price,
@@ -430,41 +410,20 @@ export function resolveModelPricing(
     fixed: model.is_fixed_price ? model.fixed_price : 0,
     cacheRead: null,
     cacheWrite: null,
-    comparisonKind: bestPct > 0 ? "wanmo_standard" : null,
-    comparisonInput: inputPct > 0 ? cmpInput : null,
-    comparisonOutput: outputPct > 0 ? cmpOutput : null,
-    comparisonFixed: inputPct > 0 ? cmpFixed : null,
+    comparisonKind: null,
+    comparisonInput: null,
+    comparisonOutput: null,
+    comparisonFixed: null,
     comparisonSourceUrl: null,
     comparisonCheckedAt: null,
-    discountPct: bestPct,
-    inputDiscountPct: inputPct,
-    outputDiscountPct: outputPct,
+    discountPct: 0,
+    inputDiscountPct: 0,
+    outputDiscountPct: 0,
     trainingPolicy: null,
     priceUpdatedAt: null,
     endsAt: null,
     hasExplicitOffers: false,
   };
-}
-
-export function modelMatchesPublicTier(
-  model: ModelWithPublicPricing<PricingCatalogModel>,
-  tier: PublicPricingTier | "all",
-  catalogUsesExplicitOffers: boolean,
-): boolean {
-  if (tier === "all") return true;
-  const offers = getPublicOffers(model);
-  if (offers.length > 0) {
-    return offers.some((o) => o.tier === tier);
-  }
-  if (catalogUsesExplicitOffers) {
-    return false;
-  }
-  // Legacy gateway fallback when no model carries public_offers yet.
-  if (model.is_free) return false;
-  const resolved = resolveModelPricing(model, "all");
-  if (tier === "discount") return resolved.discountPct > 0;
-  if (tier === "default") return true;
-  return false;
 }
 
 export function modelCost(

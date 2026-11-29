@@ -201,9 +201,9 @@
       "FOOTNOTE": "Credits never expire · Failed calls cost $0 · Cancel anytime"
     },
     "META": {
-      "TITLE": "{appName}: Ücretsiz Janitor AI proxy'si, tüm yapay zeka modelleri için tek anahtar",
-      "DESCRIPTION": "GPT, Claude, Gemini, DeepSeek ve GLM için OpenAI uyumlu tek anahtar, ayrıca Janitor AI ve SillyTavern için ücretsiz proxy. Ücretsiz modeller, kredi kartı gerekmez.",
-      "KEYWORDS": "ücretsiz yapay zeka proxy, Janitor AI ücretsiz proxy, Janitor AI proxy, SillyTavern API, ücretsiz yapay zeka API, yapay zeka API, OpenAI alternatifi, Claude API, GPT API, Gemini API, DeepSeek API, yapay zeka yönlendirici"
+      "TITLE": "{appName}: Janitor AI proxy'si, tüm yapay zeka modelleri için tek anahtar",
+      "DESCRIPTION": "GPT, Claude, Gemini, DeepSeek ve GLM için OpenAI uyumlu tek anahtar, ayrıca Janitor AI ve SillyTavern için proxy. Her model için tek bir herkese açık fiyat, abonelik planları ve süresi dolmayan bakiye.",
+      "KEYWORDS": "Janitor AI proxy, SillyTavern API, yapay zeka API, OpenAI alternatifi, Claude API, GPT API, Gemini API, DeepSeek API, yapay zeka yönlendirici"
     },
     "FAQ": {
       "TITLE": "{appName} hakkında sık sorulan sorular",
@@ -212,11 +212,11 @@
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
       "A2": "Create a key, then set ANTHROPIC_BASE_URL={apiUrl} (no /v1) for Claude Code or {apiUrl}/v1 for OpenAI-compatible clients such as Codex and Cursor. Step-by-step guides live at /docs/integrations.",
       "Q3": "How does billing work?",
-      "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at its lane rate, and failed calls cost $0.",
+      "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
       "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
-      "Q5": "What are the routing lanes (default, discount, relay, temp)?",
-      "A5": "Each model is served by up to four public lanes, from official-rate direct channels to lower-ratio volume and burst lanes. Keys run on auto by default; pin a lane or price band per key, or send X-Group on one request.",
+      "Q5": "How is each model priced?",
+      "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
       "A6": "Every log entry records the exact model ID and lane that served the call. The open Model Inspector (/ai-api-model-tester) checks identity, thinking signatures and token accounting from your browser.",
       "Q7": "Are my prompts and code used for training?",
@@ -225,7 +225,6 @@
       "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
     },
     "TERMINAL": {
-      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
       "STATE_ACTIVE": "ACTIVE",
       "STATE_STANDBY": "STANDBY",
@@ -233,31 +232,6 @@
       "CAP_PROTOCOLS": "NATIVE PROTOCOLS",
       "CAP_BILLING": "BILLING",
       "CAP_VERIFY": "VERIFY"
-    },
-    "TRUST_BAR": {
-      "ITEM_1": "Genuine :free tier · No card required",
-      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
-      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
-      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
-      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
-    },
-    "PRICING_PREVIEW": {
-      "KICKER": "// LIVE PRICING",
-      "TITLE": "Checked against official list prices.",
-      "SUBTITLE": "Strikethrough links to the provider's own page when verified.",
-      "FREE_TITLE": ":free Tier",
-      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
-      "PAYG_TITLE": "Pay-as-You-Go",
-      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
-      "TIERS_TITLE": "4-Tier Elastic Routing",
-      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
-      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
-      "COL_MODEL": "Model",
-      "COL_CACHE": "Cache Read",
-      "COL_POLICY": "Data Policy",
-      "CTA_ALL": "View Full Live Pricing",
-      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates.",
-      "UPDATED": "Prices update live · last change {date}"
     },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",
@@ -346,8 +320,6 @@
       "PRICING": "Fiyatlandırma",
       "HIDE_FREE": "Ücretsiz modelleri gizle",
       "DISCOUNTED_ONLY": "Yalnızca indirimli modeller",
-      "TIER_GROUP": "Routing Tier Filter",
-      "TIER_ALL": "All / Best",
       "FREE_ONLY": "Free Only :free",
       "DISCOUNT_CHIP": "Discounted"
     },
@@ -590,7 +562,7 @@
     "MARKET": {
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
-      "SUBTITLE": "One API key for LLM, image, video and audio models, with live four-tier prices.",
+      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
       "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
@@ -1627,34 +1599,34 @@
       "PER_YEAR": " · yr",
       "CREDIT_LINE": "{credit} plan credit / mo",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
-      "EQUIV": "≈ {tokens} input tokens of {model} on {lane}",
-      "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens on {lane}. Rates change, so this is an estimate, not a quota.",
+      "EQUIV": "≈ {tokens} input tokens of {model}",
+      "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
       "FOOT_REFILL": "Refills every {period}",
       "FOOT_ROLLOVER": "unused plan credit doesn't roll over",
       "FOOT_OVERFLOW": "overflow to balance"
     },
     "META": {
-      "TITLE": "{appName} Pricing: Plans, Credit Packs & Routing Lanes",
-      "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and four routing lanes priced against official lists. Failed calls cost $0.",
+      "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
+      "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and one public price per model. Failed calls cost $0.",
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
     "TITLE": "Plans for teams that ship.",
     "SUBTITLE": "One plan credit. Overflow to balance. Never cut off.",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
-      "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the lane rate shown on the model page.",
+      "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
       "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
-      "A4": "The card divides the plan's monthly credit by its price, straight from the live plan row. The token estimate divides that credit by today's discount-lane input rate.",
+      "A4": "The card divides the plan's monthly credit by its price, straight from the live plan row. The token estimate divides that credit by a reference model's current input price.",
       "Q5": "Which models and protocols are included?",
       "A5": "Every plan and credit pack works on every model over native OpenAI, Anthropic and Gemini protocols. Models are never gated by plan.",
       "Q6": "What happens if an upstream provider fails?",
       "A6": "Requests fail over to the next healthy upstream lane for the same model. Failed calls cost $0.",
-      "Q7": "How do I choose a routing lane?",
-      "A7": "Keys run on auto routing by default. Pin a price band or lane order per key in the dashboard, or send X-Group on a single request.",
+      "Q7": "Do I have to pick an upstream or routing lane?",
+      "A7": "No. Each model has one public price, and routing picks a healthy upstream for every call with automatic failover. If you want, cap the discount rate or the spend of each key in the dashboard.",
       "Q8": "Can I get a refund on unused credit?",
       "A8": "Refund eligibility and timelines follow the published Refund Policy (/refund). Contact {supportEmail} for billing help.",
       "TITLE": "Pricing & Billing FAQ"
@@ -1672,38 +1644,9 @@
     },
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
-      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}).",
       "VS_OFFICIAL": "vs resmi",
-      "STANDARD_LIST": "Wanmo Standard",
-      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
-    },
-    "TIERS": {
-      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
-      "TITLE": "Match routing tiers to your workload with full transparency",
-      "DEFAULT": {
-        "NAME": "Standard Direct",
-        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
-        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
-      },
-      "DISCOUNT": {
-        "NAME": "Discount Pool",
-        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
-        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
-      },
-      "RELAY": {
-        "NAME": "Resilient Relay",
-        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
-        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
-      },
-      "TEMP": {
-        "NAME": "Elastic Burst",
-        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
-        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
-      },
-      "BANDS_TITLE": "Price bands",
-      "BANDS_CTA": "Pin a band per key",
-      "MORE": "Lane details"
     },
     "TITLE_PAYG": "Pay for what you run.",
     "SUBTITLE_PAYG": "Credit packs never expire. Failed calls cost $0.",
@@ -1727,14 +1670,14 @@
         "OUTCOME": "Uninterrupted agent sessions, all week",
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
-        "L3": "Pin each key to a price band",
+        "L3": "Per-key discount & spend caps",
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
         "NAME": "Team & Enterprise",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
-        "L2": "Lane pinning and fallback order per key",
+        "L2": "Automatic multi-upstream failover",
         "L3": "Invoice billing and priority support",
         "L4": "Zero-training pledge · provider consent controls",
         "TALK": "Talk to us"
@@ -3377,21 +3320,23 @@
       "GROUP_OFFLINE": "Bu gruptaki tüm sağlayıcılar şu anda çevrimdışı",
       "GROUP_MISSING": "Artık sunulmuyor, kaldırmak için işareti kaldırın",
       "GROUP_MISSING_SHORT": "yok",
-      "BAND_LABEL": "Fiyat aralığı",
+      "DISCOUNT": {
+        "TITLE": "İndirim oranını sınırla",
+        "HINT_OFF": "Sınırsız: yönlendirme en iyi hattı otomatik seçer",
+        "HINT_ON": "Yalnızca fiyatı bu sınır içindeki hatlar kullanılır",
+        "RANGE_MODE": "Aralık (en düşük değeri de belirle)",
+        "PREMIUM": "Liste fiyatının üstüne izin ver (>1.0x)",
+        "CAP": "En az %{pct} indirim (≤ {max}x)",
+        "CAP_LIST": "Resmi liste fiyatına kadar (≤ {max}x)",
+        "CAP_PREMIUM": "Liste fiyatının en fazla %{pct} üstü (≤ {max}x)",
+        "RANGE": "%{lowPct} – %{highPct} indirim ({min}x – {max}x)",
+        "RANGE_RATIO": "Liste fiyatının {min}x – {max}x katı",
+        "FLOOR": "Liste fiyatının {min}x katı veya üstü (≥ {min}x)",
+        "MATCHES": "Eşleşen çevrimiçi hatlar: {count}",
+        "NO_MATCH": "Bu sınıra uyan çevrimiçi hat yok, bu modele yapılan çağrılar başarısız olur. Kaydetmeden önce sınırı gevşetin."
+      },
       "BAND_AUTO": "Otomatik",
       "BAND_AUTO_HINT": "En ucuzdan başlayan normal zincir üzerinden yönlendir",
-      "BAND_HINT": "Yalnızca bir fiyat aralığındaki sağlayıcılar üzerinden yönlendirmek için sürükleyin",
-      "BAND_CLEAR": "Aralığı temizle",
-      "BAND_MIN": "Minimum fiyat oranı",
-      "BAND_MAX": "Maksimum fiyat oranı",
-      "BAND_PRESET": {
-        "AUTO": "Otomatik",
-        "TEMP": "Promo",
-        "DISCOUNT": "İndirim",
-        "RELAY": "Kararlı",
-        "DEFAULT": "Resmi",
-        "LANES": "{count} çevrimiçi"
-      },
       "ORDER_LABEL": "Yedek sırası",
       "ORDER_PRICE": "Önce en ucuz",
       "ORDER_CUSTOM": "Benim sıram",
@@ -7189,12 +7134,6 @@
     "CTA_CODE": "Get API code",
     "CTA_COMPARE": "Compare siblings",
     "PRICING_H2": "{name} API Pricing",
-    "PRICING_BANDS_H3": "Price bands",
-    "PRICING_BANDS_DESC": "Each band routes to the lanes in its price range. Pin one per API key, or let auto pick.",
-    "PRICING_BANDS_LINK": "How bands work",
-    "BAND_COL_BAND": "Band",
-    "BAND_COL_RATIO": "Ratio",
-    "BAND_COL_PRICE": "Price",
     "COL_INPUT": "Input / 1M",
     "COL_OUTPUT": "Output / 1M",
     "OFFICIAL_CHECKED": "checked {date}",
@@ -7241,8 +7180,8 @@
     "WHY_H2": "Why Call {name} via {appName}",
     "WHY_1_TITLE": "One API key, the whole catalog",
     "WHY_1_DESC": "Call {name} and every other model in the catalog with the same {appName} key and one balance.",
-    "WHY_2_TITLE": "Four transparent price bands",
-    "WHY_2_DESC": "Promo, discount, stable and official lanes are priced in the open. Pin a band per key or let auto route.",
+    "WHY_2_TITLE": "One public price per model",
+    "WHY_2_DESC": "Each model has a single published price, with automatic failover across upstreams behind it. Cap the discount rate per key if you want.",
     "WHY_3_TITLE": "Drop-in OpenAI and Anthropic SDKs",
     "WHY_3_DESC": "Keep your code. Change only the base URL and the key.",
     "WHY_4_TITLE": "Try first in AI Workspace",

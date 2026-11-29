@@ -1,7 +1,11 @@
 import { formatPrice } from "@/lib/utils/format/number";
 import type { ModelMetadata } from "@/openapi";
 
-type ModalityModel = { type: string; metadata?: ModelMetadata };
+type ModalityModel = {
+  type: string;
+  model_name?: string;
+  metadata?: ModelMetadata;
+};
 
 export const EMPTY_METADATA: ModelMetadata = { releaseTs: 0 };
 type PricedModel = ModalityModel & {
@@ -9,9 +13,6 @@ type PricedModel = ModalityModel & {
   input_price: number;
   output_price: number;
   fixed_price: number;
-  original_input_price?: number | null;
-  original_output_price?: number | null;
-  original_fixed_price?: number | null;
 };
 
 export const OUTPUT_MODALITIES = [
@@ -33,15 +34,62 @@ export const isFlatVariant = (model: { model_name: string }): boolean =>
 
 type ConcreteModality = Exclude<OutputModality, "all">;
 
+export type InferredModality =
+  "text" | "image" | "video" | "audio" | "embedding";
+
+// Canonical-name families, checked in this order. Embedding first, so
+// "gemini-embedding" never reads as Gemini text; video before image, so a
+// "wan-2.5-i2v" or "seedance" id is not caught by a generic image pattern.
+// `wan-` only counts as video with a video marker: Wan also ships image ids.
+const NAME_MODALITY_RULES: readonly [InferredModality, RegExp][] = [
+  [
+    "embedding",
+    /(^|[/-])(text-)?embed(ding)?s?([-_.]|$)|^bge-|^e5-|jina-embeddings|-embedding/,
+  ],
+  [
+    "video",
+    /^(veo|sora|kling|runway|luma|pika|hailuo)[-\d]|^seedance|^minimax-video|-video|(^|\/)wan[-\d.].*(t2v|i2v|video)/,
+  ],
+  [
+    "image",
+    /-image|^seedream|^imagen-|^dall-e|^gpt-image|^flux|^midjourney|^ideogram|^recraft|^sdxl|^stable-diffusion|^qwen-image|^nano-banana/,
+  ],
+  ["audio", /-audio|-transcribe|^whisper|^tts-|-tts|^eleven|^suno/],
+];
+
+/**
+ * The modality a model id names when the gateway sends no usable `type`.
+ * Only fills in for a missing / "text" / unknown type: an explicit non-text
+ * type from the gateway always wins. Strips a vendor prefix and the :free /
+ * :flat suffix before matching. Remove once wanmo-api infers it itself.
+ */
+export function inferModalityFromName(
+  modelName: string | undefined,
+  type: string | undefined,
+): InferredModality {
+  const known: readonly string[] = ["image", "video", "audio", "embedding"];
+  if (type && known.includes(type)) return type as InferredModality;
+  if (!modelName) return "text";
+  const id = modelName
+    .toLowerCase()
+    .replace(/:(free|flat)$/, "")
+    .replace(/^.*\//, "");
+  for (const [modality, re] of NAME_MODALITY_RULES)
+    if (re.test(id)) return modality;
+  return "text";
+}
+
 // `type` and outputModalities have each been wrong upstream, so either one alone
-// classifies (gpt-4o-image reports modality `text`).
+// classifies (gpt-4o-image reports modality `text`). With neither set, the
+// canonical model id decides (veo-3 arrived typed `text`).
 export function deriveOutputModality(model: ModalityModel): ConcreteModality {
-  if (model.type === "embedding") return "embeddings";
+  const type = inferModalityFromName(model.model_name, model.type);
+  if (type === "embedding") return "embeddings";
   const out = model.metadata?.outputModalities ?? [];
   if (out.includes("decisions")) return "decisions";
-  if (model.type === "image" || out.includes("image")) return "image";
-  if (model.type === "video" || out.includes("video")) return "video";
-  if (model.type === "audio" || out.includes("audio")) return "audio";
+  if (type === "image" || out.includes("image")) return "image";
+  if (type === "video" || out.includes("video")) return "video";
+  if (type === "audio" || out.includes("audio")) return "audio";
   return "text";
 }
 
@@ -75,20 +123,9 @@ export function modelPriceColumns(model: PricedModel) {
   const modality = deriveOutputModality(model);
   const onOutput = modality === "image" || modality === "video";
   if (!model.is_fixed_price)
-    return {
-      input: model.input_price,
-      output: model.output_price,
-      originalInput: model.original_input_price ?? null,
-      originalOutput: model.original_output_price ?? null,
-    };
+    return { input: model.input_price, output: model.output_price };
   const flat = model.fixed_price;
-  const origFlat = model.original_fixed_price ?? null;
-  return {
-    input: onOutput ? 0 : flat,
-    output: onOutput ? flat : 0,
-    originalInput: onOutput ? null : origFlat,
-    originalOutput: onOutput ? origFlat : null,
-  };
+  return { input: onOutput ? 0 : flat, output: onOutput ? flat : 0 };
 }
 
 export function fmtUnit(

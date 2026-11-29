@@ -137,8 +137,9 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
     `Anthropic SDK base URL: \`${env.apiUrl}\`; do NOT append \`/v1\``,
   );
   expect(body).toContain(`${env.apiUrl}/v1beta`);
-  expect(body).toContain("X-Group: default | discount | relay | temp");
-  expect(body).toContain("Wanmo Standard");
+  expect(body).toContain("One public price per model.");
+  expect(body).not.toContain("X-Group: default | discount | relay | temp");
+  expect(body).not.toContain("Wanmo Standard");
   expect(body).toContain("OpenCode");
   expect(body).not.toContain("Trae");
   expect(body).toContain("https://github.com/MoleAPI/wanmo");

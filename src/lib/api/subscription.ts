@@ -2,7 +2,7 @@ import { t, type Static } from "elysia";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import { msg, type TranslationKey } from "../config/constants";
 import {
-  getPublicOffers,
+  getDefaultPublicOffer,
   resolveModelPricing,
   type ModelWithPublicPricing,
   type PublicPriceOffer,
@@ -150,31 +150,27 @@ type ReferenceModel = ModelWithPublicPricing<
 >;
 
 /**
- * The model the plan cards quote token equivalence against: the first paid
- * text model with a per-token `discount` offer, in the same order the verified
- * pricing section ranks its discount tab (deepest discount, newest first).
+ * The model the plan cards quote token equivalence against: the newest paid
+ * text model whose single public price is per token. That price is the
+ * gateway's `public_price`, else its cheapest offer, exactly what it bills.
  */
-export function pickReferenceDiscountOffer<T extends ReferenceModel>(
+export function pickReferenceOffer<T extends ReferenceModel>(
   models: readonly T[],
 ): { model: T; offer: PublicPriceOffer } | null {
-  const candidates = models.flatMap((model) => {
-    if (model.is_free || model.type !== "text") return [];
-    const offer = getPublicOffers(model).find(
-      (o) =>
-        o.tier === "discount" &&
-        o.unit === "usd_per_million_tokens" &&
-        (o.rates.input ?? 0) > 0,
-    );
-    if (!offer) return [];
-    const discountPct = resolveModelPricing(model, "discount").discountPct;
-    return [{ model, offer, discountPct }];
-  });
-  candidates.sort(
-    (a, b) =>
-      b.discountPct - a.discountPct || b.model.release_ts - a.model.release_ts,
-  );
-  const first = candidates[0];
-  return first ? { model: first.model, offer: first.offer } : null;
+  let best: { model: T; offer: PublicPriceOffer } | null = null;
+  for (const model of models) {
+    if (model.is_free || model.type !== "text") continue;
+    const offer = getDefaultPublicOffer(model);
+    if (
+      !offer ||
+      offer.unit !== "usd_per_million_tokens" ||
+      !((offer.rates.input ?? 0) > 0)
+    )
+      continue;
+    if (!best || model.release_ts > best.model.release_ts)
+      best = { model, offer };
+  }
+  return best;
 }
 
 type PlanTierCopy = {

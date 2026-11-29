@@ -132,20 +132,29 @@ export function PricingGroup(props: {
   onChange: (next: boolean) => void;
   discountedOnly: boolean;
   onDiscountedOnlyChange: (next: boolean) => void;
+  /** False when the catalog has no :free model: nothing to hide. */
+  showHideFree: boolean;
+  /** False when no model carries a verified official discount. */
+  showDiscounted: boolean;
 }) {
   const t = useTranslations();
+  if (!props.showHideFree && !props.showDiscounted) return null;
   return (
     <GroupShell label={t("MODELS.FILTER.PRICING")}>
-      <CheckRow
-        label={t("MODELS.FILTER.HIDE_FREE")}
-        checked={props.value}
-        onToggle={() => props.onChange(!props.value)}
-      />
-      <CheckRow
-        label={t("MODELS.FILTER.DISCOUNTED_ONLY")}
-        checked={props.discountedOnly}
-        onToggle={() => props.onDiscountedOnlyChange(!props.discountedOnly)}
-      />
+      {props.showHideFree && (
+        <CheckRow
+          label={t("MODELS.FILTER.HIDE_FREE")}
+          checked={props.value}
+          onToggle={() => props.onChange(!props.value)}
+        />
+      )}
+      {props.showDiscounted && (
+        <CheckRow
+          label={t("MODELS.FILTER.DISCOUNTED_ONLY")}
+          checked={props.discountedOnly}
+          onToggle={() => props.onDiscountedOnlyChange(!props.discountedOnly)}
+        />
+      )}
     </GroupShell>
   );
 }

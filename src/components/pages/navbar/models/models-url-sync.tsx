@@ -1,7 +1,6 @@
 "use client";
 
 import { OUTPUT_MODALITIES } from "@/lib/api/model-modality";
-import { PUBLIC_PRICING_TIERS } from "@/lib/api/pricing";
 import {
   INITIAL_MODELS_STATE,
   modelsStoreAtom,
@@ -34,7 +33,6 @@ const PARSERS = {
   max_output_price: parseAsFloat,
   max_age_days: parseAsInteger,
   modality: parseAsStringLiteral(OUTPUT_MODALITIES),
-  group: parseAsStringLiteral(PUBLIC_PRICING_TIERS),
   order: parseAsArrayOf(parseAsStringLiteral(SORT_VALUES)),
   tools: parseAsBoolean,
   free: parseAsBoolean,
@@ -72,7 +70,6 @@ export function ModelsUrlSync() {
           s.outputPriceMax < PRICE_MAX ? s.outputPriceMax : null,
         max_age_days: s.maxAgeDays > 0 ? s.maxAgeDays : null,
         modality: s.outputModality !== "all" ? s.outputModality : null,
-        group: s.selectedTier !== "all" ? s.selectedTier : null,
         order: nonEmptyArray<string>(s.sortKeys)
           ? s.sortKeys
           : s.sortOrder !== "newest"
@@ -132,8 +129,6 @@ export function ModelsUrlSync() {
         next.maxAgeDays = seed.max_age_days;
       if (seed.modality && cur.outputModality === "all")
         next.outputModality = seed.modality;
-      if (seed.group && cur.selectedTier === "all")
-        next.selectedTier = seed.group;
       if (seed.order?.length && !nonEmptyArray(cur.sortKeys))
         next.sortKeys = seed.order;
       if (seed.tools && !cur.toolsOnly) next.toolsOnly = true;

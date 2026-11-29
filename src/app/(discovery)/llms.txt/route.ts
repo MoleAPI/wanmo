@@ -67,8 +67,8 @@ const questions = [
     page("/pricing"),
   ],
   [
-    "What do routing groups and the discount rate mean?",
-    "Send `X-Group` to pin a request to a group the chosen model lists as available. The discount rate is shown relative to the published Wanmo Standard price for that model.",
+    "How is each model priced and routed?",
+    "Each model has one public price. Wanmo routes every call across its upstreams by priority and health and fails over automatically, so there is no lane to choose. A saving is only shown against a verified official provider list price, with its source link.",
     groupPinning,
   ],
   [
@@ -137,7 +137,7 @@ export async function GET(request: Request) {
     `- OpenAI-compatible SDK base URL: \`${apiUrl}/v1\`.`,
     `- Anthropic SDK base URL: \`${apiUrl}\`; do NOT append \`/v1\`.`,
     `- Gemini native HTTP API prefix: \`${apiUrl}/v1beta\`. Gemini CLI uses the bare origin as its SDK base URL.`,
-    "- Public routing choices: `X-Group: default | discount | relay | temp`. Availability varies by model.",
+    "- One public price per model. Upstream choice and failover are automatic; an API key can optionally cap the discount rate it routes at.",
     `- [Quickstart](${quickstart}) · [Model pricing guide](${modelPricing}) · [Routing groups](${groupPinning})`,
     "",
     "## Questions & Answers",

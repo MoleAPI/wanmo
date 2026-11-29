@@ -1,11 +1,6 @@
 import type { PricingCatalogModel, RankedModel } from "@/openapi";
-import { bestDiscountPercent } from "@/lib/utils/format/number";
 import type { SortOrder } from "@/store/models-store";
-import {
-  resolveModelPricing,
-  type ModelWithPublicPricing,
-  type PublicPricingTier,
-} from "./pricing";
+import { resolveModelPricing, type ModelWithPublicPricing } from "./pricing";
 
 export function effectivePrice(model: PricingCatalogModel): number {
   return model.is_fixed_price ? model.fixed_price : model.input_price;
@@ -54,11 +49,9 @@ function compareBy(
       (prices.get(b)?.price ?? effectivePrice(b));
     return key === "priceAsc" ? diff : -diff;
   }
+  // Verified provider_official discounts only; everything else is 0.
   if (key === "discountDesc")
-    return (
-      (prices.get(b)?.discount ?? bestDiscountPercent(b)) -
-      (prices.get(a)?.discount ?? bestDiscountPercent(a))
-    );
+    return (prices.get(b)?.discount ?? 0) - (prices.get(a)?.discount ?? 0);
   if (key === "uptimeDesc") return byReliability(a.uptime_24h, b.uptime_24h);
   if (key === "successDesc")
     return byReliability(a.success_rate, b.success_rate);
@@ -86,19 +79,20 @@ export function sortModels<T>(
   model: (item: T) => ModelWithPublicPricing,
   keys: readonly SortOrder[],
   rankMap: Map<string, RankedModel>,
-  tier?: PublicPricingTier | "all",
 ): T[] {
   const prices = new Map<
     PricingCatalogModel,
     { price: number; discount: number }
   >();
   if (
-    tier &&
-    keys.some((key) => key === "priceAsc" || key === "priceDesc" || key === "discountDesc")
+    keys.some(
+      (key) =>
+        key === "priceAsc" || key === "priceDesc" || key === "discountDesc",
+    )
   ) {
     for (const item of items) {
       const entry = model(item);
-      const { fixed, input, discountPct } = resolveModelPricing(entry, tier);
+      const { fixed, input, discountPct } = resolveModelPricing(entry);
       prices.set(entry, {
         price: fixed > 0 ? fixed : input,
         discount: discountPct,

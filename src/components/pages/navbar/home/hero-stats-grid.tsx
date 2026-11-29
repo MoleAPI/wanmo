@@ -4,6 +4,8 @@ import { Icon } from "@/components/ui/icon";
 import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { Link } from "@/i18n/navigation";
 import type { LinkHref } from "@/i18n/routing";
+import { showFreeSurfaces } from "@/lib/api/pricing";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 export function HeroStatsGrid() {
@@ -14,10 +16,20 @@ export function HeroStatsGrid() {
       ? `${data.vendors}+`
       : String(data.vendors)
     : "-";
+  // No :free models in the catalog: drop the cell rather than show "Free 0".
+  // Three cells then share the row (3 columns from sm, never a 2+1 gap).
+  const showFree = showFreeSurfaces(data?.free);
 
   return (
     <div className="matrix-hud-card w-full">
-      <div className="bg-border grid grid-cols-2 gap-px md:grid-cols-4">
+      <div
+        className={cn(
+          "bg-border grid gap-px",
+          showFree
+            ? "grid-cols-2 md:grid-cols-4"
+            : "grid-cols-1 sm:grid-cols-3",
+        )}
+      >
         <StatCard
           href="/models"
           label={t("HOME.STATS.MODELS")}
@@ -37,12 +49,14 @@ export function HeroStatsGrid() {
           indicator={t("HOME.STATS.INDICATOR.PAID")}
         />
         {/* Demoted: the evaluation path, never the headline cell. */}
-        <StatCard
-          href={{ pathname: "/models", query: { free: "true" } }}
-          label={t("HOME.STATS.FREE")}
-          value={data ? String(data.free) : "-"}
-          indicator={t("HOME.STATS.INDICATOR.FREE")}
-        />
+        {showFree && data && (
+          <StatCard
+            href={{ pathname: "/models", query: { free: "true" } }}
+            label={t("HOME.STATS.FREE")}
+            value={String(data.free)}
+            indicator={t("HOME.STATS.INDICATOR.FREE")}
+          />
+        )}
       </div>
     </div>
   );

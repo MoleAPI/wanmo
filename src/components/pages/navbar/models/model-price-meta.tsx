@@ -8,6 +8,10 @@ import {
   outputPriceUnit,
   type PriceUnit,
 } from "@/lib/api/model-modality";
+import {
+  resolveModelPricing,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
 import { discountPercent } from "@/lib/utils/format/number";
 import type { PricingCatalogModel } from "@/openapi";
 import { useTranslations } from "next-intl";
@@ -52,19 +56,34 @@ function PriceMeta(props: {
 }
 
 export function ModelPriceMetas(props: {
-  model: PricingCatalogModel;
+  model: ModelWithPublicPricing<PricingCatalogModel>;
   emphasis?: boolean;
 }) {
   const t = useTranslations();
   const model = props.model;
   const modality = deriveOutputModality(model);
   const price = modelPriceColumns(model);
+  // Strikethrough only against a verified official list price, never the
+  // gateway's own original_* (1.0x) baseline.
+  const cmp = resolveModelPricing(model);
+  const onOutput =
+    model.is_fixed_price && (modality === "image" || modality === "video");
+  const originalInput = model.is_fixed_price
+    ? onOutput
+      ? null
+      : cmp.comparisonFixed
+    : cmp.comparisonInput;
+  const originalOutput = model.is_fixed_price
+    ? onOutput
+      ? cmp.comparisonFixed
+      : null
+    : cmp.comparisonOutput;
   const offLabel = (pct: number) => t("MODELS.TABLE.OFF", { pct });
   return (
     <>
       <PriceMeta
         value={price.input}
-        original={price.originalInput}
+        original={originalInput}
         unit={inputPriceUnit(modality, model.is_fixed_price)}
         label={model.is_fixed_price ? "" : t("MODELS.LIST.INPUT")}
         perCall={model.is_fixed_price}
@@ -73,7 +92,7 @@ export function ModelPriceMetas(props: {
       />
       <PriceMeta
         value={price.output}
-        original={price.originalOutput}
+        original={originalOutput}
         unit={outputPriceUnit(modality, model.is_fixed_price)}
         label={model.is_fixed_price ? "" : t("MODELS.LIST.OUTPUT")}
         perCall={model.is_fixed_price}
