@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "מול הרשמי",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "נקה טווח",
       "BAND_MIN": "יחס מחיר מינימלי",
       "BAND_MAX": "יחס מחיר מקסימלי",
+      "BAND_PRESET": {
+        "AUTO": "אוטומטי",
+        "TEMP": "מבצע",
+        "DISCOUNT": "הנחה",
+        "RELAY": "יציב",
+        "DEFAULT": "רשמי",
+        "LANES": "{count} מקוונים"
+      },
       "ORDER_LABEL": "סדר גיבוי",
       "ORDER_PRICE": "הזול ביותר קודם",
       "ORDER_CUSTOM": "הסדר שלי",

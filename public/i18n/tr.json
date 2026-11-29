@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs resmi",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "Aralığı temizle",
       "BAND_MIN": "Minimum fiyat oranı",
       "BAND_MAX": "Maksimum fiyat oranı",
+      "BAND_PRESET": {
+        "AUTO": "Otomatik",
+        "TEMP": "Promo",
+        "DISCOUNT": "İndirim",
+        "RELAY": "Kararlı",
+        "DEFAULT": "Resmi",
+        "LANES": "{count} çevrimiçi"
+      },
       "ORDER_LABEL": "Yedek sırası",
       "ORDER_PRICE": "Önce en ucuz",
       "ORDER_CUSTOM": "Benim sıram",

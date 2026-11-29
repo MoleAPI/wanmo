@@ -12,9 +12,7 @@ export const PUBLIC_PRICING_TIERS = [
 export type PublicPricingTier = (typeof PUBLIC_PRICING_TIERS)[number];
 
 export type PublicPriceUnit =
-  | "usd_per_million_tokens"
-  | "usd_per_call"
-  | "usd_per_image";
+  "usd_per_million_tokens" | "usd_per_call" | "usd_per_image";
 
 export type PublicPriceRates = {
   input?: number;
@@ -48,9 +46,7 @@ export type PublicPriceOffer = {
   ends_at?: string;
 };
 
-export type ModelWithPublicPricing<
-  T = PricingCatalogModel,
-> = T & {
+export type ModelWithPublicPricing<T = PricingCatalogModel> = T & {
   public_price?: PublicPriceOffer;
   public_offers?: PublicPriceOffer[];
 };
@@ -151,7 +147,11 @@ export function parsePublicPriceOffer(raw: unknown): PublicPriceOffer | null {
   if (!raw || typeof raw !== "object") return null;
   const o = raw as Record<string, unknown>;
   if (!isPublicPricingTier(o.tier)) return null;
-  if (typeof o.ratio !== "number" || !Number.isFinite(o.ratio) || o.ratio <= 0) {
+  if (
+    typeof o.ratio !== "number" ||
+    !Number.isFinite(o.ratio) ||
+    o.ratio <= 0
+  ) {
     return null;
   }
   if (typeof o.unit !== "string" || !PUBLIC_UNIT_SET.has(o.unit)) return null;
@@ -174,7 +174,10 @@ export function parsePublicPriceOffer(raw: unknown): PublicPriceOffer | null {
   const providerLabel = asNonEmptyString(o.provider_label);
   if (providerLabel) offer.provider_label = providerLabel;
 
-  if (o.training_policy === "no_training" || o.training_policy === "may_train") {
+  if (
+    o.training_policy === "no_training" ||
+    o.training_policy === "may_train"
+  ) {
     offer.training_policy = o.training_policy;
   }
 
@@ -211,7 +214,8 @@ export function normalizeModelPublicPricing<T extends object>(
 
   parsedOffers.sort(
     (a, b) =>
-      PUBLIC_PRICING_TIERS.indexOf(a.tier) - PUBLIC_PRICING_TIERS.indexOf(b.tier),
+      PUBLIC_PRICING_TIERS.indexOf(a.tier) -
+      PUBLIC_PRICING_TIERS.indexOf(b.tier),
   );
 
   const out: ModelWithPublicPricing<T> = { ...model };
@@ -248,7 +252,8 @@ export function getPublicOffers(
   }
   return offers.sort(
     (a, b) =>
-      PUBLIC_PRICING_TIERS.indexOf(a.tier) - PUBLIC_PRICING_TIERS.indexOf(b.tier),
+      PUBLIC_PRICING_TIERS.indexOf(a.tier) -
+      PUBLIC_PRICING_TIERS.indexOf(b.tier),
   );
 }
 
@@ -395,7 +400,8 @@ export function resolveModelPricing(
       outputDiscountPct: outputPct,
       trainingPolicy: matchedOffer.training_policy ?? null,
       priceUpdatedAt: matchedOffer.price_updated_at ?? null,
-      endsAt: matchedOffer.tier === "temp" ? (matchedOffer.ends_at ?? null) : null,
+      endsAt:
+        matchedOffer.tier === "temp" ? (matchedOffer.ends_at ?? null) : null,
       hasExplicitOffers: true,
     };
   }
@@ -588,12 +594,17 @@ export function vendorSeoName(name: string): string {
 
 export type GroupEntry = { group: string; ratio: number };
 
+// Lanes synced from IMS are named "ims-lane-<8 hex>-<provider>-<model>". The
+// sync id is internal, so it never reaches a label.
+const IMS_LANE_PREFIX_RE = /^ims-lane-[0-9a-f]{8}-/i;
+
 export function groupDisplayLabel(group: string, model: string | null): string {
-  if (!model) return group;
-  const stripped = group
+  const lane = group.replace(IMS_LANE_PREFIX_RE, "") || group;
+  if (!model) return lane;
+  const stripped = lane
     .replace(new RegExp(`-?${escapeRegex(model)}$`), "")
     .replace(/-+$/, "");
-  return stripped.length > 0 ? stripped : group;
+  return stripped.length > 0 ? stripped : lane;
 }
 
 export function buildGroupEntries(

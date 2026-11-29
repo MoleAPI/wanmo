@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "官方指导价",
       "OFFICIAL_TOOLTIP": "经核验的厂商公开指导价（核验日期：{date}），实付价按当前生效路由分组计算。",
+      "VS_OFFICIAL": "vs 官方原价",
       "STANDARD_LIST": "Wanmo 标准价",
       "STANDARD_TOOLTIP": "划线价为 Wanmo 标准分组（default 1.0x）基准费率；实付价按当前优惠分组计算。",
       "CACHE_SHORT": "缓存 {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "清除区间",
       "BAND_MIN": "最低价格倍率",
       "BAND_MAX": "最高价格倍率",
+      "BAND_PRESET": {
+        "AUTO": "自动",
+        "TEMP": "特惠",
+        "DISCOUNT": "折扣",
+        "RELAY": "稳定",
+        "DEFAULT": "官方",
+        "LANES": "{count} 条在线通道"
+      },
       "ORDER_LABEL": "故障转移顺序",
       "ORDER_PRICE": "最便宜优先",
       "ORDER_CUSTOM": "我的顺序",
