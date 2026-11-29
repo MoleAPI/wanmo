@@ -5,113 +5,152 @@ import { InfoPopover } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
-export type PricingFeature = {
-  label: string;
-  /** Caveat behind an info button, for a claim that would otherwise oversell. */
-  note?: string;
-};
+/** A computed figure with the formula behind an info button. */
+export type PricingFigure = { label: string; tooltip?: string };
 
 type Props = {
+  /** Anchor target for `/pricing#plan-{tier}`; omitted for an unmapped row. */
+  anchorId?: string;
   name: string;
   price: number;
-  value: number;
-  deliveryLabel?: string;
-  resetNote?: string;
-  features: PricingFeature[];
+  perLabel: string;
+  credit?: PricingFigure;
+  equivalence?: PricingFigure;
+  outcome?: string;
+  /** At most four, outcomes not parameters. */
+  lines: string[];
+  foot?: { refill?: string; rollover?: string; overflow?: string };
+  /** Rate-limit perk read from the plan row. */
+  perk?: PricingFigure;
   popular?: boolean;
   cta: string;
   onSubscribe?: () => void;
   disabled?: boolean;
+  talk?: { href: string; label: string };
 };
 
 export function PricingCard(props: Props) {
   const t = useTranslations();
+  const foot = props.foot;
 
   return (
     <div
+      id={props.anchorId}
       className={cn(
-        "matrix-hud-card group relative flex flex-col rounded-[2px] border p-6 transition-all",
+        "matrix-hud-card group relative flex scroll-mt-24 flex-col rounded-[2px] border p-5 transition-all",
         props.popular
           ? "border-t-2 border-(--mx-accent)/60 border-t-(--mx-accent)"
           : "border-border hover:border-(--mx-line-strong)",
       )}
     >
-      {props.popular && (
-        <div className="bg-card absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 rounded-[2px] border border-(--mx-accent)/50 px-3 py-0.5">
-          <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-(--mx-ink) uppercase">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-muted-foreground font-mono text-[11px] tracking-widest uppercase">
+          {props.name}
+        </h2>
+        {props.popular && (
+          <span className="rounded-[2px] border border-(--mx-accent)/50 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-(--mx-ink) uppercase">
             {t("PRICING.CARD.POPULAR")}
           </span>
-        </div>
-      )}
+        )}
+      </div>
 
-      <h2 className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
-        {props.name}
-      </h2>
-
-      <div className="mt-3 flex items-baseline gap-1.5">
+      <div className="mt-2 flex items-baseline gap-1.5">
         <span className="text-foreground font-mono text-4xl font-bold tracking-tight tabular-nums">
           ${props.price}
         </span>
         <span className="text-muted-foreground font-mono text-xs">
-          {t("PRICING.CARD.PER_MONTH")}
+          {props.perLabel}
         </span>
       </div>
 
-      <div className="mt-4 flex items-baseline gap-2.5 rounded-[2px] border border-(--mx-line-strong) bg-(--mx-soft) px-3 py-2">
-        <span className="font-mono text-3xl font-bold tracking-tight text-(--mx-accent) tabular-nums">
-          ${props.value}
-        </span>
-        <span className="font-mono text-[11px] leading-tight tracking-wide text-(--mx-ink) uppercase">
-          {t("PRICING.CARD.VALUE_HERO")}
-        </span>
-      </div>
-
-      <p className="mt-3 font-sans text-xs leading-relaxed text-(--wm-text-secondary)">
-        {t("PRICING.CARD.VALUE_EXPLAIN", {
-          paid: `$${props.price}`,
-          credit: `$${props.value}`,
-        })}
-      </p>
-
-      {props.deliveryLabel && (
-        <p className="text-muted-foreground mt-1 font-mono text-[10px] tracking-wide">
-          {props.deliveryLabel}
+      {props.credit && (
+        <p className="mt-2 flex items-center gap-1 font-mono text-sm font-semibold text-(--mx-accent)">
+          <span>{props.credit.label}</span>
+          {props.credit.tooltip ? (
+            <InfoPopover text={props.credit.tooltip} />
+          ) : null}
         </p>
       )}
-      {props.resetNote && (
-        <p className="mt-1 font-mono text-[10px] tracking-wide text-amber-700 dark:text-amber-400">
-          {props.resetNote}
+      {props.equivalence && (
+        <p className="text-muted-foreground mt-0.5 flex items-center gap-1 font-mono text-[11px]">
+          <span className="truncate">{props.equivalence.label}</span>
+          {props.equivalence.tooltip ? (
+            <InfoPopover text={props.equivalence.tooltip} />
+          ) : null}
         </p>
       )}
 
-      <div className="border-border mt-6 border-t pt-6">
-        <ul className="space-y-3">
-          {props.features.map((feature) => (
+      <div className="border-border mt-4 border-t pt-4">
+        {props.outcome && (
+          <p className="text-foreground mb-3 font-sans text-sm font-semibold">
+            {props.outcome}
+          </p>
+        )}
+        <ul className="space-y-2">
+          {props.lines.slice(0, 4).map((line) => (
             <li
-              key={feature.label}
-              className="flex items-center gap-2.5 font-sans text-xs"
+              key={line}
+              className="flex items-start gap-2 font-sans text-xs leading-snug"
             >
-              <Icon name="check" className="matrix-ink h-3.5 w-3.5 shrink-0" />
-              <span className="text-foreground">{feature.label}</span>
-              {feature.note ? <InfoPopover text={feature.note} /> : null}
+              <Icon
+                name="check"
+                className="matrix-ink mt-0.5 h-3.5 w-3.5 shrink-0"
+              />
+              <span className="text-foreground">{line}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-auto pt-6">
+      <div className="mt-auto space-y-2 pt-5">
         <button
           type="button"
           onClick={props.onSubscribe}
           disabled={props.disabled}
           className={cn(
-            "flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] font-mono text-xs font-bold tracking-widest uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] font-mono text-xs font-bold tracking-widest uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50",
             props.popular ? "matrix-cta" : "matrix-cta-ghost",
           )}
         >
           {props.popular && <Icon name="zap" className="h-3.5 w-3.5" />}
           {props.cta}
         </button>
+        {props.talk && (
+          <a
+            href={props.talk.href}
+            className="matrix-link block text-center font-mono text-[11px]"
+          >
+            {props.talk.label}
+          </a>
+        )}
+        {foot && (foot.refill || foot.rollover || foot.overflow) && (
+          <p className="text-muted-foreground font-mono text-[10px] leading-relaxed">
+            {[
+              foot.refill,
+              foot.rollover ? (
+                <span key="rollover" className="text-(--wm-warn)">
+                  {foot.rollover}
+                </span>
+              ) : null,
+              foot.overflow,
+            ]
+              .filter(Boolean)
+              .map((part, i) => (
+                <span key={i}>
+                  {i > 0 ? " · " : null}
+                  {part}
+                </span>
+              ))}
+          </p>
+        )}
+        {props.perk && (
+          <p className="text-muted-foreground flex items-center gap-1 font-mono text-[10px]">
+            <span>{props.perk.label}</span>
+            {props.perk.tooltip ? (
+              <InfoPopover text={props.perk.tooltip} />
+            ) : null}
+          </p>
+        )}
       </div>
     </div>
   );

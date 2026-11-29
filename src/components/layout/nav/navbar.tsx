@@ -39,10 +39,8 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
     (item) => !item.hidden,
   );
   const docsItem = navItems.find((item) => item.name === "NAV.DOCS");
-  const dropdownItems = navItems.filter(
-    (item) => item.submenu && item.name !== "NAV.DOCS",
-  );
-  const topLevelItems = navItems.filter((item) => !item.submenu);
+  // Rendered in navigation() order; only Docs (its own mega menu) sits last.
+  const barItems = navItems.filter((item) => item.name !== "NAV.DOCS");
 
   const docsSubmenuGroups: {
     group: TranslationKey;
@@ -77,60 +75,60 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
         </div>
 
         <div className="hidden items-center gap-7 lg:flex">
-          {topLevelItems.map((link) => (
-            <PrefetchLink
-              key={link.name}
-              href={link.href}
-              className={cn(
-                "text-xs font-medium tracking-[0.12em] uppercase transition-colors",
-                isActiveLink(pathname, link.href, link.exact)
-                  ? "font-semibold text-(--mx-ink)"
-                  : "hover:text-foreground text-(--wm-text-secondary)",
-              )}
-            >
-              {t(link.name)}
-            </PrefetchLink>
-          ))}
-
-          {dropdownItems.map((item) => (
-            <NavigationMenu key={item.name} className="flex-none">
-              <NavigationMenuList>
-                <NavigationMenuItem className="flex items-center">
-                  <NavigationMenuTrigger
-                    nativeButton={false}
-                    className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
-                    render={<Link href={item.href}>{t(item.name)}</Link>}
-                  />
-                  <NavigationMenuContent>
-                    <ul className="grid w-max min-w-40 gap-0.5 p-1">
-                      {(item.submenu ?? []).map((sub) => (
-                        <li key={sub.name}>
-                          <NavigationMenuLink
-                            render={
-                              <PrefetchLink
-                                href={sub.href}
-                                className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-[2px] px-2.5 py-1.5 transition-colors"
-                              >
-                                {sub.iconName ? (
-                                  <Icon
-                                    name={sub.iconName}
-                                    className="text-muted-foreground size-4"
-                                  />
-                                ) : null}
-                                <span className="text-foreground text-[13px] font-medium">
-                                  {t(sub.name)}
-                                </span>
-                              </PrefetchLink>
-                            }
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-          ))}
+          {barItems.map((item) =>
+            item.submenu ? (
+              <NavigationMenu key={item.name} className="flex-none">
+                <NavigationMenuList>
+                  <NavigationMenuItem className="flex items-center">
+                    <NavigationMenuTrigger
+                      nativeButton={false}
+                      className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                      render={<Link href={item.href}>{t(item.name)}</Link>}
+                    />
+                    <NavigationMenuContent>
+                      <ul className="grid w-max min-w-40 gap-0.5 p-1">
+                        {(item.submenu ?? []).map((sub) => (
+                          <li key={sub.name}>
+                            <NavigationMenuLink
+                              render={
+                                <PrefetchLink
+                                  href={sub.href}
+                                  className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-[2px] px-2.5 py-1.5 transition-colors"
+                                >
+                                  {sub.iconName ? (
+                                    <Icon
+                                      name={sub.iconName}
+                                      className="text-muted-foreground size-4"
+                                    />
+                                  ) : null}
+                                  <span className="text-foreground text-[13px] font-medium">
+                                    {t(sub.name)}
+                                  </span>
+                                </PrefetchLink>
+                              }
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+            ) : (
+              <PrefetchLink
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "text-xs font-medium tracking-[0.12em] uppercase transition-colors",
+                  isActiveLink(pathname, item.href, item.exact)
+                    ? "font-semibold text-(--mx-ink)"
+                    : "hover:text-foreground text-(--wm-text-secondary)",
+                )}
+              >
+                {t(item.name)}
+              </PrefetchLink>
+            ),
+          )}
 
           {docsItem && (
             <NavigationMenu

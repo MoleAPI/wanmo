@@ -1,4 +1,5 @@
 import { Home } from "@/components/pages/navbar/home/home";
+import { getPlansData } from "@/lib/api/page-data";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
 import { prefetchElysia } from "@/lib/react-query/prefetch";
@@ -28,7 +29,10 @@ export default async function HomePage(props: {
   const t = await getTranslations({ locale });
 
   const queryClient = getQueryClient();
-  await Promise.all([
+  // Plans are public, so the anonymous cached page may carry them. Same
+  // pattern as /pricing; an empty list renders no plans strip.
+  const [[plans]] = await Promise.all([
+    getPlansData().catch(() => [[], null] as const),
     prefetchElysia(
       queryClient,
       queryKeys.pricingCounts(),
@@ -54,6 +58,7 @@ export default async function HomePage(props: {
       { public: true },
     ),
   ]);
+  queryClient.setQueryData(queryKeys.subscriptionPlans(), plans);
 
   return (
     <>

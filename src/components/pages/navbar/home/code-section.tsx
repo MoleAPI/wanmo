@@ -57,7 +57,7 @@ codex`,
 
 2. Paste your Wanmo API key in "OpenAI API Key"
 
-3. Add any catalog model ID (e.g. ${docs.anthropicModel} or :free)`,
+3. Add any catalog model ID (e.g. ${docs.anthropicModel})`,
     },
     {
       id: "openai-sdk",

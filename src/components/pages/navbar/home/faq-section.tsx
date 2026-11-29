@@ -14,8 +14,6 @@ const ENTRIES = [
   { q: "HOME.FAQ.Q6", a: "HOME.FAQ.A6" },
   { q: "HOME.FAQ.Q7", a: "HOME.FAQ.A7" },
   { q: "HOME.FAQ.Q8", a: "HOME.FAQ.A8" },
-  { q: "HOME.FAQ.Q9", a: "HOME.FAQ.A9" },
-  { q: "HOME.FAQ.Q10", a: "HOME.FAQ.A10" },
 ] as const;
 
 // Native <details>/<summary> ensures 100% of answers live in SSR HTML DOM for

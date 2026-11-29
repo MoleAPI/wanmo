@@ -27,12 +27,11 @@ import {
 import type { TranslationKey } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
+import { dayjs, formatLongDate } from "@/lib/utils/format/date";
 import { formatPrice, formatTokenCount } from "@/lib/utils/format/number";
 import type { PricingCatalogModel } from "@/openapi";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-
-type TierTab = PublicPricingTier | "free";
 
 const TIER_META: Record<
   PublicPricingTier,
@@ -52,12 +51,11 @@ const TIER_META: Record<
 
 function rankFeatured(
   models: ModelWithPublicPricing<PricingCatalogModel>[],
-  tab: TierTab,
+  tab: PublicPricingTier,
 ): ModelWithPublicPricing<PricingCatalogModel>[] {
-  const tierArg: PublicPricingTier | "all" = tab === "free" ? "all" : tab;
   return [...models].sort((a, b) => {
-    const ra = resolveModelPricing(a, tierArg);
-    const rb = resolveModelPricing(b, tierArg);
+    const ra = resolveModelPricing(a, tab);
+    const rb = resolveModelPricing(b, tab);
     if (tab === "discount" && rb.discountPct !== ra.discountPct) {
       return rb.discountPct - ra.discountPct;
     }
@@ -98,11 +96,9 @@ export function FeaturedPricingSection(props: {
     [models],
   );
 
-  const hasFreeModels = useMemo(() => models.some((m) => m.is_free), [models]);
-
-  const tabs = useMemo<TierTab[]>(() => {
-    const list: TierTab[] = [];
-    // Put discount first if available for immediate value discovery, followed by default, relay, temp, free.
+  // Paid lanes only: :free lives on the /models chip, never a pricing tab.
+  const tabs = useMemo<PublicPricingTier[]>(() => {
+    const list: PublicPricingTier[] = [];
     const preferredOrder: PublicPricingTier[] = [
       "discount",
       "default",
@@ -112,38 +108,35 @@ export function FeaturedPricingSection(props: {
     for (const tier of preferredOrder) {
       if (availableTiers.includes(tier)) list.push(tier);
     }
-    if (hasFreeModels) list.push("free");
     return list.length > 0 ? list : ["default"];
-  }, [availableTiers, hasFreeModels]);
+  }, [availableTiers]);
 
-  const [selectedTab, setSelectedTab] = useState<TierTab | null>(null);
+  const [selectedTab, setSelectedTab] = useState<PublicPricingTier | null>(
+    null,
+  );
 
-  const activeTab: TierTab = useMemo(() => {
+  const activeTab: PublicPricingTier = useMemo(() => {
     if (selectedTab && tabs.includes(selectedTab)) return selectedTab;
     // Pick the first tab that actually has matching models so the preview is never empty.
     for (const candidate of tabs) {
-      if (candidate === "free") {
-        if (hasFreeModels) return "free";
-      } else if (
-        models.some((m) =>
-          modelMatchesPublicTier(m, candidate, hasExplicitOffers),
+      if (
+        models.some(
+          (m) =>
+            !m.is_free &&
+            modelMatchesPublicTier(m, candidate, hasExplicitOffers),
         )
       ) {
         return candidate;
       }
     }
     return tabs[0] ?? "default";
-  }, [selectedTab, tabs, hasFreeModels, models, hasExplicitOffers]);
+  }, [selectedTab, tabs, models, hasExplicitOffers]);
 
   const matchedModels = useMemo(() => {
-    const filtered =
-      activeTab === "free"
-        ? models.filter((m) => m.is_free)
-        : models.filter(
-            (m) =>
-              !m.is_free &&
-              modelMatchesPublicTier(m, activeTab, hasExplicitOffers),
-          );
+    const filtered = models.filter(
+      (m) =>
+        !m.is_free && modelMatchesPublicTier(m, activeTab, hasExplicitOffers),
+    );
     const effective =
       filtered.length > 0 ? filtered : models.filter((m) => !m.is_free);
     return rankFeatured(effective, activeTab);
@@ -152,8 +145,13 @@ export function FeaturedPricingSection(props: {
   const cards = matchedModels.slice(0, maxCards);
   const tableRows =
     matchedModels.length > 6 ? matchedModels.slice(0, maxTableRows) : [];
-  const resolveTier: PublicPricingTier | "all" =
-    activeTab === "free" ? "all" : activeTab;
+  const resolveTier: PublicPricingTier = activeTab;
+  // Newest price change among the models on screen; the row is omitted when
+  // the gateway sends no timestamp, never filled with a guessed date.
+  const lastPriceChange = [...cards, ...tableRows]
+    .map((m) => resolveModelPricing(m, resolveTier).priceUpdatedAt)
+    .filter((v): v is string => !!v && dayjs(v).isValid())
+    .sort((a, b) => dayjs(b).valueOf() - dayjs(a).valueOf())[0];
 
   return (
     <section
@@ -224,7 +222,7 @@ export function FeaturedPricingSection(props: {
           </div>
         )}
 
-        {/* Interactive 4-tier + :free switcher */}
+        {/* Paid routing-tier switcher */}
         <div
           role="tablist"
           aria-label={t("HOME.PRICING_PREVIEW.KICKER")}
@@ -232,27 +230,6 @@ export function FeaturedPricingSection(props: {
         >
           {tabs.map((tab) => {
             const active = activeTab === tab;
-            if (tab === "free") {
-              return (
-                <button
-                  key="free"
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedTab("free")}
-                  className={cn(
-                    "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-[2px] border px-3.5 py-2 font-mono text-xs transition-colors",
-                    active
-                      ? "border-(--mx-accent) bg-(--wm-free-bg) font-semibold text-(--wm-free-text)"
-                      : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
-                  )}
-                >
-                  <Icon name="gift" className="h-3.5 w-3.5" />
-                  <span>{t("MODELS.TABLE.FREE")}</span>
-                  <span className="text-[10px] opacity-75">:free</span>
-                </button>
-              );
-            }
             const meta = TIER_META[tab];
             return (
               <button
@@ -535,9 +512,19 @@ export function FeaturedPricingSection(props: {
         )}
 
         <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="text-muted-foreground max-w-2xl font-sans text-xs leading-relaxed">
-            {t("HOME.PRICING_PREVIEW.TABLE_NOTE")}
-          </p>
+          <div className="max-w-2xl space-y-1.5">
+            {lastPriceChange && (
+              <p className="text-foreground/80 flex items-center gap-2 font-mono text-[11px]">
+                <span className="matrix-pulse" />
+                {t("HOME.PRICING_PREVIEW.UPDATED", {
+                  date: formatLongDate(lastPriceChange),
+                })}
+              </p>
+            )}
+            <p className="text-muted-foreground font-sans text-xs leading-relaxed">
+              {t("HOME.PRICING_PREVIEW.TABLE_NOTE")}
+            </p>
+          </div>
           <Link
             href="/models"
             className="matrix-cta-ghost inline-flex h-10 shrink-0 items-center gap-2 px-5 font-mono text-xs font-bold tracking-[0.12em] uppercase"

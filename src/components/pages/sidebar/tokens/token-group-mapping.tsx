@@ -20,10 +20,10 @@ import { groupDisplayLabel } from "@/lib/api/pricing";
 import {
   matchPriceBandPreset,
   presetBand,
+  PRICE_BAND_PRESET_LABEL_KEYS,
   PRICE_BAND_PRESETS,
   priceBandRangeLabel,
   ratioInBand,
-  type PriceBandPresetId,
 } from "@/lib/api/price-band";
 import { cn } from "@/lib/utils";
 import type { PricingVendorModel } from "@/openapi";
@@ -88,14 +88,6 @@ function groupsInBand(
     (o) => o.ratio != null && o.online && ratioInBand(o.ratio, min, max),
   );
 }
-
-const PRESET_LABEL_KEYS = {
-  auto: "TOKEN.FORM.BAND_PRESET.AUTO",
-  temp: "TOKEN.FORM.BAND_PRESET.TEMP",
-  discount: "TOKEN.FORM.BAND_PRESET.DISCOUNT",
-  relay: "TOKEN.FORM.BAND_PRESET.RELAY",
-  default: "TOKEN.FORM.BAND_PRESET.DEFAULT",
-} as const satisfies Record<PriceBandPresetId, string>;
 
 const EMPTY_ENTRY: TokenPinEntry = { groups: [] };
 
@@ -477,7 +469,7 @@ function ModelGroupPanel(props: {
               )}
             >
               <span className="font-medium">
-                {t(PRESET_LABEL_KEYS[preset.id])}
+                {t(PRICE_BAND_PRESET_LABEL_KEYS[preset.id])}
               </span>
               {range && <span className="font-mono text-[10px]">{range}</span>}
               {count !== null && (

@@ -1,4 +1,12 @@
+import { t, type Static } from "elysia";
+import type { SubscriptionPlanDTO } from "@/openapi";
 import { msg, type TranslationKey } from "../config/constants";
+import {
+  getPublicOffers,
+  resolveModelPricing,
+  type ModelWithPublicPricing,
+  type PublicPriceOffer,
+} from "./pricing";
 
 export const BILLING_PREFERENCE_OPTIONS = [
   { value: "wallet_first", key: msg("BILLING.PREFERENCE.WALLET_FIRST") },
@@ -30,3 +38,192 @@ export const PERIOD_WORD_KEYS: Record<string, TranslationKey> = {
   weekly: "PRICING.CARD.PERIOD_WEEK",
   monthly: "PRICING.CARD.PERIOD_MONTH",
 };
+
+/**
+ * Plan anchor tiers, cheapest first. new-api carries the key on the plan row
+ * (`tier_key`); copy and the `#plan-{tier}` anchor are mapped by it.
+ */
+export const PLAN_TIER_KEYS = t.Union([
+  t.Literal("starter"),
+  t.Literal("pro"),
+  t.Literal("team"),
+]);
+export type PlanTierKey = Static<typeof PLAN_TIER_KEYS>;
+
+export const PLAN_TIER_ORDER: readonly PlanTierKey[] = PLAN_TIER_KEYS.anyOf.map(
+  (schema) => schema.const,
+);
+
+export function isPlanTierKey(value: unknown): value is PlanTierKey {
+  return PLAN_TIER_ORDER.some((key) => key === value);
+}
+
+/**
+ * The plan's tier. Reads `plan.tier_key` when the gateway sends a valid one,
+ * else falls back to `index`, the plan's position in the cheapest-first list
+ * (rows created before `tier_key` shipped). Null when neither resolves.
+ */
+export function resolvePlanTierKey(
+  dto: SubscriptionPlanDTO,
+  index: number,
+): PlanTierKey | null {
+  const raw: unknown = "tier_key" in dto.plan ? dto.plan.tier_key : undefined;
+  if (isPlanTierKey(raw)) return raw;
+  return PLAN_TIER_ORDER[index] ?? null;
+}
+
+/** Plan length in months, or null for a unit that has no month equivalent. */
+export function planDurationMonths(dto: SubscriptionPlanDTO): number | null {
+  const value = dto.plan.duration_value;
+  if (!(value > 0)) return null;
+  if (dto.plan.duration_unit === "month") return value;
+  if (dto.plan.duration_unit === "year") return value * 12;
+  return null;
+}
+
+export function isAnnualPlan(dto: SubscriptionPlanDTO): boolean {
+  return dto.plan.duration_unit === "year";
+}
+
+/** List price per month, so a yearly row compares with a monthly one. */
+export function planMonthlyPrice(dto: SubscriptionPlanDTO): number | null {
+  const months = planDurationMonths(dto);
+  if (!months || !(dto.plan.price_amount > 0)) return null;
+  return dto.plan.price_amount / months;
+}
+
+/** Plan credit per month, from the gateway's `estimated_total_usd`. */
+export function planMonthlyCredit(dto: SubscriptionPlanDTO): number | null {
+  const months = planDurationMonths(dto);
+  if (!months || !(dto.estimated_total_usd > 0)) return null;
+  return dto.estimated_total_usd / months;
+}
+
+/**
+ * Credit granted per dollar paid (`estimated_total_usd / price_amount`).
+ * Null when either side is missing, so a card never shows an invented ratio.
+ */
+export function planCreditMultiplier(dto: SubscriptionPlanDTO): number | null {
+  const price = dto.plan.price_amount;
+  const credit = dto.estimated_total_usd;
+  if (!(price > 0) || !(credit > 0)) return null;
+  return credit / price;
+}
+
+/**
+ * Input tokens one month of plan credit buys at the offer's live input rate
+ * (USD per 1M tokens). Null for a missing, per-call or zero-rate offer.
+ */
+export function planTokenEquivalence(
+  dto: SubscriptionPlanDTO,
+  offer: PublicPriceOffer | null | undefined,
+): number | null {
+  if (!offer || offer.unit !== "usd_per_million_tokens") return null;
+  const rate = offer.rates.input;
+  const credit = planMonthlyCredit(dto);
+  if (!rate || !(rate > 0) || credit === null) return null;
+  return (credit / rate) * 1_000_000;
+}
+
+/**
+ * Cheapest first by monthly list price, stable for ties. The order the anchor
+ * row renders in, and the index `resolvePlanTierKey` falls back to.
+ */
+export function sortPlansByMonthlyPrice(
+  plans: readonly SubscriptionPlanDTO[],
+): SubscriptionPlanDTO[] {
+  return plans
+    .map((plan, i) => ({ plan, i, price: planMonthlyPrice(plan) }))
+    .sort(
+      (a, b) =>
+        (a.price ?? Number.POSITIVE_INFINITY) -
+          (b.price ?? Number.POSITIVE_INFINITY) || a.i - b.i,
+    )
+    .map((entry) => entry.plan);
+}
+
+type ReferenceModel = ModelWithPublicPricing<
+  Parameters<typeof resolveModelPricing>[0] & {
+    model_name: string;
+    release_ts: number;
+  }
+>;
+
+/**
+ * The model the plan cards quote token equivalence against: the first paid
+ * text model with a per-token `discount` offer, in the same order the verified
+ * pricing section ranks its discount tab (deepest discount, newest first).
+ */
+export function pickReferenceDiscountOffer<T extends ReferenceModel>(
+  models: readonly T[],
+): { model: T; offer: PublicPriceOffer } | null {
+  const candidates = models.flatMap((model) => {
+    if (model.is_free || model.type !== "text") return [];
+    const offer = getPublicOffers(model).find(
+      (o) =>
+        o.tier === "discount" &&
+        o.unit === "usd_per_million_tokens" &&
+        (o.rates.input ?? 0) > 0,
+    );
+    if (!offer) return [];
+    const discountPct = resolveModelPricing(model, "discount").discountPct;
+    return [{ model, offer, discountPct }];
+  });
+  candidates.sort(
+    (a, b) =>
+      b.discountPct - a.discountPct || b.model.release_ts - a.model.release_ts,
+  );
+  const first = candidates[0];
+  return first ? { model: first.model, offer: first.offer } : null;
+}
+
+type PlanTierCopy = {
+  name: TranslationKey;
+  outcome: TranslationKey;
+  /**
+   * At most four outcome lines. `mult` lines take the computed multiplier and
+   * hide without one; `overflow` lines hide on a row that disallows overflow.
+   */
+  lines: readonly { key: TranslationKey; mult?: true; overflow?: true }[];
+};
+
+export const PLAN_TIER_COPY: Record<PlanTierKey, PlanTierCopy> = {
+  starter: {
+    name: msg("PRICING.PLAN.STARTER.NAME"),
+    outcome: msg("PRICING.PLAN.STARTER.OUTCOME"),
+    lines: [
+      { key: msg("PRICING.PLAN.STARTER.L1") },
+      { key: msg("PRICING.PLAN.STARTER.L2") },
+      { key: msg("PRICING.PLAN.STARTER.L3"), overflow: true },
+      { key: msg("PRICING.PLAN.STARTER.L4") },
+    ],
+  },
+  pro: {
+    name: msg("PRICING.PLAN.PRO.NAME"),
+    outcome: msg("PRICING.PLAN.PRO.OUTCOME"),
+    lines: [
+      { key: msg("PRICING.PLAN.PRO.L1"), mult: true },
+      { key: msg("PRICING.PLAN.PRO.L2") },
+      { key: msg("PRICING.PLAN.PRO.L3") },
+      { key: msg("PRICING.PLAN.PRO.L4"), overflow: true },
+    ],
+  },
+  team: {
+    name: msg("PRICING.PLAN.TEAM.NAME"),
+    outcome: msg("PRICING.PLAN.TEAM.OUTCOME"),
+    lines: [
+      { key: msg("PRICING.PLAN.TEAM.L1") },
+      { key: msg("PRICING.PLAN.TEAM.L2") },
+      { key: msg("PRICING.PLAN.TEAM.L3") },
+      { key: msg("PRICING.PLAN.TEAM.L4") },
+    ],
+  },
+};
+
+/** The tier the anchor row highlights. */
+export const POPULAR_PLAN_TIER: PlanTierKey = "pro";
+
+/** One decimal, trailing zero dropped: 1.49 -> "1.5", 2 -> "2". */
+export function formatMultiplier(mult: number): string {
+  return String(Math.round(mult * 10) / 10);
+}

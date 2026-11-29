@@ -203,6 +203,15 @@ export function Footer() {
                     </NextLink>
                   </li>
                 ))}
+                {/* The one :free entry point outside the /models chip. */}
+                <li>
+                  <Link
+                    href={{ pathname: "/models", query: { free: "true" } }}
+                    className="text-foreground/70 hover:text-foreground transition-colors"
+                  >
+                    {t("FOOTER.EVALUATE_FREE")}
+                  </Link>
+                </li>
               </ul>
             </div>
 

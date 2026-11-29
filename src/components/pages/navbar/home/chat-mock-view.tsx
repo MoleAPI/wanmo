@@ -25,7 +25,8 @@ export type MockData = {
   newChat: { title: string; demoUser: string; demoAi: string; tokens: string };
   strings: {
     newChat: string;
-    free: string;
+    /** Chip beside the active model in the pill. */
+    badge: string;
     input: string;
     tokens: string;
     menuLabel: string;
@@ -74,7 +75,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
     (state.rpDialog !== null && data.menu[state.rpDialog]?.icon) || "database";
 
   return (
-    // No frame of its own: chat-section wraps it in the terminal window.
+    // No frame of its own: workspace-section wraps it in the terminal window.
     <div className="bg-card flex h-104 w-full overflow-hidden font-sans">
       <div className="border-border/60 bg-muted/30 hidden w-40 shrink-0 flex-col border-r p-2.5 sm:flex">
         <div className="mb-3 flex items-center gap-1.5 px-1">
@@ -138,8 +139,8 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
             <span className="text-foreground/80 max-w-28 truncate font-mono text-[9px]">
               {activeModel?.name}
             </span>
-            <span className="rounded bg-emerald-500/15 px-1 py-0.5 text-[8px] leading-none font-medium text-emerald-700 dark:text-emerald-300">
-              {data.strings.free}
+            <span className="rounded bg-(--wm-ok-bg) px-1 py-0.5 text-[8px] leading-none font-medium text-(--wm-ok)">
+              {data.strings.badge}
             </span>
           </div>
           <div className="flex-1" />
@@ -165,9 +166,6 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                   </span>
                   <span className="text-foreground/90 truncate font-mono text-[10px]">
                     {m.name}
-                  </span>
-                  <span className="ml-auto rounded bg-emerald-500/15 px-1 py-0.5 text-[8px] leading-none font-medium text-emerald-700 dark:text-emerald-300">
-                    {data.strings.free}
                   </span>
                 </div>
               ))}

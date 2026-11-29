@@ -123,8 +123,27 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
     iconName: "layout-dashboard",
     hidden: !authenticated,
   },
-  { name: "NAV.MODELS", href: "/models", iconName: "layers" },
-  { name: "NAV.RANKINGS", href: "/rankings", iconName: "chart-column-big" },
+  {
+    name: "NAV.MODELS",
+    href: "/models",
+    iconName: "layers",
+    submenu: [
+      {
+        name: "NAV.RANKINGS",
+        href: "/rankings",
+        iconName: "chart-column-big",
+      },
+      {
+        name: "MODELS.COMPARE.TITLE",
+        href: "/compare",
+        iconName: "arrow-left-right",
+      },
+    ],
+  },
+  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
+  // Labelled Workspace; the route stays /chat for SEO and existing links.
+  { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
+  { name: "NAV.IMAGE", href: "/image", iconName: "image" },
   {
     name: "NAV.MODEL_TESTER",
     href: "/ai-api-model-tester",
@@ -144,9 +163,6 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
       },
     ],
   },
-  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
-  { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
-  { name: "NAV.IMAGE", href: "/image", iconName: "image" },
   {
     name: "NAV.DOCS",
     href: "/docs/platform",

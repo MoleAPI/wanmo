@@ -1,4 +1,5 @@
 import { t, type Static } from "elysia";
+import { msg, type TranslationKey } from "@/lib/config/constants";
 
 export const priceBandPresetId = t.Union([
   t.Literal("auto"),
@@ -30,6 +31,18 @@ export const PRICE_BAND_PRESETS: readonly PriceBandPreset[] = [
   { id: "relay", min: 0.6, max: 0.9 },
   { id: "default", min: 0.9 },
 ];
+
+/** Short label per preset, shared by the key editor and /pricing. */
+export const PRICE_BAND_PRESET_LABEL_KEYS: Record<
+  PriceBandPresetId,
+  TranslationKey
+> = {
+  auto: msg("TOKEN.FORM.BAND_PRESET.AUTO"),
+  temp: msg("TOKEN.FORM.BAND_PRESET.TEMP"),
+  discount: msg("TOKEN.FORM.BAND_PRESET.DISCOUNT"),
+  relay: msg("TOKEN.FORM.BAND_PRESET.RELAY"),
+  default: msg("TOKEN.FORM.BAND_PRESET.DEFAULT"),
+};
 
 /** What a preset writes into a pin entry. Always sets all three fields. */
 export function presetBand(preset: PriceBandPreset): {
