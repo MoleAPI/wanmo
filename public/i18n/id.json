@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs resmi",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "Hapus rentang",
       "BAND_MIN": "Rasio harga minimum",
       "BAND_MAX": "Rasio harga maksimum",
+      "BAND_PRESET": {
+        "AUTO": "Otomatis",
+        "TEMP": "Promo",
+        "DISCOUNT": "Diskon",
+        "RELAY": "Stabil",
+        "DEFAULT": "Resmi",
+        "LANES": "{count} online"
+      },
       "ORDER_LABEL": "Urutan cadangan",
       "ORDER_PRICE": "Termurah dulu",
       "ORDER_CUSTOM": "Urutan saya",

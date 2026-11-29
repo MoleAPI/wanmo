@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs официальная",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "Сбросить диапазон",
       "BAND_MIN": "Минимальный ценовой коэффициент",
       "BAND_MAX": "Максимальный ценовой коэффициент",
+      "BAND_PRESET": {
+        "AUTO": "Авто",
+        "TEMP": "Промо",
+        "DISCOUNT": "Скидка",
+        "RELAY": "Стабильный",
+        "DEFAULT": "Официальный",
+        "LANES": "{count} онлайн"
+      },
       "ORDER_LABEL": "Порядок резерва",
       "ORDER_PRICE": "Сначала дешёвые",
       "ORDER_CUSTOM": "Мой порядок",

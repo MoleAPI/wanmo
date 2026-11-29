@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "مقابل الرسمي",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "مسح النطاق",
       "BAND_MIN": "أدنى نسبة سعر",
       "BAND_MAX": "أعلى نسبة سعر",
+      "BAND_PRESET": {
+        "AUTO": "تلقائي",
+        "TEMP": "عرض",
+        "DISCOUNT": "خصم",
+        "RELAY": "مستقر",
+        "DEFAULT": "رسمي",
+        "LANES": "{count} متصل"
+      },
       "ORDER_LABEL": "ترتيب البدائل",
       "ORDER_PRICE": "الأرخص أولاً",
       "ORDER_CUSTOM": "ترتيبي",

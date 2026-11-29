@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs 公式価格",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "価格帯をクリア",
       "BAND_MIN": "最低価格倍率",
       "BAND_MAX": "最高価格倍率",
+      "BAND_PRESET": {
+        "AUTO": "自動",
+        "TEMP": "特価",
+        "DISCOUNT": "割引",
+        "RELAY": "安定",
+        "DEFAULT": "公式",
+        "LANES": "オンライン {count} 件"
+      },
       "ORDER_LABEL": "フォールバックの順序",
       "ORDER_PRICE": "安い順",
       "ORDER_CUSTOM": "自分で決める",

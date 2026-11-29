@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs chính thức",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "Xóa khoảng giá",
       "BAND_MIN": "Tỷ lệ giá tối thiểu",
       "BAND_MAX": "Tỷ lệ giá tối đa",
+      "BAND_PRESET": {
+        "AUTO": "Tự động",
+        "TEMP": "Khuyến mãi",
+        "DISCOUNT": "Giảm giá",
+        "RELAY": "Ổn định",
+        "DEFAULT": "Chính thức",
+        "LANES": "{count} trực tuyến"
+      },
       "ORDER_LABEL": "Thứ tự dự phòng",
       "ORDER_PRICE": "Rẻ nhất trước",
       "ORDER_CUSTOM": "Thứ tự của tôi",
