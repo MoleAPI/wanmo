@@ -45,6 +45,15 @@ export const env = {
   googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION,
   // "ca-pub-..." once the site has its own AdSense account; unset emits no tag.
   adsenseAccount: process.env.NEXT_PUBLIC_ADSENSE_ACCOUNT,
+  // Self-hosted Umami (traffic + funnel events, spec Layer 2). The script loads
+  // only when both the URL and the website id are set; unset means no <script>,
+  // no request and trackEvent() stays a no-op.
+  umamiScriptUrl: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.trim() || undefined,
+  umamiWebsiteId: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim() || undefined,
+  // Report host for a same-origin reverse proxy (e.g. https://wanmo.ai/t).
+  umamiHostUrl: process.env.NEXT_PUBLIC_UMAMI_HOST_URL?.trim() || undefined,
+  // Comma-separated hostnames Umami reports from; keeps previews out of prod stats.
+  umamiDomains: process.env.NEXT_PUBLIC_UMAMI_DOMAINS?.trim() || undefined,
   // Impressum identity comes from build secrets so it stays out of this public repo.
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME?.trim() ?? "",
   legalAddress: (process.env.NEXT_PUBLIC_LEGAL_ADDRESS ?? "").replaceAll(

@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PRICE_BAND_ANALYTICS, trackEvent } from "@/lib/analytics";
 import {
   Command,
   CommandEmpty,
@@ -457,9 +458,13 @@ function ModelGroupPanel(props: {
               key={preset.id}
               type="button"
               aria-pressed={active}
-              onClick={() =>
-                props.onChange({ ...props.entry, ...presetBand(preset) })
-              }
+              onClick={() => {
+                if (!active)
+                  trackEvent("price_band_preset_select", {
+                    band: PRICE_BAND_ANALYTICS[preset.id],
+                  });
+                props.onChange({ ...props.entry, ...presetBand(preset) });
+              }}
               className={cn(
                 "flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-4 transition-colors",
                 active

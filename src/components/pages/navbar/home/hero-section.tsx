@@ -46,6 +46,7 @@ export async function HeroSection() {
 
           <div className="flex flex-wrap items-center gap-3 pt-0.5 font-mono text-xs">
             <GetStartedLink
+              ctaLocation="hero"
               className="matrix-cta inline-flex h-10 items-center justify-center gap-2 px-5 font-bold tracking-[0.12em] uppercase"
               icon={<Icon name="zap" className="h-3.5 w-3.5" />}
             />

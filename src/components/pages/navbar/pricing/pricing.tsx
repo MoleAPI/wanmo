@@ -26,6 +26,7 @@ import {
   sortPlansByMonthlyPrice,
   type PlanTierKey,
 } from "@/lib/api/subscription";
+import { creditPackTier, trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { formatLongDate } from "@/lib/utils/format/date";
 import { formatPrice, formatTokenCount } from "@/lib/utils/format/number";
@@ -55,7 +56,10 @@ export function Pricing() {
   const locale = useLocale();
   const router = useRouter();
   const loginRedirect = useLoginRedirect();
-  const redirectToLogin = () => loginRedirect("/pricing");
+  const redirectToLogin = () => {
+    trackEvent("cta_register_click", { location: "pricing" });
+    loginRedirect("/pricing");
+  };
   const authQuery = useAuthQuery();
   const plansQuery = useSubscriptionPlansQuery();
   const billing = useBillingActions();
@@ -97,12 +101,28 @@ export function Pricing() {
     parsedCustom >= customMin &&
     parsedCustom <= CUSTOM_MAX;
 
-  const handleSubscribe = (plan: SubscriptionPlanDTO) =>
-    authed(() =>
-      billing.subscribe(plan, {
+  const handleSubscribe = (entry: PlanEntry) => {
+    const run = authed(() =>
+      billing.subscribe(entry.plan, {
+        tier: entry.tier ?? undefined,
         onUnauthorized: () => router.push("/billing"),
       }),
     );
+    return () => {
+      if (entry.tier)
+        trackEvent("pricing_tier_click", {
+          mode: "subscription",
+          tier: entry.tier,
+        });
+      run();
+    };
+  };
+
+  const handleTopUpClick = (option: TopUpOption) => {
+    const tier = creditPackTier(option.amount);
+    if (tier) trackEvent("pricing_tier_click", { mode: "credit_pack", tier });
+    option.handler();
+  };
 
   function buildTopUpOptions(): TopUpOption[] {
     if (!topUpInfo) return [];
@@ -297,7 +317,7 @@ export function Pricing() {
           <PricingCard
             key={entry.plan.plan.id}
             {...cardProps(entry)}
-            onSubscribe={handleSubscribe(entry.plan)}
+            onSubscribe={handleSubscribe(entry)}
             disabled={billing.isSubMutating}
           />
         ))}
@@ -329,7 +349,7 @@ export function Pricing() {
           <button
             key={option.key}
             type="button"
-            onClick={option.handler}
+            onClick={() => handleTopUpClick(option)}
             disabled={billing.isTopUpMutating}
             className="matrix-cta-ghost flex min-w-20 cursor-pointer items-center justify-center rounded-[2px] px-4 py-2.5 font-mono text-sm font-bold tabular-nums disabled:opacity-50"
           >

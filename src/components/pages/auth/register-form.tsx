@@ -16,6 +16,12 @@ import {
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { Link, useRouter } from "@/i18n/navigation";
 import { extractErrorDetail } from "@/lib/utils/client";
+import { trackEvent } from "@/lib/analytics";
+import {
+  attributionUtmSource,
+  readAttributionCookie,
+  toAttributionPayload,
+} from "@/lib/attribution";
 import {
   AFF_CODE_KEY,
   APP_VALUES,
@@ -108,6 +114,9 @@ export function RegisterForm() {
       const username = status?.email_verification
         ? (email ?? "")
         : data.username.trim();
+      // Optional and best-effort: a missing or unreadable cookie sends nothing.
+      const attributionCookie = readAttributionCookie();
+      const attribution = toAttributionPayload(attributionCookie);
       await registerMutation.mutateAsync({
         body: {
           username,
@@ -117,8 +126,14 @@ export function RegisterForm() {
           aff_code: affCode,
           customer_type: "consumer",
           turnstile: turnstileRequired ? turnstileToken : undefined,
+          ...(attribution && { attribution }),
           ...termsShown,
         },
+      });
+      trackEvent("signup_complete", {
+        method: "password",
+        provider: "password",
+        utm_source: attributionUtmSource(attributionCookie),
       });
       deleteCookie(AFF_CODE_KEY);
       router.push("/login");

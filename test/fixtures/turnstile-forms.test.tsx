@@ -123,6 +123,8 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   mock.module("@/lib/config/constants", () => ({
     AFF_CODE_KEY: "aff",
     APP_VALUES: {},
+    ATTRIBUTION_COOKIE: "wanmo_attr",
+    ATTRIBUTION_MAX_AGE: 7776000,
     RESEND_COOLDOWN_SECONDS: 60,
     msg: (key: string) => key,
     UID_ALPHABET: "abc",

@@ -64,6 +64,7 @@ export async function PricingSection() {
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 font-mono text-xs sm:flex-row">
           <GetStartedLink
+            ctaLocation="pricing"
             className="matrix-cta flex h-11 w-full items-center justify-center gap-2 px-8 font-bold tracking-widest uppercase sm:w-auto"
             translationKey="HOME.HOW_IT_WORKS.CTA_PRIMARY"
           />

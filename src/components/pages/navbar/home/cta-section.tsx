@@ -31,6 +31,7 @@ export async function CtaSection() {
           </p>
           <div className="flex flex-col items-center justify-center gap-3 pt-2 font-mono text-xs sm:flex-row">
             <GetStartedLink
+              ctaLocation="footer"
               className="matrix-cta flex h-12 w-full items-center justify-center gap-2 px-9 font-bold tracking-[0.14em] uppercase sm:w-auto"
               translationKey="HOME.CTA.PRIMARY"
               icon={<Icon name="zap" className="h-3.5 w-3.5" />}

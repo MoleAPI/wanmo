@@ -76,6 +76,12 @@ export function affLink(code?: string) {
   return code ? `${env.appUrl}/?${AFF_CODE_KEY}=${code}` : env.appUrl;
 }
 
+// First/last-touch marketing attribution (spec "wanmo_attr" v1). The name is a
+// cross-repo contract with the gateway's user_attributions, not brand-derived.
+// Independent of the aff cookie above; never merge the two.
+export const ATTRIBUTION_COOKIE = "wanmo_attr" as const;
+export const ATTRIBUTION_MAX_AGE = 60 * 60 * 24 * 90; // 90d
+
 export const SERVER_URL_KEY = "x-url" as const;
 
 export const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30d
