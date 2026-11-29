@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs 공식가",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "범위 지우기",
       "BAND_MIN": "최소 가격 배율",
       "BAND_MAX": "최대 가격 배율",
+      "BAND_PRESET": {
+        "AUTO": "자동",
+        "TEMP": "특가",
+        "DISCOUNT": "할인",
+        "RELAY": "안정",
+        "DEFAULT": "공식",
+        "LANES": "온라인 {count}개"
+      },
       "ORDER_LABEL": "대체 순서",
       "ORDER_PRICE": "저렴한 순",
       "ORDER_CUSTOM": "내 순서",

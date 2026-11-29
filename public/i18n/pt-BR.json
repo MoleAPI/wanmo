@@ -1719,6 +1719,7 @@
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
       "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "VS_OFFICIAL": "vs. oficial",
       "STANDARD_LIST": "Wanmo Standard",
       "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
@@ -3389,6 +3390,14 @@
       "BAND_CLEAR": "Limpar faixa",
       "BAND_MIN": "Proporção de preço mínima",
       "BAND_MAX": "Proporção de preço máxima",
+      "BAND_PRESET": {
+        "AUTO": "Auto",
+        "TEMP": "Promo",
+        "DISCOUNT": "Desconto",
+        "RELAY": "Estável",
+        "DEFAULT": "Oficial",
+        "LANES": "{count} online"
+      },
       "ORDER_LABEL": "Ordem de reserva",
       "ORDER_PRICE": "Mais barato primeiro",
       "ORDER_CUSTOM": "Minha ordem",
