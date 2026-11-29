@@ -40,34 +40,29 @@ export function VendorModelCard(props: { model: PricingCatalogModel }) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <VendorIcon vendor={model.vendor} size={18} />
-          <span
-            className={cn(
-              "truncate font-mono text-[11px] uppercase",
-              theme.text,
-            )}
-          >
+          <span className={cn("truncate text-sm", theme.text)}>
             {model.vendor}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {!model.online && (
-            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] text-amber-700 dark:text-amber-400">
+            <span className="rounded bg-(--wm-warn-bg) px-1.5 py-0.5 font-mono text-xs text-(--wm-warn)">
               {t("MODELS.VENDOR.AT_CAPACITY_BADGE")}
             </span>
           )}
           {model.is_free && (
-            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
+            <span className="rounded bg-(--wm-ok-bg) px-1.5 py-0.5 font-mono text-xs text-(--wm-ok)">
               {t("MODELS.TABLE.FREE")}
             </span>
           )}
           <OwnPurposeBadge ownPurpose={model.own_purpose} />
           {isNew && (
-            <span className="rounded bg-orange-500/15 px-1.5 py-0.5 font-mono text-[10px] text-orange-600 dark:text-orange-400">
+            <span className="rounded bg-(--wm-warn-bg) px-1.5 py-0.5 font-mono text-xs text-(--wm-warn)">
               {t("MODELS.VENDOR.NEW")}
             </span>
           )}
           {isDeprecated && (
-            <span className="text-muted-foreground rounded bg-zinc-500/15 px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="text-muted-foreground bg-muted rounded px-1.5 py-0.5 font-mono text-xs">
               {t("MODELS.VENDOR.DEPRECATED")}
             </span>
           )}

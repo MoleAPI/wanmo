@@ -7,6 +7,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { useModelsFilter } from "@/hooks/ui/use-models-hook";
+import { isMultimodalModality } from "@/lib/api/multimodal-cover";
 import { useRouter } from "@/i18n/navigation";
 import { DataTableId } from "@/lib/types/enums";
 import { modelHref } from "@/lib/utils/base";
@@ -19,9 +20,11 @@ import {
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
+import { CategoryChips } from "./browse/category-chips";
 import { buildModelColumns } from "./browse/model-columns";
 import { ModelListCard } from "./browse/model-list-card";
 import { ModelsEmpty } from "./browse/models-empty";
+import { MultimodalModelCard } from "./browse/multimodal-model-card";
 import {
   ModelsQuickFilterBar,
   ModelsToolbar,
@@ -53,12 +56,11 @@ export function ModelsPage() {
     () =>
       buildModelColumns({
         rankMap: m.rankMap,
-        selectedTier: m.selectedTier,
         offLabel: (pct) => t("MODELS.TABLE.OFF", { pct }),
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
       }),
-    [m.rankMap, m.selectedTier, t],
+    [m.rankMap, t],
   );
 
   const renderCardList = () => (
@@ -67,11 +69,21 @@ export function ModelsPage() {
         <ModelListCard
           key={model.model_name}
           model={model}
-          selectedTier={m.selectedTier}
           rank={m.rankMap.get(model.model_name)}
         />
       ))}
     </div>
+  );
+
+  // Image / video / audio get the visual cover grid; text stays table / list.
+  const renderMultimodalGrid = () => (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 @4xl:grid-cols-3 @6xl:grid-cols-4">
+      {m.filtered.map((model) => (
+        <li key={model.model_name}>
+          <MultimodalModelCard model={model} />
+        </li>
+      ))}
+    </ul>
   );
 
   const renderTable = () => (
@@ -104,12 +116,14 @@ export function ModelsPage() {
             onReset={resetAll}
           />
 
+          <CategoryChips />
+
           {/* Tabs + table header stick together as one unit under the navbar
               so the column labels stay flush below the tab row. h pinned to avoid CLS. */}
           <div className="scroll-surface sticky top-14 z-20 flex h-9.75 items-center gap-2 overflow-hidden">
             <SidebarTrigger
               aria-label={t("MODELS.FILTER.TITLE")}
-              className="size-8 shrink-0 rounded-[2px] border"
+              className="size-8 shrink-0 rounded-md border"
             />
             <ModalityTabs
               models={m.tabModels}
@@ -120,7 +134,7 @@ export function ModelsPage() {
 
           <SearchBox className="relative mt-3 w-full lg:hidden" />
 
-          {/* Four-tier switcher + Free only (:free) + Discounted quick chips */}
+          {/* Free only (:free) and Discounted chips, each hidden when it would match nothing */}
           <ModelsQuickFilterBar />
 
           {/* min-h reserves space pre-hydration. In "auto" mode we use pure CSS
@@ -128,11 +142,9 @@ export function ModelsPage() {
               client hydration match identically with zero React #418 jump. */}
           <div className="mt-4 min-h-svh">
             {m.filtered.length === 0 ? (
-              <ModelsEmpty
-                filtered={showReset}
-                count={activeFilterCount}
-                onReset={resetAll}
-              />
+              <ModelsEmpty filtered={showReset} onReset={resetAll} />
+            ) : isMultimodalModality(m.outputModality) ? (
+              renderMultimodalGrid()
             ) : m.viewMode === "list" ? (
               renderCardList()
             ) : m.viewMode === "table" ? (

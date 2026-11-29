@@ -108,11 +108,3 @@ export function writeToken(
   if (Object.keys(nextValues).length === 0) delete scopes[scope];
   return { ...theme, scopes };
 }
-
-export const WANMO_PALETTE_KEY = "wanmo-palette";
-export const WANMO_PALETTES = ["mono", "blue", "green"] as const;
-export type WanmoPalette = (typeof WANMO_PALETTES)[number];
-
-export function normalizeWanmoPalette(value: unknown): WanmoPalette {
-  return value === "blue" || value === "green" ? value : "mono";
-}

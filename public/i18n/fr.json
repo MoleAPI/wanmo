@@ -33,35 +33,38 @@
   },
   "HOME": {
     "HERO": {
-      "BADGE": "ROUTING LIVE · OPENAI / ANTHROPIC / GEMINI",
-      "TITLE_LINE1": "The production model gateway for",
-      "SUBTITLE": "{modelCount}+ models on native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
+      "TITLE_LINE1": "Tous les modèles.",
+      "SUBTITLE": "Une seule clé pour <product></product> et votre code de production.",
       "CTA_PRIMARY": "Get API key",
-      "CTA_SECONDARY": "See plans",
-      "TITLE_ROTATE": "Claude Code,Codex,Cursor,your agents",
       "SEO_HEADING": "Une clé API pour tous les modèles d'IA, modèles gratuits inclus",
-      "TITLE_END": ".",
-      "SUBTITLE_COLD": "Native OpenAI, Anthropic and Gemini protocols. Multi-upstream failover, per-key spend caps, prices checked against official lists.",
-      "ENDPOINT_LABEL": "BASE API",
-      "ENDPOINT_HINT": "/v1 for OpenAI SDK · root host (no /v1) for Anthropic",
-      "CTA_WORKSPACE": "Open Workspace"
+      "TITLE_END": "Une seule route.",
+      "CTA_WORKSPACE": "Essayer en ligne",
+      "PILLARS": {
+        "MODELS": "<b>{modelCount}+ modèles</b>, protocoles natifs",
+        "MODELS_COLD": "<b>Modèles de référence</b>, protocoles natifs",
+        "PASSTHROUGH": "<b>Transmission directe</b>, sans altération",
+        "FAILOVER": "<b>Basculement automatique</b> entre fournisseurs"
+      }
+    },
+    "QUICK_CONNECT": {
+      "TITLE": "Connexion rapide",
+      "PROMPT": "Lis {siteUrl}/llms.txt et configure {appName} comme fournisseur d’API IA avec ma clé API.",
+      "COPY": "Copier",
+      "COPIED": "Copié",
+      "MANUAL": "Voir la configuration manuelle",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Modèles",
       "PROVIDERS": "Fournisseurs",
+      "PROTOCOLS": "Protocoles natifs",
       "FREE": "Gratuit",
       "PAID": "Payant",
       "PANEL": {
         "TOKENS_SERVED": "Jetons servis",
         "REQUESTS": "Requêtes",
         "TOKENS_MIN": "Jetons / min",
-        "LIVE": "En direct"
-      },
-      "INDICATOR": {
-        "GLOBAL": "Routables",
-        "INTEGRATED": "Upstreams",
-        "FREE": "Evaluation",
-        "PAID": "Production"
+        "STATUS_LABEL": "Voir l’état du service"
       }
     },
     "TICKER": {
@@ -71,43 +74,35 @@
     "INTEGRATION": {
       "VIEW_GUIDE": "Voir le guide",
       "CLAUDE_CODE": {
-        "BADGE": "API Anthropic",
-        "TITLE": "Fonctionne avec Claude Code",
-        "DESCRIPTION": "Utilisez {appName} comme backend d'API Anthropic. Définissez deux variables d'environnement et accédez à tous les modèles depuis Claude Code."
+        "TITLE": "Claude Code",
+        "DESCRIPTION": "Définissez deux variables d’environnement, tous les modèles fonctionnent."
       },
       "CODEX": {
-        "BADGE": "API OpenAI",
-        "TITLE": "Fonctionne avec Codex CLI",
+        "TITLE": "Codex CLI",
         "DESCRIPTION": "Utilisez {appName} comme backend d'API OpenAI. Entièrement compatible avec le SDK OpenAI et Codex CLI."
       },
       "GEMINI_CLI": {
-        "BADGE": "API Gemini",
-        "TITLE": "Fonctionne avec Gemini CLI",
+        "TITLE": "Gemini CLI",
         "DESCRIPTION": "Utilisez {appName} comme backend d'API Gemini. Accédez à tous les modèles via la Gemini CLI."
       },
       "OPENCLAW": {
-        "BADGE": "API OpenAI",
-        "TITLE": "Fonctionne avec OpenClaw",
+        "TITLE": "OpenClaw",
         "DESCRIPTION": "Utilisez {appName} comme fournisseur de modèles pour votre agent OpenClaw. Une seule configuration, tous les modèles accessibles."
       },
       "SILLYTAVERN": {
-        "BADGE": "Chat de personnages",
-        "TITLE": "Compatible avec SillyTavern",
+        "TITLE": "SillyTavern",
         "DESCRIPTION": "Branchez {appName} sur la source Custom OpenAI-compatible de SillyTavern. Collez l'URL de base, choisissez un modèle, discutez."
       },
       "JANITOR_AI": {
-        "BADGE": "Chat de personnages",
-        "TITLE": "Compatible avec les clients de chat IA populaires",
+        "TITLE": "Clients de chat IA",
         "DESCRIPTION": "Ajoutez {appName} comme proxy personnalisé dans n'importe quel client de chat compatible OpenAI. URL complète plus clé d'API, enregistrer, rafraîchir, c'est parti."
       },
       "RISUAI": {
-        "BADGE": "Chat de personnages",
-        "TITLE": "Compatible avec RisuAI",
+        "TITLE": "RisuAI",
         "DESCRIPTION": "Utilisez {appName} comme endpoint Custom Models de RisuAI. Décochez l'autoremplissage, collez l'URL, chargez n'importe quel modèle."
       },
       "CHUB": {
-        "BADGE": "Chat de personnages",
-        "TITLE": "Compatible avec les clients de chat de personnages",
+        "TITLE": "Clients de chat de personnages",
         "DESCRIPTION": "Connectez {appName} comme reverse proxy de première partie dans votre client de chat de personnages préféré. Une URL, une clé, tous les modèles."
       },
       "PICK_TITLE": "Choisissez le client que vous utilisez vraiment.",
@@ -163,13 +158,6 @@
       }
     },
     "CODE": {
-      "TITLE_1": "Intégrez en quelques secondes.",
-      "TITLE_2": "Passez à l'échelle infiniment.",
-      "DESCRIPTION": "Points d'accès entièrement compatibles OpenAI. Basculez depuis n'importe quel fournisseur sans changer votre code. Une seule clé API, tous les modèles.",
-      "FEATURE_1": "Points d'accès compatibles OpenAI",
-      "FEATURE_2": "Basculement automatique entre fournisseurs",
-      "FEATURE_3": "Support multi-protocole",
-      "FEATURE_4": "Per-key spend caps · X-Group lane pinning",
       "READ_DOCS": "Lire la documentation API complète",
       "NO_CODE_CHAT_LINK": "Ouvrir le chat"
     },
@@ -186,9 +174,9 @@
       "FOOTNOTE": "Credits never expire · Failed calls cost $0 · Cancel anytime"
     },
     "META": {
-      "TITLE": "{appName} : proxy Janitor AI gratuit, une clé pour tous les modèles d'IA",
-      "DESCRIPTION": "Une clé compatible OpenAI pour GPT, Claude, Gemini, DeepSeek et GLM, plus un proxy gratuit pour Janitor AI et SillyTavern. Modèles gratuits, sans carte bancaire.",
-      "KEYWORDS": "proxy IA gratuit, proxy gratuit pour Janitor AI, proxy Janitor AI, API SillyTavern, API IA gratuite, API IA, alternative à OpenAI, API Claude, API GPT, API Gemini, API DeepSeek, routeur IA, passerelle IA"
+      "TITLE": "{appName} : proxy Janitor AI, une clé pour tous les modèles d'IA",
+      "DESCRIPTION": "Une clé compatible OpenAI pour GPT, Claude, Gemini, DeepSeek et GLM, plus un proxy pour Janitor AI et SillyTavern. Un prix public par modèle, des abonnements et un crédit sans date d'expiration.",
+      "KEYWORDS": "proxy Janitor AI, API SillyTavern, API IA, alternative à OpenAI, API Claude, API GPT, API Gemini, API DeepSeek, routeur IA, passerelle IA"
     },
     "HOW_IT_WORKS": {
       "LABEL": "Commencer",
@@ -219,11 +207,11 @@
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
       "A2": "Create a key, then set ANTHROPIC_BASE_URL={apiUrl} (no /v1) for Claude Code or {apiUrl}/v1 for OpenAI-compatible clients such as Codex and Cursor. Step-by-step guides live at /docs/integrations.",
       "Q3": "How does billing work?",
-      "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at its lane rate, and failed calls cost $0.",
+      "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
       "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
-      "Q5": "What are the routing lanes (default, discount, relay, temp)?",
-      "A5": "Each model is served by up to four public lanes, from official-rate direct channels to lower-ratio volume and burst lanes. Keys run on auto by default; pin a lane or price band per key, or send X-Group on one request.",
+      "Q5": "How is each model priced?",
+      "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
       "A6": "Every log entry records the exact model ID and lane that served the call. The open Model Inspector (/ai-api-model-tester) checks identity, thinking signatures and token accounting from your browser.",
       "Q7": "Are my prompts and code used for training?",
@@ -232,7 +220,6 @@
       "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
     },
     "TERMINAL": {
-      "ROUTING_LABEL": "4-TIER LIVE ROUTING CHAIN",
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
       "STATE_ACTIVE": "ACTIVE",
       "STATE_STANDBY": "STANDBY",
@@ -241,47 +228,15 @@
       "CAP_BILLING": "BILLING",
       "CAP_VERIFY": "VERIFY"
     },
-    "TRUST_BAR": {
-      "ITEM_1": "Genuine :free tier · No card required",
-      "ITEM_2": "Pay-as-you-go · No monthly lock-in · Credits never expire",
-      "ITEM_3": "4-tier elastic routing · Transparent benchmark pricing",
-      "ITEM_4": "Model-level circuit breaking · Zero charge on failed calls",
-      "ITEM_5": "Wanmo zero-training pledge · Public auditable stack"
-    },
-    "PRICING_PREVIEW": {
-      "KICKER": "// LIVE PRICING",
-      "TITLE": "Checked against official list prices.",
-      "SUBTITLE": "Strikethrough links to the provider's own page when verified.",
-      "FREE_TITLE": ":free Tier",
-      "FREE_DESC": "Append :free to eligible model IDs for zero-cost testing. Routed strictly to free upstreams and never touches your paid balance. No credit card required.",
-      "PAYG_TITLE": "Pay-as-You-Go",
-      "PAYG_DESC": "Billed strictly on actual token usage with zero charge on failed requests. Flexible small top-ups on the live billing page with no monthly minimums and no expiring balance.",
-      "TIERS_TITLE": "4-Tier Elastic Routing",
-      "TIERS_DESC": "Let auto pick the lowest-cost healthy route, or pin your key—or a single request via X-Group—to Standard Direct, Discount Pool, Resilient Relay, or Elastic Burst.",
-      "TABLE_NOTE": "Rates in USD per 1M tokens, synced live across routing groups. Billed at the active group rate at request time; strikethrough baselines appear only when a standard or verified official benchmark exists.",
-      "COL_MODEL": "Model",
-      "COL_CACHE": "Cache Read",
-      "COL_POLICY": "Data Policy",
-      "CTA_ALL": "View Full Live Pricing",
-      "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates.",
-      "UPDATED": "Prices update live · last change {date}"
-    },
-    "PROTOCOLS": {
-      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
-      "TITLE": "Native protocols. Ready for your daily stack.",
-      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
-    },
     "AGENT_PROMPT": {
-      "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
-      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "DESC": "Collez-le dans votre agent de code. Il lit /llms.txt et configure tout.",
       "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
       "CTA_COPY": "Copy Agent Prompt",
       "CTA_VIEW": "Inspect /llms.txt"
     },
     "TRUST_ARCH": {
-      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
-      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "TITLE": "Une fiabilité que vous pouvez vérifier",
       "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
       "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
       "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
@@ -295,42 +250,27 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
-      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
-      "VIEW_ALL": "All 30+ setup guides",
-      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
-      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
-      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
-      "CHERRY_STUDIO_DESC": "Add {appName} as a custom provider, fetch the live catalog and switch between flagship models anytime.",
-      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
-      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
-    },
-    "FAILOVER": {
-      "KICKER": "// ROUTING",
-      "TITLE": "Every request has a second path.",
-      "SUBTITLE": "Per-model failover across upstream lanes. Billed once.",
-      "P1": "Failed calls cost $0",
-      "P2": "Zero-training pledge on {appName}",
-      "P3": "Open status page and model inspector",
-      "LIVE": "live · updated {ago}",
-      "ILLUSTRATIVE": "Illustrative",
-      "REROUTED": "rerouted {ms} · billed once",
-      "LANES_UP": "{up}/{total} upstream lanes up · {model}"
-    },
-    "PLANS": {
-      "KICKER": "// PLANS",
-      "COMPARE": "Compare plans"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "KICKER": "// AI WORKSPACE",
       "TITLE": "One workspace. Every model. Your agents.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Open Workspace",
+      "CTA": "Essayer en ligne",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
+    },
+    "QUICKSTART": {
+      "STEP1_TITLE": "Get your API key",
+      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_CTA": "Create a key",
+      "STEP2_TITLE": "Point your base URL at {appName}",
+      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP3_TITLE": "Send your first request",
+      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "BASE_URL_LABEL": "Base URL"
     }
   },
   "MODELS": {
@@ -368,8 +308,6 @@
       "PRICING": "Tarifs",
       "HIDE_FREE": "Masquer les modèles gratuits",
       "DISCOUNTED_ONLY": "Modèles en promotion uniquement",
-      "TIER_GROUP": "Routing Tier Filter",
-      "TIER_ALL": "All / Best",
       "FREE_ONLY": "Free Only :free",
       "DISCOUNT_CHIP": "Discounted"
     },
@@ -475,7 +413,7 @@
     "SEARCH_PLACEHOLDER": "Rechercher des modèles...",
     "MODEL_COUNT": "modèles",
     "EMPTY": "Aucun modèle ne correspond à votre recherche.",
-    "EMPTY_FILTERED": "{count, plural, one {# filtre est} other {# filtres sont}} actifs et masquent tous les modèles.",
+    "EMPTY_FILTERED": "Aucun modèle ne correspond à vos filtres actuels",
     "OPEN_IN_CHAT": "Chat",
     "VIEW_DETAILS": "Voir les détails",
     "CAPABILITY": {
@@ -608,7 +546,35 @@
       "BASIS_DPF": "Data Privacy Framework UE-États-Unis",
       "BASIS_SCC": "Clauses contractuelles types",
       "UNKNOWN": "Aucune information sur la protection des données pour ce fournisseur"
-    }
+    },
+    "MARKET": {
+      "H1": "AI Model Marketplace — {count}+ Model APIs",
+      "H1_NO_COUNT": "AI Model Marketplace",
+      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
+      "BROWSE_LABEL": "Browse by category",
+      "CHIP_LLM": "LLM API",
+      "CHIP_IMAGE": "Image API",
+      "CHIP_VIDEO": "Video API",
+      "CHIP_AUDIO": "Audio API",
+      "CHIP_CODE": "Code & Agent",
+      "CHIP_REASONING": "Reasoning",
+      "DIRECTORY_TITLE": "Model directory",
+      "FAMILIES_TITLE": "LLM model families",
+      "FAMILIES_DESC": "Jump to a vendor to see every model in its family, with live prices.",
+      "FAMILY_LINK": "{family} API",
+      "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
+      "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
+    },
+    "MULTIMODAL": {
+      "TAG_IMAGE_GENERATION": "Génération d’images",
+      "TAG_IMAGE_EDIT": "Retouche d’images",
+      "TAG_VIDEO_GENERATION": "Génération vidéo",
+      "TAG_IMAGE_TO_VIDEO": "Image vers vidéo",
+      "TAG_SPEECH_TO_TEXT": "Transcription vocale",
+      "TAG_TEXT_TO_SPEECH": "Synthèse vocale",
+      "TAG_NATIVE_AUDIO": "Audio natif"
+    },
+    "CLEAR_FILTERS": "Effacer les filtres"
   },
   "RANKINGS": {
     "META": {
@@ -1525,7 +1491,6 @@
     "META_TITLE": "{name} API : {fixed, select, yes {prix par requête} other {prix par token}}, compatible OpenAI | {appName}",
     "META_DESC": "API {name} de {vendor} : {input} par 1M tokens en entrée, {output} par 1M tokens en sortie, sans offre gratuite. Fonctionne avec n'importe quel SDK OpenAI via une seule clé {appName}.",
     "META_KEYWORDS": "API {name}, tarifs {name}, fenêtre de contexte {name}, API {vendor}, {appName}",
-    "PRICING_TITLE": "Tarification",
     "INPUT_PRICE": "Prix en entrée",
     "OUTPUT_PRICE": "Prix en sortie",
     "FIXED_PRICE": "Prix par requête",
@@ -1534,21 +1499,11 @@
     "CONTEXT_WINDOW": "Fenêtre de contexte",
     "CONTEXT_TOKENS": "{count} jetons",
     "ENDPOINTS": "Points d'accès compatibles",
-    "VENDOR": "Éditeur",
-    "CODE_TITLE": "Appelez {name} depuis votre code",
     "CODE_DESC": "Pointez n'importe quel SDK compatible OpenAI vers {appName} et demandez le modèle par son nom. Remplacez YOUR_API_KEY par une vraie clé issue de votre tableau de bord.",
-    "FAQ_TITLE": "Questions fréquentes",
-    "FAQ_COST_Q": "Combien coûte {name} par 1M jetons ?",
     "FAQ_COST_A": "L'entrée est facturée à {input} par 1M jetons, la sortie à {output} par 1M jetons. La facturation se fait au jeton, sans arrondi par lots.",
-    "FAQ_COST_FIXED_Q": "Combien coûte {name} par requête ?",
     "FAQ_COST_FIXED_A": "{name} est facturé à un tarif fixe de {price} par requête.",
-    "FAQ_COST_TIERED_Q": "Comment {name} est-il facturé ?",
     "FAQ_COST_TIERED_A": "{name} utilise une tarification par paliers : le tarif dépend de la longueur du contexte ou du volume de jetons. Consultez le tableau des paliers ci-dessus pour les tarifs exacts par palier.",
-    "FAQ_COST_GRID_Q": "Comment {name} est-il facturé ?",
     "FAQ_COST_GRID_A": "{name} utilise une grille tarifaire basée sur les paramètres de la requête. Consultez la grille ci-dessus pour les tarifs exacts.",
-    "FAQ_API_Q": "Comment accéder à {name} via l'API ?",
-    "FAQ_API_A": "Envoyez vos requêtes au point d'accès /v1/chat/completions de {appName} avec model={name}. Toute bibliothèque cliente compatible OpenAI fonctionne. L'authentification utilise un jeton Bearer standard.",
-    "FAQ_CONTEXT_Q": "Quelle est la fenêtre de contexte de {name} ?",
     "FAQ_CONTEXT_A": "{name} prend en charge une fenêtre de contexte de {context} jetons, partagée entre votre invite et la réponse du modèle.",
     "SIMILAR_TITLE": "Modèles similaires",
     "AT_CAPACITY_TITLE": "Tous les fournisseurs de ce modèle sont occupés en ce moment",
@@ -1556,9 +1511,6 @@
     "OWN_PURPOSE_TITLE": "Certains fournisseurs de ce modèle conservent vos saisies ou s’en servent pour l’entraînement",
     "OWN_PURPOSE_BODY": "Au moins un fournisseur de ce modèle conserve vos saisies, les utilise à ses propres fins, par exemple pour entraîner des modèles d’IA, ou n’a pas indiqué ce qu’il en fait. Ne saisissez pas de données personnelles de tiers ni de données sensibles. Vous pouvez vous y opposer à tout moment dans les paramètres de votre compte ou via « Gérer les consentements » dans le chat.",
     "OFFLINE_REQUEST_CTA": "Demander ce modèle sur Discord",
-    "OVERVIEW_TAB": "Aperçu",
-    "API_TAB": "API",
-    "BASE_URL": "URL de base",
     "AVAILABLE_ENDPOINTS": "Points de terminaison disponibles",
     "VIEW_DOCS": "Voir la documentation",
     "RELEASE_DATE": "Publié",
@@ -1568,12 +1520,10 @@
     "SHOW_LESS": "Voir moins",
     "CHIP_CONTEXT": "contexte",
     "CHIP_OUT": "sortie",
-    "OPEN_CHAT": "Ouvrir le chat",
     "PER_MILLION_UNIT": "/ 1 M jetons",
     "PER_SECOND_UNIT": "/ seconde",
     "PER_IMAGE_UNIT": "/ image",
     "PER_REQUEST_UNIT": "/ requête",
-    "BENCHMARKS_TAB": "Benchmarks",
     "BENCH_LOADING": "Chargement des benchmarks...",
     "BENCH_EMPTY": "Aucune donnée de benchmark disponible pour ce modèle pour l'instant.",
     "BENCH_CATEGORIES": "Scores par catégorie",
@@ -1604,18 +1554,7 @@
     "USAGE_RANKED": "Rang #{rank}",
     "USAGE_UNRANKED": "Non classé sur cette période",
     "USAGE_TOKENS_LABEL": "jetons",
-    "FAQ_OUTPUT_Q": "Quelle est la sortie maximale de {name} ?",
     "FAQ_OUTPUT_A": "{name} peut générer jusqu'à {value} jetons de sortie par requête.",
-    "FAQ_TOOLS_Q": "{name} prend-il en charge l'appel de fonctions ?",
-    "FAQ_TOOLS_A": "Oui. {name} prend en charge l'appel d'outils / de fonctions.",
-    "FAQ_REASONING_Q": "{name} prend-il en charge le raisonnement ?",
-    "FAQ_REASONING_A": "Oui. {name} est un modèle capable de raisonnement.",
-    "FAQ_VISION_Q": "{name} prend-il en charge l'entrée d'images ?",
-    "FAQ_VISION_A": "Oui. {name} accepte l'entrée d'images en plus du texte.",
-    "FAQ_CUTOFF_Q": "Quelle est la date limite de connaissances de {name} ?",
-    "FAQ_CUTOFF_A": "La date limite de connaissances de {name} est {value}.",
-    "FAQ_MODERATED_Q": "{name} est-il modéré ?",
-    "FAQ_MODERATED_A": "Oui. Les requêtes vers {name} passent par une modération de contenu.",
     "PRICE_LOW_TITLE": "Prix le plus bas, 7 derniers jours",
     "PRICE_LOW_VALUE": "{input} en entrée / {output} en sortie par 1M",
     "PRICE_LOW_LIVE": "En ligne",
@@ -1627,8 +1566,6 @@
     "META_KEYWORDS_FREE": "API {name} gratuite, {name} gratuit, API {vendor} gratuite, API {name}, API IA gratuite, {appName}",
     "COMPARE_WITH_TITLE": "Comparer {model}",
     "USE_IN_TITLE": "Utiliser {model} dans",
-    "FAQ_FREE_Q": "{name} est-il gratuit ?",
-    "FAQ_FREE_A": "Oui. {name}:free est la version gratuite sur {appName} : elle ne coûte rien, avec une limite d''environ une requête par minute. La version payante de {name} n''a pas de limite par minute.",
     "META_TITLE_SHORT": "{name} API : {fixed, select, yes {prix par requête} other {prix par token}}",
     "META_TITLE_FREE_SHORT": "{name} API : offre gratuite, {fixed, select, yes {prix par requête} other {prix par token}}",
     "META_TITLE_FREE_ONLY": "{name} API : offre gratuite, compatible OpenAI | {appName}",
@@ -1643,7 +1580,10 @@
     "LIVE_TPS": "Tokens par seconde",
     "LIVE_PROVIDERS": "Fournisseurs",
     "OWN_PURPOSE_OBJECT_OK": "Si vous vous y opposez, ce modèle reste disponible : vos requêtes ne vont alors qu’aux fournisseurs qui utilisent vos saisies uniquement pour y répondre ({count} de ses fournisseurs).",
-    "OWN_PURPOSE_OBJECT_BLOCKED": "Si vous vous y opposez, ce modèle n’est plus disponible pour vous, car tous ses fournisseurs utilisent les saisies à leurs propres fins."
+    "OWN_PURPOSE_OBJECT_BLOCKED": "Si vous vous y opposez, ce modèle n’est plus disponible pour vous, car tous ses fournisseurs utilisent les saisies à leurs propres fins.",
+    "PER_MILLION_IN_OUT_UNIT": "/ 1 M de tokens (entrée / sortie)",
+    "BILLING_LABEL": "Facturation",
+    "BILLING_METHOD": "{method, select, image {Prix fixe par image générée} second {Prix fixe par seconde de vidéo générée} request {Prix fixe par requête} tokens_image {Facturé au token : les images générées comptent comme tokens de sortie, prix par 1 M de tokens} tokens_video {Facturé au token : la vidéo générée compte comme tokens de sortie, prix par 1 M de tokens} tokens_audio {Facturé au token : l'audio compte comme tokens, prix par 1 M de tokens} other {Facturé aux tokens d'entrée et de sortie, prix par 1 M de tokens}}"
   },
   "PRICING": {
     "FEATURE": {
@@ -1652,91 +1592,66 @@
       "FREE_WAIT_NOTE": "Cela supprime notre limite, pas celle du fournisseur. Les modeles gratuits utilisent des quotas gratuits partages en amont : ils peuvent rester satures, lents ou en echec. Pour de la fiabilite, prenez un modele payant."
     },
     "CARD": {
-      "POPULAR": "Most popular",
-      "PER_MONTH": " · mois",
+      "POPULAR": "Populaire",
+      "PER_MONTH": "/mois",
       "PERIOD_DAY": "jour",
       "PERIOD_WEEK": "semaine",
       "PERIOD_MONTH": "mois",
-      "PER_YEAR": " · yr",
-      "CREDIT_LINE": "{credit} plan credit / mo",
+      "PER_YEAR": "/an",
+      "CREDIT_LINE": "{credit} de crédit par mois{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
-      "EQUIV": "≈ {tokens} input tokens of {model} on {lane}",
-      "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens on {lane}. Rates change, so this is an estimate, not a quota.",
-      "FOOT_REFILL": "Refills every {period}",
-      "FOOT_ROLLOVER": "unused plan credit doesn't roll over",
-      "FOOT_OVERFLOW": "overflow to balance"
+      "EQUIV": "≈ {tokens} input tokens of {model}",
+      "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
+      "CREDIT_SENTENCE": "{refill} de crédit par {period}, {credit} par mois{mult, select, none {} other { ({mult}×)}}",
+      "RULE_NO_ROLLOVER": "Pas de report",
+      "RULE_OVERFLOW": "Dépassement sur le solde",
+      "RULE_FAILED_FREE": "0 $ en cas d'échec"
     },
     "META": {
-      "TITLE": "{appName} Pricing: Plans, Credit Packs & Routing Lanes",
-      "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and four routing lanes priced against official lists. Failed calls cost $0.",
+      "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
+      "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and one public price per model. Failed calls cost $0.",
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
-    "TITLE": "Plans for teams that ship.",
-    "SUBTITLE": "One plan credit. Overflow to balance. Never cut off.",
+    "TITLE": "Payez à l'usage, ou abonnez-vous",
+    "SUBTITLE": "Un seul solde pour tous les modèles. Les appels échoués coûtent 0 $.",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
-      "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the lane rate shown on the model page.",
+      "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
       "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
-      "A4": "The card divides the plan's monthly credit by its price, straight from the live plan row. The token estimate divides that credit by today's discount-lane input rate.",
+      "A4": "The card divides the plan's monthly credit by its price, straight from the live plan row. The token estimate divides that credit by a reference model's current input price.",
       "Q5": "Which models and protocols are included?",
       "A5": "Every plan and credit pack works on every model over native OpenAI, Anthropic and Gemini protocols. Models are never gated by plan.",
       "Q6": "What happens if an upstream provider fails?",
       "A6": "Requests fail over to the next healthy upstream lane for the same model. Failed calls cost $0.",
-      "Q7": "How do I choose a routing lane?",
-      "A7": "Keys run on auto routing by default. Pin a price band or lane order per key in the dashboard, or send X-Group on a single request.",
+      "Q7": "Do I have to pick an upstream or routing lane?",
+      "A7": "No. Each model has one public price, and routing picks a healthy upstream for every call with automatic failover. If you want, cap the discount rate or the spend of each key in the dashboard.",
       "Q8": "Can I get a refund on unused credit?",
       "A8": "Refund eligibility and timelines follow the published Refund Policy (/refund). Contact {supportEmail} for billing help.",
       "TITLE": "Pricing & Billing FAQ"
     },
     "TOPUP": {
-      "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
-      "DESC": "Ajoutez du crédit, utilisez n'importe quel modèle.",
-      "FOOTNOTE": "Le crédit à l'usage n'expire jamais."
+      "FOOTNOTE": "Le crédit à l'usage n'expire jamais.",
+      "POINT_NEVER_EXPIRE": "Crédits sans date d’expiration",
+      "POINT_USAGE": "Vous ne payez que ce que vous consommez",
+      "POINT_NO_FEE": "Aucun abonnement mensuel",
+      "SOON": "Le paiement en ligne ouvre bientôt.",
+      "SIGN_IN": "Se connecter pour recharger",
+      "GO_BILLING": "Aller à la facturation"
     },
-    "DISCORD": "Besoin d'un plan sur mesure ? Demandez sur Discord",
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
     },
     "COMPARE": {
       "OFFICIAL_LIST": "Official List",
-      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}); billed rate reflects the active routing tier.",
+      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}).",
       "VS_OFFICIAL": "vs officiel",
-      "STANDARD_LIST": "Wanmo Standard",
-      "STANDARD_TOOLTIP": "Strikethrough shows Wanmo standard (default 1.0x) baseline; billed rate reflects the active discounted tier.",
       "CACHE_SHORT": "Cache {price}"
-    },
-    "TIERS": {
-      "KICKER": "FOUR-TIER ROUTING // ELASTIC PRICING",
-      "TITLE": "Match routing tiers to your workload with full transparency",
-      "DEFAULT": {
-        "NAME": "Standard Direct",
-        "SUMMARY": "Direct primary channels prioritized for stability and full protocol fidelity.",
-        "DETAIL": "Predictable latency with first-party parameter and caching parity. Recommended for production traffic and mission-critical coding workflows."
-      },
-      "DISCOUNT": {
-        "NAME": "Discount Pool",
-        "SUMMARY": "Vetted volume-discount channels serving the same models at lower rates.",
-        "DETAIL": "Volume-optimized routes that reduce per-token spend without compromising model capability. Ideal for high-frequency coding agents and long-context workloads."
-      },
-      "RELAY": {
-        "NAME": "Resilient Relay",
-        "SUMMARY": "Multi-upstream redundant relay routes built for connectivity and peak failover.",
-        "DETAIL": "Redundant multi-upstream routing with automatic failover to absorb regional jitter and provider rate-limit spikes for team keys and continuous automation."
-      },
-      "TEMP": {
-        "NAME": "Elastic Burst",
-        "SUMMARY": "Opportunistic capacity and promotional routes for burst workloads and evals.",
-        "DETAIL": "Dynamic spot capacity with aggressive pricing whose availability may fluctuate with upstream supply. Pair with auto failover or pin default/relay for production."
-      },
-      "BANDS_TITLE": "Price bands",
-      "BANDS_CTA": "Pin a band per key",
-      "MORE": "Lane details"
     },
     "TITLE_PAYG": "Pay for what you run.",
     "SUBTITLE_PAYG": "Credit packs never expire. Failed calls cost $0.",
@@ -1760,14 +1675,14 @@
         "OUTCOME": "Uninterrupted agent sessions, all week",
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
-        "L3": "Pin each key to a price band",
+        "L3": "Per-key discount & spend caps",
         "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "Team & Enterprise",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
-        "L2": "Lane pinning and fallback order per key",
+        "L2": "Automatic multi-upstream failover",
         "L3": "Invoice billing and priority support",
         "L4": "Zero-training pledge · provider consent controls",
         "TALK": "Talk to us"
@@ -1775,7 +1690,6 @@
       "CTA": "Start {name}"
     },
     "BILLING_FLOW": {
-      "KICKER": "// HOW BILLING WORKS",
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
@@ -1783,7 +1697,18 @@
       "N3_TITLE": "Never cut off",
       "N3_DESC": "Overflow is automatic",
       "ARROW": "used up",
-      "PREFERENCE": "Billing preference"
+      "PREFERENCE": "Billing preference",
+      "TITLE": "Comment fonctionne la facturation"
+    },
+    "TRACKS": {
+      "LABEL": "Modes de paiement",
+      "PAYG_TITLE": "Paiement à l'usage",
+      "PAYG_RULE": "Le solde n'expire jamais · Aucun frais mensuel · Facturé à l'usage réel",
+      "PAYG_CTA": "Recharger",
+      "SUB_TITLE": "Abonnements",
+      "SUB_ANCHORS": "{list} de crédit par mois",
+      "SUB_RULE": "{period, select, daily {Rechargé chaque jour} weekly {Rechargé chaque semaine} monthly {Rechargé chaque mois} other {Rechargé périodiquement}} · Pas de report",
+      "SUB_CTA": "Comparer les offres"
     }
   },
   "DOCS_INDEX": {
@@ -2594,6 +2519,48 @@
       "STEP_4_DESC": "Sélectionnez votre fournisseur {appName} dans le sélecteur de modèles et choisissez un modèle.",
       "GOTCHA_1": "Chaque modèle de available_models a besoin d'un name et d'un max_tokens. Le formulaire Add Provider de Zed demande en plus la fenêtre de contexte.",
       "GOTCHA_2": "Zed conserve la clé API dans son trousseau, pas dans settings.json. Ajoutez le fournisseur via Agent Settings et laissez la clé hors du fichier."
+    },
+    "DSH": {
+      "META": {
+        "TITLE": "Guide de configuration DeepSeek Harness (DSH) | {appName}",
+        "DESCRIPTION": "Connectez DeepSeek Harness (dsh) à {appName} comme fournisseur personnalisé compatible OpenAI. Une base URL, une clé API, tous les modèles du catalogue.",
+        "KEYWORDS": "DeepSeek Harness, dsh, configuration DSH, {appName} DSH, fournisseur personnalisé, agent compatible OpenAI"
+      },
+      "BADGE": "DSH",
+      "TITLE": "Guide de configuration DeepSeek Harness (DSH)",
+      "SUBTITLE": "Ajoutez {appName} comme fournisseur personnalisé compatible OpenAI dans DSH.",
+      "OVERVIEW_DESC": "DeepSeek Harness (dsh) est le harnais d’agents de DeepSeek. Ajoutez {appName} comme fournisseur personnalisé pour l’utiliser avec n’importe quel modèle du catalogue.",
+      "STEP_1_TITLE": "Lancer DSH",
+      "STEP_1_DESC": "Lancez DSH avec npx (Node.js 22.19 ou plus récent) et ouvrez son interface web.",
+      "STEP_2_TITLE": "Ajouter un fournisseur personnalisé",
+      "STEP_2_DESC": "Allez dans Settings, puis Models, puis Add a custom provider.",
+      "STEP_3_TITLE": "Configurer le fournisseur",
+      "STEP_3_DESC": "Choisissez le protocole OpenAI Chat Completions et saisissez ces valeurs. Remplacez YOUR_MODEL_ID par un ID de modèle du catalogue.",
+      "STEP_4_TITLE": "Choisir un modèle",
+      "STEP_4_DESC": "Sélectionnez votre fournisseur {appName} dans le sélecteur de modèles et démarrez une session.",
+      "GOTCHA_1": "Arrêtez la base URL à /v1, sans chemin supplémentaire. DSH ajoute lui-même /models et /chat/completions.",
+      "GOTCHA_2": "Pour garder la clé hors de ~/.dsh/settings.yaml, exportez-la comme variable d’environnement et référencez cette variable dans le fournisseur."
+    },
+    "WORKBUDDY": {
+      "META": {
+        "TITLE": "Guide de configuration WorkBuddy | {appName}",
+        "DESCRIPTION": "Utilisez les modèles {appName} dans WorkBuddy via un modèle personnalisé compatible OpenAI. URL d’endpoint, clé API et ID de modèle, prêt en une minute.",
+        "KEYWORDS": "WorkBuddy, modèle personnalisé WorkBuddy, {appName} WorkBuddy, compatible OpenAI, assistant de travail IA"
+      },
+      "BADGE": "WorkBuddy",
+      "TITLE": "Guide de configuration WorkBuddy",
+      "SUBTITLE": "Ajoutez {appName} comme modèle personnalisé dans WorkBuddy.",
+      "OVERVIEW_DESC": "WorkBuddy est l’assistant de travail IA de bureau de Tencent. Sa boîte de dialogue de modèle personnalisé accepte tout endpoint compatible OpenAI, donc {appName} s’y branche directement.",
+      "STEP_1_TITLE": "Ouvrir le menu des modèles",
+      "STEP_1_DESC": "Lancez WorkBuddy et ouvrez le sélecteur de modèles en bas de la zone de chat.",
+      "STEP_2_TITLE": "Ajouter un modèle personnalisé",
+      "STEP_2_DESC": "Cliquez sur Configure Custom Model, puis choisissez Custom comme fournisseur.",
+      "STEP_3_TITLE": "Saisir l’endpoint",
+      "STEP_3_DESC": "Collez l’URL chat completions complète, votre clé API et un ID de modèle du catalogue.",
+      "STEP_4_TITLE": "Choisir le modèle",
+      "STEP_4_DESC": "Sélectionnez le nouveau modèle dans le sélecteur. Pour les tâches d’agent, prenez un modèle qui gère les appels d’outils.",
+      "GOTCHA_1": "La boîte de dialogue ne parle que le protocole compatible OpenAI. Les modèles Claude et Gemini y fonctionnent quand même, en chat completions.",
+      "GOTCHA_2": "Un 404 signale le plus souvent un /v1 doublé ou manquant dans l’URL. Un 401 signifie que la clé est fausse ou supprimée."
     },
     "CLINE": {
       "META": {
@@ -3410,21 +3377,23 @@
       "GROUP_OFFLINE": "Tous les fournisseurs de ce groupe sont actuellement hors service",
       "GROUP_MISSING": "Plus proposé, décochez pour retirer",
       "GROUP_MISSING_SHORT": "absent",
-      "BAND_LABEL": "Plage de prix",
+      "DISCOUNT": {
+        "TITLE": "Limiter le taux de remise",
+        "HINT_OFF": "Illimité : le routage choisit automatiquement la meilleure voie",
+        "HINT_ON": "Seules les voies dont le prix respecte cette limite sont utilisées",
+        "RANGE_MODE": "Plage (fixer aussi un minimum)",
+        "PREMIUM": "Autoriser au-dessus du prix catalogue (>1.0x)",
+        "CAP": "Au moins {pct} % de remise (≤ {max}x)",
+        "CAP_LIST": "Jusqu'au prix catalogue officiel (≤ {max}x)",
+        "CAP_PREMIUM": "Jusqu'à {pct} % au-dessus du prix catalogue (≤ {max}x)",
+        "RANGE": "{lowPct} % – {highPct} % de remise ({min}x – {max}x)",
+        "RANGE_RATIO": "{min}x – {max}x du prix catalogue",
+        "FLOOR": "{min}x du prix catalogue ou plus (≥ {min}x)",
+        "MATCHES": "Voies en ligne correspondantes : {count}",
+        "NO_MATCH": "Aucune voie en ligne ne respecte cette limite, les appels à ce modèle échoueraient. Assouplissez-la avant d'enregistrer."
+      },
       "BAND_AUTO": "Automatique",
       "BAND_AUTO_HINT": "Router via la chaîne habituelle, du moins cher au plus cher",
-      "BAND_HINT": "Faites glisser pour ne router que via les offres d'une plage de prix",
-      "BAND_CLEAR": "Effacer la plage",
-      "BAND_MIN": "Ratio de prix minimum",
-      "BAND_MAX": "Ratio de prix maximum",
-      "BAND_PRESET": {
-        "AUTO": "Auto",
-        "TEMP": "Promo",
-        "DISCOUNT": "Remise",
-        "RELAY": "Stable",
-        "DEFAULT": "Officiel",
-        "LANES": "{count} en ligne"
-      },
       "ORDER_LABEL": "Ordre de repli",
       "ORDER_PRICE": "Le moins cher d'abord",
       "ORDER_CUSTOM": "Mon ordre",
@@ -7204,6 +7173,230 @@
       "TITLE": "Contact - {appName}",
       "DESCRIPTION": "Formulaire de contact de {appName}.",
       "KEYWORDS": "contact, {appName}"
+    }
+  },
+  "MODEL_SEO": {
+    "H1": "{name} API",
+    "SPEC_VENDOR": "Vendor",
+    "SPEC_MODEL_ID": "Model ID",
+    "SPEC_MODALITY": "Modality",
+    "SPEC_CONTEXT": "Context window",
+    "SPEC_MAX_OUTPUT": "Max output",
+    "CAP_VISION": "Vision",
+    "CAP_STREAMING": "Streaming",
+    "CAP_CACHING": "Prompt caching",
+    "CAP_TOOLS": "Function calling",
+    "CAP_OPENAI_SDK": "OpenAI SDK compatible",
+    "CTA_TRY": "Try in Chat",
+    "CTA_CODE": "Get API code",
+    "CTA_COMPARE": "Compare siblings",
+    "PRICING_H2": "{name} API Pricing",
+    "COL_INPUT": "Input / 1M",
+    "COL_OUTPUT": "Output / 1M",
+    "OFFICIAL_CHECKED": "checked {date}",
+    "USE_CASES_H2": "{name} API Use Cases",
+    "USE_CASES_NOTE": "Illustrative example templates based on this model's listed capabilities. Test them live in {appName} Chat.",
+    "PROMPT_LABEL": "Example prompt",
+    "HOW_H2": "How to Call {name} API",
+    "REF_BASE_URL": "Base URL",
+    "REF_MODEL_ID": "Model ID",
+    "REF_ENDPOINT": "Endpoint",
+    "REF_AUTH": "Auth header",
+    "PARAMS_H3": "Common request parameters",
+    "COL_PARAM": "Parameter",
+    "COL_TYPE": "Type",
+    "COL_REQUIRED": "Required",
+    "COL_DESC": "Description",
+    "REQUIRED_YES": "Yes",
+    "REQUIRED_NO": "No",
+    "RESPONSE_H3": "Response fields and common errors",
+    "RESPONSE_FIELDS": "Key response fields:",
+    "COL_CODE": "Status",
+    "COL_MEANING": "Meaning",
+    "COL_ACTION": "What to do",
+    "PARAM_MODEL": "The model ID, here {model}.",
+    "PARAM_MESSAGES": "Conversation so far as role/content pairs (system, user, assistant).",
+    "PARAM_TEMPERATURE": "Sampling temperature. Lower is more deterministic.",
+    "PARAM_MAX_TOKENS": "Upper limit on tokens generated in the reply.",
+    "PARAM_STREAM": "Set true to receive the reply as server-sent events.",
+    "PARAM_TOOLS": "Function definitions (JSON Schema) the model may call.",
+    "PARAM_RESPONSE_FORMAT": "Ask for JSON output, optionally against a schema.",
+    "PARAM_PROMPT_IMAGE": "Text description of the image to generate.",
+    "PARAM_N": "Number of images to generate.",
+    "PARAM_SIZE": "Output size, for example 1024x1024, where the model supports it.",
+    "PARAM_PROMPT_VIDEO": "Text description of the clip. The request returns a task to poll.",
+    "PARAM_INPUT_SPEECH": "The text to speak.",
+    "PARAM_VOICE": "Voice to use, where the model offers several.",
+    "PARAM_AUDIO_FORMAT": "Audio container, for example mp3.",
+    "PARAM_FILE": "The audio file to transcribe (multipart upload).",
+    "PARAM_LANGUAGE": "Spoken language hint, for example en.",
+    "PARAM_INPUT_EMBED": "Text or list of texts to embed.",
+    "PARAM_ENCODING": "float (default) or base64.",
+    "PARAM_STATE": "Shared facts the questions are about.",
+    "PARAM_QUESTIONS": "Named, typed questions to answer about the state.",
+    "WHY_H2": "Why Call {name} via {appName}",
+    "WHY_1_TITLE": "One API key, the whole catalog",
+    "WHY_1_DESC": "Call {name} and every other model in the catalog with the same {appName} key and one balance.",
+    "WHY_2_TITLE": "One public price per model",
+    "WHY_2_DESC": "Each model has a single published price, with automatic failover across upstreams behind it. Cap the discount rate per key if you want.",
+    "WHY_3_TITLE": "Drop-in OpenAI and Anthropic SDKs",
+    "WHY_3_DESC": "Keep your code. Change only the base URL and the key.",
+    "WHY_4_TITLE": "Try first in AI Workspace",
+    "WHY_4_DESC": "Test {name} in the built-in chat and Agent Mode before you write a line of code.",
+    "WHY_PRICING_LINK": "See plans and pricing",
+    "COMPARE_H2": "Compare {vendor} Sibling Models",
+    "COMPARE_DESC": "Same vendor, live catalog prices. Pick by price, context window and release date.",
+    "COL_MODEL": "Model",
+    "COL_CONTEXT": "Context",
+    "COL_POSITION": "Positioning",
+    "COL_LINKS": "Links",
+    "LINK_COMPARE": "Compare",
+    "TAG_CURRENT": "This model",
+    "TAG_CHEAPEST": "Lowest price",
+    "TAG_LARGEST_CONTEXT": "Largest context",
+    "TAG_NEWEST": "Newest",
+    "COMPARE_UNIT_NOTE": "Token prices are per 1M tokens; per-call models show one price in the input column.",
+    "PERFORMANCE_H2": "{name} Performance and Uptime",
+    "FAQ_H2": "{name} FAQ",
+    "FAQ_CHOOSE_Q": "{name} or {sibling}: which should I use?",
+    "FAQ_CHOOSE_A": "Both run on the same {appName} key. {name}: {nameSpec}. {sibling}: {siblingSpec}. Switch by changing the model parameter, and try both in {appName} Chat before you commit.",
+    "FAQ_BEST_FOR_Q": "What is {name} good for?",
+    "FAQ_BEST_FOR_A": "Based on its listed capabilities, {name} fits: {uses}. Try it in {appName} Chat with your own prompts.",
+    "FAQ_LIMITS_Q": "What are the context and output limits of {name}?",
+    "FAQ_BILLING_Q": "How is {name} billed, and does it support prompt caching?",
+    "FAQ_BILLING_FREE_A": "{name} costs $0 on {appName}.",
+    "FAQ_CACHE_YES": "Prompt caching is supported, so repeated prompt prefixes bill at the cheaper cached rate shown in the price table.",
+    "FAQ_STREAM_TOOLS_Q": "Does {name} support streaming and function calling?",
+    "FAQ_STREAM_YES": "Streaming is supported: set stream to true to receive the reply as server-sent events.",
+    "FAQ_TOOLS_YES": "Function calling is supported: pass your tools as JSON Schema in the tools parameter.",
+    "FAQ_SDK_Q": "Which SDKs work with {name}?",
+    "FAQ_SDK_A": "Any OpenAI SDK works: set the base URL to {baseUrl}, pass model \"{name}\" and use your {appName} key as the Bearer token.{anthropic, select, yes { Claude models also work with the Anthropic SDK and Claude Code on the root host {host}.} other {}}",
+    "USE_CASE": {
+      "CODING": {
+        "TITLE": "Coding assistant",
+        "DESC": "Generate, refactor and review code with {name}: write functions from a spec, explain unfamiliar modules, or turn a failing test into a fix.",
+        "PROMPT": "Refactor this function for readability and add unit tests. Keep the public signature unchanged and explain each change in one line."
+      },
+      "REASONING": {
+        "TITLE": "Multi-step reasoning",
+        "DESC": "Use {name} for problems that need several steps: planning, math, analysis and decisions where the model should work through the logic before answering.",
+        "PROMPT": "We have 3 engineers and 5 features with these estimates and dependencies. Propose a two-week plan, show your reasoning, then list the risks."
+      },
+      "SUMMARIZE": {
+        "TITLE": "High-throughput summarization",
+        "DESC": "Batch-summarize tickets, logs, reviews or articles with {name} and get consistent, structured output you can store or route.",
+        "PROMPT": "Summarize the following support ticket in 3 bullet points, then output JSON with fields: category, sentiment, urgency (low/medium/high)."
+      },
+      "VISION": {
+        "TITLE": "Multimodal vision",
+        "DESC": "Send images alongside text: {name} can read screenshots, charts, receipts and UI mockups and answer questions about them.",
+        "PROMPT": "Here is a screenshot of our checkout page. List the usability problems you see, ordered by impact, and suggest one fix for each."
+      },
+      "AGENT": {
+        "TITLE": "Agents and function calling",
+        "DESC": "Give {name} your tools as JSON schemas and let it decide which to call: lookups, database queries, ticket updates or multi-step workflows.",
+        "PROMPT": "You can call get_order(order_id) and refund(order_id, amount). A customer says order 1042 arrived broken. Decide which tools to call and why."
+      },
+      "LONG_CONTEXT": {
+        "TITLE": "Long-document analysis",
+        "DESC": "Paste whole contracts, codebases or reports into {name}'s large context window and ask questions across the full text.",
+        "PROMPT": "Below is a 60-page contract. List every clause about termination, liability and payment terms, with the section number for each."
+      },
+      "CHAT": {
+        "TITLE": "Chat and writing assistant",
+        "DESC": "Power a chatbot, help desk or writing tool with {name}: drafting, rewriting, translation and answering questions in your product.",
+        "PROMPT": "Rewrite this product announcement for a developer audience: keep it under 120 words, lead with the benefit and end with one clear call to action."
+      },
+      "IMAGE_PRODUCT": {
+        "TITLE": "Product and e-commerce shots",
+        "DESC": "Generate clean product photos and lifestyle scenes with {name} for listings, ads and landing pages.",
+        "PROMPT": "A matte white ceramic coffee mug on a light oak desk, soft morning window light, shallow depth of field, studio product photo."
+      },
+      "IMAGE_POSTER": {
+        "TITLE": "Marketing visuals",
+        "DESC": "Create banners, social posts and campaign key visuals with {name}, then iterate on style and layout in seconds.",
+        "PROMPT": "A bold flat-illustration banner for a developer conference, deep blue background, abstract circuit lines, lots of empty space on the left for text."
+      },
+      "IMAGE_CONCEPT": {
+        "TITLE": "Concept art and illustration",
+        "DESC": "Explore characters, scenes and moodboards with {name} before committing to a final design.",
+        "PROMPT": "Concept art of a quiet research station on a frozen moon at dusk, warm lights in the windows, wide cinematic composition."
+      },
+      "VIDEO_TEASER": {
+        "TITLE": "Product teasers",
+        "DESC": "Turn a short description into a product teaser or demo clip with {name}, ready for a landing page or launch post.",
+        "PROMPT": "A smooth 5-second camera orbit around a sleek wireless earbud case on a reflective black surface, soft rim light, product reveal."
+      },
+      "VIDEO_SOCIAL": {
+        "TITLE": "Social clips",
+        "DESC": "Produce short vertical clips for social feeds with {name}: hooks, b-roll and looping backgrounds.",
+        "PROMPT": "Vertical 9:16 clip: steam rising from a fresh cup of coffee in a cozy cafe, rain on the window behind, slow push-in, warm tones."
+      },
+      "VIDEO_SCENE": {
+        "TITLE": "Storyboards and scenes",
+        "DESC": "Previsualize scenes, storyboards and explainer shots with {name} before a real shoot or animation.",
+        "PROMPT": "Wide establishing shot of a futuristic city at sunrise, light fog between towers, a single tram crossing a bridge, slow pan right."
+      },
+      "AUDIO_NARRATION": {
+        "TITLE": "Narration and voice-over",
+        "DESC": "Turn articles, lessons and product videos into natural narration with {name}.",
+        "PROMPT": "Welcome to the quick-start guide. In the next two minutes you will create an API key and send your first request."
+      },
+      "AUDIO_VOICE_UI": {
+        "TITLE": "Voice interfaces",
+        "DESC": "Give your assistant, IVR or app a voice: {name} reads replies aloud as they are generated.",
+        "PROMPT": "Your order has shipped and should arrive on Thursday. Would you like me to text you the tracking link?"
+      },
+      "AUDIO_PODCAST": {
+        "TITLE": "Podcasts and audio content",
+        "DESC": "Produce podcast intros, audio summaries and accessible versions of written content with {name}.",
+        "PROMPT": "This week on the changelog: faster streaming, two new image models, and a simpler way to cap spend per API key."
+      },
+      "AUDIO_TRANSCRIBE": {
+        "TITLE": "Speech to text",
+        "DESC": "Transcribe calls, interviews and voice notes with {name} and feed the text into search or summaries.",
+        "PROMPT": "Upload interview.mp3 and return the transcript with one paragraph per speaker turn."
+      },
+      "AUDIO_SUBTITLES": {
+        "TITLE": "Subtitles and captions",
+        "DESC": "Generate captions for videos and live recordings with {name} to make content searchable and accessible.",
+        "PROMPT": "Transcribe product-demo.mp4 audio and return SRT subtitles with timestamps."
+      },
+      "AUDIO_MEETING": {
+        "TITLE": "Meeting notes",
+        "DESC": "Record a meeting, transcribe it with {name}, then summarize decisions and action items with a text model.",
+        "PROMPT": "Transcribe standup.m4a, then list each decision and action item with its owner."
+      },
+      "EMBED_SEARCH": {
+        "TITLE": "Semantic search",
+        "DESC": "Embed documents and queries with {name} and rank results by meaning instead of exact keywords.",
+        "PROMPT": "how do I rotate an API key without downtime"
+      },
+      "EMBED_RAG": {
+        "TITLE": "Retrieval for RAG",
+        "DESC": "Index your knowledge base with {name} and retrieve the most relevant passages before a chat model answers.",
+        "PROMPT": "Refund policy: customers can request a full refund within 14 days of purchase."
+      },
+      "EMBED_CLUSTER": {
+        "TITLE": "Clustering and deduplication",
+        "DESC": "Group similar tickets, reviews or products and find near-duplicates by comparing {name} vectors.",
+        "PROMPT": "App crashes when I upload a photo larger than 10 MB"
+      },
+      "DECIDE_TRIAGE": {
+        "TITLE": "Ticket triage",
+        "DESC": "Ask {name} typed questions about a ticket and get structured answers you can route on directly.",
+        "PROMPT": "Ticket: Payment failed twice, customer asks for a refund. Should we refund, and which team handles it?"
+      },
+      "DECIDE_MODERATE": {
+        "TITLE": "Content moderation",
+        "DESC": "Classify user content against your policy with {name} and act on a typed yes/no or category answer.",
+        "PROMPT": "Post: Selling my old laptop, DM me. Does this violate the marketplace policy, and which category fits?"
+      },
+      "DECIDE_SCORE": {
+        "TITLE": "Scoring and prioritization",
+        "DESC": "Score leads, bugs or requests on your own scale with {name} and sort the queue by the answer.",
+        "PROMPT": "Bug: Login page loads slowly on mobile for some users. How urgent is it: Low, Medium or High?"
+      }
     }
   }
 }

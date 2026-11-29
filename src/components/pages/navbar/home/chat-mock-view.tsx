@@ -80,7 +80,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
       <div className="border-border/60 bg-muted/30 hidden w-40 shrink-0 flex-col border-r p-2.5 sm:flex">
         <div className="mb-3 flex items-center gap-1.5 px-1">
           <LogoImage width={16} height={16} className="h-4 w-4" />
-          <CompanyName className="text-[10px]" />
+          <CompanyName className="text-xs" />
         </div>
         <div
           data-demo="newChat"
@@ -91,9 +91,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
           }`}
         >
           <Icon name="plus" className="h-2.5 w-2.5" />
-          <span className="font-mono text-[9px] tracking-wide">
-            {data.strings.newChat}
-          </span>
+          <span className="text-xs">{data.strings.newChat}</span>
         </div>
         <div className="space-y-0.5">
           {state.newConvTitle ? (
@@ -101,9 +99,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
               <span className="flex size-3 shrink-0 items-center justify-center">
                 <VendorIcon vendor="openai" size={12} />
               </span>
-              <span className="truncate font-mono text-[9px] tracking-tight">
-                {state.newConvTitle}
-              </span>
+              <span className="truncate text-xs">{state.newConvTitle}</span>
             </div>
           ) : null}
           {data.convs.map((c, i) => (
@@ -119,9 +115,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
               <span className="flex size-3 shrink-0 items-center justify-center">
                 <VendorIcon vendor={c.vendor} size={12} />
               </span>
-              <span className="truncate font-mono text-[9px] tracking-tight">
-                {c.label}
-              </span>
+              <span className="truncate text-xs">{c.label}</span>
             </div>
           ))}
         </div>
@@ -136,10 +130,10 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
             <span className="flex size-3.5 shrink-0 items-center justify-center">
               <VendorIcon vendor={activeModel?.vendor ?? ""} size={14} />
             </span>
-            <span className="text-foreground/80 max-w-28 truncate font-mono text-[9px]">
+            <span className="text-foreground/80 max-w-28 truncate font-mono text-xs">
               {activeModel?.name}
             </span>
-            <span className="rounded bg-(--wm-ok-bg) px-1 py-0.5 text-[8px] leading-none font-medium text-(--wm-ok)">
+            <span className="rounded-sm bg-(--wm-ok-bg) px-1 py-0.5 text-xs leading-none font-medium text-(--wm-ok)">
               {data.strings.badge}
             </span>
           </div>
@@ -152,7 +146,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
           </span>
 
           {state.modelOpen ? (
-            <div className="border-border bg-popover absolute top-9 left-3 z-20 w-44 overflow-hidden rounded-md border shadow-xl">
+            <div className="border-border bg-popover absolute top-9 left-3 z-20 w-48 overflow-hidden rounded-md border shadow-xl">
               {data.models.map((m, i) => (
                 <div
                   key={m.name}
@@ -164,7 +158,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                   <span className="flex size-3.5 shrink-0 items-center justify-center">
                     <VendorIcon vendor={m.vendor} size={14} />
                   </span>
-                  <span className="text-foreground/90 truncate font-mono text-[10px]">
+                  <span className="text-foreground/90 truncate font-mono text-xs">
                     {m.name}
                   </span>
                 </div>
@@ -176,7 +170,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
         <div className="flex-1 space-y-2 overflow-hidden px-4 py-3">
           {state.isNewChat && !state.userMsg ? (
             <div className="flex h-full items-center justify-center">
-              <span className="text-muted-foreground font-mono text-[11px]">
+              <span className="text-muted-foreground text-xs">
                 {data.strings.newChatEmpty}
               </span>
             </div>
@@ -184,10 +178,10 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
             <>
               {!state.isNewChat && (
                 <>
-                  <div className="text-muted-foreground font-mono text-[9px] tracking-wider uppercase">
+                  <div className="text-muted-foreground text-xs font-medium">
                     {activeConvData?.label}
                   </div>
-                  <p className="text-foreground/90 line-clamp-3 text-[13px] leading-relaxed">
+                  <p className="text-foreground/90 line-clamp-3 text-sm leading-relaxed">
                     {activeConvData?.message}
                   </p>
                 </>
@@ -195,7 +189,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
               {state.userMsg ? (
                 <div className="space-y-3 pt-1">
                   <div className="flex justify-end">
-                    <span className="bg-primary/15 text-foreground/90 max-w-[80%] rounded-lg px-3 py-1.5 text-[12px] leading-relaxed">
+                    <span className="bg-primary/15 text-foreground/90 max-w-[80%] rounded-lg px-3 py-1.5 text-xs leading-relaxed">
                       {state.userMsg}
                     </span>
                   </div>
@@ -207,7 +201,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                     </div>
                   ) : state.aiMsg ? (
                     <p
-                      className={`text-foreground/90 text-[13px] leading-relaxed ${
+                      className={`text-foreground/90 text-sm leading-relaxed ${
                         state.isNewChat ? "" : "line-clamp-3"
                       }`}
                     >
@@ -217,7 +211,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                 </div>
               ) : null}
               {(!state.isNewChat || state.aiMsg) && (
-                <div className="text-muted-foreground/60 flex items-center gap-2 pt-1 font-mono text-[9px]">
+                <div className="text-muted-foreground/60 flex items-center gap-2 pt-1 font-mono text-xs">
                   <Icon name="copy" className="h-3 w-3" />
                   <Icon name="refresh-cw" className="h-3 w-3" />
                   <Icon name="pencil" className="h-3 w-3" />
@@ -235,7 +229,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
         <div className="border-border/60 border-t px-3 py-2.5">
           <div
             data-demo="input"
-            className="border-border bg-background/60 rounded border px-3 py-2 font-mono text-[10px]"
+            className="border-border bg-background/60 rounded-md border px-3 py-2 text-xs"
           >
             {state.typedText ? (
               <span className="text-foreground/90">
@@ -251,8 +245,8 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
         </div>
 
         {state.rpOpen ? (
-          <div className="border-border bg-popover absolute top-9 right-2 z-20 w-44 overflow-hidden rounded-md border shadow-xl">
-            <div className="border-border/50 text-muted-foreground border-b px-3 py-1.5 font-mono text-[8px] tracking-[0.2em] uppercase">
+          <div className="border-border bg-popover absolute top-9 right-2 z-20 w-48 overflow-hidden rounded-md border shadow-xl">
+            <div className="border-border/50 text-muted-foreground border-b px-3 py-1.5 text-xs font-medium">
               {data.strings.menuLabel}
             </div>
             {data.menu.map((m, i) => (
@@ -267,9 +261,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                   name={m.icon}
                   className="text-muted-foreground h-3 w-3 shrink-0"
                 />
-                <span className="text-foreground/90 font-sans text-[11px]">
-                  {m.label}
-                </span>
+                <span className="text-foreground/90 text-xs">{m.label}</span>
               </div>
             ))}
           </div>
@@ -284,7 +276,7 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                     name={dialogIcon}
                     className="text-muted-foreground h-3 w-3"
                   />
-                  <span className="text-foreground text-[11px] font-medium">
+                  <span className="text-foreground text-xs font-medium">
                     {dialog.title}
                   </span>
                 </div>
@@ -306,10 +298,10 @@ export function ChatMockView(props: { data: MockData; state: MockState }) {
                       />
                     </span>
                     <span className="min-w-0">
-                      <span className="text-foreground/90 block truncate text-[11px]">
+                      <span className="text-foreground/90 block truncate text-xs">
                         {row.name}
                       </span>
-                      <span className="text-muted-foreground block truncate text-[9px]">
+                      <span className="text-muted-foreground block truncate text-xs">
                         {row.sub}
                       </span>
                     </span>

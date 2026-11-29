@@ -1,27 +1,16 @@
-"use client";
+import { getTranslations } from "next-intl/server";
+import { HeroProductRotator } from "./hero-product-rotator";
 
-import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
-import { APP_VALUES } from "@/lib/config/constants";
-import { useTranslations } from "next-intl";
-
-const COLD_START_MIN_MODELS = 10;
-
-export function HeroSubtitle() {
-  const t = useTranslations();
-  const modelCount = usePricingCountsQuery().data?.models ?? 0;
-  const showModelCount = modelCount >= COLD_START_MIN_MODELS;
+/** "One key for [icon Claude Code] and your production code." The product
+ *  slot is the `<product>` tag in HOME.HERO.SUBTITLE. */
+export async function HeroSubtitle() {
+  const t = await getTranslations();
 
   return (
-    <p
-      suppressHydrationWarning
-      className="max-w-xl font-sans text-sm leading-relaxed font-normal text-(--wm-text-secondary) sm:text-[15px]"
-    >
-      {showModelCount
-        ? t("HOME.HERO.SUBTITLE", {
-            modelCount: String(modelCount),
-            ...APP_VALUES,
-          })
-        : t("HOME.HERO.SUBTITLE_COLD", APP_VALUES)}
+    <p className="mt-6 max-w-[34em] text-base text-(--wm-text-secondary) md:text-lg">
+      {t.rich("HOME.HERO.SUBTITLE", {
+        product: () => <HeroProductRotator />,
+      })}
     </p>
   );
 }

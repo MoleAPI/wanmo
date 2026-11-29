@@ -8,6 +8,7 @@ import {
   getModelByName,
 } from "@/server/models/pricing/pricing.service";
 import { modelMatchesSlug, modelSlug, vendorSlug } from "@/lib/utils/base";
+import { resolveModelVendor, withResolvedVendor } from "@/lib/api/model-vendor";
 
 export type ResolvedModel = {
   model: ModelWithPublicPricing<ModelDetailData>;
@@ -62,18 +63,26 @@ export const resolveSlug = cache(
 async function resolveModel(slug: string): Promise<ResolvedModel | null> {
   if (!slug) return null;
   const catalog = await getCatalog().catch(() => null);
-  const models = catalog?.models ?? [];
+  // Display-side vendor fallback (veo-* -> Google) for every model the page
+  // renders, so header, breadcrumb, siblings and JSON-LD never say "Unknown".
+  const models = (catalog?.models ?? []).map(withResolvedVendor);
   const live = models.find((m) => modelMatchesSlug(m.model_name, slug));
   if (live) {
     const full = await getModelByName(live.model_name).catch(() => null);
-    if (full) return { model: full, atCapacity: !live.online, models };
+    if (full)
+      return {
+        model: withResolvedVendor(full),
+        atCapacity: !live.online,
+        models,
+      };
   }
   let name = slug;
   try {
     name = decodeURIComponent(slug);
   } catch {}
   const byName = await getModelByName(name).catch(() => null);
-  if (byName) return { model: byName, atCapacity: true, models };
+  if (byName)
+    return { model: withResolvedVendor(byName), atCapacity: true, models };
   return null;
 }
 
@@ -86,7 +95,8 @@ async function resolveVendor(slug: string[]): Promise<string | null> {
 }
 
 export function canonicalHref(model: { model_name: string; vendor: string }) {
-  const vendor = vendorSlug(model.vendor) || "unknown";
+  const vendor =
+    vendorSlug(resolveModelVendor(model.vendor, model.model_name)) || "unknown";
   const slug = [vendor, modelSlug(model.model_name)];
   return { pathname: "/models/[...slug]" as const, params: { slug } };
 }

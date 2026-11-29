@@ -1,93 +1,60 @@
 "use client";
 
-import { Icon } from "@/components/ui/icon";
 import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { Link } from "@/i18n/navigation";
-import type { LinkHref } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 
+/** OpenAI, Anthropic and Gemini wire formats (charter 10-2: static but true). */
+const NATIVE_PROTOCOLS = 3;
+
+/**
+ * Charter 4.3: three borderless counts on the page itself, split by 1px
+ * dividers. No card, no grid lines, no sub-labels. A count the API cannot
+ * give (missing or 0) is not rendered, never a placeholder.
+ */
 export function HeroStatsGrid() {
   const t = useTranslations();
   const data = usePricingCountsQuery().data;
-  const vendorDisplay = data
-    ? data.vendors > 1
-      ? `${data.vendors}+`
-      : String(data.vendors)
-    : "-";
+  const models = data?.models ?? 0;
+  const vendors = data?.vendors ?? 0;
+
+  const stats = [
+    { label: t("HOME.STATS.MODELS"), value: models, display: String(models) },
+    {
+      label: t("HOME.STATS.PROVIDERS"),
+      value: vendors,
+      display: vendors > 1 ? `${vendors}+` : String(vendors),
+    },
+    {
+      label: t("HOME.STATS.PROTOCOLS"),
+      value: NATIVE_PROTOCOLS,
+      display: String(NATIVE_PROTOCOLS),
+    },
+  ].filter((s) => s.value > 0);
 
   return (
-    <div className="matrix-hud-card w-full">
-      <div className="bg-border grid grid-cols-2 gap-px md:grid-cols-4">
-        <StatCard
-          href="/models"
-          label={t("HOME.STATS.MODELS")}
-          value={data ? String(data.models) : "-"}
-          indicator={t("HOME.STATS.INDICATOR.GLOBAL")}
-        />
-        <StatCard
-          href="/models"
-          label={t("HOME.STATS.PROVIDERS")}
-          value={vendorDisplay}
-          indicator={t("HOME.STATS.INDICATOR.INTEGRATED")}
-        />
-        <StatCard
-          href={{ pathname: "/models", query: { paid: "true" } }}
-          label={t("HOME.STATS.PAID")}
-          value={data ? String(data.paid) : "-"}
-          indicator={t("HOME.STATS.INDICATOR.PAID")}
-        />
-        {/* Demoted: the evaluation path, never the headline cell. */}
-        <StatCard
-          href={{ pathname: "/models", query: { free: "true" } }}
-          label={t("HOME.STATS.FREE")}
-          value={data ? String(data.free) : "-"}
-          indicator={t("HOME.STATS.INDICATOR.FREE")}
-        />
-      </div>
-    </div>
-  );
-}
-
-function StatCard(props: {
-  href: LinkHref;
-  label: string;
-  value: string;
-  indicator: string;
-}) {
-  return (
-    <Link
-      href={props.href}
-      className="group bg-card/90 hover:bg-accent flex flex-col justify-between p-4 text-left transition-colors duration-200 sm:px-5 sm:py-4"
-    >
-      <div className="flex min-h-5 items-center justify-between gap-2">
-        <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-(--wm-text-secondary) uppercase">
-          {props.label}
-        </span>
-      </div>
-
-      {/* Counts come from the 5min pricing snapshot, which can refresh between
-          the server render and hydration, so the two legitimately differ.
-          Suppress the hydration text mismatch (React error 418) - the live client
-          value wins. */}
-      <span
-        suppressHydrationWarning
-        className="matrix-readout mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl"
-      >
-        {props.value}
-      </span>
-
-      <div className="mt-1.5 flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2">
-          <span className="bg-primary h-1.5 w-1.5 rounded-full" />
-          <span className="text-muted-foreground font-mono text-[11px]">
-            {props.indicator}
-          </span>
-        </span>
-        <Icon
-          name="arrow-right"
-          className="text-muted-foreground h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:text-(--mx-ink)"
-        />
-      </div>
-    </Link>
+    <ul className="divide-border mt-10 flex max-w-lg divide-x sm:mt-12">
+      {stats.map((s) => (
+        <li
+          key={s.label}
+          className="min-w-0 flex-1 px-4 first:pl-0 sm:flex-none sm:pr-8 sm:pl-8 sm:first:pl-0"
+        >
+          <Link href="/models" className="group block">
+            {/* Counts come from the 5min pricing snapshot, which can refresh
+                between the server render and hydration. The live client value
+                wins (React error 418 otherwise). */}
+            <span
+              suppressHydrationWarning
+              className="text-foreground block font-mono text-2xl font-semibold tabular-nums transition-colors group-hover:text-(--mx-accent) md:text-3xl"
+            >
+              {s.display}
+            </span>
+            <span className="text-muted-foreground mt-1 block text-sm">
+              {s.label}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

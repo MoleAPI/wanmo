@@ -167,6 +167,9 @@ export const APP_VALUES = {
   supportEmail: env.supportEmail,
 };
 
+/** Env var name for the user's key in code samples, e.g. WANMO_API_KEY. */
+export const API_KEY_ENV_VAR = `${env.appName.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_API_KEY`;
+
 export const NONE_VALUE = "__none__";
 export const SOURCE_CODE_URL = "https://github.com/MoleAPI/wanmo";
 // Must match what groupHeader() drops in server/constants.ts.

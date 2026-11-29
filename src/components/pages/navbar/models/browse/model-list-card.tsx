@@ -18,7 +18,6 @@ import {
 import {
   resolveModelPricing,
   type ModelWithPublicPricing,
-  type PublicPricingTier,
 } from "@/lib/api/pricing";
 import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { cn } from "@/lib/utils";
@@ -35,13 +34,12 @@ import { ModelPageLink } from "./model-page-link";
 
 export function ModelListCard(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
-  selectedTier?: PublicPricingTier | "all";
   rank?: RankedModel;
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const model = props.model;
-  const resolved = resolveModelPricing(model, props.selectedTier ?? "all");
+  const resolved = resolveModelPricing(model);
   const modality = deriveOutputModality(model);
   const isFixed =
     model.is_fixed_price ||
@@ -53,14 +51,14 @@ export function ModelListCard(props: {
   const released = model.release_ts;
 
   return (
-    <article className="matrix-hud-card matrix-hover relative w-full p-3.5 text-left transition-colors sm:p-4">
+    <article className="border-border bg-card matrix-hover relative w-full rounded-lg border p-3.5 text-left transition-colors sm:p-4">
       {/* Row 1: Vendor Icon + Model Name + Discount/Free Badge + Copy ID */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <VendorIcon vendor={model.vendor} size={18} className="shrink-0" />
           <ModelPageLink
             model={model}
-            className="truncate font-mono text-sm font-semibold text-foreground after:absolute after:inset-0 hover:text-(--mx-ink)"
+            className="text-foreground truncate font-mono text-sm font-semibold after:absolute after:inset-0 hover:text-(--mx-ink)"
           >
             {model.model_name}
           </ModelPageLink>
@@ -73,13 +71,13 @@ export function ModelListCard(props: {
           <CopyButton
             text={model.model_name}
             iconSize="h-3.5 w-3.5"
-            className="text-muted-foreground hover:text-(--mx-accent) relative z-10 flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-border/70 transition-colors"
+            className="text-muted-foreground border-border/70 relative z-10 flex size-8 shrink-0 items-center justify-center rounded-md border transition-colors hover:text-(--mx-accent)"
           />
         </div>
       </div>
 
       {/* Row 2: Compact metadata + Positive ZeroTrain (only when explicit) */}
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-muted-foreground">
+      <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-sm">
         <span>{model.vendor}</span>
         {ctx ? (
           <>
@@ -118,10 +116,10 @@ export function ModelListCard(props: {
       </div>
 
       {/* Row 3: 2-Column Equal-Width Price Box (zero horizontal overflow at 375px) */}
-      <div className="border-border bg-background/70 mt-3 grid grid-cols-2 divide-x divide-border rounded-[2px] border">
+      <div className="border-border bg-background/70 divide-border mt-3 grid grid-cols-2 divide-x rounded-md border">
         {isFixed ? (
           <div className="col-span-2 px-3 py-2">
-            <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+            <div className="text-muted-foreground mb-1 text-xs">
               {t("MODELS.DETAIL.PRICING")}
             </div>
             <PriceCompareCell
@@ -139,7 +137,7 @@ export function ModelListCard(props: {
         ) : (
           <>
             <div className="px-3 py-2">
-              <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+              <div className="text-muted-foreground mb-1 text-xs">
                 {t("MODELS.TABLE.INPUT")}
               </div>
               <PriceCompareCell
@@ -154,7 +152,7 @@ export function ModelListCard(props: {
               />
             </div>
             <div className="px-3 py-2">
-              <div className="mb-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+              <div className="text-muted-foreground mb-1 text-xs">
                 {t("MODELS.TABLE.OUTPUT")}
               </div>
               <PriceCompareCell
@@ -175,7 +173,7 @@ export function ModelListCard(props: {
       {/* Row 4: Optional Cache Read & 24h Uptime (strictly omitted when unknown) */}
       {(resolved.cacheRead != null && resolved.cacheRead > 0) ||
       model.uptime_24h != null ? (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground tabular-nums">
+        <div className="text-muted-foreground mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-sm tabular-nums">
           {resolved.cacheRead != null && resolved.cacheRead > 0 ? (
             <span>
               {t("PRICING.COMPARE.CACHE_SHORT", {
@@ -218,7 +216,7 @@ export function ModelCardTitle(props: {
       </ModelPageLink>
       <span
         className={cn(
-          "shrink-0 rounded-[2px] px-1 py-0.5 font-mono text-[10px] uppercase",
+          "shrink-0 rounded-sm px-1 py-0.5 text-xs",
           theme.tagBg,
           theme.text,
         )}
@@ -228,7 +226,7 @@ export function ModelCardTitle(props: {
       {model.is_free && (
         <Icon
           name="gift"
-          className="h-4 w-4 shrink-0 text-emerald-500"
+          className="h-4 w-4 shrink-0 text-(--wm-ok)"
           aria-label={t("MODELS.TABLE.FREE")}
         />
       )}

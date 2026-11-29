@@ -24,7 +24,6 @@ import {
 import {
   resolveModelPricing,
   type ModelWithPublicPricing,
-  type PublicPricingTier,
 } from "@/lib/api/pricing";
 import type { TableFeats } from "@/lib/config/table-features";
 import { formatMsDate } from "@/lib/utils/format/date";
@@ -46,22 +45,21 @@ function RateCell(props: { value: number | null | undefined }) {
   }
   const tone =
     props.value >= 99
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-(--wm-ok)"
       : props.value >= 90
-        ? "text-amber-600 dark:text-amber-400"
-        : "text-red-600 dark:text-red-400";
+        ? "text-(--wm-warn)"
+        : "text-(--wm-down)";
   return <span className={tone}>{formatPct(props.value, 1)}</span>;
 }
 
 export function ModelNameCell(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
-  selectedTier?: PublicPricingTier | "all";
   freeLabel?: string;
   flatNoParamsLabel: string;
   interceptLink?: boolean;
 }) {
   const m = props.model;
-  const resolved = resolveModelPricing(m, props.selectedTier ?? "all");
+  const resolved = resolveModelPricing(m);
 
   return (
     <span className="group/mc flex min-w-0 items-center gap-1.5">
@@ -76,7 +74,7 @@ export function ModelNameCell(props: {
       <CopyButton
         text={m.model_name}
         iconSize="h-3 w-3"
-        className="text-muted-foreground hover:text-(--mx-accent) flex size-5 shrink-0 items-center justify-center rounded-[2px] opacity-60 transition-opacity group-hover/mc:opacity-100"
+        className="text-muted-foreground flex size-5 shrink-0 items-center justify-center rounded-md opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
       />
       {m.is_free && <DiscountBadge isFree discountPct={0} compact />}
       <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
@@ -101,12 +99,10 @@ export function ModelNameCell(props: {
 
 export function buildModelColumns(opts: {
   rankMap: Map<string, RankedModel>;
-  selectedTier?: PublicPricingTier | "all";
   offLabel?: (pct: number) => string;
   freeLabel: string;
   flatNoParamsLabel: string;
 }): ColumnDef<TableFeats, ModelWithPublicPricing<PricingCatalogModel>>[] {
-  const tier = opts.selectedTier ?? "all";
   const rankTokens = (m: PricingCatalogModel) =>
     opts.rankMap.get(m.model_name)?.total_tokens ?? 0;
   const ctxOf = (m: PricingCatalogModel) =>
@@ -124,7 +120,6 @@ export function buildModelColumns(opts: {
       cell: ({ row }) => (
         <ModelNameCell
           model={row.original}
-          selectedTier={tier}
           freeLabel={opts.freeLabel}
           flatNoParamsLabel={opts.flatNoParamsLabel}
           interceptLink
@@ -154,7 +149,7 @@ export function buildModelColumns(opts: {
     {
       id: "input",
       accessorFn: (m) => {
-        const r = resolveModelPricing(m, tier);
+        const r = resolveModelPricing(m);
         return r.fixed > 0 ? r.fixed : r.input;
       },
       enableSorting: true,
@@ -168,7 +163,7 @@ export function buildModelColumns(opts: {
       meta: { headerClassName: "text-right", cellClassName: "text-right" },
       cell: ({ row }) => {
         const m = row.original;
-        const r = resolveModelPricing(m, tier);
+        const r = resolveModelPricing(m);
         const modality = deriveOutputModality(m);
         const isFixed =
           m.is_fixed_price ||
@@ -198,7 +193,7 @@ export function buildModelColumns(opts: {
     {
       id: "output",
       accessorFn: (m) => {
-        const r = resolveModelPricing(m, tier);
+        const r = resolveModelPricing(m);
         const modality = deriveOutputModality(m);
         const onOutput = modality === "image" || modality === "video";
         return r.fixed > 0 && onOutput ? r.fixed : r.output;
@@ -214,7 +209,7 @@ export function buildModelColumns(opts: {
       meta: { headerClassName: "text-right", cellClassName: "text-right" },
       cell: ({ row }) => {
         const m = row.original;
-        const r = resolveModelPricing(m, tier);
+        const r = resolveModelPricing(m);
         const modality = deriveOutputModality(m);
         const isFixed =
           m.is_fixed_price ||
@@ -243,7 +238,7 @@ export function buildModelColumns(opts: {
     },
     {
       id: "cacheRead",
-      accessorFn: (m) => resolveModelPricing(m, tier).cacheRead ?? -1,
+      accessorFn: (m) => resolveModelPricing(m).cacheRead ?? -1,
       enableSorting: true,
       header: ({ column }) => (
         <DataTableColumnHeader
@@ -254,10 +249,11 @@ export function buildModelColumns(opts: {
       ),
       meta: {
         headerClassName: "text-right",
-        cellClassName: "text-right font-mono text-xs text-muted-foreground tabular-nums",
+        cellClassName:
+          "text-right font-mono text-xs text-muted-foreground tabular-nums",
       },
       cell: ({ row }) => {
-        const c = resolveModelPricing(row.original, tier).cacheRead;
+        const c = resolveModelPricing(row.original).cacheRead;
         return c != null && c > 0 ? formatPrice(c) : "-";
       },
     },

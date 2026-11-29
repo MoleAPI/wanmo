@@ -1,7 +1,6 @@
 import { t, type Static, type TSchema } from "elysia";
 import { Value } from "@sinclair/typebox/value";
-import type { PriceBandPresetId } from "@/lib/api/price-band";
-import type { WanmoPalette } from "@/lib/theme/theme-types";
+import type { RatioBand } from "@/lib/api/discount-rate";
 
 /**
  * The ONLY door to the traffic tracker (self-hosted Umami, spec Layer 2).
@@ -50,19 +49,22 @@ export const priceBandAnalytics = t.Union([
 export type PriceBandAnalytics = Static<typeof priceBandAnalytics>;
 
 /**
- * Routing preset id -> dictionary band. Cheapest lane first: temp is the
- * value band, discount balanced, relay standard, default the official price.
- * `auto` lets the router pick the best lane per request, reported as flagship.
+ * Per-key discount limit -> dictionary band, so the Umami dictionary and its
+ * dashboards stay stable after the five presets became one slider. Read off
+ * the cap (the most the key may pay): <=0.2x value, <=0.6x balanced, <=0.9x
+ * standard, above that official. No limit is automatic routing, reported as
+ * flagship like the old `auto` preset.
  */
-export const PRICE_BAND_ANALYTICS: Readonly<
-  Record<PriceBandPresetId, PriceBandAnalytics>
-> = {
-  temp: "value",
-  discount: "balanced",
-  relay: "standard",
-  auto: "flagship",
-  default: "official",
-};
+export function discountLimitAnalyticsBand(
+  band: RatioBand,
+): PriceBandAnalytics {
+  const cap = band.max ?? band.min;
+  if (cap === undefined) return "flagship";
+  if (cap <= 0.2) return "value";
+  if (cap <= 0.6) return "balanced";
+  if (cap <= 0.9) return "standard";
+  return "official";
+}
 
 export const checkoutMode = t.Union([
   t.Literal("subscription"),
@@ -112,18 +114,11 @@ export const analyticsPalette = t.Union([
 ]);
 export type AnalyticsPalette = Static<typeof analyticsPalette>;
 
-/** Theme palette -> dictionary name ("green" ships as Terminal Green, reported as phosphor). */
-export const PALETTE_ANALYTICS: Readonly<
-  Record<WanmoPalette, AnalyticsPalette>
-> = {
-  mono: "mono",
-  blue: "blue",
-  green: "phosphor",
-};
-
 /** Event dictionary v1 (spec §3.3). Each property is a strict allowlist. */
 export const ANALYTICS_EVENTS = {
   cta_register_click: t.Object({ location: ctaLocation }),
+  /** A key's discount-rate limit was committed. Name kept from the retired
+   *  preset buttons so the dashboards stay stable. */
   price_band_preset_select: t.Object({ band: priceBandAnalytics }),
   pricing_tier_click: t.Object({ mode: checkoutMode, tier: pricingTier }),
   checkout_start: t.Object({
@@ -141,6 +136,8 @@ export const ANALYTICS_EVENTS = {
     model: t.String({ minLength: 1, maxLength: 128 }),
     tools_enabled: t.Boolean(),
   }),
+  /** Retired with the palette switcher (light = blue, dark = phosphor is
+   *  fixed now). Kept so the Umami dictionary and dashboards stay stable. */
   palette_switch: t.Object({ palette: analyticsPalette }),
 } as const;
 

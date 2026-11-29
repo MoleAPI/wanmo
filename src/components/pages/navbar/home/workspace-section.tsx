@@ -1,7 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { getCachedPaidChatModels } from "@/lib/api/page-data";
-import { env } from "@/lib/config/env";
 import { getTranslations } from "next-intl/server";
 import { ChatMockLazy } from "./chat-mock-lazy";
 import type { MockData, MockModel } from "./chat-mock-view";
@@ -150,36 +149,28 @@ export async function WorkspaceSection() {
   };
 
   return (
-    <section className="matrix-rule matrix-surface relative z-10 py-14 lg:py-20">
-      <div className="mx-auto grid max-w-[1280px] items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+    <section className="matrix-surface relative z-10 py-16 lg:py-24">
+      <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <div className="space-y-6 lg:col-span-5">
-          <div className="space-y-3">
-            <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
-              {t("HOME.WORKSPACE.KICKER")}
-            </span>
-            <h2 className="font-display text-foreground text-2xl leading-[1.15] font-bold tracking-tight sm:text-3xl">
-              {t("HOME.WORKSPACE.TITLE")}
-            </h2>
-          </div>
+          <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
+            {t("HOME.WORKSPACE.TITLE")}
+          </h2>
 
-          <ul className="space-y-2.5">
+          <ul className="space-y-3">
             {PILLARS.map((pillar) => (
-              <li
-                key={pillar.key}
-                className="border-border bg-card/80 flex items-center gap-3 rounded-[2px] border px-3.5 py-2.5"
-              >
+              <li key={pillar.key} className="flex items-center gap-3">
                 <Icon
                   name={pillar.icon}
                   className="matrix-ink h-4 w-4 shrink-0"
                 />
-                <span className="text-foreground font-sans text-sm">
+                <span className="text-foreground text-base">
                   {t(pillar.key)}
                 </span>
               </li>
             ))}
           </ul>
 
-          <p className="flex items-start gap-2 font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+          <p className="flex items-start gap-2 text-sm text-(--wm-text-secondary)">
             <Icon
               name="shield-check"
               className="matrix-ink mt-0.5 h-4 w-4 shrink-0"
@@ -187,17 +178,17 @@ export async function WorkspaceSection() {
             <span>{t("HOME.WORKSPACE.PRIVACY")}</span>
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/chat"
-              className="matrix-cta-ghost inline-flex h-10 items-center gap-2 px-5 font-bold tracking-[0.12em] uppercase"
+              className="matrix-cta-ghost inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold"
             >
-              <Icon name="message-circle" className="h-3.5 w-3.5" />
+              <Icon name="message-circle" className="size-4" />
               {t("HOME.WORKSPACE.CTA")}
             </Link>
             <Link
               href="/chat/presets"
-              className="matrix-link inline-flex items-center gap-1.5"
+              className="matrix-link inline-flex items-center gap-1.5 text-sm"
             >
               {t("HOME.WORKSPACE.CTA_IMPORT")}
               <Icon name="arrow-right" className="h-3.5 w-3.5" />
@@ -206,13 +197,7 @@ export async function WorkspaceSection() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="matrix-hud-card overflow-hidden">
-            <div aria-hidden className="matrix-term-bar">
-              <span className="truncate">
-                {`${env.appName.toLowerCase()}@matrix:~$ workspace --agent`}
-              </span>
-              <span className="matrix-pulse" />
-            </div>
+          <div className="border-border bg-card overflow-hidden rounded-lg border">
             <div className="lg:hidden">
               <WorkspacePanesArt />
             </div>

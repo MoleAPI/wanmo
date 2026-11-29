@@ -1311,6 +1311,106 @@ API key: YOUR_API_KEY`,
     gotchaKeys: ["DOCS.ZED.GOTCHA_1", "DOCS.ZED.GOTCHA_2"],
   },
   {
+    slug: "dsh",
+    href: { pathname: "/docs/integrations/[slug]", params: { slug: "dsh" } },
+    i18nPrefix: "DOCS.DSH",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.DSH.TITLE",
+    subtitleKey: "DOCS.DSH.SUBTITLE",
+    badgeKey: "DOCS.DSH.BADGE",
+    iconKey: "dsh",
+    logoSrc: "/images/icons/dsh.svg",
+    logoMono: true,
+    color: guideColor("indigo"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DSH.STEP_1_TITLE",
+        bodyKey: "DOCS.DSH.STEP_1_DESC",
+        code: { lang: "bash", value: "npx @deepseek-ai/dsh web" },
+      },
+      {
+        titleKey: "DOCS.DSH.STEP_2_TITLE",
+        bodyKey: "DOCS.DSH.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.DSH.STEP_3_TITLE",
+        bodyKey: "DOCS.DSH.STEP_3_DESC",
+        code: {
+          lang: "text",
+          value: `Provider ID: ${env.appName.toLowerCase()}
+Display name: ${env.appName}
+Base URL: ${env.apiUrl}/v1
+API protocol: openai-completions
+API key: YOUR_API_KEY
+Model: YOUR_MODEL_ID`,
+        },
+      },
+      {
+        titleKey: "DOCS.DSH.STEP_4_TITLE",
+        bodyKey: "DOCS.DSH.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.DSH.GOTCHA_1", "DOCS.DSH.GOTCHA_2"],
+  },
+  {
+    slug: "workbuddy",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "workbuddy" },
+    },
+    i18nPrefix: "DOCS.WORKBUDDY",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.WORKBUDDY.TITLE",
+    subtitleKey: "DOCS.WORKBUDDY.SUBTITLE",
+    badgeKey: "DOCS.WORKBUDDY.BADGE",
+    iconKey: "workbuddy",
+    logoSrc: "/images/icons/workbuddy.svg",
+    logoMono: true,
+    color: guideColor("violet"),
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_1_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_2_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_3_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_3_DESC",
+        code: {
+          lang: "text",
+          value: `URL: ${env.apiUrl}/v1/chat/completions
+API Key: YOUR_API_KEY
+Model: YOUR_MODEL_ID`,
+        },
+      },
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_4_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.WORKBUDDY.GOTCHA_1", "DOCS.WORKBUDDY.GOTCHA_2"],
+  },
+  {
     slug: "cline",
     href: { pathname: "/docs/integrations/[slug]", params: { slug: "cline" } },
     i18nPrefix: "DOCS.CLINE",

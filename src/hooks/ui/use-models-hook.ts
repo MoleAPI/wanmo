@@ -3,11 +3,9 @@
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useRankingsQuery } from "@/hooks/models/rankings-hook";
 import { matchesModality } from "@/lib/api/model-modality";
+import { withResolvedVendor } from "@/lib/api/model-vendor";
 import { effectivePrice, sortModels } from "@/lib/api/model-sort";
 import {
-  catalogHasExplicitPublicOffers,
-  getAvailablePublicTiers,
-  modelMatchesPublicTier,
   resolveModelPricing,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
@@ -17,6 +15,7 @@ import {
   categoriesAtom,
   contextMinAtom,
   discountedOnlyAtom,
+  effectiveFreeOnly,
   effectiveSortKeysAtom,
   freeOnlyAtom,
   hideFreeAtom,
@@ -27,7 +26,6 @@ import {
   PRICE_MAX,
   priceRangeAtom,
   searchAtom,
-  selectedTierAtom,
   selectedVendorsAtom,
   seriesAtom,
   supportedParametersAtom,
@@ -71,7 +69,6 @@ export function useModelsFilter() {
   const [search, setSearch] = useAtom(searchAtom);
   const deferredSearch = useDeferredValue(search);
   const [outputModality, setOutputModality] = useAtom(outputModalityAtom);
-  const [selectedTier, setSelectedTier] = useAtom(selectedTierAtom);
   const [freeOnly, setFreeOnlyRaw] = useAtom(freeOnlyAtom);
   const [hideFree, setHideFreeRaw] = useAtom(hideFreeAtom);
   const [discountedOnly, setDiscountedOnly] = useAtom(discountedOnlyAtom);
@@ -94,35 +91,28 @@ export function useModelsFilter() {
     if (next && hideFree) setHideFreeRaw(false);
   };
 
+  // An "Unknown" vendor is filled from the model id (veo-* -> Google) before
+  // anything renders, filters or links on it.
   const models = useMemo(
     () =>
-      ((data?.models ??
-        []) as ModelWithPublicPricing<PricingCatalogModel>[]),
+      (
+        (data?.models ?? []) as ModelWithPublicPricing<PricingCatalogModel>[]
+      ).map(withResolvedVendor),
     [data?.models],
-  );
-
-  const hasExplicitOffers = useMemo(
-    () => catalogHasExplicitPublicOffers(models),
-    [models],
-  );
-
-  const availableTiers = useMemo(
-    () => getAvailablePublicTiers(models),
-    [models],
   );
 
   const freeCount = useMemo(
     () => models.filter((m) => m.is_free).length,
     [models],
   );
+  const freeActive = effectiveFreeOnly(freeOnly, freeCount);
 
+  // Only verified provider_official comparisons count as a discount.
   const discountedCount = useMemo(
     () =>
-      models.filter(
-        (m) =>
-          !m.is_free && resolveModelPricing(m, selectedTier).discountPct > 0,
-      ).length,
-    [models, selectedTier],
+      models.filter((m) => !m.is_free && resolveModelPricing(m).discountPct > 0)
+        .length,
+    [models],
   );
 
   const rankMap = useMemo(
@@ -155,7 +145,7 @@ export function useModelsFilter() {
         const ctx =
           model.metadata?.contextWindow ?? model.metadata?.maxInputTokens ?? 0;
         const matchesContext = contextMin === 0 || ctx >= contextMin;
-        const resolved = resolveModelPricing(model, selectedTier);
+        const resolved = resolveModelPricing(model);
         const price = resolved.hasExplicitOffers
           ? resolved.fixed > 0
             ? resolved.fixed
@@ -186,12 +176,7 @@ export function useModelsFilter() {
           supportedParameters.every((p) => modelParams.includes(p));
         const matchesTools =
           !toolsOnly || model.metadata?.supportsTools === true;
-        const matchesTier = modelMatchesPublicTier(
-          model,
-          selectedTier,
-          hasExplicitOffers,
-        );
-        const matchesFree = !freeOnly || model.is_free;
+        const matchesFree = !freeActive || model.is_free;
         const matchesPaid = !hideFree || !model.is_free;
         const matchesDiscount =
           !discountedOnly || (!model.is_free && resolved.discountPct > 0);
@@ -207,7 +192,6 @@ export function useModelsFilter() {
           matchesCategories &&
           matchesParams &&
           matchesTools &&
-          matchesTier &&
           matchesFree &&
           matchesPaid &&
           matchesDiscount
@@ -219,7 +203,6 @@ export function useModelsFilter() {
       selectedVendors,
       inputModalities,
       contextMin,
-      selectedTier,
       priceRange,
       outputPriceMax,
       ageCutoff,
@@ -227,8 +210,7 @@ export function useModelsFilter() {
       series,
       supportedParameters,
       toolsOnly,
-      hasExplicitOffers,
-      freeOnly,
+      freeActive,
       hideFree,
       discountedOnly,
     ],
@@ -241,9 +223,8 @@ export function useModelsFilter() {
         (m) => m,
         activeSortKeys,
         rankMap,
-        selectedTier,
       ),
-    [tabModels, outputModality, activeSortKeys, rankMap, selectedTier],
+    [tabModels, outputModality, activeSortKeys, rankMap],
   );
 
   return {
@@ -251,13 +232,10 @@ export function useModelsFilter() {
     setSearch,
     outputModality,
     setOutputModality,
-    selectedTier,
-    setSelectedTier,
     freeOnly,
     setFreeOnly,
     discountedOnly,
     setDiscountedOnly,
-    availableTiers,
     freeCount,
     discountedCount,
     viewMode,

@@ -2,14 +2,11 @@ import { afterEach, describe, expect, test } from "bun:test";
 import {
   ANALYTICS_EVENTS,
   creditPackTier,
-  PALETTE_ANALYTICS,
   PII_KEYS,
-  PRICE_BAND_ANALYTICS,
+  discountLimitAnalyticsBand,
   sanitizeEventProps,
   trackEvent,
 } from "@/lib/analytics";
-import { PRICE_BAND_PRESETS } from "@/lib/api/price-band";
-import { WANMO_PALETTES } from "@/lib/theme/theme-types";
 
 type Call = [string, Record<string, unknown> | undefined];
 
@@ -290,34 +287,23 @@ describe("per-event allowlist", () => {
 });
 
 describe("mappings into the dictionary", () => {
-  test("every price-band preset maps to an allowed band", () => {
-    expect(PRICE_BAND_ANALYTICS).toEqual({
-      temp: "value",
-      discount: "balanced",
-      relay: "standard",
-      auto: "flagship",
-      default: "official",
-    });
-    for (const preset of PRICE_BAND_PRESETS)
+  test("every discount limit maps to an allowed band", () => {
+    expect(discountLimitAnalyticsBand({})).toBe("flagship");
+    expect(discountLimitAnalyticsBand({ max: 0.15 })).toBe("value");
+    expect(discountLimitAnalyticsBand({ max: 0.2 })).toBe("value");
+    expect(discountLimitAnalyticsBand({ max: 0.5 })).toBe("balanced");
+    expect(discountLimitAnalyticsBand({ min: 0.2, max: 0.85 })).toBe(
+      "standard",
+    );
+    expect(discountLimitAnalyticsBand({ max: 1 })).toBe("official");
+    // A legacy floor-only key (old "default" preset) reads off its floor.
+    expect(discountLimitAnalyticsBand({ min: 0.9 })).toBe("standard");
+    for (const max of [0.1, 0.4, 0.65, 0.9, 1, 2])
       expect(
         sanitizeEventProps("price_band_preset_select", {
-          band: PRICE_BAND_ANALYTICS[preset.id],
+          band: discountLimitAnalyticsBand({ max }),
         }),
-      ).toEqual({ band: PRICE_BAND_ANALYTICS[preset.id] });
-  });
-
-  test("palettes map green to phosphor", () => {
-    expect(PALETTE_ANALYTICS).toEqual({
-      mono: "mono",
-      blue: "blue",
-      green: "phosphor",
-    });
-    for (const palette of WANMO_PALETTES)
-      expect(
-        sanitizeEventProps("palette_switch", {
-          palette: PALETTE_ANALYTICS[palette],
-        }),
-      ).toEqual({ palette: PALETTE_ANALYTICS[palette] });
+      ).toEqual({ band: discountLimitAnalyticsBand({ max }) });
   });
 
   test("credit pack amounts map to pack tiers, others to null", () => {

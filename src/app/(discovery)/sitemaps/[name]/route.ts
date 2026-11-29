@@ -21,6 +21,7 @@ import {
 import { env } from "@/lib/config/env";
 import { getSeoTimestamps, MODEL_PAGE_LOCALES } from "@/lib/seo/metadata";
 import { hasRealVendor, modelSlug, vendorSlug } from "@/lib/utils/base";
+import { resolveModelVendor } from "@/lib/api/model-vendor";
 import { dayjs } from "@/lib/utils/format/date";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
 import type { MetadataRoute } from "next";
@@ -176,8 +177,9 @@ async function entries(name: SitemapName) {
   const vendors = new Map<string, number>();
   const urls: string[] = [];
   for (const model of models.values()) {
-    if (!hasRealVendor(model.vendor)) continue;
-    const vendor = vendorSlug(model.vendor);
+    const owner = resolveModelVendor(model.vendor, model.model_name);
+    if (!hasRealVendor(owner)) continue;
+    const vendor = vendorSlug(owner);
     const upcoming = model.release_ts > now;
     if (!upcoming)
       vendors.set(

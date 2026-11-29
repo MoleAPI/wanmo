@@ -17,7 +17,7 @@ export function DiscountBadge(props: {
     return (
       <span
         className={cn(
-          "inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-(--mx-line-strong) bg-(--wm-free-bg) px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-(--wm-free-text) uppercase",
+          "inline-flex shrink-0 items-center gap-1 rounded-sm border border-(--mx-line-strong) bg-(--wm-free-bg) px-1.5 py-0.5 text-xs font-semibold text-(--wm-free-text)",
           props.className,
         )}
       >
@@ -36,7 +36,7 @@ export function DiscountBadge(props: {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-[2px] border border-(--mx-line-strong) bg-(--wm-discount-bg) px-1.5 py-0.5 font-mono text-[10px] font-semibold text-(--wm-discount-text) tabular-nums",
+        "inline-flex shrink-0 items-center rounded-sm border border-(--mx-line-strong) bg-(--wm-discount-bg) px-1.5 py-0.5 font-mono text-xs font-semibold text-(--wm-discount-text) tabular-nums",
         props.className,
       )}
     >
@@ -60,7 +60,7 @@ export function ZeroTrainBadge(props: {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-(--mx-line-strong) bg-(--mx-soft) px-1.5 py-0.5 font-mono text-[10px] font-medium text-(--mx-ink)",
+        "inline-flex shrink-0 items-center gap-1 rounded-sm border border-(--mx-line-strong) bg-(--mx-soft) px-1.5 py-0.5 font-mono text-xs font-medium text-(--mx-ink)",
         props.className,
       )}
     >

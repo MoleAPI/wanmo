@@ -1,10 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import {
-  getAvailablePublicTiers,
   groupDisplayLabel,
+  isVerifiedOfficialComparison,
   normalizeModelPublicPricing,
   parsePublicPriceOffer,
   resolveModelPricing,
+  showFreeSurfaces,
   type ModelWithPublicPricing,
 } from "./pricing";
 import type { PricingCatalogModel } from "@/openapi";
@@ -36,35 +37,150 @@ function makeModel(
 }
 
 describe("public pricing contract adapter", () => {
-  it("sorts the model catalog by the displayed tier price and discount", () => {
-    const offer = (input: number, standard: number) => ({
-      tier: "discount" as const,
-      ratio: input / standard,
-      unit: "usd_per_million_tokens" as const,
-      rates: { input },
-      comparison: {
-        kind: "wanmo_standard" as const,
-        rates: { input: standard },
-      },
-    });
+  const official = (input: number, list: number) => ({
+    kind: "provider_official" as const,
+    rates: { input: list },
+    source_url: "https://example.com/pricing",
+    source_checked_at: "2026-11-28T00:00:00Z",
+  });
+
+  it("sorts by the single public price and by verified official discount only", () => {
     const a = makeModel({
       model_name: "a",
       input_price: 1,
-      public_offers: [offer(10, 20)],
+      public_offers: [
+        {
+          tier: "default",
+          ratio: 0.5,
+          unit: "usd_per_million_tokens",
+          rates: { input: 10 },
+          comparison: official(10, 20),
+        },
+      ],
     });
     const b = makeModel({
       model_name: "b",
       input_price: 5,
-      public_offers: [offer(2, 3)],
+      public_offers: [
+        {
+          tier: "default",
+          ratio: 0.67,
+          unit: "usd_per_million_tokens",
+          rates: { input: 2 },
+          comparison: official(2, 3),
+        },
+      ],
     });
-    const models = [a, b];
+    // A legacy row with a big internal original_* gap must not outrank them.
+    const c = makeModel({
+      model_name: "c",
+      input_price: 3,
+      original_input_price: 30,
+    });
     const ranks = new Map();
+    expect(sortModels([a, b], (m) => m, ["priceAsc"], ranks)).toEqual([b, a]);
+    expect(sortModels([c, b, a], (m) => m, ["discountDesc"], ranks)).toEqual([
+      a,
+      b,
+      c,
+    ]);
+  });
+
+  it("never turns the gateway's wanmo_standard self-comparison into a discount", () => {
+    const parsed = parsePublicPriceOffer({
+      tier: "discount",
+      ratio: 0.65,
+      unit: "usd_per_million_tokens",
+      rates: { input: 1.95, output: 9.75 },
+      comparison: { kind: "wanmo_standard", rates: { input: 3, output: 15 } },
+    });
+    expect(parsed).not.toBeNull();
+    expect(parsed?.comparison).toBeUndefined();
+
+    const resolved = resolveModelPricing(
+      makeModel({
+        public_offers: [
+          {
+            tier: "discount",
+            ratio: 0.65,
+            unit: "usd_per_million_tokens",
+            rates: { input: 1.95, output: 9.75 },
+            comparison: {
+              kind: "wanmo_standard" as never,
+              rates: { input: 3, output: 15 },
+            },
+          },
+        ],
+      }),
+    );
+    expect(resolved.comparisonKind).toBeNull();
+    expect(resolved.comparisonInput).toBeNull();
+    expect(resolved.comparisonOutput).toBeNull();
+    expect(resolved.discountPct).toBe(0);
+  });
+
+  it("shows one public price: public_price, else the cheapest offer", () => {
+    const offers = [
+      {
+        tier: "default" as const,
+        ratio: 1,
+        unit: "usd_per_million_tokens" as const,
+        rates: { input: 3, output: 15 },
+      },
+      {
+        tier: "discount" as const,
+        ratio: 0.65,
+        unit: "usd_per_million_tokens" as const,
+        rates: { input: 1.95, output: 9.75 },
+      },
+    ];
     expect(
-      sortModels(models, (m) => m, ["priceAsc"], ranks, "discount"),
-    ).toEqual([b, a]);
+      resolveModelPricing(makeModel({ public_offers: offers })).input,
+    ).toBe(1.95);
     expect(
-      sortModels([b, a], (m) => m, ["discountDesc"], ranks, "discount"),
-    ).toEqual([a, b]);
+      resolveModelPricing(
+        makeModel({ public_offers: offers, public_price: offers[0] }),
+      ).input,
+    ).toBe(3);
+  });
+
+  it("reports a provider_official saving with its verified source", () => {
+    const resolved = resolveModelPricing(
+      makeModel({
+        public_offers: [
+          {
+            tier: "default",
+            ratio: 0.7,
+            unit: "usd_per_million_tokens",
+            rates: { input: 2.1, output: 10.5 },
+            comparison: {
+              ...official(2.1, 3),
+              rates: { input: 3, output: 15 },
+            },
+          },
+        ],
+      }),
+    );
+    expect(resolved.comparisonKind).toBe("provider_official");
+    expect(resolved.comparisonSourceUrl).toBe("https://example.com/pricing");
+    expect(resolved.discountPct).toBe(30);
+    expect(
+      isVerifiedOfficialComparison(
+        resolved.comparisonKind,
+        resolved.comparisonSourceUrl,
+      ),
+    ).toBe(true);
+  });
+
+  it("only treats a provider_official kind with an https source as verified", () => {
+    expect(isVerifiedOfficialComparison(null, null)).toBe(false);
+    expect(isVerifiedOfficialComparison("provider_official", null)).toBe(false);
+    expect(
+      isVerifiedOfficialComparison("provider_official", "http://x.example"),
+    ).toBe(false);
+    expect(
+      isVerifiedOfficialComparison("provider_official", "https://x.example"),
+    ).toBe(true);
   });
 
   it("strips provider_official comparison when source_url or source_checked_at is missing", () => {
@@ -150,7 +266,7 @@ describe("public pricing contract adapter", () => {
       original_input_price: 2.0,
       original_output_price: 8.0,
     });
-    const resolved = resolveModelPricing(freeModel, "all");
+    const resolved = resolveModelPricing(freeModel);
     expect(resolved.isFree).toBe(true);
     expect(resolved.discountPct).toBe(0);
     expect(resolved.comparisonKind).toBeNull();
@@ -158,41 +274,36 @@ describe("public pricing contract adapter", () => {
     expect(resolved.cacheRead).toBeNull();
   });
 
-  it("falls back to wanmo_standard on legacy models without fabricating official list or zero-train", () => {
+  it("legacy rows bill the catalog price with no comparison, whatever original_* says", () => {
     const legacy = makeModel({
       input_price: 1.5,
       output_price: 7.5,
       original_input_price: 3.0,
       original_output_price: 15.0,
     });
-    const resolved = resolveModelPricing(legacy, "all");
-    expect(resolved.comparisonKind).toBe("wanmo_standard");
-    expect(resolved.discountPct).toBe(50);
+    const resolved = resolveModelPricing(legacy);
+    expect(resolved.input).toBe(1.5);
+    expect(resolved.output).toBe(7.5);
+    expect(resolved.comparisonKind).toBeNull();
+    expect(resolved.comparisonInput).toBeNull();
+    expect(resolved.discountPct).toBe(0);
     expect(resolved.cacheRead).toBeNull();
     expect(resolved.trainingPolicy).toBeNull();
     expect(resolved.hasExplicitOffers).toBe(false);
   });
+});
 
-  it("returns only whitelisted public tiers actually present in catalog offers", () => {
-    const m = normalizeModelPublicPricing(
-      makeModel({
-        public_offers: [
-          {
-            tier: "default",
-            ratio: 1,
-            unit: "usd_per_million_tokens",
-            rates: { input: 3, output: 15 },
-          },
-          {
-            tier: "relay",
-            ratio: 0.9,
-            unit: "usd_per_million_tokens",
-            rates: { input: 2.7, output: 13.5 },
-          },
-        ],
-      }),
-    );
-    expect(getAvailablePublicTiers([m])).toEqual(["default", "relay"]);
+describe("showFreeSurfaces (empty :free guard)", () => {
+  it("hides every :free surface when counts.free is 0 or unknown", () => {
+    expect(showFreeSurfaces(0)).toBe(false);
+    expect(showFreeSurfaces(undefined)).toBe(false);
+    expect(showFreeSurfaces(null)).toBe(false);
+    expect(showFreeSurfaces(Number.NaN)).toBe(false);
+  });
+
+  it("shows them once the catalog has at least one free model", () => {
+    expect(showFreeSurfaces(1)).toBe(true);
+    expect(showFreeSurfaces(130)).toBe(true);
   });
 });
 

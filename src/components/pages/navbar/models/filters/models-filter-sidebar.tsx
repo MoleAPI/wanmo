@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  resolveModelPricing,
+  showFreeSurfaces,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
 import {
   categoriesAtom,
@@ -84,6 +89,14 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
         onChange={setHideFree}
         discountedOnly={discountedOnly}
         onDiscountedOnlyChange={setDiscountedOnly}
+        showHideFree={showFreeSurfaces(
+          props.models.filter((m) => m.is_free).length,
+        )}
+        showDiscounted={props.models.some(
+          (m) =>
+            !m.is_free &&
+            resolveModelPricing(m as ModelWithPublicPricing).discountPct > 0,
+        )}
       />
       <ContextGroup value={contextMin} onChange={setContextMin} />
       <PriceGroup

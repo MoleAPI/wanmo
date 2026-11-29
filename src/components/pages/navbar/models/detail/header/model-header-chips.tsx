@@ -11,16 +11,26 @@ import { useLocale, useTranslations } from "next-intl";
 import { deriveCapabilityChips } from "./capability-helpers";
 import { ModelModalityChip } from "./model-modality-chip";
 
-export function ModelHeaderChips(props: { metadata: ModelMetadata }) {
+export function ModelHeaderChips(props: {
+  metadata: ModelMetadata;
+  /** Skip the context/output chips when a spec bar already shows them. */
+  hideLimits?: boolean;
+  /** Capability chips already rendered elsewhere. */
+  omit?: readonly TranslationKey[];
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const meta = props.metadata;
-  const ctx = meta.contextWindow ?? meta.maxInputTokens;
-  const out = meta.maxOutputTokens;
-  const caps = deriveCapabilityChips(meta);
+  const ctx = props.hideLimits
+    ? undefined
+    : (meta.contextWindow ?? meta.maxInputTokens);
+  const out = props.hideLimits ? undefined : meta.maxOutputTokens;
+  const caps = deriveCapabilityChips(meta).filter(
+    (c) => !props.omit?.includes(c.labelKey),
+  );
 
   const chip =
-    "border-border/50 bg-muted/30 text-foreground/90 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px]";
+    "border-border/50 bg-muted/30 text-foreground/90 inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-sm";
 
   const hasModality =
     (meta.inputModalities ?? []).length > 0 ||
@@ -92,7 +102,7 @@ export function ModelMetaStats(props: { metadata: ModelMetadata }) {
   if (shown.length === 0 && !meta.huggingFaceId) return null;
 
   return (
-    <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px]">
+    <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-sm">
       {shown.map((item) => (
         <span key={item[1]} className={metaItem}>
           <Icon name={item[0]} className="h-3 w-3" />

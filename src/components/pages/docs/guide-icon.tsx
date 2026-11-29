@@ -54,6 +54,14 @@ const ICON_COMPONENTS: Partial<Record<IntegrationIconKey, LobeIcon>> = {
   "obsidian-copilot": Obsidian.Color,
 };
 
+// Single-colour (currentColor) variants for places that want the mark to
+// follow the text colour, e.g. the hero "Works with" line.
+const MONO_COMPONENTS: Partial<Record<IntegrationIconKey, LobeIcon>> = {
+  "claude-code": ClaudeCode,
+  codex: Codex,
+  gemini: Gemini,
+};
+
 export function GuideIcon(props: {
   iconKey: IntegrationIconKey;
   logoSrc?: string;
@@ -61,6 +69,8 @@ export function GuideIcon(props: {
   logoMono?: boolean;
   accentClass?: string;
   size?: number;
+  /** Prefer the currentColor variant of a brand mark when one exists. */
+  mono?: boolean;
 }) {
   const size = props.size ?? 48;
   const accent = props.accentClass ?? "";
@@ -124,7 +134,9 @@ export function GuideIcon(props: {
     );
   }
 
-  const IconComponent = ICON_COMPONENTS[props.iconKey];
+  const IconComponent =
+    (props.mono ? MONO_COMPONENTS[props.iconKey] : undefined) ??
+    ICON_COMPONENTS[props.iconKey];
   if (IconComponent) {
     return <IconComponent size={size} className={`relative ${accent}`} />;
   }

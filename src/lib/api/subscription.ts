@@ -2,7 +2,7 @@ import { t, type Static } from "elysia";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import { msg, type TranslationKey } from "../config/constants";
 import {
-  getPublicOffers,
+  getDefaultPublicOffer,
   resolveModelPricing,
   type ModelWithPublicPricing,
   type PublicPriceOffer,
@@ -150,31 +150,27 @@ type ReferenceModel = ModelWithPublicPricing<
 >;
 
 /**
- * The model the plan cards quote token equivalence against: the first paid
- * text model with a per-token `discount` offer, in the same order the verified
- * pricing section ranks its discount tab (deepest discount, newest first).
+ * The model the plan cards quote token equivalence against: the newest paid
+ * text model whose single public price is per token. That price is the
+ * gateway's `public_price`, else its cheapest offer, exactly what it bills.
  */
-export function pickReferenceDiscountOffer<T extends ReferenceModel>(
+export function pickReferenceOffer<T extends ReferenceModel>(
   models: readonly T[],
 ): { model: T; offer: PublicPriceOffer } | null {
-  const candidates = models.flatMap((model) => {
-    if (model.is_free || model.type !== "text") return [];
-    const offer = getPublicOffers(model).find(
-      (o) =>
-        o.tier === "discount" &&
-        o.unit === "usd_per_million_tokens" &&
-        (o.rates.input ?? 0) > 0,
-    );
-    if (!offer) return [];
-    const discountPct = resolveModelPricing(model, "discount").discountPct;
-    return [{ model, offer, discountPct }];
-  });
-  candidates.sort(
-    (a, b) =>
-      b.discountPct - a.discountPct || b.model.release_ts - a.model.release_ts,
-  );
-  const first = candidates[0];
-  return first ? { model: first.model, offer: first.offer } : null;
+  let best: { model: T; offer: PublicPriceOffer } | null = null;
+  for (const model of models) {
+    if (model.is_free || model.type !== "text") continue;
+    const offer = getDefaultPublicOffer(model);
+    if (
+      !offer ||
+      offer.unit !== "usd_per_million_tokens" ||
+      !((offer.rates.input ?? 0) > 0)
+    )
+      continue;
+    if (!best || model.release_ts > best.model.release_ts)
+      best = { model, offer };
+  }
+  return best;
 }
 
 type PlanTierCopy = {
@@ -226,4 +222,52 @@ export const POPULAR_PLAN_TIER: PlanTierKey = "pro";
 /** One decimal, trailing zero dropped: 1.49 -> "1.5", 2 -> "2". */
 export function formatMultiplier(mult: number): string {
   return String(Math.round(mult * 10) / 10);
+}
+
+/**
+ * Card heading. Starter and Pro use their localized tier name. The third tier
+ * shows the gateway's own title when it sets one ("Scale", "Team"), since that
+ * row is renamed per channel; its outcome copy still comes from `team`. A row
+ * with no tier always shows its title.
+ */
+export function planDisplayName(
+  dto: SubscriptionPlanDTO,
+  tier: PlanTierKey | null,
+  localizedName: string | null,
+): string {
+  const title = dto.plan.title.trim();
+  if (!tier || localizedName === null) return title || (localizedName ?? "");
+  if (tier === "team" && title) return title;
+  return localizedName;
+}
+
+/**
+ * "$20 → $40" anchors for the /pricing subscription track: each monthly plan's
+ * list price and the credit it grants a month, cheapest first. Plans with no
+ * computable credit are left out rather than guessed.
+ */
+export function planCreditAnchors(
+  plans: readonly SubscriptionPlanDTO[],
+): { price: number; credit: number }[] {
+  return sortPlansByMonthlyPrice(plans.filter((p) => !isAnnualPlan(p)))
+    .map((plan) => ({
+      price: plan.plan.price_amount,
+      credit: planMonthlyCredit(plan),
+    }))
+    .filter(
+      (a): a is { price: number; credit: number } =>
+        a.price > 0 && a.credit !== null && a.credit > 0,
+    );
+}
+
+/** The refill period every plan shares ("weekly"), else null. */
+export function sharedResetPeriod(
+  plans: readonly SubscriptionPlanDTO[],
+): "daily" | "weekly" | "monthly" | null {
+  const periods = new Set(plans.map((p) => p.plan.quota_reset_period));
+  if (periods.size !== 1) return null;
+  const [only] = periods;
+  return only === "daily" || only === "weekly" || only === "monthly"
+    ? only
+    : null;
 }

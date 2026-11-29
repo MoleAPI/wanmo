@@ -7,7 +7,10 @@ import {
 } from "@/components/ui/tooltip";
 import { Icon } from "@/components/ui/icon";
 import { fmtUnit, type PriceUnit } from "@/lib/api/model-modality";
-import type { PublicPriceComparisonKind } from "@/lib/api/pricing";
+import {
+  isVerifiedOfficialComparison,
+  type PublicPriceComparisonKind,
+} from "@/lib/api/pricing";
 import { cn } from "@/lib/utils";
 import { discountPercent, formatPrice } from "@/lib/utils/format/number";
 import { useTranslations } from "next-intl";
@@ -48,25 +51,16 @@ export function PriceCompareCell(props: {
     return <span className="text-muted-foreground font-mono">-</span>;
   }
 
+  // Honesty redline: strikethrough and "Save X%" only against a verified
+  // provider_official list price with its https source, never an internal
+  // baseline.
   const hasValidComparison =
-    props.comparisonKind != null &&
+    isVerifiedOfficialComparison(props.comparisonKind, props.sourceUrl) &&
     props.original != null &&
     props.original > props.value;
   const pct = hasValidComparison
     ? discountPercent(props.value, props.original)
     : 0;
-
-  const comparisonLabel =
-    props.comparisonKind === "provider_official"
-      ? t("PRICING.COMPARE.OFFICIAL_LIST")
-      : t("PRICING.COMPARE.STANDARD_LIST");
-
-  const tooltipBody =
-    props.comparisonKind === "provider_official"
-      ? t("PRICING.COMPARE.OFFICIAL_TOOLTIP", {
-          date: props.checkedAt ? props.checkedAt.slice(0, 10) : "-",
-        })
-      : t("PRICING.COMPARE.STANDARD_TOOLTIP");
 
   return (
     <div
@@ -87,7 +81,7 @@ export function PriceCompareCell(props: {
       </span>
 
       {hasValidComparison && pct > 0 && props.original !== null && (
-        <span className="flex flex-wrap items-center gap-1 text-[10px]">
+        <span className="flex flex-wrap items-center gap-1 text-xs">
           <Tooltip>
             <TooltipTrigger
               render={
@@ -97,18 +91,21 @@ export function PriceCompareCell(props: {
               {fmtUnit(props.original, props.unit, props.perCall)}
             </TooltipTrigger>
             <TooltipContent className="max-w-64 space-y-1 text-xs">
-              <p className="font-semibold">{comparisonLabel}</p>
-              <p className="opacity-85">{tooltipBody}</p>
-              {props.comparisonKind === "provider_official" &&
-                props.sourceUrl && (
-                  <p className="truncate font-mono text-[10px] opacity-75">
-                    {props.sourceUrl}
-                  </p>
-                )}
+              <p className="font-semibold">
+                {t("PRICING.COMPARE.OFFICIAL_LIST")}
+              </p>
+              <p className="opacity-85">
+                {t("PRICING.COMPARE.OFFICIAL_TOOLTIP", {
+                  date: props.checkedAt ? props.checkedAt.slice(0, 10) : "-",
+                })}
+              </p>
+              <p className="truncate font-mono text-xs opacity-75">
+                {props.sourceUrl}
+              </p>
             </TooltipContent>
           </Tooltip>
           <DiscountBadge discountPct={pct} />
-          {props.comparisonKind === "provider_official" && props.sourceUrl && (
+          {props.sourceUrl && (
             <a
               href={props.sourceUrl}
               target="_blank"
@@ -124,7 +121,7 @@ export function PriceCompareCell(props: {
       )}
 
       {props.cacheRead != null && props.cacheRead > 0 && (
-        <span className="text-muted-foreground text-[10px]">
+        <span className="text-muted-foreground text-xs">
           {t("PRICING.COMPARE.CACHE_SHORT", {
             price: formatPrice(props.cacheRead),
           })}
