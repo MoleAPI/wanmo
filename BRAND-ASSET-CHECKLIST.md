@@ -44,6 +44,17 @@
 - `public/images/docs/` 下其余 32 张文档截图是功能界面的局部截图，画面里没有品牌名或 Logo，保持原样。其中的模型名、价格等为示例数据，正式上线前可视需要用 Wanmo 站点重截。
 - `public/images/icons/` 下的第三方应用与模型厂商图标（SillyTavern、OpenAI 等）是接入指南里对应产品的标识，不属于 Wanmo 品牌资产。
 
+## 待取证的第三方客户端图标
+
+下列接入教程暂时用产品名文字代替图标（`src/components/pages/docs/guide-icon.tsx` 的 `TEXT_MARKS`）。从表中的官方来源取到原版 SVG，并登记来源、版本和使用条件之后，放入 `public/images/icons/`，在 `setup-guides.ts` 给对应教程补上 `logoSrc`，再从 `TEXT_MARKS` 删除该项。不要用母公司或模型厂商的图标顶替客户端。
+
+| 教程 slug     | 现状         | 官方来源（待核对授权范围）                                                                   |
+| ------------- | ------------ | -------------------------------------------------------------------------------------------- |
+| `dsh-desktop` | 文字 `DSH`   | Dataelem 维护者仓库 `dataelement/dsh-desktop` 的 `docs/images/readme-logo-black-rounded.svg` |
+| `amp`         | 文字 `Amp`   | Amp 官网 `https://ampcode.com/favicon.svg`                                                   |
+| `goose`       | 文字 `Goose` | Goose 项目仓库 `aaif-goose/goose` 的 `documentation/static/img/logo.svg`                     |
+| `pi`          | 文字 `Pi`    | Pi 官网 `https://pi.dev/`，可用 SVG 与授权范围待人工核实                                     |
+
 ## 导出位图的方法
 
 仓库依赖里已有 `sharp`，可以直接用它从 SVG 导出 PNG。在仓库根目录运行（示例为导出 512×512 的 `logo.png`，其余尺寸同理）：

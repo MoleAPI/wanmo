@@ -142,6 +142,7 @@ async function entries(name: SitemapName) {
           priority: post.priority,
           changeFrequency: post.changeFrequency,
           lastModified: `blog/${post.slug}`,
+          locales: "locales" in post ? post.locales : undefined,
         },
       ),
     );

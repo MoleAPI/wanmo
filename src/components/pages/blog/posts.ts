@@ -1,3 +1,5 @@
+import { GuideArticle } from "@/components/pages/blog/guide-article";
+import { GUIDE_ARTICLES } from "@/components/pages/blog/guide-articles";
 import { standardPost } from "@/components/pages/blog/post-sections";
 import { ClaudeAuthenticityContent } from "@/components/pages/blog/posts/2026-04-26-claude-authenticity-content";
 import { SixInputImageModelsContent } from "@/components/pages/blog/posts/2026-05-18-six-input-image-models-content";
@@ -18,7 +20,16 @@ import type {
   TldrI18nKey,
 } from "@/lib/types";
 import type { useTranslations } from "next-intl";
-import type { ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
+import type { Locale } from "next-intl";
+
+function guideComponent(slug: BlogSlug): ComponentType | undefined {
+  const config = GUIDE_ARTICLES[slug];
+  if (!config) return undefined;
+  return function GuidePost() {
+    return createElement(GuideArticle, { slug, config });
+  };
+}
 
 const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
   "claude-authenticity": ClaudeAuthenticityContent,
@@ -37,13 +48,23 @@ const POSTS: BlogPost<BlogSlug>[] = BLOG_REGISTRY.map((entry) => ({
   slug: entry.slug,
   date: entry.date,
   tags: [...entry.tags],
-  Component: CUSTOM_COMPONENTS[entry.slug] ?? standardPost(entry.slug),
+  Component:
+    CUSTOM_COMPONENTS[entry.slug] ??
+    guideComponent(entry.slug) ??
+    standardPost(entry.slug),
   i18nKey: entry.i18nKey,
   category: entry.category,
   wordCount: entry.wordCount,
   headings: entry.headings,
   heroImage: "heroImage" in entry ? entry.heroImage : undefined,
+  locales: "locales" in entry ? entry.locales : undefined,
+  schema: "schema" in entry ? entry.schema : undefined,
 }));
+
+/** True where the post has a real translation (or is translated everywhere). */
+export function isPostIndexed(post: BlogPost, locale: Locale): boolean {
+  return !post.locales || post.locales.some((l) => l === locale);
+}
 
 export function getAllPostsSorted(): BlogPost<BlogSlug>[] {
   // Build date, not the clock: the clock publishes a scheduled post mid-session.
@@ -54,6 +75,9 @@ export function getAllPostsSorted(): BlogPost<BlogSlug>[] {
 }
 
 const GEO_SLUGS = [
+  "codex-key-alternatives",
+  "dsh-api-cost",
+  "claude-native-gateway",
   "wanmo-vs-openrouter",
   "best-openrouter-alternatives-2026",
   "open-source-openrouter-alternative",
@@ -188,7 +212,10 @@ const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
   "continue-dev": ["free-deepseek-api-key"],
   aider: ["free-deepseek-api-key"],
   zed: ["free-deepseek-api-key"],
-  codex: ["one-api-key-for-claude-code-and-roleplay"],
+  codex: ["codex-key-alternatives", "one-api-key-for-claude-code-and-roleplay"],
+  "claude-code": ["claude-native-gateway"],
+  dsh: ["dsh-api-cost"],
+  "dsh-desktop": ["dsh-api-cost"],
   "gemini-cli": ["free-ai-api"],
   hermes: ["free-ai-api"],
   openclaw: ["free-ai-api"],

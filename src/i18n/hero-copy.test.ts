@@ -279,6 +279,7 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
         expect(() =>
           format(message, locale, {
             appName: "Wanmo",
+            apiUrl: "https://api.wanmo.ai",
             siteUrl: "https://wanmo.ai",
             modelCount: "300",
           }),
