@@ -606,7 +606,6 @@ html.dark .wanmo-wordmark-mo {
   --mx-dot: rgb(3 24 70 / 0.1);
   --mx-aura: rgb(0 94 250 / 0.09);
   --mx-bar: #e8effa;
-  --mx-rain: 0.06;
 
   color: var(--foreground);
 }
@@ -687,9 +686,10 @@ html.dark .wanmo-wordmark-mo {
   /* v2.4 §11: fine phosphor hairline on the home's core surfaces. */
   --mx-phosphor: rgb(0 255 136 / 0.26);
   --mx-phosphor-glow: rgb(0 255 136 / 0.42);
-  /* v2.4 §11: the rain doubles from 0.12, with per-column depth in the
-     canvas (matrix-rain-canvas.tsx); light stays at 0.06. */
-  --mx-rain: 0.24;
+  /* v2.4 §11: the rain reads at first glance (0.30-0.36 band), with
+     per-column depth in the canvas (matrix-rain-canvas.tsx). Dark only: light
+     mode shows the metallic ribbons instead (v2.4 §12). */
+  --mx-rain: 0.34;
 }
 
 /* Fixed backdrop behind every section: matrix colour, a dot lattice and a
@@ -723,21 +723,81 @@ html.dark .wanmo-wordmark-mo {
   );
 }
 
-/* The rain fades in once the canvas has drawn, and stays this quiet. */
+/* The rain is dark only (v2.4 §12) and fades in once the canvas has drawn.
+   In light mode it stays display:none and the canvas never starts its loop. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas {
+  display: none;
   opacity: 0;
   transition: opacity 1.4s ease-out;
+}
+
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas {
+  display: block;
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas[data-ready="true"] {
   opacity: var(--mx-rain);
 }
 
-/* Pulls the rain back toward the page colour at the edges and the foot. */
+/* Light only (v2.4 §12): blue, ice-silver and champagne-gold metallic
+   ribbons on an ice-white field with no dark pixel. Multiply over #f7faff
+   keeps the field white, and the feathered mask melts the raster's edges
+   into the page so no rectangle ever shows. A very slow breath, off for
+   reduced motion. Hidden in dark (dark:hidden in home.tsx). */
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons {
+  opacity: 0.76;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 56% 46%,
+    #000 52%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 56% 46%,
+    #000 52%,
+    transparent 100%
+  );
+  transform-origin: 60% 45%;
+  animation: wm-ribbon-breathe 32s ease-in-out infinite alternate;
+}
+
+@keyframes wm-ribbon-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.035) translate3d(-0.6%, -0.5%, 0);
+  }
+}
+
+/* Light: a page-colour wash toward the upper left keeps the H1 and subtitle
+   crisp over the ribbons, plus a soft foot. Dark: the rain stays vivid at
+   the edges and margins (v2.4 §11), the veil only takes a light edge off;
+   the hero copy has its own pool (.hero-copy::before) and cards are solid
+   --card. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
   background-image:
-    linear-gradient(to bottom, transparent 70%, var(--background) 100%),
-    radial-gradient(ellipse at center, transparent 30%, var(--background) 115%);
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--background) 62%, transparent) 0%,
+      color-mix(in srgb, var(--background) 34%, transparent) 40%,
+      transparent 66%
+    ),
+    linear-gradient(to bottom, transparent 72%, var(--background) 100%);
+}
+
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 80%,
+      color-mix(in srgb, var(--background) 70%, transparent) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      color-mix(in srgb, var(--background) 55%, transparent) 135%
+    );
 }
 
 /* Section seam: a hairline that fades out toward both edges. */
@@ -1302,6 +1362,9 @@ html.dark .wanmo-wordmark-mo {
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas,
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons {
+    animation: none;
   }
   :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
     animation: none;

@@ -9,14 +9,14 @@ const GLYPHS =
   "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾜﾝ" +
   "<>/{}[]=+*:;$#_";
 
-const CELL_W_DESKTOP = 24;
+const CELL_W_DESKTOP = 20;
 const CELL_W_MOBILE = 30;
 const CELL_H = 20;
 const FONT_PX = 15;
 const MOBILE_BREAKPOINT = 768;
 
 const TICK_MS = 48;
-const FADE = 0.065;
+const FADE = 0.055;
 const GAP_DESKTOP = 1.7;
 const GAP_MOBILE = 2.8;
 const MAX_DPR_DESKTOP = 2;
@@ -24,18 +24,17 @@ const MAX_DPR_MOBILE = 1.5;
 
 type Palette = { head: string; trail: readonly string[] };
 
-/** Light = Modular Wan blue (kept faint by --mx-rain), dark = Matrix phosphor
- *  green. The dark head is mint, not near-white, so falling glyphs never
- *  outshine the green CTA and the Quick Connect card (critic v2 P1-4). */
-export const RAIN_PALETTES: { dark: Palette; light: Palette } = {
-  dark: { head: "#a7f3d0", trail: ["#00ff88", "#10b981"] },
-  light: { head: "#031846", trail: ["#005efa", "#2563eb"] },
+/** The rain is dark-theme only (v2.4 §12: light mode shows the metallic
+ *  ribbons backdrop instead). Phosphor near-white heads over Matrix green
+ *  trails (v2.4 §11); --mx-rain keeps the whole sheet behind the content. */
+export const RAIN_PALETTES: { dark: Palette } = {
+  dark: { head: "#e6fff2", trail: ["#00ff88", "#10b981"] },
 };
 
 /**
  * Depth (spec v2.4 §11): each column falls on one of three planes. A far
- * column is dimmer and slower, a near one full strength, and in the dark
- * theme only the near heads get a soft phosphor bloom. The parallax gives the
+ * column is dimmer and slower, a near one full strength, and only the near
+ * heads get a soft phosphor bloom. The parallax gives the
  * rain volume instead of one flat sheet. Weights are how often each plane is
  * drawn (far planes are the most common, like real depth).
  */
@@ -45,7 +44,7 @@ export const RAIN_DEPTH_LAYERS = [
   { alpha: 1, slow: 0, weight: 0.25 },
 ] as const;
 
-/** Bloom radius (px) of a near head in the dark theme; 0 elsewhere. */
+/** Bloom radius (px) of a near head; 0 on the far planes. */
 export const RAIN_NEAR_GLOW = 8;
 
 /** The depth plane for a uniform draw in [0, 1). */
@@ -93,13 +92,15 @@ export function MatrixRainCanvas() {
   const resolvedTheme = useTheme().resolvedTheme;
 
   useEffect(() => {
+    // Light mode never paints rain (the canvas is display:none there), so
+    // no context, loop, listeners or idle callback until the theme is dark.
+    if (resolvedTheme !== "dark") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dark = resolvedTheme === "dark";
-    const palette = dark ? RAIN_PALETTES.dark : RAIN_PALETTES.light;
+    const palette = RAIN_PALETTES.dark;
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fontFamily = getComputedStyle(canvas).fontFamily || "monospace";
     const lowPower = isLowPowerDevice();
@@ -192,7 +193,7 @@ export function MatrixRainCanvas() {
 
         col.prev = glyph();
         ctx.fillStyle = palette.head;
-        const bloom = dark && layer.slow === 0;
+        const bloom = layer.slow === 0;
         if (bloom) {
           ctx.shadowColor = palette.trail[0] ?? palette.head;
           ctx.shadowBlur = RAIN_NEAR_GLOW;
