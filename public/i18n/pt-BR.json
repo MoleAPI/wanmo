@@ -586,6 +586,24 @@
       "BASIS_DPF": "Data Privacy Framework UE-EUA",
       "BASIS_SCC": "Cláusulas contratuais-padrão",
       "UNKNOWN": "Sem informações de proteção de dados para este provedor"
+    },
+    "MARKET": {
+      "H1": "AI Model Marketplace — {count}+ Model APIs",
+      "H1_NO_COUNT": "AI Model Marketplace",
+      "SUBTITLE": "One API key for LLM, image, video and audio models, with live four-tier prices.",
+      "BROWSE_LABEL": "Browse by category",
+      "CHIP_LLM": "LLM API",
+      "CHIP_IMAGE": "Image API",
+      "CHIP_VIDEO": "Video API",
+      "CHIP_AUDIO": "Audio API",
+      "CHIP_CODE": "Code & Agent",
+      "CHIP_REASONING": "Reasoning",
+      "DIRECTORY_TITLE": "Model directory",
+      "FAMILIES_TITLE": "LLM model families",
+      "FAMILIES_DESC": "Jump to a vendor to see every model in its family, with live prices.",
+      "FAMILY_LINK": "{family} API",
+      "MODEL_COUNT": "{count, plural, one {# model} other {# models}}",
+      "POPULAR_DESC": "Popular models in {modality}, with live catalog prices (input / output per 1M tokens, or per call)."
     }
   },
   "RANKINGS": {
@@ -1503,7 +1521,6 @@
     "META_TITLE": "{name} API: {fixed, select, yes {preço por requisição} other {preço por token}}, compatível com OpenAI | {appName}",
     "META_DESC": "API do {name} da {vendor}: {input} por 1M tokens de entrada, {output} por 1M tokens de saída, sem plano grátis. Funciona com qualquer SDK da OpenAI com uma única chave {appName}.",
     "META_KEYWORDS": "API {name}, preços {name}, janela de contexto {name}, API {vendor}, {appName}",
-    "PRICING_TITLE": "Preços",
     "INPUT_PRICE": "Preço de entrada",
     "OUTPUT_PRICE": "Preço de saída",
     "FIXED_PRICE": "Preço por solicitação",
@@ -1512,21 +1529,11 @@
     "CONTEXT_WINDOW": "Janela de contexto",
     "CONTEXT_TOKENS": "{count} tokens",
     "ENDPOINTS": "Endpoints compatíveis",
-    "VENDOR": "Fornecedor",
-    "CODE_TITLE": "Chamar {name} do seu código",
     "CODE_DESC": "Aponte qualquer SDK compatível com OpenAI para {appName} e solicite o modelo pelo nome. Substitua YOUR_API_KEY por uma chave real do seu painel.",
-    "FAQ_TITLE": "Perguntas frequentes",
-    "FAQ_COST_Q": "Quanto custa {name} por 1M tokens?",
     "FAQ_COST_A": "A entrada custa {input} por 1M tokens, a saída {output} por 1M tokens. A cobrança é por token, sem arredondamento para tamanhos de lote.",
-    "FAQ_COST_FIXED_Q": "Quanto custa {name} por solicitação?",
     "FAQ_COST_FIXED_A": "{name} é cobrado a um {price} fixo por solicitação.",
-    "FAQ_COST_TIERED_Q": "Como {name} é cobrado?",
     "FAQ_COST_TIERED_A": "{name} usa preços por níveis: a taxa depende do comprimento do contexto ou volume de tokens. Veja a tabela de níveis acima para taxas exatas por nível.",
-    "FAQ_COST_GRID_Q": "Como {name} é cobrado?",
     "FAQ_COST_GRID_A": "{name} usa uma grade de preços baseada em parâmetros de solicitação. Veja a grade acima para taxas exatas.",
-    "FAQ_API_Q": "Como acesso {name} via API?",
-    "FAQ_API_A": "Envie solicitações ao endpoint /v1/chat/completions de {appName} com model={name}. Qualquer biblioteca cliente compatível com OpenAI funciona. A autenticação usa um token Bearer padrão.",
-    "FAQ_CONTEXT_Q": "Qual é a janela de contexto de {name}?",
     "FAQ_CONTEXT_A": "{name} suporta uma janela de contexto de {context} tokens, compartilhada entre seu prompt e a resposta do modelo.",
     "SIMILAR_TITLE": "Modelos similares",
     "AT_CAPACITY_TITLE": "Todos os provedores deste modelo estão ocupados agora",
@@ -1534,9 +1541,6 @@
     "OWN_PURPOSE_TITLE": "Alguns provedores deste modelo guardam suas entradas ou treinam com elas",
     "OWN_PURPOSE_BODY": "Pelo menos um provedor deste modelo guarda suas entradas, as usa para fins próprios, como treinar modelos de IA, ou não informou o que faz com elas. Não insira dados pessoais de terceiros nem dados sensíveis. Você pode se opor a qualquer momento nas configurações da conta ou em \"Gerenciar consentimentos\" no chat.",
     "OFFLINE_REQUEST_CTA": "Solicitar este modelo no Discord",
-    "OVERVIEW_TAB": "Visão geral",
-    "API_TAB": "API",
-    "BASE_URL": "URL base",
     "AVAILABLE_ENDPOINTS": "Endpoints disponíveis",
     "VIEW_DOCS": "Ver documentação",
     "RELEASE_DATE": "Lançado",
@@ -1546,12 +1550,10 @@
     "SHOW_LESS": "Ver menos",
     "CHIP_CONTEXT": "contexto",
     "CHIP_OUT": "saída",
-    "OPEN_CHAT": "Abrir chat",
     "PER_MILLION_UNIT": "/ 1 M tokens",
     "PER_SECOND_UNIT": "/ segundo",
     "PER_IMAGE_UNIT": "/ imagem",
     "PER_REQUEST_UNIT": "/ requisição",
-    "BENCHMARKS_TAB": "Benchmarks",
     "BENCH_LOADING": "Carregando benchmarks...",
     "BENCH_EMPTY": "Ainda não há dados de benchmark para este modelo.",
     "BENCH_CATEGORIES": "Pontuações por categoria",
@@ -1582,18 +1584,7 @@
     "USAGE_RANKED": "Posição #{rank}",
     "USAGE_UNRANKED": "Sem classificação neste período",
     "USAGE_TOKENS_LABEL": "tokens",
-    "FAQ_OUTPUT_Q": "Qual é a saída máxima de {name}?",
     "FAQ_OUTPUT_A": "{name} pode gerar até {value} tokens de saída por requisição.",
-    "FAQ_TOOLS_Q": "{name} suporta chamada de funções?",
-    "FAQ_TOOLS_A": "Sim. {name} suporta chamadas de ferramentas / funções.",
-    "FAQ_REASONING_Q": "{name} suporta raciocínio?",
-    "FAQ_REASONING_A": "Sim. {name} é um modelo com capacidade de raciocínio.",
-    "FAQ_VISION_Q": "{name} suporta entrada de imagens?",
-    "FAQ_VISION_A": "Sim. {name} aceita entrada de imagens junto com texto.",
-    "FAQ_CUTOFF_Q": "Qual é o corte de conhecimento de {name}?",
-    "FAQ_CUTOFF_A": "O corte de conhecimento de {name} é {value}.",
-    "FAQ_MODERATED_Q": "{name} é moderado?",
-    "FAQ_MODERATED_A": "Sim. As solicitações para {name} passam por moderação de conteúdo.",
     "PRICE_LOW_TITLE": "Menor preço, últimos 7 dias",
     "PRICE_LOW_VALUE": "{input} entrada / {output} saída por 1M",
     "PRICE_LOW_LIVE": "Ativo",
@@ -1605,8 +1596,6 @@
     "META_KEYWORDS_FREE": "API do {name} grátis, {name} grátis, API da {vendor} grátis, API do {name}, API de IA grátis, {appName}",
     "COMPARE_WITH_TITLE": "Comparar {model}",
     "USE_IN_TITLE": "Usar {model} no",
-    "FAQ_FREE_Q": "O {name} é grátis?",
-    "FAQ_FREE_A": "Sim. {name}:free é a versão grátis no {appName}: não custa nada, com limite de cerca de uma requisição por minuto. A versão paga do {name} não tem limite por minuto.",
     "META_TITLE_SHORT": "{name} API: {fixed, select, yes {preço por requisição} other {preço por token}}",
     "META_TITLE_FREE_SHORT": "{name} API: plano grátis, {fixed, select, yes {preço por requisição} other {preço por token}}",
     "META_TITLE_FREE_ONLY": "{name} API: plano grátis, compatível com OpenAI | {appName}",
@@ -7182,6 +7171,240 @@
       "TITLE": "Contato - {appName}",
       "DESCRIPTION": "Formulário de contato da {appName}.",
       "KEYWORDS": "contato, {appName}"
+    }
+  },
+  "MODEL_SEO": {
+    "H1": "{name} API",
+    "SPEC_VENDOR": "Vendor",
+    "SPEC_MODEL_ID": "Model ID",
+    "SPEC_MODALITY": "Modality",
+    "SPEC_CONTEXT": "Context window",
+    "SPEC_MAX_OUTPUT": "Max output",
+    "CAP_VISION": "Vision",
+    "CAP_STREAMING": "Streaming",
+    "CAP_CACHING": "Prompt caching",
+    "CAP_TOOLS": "Function calling",
+    "CAP_OPENAI_SDK": "OpenAI SDK compatible",
+    "CTA_TRY": "Try in Chat",
+    "CTA_CODE": "Get API code",
+    "CTA_COMPARE": "Compare siblings",
+    "PRICING_H2": "{name} API Pricing",
+    "PRICING_BANDS_H3": "Price bands",
+    "PRICING_BANDS_DESC": "Each band routes to the lanes in its price range. Pin one per API key, or let auto pick.",
+    "PRICING_BANDS_LINK": "How bands work",
+    "BAND_COL_BAND": "Band",
+    "BAND_COL_RATIO": "Ratio",
+    "BAND_COL_PRICE": "Price",
+    "COL_INPUT": "Input / 1M",
+    "COL_OUTPUT": "Output / 1M",
+    "OFFICIAL_CHECKED": "checked {date}",
+    "USE_CASES_H2": "{name} API Use Cases",
+    "USE_CASES_NOTE": "Illustrative example templates based on this model's listed capabilities. Test them live in {appName} Chat.",
+    "PROMPT_LABEL": "Example prompt",
+    "HOW_H2": "How to Call {name} API",
+    "REF_BASE_URL": "Base URL",
+    "REF_MODEL_ID": "Model ID",
+    "REF_ENDPOINT": "Endpoint",
+    "REF_AUTH": "Auth header",
+    "PARAMS_H3": "Common request parameters",
+    "COL_PARAM": "Parameter",
+    "COL_TYPE": "Type",
+    "COL_REQUIRED": "Required",
+    "COL_DESC": "Description",
+    "REQUIRED_YES": "Yes",
+    "REQUIRED_NO": "No",
+    "RESPONSE_H3": "Response fields and common errors",
+    "RESPONSE_FIELDS": "Key response fields:",
+    "COL_CODE": "Status",
+    "COL_MEANING": "Meaning",
+    "COL_ACTION": "What to do",
+    "PARAM_MODEL": "The model ID, here {model}.",
+    "PARAM_MESSAGES": "Conversation so far as role/content pairs (system, user, assistant).",
+    "PARAM_TEMPERATURE": "Sampling temperature. Lower is more deterministic.",
+    "PARAM_MAX_TOKENS": "Upper limit on tokens generated in the reply.",
+    "PARAM_STREAM": "Set true to receive the reply as server-sent events.",
+    "PARAM_TOOLS": "Function definitions (JSON Schema) the model may call.",
+    "PARAM_RESPONSE_FORMAT": "Ask for JSON output, optionally against a schema.",
+    "PARAM_PROMPT_IMAGE": "Text description of the image to generate.",
+    "PARAM_N": "Number of images to generate.",
+    "PARAM_SIZE": "Output size, for example 1024x1024, where the model supports it.",
+    "PARAM_PROMPT_VIDEO": "Text description of the clip. The request returns a task to poll.",
+    "PARAM_INPUT_SPEECH": "The text to speak.",
+    "PARAM_VOICE": "Voice to use, where the model offers several.",
+    "PARAM_AUDIO_FORMAT": "Audio container, for example mp3.",
+    "PARAM_FILE": "The audio file to transcribe (multipart upload).",
+    "PARAM_LANGUAGE": "Spoken language hint, for example en.",
+    "PARAM_INPUT_EMBED": "Text or list of texts to embed.",
+    "PARAM_ENCODING": "float (default) or base64.",
+    "PARAM_STATE": "Shared facts the questions are about.",
+    "PARAM_QUESTIONS": "Named, typed questions to answer about the state.",
+    "WHY_H2": "Why Call {name} via {appName}",
+    "WHY_1_TITLE": "One API key, the whole catalog",
+    "WHY_1_DESC": "Call {name} and every other model in the catalog with the same {appName} key and one balance.",
+    "WHY_2_TITLE": "Four transparent price bands",
+    "WHY_2_DESC": "Promo, discount, stable and official lanes are priced in the open. Pin a band per key or let auto route.",
+    "WHY_3_TITLE": "Drop-in OpenAI and Anthropic SDKs",
+    "WHY_3_DESC": "Keep your code. Change only the base URL and the key.",
+    "WHY_4_TITLE": "Try first in AI Workspace",
+    "WHY_4_DESC": "Test {name} in the built-in chat and Agent Mode before you write a line of code.",
+    "WHY_PRICING_LINK": "See plans and pricing",
+    "COMPARE_H2": "Compare {vendor} Sibling Models",
+    "COMPARE_DESC": "Same vendor, live catalog prices. Pick by price, context window and release date.",
+    "COL_MODEL": "Model",
+    "COL_CONTEXT": "Context",
+    "COL_POSITION": "Positioning",
+    "COL_LINKS": "Links",
+    "LINK_COMPARE": "Compare",
+    "TAG_CURRENT": "This model",
+    "TAG_CHEAPEST": "Lowest price",
+    "TAG_LARGEST_CONTEXT": "Largest context",
+    "TAG_NEWEST": "Newest",
+    "COMPARE_UNIT_NOTE": "Token prices are per 1M tokens; per-call models show one price in the input column.",
+    "PERFORMANCE_H2": "{name} Performance and Uptime",
+    "FAQ_H2": "{name} FAQ",
+    "FAQ_CHOOSE_Q": "{name} or {sibling}: which should I use?",
+    "FAQ_CHOOSE_A": "Both run on the same {appName} key. {name}: {nameSpec}. {sibling}: {siblingSpec}. Switch by changing the model parameter, and try both in {appName} Chat before you commit.",
+    "FAQ_BEST_FOR_Q": "What is {name} good for?",
+    "FAQ_BEST_FOR_A": "Based on its listed capabilities, {name} fits: {uses}. Try it in {appName} Chat with your own prompts.",
+    "FAQ_LIMITS_Q": "What are the context and output limits of {name}?",
+    "FAQ_LIMITS_UNKNOWN_A": "The catalog does not list a context window or output cap for {name}. Limits follow the upstream provider; a request over them returns an error.",
+    "FAQ_BILLING_Q": "How is {name} billed, and does it support prompt caching?",
+    "FAQ_BILLING_FREE_A": "{name} costs $0 on {appName}.",
+    "FAQ_CACHE_YES": "Prompt caching is supported, so repeated prompt prefixes bill at the cheaper cached rate shown in the price table.",
+    "FAQ_CACHE_NO": "The catalog does not list prompt caching for {name}, so every input token bills at the input rate.",
+    "FAQ_STREAM_TOOLS_Q": "Does {name} support streaming and function calling?",
+    "FAQ_STREAM_YES": "Streaming is supported: set stream to true to receive the reply as server-sent events.",
+    "FAQ_STREAM_UNLISTED": "The catalog does not mark {name} as natively streaming.",
+    "FAQ_TOOLS_YES": "Function calling is supported: pass your tools as JSON Schema in the tools parameter.",
+    "FAQ_TOOLS_UNLISTED": "Function calling is not listed for {name}.",
+    "FAQ_SDK_Q": "Which SDKs work with {name}?",
+    "FAQ_SDK_A": "Any OpenAI SDK works: set the base URL to {baseUrl}, pass model \"{name}\" and use your {appName} key as the Bearer token.{anthropic, select, yes { Claude models also work with the Anthropic SDK and Claude Code on the root host {host}.} other {}}",
+    "USE_CASE": {
+      "CODING": {
+        "TITLE": "Coding assistant",
+        "DESC": "Generate, refactor and review code with {name}: write functions from a spec, explain unfamiliar modules, or turn a failing test into a fix.",
+        "PROMPT": "Refactor this function for readability and add unit tests. Keep the public signature unchanged and explain each change in one line."
+      },
+      "REASONING": {
+        "TITLE": "Multi-step reasoning",
+        "DESC": "Use {name} for problems that need several steps: planning, math, analysis and decisions where the model should work through the logic before answering.",
+        "PROMPT": "We have 3 engineers and 5 features with these estimates and dependencies. Propose a two-week plan, show your reasoning, then list the risks."
+      },
+      "SUMMARIZE": {
+        "TITLE": "High-throughput summarization",
+        "DESC": "Batch-summarize tickets, logs, reviews or articles with {name} and get consistent, structured output you can store or route.",
+        "PROMPT": "Summarize the following support ticket in 3 bullet points, then output JSON with fields: category, sentiment, urgency (low/medium/high)."
+      },
+      "VISION": {
+        "TITLE": "Multimodal vision",
+        "DESC": "Send images alongside text: {name} can read screenshots, charts, receipts and UI mockups and answer questions about them.",
+        "PROMPT": "Here is a screenshot of our checkout page. List the usability problems you see, ordered by impact, and suggest one fix for each."
+      },
+      "AGENT": {
+        "TITLE": "Agents and function calling",
+        "DESC": "Give {name} your tools as JSON schemas and let it decide which to call: lookups, database queries, ticket updates or multi-step workflows.",
+        "PROMPT": "You can call get_order(order_id) and refund(order_id, amount). A customer says order 1042 arrived broken. Decide which tools to call and why."
+      },
+      "LONG_CONTEXT": {
+        "TITLE": "Long-document analysis",
+        "DESC": "Paste whole contracts, codebases or reports into {name}'s large context window and ask questions across the full text.",
+        "PROMPT": "Below is a 60-page contract. List every clause about termination, liability and payment terms, with the section number for each."
+      },
+      "CHAT": {
+        "TITLE": "Chat and writing assistant",
+        "DESC": "Power a chatbot, help desk or writing tool with {name}: drafting, rewriting, translation and answering questions in your product.",
+        "PROMPT": "Rewrite this product announcement for a developer audience: keep it under 120 words, lead with the benefit and end with one clear call to action."
+      },
+      "IMAGE_PRODUCT": {
+        "TITLE": "Product and e-commerce shots",
+        "DESC": "Generate clean product photos and lifestyle scenes with {name} for listings, ads and landing pages.",
+        "PROMPT": "A matte white ceramic coffee mug on a light oak desk, soft morning window light, shallow depth of field, studio product photo."
+      },
+      "IMAGE_POSTER": {
+        "TITLE": "Marketing visuals",
+        "DESC": "Create banners, social posts and campaign key visuals with {name}, then iterate on style and layout in seconds.",
+        "PROMPT": "A bold flat-illustration banner for a developer conference, deep blue background, abstract circuit lines, lots of empty space on the left for text."
+      },
+      "IMAGE_CONCEPT": {
+        "TITLE": "Concept art and illustration",
+        "DESC": "Explore characters, scenes and moodboards with {name} before committing to a final design.",
+        "PROMPT": "Concept art of a quiet research station on a frozen moon at dusk, warm lights in the windows, wide cinematic composition."
+      },
+      "VIDEO_TEASER": {
+        "TITLE": "Product teasers",
+        "DESC": "Turn a short description into a product teaser or demo clip with {name}, ready for a landing page or launch post.",
+        "PROMPT": "A smooth 5-second camera orbit around a sleek wireless earbud case on a reflective black surface, soft rim light, product reveal."
+      },
+      "VIDEO_SOCIAL": {
+        "TITLE": "Social clips",
+        "DESC": "Produce short vertical clips for social feeds with {name}: hooks, b-roll and looping backgrounds.",
+        "PROMPT": "Vertical 9:16 clip: steam rising from a fresh cup of coffee in a cozy cafe, rain on the window behind, slow push-in, warm tones."
+      },
+      "VIDEO_SCENE": {
+        "TITLE": "Storyboards and scenes",
+        "DESC": "Previsualize scenes, storyboards and explainer shots with {name} before a real shoot or animation.",
+        "PROMPT": "Wide establishing shot of a futuristic city at sunrise, light fog between towers, a single tram crossing a bridge, slow pan right."
+      },
+      "AUDIO_NARRATION": {
+        "TITLE": "Narration and voice-over",
+        "DESC": "Turn articles, lessons and product videos into natural narration with {name}.",
+        "PROMPT": "Welcome to the quick-start guide. In the next two minutes you will create an API key and send your first request."
+      },
+      "AUDIO_VOICE_UI": {
+        "TITLE": "Voice interfaces",
+        "DESC": "Give your assistant, IVR or app a voice: {name} reads replies aloud as they are generated.",
+        "PROMPT": "Your order has shipped and should arrive on Thursday. Would you like me to text you the tracking link?"
+      },
+      "AUDIO_PODCAST": {
+        "TITLE": "Podcasts and audio content",
+        "DESC": "Produce podcast intros, audio summaries and accessible versions of written content with {name}.",
+        "PROMPT": "This week on the changelog: faster streaming, two new image models, and a simpler way to cap spend per API key."
+      },
+      "AUDIO_TRANSCRIBE": {
+        "TITLE": "Speech to text",
+        "DESC": "Transcribe calls, interviews and voice notes with {name} and feed the text into search or summaries.",
+        "PROMPT": "Upload interview.mp3 and return the transcript with one paragraph per speaker turn."
+      },
+      "AUDIO_SUBTITLES": {
+        "TITLE": "Subtitles and captions",
+        "DESC": "Generate captions for videos and live recordings with {name} to make content searchable and accessible.",
+        "PROMPT": "Transcribe product-demo.mp4 audio and return SRT subtitles with timestamps."
+      },
+      "AUDIO_MEETING": {
+        "TITLE": "Meeting notes",
+        "DESC": "Record a meeting, transcribe it with {name}, then summarize decisions and action items with a text model.",
+        "PROMPT": "Transcribe standup.m4a, then list each decision and action item with its owner."
+      },
+      "EMBED_SEARCH": {
+        "TITLE": "Semantic search",
+        "DESC": "Embed documents and queries with {name} and rank results by meaning instead of exact keywords.",
+        "PROMPT": "how do I rotate an API key without downtime"
+      },
+      "EMBED_RAG": {
+        "TITLE": "Retrieval for RAG",
+        "DESC": "Index your knowledge base with {name} and retrieve the most relevant passages before a chat model answers.",
+        "PROMPT": "Refund policy: customers can request a full refund within 14 days of purchase."
+      },
+      "EMBED_CLUSTER": {
+        "TITLE": "Clustering and deduplication",
+        "DESC": "Group similar tickets, reviews or products and find near-duplicates by comparing {name} vectors.",
+        "PROMPT": "App crashes when I upload a photo larger than 10 MB"
+      },
+      "DECIDE_TRIAGE": {
+        "TITLE": "Ticket triage",
+        "DESC": "Ask {name} typed questions about a ticket and get structured answers you can route on directly.",
+        "PROMPT": "Ticket: Payment failed twice, customer asks for a refund. Should we refund, and which team handles it?"
+      },
+      "DECIDE_MODERATE": {
+        "TITLE": "Content moderation",
+        "DESC": "Classify user content against your policy with {name} and act on a typed yes/no or category answer.",
+        "PROMPT": "Post: Selling my old laptop, DM me. Does this violate the marketplace policy, and which category fits?"
+      },
+      "DECIDE_SCORE": {
+        "TITLE": "Scoring and prioritization",
+        "DESC": "Score leads, bugs or requests on your own scale with {name} and sort the queue by the answer.",
+        "PROMPT": "Bug: Login page loads slowly on mobile for some users. How urgent is it: Low, Medium or High?"
+      }
     }
   }
 }

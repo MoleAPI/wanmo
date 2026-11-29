@@ -3,23 +3,27 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ReactNode } from "react";
 
-type CodeExamplesTabsProps = {
-  curl: ReactNode;
-  typescript: ReactNode;
-  python: ReactNode;
-};
-
-export function CodeExamplesTabs(props: CodeExamplesTabsProps) {
+/** Code samples, one tab each. The first tab is the default, so callers put
+ *  the most relevant SDK first (Anthropic for Claude models). */
+export function CodeExamplesTabs(props: {
+  tabs: { id: string; label: string; node: ReactNode }[];
+}) {
+  const first = props.tabs[0]?.id;
+  if (!first) return null;
   return (
-    <Tabs defaultValue="curl">
-      <TabsList variant="line">
-        <TabsTrigger value="curl">curl</TabsTrigger>
-        <TabsTrigger value="typescript">TypeScript</TabsTrigger>
-        <TabsTrigger value="python">Python</TabsTrigger>
+    <Tabs defaultValue={first}>
+      <TabsList variant="line" className="max-w-full overflow-x-auto">
+        {props.tabs.map((tab) => (
+          <TabsTrigger key={tab.id} value={tab.id}>
+            {tab.label}
+          </TabsTrigger>
+        ))}
       </TabsList>
-      <TabsContent value="curl">{props.curl}</TabsContent>
-      <TabsContent value="typescript">{props.typescript}</TabsContent>
-      <TabsContent value="python">{props.python}</TabsContent>
+      {props.tabs.map((tab) => (
+        <TabsContent key={tab.id} value={tab.id} keepMounted>
+          {tab.node}
+        </TabsContent>
+      ))}
     </Tabs>
   );
 }

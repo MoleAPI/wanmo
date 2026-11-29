@@ -9,6 +9,7 @@ import type { PublicPricingTier } from "@/lib/api/pricing";
 import type { TranslationKey } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { marketplaceCount } from "../directory/model-directory";
 import { SortFilter } from "../filters/sort-filter";
 import { ViewModeToggle } from "../filters/view-mode-toggle";
 
@@ -99,7 +100,7 @@ export function ModelsQuickFilterBar() {
             "min-h-8 rounded-[2px] px-2.5 py-1 text-[11px] transition-colors",
             m.selectedTier === "all"
               ? "bg-(--mx-soft) font-semibold text-(--mx-accent)"
-              : "text-(--wm-text-secondary) hover:text-foreground",
+              : "hover:text-foreground text-(--wm-text-secondary)",
           )}
         >
           {t("MODELS.FILTER.TIER_ALL")}
@@ -116,7 +117,7 @@ export function ModelsQuickFilterBar() {
                 "min-h-8 rounded-[2px] px-2.5 py-1 text-[11px] transition-colors",
                 active
                   ? "bg-(--mx-soft) font-semibold text-(--mx-accent)"
-                  : "text-(--wm-text-secondary) hover:text-foreground",
+                  : "hover:text-foreground text-(--wm-text-secondary)",
               )}
             >
               <span>{t(TIER_LABEL_KEY[tier])}</span>
@@ -137,7 +138,7 @@ export function ModelsQuickFilterBar() {
           "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-[11px] transition-colors",
           m.freeOnly
             ? "border-(--mx-accent) bg-(--wm-free-bg) font-semibold text-(--wm-free-text)"
-            : "border-border bg-card text-(--wm-text-secondary) hover:border-(--mx-line-strong) hover:text-foreground",
+            : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
         )}
       >
         <Icon name="gift" className="h-3.5 w-3.5 shrink-0" />
@@ -156,7 +157,7 @@ export function ModelsQuickFilterBar() {
           "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-[11px] transition-colors",
           m.discountedOnly
             ? "border-(--mx-accent) bg-(--wm-discount-bg) font-semibold text-(--wm-discount-text)"
-            : "border-border bg-card text-(--wm-text-secondary) hover:border-(--mx-line-strong) hover:text-foreground",
+            : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
         )}
       >
         <Icon name="zap" className="h-3.5 w-3.5 shrink-0" />
@@ -177,12 +178,19 @@ export function ModelsToolbar(props: {
   onReset: () => void;
 }) {
   const t = useTranslations();
+  const total = useModelsFilter().models.length;
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2">
-      <h1 className="mr-2 basis-full text-lg font-semibold tracking-tight @5xl:basis-auto">
-        {t("MODELS.TITLE")}
-      </h1>
-      <p className="text-muted-foreground sr-only">{t("MODELS.SUBTITLE")}</p>
+      <div className="mr-2 basis-full @5xl:basis-auto">
+        <h1 className="text-lg font-semibold tracking-tight sm:text-xl">
+          {total > 0
+            ? t("MODELS.MARKET.H1", { count: marketplaceCount(total) })
+            : t("MODELS.MARKET.H1_NO_COUNT")}
+        </h1>
+        <p className="text-muted-foreground mt-0.5 text-xs sm:text-sm">
+          {t("MODELS.MARKET.SUBTITLE")}
+        </p>
+      </div>
       <div className="ml-auto flex flex-1 items-center justify-end gap-2">
         {props.showReset && (
           <ResetFiltersButton

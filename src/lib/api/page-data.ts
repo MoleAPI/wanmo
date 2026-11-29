@@ -99,6 +99,8 @@ export async function getModelsPageData() {
   ]);
   return {
     dehydrated: dehydrate(seeded.qc),
+    // Feeds the server-rendered directory under the table (crawlable links).
+    catalogModels: seeded.browse.models,
     topModels: seeded.browse.models
       .filter((m) => m.type === "text")
       .slice(0, 24)
@@ -133,6 +135,7 @@ export function emptyPageData() {
   return {
     dehydrated: dehydrate(new QueryClient()),
     topModels: [],
+    catalogModels: [],
     models: [],
     missing: false,
     vendorNames: [],

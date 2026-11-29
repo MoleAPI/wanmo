@@ -19,6 +19,7 @@ import {
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
+import { CategoryChips } from "./browse/category-chips";
 import { buildModelColumns } from "./browse/model-columns";
 import { ModelListCard } from "./browse/model-list-card";
 import { ModelsEmpty } from "./browse/models-empty";
@@ -103,6 +104,8 @@ export function ModelsPage() {
             activeFilterCount={activeFilterCount}
             onReset={resetAll}
           />
+
+          <CategoryChips />
 
           {/* Tabs + table header stick together as one unit under the navbar
               so the column labels stay flush below the tab row. h pinned to avoid CLS. */}

@@ -1,4 +1,5 @@
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { ModelDirectorySection } from "@/components/pages/navbar/models/directory/model-directory-section";
 import { ModelsPage } from "@/components/pages/navbar/models/models-page";
 import { Link, localeUrl } from "@/i18n/navigation";
 import { emptyPageData, getModelsPageData } from "@/lib/api/page-data";
@@ -65,6 +66,8 @@ export default async function Page(props: {
       <HydrationBoundary state={data.dehydrated}>
         <ModelsPage />
       </HydrationBoundary>
+
+      <ModelDirectorySection models={data.catalogModels} />
 
       {data.vendorNames.length > 0 && (
         <section className="border-border/50 border-t px-4 py-8 md:px-6">
