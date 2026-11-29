@@ -1,117 +1,32 @@
 import { highlightCode } from "@/components/elements/code/code-block";
+import { CopyButton } from "@/components/elements/code/copy-button";
+import { GetStartedLink } from "@/components/elements/brand/get-started-link";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { getDocsApiKey } from "@/lib/api/page-data";
-import { APP_VALUES } from "@/lib/config/constants";
+import { API_KEY_ENV_VAR, APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { getTranslations } from "next-intl/server";
 import { CodeTabsClient, type CodeTabItem } from "./code-tabs-client";
+import { quickstartSnippets } from "./quickstart-snippets";
 
 export async function CodeSection() {
   const t = await getTranslations();
   const docs = await getDocsApiKey().catch(() => ({
-    apiUrl: env.apiUrl,
-    placeholder: "YOUR_API_KEY",
     anthropicModel: "claude-sonnet-4-5",
     topTextModel: "gpt-5.2",
   }));
 
-  const apiUrl = env.apiUrl;
-  const siteOrigin = env.siteOrigin;
-
-  const rawTabs: Array<{
-    id: string;
-    label: string;
-    filename: string;
-    lang: string;
-    code: string;
-  }> = [
-    {
-      id: "claude-code",
-      label: "Claude Code",
-      filename: "bash · ~/.claude/settings.json (Anthropic root host)",
-      lang: "bash",
-      code: `# Note: ANTHROPIC_BASE_URL uses root host (no /v1 suffix)
-export ANTHROPIC_BASE_URL="${apiUrl}"
-export ANTHROPIC_AUTH_TOKEN="sk-wanmo-your-api-key"
-
-claude`,
-    },
-    {
-      id: "codex",
-      label: "Codex",
-      filename: "bash · Codex CLI (OpenAI /v1/responses)",
-      lang: "bash",
-      code: `export OPENAI_BASE_URL="${apiUrl}/v1"
-export OPENAI_API_KEY="sk-wanmo-your-api-key"
-
-codex`,
-    },
-    {
-      id: "cursor",
-      label: "Cursor",
-      filename: "Cursor Settings → Models → OpenAI API Key",
-      lang: "text",
-      code: `1. Enable "Override OpenAI Base URL"
-   Base URL: ${apiUrl}/v1
-
-2. Paste your Wanmo API key in "OpenAI API Key"
-
-3. Add any catalog model ID (e.g. ${docs.anthropicModel})`,
-    },
-    {
-      id: "openai-sdk",
-      label: "OpenAI SDK",
-      filename: "typescript · openai-sdk.ts",
-      lang: "typescript",
-      code: `import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: "${apiUrl}/v1",
-  apiKey: process.env.WANMO_API_KEY,
-  defaultHeaders: { "X-Group": "auto" }, // default | discount | relay | temp
-});
-
-const res = await client.chat.completions.create({
-  model: "${docs.topTextModel}",
-  messages: [{ role: "user", content: "Summarize this diff." }],
-  stream: true,
-});`,
-    },
-    {
-      id: "anthropic-sdk",
-      label: "Anthropic SDK",
-      filename: "typescript · anthropic-sdk.ts",
-      lang: "typescript",
-      code: `import Anthropic from "@anthropic-ai/sdk";
-
-const client = new Anthropic({
-  baseURL: "${apiUrl}", // root host without /v1
-  apiKey: process.env.WANMO_API_KEY,
-});
-
-const msg = await client.messages.create({
-  model: "${docs.anthropicModel}",
-  max_tokens: 1024,
-  messages: [{ role: "user", content: "Review this module." }],
-});`,
-    },
-    {
-      id: "gemini-sdk",
-      label: "Gemini SDK",
-      filename: "bash · native /v1beta passthrough",
-      lang: "bash",
-      code: `curl -sS "${apiUrl}/v1beta/models/gemini-2.5-pro:generateContent" \\
-  -H "Content-Type: application/json" \\
-  -H "x-goog-api-key: $WANMO_API_KEY" \\
-  -d '{
-    "contents": [{ "parts": [{ "text": "Explain circuit breaking." }] }]
-  }'`,
-    },
-  ];
+  const baseUrl = `${env.apiUrl}/v1`;
+  const snippets = quickstartSnippets({
+    apiUrl: env.apiUrl,
+    textModel: docs.topTextModel,
+    anthropicModel: docs.anthropicModel,
+    keyVar: API_KEY_ENV_VAR,
+  });
 
   const tabs: CodeTabItem[] = await Promise.all(
-    rawTabs.map(async (tab) => ({
+    snippets.map(async (tab) => ({
       id: tab.id,
       label: tab.label,
       filename: tab.filename,
@@ -122,44 +37,80 @@ const msg = await client.messages.create({
 
   const agentPrompt = t("HOME.AGENT_PROMPT.SNIPPET", {
     ...APP_VALUES,
-    siteOrigin,
+    siteOrigin: env.siteOrigin,
   });
-
-  const features = [
-    t("HOME.CODE.FEATURE_1"),
-    t("HOME.CODE.FEATURE_2"),
-    t("HOME.CODE.FEATURE_3"),
-    t("HOME.CODE.FEATURE_4"),
-  ];
 
   return (
     <section className="matrix-rule relative z-10 py-12 lg:py-16">
       <div className="mx-auto grid max-w-[1280px] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        <div className="space-y-5 lg:col-span-5">
-          <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
-            {t("HOME.PROTOCOLS.KICKER")}
-          </span>
-          <h2 className="font-display text-foreground text-2xl leading-[1.15] font-bold tracking-tight sm:text-3xl">
-            {t("HOME.PROTOCOLS.TITLE")}
-          </h2>
-          <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
-            {t("HOME.PROTOCOLS.SUBTITLE")}
-          </p>
+        <div className="space-y-6 lg:col-span-5">
+          <div className="space-y-2">
+            <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
+              {t("HOME.HOW_IT_WORKS.LABEL")}
+            </span>
+            <h2 className="font-display text-foreground text-2xl leading-[1.15] font-bold tracking-tight sm:text-3xl">
+              {t("HOME.HOW_IT_WORKS.TITLE")}{" "}
+              <span className="text-(--wm-text-secondary)">
+                {t("HOME.HOW_IT_WORKS.SUBTITLE")}
+              </span>
+            </h2>
+          </div>
 
-          <ul className="space-y-3 pt-2">
-            {features.map((feat) => (
-              <li key={feat} className="flex items-start gap-3">
-                <span className="border-primary/40 bg-primary/10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border">
-                  <Icon name="check" className="matrix-ink h-3 w-3" />
-                </span>
-                <span className="text-foreground font-sans text-sm leading-snug">
-                  {feat}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ol className="space-y-4">
+            <li className="flex gap-4">
+              <StepNumber n={1} />
+              <div className="min-w-0 space-y-1.5">
+                <h3 className="font-display text-foreground text-base font-bold">
+                  {t("HOME.QUICKSTART.STEP1_TITLE")}
+                </h3>
+                <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+                  {t("HOME.QUICKSTART.STEP1_DESC", APP_VALUES)}
+                </p>
+                <GetStartedLink
+                  translationKey="HOME.QUICKSTART.STEP1_CTA"
+                  icon={<Icon name="key" className="h-3.5 w-3.5" />}
+                  className="matrix-link inline-flex items-center gap-1.5 font-mono text-xs font-semibold"
+                />
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <StepNumber n={2} />
+              <div className="min-w-0 space-y-1.5">
+                <h3 className="font-display text-foreground text-base font-bold">
+                  {t("HOME.QUICKSTART.STEP2_TITLE", APP_VALUES)}
+                </h3>
+                <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+                  {t("HOME.QUICKSTART.STEP2_DESC")}
+                </p>
+                <div className="matrix-hud-card flex items-center justify-between gap-2 px-3 py-2">
+                  <span className="min-w-0 truncate font-mono text-xs">
+                    <span className="text-muted-foreground">
+                      {t("HOME.QUICKSTART.BASE_URL_LABEL")}{" "}
+                    </span>
+                    <span className="text-foreground">{baseUrl}</span>
+                  </span>
+                  <CopyButton
+                    text={baseUrl}
+                    label={t("COMMON.COPY")}
+                    className="shrink-0"
+                  />
+                </div>
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <StepNumber n={3} />
+              <div className="min-w-0 space-y-1.5">
+                <h3 className="font-display text-foreground text-base font-bold">
+                  {t("HOME.QUICKSTART.STEP3_TITLE")}
+                </h3>
+                <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+                  {t("HOME.QUICKSTART.STEP3_DESC")}
+                </p>
+              </div>
+            </li>
+          </ol>
 
-          <div className="flex flex-wrap items-center gap-5 pt-2 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-5 font-mono text-xs">
             <Link
               href="/docs/integrations"
               className="matrix-link inline-flex items-center gap-1.5 font-bold tracking-wider uppercase"
@@ -168,11 +119,11 @@ const msg = await client.messages.create({
               <Icon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
             <Link
-              href="/docs/platform"
+              href="/chat"
               className="matrix-link inline-flex items-center gap-1.5 font-bold tracking-wider uppercase"
             >
-              <span>{t("FOOTER.DOCUMENTATION")}</span>
-              <Icon name="arrow-right" className="h-3.5 w-3.5" />
+              <Icon name="message-circle" className="h-3.5 w-3.5" />
+              <span>{t("HOME.CODE.NO_CODE_CHAT_LINK")}</span>
             </Link>
           </div>
         </div>
@@ -182,5 +133,16 @@ const msg = await client.messages.create({
         </div>
       </div>
     </section>
+  );
+}
+
+function StepNumber(props: { n: number }) {
+  return (
+    <span
+      aria-hidden
+      className="border-primary/40 bg-primary/10 matrix-ink flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border font-mono text-sm font-bold"
+    >
+      {props.n}
+    </span>
   );
 }

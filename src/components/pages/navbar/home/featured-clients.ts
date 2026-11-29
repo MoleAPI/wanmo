@@ -1,0 +1,92 @@
+import {
+  CATEGORY_ORDER,
+  SETUP_GUIDES,
+  type SetupCategory,
+  type SetupGuide,
+} from "@/components/pages/docs/setup-guides";
+import type { TranslationKey } from "@/lib/config/constants";
+import type { IconName } from "@/lib/config/icon-map";
+
+/** Product names are brands, not copy, so they are not translated. */
+export const FEATURED_CLIENT_NAMES: Readonly<Record<string, string>> = {
+  "claude-code": "Claude Code",
+  cursor: "Cursor",
+  codex: "Codex",
+  opencode: "OpenCode",
+  cline: "Cline",
+  "roo-code": "Roo Code",
+  "kilo-code": "Kilo Code",
+  "cherry-studio": "Cherry Studio",
+  sillytavern: "SillyTavern",
+  "open-webui": "Open WebUI",
+  "continue-dev": "Continue",
+  aider: "Aider",
+  "gemini-cli": "Gemini CLI",
+  openclaw: "OpenClaw",
+  lobechat: "LobeChat",
+  risuai: "RisuAI",
+};
+
+export type FeaturedClient = {
+  name: string;
+  guide: SetupGuide;
+};
+
+/** Featured clients in display order, each backed by a real setup guide, so
+ *  every icon links to a page that exists. */
+export function featuredClients(
+  guides: readonly SetupGuide[] = SETUP_GUIDES,
+): FeaturedClient[] {
+  const bySlug = new Map(guides.map((g) => [g.slug, g]));
+  return Object.entries(FEATURED_CLIENT_NAMES).flatMap(([slug, name]) => {
+    const guide = bySlug.get(slug);
+    return guide ? [{ name, guide }] : [];
+  });
+}
+
+export type CategoryPath = {
+  category: SetupCategory;
+  icon: IconName;
+  titleKey: TranslationKey;
+  descKey: TranslationKey;
+};
+
+const CATEGORY_META: Record<SetupCategory, Omit<CategoryPath, "category">> = {
+  coding: {
+    icon: "code",
+    titleKey: "DOCS_INDEX.PATH_CODING_TITLE",
+    descKey: "DOCS_INDEX.PATH_CODING_DESC",
+  },
+  cli: {
+    icon: "terminal",
+    titleKey: "DOCS_INDEX.PATH_CLI_TITLE",
+    descKey: "DOCS_INDEX.PATH_CLI_DESC",
+  },
+  general: {
+    icon: "message-circle",
+    titleKey: "DOCS_INDEX.PATH_GENERAL_TITLE",
+    descKey: "DOCS_INDEX.PATH_GENERAL_DESC",
+  },
+  roleplay: {
+    icon: "drama",
+    titleKey: "DOCS_INDEX.PATH_ROLEPLAY_TITLE",
+    descKey: "DOCS_INDEX.PATH_ROLEPLAY_DESC",
+  },
+};
+
+/** Home order is Coding / CLI / General / Roleplay; any category the docs
+ *  index adds later is appended rather than dropped. */
+const HOME_CATEGORY_ORDER: SetupCategory[] = [
+  "coding",
+  "cli",
+  "general",
+  "roleplay",
+];
+
+export function categoryPaths(): CategoryPath[] {
+  const order = [
+    ...HOME_CATEGORY_ORDER,
+    ...CATEGORY_ORDER.filter((c) => !HOME_CATEGORY_ORDER.includes(c)),
+  ];
+  return order.map((category) => ({ category, ...CATEGORY_META[category] }));
+}

@@ -163,13 +163,6 @@
       }
     },
     "CODE": {
-      "TITLE_1": "Интеграция за секунды.",
-      "TITLE_2": "Масштабирование без границ.",
-      "DESCRIPTION": "Полностью OpenAI-совместимые эндпоинты. Перейдите с любого провайдера без изменений в коде. Один API-ключ, все модели.",
-      "FEATURE_1": "OpenAI-совместимые эндпоинты",
-      "FEATURE_2": "Автоматический failover провайдеров",
-      "FEATURE_3": "Поддержка нескольких протоколов",
-      "FEATURE_4": "Per-key spend caps · X-Group lane pinning",
       "READ_DOCS": "Читать полную документацию API",
       "NO_CODE_CHAT_LINK": "Открыть чат"
     },
@@ -266,11 +259,6 @@
       "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates.",
       "UPDATED": "Prices update live · last change {date}"
     },
-    "PROTOCOLS": {
-      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
-      "TITLE": "Native protocols. Ready for your daily stack.",
-      "SUBTITLE": "Keep your existing SDKs and editor workflows. Point your client to the matching native protocol endpoint and go live in two lines."
-    },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
@@ -295,27 +283,7 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
-      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
-      "VIEW_ALL": "All 30+ setup guides",
-      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
-      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
-      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
-      "CHERRY_STUDIO_DESC": "Add {appName} as a custom provider, fetch the live catalog and switch between flagship models anytime.",
-      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
-      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
-    },
-    "FAILOVER": {
-      "KICKER": "// ROUTING",
-      "TITLE": "Every request has a second path.",
-      "SUBTITLE": "Per-model failover across upstream lanes. Billed once.",
-      "P1": "Failed calls cost $0",
-      "P2": "Zero-training pledge on {appName}",
-      "P3": "Open status page and model inspector",
-      "LIVE": "live · updated {ago}",
-      "ILLUSTRATIVE": "Illustrative",
-      "REROUTED": "rerouted {ms} · billed once",
-      "LANES_UP": "{up}/{total} upstream lanes up · {model}"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "PLANS": {
       "KICKER": "// PLANS",
@@ -331,6 +299,16 @@
       "CTA": "Open Workspace",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
+    },
+    "QUICKSTART": {
+      "STEP1_TITLE": "Get your API key",
+      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_CTA": "Create a key",
+      "STEP2_TITLE": "Point your base URL at {appName}",
+      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP3_TITLE": "Send your first request",
+      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "BASE_URL_LABEL": "Base URL"
     }
   },
   "MODELS": {

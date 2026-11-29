@@ -163,13 +163,6 @@
       }
     },
     "CODE": {
-      "TITLE_1": "秒級整合。",
-      "TITLE_2": "無限擴展。",
-      "DESCRIPTION": "完全相容 OpenAI 的端點。從任何供應商切換過來都不需要改程式碼。一把 API 金鑰，所有模型通吃。",
-      "FEATURE_1": "OpenAI 相容端點",
-      "FEATURE_2": "供應商自動容錯",
-      "FEATURE_3": "多協定支援",
-      "FEATURE_4": "單 Key 預算上限 · X-Group 通道固定",
       "READ_DOCS": "閱讀完整 API 文件",
       "NO_CODE_CHAT_LINK": "開啟聊天"
     },
@@ -266,11 +259,6 @@
       "EMPTY_FALLBACK": "Live catalog pricing is syncing. Open the full catalog to inspect current rates.",
       "UPDATED": "價格即時更新 · 最近變更 {date}"
     },
-    "PROTOCOLS": {
-      "KICKER": "PROTOCOLS & CLIENTS // ZERO-FRICTION ROUTING",
-      "TITLE": "Native protocols. Ready for your daily stack.",
-      "SUBTITLE": "無需改寫現有 SDK，填入對應協議端點即可直連。"
-    },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
@@ -295,27 +283,7 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "KICKER": "INTEGRATIONS // VERIFIED CLIENT GUIDES",
-      "PLAYGROUND_LINK": "Zero-setup Browser Playground",
-      "VIEW_ALL": "All 30+ setup guides",
-      "CLAUDE_CODE_DESC": "Set ANTHROPIC_BASE_URL (root host, no /v1) and ANTHROPIC_AUTH_TOKEN to connect in seconds with native prompt caching and per-key spend caps.",
-      "CODEX_DESC": "Native OpenAI Responses and Chat Completions support—pay strictly per token from one unified balance.",
-      "CURSOR_DESC": "Paste {apiUrl}/v1 as your Custom OpenAI Base URL to switch seamlessly across Claude, GPT, Gemini, and DeepSeek.",
-      "CHERRY_STUDIO_DESC": "新增 {appName} 為自訂供應商，一鍵拉取即時模型目錄，旗艦模型隨時切換。",
-      "OPENCLAW_DESC": "Run autonomous agents against one resilient backend protected by per-key spend limits and automatic failover.",
-      "OPENCODE_DESC": "Connect the open-source terminal coding agent to multi-vendor models with transparent four-tier cost control."
-    },
-    "FAILOVER": {
-      "KICKER": "// 路由",
-      "TITLE": "每個請求，都有第二條路。",
-      "SUBTITLE": "依模型在多條上游通道間自動切換，只計費一次。",
-      "P1": "失敗請求不扣費",
-      "P2": "{appName} 零訓練承諾",
-      "P3": "公開狀態頁與模型檢測器",
-      "LIVE": "即時 · 更新於{ago}",
-      "ILLUSTRATIVE": "示意",
-      "REROUTED": "已切換 {ms} · 只計費一次",
-      "LANES_UP": "{up}/{total} 條上游通道上線 · {model}"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "PLANS": {
       "KICKER": "// 方案",
@@ -331,6 +299,16 @@
       "CTA": "開啟工作台",
       "CTA_IMPORT": "匯入預設或角色卡",
       "MOCK_BADGE": "Agent"
+    },
+    "QUICKSTART": {
+      "STEP1_TITLE": "取得 API 金鑰",
+      "STEP1_DESC": "免費註冊，在控制台建立金鑰。一組 {appName} 金鑰即可呼叫全部模型。",
+      "STEP1_CTA": "建立金鑰",
+      "STEP2_TITLE": "把 Base URL 指向 {appName}",
+      "STEP2_DESC": "在 SDK、CLI 或用戶端中替換 Base URL，程式碼其餘部分無需修改。",
+      "STEP3_TITLE": "送出第一個請求",
+      "STEP3_DESC": "使用任何 OpenAI 或 Anthropic SDK、Claude Code、Codex 或 cURL，從模型目錄中選一個模型 ID 即可。",
+      "BASE_URL_LABEL": "Base URL"
     }
   },
   "MODELS": {

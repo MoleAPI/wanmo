@@ -2,10 +2,10 @@ import { cn } from "@/lib/utils";
 
 // Decorative only (alt="", aria-hidden): every section stays fully legible
 // without them. Dark mode shows the raster; light mode draws a token-only
-// lattice so all three palettes recolour it with no asset per palette.
+// lattice so the light theme recolours it with no extra asset.
 
 function DarkPicture(props: {
-  name: "routing-lattice-dark" | "workspace-panes-dark";
+  name: "workspace-panes-dark";
   width: number;
   height: number;
   className?: string;
@@ -28,62 +28,6 @@ function DarkPicture(props: {
         className={props.className}
       />
     </picture>
-  );
-}
-
-/** Asset A: failover section backdrop, right 60%, faded in from the left. */
-export function RoutingLatticeArt() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-y-0 right-0 hidden w-3/5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_45%)] opacity-35 md:block"
-    >
-      <DarkPicture
-        name="routing-lattice-dark"
-        width={2400}
-        height={1340}
-        className="h-full w-full object-cover object-left"
-      />
-      <svg
-        viewBox="0 0 600 340"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full dark:hidden"
-      >
-        <defs>
-          <pattern
-            id="wm-lattice-dots"
-            width="16"
-            height="16"
-            patternUnits="userSpaceOnUse"
-          >
-            <circle cx="1" cy="1" r="1" fill="var(--mx-line)" />
-          </pattern>
-        </defs>
-        <rect width="600" height="340" fill="url(#wm-lattice-dots)" />
-        <g fill="none" strokeWidth="1.25">
-          <path d="M0 170 H220" stroke="var(--mx-line-strong)" />
-          <rect
-            x="220"
-            y="146"
-            width="56"
-            height="48"
-            fill="var(--card)"
-            stroke="var(--mx-line-strong)"
-          />
-          <path
-            d="M276 170 C320 170 330 90 380 90 H600"
-            stroke="var(--mx-accent)"
-          />
-          <path d="M276 170 H600" stroke="var(--mx-accent)" />
-          <path
-            d="M276 170 C320 170 330 250 380 250 H470"
-            stroke="var(--mx-line-strong)"
-            strokeDasharray="3 6"
-          />
-          <path d="M470 250 C520 250 520 170 560 170" stroke="var(--mx-line)" />
-        </g>
-      </svg>
-    </div>
   );
 }
 

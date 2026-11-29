@@ -110,8 +110,8 @@
         "TITLE": "兼容角色聊天客户端",
         "DESCRIPTION": "在你喜爱的角色聊天客户端中，将 {appName} 连接为第一方反向代理。一个 URL，一把密钥，所有模型。"
       },
-      "PICK_TITLE": "原生兼容你的开发与 Agent 工作流",
-      "PICK_DESC": "点击任意主力客户端查看分步配置命令与防踩坑说明，两分钟内完成接入。"
+      "PICK_TITLE": "选择你真正使用的客户端。",
+      "PICK_DESC": "{appName} 可作为自定义的 OpenAI 兼容 API，在编程智能体、角色聊天客户端、AI 聊天客户端和 CLI 工具之间通用。"
     },
     "PRICING": {
       "LABEL": "价格"
@@ -163,13 +163,6 @@
       }
     },
     "CODE": {
-      "TITLE_1": "秒级接入。",
-      "TITLE_2": "无限扩展。",
-      "DESCRIPTION": "完全兼容 OpenAI 的端点。从任何提供方切换都无需改动代码。一个 API 密钥，所有模型。",
-      "FEATURE_1": "原生透传 OpenAI /v1、Anthropic /v1/messages 与 Gemini /v1beta",
-      "FEATURE_2": "完整支持流式输出、函数调用、结构化返回与 Prompt Caching",
-      "FEATURE_3": "支持按密钥固定分组或单次请求头 X-Group 精确控制路由与成本",
-      "FEATURE_4": "单 Key 预算封顶 · X-Group 通道固定",
       "READ_DOCS": "查看全部客户端接入指南",
       "NO_CODE_CHAT_LINK": "打开聊天"
     },
@@ -266,11 +259,6 @@
       "EMPTY_FALLBACK": "正在同步实时模型价格，请点击下方按钮查看完整目录。",
       "UPDATED": "价格实时更新 · 最近变更 {date}"
     },
-    "PROTOCOLS": {
-      "KICKER": "PROTOCOLS & CLIENTS // 多协议直连",
-      "TITLE": "原生多协议，直连你的主力开发工具",
-      "SUBTITLE": "无需重写现有 SDK，填入对应协议端点即可直连。"
-    },
     "AGENT_PROMPT": {
       "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "把文档交给你的编程 Agent，自动完成集成",
@@ -295,27 +283,7 @@
       "LINK_TESTER": "打开模型真伪检测器 (Model Tester)"
     },
     "CLIENTS": {
-      "KICKER": "INTEGRATIONS // 主流工具即插即用",
-      "PLAYGROUND_LINK": "免配置浏览器 Playground",
-      "VIEW_ALL": "全部 30+ 接入指南",
-      "CLAUDE_CODE_DESC": "设置 ANTHROPIC_BASE_URL（不带 /v1）与 ANTHROPIC_AUTH_TOKEN 两个环境变量即连，原生支持 Prompt Caching 与按 Key 预算封顶。",
-      "CODEX_DESC": "原生兼容 OpenAI Responses 与 Chat Completions，一把余额统一结算，按实际 Token 透明扣费。",
-      "CURSOR_DESC": "在 Custom OpenAI Base URL 填入 {apiUrl}/v1，一把密钥自由切换 Claude、GPT、Gemini 与 DeepSeek。",
-      "CHERRY_STUDIO_DESC": "添加 {appName} 为自定义供应商，一键拉取实时模型目录，旗舰模型随时切换。",
-      "OPENCLAW_DESC": "作为统一模型后端接入自动化 Agent，配合单 Key 限额与自动熔断，防止无人值守任务中断或超额。",
-      "OPENCODE_DESC": "终端开源编程 Agent 原生对接，支持多厂商代码模型按分组灵活切换，兼顾编码质量与 Token 成本。"
-    },
-    "FAILOVER": {
-      "KICKER": "// 路由",
-      "TITLE": "每个请求，都有第二条路。",
-      "SUBTITLE": "按模型在多条上游通道间自动切换，只计费一次。",
-      "P1": "失败请求不扣费",
-      "P2": "{appName} 零训练承诺",
-      "P3": "公开状态页与模型检测器",
-      "LIVE": "实时 · 更新于{ago}",
-      "ILLUSTRATIVE": "示意",
-      "REROUTED": "已切换 {ms} · 只计费一次",
-      "LANES_UP": "{up}/{total} 条上游通道在线 · {model}"
+      "VIEW_ALL": "全部 30+ 接入指南"
     },
     "PLANS": {
       "KICKER": "// 套餐",
@@ -331,6 +299,16 @@
       "CTA": "打开工作台",
       "CTA_IMPORT": "导入预设或角色卡",
       "MOCK_BADGE": "Agent"
+    },
+    "QUICKSTART": {
+      "STEP1_TITLE": "获取 API 密钥",
+      "STEP1_DESC": "免费注册，在控制台创建密钥。一个 {appName} 密钥即可调用全部模型。",
+      "STEP1_CTA": "创建密钥",
+      "STEP2_TITLE": "把 Base URL 指向 {appName}",
+      "STEP2_DESC": "在 SDK、CLI 或客户端里替换 Base URL，代码其余部分无需改动。",
+      "STEP3_TITLE": "发出第一个请求",
+      "STEP3_DESC": "使用任意 OpenAI 或 Anthropic SDK、Claude Code、Codex 或 cURL，从模型目录中选一个模型 ID 即可。",
+      "BASE_URL_LABEL": "Base URL"
     }
   },
   "MODELS": {

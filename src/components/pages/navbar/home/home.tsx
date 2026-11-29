@@ -3,9 +3,7 @@ import { ModelTicker } from "@/components/elements/fx/model-ticker";
 import React from "react";
 import { CodeSection } from "./code-section";
 import { CtaSection } from "./cta-section";
-import { FailoverSection } from "./failover-section";
 import { FaqSection } from "./faq-section";
-import { FeaturedPricingSection } from "./featured-pricing-section";
 import { HeroSection } from "./hero-section";
 import { IntegrationBanner } from "./integration-banner";
 import { PlansStrip } from "./plans-strip";
@@ -23,19 +21,14 @@ export const Home: React.FC = () => {
         <MatrixRainCanvasLazy />
         <div className="matrix-veil absolute inset-0" />
       </div>
+      {/* Order is part of the spec (ui-matrix-models-seo): hero telemetry,
+          ticker, client picker, plans, workspace, quickstart, FAQ, CTA. */}
       <HeroSection />
       <ModelTicker />
-      <FailoverSection />
-      <FeaturedPricingSection
-        showPillars={false}
-        maxCards={6}
-        maxTableRows={0}
-        className="py-12 lg:py-16"
-      />
+      <IntegrationBanner />
       <PlansStrip />
       <WorkspaceSection />
       <CodeSection />
-      <IntegrationBanner />
       <FaqSection />
       <CtaSection />
     </div>
