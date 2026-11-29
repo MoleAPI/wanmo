@@ -590,31 +590,36 @@ html.dark .wanmo-brand-wordmark {
   color: var(--foreground);
 }
 
-/* Dark: Matrix phosphor green */
+/* Dark: Matrix phosphor green, held to the accent roles. #00ff88 is only the
+   primary CTA (--primary/--mx-accent), live and success status, the hero's
+   second line, links and active indicators. Body text runs on neutral cool
+   gray-green (--foreground/--wm-text-secondary/--muted-foreground) and plain
+   borders and fills are neutral white alpha, so the page stays layered
+   instead of reading as a flat neon wash. */
 .dark .wanmo-shell,
 .dark .wanmo-matrix-home {
   --radius: 8px;
   --background: #030806;
-  --foreground: #edfbf3;
+  --foreground: #f0f4f2;
   --card: #050c08;
-  --card-foreground: #edfbf3;
+  --card-foreground: #f0f4f2;
   --popover: #0a1a11;
-  --popover-foreground: #edfbf3;
+  --popover-foreground: #f0f4f2;
   --primary: #00ff88;
   --primary-foreground: #02140a;
-  --secondary: rgb(52 211 153 / 0.07);
-  --secondary-foreground: #edfbf3;
-  --muted: rgb(52 211 153 / 0.05);
-  --muted-foreground: #85a897;
-  --accent: rgb(52 211 153 / 0.09);
-  --accent-foreground: #edfbf3;
-  --border: rgb(52 211 153 / 0.16);
-  --input: rgb(52 211 153 / 0.2);
+  --secondary: rgb(255 255 255 / 0.05);
+  --secondary-foreground: #f0f4f2;
+  --muted: rgb(255 255 255 / 0.04);
+  --muted-foreground: #8b9992;
+  --accent: rgb(255 255 255 / 0.07);
+  --accent-foreground: #f0f4f2;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.16);
   --ring: rgb(0 255 136 / 0.5);
   --header: #030806;
   --footer: #050c08;
 
-  --wm-text-secondary: #b2d1c1;
+  --wm-text-secondary: #b8c4be;
   --wm-bg-elevated: #0a1a11;
   --wm-discount-bg: rgb(0 255 136 / 0.12);
   --wm-discount-text: #5effb2;
@@ -633,7 +638,7 @@ html.dark .wanmo-brand-wordmark {
   --mx-ink: #34d399;
   --mx-cta-hover: #5effb2;
   --mx-soft: rgb(0 255 136 / 0.07);
-  --mx-line: rgb(52 211 153 / 0.22);
+  --mx-line: rgb(255 255 255 / 0.1);
   --mx-line-strong: rgb(52 211 153 / 0.44);
   --mx-dot: rgb(16 185 129 / 0.14);
   --mx-scan: rgb(0 255 136 / 0.02);

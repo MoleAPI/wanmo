@@ -1,17 +1,17 @@
 import { GuideIcon } from "@/components/pages/docs/guide-icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { featuredClients } from "./featured-clients";
+import { heroStripClients } from "./featured-clients";
 
 /**
- * Charter 4.4: one borderless 40px row of clients, 16px icon plus name, no
- * label and no box, edges faded (globals.css `.marquee-fade`). Every item
- * links to its real setup guide. The track is duplicated so -50% lands on the
- * seam; hover pauses it and reduced motion stops it and wraps (globals.css
+ * Charter 4.4: one borderless 40px row of the six high-intent clients
+ * (`HERO_STRIP_SLUGS`), each a 16px icon, its name and the protocol it speaks,
+ * no box, edges faded (globals.css `.marquee-fade`). Every item links to its
+ * real setup guide. The track is duplicated so -50% lands on the seam; hover pauses it and reduced motion stops it and wraps (globals.css
  * `.marquee-row`), with the duplicate hidden and out of the tab order.
  */
 export function HeroClientMarquee() {
-  const clients = featuredClients();
+  const clients = heroStripClients();
   if (clients.length === 0) return null;
 
   return (
@@ -27,7 +27,7 @@ export function HeroClientMarquee() {
             aria-hidden={isDup || undefined}
             inert={isDup}
           >
-            {clients.map(({ name, guide }) => (
+            {clients.map(({ name, guide, protocol }) => (
               <li key={guide.slug}>
                 <Link
                   href={guide.href}
@@ -44,6 +44,9 @@ export function HeroClientMarquee() {
                     size={16}
                   />
                   <span>{name}</span>
+                  <span className="text-muted-foreground text-xs">
+                    {protocol}
+                  </span>
                 </Link>
               </li>
             ))}

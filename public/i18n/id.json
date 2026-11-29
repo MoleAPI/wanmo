@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Koneksi cepat",
-      "TAB_AI": "Kirim ke AI",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "Baca {siteUrl}/llms.txt lalu konfigurasikan {appName} sebagai penyedia API AI saya menggunakan API key saya.",
       "COPY": "Salin",
-      "COPIED": "Disalin"
+      "COPIED": "Disalin",
+      "MANUAL": "Lihat pengaturan manual",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Model",

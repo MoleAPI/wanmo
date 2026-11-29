@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Szybkie połączenie",
-      "TAB_AI": "Wyślij do AI",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "Przeczytaj {siteUrl}/llms.txt i skonfiguruj {appName} jako mojego dostawcę API AI, używając mojego klucza API.",
       "COPY": "Kopiuj",
-      "COPIED": "Skopiowano"
+      "COPIED": "Skopiowano",
+      "MANUAL": "Pokaż konfigurację ręczną",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Modele",

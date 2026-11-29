@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Kết nối nhanh",
-      "TAB_AI": "Gửi cho AI",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "Đọc {siteUrl}/llms.txt và cấu hình {appName} làm nhà cung cấp API AI của tôi bằng API key của tôi.",
       "COPY": "Sao chép",
-      "COPIED": "Đã sao chép"
+      "COPIED": "Đã sao chép",
+      "MANUAL": "Xem cấu hình thủ công",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Mô hình",

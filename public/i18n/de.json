@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Schnellverbindung",
-      "TAB_AI": "An KI senden",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "Lies {siteUrl}/llms.txt und richte {appName} mit meinem API-Key als meinen KI-API-Anbieter ein.",
       "COPY": "Kopieren",
-      "COPIED": "Kopiert"
+      "COPIED": "Kopiert",
+      "MANUAL": "Manuelle Einrichtung anzeigen",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Modelle",

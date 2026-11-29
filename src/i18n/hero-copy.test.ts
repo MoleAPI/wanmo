@@ -159,7 +159,7 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
     expect(en.get("HOME.HERO.PILLARS.PASSTHROUGH")).toBe(
       "<b>Pure pass-through</b>, untouched",
     );
-    expect(en.get("HOME.QUICK_CONNECT.TAB_AI")).toBe("Send to AI");
+    expect(en.get("HOME.QUICK_CONNECT.MANUAL")).toBe("View manual setup");
     expect(en.get("HOME.QUICK_CONNECT.PROMPT")).toBe(
       "Read {siteUrl}/llms.txt and set up {appName} as my model provider with my API key.",
     );
@@ -173,7 +173,7 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
     expect(zh.get("HOME.HERO.PILLARS.PASSTHROUGH")).toBe(
       "<b>原样直通</b> 不改一字",
     );
-    expect(zh.get("HOME.QUICK_CONNECT.TAB_AI")).toBe("发给 AI");
+    expect(zh.get("HOME.QUICK_CONNECT.MANUAL")).toBe("查看手动配置");
     expect(zh.get("HOME.QUICK_CONNECT.PROMPT")).toBe(
       "阅读 {siteUrl}/llms.txt，用我的 API Key 把 {appName} 配置为模型服务商。",
     );
@@ -218,6 +218,8 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
         "HOME.HERO.ENDPOINT_HINT",
         "HOME.HERO.CTA_SECONDARY",
         "HOME.QUICK_CONNECT.TAB_AGENT",
+        "HOME.QUICK_CONNECT.TAB_AI",
+        "HOME.QUICK_CONNECT.TAB_CLI",
         "HOME.STATS.PANEL.LIVE",
         "HOME.CLIENTS.WORKS_WITH",
       ])
@@ -245,7 +247,12 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
           appName: "Wanmo",
         }),
       ).toContain("https://wanmo.ai/llms.txt");
-      expect(map.get("HOME.QUICK_CONNECT.TAB_CLI")).toBe("CLI / SDK");
+      expect(map.get("HOME.QUICK_CONNECT.BASE_URL")).toBe("Base URL");
+      expect(map.get("HOME.QUICK_CONNECT.MANUAL")?.trim()).toBeTruthy();
+      if (locale !== "en")
+        expect(map.get("HOME.QUICK_CONNECT.MANUAL")).not.toBe(
+          hero("en").map.get("HOME.QUICK_CONNECT.MANUAL"),
+        );
       expect(map.get("HOME.HERO.PILLARS.MODELS")).toContain("{modelCount}");
       expect(map.get("HOME.HERO.PILLARS.MODELS_COLD")).not.toContain(
         "{modelCount}",

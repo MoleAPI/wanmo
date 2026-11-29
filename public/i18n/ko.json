@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "빠른 연결",
-      "TAB_AI": "AI에게 보내기",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "{siteUrl}/llms.txt 파일을 읽고 내 API 키로 {appName} 모델 연결을 설정해 줘.",
       "COPY": "복사",
-      "COPIED": "복사됨"
+      "COPIED": "복사됨",
+      "MANUAL": "수동 설정 보기",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "모델",

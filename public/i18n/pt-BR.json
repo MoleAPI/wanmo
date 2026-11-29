@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Conexão rápida",
-      "TAB_AI": "Enviar para a IA",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "Leia {siteUrl}/llms.txt e configure o {appName} como meu provedor de API de IA usando minha chave de API.",
       "COPY": "Copiar",
-      "COPIED": "Copiado"
+      "COPIED": "Copiado",
+      "MANUAL": "Ver configuração manual",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Modelos",

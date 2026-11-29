@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "クイック接続",
-      "TAB_AI": "AI に送る",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "{siteUrl}/llms.txt を読んで、私の API キーで {appName} を AI API プロバイダーとして設定してください。",
       "COPY": "コピー",
-      "COPIED": "コピーしました"
+      "COPIED": "コピーしました",
+      "MANUAL": "手動設定を表示",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "モデル",

@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Quick Connect",
-      "TAB_AI": "Send to AI",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "Read {siteUrl}/llms.txt and set up {appName} as my model provider with my API key.",
       "COPY": "Copy",
-      "COPIED": "Copied"
+      "COPIED": "Copied",
+      "MANUAL": "View manual setup",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Models",

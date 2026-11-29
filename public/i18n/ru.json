@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Быстрое подключение",
-      "TAB_AI": "Отправить ИИ",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "Прочитай {siteUrl}/llms.txt и настрой {appName} как моего провайдера AI API с моим API-ключом.",
       "COPY": "Копировать",
-      "COPIED": "Скопировано"
+      "COPIED": "Скопировано",
+      "MANUAL": "Показать ручную настройку",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Моделей",

@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/utils/format/number";
+import { formatPrice, formatPriceCompact } from "@/lib/utils/format/number";
 import type { ModelMetadata } from "@/openapi";
 
 type ModalityModel = {
@@ -137,10 +137,32 @@ export function fmtUnit(
   perCall?: boolean,
 ): string {
   if (unit === "dash" || value <= 0) return "-";
-  if (unit === "perImage") return `${formatPrice(value)}/img`;
-  if (unit === "perSecond") return `${formatPrice(value)}/s`;
-  if (perCall) return `${formatPrice(value)}/call`;
-  return `${formatPrice(value)}/M`;
+  return `${formatPrice(value)}${unitSuffix(unit, perCall)}`;
+}
+
+function unitSuffix(unit: Exclude<PriceUnit, "dash">, perCall?: boolean) {
+  if (unit === "perImage") return "/img";
+  if (unit === "perSecond") return "/s";
+  return perCall ? "/call" : "/M";
+}
+
+/** One short price for a scrolling row (home ModelTicker), always with its
+ *  unit: "$1.25 / $10 /M" (input / output per 1M tokens), "$0.04/img",
+ *  "$0.10/s", "$0.01/call". A free model reads "$0/M" (or "$0/img"...), never
+ *  a bare "$0". */
+export function compactUnitPrice(
+  model: PricedModel & { is_free: boolean },
+): string {
+  const unit = model.is_fixed_price ? fixedPriceCompactUnit(model) : "perM";
+  if (unit === "dash") return "-";
+  const suffix = unitSuffix(unit, model.is_fixed_price);
+  if (model.is_free) return `$0${suffix}`;
+  if (model.is_fixed_price)
+    return model.fixed_price > 0
+      ? fmtFixedPrice(model.fixed_price, model)
+      : "-";
+  if (model.input_price <= 0 && model.output_price <= 0) return "-";
+  return `${formatPriceCompact(model.input_price)} / ${formatPriceCompact(model.output_price)} ${suffix}`;
 }
 
 /** The compact unit a fixed price is quoted in, by modality. */

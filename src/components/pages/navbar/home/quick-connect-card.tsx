@@ -3,49 +3,32 @@
 import { Icon } from "@/components/ui/icon";
 import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
-import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
-import { quickConnectEnvSnippet, quickConnectSiteUrl } from "./quick-connect";
-
-const TABS = ["agent", "cli"] as const;
-type QuickConnectTab = (typeof TABS)[number];
+import { useState } from "react";
+import {
+  quickConnectBaseUrl,
+  quickConnectEnvSnippet,
+  quickConnectSiteUrl,
+} from "./quick-connect";
 
 /**
- * Hero Quick Connect (charter 4.4): a prompt the user pastes into their coding
- * agent (it reads /llms.txt and configures itself), or three env lines. An
- * opaque card, two tabs and a Copy button, nothing else.
+ * Hero Quick Connect (charter 4.4): one prompt the user pastes into their
+ * coding agent (it reads /llms.txt and configures itself) and ONE Copy
+ * button. The prompt is clamped to four lines; the Base URL and the manual
+ * env lines sit in a closed disclosure so the hero column stays clean.
  */
 export function QuickConnectCard() {
   const t = useTranslations();
-  const [active, setActive] = useState<QuickConnectTab>("agent");
   const [copied, setCopied] = useState(false);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const text =
-    active === "agent"
-      ? t("HOME.QUICK_CONNECT.PROMPT", {
-          ...APP_VALUES,
-          siteUrl: quickConnectSiteUrl(env.siteOrigin),
-        })
-      : quickConnectEnvSnippet(env.apiUrl);
-  const labels: Record<QuickConnectTab, string> = {
-    agent: t("HOME.QUICK_CONNECT.TAB_AI"),
-    cli: t("HOME.QUICK_CONNECT.TAB_CLI"),
-  };
-
-  function onKeyDown(e: React.KeyboardEvent, idx: number) {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const next =
-      (idx + (e.key === "ArrowRight" ? 1 : -1) + TABS.length) % TABS.length;
-    setActive(TABS[next] ?? "agent");
-    tabRefs.current[next]?.focus();
-  }
+  const prompt = t("HOME.QUICK_CONNECT.PROMPT", {
+    ...APP_VALUES,
+    siteUrl: quickConnectSiteUrl(env.siteOrigin),
+  });
 
   function onCopy() {
-    void copyText(t, text).then((ok) => {
+    void copyText(t, prompt).then((ok) => {
       if (!ok) return;
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
@@ -54,43 +37,19 @@ export function QuickConnectCard() {
 
   return (
     <div className="border-border bg-card w-full rounded-lg border">
-      <div className="border-border flex items-center justify-between gap-2 border-b px-5">
-        <div
-          role="tablist"
-          aria-label={t("HOME.QUICK_CONNECT.TITLE")}
-          className="flex items-center gap-4"
-        >
-          {TABS.map((tab, idx) => {
-            const selected = tab === active;
-            return (
-              <button
-                key={tab}
-                ref={(el) => {
-                  tabRefs.current[idx] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`quick-connect-tab-${tab}`}
-                aria-selected={selected}
-                aria-controls="quick-connect-panel"
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setActive(tab)}
-                onKeyDown={(e) => onKeyDown(e, idx)}
-                className={cn(
-                  "-mb-px h-11 border-b-2 text-sm font-medium transition-colors sm:h-10",
-                  selected
-                    ? "text-foreground border-(--mx-accent)"
-                    : "text-muted-foreground hover:text-foreground border-transparent",
-                )}
-              >
-                {labels[tab]}
-              </button>
-            );
-          })}
+      <div className="flex items-start gap-3 px-5 pt-3 pb-4">
+        <div className="min-w-0 flex-1 pt-2">
+          <p className="text-muted-foreground text-xs">
+            {t("HOME.QUICK_CONNECT.TITLE")}
+          </p>
+          <p className="text-foreground mt-1 line-clamp-4 text-sm leading-relaxed break-words">
+            {prompt}
+          </p>
         </div>
         <button
           type="button"
           onClick={onCopy}
+          aria-live="polite"
           className="text-muted-foreground hover:text-foreground -mr-2 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm transition-colors sm:h-9"
         >
           <Icon name={copied ? "check" : "copy"} className="size-4" />
@@ -100,16 +59,28 @@ export function QuickConnectCard() {
         </button>
       </div>
 
-      <div
-        role="tabpanel"
-        id="quick-connect-panel"
-        aria-labelledby={`quick-connect-tab-${active}`}
-        className="px-5 py-4"
-      >
-        <pre className="text-foreground font-mono text-sm leading-relaxed break-all whitespace-pre-wrap">
-          {text}
-        </pre>
-      </div>
+      <details className="group border-border border-t">
+        <summary className="text-muted-foreground hover:text-foreground flex h-11 cursor-pointer list-none items-center gap-1.5 px-5 text-sm transition-colors sm:h-10 [&::-webkit-details-marker]:hidden">
+          <Icon
+            name="chevron-right"
+            className="size-4 shrink-0 transition-transform group-open:rotate-90"
+          />
+          {t("HOME.QUICK_CONNECT.MANUAL")}
+        </summary>
+        <div className="space-y-3 px-5 pb-4">
+          <div>
+            <p className="text-muted-foreground text-xs">
+              {t("HOME.QUICK_CONNECT.BASE_URL")}
+            </p>
+            <p className="text-foreground mt-1 font-mono text-sm break-all select-all">
+              {quickConnectBaseUrl(env.apiUrl)}
+            </p>
+          </div>
+          <pre className="text-foreground bg-muted rounded-md px-3 py-2 font-mono text-sm leading-relaxed break-all whitespace-pre-wrap select-all">
+            {quickConnectEnvSnippet(env.apiUrl)}
+          </pre>
+        </div>
+      </details>
     </div>
   );
 }

@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "一键接入",
-      "TAB_AI": "发给 AI",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "阅读 {siteUrl}/llms.txt，用我的 API Key 把 {appName} 配置为模型服务商。",
       "COPY": "复制",
-      "COPIED": "已复制"
+      "COPIED": "已复制",
+      "MANUAL": "查看手动配置",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "模型",

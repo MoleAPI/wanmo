@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "त्वरित कनेक्ट",
-      "TAB_AI": "AI को भेजें",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "{siteUrl}/llms.txt पढ़ें और मेरी API key से {appName} को मेरे AI API प्रोवाइडर के रूप में कॉन्फ़िगर करें।",
       "COPY": "कॉपी करें",
-      "COPIED": "कॉपी हो गया"
+      "COPIED": "कॉपी हो गया",
+      "MANUAL": "मैन्युअल सेटअप देखें",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "मॉडल",

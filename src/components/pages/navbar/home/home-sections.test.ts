@@ -7,9 +7,15 @@ import {
   featuredClients,
   HERO_ROTATOR_SLUGS,
   HERO_ROTATOR_STEP_S,
+  HERO_STRIP_SLUGS,
   heroRotatorClients,
+  heroStripClients,
 } from "./featured-clients";
-import { quickConnectEnvSnippet, quickConnectSiteUrl } from "./quick-connect";
+import {
+  quickConnectBaseUrl,
+  quickConnectEnvSnippet,
+  quickConnectSiteUrl,
+} from "./quick-connect";
 import { quickstartSnippets } from "./quickstart-snippets";
 
 const dir = import.meta.dir;
@@ -187,18 +193,28 @@ describe("home section order", () => {
     expect(panel).toContain("size-1.5 shrink-0 rounded-full bg-(--mx-accent)");
   });
 
-  test("Quick Connect: opaque card, Send to AI (default) and CLI / SDK tabs, Copy", () => {
+  test("Quick Connect: one prompt, one Copy, manual setup in a closed disclosure", () => {
     const card = read("quick-connect-card.tsx");
-    expect(card).toContain('const TABS = ["agent", "cli"] as const');
-    expect(card).toContain('useState<QuickConnectTab>("agent")');
-    expect(card).toContain('"HOME.QUICK_CONNECT.TAB_AI"');
-    expect(card).toContain('"HOME.QUICK_CONNECT.TAB_CLI"');
     expect(card).toContain('"HOME.QUICK_CONNECT.PROMPT"');
     expect(card).toContain('"HOME.QUICK_CONNECT.COPY"');
     expect(card).toContain('"HOME.QUICK_CONNECT.COPIED"');
+    expect(card).toContain('"HOME.QUICK_CONNECT.MANUAL"');
+    expect(card).toContain('"HOME.QUICK_CONNECT.BASE_URL"');
     expect(card).toContain("quickConnectSiteUrl(env.siteOrigin)");
+    expect(card).toContain("quickConnectBaseUrl(env.apiUrl)");
     expect(card).toContain("quickConnectEnvSnippet(env.apiUrl)");
-    expect(card).toContain('role="tablist"');
+    // Default state: the prompt, clamped to four lines, and ONE Copy button.
+    expect(card).toContain("line-clamp-4");
+    expect(card.match(/<button\b/g) ?? []).toHaveLength(1);
+    expect(card).toContain("copyText(t, prompt)");
+    // The manual setup is a native disclosure, closed by default.
+    expect(card).toContain("<details");
+    expect(card).toContain("<summary");
+    expect(card).not.toMatch(/<details[^>]*\bopen\b/);
+    // No multi-tab SDK clutter.
+    expect(card).not.toContain('role="tablist"');
+    expect(card).not.toContain("TAB_AI");
+    expect(card).not.toContain("TAB_CLI");
     expect(card).toContain("border-border bg-card w-full rounded-lg border");
     expect(card).not.toMatch(/bg-card\/\d/);
     // 44px touch targets on mobile.
@@ -226,17 +242,36 @@ describe("home section order", () => {
 
   test("client strip is one borderless, hover-pausing 40px row of guide links", () => {
     const strip = read("hero-client-marquee.tsx");
+    expect(strip).toContain("heroStripClients()");
+    expect(strip).toContain("{protocol}");
+    expect(strip).toContain("text-muted-foreground text-xs");
     expect(strip).toContain("marquee-row");
     expect(strip).toContain("marquee-fade");
     expect(strip).toContain("animate-marquee");
     expect(strip).toContain("marquee-dup");
-    expect(strip).toContain("featuredClients()");
     expect(strip).toContain("href={guide.href}");
     expect(strip).toContain("h-10");
     expect(strip).toContain("size={16}");
     expect(strip).not.toContain("WORKS_WITH");
     expect(strip).not.toContain("matrix-hud-card");
     expect(strip).not.toMatch(/\bborder\b/);
+  });
+
+  test("model ticker: 56px row, vendor icon and an explicit unit price per item", () => {
+    const ticker = readFileSync(
+      join(dir, "../../../elements/fx/model-ticker.tsx"),
+      "utf8",
+    );
+    expect(ticker).toContain("h-14");
+    expect(ticker).not.toContain("py-4");
+    expect(ticker).toContain("<VendorIcon");
+    expect(ticker).toContain("size={16}");
+    expect(ticker).toContain("compactUnitPrice(m)");
+    expect(ticker).toContain("{model.price}");
+    // An unpriced model is dropped, never rendered as a bare id.
+    expect(ticker).toContain('price && price !== "-"');
+    expect(ticker).toContain("marquee-row");
+    expect(ticker).toContain("marquee-dup");
   });
 
   test("home sections carry no kickers and no terminal chrome", () => {
@@ -365,6 +400,27 @@ describe("client picker", () => {
     }
   });
 
+  test("the hero strip is six high-intent clients with their protocol", () => {
+    expect(HERO_STRIP_SLUGS).toHaveLength(6);
+    expect(
+      heroStripClients().map((c) => [c.name, c.protocol, c.guide.slug]),
+    ).toEqual([
+      ["Claude Code", "Anthropic", "claude-code"],
+      ["Codex", "OpenAI", "codex"],
+      ["Cursor", "OpenAI", "cursor"],
+      ["DSH", "OpenAI", "dsh"],
+      ["WorkBuddy", "OpenAI", "workbuddy"],
+      ["Open WebUI", "OpenAI", "open-webui"],
+    ]);
+    for (const c of heroStripClients())
+      expect(c.guide.href).toEqual({
+        pathname: "/docs/integrations/[slug]",
+        params: { slug: c.guide.slug },
+      });
+    const guides = SETUP_GUIDES.filter((g) => g.slug !== "cursor");
+    expect(heroStripClients(guides).map((c) => c.name)).not.toContain("Cursor");
+  });
+
   test("the rotator list is Claude Code / Codex / OpenCode / DSH / WorkBuddy", () => {
     expect(heroRotatorClients().map((c) => c.name)).toEqual([
       "Claude Code",
@@ -413,7 +469,13 @@ describe("Quick Connect copy", () => {
     );
   });
 
-  test("CLI / SDK is three env lines derived from the API host", () => {
+  test("the manual Base URL is <host>/v1 without a double slash", () => {
+    expect(quickConnectBaseUrl("https://api.example.dev/")).toBe(
+      "https://api.example.dev/v1",
+    );
+  });
+
+  test("manual setup is three env lines derived from the API host", () => {
     const lines = quickConnectEnvSnippet("https://api.example.dev/").split(
       "\n",
     );

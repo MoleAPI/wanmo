@@ -47,6 +47,39 @@ export function featuredClients(
   });
 }
 
+/** The hero's compact client strip: six high-intent clients, in this order. */
+export const HERO_STRIP_SLUGS = [
+  "claude-code",
+  "codex",
+  "cursor",
+  "dsh",
+  "workbuddy",
+  "open-webui",
+] as const;
+
+/** Protocol names are brands, not copy, so they are not translated. */
+export type ClientProtocol = "Anthropic" | "OpenAI";
+
+export type HeroStripClient = FeaturedClient & { protocol: ClientProtocol };
+
+/** The protocol a client speaks to us, read from its guide: a client on
+ *  /v1/messages is Anthropic, everything else OpenAI-compatible. */
+export function clientProtocol(guide: SetupGuide): ClientProtocol {
+  return guide.compatibility.messages ? "Anthropic" : "OpenAI";
+}
+
+export function heroStripClients(
+  guides: readonly SetupGuide[] = SETUP_GUIDES,
+): HeroStripClient[] {
+  const bySlug = new Map(featuredClients(guides).map((c) => [c.guide.slug, c]));
+  return HERO_STRIP_SLUGS.flatMap((slug) => {
+    const client = bySlug.get(slug);
+    return client
+      ? [{ ...client, protocol: clientProtocol(client.guide) }]
+      : [];
+  });
+}
+
 /** The hero's "Works with" line steps through these, in this order. */
 export const HERO_ROTATOR_SLUGS = [
   "claude-code",

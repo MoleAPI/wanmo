@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "Hızlı bağlantı",
-      "TAB_AI": "Yapay zekâya gönder",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "{siteUrl}/llms.txt dosyasını oku ve API anahtarımla {appName} hizmetini yapay zekâ API sağlayıcım olarak yapılandır.",
       "COPY": "Kopyala",
-      "COPIED": "Kopyalandı"
+      "COPIED": "Kopyalandı",
+      "MANUAL": "Manuel kurulumu göster",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "Modeller",

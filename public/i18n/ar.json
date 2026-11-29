@@ -48,11 +48,11 @@
     },
     "QUICK_CONNECT": {
       "TITLE": "اتصال سريع",
-      "TAB_AI": "أرسل إلى الذكاء الاصطناعي",
-      "TAB_CLI": "CLI / SDK",
       "PROMPT": "اقرأ {siteUrl}/llms.txt واضبط {appName} كمزوّد API للذكاء الاصطناعي باستخدام مفتاح API الخاص بي.",
       "COPY": "نسخ",
-      "COPIED": "تم النسخ"
+      "COPIED": "تم النسخ",
+      "MANUAL": "عرض الإعداد اليدوي",
+      "BASE_URL": "Base URL"
     },
     "STATS": {
       "MODELS": "النماذج",
