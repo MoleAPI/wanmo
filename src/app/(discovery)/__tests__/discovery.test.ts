@@ -61,10 +61,13 @@ const models = [
   })),
 ];
 
-function mockCatalog(catalog = models) {
+function mockCatalog(
+  catalog: unknown[] = models,
+  counts?: { free: number; paid: number; models: number; vendors: number },
+) {
   return spyOn(globalThis, "fetch").mockImplementation(async (url) =>
     String(url).includes("/catalog")
-      ? Response.json({ models: catalog, vendors: [] })
+      ? Response.json({ models: catalog, vendors: [], counts })
       : Response.json({
           data: {
             models: [{ model_name: paid.model_name, vendor: paid.vendor }],
@@ -157,8 +160,133 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
   expect(body).not.toContain("$99");
   expect(body).not.toContain("hidden_group");
   expect(Buffer.byteLength(body)).toBeGreaterThan(6_000);
-  // Quick Connect manual added ~1.5 KB on top of the old 8 KB ceiling.
-  expect(Buffer.byteLength(body)).toBeLessThan(10_240);
+  // Quick Connect plus the wanmo-client-setup/1 recipes: about 14 KB.
+  expect(Buffer.byteLength(body)).toBeLessThan(16_384);
+});
+
+const counts = (free: number) => ({
+  free,
+  paid: 300,
+  models: 300 + free,
+  vendors: 40,
+});
+
+test("llms.txt claims no free tier when the live catalog has 0 :free models", async () => {
+  mockCatalog([paid], counts(0));
+  const body = await (await llms(new Request(origin))).text();
+  expect(body).toContain(
+    "> Use one API key across supported model providers, billed pay-as-you-go or by subscription.",
+  );
+  expect(body).not.toContain("with a free tier");
+  expect(body).not.toContain("Use a `:free` model");
+  expect(body).not.toContain("have zero usage cost");
+  expect(body).not.toContain("free alias");
+  expect(body).toContain("The live catalog lists 0 models with a `:free` ID");
+  expect(body).toContain("Credit packs start at $5");
+  // The honest exits stay: an official free tier or a local model.
+  expect(body).toContain("own free tier or run an open-weight model locally");
+});
+
+test("llms.txt makes no free-tier claim when the catalog cannot be read", async () => {
+  mockCatalog();
+  const body = await (await llms(new Request(origin))).text();
+  expect(body).not.toContain("with a free tier");
+  expect(body).not.toContain("Use a `:free` model");
+  expect(body).toContain("no free tier is claimed here");
+});
+
+test("llms.txt keeps the free-tier copy while the catalog has :free models", async () => {
+  mockCatalog(models, counts(1));
+  const body = await (await llms(new Request(origin))).text();
+  expect(body).toContain("with a free tier and pay-as-you-go billing.");
+  expect(body).toContain("Use a `:free` model");
+  expect(body).toContain("have zero usage cost");
+});
+
+test("llms.txt and llms-full.txt print prices without a float tail", async () => {
+  const noisy = {
+    ...paid,
+    model_name: "float-tail",
+    public_price: {
+      ...paid.public_price,
+      // 0.35 * 1.5 and 0.1 + 0.2 in binary floating point.
+      rates: { input: 0.5249999999999999, output: 0.30000000000000004 },
+    },
+  };
+  const fixed = {
+    ...paid,
+    model_name: "float-image",
+    is_fixed_price: true,
+    public_price: {
+      ...paid.public_price,
+      unit: "usd_per_image",
+      rates: { fixed: 0.039999999999999994 },
+    },
+  };
+  mockCatalog([noisy, fixed], counts(0));
+  const body = await (await llms(new Request(origin))).text();
+  expect(body).toContain("$0.525 input / $0.3 output per 1M tokens");
+  expect(body).toContain("$0.04 per image");
+  const full = await (await llmsFull()).text();
+  expect(full).toContain("$0.525 input / $0.3 output per 1M tokens");
+  for (const text of [body, full]) {
+    expect(text).not.toContain("0.5249999999999999");
+    expect(text).not.toContain("0.30000000000000004");
+    // No price anywhere carries more than eight decimals.
+    expect(text).not.toMatch(/\$\d+\.\d{9,}/);
+  }
+});
+
+test("llms.txt embeds the wanmo-client-setup/1 manifest and four recipes", async () => {
+  mockCatalog();
+  const body = await (await llms(new Request(origin))).text();
+  const start = body.indexOf(
+    "### Machine-readable setup (wanmo-client-setup/1)",
+  );
+  expect(start).toBeGreaterThan(-1);
+  // Inside Quick Connect, ahead of routing, Q&A and the model list.
+  expect(start).toBeGreaterThan(body.indexOf("## Quick Connect"));
+  expect(start).toBeLessThan(body.indexOf("## Routing"));
+  const section = body.slice(start, body.indexOf("## Routing"));
+  const manifest = JSON.parse(section.split("```json\n")[1].split("\n```")[0]);
+  expect(manifest.format).toBe("wanmo-client-setup/1");
+  expect(manifest.api_origin).toBe(env.apiUrl);
+  expect(manifest.secret_env).toBe("WANMO_API_KEY");
+  expect(manifest.model_catalog).toBe("/v1/models");
+  expect(
+    manifest.clients.map((c: { id: string; request_path: string }) => [
+      c.id,
+      c.request_path,
+    ]),
+  ).toEqual([
+    ["dsh", "/v1/chat/completions"],
+    ["workbuddy", "/v1/chat/completions"],
+    ["claude-code", "/v1/messages"],
+    ["codex", "/v1/responses"],
+  ]);
+  // Base address and full address are never swapped between clients.
+  expect(section).toContain(`baseURL: ${env.apiUrl}/v1\n`);
+  expect(section).toContain(`"url": "${env.apiUrl}/v1/chat/completions"`);
+  expect(section).toContain(`"ANTHROPIC_BASE_URL": "${env.apiUrl}"`);
+  expect(section).not.toContain(`"ANTHROPIC_BASE_URL": "${env.apiUrl}/v1`);
+  expect(section).toContain(`base_url = "${env.apiUrl}/v1"\n`);
+  expect(section).toContain('env_key = "WANMO_API_KEY"');
+  expect(section).toContain('wire_api = "responses"');
+  expect(section).not.toContain("UnoRouter");
+  // No real key, only placeholders.
+  expect(body).not.toMatch(/sk-[A-Za-z0-9]{8,}/);
+  // The prose lines agree with the recipes.
+  const quick = body.slice(body.indexOf("### Client setup"), start);
+  expect(quick).toContain(
+    `Custom protocol off: URL \`${env.apiUrl}/v1\`. Custom protocol on: full URL \`${env.apiUrl}/v1/chat/completions\``,
+  );
+  expect(quick).toContain(
+    `SillyTavern takes the base URL \`${env.apiUrl}/v1\``,
+  );
+  expect(quick).toContain(
+    `Janitor AI takes the full URL \`${env.apiUrl}/v1/chat/completions\``,
+  );
+  expect(quick).toContain("/docs/integrations/dsh-desktop");
 });
 
 test("llms.txt opens with the agent Quick Connect protocol rules", async () => {

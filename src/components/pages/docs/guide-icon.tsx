@@ -54,6 +54,16 @@ const ICON_COMPONENTS: Partial<Record<IntegrationIconKey, LobeIcon>> = {
   "obsidian-copilot": Obsidian.Color,
 };
 
+// No cleared brand mark yet (sources listed in BRAND-ASSET-CHECKLIST.md):
+// show the product name in text rather than borrow a parent company's or a
+// model's logo.
+const TEXT_MARKS: Partial<Record<IntegrationIconKey, string>> = {
+  "dsh-desktop": "DSH",
+  amp: "Amp",
+  goose: "Goose",
+  pi: "Pi",
+};
+
 // Single-colour (currentColor) variants for places that want the mark to
 // follow the text colour, e.g. the hero "Works with" line.
 const MONO_COMPONENTS: Partial<Record<IntegrationIconKey, LobeIcon>> = {
@@ -139,6 +149,23 @@ export function GuideIcon(props: {
     ICON_COMPONENTS[props.iconKey];
   if (IconComponent) {
     return <IconComponent size={size} className={`relative ${accent}`} />;
+  }
+
+  const textMark = TEXT_MARKS[props.iconKey];
+  if (textMark) {
+    return (
+      <span
+        aria-hidden
+        className={`border-border bg-card relative inline-flex items-center justify-center rounded-md border font-semibold ${accent}`}
+        style={{
+          width: size,
+          height: size,
+          fontSize: Math.max(9, Math.round(size / (textMark.length + 0.5))),
+        }}
+      >
+        {textMark}
+      </span>
+    );
   }
 
   return null;

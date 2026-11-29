@@ -98,6 +98,7 @@ Four guards in `src/lib/db/client/`, each commented at the site with its data-lo
 - `src/proxy.ts` stays thin. Edge cacheability of anonymous pages is decided by Cloudflare rules generated from `pathnames`. Its one header is `Cache-Control` with `stale-while-revalidate`/`stale-if-error` on anonymous documents, because Cloudflare Pro serves stale only when the origin allows it. Its cookie exclusions must match the cache rule. It requires `Accept: text/html`, since Next hides the RSC header and `_rsc` param from middleware. The matcher omits `.js` on purpose, so `.js` files in `public/` 404.
 - `privateRoutes` in `src/i18n/routing.ts` is the single source for robots Disallow and sitemap exclusion. Its `noindex` list is sitemap-excluded but NOT disallowed, so Google can read `robots: false`. A page there must set it.
 - SEO dates are static registry data (`GUIDE_DATES`). Setup guides are one route over `SETUP_GUIDES`, `DOCS_REGISTRY` derives from it.
+- A blog entry's `locales` (registry) is the list of real translations. Metadata robots, hreflang and the blog sitemap all read it, and the other locales still need every key (English text, served noindex). Add a locale there only with its translation.
 - Discord reward figures are fetched from the bot at render. `FALLBACK` in `rewards.ts` is not where payouts change.
 
 For Wanmo branches, upstream sync, testing or production promotion, read [.agents/skills/wanmo-release/SKILL.md](.agents/skills/wanmo-release/SKILL.md).

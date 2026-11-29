@@ -46,7 +46,11 @@ const GUIDE_DATES: Record<string, string> = {
   "obsidian-copilot": "2026-11-13",
   agnai: "2026-11-13",
   dsh: "2026-11-29",
+  "dsh-desktop": "2026-11-29",
   workbuddy: "2026-11-29",
+  amp: "2026-11-29",
+  goose: "2026-11-29",
+  pi: "2026-11-29",
 };
 
 function guideDate(slug: string): string {
@@ -56,7 +60,14 @@ function guideDate(slug: string): string {
 }
 
 const GUIDE_UPDATED: Record<string, string> = {
-  "janitor-ai": "2026-11-07",
+  "janitor-ai": "2026-11-29",
+  "claude-code": "2026-11-29",
+  codex: "2026-11-29",
+  "gemini-cli": "2026-11-29",
+  sillytavern: "2026-11-29",
+  chatbox: "2026-11-29",
+  opencode: "2026-11-29",
+  "roo-code": "2026-11-29",
 };
 
 const PRIORITY_GUIDES = new Set([
@@ -164,7 +175,65 @@ export const LEGAL_REGISTRY = [
   updated?: string;
 }[];
 
+// Search guides ship in English and Simplified Chinese first. Add a locale
+// here only once its translation is real (it is then indexed and hreflang'd).
+const GUIDE_LOCALES = ["en", "zh-CN"] as const;
+
 export const BLOG_REGISTRY = [
+  {
+    slug: "codex-key-alternatives",
+    date: "2026-11-29",
+    tags: ["guide", "product"],
+    i18nKey: "BLOG.POSTS.CODEX_KEY_ALTERNATIVES",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    category: "product",
+    wordCount: 640,
+    locales: GUIDE_LOCALES,
+    schema: "TechArticle",
+    headings: [
+      { id: "choose", i18nLeaf: "H_CHOOSE", level: 2 },
+      { id: "verify", i18nLeaf: "H_VERIFY", level: 2 },
+      { id: "bill", i18nLeaf: "H_BILL", level: 2 },
+      { id: "safety", i18nLeaf: "H_SAFETY", level: 2 },
+    ],
+  },
+  {
+    slug: "dsh-api-cost",
+    date: "2026-11-29",
+    tags: ["guide", "product"],
+    i18nKey: "BLOG.POSTS.DSH_API_COST",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    category: "product",
+    wordCount: 620,
+    locales: GUIDE_LOCALES,
+    schema: "TechArticle",
+    headings: [
+      { id: "need", i18nLeaf: "H_NEED", level: 2 },
+      { id: "free", i18nLeaf: "H_FREE", level: 2 },
+      { id: "paid", i18nLeaf: "H_PAID", level: 2 },
+      { id: "verify", i18nLeaf: "H_VERIFY", level: 2 },
+    ],
+  },
+  {
+    slug: "claude-native-gateway",
+    date: "2026-11-29",
+    tags: ["guide", "engineering"],
+    i18nKey: "BLOG.POSTS.CLAUDE_NATIVE_GATEWAY",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    category: "engineering",
+    wordCount: 550,
+    locales: GUIDE_LOCALES,
+    schema: "TechArticle",
+    headings: [
+      { id: "what", i18nLeaf: "H_WHAT", level: 2 },
+      { id: "how", i18nLeaf: "H_HOW", level: 2 },
+      { id: "read", i18nLeaf: "H_READ", level: 2 },
+      { id: "pay", i18nLeaf: "H_PAY", level: 2 },
+    ],
+  },
   {
     slug: "custom-provider-images-videos",
     date: "2026-11-24",

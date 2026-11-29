@@ -7,6 +7,7 @@ import {
 import { hasLocale, type Locale } from "next-intl";
 import { env } from "@/lib/config/env";
 import { dayjs } from "@/lib/utils/format/date";
+import { formatUsdAmount, roundUsd } from "@/lib/utils/format/number";
 import type {
   AboutPage,
   Article,
@@ -348,7 +349,8 @@ export function getPublicModelPricing(model: PublicModelPricing) {
   ) {
     return {
       kind: "fixed" as const,
-      price: validPrice(fixed) && (offer || fixed > 0) ? fixed : undefined,
+      price:
+        validPrice(fixed) && (offer || fixed > 0) ? roundUsd(fixed) : undefined,
       unit: (offer ? offer.unit === "usd_per_image" : model.type === "image")
         ? ("image" as const)
         : ("request" as const),
@@ -360,8 +362,8 @@ export function getPublicModelPricing(model: PublicModelPricing) {
   const hasTokenPrice = offer || (input ?? 0) > 0 || (output ?? 0) > 0;
   return {
     kind: "tokens" as const,
-    input: hasTokenPrice && validPrice(input) ? input : undefined,
-    output: hasTokenPrice && validPrice(output) ? output : undefined,
+    input: hasTokenPrice && validPrice(input) ? roundUsd(input) : undefined,
+    output: hasTokenPrice && validPrice(output) ? roundUsd(output) : undefined,
     updated: timestamp,
   };
 }
@@ -371,11 +373,13 @@ export function formatPublicModelPricing(model: PublicModelPricing) {
   let rate = "See model page for usage rates";
   if (pricing.kind === "free") rate = "Free ($0)";
   if (pricing.kind === "fixed" && pricing.price != null)
-    rate = `$${pricing.price} per ${pricing.unit}`;
+    rate = `$${formatUsdAmount(pricing.price)} per ${pricing.unit}`;
   if (pricing.kind === "tokens") {
     const amounts = [
-      pricing.input != null ? `$${pricing.input} input` : "",
-      pricing.output != null ? `$${pricing.output} output` : "",
+      pricing.input != null ? `$${formatUsdAmount(pricing.input)} input` : "",
+      pricing.output != null
+        ? `$${formatUsdAmount(pricing.output)} output`
+        : "",
     ].filter(Boolean);
     if (amounts.length) rate = `${amounts.join(" / ")} per 1M tokens`;
   }
