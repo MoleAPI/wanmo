@@ -24,6 +24,10 @@ describe("inferModalityFromName", () => {
     ["flux-2-dev:free", "image"],
     ["qwen-image-edit", "image"],
     ["nano-banana", "image"],
+    // Vendor-prefixed brand ids, as the live catalog ships them.
+    ["doubao-seedream-5-5-261028", "image"],
+    ["gemini-nano-banana-2.1", "image"],
+    ["doubao-seedance-1-0-pro", "video"],
     ["text-embedding-3-small", "embedding"],
     ["gemini-embedding-001", "embedding"],
     ["bge-m3", "embedding"],

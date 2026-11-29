@@ -1,5 +1,7 @@
 "use client";
 
+import { matchesModality } from "@/lib/api/model-modality";
+import { isMultimodalModality } from "@/lib/api/multimodal-cover";
 import {
   resolveModelPricing,
   showFreeSurfaces,
@@ -13,6 +15,7 @@ import {
   inputModalitiesAtom,
   isDirtyAtom,
   maxAgeDaysAtom,
+  outputModalityAtom,
   outputPriceMaxAtom,
   priceRangeAtom,
   selectedVendorsAtom,
@@ -35,6 +38,24 @@ import {
   FilterSidebarShell,
 } from "./filter-groups";
 
+/**
+ * The release-age filter only shows where it can narrow something: not on
+ * image / video / audio tabs, and not while no model on the tab carries a
+ * release date (it would filter everything out). An active value always
+ * shows, so a URL that set it can still be cleared here.
+ */
+export function showAgeFilter(input: {
+  models: readonly { release_ts: number; type: string; model_name: string }[];
+  outputModality: Parameters<typeof matchesModality>[1];
+  maxAgeDays: number;
+}): boolean {
+  if (input.maxAgeDays > 0) return true;
+  if (isMultimodalModality(input.outputModality)) return false;
+  return input.models.some(
+    (m) => m.release_ts > 0 && matchesModality(m, input.outputModality),
+  );
+}
+
 function uniqueSorted(values: string[]): string[] {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b));
 }
@@ -56,6 +77,7 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
   const [toolsOnly, setToolsOnly] = useAtom(toolsOnlyAtom);
   const [hideFree, setHideFree] = useAtom(hideFreeAtom);
   const [discountedOnly, setDiscountedOnly] = useAtom(discountedOnlyAtom);
+  const outputModality = useAtomValue(outputModalityAtom);
   const isDirty = useAtomValue(isDirtyAtom);
   const clearFilters = useSetAtom(clearFiltersAtom);
 
@@ -109,7 +131,11 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
         value={outputPriceMax}
         onChange={setOutputPriceMax}
       />
-      <ModelAgeGroup value={maxAgeDays} onChange={setMaxAgeDays} />
+      {showAgeFilter({
+        models: props.models,
+        outputModality,
+        maxAgeDays,
+      }) && <ModelAgeGroup value={maxAgeDays} onChange={setMaxAgeDays} />}
       <MultiSelectGroup
         label={t("MODELS.FILTER.SERIES")}
         options={seriesOptions}

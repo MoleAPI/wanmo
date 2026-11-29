@@ -24,10 +24,9 @@ const read = (name: string) => readFileSync(join(dir, name), "utf8");
 describe("home section order", () => {
   const home = read("home.tsx");
 
-  test("renders exactly the seven sections in spec order", () => {
+  test("renders exactly the six sections in spec order", () => {
     const order = [
       "<HeroSection />",
-      "<ModelTicker />",
       "<IntegrationBanner />",
       "<WorkspaceSection />",
       "<CodeSection />",
@@ -37,7 +36,7 @@ describe("home section order", () => {
     const positions = order.map((tag) => home.indexOf(tag));
     for (const pos of positions) expect(pos).toBeGreaterThan(-1);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-    // Every top-level section tag is one of the seven (the backdrop canvas
+    // Every top-level section tag is one of the six (the backdrop canvas
     // is not a section).
     const sections = [...home.matchAll(/<([A-Z]\w+) \/>/g)]
       .map((m) => m[1])
@@ -84,7 +83,7 @@ describe("home section order", () => {
       "<HeroStatsGrid />",
       "<QuickConnectCard />",
       "<StatsPanel />",
-      "<HeroClientMarquee />",
+      "<HeroClientStrip />",
     ];
     const positions = order.map((tag) => hero.indexOf(tag));
     for (const pos of positions) expect(pos).toBeGreaterThan(-1);
@@ -240,38 +239,37 @@ describe("home section order", () => {
     );
   });
 
-  test("client strip is one borderless, hover-pausing 40px row of guide links", () => {
-    const strip = read("hero-client-marquee.tsx");
+  test("client strip: a static 2/3-column grid of six whole guide links, no marquee", () => {
+    const strip = read("hero-client-strip.tsx");
     expect(strip).toContain("heroStripClients()");
     expect(strip).toContain("{protocol}");
-    expect(strip).toContain("text-muted-foreground text-xs");
-    expect(strip).toContain("marquee-row");
-    expect(strip).toContain("marquee-fade");
-    expect(strip).toContain("animate-marquee");
-    expect(strip).toContain("marquee-dup");
     expect(strip).toContain("href={guide.href}");
-    expect(strip).toContain("h-10");
     expect(strip).toContain("size={16}");
+    expect(strip).toContain("grid grid-cols-2");
+    expect(strip).toContain("sm:grid-cols-3");
+    // Critic v2 P1-4: nothing that scrolls, clips or fades a logo in half.
+    for (const banned of [
+      "marquee-",
+      "animate-",
+      "overflow-hidden",
+      "whitespace-nowrap",
+      "w-max",
+    ])
+      expect(strip).not.toContain(banned);
     expect(strip).not.toContain("WORKS_WITH");
     expect(strip).not.toContain("matrix-hud-card");
     expect(strip).not.toMatch(/\bborder\b/);
+    expect(existsSync(join(dir, "hero-client-marquee.tsx"))).toBe(false);
+    expect(heroStripClients().map((c) => c.name)).toHaveLength(6);
   });
 
-  test("model ticker: 56px row, vendor icon and an explicit unit price per item", () => {
-    const ticker = readFileSync(
-      join(dir, "../../../elements/fx/model-ticker.tsx"),
-      "utf8",
-    );
-    expect(ticker).toContain("h-14");
-    expect(ticker).not.toContain("py-4");
-    expect(ticker).toContain("<VendorIcon");
-    expect(ticker).toContain("size={16}");
-    expect(ticker).toContain("compactUnitPrice(m)");
-    expect(ticker).toContain("{model.price}");
-    // An unpriced model is dropped, never rendered as a bare id.
-    expect(ticker).toContain('price && price !== "-"');
-    expect(ticker).toContain("marquee-row");
-    expect(ticker).toContain("marquee-dup");
+  test("no live model ticker on home (critic v2: it competed with Quick Connect)", () => {
+    const home = read("home.tsx");
+    expect(home).not.toContain("ModelTicker");
+    expect(home).not.toContain("model-ticker");
+    expect(
+      existsSync(join(dir, "../../../elements/fx/model-ticker.tsx")),
+    ).toBe(false);
   });
 
   test("home sections carry no kickers and no terminal chrome", () => {
@@ -307,7 +305,7 @@ describe("home section order", () => {
     for (const file of [
       "integration-banner.tsx",
       "featured-clients.ts",
-      "hero-client-marquee.tsx",
+      "hero-client-strip.tsx",
       "code-section.tsx",
       "quickstart-snippets.ts",
       "hero-product-rotator.tsx",

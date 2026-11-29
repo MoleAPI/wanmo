@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
   capabilityTags,
@@ -33,6 +33,60 @@ describe("resolveMultimodalCover", () => {
         webp: `/images/models/${key}.webp`,
       });
     });
+
+  // Critic v2: live image cards all looked like the same blue cover. Each
+  // vendor family must land on its own file whatever the casing or alias, and
+  // the model id backstops an aliased or "Unknown" vendor.
+  const families: [string, "image" | "video" | "audio", string, string][] = [
+    ["OPENAI", "image", "gpt-image-2", "openai-image"],
+    ["Openai", "audio", "gpt-audio-1.5", "openai-audio"],
+    ["GOOGLE", "image", "gemini-3-pro-image", "google-image"],
+    ["Google Vertex", "image", "imagen-4.0-generate", "google-image"],
+    ["veo", "video", "veo-3.1-generate-preview", "google-video"],
+    ["Unknown", "video", "veo-3.0-generate-001", "google-video"],
+    ["BYTEDANCE", "image", "seedream-4.0", "bytedance-image"],
+    ["Doubao", "image", "doubao-seedream-5-5-261028", "bytedance-image"],
+    ["Volcano Engine", "image", "doubao-seedream-4-0", "bytedance-image"],
+    ["Unknown", "image", "doubao-seedream-5-5-261028", "bytedance-image"],
+    ["some-reseller", "image", "gpt-image-1.5", "openai-image"],
+    ["", "audio", "gpt-4o-mini-transcribe", "openai-audio"],
+  ];
+  for (const [vendor, modality, model, key] of families)
+    it(`${vendor || "(empty)"} / ${model} -> ${key}`, () => {
+      const cover = resolveMultimodalCover(vendor, modality, model);
+      expect(cover.kind).toBe("raster");
+      if (cover.kind === "raster") {
+        expect(cover.key).toBe(SHARED_COVER_ORDER.find((k) => k === key)!);
+        expect(cover.avif).toBe(`/images/models/${key}.avif`);
+        expect(cover.webp).toBe(`/images/models/${key}.webp`);
+      }
+    });
+
+  it("OpenAI, Google and ByteDance image covers are three distinct files", () => {
+    const files = [
+      resolveMultimodalCover("OpenAI", "image", "gpt-image-2"),
+      resolveMultimodalCover("Google", "image", "gemini-2.5-flash-image"),
+      resolveMultimodalCover("ByteDance", "image", "doubao-seedream-5-5"),
+      resolveMultimodalCover("OpenAI", "audio", "gpt-audio"),
+      resolveMultimodalCover("Google", "video", "veo-3.0-generate-001"),
+    ].map((c) => (c.kind === "raster" ? c.webp : "fallback"));
+    expect(new Set(files).size).toBe(5);
+    expect(files).not.toContain("fallback");
+    // Distinct bytes too, not five names for one picture.
+    const bytes = files.map((f) =>
+      readFileSync(join(PUBLIC, f)).toString("base64"),
+    );
+    expect(new Set(bytes).size).toBe(5);
+  });
+
+  it("an id the vendor table cannot place keeps the CSS cover", () => {
+    expect(resolveMultimodalCover("Kling", "video", "kling-v2.1").kind).toBe(
+      "fallback",
+    );
+    expect(resolveMultimodalCover("Unknown", "image", "mystery-1").kind).toBe(
+      "fallback",
+    );
+  });
 
   it("every other vendor x modality gets a deterministic CSS cover", () => {
     for (const [vendor, modality] of [

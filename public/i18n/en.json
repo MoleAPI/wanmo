@@ -67,10 +67,6 @@
         "STATUS_LABEL": "View service status"
       }
     },
-    "TICKER": {
-      "LIVE_INFERENCE": "Live Inference",
-      "TPS": "TPS"
-    },
     "INTEGRATION": {
       "VIEW_GUIDE": "View setup guide",
       "CLAUDE_CODE": {
@@ -551,7 +547,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +567,12 @@
       "TAG_IMAGE_TO_VIDEO": "Image-to-video",
       "TAG_SPEECH_TO_TEXT": "Speech-to-text",
       "TAG_TEXT_TO_SPEECH": "Text-to-speech",
-      "TAG_NATIVE_AUDIO": "Native audio"
+      "TAG_NATIVE_AUDIO": "Native audio",
+      "IMAGE_TOKEN_CUE": "Billed per output token, not per image",
+      "ACTION_COPY_ID": "Copy ID",
+      "ACTION_COPIED": "Copied",
+      "ACTION_TRY": "Try in Chat",
+      "ACTION_DOCS": "API Docs"
     },
     "CLEAR_FILTERS": "Clear filters"
   },
@@ -1767,7 +1767,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "If you object, this model is not available to you, because all of its providers use inputs for their own purposes.",
     "PER_MILLION_IN_OUT_UNIT": "/ 1M tokens (in / out)",
     "BILLING_LABEL": "Billing",
-    "BILLING_METHOD": "{method, select, image {Fixed price per generated image} second {Fixed price per second of generated video} request {Fixed price per request} tokens_image {Billed by tokens: generated images count as output tokens, priced per 1M tokens} tokens_video {Billed by tokens: generated video counts as output tokens, priced per 1M tokens} tokens_audio {Billed by tokens: audio counts as tokens, priced per 1M tokens} other {Billed by input and output tokens, priced per 1M tokens}}"
+    "BILLING_METHOD": "{method, select, image {Fixed price per generated image} second {Fixed price per second of generated video} request {Fixed price per request} tokens_image {Billed by tokens: generated images count as output tokens, priced per 1M tokens} tokens_video {Billed by tokens: generated video counts as output tokens, priced per 1M tokens} tokens_audio {Billed by tokens: audio counts as tokens, priced per 1M tokens} other {Billed by input and output tokens, priced per 1M tokens}}",
+    "OWN_PURPOSE_EXPAND": "View risk details",
+    "OWN_PURPOSE_COLLAPSE": "Hide risk details"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1825,8 @@
       "POINT_NEVER_EXPIRE": "Credits never expire",
       "POINT_USAGE": "Pay only for actual usage",
       "POINT_NO_FEE": "No monthly fee",
-      "SOON": "Online payment channels are opening soon.",
-      "SIGN_IN": "Sign in to top up",
-      "GO_BILLING": "Go to billing"
+      "PREVIEW_NOTICE": "Pay-as-you-go top-up opening soon (preview tiers)",
+      "OPENING_SOON": "Opening soon"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1893,8 @@
       "SUB_TITLE": "Subscriptions",
       "SUB_ANCHORS": "{list} credit a month",
       "SUB_RULE": "{period, select, daily {Refills every day} weekly {Refills every week} monthly {Refills every month} other {Refills on a schedule}} · No rollover",
-      "SUB_CTA": "Compare plans"
+      "SUB_CTA": "Compare plans",
+      "PAYG_PREVIEW_CTA": "See top-up tiers"
     }
   },
   "DOCS_INDEX": {

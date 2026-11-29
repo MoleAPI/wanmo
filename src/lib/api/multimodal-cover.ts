@@ -3,6 +3,7 @@ import {
   deriveOutputModality,
   fixedPriceUnitLabel,
 } from "@/lib/api/model-modality";
+import { inferVendorFromName } from "@/lib/api/model-vendor";
 import {
   isVerifiedOfficialComparison,
   type PublicPriceUnit,
@@ -46,18 +47,39 @@ export const SHARED_COVER_ORDER: readonly SharedCoverKey[] =
 export const COVER_WIDTH = 480;
 export const COVER_HEIGHT = 270;
 
-// Vendor names as the gateway spells them, folded to the cover family.
+// Vendor names and brand aliases as the gateway spells them, folded to the
+// cover family. Keys are `vendorKey` output (lowercase, alphanumerics only).
 const VENDOR_FAMILY: Record<string, string> = {
   openai: "openai",
   google: "google",
+  googleai: "google",
   googlevertex: "google",
+  googledeepmind: "google",
   vertex: "google",
   vertexai: "google",
   gemini: "google",
+  imagen: "google",
+  veo: "google",
   bytedance: "bytedance",
+  bytedanceseed: "bytedance",
   doubao: "bytedance",
+  seedream: "bytedance",
   volcengine: "bytedance",
+  volcanoengine: "bytedance",
 };
+
+/** The cover family for a vendor string, else for the model id's owner
+ *  (`gpt-image-*`, `imagen-*`, `doubao-seedream-*`). The id backstops a vendor
+ *  the gateway sent as "Unknown" or under an alias missing above. */
+export function coverFamily(
+  vendor: string,
+  modelName?: string,
+): string | undefined {
+  const byVendor = VENDOR_FAMILY[vendorKey(vendor)];
+  if (byVendor) return byVendor;
+  const owner = inferVendorFromName(modelName);
+  return owner ? VENDOR_FAMILY[vendorKey(owner)] : undefined;
+}
 
 function vendorKey(vendor: string): string {
   return vendor.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -79,12 +101,14 @@ function stableHash(input: string): number {
 }
 
 /** One of the shared raster covers for a known vendor x modality, else a
- *  deterministic CSS fallback keyed by vendor and modality. */
+ *  deterministic CSS fallback keyed by vendor and modality. Pass the model id
+ *  so an aliased or "Unknown" vendor still lands on its owner's cover. */
 export function resolveMultimodalCover(
   vendor: string,
   modality: MultimodalModality,
+  modelName?: string,
 ): MultimodalCover {
-  const family = VENDOR_FAMILY[vendorKey(vendor)];
+  const family = coverFamily(vendor, modelName);
   const candidate = family ? `${family}-${modality}` : "";
   const key = SHARED_COVER_ORDER.find((k) => k === candidate);
   if (key)

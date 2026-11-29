@@ -7,7 +7,6 @@ import { createTranslator } from "next-intl";
 import type { PricingCatalogModel } from "@/openapi";
 import {
   billingMethod,
-  compactUnitPrice,
   fmtFixedPrice,
   fmtUnit,
   inputPriceUnit,
@@ -173,28 +172,5 @@ describe("explicit price units (P0-2)", () => {
     expect(en("MODEL_PAGE.BILLING_METHOD", { method: "image" })).toBe(
       "Fixed price per generated image",
     );
-  });
-});
-
-describe("compactUnitPrice (home ModelTicker)", () => {
-  it("always carries a unit, never a bare price", () => {
-    expect(compactUnitPrice(CASES.text)).toBe("$1.25 / $10 /M");
-    expect(compactUnitPrice(CASES.imageFixed)).toBe("$0.04/img");
-    expect(compactUnitPrice(CASES.videoFixed)).toBe("$0.26/s");
-    expect(compactUnitPrice(CASES.audioFixed)).toBe("$0.10/call");
-    for (const m of Object.values(CASES))
-      expect(compactUnitPrice(m)).not.toMatch(BARE);
-  });
-
-  it("a free model reads $0 with its unit", () => {
-    expect(compactUnitPrice(model({ is_free: true }))).toBe("$0/M");
-    expect(compactUnitPrice({ ...CASES.imageFixed, is_free: true })).toBe(
-      "$0/img",
-    );
-  });
-
-  it("an unpriced row is a dash, so the ticker drops it", () => {
-    expect(compactUnitPrice(model({}))).toBe("-");
-    expect(compactUnitPrice(model({ is_fixed_price: true }))).toBe("-");
   });
 });

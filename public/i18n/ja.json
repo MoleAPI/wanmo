@@ -67,10 +67,6 @@
         "STATUS_LABEL": "サービスの稼働状況を見る"
       }
     },
-    "TICKER": {
-      "LIVE_INFERENCE": "ライブ推論",
-      "TPS": "TPS"
-    },
     "INTEGRATION": {
       "VIEW_GUIDE": "ガイドを見る",
       "CLAUDE_CODE": {
@@ -551,7 +547,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +567,12 @@
       "TAG_IMAGE_TO_VIDEO": "画像から動画",
       "TAG_SPEECH_TO_TEXT": "音声文字起こし",
       "TAG_TEXT_TO_SPEECH": "音声合成",
-      "TAG_NATIVE_AUDIO": "ネイティブ音声"
+      "TAG_NATIVE_AUDIO": "ネイティブ音声",
+      "IMAGE_TOKEN_CUE": "出力トークン単位の課金で、画像1枚単位ではありません",
+      "ACTION_COPY_ID": "IDをコピー",
+      "ACTION_COPIED": "コピーしました",
+      "ACTION_TRY": "チャットで試す",
+      "ACTION_DOCS": "APIドキュメント"
     },
     "CLEAR_FILTERS": "絞り込みをクリア"
   },
@@ -1767,7 +1767,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "異議を申し立てると、このモデルは利用できなくなります。すべてのプロバイダーが入力を独自の目的に使用しているためです。",
     "PER_MILLION_IN_OUT_UNIT": "/ 100万トークン（入力 / 出力）",
     "BILLING_LABEL": "課金方式",
-    "BILLING_METHOD": "{method, select, image {生成画像1枚ごとの固定価格} second {生成動画1秒ごとの固定価格} request {リクエストごとの固定価格} tokens_image {トークン課金：生成画像は出力トークンとして数え、100万トークン単位で計算} tokens_video {トークン課金：生成動画は出力トークンとして数え、100万トークン単位で計算} tokens_audio {トークン課金：音声はトークンとして数え、100万トークン単位で計算} other {入力・出力トークン課金、100万トークン単位で計算}}"
+    "BILLING_METHOD": "{method, select, image {生成画像1枚ごとの固定価格} second {生成動画1秒ごとの固定価格} request {リクエストごとの固定価格} tokens_image {トークン課金：生成画像は出力トークンとして数え、100万トークン単位で計算} tokens_video {トークン課金：生成動画は出力トークンとして数え、100万トークン単位で計算} tokens_audio {トークン課金：音声はトークンとして数え、100万トークン単位で計算} other {入力・出力トークン課金、100万トークン単位で計算}}",
+    "OWN_PURPOSE_EXPAND": "リスクの詳細を表示",
+    "OWN_PURPOSE_COLLAPSE": "リスクの詳細を閉じる"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1825,8 @@
       "POINT_NEVER_EXPIRE": "クレジットは無期限",
       "POINT_USAGE": "実際の使用量だけお支払い",
       "POINT_NO_FEE": "月額料金なし",
-      "SOON": "オンライン決済は近日公開予定です。",
-      "SIGN_IN": "ログインしてチャージ",
-      "GO_BILLING": "請求ページへ"
+      "PREVIEW_NOTICE": "従量課金のチャージはまもなく開始予定です（現在は金額の目安を表示）",
+      "OPENING_SOON": "まもなく開始"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1893,8 @@
       "SUB_TITLE": "サブスクリプション",
       "SUB_ANCHORS": "{list}（月間クレジット）",
       "SUB_RULE": "{period, select, daily {毎日補充} weekly {毎週補充} monthly {毎月補充} other {定期的に補充}} · 繰り越しなし",
-      "SUB_CTA": "プランを比較"
+      "SUB_CTA": "プランを比較",
+      "PAYG_PREVIEW_CTA": "チャージ金額を見る"
     }
   },
   "DOCS_INDEX": {

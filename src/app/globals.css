@@ -297,10 +297,6 @@
 }
 
 /* Utility animations */
-@utility animate-marquee {
-  animation: marquee 50s linear infinite;
-}
-
 @keyframes marquee-reverse {
   0% {
     transform: translateX(-50%);
@@ -310,9 +306,8 @@
   }
 }
 
-/* Footer badge rows. Slower than the model ticker because these are logos the
-   eye has to resolve, not a glanceable stream. The track is duplicated in the
-   markup, so -50% lands exactly on the seam. */
+/* Footer badge rows: slow, because these are logos the eye has to resolve.
+   The track is duplicated in the markup, so -50% lands exactly on the seam. */
 @utility animate-marquee-slow {
   animation: marquee 80s linear infinite;
 }
@@ -321,29 +316,16 @@
   animation: marquee-reverse 80s linear infinite;
 }
 
-/* Pause on hover so a badge or ticker item can actually be clicked. */
+/* Pause on hover so a badge can actually be clicked. */
 .marquee-row:hover .animate-marquee-slow,
-.marquee-row:hover .animate-marquee-slow-reverse,
-.marquee-row:hover .animate-marquee {
+.marquee-row:hover .animate-marquee-slow-reverse {
   animation-play-state: paused;
-}
-
-/* 24px fade at both ends of a borderless marquee (hero client strip). */
-.marquee-fade {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 24px,
-    black calc(100% - 24px),
-    transparent
-  );
 }
 
 /* Motion-sensitive users get the full static block instead of a moving one:
    stop the animation AND let the track wrap, or half the badges sit off-screen
    with no way to reach them. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
   .animate-marquee-slow,
   .animate-marquee-slow-reverse {
     animation: none;
@@ -644,7 +626,7 @@ html.dark .wanmo-brand-wordmark {
   --mx-scan: rgb(0 255 136 / 0.02);
   --mx-aura: rgb(0 255 136 / 0.08);
   --mx-bar: rgb(52 211 153 / 0.07);
-  --mx-rain: 0.18;
+  --mx-rain: 0.12;
 }
 
 /* Fixed backdrop behind every section: matrix colour, a dot lattice and a

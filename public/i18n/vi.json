@@ -67,10 +67,6 @@
         "STATUS_LABEL": "Xem trạng thái dịch vụ"
       }
     },
-    "TICKER": {
-      "LIVE_INFERENCE": "Suy luận trực tiếp",
-      "TPS": "TPS"
-    },
     "INTEGRATION": {
       "VIEW_GUIDE": "Xem hướng dẫn",
       "CLAUDE_CODE": {
@@ -551,7 +547,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +567,12 @@
       "TAG_IMAGE_TO_VIDEO": "Ảnh thành video",
       "TAG_SPEECH_TO_TEXT": "Giọng nói thành văn bản",
       "TAG_TEXT_TO_SPEECH": "Văn bản thành giọng nói",
-      "TAG_NATIVE_AUDIO": "Âm thanh gốc"
+      "TAG_NATIVE_AUDIO": "Âm thanh gốc",
+      "IMAGE_TOKEN_CUE": "Tính phí theo token đầu ra, không theo ảnh",
+      "ACTION_COPY_ID": "Sao chép ID",
+      "ACTION_COPIED": "Đã sao chép",
+      "ACTION_TRY": "Dùng thử trong chat",
+      "ACTION_DOCS": "Tài liệu API"
     },
     "CLEAR_FILTERS": "Xóa bộ lọc"
   },
@@ -1767,7 +1767,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "Nếu bạn phản đối, mô hình này sẽ không khả dụng với bạn, vì tất cả nhà cung cấp của nó đều dùng đầu vào cho mục đích riêng.",
     "PER_MILLION_IN_OUT_UNIT": "/ 1 triệu token (vào / ra)",
     "BILLING_LABEL": "Cách tính phí",
-    "BILLING_METHOD": "{method, select, image {Giá cố định cho mỗi ảnh được tạo} second {Giá cố định cho mỗi giây video được tạo} request {Giá cố định cho mỗi yêu cầu} tokens_image {Tính theo token: ảnh được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_video {Tính theo token: video được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_audio {Tính theo token: âm thanh tính là token, giá theo 1 triệu token} other {Tính theo token đầu vào và đầu ra, giá theo 1 triệu token}}"
+    "BILLING_METHOD": "{method, select, image {Giá cố định cho mỗi ảnh được tạo} second {Giá cố định cho mỗi giây video được tạo} request {Giá cố định cho mỗi yêu cầu} tokens_image {Tính theo token: ảnh được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_video {Tính theo token: video được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_audio {Tính theo token: âm thanh tính là token, giá theo 1 triệu token} other {Tính theo token đầu vào và đầu ra, giá theo 1 triệu token}}",
+    "OWN_PURPOSE_EXPAND": "Xem chi tiết rủi ro",
+    "OWN_PURPOSE_COLLAPSE": "Ẩn chi tiết rủi ro"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1825,8 @@
       "POINT_NEVER_EXPIRE": "Số dư không bao giờ hết hạn",
       "POINT_USAGE": "Chỉ trả theo mức sử dụng thực tế",
       "POINT_NO_FEE": "Không phí hàng tháng",
-      "SOON": "Kênh thanh toán trực tuyến sắp ra mắt.",
-      "SIGN_IN": "Đăng nhập để nạp tiền",
-      "GO_BILLING": "Đến trang thanh toán"
+      "PREVIEW_NOTICE": "Nạp tiền trả theo mức dùng sắp mở (đang hiển thị các mức xem trước)",
+      "OPENING_SOON": "Sắp ra mắt"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1893,8 @@
       "SUB_TITLE": "Gói đăng ký",
       "SUB_ANCHORS": "{list} tín dụng mỗi tháng",
       "SUB_RULE": "{period, select, daily {Nạp lại mỗi ngày} weekly {Nạp lại mỗi tuần} monthly {Nạp lại mỗi tháng} other {Nạp lại định kỳ}} · Không cộng dồn",
-      "SUB_CTA": "So sánh gói"
+      "SUB_CTA": "So sánh gói",
+      "PAYG_PREVIEW_CTA": "Xem các mức nạp"
     }
   },
   "DOCS_INDEX": {

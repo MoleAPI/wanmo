@@ -67,10 +67,6 @@
         "STATUS_LABEL": "צפייה בסטטוס השירות"
       }
     },
-    "TICKER": {
-      "LIVE_INFERENCE": "הסקה חיה",
-      "TPS": "TPS"
-    },
     "INTEGRATION": {
       "VIEW_GUIDE": "צפייה במדריך",
       "CLAUDE_CODE": {
@@ -551,7 +547,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +567,12 @@
       "TAG_IMAGE_TO_VIDEO": "תמונה לווידאו",
       "TAG_SPEECH_TO_TEXT": "דיבור לטקסט",
       "TAG_TEXT_TO_SPEECH": "טקסט לדיבור",
-      "TAG_NATIVE_AUDIO": "אודיו מובנה"
+      "TAG_NATIVE_AUDIO": "אודיו מובנה",
+      "IMAGE_TOKEN_CUE": "החיוב לפי טוקן פלט, לא לפי תמונה",
+      "ACTION_COPY_ID": "העתקת מזהה",
+      "ACTION_COPIED": "הועתק",
+      "ACTION_TRY": "ניסיון בצ׳אט",
+      "ACTION_DOCS": "תיעוד API"
     },
     "CLEAR_FILTERS": "ניקוי מסננים"
   },
@@ -1767,7 +1767,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "אם תתנגד, המודל לא יהיה זמין עבורך, כי כל הספקים שלו משתמשים בקלט למטרותיהם.",
     "PER_MILLION_IN_OUT_UNIT": "/ מיליון טוקנים (קלט / פלט)",
     "BILLING_LABEL": "חיוב",
-    "BILLING_METHOD": "{method, select, image {מחיר קבוע לכל תמונה שנוצרה} second {מחיר קבוע לכל שנייה של וידאו שנוצר} request {מחיר קבוע לכל בקשה} tokens_image {חיוב לפי טוקנים: תמונות שנוצרו נספרות כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_video {חיוב לפי טוקנים: וידאו שנוצר נספר כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_audio {חיוב לפי טוקנים: שמע נספר כטוקנים, המחיר לכל מיליון טוקנים} other {חיוב לפי טוקני קלט ופלט, המחיר לכל מיליון טוקנים}}"
+    "BILLING_METHOD": "{method, select, image {מחיר קבוע לכל תמונה שנוצרה} second {מחיר קבוע לכל שנייה של וידאו שנוצר} request {מחיר קבוע לכל בקשה} tokens_image {חיוב לפי טוקנים: תמונות שנוצרו נספרות כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_video {חיוב לפי טוקנים: וידאו שנוצר נספר כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_audio {חיוב לפי טוקנים: שמע נספר כטוקנים, המחיר לכל מיליון טוקנים} other {חיוב לפי טוקני קלט ופלט, המחיר לכל מיליון טוקנים}}",
+    "OWN_PURPOSE_EXPAND": "הצגת פרטי הסיכון",
+    "OWN_PURPOSE_COLLAPSE": "הסתרת פרטי הסיכון"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1825,8 @@
       "POINT_NEVER_EXPIRE": "הקרדיט לא פג לעולם",
       "POINT_USAGE": "משלמים רק על שימוש בפועל",
       "POINT_NO_FEE": "בלי דמי מנוי חודשיים",
-      "SOON": "ערוצי התשלום המקוונים ייפתחו בקרוב.",
-      "SIGN_IN": "התחברו כדי להטעין",
-      "GO_BILLING": "מעבר לחיוב"
+      "PREVIEW_NOTICE": "טעינת יתרה לפי שימוש תיפתח בקרוב (הסכומים לתצוגה מקדימה)",
+      "OPENING_SOON": "בקרוב"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1893,8 @@
       "SUB_TITLE": "מנויים",
       "SUB_ANCHORS": "{list} קרדיט בחודש",
       "SUB_RULE": "{period, select, daily {מתחדש כל יום} weekly {מתחדש כל שבוע} monthly {מתחדש כל חודש} other {מתחדש מחזורית}} · ללא העברה",
-      "SUB_CTA": "השוואת תוכניות"
+      "SUB_CTA": "השוואת תוכניות",
+      "PAYG_PREVIEW_CTA": "הצגת הסכומים"
     }
   },
   "DOCS_INDEX": {

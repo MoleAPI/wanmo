@@ -1,5 +1,4 @@
 import { MatrixRainCanvasLazy } from "@/components/elements/fx/matrix-rain-canvas-lazy";
-import { ModelTicker } from "@/components/elements/fx/model-ticker";
 import React from "react";
 import { CodeSection } from "./code-section";
 import { CtaSection } from "./cta-section";
@@ -20,11 +19,11 @@ export const Home: React.FC = () => {
         <MatrixRainCanvasLazy />
         <div className="matrix-veil absolute inset-0" />
       </div>
-      {/* Order is part of the spec (ui-hero-multimodal-pricing-v2): hero,
-          ticker, client categories, workspace, quickstart, FAQ, CTA. No plans
-          on home: nav and CTAs lead to /pricing. */}
+      {/* Order is part of the spec: hero, client categories, workspace,
+          quickstart, FAQ, CTA. No live model ticker (critic v2: it competed
+          with Quick Connect) and no plans on home: nav and CTAs lead to
+          /pricing. */}
       <HeroSection />
-      <ModelTicker />
       <IntegrationBanner />
       <WorkspaceSection />
       <CodeSection />

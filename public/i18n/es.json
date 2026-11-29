@@ -67,10 +67,6 @@
         "STATUS_LABEL": "Ver el estado del servicio"
       }
     },
-    "TICKER": {
-      "LIVE_INFERENCE": "Inferencia en vivo",
-      "TPS": "TPS"
-    },
     "INTEGRATION": {
       "VIEW_GUIDE": "Ver guía",
       "CLAUDE_CODE": {
@@ -551,7 +547,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +567,12 @@
       "TAG_IMAGE_TO_VIDEO": "Imagen a video",
       "TAG_SPEECH_TO_TEXT": "Voz a texto",
       "TAG_TEXT_TO_SPEECH": "Texto a voz",
-      "TAG_NATIVE_AUDIO": "Audio nativo"
+      "TAG_NATIVE_AUDIO": "Audio nativo",
+      "IMAGE_TOKEN_CUE": "Se factura por token de salida, no por imagen",
+      "ACTION_COPY_ID": "Copiar ID",
+      "ACTION_COPIED": "Copiado",
+      "ACTION_TRY": "Probar en chat",
+      "ACTION_DOCS": "Docs de la API"
     },
     "CLEAR_FILTERS": "Borrar filtros"
   },
@@ -1767,7 +1767,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "Si te opones, este modelo no estará disponible para ti, porque todos sus proveedores usan las entradas para sus propios fines.",
     "PER_MILLION_IN_OUT_UNIT": "/ 1 M de tokens (entrada / salida)",
     "BILLING_LABEL": "Facturación",
-    "BILLING_METHOD": "{method, select, image {Precio fijo por imagen generada} second {Precio fijo por segundo de vídeo generado} request {Precio fijo por solicitud} tokens_image {Se factura por tokens: las imágenes generadas cuentan como tokens de salida, precio por 1 M de tokens} tokens_video {Se factura por tokens: el vídeo generado cuenta como tokens de salida, precio por 1 M de tokens} tokens_audio {Se factura por tokens: el audio cuenta como tokens, precio por 1 M de tokens} other {Se factura por tokens de entrada y salida, precio por 1 M de tokens}}"
+    "BILLING_METHOD": "{method, select, image {Precio fijo por imagen generada} second {Precio fijo por segundo de vídeo generado} request {Precio fijo por solicitud} tokens_image {Se factura por tokens: las imágenes generadas cuentan como tokens de salida, precio por 1 M de tokens} tokens_video {Se factura por tokens: el vídeo generado cuenta como tokens de salida, precio por 1 M de tokens} tokens_audio {Se factura por tokens: el audio cuenta como tokens, precio por 1 M de tokens} other {Se factura por tokens de entrada y salida, precio por 1 M de tokens}}",
+    "OWN_PURPOSE_EXPAND": "Ver detalles del riesgo",
+    "OWN_PURPOSE_COLLAPSE": "Ocultar detalles del riesgo"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1825,8 @@
       "POINT_NEVER_EXPIRE": "El saldo nunca caduca",
       "POINT_USAGE": "Pagas solo lo que consumes",
       "POINT_NO_FEE": "Sin cuota mensual",
-      "SOON": "Los pagos en línea se habilitarán pronto.",
-      "SIGN_IN": "Inicia sesión para recargar",
-      "GO_BILLING": "Ir a facturación"
+      "PREVIEW_NOTICE": "La recarga de pago por uso llega pronto (importes de vista previa)",
+      "OPENING_SOON": "Próximamente"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1893,8 @@
       "SUB_TITLE": "Suscripciones",
       "SUB_ANCHORS": "{list} de crédito al mes",
       "SUB_RULE": "{period, select, daily {Se recarga cada día} weekly {Se recarga cada semana} monthly {Se recarga cada mes} other {Se recarga periódicamente}} · Sin acumulación",
-      "SUB_CTA": "Comparar planes"
+      "SUB_CTA": "Comparar planes",
+      "PAYG_PREVIEW_CTA": "Ver importes"
     }
   },
   "DOCS_INDEX": {

@@ -331,7 +331,10 @@ export async function ModelDetail(props: ModelDetailProps) {
 
         {props.offline && <AtCapacityBanner />}
         {usesInputsForOwnPurposes(m) && (
-          <OwnPurposeNotice groupProviders={m.group_providers ?? {}} />
+          <OwnPurposeNotice
+            model={m.model_name}
+            groupProviders={m.group_providers ?? {}}
+          />
         )}
       </section>
 

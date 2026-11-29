@@ -67,10 +67,6 @@
         "STATUS_LABEL": "सेवा की स्थिति देखें"
       }
     },
-    "TICKER": {
-      "LIVE_INFERENCE": "लाइव इनफरेंस",
-      "TPS": "TPS"
-    },
     "INTEGRATION": {
       "VIEW_GUIDE": "गाइड देखें",
       "CLAUDE_CODE": {
@@ -551,7 +547,6 @@
       "H1": "AI Model Marketplace — {count}+ Model APIs",
       "H1_NO_COUNT": "AI Model Marketplace",
       "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
-      "BROWSE_LABEL": "Browse by category",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",
@@ -572,7 +567,12 @@
       "TAG_IMAGE_TO_VIDEO": "इमेज से वीडियो",
       "TAG_SPEECH_TO_TEXT": "स्पीच-टू-टेक्स्ट",
       "TAG_TEXT_TO_SPEECH": "टेक्स्ट-टू-स्पीच",
-      "TAG_NATIVE_AUDIO": "नेटिव ऑडियो"
+      "TAG_NATIVE_AUDIO": "नेटिव ऑडियो",
+      "IMAGE_TOKEN_CUE": "प्रति आउटपुट टोकन बिलिंग, प्रति इमेज नहीं",
+      "ACTION_COPY_ID": "ID कॉपी करें",
+      "ACTION_COPIED": "कॉपी हो गया",
+      "ACTION_TRY": "चैट में आज़माएँ",
+      "ACTION_DOCS": "API दस्तावेज़"
     },
     "CLEAR_FILTERS": "फ़िल्टर हटाएँ"
   },
@@ -1767,7 +1767,9 @@
     "OWN_PURPOSE_OBJECT_BLOCKED": "यदि आप आपत्ति करते हैं, तो यह मॉडल आपके लिए उपलब्ध नहीं होगा, क्योंकि इसके सभी प्रदाता इनपुट का उपयोग अपने उद्देश्यों के लिए करते हैं।",
     "PER_MILLION_IN_OUT_UNIT": "/ 10 लाख टोकन (इनपुट / आउटपुट)",
     "BILLING_LABEL": "बिलिंग",
-    "BILLING_METHOD": "{method, select, image {हर बनाई गई इमेज का तय मूल्य} second {बनाए गए वीडियो के हर सेकंड का तय मूल्य} request {हर अनुरोध का तय मूल्य} tokens_image {टोकन के हिसाब से: बनाई गई इमेज आउटपुट टोकन मानी जाती हैं, मूल्य प्रति 10 लाख टोकन} tokens_video {टोकन के हिसाब से: बनाया गया वीडियो आउटपुट टोकन माना जाता है, मूल्य प्रति 10 लाख टोकन} tokens_audio {टोकन के हिसाब से: ऑडियो टोकन माना जाता है, मूल्य प्रति 10 लाख टोकन} other {इनपुट और आउटपुट टोकन के हिसाब से, मूल्य प्रति 10 लाख टोकन}}"
+    "BILLING_METHOD": "{method, select, image {हर बनाई गई इमेज का तय मूल्य} second {बनाए गए वीडियो के हर सेकंड का तय मूल्य} request {हर अनुरोध का तय मूल्य} tokens_image {टोकन के हिसाब से: बनाई गई इमेज आउटपुट टोकन मानी जाती हैं, मूल्य प्रति 10 लाख टोकन} tokens_video {टोकन के हिसाब से: बनाया गया वीडियो आउटपुट टोकन माना जाता है, मूल्य प्रति 10 लाख टोकन} tokens_audio {टोकन के हिसाब से: ऑडियो टोकन माना जाता है, मूल्य प्रति 10 लाख टोकन} other {इनपुट और आउटपुट टोकन के हिसाब से, मूल्य प्रति 10 लाख टोकन}}",
+    "OWN_PURPOSE_EXPAND": "जोखिम का विवरण देखें",
+    "OWN_PURPOSE_COLLAPSE": "जोखिम का विवरण छिपाएँ"
   },
   "PRICING": {
     "FEATURE": {
@@ -1823,9 +1825,8 @@
       "POINT_NEVER_EXPIRE": "क्रेडिट कभी एक्सपायर नहीं होते",
       "POINT_USAGE": "सिर्फ़ असल इस्तेमाल का भुगतान",
       "POINT_NO_FEE": "कोई मासिक शुल्क नहीं",
-      "SOON": "ऑनलाइन भुगतान जल्द शुरू हो रहा है।",
-      "SIGN_IN": "टॉप-अप के लिए साइन इन करें",
-      "GO_BILLING": "बिलिंग पर जाएँ"
+      "PREVIEW_NOTICE": "उपयोग-आधारित टॉप-अप जल्द शुरू होगा (राशियाँ पूर्वावलोकन हैं)",
+      "OPENING_SOON": "जल्द आ रहा है"
     },
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
@@ -1892,7 +1893,8 @@
       "SUB_TITLE": "सदस्यताएँ",
       "SUB_ANCHORS": "{list} क्रेडिट प्रति माह",
       "SUB_RULE": "{period, select, daily {हर दिन रिफ़िल} weekly {हर हफ़्ते रिफ़िल} monthly {हर महीने रिफ़िल} other {नियमित रिफ़िल}} · कोई रोलओवर नहीं",
-      "SUB_CTA": "प्लान की तुलना करें"
+      "SUB_CTA": "प्लान की तुलना करें",
+      "PAYG_PREVIEW_CTA": "राशियाँ देखें"
     }
   },
   "DOCS_INDEX": {

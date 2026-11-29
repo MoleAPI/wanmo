@@ -23,6 +23,7 @@ import { hasRealVendor, modelHref } from "@/lib/utils/base";
 import { formatPrice } from "@/lib/utils/format/number";
 import type { PricingCatalogModel } from "@/openapi";
 import { useTranslations } from "next-intl";
+import { MultimodalCardActions } from "./multimodal-card-actions";
 
 const MODALITY_META: Record<
   MultimodalModality,
@@ -52,9 +53,11 @@ export const PRICE_UNIT_LABEL: Record<MultimodalPriceUnit, TranslationKey> = {
 
 /**
  * Visual card for image / video / audio models (Charter §5.2): a 16:9 cover
- * with ONE modality icon, then exactly three lines: model name, vendor + one
- * capability, and the public price with its explicit unit. The whole card is
- * the link. Text models keep the table / list views.
+ * with ONE modality icon, then the model name, vendor + one capability, and
+ * the public price with its explicit unit. A token-priced image model also
+ * says so in words: it is never billed per image. Cover and text are the
+ * detail link; the three quick actions sit below it as siblings, so nothing
+ * interactive nests. Text models keep the table / list views.
  */
 export function MultimodalModelCard(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
@@ -73,55 +76,75 @@ export function MultimodalModelCard(props: {
     .join(" · ");
 
   return (
-    <Link
-      href={modelHref(model.model_name, model.vendor)}
-      prefetch={false}
-      className="group border-border bg-card flex h-full flex-col overflow-hidden rounded-lg border transition-colors hover:border-(--mx-line-strong) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent)"
-    >
-      <div className="border-border relative aspect-video overflow-hidden border-b">
-        <MultimodalCover vendor={model.vendor} modality={modality} />
-        <span
-          className="bg-background/90 border-border absolute top-2 left-2 flex size-7 items-center justify-center rounded-sm border"
-          title={t(meta.label)}
-        >
-          <Icon name={meta.icon} className="size-4 text-(--mx-accent)" />
-          <span className="sr-only">{t(meta.label)}</span>
-        </span>
-      </div>
+    <article className="group border-border bg-card flex h-full flex-col overflow-hidden rounded-lg border transition-colors hover:border-(--mx-line-strong)">
+      <Link
+        href={modelHref(model.model_name, model.vendor)}
+        prefetch={false}
+        className="flex flex-1 flex-col focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--mx-accent)"
+      >
+        <div className="border-border relative aspect-video overflow-hidden border-b">
+          <MultimodalCover
+            vendor={model.vendor}
+            modelName={model.model_name}
+            modality={modality}
+          />
+          <span
+            className="bg-background/90 border-border absolute top-2 left-2 flex size-7 items-center justify-center rounded-sm border"
+            title={t(meta.label)}
+          >
+            <Icon name={meta.icon} className="size-4 text-(--mx-accent)" />
+            <span className="sr-only">{t(meta.label)}</span>
+          </span>
+        </div>
 
-      <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="text-foreground truncate text-base font-semibold">
-          {model.model_name}
-        </h3>
-        {subline && (
-          <p className="text-muted-foreground truncate text-sm">{subline}</p>
-        )}
-        <p className="mt-auto flex flex-wrap items-baseline gap-x-1.5 pt-1">
-          <span className="text-foreground font-mono text-lg font-semibold tabular-nums">
-            {price.kind === "tokens"
-              ? `${formatPrice(price.input)} / ${formatPrice(price.output)}`
-              : formatPrice(price.value)}
-          </span>
-          <span className="text-muted-foreground text-sm">
-            {t(PRICE_UNIT_LABEL[price.unit])}
-          </span>
-          {price.kind === "fixed" && price.official !== null && (
-            <span className="text-muted-foreground font-mono text-sm tabular-nums line-through">
-              {formatPrice(price.official)}
-            </span>
+        <div className="flex flex-1 flex-col gap-1 p-4">
+          <h3 className="text-foreground truncate text-base font-semibold">
+            {model.model_name}
+          </h3>
+          {subline && (
+            <p className="text-muted-foreground truncate text-sm">{subline}</p>
           )}
-        </p>
-      </div>
-    </Link>
+          <p className="mt-auto flex flex-wrap items-baseline gap-x-1.5 pt-1">
+            <span className="text-foreground font-mono text-lg font-semibold tabular-nums">
+              {price.kind === "tokens"
+                ? `${formatPrice(price.input)} / ${formatPrice(price.output)}`
+                : formatPrice(price.value)}
+            </span>
+            <span className="text-muted-foreground text-sm">
+              {t(PRICE_UNIT_LABEL[price.unit])}
+            </span>
+            {price.kind === "fixed" && price.official !== null && (
+              <span className="text-muted-foreground font-mono text-sm tabular-nums line-through">
+                {formatPrice(price.official)}
+              </span>
+            )}
+          </p>
+          {price.kind === "tokens" && modality === "image" && (
+            <p className="text-muted-foreground text-xs">
+              {t("MODELS.MULTIMODAL.IMAGE_TOKEN_CUE")}
+            </p>
+          )}
+        </div>
+      </Link>
+      <MultimodalCardActions
+        modelName={model.model_name}
+        vendor={model.vendor}
+      />
+    </article>
   );
 }
 
 // Decorative: the icon chip and the text lines name the modality and vendor.
 function MultimodalCover(props: {
   vendor: string;
+  modelName: string;
   modality: MultimodalModality;
 }) {
-  const cover = resolveMultimodalCover(props.vendor, props.modality);
+  const cover = resolveMultimodalCover(
+    props.vendor,
+    props.modality,
+    props.modelName,
+  );
 
   if (cover.kind === "raster") {
     return (

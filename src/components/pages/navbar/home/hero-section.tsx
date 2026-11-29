@@ -1,5 +1,5 @@
 import { GetStartedLink } from "@/components/elements/brand/get-started-link";
-import { HeroClientMarquee } from "@/components/pages/navbar/home/hero-client-marquee";
+import { HeroClientStrip } from "@/components/pages/navbar/home/hero-client-strip";
 import { HeroStatsGrid } from "@/components/pages/navbar/home/hero-stats-grid";
 import { HeroSubtitle } from "@/components/pages/navbar/home/hero-subtitle";
 import { HeroValueStrip } from "@/components/pages/navbar/home/hero-value-strip";
@@ -53,7 +53,7 @@ export async function HeroSection() {
         <div className="min-w-0 space-y-4">
           <QuickConnectCard />
           <StatsPanel />
-          <HeroClientMarquee />
+          <HeroClientStrip />
         </div>
       </div>
     </section>

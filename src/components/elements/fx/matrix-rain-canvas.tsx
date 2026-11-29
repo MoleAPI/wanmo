@@ -24,9 +24,11 @@ const MAX_DPR_MOBILE = 1.5;
 
 type Palette = { head: string; trail: readonly string[] };
 
-/** Light = Modular Wan blue (kept faint by --mx-rain), dark = Matrix phosphor green. */
+/** Light = Modular Wan blue (kept faint by --mx-rain), dark = Matrix phosphor
+ *  green. The dark head is mint, not near-white, so falling glyphs never
+ *  outshine the green CTA and the Quick Connect card (critic v2 P1-4). */
 export const RAIN_PALETTES: { dark: Palette; light: Palette } = {
-  dark: { head: "#d1fae5", trail: ["#00ff88", "#10b981"] },
+  dark: { head: "#a7f3d0", trail: ["#00ff88", "#10b981"] },
   light: { head: "#031846", trail: ["#005efa", "#2563eb"] },
 };
 
@@ -167,7 +169,7 @@ export function MatrixRainCanvas() {
         for (let n = 0; n < length; n++) {
           const row = head - n;
           if (row < 0 || row >= rows) continue;
-          ctx.globalAlpha = n === 0 ? 0.9 : 0.7 * (1 - n / length);
+          ctx.globalAlpha = n === 0 ? 0.8 : 0.6 * (1 - n / length);
           ctx.fillStyle =
             n === 0 ? palette.head : (palette.trail[tone] ?? palette.head);
           ctx.fillText(glyph(), x, row * CELL_H + CELL_H / 2);

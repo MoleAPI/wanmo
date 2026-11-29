@@ -13,11 +13,7 @@ import {
   usePricingCountsQuery,
 } from "@/hooks/models/pricing-hook";
 import { showFreeSurfaces } from "@/lib/api/pricing";
-import {
-  paygMode,
-  paygReferenceAction,
-  paygReferenceAmounts,
-} from "@/lib/api/payg";
+import { paygMode, paygReferenceAmounts } from "@/lib/api/payg";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
@@ -85,7 +81,6 @@ export function Pricing() {
   const isLoggedIn = hydrated && !!authQuery.data;
   const topUpInfo = billing.topUpInfo;
   const [customAmount, setCustomAmount] = useState("");
-  const [referenceAmount, setReferenceAmount] = useState<number | null>(null);
   const [selectedTopUp, setSelectedTopUp] = useState<string | null>(null);
   const authed = (pay: () => void) => (isLoggedIn ? pay : redirectToLogin);
 
@@ -325,14 +320,14 @@ export function Pricing() {
 
   const topUpOptions = buildTopUpOptions();
   // Pay-as-you-go always renders. With no rail able to charge, the presets
-  // become reference tiers and the button routes to sign-in or /billing.
+  // are a read-only preview and the button is honestly disabled: no sign-in
+  // or billing link that ends at a page with nothing to pay with.
   const paygLive =
     paygMode({
       liveOptions: topUpOptions.length,
       customField: showCustomField,
     }) === "checkout";
   const referenceAmounts = paygReferenceAmounts(topUpInfo?.amount_options);
-  const referenceAction = paygReferenceAction(isLoggedIn);
   const paygPoints = [
     t("PRICING.TOPUP.POINT_NEVER_EXPIRE"),
     t("PRICING.TOPUP.POINT_USAGE"),
@@ -371,7 +366,11 @@ export function Pricing() {
           {t("PRICING.TRACKS.PAYG_RULE")}
         </span>
         <span className="matrix-link mt-2 inline-flex items-center gap-1 text-sm font-medium">
-          {t("PRICING.TRACKS.PAYG_CTA")}
+          {t(
+            paygLive
+              ? "PRICING.TRACKS.PAYG_CTA"
+              : "PRICING.TRACKS.PAYG_PREVIEW_CTA",
+          )}
           <Icon
             name="arrow-right"
             className="size-4 transition-transform group-hover:translate-x-0.5"
@@ -561,45 +560,31 @@ export function Pricing() {
           </>
         ) : (
           <>
-            <div
-              role="radiogroup"
+            <p role="status" className="text-foreground text-sm font-medium">
+              {t("PRICING.TOPUP.PREVIEW_NOTICE")}
+            </p>
+            <ul
               aria-label={t("PRICING.TOPUP.LABEL")}
               className="flex flex-wrap gap-2"
             >
               {referenceAmounts.map((amount) => (
-                <button
+                <li
                   key={amount}
-                  type="button"
-                  role="radio"
-                  aria-checked={referenceAmount === amount}
-                  onClick={() => setReferenceAmount(amount)}
-                  className={amountButton(referenceAmount === amount)}
+                  className="border-border text-muted-foreground flex h-11 min-w-16 items-center justify-center rounded-md border border-dashed px-4 font-mono text-base font-semibold tabular-nums"
                 >
                   {formatUsd(amount)}
-                </button>
+                </li>
               ))}
-            </div>
-            {referenceAction === "login" ? (
-              <button
-                type="button"
-                onClick={redirectToLogin}
-                className="matrix-cta flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-6 text-base font-semibold"
-              >
-                {t("PRICING.TOPUP.SIGN_IN")}
-                <Icon name="arrow-right" className="size-4" />
-              </button>
-            ) : (
-              <Link
-                href="/billing"
-                className="matrix-cta inline-flex h-11 items-center justify-center gap-2 rounded-md px-6 text-base font-semibold"
-              >
-                {t("PRICING.TOPUP.GO_BILLING")}
-                <Icon name="arrow-right" className="size-4" />
-              </Link>
-            )}
-            <p role="status" className="text-muted-foreground text-sm">
-              {t("PRICING.TOPUP.SOON")}
-            </p>
+            </ul>
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="border-border bg-muted text-muted-foreground flex h-11 cursor-not-allowed items-center justify-center gap-2 rounded-md border px-6 text-base font-semibold"
+            >
+              <Icon name="clock" className="size-4" />
+              {t("PRICING.TOPUP.OPENING_SOON")}
+            </button>
           </>
         )}
       </div>
@@ -607,7 +592,10 @@ export function Pricing() {
   );
 
   return (
-    <section className="relative z-10 pt-8 pb-16">
+    // The (navbar) layout adds no top padding (ContentBoundary's className
+    // only styles its error fallback) under the fixed h-14 navbar, so this
+    // page clears it itself: pt-8 hid the H1 at 1280x800 and 375x844.
+    <section className="relative z-10 pt-24 pb-16 sm:pt-28">
       <TopUpQuoteDialog billing={billing} />
       <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
         <header className="mb-10 max-w-3xl">
