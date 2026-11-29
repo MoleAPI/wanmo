@@ -24,6 +24,7 @@ import { readActiveBranchTranscript } from "@/lib/db/client/data/chat/chat";
 type Props = {
   convId: string | null;
   onOpenRequestLogs: () => void;
+  onOpenConnectAgent: () => void;
 };
 
 export function ToolsSubmenu(props: Props) {
@@ -80,6 +81,11 @@ export function ToolsSubmenu(props: Props) {
         {t("CHAT.MORE.TOOLS")}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
+        <DropdownMenuItem onClick={props.onOpenConnectAgent}>
+          <Icon name="bot" className="size-4" />
+          {t("CHAT.CONNECT.TITLE")}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={!hasConv || duplicateMut.isPending}
           onClick={handleDuplicate}
