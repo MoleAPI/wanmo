@@ -80,7 +80,7 @@ export async function HowToCallSection(props: {
             key={row.label}
             className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5"
           >
-            <dt className="text-muted-foreground w-32 shrink-0 font-mono text-[11px] tracking-wider uppercase">
+            <dt className="text-muted-foreground w-32 shrink-0 text-sm">
               {row.label}
             </dt>
             <dd className="flex min-w-0 flex-1 items-center gap-2">
@@ -103,7 +103,7 @@ export async function HowToCallSection(props: {
         <SeoSubheading>{t("MODEL_SEO.PARAMS_H3")}</SeoSubheading>
         <div className="border-border overflow-x-auto rounded-md border">
           <table className="w-full min-w-[520px] text-sm">
-            <thead className="bg-muted/30 text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+            <thead className="bg-muted/30 text-muted-foreground text-xs">
               <tr>
                 <th className={TH}>{t("MODEL_SEO.COL_PARAM")}</th>
                 <th className={TH}>{t("MODEL_SEO.COL_TYPE")}</th>
@@ -157,7 +157,7 @@ export async function HowToCallSection(props: {
           {responseFields(m).map((field) => (
             <code
               key={field}
-              className="border-border bg-muted/30 rounded-[2px] border px-2 py-0.5 font-mono text-xs"
+              className="border-border bg-muted/30 rounded-md border px-2 py-0.5 font-mono text-xs"
             >
               {field}
             </code>
@@ -165,7 +165,7 @@ export async function HowToCallSection(props: {
         </div>
         <div className="border-border overflow-x-auto rounded-md border">
           <table className="w-full min-w-[520px] text-sm">
-            <thead className="bg-muted/30 text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+            <thead className="bg-muted/30 text-muted-foreground text-xs">
               <tr>
                 <th className={TH}>{t("MODEL_SEO.COL_CODE")}</th>
                 <th className={TH}>{t("MODEL_SEO.COL_MEANING")}</th>

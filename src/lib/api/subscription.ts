@@ -240,3 +240,34 @@ export function planDisplayName(
   if (tier === "team" && title) return title;
   return localizedName;
 }
+
+/**
+ * "$20 → $40" anchors for the /pricing subscription track: each monthly plan's
+ * list price and the credit it grants a month, cheapest first. Plans with no
+ * computable credit are left out rather than guessed.
+ */
+export function planCreditAnchors(
+  plans: readonly SubscriptionPlanDTO[],
+): { price: number; credit: number }[] {
+  return sortPlansByMonthlyPrice(plans.filter((p) => !isAnnualPlan(p)))
+    .map((plan) => ({
+      price: plan.plan.price_amount,
+      credit: planMonthlyCredit(plan),
+    }))
+    .filter(
+      (a): a is { price: number; credit: number } =>
+        a.price > 0 && a.credit !== null && a.credit > 0,
+    );
+}
+
+/** The refill period every plan shares ("weekly"), else null. */
+export function sharedResetPeriod(
+  plans: readonly SubscriptionPlanDTO[],
+): "daily" | "weekly" | "monthly" | null {
+  const periods = new Set(plans.map((p) => p.plan.quota_reset_period));
+  if (periods.size !== 1) return null;
+  const [only] = periods;
+  return only === "daily" || only === "weekly" || only === "monthly"
+    ? only
+    : null;
+}

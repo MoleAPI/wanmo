@@ -37,12 +37,12 @@ export function CodeTabsClient(props: {
 
   return (
     <div className="space-y-4">
-      <div className="matrix-hud-card w-full font-mono text-sm">
-        {/* Scrollable 6-Tab Bar */}
+      <div className="border-border bg-card w-full overflow-hidden rounded-lg border">
+        {/* Scrollable tab bar */}
         <div
           role="tablist"
           aria-label="Quick Start Integrations"
-          className="border-border flex items-center gap-1 overflow-x-auto border-b bg-(--mx-bar) px-2 pt-2"
+          className="border-border flex items-center gap-1 overflow-x-auto border-b px-2"
         >
           {props.tabs.map((tab, idx) => {
             const selected = tab.id === activeTab?.id;
@@ -61,10 +61,10 @@ export function CodeTabsClient(props: {
                 onClick={() => setActiveId(tab.id)}
                 onKeyDown={(e) => onKeyDown(e, idx)}
                 className={cn(
-                  "min-h-9 shrink-0 rounded-t-[2px] border-b-2 px-3 py-1.5 text-xs transition-colors",
+                  "-mb-px h-10 shrink-0 border-b-2 px-3 text-sm font-medium transition-colors",
                   selected
-                    ? "bg-card border-(--mx-accent) font-semibold text-(--mx-accent)"
-                    : "hover:text-foreground border-transparent text-(--wm-text-secondary)",
+                    ? "text-foreground border-(--mx-accent)"
+                    : "text-muted-foreground hover:text-foreground border-transparent",
                 )}
               >
                 {tab.label}
@@ -73,17 +73,12 @@ export function CodeTabsClient(props: {
           })}
         </div>
 
-        {/* Terminal title bar + Copy */}
+        {/* Code block header: file name + Copy */}
         {activeTab && (
           <>
-            <div className="matrix-term-bar">
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span aria-hidden className="flex shrink-0 gap-1">
-                  <span className="bg-primary/40 size-1.5" />
-                  <span className="bg-primary/70 size-1.5" />
-                  <span className="bg-primary size-1.5" />
-                </span>
-                <span className="truncate">{activeTab.filename}</span>
+            <div className="border-border flex items-center justify-between gap-3 border-b bg-(--mx-bar) px-4 py-2">
+              <span className="text-muted-foreground min-w-0 truncate font-mono text-sm">
+                {activeTab.filename}
               </span>
               <CopyButton
                 text={activeTab.code}
@@ -96,27 +91,27 @@ export function CodeTabsClient(props: {
               role="tabpanel"
               id={`code-panel-${activeTab.id}`}
               aria-labelledby={`code-tab-${activeTab.id}`}
-              className="overflow-x-auto p-5 sm:p-6 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed md:[&_pre]:text-[13px]"
+              className="overflow-x-auto p-5 sm:p-6 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed md:[&_pre]:text-sm"
               dangerouslySetInnerHTML={{ __html: activeTab.html }}
             />
           </>
         )}
       </div>
 
-      {/* Compact Agent llms.txt bar */}
-      <div className="matrix-hud-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="matrix-kicker font-mono text-[10px] tracking-[0.16em] uppercase">
-            {t("HOME.AGENT_PROMPT.KICKER")}
-          </span>
+      {/* Compact agent llms.txt bar */}
+      <div className="border-border bg-card flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3">
+        <div className="min-w-0 space-y-1">
+          <p className="text-sm text-(--wm-text-secondary)">
+            {t("HOME.AGENT_PROMPT.DESC")}
+          </p>
           <a
             href="/llms.txt"
             target="_blank"
             rel="noopener noreferrer"
-            className="matrix-link inline-flex items-center gap-1 font-mono text-xs"
+            className="matrix-link inline-flex items-center gap-1 font-mono text-sm"
           >
             <span>{t("HOME.AGENT_PROMPT.CTA_VIEW")}</span>
-            <Icon name="external-link" className="h-3 w-3" />
+            <Icon name="external-link" className="size-3.5" />
           </a>
         </div>
         <CopyButton

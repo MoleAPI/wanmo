@@ -6,6 +6,7 @@ import {
   isPlanTierKey,
   pickReferenceOffer,
   PLAN_TIER_ORDER,
+  planCreditAnchors,
   planCreditMultiplier,
   planDisplayName,
   planDurationMonths,
@@ -14,6 +15,7 @@ import {
   planTokenEquivalence,
   PLAN_TIER_COPY,
   resolvePlanTierKey,
+  sharedResetPeriod,
   sortPlansByMonthlyPrice,
 } from "./subscription";
 
@@ -360,5 +362,31 @@ describe("planDisplayName", () => {
 
   it("the team tier keeps its own outcome copy", () => {
     expect(PLAN_TIER_COPY.team.outcome).toBe("PRICING.PLAN.TEAM.OUTCOME");
+  });
+});
+
+describe("/pricing subscription track (P0-3)", () => {
+  it("anchors read price -> monthly credit from the DTOs, cheapest first", () => {
+    expect(planCreditAnchors([...unoRows].reverse())).toEqual([
+      { price: 20, credit: 40 },
+      { price: 50, credit: 100 },
+      { price: 100, credit: 200 },
+    ]);
+  });
+
+  it("drops yearly rows and rows without a computable credit", () => {
+    const yearly = dto({ duration_unit: "year", price_amount: 500 });
+    const noCredit = dto({ price_amount: 9 }, { estimated_total_usd: 0 });
+    expect(planCreditAnchors([yearly, noCredit, unoRows[0]!])).toEqual([
+      { price: 20, credit: 40 },
+    ]);
+  });
+
+  it("names a refill period only when every plan shares it", () => {
+    expect(sharedResetPeriod(unoRows)).toBe("weekly");
+    expect(
+      sharedResetPeriod([unoRows[0]!, dto({ quota_reset_period: "monthly" })]),
+    ).toBeNull();
+    expect(sharedResetPeriod([])).toBeNull();
   });
 });

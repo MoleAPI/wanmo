@@ -328,6 +328,17 @@
   animation-play-state: paused;
 }
 
+/* 24px fade at both ends of a borderless marquee (hero client strip). */
+.marquee-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 24px,
+    black calc(100% - 24px),
+    transparent
+  );
+}
+
 /* Motion-sensitive users get the full static block instead of a moving one:
    stop the animation AND let the track wrap, or half the badges sit off-screen
    with no way to reach them. */
@@ -501,12 +512,6 @@ mjx-container[display="true"] {
       (#030806 / #050c08), green rain clearly visible (0.18).
    There is no separate palette switcher; the theme toggle is the only knob.
    ========================================================================== */
-@property --mx-corner {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 12px;
-}
-
 /* Official Modular Wan mark (public/images/logo/*.svg): mark-blue.svg on
    light, mark-white.svg on dark. Never recoloured to the green accent. */
 .wanmo-logo-variant {
@@ -529,7 +534,9 @@ html.dark .wanmo-brand-wordmark {
 /* Light: Modular Wan blue */
 .wanmo-shell,
 .wanmo-matrix-home {
-  --radius: 2px;
+  /* Charter radii: rounded-lg 8px cards, rounded-md 6px controls, rounded-sm
+     4px badges. */
+  --radius: 8px;
   --background: #f7faff;
   --foreground: #031846;
   --card: #ffffff;
@@ -572,14 +579,10 @@ html.dark .wanmo-brand-wordmark {
   --mx-accent: #005efa;
   --mx-ink: #004ac7;
   --mx-cta-hover: #004cd1;
-  --mx-cta-shadow: rgb(0 94 250 / 0.28);
   --mx-soft: rgb(0 94 250 / 0.08);
   --mx-line: rgb(0 94 250 / 0.2);
   --mx-line-strong: rgb(0 94 250 / 0.42);
-  --mx-glow: rgb(0 94 250 / 0.18);
-  --mx-text-glow: rgb(0 94 250 / 0.12);
   --mx-dot: rgb(3 24 70 / 0.1);
-  --mx-scan: rgb(0 94 250 / 0.016);
   --mx-aura: rgb(0 94 250 / 0.09);
   --mx-bar: #e8effa;
   --mx-rain: 0.06;
@@ -590,7 +593,7 @@ html.dark .wanmo-brand-wordmark {
 /* Dark: Matrix phosphor green */
 .dark .wanmo-shell,
 .dark .wanmo-matrix-home {
-  --radius: 2px;
+  --radius: 8px;
   --background: #030806;
   --foreground: #edfbf3;
   --card: #050c08;
@@ -629,12 +632,9 @@ html.dark .wanmo-brand-wordmark {
   --mx-accent: #00ff88;
   --mx-ink: #34d399;
   --mx-cta-hover: #5effb2;
-  --mx-cta-shadow: rgb(0 255 136 / 0.32);
   --mx-soft: rgb(0 255 136 / 0.07);
   --mx-line: rgb(52 211 153 / 0.22);
   --mx-line-strong: rgb(52 211 153 / 0.44);
-  --mx-glow: rgb(0 255 136 / 0.26);
-  --mx-text-glow: rgb(0 255 136 / 0.3);
   --mx-dot: rgb(16 185 129 / 0.14);
   --mx-scan: rgb(0 255 136 / 0.02);
   --mx-aura: rgb(0 255 136 / 0.08);
@@ -642,9 +642,9 @@ html.dark .wanmo-brand-wordmark {
   --mx-rain: 0.18;
 }
 
-/* Fixed backdrop behind every section: matrix colour, a dot lattice, a faint
-   aura at the top and scanlines. It sits under the content, so none of it is
-   ever drawn across text. */
+/* Fixed backdrop behind every section: matrix colour, a dot lattice and a
+   faint aura at the top (plus scanlines in dark only). It sits under the
+   content, so none of it is ever drawn across text. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-backdrop {
   background-color: var(--background);
   background-image:
@@ -659,7 +659,8 @@ html.dark .wanmo-brand-wordmark {
     28px 28px;
 }
 
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-backdrop::after {
+/* Scanlines are a dark-theme trait only (charter 2.3), at most 0.02. */
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -713,26 +714,42 @@ html.dark .wanmo-brand-wordmark {
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-accent {
   color: var(--mx-accent);
-  text-shadow: 0 0 18px var(--mx-text-glow);
 }
 
-/* Small label above a section title. */
+/* Legacy section label (being removed per the design charter). No "//"
+   prefix, no decoration. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-kicker {
   color: var(--mx-ink);
 }
 
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-kicker::before {
-  content: "// ";
-  opacity: 0.65;
+/* The hero's second title line ("One route."). Accent only; the dark theme
+   adds the one glow the charter allows (2.3), never the light theme. */
+:is(.wanmo-shell, .wanmo-matrix-home) .hero-accent {
+  color: var(--mx-accent);
 }
 
-/* The hero's second title line ("One route."): accent plus a soft glow so
-   it reads as the decoded half of the line. */
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-decode {
-  color: var(--mx-accent);
-  text-shadow:
-    0 0 22px var(--mx-text-glow),
-    0 0 2px var(--mx-text-glow);
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .hero-accent {
+  text-shadow: 0 0 16px rgb(0 255 136 / 0.25);
+}
+
+/* Dark only: a soft page-colour pool behind the hero copy, so the rain stays
+   vivid at the edges but never runs through the H1 or the subtitle. The
+   hero section clips horizontal overflow, so the bleed never scrolls. */
+:is(.wanmo-shell, .wanmo-matrix-home) .hero-copy {
+  position: relative;
+}
+
+.dark :is(.wanmo-shell, .wanmo-matrix-home) .hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -2.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 30% 45%,
+    var(--background) 35%,
+    transparent 75%
+  );
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-readout {
@@ -746,25 +763,11 @@ html.dark .wanmo-brand-wordmark {
   border-color: var(--mx-line-strong);
   background-color: var(--mx-soft);
   color: var(--mx-ink);
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 4px);
 }
 
-@keyframes matrix-breathe {
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow:
-      0 0 0 0 var(--mx-glow),
-      0 0 6px 1px var(--mx-glow);
-  }
-  50% {
-    opacity: 0.5;
-    box-shadow:
-      0 0 0 4px transparent,
-      0 0 2px 0 transparent;
-  }
-}
-
+/* Legacy live dot: a static 6px accent dot. The charter (2.4) bans the
+   breathing animation, so nothing here moves. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-pulse {
   display: inline-block;
   width: 6px;
@@ -772,96 +775,25 @@ html.dark .wanmo-brand-wordmark {
   flex-shrink: 0;
   border-radius: 9999px;
   background-color: var(--mx-accent);
-  animation: matrix-breathe 2.6s ease-in-out infinite;
 }
 
-@keyframes matrix-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  vertical-align: text-bottom;
-  background-color: var(--mx-accent);
-  animation: matrix-blink 1.1s steps(1, end) infinite;
-}
-
-/* Card with four HUD corner ticks. The ticks sit on the border itself, so the
-   element must not clip its overflow. */
+/* Legacy plain card (the HUD corner ticks are gone, charter 2.4). Opaque
+   --card so the rain never shows through text. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-hud-card {
   position: relative;
   border: 1px solid var(--border);
-  border-radius: 2px;
-  background-color: color-mix(in srgb, var(--card) 92%, transparent);
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease;
-}
-
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-hud-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--mx-accent), var(--mx-accent)),
-    linear-gradient(var(--mx-accent), var(--mx-accent)),
-    linear-gradient(var(--mx-accent), var(--mx-accent)),
-    linear-gradient(var(--mx-accent), var(--mx-accent)),
-    linear-gradient(var(--mx-accent), var(--mx-accent)),
-    linear-gradient(var(--mx-accent), var(--mx-accent)),
-    linear-gradient(var(--mx-accent), var(--mx-accent)),
-    linear-gradient(var(--mx-accent), var(--mx-accent));
-  background-repeat: no-repeat;
-  background-position:
-    top left,
-    top left,
-    top right,
-    top right,
-    bottom left,
-    bottom left,
-    bottom right,
-    bottom right;
-  background-size:
-    var(--mx-corner) 1px,
-    1px var(--mx-corner),
-    var(--mx-corner) 1px,
-    1px var(--mx-corner),
-    var(--mx-corner) 1px,
-    1px var(--mx-corner),
-    var(--mx-corner) 1px,
-    1px var(--mx-corner);
-  opacity: 0.65;
-  transition:
-    --mx-corner 0.3s var(--expo-out),
-    opacity 0.25s ease;
+  border-radius: var(--radius);
+  background-color: var(--card);
+  transition: border-color 0.2s ease;
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-hover:hover,
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-hover:focus-visible {
   border-color: var(--mx-line-strong);
-  box-shadow: 0 0 0 1px var(--mx-soft);
 }
 
-:is(.wanmo-shell, .wanmo-matrix-home)
-  .matrix-hud-card.matrix-hover:hover::before,
-:is(.wanmo-shell, .wanmo-matrix-home)
-  .matrix-hud-card.matrix-hover:focus-visible::before {
-  --mx-corner: 18px;
-  opacity: 1;
-}
-
-/* Title bar of a terminal window. */
+/* Legacy header row (charter: terminal styling only on real code blocks).
+   Kept neutral until its last users move off it. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-term-bar {
   display: flex;
   align-items: center;
@@ -869,27 +801,20 @@ html.dark .wanmo-brand-wordmark {
   gap: 0.75rem;
   border-bottom: 1px solid var(--border);
   background-color: var(--mx-bar);
-  padding: 0.5rem 0.875rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  line-height: 1rem;
-  letter-spacing: 0.16em;
-  color: var(--mx-ink);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--wm-text-secondary);
 }
 
-/* Primary action: solid accent, black on green in the dark theme. Hover lifts
-   it off a hard-edged shadow instead of a soft fade. */
+/* Primary action: solid accent, dark text on green in the dark theme. No
+   glow and no lift, only a colour change on hover. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
   border: 1px solid var(--mx-accent);
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 2px);
   background-color: var(--primary);
   color: var(--primary-foreground);
-  box-shadow:
-    0 0 0 0 var(--mx-cta-shadow),
-    0 0 20px -10px var(--mx-glow);
   transition:
-    transform 0.16s var(--expo-out),
-    box-shadow 0.16s var(--expo-out),
     background-color 0.16s ease,
     border-color 0.16s ease;
 }
@@ -897,37 +822,22 @@ html.dark .wanmo-brand-wordmark {
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta:hover {
   border-color: var(--mx-cta-hover);
   background-color: var(--mx-cta-hover);
-  transform: translate(-1px, -1px);
-  box-shadow:
-    3px 3px 0 0 var(--mx-cta-shadow),
-    0 0 28px -8px var(--mx-glow);
 }
 
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta:active {
-  transform: translate(0, 0);
-  box-shadow:
-    0 0 0 0 var(--mx-cta-shadow),
-    0 0 14px -8px var(--mx-glow);
-}
-
-/* Secondary action: a sharp dark-green outline. */
+/* Secondary action: 1px --border outline, foreground text, no fill. */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta-ghost {
-  border: 1px solid var(--mx-line-strong);
-  border-radius: 2px;
-  background-color: color-mix(in srgb, var(--card) 60%, transparent);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background-color: transparent;
   color: var(--foreground);
   transition:
     border-color 0.16s ease,
-    background-color 0.16s ease,
-    color 0.16s ease,
-    box-shadow 0.16s ease;
+    background-color 0.16s ease;
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta-ghost:hover {
-  border-color: var(--mx-accent);
+  border-color: var(--mx-line-strong);
   background-color: var(--mx-soft);
-  color: var(--mx-ink);
-  box-shadow: inset 0 0 0 1px var(--mx-line);
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta:focus-visible,
@@ -951,23 +861,6 @@ html.dark .wanmo-brand-wordmark {
   text-decoration-color: var(--mx-accent);
 }
 
-/* Closing call to action: a framed panel over a tighter lattice. */
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-outro {
-  background-image:
-    radial-gradient(
-      ellipse 60% 70% at 50% 100%,
-      var(--mx-aura),
-      transparent 70%
-    ),
-    linear-gradient(var(--mx-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--mx-soft) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    32px 32px,
-    32px 32px;
-  background-position: center, center, center;
-}
-
 /* Home failover diagram: one pulse runs the active route every 6s. Static
    under reduced motion (the diagram reads the same without it). */
 @keyframes wm-route-flow {
@@ -986,25 +879,17 @@ html.dark .wanmo-brand-wordmark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-pulse,
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-caret {
-    animation: none;
-  }
   :is(.wanmo-shell, .wanmo-matrix-home) .wm-route-flow {
     animation: none;
     visibility: hidden;
   }
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas,
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta,
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-hud-card::before {
+  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
-  }
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta:hover {
-    transform: none;
   }
 }
 
-/* Hero "Works with" product line (hero-product-rotator.tsx). All items share
+/* Hero subtitle product slot (hero-product-rotator.tsx). All items share
    one grid cell; each is visible for one fifth of the 12.5s cycle, offset by
    an inline animation-delay of i * 2.5s. Timed for exactly five items. */
 .hero-rotator {

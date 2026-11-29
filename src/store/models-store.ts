@@ -78,10 +78,46 @@ export const INITIAL_MODELS_STATE: ModelsStoreState = {
   discountedOnly: false,
 };
 
+const isViewMode = (v: unknown): v is ViewMode =>
+  v === "auto" || v === "table" || v === "list";
+
+/** The only fields that outlive a visit. Filters belong to the URL (nuqs, see
+ *  models-url-sync): a persisted `freeOnly` once rewrote every bare /models
+ *  visit to `?free=true` and showed zero models. */
+export function pickModelsPrefs(
+  raw: unknown,
+): Partial<Pick<ModelsStoreState, "viewMode" | "collapsedVendors">> {
+  if (!raw || typeof raw !== "object") return {};
+  const out: Partial<Pick<ModelsStoreState, "viewMode" | "collapsedVendors">> =
+    {};
+  if ("viewMode" in raw && isViewMode(raw.viewMode))
+    out.viewMode = raw.viewMode;
+  if ("collapsedVendors" in raw && Array.isArray(raw.collapsedVendors))
+    out.collapsedVendors = raw.collapsedVendors.filter(
+      (v): v is string => typeof v === "string",
+    );
+  return out;
+}
+
+const modelsPrefsStorage = {
+  getItem(key: string, initialValue: ModelsStoreState): ModelsStoreState {
+    return {
+      ...initialValue,
+      ...pickModelsPrefs(jotaiCookieStorage.getItem<unknown>(key, null)),
+    };
+  },
+  setItem(key: string, value: ModelsStoreState) {
+    jotaiCookieStorage.setItem(key, pickModelsPrefs(value));
+  },
+  removeItem(key: string) {
+    jotaiCookieStorage.removeItem(key);
+  },
+};
+
 export const modelsStoreAtom = atomWithStorage<ModelsStoreState>(
   MODELS_STORE_KEY,
   INITIAL_MODELS_STATE,
-  jotaiCookieStorage,
+  modelsPrefsStorage,
 );
 
 const arr = (val: unknown): string[] => (Array.isArray(val) ? val : []);
@@ -95,7 +131,7 @@ export const searchAtom = field("search");
 export const selectedVendorsAtom = field("selectedVendors", arr);
 export const outputModalityAtom = field("outputModality");
 export const viewModeAtom = field("viewMode", (v) =>
-  v === "auto" || v === "table" || v === "list" ? v : "auto",
+  isViewMode(v) ? v : "auto",
 );
 const sortOrderAtom = field("sortOrder");
 export const sortKeysAtom = field("sortKeys", (v) =>
@@ -169,3 +205,16 @@ export const isDirtyAtom = atom(
     get(sortOrderAtom) !== "newest" ||
     get(viewModeAtom) !== "auto",
 );
+
+/** The SSR "popular by modality" directory competes with filtered results, so
+ *  it shows only on the unfiltered catalog. */
+export const directoryVisibleAtom = atom(
+  (get) => get(activeFilterCountAtom) === 0,
+);
+
+/** A free-only filter over a catalog with no `:free` model would hide every
+ *  model (and its chip is not rendered), so it is ignored until a free model
+ *  exists. */
+export function effectiveFreeOnly(freeOnly: boolean, freeCount: number) {
+  return freeOnly && freeCount > 0;
+}

@@ -2,6 +2,7 @@ import { API_ENDPOINTS } from "@/lib/ai/endpoints";
 import {
   deriveOutputModality,
   EMPTY_METADATA,
+  fmtFixedPrice,
   type OutputModality,
 } from "@/lib/api/model-modality";
 import { modelDisplayName } from "@/lib/api/pricing";
@@ -293,10 +294,11 @@ export function headlinePrice(m: SeoModel): number {
   return m.is_fixed_price ? m.fixed_price : m.input_price + m.output_price;
 }
 
-/** "$3 / $15 /M" (input / output per 1M tokens), "$0.04" per call, or "$0". */
+/** "$3 / $15 /M" (input / output per 1M tokens), "$0.04/img", "$0.10/s",
+ *  "$0.01/call" (never a bare fixed price), or "$0". */
 export function priceSummary(m: SeoModel): string {
   if (m.is_free) return "$0";
-  if (m.is_fixed_price) return formatPrice(m.fixed_price);
+  if (m.is_fixed_price) return fmtFixedPrice(m.fixed_price, m);
   return `${formatPriceCompact(m.input_price)} / ${formatPriceCompact(m.output_price)} /M`;
 }
 
@@ -355,6 +357,9 @@ export function modelSeoFaqItems(t: Translate, input: FaqInput): FaqItem[] {
     });
   }
 
+  // Absent catalog fields are left out, never printed as "not listed" (P1-4):
+  // a question only appears when the catalog answers it.
+
   // 2. Context and output limits.
   const ctx = contextTokens(m);
   const limits: string[] = [];
@@ -372,37 +377,35 @@ export function modelSeoFaqItems(t: Translate, input: FaqInput): FaqItem[] {
         value: formatTokenCount(meta.maxOutputTokens, input.locale),
       }),
     );
-  items.push({
-    q: t("MODEL_SEO.FAQ_LIMITS_Q", { name: displayName }),
-    a:
-      limits.length > 0
-        ? limits.join(" ")
-        : t("MODEL_SEO.FAQ_LIMITS_UNKNOWN_A", { name }),
-  });
+  if (limits.length > 0)
+    items.push({
+      q: t("MODEL_SEO.FAQ_LIMITS_Q", { name: displayName }),
+      a: limits.join(" "),
+    });
 
-  // 3. Billing and prompt caching.
+  // 3. Billing, plus prompt caching when listed.
   items.push({
     q: t("MODEL_SEO.FAQ_BILLING_Q", { name: displayName }),
     a: [
       billingSentence(t, m),
-      meta.supportsCache
-        ? t("MODEL_SEO.FAQ_CACHE_YES", { name })
-        : t("MODEL_SEO.FAQ_CACHE_NO", { name }),
-    ].join(" "),
+      meta.supportsCache ? t("MODEL_SEO.FAQ_CACHE_YES", { name }) : null,
+    ]
+      .filter((part) => part !== null)
+      .join(" "),
   });
 
-  // 4. Streaming and tool calling.
-  items.push({
-    q: t("MODEL_SEO.FAQ_STREAM_TOOLS_Q", { name: displayName }),
-    a: [
-      meta.supportsNativeStreaming
-        ? t("MODEL_SEO.FAQ_STREAM_YES", { name })
-        : t("MODEL_SEO.FAQ_STREAM_UNLISTED", { name }),
-      meta.supportsTools
-        ? t("MODEL_SEO.FAQ_TOOLS_YES", { name })
-        : t("MODEL_SEO.FAQ_TOOLS_UNLISTED", { name }),
-    ].join(" "),
-  });
+  // 4. Streaming and tool calling, when either is listed.
+  const streamTools = [
+    meta.supportsNativeStreaming
+      ? t("MODEL_SEO.FAQ_STREAM_YES", { name })
+      : null,
+    meta.supportsTools ? t("MODEL_SEO.FAQ_TOOLS_YES", { name }) : null,
+  ].filter((part) => part !== null);
+  if (streamTools.length > 0)
+    items.push({
+      q: t("MODEL_SEO.FAQ_STREAM_TOOLS_Q", { name: displayName }),
+      a: streamTools.join(" "),
+    });
 
   // 5. SDK compatibility.
   const host = input.apiUrl.replace(/\/+$/, "");

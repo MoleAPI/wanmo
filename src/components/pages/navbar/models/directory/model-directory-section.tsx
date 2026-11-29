@@ -49,14 +49,14 @@ export async function ModelDirectorySection(props: {
                       params: { slug: [vendorSlug(f.vendor)] },
                     }}
                     prefetch={false}
-                    className="border-border bg-card hover:border-foreground/30 flex items-center gap-2 rounded-[2px] border px-3 py-2.5 transition-colors"
+                    className="border-border bg-card hover:border-foreground/30 flex items-center gap-2 rounded-md border px-3 py-2.5 transition-colors"
                   >
                     <VendorIcon vendor={f.vendor} size={18} />
                     <span className="min-w-0">
                       <span className="text-foreground block truncate text-sm font-medium">
                         {t("MODELS.MARKET.FAMILY_LINK", { family: f.family })}
                       </span>
-                      <span className="text-muted-foreground block truncate font-mono text-[10px]">
+                      <span className="text-muted-foreground block truncate font-mono text-xs">
                         {vendorDisplayName(f.vendor)} ·{" "}
                         {t("MODELS.MARKET.MODEL_COUNT", { count: f.count })}
                       </span>
@@ -93,14 +93,14 @@ export async function ModelDirectorySection(props: {
                     <Link
                       href={modelHref(m.model_name, m.vendor)}
                       prefetch={false}
-                      className="border-border bg-card hover:border-foreground/30 flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 transition-colors"
+                      className="border-border bg-card hover:border-foreground/30 flex items-center gap-2.5 rounded-md border px-3 py-2.5 transition-colors"
                     >
                       <VendorIcon vendor={m.icon ?? m.vendor} size={18} />
                       <span className="min-w-0 flex-1">
                         <span className="text-foreground block truncate font-mono text-xs font-medium">
                           {m.model_name}
                         </span>
-                        <span className="text-muted-foreground block truncate font-mono text-[10px]">
+                        <span className="text-muted-foreground block truncate font-mono text-xs">
                           {vendorDisplayName(m.vendor)} · {priceSummary(m)}
                         </span>
                       </span>

@@ -3,7 +3,11 @@ import {
   deriveOutputModality,
   fixedPriceUnitLabel,
 } from "@/lib/api/model-modality";
-import type { PublicPriceUnit } from "@/lib/api/pricing";
+import {
+  isVerifiedOfficialComparison,
+  type PublicPriceUnit,
+  type ResolvedModelPricing,
+} from "@/lib/api/pricing";
 import type { ModelMetadata } from "@/openapi";
 
 export const MULTIMODAL_MODALITIES = t.Union([
@@ -190,4 +194,55 @@ export function multimodalPriceUnit(
   if (offerUnit === "usd_per_image") return "image";
   if (!model.is_fixed_price && offerUnit !== "usd_per_call") return "million";
   return fixedPriceUnitLabel(model);
+}
+
+export type FixedPriceUnitKey = Exclude<MultimodalPriceUnit, "million">;
+
+/** The one price line a card shows, always with its unit. */
+export type CardPrice =
+  | {
+      kind: "fixed";
+      value: number;
+      // A verified provider_official list price only, else null.
+      official: number | null;
+      unit: FixedPriceUnitKey;
+    }
+  | { kind: "tokens"; input: number; output: number; unit: "million" };
+
+export function cardPrice(
+  model: TaggedModel & { is_fixed_price: boolean },
+  resolved: Pick<
+    ResolvedModelPricing,
+    | "isFree"
+    | "unit"
+    | "input"
+    | "output"
+    | "fixed"
+    | "comparisonKind"
+    | "comparisonFixed"
+    | "comparisonSourceUrl"
+  >,
+): CardPrice {
+  const unit = multimodalPriceUnit(model, resolved.unit);
+  if (unit === "million")
+    return {
+      kind: "tokens",
+      input: resolved.isFree ? 0 : resolved.input,
+      output: resolved.isFree ? 0 : resolved.output,
+      unit,
+    };
+  const value = resolved.isFree ? 0 : resolved.fixed;
+  const verified =
+    isVerifiedOfficialComparison(
+      resolved.comparisonKind,
+      resolved.comparisonSourceUrl,
+    ) &&
+    resolved.comparisonFixed !== null &&
+    resolved.comparisonFixed > value;
+  return {
+    kind: "fixed",
+    value,
+    official: verified ? resolved.comparisonFixed : null,
+    unit,
+  };
 }

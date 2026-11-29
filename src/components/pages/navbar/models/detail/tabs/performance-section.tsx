@@ -99,7 +99,7 @@ export function PerformanceSection(props: Props) {
       <button
         type="button"
         onClick={() => setShowGroups((v) => !v)}
-        className="text-muted-foreground hover:text-foreground flex items-center gap-1 self-start font-mono text-[10px] tracking-wider uppercase transition-colors"
+        className="text-muted-foreground hover:text-foreground flex items-center gap-1 self-start text-xs transition-colors"
       >
         <Icon
           name={showGroups ? "chevron-down" : "chevron-right"}
@@ -125,7 +125,7 @@ export function PerformanceSection(props: Props) {
                   <TableHead
                     key={key}
                     className={cn(
-                      "text-muted-foreground h-9 text-[10px] tracking-wider uppercase",
+                      "text-muted-foreground h-9 text-xs",
                       i > 0 && "text-right",
                     )}
                   >

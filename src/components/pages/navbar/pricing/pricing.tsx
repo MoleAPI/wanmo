@@ -29,10 +29,12 @@ import {
   planDisplayName,
   PLAN_TIER_COPY,
   POPULAR_PLAN_TIER,
+  planCreditAnchors,
   planCreditMultiplier,
   planMonthlyCredit,
   planTokenEquivalence,
   resolvePlanTierKey,
+  sharedResetPeriod,
   sortPlansByMonthlyPrice,
   type PlanTierKey,
 } from "@/lib/api/subscription";
@@ -84,6 +86,7 @@ export function Pricing() {
   const topUpInfo = billing.topUpInfo;
   const [customAmount, setCustomAmount] = useState("");
   const [referenceAmount, setReferenceAmount] = useState<number | null>(null);
+  const [selectedTopUp, setSelectedTopUp] = useState<string | null>(null);
   const authed = (pay: () => void) => (isLoggedIn ? pay : redirectToLogin);
 
   // Creem still requires a product_id even for a custom amount.
@@ -220,29 +223,52 @@ export function Pricing() {
     const name = planDisplayName(plan, tier, copy ? t(copy.name) : null);
     const overflowAllowed = plan.plan.allow_wallet_overflow !== false;
     const mult = planCreditMultiplier(plan);
+    // The multiplier lives in the credit sentence, never as a separate badge
+    // or bullet (Charter §5.4).
     const lines = (copy?.lines ?? []).flatMap((line) => {
       if (line.overflow && !overflowAllowed) return [];
-      if (line.mult) {
-        return mult === null
-          ? []
-          : [t(line.key, { mult: formatMultiplier(mult) })];
-      }
+      if (line.mult) return [];
       return [t(line.key)];
     });
 
     const periodKey = PERIOD_WORD_KEYS[plan.plan.quota_reset_period];
     const period = periodKey ? t(periodKey) : null;
     const monthlyCredit = planMonthlyCredit(plan);
+    const refill = plan.quota_per_reset_usd;
     const refills =
-      monthlyCredit !== null && plan.quota_per_reset_usd > 0
-        ? Math.round(monthlyCredit / plan.quota_per_reset_usd)
+      monthlyCredit !== null && refill > 0
+        ? Math.round(monthlyCredit / refill)
         : null;
 
     const tokens = planTokenEquivalence(plan, reference?.offer);
     const rate = reference?.offer.rates.input;
     const rateDate = reference?.offer.price_updated_at;
+    const tooltip = [
+      period && refills && refills > 1
+        ? t("PRICING.CARD.CREDIT_TOOLTIP", {
+            amount: formatUsd(refill),
+            period,
+            count: refills,
+          })
+        : null,
+      tokens !== null && reference && rate && monthlyCredit !== null
+        ? t("PRICING.CARD.EQUIV", {
+            tokens: formatTokenCount(tokens, locale),
+            model: reference.model.model_name,
+          }) +
+          ". " +
+          t("PRICING.CARD.EQUIV_TOOLTIP", {
+            credit: formatUsd(monthlyCredit),
+            rate: formatPrice(rate),
+          }) +
+          (rateDate ? ` (${formatLongDate(rateDate)})` : "")
+        : null,
+    ]
+      .filter((part) => part !== null)
+      .join(" ");
 
     const pct = plan.plan.free_rate_limit_window_pct;
+    const multLabel = mult !== null ? formatMultiplier(mult) : "";
 
     return {
       anchorId: tier ? `plan-${tier}` : undefined,
@@ -254,44 +280,27 @@ export function Pricing() {
       credit:
         monthlyCredit !== null
           ? {
-              label: t("PRICING.CARD.CREDIT_LINE", {
-                credit: formatUsd(monthlyCredit),
-              }),
-              tooltip:
-                period && refills
-                  ? t("PRICING.CARD.CREDIT_TOOLTIP", {
-                      amount: formatUsd(plan.quota_per_reset_usd),
+              label:
+                period && refills && refills > 1
+                  ? t("PRICING.CARD.CREDIT_SENTENCE", {
+                      refill: formatUsd(refill),
                       period,
-                      count: refills,
+                      credit: formatUsd(monthlyCredit),
+                      mult: multLabel || "none",
                     })
-                  : undefined,
+                  : t("PRICING.CARD.CREDIT_LINE", {
+                      credit: formatUsd(monthlyCredit),
+                      mult: multLabel || "none",
+                    }),
+              tooltip: tooltip || undefined,
             }
           : undefined,
-      equivalence:
-        tokens !== null && reference && rate && monthlyCredit !== null
-          ? {
-              label: t("PRICING.CARD.EQUIV", {
-                tokens: formatTokenCount(tokens, locale),
-                model: reference.model.model_name,
-              }),
-              tooltip:
-                t("PRICING.CARD.EQUIV_TOOLTIP", {
-                  credit: formatUsd(monthlyCredit),
-                  rate: formatPrice(rate),
-                }) + (rateDate ? ` (${formatLongDate(rateDate)})` : ""),
-            }
-          : undefined,
-      outcome: copy ? t(copy.outcome) : plan.plan.subtitle || undefined,
+      rules: [
+        t("PRICING.CARD.RULE_NO_ROLLOVER"),
+        overflowAllowed ? t("PRICING.CARD.RULE_OVERFLOW") : null,
+        t("PRICING.CARD.RULE_FAILED_FREE"),
+      ].filter((rule) => rule !== null),
       lines,
-      foot: period
-        ? {
-            refill: t("PRICING.CARD.FOOT_REFILL", { period }),
-            rollover: t("PRICING.CARD.FOOT_ROLLOVER"),
-            overflow: overflowAllowed
-              ? t("PRICING.CARD.FOOT_OVERFLOW")
-              : undefined,
-          }
-        : undefined,
       perk:
         pct > 0 && hasFreeModels
           ? {
@@ -329,10 +338,113 @@ export function Pricing() {
     t("PRICING.TOPUP.POINT_USAGE"),
     t("PRICING.TOPUP.POINT_NO_FEE"),
   ];
+  const selectedOption =
+    topUpOptions.find((o) => o.key === selectedTopUp) ?? topUpOptions[0];
+  const useCustom = showCustomField && customAmount.trim() !== "";
+  const payDisabled =
+    billing.isTopUpMutating || (useCustom ? !customValid : !selectedOption);
+  const paySelected = () => {
+    if (useCustom) payCustom();
+    else if (selectedOption) handleTopUpClick(selectedOption);
+  };
+
+  // Dual track, above the fold (Charter §5.4, critic P0-3): pay-as-you-go and
+  // subscriptions side by side before any card. Anchors come from the DTOs.
+  const anchors = planCreditAnchors(plans);
+  const period = sharedResetPeriod(plans);
+  const tracks = (
+    <nav
+      aria-label={t("PRICING.TRACKS.LABEL")}
+      className={cn(
+        "mb-16 grid gap-4",
+        hasPlans && anchors.length > 0 && "md:grid-cols-2",
+      )}
+    >
+      <a
+        href="#payg"
+        className="border-border bg-card group flex flex-col gap-2 rounded-lg border p-6 transition-colors hover:border-(--mx-line-strong)"
+      >
+        <span className="text-foreground text-2xl font-semibold">
+          {t("PRICING.TRACKS.PAYG_TITLE")}
+        </span>
+        <span className="text-base text-(--wm-text-secondary)">
+          {t("PRICING.TRACKS.PAYG_RULE")}
+        </span>
+        <span className="matrix-link mt-2 inline-flex items-center gap-1 text-sm font-medium">
+          {t("PRICING.TRACKS.PAYG_CTA")}
+          <Icon
+            name="arrow-right"
+            className="size-4 transition-transform group-hover:translate-x-0.5"
+          />
+        </span>
+      </a>
+      {hasPlans && anchors.length > 0 && (
+        <a
+          href="#plans"
+          className="border-border bg-card group flex flex-col gap-2 rounded-lg border p-6 transition-colors hover:border-(--mx-line-strong)"
+        >
+          <span className="text-foreground text-2xl font-semibold">
+            {t("PRICING.TRACKS.SUB_TITLE")}
+          </span>
+          <span className="text-foreground font-mono text-base tabular-nums">
+            {t("PRICING.TRACKS.SUB_ANCHORS", {
+              list: anchors
+                .map((a) => `${formatUsd(a.price)} → ${formatUsd(a.credit)}`)
+                .join(" / "),
+            })}
+          </span>
+          <span className="text-base text-(--wm-text-secondary)">
+            {t("PRICING.TRACKS.SUB_RULE", { period: period ?? "other" })}
+          </span>
+          <span className="matrix-link mt-2 inline-flex items-center gap-1 text-sm font-medium">
+            {t("PRICING.TRACKS.SUB_CTA")}
+            <Icon
+              name="arrow-right"
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </span>
+        </a>
+      )}
+    </nav>
+  );
 
   const planRow = hasPlans && (
-    <>
-      <div className="grid gap-4 md:grid-cols-3">
+    <section id="plans" className="mb-16 scroll-mt-24">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="text-foreground text-2xl font-semibold sm:text-3xl">
+          {t("PRICING.TRACKS.SUB_TITLE")}
+        </h2>
+        {hasAnnual && (
+          <div
+            role="radiogroup"
+            aria-label={t("PRICING.INTERVAL.LABEL")}
+            className="border-border bg-card inline-flex shrink-0 rounded-md border p-0.5 text-sm"
+          >
+            {(["month", "year"] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={billingInterval === value}
+                onClick={() => setBillingInterval(value)}
+                className={cn(
+                  "h-9 cursor-pointer rounded-md px-3 transition-colors",
+                  billingInterval === value
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {t(
+                  value === "month"
+                    ? "PRICING.INTERVAL.MONTHLY"
+                    : "PRICING.INTERVAL.ANNUAL",
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="grid gap-6 md:grid-cols-3">
         {entries.map((entry) => (
           <PricingCard
             key={entry.plan.plan.id}
@@ -342,205 +454,172 @@ export function Pricing() {
           />
         ))}
       </div>
-      <div className="mt-6">
+      <div className="mt-8">
         <BillingFlow />
       </div>
-    </>
+    </section>
   );
 
+  const amountButton = (selected: boolean) =>
+    cn(
+      "flex h-11 min-w-16 cursor-pointer items-center justify-center rounded-md border px-4 font-mono text-base font-semibold tabular-nums transition-colors",
+      selected
+        ? "border-(--mx-accent) bg-(--mx-soft) text-foreground"
+        : "border-border bg-card text-foreground hover:border-(--mx-line-strong)",
+    );
+
+  // One full-width card (Charter §5.4). Same layout whether or not a payment
+  // rail is live; the reference state only swaps the button and adds one line.
   const topUpBlock = (
-    <div
+    <section
       id="payg"
-      className="matrix-hud-card mx-auto mb-12 max-w-2xl scroll-mt-24 p-6 sm:p-8"
+      className="border-border bg-card mb-12 grid scroll-mt-24 gap-8 rounded-lg border p-6 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center"
     >
-      <div className="mb-5 text-center">
-        <p className="font-mono text-[10px] tracking-[0.2em] text-(--mx-ink) uppercase">
-          {t("PRICING.TOPUP.STEP")}
-        </p>
-        <h2 className="text-foreground font-display mt-2 text-lg font-bold tracking-tight">
-          {t("PRICING.TOPUP.LABEL")}
+      <div>
+        <h2 className="text-foreground text-2xl font-semibold">
+          {t("PRICING.TRACKS.PAYG_TITLE")}
         </h2>
-        <p className="mt-2 font-sans text-xs leading-relaxed text-(--wm-text-secondary) sm:text-sm">
-          {t("PRICING.TOPUP.DESC")}
-        </p>
-        <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-(--wm-text-secondary)">
+        <ul className="mt-3 space-y-2 text-sm text-(--wm-text-secondary)">
           {paygPoints.map((point) => (
-            <li key={point} className="inline-flex items-center gap-1.5">
-              <Icon name="check" className="h-3 w-3 text-(--mx-accent)" />
+            <li key={point} className="flex items-center gap-2">
+              <Icon name="check" className="size-4 text-(--mx-accent)" />
               {point}
             </li>
           ))}
         </ul>
       </div>
-      <div className="mb-6 flex justify-center empty:hidden">
-        <PaymentMethodToggle centered />
-      </div>
-      {!paygLive && (
-        <div className="mx-auto max-w-xl">
-          <div
-            role="radiogroup"
-            aria-label={t("PRICING.TOPUP.LABEL")}
-            className="flex flex-wrap justify-center gap-2"
-          >
-            {referenceAmounts.map((amount) => {
-              const selected = referenceAmount === amount;
-              return (
+
+      <div className="space-y-4">
+        <div className="empty:hidden">
+          <PaymentMethodToggle />
+        </div>
+        {paygLive ? (
+          <>
+            {topUpOptions.length > 0 && (
+              <div
+                role="radiogroup"
+                aria-label={t("PRICING.TOPUP.LABEL")}
+                className="flex flex-wrap gap-2"
+              >
+                {topUpOptions.map((option) => {
+                  const selected =
+                    !useCustom && selectedOption?.key === option.key;
+                  return (
+                    <button
+                      key={option.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => {
+                        setSelectedTopUp(option.key);
+                        setCustomAmount("");
+                      }}
+                      className={amountButton(selected)}
+                    >
+                      {formatUsd(option.amount)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {showCustomField && (
+                <label className="border-border bg-background flex h-11 items-center rounded-md border px-3 transition-colors focus-within:border-(--mx-accent)">
+                  <span className="text-muted-foreground font-mono text-base">
+                    $
+                  </span>
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
+                    min={customMin}
+                    max={CUSTOM_MAX}
+                    step={cryptoCustomEnabled ? "1" : "0.01"}
+                    value={customAmount}
+                    onChange={(e) => setCustomAmount(e.target.value)}
+                    placeholder={String(customMin)}
+                    className="text-foreground w-24 bg-transparent pl-1 font-mono text-base tabular-nums outline-none"
+                  />
+                </label>
+              )}
+              <button
+                type="button"
+                disabled={payDisabled}
+                onClick={paySelected}
+                className="matrix-cta flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-6 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {t("BILLING.TOPUP.PAY")}
+                <Icon name="arrow-right" className="size-4" />
+              </button>
+            </div>
+            {billing.paymentMethod === "digistore" &&
+              billing.enableDigistore && (
+                <p className="text-muted-foreground text-sm">
+                  {t("BILLING.TOPUP.DIGISTORE_VAT")}
+                </p>
+              )}
+          </>
+        ) : (
+          <>
+            <div
+              role="radiogroup"
+              aria-label={t("PRICING.TOPUP.LABEL")}
+              className="flex flex-wrap gap-2"
+            >
+              {referenceAmounts.map((amount) => (
                 <button
                   key={amount}
                   type="button"
                   role="radio"
-                  aria-checked={selected}
+                  aria-checked={referenceAmount === amount}
                   onClick={() => setReferenceAmount(amount)}
-                  className={cn(
-                    "flex min-w-20 cursor-pointer items-center justify-center rounded-[2px] border px-4 py-2.5 font-mono text-sm font-bold tabular-nums transition-colors",
-                    selected
-                      ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-accent)"
-                      : "border-border bg-card text-foreground hover:border-(--mx-line-strong)",
-                  )}
+                  className={amountButton(referenceAmount === amount)}
                 >
                   {formatUsd(amount)}
                 </button>
-              );
-            })}
-          </div>
-          <p
-            role="status"
-            className="text-muted-foreground mt-4 text-center font-mono text-[11px]"
-          >
-            {t("PRICING.TOPUP.SOON")}
-          </p>
-          <div className="mt-3 flex justify-center">
+              ))}
+            </div>
             {referenceAction === "login" ? (
               <button
                 type="button"
                 onClick={redirectToLogin}
-                className="matrix-cta flex cursor-pointer items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold"
+                className="matrix-cta flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-6 text-base font-semibold"
               >
                 {t("PRICING.TOPUP.SIGN_IN")}
-                <Icon name="arrow-right" className="h-3.5 w-3.5" />
+                <Icon name="arrow-right" className="size-4" />
               </button>
             ) : (
               <Link
                 href="/billing"
-                className="matrix-cta flex items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold"
+                className="matrix-cta inline-flex h-11 items-center justify-center gap-2 rounded-md px-6 text-base font-semibold"
               >
                 {t("PRICING.TOPUP.GO_BILLING")}
-                <Icon name="arrow-right" className="h-3.5 w-3.5" />
+                <Icon name="arrow-right" className="size-4" />
               </Link>
             )}
-          </div>
-        </div>
-      )}
-      <div className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
-        {topUpOptions.map((option) => (
-          <button
-            key={option.key}
-            type="button"
-            onClick={() => handleTopUpClick(option)}
-            disabled={billing.isTopUpMutating}
-            className="matrix-cta-ghost flex min-w-20 cursor-pointer items-center justify-center rounded-[2px] px-4 py-2.5 font-mono text-sm font-bold tabular-nums disabled:opacity-50"
-          >
-            ${option.amount}
-          </button>
-        ))}
+            <p role="status" className="text-muted-foreground text-sm">
+              {t("PRICING.TOPUP.SOON")}
+            </p>
+          </>
+        )}
       </div>
-      {billing.paymentMethod === "digistore" && billing.enableDigistore && (
-        <p className="text-muted-foreground mt-3 text-center font-mono text-[10px]">
-          {t("BILLING.TOPUP.DIGISTORE_VAT")}
-        </p>
-      )}
-      {showCustomField && (
-        <div className="mx-auto mt-3 flex max-w-xl items-center justify-center gap-2">
-          <div className="border-border bg-background flex items-center rounded-[2px] border px-3 py-2 transition-colors focus-within:border-(--mx-accent)">
-            <span className="text-muted-foreground font-mono text-sm">$</span>
-            <input
-              type="number"
-              inputMode="decimal"
-              min={customMin}
-              max={CUSTOM_MAX}
-              step={cryptoCustomEnabled ? "1" : "0.01"}
-              value={customAmount}
-              onChange={(e) => setCustomAmount(e.target.value)}
-              placeholder={String(customMin)}
-              className="text-foreground w-24 bg-transparent pl-1 font-mono text-sm font-bold tabular-nums outline-none"
-            />
-          </div>
-          <button
-            type="button"
-            disabled={!customValid || billing.isTopUpMutating}
-            onClick={payCustom}
-            className="matrix-cta flex cursor-pointer items-center justify-center rounded-[2px] px-5 py-2.5 font-mono text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {t("BILLING.TOPUP.PAY")}
-          </button>
-        </div>
-      )}
-      <p className="text-muted-foreground mt-4 text-center font-mono text-[11px]">
-        {t("PRICING.TOPUP.FOOTNOTE")}{" "}
-        <Link href="/refund" className="matrix-link">
-          {t("FOOTER.REFUND")}
-        </Link>
-      </p>
-      {env.discordUrl && (
-        <a
-          href={env.discordUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-foreground mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs transition-colors"
-        >
-          <Icon name="brand-discord" className="h-3.5 w-3.5" />
-          {t("PRICING.DISCORD")}
-        </a>
-      )}
-    </div>
+    </section>
   );
 
   return (
-    <section className="relative z-10 pt-4 pb-12">
+    <section className="relative z-10 pt-8 pb-16">
       <TopUpQuoteDialog billing={billing} />
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
-            <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
-              {t("HOME.PRICING.LABEL")}
-            </span>
-            <h1 className="font-display text-foreground text-3xl leading-[1.1] font-bold tracking-tight sm:text-4xl">
-              {t(hasPlans ? "PRICING.TITLE" : "PRICING.TITLE_PAYG")}
-            </h1>
-            <p className="font-sans text-sm text-(--wm-text-secondary) sm:text-base">
-              {t(hasPlans ? "PRICING.SUBTITLE" : "PRICING.SUBTITLE_PAYG")}
-            </p>
-          </div>
-          {hasAnnual && (
-            <div
-              role="radiogroup"
-              aria-label={t("PRICING.INTERVAL.LABEL")}
-              className="border-border bg-card inline-flex shrink-0 rounded-[2px] border p-0.5 font-mono text-xs"
-            >
-              {(["month", "year"] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={billingInterval === value}
-                  onClick={() => setBillingInterval(value)}
-                  className={cn(
-                    "cursor-pointer rounded-[2px] px-3 py-1.5 transition-colors",
-                    billingInterval === value
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {t(
-                    value === "month"
-                      ? "PRICING.INTERVAL.MONTHLY"
-                      : "PRICING.INTERVAL.ANNUAL",
-                  )}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+      <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
+        <header className="mb-10 max-w-3xl">
+          <h1 className="text-foreground text-4xl font-semibold tracking-tight">
+            {t(hasPlans ? "PRICING.TITLE" : "PRICING.TITLE_PAYG")}
+          </h1>
+          <p className="mt-3 text-lg text-(--wm-text-secondary)">
+            {t(hasPlans ? "PRICING.SUBTITLE" : "PRICING.SUBTITLE_PAYG")}
+          </p>
+        </header>
+
+        {tracks}
 
         {/* Empty-state rule: with no published plans, credit packs lead and
             no empty anchor row renders. */}
@@ -552,6 +631,13 @@ export function Pricing() {
         ) : (
           topUpBlock
         )}
+
+        <p className="text-muted-foreground text-sm">
+          {t("PRICING.TOPUP.FOOTNOTE")}{" "}
+          <Link href="/refund" className="matrix-link">
+            {t("FOOTER.REFUND")}
+          </Link>
+        </p>
       </div>
     </section>
   );

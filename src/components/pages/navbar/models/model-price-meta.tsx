@@ -46,7 +46,7 @@ function PriceMeta(props: {
           <span className="text-muted-foreground/50 line-through">
             {fmtUnit(props.original, props.unit, props.perCall)}
           </span>
-          <span className="rounded bg-green-500/15 px-1 text-green-600 dark:text-green-400">
+          <span className="rounded bg-(--wm-ok-bg) px-1 text-(--wm-ok)">
             {props.offLabel(pct)}
           </span>
         </>

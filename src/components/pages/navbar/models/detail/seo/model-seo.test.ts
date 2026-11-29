@@ -168,7 +168,7 @@ describe("sibling selector", () => {
   });
 });
 
-describe("five-item FAQ", () => {
+describe("FAQ (at most five items)", () => {
   const base = {
     apiUrl: "https://api.wanmo.ai",
     locale: "en",
@@ -199,18 +199,19 @@ describe("five-item FAQ", () => {
     expect(items[4]!.a).toContain("Anthropic SDK");
   });
 
-  test("missing fields are stated, not invented", () => {
+  test("missing fields are omitted, never printed as not listed", () => {
     const items = modelSeoFaqItems(t, {
       ...base,
       model: model({ model_name: "gpt-x", vendor: "OpenAI" }),
       siblings: [],
     });
-    expect(items).toHaveLength(5);
+    expect(items).toHaveLength(3);
     expect(items[0]!.q).toContain("good for");
-    expect(items[1]!.a).toContain("does not list a context window");
-    expect(items[2]!.a).toContain("does not list prompt caching");
-    expect(items[3]!.a).toContain("not listed");
-    expect(items[4]!.a).not.toContain("Anthropic SDK");
+    expect(items[1]!.a).toContain("$3");
+    expect(items[2]!.a).not.toContain("Anthropic SDK");
+    const all = JSON.stringify(items).toLowerCase();
+    expect(all).not.toContain("not list");
+    expect(all).not.toContain("does not list");
   });
 });
 
@@ -369,7 +370,7 @@ describe("JSON-LD", () => {
     expect(offers).toContain('"price":15');
     expect(offers).not.toContain("Free tier");
     expect(ld.faq["@type"]).toBe("FAQPage");
-    expect(ld.faq.mainEntity).toHaveLength(5);
+    expect(ld.faq.mainEntity).toHaveLength(faq.length);
     expect(JSON.stringify(ld.faq.mainEntity)).toContain(faq[0]!.q);
   });
 });

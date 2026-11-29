@@ -26,27 +26,22 @@ export async function FaqSection() {
   }));
 
   return (
-    <section className="matrix-rule matrix-surface relative z-10 py-12 lg:py-16">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <section className="matrix-surface relative z-10 py-16 lg:py-24">
+      <div className="mx-auto max-w-4xl px-5 lg:px-10">
         <JsonLd id="home-faq" data={buildFAQPageSchema(entries)} />
 
-        <div className="mb-6 space-y-2">
-          <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
-            FAQ // DIRECT ANSWERS
-          </span>
-          <h2 className="font-display text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
-            {t("HOME.FAQ.TITLE", APP_VALUES)}
-          </h2>
-        </div>
+        <h2 className="font-display text-foreground mb-8 text-2xl font-semibold tracking-tight md:text-3xl">
+          {t("HOME.FAQ.TITLE", APP_VALUES)}
+        </h2>
 
         <div className="divide-border/70 border-border/70 divide-y border-y">
           {entries.map((entry, idx) => (
             <details key={entry.question} className="group">
-              <summary className="text-foreground flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-left font-sans text-sm font-semibold transition-colors hover:text-(--mx-ink) focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent) sm:py-4.5 sm:text-[15px] [&::-webkit-details-marker]:hidden">
+              <summary className="text-foreground flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-left text-sm font-semibold transition-colors hover:text-(--mx-ink) focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent) sm:py-5 sm:text-base [&::-webkit-details-marker]:hidden">
                 <span className="flex items-baseline gap-3">
                   <span
                     aria-hidden
-                    className="text-muted-foreground w-5 shrink-0 font-mono text-[11px] font-normal tabular-nums transition-colors group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
+                    className="text-muted-foreground w-6 shrink-0 font-mono text-sm font-normal tabular-nums transition-colors group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
                   >
                     {String(idx + 1).padStart(2, "0")}
                   </span>
@@ -59,14 +54,14 @@ export async function FaqSection() {
                   className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0 transition-all duration-200 group-open:rotate-180 group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
                 />
               </summary>
-              <div className="pr-6 pb-5 pl-8 font-sans text-sm leading-relaxed text-(--wm-text-secondary) sm:pr-10">
+              <div className="pr-6 pb-5 pl-9 text-sm leading-relaxed text-(--wm-text-secondary) sm:pr-10 sm:text-base">
                 {entry.answer}
               </div>
             </details>
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link href="/pricing" className="matrix-link">
             {t("NAV.PRICING")}
           </Link>

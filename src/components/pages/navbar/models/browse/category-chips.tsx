@@ -100,7 +100,7 @@ export function CategoryChips() {
       aria-label={t("MODELS.MARKET.BROWSE_LABEL")}
       className="mb-3 flex items-center gap-2 overflow-x-auto pb-1"
     >
-      <span className="text-muted-foreground shrink-0 font-mono text-[10px] tracking-[0.14em] uppercase">
+      <span className="text-muted-foreground shrink-0 text-xs">
         {t("MODELS.MARKET.BROWSE_LABEL")}
       </span>
       {chips.map((chip) => {
@@ -112,7 +112,7 @@ export function CategoryChips() {
             aria-pressed={on}
             onClick={() => toggle(chip.id)}
             className={cn(
-              "inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-[2px] border px-2.5 py-1 font-mono text-[11px] transition-colors",
+              "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 py-1 text-sm font-medium transition-colors",
               on
                 ? "border-(--mx-accent) bg-(--mx-soft) font-semibold text-(--mx-accent)"
                 : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
@@ -120,7 +120,7 @@ export function CategoryChips() {
           >
             <Icon name={chip.icon} className="h-3.5 w-3.5 shrink-0" />
             <span>{t(chip.label)}</span>
-            <span className="text-[10px] tabular-nums opacity-70">
+            <span className="text-xs tabular-nums opacity-70">
               {chip.count}
             </span>
           </button>

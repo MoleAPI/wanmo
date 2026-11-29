@@ -123,7 +123,7 @@ export function ModelsPage() {
           <div className="scroll-surface sticky top-14 z-20 flex h-9.75 items-center gap-2 overflow-hidden">
             <SidebarTrigger
               aria-label={t("MODELS.FILTER.TITLE")}
-              className="size-8 shrink-0 rounded-[2px] border"
+              className="size-8 shrink-0 rounded-md border"
             />
             <ModalityTabs
               models={m.tabModels}
@@ -142,11 +142,7 @@ export function ModelsPage() {
               client hydration match identically with zero React #418 jump. */}
           <div className="mt-4 min-h-svh">
             {m.filtered.length === 0 ? (
-              <ModelsEmpty
-                filtered={showReset}
-                count={activeFilterCount}
-                onReset={resetAll}
-              />
+              <ModelsEmpty filtered={showReset} onReset={resetAll} />
             ) : isMultimodalModality(m.outputModality) ? (
               renderMultimodalGrid()
             ) : m.viewMode === "list" ? (

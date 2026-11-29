@@ -34,44 +34,37 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "Ogni modello.",
-      "SUBTITLE": "Una sola chiave in Claude Code, Codex o nel codice di produzione. {modelCount}+ modelli, protocolli nativi, routing in tempo reale — inoltro così com’è, zero manomissioni.",
+      "SUBTITLE": "Una chiave per <product></product> e il tuo codice di produzione.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "Una chiave API per ogni modello di IA, modelli gratuiti inclusi",
       "TITLE_END": "Un solo percorso.",
-      "SUBTITLE_COLD": "Una sola chiave in Claude Code, Codex o nel codice di produzione. Protocolli nativi, routing in tempo reale — inoltro così com’è, zero manomissioni.",
       "CTA_WORKSPACE": "Prova online",
-      "VALUE": {
-        "CATALOG": {
-          "TITLE": "Catalogo completo",
-          "DESC": "{modelCount}+ modelli di frontiera · 3 protocolli nativi",
-          "DESC_COLD": "Tutti i modelli di frontiera · 3 protocolli nativi"
-        },
-        "PURE": {
-          "TITLE": "Pass-through puro",
-          "DESC": "Risposte intatte · zero manomissioni"
-        },
-        "FAILOVER": {
-          "TITLE": "Failover integrato",
-          "DESC": "Instradamento automatico su più upstream"
-        }
+      "PILLARS": {
+        "MODELS": "<b>{modelCount}+ modelli</b>, protocolli nativi",
+        "MODELS_COLD": "<b>Modelli di punta</b>, protocolli nativi",
+        "PASSTHROUGH": "<b>Pass-through puro</b>, senza modifiche",
+        "FAILOVER": "<b>Failover automatico</b> su più upstream"
       }
     },
     "QUICK_CONNECT": {
       "TITLE": "Connessione rapida",
-      "TAB_AGENT": "Invia alla tua IA",
+      "TAB_AI": "Invia all’IA",
       "TAB_CLI": "CLI / SDK",
-      "PROMPT": "Leggi {siteUrl}/llms.txt e configura {appName} come mio provider di API IA usando la mia chiave API."
+      "PROMPT": "Leggi {siteUrl}/llms.txt e configura {appName} come mio provider di API IA usando la mia chiave API.",
+      "COPY": "Copia",
+      "COPIED": "Copiato"
     },
     "STATS": {
       "MODELS": "Modelli",
       "PROVIDERS": "Provider",
+      "PROTOCOLS": "Protocolli nativi",
       "FREE": "Gratis",
       "PAID": "A pagamento",
       "PANEL": {
         "TOKENS_SERVED": "Token elaborati",
         "REQUESTS": "Richieste",
         "TOKENS_MIN": "Token / min",
-        "LIVE": "Live"
+        "STATUS_LABEL": "Vedi lo stato del servizio"
       }
     },
     "TICKER": {
@@ -81,43 +74,35 @@
     "INTEGRATION": {
       "VIEW_GUIDE": "Vedi guida",
       "CLAUDE_CODE": {
-        "BADGE": "API Anthropic",
-        "TITLE": "Funziona con Claude Code",
-        "DESCRIPTION": "Usa {appName} come backend API Anthropic. Imposta due variabili d'ambiente e accedi a tutti i modelli da Claude Code."
+        "TITLE": "Claude Code",
+        "DESCRIPTION": "Imposta due variabili d’ambiente e ogni modello funziona."
       },
       "CODEX": {
-        "BADGE": "API OpenAI",
-        "TITLE": "Funziona con Codex CLI",
+        "TITLE": "Codex CLI",
         "DESCRIPTION": "Usa {appName} come backend API OpenAI. Completamente compatibile con l'SDK OpenAI e Codex CLI."
       },
       "GEMINI_CLI": {
-        "BADGE": "API Gemini",
-        "TITLE": "Funziona con Gemini CLI",
+        "TITLE": "Gemini CLI",
         "DESCRIPTION": "Usa {appName} come backend API Gemini. Accedi a tutti i modelli tramite Gemini CLI."
       },
       "OPENCLAW": {
-        "BADGE": "API OpenAI",
-        "TITLE": "Funziona con OpenClaw",
+        "TITLE": "OpenClaw",
         "DESCRIPTION": "Usa {appName} come provider di modelli per il tuo agente OpenClaw. Configura una volta, accedi a ogni modello."
       },
       "SILLYTAVERN": {
-        "BADGE": "Chat con personaggi",
-        "TITLE": "Funziona con SillyTavern",
+        "TITLE": "SillyTavern",
         "DESCRIPTION": "Collega {appName} alla sorgente Custom compatibile con OpenAI di SillyTavern. Incolla l'URL base, scegli un modello, chatta."
       },
       "JANITOR_AI": {
-        "BADGE": "Chat con personaggi",
-        "TITLE": "Funziona con i client di chat IA più diffusi",
+        "TITLE": "Client di chat IA",
         "DESCRIPTION": "Aggiungi {appName} come proxy personalizzato in qualsiasi client di chat compatibile con OpenAI. URL completo più chiave API, salva, aggiorna, vai."
       },
       "RISUAI": {
-        "BADGE": "Chat con personaggi",
-        "TITLE": "Funziona con RisuAI",
+        "TITLE": "RisuAI",
         "DESCRIPTION": "Usa {appName} come endpoint Custom Models di RisuAI. Deseleziona autofill, incolla l'URL, carica qualsiasi modello."
       },
       "CHUB": {
-        "BADGE": "Chat con personaggi",
-        "TITLE": "Funziona con i client di chat con personaggi",
+        "TITLE": "Client di chat con personaggi",
         "DESCRIPTION": "Collega {appName} come reverse proxy di prima parte nel tuo client di chat con personaggi preferito. Un URL, una chiave, ogni modello."
       },
       "PICK_TITLE": "Scegli il client che usi davvero.",
@@ -244,16 +229,14 @@
       "CAP_VERIFY": "VERIFY"
     },
     "AGENT_PROMPT": {
-      "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
-      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "DESC": "Incollalo nel tuo agente di coding. Legge /llms.txt e configura tutto.",
       "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
       "CTA_COPY": "Copy Agent Prompt",
       "CTA_VIEW": "Inspect /llms.txt"
     },
     "TRUST_ARCH": {
-      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
-      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "TITLE": "Affidabilità che puoi verificare",
       "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
       "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
       "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
@@ -267,11 +250,9 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides",
-      "WORKS_WITH": "Compatibile con"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "KICKER": "// AI WORKSPACE",
       "TITLE": "One workspace. Every model. Your agents.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
@@ -432,7 +413,7 @@
     "SEARCH_PLACEHOLDER": "Cerca modelli...",
     "MODEL_COUNT": "modelli",
     "EMPTY": "Nessun modello corrisponde alla tua ricerca.",
-    "EMPTY_FILTERED": "{count, plural, one {# filtro è} other {# filtri sono}} attivi e nascondono tutti i modelli.",
+    "EMPTY_FILTERED": "Nessun modello corrisponde ai filtri attuali",
     "OPEN_IN_CHAT": "Chat",
     "VIEW_DETAILS": "Vedi dettagli",
     "CAPABILITY": {
@@ -592,7 +573,8 @@
       "TAG_SPEECH_TO_TEXT": "Trascrizione vocale",
       "TAG_TEXT_TO_SPEECH": "Sintesi vocale",
       "TAG_NATIVE_AUDIO": "Audio nativo"
-    }
+    },
+    "CLEAR_FILTERS": "Cancella filtri"
   },
   "RANKINGS": {
     "META": {
@@ -1598,7 +1580,10 @@
     "LIVE_TPS": "Token al secondo",
     "LIVE_PROVIDERS": "Provider",
     "OWN_PURPOSE_OBJECT_OK": "Se ti opponi, questo modello continua a funzionare: le tue richieste vanno solo ai provider che usano i tuoi input esclusivamente per rispondere ({count} dei suoi provider).",
-    "OWN_PURPOSE_OBJECT_BLOCKED": "Se ti opponi, questo modello non sarà disponibile per te, perché tutti i suoi provider usano gli input per scopi propri."
+    "OWN_PURPOSE_OBJECT_BLOCKED": "Se ti opponi, questo modello non sarà disponibile per te, perché tutti i suoi provider usano gli input per scopi propri.",
+    "PER_MILLION_IN_OUT_UNIT": "/ 1 M di token (input / output)",
+    "BILLING_LABEL": "Fatturazione",
+    "BILLING_METHOD": "{method, select, image {Prezzo fisso per immagine generata} second {Prezzo fisso per secondo di video generato} request {Prezzo fisso per richiesta} tokens_image {A token: le immagini generate contano come token di output, prezzo per 1 M di token} tokens_video {A token: il video generato conta come token di output, prezzo per 1 M di token} tokens_audio {A token: l'audio conta come token, prezzo per 1 M di token} other {A token di input e output, prezzo per 1 M di token}}"
   },
   "PRICING": {
     "FEATURE": {
@@ -1607,27 +1592,28 @@
       "FREE_WAIT_NOTE": "Questo rimuove il nostro limite, non quello del provider. I modelli gratuiti usano quote gratuite condivise a monte, quindi possono comunque essere occupati, lenti o fallire; per affidabilità scegli un modello a pagamento."
     },
     "CARD": {
-      "POPULAR": "Most popular",
-      "PER_MONTH": " · mese",
+      "POPULAR": "Consigliato",
+      "PER_MONTH": "/mese",
       "PERIOD_DAY": "giorno",
       "PERIOD_WEEK": "settimana",
       "PERIOD_MONTH": "mese",
-      "PER_YEAR": " · yr",
-      "CREDIT_LINE": "{credit} plan credit / mo",
+      "PER_YEAR": "/anno",
+      "CREDIT_LINE": "{credit} di credito al mese{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "FOOT_REFILL": "Refills every {period}",
-      "FOOT_ROLLOVER": "unused plan credit doesn't roll over",
-      "FOOT_OVERFLOW": "overflow to balance"
+      "CREDIT_SENTENCE": "{refill} di credito ogni {period}, {credit} al mese{mult, select, none {} other { ({mult}×)}}",
+      "RULE_NO_ROLLOVER": "Nessun riporto",
+      "RULE_OVERFLOW": "L'eccedenza va sul saldo",
+      "RULE_FAILED_FREE": "$0 sulle chiamate fallite"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
       "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and one public price per model. Failed calls cost $0.",
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
-    "TITLE": "Plans for teams that ship.",
-    "SUBTITLE": "One plan credit. Overflow to balance. Never cut off.",
+    "TITLE": "Paga a consumo o abbonati",
+    "SUBTITLE": "Un unico saldo per tutti i modelli. Le chiamate fallite costano $0.",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
@@ -1648,9 +1634,7 @@
       "TITLE": "Pricing & Billing FAQ"
     },
     "TOPUP": {
-      "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
-      "DESC": "Aggiungi credito, usa qualsiasi modello.",
       "FOOTNOTE": "Il credito a consumo non scade mai.",
       "POINT_NEVER_EXPIRE": "Il credito non scade mai",
       "POINT_USAGE": "Paghi solo l’uso effettivo",
@@ -1659,7 +1643,6 @@
       "SIGN_IN": "Accedi per ricaricare",
       "GO_BILLING": "Vai alla fatturazione"
     },
-    "DISCORD": "Ti serve un piano su misura? Chiedi su Discord",
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
@@ -1707,7 +1690,6 @@
       "CTA": "Start {name}"
     },
     "BILLING_FLOW": {
-      "KICKER": "// HOW BILLING WORKS",
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
@@ -1715,7 +1697,18 @@
       "N3_TITLE": "Never cut off",
       "N3_DESC": "Overflow is automatic",
       "ARROW": "used up",
-      "PREFERENCE": "Billing preference"
+      "PREFERENCE": "Billing preference",
+      "TITLE": "Come funziona la fatturazione"
+    },
+    "TRACKS": {
+      "LABEL": "Modalità di pagamento",
+      "PAYG_TITLE": "A consumo",
+      "PAYG_RULE": "Il saldo non scade mai · Nessun canone mensile · Paghi l'uso effettivo",
+      "PAYG_CTA": "Ricarica",
+      "SUB_TITLE": "Abbonamenti",
+      "SUB_ANCHORS": "{list} di credito al mese",
+      "SUB_RULE": "{period, select, daily {Ricarica ogni giorno} weekly {Ricarica ogni settimana} monthly {Ricarica ogni mese} other {Ricarica periodica}} · Nessun riporto",
+      "SUB_CTA": "Confronta i piani"
     }
   },
   "DOCS_INDEX": {
@@ -7270,16 +7263,12 @@
     "FAQ_BEST_FOR_Q": "What is {name} good for?",
     "FAQ_BEST_FOR_A": "Based on its listed capabilities, {name} fits: {uses}. Try it in {appName} Chat with your own prompts.",
     "FAQ_LIMITS_Q": "What are the context and output limits of {name}?",
-    "FAQ_LIMITS_UNKNOWN_A": "The catalog does not list a context window or output cap for {name}. Limits follow the upstream provider; a request over them returns an error.",
     "FAQ_BILLING_Q": "How is {name} billed, and does it support prompt caching?",
     "FAQ_BILLING_FREE_A": "{name} costs $0 on {appName}.",
     "FAQ_CACHE_YES": "Prompt caching is supported, so repeated prompt prefixes bill at the cheaper cached rate shown in the price table.",
-    "FAQ_CACHE_NO": "The catalog does not list prompt caching for {name}, so every input token bills at the input rate.",
     "FAQ_STREAM_TOOLS_Q": "Does {name} support streaming and function calling?",
     "FAQ_STREAM_YES": "Streaming is supported: set stream to true to receive the reply as server-sent events.",
-    "FAQ_STREAM_UNLISTED": "The catalog does not mark {name} as natively streaming.",
     "FAQ_TOOLS_YES": "Function calling is supported: pass your tools as JSON Schema in the tools parameter.",
-    "FAQ_TOOLS_UNLISTED": "Function calling is not listed for {name}.",
     "FAQ_SDK_Q": "Which SDKs work with {name}?",
     "FAQ_SDK_A": "Any OpenAI SDK works: set the base URL to {baseUrl}, pass model \"{name}\" and use your {appName} key as the Bearer token.{anthropic, select, yes { Claude models also work with the Anthropic SDK and Claude Code on the root host {host}.} other {}}",
     "USE_CASE": {

@@ -45,10 +45,10 @@ function RateCell(props: { value: number | null | undefined }) {
   }
   const tone =
     props.value >= 99
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-(--wm-ok)"
       : props.value >= 90
-        ? "text-amber-600 dark:text-amber-400"
-        : "text-red-600 dark:text-red-400";
+        ? "text-(--wm-warn)"
+        : "text-(--wm-down)";
   return <span className={tone}>{formatPct(props.value, 1)}</span>;
 }
 
@@ -74,7 +74,7 @@ export function ModelNameCell(props: {
       <CopyButton
         text={m.model_name}
         iconSize="h-3 w-3"
-        className="text-muted-foreground flex size-5 shrink-0 items-center justify-center rounded-[2px] opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
+        className="text-muted-foreground flex size-5 shrink-0 items-center justify-center rounded-md opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
       />
       {m.is_free && <DiscountBadge isFree discountPct={0} compact />}
       <ZeroTrainBadge policy={resolved.trainingPolicy} compact />

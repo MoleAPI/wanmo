@@ -23,18 +23,21 @@ export function ModelTicker(props: Props) {
   return (
     <div
       className={cn(
-        "border-border bg-background matrix-rule matrix-surface relative z-10 hidden border-t py-4 md:flex",
+        "border-border bg-background matrix-surface relative z-10 hidden border-t py-4 md:flex",
         props.className,
       )}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] items-center gap-6 px-4 sm:px-6 lg:px-8">
-        <div className="text-foreground border-border bg-secondary matrix-badge flex shrink-0 items-center gap-2.5 border px-3 py-1 font-mono text-[11px] font-medium tracking-[0.16em] uppercase">
-          <div className="matrix-pulse" />
+      <div className="mx-auto flex w-full max-w-[1200px] items-center gap-6 px-5 lg:px-10">
+        <div className="text-foreground flex shrink-0 items-center gap-2 text-sm font-medium">
+          <span
+            aria-hidden
+            className="size-1.5 shrink-0 rounded-full bg-(--mx-accent)"
+          />
           <span>{t("HOME.TICKER.LIVE_INFERENCE")}</span>
         </div>
 
         <div className="marquee-row relative flex-1 overflow-hidden">
-          <div className="animate-marquee flex w-max gap-6 font-mono text-xs whitespace-nowrap">
+          <div className="animate-marquee flex w-max gap-6 font-mono text-sm whitespace-nowrap">
             {[false, true].map((isDup) => (
               <div
                 key={String(isDup)}
@@ -51,16 +54,14 @@ export function ModelTicker(props: Props) {
                     href={modelHref(model.model_name, model.vendor)}
                     prefetch={false}
                     tabIndex={isDup ? -1 : undefined}
-                    className="hover:text-(--mx-accent) flex items-center gap-2.5 text-(--wm-text-secondary) transition-colors"
+                    className="flex items-center gap-2.5 text-(--wm-text-secondary) transition-colors hover:text-(--mx-accent)"
                   >
                     <VendorIcon
                       vendor={model.vendor}
                       size={16}
                       className="shrink-0"
                     />
-                    <span className="text-[11px] font-medium tracking-wide uppercase">
-                      {model.model_name}
-                    </span>
+                    <span>{model.model_name}</span>
                   </Link>
                 ))}
               </div>
@@ -71,9 +72,11 @@ export function ModelTicker(props: Props) {
         </div>
 
         {Number.parseFloat(tps) > 0 && (
-          <div className="text-muted-foreground shrink-0 font-mono text-xs font-medium">
+          <div className="text-muted-foreground shrink-0 text-sm">
             <span>{t("HOME.TICKER.TPS")}</span>:{" "}
-            <span className="matrix-readout font-bold">{tps}</span>
+            <span className="text-foreground font-mono font-semibold tabular-nums">
+              {tps}
+            </span>
           </div>
         )}
       </div>

@@ -81,7 +81,7 @@ export function PriceCompareCell(props: {
       </span>
 
       {hasValidComparison && pct > 0 && props.original !== null && (
-        <span className="flex flex-wrap items-center gap-1 text-[10px]">
+        <span className="flex flex-wrap items-center gap-1 text-xs">
           <Tooltip>
             <TooltipTrigger
               render={
@@ -99,7 +99,7 @@ export function PriceCompareCell(props: {
                   date: props.checkedAt ? props.checkedAt.slice(0, 10) : "-",
                 })}
               </p>
-              <p className="truncate font-mono text-[10px] opacity-75">
+              <p className="truncate font-mono text-xs opacity-75">
                 {props.sourceUrl}
               </p>
             </TooltipContent>
@@ -121,7 +121,7 @@ export function PriceCompareCell(props: {
       )}
 
       {props.cacheRead != null && props.cacheRead > 0 && (
-        <span className="text-muted-foreground text-[10px]">
+        <span className="text-muted-foreground text-xs">
           {t("PRICING.COMPARE.CACHE_SHORT", {
             price: formatPrice(props.cacheRead),
           })}

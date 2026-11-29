@@ -55,41 +55,69 @@ describe("home section order", () => {
     expect(home).not.toContain("FeaturedPricingSection");
   });
 
-  test("hero: compact stats on the left, telemetry and client strip on the right", () => {
+  test("hero grid: 1200px container, 7fr/5fr columns, right column centred", () => {
     const hero = read("hero-section.tsx");
-    const left = hero.indexOf("lg:col-span-7");
-    const right = hero.indexOf("lg:col-span-5");
-    const stats = hero.indexOf("<HeroStatsGrid />");
-    const panel = hero.indexOf("<StatsPanel />");
-    const quick = hero.indexOf("<QuickConnectCard />");
-    const strip = hero.indexOf("<HeroClientMarquee />");
-    expect(left).toBeGreaterThan(-1);
-    expect(stats).toBeGreaterThan(left);
-    expect(stats).toBeLessThan(right);
-    expect(panel).toBeGreaterThan(right);
-    expect(quick).toBeGreaterThan(panel);
-    expect(strip).toBeGreaterThan(quick);
-    // The grid sits inside the left column, not a full-width row after it.
-    expect(hero).not.toMatch(
-      /<\/div>\s*<div className="mt-6[^"]*">\s*<HeroStatsGrid/,
+    expect(hero).toContain("max-w-[1200px]");
+    expect(hero).toContain(
+      "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16",
     );
+    expect(hero).toMatch(/className="grid items-center /);
+    // The dark-only rain mask hangs off the left column (globals.css).
+    expect(hero).toContain('className="hero-copy');
+    expect(hero).toContain("overflow-x-clip");
   });
 
-  test("hero title is static: no rotating word, no empty trailing span", () => {
+  test("hero DOM order is the mobile stack order (charter 4.5)", () => {
+    const hero = read("hero-section.tsx");
+    const order = [
+      'HOME.HERO.TITLE_LINE1")',
+      "<HeroSubtitle />",
+      "<HeroValueStrip />",
+      "<GetStartedLink",
+      'href="/chat"',
+      "<HeroStatsGrid />",
+      "<QuickConnectCard />",
+      "<StatsPanel />",
+      "<HeroClientMarquee />",
+    ];
+    const positions = order.map((tag) => hero.indexOf(tag));
+    for (const pos of positions) expect(pos).toBeGreaterThan(-1);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  test("hero title is static, standard sizes, glow only via hero-accent", () => {
     const hero = read("hero-section.tsx");
     expect(hero).not.toContain("ScrambleRotate");
     expect(hero).not.toContain("TITLE_ROTATE");
+    expect(hero).not.toContain("matrix-decode");
     expect(hero).toContain('t("HOME.HERO.TITLE_LINE1")');
     expect(hero).toContain('t("HOME.HERO.TITLE_END")');
+    expect(hero).toContain(
+      "text-4xl font-semibold tracking-tight md:text-5xl md:leading-[1.05] lg:text-6xl",
+    );
+    expect(hero).toContain('className="hero-accent block"');
+    const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+    // The only text glow on the page, and only in the dark theme.
+    expect(css.match(/text-shadow:/g) ?? []).toHaveLength(1);
+    expect(css).toMatch(
+      /\.dark :is\(\.wanmo-shell, \.wanmo-matrix-home\) \.hero-accent \{\s*text-shadow: 0 0 16px rgb\(0 255 136 \/ 0\.25\);/,
+    );
   });
 
-  test("hero has exactly two CTAs: Get API key (primary) and Playground (secondary)", () => {
+  test("hero has exactly two 48px CTAs, stacked full width on mobile, primary first", () => {
     const hero = read("hero-section.tsx");
     expect(hero.match(/matrix-cta\b(?!-)/g) ?? []).toHaveLength(1);
     expect(hero.match(/matrix-cta-ghost/g) ?? []).toHaveLength(1);
-    expect(hero).toContain("<GetStartedLink");
+    expect(hero.indexOf("matrix-cta ")).toBeLessThan(
+      hero.indexOf("matrix-cta-ghost"),
+    );
+    expect(hero).toContain(
+      '"inline-flex h-12 w-full items-center justify-center gap-2 px-6 text-base font-semibold sm:w-auto"',
+    );
+    expect(hero).toContain("flex flex-col gap-3 sm:mt-10 sm:flex-row");
+    expect(hero).toContain('ctaLocation="hero"');
     expect(hero).toMatch(
-      /<Link\s+href="\/chat"\s+className="matrix-cta-ghost[\s\S]*?t\("HOME\.HERO\.CTA_WORKSPACE"\)/,
+      /<Link href="\/chat" className=\{`matrix-cta-ghost[\s\S]*?t\("HOME\.HERO\.CTA_WORKSPACE"\)/,
     );
     // No third competing link, no plans link, no decorative badge.
     expect(hero.match(/<Link\b/g) ?? []).toHaveLength(1);
@@ -100,45 +128,86 @@ describe("home section order", () => {
     expect(hero).not.toContain("matrix-badge");
   });
 
-  test("hero carries the one-row three-anchor value strip", () => {
-    const hero = read("hero-section.tsx");
-    const cta = hero.indexOf("<GetStartedLink");
-    const strip = hero.indexOf("<HeroValueStrip />");
-    expect(strip).toBeGreaterThan(cta);
-    expect(strip).toBeLessThan(hero.indexOf("<HeroStatsGrid />"));
-    const value = read("hero-value-strip.tsx");
-    for (const anchor of ["CATALOG", "PURE", "FAILOVER"]) {
-      expect(value).toContain(`"HOME.HERO.VALUE.${anchor}.TITLE"`);
-      expect(value).toContain(`"HOME.HERO.VALUE.${anchor}.DESC"`);
-    }
-    expect(value).toContain('"HOME.HERO.VALUE.CATALOG.DESC_COLD"');
-    expect(value).toContain("sm:grid-cols-3");
+  test("subtitle carries the product slot inline, no Works with label", () => {
+    const subtitle = read("hero-subtitle.tsx");
+    expect(subtitle).toContain('t.rich("HOME.HERO.SUBTITLE"');
+    expect(subtitle).toContain("product: () => <HeroProductRotator />");
+    expect(subtitle).toContain("text-base");
+    expect(subtitle).toContain("md:text-lg");
+    expect(subtitle).not.toContain("SUBTITLE_COLD");
+    const rotator = read("hero-product-rotator.tsx");
+    expect(rotator).not.toContain("WORKS_WITH");
   });
 
-  test("telemetry card has no static API base row", () => {
+  test("three anchors: stacked on mobile, one divided row from md", () => {
+    const value = read("hero-value-strip.tsx");
+    for (const key of ["MODELS", "MODELS_COLD", "PASSTHROUGH", "FAILOVER"])
+      expect(value).toContain(`"HOME.HERO.PILLARS.${key}"`);
+    expect(value).toContain("flex flex-col gap-2 text-base");
+    expect(value).toContain("md:flex-row");
+    expect(value).toContain("md:border-l");
+    expect(value).toContain('name="check"');
+    expect(value).not.toContain("HOME.HERO.VALUE.");
+  });
+
+  test("three borderless counts: no card, no sub-labels, no paid cell", () => {
+    const grid = read("hero-stats-grid.tsx");
+    expect(grid).not.toContain("matrix-hud-card");
+    expect(grid).not.toContain("bg-border");
+    expect(grid).not.toContain("HOME.STATS.PAID");
+    expect(grid).not.toContain("HOME.STATS.FREE");
+    for (const key of ["MODELS", "PROVIDERS", "PROTOCOLS"])
+      expect(grid).toContain(`"HOME.STATS.${key}"`);
+    expect(grid).toContain("divide-x");
+    expect(grid).toContain(
+      "font-mono text-2xl font-semibold tabular-nums transition-colors group-hover:text-(--mx-accent) md:text-3xl",
+    );
+    expect(grid).toContain("text-muted-foreground mt-1 block text-sm");
+    // Missing or zero counts are dropped, never shown as a placeholder.
+    expect(grid).toContain(".filter((s) => s.value > 0)");
+    expect(grid).not.toContain('"-"');
+  });
+
+  test("telemetry: plain card linking to /status, hidden without data, tokens only on mobile", () => {
     const panel = read("stats-panel.tsx");
     expect(panel).not.toContain("ENDPOINT_LABEL");
     expect(panel).not.toContain("CopyButton");
     expect(panel).not.toContain("/v1");
     expect(panel).not.toContain("NODE // TELEMETRY");
+    expect(panel).not.toContain("matrix-");
+    expect(panel).not.toContain("BAR_SEGMENTS");
+    expect(panel).not.toContain("animate-pulse");
+    expect(panel).not.toContain("HOME.STATS.PANEL.LIVE");
     for (const key of ["TOKENS_SERVED", "REQUESTS", "TOKENS_MIN"])
       expect(panel).toContain(`"HOME.STATS.PANEL.${key}"`);
+    expect(panel).toMatch(/<Link\s+href="\/status"/);
+    expect(panel).toContain('"HOME.STATS.PANEL.STATUS_LABEL"');
+    expect(panel).toContain("if (columns.length === 0) return null;");
+    expect(panel).toContain('"hidden flex-1 sm:block"');
+    expect(panel).toContain("size-1.5 shrink-0 rounded-full bg-(--mx-accent)");
   });
 
-  test("Quick Connect: Send to your AI (default) and CLI / SDK tabs", () => {
+  test("Quick Connect: opaque card, Send to AI (default) and CLI / SDK tabs, Copy", () => {
     const card = read("quick-connect-card.tsx");
     expect(card).toContain('const TABS = ["agent", "cli"] as const');
     expect(card).toContain('useState<QuickConnectTab>("agent")');
-    expect(card).toContain('"HOME.QUICK_CONNECT.TAB_AGENT"');
+    expect(card).toContain('"HOME.QUICK_CONNECT.TAB_AI"');
     expect(card).toContain('"HOME.QUICK_CONNECT.TAB_CLI"');
     expect(card).toContain('"HOME.QUICK_CONNECT.PROMPT"');
+    expect(card).toContain('"HOME.QUICK_CONNECT.COPY"');
+    expect(card).toContain('"HOME.QUICK_CONNECT.COPIED"');
     expect(card).toContain("quickConnectSiteUrl(env.siteOrigin)");
     expect(card).toContain("quickConnectEnvSnippet(env.apiUrl)");
-    expect(card).toContain("<CopyButton");
     expect(card).toContain('role="tablist"');
+    expect(card).toContain("border-border bg-card w-full rounded-lg border");
+    expect(card).not.toMatch(/bg-card\/\d/);
+    // 44px touch targets on mobile.
+    expect(card).toContain("h-11");
+    expect(card).toContain("font-mono text-sm");
+    expect(card).not.toContain("matrix-hud-card");
   });
 
-  test("hero product line steps through five clients with icons", () => {
+  test("hero product slot steps through five clients with icons", () => {
     const rotator = read("hero-product-rotator.tsx");
     expect(rotator).toContain("heroRotatorClients()");
     expect(rotator).toContain("<GuideIcon");
@@ -155,20 +224,40 @@ describe("home section order", () => {
     );
   });
 
-  test("compact stats grid caps its width and keeps three cells without :free", () => {
-    const grid = read("hero-stats-grid.tsx");
-    expect(grid).toContain("max-w-md");
-    expect(grid).toContain('"grid-cols-3"');
-    expect(grid).not.toContain("md:grid-cols-4");
-  });
-
-  test("client strip is one hover-pausing marquee row of guide links", () => {
+  test("client strip is one borderless, hover-pausing 40px row of guide links", () => {
     const strip = read("hero-client-marquee.tsx");
     expect(strip).toContain("marquee-row");
+    expect(strip).toContain("marquee-fade");
     expect(strip).toContain("animate-marquee");
     expect(strip).toContain("marquee-dup");
     expect(strip).toContain("featuredClients()");
     expect(strip).toContain("href={guide.href}");
+    expect(strip).toContain("h-10");
+    expect(strip).toContain("size={16}");
+    expect(strip).not.toContain("WORKS_WITH");
+    expect(strip).not.toContain("matrix-hud-card");
+    expect(strip).not.toMatch(/\bborder\b/);
+  });
+
+  test("home sections carry no kickers and no terminal chrome", () => {
+    for (const file of [
+      "hero-section.tsx",
+      "integration-banner.tsx",
+      "workspace-section.tsx",
+      "code-section.tsx",
+      "code-tabs-client.tsx",
+      "faq-section.tsx",
+      "cta-section.tsx",
+    ]) {
+      const src = read(file);
+      expect(src).not.toContain("KICKER");
+      expect(src).not.toContain("matrix-kicker");
+      expect(src).not.toContain("matrix-term-bar");
+      expect(src).not.toContain("matrix-caret");
+      expect(src).not.toContain("@matrix:~$");
+      expect(src).not.toContain("font-bold");
+    }
+    expect(existsSync(join(dir, "pricing-section.tsx"))).toBe(false);
   });
 
   test("integration banner: four category cards, no client icon wall", () => {

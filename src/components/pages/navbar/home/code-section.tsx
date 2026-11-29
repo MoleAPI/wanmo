@@ -41,49 +41,44 @@ export async function CodeSection() {
   });
 
   return (
-    <section className="matrix-rule relative z-10 py-12 lg:py-16">
-      <div className="mx-auto grid max-w-[1280px] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+    <section className="relative z-10 py-16 lg:py-24">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <div className="space-y-6 lg:col-span-5">
-          <div className="space-y-2">
-            <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
-              {t("HOME.HOW_IT_WORKS.LABEL")}
+          <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
+            {t("HOME.HOW_IT_WORKS.TITLE")}{" "}
+            <span className="text-(--wm-text-secondary)">
+              {t("HOME.HOW_IT_WORKS.SUBTITLE")}
             </span>
-            <h2 className="font-display text-foreground text-2xl leading-[1.15] font-bold tracking-tight sm:text-3xl">
-              {t("HOME.HOW_IT_WORKS.TITLE")}{" "}
-              <span className="text-(--wm-text-secondary)">
-                {t("HOME.HOW_IT_WORKS.SUBTITLE")}
-              </span>
-            </h2>
-          </div>
+          </h2>
 
           <ol className="space-y-4">
             <li className="flex gap-4">
               <StepNumber n={1} />
               <div className="min-w-0 space-y-1.5">
-                <h3 className="font-display text-foreground text-base font-bold">
+                <h3 className="font-display text-foreground text-base font-semibold">
                   {t("HOME.QUICKSTART.STEP1_TITLE")}
                 </h3>
-                <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+                <p className="text-sm text-(--wm-text-secondary)">
                   {t("HOME.QUICKSTART.STEP1_DESC", APP_VALUES)}
                 </p>
                 <GetStartedLink
                   translationKey="HOME.QUICKSTART.STEP1_CTA"
                   icon={<Icon name="key" className="h-3.5 w-3.5" />}
-                  className="matrix-link inline-flex items-center gap-1.5 font-mono text-xs font-semibold"
+                  className="matrix-link inline-flex items-center gap-1.5 text-sm font-medium"
                 />
               </div>
             </li>
             <li className="flex gap-4">
               <StepNumber n={2} />
               <div className="min-w-0 space-y-1.5">
-                <h3 className="font-display text-foreground text-base font-bold">
+                <h3 className="font-display text-foreground text-base font-semibold">
                   {t("HOME.QUICKSTART.STEP2_TITLE", APP_VALUES)}
                 </h3>
-                <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+                <p className="text-sm text-(--wm-text-secondary)">
                   {t("HOME.QUICKSTART.STEP2_DESC")}
                 </p>
-                <div className="matrix-hud-card flex items-center justify-between gap-2 px-3 py-2">
-                  <span className="min-w-0 truncate font-mono text-xs">
+                <div className="border-border bg-card flex items-center justify-between gap-2 rounded-md border px-3 py-2">
+                  <span className="min-w-0 truncate font-mono text-sm">
                     <span className="text-muted-foreground">
                       {t("HOME.QUICKSTART.BASE_URL_LABEL")}{" "}
                     </span>
@@ -100,27 +95,27 @@ export async function CodeSection() {
             <li className="flex gap-4">
               <StepNumber n={3} />
               <div className="min-w-0 space-y-1.5">
-                <h3 className="font-display text-foreground text-base font-bold">
+                <h3 className="font-display text-foreground text-base font-semibold">
                   {t("HOME.QUICKSTART.STEP3_TITLE")}
                 </h3>
-                <p className="font-sans text-sm leading-relaxed text-(--wm-text-secondary)">
+                <p className="text-sm text-(--wm-text-secondary)">
                   {t("HOME.QUICKSTART.STEP3_DESC")}
                 </p>
               </div>
             </li>
           </ol>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-5 text-sm font-medium">
             <Link
               href="/docs/integrations"
-              className="matrix-link inline-flex items-center gap-1.5 font-bold tracking-wider uppercase"
+              className="matrix-link inline-flex items-center gap-1.5"
             >
               <span>{t("HOME.CODE.READ_DOCS")}</span>
               <Icon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/chat"
-              className="matrix-link inline-flex items-center gap-1.5 font-bold tracking-wider uppercase"
+              className="matrix-link inline-flex items-center gap-1.5"
             >
               <Icon name="message-circle" className="h-3.5 w-3.5" />
               <span>{t("HOME.CODE.NO_CODE_CHAT_LINK")}</span>
@@ -140,7 +135,7 @@ function StepNumber(props: { n: number }) {
   return (
     <span
       aria-hidden
-      className="border-primary/40 bg-primary/10 matrix-ink flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border font-mono text-sm font-bold"
+      className="bg-primary/10 matrix-ink flex size-8 shrink-0 items-center justify-center rounded-md font-mono text-sm font-semibold"
     >
       {props.n}
     </span>

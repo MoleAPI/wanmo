@@ -34,44 +34,37 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "Semua model.",
-      "SUBTITLE": "Pasang satu kunci di Claude Code, Codex, atau kode produksi. {modelCount}+ model, protokol native, routing real-time — diteruskan apa adanya, tanpa diutak-atik.",
+      "SUBTITLE": "Satu key untuk <product></product> dan kode produksi Anda.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
       "TITLE_END": "Satu rute.",
-      "SUBTITLE_COLD": "Pasang satu kunci di Claude Code, Codex, atau kode produksi. Protokol native, routing real-time — diteruskan apa adanya, tanpa diutak-atik.",
       "CTA_WORKSPACE": "Coba online",
-      "VALUE": {
-        "CATALOG": {
-          "TITLE": "Katalog lengkap",
-          "DESC": "{modelCount}+ model terdepan · 3 protokol native",
-          "DESC_COLD": "Semua model terdepan · 3 protokol native"
-        },
-        "PURE": {
-          "TITLE": "Pass-through murni",
-          "DESC": "Respons utuh · nol manipulasi"
-        },
-        "FAILOVER": {
-          "TITLE": "Failover bawaan",
-          "DESC": "Routing otomatis lintas upstream"
-        }
+      "PILLARS": {
+        "MODELS": "<b>{modelCount}+ model</b>, protokol native",
+        "MODELS_COLD": "<b>Model terdepan</b>, protokol native",
+        "PASSTHROUGH": "<b>Pass-through murni</b>, tanpa diubah",
+        "FAILOVER": "<b>Failover otomatis</b> lintas upstream"
       }
     },
     "QUICK_CONNECT": {
       "TITLE": "Koneksi cepat",
-      "TAB_AGENT": "Kirim ke AI Anda",
+      "TAB_AI": "Kirim ke AI",
       "TAB_CLI": "CLI / SDK",
-      "PROMPT": "Baca {siteUrl}/llms.txt lalu konfigurasikan {appName} sebagai penyedia API AI saya menggunakan API key saya."
+      "PROMPT": "Baca {siteUrl}/llms.txt lalu konfigurasikan {appName} sebagai penyedia API AI saya menggunakan API key saya.",
+      "COPY": "Salin",
+      "COPIED": "Disalin"
     },
     "STATS": {
       "MODELS": "Model",
       "PROVIDERS": "Penyedia",
+      "PROTOCOLS": "Protokol native",
       "FREE": "Gratis",
       "PAID": "Berbayar",
       "PANEL": {
         "TOKENS_SERVED": "Token Dilayani",
         "REQUESTS": "Permintaan",
         "TOKENS_MIN": "Token / mnt",
-        "LIVE": "Langsung"
+        "STATUS_LABEL": "Lihat status layanan"
       }
     },
     "TICKER": {
@@ -81,43 +74,35 @@
     "INTEGRATION": {
       "VIEW_GUIDE": "Lihat Panduan",
       "CLAUDE_CODE": {
-        "BADGE": "Anthropic API",
-        "TITLE": "Bekerja dengan Claude Code",
-        "DESCRIPTION": "Gunakan {appName} sebagai backend Anthropic API Anda. Atur dua variabel lingkungan dan akses semua model dari Claude Code."
+        "TITLE": "Claude Code",
+        "DESCRIPTION": "Atur dua variabel lingkungan, semua model langsung jalan."
       },
       "CODEX": {
-        "BADGE": "OpenAI API",
-        "TITLE": "Bekerja dengan Codex CLI",
+        "TITLE": "Codex CLI",
         "DESCRIPTION": "Gunakan {appName} sebagai backend OpenAI API Anda. Sepenuhnya kompatibel dengan OpenAI SDK dan Codex CLI."
       },
       "GEMINI_CLI": {
-        "BADGE": "Gemini API",
-        "TITLE": "Bekerja dengan Gemini CLI",
+        "TITLE": "Gemini CLI",
         "DESCRIPTION": "Gunakan {appName} sebagai backend Gemini API Anda. Akses semua model melalui Gemini CLI."
       },
       "OPENCLAW": {
-        "BADGE": "OpenAI API",
-        "TITLE": "Bekerja dengan OpenClaw",
+        "TITLE": "OpenClaw",
         "DESCRIPTION": "Gunakan {appName} sebagai penyedia model untuk agen OpenClaw Anda. Konfigurasi sekali, akses setiap model."
       },
       "SILLYTAVERN": {
-        "BADGE": "Obrolan karakter",
-        "TITLE": "Bekerja dengan SillyTavern",
+        "TITLE": "SillyTavern",
         "DESCRIPTION": "Pasang {appName} ke sumber Custom OpenAI-kompatibel SillyTavern. Tempel base URL, pilih model, chat."
       },
       "JANITOR_AI": {
-        "BADGE": "Obrolan karakter",
-        "TITLE": "Berfungsi dengan klien obrolan AI populer",
+        "TITLE": "Klien obrolan AI",
         "DESCRIPTION": "Tambahkan {appName} sebagai proxy kustom di klien obrolan apa pun yang kompatibel dengan OpenAI. URL lengkap plus kunci API, simpan, segarkan, jalan."
       },
       "RISUAI": {
-        "BADGE": "Obrolan karakter",
-        "TITLE": "Bekerja dengan RisuAI",
+        "TITLE": "RisuAI",
         "DESCRIPTION": "Gunakan {appName} sebagai endpoint Custom Models RisuAI. Hapus centang autofill, tempel URL, muat model apa pun."
       },
       "CHUB": {
-        "BADGE": "Obrolan karakter",
-        "TITLE": "Berfungsi dengan klien obrolan karakter",
+        "TITLE": "Klien obrolan karakter",
         "DESCRIPTION": "Hubungkan {appName} sebagai reverse proxy pihak pertama di klien obrolan karakter favorit Anda. Satu URL, satu kunci, semua model."
       },
       "PICK_TITLE": "Pilih klien yang benar-benar Anda gunakan.",
@@ -244,16 +229,14 @@
       "CAP_VERIFY": "VERIFY"
     },
     "AGENT_PROMPT": {
-      "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
-      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "DESC": "Tempel ke agen coding Anda. Agen membaca /llms.txt dan menyiapkan semuanya.",
       "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
       "CTA_COPY": "Copy Agent Prompt",
       "CTA_VIEW": "Inspect /llms.txt"
     },
     "TRUST_ARCH": {
-      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
-      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "TITLE": "Keandalan yang bisa Anda verifikasi",
       "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
       "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
       "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
@@ -267,11 +250,9 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides",
-      "WORKS_WITH": "Kompatibel dengan"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "KICKER": "// AI WORKSPACE",
       "TITLE": "One workspace. Every model. Your agents.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
@@ -432,7 +413,7 @@
     "SEARCH_PLACEHOLDER": "Cari model...",
     "MODEL_COUNT": "model",
     "EMPTY": "Tidak ada model yang cocok dengan pencarian Anda.",
-    "EMPTY_FILTERED": "{count} filter aktif, menyembunyikan semua model.",
+    "EMPTY_FILTERED": "Tidak ada model yang cocok dengan filter saat ini",
     "OPEN_IN_CHAT": "Chat",
     "VIEW_DETAILS": "Lihat detail",
     "CAPABILITY": {
@@ -592,7 +573,8 @@
       "TAG_SPEECH_TO_TEXT": "Ucapan ke teks",
       "TAG_TEXT_TO_SPEECH": "Teks ke ucapan",
       "TAG_NATIVE_AUDIO": "Audio native"
-    }
+    },
+    "CLEAR_FILTERS": "Hapus filter"
   },
   "RANKINGS": {
     "META": {
@@ -1598,7 +1580,10 @@
     "LIVE_TPS": "Token per detik",
     "LIVE_PROVIDERS": "Penyedia",
     "OWN_PURPOSE_OBJECT_OK": "Jika Anda mengajukan keberatan, model ini tetap berfungsi: permintaan Anda hanya dikirim ke penyedia yang menggunakan input Anda semata untuk menjawabnya ({count} penyedianya).",
-    "OWN_PURPOSE_OBJECT_BLOCKED": "Jika Anda mengajukan keberatan, model ini tidak tersedia untuk Anda, karena semua penyedianya menggunakan input untuk tujuan mereka sendiri."
+    "OWN_PURPOSE_OBJECT_BLOCKED": "Jika Anda mengajukan keberatan, model ini tidak tersedia untuk Anda, karena semua penyedianya menggunakan input untuk tujuan mereka sendiri.",
+    "PER_MILLION_IN_OUT_UNIT": "/ 1 jt token (masuk / keluar)",
+    "BILLING_LABEL": "Penagihan",
+    "BILLING_METHOD": "{method, select, image {Harga tetap per gambar yang dihasilkan} second {Harga tetap per detik video yang dihasilkan} request {Harga tetap per permintaan} tokens_image {Ditagih per token: gambar yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_video {Ditagih per token: video yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_audio {Ditagih per token: audio dihitung sebagai token, harga per 1 jt token} other {Ditagih per token masukan dan keluaran, harga per 1 jt token}}"
   },
   "PRICING": {
     "FEATURE": {
@@ -1607,27 +1592,28 @@
       "FREE_WAIT_NOTE": "Ini menghapus batas dari kami, bukan dari penyedia. Model gratis berjalan di kuota gratis bersama, jadi tetap bisa sibuk, lambat, atau gagal; untuk keandalan gunakan model berbayar."
     },
     "CARD": {
-      "POPULAR": "Most popular",
-      "PER_MONTH": " · bln",
+      "POPULAR": "Populer",
+      "PER_MONTH": "/bln",
       "PERIOD_DAY": "hari",
       "PERIOD_WEEK": "minggu",
       "PERIOD_MONTH": "bulan",
-      "PER_YEAR": " · yr",
-      "CREDIT_LINE": "{credit} plan credit / mo",
+      "PER_YEAR": "/thn",
+      "CREDIT_LINE": "{credit} kredit per bulan{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "FOOT_REFILL": "Refills every {period}",
-      "FOOT_ROLLOVER": "unused plan credit doesn't roll over",
-      "FOOT_OVERFLOW": "overflow to balance"
+      "CREDIT_SENTENCE": "{refill} kredit setiap {period}, total {credit} per bulan{mult, select, none {} other { ({mult}×)}}",
+      "RULE_NO_ROLLOVER": "Tidak diakumulasi",
+      "RULE_OVERFLOW": "Kelebihan dari saldo",
+      "RULE_FAILED_FREE": "$0 untuk panggilan gagal"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
       "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and one public price per model. Failed calls cost $0.",
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
-    "TITLE": "Plans for teams that ship.",
-    "SUBTITLE": "One plan credit. Overflow to balance. Never cut off.",
+    "TITLE": "Bayar sesuai pemakaian, atau berlangganan",
+    "SUBTITLE": "Satu saldo untuk semua model. Panggilan gagal $0.",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
@@ -1648,9 +1634,7 @@
       "TITLE": "Pricing & Billing FAQ"
     },
     "TOPUP": {
-      "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
-      "DESC": "Tambah kredit, gunakan model apa pun.",
       "FOOTNOTE": "Kredit bayar sesuai pemakaian tidak pernah hangus.",
       "POINT_NEVER_EXPIRE": "Saldo tidak pernah kedaluwarsa",
       "POINT_USAGE": "Bayar hanya sesuai pemakaian",
@@ -1659,7 +1643,6 @@
       "SIGN_IN": "Masuk untuk isi saldo",
       "GO_BILLING": "Buka halaman tagihan"
     },
-    "DISCORD": "Butuh paket khusus? Tanya di Discord",
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
@@ -1707,7 +1690,6 @@
       "CTA": "Start {name}"
     },
     "BILLING_FLOW": {
-      "KICKER": "// HOW BILLING WORKS",
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
@@ -1715,7 +1697,18 @@
       "N3_TITLE": "Never cut off",
       "N3_DESC": "Overflow is automatic",
       "ARROW": "used up",
-      "PREFERENCE": "Billing preference"
+      "PREFERENCE": "Billing preference",
+      "TITLE": "Cara penagihan"
+    },
+    "TRACKS": {
+      "LABEL": "Cara bayar",
+      "PAYG_TITLE": "Bayar sesuai pemakaian",
+      "PAYG_RULE": "Saldo tidak pernah kedaluwarsa · Tanpa biaya bulanan · Ditagih sesuai pemakaian nyata",
+      "PAYG_CTA": "Isi saldo",
+      "SUB_TITLE": "Langganan",
+      "SUB_ANCHORS": "{list} kredit per bulan",
+      "SUB_RULE": "{period, select, daily {Diisi ulang setiap hari} weekly {Diisi ulang setiap minggu} monthly {Diisi ulang setiap bulan} other {Diisi ulang berkala}} · Tidak diakumulasi",
+      "SUB_CTA": "Bandingkan paket"
     }
   },
   "DOCS_INDEX": {
@@ -7270,16 +7263,12 @@
     "FAQ_BEST_FOR_Q": "What is {name} good for?",
     "FAQ_BEST_FOR_A": "Based on its listed capabilities, {name} fits: {uses}. Try it in {appName} Chat with your own prompts.",
     "FAQ_LIMITS_Q": "What are the context and output limits of {name}?",
-    "FAQ_LIMITS_UNKNOWN_A": "The catalog does not list a context window or output cap for {name}. Limits follow the upstream provider; a request over them returns an error.",
     "FAQ_BILLING_Q": "How is {name} billed, and does it support prompt caching?",
     "FAQ_BILLING_FREE_A": "{name} costs $0 on {appName}.",
     "FAQ_CACHE_YES": "Prompt caching is supported, so repeated prompt prefixes bill at the cheaper cached rate shown in the price table.",
-    "FAQ_CACHE_NO": "The catalog does not list prompt caching for {name}, so every input token bills at the input rate.",
     "FAQ_STREAM_TOOLS_Q": "Does {name} support streaming and function calling?",
     "FAQ_STREAM_YES": "Streaming is supported: set stream to true to receive the reply as server-sent events.",
-    "FAQ_STREAM_UNLISTED": "The catalog does not mark {name} as natively streaming.",
     "FAQ_TOOLS_YES": "Function calling is supported: pass your tools as JSON Schema in the tools parameter.",
-    "FAQ_TOOLS_UNLISTED": "Function calling is not listed for {name}.",
     "FAQ_SDK_Q": "Which SDKs work with {name}?",
     "FAQ_SDK_A": "Any OpenAI SDK works: set the base URL to {baseUrl}, pass model \"{name}\" and use your {appName} key as the Bearer token.{anthropic, select, yes { Claude models also work with the Anthropic SDK and Claude Code on the root host {host}.} other {}}",
     "USE_CASE": {

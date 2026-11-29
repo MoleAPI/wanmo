@@ -1,47 +1,52 @@
 "use client";
 
-import { COLD_START_MIN_MODELS } from "@/components/pages/navbar/home/hero-subtitle";
+import { Icon } from "@/components/ui/icon";
 import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+
+/** Below this the catalog is cold-starting, so the first anchor drops the
+ *  count. */
+export const COLD_START_MIN_MODELS = 10;
+
+/** The lead phrase of each anchor is the `<b>` tag in its message. */
+const lead = (chunks: ReactNode) => (
+  <span className="text-foreground font-semibold">{chunks}</span>
+);
 
 /**
- * "Why Wanmo" in one row: three anchors, each a bold claim plus one line.
- * No icons, no prose, semantic tokens only.
+ * Charter 4.3: three hard facts, each a check, a bold lead phrase and a few
+ * plain words. Stacked on mobile, one row with 1px dividers from `md`.
  */
 export function HeroValueStrip() {
   const t = useTranslations();
   const modelCount = usePricingCountsQuery().data?.models ?? 0;
-  const catalogDesc =
-    modelCount >= COLD_START_MIN_MODELS
-      ? t("HOME.HERO.VALUE.CATALOG.DESC", { modelCount: String(modelCount) })
-      : t("HOME.HERO.VALUE.CATALOG.DESC_COLD");
 
   const anchors = [
-    { title: t("HOME.HERO.VALUE.CATALOG.TITLE"), desc: catalogDesc },
-    {
-      title: t("HOME.HERO.VALUE.PURE.TITLE"),
-      desc: t("HOME.HERO.VALUE.PURE.DESC"),
-    },
-    {
-      title: t("HOME.HERO.VALUE.FAILOVER.TITLE"),
-      desc: t("HOME.HERO.VALUE.FAILOVER.DESC"),
-    },
+    modelCount >= COLD_START_MIN_MODELS
+      ? t.rich("HOME.HERO.PILLARS.MODELS", {
+          modelCount: String(modelCount),
+          b: lead,
+        })
+      : t.rich("HOME.HERO.PILLARS.MODELS_COLD", { b: lead }),
+    t.rich("HOME.HERO.PILLARS.PASSTHROUGH", { b: lead }),
+    t.rich("HOME.HERO.PILLARS.FAILOVER", { b: lead }),
   ];
 
   return (
-    <ul className="border-border grid max-w-xl grid-cols-1 gap-3 border-t pt-4 sm:grid-cols-3 sm:gap-0">
-      {anchors.map((a, i) => (
+    <ul className="mt-8 flex flex-col gap-2 text-base text-(--wm-text-secondary) md:flex-row md:flex-wrap md:items-center md:gap-y-2">
+      {anchors.map((anchor, i) => (
         <li
           key={i}
-          className="border-border min-w-0 sm:border-l sm:px-4 sm:first:border-l-0 sm:first:pl-0"
+          suppressHydrationWarning
+          className="border-border flex items-start gap-2 md:items-center md:border-l md:px-6 md:whitespace-nowrap md:first:border-l-0 md:first:pl-0"
         >
-          <p className="text-foreground text-sm font-semibold">{a.title}</p>
-          <p
-            suppressHydrationWarning
-            className="mt-0.5 text-xs leading-snug text-(--wm-text-secondary)"
-          >
-            {a.desc}
-          </p>
+          <Icon
+            name="check"
+            className="mt-1 size-4 shrink-0 text-(--mx-accent) md:mt-0"
+            aria-hidden
+          />
+          <span>{anchor}</span>
         </li>
       ))}
     </ul>

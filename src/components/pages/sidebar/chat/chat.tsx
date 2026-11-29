@@ -18,6 +18,7 @@ import {
   CharacterBackground,
   NeedsTokenGate,
 } from "./chat-elements";
+import { pickRequestedModel } from "./model-from-url";
 
 type ChatProps = {
   convId?: string;
@@ -31,8 +32,8 @@ function useModelFromUrl() {
   const [requested, setRequested] = useQueryState("model");
   useEffect(() => {
     if (!catalog || !requested) return;
-    if (catalog.some((m) => m.model_name === requested))
-      setChatModel(requested);
+    const model = pickRequestedModel(requested, catalog);
+    if (model) setChatModel(model);
     void setRequested(null);
   }, [catalog, requested, setChatModel, setRequested]);
 }

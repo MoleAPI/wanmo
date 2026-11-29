@@ -24,14 +24,14 @@ export function BillingFlow() {
   const t = useTranslations();
 
   return (
-    <div className="mb-12">
+    <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
-          {t("PRICING.BILLING_FLOW.KICKER")}
-        </span>
+        <h3 className="text-foreground text-lg font-semibold">
+          {t("PRICING.BILLING_FLOW.TITLE")}
+        </h3>
         <Link
           href="/billing"
-          className="matrix-link inline-flex items-center gap-1 font-mono text-xs"
+          className="matrix-link inline-flex items-center gap-1 text-sm"
         >
           {t("PRICING.BILLING_FLOW.PREFERENCE")}
           <Icon name="arrow-right" className="h-3.5 w-3.5" />
@@ -43,7 +43,7 @@ export function BillingFlow() {
             {i > 0 && (
               <div
                 aria-hidden
-                className="text-muted-foreground flex items-center justify-center gap-1.5 font-mono text-[10px] tracking-wider uppercase md:flex-col md:px-1"
+                className="text-muted-foreground flex items-center justify-center gap-1.5 text-sm md:flex-col md:px-1"
               >
                 {i === 1 ? (
                   <span>{t("PRICING.BILLING_FLOW.ARROW")}</span>
@@ -61,11 +61,11 @@ export function BillingFlow() {
                 </svg>
               </div>
             )}
-            <div className="border-border bg-card/80 rounded-[2px] border px-4 py-3">
-              <div className="text-foreground font-mono text-sm font-semibold">
+            <div className="border-border bg-card rounded-lg border px-4 py-3">
+              <div className="text-foreground text-base font-semibold">
                 {t(node.title)}
               </div>
-              <div className="mt-0.5 font-sans text-xs text-(--wm-text-secondary)">
+              <div className="mt-0.5 text-sm text-(--wm-text-secondary)">
                 {t(node.desc)}
               </div>
             </div>

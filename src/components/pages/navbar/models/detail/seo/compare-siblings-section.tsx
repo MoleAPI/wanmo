@@ -59,7 +59,7 @@ export async function CompareSiblingsSection(props: {
       </SeoHeading>
       <div className="border-border overflow-x-auto rounded-md border">
         <table className="w-full min-w-[680px] text-sm">
-          <thead className="bg-muted/30 text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+          <thead className="bg-muted/30 text-muted-foreground text-xs">
             <tr>
               <th className={TH}>{t("MODEL_SEO.COL_MODEL")}</th>
               <th className={TH}>{t("MODEL_SEO.COL_CONTEXT")}</th>
@@ -141,7 +141,7 @@ export async function CompareSiblingsSection(props: {
           </tbody>
         </table>
       </div>
-      <p className="text-muted-foreground mt-2 font-mono text-[11px]">
+      <p className="text-muted-foreground mt-2 font-mono text-sm">
         {t("MODEL_SEO.COMPARE_UNIT_NOTE")}
       </p>
     </section>

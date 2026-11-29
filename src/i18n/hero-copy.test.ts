@@ -25,7 +25,6 @@ const hero = (locale: string) => {
     line1: map.get("HOME.HERO.TITLE_LINE1") ?? "",
     end: map.get("HOME.HERO.TITLE_END") ?? "",
     subtitle: map.get("HOME.HERO.SUBTITLE") ?? "",
-    cold: map.get("HOME.HERO.SUBTITLE_COLD") ?? "",
     map,
   };
 };
@@ -45,29 +44,40 @@ describe("18-locale parity", () => {
     });
 });
 
-describe("hero copy (Option 3)", () => {
+/** Formats a message, rendering rich tags as `[tag:chunks]`. */
+const format = (
+  message: string,
+  locale: string,
+  values: Record<string, string> = {},
+) =>
+  ([] as unknown[])
+    .concat(
+      new IntlMessageFormat(message, locale).format<string>({
+        ...values,
+        product: () => "[product]",
+        b: (chunks) => `[b:${([] as unknown[]).concat(chunks).join("")}]`,
+      }),
+    )
+    .join("");
+
+describe("hero copy (charter 9)", () => {
   test("source copy is locked for en and zh-CN", () => {
     expect(`${EN.line1} ${EN.end}`).toBe("Every model. One route.");
     expect(EN.subtitle).toBe(
-      "Drop one key into Claude Code, Codex, or production code. {modelCount}+ models, native protocols, live routing—pure pass-through, zero tampering.",
-    );
-    expect(EN.cold).toBe(
-      "Drop one key into Claude Code, Codex, or production code. Native protocols, live routing—pure pass-through, zero tampering.",
+      "One key for <product></product> and your production code.",
     );
     const zh = hero("zh-CN");
     expect(`${zh.line1}${zh.end}`).toBe("万模归一，一路直达。");
     expect(zh.subtitle).toBe(
-      "把一把 Key 填进 Claude Code、Codex 或生产代码。{modelCount}+ 模型，原生协议，实时路由——原样转发，不加一滴水。",
-    );
-    expect(zh.cold).toBe(
-      "把一把 Key 填进 Claude Code、Codex 或生产代码。原生协议，实时路由——原样转发，不加一滴水。",
+      "一把 Key，接入 <product></product> 和你的生产代码。",
     );
   });
 
-  test("the rotating title key and home plans keys are gone everywhere", () => {
+  test("the rotating title key, cold subtitle and home plans keys are gone everywhere", () => {
     for (const locale of LOCALES) {
       const { map } = hero(locale);
       expect(map.has("HOME.HERO.TITLE_ROTATE")).toBe(false);
+      expect(map.has("HOME.HERO.SUBTITLE_COLD")).toBe(false);
       expect([...map.keys()].some((k) => k.startsWith("HOME.PLANS."))).toBe(
         false,
       );
@@ -75,21 +85,19 @@ describe("hero copy (Option 3)", () => {
   });
 
   for (const locale of LOCALES)
-    test(`${locale}: native hero with Codex, no Cursor, valid ICU`, () => {
+    test(`${locale}: native hero with the product slot, valid ICU`, () => {
       const h = hero(locale);
-      for (const text of [h.line1, h.end, h.subtitle, h.cold]) {
+      for (const text of [h.line1, h.end, h.subtitle]) {
         expect(text.trim().length).toBeGreaterThan(0);
         expect(text).not.toContain("Cursor");
-        expect(() =>
-          new IntlMessageFormat(text, locale).format({ modelCount: "300" }),
-        ).not.toThrow();
+        expect(text).not.toContain("—");
+        expect(() => format(text, locale)).not.toThrow();
       }
-      for (const text of [h.subtitle, h.cold]) {
-        expect(text).toContain("Codex");
-        expect(text).toContain("Claude Code");
-      }
-      expect(h.subtitle).toContain("{modelCount}");
-      expect(h.cold).not.toContain("{modelCount}");
+      // The rotator renders into the one <product> slot; no hard-coded names.
+      expect(h.subtitle.match(/<product><\/product>/g) ?? []).toHaveLength(1);
+      expect(format(h.subtitle, locale)).toContain("[product]");
+      expect(h.subtitle).not.toContain("Claude Code");
+      expect(h.subtitle).not.toContain("{modelCount}");
       // Localized, not an English fallback.
       if (locale !== "en") {
         expect(h.subtitle).not.toBe(EN.subtitle);
@@ -140,35 +148,68 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
     }
   });
 
-  test("the three anchors are locked for en and zh-CN", () => {
+  test("the three anchors and Quick Connect copy are locked for en and zh-CN", () => {
     const en = hero("en").map;
-    expect(en.get("HOME.HERO.VALUE.CATALOG.TITLE")).toBe("Full Catalog");
-    expect(en.get("HOME.HERO.VALUE.CATALOG.DESC")).toBe(
-      "{modelCount}+ frontier models · 3 native protocols",
+    expect(en.get("HOME.HERO.PILLARS.MODELS")).toBe(
+      "<b>{modelCount}+ models</b>, native protocols",
     );
-    expect(en.get("HOME.HERO.VALUE.PURE.TITLE")).toBe("Pure Pass-Through");
-    expect(en.get("HOME.HERO.VALUE.FAILOVER.TITLE")).toBe("Built-In Failover");
+    expect(en.get("HOME.HERO.PILLARS.MODELS_COLD")).toBe(
+      "<b>Leading models</b>, native protocols",
+    );
+    expect(en.get("HOME.HERO.PILLARS.PASSTHROUGH")).toBe(
+      "<b>Pure pass-through</b>, untouched",
+    );
+    expect(en.get("HOME.QUICK_CONNECT.TAB_AI")).toBe("Send to AI");
+    expect(en.get("HOME.QUICK_CONNECT.PROMPT")).toBe(
+      "Read {siteUrl}/llms.txt and set up {appName} as my model provider with my API key.",
+    );
     const zh = hero("zh-CN").map;
-    expect(zh.get("HOME.HERO.VALUE.CATALOG.TITLE")).toBe("模型全");
-    expect(zh.get("HOME.HERO.VALUE.CATALOG.DESC")).toBe(
-      "{modelCount}+ 前沿模型 · 原生三大协议",
+    expect(zh.get("HOME.HERO.PILLARS.MODELS")).toBe(
+      "<b>{modelCount}+ 模型</b> 三协议原生",
     );
-    expect(zh.get("HOME.HERO.VALUE.CATALOG.DESC_COLD")).toBe(
-      "前沿模型全覆盖 · 原生三大协议",
+    expect(zh.get("HOME.HERO.PILLARS.MODELS_COLD")).toBe(
+      "<b>主流模型</b> 三协议原生",
     );
-    expect(zh.get("HOME.HERO.VALUE.PURE.TITLE")).toBe("不掺水");
-    expect(zh.get("HOME.HERO.VALUE.PURE.DESC")).toBe("原样直通 · 零篡改零降智");
-    expect(zh.get("HOME.HERO.VALUE.FAILOVER.TITLE")).toBe("高稳定");
-    expect(zh.get("HOME.HERO.VALUE.FAILOVER.DESC")).toBe(
-      "多上游自动容灾 · 持续在线",
+    expect(zh.get("HOME.HERO.PILLARS.PASSTHROUGH")).toBe(
+      "<b>原样直通</b> 不改一字",
     );
-    expect(zh.get("HOME.QUICK_CONNECT.TAB_AGENT")).toBe("发给你的 AI");
-    expect(hero("en").map.get("HOME.QUICK_CONNECT.TAB_AGENT")).toBe(
-      "Send to your AI",
+    expect(zh.get("HOME.QUICK_CONNECT.TAB_AI")).toBe("发给 AI");
+    expect(zh.get("HOME.QUICK_CONNECT.PROMPT")).toBe(
+      "阅读 {siteUrl}/llms.txt，用我的 API Key 把 {appName} 配置为模型服务商。",
+    );
+    expect(zh.get("HOME.QUICK_CONNECT.COPY")).toBe("复制");
+    expect(zh.get("HOME.QUICK_CONNECT.COPIED")).toBe("已复制");
+  });
+
+  test("charter 9 replacements land in zh-CN and en", () => {
+    const zh = hero("zh-CN").map;
+    const en = hero("en").map;
+    expect(zh.get("HOME.INTEGRATION.CLAUDE_CODE.TITLE")).toBe("Claude Code");
+    expect(en.get("HOME.INTEGRATION.CLAUDE_CODE.TITLE")).toBe("Claude Code");
+    expect(zh.get("HOME.INTEGRATION.CLAUDE_CODE.DESCRIPTION")).toBe(
+      "设置两个环境变量，全部模型可用。",
+    );
+    expect(en.get("HOME.INTEGRATION.CLAUDE_CODE.DESCRIPTION")).toBe(
+      "Set two env vars. Every model works.",
+    );
+    expect(zh.get("HOME.TRUST_ARCH.TITLE")).toBe("可以自己验证的稳定性");
+    expect(en.get("HOME.TRUST_ARCH.TITLE")).toBe("Reliability you can verify");
+    expect(zh.get("HOME.AGENT_PROMPT.DESC")).toBe(
+      "复制给你的编程 Agent，它会读取 /llms.txt 完成配置。",
+    );
+    expect(en.get("HOME.AGENT_PROMPT.DESC")).toBe(
+      "Paste it into your coding agent. It reads /llms.txt and sets everything up.",
     );
   });
 
-  test("the dropped badge, endpoint and indicator keys are gone everywhere", () => {
+  test("zh-CN and zh-TW marketing copy says 你, never 您", () => {
+    for (const locale of ["zh-CN", "zh-TW"])
+      for (const [key, message] of hero(locale).map)
+        if (/^(HOME|NAV|FOOTER)\./.test(key))
+          expect(message).not.toContain("您");
+  });
+
+  test("the dropped badge, endpoint, indicator, kicker and label keys are gone everywhere", () => {
     for (const locale of LOCALES) {
       const keys = [...hero(locale).map.keys()];
       for (const gone of [
@@ -176,11 +217,19 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
         "HOME.HERO.ENDPOINT_LABEL",
         "HOME.HERO.ENDPOINT_HINT",
         "HOME.HERO.CTA_SECONDARY",
+        "HOME.QUICK_CONNECT.TAB_AGENT",
+        "HOME.STATS.PANEL.LIVE",
+        "HOME.CLIENTS.WORKS_WITH",
       ])
         expect(keys).not.toContain(gone);
-      expect(keys.some((k) => k.startsWith("HOME.STATS.INDICATOR."))).toBe(
-        false,
-      );
+      for (const prefix of ["HOME.STATS.INDICATOR.", "HOME.HERO.VALUE."])
+        expect(keys.some((k) => k.startsWith(prefix))).toBe(false);
+      expect(
+        keys.filter((k) => /^(HOME|NAV|FOOTER)\..*\.KICKER$/.test(k)),
+      ).toEqual([]);
+      expect(
+        keys.filter((k) => /^HOME\.INTEGRATION\.\w+\.BADGE$/.test(k)),
+      ).toEqual([]);
     }
   });
 
@@ -197,14 +246,22 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
         }),
       ).toContain("https://wanmo.ai/llms.txt");
       expect(map.get("HOME.QUICK_CONNECT.TAB_CLI")).toBe("CLI / SDK");
-      expect(map.get("HOME.HERO.VALUE.CATALOG.DESC")).toContain("{modelCount}");
-      expect(map.get("HOME.HERO.VALUE.CATALOG.DESC_COLD")).not.toContain(
+      expect(map.get("HOME.HERO.PILLARS.MODELS")).toContain("{modelCount}");
+      expect(map.get("HOME.HERO.PILLARS.MODELS_COLD")).not.toContain(
         "{modelCount}",
       );
+      // Every anchor has exactly one bold lead phrase.
+      for (const leaf of ["MODELS", "MODELS_COLD", "PASSTHROUGH", "FAILOVER"]) {
+        const text = map.get(`HOME.HERO.PILLARS.${leaf}`) ?? "";
+        expect(text.match(/<b>/g) ?? []).toHaveLength(1);
+        expect(
+          format(text, locale, { modelCount: "300" }).startsWith("[b:"),
+        ).toBe(true);
+      }
       for (const [key, message] of map) {
         if (
           ![
-            "HOME.HERO.VALUE.",
+            "HOME.HERO.PILLARS.",
             "HOME.QUICK_CONNECT.",
             "DOCS.DSH.",
             "DOCS.WORKBUDDY.",
@@ -213,7 +270,7 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
           continue;
         expect(message.trim().length).toBeGreaterThan(0);
         expect(() =>
-          new IntlMessageFormat(message, locale).format({
+          format(message, locale, {
             appName: "Wanmo",
             siteUrl: "https://wanmo.ai",
             modelCount: "300",

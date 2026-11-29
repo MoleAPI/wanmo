@@ -28,7 +28,7 @@ export async function OfficialReference(props: {
           .join(" / ");
   if (!price) return null;
   return (
-    <p className="text-muted-foreground mt-2 font-mono text-[11px]">
+    <p className="text-muted-foreground mt-2 font-mono text-sm">
       {t("PRICING.COMPARE.OFFICIAL_LIST")}:{" "}
       <span className="text-foreground/80">{price}</span>
       {p.comparisonCheckedAt && (

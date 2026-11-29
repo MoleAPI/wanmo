@@ -1,4 +1,8 @@
-import { EMPTY_METADATA, fixedPriceUnitLabel } from "@/lib/api/model-modality";
+import {
+  billingMethod,
+  EMPTY_METADATA,
+  fixedPriceUnitLabel,
+} from "@/lib/api/model-modality";
 import { CopyButton } from "@/components/elements/code/copy-button";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { Icon } from "@/components/ui/icon";
@@ -51,6 +55,7 @@ import { WatchModelButton } from "./header/watch-model-button";
 import { CompareSiblingsSection } from "./seo/compare-siblings-section";
 import { HowToCallSection } from "./seo/how-to-call-section";
 import {
+  modelApiTarget,
   modelSeoFaqItems,
   pickSiblingModels,
   SEO_CAPABILITY_LABEL,
@@ -91,7 +96,7 @@ const SEO_COVERED_CAPS: readonly TranslationKey[] = [
 ];
 
 const CTA =
-  "border-border bg-muted/40 hover:bg-muted inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-[10px] tracking-[0.15em] uppercase transition-colors";
+  "matrix-cta-ghost inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors";
 
 // Section order is the SEO spec: hero, pricing, use cases, how to call, why,
 // siblings, performance, FAQ. Every value comes from the catalog row.
@@ -158,7 +163,27 @@ export async function ModelDetail(props: ModelDetailProps) {
       : null,
   ].filter((row) => row !== null);
 
-  const glow = theme.primary ?? "#94a3b8";
+  const glow = theme.primary ?? "var(--muted-foreground)";
+  const apiTarget = modelApiTarget(m);
+  // The headline price with its unit, right in the hero (P0-2). Tiered and
+  // grid models have no single figure, so only the billing line shows.
+  const heroPrice =
+    m.is_tiered || m.grid_pricing
+      ? null
+      : m.is_fixed_price || m.is_free
+        ? m.is_fixed_price
+          ? {
+              value: formatPrice(m.is_free ? 0 : m.fixed_price),
+              unit: t(FIXED_UNIT[fixedPriceUnitLabel(m)]),
+            }
+          : {
+              value: `${formatPrice(0)} / ${formatPrice(0)}`,
+              unit: t("MODEL_PAGE.PER_MILLION_IN_OUT_UNIT"),
+            }
+        : {
+            value: `${formatPrice(m.input_price)} / ${formatPrice(m.output_price)}`,
+            unit: t("MODEL_PAGE.PER_MILLION_IN_OUT_UNIT"),
+          };
   // Rendered twice: above the title on phones, beside it from sm up.
   const actions = (
     <>
@@ -168,12 +193,12 @@ export async function ModelDetail(props: ModelDetailProps) {
         disabled={props.offline}
       />
       <a href="#how-to-call" className={CTA}>
-        <Icon name="code" className="size-3" />
+        <Icon name="code" className="size-4" />
         {t("MODEL_SEO.CTA_CODE")}
       </a>
       {siblings.length > 0 && (
         <a href="#compare-siblings" className={CTA}>
-          <Icon name="chart-column" className="size-3" />
+          <Icon name="chart-column" className="size-4" />
           {t("MODEL_SEO.CTA_COMPARE")}
         </a>
       )}
@@ -214,12 +239,7 @@ export async function ModelDetail(props: ModelDetailProps) {
             <VendorIcon vendor={m.icon ?? m.vendor} size={28} />
           </div>
           <div className="min-w-0">
-            <p
-              className={cn(
-                "font-mono text-[11px] tracking-wider uppercase",
-                theme.text,
-              )}
-            >
+            <p className={cn("text-sm font-medium", theme.text)}>
               {vendorDisplayName(m.vendor)}
             </p>
             <h1 className="text-2xl font-semibold tracking-tight wrap-break-word sm:text-3xl">
@@ -228,7 +248,7 @@ export async function ModelDetail(props: ModelDetailProps) {
           </div>
         </div>
 
-        <dl className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs">
+        <dl className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
           {specs.map((spec) => (
             <div key={spec.label} className="inline-flex items-center gap-1.5">
               <dt>{spec.label}</dt>
@@ -238,7 +258,7 @@ export async function ModelDetail(props: ModelDetailProps) {
           <div className="inline-flex items-center gap-1">
             <dt>{t("MODEL_SEO.SPEC_MODEL_ID")}</dt>
             <dd className="text-foreground/90 flex items-center gap-1">
-              <code className="break-all">{m.model_name}</code>
+              <code className="font-mono break-all">{m.model_name}</code>
               <CopyButton
                 text={m.model_name}
                 className="text-muted-foreground hover:text-foreground flex size-5 shrink-0 items-center justify-center transition-colors"
@@ -252,7 +272,7 @@ export async function ModelDetail(props: ModelDetailProps) {
           {seoCapabilities(m).map((cap) => (
             <li
               key={cap}
-              className="border-primary/30 bg-primary/10 text-foreground inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-[11px]"
+              className="border-border text-foreground inline-flex items-center rounded-sm border px-2 py-0.5 text-sm"
             >
               {t(SEO_CAPABILITY_LABEL[cap])}
             </li>
@@ -266,13 +286,33 @@ export async function ModelDetail(props: ModelDetailProps) {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">{actions}</div>
+        <div className="mt-5">
+          {heroPrice && (
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span className="text-foreground font-mono text-2xl font-semibold tabular-nums">
+                {heroPrice.value}
+              </span>
+              <span className="text-muted-foreground text-sm">
+                {heroPrice.unit}
+              </span>
+            </p>
+          )}
+          <p className="text-muted-foreground mt-1 text-sm">
+            <span className="text-foreground font-medium">
+              {t("MODEL_PAGE.BILLING_LABEL")}
+            </span>{" "}
+            {t("MODEL_PAGE.BILLING_METHOD", { method: billingMethod(m) })} ·{" "}
+            <code className="font-mono">{apiTarget.path}</code>
+          </p>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2">{actions}</div>
 
         {releaseRow.length > 0 && (
-          <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs">
+          <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
             {releaseRow.map((row) => (
               <span key={row.icon} className="inline-flex items-center gap-1.5">
-                <Icon name={row.icon} className="h-3 w-3" />
+                <Icon name={row.icon} className="size-4" />
                 {row.label} {row.value}
               </span>
             ))}
@@ -332,7 +372,7 @@ export async function ModelDetail(props: ModelDetailProps) {
           )}
         </div>
         <OfficialReference model={m} />
-        <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+        <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {contextTag && (
             <span>
               {t("MODEL_PAGE.CONTEXT_WINDOW")}{" "}
@@ -448,12 +488,7 @@ export async function ModelDetail(props: ModelDetailProps) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-medium">{sim.model_name}</div>
-                    <div
-                      className={cn(
-                        "truncate font-mono text-[10px] tracking-wider uppercase",
-                        simTheme.text,
-                      )}
-                    >
+                    <div className={cn("truncate text-sm", simTheme.text)}>
                       {sim.vendor}
                     </div>
                   </div>
@@ -483,21 +518,17 @@ function PriceCell(props: {
   const t = useTranslations();
   const pct = discountPercent(props.value, props.original);
   return (
-    <div className="border-border bg-muted/20 min-w-36 flex-1 rounded-md border px-3 py-2.5">
-      <div className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
-        {props.label}
-      </div>
+    <div className="border-border bg-card min-w-36 flex-1 rounded-lg border px-4 py-3">
+      <div className="text-muted-foreground text-sm">{props.label}</div>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
         <span
           className={cn("font-mono text-lg font-semibold", props.theme.text)}
         >
           {formatPrice(props.value)}
         </span>
-        <span className="text-muted-foreground font-mono text-[11px]">
-          {props.unit}
-        </span>
+        <span className="text-muted-foreground text-sm">{props.unit}</span>
         {pct > 0 && props.original !== null && (
-          <span className="rounded bg-green-500/15 px-1 font-mono text-[10px] text-green-600 dark:text-green-400">
+          <span className="rounded-sm bg-(--wm-discount-bg) px-1.5 text-xs text-(--wm-discount-text)">
             {t("MODELS.TABLE.OFF", { pct })}
           </span>
         )}

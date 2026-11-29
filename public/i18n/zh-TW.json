@@ -34,44 +34,37 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "萬模歸一，",
-      "SUBTITLE": "把一把 Key 填進 Claude Code、Codex 或正式環境程式碼。{modelCount}+ 模型，原生協定，即時路由——原樣轉發，不灌一滴水。",
+      "SUBTITLE": "一把 Key，接入 <product></product> 和你的正式環境程式碼。",
       "CTA_PRIMARY": "取得 API Key",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
       "TITLE_END": "一路直達。",
-      "SUBTITLE_COLD": "把一把 Key 填進 Claude Code、Codex 或正式環境程式碼。原生協定，即時路由——原樣轉發，不灌一滴水。",
       "CTA_WORKSPACE": "線上體驗",
-      "VALUE": {
-        "CATALOG": {
-          "TITLE": "模型全",
-          "DESC": "{modelCount}+ 前沿模型 · 原生三大協定",
-          "DESC_COLD": "前沿模型全覆蓋 · 原生三大協定"
-        },
-        "PURE": {
-          "TITLE": "不摻水",
-          "DESC": "原樣直通 · 零竄改零降智"
-        },
-        "FAILOVER": {
-          "TITLE": "高穩定",
-          "DESC": "多上游自動容災 · 持續在線"
-        }
+      "PILLARS": {
+        "MODELS": "<b>{modelCount}+ 模型</b> 三協定原生",
+        "MODELS_COLD": "<b>主流模型</b> 三協定原生",
+        "PASSTHROUGH": "<b>原樣直通</b> 不改一字",
+        "FAILOVER": "<b>自動容災</b> 多上游切換"
       }
     },
     "QUICK_CONNECT": {
       "TITLE": "一鍵接入",
-      "TAB_AGENT": "發給你的 AI",
+      "TAB_AI": "發給 AI",
       "TAB_CLI": "CLI / SDK",
-      "PROMPT": "閱讀 {siteUrl}/llms.txt，使用我的 API Key 自動幫我配置 {appName} 模型接入。"
+      "PROMPT": "閱讀 {siteUrl}/llms.txt，用我的 API Key 把 {appName} 設定為模型服務商。",
+      "COPY": "複製",
+      "COPIED": "已複製"
     },
     "STATS": {
       "MODELS": "模型",
       "PROVIDERS": "供應商",
+      "PROTOCOLS": "原生協定",
       "FREE": "免費",
       "PAID": "付費",
       "PANEL": {
         "TOKENS_SERVED": "已服務 tokens",
         "REQUESTS": "請求數",
         "TOKENS_MIN": "Tokens／分鐘",
-        "LIVE": "即時"
+        "STATUS_LABEL": "查看服務狀態"
       }
     },
     "TICKER": {
@@ -81,43 +74,35 @@
     "INTEGRATION": {
       "VIEW_GUIDE": "查看指南",
       "CLAUDE_CODE": {
-        "BADGE": "Anthropic API",
-        "TITLE": "支援 Claude Code",
-        "DESCRIPTION": "將 {appName} 作為您的 Anthropic API 後端。設定兩個環境變數即可在 Claude Code 中存取所有模型。"
+        "TITLE": "Claude Code",
+        "DESCRIPTION": "設定兩個環境變數，全部模型可用。"
       },
       "CODEX": {
-        "BADGE": "OpenAI API",
-        "TITLE": "支援 Codex CLI",
-        "DESCRIPTION": "將 {appName} 作為您的 OpenAI API 後端。完全相容 OpenAI SDK 與 Codex CLI。"
+        "TITLE": "Codex CLI",
+        "DESCRIPTION": "將 {appName} 作為你的 OpenAI API 後端，相容 OpenAI SDK 與 Codex CLI。"
       },
       "GEMINI_CLI": {
-        "BADGE": "Gemini API",
-        "TITLE": "支援 Gemini CLI",
-        "DESCRIPTION": "將 {appName} 作為您的 Gemini API 後端。透過 Gemini CLI 存取所有模型。"
+        "TITLE": "Gemini CLI",
+        "DESCRIPTION": "將 {appName} 作為你的 Gemini API 後端。透過 Gemini CLI 存取所有模型。"
       },
       "OPENCLAW": {
-        "BADGE": "OpenAI API",
-        "TITLE": "支援 OpenClaw",
+        "TITLE": "OpenClaw",
         "DESCRIPTION": "將 {appName} 作為 OpenClaw 代理的模型供應商。一次設定，即可存取所有模型。"
       },
       "SILLYTAVERN": {
-        "BADGE": "角色聊天",
-        "TITLE": "相容 SillyTavern",
+        "TITLE": "SillyTavern",
         "DESCRIPTION": "將 {appName} 接入 SillyTavern 的 Custom OpenAI 相容來源。貼上基礎 URL，選擇模型，即可開始聊天。"
       },
       "JANITOR_AI": {
-        "BADGE": "角色聊天",
-        "TITLE": "相容於主流 AI 聊天用戶端",
+        "TITLE": "AI 聊天用戶端",
         "DESCRIPTION": "在任意 OpenAI 相容的聊天用戶端中，將 {appName} 新增為自訂代理。填入完整 URL 和 API 金鑰，儲存、重新整理，即可開始。"
       },
       "RISUAI": {
-        "BADGE": "角色聊天",
-        "TITLE": "相容 RisuAI",
+        "TITLE": "RisuAI",
         "DESCRIPTION": "把 {appName} 當作 RisuAI 的 Custom Models 端點使用。取消勾選自動填入，貼上 URL，載入任意模型。"
       },
       "CHUB": {
-        "BADGE": "角色聊天",
-        "TITLE": "相容於角色聊天用戶端",
+        "TITLE": "角色聊天用戶端",
         "DESCRIPTION": "在你喜愛的角色聊天用戶端中，將 {appName} 連接為第一方反向代理。一個 URL，一把金鑰，所有模型。"
       },
       "PICK_TITLE": "選擇你真正使用的用戶端。",
@@ -244,16 +229,14 @@
       "CAP_VERIFY": "VERIFY"
     },
     "AGENT_PROMPT": {
-      "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
-      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "DESC": "複製給你的程式設計 Agent，它會讀取 /llms.txt 完成設定。",
       "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
       "CTA_COPY": "Copy Agent Prompt",
       "CTA_VIEW": "Inspect /llms.txt"
     },
     "TRUST_ARCH": {
-      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
-      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "TITLE": "可以自己驗證的穩定性",
       "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
       "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
       "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
@@ -267,11 +250,9 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides",
-      "WORKS_WITH": "支援用戶端"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "KICKER": "// AI 工作台",
       "TITLE": "一個工作台，全部模型，你的 Agent。",
       "PILLAR_CHAT": "多模型對話 · 對話中隨時切換",
       "PILLAR_AGENT": "Agent 模式 · 規劃、檢索、執行、交付檔案",
@@ -396,7 +377,7 @@
       "OUTPUT": "輸出",
       "FROM": "起",
       "PER_MILLION": "／每百萬 tokens",
-      "VARIES_TOOLTIP": "顯示的價格為目前最低費率。實際費用依處理您請求的供應商而定。",
+      "VARIES_TOOLTIP": "顯示的價格為目前最低費率。實際費用依處理你請求的供應商而定。",
       "CUSTOM": "自訂計費",
       "TIERED": "階梯計費",
       "CACHE_WRITE": "快取寫入",
@@ -431,8 +412,8 @@
     "SUBTITLE": "每一個模型，一把金鑰。既被建構應用的開發者使用，也被打造角色體驗的創作者使用，兩者價格相同。",
     "SEARCH_PLACEHOLDER": "搜尋模型...",
     "MODEL_COUNT": "個模型",
-    "EMPTY": "沒有模型符合您的搜尋。",
-    "EMPTY_FILTERED": "已啟用 {count} 個篩選條件，隱藏了所有模型。",
+    "EMPTY": "沒有模型符合你的搜尋。",
+    "EMPTY_FILTERED": "目前篩選條件下沒有符合的模型",
     "OPEN_IN_CHAT": "開啟對話",
     "VIEW_DETAILS": "查看詳情",
     "CAPABILITY": {
@@ -592,7 +573,8 @@
       "TAG_SPEECH_TO_TEXT": "語音轉寫",
       "TAG_TEXT_TO_SPEECH": "語音合成",
       "TAG_NATIVE_AUDIO": "原生音訊"
-    }
+    },
+    "CLEAR_FILTERS": "清除篩選"
   },
   "RANKINGS": {
     "META": {
@@ -1517,12 +1499,12 @@
     "CONTEXT_WINDOW": "上下文視窗",
     "CONTEXT_TOKENS": "{count} tokens",
     "ENDPOINTS": "相容端點",
-    "CODE_DESC": "將任何 OpenAI 相容 SDK 指向 {appName}，並以名稱請求模型。請將 YOUR_API_KEY 換成您儀表板上的真實金鑰。",
+    "CODE_DESC": "將任何 OpenAI 相容 SDK 指向 {appName}，並以名稱請求模型。請將 YOUR_API_KEY 換成你儀表板上的真實金鑰。",
     "FAQ_COST_A": "輸入每百萬 tokens 定價 {input}，輸出每百萬 tokens 定價 {output}。計費以 token 為單位，不會湊整到批次大小。",
     "FAQ_COST_FIXED_A": "{name} 採每次請求固定收費 {price}。",
     "FAQ_COST_TIERED_A": "{name} 採用階梯計費：費率依上下文長度或 Token 數量而定。請參考上方的檔位表查看各檔具體費率。",
     "FAQ_COST_GRID_A": "{name} 依請求參數使用價格網格計費。請參見上方的網格以查看確切費率。",
-    "FAQ_CONTEXT_A": "{name} 支援 {context} tokens 的上下文視窗，由您的提示詞與模型回應共用。",
+    "FAQ_CONTEXT_A": "{name} 支援 {context} tokens 的上下文視窗，由你的提示詞與模型回應共用。",
     "SIMILAR_TITLE": "相似模型",
     "AT_CAPACITY_TITLE": "該模型的所有供應商目前都很繁忙",
     "AT_CAPACITY_BODY": "每個上游供應商都已達到速率上限。上限解除後模型會自動恢復，通常在數小時內。請稍後重試，或改用其他模型。",
@@ -1598,7 +1580,10 @@
     "LIVE_TPS": "每秒 token 數",
     "LIVE_PROVIDERS": "供應商",
     "OWN_PURPOSE_OBJECT_OK": "如果你提出反對，此模型仍然可用：你的請求只會傳送給僅將輸入用於回答請求的供應商（共 {count} 家）。",
-    "OWN_PURPOSE_OBJECT_BLOCKED": "如果你提出反對，此模型將無法使用，因為它的所有供應商都會將輸入用於自身目的。"
+    "OWN_PURPOSE_OBJECT_BLOCKED": "如果你提出反對，此模型將無法使用，因為它的所有供應商都會將輸入用於自身目的。",
+    "PER_MILLION_IN_OUT_UNIT": "／ 100 萬 token（輸入 / 輸出）",
+    "BILLING_LABEL": "計費方式",
+    "BILLING_METHOD": "{method, select, image {按張固定計費，每生成一張圖計一次} second {按秒固定計費，依生成影片的時長計} request {按次固定計費，每次請求一個價} tokens_image {按 Token 計費：生成的圖片計入輸出 Token，以每 100 萬 Token 計價} tokens_video {按 Token 計費：生成的影片計入輸出 Token，以每 100 萬 Token 計價} tokens_audio {按 Token 計費：音訊計入 Token，以每 100 萬 Token 計價} other {按輸入與輸出 Token 計費，以每 100 萬 Token 計價}}"
   },
   "PRICING": {
     "FEATURE": {
@@ -1607,27 +1592,28 @@
       "FREE_WAIT_NOTE": "這解除的是我們這邊的限制，而非上游供應商的限制。免費模型執行在共享的上游免費額度上，仍可能繁忙、變慢或失敗；需要穩定性請使用付費模型。"
     },
     "CARD": {
-      "POPULAR": "最受歡迎",
-      "PER_MONTH": "／月",
+      "POPULAR": "推薦",
+      "PER_MONTH": "/月",
       "PERIOD_DAY": "天",
       "PERIOD_WEEK": "週",
       "PERIOD_MONTH": "月",
-      "PER_YEAR": "／年",
-      "CREDIT_LINE": "每月 {credit} 方案額度",
+      "PER_YEAR": "/年",
+      "CREDIT_LINE": "每月 {credit} 額度{mult, select, none {} other {（{mult}×）}}",
       "CREDIT_TOOLTIP": "每{period}補充 {amount}，按每月 {count} 次計。",
       "EQUIV": "≈ {model} {tokens} 輸入 Token",
       "EQUIV_TOOLTIP": "即時計算：{credit} ÷ 每百萬輸入 Token {rate}。價格會變動，此為估算而非配額。",
-      "FOOT_REFILL": "每{period}補充",
-      "FOOT_ROLLOVER": "未用方案額度不結轉",
-      "FOOT_OVERFLOW": "超出走餘額"
+      "CREDIT_SENTENCE": "每{period} {refill} 額度，每月共 {credit}{mult, select, none {} other {（{mult}×）}}",
+      "RULE_NO_ROLLOVER": "不結轉",
+      "RULE_OVERFLOW": "超出扣餘額",
+      "RULE_FAILED_FREE": "失敗不扣費"
     },
     "META": {
       "TITLE": "{appName} 定價：訂閱方案、儲值包與計費說明",
       "DESCRIPTION": "三種訂閱方案，用完自動切換餘額；儲值餘額永不過期；每個模型一個公開單價。失敗請求不扣費。",
       "KEYWORDS": "AI API 價格，AI API 方案，Claude Code 方案，按 Token 付費，AI 模型價格，OpenAI 相容價格，多模型 API 價格"
     },
-    "TITLE": "為持續交付的團隊而設。",
-    "SUBTITLE": "方案額度優先，用完自動轉餘額，呼叫不中斷。",
+    "TITLE": "按量付費，或訂閱方案",
+    "SUBTITLE": "一個餘額通用所有模型，失敗請求不扣費。",
     "FAQ": {
       "Q1": "{appName} 如何計費？",
       "A1": "可選擇按月補充額度的訂閱方案，或購買永不過期的儲值包。每次呼叫依模型頁顯示的公開單價按 Token 計費。",
@@ -1648,9 +1634,7 @@
       "TITLE": "Pricing & Billing FAQ"
     },
     "TOPUP": {
-      "STEP": "// 按量計費",
       "LABEL": "按量儲值包 · 永不過期",
-      "DESC": "儲值額度，暢用任意模型。",
       "FOOTNOTE": "按量付費額度永不過期。",
       "POINT_NEVER_EXPIRE": "餘額永不過期",
       "POINT_USAGE": "依實際用量計費",
@@ -1659,7 +1643,6 @@
       "SIGN_IN": "登入後儲值",
       "GO_BILLING": "前往帳單頁"
     },
-    "DISCORD": "需要客製方案？在 Discord 上詢問",
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
@@ -1707,7 +1690,6 @@
       "CTA": "開通{name}"
     },
     "BILLING_FLOW": {
-      "KICKER": "// 計費方式",
       "N1_TITLE": "方案額度",
       "N1_DESC": "優先扣除，按週期補充",
       "N2_TITLE": "帳戶餘額",
@@ -1715,7 +1697,18 @@
       "N3_TITLE": "呼叫不中斷",
       "N3_DESC": "自動溢出，無需操作",
       "ARROW": "用完後",
-      "PREFERENCE": "計費偏好"
+      "PREFERENCE": "計費偏好",
+      "TITLE": "計費方式"
+    },
+    "TRACKS": {
+      "LABEL": "付費方式",
+      "PAYG_TITLE": "按量儲值",
+      "PAYG_RULE": "餘額永不過期 · 無月費 · 依實際用量計費",
+      "PAYG_CTA": "去儲值",
+      "SUB_TITLE": "訂閱方案",
+      "SUB_ANCHORS": "{list} 每月額度",
+      "SUB_RULE": "{period, select, daily {每天補充} weekly {每週補充} monthly {每月補充} other {依週期補充}} · 不結轉",
+      "SUB_CTA": "比較方案"
     }
   },
   "DOCS_INDEX": {
@@ -7270,16 +7263,12 @@
     "FAQ_BEST_FOR_Q": "{name} 適合做什麼？",
     "FAQ_BEST_FOR_A": "依已標註的能力，{name} 適合：{uses}。可在 {appName} Chat 中用你自己的提示詞試用。",
     "FAQ_LIMITS_Q": "{name} 的上下文與輸出上限是多少？",
-    "FAQ_LIMITS_UNKNOWN_A": "目錄中未列出 {name} 的上下文視窗或輸出上限。實際限制以上游供應商為準，超出時請求會回傳錯誤。",
     "FAQ_BILLING_Q": "{name} 如何計費？支援提示詞快取嗎？",
     "FAQ_BILLING_FREE_A": "{name} 在 {appName} 上免費（$0）。",
     "FAQ_CACHE_YES": "支援提示詞快取，重複的提示詞前綴依價格表中較低的快取價計費。",
-    "FAQ_CACHE_NO": "目錄中未標註 {name} 支援提示詞快取，因此所有輸入 token 均依輸入價計費。",
     "FAQ_STREAM_TOOLS_Q": "{name} 支援串流輸出與函式呼叫嗎？",
     "FAQ_STREAM_YES": "支援串流輸出：將 stream 設為 true，即可以 SSE 方式接收回覆。",
-    "FAQ_STREAM_UNLISTED": "目錄中未標註 {name} 支援原生串流輸出。",
     "FAQ_TOOLS_YES": "支援函式呼叫：在 tools 參數中以 JSON Schema 傳入你的工具即可。",
-    "FAQ_TOOLS_UNLISTED": "目錄中未標註 {name} 支援函式呼叫。",
     "FAQ_SDK_Q": "哪些 SDK 可以呼叫 {name}？",
     "FAQ_SDK_A": "任何 OpenAI SDK 都可以：把 Base URL 設為 {baseUrl}，model 傳入 \"{name}\"，並以 {appName} 金鑰作為 Bearer Token。{anthropic, select, yes {Claude 系列模型也可在根網域 {host} 上透過 Anthropic SDK 與 Claude Code 呼叫。} other {}}",
     "USE_CASE": {
@@ -7356,7 +7345,7 @@
       "AUDIO_VOICE_UI": {
         "TITLE": "語音互動",
         "DESC": "為你的助手、電話 IVR 或應用程式加上語音：{name} 把回覆朗讀出來。",
-        "PROMPT": "您的訂單已出貨，預計週四送達。需要我把物流連結傳簡訊給您嗎？"
+        "PROMPT": "你的訂單已出貨，預計週四送達。需要我把物流連結傳簡訊給你嗎？"
       },
       "AUDIO_PODCAST": {
         "TITLE": "Podcast 與音訊內容",

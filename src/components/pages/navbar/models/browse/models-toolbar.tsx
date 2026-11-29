@@ -43,7 +43,7 @@ export function SearchInput(props: {
         placeholder={props.placeholder}
         value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
-        className="h-10 rounded-[2px] pl-10 text-base sm:h-9 sm:text-sm"
+        className="h-10 rounded-md pl-10 text-base sm:h-9 sm:text-sm"
       />
     </div>
   );
@@ -59,12 +59,12 @@ export function ResetFiltersButton(props: {
       variant="default"
       size="sm"
       onClick={props.onReset}
-      className="h-9 rounded-[2px] px-2 lg:px-3"
+      className="h-9 rounded-md px-2 lg:px-3"
     >
       <Icon name="filter-x" className="h-4 w-4 lg:mr-1.5" />
       <span className="hidden lg:inline">{t("MODELS.FILTER.RESET")}</span>
       {props.activeFilterCount > 0 && (
-        <span className="bg-background/25 ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-semibold">
+        <span className="bg-background/25 ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-xs leading-none font-semibold">
           {props.activeFilterCount}
         </span>
       )}
@@ -89,7 +89,7 @@ export function ModelsQuickFilterBar() {
           onClick={() => m.setFreeOnly(!m.freeOnly)}
           aria-pressed={m.freeOnly}
           className={cn(
-            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-[11px] transition-colors",
+            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors",
             m.freeOnly
               ? "border-(--mx-accent) bg-(--wm-free-bg) font-semibold text-(--wm-free-text)"
               : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
@@ -97,7 +97,7 @@ export function ModelsQuickFilterBar() {
         >
           <Icon name="gift" className="h-3.5 w-3.5 shrink-0" />
           <span>{t("MODELS.FILTER.FREE_ONLY")}</span>
-          <span className="text-[10px] tabular-nums opacity-80">
+          <span className="text-xs tabular-nums opacity-80">
             ({m.freeCount})
           </span>
         </button>
@@ -110,7 +110,7 @@ export function ModelsQuickFilterBar() {
           onClick={() => m.setDiscountedOnly(!m.discountedOnly)}
           aria-pressed={m.discountedOnly}
           className={cn(
-            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-[11px] transition-colors",
+            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors",
             m.discountedOnly
               ? "border-(--mx-accent) bg-(--wm-discount-bg) font-semibold text-(--wm-discount-text)"
               : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
@@ -118,7 +118,7 @@ export function ModelsQuickFilterBar() {
         >
           <Icon name="zap" className="h-3.5 w-3.5 shrink-0" />
           <span>{t("MODELS.FILTER.DISCOUNT_CHIP")}</span>
-          <span className="text-[10px] tabular-nums opacity-80">
+          <span className="text-xs tabular-nums opacity-80">
             ({m.discountedCount})
           </span>
         </button>
@@ -159,7 +159,7 @@ export function ModelsToolbar(props: {
           size="sm"
           nativeButton={false}
           render={<Link href="/compare" />}
-          className="h-9 rounded-[2px] px-2 lg:px-3"
+          className="h-9 rounded-md px-2 lg:px-3"
           aria-label={t("MODELS.COMPARE.BADGE")}
         >
           <Icon name="chart-column" className="h-4 w-4 lg:mr-1.5" />

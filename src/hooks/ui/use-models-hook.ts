@@ -15,6 +15,7 @@ import {
   categoriesAtom,
   contextMinAtom,
   discountedOnlyAtom,
+  effectiveFreeOnly,
   effectiveSortKeysAtom,
   freeOnlyAtom,
   hideFreeAtom,
@@ -104,6 +105,7 @@ export function useModelsFilter() {
     () => models.filter((m) => m.is_free).length,
     [models],
   );
+  const freeActive = effectiveFreeOnly(freeOnly, freeCount);
 
   // Only verified provider_official comparisons count as a discount.
   const discountedCount = useMemo(
@@ -174,7 +176,7 @@ export function useModelsFilter() {
           supportedParameters.every((p) => modelParams.includes(p));
         const matchesTools =
           !toolsOnly || model.metadata?.supportsTools === true;
-        const matchesFree = !freeOnly || model.is_free;
+        const matchesFree = !freeActive || model.is_free;
         const matchesPaid = !hideFree || !model.is_free;
         const matchesDiscount =
           !discountedOnly || (!model.is_free && resolved.discountPct > 0);
@@ -208,7 +210,7 @@ export function useModelsFilter() {
       series,
       supportedParameters,
       toolsOnly,
-      freeOnly,
+      freeActive,
       hideFree,
       discountedOnly,
     ],

@@ -34,44 +34,37 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "すべてのモデルを、",
-      "SUBTITLE": "Claude Code、Codex、本番コードにキーをひとつ設定するだけ。{modelCount}+ のモデル、ネイティブプロトコル、リアルタイムルーティング——レスポンスは一切手を加えずそのまま転送。",
+      "SUBTITLE": "<product></product> にも本番コードにも、キーはひとつ。",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "すべてのAIモデルに使える1つのAPIキー、無料モデル付き",
       "TITLE_END": "ひとつのルートで。",
-      "SUBTITLE_COLD": "Claude Code、Codex、本番コードにキーをひとつ設定するだけ。ネイティブプロトコル、リアルタイムルーティング——レスポンスは一切手を加えずそのまま転送。",
       "CTA_WORKSPACE": "オンラインで試す",
-      "VALUE": {
-        "CATALOG": {
-          "TITLE": "全モデル対応",
-          "DESC": "{modelCount}+ の最先端モデル · 3 つのネイティブプロトコル",
-          "DESC_COLD": "最先端モデルを網羅 · 3 つのネイティブプロトコル"
-        },
-        "PURE": {
-          "TITLE": "純粋なパススルー",
-          "DESC": "レスポンスは無加工 · 改ざんゼロ"
-        },
-        "FAILOVER": {
-          "TITLE": "自動フェイルオーバー",
-          "DESC": "複数のアップストリームへ自動ルーティング"
-        }
+      "PILLARS": {
+        "MODELS": "<b>{modelCount}+ モデル</b>、ネイティブプロトコル",
+        "MODELS_COLD": "<b>主要モデル</b>、ネイティブプロトコル",
+        "PASSTHROUGH": "<b>そのまま転送</b>、一切改変なし",
+        "FAILOVER": "<b>自動フェイルオーバー</b>、複数アップストリーム"
       }
     },
     "QUICK_CONNECT": {
       "TITLE": "クイック接続",
-      "TAB_AGENT": "AI に送る",
+      "TAB_AI": "AI に送る",
       "TAB_CLI": "CLI / SDK",
-      "PROMPT": "{siteUrl}/llms.txt を読んで、私の API キーで {appName} を AI API プロバイダーとして設定してください。"
+      "PROMPT": "{siteUrl}/llms.txt を読んで、私の API キーで {appName} を AI API プロバイダーとして設定してください。",
+      "COPY": "コピー",
+      "COPIED": "コピーしました"
     },
     "STATS": {
       "MODELS": "モデル",
       "PROVIDERS": "プロバイダー",
+      "PROTOCOLS": "ネイティブプロトコル",
       "FREE": "無料",
       "PAID": "有料",
       "PANEL": {
         "TOKENS_SERVED": "処理済みトークン",
         "REQUESTS": "リクエスト",
         "TOKENS_MIN": "トークン / 分",
-        "LIVE": "ライブ"
+        "STATUS_LABEL": "サービスの稼働状況を見る"
       }
     },
     "TICKER": {
@@ -81,43 +74,35 @@
     "INTEGRATION": {
       "VIEW_GUIDE": "ガイドを見る",
       "CLAUDE_CODE": {
-        "BADGE": "Anthropic API",
-        "TITLE": "Claude Code で動作",
-        "DESCRIPTION": "{appName} を Anthropic API のバックエンドとして利用できます。環境変数を2つ設定するだけで、Claude Code からすべてのモデルにアクセスできます。"
+        "TITLE": "Claude Code",
+        "DESCRIPTION": "環境変数を 2 つ設定すれば、すべてのモデルが使えます。"
       },
       "CODEX": {
-        "BADGE": "OpenAI API",
-        "TITLE": "Codex CLI で動作",
+        "TITLE": "Codex CLI",
         "DESCRIPTION": "{appName} を OpenAI API のバックエンドとして利用できます。OpenAI SDK および Codex CLI と完全互換です。"
       },
       "GEMINI_CLI": {
-        "BADGE": "Gemini API",
-        "TITLE": "Gemini CLI で動作",
+        "TITLE": "Gemini CLI",
         "DESCRIPTION": "{appName} を Gemini API のバックエンドとして利用できます。Gemini CLI からすべてのモデルにアクセスできます。"
       },
       "OPENCLAW": {
-        "BADGE": "OpenAI API",
-        "TITLE": "OpenClaw で動作",
+        "TITLE": "OpenClaw",
         "DESCRIPTION": "{appName} を OpenClaw エージェントのモデルプロバイダーとして利用できます。一度設定すれば、あらゆるモデルにアクセスできます。"
       },
       "SILLYTAVERN": {
-        "BADGE": "キャラクターチャット",
-        "TITLE": "SillyTavern と連携",
+        "TITLE": "SillyTavern",
         "DESCRIPTION": "{appName} を SillyTavern の Custom OpenAI 互換ソースに接続します。ベース URL を貼り付け、モデルを選び、チャットを始めてください。"
       },
       "JANITOR_AI": {
-        "BADGE": "キャラクターチャット",
-        "TITLE": "人気のAIチャットクライアントで動作",
+        "TITLE": "AIチャットクライアント",
         "DESCRIPTION": "{appName} をOpenAI互換のどのチャットクライアントにもカスタムプロキシとして追加できます。フルURLとAPIキーを入力し、保存、更新、そのまま開始。"
       },
       "RISUAI": {
-        "BADGE": "キャラクターチャット",
-        "TITLE": "RisuAI と連携",
+        "TITLE": "RisuAI",
         "DESCRIPTION": "{appName} を RisuAI の Custom Models エンドポイントとして使用します。自動入力をオフにし、URL を貼り付け、任意のモデルを読み込んでください。"
       },
       "CHUB": {
-        "BADGE": "キャラクターチャット",
-        "TITLE": "キャラクターチャットクライアントで動作",
+        "TITLE": "キャラクターチャットクライアント",
         "DESCRIPTION": "{appName} をお気に入りのキャラクターチャットクライアントにファーストパーティのリバースプロキシとして接続。1つのURL、1つのキー、すべてのモデル。"
       },
       "PICK_TITLE": "実際に使っているクライアントを選んでください。",
@@ -244,16 +229,14 @@
       "CAP_VERIFY": "VERIFY"
     },
     "AGENT_PROMPT": {
-      "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
-      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "DESC": "コーディングエージェントに貼り付けると、/llms.txt を読んで設定まで済ませます。",
       "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
       "CTA_COPY": "Copy Agent Prompt",
       "CTA_VIEW": "Inspect /llms.txt"
     },
     "TRUST_ARCH": {
-      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
-      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "TITLE": "自分で確かめられる安定性",
       "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
       "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
       "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
@@ -267,11 +250,9 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides",
-      "WORKS_WITH": "対応クライアント"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "KICKER": "// AI WORKSPACE",
       "TITLE": "One workspace. Every model. Your agents.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
@@ -432,7 +413,7 @@
     "SEARCH_PLACEHOLDER": "モデルを検索...",
     "MODEL_COUNT": "モデル",
     "EMPTY": "検索条件に一致するモデルがありません。",
-    "EMPTY_FILTERED": "{count} 件のフィルターが有効で、すべてのモデルが非表示になっています。",
+    "EMPTY_FILTERED": "現在の絞り込み条件に一致するモデルはありません",
     "OPEN_IN_CHAT": "チャット",
     "VIEW_DETAILS": "詳細を見る",
     "CAPABILITY": {
@@ -592,7 +573,8 @@
       "TAG_SPEECH_TO_TEXT": "音声文字起こし",
       "TAG_TEXT_TO_SPEECH": "音声合成",
       "TAG_NATIVE_AUDIO": "ネイティブ音声"
-    }
+    },
+    "CLEAR_FILTERS": "絞り込みをクリア"
   },
   "RANKINGS": {
     "META": {
@@ -1598,7 +1580,10 @@
     "LIVE_TPS": "毎秒トークン数",
     "LIVE_PROVIDERS": "プロバイダー",
     "OWN_PURPOSE_OBJECT_OK": "異議を申し立てても、このモデルは引き続き使えます。リクエストは、入力を回答のためだけに使うプロバイダー（{count} 件）にのみ送られます。",
-    "OWN_PURPOSE_OBJECT_BLOCKED": "異議を申し立てると、このモデルは利用できなくなります。すべてのプロバイダーが入力を独自の目的に使用しているためです。"
+    "OWN_PURPOSE_OBJECT_BLOCKED": "異議を申し立てると、このモデルは利用できなくなります。すべてのプロバイダーが入力を独自の目的に使用しているためです。",
+    "PER_MILLION_IN_OUT_UNIT": "/ 100万トークン（入力 / 出力）",
+    "BILLING_LABEL": "課金方式",
+    "BILLING_METHOD": "{method, select, image {生成画像1枚ごとの固定価格} second {生成動画1秒ごとの固定価格} request {リクエストごとの固定価格} tokens_image {トークン課金：生成画像は出力トークンとして数え、100万トークン単位で計算} tokens_video {トークン課金：生成動画は出力トークンとして数え、100万トークン単位で計算} tokens_audio {トークン課金：音声はトークンとして数え、100万トークン単位で計算} other {入力・出力トークン課金、100万トークン単位で計算}}"
   },
   "PRICING": {
     "FEATURE": {
@@ -1607,27 +1592,28 @@
       "FREE_WAIT_NOTE": "これは当社側の制限を外すもので、提供元の制限は残ります。無料モデルは共有の無料枠で動くため、混雑や遅延、失敗は起こりえます。確実性が必要な場合は有料モデルをご利用ください。"
     },
     "CARD": {
-      "POPULAR": "Most popular",
-      "PER_MONTH": " · 月",
+      "POPULAR": "おすすめ",
+      "PER_MONTH": "/月",
       "PERIOD_DAY": "日",
       "PERIOD_WEEK": "週",
       "PERIOD_MONTH": "月",
-      "PER_YEAR": " · yr",
-      "CREDIT_LINE": "{credit} plan credit / mo",
+      "PER_YEAR": "/年",
+      "CREDIT_LINE": "月 {credit} のクレジット{mult, select, none {} other {（{mult}×）}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "FOOT_REFILL": "Refills every {period}",
-      "FOOT_ROLLOVER": "unused plan credit doesn't roll over",
-      "FOOT_OVERFLOW": "overflow to balance"
+      "CREDIT_SENTENCE": "{period}ごとに {refill}、月合計 {credit} のクレジット{mult, select, none {} other {（{mult}×）}}",
+      "RULE_NO_ROLLOVER": "繰り越しなし",
+      "RULE_OVERFLOW": "超過分は残高から",
+      "RULE_FAILED_FREE": "失敗時は $0"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
       "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and one public price per model. Failed calls cost $0.",
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
-    "TITLE": "Plans for teams that ship.",
-    "SUBTITLE": "One plan credit. Overflow to balance. Never cut off.",
+    "TITLE": "従量課金か、サブスクリプションか",
+    "SUBTITLE": "すべてのモデルで使える1つの残高。失敗したリクエストは $0。",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
@@ -1648,9 +1634,7 @@
       "TITLE": "Pricing & Billing FAQ"
     },
     "TOPUP": {
-      "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
-      "DESC": "クレジットを追加して、どのモデルでも利用。",
       "FOOTNOTE": "従量課金のクレジットは失効しません。",
       "POINT_NEVER_EXPIRE": "クレジットは無期限",
       "POINT_USAGE": "実際の使用量だけお支払い",
@@ -1659,7 +1643,6 @@
       "SIGN_IN": "ログインしてチャージ",
       "GO_BILLING": "請求ページへ"
     },
-    "DISCORD": "カスタムプランが必要ですか？Discord で相談",
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
@@ -1707,7 +1690,6 @@
       "CTA": "Start {name}"
     },
     "BILLING_FLOW": {
-      "KICKER": "// HOW BILLING WORKS",
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
@@ -1715,7 +1697,18 @@
       "N3_TITLE": "Never cut off",
       "N3_DESC": "Overflow is automatic",
       "ARROW": "used up",
-      "PREFERENCE": "Billing preference"
+      "PREFERENCE": "Billing preference",
+      "TITLE": "課金の仕組み"
+    },
+    "TRACKS": {
+      "LABEL": "お支払い方法",
+      "PAYG_TITLE": "従量課金",
+      "PAYG_RULE": "残高に有効期限なし · 月額料金なし · 実際の使用量で課金",
+      "PAYG_CTA": "チャージする",
+      "SUB_TITLE": "サブスクリプション",
+      "SUB_ANCHORS": "{list}（月間クレジット）",
+      "SUB_RULE": "{period, select, daily {毎日補充} weekly {毎週補充} monthly {毎月補充} other {定期的に補充}} · 繰り越しなし",
+      "SUB_CTA": "プランを比較"
     }
   },
   "DOCS_INDEX": {
@@ -7270,16 +7263,12 @@
     "FAQ_BEST_FOR_Q": "What is {name} good for?",
     "FAQ_BEST_FOR_A": "Based on its listed capabilities, {name} fits: {uses}. Try it in {appName} Chat with your own prompts.",
     "FAQ_LIMITS_Q": "What are the context and output limits of {name}?",
-    "FAQ_LIMITS_UNKNOWN_A": "The catalog does not list a context window or output cap for {name}. Limits follow the upstream provider; a request over them returns an error.",
     "FAQ_BILLING_Q": "How is {name} billed, and does it support prompt caching?",
     "FAQ_BILLING_FREE_A": "{name} costs $0 on {appName}.",
     "FAQ_CACHE_YES": "Prompt caching is supported, so repeated prompt prefixes bill at the cheaper cached rate shown in the price table.",
-    "FAQ_CACHE_NO": "The catalog does not list prompt caching for {name}, so every input token bills at the input rate.",
     "FAQ_STREAM_TOOLS_Q": "Does {name} support streaming and function calling?",
     "FAQ_STREAM_YES": "Streaming is supported: set stream to true to receive the reply as server-sent events.",
-    "FAQ_STREAM_UNLISTED": "The catalog does not mark {name} as natively streaming.",
     "FAQ_TOOLS_YES": "Function calling is supported: pass your tools as JSON Schema in the tools parameter.",
-    "FAQ_TOOLS_UNLISTED": "Function calling is not listed for {name}.",
     "FAQ_SDK_Q": "Which SDKs work with {name}?",
     "FAQ_SDK_A": "Any OpenAI SDK works: set the base URL to {baseUrl}, pass model \"{name}\" and use your {appName} key as the Bearer token.{anthropic, select, yes { Claude models also work with the Anthropic SDK and Claude Code on the root host {host}.} other {}}",
     "USE_CASE": {

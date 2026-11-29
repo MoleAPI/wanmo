@@ -34,44 +34,37 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "万模归一，",
-      "SUBTITLE": "把一把 Key 填进 Claude Code、Codex 或生产代码。{modelCount}+ 模型，原生协议，实时路由——原样转发，不加一滴水。",
+      "SUBTITLE": "一把 Key，接入 <product></product> 和你的生产代码。",
       "CTA_PRIMARY": "获取 API Key",
       "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
       "TITLE_END": "一路直达。",
-      "SUBTITLE_COLD": "把一把 Key 填进 Claude Code、Codex 或生产代码。原生协议，实时路由——原样转发，不加一滴水。",
       "CTA_WORKSPACE": "在线体验",
-      "VALUE": {
-        "CATALOG": {
-          "TITLE": "模型全",
-          "DESC": "{modelCount}+ 前沿模型 · 原生三大协议",
-          "DESC_COLD": "前沿模型全覆盖 · 原生三大协议"
-        },
-        "PURE": {
-          "TITLE": "不掺水",
-          "DESC": "原样直通 · 零篡改零降智"
-        },
-        "FAILOVER": {
-          "TITLE": "高稳定",
-          "DESC": "多上游自动容灾 · 持续在线"
-        }
+      "PILLARS": {
+        "MODELS": "<b>{modelCount}+ 模型</b> 三协议原生",
+        "MODELS_COLD": "<b>主流模型</b> 三协议原生",
+        "PASSTHROUGH": "<b>原样直通</b> 不改一字",
+        "FAILOVER": "<b>自动容灾</b> 多上游切换"
       }
     },
     "QUICK_CONNECT": {
       "TITLE": "一键接入",
-      "TAB_AGENT": "发给你的 AI",
+      "TAB_AI": "发给 AI",
       "TAB_CLI": "CLI / SDK",
-      "PROMPT": "阅读 {siteUrl}/llms.txt，使用我的 API Key 自动帮我配置 {appName} 模型接入。"
+      "PROMPT": "阅读 {siteUrl}/llms.txt，用我的 API Key 把 {appName} 配置为模型服务商。",
+      "COPY": "复制",
+      "COPIED": "已复制"
     },
     "STATS": {
       "MODELS": "模型",
       "PROVIDERS": "提供方",
+      "PROTOCOLS": "原生协议",
       "FREE": "免费",
       "PAID": "付费",
       "PANEL": {
         "TOKENS_SERVED": "已处理 Token",
         "REQUESTS": "请求数",
         "TOKENS_MIN": "Token / 分钟",
-        "LIVE": "实时"
+        "STATUS_LABEL": "查看服务状态"
       }
     },
     "TICKER": {
@@ -81,43 +74,35 @@
     "INTEGRATION": {
       "VIEW_GUIDE": "查看接入指南",
       "CLAUDE_CODE": {
-        "BADGE": "Anthropic API",
-        "TITLE": "完美适配 Claude Code",
-        "DESCRIPTION": "将 {appName} 作为您的 Anthropic API 后端。只需设置两个环境变量，即可在 Claude Code 中访问所有模型。"
+        "TITLE": "Claude Code",
+        "DESCRIPTION": "设置两个环境变量，全部模型可用。"
       },
       "CODEX": {
-        "BADGE": "OpenAI API",
-        "TITLE": "完美适配 Codex CLI",
-        "DESCRIPTION": "将 {appName} 作为您的 OpenAI API 后端。完全兼容 OpenAI SDK 和 Codex CLI。"
+        "TITLE": "Codex CLI",
+        "DESCRIPTION": "将 {appName} 作为你的 OpenAI API 后端，兼容 OpenAI SDK 和 Codex CLI。"
       },
       "GEMINI_CLI": {
-        "BADGE": "Gemini API",
-        "TITLE": "完美适配 Gemini CLI",
-        "DESCRIPTION": "将 {appName} 作为您的 Gemini API 后端。通过 Gemini CLI 访问所有模型。"
+        "TITLE": "Gemini CLI",
+        "DESCRIPTION": "将 {appName} 作为你的 Gemini API 后端。通过 Gemini CLI 访问所有模型。"
       },
       "OPENCLAW": {
-        "BADGE": "OpenAI API",
-        "TITLE": "完美适配 OpenClaw",
+        "TITLE": "OpenClaw",
         "DESCRIPTION": "将 {appName} 作为 OpenClaw 代理的模型提供方。一次配置，即可访问每个模型。"
       },
       "SILLYTAVERN": {
-        "BADGE": "角色聊天",
-        "TITLE": "兼容 SillyTavern",
+        "TITLE": "SillyTavern",
         "DESCRIPTION": "将 {appName} 接入 SillyTavern 的 Custom OpenAI 兼容源。粘贴基础 URL，选择模型，即可开始聊天。"
       },
       "JANITOR_AI": {
-        "BADGE": "角色聊天",
-        "TITLE": "兼容主流 AI 聊天客户端",
+        "TITLE": "AI 聊天客户端",
         "DESCRIPTION": "在任意 OpenAI 兼容的聊天客户端中，将 {appName} 添加为自定义代理。填入完整 URL 和 API 密钥，保存、刷新，即可开始。"
       },
       "RISUAI": {
-        "BADGE": "角色聊天",
-        "TITLE": "兼容 RisuAI",
+        "TITLE": "RisuAI",
         "DESCRIPTION": "把 {appName} 当作 RisuAI 的 Custom Models 端点使用。取消勾选自动填充，粘贴 URL，加载任意模型。"
       },
       "CHUB": {
-        "BADGE": "角色聊天",
-        "TITLE": "兼容角色聊天客户端",
+        "TITLE": "角色聊天客户端",
         "DESCRIPTION": "在你喜爱的角色聊天客户端中，将 {appName} 连接为第一方反向代理。一个 URL，一把密钥，所有模型。"
       },
       "PICK_TITLE": "选择你真正使用的客户端。",
@@ -244,34 +229,30 @@
       "CAP_VERIFY": "真伪自证"
     },
     "AGENT_PROMPT": {
-      "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "把文档交给你的编程 Agent，自动完成集成",
-      "DESC": "复制下方提示词发给 Claude Code、Codex 或 Cursor，Agent 会自动读取 /llms.txt 中的协议地址、鉴权方式与实时模型目录，为你生成零错误接入代码。",
+      "DESC": "复制给你的编程 Agent，它会读取 /llms.txt 完成配置。",
       "SNIPPET": "请阅读 {siteOrigin}/llms.txt，使用 Wanmo 的统一 API 网关为当前项目配置模型调用（OpenAI 协议用 {apiUrl}/v1，Anthropic 协议用 {apiUrl} 不带 /v1，密钥从环境变量 WANMO_API_KEY 读取），并默认启用流式输出与错误处理。",
       "CTA_COPY": "复制 Agent 提示词",
       "CTA_VIEW": "查看 /llms.txt"
     },
     "TRUST_ARCH": {
-      "KICKER": "ENGINEERING TRUST // 工程级可靠性与透明治理",
-      "TITLE": "不靠口头承诺，用可验证的架构赢得信任",
+      "TITLE": "可以自己验证的稳定性",
       "SUBTITLE": "针对生产环境与高频编程 Agent 最在意的稳定性、真实性与数据安全，Wanmo 把每一层保护机制都做成可观测、可审计的工程能力。",
       "CARD1_TITLE": "模型级自动熔断与冷却恢复",
       "CARD1_DESC": "严格区分客户端参数错误（4xx）与上游通道故障（5xx/429）。单个通道异常时自动隔离并切换至健康节点，冷却探测恢复后再重新纳入路由。",
       "CARD2_TITLE": "单 Key 额度封顶与分组固定",
       "CARD2_DESC": "支持按项目、成员或 Agent 签发独立 API Key，设置消费上限、可用模型白名单与固定路由分组，防止自动化任务死循环导致预算失控。",
       "CARD3_TITLE": "Wanmo 零训练承诺与上游透明策略",
-      "CARD3_DESC": "Wanmo 自身绝不将你的提示词与补全内容用于模型训练，全链路 TLS 加密。对上游厂商的数据留存与训练条款逐一明示，支持事前知情同意与一键拦截。",
+      "CARD3_DESC": "Wanmo 自身绝不将你的提示词与补全内容用于模型训练，传输全程 TLS 加密。对上游厂商的数据留存与训练条款逐一明示，支持事前知情同意与一键拦截。",
       "CARD4_TITLE": "公开开源代码与实时真伪自证",
       "CARD4_DESC": "核心前台（MoleAPI/wanmo）与网关（MoleAPI/wanmo-api）均为 GitHub Public 开源仓库；实时状态页 /status 与浏览器端模型真伪检测器随时可验。",
       "LINK_STATUS": "查看实时状态与 7 日遥测 (/status)",
       "LINK_TESTER": "打开模型真伪检测器 (Model Tester)"
     },
     "CLIENTS": {
-      "VIEW_ALL": "全部 30+ 接入指南",
-      "WORKS_WITH": "适配客户端"
+      "VIEW_ALL": "全部 30+ 接入指南"
     },
     "WORKSPACE": {
-      "KICKER": "// AI 工作台",
       "TITLE": "一个工作台，全部模型，你的 Agent。",
       "PILLAR_CHAT": "多模型对话 · 会话中随时切换",
       "PILLAR_AGENT": "Agent 模式 · 规划、检索、执行、交付文件",
@@ -396,7 +377,7 @@
       "OUTPUT": "输出",
       "FROM": "起",
       "PER_MILLION": " · 百万 Token",
-      "VARIES_TOOLTIP": "此处显示的价格反映最低可用费率。实际费用取决于处理您请求的提供方。",
+      "VARIES_TOOLTIP": "此处显示的价格反映最低可用费率。实际费用取决于处理你请求的提供方。",
       "CUSTOM": "自定义计费",
       "TIERED": "阶梯计费",
       "CACHE_WRITE": "缓存写入",
@@ -432,7 +413,7 @@
     "SEARCH_PLACEHOLDER": "搜索模型 ID、厂商或能力（如 claude、gpt、gemini、:free）...",
     "MODEL_COUNT": "个模型",
     "EMPTY": "没有匹配搜索的模型。",
-    "EMPTY_FILTERED": "已启用 {count} 个筛选条件，隐藏了所有模型。",
+    "EMPTY_FILTERED": "当前筛选条件下暂无匹配模型",
     "OPEN_IN_CHAT": "对话",
     "VIEW_DETAILS": "查看详情",
     "CAPABILITY": {
@@ -592,7 +573,8 @@
       "TAG_SPEECH_TO_TEXT": "语音转写",
       "TAG_TEXT_TO_SPEECH": "语音合成",
       "TAG_NATIVE_AUDIO": "原生音频"
-    }
+    },
+    "CLEAR_FILTERS": "清除筛选"
   },
   "RANKINGS": {
     "META": {
@@ -1517,12 +1499,12 @@
     "CONTEXT_WINDOW": "上下文窗口",
     "CONTEXT_TOKENS": "{count} Token",
     "ENDPOINTS": "兼容端点",
-    "CODE_DESC": "将任意 OpenAI 兼容 SDK 指向 {appName}，并按名称请求模型。将 YOUR_API_KEY 替换为您控制台中的真实密钥。",
+    "CODE_DESC": "将任意 OpenAI 兼容 SDK 指向 {appName}，并按名称请求模型。将 YOUR_API_KEY 替换为你控制台中的真实密钥。",
     "FAQ_COST_A": "输入价格 {input} / 百万 Token，输出价格 {output} / 百万 Token。按 Token 计费，不按批次大小取整。",
     "FAQ_COST_FIXED_A": "{name} 按固定 {price} / 次请求计费。",
     "FAQ_COST_TIERED_A": "{name} 采用阶梯计费：费率随上下文长度或 Token 数量变化。请参考上方的档位表查看各档具体费率。",
     "FAQ_COST_GRID_A": "{name} 采用基于请求参数的价格矩阵。具体费率请参阅上方矩阵。",
-    "FAQ_CONTEXT_A": "{name} 支持 {context} Token 的上下文窗口，由您的提示词和模型响应共同占用。",
+    "FAQ_CONTEXT_A": "{name} 支持 {context} Token 的上下文窗口，由你的提示词和模型响应共同占用。",
     "SIMILAR_TITLE": "相似模型",
     "AT_CAPACITY_TITLE": "该模型的所有提供方目前都很繁忙",
     "AT_CAPACITY_BODY": "每个上游提供方都已达到速率上限。上限解除后模型会自动恢复，通常在数小时内。请稍后重试，或切换到其他模型。",
@@ -1598,7 +1580,10 @@
     "LIVE_TPS": "每秒 token 数",
     "LIVE_PROVIDERS": "供应商",
     "OWN_PURPOSE_OBJECT_OK": "如果你提出反对，该模型仍然可用：你的请求只会发送给仅将输入用于回答请求的供应商（共 {count} 家）。",
-    "OWN_PURPOSE_OBJECT_BLOCKED": "如果你提出反对，该模型将无法使用，因为它的所有供应商都会将输入用于自身目的。"
+    "OWN_PURPOSE_OBJECT_BLOCKED": "如果你提出反对，该模型将无法使用，因为它的所有供应商都会将输入用于自身目的。",
+    "PER_MILLION_IN_OUT_UNIT": "／ 100 万 token（输入 / 输出）",
+    "BILLING_LABEL": "计费方式",
+    "BILLING_METHOD": "{method, select, image {按张固定计费，每生成一张图计一次} second {按秒固定计费，按生成视频的时长计} request {按次固定计费，每次请求一个价} tokens_image {按 Token 计费：生成的图片计入输出 Token，按每 100 万 Token 计价} tokens_video {按 Token 计费：生成的视频计入输出 Token，按每 100 万 Token 计价} tokens_audio {按 Token 计费：音频计入 Token，按每 100 万 Token 计价} other {按输入与输出 Token 计费，按每 100 万 Token 计价}}"
   },
   "PRICING": {
     "FEATURE": {
@@ -1607,27 +1592,28 @@
       "FREE_WAIT_NOTE": "这解除的是我们这边的限制，而非上游提供商的限制。免费模型运行在共享的上游免费额度上，仍可能繁忙、变慢或失败；需要稳定性请使用付费模型。"
     },
     "CARD": {
-      "POPULAR": "最受欢迎",
-      "PER_MONTH": " · 月",
+      "POPULAR": "推荐",
+      "PER_MONTH": "/月",
       "PERIOD_DAY": "天",
       "PERIOD_WEEK": "周",
       "PERIOD_MONTH": "月",
-      "PER_YEAR": " · 年",
-      "CREDIT_LINE": "每月 {credit} 套餐额度",
+      "PER_YEAR": "/年",
+      "CREDIT_LINE": "每月 {credit} 额度{mult, select, none {} other {（{mult}×）}}",
       "CREDIT_TOOLTIP": "每{period}补充 {amount}，按每月 {count} 次计。",
       "EQUIV": "≈ {model} {tokens} 输入 Token",
       "EQUIV_TOOLTIP": "实时计算：{credit} ÷ 每百万输入 Token {rate}。价格会变动，此为估算而非配额。",
-      "FOOT_REFILL": "每{period}补充",
-      "FOOT_ROLLOVER": "未用套餐额度不结转",
-      "FOOT_OVERFLOW": "超出走余额"
+      "CREDIT_SENTENCE": "每{period} {refill} 额度，每月共 {credit}{mult, select, none {} other {（{mult}×）}}",
+      "RULE_NO_ROLLOVER": "不结转",
+      "RULE_OVERFLOW": "超出扣余额",
+      "RULE_FAILED_FREE": "失败不扣费"
     },
     "META": {
       "TITLE": "{appName} 定价：订阅套餐、充值包与计费说明",
       "DESCRIPTION": "三档订阅套餐，用完自动切换余额；充值余额永不过期；每个模型一个公开单价。失败请求不扣费。",
       "KEYWORDS": "AI API 价格，AI API 套餐，Claude Code 套餐，按 Token 付费，AI 模型价格，OpenAI 兼容价格，多模型 API 价格"
     },
-    "TITLE": "为持续交付的团队而设。",
-    "SUBTITLE": "套餐额度优先，用完自动转余额，调用不中断。",
+    "TITLE": "按量付费，或订阅套餐",
+    "SUBTITLE": "一个余额通用所有模型，失败请求不扣费。",
     "FAQ": {
       "Q1": "{appName} 如何计费？",
       "A1": "可选择按月补充额度的订阅套餐，或购买永不过期的充值包。每次调用按模型页展示的公开单价按 Token 计费。",
@@ -1648,9 +1634,7 @@
       "TITLE": "定价与计费常见问题"
     },
     "TOPUP": {
-      "STEP": "// 按量计费",
       "LABEL": "按量充值包 · 永不过期",
-      "DESC": "充值金额直接计入通用余额，可在 OpenAI、Anthropic、Gemini、Vertex 与多模态模型间自由消耗。按量余额永不过期，失败请求不扣费。",
       "FOOTNOTE": "按需小额起充（以账单页实时选项为准） · 余额永久有效 · 退款细则见",
       "POINT_NEVER_EXPIRE": "余额永不过期",
       "POINT_USAGE": "按实际消耗计费",
@@ -1659,7 +1643,6 @@
       "SIGN_IN": "登录后充值",
       "GO_BILLING": "前往账单页"
     },
-    "DISCORD": "需要定制方案？在 Discord 上咨询",
     "BADGE": {
       "ZERO_TRAIN": "不用于训练",
       "ZERO_TRAIN_SHORT": "零训练"
@@ -1707,7 +1690,6 @@
       "CTA": "开通{name}"
     },
     "BILLING_FLOW": {
-      "KICKER": "// 计费方式",
       "N1_TITLE": "套餐额度",
       "N1_DESC": "优先扣除，按周期补充",
       "N2_TITLE": "账户余额",
@@ -1715,7 +1697,18 @@
       "N3_TITLE": "调用不中断",
       "N3_DESC": "自动溢出，无需操作",
       "ARROW": "用完后",
-      "PREFERENCE": "计费偏好"
+      "PREFERENCE": "计费偏好",
+      "TITLE": "计费方式"
+    },
+    "TRACKS": {
+      "LABEL": "付费方式",
+      "PAYG_TITLE": "按量充值",
+      "PAYG_RULE": "余额永不过期 · 无月费 · 按实际用量计费",
+      "PAYG_CTA": "去充值",
+      "SUB_TITLE": "订阅套餐",
+      "SUB_ANCHORS": "{list} 每月额度",
+      "SUB_RULE": "{period, select, daily {每天补充} weekly {每周补充} monthly {每月补充} other {按周期补充}} · 不结转",
+      "SUB_CTA": "比较套餐"
     }
   },
   "DOCS_INDEX": {
@@ -7270,16 +7263,12 @@
     "FAQ_BEST_FOR_Q": "{name} 适合做什么？",
     "FAQ_BEST_FOR_A": "根据已标注的能力，{name} 适合：{uses}。可在 {appName} Chat 中用你自己的提示词试用。",
     "FAQ_LIMITS_Q": "{name} 的上下文和输出上限是多少？",
-    "FAQ_LIMITS_UNKNOWN_A": "目录中未列出 {name} 的上下文窗口或输出上限。实际限制以上游提供商为准，超出时请求会返回错误。",
     "FAQ_BILLING_Q": "{name} 如何计费？支持提示词缓存吗？",
     "FAQ_BILLING_FREE_A": "{name} 在 {appName} 上免费（$0）。",
     "FAQ_CACHE_YES": "支持提示词缓存，重复的提示词前缀按价格表中更低的缓存价计费。",
-    "FAQ_CACHE_NO": "目录中未标注 {name} 支持提示词缓存，因此所有输入 Token 均按输入价计费。",
     "FAQ_STREAM_TOOLS_Q": "{name} 支持流式输出和函数调用吗？",
     "FAQ_STREAM_YES": "支持流式输出：将 stream 设为 true，即可以 SSE 方式接收回复。",
-    "FAQ_STREAM_UNLISTED": "目录中未标注 {name} 支持原生流式输出。",
     "FAQ_TOOLS_YES": "支持函数调用：在 tools 参数中以 JSON Schema 传入你的工具即可。",
-    "FAQ_TOOLS_UNLISTED": "目录中未标注 {name} 支持函数调用。",
     "FAQ_SDK_Q": "哪些 SDK 可以调用 {name}？",
     "FAQ_SDK_A": "任意 OpenAI SDK 都可以：把 Base URL 设为 {baseUrl}，model 传 \"{name}\"，并以 {appName} 密钥作为 Bearer Token。{anthropic, select, yes {Claude 系列模型也可在根域名 {host} 上通过 Anthropic SDK 和 Claude Code 调用。} other {}}",
     "USE_CASE": {
@@ -7356,7 +7345,7 @@
       "AUDIO_VOICE_UI": {
         "TITLE": "语音交互",
         "DESC": "为你的助手、电话 IVR 或应用加上语音：{name} 把回复朗读出来。",
-        "PROMPT": "您的订单已发货，预计周四送达。需要我把物流链接发短信给您吗？"
+        "PROMPT": "你的订单已发货，预计周四送达。需要我把物流链接发短信给你吗？"
       },
       "AUDIO_PODCAST": {
         "TITLE": "播客与音频内容",

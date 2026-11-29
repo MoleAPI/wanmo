@@ -1,4 +1,5 @@
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { DirectoryVisibility } from "@/components/pages/navbar/models/directory/directory-visibility";
 import { ModelDirectorySection } from "@/components/pages/navbar/models/directory/model-directory-section";
 import { ModelsPage } from "@/components/pages/navbar/models/models-page";
 import { Link, localeUrl } from "@/i18n/navigation";
@@ -67,12 +68,14 @@ export default async function Page(props: {
         <ModelsPage />
       </HydrationBoundary>
 
-      <ModelDirectorySection models={data.catalogModels} />
+      <DirectoryVisibility>
+        <ModelDirectorySection models={data.catalogModels} />
+      </DirectoryVisibility>
 
       {data.vendorNames.length > 0 && (
         <section className="border-border/50 border-t px-4 py-8 md:px-6">
           <div className="mx-auto w-full max-w-360">
-            <h2 className="text-muted-foreground mb-4 text-sm font-bold tracking-wider uppercase">
+            <h2 className="text-foreground mb-4 text-lg font-semibold tracking-tight">
               {t("MODELS.VENDOR.BROWSE_ALL")}
             </h2>
             <ul className="flex flex-wrap gap-2">
@@ -86,7 +89,7 @@ export default async function Page(props: {
                         params: { slug: [vendorSlug(vendor)] },
                       }}
                       prefetch={false}
-                      className="text-muted-foreground hover:text-foreground hover:border-foreground/30 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-colors"
+                      className="text-muted-foreground hover:text-foreground hover:border-foreground/30 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm transition-colors"
                     >
                       <VendorIcon vendor={vendor} size={14} />
                       {vendor}

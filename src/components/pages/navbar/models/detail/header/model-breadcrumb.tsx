@@ -16,7 +16,7 @@ export async function ModelBreadcrumb(props: ModelBreadcrumbProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wide"
+      className="text-muted-foreground flex flex-wrap items-center gap-1.5 font-mono text-sm"
     >
       <Link href="/" className="hover:text-foreground transition-colors">
         {t("NAV.HOME")}

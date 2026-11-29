@@ -33,9 +33,9 @@ export async function UseCasesSection(props: { model: SeoModel }) {
               <p className="text-muted-foreground text-sm leading-relaxed">
                 {t(c.descKey, { name })}
               </p>
-              <div className="border-border bg-muted/30 mt-auto rounded-[2px] border">
+              <div className="border-border bg-muted/30 mt-auto rounded-md border">
                 <div className="border-border flex items-center justify-between border-b px-3 py-1.5">
-                  <span className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+                  <span className="text-muted-foreground text-xs">
                     {t("MODEL_SEO.PROMPT_LABEL")}
                   </span>
                   <CopyButton text={prompt} label={t("COMMON.COPY")} />

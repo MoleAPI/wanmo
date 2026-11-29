@@ -115,7 +115,7 @@ export function countByOutputModality(
   return counts;
 }
 
-export type PriceUnit = "perM" | "perImage" | "perSecond" | "perChars" | "dash";
+export type PriceUnit = "perM" | "perImage" | "perSecond" | "dash";
 
 // A fixed-price model carries ONE price: image/video bill it per output artifact,
 // everything else per input.
@@ -128,6 +128,9 @@ export function modelPriceColumns(model: PricedModel) {
   return { input: onOutput ? 0 : flat, output: onOutput ? flat : 0 };
 }
 
+/** A price is never shown without its unit (a bare "$0.26" on a video card
+ *  was unreadable): per-token rates carry "/M" (per 1M tokens), fixed prices
+ *  "/img", "/s" or "/call". */
 export function fmtUnit(
   value: number,
   unit: PriceUnit,
@@ -137,7 +140,22 @@ export function fmtUnit(
   if (unit === "perImage") return `${formatPrice(value)}/img`;
   if (unit === "perSecond") return `${formatPrice(value)}/s`;
   if (perCall) return `${formatPrice(value)}/call`;
-  return formatPrice(value);
+  return `${formatPrice(value)}/M`;
+}
+
+/** The compact unit a fixed price is quoted in, by modality. */
+export function fixedPriceCompactUnit(model: ModalityModel): PriceUnit {
+  const unit = fixedPriceUnitLabel(model);
+  return unit === "second"
+    ? "perSecond"
+    : unit === "image"
+      ? "perImage"
+      : "perM";
+}
+
+/** "$0.04/img", "$0.10/s", "$0.01/call": a fixed price with its unit. */
+export function fmtFixedPrice(value: number, model: ModalityModel): string {
+  return fmtUnit(value, fixedPriceCompactUnit(model), true);
 }
 
 export function outputPriceUnit(
@@ -151,8 +169,6 @@ export function outputPriceUnit(
       return isFixedPrice ? "perSecond" : "perM";
     case "embeddings":
       return "dash";
-    case "audio":
-      return "perChars";
     default:
       return "perM";
   }
@@ -174,4 +190,26 @@ export function inputPriceUnit(
   return isFixedPrice && (modality === "image" || modality === "video")
     ? "dash"
     : "perM";
+}
+
+export type BillingMethod =
+  | "image"
+  | "second"
+  | "request"
+  | "tokens_image"
+  | "tokens_video"
+  | "tokens_audio"
+  | "tokens";
+
+/** How a call is charged, named on the model page next to the price so an
+ *  image model on /v1/images/generations never shows unexplained token rates. */
+export function billingMethod(
+  model: ModalityModel & { is_fixed_price: boolean },
+): BillingMethod {
+  if (model.is_fixed_price) return fixedPriceUnitLabel(model);
+  const modality = deriveOutputModality(model);
+  if (modality === "image") return "tokens_image";
+  if (modality === "video") return "tokens_video";
+  if (modality === "audio") return "tokens_audio";
+  return "tokens";
 }

@@ -34,44 +34,37 @@
   "HOME": {
     "HERO": {
       "TITLE_LINE1": "כל המודלים.",
-      "SUBTITLE": "מפתח אחד ל-Claude Code, ל-Codex או לקוד הפרודקשן. {modelCount}+ מודלים, פרוטוקולים מקוריים, ניתוב חי — העברה כפי שהיא, בלי שום התערבות.",
+      "SUBTITLE": "מפתח אחד ל-<product></product> ולקוד הפרודקשן שלכם.",
       "CTA_PRIMARY": "Get API key",
       "SEO_HEADING": "מפתח API אחד לכל מודל AI, כולל מודלים חינמיים",
       "TITLE_END": "נתיב אחד.",
-      "SUBTITLE_COLD": "מפתח אחד ל-Claude Code, ל-Codex או לקוד הפרודקשן. פרוטוקולים מקוריים, ניתוב חי — העברה כפי שהיא, בלי שום התערבות.",
       "CTA_WORKSPACE": "נסו אונליין",
-      "VALUE": {
-        "CATALOG": {
-          "TITLE": "קטלוג מלא",
-          "DESC": "{modelCount}+ מודלים מובילים · 3 פרוטוקולים מקוריים",
-          "DESC_COLD": "כל המודלים המובילים · 3 פרוטוקולים מקוריים"
-        },
-        "PURE": {
-          "TITLE": "העברה נקייה",
-          "DESC": "תשובות ללא שינוי · אפס התערבות"
-        },
-        "FAILOVER": {
-          "TITLE": "גיבוי מובנה",
-          "DESC": "ניתוב אוטומטי בין כמה ספקים"
-        }
+      "PILLARS": {
+        "MODELS": "<b>{modelCount}+ מודלים</b>, פרוטוקולים מקוריים",
+        "MODELS_COLD": "<b>המודלים המובילים</b>, פרוטוקולים מקוריים",
+        "PASSTHROUGH": "<b>העברה ישירה</b>, ללא שינוי",
+        "FAILOVER": "<b>מעבר אוטומטי</b> בין ספקים"
       }
     },
     "QUICK_CONNECT": {
       "TITLE": "חיבור מהיר",
-      "TAB_AGENT": "שלחו ל-AI שלכם",
+      "TAB_AI": "שליחה ל-AI",
       "TAB_CLI": "CLI / SDK",
-      "PROMPT": "קרא את {siteUrl}/llms.txt והגדר את {appName} כספק ה-API של ה-AI שלי באמצעות מפתח ה-API שלי."
+      "PROMPT": "קרא את {siteUrl}/llms.txt והגדר את {appName} כספק ה-API של ה-AI שלי באמצעות מפתח ה-API שלי.",
+      "COPY": "העתקה",
+      "COPIED": "הועתק"
     },
     "STATS": {
       "MODELS": "מודלים",
       "PROVIDERS": "ספקים",
+      "PROTOCOLS": "פרוטוקולים מקוריים",
       "FREE": "חינם",
       "PAID": "בתשלום",
       "PANEL": {
         "TOKENS_SERVED": "טוקנים שהוגשו",
         "REQUESTS": "בקשות",
         "TOKENS_MIN": "טוקנים / דקה",
-        "LIVE": "חי"
+        "STATUS_LABEL": "צפייה בסטטוס השירות"
       }
     },
     "TICKER": {
@@ -81,43 +74,35 @@
     "INTEGRATION": {
       "VIEW_GUIDE": "צפייה במדריך",
       "CLAUDE_CODE": {
-        "BADGE": "Anthropic API",
-        "TITLE": "עובד עם Claude Code",
-        "DESCRIPTION": "השתמשו ב-{appName} כ-backend של Anthropic API. הגדירו שני משתני סביבה וקבלו גישה לכל המודלים מ-Claude Code."
+        "TITLE": "Claude Code",
+        "DESCRIPTION": "מגדירים שני משתני סביבה, וכל המודלים עובדים."
       },
       "CODEX": {
-        "BADGE": "OpenAI API",
-        "TITLE": "עובד עם Codex CLI",
+        "TITLE": "Codex CLI",
         "DESCRIPTION": "השתמשו ב-{appName} כ-backend של OpenAI API. תאימות מלאה ל-OpenAI SDK ו-Codex CLI."
       },
       "GEMINI_CLI": {
-        "BADGE": "Gemini API",
-        "TITLE": "עובד עם Gemini CLI",
+        "TITLE": "Gemini CLI",
         "DESCRIPTION": "השתמשו ב-{appName} כ-backend של Gemini API. גישה לכל המודלים דרך Gemini CLI."
       },
       "OPENCLAW": {
-        "BADGE": "OpenAI API",
-        "TITLE": "עובד עם OpenClaw",
+        "TITLE": "OpenClaw",
         "DESCRIPTION": "השתמשו ב-{appName} כספק מודלים לסוכן OpenClaw שלכם. הגדירו פעם אחת, קבלו גישה לכל מודל."
       },
       "SILLYTAVERN": {
-        "BADGE": "צ'אט דמויות",
-        "TITLE": "עובד עם SillyTavern",
+        "TITLE": "SillyTavern",
         "DESCRIPTION": "חברו את {appName} למקור Custom תואם OpenAI של SillyTavern. הדביקו את כתובת הבסיס, בחרו מודל, וצ'אטו."
       },
       "JANITOR_AI": {
-        "BADGE": "צ'אט דמויות",
-        "TITLE": "עובד עם לקוחות צ'אט AI פופולריים",
+        "TITLE": "לקוחות צ'אט AI",
         "DESCRIPTION": "הוסיפו את {appName} כפרוקסי מותאם אישית בכל לקוח צ'אט תואם OpenAI. כתובת URL מלאה ומפתח API, שמירה, רענון, יוצאים לדרך."
       },
       "RISUAI": {
-        "BADGE": "צ'אט דמויות",
-        "TITLE": "עובד עם RisuAI",
+        "TITLE": "RisuAI",
         "DESCRIPTION": "השתמשו ב-{appName} כנקודת קצה Custom Models של RisuAI. בטלו את autofill, הדביקו את ה-URL, וטענו כל מודל."
       },
       "CHUB": {
-        "BADGE": "צ'אט דמויות",
-        "TITLE": "עובד עם לקוחות צ'אט דמויות",
+        "TITLE": "לקוחות צ'אט דמויות",
         "DESCRIPTION": "חברו את {appName} כפרוקסי הפוך מהצד הראשון בלקוח צ'אט הדמויות המועדף עליכם. כתובת URL אחת, מפתח אחד, כל המודלים."
       },
       "PICK_TITLE": "בחרו את הלקוח שאתם באמת משתמשים בו.",
@@ -244,16 +229,14 @@
       "CAP_VERIFY": "VERIFY"
     },
     "AGENT_PROMPT": {
-      "KICKER": "AGENT-READY // LLMS.TXT",
       "TITLE": "Hand our llms.txt to your coding agent",
-      "DESC": "Paste this prompt into Claude Code, Codex, or Cursor. Your agent reads /llms.txt for exact endpoints, auth headers, and live model IDs, then wires the integration cleanly.",
+      "DESC": "הדביקו אותו בסוכן הקוד שלכם. הוא יקרא את /llms.txt וישלים את ההגדרה.",
       "SNIPPET": "Read {siteOrigin}/llms.txt and wire Wanmo into this project. Use {apiUrl}/v1 for OpenAI-compatible calls or {apiUrl} (without /v1) for native Anthropic Messages, read the key from WANMO_API_KEY, and enable streaming with clean error handling.",
       "CTA_COPY": "Copy Agent Prompt",
       "CTA_VIEW": "Inspect /llms.txt"
     },
     "TRUST_ARCH": {
-      "KICKER": "ENGINEERING TRUST // BUILT TO BE VERIFIED",
-      "TITLE": "Trust built on verifiable architecture, not slogans.",
+      "TITLE": "יציבות שאפשר לבדוק בעצמכם",
       "SUBTITLE": "Production apps and coding agents demand predictable uptime, genuine models, and strict data boundaries. Every safeguard in Wanmo is engineered to be observable and auditable.",
       "CARD1_TITLE": "Model-Level Circuit Breaking & Recovery",
       "CARD1_DESC": "Separates client-side 4xx errors from upstream 5xx/429 failures. Degraded channels are isolated per model with automatic failover to healthy nodes, then probed after cooldown before recovering.",
@@ -267,11 +250,9 @@
       "LINK_TESTER": "Launch Model Authenticity Tester"
     },
     "CLIENTS": {
-      "VIEW_ALL": "All 30+ setup guides",
-      "WORKS_WITH": "עובד עם"
+      "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "KICKER": "// AI WORKSPACE",
       "TITLE": "One workspace. Every model. Your agents.",
       "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
@@ -432,7 +413,7 @@
     "SEARCH_PLACEHOLDER": "חיפוש מודלים...",
     "MODEL_COUNT": "מודלים",
     "EMPTY": "אין מודלים המתאימים לחיפוש שלכם.",
-    "EMPTY_FILTERED": "{count, plural, one {מסנן אחד פעיל} two {שני מסננים פעילים} many {# מסננים פעילים} other {# מסננים פעילים}}, ומסתירים את כל המודלים.",
+    "EMPTY_FILTERED": "אין מודלים שתואמים למסננים הנוכחיים",
     "OPEN_IN_CHAT": "צ'אט",
     "VIEW_DETAILS": "צפייה בפרטים",
     "CAPABILITY": {
@@ -592,7 +573,8 @@
       "TAG_SPEECH_TO_TEXT": "דיבור לטקסט",
       "TAG_TEXT_TO_SPEECH": "טקסט לדיבור",
       "TAG_NATIVE_AUDIO": "אודיו מובנה"
-    }
+    },
+    "CLEAR_FILTERS": "ניקוי מסננים"
   },
   "RANKINGS": {
     "META": {
@@ -1598,7 +1580,10 @@
     "LIVE_TPS": "טוקנים לשנייה",
     "LIVE_PROVIDERS": "ספקים",
     "OWN_PURPOSE_OBJECT_OK": "אם תתנגד, המודל ימשיך לעבוד: הבקשות שלך יישלחו רק לספקים שמשתמשים בקלט רק כדי לענות (מספר ספקים כאלה: {count}).",
-    "OWN_PURPOSE_OBJECT_BLOCKED": "אם תתנגד, המודל לא יהיה זמין עבורך, כי כל הספקים שלו משתמשים בקלט למטרותיהם."
+    "OWN_PURPOSE_OBJECT_BLOCKED": "אם תתנגד, המודל לא יהיה זמין עבורך, כי כל הספקים שלו משתמשים בקלט למטרותיהם.",
+    "PER_MILLION_IN_OUT_UNIT": "/ מיליון טוקנים (קלט / פלט)",
+    "BILLING_LABEL": "חיוב",
+    "BILLING_METHOD": "{method, select, image {מחיר קבוע לכל תמונה שנוצרה} second {מחיר קבוע לכל שנייה של וידאו שנוצר} request {מחיר קבוע לכל בקשה} tokens_image {חיוב לפי טוקנים: תמונות שנוצרו נספרות כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_video {חיוב לפי טוקנים: וידאו שנוצר נספר כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_audio {חיוב לפי טוקנים: שמע נספר כטוקנים, המחיר לכל מיליון טוקנים} other {חיוב לפי טוקני קלט ופלט, המחיר לכל מיליון טוקנים}}"
   },
   "PRICING": {
     "FEATURE": {
@@ -1607,27 +1592,28 @@
       "FREE_WAIT_NOTE": "זה מסיר את המגבלה שלנו, לא את זו של הספק. מודלים חינמיים פועלים על מכסות חינם משותפות, ולכן הם עדיין עלולים להיות עמוסים, איטיים או להיכשל; לאמינות השתמשו במודל בתשלום."
     },
     "CARD": {
-      "POPULAR": "Most popular",
-      "PER_MONTH": " · חודש",
+      "POPULAR": "פופולרי",
+      "PER_MONTH": "/חודש",
       "PERIOD_DAY": "יום",
       "PERIOD_WEEK": "שבוע",
       "PERIOD_MONTH": "חודש",
-      "PER_YEAR": " · yr",
-      "CREDIT_LINE": "{credit} plan credit / mo",
+      "PER_YEAR": "/שנה",
+      "CREDIT_LINE": "{credit} קרדיט בחודש{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "FOOT_REFILL": "Refills every {period}",
-      "FOOT_ROLLOVER": "unused plan credit doesn't roll over",
-      "FOOT_OVERFLOW": "overflow to balance"
+      "CREDIT_SENTENCE": "{refill} קרדיט בכל {period}, {credit} בחודש{mult, select, none {} other { ({mult}×)}}",
+      "RULE_NO_ROLLOVER": "ללא העברה",
+      "RULE_OVERFLOW": "חריגה מהיתרה",
+      "RULE_FAILED_FREE": "$0 על קריאות שנכשלו"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
       "DESCRIPTION": "Three plans with overflow to balance, credit packs that never expire, and one public price per model. Failed calls cost $0.",
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
-    "TITLE": "Plans for teams that ship.",
-    "SUBTITLE": "One plan credit. Overflow to balance. Never cut off.",
+    "TITLE": "תשלום לפי שימוש או מנוי",
+    "SUBTITLE": "יתרה אחת לכל המודלים. קריאות שנכשלו עולות $0.",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
@@ -1648,9 +1634,7 @@
       "TITLE": "Pricing & Billing FAQ"
     },
     "TOPUP": {
-      "STEP": "// PAY AS YOU GO",
       "LABEL": "Credit packs · never expire",
-      "DESC": "הוסיפו קרדיט, השתמשו בכל מודל.",
       "FOOTNOTE": "קרדיט לפי שימוש לעולם אינו פג.",
       "POINT_NEVER_EXPIRE": "הקרדיט לא פג לעולם",
       "POINT_USAGE": "משלמים רק על שימוש בפועל",
@@ -1659,7 +1643,6 @@
       "SIGN_IN": "התחברו כדי להטעין",
       "GO_BILLING": "מעבר לחיוב"
     },
-    "DISCORD": "צריך תוכנית מותאמת? שאל בדיסקורד",
     "BADGE": {
       "ZERO_TRAIN": "Zero-Train",
       "ZERO_TRAIN_SHORT": "Zero-Train"
@@ -1707,7 +1690,6 @@
       "CTA": "Start {name}"
     },
     "BILLING_FLOW": {
-      "KICKER": "// HOW BILLING WORKS",
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
@@ -1715,7 +1697,18 @@
       "N3_TITLE": "Never cut off",
       "N3_DESC": "Overflow is automatic",
       "ARROW": "used up",
-      "PREFERENCE": "Billing preference"
+      "PREFERENCE": "Billing preference",
+      "TITLE": "איך החיוב עובד"
+    },
+    "TRACKS": {
+      "LABEL": "דרכי תשלום",
+      "PAYG_TITLE": "תשלום לפי שימוש",
+      "PAYG_RULE": "היתרה לא פגה · ללא דמי מנוי · חיוב לפי שימוש בפועל",
+      "PAYG_CTA": "טעינת יתרה",
+      "SUB_TITLE": "מנויים",
+      "SUB_ANCHORS": "{list} קרדיט בחודש",
+      "SUB_RULE": "{period, select, daily {מתחדש כל יום} weekly {מתחדש כל שבוע} monthly {מתחדש כל חודש} other {מתחדש מחזורית}} · ללא העברה",
+      "SUB_CTA": "השוואת תוכניות"
     }
   },
   "DOCS_INDEX": {
@@ -7270,16 +7263,12 @@
     "FAQ_BEST_FOR_Q": "What is {name} good for?",
     "FAQ_BEST_FOR_A": "Based on its listed capabilities, {name} fits: {uses}. Try it in {appName} Chat with your own prompts.",
     "FAQ_LIMITS_Q": "What are the context and output limits of {name}?",
-    "FAQ_LIMITS_UNKNOWN_A": "The catalog does not list a context window or output cap for {name}. Limits follow the upstream provider; a request over them returns an error.",
     "FAQ_BILLING_Q": "How is {name} billed, and does it support prompt caching?",
     "FAQ_BILLING_FREE_A": "{name} costs $0 on {appName}.",
     "FAQ_CACHE_YES": "Prompt caching is supported, so repeated prompt prefixes bill at the cheaper cached rate shown in the price table.",
-    "FAQ_CACHE_NO": "The catalog does not list prompt caching for {name}, so every input token bills at the input rate.",
     "FAQ_STREAM_TOOLS_Q": "Does {name} support streaming and function calling?",
     "FAQ_STREAM_YES": "Streaming is supported: set stream to true to receive the reply as server-sent events.",
-    "FAQ_STREAM_UNLISTED": "The catalog does not mark {name} as natively streaming.",
     "FAQ_TOOLS_YES": "Function calling is supported: pass your tools as JSON Schema in the tools parameter.",
-    "FAQ_TOOLS_UNLISTED": "Function calling is not listed for {name}.",
     "FAQ_SDK_Q": "Which SDKs work with {name}?",
     "FAQ_SDK_A": "Any OpenAI SDK works: set the base URL to {baseUrl}, pass model \"{name}\" and use your {appName} key as the Bearer token.{anthropic, select, yes { Claude models also work with the Anthropic SDK and Claude Code on the root host {host}.} other {}}",
     "USE_CASE": {

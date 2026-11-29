@@ -60,7 +60,7 @@ export function ModelRankingSection(props: Props) {
                   aria-selected={isActive}
                   onClick={() => setPeriod(p.id)}
                   className={cn(
-                    "rounded-sm px-2 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors",
+                    "rounded-sm px-2 py-1 text-xs transition-colors",
                     isActive
                       ? "bg-muted text-foreground"
                       : "text-muted-foreground hover:text-foreground",
@@ -97,8 +97,8 @@ export function ModelRankingSection(props: Props) {
                 className={cn(
                   "rounded px-1 font-mono text-xs",
                   growth > 0
-                    ? "bg-green-500/15 text-green-600 dark:text-green-400"
-                    : "bg-red-500/15 text-red-600 dark:text-red-400",
+                    ? "bg-(--wm-ok-bg) text-(--wm-ok)"
+                    : "bg-(--wm-down-bg) text-(--wm-down)",
                 )}
               >
                 {growth > 0 ? "+" : ""}
