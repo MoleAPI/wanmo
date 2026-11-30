@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "リスクの詳細を閉じる"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "プロバイダーを比較中ですか？",
     "FEATURE": {
       "FREE_WAIT": "無料モデルの待ち時間が{percent}%短縮",
       "NO_FREE_WAIT": "無料モデルのリクエスト間の待ち時間なし",

@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "जोखिम का विवरण छिपाएँ"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "प्रदाताओं की तुलना कर रहे हैं?",
     "FEATURE": {
       "FREE_WAIT": "मुफ़्त मॉडल पर {percent}% कम प्रतीक्षा",
       "NO_FREE_WAIT": "मुफ़्त मॉडल अनुरोधों के बीच कोई प्रतीक्षा नहीं",

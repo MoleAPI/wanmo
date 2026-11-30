@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "Risk ayrıntılarını gizle"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "Sağlayıcıları mı karşılaştırıyorsunuz?",
     "FEATURE": {
       "FREE_WAIT": "Ucretsiz modellerde %{percent} daha az bekleme",
       "NO_FREE_WAIT": "Ucretsiz model istekleri arasinda bekleme yok",

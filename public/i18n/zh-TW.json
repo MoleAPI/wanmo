@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "收合風險詳情"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "正在比較服務商？",
     "FEATURE": {
       "FREE_WAIT": "免費模型等待時間減少 {percent}%",
       "NO_FREE_WAIT": "免費模型請求之間無需等待",

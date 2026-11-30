@@ -18,6 +18,7 @@ import {
   privateRoutes,
   routing,
 } from "@/i18n/routing";
+import { ALTERNATIVE_SLUGS } from "@/lib/alternatives/types";
 import { env } from "@/lib/config/env";
 import {
   BILINGUAL_SEO_LOCALES,
@@ -123,6 +124,22 @@ function sectionOptions(route: StaticRoute): EntryOptions {
   };
 }
 
+// The alternative pages are one dynamic route, so they are listed here by
+// slug. Same two locales and hreflang set as each page's own metadata.
+function alternativeEntries() {
+  return ALTERNATIVE_SLUGS.flatMap((slug) =>
+    localizedEntries(
+      { pathname: "/alternatives/[slug]", params: { slug } },
+      {
+        priority: 0.7,
+        changeFrequency: "weekly",
+        locales: BILINGUAL_SEO_LOCALES,
+        lastModified: `page/alternatives/${slug}`,
+      },
+    ),
+  );
+}
+
 function staticEntries() {
   const staticRoutes = (
     Object.keys(pathnames) as (keyof typeof pathnames)[]
@@ -137,7 +154,8 @@ function staticEntries() {
           getPathname({ locale: routing.defaultLocale, href: route }),
         ),
     )
-    .flatMap((route) => localizedEntries(route, sectionOptions(route)));
+    .flatMap((route) => localizedEntries(route, sectionOptions(route)))
+    .concat(alternativeEntries());
 }
 
 async function entries(name: SitemapName) {

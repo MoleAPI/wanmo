@@ -926,6 +926,11 @@ export type BlogSlug = (typeof BLOG_REGISTRY)[number]["slug"];
 // (sitemap lastmod, WebPage JSON-LD). Bump `updated` on real copy edits only.
 export const PAGE_REGISTRY = [
   { slug: "page/enterprise", date: "2026-11-30" },
+  // Alternative pages: `updated` moves with real copy or evidence edits,
+  // never with a price refresh.
+  { slug: "page/alternatives/openrouter-alternative", date: "2026-11-30" },
+  { slug: "page/alternatives/fal-ai-alternative", date: "2026-11-30" },
+  { slug: "page/alternatives/replicate-alternative", date: "2026-11-30" },
 ] as const satisfies readonly {
   slug: `page/${string}`;
   date: string;

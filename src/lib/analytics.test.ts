@@ -226,7 +226,7 @@ describe("per-event allowlist", () => {
     expect(sanitizeEventProps("api_key_copy", "surface")).toEqual({});
   });
 
-  test("the dictionary is exactly the eight v1 events plus the enterprise funnel", () => {
+  test("the dictionary is exactly the eight v1 events, the enterprise funnel and the comparison pages", () => {
     const shape = Object.fromEntries(
       Object.entries(ANALYTICS_EVENTS).map(([name, schema]) => [
         name,
@@ -234,6 +234,10 @@ describe("per-event allowlist", () => {
       ]),
     );
     expect(shape).toEqual({
+      comparison_view: ["locale", "page_slug"],
+      price_compare_change: ["component", "locale", "model_id", "page_slug"],
+      migration_copy: ["component", "locale", "page_slug"],
+      integration_click: ["component", "locale", "page_slug", "target_route"],
       cta_register_click: ["location"],
       price_band_preset_select: ["band"],
       pricing_tier_click: ["mode", "tier"],

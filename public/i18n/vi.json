@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "Ẩn chi tiết rủi ro"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "Đang so sánh các nhà cung cấp?",
     "FEATURE": {
       "FREE_WAIT": "Giảm {percent}% thời gian chờ với mô hình miễn phí",
       "NO_FREE_WAIT": "Không phải chờ giữa các yêu cầu mô hình miễn phí",

@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "Sembunyikan detail risiko"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "Sedang membandingkan penyedia?",
     "FEATURE": {
       "FREE_WAIT": "Waktu tunggu model gratis berkurang {percent}%",
       "NO_FREE_WAIT": "Tanpa jeda antar permintaan model gratis",

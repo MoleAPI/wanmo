@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "收起风险详情"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "在比较服务商？",
     "FEATURE": {
       "FREE_WAIT": "免费模型等待时间减少 {percent}%",
       "NO_FREE_WAIT": "免费模型请求之间无需等待",

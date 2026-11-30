@@ -18,6 +18,9 @@ export const pathnames = {
   // One slug for every locale: only en and zh-CN are real copy and indexed
   // (BILINGUAL_SEO_LOCALES), the rest serve the English page as noindex.
   "/enterprise": "/enterprise",
+  // Alternative / comparison pages: one English slug in every locale, like
+  // /enterprise. Real copy and indexing are en and zh-CN only.
+  "/alternatives/[slug]": "/alternatives/[slug]",
   "/models": {
     de: "/modelle",
     fr: "/modeles",

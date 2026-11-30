@@ -425,6 +425,39 @@ test("sitemap index and all six child XML documents parse and use canonical link
           entry.getElementsByTagNameNS(xmlNs, "priority")[0].textContent,
         ).toBe("0.8");
       }
+      // The three alternative pages: en and zh-CN only, mutual hreflang,
+      // lastmod from the page registry.
+      const alternatives = locations.filter((loc) =>
+        loc?.includes("/alternatives/"),
+      );
+      expect(alternatives).toEqual(
+        [
+          "openrouter-alternative",
+          "fal-ai-alternative",
+          "replicate-alternative",
+        ].flatMap((slug) => [
+          `${origin}/en/alternatives/${slug}`,
+          `${origin}/zh-CN/alternatives/${slug}`,
+        ]),
+      );
+      for (const loc of alternatives) {
+        const entry = all[locations.indexOf(loc)];
+        const slug = loc!.split("/").pop();
+        expect(
+          Array.from(entry.getElementsByTagNameNS(xhtmlNs, "link"), (link) => [
+            link.getAttribute("hreflang"),
+            link.getAttribute("href"),
+          ]),
+        ).toEqual([
+          ["en", `${origin}/en/alternatives/${slug}`],
+          ["zh-CN", `${origin}/zh-CN/alternatives/${slug}`],
+          ["x-default", `${origin}/en/alternatives/${slug}`],
+        ]);
+        expect(
+          entry.getElementsByTagNameNS(xmlNs, "lastmod")[0].textContent,
+        ).toStartWith("2026-11-30");
+        expect(loc).not.toContain("example.invalid");
+      }
     } else if (name === "coming-soon") {
       expect(locations).toContain(`${origin}/en/models/openai/upcoming`);
       expect(child.getElementsByTagNameNS(xmlNs, "lastmod")).toHaveLength(0);

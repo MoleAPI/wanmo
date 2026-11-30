@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "הסתרת פרטי הסיכון"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "משווים בין ספקים?",
     "FEATURE": {
       "FREE_WAIT": "‏{percent}% פחות המתנה במודלים החינמיים",
       "NO_FREE_WAIT": "ללא המתנה בין בקשות למודלים חינמיים",

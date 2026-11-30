@@ -139,6 +139,43 @@ const enterpriseFunnelStep = {
   source: enterpriseAnalyticsSource,
 };
 
+// Alternative / comparison pages (alternative SEO spec §9.3). Five public,
+// non-personal properties: which page, which language, which component, a
+// public catalog model id and the internal route a link leads to. Literals
+// are repeated here so this module stays free of the app's config imports.
+const comparisonPageSlug = t.Union([
+  t.Literal("openrouter-alternative"),
+  t.Literal("fal-ai-alternative"),
+  t.Literal("replicate-alternative"),
+]);
+export const comparisonComponent = t.Union([
+  t.Literal("hero"),
+  t.Literal("migration_diff"),
+  t.Literal("reasons"),
+  t.Literal("architecture"),
+  t.Literal("pricing"),
+  t.Literal("strengths"),
+  t.Literal("teams"),
+  t.Literal("migration_steps"),
+  t.Literal("footer_cta"),
+]);
+export type ComparisonComponent = Static<typeof comparisonComponent>;
+const comparisonTargetRoute = t.Union([
+  t.Literal("/models"),
+  t.Literal("/pricing"),
+  t.Literal("/docs/integrations"),
+  t.Literal("/enterprise"),
+]);
+// A public catalog id ("claude-sonnet-4-6", "vendor/model:free"): no spaces,
+// no "@", so nothing typed by a visitor fits.
+const comparisonModelId = t.String({
+  pattern: "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$",
+});
+const comparisonPage = {
+  page_slug: comparisonPageSlug,
+  locale: enterpriseAnalyticsLocale,
+};
+
 /** Event dictionary v1 (spec §3.3). Each property is a strict allowlist. */
 export const ANALYTICS_EVENTS = {
   cta_register_click: t.Object({ location: ctaLocation }),
@@ -176,6 +213,21 @@ export const ANALYTICS_EVENTS = {
     ...enterpriseFunnelStep,
     result: enterpriseContactResult,
     error_category: t.Optional(enterpriseErrorCategory),
+  }),
+  comparison_view: t.Object(comparisonPage),
+  price_compare_change: t.Object({
+    ...comparisonPage,
+    component: comparisonComponent,
+    model_id: t.Optional(comparisonModelId),
+  }),
+  migration_copy: t.Object({
+    ...comparisonPage,
+    component: comparisonComponent,
+  }),
+  integration_click: t.Object({
+    ...comparisonPage,
+    component: comparisonComponent,
+    target_route: comparisonTargetRoute,
   }),
 } as const;
 

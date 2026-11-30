@@ -1813,6 +1813,7 @@
     "OWN_PURPOSE_COLLAPSE": "Masquer les détails du risque"
   },
   "PRICING": {
+    "COMPARE_PROVIDERS": "Vous comparez les fournisseurs ?",
     "FEATURE": {
       "FREE_WAIT": "{percent} % d'attente en moins sur les modeles gratuits",
       "NO_FREE_WAIT": "Aucune attente entre les requetes aux modeles gratuits",
