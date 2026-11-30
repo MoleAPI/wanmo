@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { getDocsApiKey } from "@/lib/api/page-data";
 import { API_KEY_ENV_VAR, APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import { getTranslations } from "next-intl/server";
 import { CodeTabsClient, type CodeTabItem } from "./code-tabs-client";
 import { quickstartSnippets } from "./quickstart-snippets";
@@ -35,9 +36,11 @@ export async function CodeSection() {
     })),
   );
 
+  // Resolved on the server and handed down as a finished string, so the
+  // client tab never computes an origin of its own (v2.5 item 4, #418).
   const agentPrompt = t("HOME.AGENT_PROMPT.SNIPPET", {
     ...APP_VALUES,
-    siteOrigin: env.siteOrigin,
+    siteOrigin: await getRequestSiteOrigin(),
   });
 
   return (

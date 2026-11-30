@@ -15,6 +15,7 @@ import {
   guideAddressText,
   guideClientLabel,
   guideProtocol,
+  setupPromptValues,
 } from "./setup-prompt";
 
 const DIR = join(import.meta.dir, "../../../../public/i18n");
@@ -382,4 +383,50 @@ describe("guide copy in 18 locales", () => {
       }
     });
   }
+});
+
+describe("v2.5 item 4: Send to your AI follows the served host", () => {
+  const guide = getSetupGuide("opencode");
+  if (!guide) throw new Error("opencode guide missing");
+
+  test("test.wanmo.ai copies test.wanmo.ai links, wanmo.ai copies wanmo.ai", () => {
+    const onTest = setupPromptValues(
+      guide,
+      "en",
+      "OpenCode",
+      "https://test.wanmo.ai",
+    );
+    expect(onTest.llmsUrl).toBe("https://test.wanmo.ai/llms.txt");
+    expect(onTest.guideUrl).toBe(
+      "https://test.wanmo.ai/en/docs/integrations/opencode",
+    );
+    expect(onTest.modelsUrl).toBe("https://test.wanmo.ai/en/models");
+    const onProd = setupPromptValues(
+      guide,
+      "zh-CN",
+      "OpenCode",
+      "https://wanmo.ai/",
+    );
+    expect(onProd.llmsUrl).toBe("https://wanmo.ai/llms.txt");
+    expect(onProd.pricingUrl).toStartWith("https://wanmo.ai/zh-CN/");
+    // The API address is the gateway, never the site host.
+    expect(onTest.address).toBe(onProd.address);
+  });
+
+  test("the formatted prompt carries the test host in every locale", () => {
+    for (const locale of LOCALES) {
+      const message = lookup(load(locale), "DOCS.SETUP_GUIDE.AI_PROMPT");
+      const values = setupPromptValues(
+        guide,
+        "en",
+        "OpenCode",
+        "https://test.wanmo.ai",
+      );
+      const text = String(
+        new IntlMessageFormat(message, locale).format(values),
+      );
+      expect(text).toContain("https://test.wanmo.ai/llms.txt");
+      expect(text).not.toContain("https://wanmo.ai/");
+    }
+  });
 });

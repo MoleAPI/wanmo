@@ -227,7 +227,7 @@ test("llms.txt and llms-full.txt print prices without a float tail", async () =>
   const body = await (await llms(new Request(origin))).text();
   expect(body).toContain("$0.525 input / $0.3 output per 1M tokens");
   expect(body).toContain("$0.04 per image");
-  const full = await (await llmsFull()).text();
+  const full = await (await llmsFull(request)).text();
   expect(full).toContain("$0.525 input / $0.3 output per 1M tokens");
   for (const text of [body, full]) {
     expect(text).not.toContain("0.5249999999999999");
@@ -327,7 +327,7 @@ test("llms.txt opens with the agent Quick Connect protocol rules", async () => {
 
 test("llms-full.txt includes all public model IDs, documentation and blogs", async () => {
   const fetch = mockCatalog();
-  const response = await llmsFull();
+  const response = await llmsFull(request);
   const body = await response.text();
   expect(response.status).toBe(200);
   expect(fetch.mock.calls[0][0]).toContain("include_offline=true");
@@ -342,7 +342,7 @@ test("llms-full.txt includes all public model IDs, documentation and blogs", asy
   expect(body).toContain("/en/blog/");
   fetch.mockRestore();
   mockCatalog([]);
-  expect((await llmsFull()).status).toBe(503);
+  expect((await llmsFull(request)).status).toBe(503);
 });
 
 test("sitemap index and all six child XML documents parse and use canonical links", async () => {
@@ -431,4 +431,53 @@ test("coding integration guide priorities reflect the SEO rollout", () => {
     expect(guide(name)?.priority).toBe(0.9);
   }
   expect(guide("janitor-ai")?.priority).toBe(0.6);
+});
+
+test("v2.5 item 4: llms.txt and llms-full.txt follow the request host", async () => {
+  mockCatalog();
+  const onTest = (url: string) =>
+    new Request(url, {
+      headers: {
+        "x-forwarded-host": "test.wanmo.ai",
+        "x-forwarded-proto": "https",
+      },
+    });
+
+  const body = await (await llms(onTest(`${origin}/llms.txt`))).text();
+  expect(body).toContain("https://test.wanmo.ai/llms-full.txt");
+  expect(body).toContain("https://test.wanmo.ai/en/docs/integrations/");
+  expect(body).toContain("https://test.wanmo.ai/en/token");
+  // Every site link moved; the API host and GitHub links did not.
+  expect(body).not.toMatch(/https:\/\/wanmo\.ai[/\s)`]/);
+  expect(body).toContain(`${env.apiUrl}/v1`);
+
+  const full = await (await llmsFull(onTest(`${origin}/llms-full.txt`))).text();
+  expect(full).toContain("> Quick reference: https://test.wanmo.ai/llms.txt");
+  expect(full).toContain("https://test.wanmo.ai/en/models/openai/gpt-6.1-sol");
+  expect(full).not.toMatch(/https:\/\/wanmo\.ai[/\s)`]/);
+
+  // Production Host keeps production links.
+  const prod = await (
+    await llms(
+      new Request(`${origin}/llms.txt`, { headers: { host: "wanmo.ai" } }),
+    )
+  ).text();
+  expect(prod).toContain("https://wanmo.ai/llms-full.txt");
+  expect(prod).not.toContain("test.wanmo.ai");
+});
+
+test("v2.5 item 4: a spoofed or foreign host never reaches the edge-cached llms.txt", async () => {
+  mockCatalog();
+  for (const headers of [
+    { host: "evil.com" },
+    { "x-forwarded-host": "evil.com" },
+    { host: "wanmo.ai", "x-forwarded-host": "evil.com" },
+    { host: "wanmo.ai/x" },
+  ]) {
+    const body = await (
+      await llms(new Request(`${origin}/llms.txt`, { headers }))
+    ).text();
+    expect(body).not.toContain("evil.com");
+    expect(body).toContain(`${env.siteOrigin}/llms-full.txt`);
+  }
 });

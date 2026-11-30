@@ -18,6 +18,7 @@ import { APP_VALUES } from "@/lib/config/constants";
 import type { TranslationKey } from "@/lib/types";
 import { serverLocale } from "@/lib/utils/server";
 import { getTranslations } from "next-intl/server";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import { Fragment, type ReactNode } from "react";
 
 const SOURCE_CHUNKS: Chunks = Object.fromEntries(
@@ -58,6 +59,7 @@ export async function GuideArticle(props: {
   if (!entry) return null;
   const t = await getTranslations();
   const locale = await serverLocale();
+  const siteOrigin = await getRequestSiteOrigin();
   const key = (leaf: string) => `${entry.i18nKey}.${leaf}` as TranslationKey;
   const rich = (leaf: string) =>
     t.rich(key(leaf), { ...APP_VALUES, ...CHUNKS });
@@ -145,7 +147,12 @@ export async function GuideArticle(props: {
           <SetupPromptCopy
             prompt={t(
               "DOCS.SETUP_GUIDE.AI_PROMPT",
-              setupPromptValues(guide, locale, t(guide.badgeKey, APP_VALUES)),
+              setupPromptValues(
+                guide,
+                locale,
+                t(guide.badgeKey, APP_VALUES),
+                siteOrigin,
+              ),
             )}
           />
         </div>

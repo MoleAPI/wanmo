@@ -4,6 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { useLiveStats } from "@/hooks/ui/use-live-stats";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { statNumberClass } from "./stats-size";
 
 /**
  * Hero live card (spec v2.4 §2), top of the right column, in its original
@@ -15,10 +16,16 @@ import { useLocale, useTranslations } from "next-intl";
  * it never hides the card. The receipt printer (call-receipt-printer.tsx)
  * docks under its bottom edge.
  *
+ * Spec v2.5 item 1: compact padding so the card and the printer under it
+ * sit level with the H1 (the hero grid is `lg:items-start`), and every number
+ * steps its type size down by formatted length (stats-size.ts), so a
+ * trillion-scale count stays whole on one line at 375, 1024 and 1280.
+ *
  * Hydration (React #418): useLiveStats renders the prefetched snapshot on the
  * server and on the first client render, and only starts ticking inside its
  * effect, after hydration. Numbers format with the explicit page locale, so
- * the server runtime and the browser agree.
+ * the server runtime and the browser agree, on the digits and on the size
+ * step they pick.
  */
 export function StatsPanel() {
   const t = useTranslations();
@@ -26,11 +33,14 @@ export function StatsPanel() {
   const liveStats = useLiveStats();
   const format = (n: number) =>
     (Number.isFinite(n) && n > 0 ? Math.round(n) : 0).toLocaleString(locale);
+  const tokens = format(liveStats.tokens);
+  const requests = format(liveStats.requests);
+  const tpm = format(liveStats.tpm);
 
   return (
     <div className="wm-stats-panel wm-phosphor bg-border border-border flex w-full flex-col gap-px overflow-hidden rounded-(--radius) border">
-      <div className="bg-card flex flex-col justify-center px-6 pt-6 pb-7 sm:px-8 sm:pt-7 sm:pb-8">
-        <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="bg-card flex min-w-0 flex-col justify-center px-5 py-4 sm:px-6 sm:py-5">
+        <div className="mb-2 flex items-center justify-between gap-3">
           <span className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
             <span
               aria-hidden
@@ -49,25 +59,25 @@ export function StatsPanel() {
         </div>
         <div
           suppressHydrationWarning
-          className="text-foreground truncate text-4xl font-bold tracking-tight tabular-nums sm:text-5xl lg:text-4xl xl:text-5xl"
+          className={`text-foreground leading-tight font-bold tracking-tight ${statNumberClass(tokens, "primary")}`}
         >
-          {format(liveStats.tokens)}
+          {tokens}
         </div>
       </div>
 
       <div className="bg-border grid grid-cols-2 gap-px">
-        <div className="bg-card flex h-full flex-col justify-between gap-2 px-6 py-5 sm:px-8 sm:py-6">
+        <div className="bg-card flex h-full min-w-0 flex-col justify-between gap-1.5 px-5 py-3 sm:py-4">
           <span className="text-muted-foreground font-mono text-xs">
             {t("HOME.STATS.PANEL.REQUESTS")}
           </span>
           <div
             suppressHydrationWarning
-            className="text-foreground truncate text-xl font-bold tabular-nums sm:text-2xl"
+            className={`text-foreground leading-tight font-bold ${statNumberClass(requests, "secondary")}`}
           >
-            {format(liveStats.requests)}
+            {requests}
           </div>
         </div>
-        <div className="bg-card flex h-full flex-col justify-between gap-2 px-6 py-5 sm:px-8 sm:py-6">
+        <div className="bg-card flex h-full min-w-0 flex-col justify-between gap-1.5 px-5 py-3 sm:py-4">
           <div className="flex items-center justify-between gap-2">
             <span className="text-muted-foreground truncate font-mono text-xs">
               {t("HOME.STATS.PANEL.TOKENS_MIN")}
@@ -78,9 +88,9 @@ export function StatsPanel() {
           </div>
           <div
             suppressHydrationWarning
-            className="text-foreground truncate text-xl font-bold tabular-nums sm:text-2xl"
+            className={`text-foreground leading-tight font-bold ${statNumberClass(tpm, "secondary")}`}
           >
-            {format(liveStats.tpm)}
+            {tpm}
           </div>
         </div>
       </div>

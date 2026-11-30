@@ -62,6 +62,11 @@ export const RECEIPT_CLIENTS: readonly ReceiptClient[] = [
 /** Rows on the paper at once; the footer sums exactly these. */
 export const RECEIPT_VISIBLE = 4;
 
+/** Height of one receipt row in rem (v2.5 item 1: 3.5 -> 3, flatter). The
+ *  window height and the feed step both derive from it; globals.css
+ *  `.wm-receipt-row` and `@keyframes wm-receipt-feed` carry the same 3rem. */
+export const RECEIPT_ROW_REM = 3;
+
 /** Milliseconds between two printed rows. */
 export const RECEIPT_PRINT_MS = 4200;
 

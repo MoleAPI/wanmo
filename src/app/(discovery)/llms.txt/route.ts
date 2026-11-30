@@ -4,6 +4,7 @@ import { getTrendingModels } from "@/lib/api/page-data";
 import { PAYG_PRESET_AMOUNTS } from "@/lib/api/payg";
 import { showFreeSurfaces } from "@/lib/api/pricing";
 import { env } from "@/lib/config/env";
+import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
 import { clientSetupMarkdown } from "@/lib/seo/client-setup";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
 import { hasRealVendor, modelHref } from "@/lib/utils/base";
@@ -12,29 +13,33 @@ import { getCatalog } from "@/server/models/pricing/pricing.service";
 
 export const dynamic = "force-dynamic";
 
-const { apiUrl, siteOrigin } = env;
-const page = (href: Pathname) =>
-  siteOrigin + getPathname({ locale: routing.defaultLocale, href });
-const guide = (slug: string) =>
-  page({ pathname: "/docs/integrations/[slug]", params: { slug } });
+const { apiUrl } = env;
 
-const quickstart = page({
-  pathname: "/docs/platform/[slug]",
-  params: { slug: "quickstart" },
-});
-const modelPricing = page({
-  pathname: "/docs/platform/[slug]",
-  params: { slug: "models-and-pricing" },
-});
-const groupPinning = page({
-  pathname: "/docs/platform/[slug]",
-  params: { slug: "group-pinning" },
-});
-const limits = page({
-  pathname: "/docs/platform/[slug]",
-  params: { slug: "errors-and-rate-limits" },
-});
-const openCode = guide("opencode");
+/**
+ * Every site link in the file, rooted at the origin the request was made to
+ * (spec v2.5 item 4, request-origin.ts): test.wanmo.ai serves links to
+ * test.wanmo.ai, production to wanmo.ai. The API host stays `env.apiUrl`.
+ */
+function siteLinks(siteOrigin: string) {
+  const page = (href: Pathname) =>
+    siteOrigin + getPathname({ locale: routing.defaultLocale, href });
+  const guide = (slug: string) =>
+    page({ pathname: "/docs/integrations/[slug]", params: { slug } });
+  const platform = (slug: string) =>
+    page({ pathname: "/docs/platform/[slug]", params: { slug } });
+  return {
+    siteOrigin,
+    page,
+    guide,
+    quickstart: platform("quickstart"),
+    modelPricing: platform("models-and-pricing"),
+    groupPinning: platform("group-pinning"),
+    limits: platform("errors-and-rate-limits"),
+    openCode: guide("opencode"),
+  };
+}
+type SiteLinks = ReturnType<typeof siteLinks>;
+
 const frontend = "https://github.com/MoleAPI/wanmo";
 const gateway = "https://github.com/MoleAPI/wanmo-api";
 
@@ -42,7 +47,11 @@ type Question = readonly [question: string, answer: string, source: string];
 
 // `freeCount` is the live `counts.free`: undefined when the catalog could not
 // be read. Free-tier copy is only printed for a catalog that has free models.
-function questions(freeCount: number | undefined): Question[] {
+function questions(
+  freeCount: number | undefined,
+  links: SiteLinks,
+): Question[] {
+  const { page, quickstart, limits, groupPinning, openCode } = links;
   const hasFree = showFreeSurfaces(freeCount);
   return [
     [
@@ -110,6 +119,16 @@ function sourceUrl(url: string) {
 }
 
 export async function GET(request: Request) {
+  const links = siteLinks(resolveSiteOriginFromHeaders(request.headers));
+  const {
+    siteOrigin,
+    page,
+    guide,
+    quickstart,
+    modelPricing,
+    groupPinning,
+    openCode,
+  } = links;
   const [catalog, trending] = await Promise.all([
     getCatalog().catch(() => null),
     getTrendingModels(50).catch(() => []),
@@ -182,7 +201,7 @@ export async function GET(request: Request) {
     "",
     "## Questions & Answers",
     "",
-    ...questions(freeCount).flatMap(([question, answer, source]) => [
+    ...questions(freeCount, links).flatMap(([question, answer, source]) => [
       `### ${question}`,
       "",
       answer,

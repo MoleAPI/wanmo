@@ -18,14 +18,20 @@ import {
  * the user pastes into their coding agent (it reads /llms.txt and configures
  * itself) and ONE Copy button. The prompt is clamped to four lines; the Base
  * URL and the manual env lines sit in a closed disclosure.
+ *
+ * `siteOrigin` is the request's origin, resolved on the SERVER
+ * (getRequestSiteOrigin, spec v2.5 item 4), so the prompt says
+ * test.wanmo.ai/llms.txt on the test site and wanmo.ai/llms.txt in
+ * production. Never derive it from the browser's location here: the first
+ * client render must print the same string the server did (React #418).
  */
-export function QuickConnectCard() {
+export function QuickConnectCard(props: { siteOrigin: string }) {
   const t = useTranslations();
   const [copied, setCopied] = useState(false);
 
   const prompt = t("HOME.QUICK_CONNECT.PROMPT", {
     ...APP_VALUES,
-    siteUrl: quickConnectSiteUrl(env.siteOrigin),
+    siteUrl: quickConnectSiteUrl(props.siteOrigin),
   });
 
   function onCopy() {
