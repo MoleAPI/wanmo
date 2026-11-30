@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "Nessun risultato trovato."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "Dividi area di lavoro",
+      "FULLSCREEN": "Area di lavoro a schermo intero",
+      "SEND": "Invia all’area di lavoro",
+      "RESIZE": "Ridimensiona area di lavoro",
+      "SETTINGS": "Impostazioni della chat",
+      "DEFAULT_SETTINGS": "Impostazioni predefinite della chat"
+    },
     "SHARE": {
       "LINK_COPIED": "Link copiato negli appunti"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "Tipo di testo",
+      "SPEECH": "Discorso",
+      "ARTICLE": "Articolo per WeChat",
+      "SOCIAL": "Post sui social",
+      "EMAIL": "Email di marketing",
+      "COUNT": "Numero di bozze",
+      "STYLE": "Stile",
+      "CONCISE": "Conciso",
+      "STORY": "Narrativo",
+      "FORMAL": "Formale",
+      "GENERATE": "Genera bozze",
+      "RETRY": "Riprova",
+      "CANCELLED": "Annullato",
+      "EXPORT": "Esporta in Markdown",
+      "DRAFT": "Bozza {n}",
+      "RATE_WAIT": "Riprova tra {seconds} s",
+      "CUSTOM": "Personalizzato",
+      "LENGTH": "Lunghezza",
+      "SHORT": "Breve",
+      "LONG": "Lungo",
+      "WORDS": "{n} parole"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "Usa come riferimento nella chat",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "Studio per testi, immagini e video | {appName}",
+        "DESCRIPTION": "Scegli un modello, verifica il costo stimato e crea testi, immagini o video con {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

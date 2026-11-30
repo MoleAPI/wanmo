@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "Ничего не найдено."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "Разделить рабочую область",
+      "FULLSCREEN": "Рабочая область на весь экран",
+      "SEND": "Отправить в рабочую область",
+      "RESIZE": "Изменить размер рабочей области",
+      "SETTINGS": "Настройки чата",
+      "DEFAULT_SETTINGS": "Настройки чата по умолчанию"
+    },
     "SHARE": {
       "LINK_COPIED": "Ссылка скопирована в буфер обмена"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "Тип текста",
+      "SPEECH": "Речь",
+      "ARTICLE": "Статья для WeChat",
+      "SOCIAL": "Публикация в соцсетях",
+      "EMAIL": "Маркетинговое письмо",
+      "COUNT": "Количество черновиков",
+      "STYLE": "Стиль",
+      "CONCISE": "Лаконичный",
+      "STORY": "Повествовательный",
+      "FORMAL": "Официальный",
+      "GENERATE": "Создать черновики",
+      "RETRY": "Повторить",
+      "CANCELLED": "Отменено",
+      "EXPORT": "Экспорт в Markdown",
+      "DRAFT": "Черновик {n}",
+      "RATE_WAIT": "Повторить через {seconds} с",
+      "CUSTOM": "Свой вариант",
+      "LENGTH": "Длина",
+      "SHORT": "Короткий",
+      "LONG": "Длинный",
+      "WORDS": "Количество слов: {n}"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "Использовать как источник в чате",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "Студия текста, изображений и видео | {appName}",
+        "DESCRIPTION": "Выберите модель, проверьте примерную стоимость и создавайте тексты, изображения и видео в {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

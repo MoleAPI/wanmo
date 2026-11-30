@@ -103,7 +103,7 @@ async function createAutoToken(
   return keyRes.data?.data?.key ?? null;
 }
 
-async function authedUpstreamHeaders(
+export async function authedUpstreamHeaders(
   cookie: Record<string, Cookie<unknown>>,
 ): Promise<Record<string, string> | null> {
   const accessToken = cookieString(cookie[ACCESS_TOKEN_COOKIE]?.value);

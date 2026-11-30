@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "Aucun résultat trouvé."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "Diviser l’espace de travail",
+      "FULLSCREEN": "Espace de travail en plein écran",
+      "SEND": "Envoyer vers l’espace de travail",
+      "RESIZE": "Redimensionner l’espace de travail",
+      "SETTINGS": "Paramètres du chat",
+      "DEFAULT_SETTINGS": "Paramètres par défaut du chat"
+    },
     "SHARE": {
       "LINK_COPIED": "Lien copié dans le presse-papiers"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "Type de texte",
+      "SPEECH": "Discours",
+      "ARTICLE": "Article WeChat",
+      "SOCIAL": "Publication sur les réseaux sociaux",
+      "EMAIL": "E-mail marketing",
+      "COUNT": "Nombre de brouillons",
+      "STYLE": "Style",
+      "CONCISE": "Concis",
+      "STORY": "Narratif",
+      "FORMAL": "Formel",
+      "GENERATE": "Générer les brouillons",
+      "RETRY": "Réessayer",
+      "CANCELLED": "Annulé",
+      "EXPORT": "Exporter en Markdown",
+      "DRAFT": "Brouillon {n}",
+      "RATE_WAIT": "Réessayer dans {seconds} s",
+      "CUSTOM": "Personnalisé",
+      "LENGTH": "Longueur",
+      "SHORT": "Court",
+      "LONG": "Long",
+      "WORDS": "{n} mots"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "Utiliser comme référence dans le chat",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "Studio de texte, d’image et de vidéo | {appName}",
+        "DESCRIPTION": "Choisissez un modèle, consultez le coût estimé et créez des textes, des images ou des vidéos avec {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

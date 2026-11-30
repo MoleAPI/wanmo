@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "未找到结果。"
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "分屏工作区",
+      "FULLSCREEN": "全屏工作区",
+      "SEND": "发送到工作区",
+      "RESIZE": "调整工作区大小",
+      "SETTINGS": "聊天设置",
+      "DEFAULT_SETTINGS": "默认聊天设置"
+    },
     "SHARE": {
       "LINK_COPIED": "链接已复制到剪贴板"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "文稿类型",
+      "SPEECH": "演讲稿",
+      "ARTICLE": "公众号文章",
+      "SOCIAL": "社交媒体文案",
+      "EMAIL": "营销邮件",
+      "COUNT": "草稿数量",
+      "STYLE": "风格",
+      "CONCISE": "简洁",
+      "STORY": "叙事",
+      "FORMAL": "正式",
+      "GENERATE": "生成草稿",
+      "RETRY": "重试",
+      "CANCELLED": "已取消",
+      "EXPORT": "导出 Markdown",
+      "DRAFT": "草稿 {n}",
+      "RATE_WAIT": "{seconds} 秒后重试",
+      "CUSTOM": "自定义",
+      "LENGTH": "篇幅",
+      "SHORT": "短篇",
+      "LONG": "长篇",
+      "WORDS": "{n} 字词"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "在工作台打开",
       "RECREATE": "生成同款",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "在聊天中引用",
       "META": {
-        "TITLE": "创作工作台：生成图像与视频 | {appName}",
-        "DESCRIPTION": "选择图像或视频模型，调整参数，查看预计费用，用你的 {appName} 账户生成。",
+        "TITLE": "文本、图像与视频工作台 | {appName}",
+        "DESCRIPTION": "在 {appName} 选择模型、查看预估费用，批量撰写文本或生成图像与视频。",
         "KEYWORDS": "AI 创作工作台, 图像生成, 视频生成, {appName}"
       },
       "H1": "创作工作台",

@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "Sonuç bulunamadı."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "Çalışma alanını böl",
+      "FULLSCREEN": "Tam ekran çalışma alanı",
+      "SEND": "Çalışma alanına gönder",
+      "RESIZE": "Çalışma alanını yeniden boyutlandır",
+      "SETTINGS": "Sohbet ayarları",
+      "DEFAULT_SETTINGS": "Varsayılan sohbet ayarları"
+    },
     "SHARE": {
       "LINK_COPIED": "Bağlantı panoya kopyalandı"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "Metin türü",
+      "SPEECH": "Konuşma metni",
+      "ARTICLE": "WeChat makalesi",
+      "SOCIAL": "Sosyal medya gönderisi",
+      "EMAIL": "Pazarlama e-postası",
+      "COUNT": "Taslak sayısı",
+      "STYLE": "Üslup",
+      "CONCISE": "Özlü",
+      "STORY": "Öyküleyici",
+      "FORMAL": "Resmî",
+      "GENERATE": "Taslak oluştur",
+      "RETRY": "Yeniden dene",
+      "CANCELLED": "İptal edildi",
+      "EXPORT": "Markdown olarak dışa aktar",
+      "DRAFT": "Taslak {n}",
+      "RATE_WAIT": "{seconds} sn sonra yeniden dene",
+      "CUSTOM": "Özel",
+      "LENGTH": "Uzunluk",
+      "SHORT": "Kısa",
+      "LONG": "Uzun",
+      "WORDS": "{n} kelime"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "Sohbette kaynak olarak kullan",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "Metin, görsel ve video stüdyosu | {appName}",
+        "DESCRIPTION": "Modeli seçin, tahmini maliyeti kontrol edin ve {appName} ile metin, görsel veya video oluşturun.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

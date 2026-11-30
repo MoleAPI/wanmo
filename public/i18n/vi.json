@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "Không tìm thấy kết quả."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "Chia đôi không gian làm việc",
+      "FULLSCREEN": "Không gian làm việc toàn màn hình",
+      "SEND": "Gửi đến không gian làm việc",
+      "RESIZE": "Đổi kích thước không gian làm việc",
+      "SETTINGS": "Cài đặt trò chuyện",
+      "DEFAULT_SETTINGS": "Cài đặt trò chuyện mặc định"
+    },
     "SHARE": {
       "LINK_COPIED": "Đã sao chép liên kết vào bộ nhớ tạm"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "Loại văn bản",
+      "SPEECH": "Bài phát biểu",
+      "ARTICLE": "Bài viết WeChat",
+      "SOCIAL": "Bài đăng mạng xã hội",
+      "EMAIL": "Email tiếp thị",
+      "COUNT": "Số bản nháp",
+      "STYLE": "Phong cách",
+      "CONCISE": "Ngắn gọn",
+      "STORY": "Kể chuyện",
+      "FORMAL": "Trang trọng",
+      "GENERATE": "Tạo bản nháp",
+      "RETRY": "Thử lại",
+      "CANCELLED": "Đã hủy",
+      "EXPORT": "Xuất Markdown",
+      "DRAFT": "Bản nháp {n}",
+      "RATE_WAIT": "Thử lại sau {seconds} giây",
+      "CUSTOM": "Tùy chỉnh",
+      "LENGTH": "Độ dài",
+      "SHORT": "Ngắn",
+      "LONG": "Dài",
+      "WORDS": "{n} từ"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "Dùng làm tài liệu tham khảo trong trò chuyện",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "Studio văn bản, hình ảnh và video | {appName}",
+        "DESCRIPTION": "Chọn mô hình, xem chi phí ước tính và tạo văn bản, hình ảnh hoặc video bằng {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "결과를 찾을 수 없음."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "작업 공간 분할",
+      "FULLSCREEN": "전체 화면 작업 공간",
+      "SEND": "작업 공간으로 보내기",
+      "RESIZE": "작업 공간 크기 조절",
+      "SETTINGS": "채팅 설정",
+      "DEFAULT_SETTINGS": "기본 채팅 설정"
+    },
     "SHARE": {
       "LINK_COPIED": "링크가 클립보드에 복사됨"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "글 유형",
+      "SPEECH": "연설문",
+      "ARTICLE": "위챗 공식 계정 게시글",
+      "SOCIAL": "소셜 미디어 게시물",
+      "EMAIL": "마케팅 이메일",
+      "COUNT": "초안 수",
+      "STYLE": "문체",
+      "CONCISE": "간결한 문체",
+      "STORY": "서사적 문체",
+      "FORMAL": "격식체",
+      "GENERATE": "초안 생성",
+      "RETRY": "다시 시도",
+      "CANCELLED": "취소됨",
+      "EXPORT": "Markdown으로 내보내기",
+      "DRAFT": "초안 {n}",
+      "RATE_WAIT": "{seconds}초 후 다시 시도",
+      "CUSTOM": "사용자 지정",
+      "LENGTH": "글 길이",
+      "SHORT": "짧게",
+      "LONG": "길게",
+      "WORDS": "{n}단어"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "채팅에서 참고 자료로 사용",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "텍스트·이미지·동영상 스튜디오 | {appName}",
+        "DESCRIPTION": "{appName}에서 모델과 예상 비용을 확인한 후 텍스트, 이미지, 동영상을 생성하세요.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

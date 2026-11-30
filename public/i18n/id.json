@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "Tidak ada hasil ditemukan."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "Bagi ruang kerja",
+      "FULLSCREEN": "Ruang kerja layar penuh",
+      "SEND": "Kirim ke ruang kerja",
+      "RESIZE": "Ubah ukuran ruang kerja",
+      "SETTINGS": "Pengaturan obrolan",
+      "DEFAULT_SETTINGS": "Pengaturan obrolan bawaan"
+    },
     "SHARE": {
       "LINK_COPIED": "Tautan disalin ke clipboard"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "Jenis tulisan",
+      "SPEECH": "Pidato",
+      "ARTICLE": "Artikel WeChat",
+      "SOCIAL": "Postingan media sosial",
+      "EMAIL": "Email pemasaran",
+      "COUNT": "Jumlah draf",
+      "STYLE": "Gaya",
+      "CONCISE": "Ringkas",
+      "STORY": "Naratif",
+      "FORMAL": "Formal",
+      "GENERATE": "Buat draf",
+      "RETRY": "Coba lagi",
+      "CANCELLED": "Dibatalkan",
+      "EXPORT": "Ekspor Markdown",
+      "DRAFT": "Draf {n}",
+      "RATE_WAIT": "Coba lagi dalam {seconds} detik",
+      "CUSTOM": "Kustom",
+      "LENGTH": "Panjang",
+      "SHORT": "Pendek",
+      "LONG": "Panjang",
+      "WORDS": "{n} kata"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "Gunakan sebagai referensi dalam obrolan",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "Studio teks, gambar, dan video | {appName}",
+        "DESCRIPTION": "Pilih model, periksa perkiraan biaya, lalu buat teks, gambar, atau video dengan {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

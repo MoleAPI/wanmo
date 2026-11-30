@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "لا توجد نتائج."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "تقسيم مساحة العمل",
+      "FULLSCREEN": "مساحة العمل بملء الشاشة",
+      "SEND": "إرسال إلى مساحة العمل",
+      "RESIZE": "تغيير حجم مساحة العمل",
+      "SETTINGS": "إعدادات المحادثة",
+      "DEFAULT_SETTINGS": "إعدادات المحادثة الافتراضية"
+    },
     "SHARE": {
       "LINK_COPIED": "تمّ نسخ الرابط إلى الحافظة"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "نوع النص",
+      "SPEECH": "خطاب",
+      "ARTICLE": "مقال لحساب WeChat الرسمي",
+      "SOCIAL": "منشور على وسائل التواصل",
+      "EMAIL": "بريد إلكتروني تسويقي",
+      "COUNT": "عدد المسودات",
+      "STYLE": "الأسلوب",
+      "CONCISE": "موجز",
+      "STORY": "سردي",
+      "FORMAL": "رسمي",
+      "GENERATE": "إنشاء المسودات",
+      "RETRY": "إعادة المحاولة",
+      "CANCELLED": "تم الإلغاء",
+      "EXPORT": "تصدير بصيغة Markdown",
+      "DRAFT": "المسودة {n}",
+      "RATE_WAIT": "إعادة المحاولة بعد {seconds} ثانية",
+      "CUSTOM": "مخصص",
+      "LENGTH": "الطول",
+      "SHORT": "قصير",
+      "LONG": "طويل",
+      "WORDS": "عدد الكلمات: {n}"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "استخدام كمرجع في المحادثة",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "استوديو النصوص والصور والفيديو | {appName}",
+        "DESCRIPTION": "اختر النموذج وراجع التكلفة التقديرية وأنشئ نصوصًا أو صورًا أو مقاطع فيديو باستخدام {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "結果が見つかりません。"
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "ワークスペースを分割",
+      "FULLSCREEN": "ワークスペースを全画面表示",
+      "SEND": "ワークスペースに送信",
+      "RESIZE": "ワークスペースのサイズを変更",
+      "SETTINGS": "チャット設定",
+      "DEFAULT_SETTINGS": "チャットの既定設定"
+    },
     "SHARE": {
       "LINK_COPIED": "リンクをクリップボードにコピーしました"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "文章の種類",
+      "SPEECH": "スピーチ",
+      "ARTICLE": "WeChat公式アカウント記事",
+      "SOCIAL": "SNS投稿",
+      "EMAIL": "マーケティングメール",
+      "COUNT": "下書き数",
+      "STYLE": "文体",
+      "CONCISE": "簡潔",
+      "STORY": "物語調",
+      "FORMAL": "フォーマル",
+      "GENERATE": "下書きを生成",
+      "RETRY": "再試行",
+      "CANCELLED": "キャンセル済み",
+      "EXPORT": "Markdownでエクスポート",
+      "DRAFT": "下書き {n}",
+      "RATE_WAIT": "{seconds}秒後に再試行",
+      "CUSTOM": "カスタム",
+      "LENGTH": "文章の長さ",
+      "SHORT": "短め",
+      "LONG": "長め",
+      "WORDS": "{n}語"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "チャットで参照",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "テキスト・画像・動画スタジオ | {appName}",
+        "DESCRIPTION": "{appName} でモデルを選び、概算費用を確認して、テキストや画像、動画を生成できます。",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

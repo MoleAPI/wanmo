@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "לא נמצאו תוצאות."
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "פיצול סביבת העבודה",
+      "FULLSCREEN": "סביבת עבודה במסך מלא",
+      "SEND": "שליחה לסביבת העבודה",
+      "RESIZE": "שינוי גודל סביבת העבודה",
+      "SETTINGS": "הגדרות צ׳אט",
+      "DEFAULT_SETTINGS": "הגדרות ברירת מחדל לצ׳אט"
+    },
     "SHARE": {
       "LINK_COPIED": "הקישור הועתק ללוח"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "סוג הטקסט",
+      "SPEECH": "נאום",
+      "ARTICLE": "מאמר ל־WeChat",
+      "SOCIAL": "פוסט ברשתות חברתיות",
+      "EMAIL": "דוא״ל שיווקי",
+      "COUNT": "מספר טיוטות",
+      "STYLE": "סגנון",
+      "CONCISE": "תמציתי",
+      "STORY": "סיפורי",
+      "FORMAL": "רשמי",
+      "GENERATE": "יצירת טיוטות",
+      "RETRY": "ניסיון חוזר",
+      "CANCELLED": "בוטל",
+      "EXPORT": "ייצוא ל־Markdown",
+      "DRAFT": "טיוטה {n}",
+      "RATE_WAIT": "ניסיון חוזר בעוד {seconds} שניות",
+      "CUSTOM": "מותאם אישית",
+      "LENGTH": "אורך",
+      "SHORT": "קצר",
+      "LONG": "ארוך",
+      "WORDS": "{n} מילים"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "שימוש כחומר עזר בצ׳אט",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "סטודיו לטקסט, לתמונות ולווידאו | {appName}",
+        "DESCRIPTION": "בחרו מודל, בדקו את העלות המשוערת וצרו טקסטים, תמונות או סרטונים עם {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",

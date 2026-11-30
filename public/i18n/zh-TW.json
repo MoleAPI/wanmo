@@ -4588,6 +4588,14 @@
     "NO_RESULTS": "找不到結果。"
   },
   "CHAT": {
+    "STUDIO": {
+      "SPLIT": "分割工作區",
+      "FULLSCREEN": "全螢幕工作區",
+      "SEND": "傳送至工作區",
+      "RESIZE": "調整工作區大小",
+      "SETTINGS": "聊天設定",
+      "DEFAULT_SETTINGS": "預設聊天設定"
+    },
     "SHARE": {
       "LINK_COPIED": "連結已複製到剪貼簿"
     },
@@ -8028,6 +8036,29 @@
     }
   },
   "STUDIO": {
+    "BATCH": {
+      "SCENE": "文稿類型",
+      "SPEECH": "演講稿",
+      "ARTICLE": "微信公眾號文章",
+      "SOCIAL": "社群貼文",
+      "EMAIL": "行銷電子郵件",
+      "COUNT": "草稿數量",
+      "STYLE": "風格",
+      "CONCISE": "簡潔",
+      "STORY": "敘事",
+      "FORMAL": "正式",
+      "GENERATE": "產生草稿",
+      "RETRY": "重試",
+      "CANCELLED": "已取消",
+      "EXPORT": "匯出 Markdown",
+      "DRAFT": "草稿 {n}",
+      "RATE_WAIT": "{seconds} 秒後重試",
+      "CUSTOM": "自訂",
+      "LENGTH": "篇幅",
+      "SHORT": "短篇",
+      "LONG": "長篇",
+      "WORDS": "{n} 字詞"
+    },
     "COMMON": {
       "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
@@ -8125,9 +8156,10 @@
       }
     },
     "CREATE": {
+      "REFERENCE_IN_CHAT": "在聊天中引用",
       "META": {
-        "TITLE": "Studio: Create Images and Video | {appName}",
-        "DESCRIPTION": "Pick an image or video model, set the parameters, check the estimated cost and generate with your {appName} account.",
+        "TITLE": "文字、圖片與影片工作台 | {appName}",
+        "DESCRIPTION": "在 {appName} 選擇模型、查看預估費用，批次撰寫文字或產生圖片與影片。",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
       "H1": "Studio",
