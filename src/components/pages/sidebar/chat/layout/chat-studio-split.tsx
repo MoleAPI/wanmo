@@ -198,6 +198,7 @@ export function ChatStudioSplit({ children, ...studio }: Props) {
           <Studio
             {...studio}
             embedded
+            sourceConvId={sourceConvId ?? undefined}
             preset={{ kind: "none" }}
             onReturnToChat={returnToChat}
           />

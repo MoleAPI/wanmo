@@ -394,19 +394,41 @@ export function estimateStudioCost(
 // Request preview
 // ---------------------------------------------------------------------------
 
-/**
- * The JSON body the public API takes for this model, with only the fields
- * the model page documents: an image request has `n` and `size`, a video
- * request is `model` + `prompt` (its other fields differ per model).
- */
+/** The gateway accepts a pixel size and a duration in seconds. */
+export function studioVideoOptions(
+  aspect: string | null,
+  resolution: string | null,
+  duration: number | null,
+) {
+  const width = resolution === "1080p" ? 1920 : 1280;
+  const height = resolution === "1080p" ? 1080 : 720;
+  return {
+    ...(aspect &&
+      resolution && {
+        size: aspect === "9:16" ? `${height}x${width}` : `${width}x${height}`,
+      }),
+    ...(duration && { duration }),
+  };
+}
+
 export function studioRequestBody(input: {
   mediaType: StudioMediaType;
   model: string;
   prompt: string;
   aspectRatio?: string | null;
+  resolution?: string | null;
+  durationSeconds?: number | null;
 }): Record<string, string | number> {
   if (input.mediaType === "video")
-    return { model: input.model, prompt: input.prompt };
+    return {
+      model: input.model,
+      prompt: input.prompt,
+      ...studioVideoOptions(
+        input.aspectRatio ?? null,
+        input.resolution ?? null,
+        input.durationSeconds ?? null,
+      ),
+    };
   const size =
     input.aspectRatio && input.aspectRatio in IMAGE_SIZES
       ? IMAGE_SIZES[input.aspectRatio as keyof typeof IMAGE_SIZES]
@@ -452,6 +474,7 @@ export function sanitizeStudioReturnPath(target: unknown): string | null {
   if (url.origin !== RETURN_BASE || url.pathname !== "/create") return null;
   return studioHrefToPath(
     buildSafeStudioHref({
+      tab: url.searchParams.get("tab"),
       templateId: url.searchParams.get("template"),
       version: url.searchParams.get("v"),
       model: url.searchParams.get("model"),

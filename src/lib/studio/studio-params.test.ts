@@ -371,7 +371,7 @@ describe("studioRequestBody", () => {
     ).toEqual({ model: "m", prompt: "p", n: 1 });
   });
 
-  test("video: model and prompt only", () => {
+  test("video: size and duration accompany an explicit resolution", () => {
     expect(
       studioRequestBody({
         mediaType: "video",
@@ -380,6 +380,16 @@ describe("studioRequestBody", () => {
         aspectRatio: "16:9",
       }),
     ).toEqual({ model: "veo-3.0-generate-001", prompt: "p" });
+    expect(
+      studioRequestBody({
+        mediaType: "video",
+        model: "v",
+        prompt: "p",
+        aspectRatio: "9:16",
+        resolution: "1080p",
+        durationSeconds: 6,
+      }),
+    ).toEqual({ model: "v", prompt: "p", size: "1080x1920", duration: 6 });
   });
 });
 
@@ -390,14 +400,14 @@ describe("sanitizeStudioReturnPath", () => {
       "/create?model=gpt-image-2",
     );
     const id = STUDIO_DEMOS[0].id;
-    expect(sanitizeStudioReturnPath(`/create?template=${id}&v=1`)).toBe(
-      `/create?template=${id}&v=1`,
-    );
+    expect(
+      sanitizeStudioReturnPath(`/create?tab=image&template=${id}&v=1`),
+    ).toBe(`/create?tab=image&template=${id}&v=1`);
     expect(
       sanitizeStudioReturnPath(
         studioHrefToPath(buildSafeStudioHref({ templateId: id })),
       ),
-    ).toBe(`/create?template=${id}&v=1`);
+    ).toBe(`/create?tab=image&template=${id}&v=1`);
   });
 
   test("external and script targets are rejected", () => {

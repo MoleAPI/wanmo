@@ -254,7 +254,7 @@ describe("submenu trigger: hover and open feedback", () => {
 });
 
 describe("mobile drawer: every route", () => {
-  test("the drawer renders navigation(), drawer-only entries included", () => {
+  test("the drawer renders the public navigation", () => {
     const source = read("src/components/layout/nav/mobile-nav.tsx");
     expect(source).toContain("navigation(hydrated && !!authQuery.data)");
     expect(source).not.toContain("barNavigation");
@@ -273,7 +273,6 @@ describe("mobile drawer: every route", () => {
       "/ai-image",
       "/ai-video",
       "/create",
-      "/image",
       "/mcp",
       "/mcp/wanmo",
       "/skills",
@@ -305,7 +304,7 @@ describe("fixed navbar: no page starts underneath it", () => {
     [
       "/create",
       "src/components/pages/navbar/studio/studio-workspace.tsx",
-      '<div className="mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10">',
+      'mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10',
     ],
     [
       "/ai-image, /ai-video",

@@ -77,8 +77,6 @@ export type NavigationItem = {
     logoMono?: boolean;
   };
   hidden?: boolean;
-  /** Shown in the mobile drawer and the sidebars, never in the desktop bar. */
-  drawerOnly?: boolean;
   exact?: boolean;
   onClick?: (e: React.MouseEvent) => void;
   submenu?: NavigationItem[];
@@ -155,14 +153,6 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
   { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
   { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
   { name: "NAV.STUDIO", href: "/create", iconName: "sparkles" },
-  // The image sessions page keeps its route and deep links. It is in the
-  // mobile drawer and the sidebars, not in the desktop bar.
-  {
-    name: "IMAGE.META_TITLE",
-    href: "/image",
-    iconName: "layout-grid",
-    drawerOnly: true,
-  },
   // Ecosystem: the MCP hub, Wanmo's own MCP server and the Skill Hub behind
   // ONE bar slot.
   {
@@ -185,9 +175,8 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
   },
 ];
 
-/** What the desktop bar renders: everything visible that is not drawer-only. */
 export const barNavigation = (authenticated?: boolean): NavigationItem[] =>
-  navigation(authenticated).filter((item) => !item.hidden && !item.drawerOnly);
+  navigation(authenticated).filter((item) => !item.hidden);
 
 // isPartner gates the enterprise gift-card section. Presentation only: the
 // upstream API refuses a non-partner regardless of what the sidebar renders.

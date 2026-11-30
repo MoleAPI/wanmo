@@ -19,6 +19,7 @@ const statusHost =
     : [];
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   // Turbopack reuses chunk filenames across builds with different bytes; the
   // commit stamp makes an old page fetch its own chunks.
   deploymentId: process.env.NEXT_DEPLOYMENT_ID,
@@ -125,6 +126,18 @@ const nextConfig: NextConfig = {
     ];
     // Old asset and guide URLs stay alive for hotlinks and indexed pages.
     return [
+      ...["", localePattern].map((prefix) => ({
+        source: `${prefix}/image/:id?`,
+        destination: `${prefix ? "/:locale" : ""}/create?tab=image`,
+        statusCode: 301,
+      })),
+      ...Object.entries(pathnames["/image"])
+        .filter(([, path]) => path !== "/image")
+        .map(([locale, path]) => ({
+          source: `/${locale}${path}/:id?`,
+          destination: `/${locale}/create?tab=image`,
+          statusCode: 301,
+        })),
       ...legacyChinesePaths.map(([source, destination]) => ({
         source: chineseLocale + source,
         destination: "/:locale" + destination,

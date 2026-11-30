@@ -38,12 +38,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-/**
- * The only two things a link may hand this page: a template id from the
- * demo manifest (with its version) or a catalog model id. The prompt and
- * settings of a template are looked up here, on the server, from the
- * manifest. Nothing else in the query string is read.
- */
+/** A shared link resolves its preset on the server. Private drafts stay in the browser. */
 function readPreset(
   query: Record<string, string | string[] | undefined>,
 ): StudioPreset {
@@ -61,7 +56,8 @@ function readPreset(
 
 export default async function CreatePage(props: Props) {
   const locale = await serverLocale(props);
-  const preset = readPreset(await props.searchParams);
+  const query = await props.searchParams;
+  const preset = readPreset(query);
 
   // The workspace reads both lists in the browser from this same snapshot.
   // A failed read is not an error page: the selector says the catalog
@@ -78,8 +74,20 @@ export default async function CreatePage(props: Props) {
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <StudioWorkspace
+        key={JSON.stringify([
+          query.tab,
+          query.model,
+          query.template,
+          query.handoff,
+        ])}
         locale={studioLocale(locale)}
         preset={preset}
+        initialTab={
+          query.tab === "text" || query.tab === "video" || query.tab === "image"
+            ? query.tab
+            : undefined
+        }
+        handoffId={typeof query.handoff === "string" ? query.handoff : null}
         apiUrl={env.apiUrl}
         siteOrigin={await getRequestSiteOrigin()}
         keyVar={API_KEY_ENV_VAR}

@@ -249,6 +249,7 @@ const ICU_VALUES = {
   to: "b",
   total: "$0.04",
   n: 1,
+  seconds: 3,
 };
 
 describe("studio copy: 18 locales", () => {
@@ -375,9 +376,14 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
       const hrefs = hrefsOf(page.html);
       for (const entry of demos)
         expect(hrefs).toContain(
-          `/${page.locale}/create?template=${entry.id}&v=${entry.version}`,
+          `/${page.locale}/create?tab=${entry.mediaType}&template=${entry.id}&v=${entry.version}`,
         );
-      expect(page.html.match(/<article/g)).toHaveLength(demos.length);
+      expect(
+        page.html
+          .split('id="demos"')[1]
+          .split('id="billing"')[0]
+          .match(/<article/g),
+      ).toHaveLength(demos.length);
       expect(plain(page.html)).toContain(
         MESSAGES[page.locale].STUDIO.COMMON.RECREATE,
       );
@@ -390,7 +396,7 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
         expect(href).not.toMatch(/prompt|sk-|key=/i);
         if (href.includes("/create"))
           expect(href).toMatch(
-            /^\/(en|zh-CN)\/create(\?(template=[a-z0-9-]+&v=\d+|model=[A-Za-z0-9._:-]+))?$/,
+            /^\/(en|zh-CN)\/create(\?tab=(?:image|video|text)(?:&template=[a-z0-9-]+&v=\d+|&model=[A-Za-z0-9._:-]+)?)?$/,
           );
       }
       expect(page.html).not.toMatch(/href="#"|href=""/);
@@ -399,8 +405,11 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
 
   test("zero broken images: every poster is a verified local AVIF + WebP pair", () => {
     for (const page of PAGES) {
-      const images = [...page.html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
-      const sources = [...page.html.matchAll(/<source\b[^>]*>/g)].map(
+      const demosHtml = page.html
+        .split('id="demos"')[1]
+        .split('id="billing"')[0];
+      const images = [...demosHtml.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+      const sources = [...demosHtml.matchAll(/<source\b[^>]*>/g)].map(
         (m) => m[0],
       );
       const count = demosFor(page.mediaType).length;
@@ -535,14 +544,14 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
       expect(text).not.toMatch(/\$\d/);
       for (const entry of demosFor(mediaType))
         expect(hrefsOf(html)).toContain(
-          `/en/create?template=${entry.id}&v=${entry.version}`,
+          `/en/create?tab=${entry.mediaType}&template=${entry.id}&v=${entry.version}`,
         );
       // No model page is linked on a guess.
       expect(hrefsOf(html).some((href) => /\/models\/[^/]+\//.test(href))).toBe(
         false,
       );
       expect(html).toContain("disabled");
-      expect(hrefsOf(html)).toContain("/en/create");
+      expect(hrefsOf(html)).toContain(`/en/create?tab=${mediaType}`);
     }
   });
 
@@ -556,13 +565,15 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
       "gemini-3-pro-image",
       "gpt-image-1.5",
     ]);
-    expect(hrefsOf(image)).toContain("/en/create?model=gpt-image-2");
+    expect(hrefsOf(image)).toContain(
+      "/en/create?tab=image&template=img-ecom-sneaker&v=1",
+    );
     expect(plain(image)).toContain(
       "Nothing is generated or charged here. You confirm in Studio.",
     );
     const video = PAGES[2].html;
     expect(hrefsOf(video)).toContain(
-      "/en/create?model=veo-3.1-fast-generate-preview",
+      "/en/create?tab=video&template=vid-social-unboxing&v=1",
     );
     // Duration pills only where the kind has a duration.
     expect(plain(video)).toMatch(/4s 6s 8s/);
@@ -697,7 +708,7 @@ describe("/create (server render)", () => {
     expect(text).not.toContain("Generating");
     expect(html).toContain('aria-busy="false"');
     expect(text).toContain("Your result appears here.");
-    expect(html).not.toContain("<img");
+    expect(html.split('aria-labelledby="').at(-1)).not.toContain("<img");
     const zhHtml = workspace(
       { kind: "template", templateId: entry.id, stale: false },
       "zh-CN",
@@ -849,7 +860,9 @@ describe("model page Quick Generate panel", () => {
     expect(text).toContain(
       "A ceramic mug on a wooden desk, soft morning light",
     );
-    expect(hrefsOf(html)).toEqual(["/en/create?model=gpt-image-2"]);
+    expect(hrefsOf(html)).toEqual([
+      "/en/create?tab=image&template=img-ecom-sneaker&v=1",
+    ]);
     expect(text).toContain("Open in Studio");
     expect(html).toContain('aria-pressed="true"');
     expect(text).toContain("Form");
@@ -867,7 +880,7 @@ describe("model page Quick Generate panel", () => {
     expect(text).toContain("4s");
     expect(text).toContain("$0.15 ／ 秒");
     expect(hrefsOf(html)).toEqual([
-      "/zh-CN/create?model=veo-3.0-fast-generate-001",
+      "/zh-CN/create?tab=video&template=vid-ecom-turntable&v=1",
     ]);
     expect(html).not.toMatch(/href="\/[^"]*\/model\//);
   });
@@ -1063,7 +1076,7 @@ describe("SEO: metadata, JSON-LD, registry", () => {
 });
 
 describe("navigation and footer", () => {
-  test("Images, Video and Studio are direct bar links; /image stays reachable", () => {
+  test("Images, Video and Studio have direct links and the old image entry is retired", () => {
     for (const authenticated of [false, true]) {
       const bar = barNavigation(authenticated);
       for (const [name, href] of [
@@ -1078,13 +1091,7 @@ describe("navigation and footer", () => {
           undefined,
         ]);
       }
-      // The image sessions page is out of the desktop bar and still in
-      // navigation(), which the mobile drawer and the sidebars render.
-      expect(bar.some((item) => item.href === "/image")).toBe(false);
-      const image = navigation(authenticated).find(
-        (item) => item.href === "/image",
-      );
-      expect([image?.drawerOnly, image?.hidden]).toEqual([true, undefined]);
+      expect(navigation(authenticated).some(item => item.href === "/image")).toBe(false);
     }
   });
 
@@ -1115,15 +1122,19 @@ describe("navigation and footer", () => {
     expect(source).not.toContain('"/create"');
   });
 
-  test("the chat and image sidebars still reach /image", () => {
-    const source = readFileSync(
-      join(ROOT, "src/components/layout/sidebar/sidebar-navigation.tsx"),
-      "utf8",
-    );
-    // Both sidebars read navigation(), not the desktop bar, so the
-    // drawer-only /image entry is still there.
-    expect(source).not.toMatch(/\bbarNavigation\b/);
-    expect(source).toContain('item.href === "/chat" || item.href === "/image"');
+  test("old image sessions redirect permanently to the workspace image tab", async () => {
+    const config = (await import("../../../../../next.config")).default;
+    const redirects = await config.redirects?.();
+    expect(redirects).toContainEqual({
+      source: "/image/:id?",
+      destination: "/create?tab=image",
+      statusCode: 301,
+    });
+    expect(redirects).toContainEqual({
+      source: "/de/bild/:id?",
+      destination: "/de/create?tab=image",
+      statusCode: 301,
+    });
   });
 });
 

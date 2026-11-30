@@ -35,39 +35,45 @@ export function SnippetTabs(props: { tabs: SnippetTab[]; label: string }) {
 
   return (
     <div className="border-border bg-card border">
-      <div
-        role="tablist"
-        aria-label={props.label}
-        className="border-border flex items-center gap-1 overflow-x-auto border-b px-2"
-      >
-        {props.tabs.map((tab, index) => {
-          const selected = tab.id === active;
-          return (
-            <button
-              key={tab.id}
-              ref={(element) => {
-                refs.current[index] = element;
-              }}
-              type="button"
-              role="tab"
-              id={`${uid}-tab-${tab.id}`}
-              aria-selected={selected}
-              aria-controls={`${uid}-panel-${tab.id}`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(tab.id)}
-              onKeyDown={(event) => onKeyDown(event, index)}
-              className={cn(
-                "-mb-px h-10 shrink-0 border-b-2 px-3 text-sm font-medium transition-colors",
-                FOCUS,
-                selected
-                  ? "text-foreground border-(--mx-accent)"
-                  : "text-muted-foreground hover:text-foreground border-transparent",
-              )}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
+      <div className="border-border flex items-center border-b">
+        <div
+          role="tablist"
+          aria-label={props.label}
+          className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-2"
+        >
+          {props.tabs.map((tab, index) => {
+            const selected = tab.id === active;
+            return (
+              <button
+                key={tab.id}
+                ref={(element) => {
+                  refs.current[index] = element;
+                }}
+                type="button"
+                role="tab"
+                id={`${uid}-tab-${tab.id}`}
+                aria-selected={selected}
+                aria-controls={`${uid}-panel-${tab.id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(tab.id)}
+                onKeyDown={(event) => onKeyDown(event, index)}
+                className={cn(
+                  "-mb-px h-10 shrink-0 border-b-2 px-3 text-sm font-medium transition-colors",
+                  FOCUS,
+                  selected
+                    ? "text-foreground border-(--mx-accent)"
+                    : "text-muted-foreground hover:text-foreground border-transparent",
+                )}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+        <CopyButton
+          text={props.tabs.find((tab) => tab.id === active)?.code ?? ""}
+          className="text-muted-foreground hover:bg-muted me-2 flex size-8 shrink-0 items-center justify-center"
+        />
       </div>
       {props.tabs.map((tab) => (
         <div
@@ -80,18 +86,14 @@ export function SnippetTabs(props: { tabs: SnippetTab[]; label: string }) {
         >
           {tab.html ? (
             <div
-              className="overflow-x-auto p-4 pe-12 font-mono text-sm [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:leading-relaxed"
+              className="overflow-x-auto p-4 font-mono text-sm [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:leading-relaxed"
               dangerouslySetInnerHTML={{ __html: tab.html }}
             />
           ) : (
-            <pre className="overflow-x-auto p-4 pe-12 font-mono text-sm leading-relaxed">
+            <pre className="overflow-x-auto p-4 font-mono text-sm leading-relaxed">
               <code>{tab.code}</code>
             </pre>
           )}
-          <CopyButton
-            text={tab.code}
-            className="text-muted-foreground hover:text-foreground hover:bg-muted absolute top-2 right-2 flex size-8 items-center justify-center transition-colors"
-          />
         </div>
       ))}
     </div>

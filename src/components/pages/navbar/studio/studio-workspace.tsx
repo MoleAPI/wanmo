@@ -1,17 +1,27 @@
 "use client";
 
+import { ModelShowcaseCard } from "../home/model-showcase-card";
+
 import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { useSubmitGenerationMutation } from "@/hooks/ai/image-hook";
+import { rpc } from "@/lib/rpc";
+import { fileToBase64, handleElysia } from "@/lib/utils/base";
 import {
-  useSnapshotQuery,
-  useSubmitGenerationMutation,
-} from "@/hooks/ai/image-hook";
+  readMediaReceipt,
+  writeMediaReceipt,
+} from "@/lib/studio/media-receipt";
+import type { SnapshotView } from "@/lib/types";
+import {
+  sendStudioHandoff,
+  useStudioHandoff,
+  type StudioHandoff,
+} from "@/lib/studio/handoff";
 import { useImageModelsQuery } from "@/hooks/models/pricing-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
-import { getPathname, Link } from "@/i18n/navigation";
+import { getPathname, Link, useRouter } from "@/i18n/navigation";
 import { AUTH_REDIRECT_QUERY } from "@/lib/config/constants";
 import type { TranslationKey } from "@/lib/config/constants";
-import type { IconName } from "@/lib/config/icon-map";
 import {
   defaultStudioModel,
   findStudioModel,
@@ -37,6 +47,7 @@ import {
   studioHrefToPath,
   studioMediaType,
   studioRequestBody,
+  studioVideoOptions,
   validateStudioParamsForModel,
   writeStudioDraft,
   type StudioCatalogModel,
@@ -49,10 +60,19 @@ import { modelHref } from "@/lib/utils/base";
 import { extractErrorDetail } from "@/lib/utils/client";
 import { formatPrice } from "@/lib/utils/format/number";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { SnippetTabs } from "./snippet-tabs";
 import { useStudioCatalog, useStudioPriceText } from "./studio-shared";
-import { CTA, CTA_GHOST, FOCUS, MODE_LABEL } from "./studio-style";
+import { MODE_LABEL } from "./studio-style";
+import { MediaResult, type StudioMediaRun } from "./media-result";
+import { TextBatch } from "./text-batch";
+
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const CTA =
+  "bg-primary text-primary-foreground inline-flex min-h-11 items-center justify-center gap-2 px-5 text-sm font-semibold hover:bg-primary/90";
+const CTA_GHOST =
+  "border-border inline-flex min-h-10 items-center justify-center gap-2 border px-4 text-sm font-semibold hover:bg-muted";
 
 /*
  * /create, the one workspace behind the landing pages and the model page
@@ -62,8 +82,7 @@ import { CTA, CTA_GHOST, FOCUS, MODE_LABEL } from "./studio-style";
  * - a model switch never loses a value quietly: `validation.changes` is
  *   shown for as long as a value the visitor chose does not fit the model;
  * - the cost beside the button is the live catalog price, or words;
- * - a video request, or an image model the in-browser form cannot run, is
- *   never faked: the card hands over the real API request instead.
+ * - image and video results use the same actions and preserve their input.
  */
 
 export type StudioPreset =
@@ -100,13 +119,6 @@ const FIELD_LABEL: Record<StudioParamField, TranslationKey> = {
   durationSeconds: "STUDIO.COMMON.DURATION",
   reference: "STUDIO.COMMON.REFERENCE",
 };
-
-const TASK_STATES: readonly { icon: IconName; label: TranslationKey }[] = [
-  { icon: "clock", label: "STUDIO.CREATE.STATUS_QUEUED" },
-  { icon: "loader", label: "STUDIO.CREATE.STATUS_RUNNING" },
-  { icon: "circle-check", label: "STUDIO.CREATE.STATUS_SUCCEEDED" },
-  { icon: "circle-x", label: "STUDIO.CREATE.STATUS_FAILED" },
-];
 
 const LABEL = "text-foreground text-sm font-medium";
 const INPUT = "border-border bg-background text-foreground border px-3 text-sm";
@@ -149,9 +161,30 @@ const initialBanner = (preset: StudioPreset): Banner | null =>
       ? null
       : preset.kind;
 
+function ReturnToChat({ convId, id }: { convId?: string; id: string }) {
+  const router = useRouter();
+  const sent = useRef(false);
+  useEffect(() => {
+    if (sent.current) return;
+    sent.current = true;
+    const query = { handoff: id };
+    router.push(
+      convId
+        ? { pathname: "/chat/[convId]", params: { convId }, query }
+        : { pathname: "/chat", query },
+    );
+  }, [convId, id, router]);
+  return null;
+}
+
 export function StudioWorkspace(props: {
   locale: StudioLocale;
   preset: StudioPreset;
+  initialTab?: StudioHandoff["kind"];
+  handoffId?: string | null;
+  embedded?: boolean;
+  sourceConvId?: string;
+  onReturnToChat?: (output: StudioHandoff) => void;
   /** Server-resolved, so the samples match the host being served (#418). */
   apiUrl: string;
   siteOrigin: string;
@@ -159,6 +192,7 @@ export function StudioWorkspace(props: {
 }) {
   const t = useTranslations();
   const uid = useId();
+  const promptInput = useRef<HTMLTextAreaElement>(null);
   const routeLocale = useLocale();
   const hydrated = useHydrated();
   const auth = useAuthQuery();
@@ -168,6 +202,35 @@ export function StudioWorkspace(props: {
   const imageModels = useImageModelsQuery();
   const submit = useSubmitGenerationMutation();
   const priceText = useStudioPriceText();
+  const handoff = useStudioHandoff("studio", props.handoffId ?? null);
+  const [navigation, setNavigation] = useState<{
+    convId?: string;
+    id: string;
+  } | null>(null);
+  const [tab, setTab] = useState(props.initialTab);
+  const [visitedText, setVisitedText] = useState(props.initialTab === "text");
+  const [busy, setBusy] = useState(false);
+  const textPreset = useMemo<StudioHandoff | null>(
+    () =>
+      props.initialTab === "text" && props.preset.kind === "model"
+        ? { kind: "text", model: props.preset.modelId, prompt: "" }
+        : null,
+    [props.initialTab, props.preset],
+  );
+  const Heading = props.embedded ? "h2" : "h1";
+
+  const returnToChat = (output: StudioHandoff) => {
+    const data = {
+      ...output,
+      sourceConvId: output.sourceConvId ?? sourceConvId,
+      sourceMessageId: output.sourceMessageId ?? handoff?.sourceMessageId,
+    };
+    if (props.onReturnToChat) return props.onReturnToChat(data);
+    setNavigation({
+      convId: data.sourceConvId,
+      id: sendStudioHandoff("chat", data, true),
+    });
+  };
 
   const [form, setForm] = useState<Form>(() =>
     initialForm(props.preset, props.locale),
@@ -179,11 +242,81 @@ export function StudioWorkspace(props: {
   const [problem, setProblem] = useState<TranslationKey | null>(null);
   const [apiCard, setApiCard] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
-  const [run, setRun] = useState<{
-    sessionId: string;
-    snapshotId: string;
-  } | null>(null);
-  const snapshot = useSnapshotQuery(run?.snapshotId ?? null);
+  type Runs = Partial<Record<StudioMediaType, StudioMediaRun | null>>;
+  const scope = auth.data?.id
+    ? JSON.stringify([
+        auth.data.id,
+        props.embedded ? "chat" : "create",
+        props.embedded
+          ? (props.sourceConvId ?? null)
+          : (props.handoffId ?? null),
+      ])
+    : null;
+  const [tracked, setTracked] = useState<{ scope: string | null; runs: Runs }>({
+    scope: null,
+    runs: {},
+  });
+  useEffect(() => {
+    const restored: Runs = {};
+    if (scope)
+      for (const kind of ["image", "video"] as const) {
+        const receipt = readMediaReceipt(kind, scope);
+        if (receipt)
+          restored[kind] = {
+            input: { kind, prompt: "", sourceConvId: receipt.sourceConvId },
+            ...(kind === "image"
+              ? { snapshotId: receipt.id }
+              : { taskId: receipt.id }),
+          };
+      }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- only read the current account's tab-local task pointers after hydration.
+    setTracked({ scope, runs: restored });
+  }, [scope]);
+  const runs = tracked.scope === scope ? tracked.runs : {};
+  const sourceConvId =
+    props.sourceConvId ??
+    handoff?.sourceConvId ??
+    runs.video?.input.sourceConvId ??
+    runs.image?.input.sourceConvId;
+  useEffect(() => {
+    if (!handoff) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("tab") === handoff.kind) return;
+    url.searchParams.set("tab", handoff.kind);
+    window.history.replaceState(window.history.state, "", url);
+  }, [handoff]);
+  const [applied, setApplied] = useState<StudioHandoff | null>(null);
+  if (handoff && applied !== handoff) {
+    setApplied(handoff);
+    setTab(handoff.kind);
+    if (handoff.kind === "text") setVisitedText(true);
+    else {
+      const incoming = handoff.assets?.find((asset) =>
+        asset.mime.startsWith("image/"),
+      );
+      const kind = handoff.kind;
+      setForm((current) => ({
+        ...current,
+        prompt: handoff.prompt,
+        mediaType: kind,
+        modelId: handoff.model ?? null,
+        mode: incoming
+          ? kind === "image"
+            ? "image-to-image"
+            : "image-to-video"
+          : current.mediaType === kind
+            ? current.mode
+            : null,
+        templateId: current.mediaType === kind ? current.templateId : null,
+      }));
+      setReference(
+        incoming ? { name: incoming.mime, dataUrl: incoming.url } : null,
+      );
+    }
+    setApiCard(false);
+    setProblem(null);
+    setFailure(null);
+  }
 
   // A draft saved before the login round trip (or by a landing page's quick
   // prompt bar) is read once, after hydration, then removed. It fills the
@@ -210,7 +343,25 @@ export function StudioWorkspace(props: {
   // --- Derived state: everything below is recomputed from the raw form. ---
   const requested = findStudioModel(catalog.models, form.modelId);
   const mediaType: StudioMediaType =
-    form.mediaType ?? (requested && studioMediaType(requested)) ?? "image";
+    (tab === "image" || tab === "video" ? tab : form.mediaType) ??
+    (requested && studioMediaType(requested)) ??
+    "image";
+  const run = runs[mediaType];
+  const setRun = (value: StudioMediaRun | null) => {
+    const id = value?.snapshotId ?? value?.taskId;
+    if (scope && id)
+      writeMediaReceipt(mediaType, {
+        scope,
+        id,
+        sourceConvId: value?.input.sourceConvId,
+      });
+    setTracked((current) =>
+      current.scope === scope
+        ? { ...current, runs: { ...current.runs, [mediaType]: value } }
+        : current,
+    );
+  };
+  const activeTab = tab ?? mediaType;
   const listed = selectStudioModels(catalog.models, mediaType);
   const model: StudioCatalogModel | null =
     requested && studioMediaType(requested) === mediaType
@@ -249,7 +400,19 @@ export function StudioWorkspace(props: {
     setProblem(null);
   };
 
-  const switchKind = (next: StudioMediaType) => {
+  const switchKind = (next: StudioHandoff["kind"]) => {
+    if (next === activeTab) return;
+    setTab(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", next);
+    url.searchParams.delete("template");
+    url.searchParams.delete("model");
+    url.searchParams.delete("v");
+    window.history.replaceState(window.history.state, "", url);
+    if (next === "text") {
+      setVisitedText(true);
+      return;
+    }
     if (next === mediaType) return;
     // The visitor's own switch: the mode follows it and the resolution list
     // is a different one. The ratio and duration stay and are validated.
@@ -318,10 +481,29 @@ export function StudioWorkspace(props: {
           ),
         ),
       ) ?? "/create";
+    const query = new URLSearchParams(back.split("?")[1]);
+    query.set("tab", mediaType);
+    if (handoff)
+      query.set(
+        "handoff",
+        sendStudioHandoff(
+          "studio",
+          {
+            ...handoff,
+            kind: mediaType,
+            prompt: form.prompt,
+            model: model?.model_name,
+          },
+          true,
+        ),
+      );
     window.location.assign(
       getPathname({
         locale: routeLocale,
-        href: { pathname: "/login", query: { [AUTH_REDIRECT_QUERY]: back } },
+        href: {
+          pathname: "/login",
+          query: { [AUTH_REDIRECT_QUERY]: `/create?${query}` },
+        },
       }),
     );
   };
@@ -335,30 +517,108 @@ export function StudioWorkspace(props: {
       return setProblem("STUDIO.CREATE.REFERENCE_NEEDED");
     setProblem(null);
     if (!signedIn) return goToLogin();
-    if (!runsHere) return setApiCard(true);
+    if (mediaType === "image" && !runsHere) return setApiCard(true);
+    const input = {
+      kind: mediaType,
+      prompt,
+      model: model.model_name,
+      sourceConvId,
+      sourceMessageId: handoff?.sourceMessageId,
+    };
+    const generate = async (previousSession?: string) => {
+      setBusy(true);
+      setRun(null);
+      setFailure(null);
+      try {
+        let image = needsReference ? reference?.dataUrl : undefined;
+        // Browser-local attachment URLs cannot be dereferenced by the gateway.
+        if (image && !image.startsWith("data:")) {
+          const response = await fetch(image);
+          if (!response.ok)
+            throw new Error(t("STUDIO.CREATE.REFERENCE_INVALID"));
+          const blob = await response.blob();
+          if (
+            !REFERENCE_TYPES.includes(blob.type) ||
+            blob.size > REFERENCE_MAX_BYTES
+          )
+            throw new Error(t("STUDIO.CREATE.REFERENCE_INVALID"));
+          image = `data:${blob.type};base64,${await fileToBase64(new File([blob], "reference"))}`;
+        }
+        if (mediaType === "video") {
+          const task = handleElysia(
+            await rpc.api.ai.chat["trigger-op"].imgtask.post({
+              model: model.model_name,
+              prompt,
+              image,
+              ...studioVideoOptions(
+                params.aspectRatio,
+                params.resolution,
+                params.durationSeconds,
+              ),
+            }),
+          );
+          setRun({ input, taskId: task.taskId, regenerate: generate });
+        } else {
+          const size =
+            params.aspectRatio && params.aspectRatio in IMAGE_SIZES
+              ? IMAGE_SIZES[params.aspectRatio as keyof typeof IMAGE_SIZES]
+              : undefined;
+          const result = await submit.mutateAsync({
+            sessionId: previousSession,
+            regenerate: !!previousSession,
+            model: model.model_name,
+            mode: needsReference ? "edit" : "txt2img",
+            prompt,
+            params: { ...size, n: 1 },
+            visibility: "private",
+            references: image
+              ? [
+                  {
+                    url: image,
+                    name: reference?.name.slice(0, 200) ?? "reference",
+                  },
+                ]
+              : undefined,
+          });
+          setRun({
+            input,
+            snapshotId: result.snapshotId,
+            regenerate: () => generate(result.sessionId),
+          });
+        }
+      } catch (error) {
+        setFailure(extractErrorDetail(error).message);
+      } finally {
+        setBusy(false);
+      }
+    };
+    void generate();
+  };
 
-    const size =
-      params.aspectRatio && params.aspectRatio in IMAGE_SIZES
-        ? IMAGE_SIZES[params.aspectRatio as keyof typeof IMAGE_SIZES]
-        : undefined;
-    setRun(null);
-    submit.mutate(
-      {
-        model: model.model_name,
-        mode: needsReference ? "edit" : "txt2img",
-        prompt,
-        params: { ...size, n: 1 },
-        references:
-          needsReference && reference
-            ? [{ url: reference.dataUrl, name: reference.name.slice(0, 200) }]
-            : undefined,
+  const replaySnapshot = async (snapshot: SnapshotView) => {
+    if (!signedIn || busy || !run) return;
+    setBusy(true);
+    setFailure(null);
+    try {
+      const result = await submit.mutateAsync({
+        regenerate: true,
+        sessionId: snapshot.sessionId,
+        prompt: snapshot.prompt,
+        model: snapshot.model,
+        mode: snapshot.references?.length ? "edit" : "txt2img",
+        params: snapshot.params ?? undefined,
+        references: snapshot.references ?? undefined,
         visibility: "private",
-      },
-      {
-        onSuccess: (data) => setRun(data),
-        onError: (error) => setFailure(extractErrorDetail(error).message),
-      },
-    );
+      });
+      setRun({
+        input: { ...run.input, prompt: snapshot.prompt, model: snapshot.model },
+        snapshotId: result.snapshotId,
+      });
+    } catch (error) {
+      setFailure(extractErrorDetail(error).message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const requestBody = studioRequestBody({
@@ -366,6 +626,8 @@ export function StudioWorkspace(props: {
     model: model?.model_name ?? form.modelId ?? "",
     prompt: prompt || "…",
     aspectRatio: params.aspectRatio,
+    resolution: params.resolution,
+    durationSeconds: params.durationSeconds,
   });
 
   const choice = <T extends string | number>(
@@ -391,8 +653,8 @@ export function StudioWorkspace(props: {
                 "h-10 min-w-12 border px-3 font-mono text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                 FOCUS,
                 option === value
-                  ? "text-foreground border-(--mx-accent) bg-(--mx-soft)"
-                  : "border-border hover:text-foreground text-(--wm-text-secondary)",
+                  ? "text-foreground border-primary bg-primary/10"
+                  : "border-border hover:text-foreground text-muted-foreground",
               )}
             >
               {print(option)}
@@ -435,50 +697,80 @@ export function StudioWorkspace(props: {
               : null;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10">
+    <div
+      className={cn(
+        "@container min-w-0",
+        props.embedded
+          ? "p-3"
+          : "mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10",
+      )}
+    >
+      {navigation && <ReturnToChat {...navigation} />}
+      {!props.embedded && (
+        <Link
+          className="text-muted-foreground hover:text-foreground mb-2 inline-flex min-h-10 items-center gap-1.5 text-sm"
+          href={
+            sourceConvId
+              ? {
+                  pathname: "/chat/[convId]",
+                  params: { convId: sourceConvId },
+                }
+              : "/chat"
+          }
+        >
+          <Icon name="arrow-left" className="size-4" aria-hidden />
+          {t("RP.BACK_TO_CHAT")}
+        </Link>
+      )}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-foreground text-3xl font-bold tracking-tight">
+          <Heading className="font-display text-foreground text-3xl font-bold tracking-tight">
             {t("STUDIO.CREATE.H1")}
-          </h1>
-          <p className="mt-2 text-sm text-(--wm-text-secondary)">
+          </Heading>
+          <p className="text-muted-foreground mt-2 text-sm">
             {t("STUDIO.CREATE.LEAD")}
           </p>
         </div>
         <div
           role="group"
-          aria-label={`${t("STUDIO.COMMON.TAB_IMAGE")} / ${t("STUDIO.COMMON.TAB_VIDEO")}`}
-          className="border-border flex border"
+          aria-label={t("STUDIO.CREATE.H1")}
+          className="border-border flex max-w-full border"
         >
-          {(["image", "video"] as const).map((kind) => (
+          {(["image", "video", "text"] as const).map((kind) => (
             <button
               key={kind}
               type="button"
-              aria-pressed={kind === mediaType}
+              aria-pressed={kind === activeTab}
               onClick={() => switchKind(kind)}
               className={cn(
-                "inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold transition-colors",
+                "inline-flex min-h-11 min-w-0 items-center gap-1.5 px-2.5 text-sm font-semibold transition-colors @md:px-4",
                 FOCUS,
-                kind === mediaType
+                kind === activeTab
                   ? "bg-primary text-primary-foreground"
-                  : "hover:text-foreground text-(--wm-text-secondary)",
+                  : "hover:text-foreground text-muted-foreground",
               )}
             >
-              <Icon name={kind} className="size-4" aria-hidden />
+              <Icon
+                name={kind === "text" ? "file-text" : kind}
+                className="size-4 shrink-0"
+                aria-hidden
+              />
               {t(
                 kind === "image"
                   ? "STUDIO.COMMON.TAB_IMAGE"
-                  : "STUDIO.COMMON.TAB_VIDEO",
+                  : kind === "video"
+                    ? "STUDIO.COMMON.TAB_VIDEO"
+                    : "MODELS.MODALITY.TEXT",
               )}
             </button>
           ))}
         </div>
       </div>
 
-      {bannerText && (
+      {activeTab !== "text" && bannerText && (
         <div
           role="status"
-          className="text-foreground mt-6 flex items-center gap-3 border border-(--mx-accent) bg-(--mx-soft) px-4 py-3 text-sm font-medium"
+          className="text-foreground border-primary bg-primary/10 mt-6 flex items-center gap-3 border px-4 py-3 text-sm font-medium"
         >
           <Icon name="info" className="size-4 shrink-0" aria-hidden />
           <span className="flex-1">{bannerText}</span>
@@ -496,11 +788,23 @@ export function StudioWorkspace(props: {
         </div>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-12">
+      {visitedText && (
+        <div hidden={activeTab !== "text"} className="mt-6">
+          <TextBatch
+            handoff={handoff?.kind === "text" ? handoff : textPreset}
+            onReturnToChat={returnToChat}
+          />
+        </div>
+      )}
+      <div
+        className={
+          activeTab === "text" ? "hidden" : "mt-6 grid gap-4 @4xl:grid-cols-12"
+        }
+      >
         <form
           onSubmit={onSubmit}
           noValidate
-          className="border-border bg-card space-y-5 border p-5 lg:col-span-7"
+          className="border-border bg-card min-w-0 space-y-5 border p-5 @4xl:col-span-7"
         >
           <div>
             <label htmlFor={`${uid}-model`} className={LABEL}>
@@ -531,10 +835,15 @@ export function StudioWorkspace(props: {
                 </option>
               ))}
             </select>
+            {model && (
+              <div className="mt-2">
+                <ModelShowcaseCard model={model} modality={mediaType} picker />
+              </div>
+            )}
             {missingModel && (
               <p
                 role="alert"
-                className="mt-2 flex items-start gap-2 text-sm text-(--wm-warn)"
+                className="text-destructive mt-2 flex items-start gap-2 text-sm"
               >
                 <Icon
                   name="triangle-alert"
@@ -547,7 +856,7 @@ export function StudioWorkspace(props: {
               </p>
             )}
             {catalog.status === "error" && (
-              <p role="alert" className="mt-2 text-sm text-(--wm-warn)">
+              <p role="alert" className="text-destructive mt-2 text-sm">
                 {t("STUDIO.COMMON.CATALOG_UNAVAILABLE")}
               </p>
             )}
@@ -556,19 +865,19 @@ export function StudioWorkspace(props: {
           {validation.changes.length > 0 && (
             <div
               role="status"
-              className="border border-(--wm-warn) px-4 py-3 text-sm"
+              className="border-destructive border px-4 py-3 text-sm"
             >
               <p className="text-foreground flex items-center gap-2 font-semibold">
                 <Icon
                   name="triangle-alert"
-                  className="size-4 shrink-0 text-(--wm-warn)"
+                  className="text-destructive size-4 shrink-0"
                   aria-hidden
                 />
                 {t("STUDIO.CREATE.CHANGES_TITLE", {
                   model: model?.model_name ?? "",
                 })}
               </p>
-              <ul className="mt-2 space-y-1 text-(--wm-text-secondary)">
+              <ul className="text-muted-foreground mt-2 space-y-1">
                 {validation.changes.map((change) => (
                   <li key={change.field}>{printChange(change)}</li>
                 ))}
@@ -576,7 +885,10 @@ export function StudioWorkspace(props: {
               <button
                 type="button"
                 onClick={acceptChanges}
-                className={cn("matrix-link mt-2 text-sm font-medium", FOCUS)}
+                className={cn(
+                  "mt-2 text-sm font-medium underline-offset-4 hover:underline",
+                  FOCUS,
+                )}
               >
                 {t("STUDIO.CREATE.DISMISS")}
               </button>
@@ -597,6 +909,7 @@ export function StudioWorkspace(props: {
               {t("STUDIO.COMMON.PROMPT")}
             </label>
             <textarea
+              ref={promptInput}
               id={`${uid}-prompt`}
               value={form.prompt}
               maxLength={STUDIO_PROMPT_MAX}
@@ -611,6 +924,24 @@ export function StudioWorkspace(props: {
             />
           </div>
 
+          {activeTab === "video" &&
+            handoff?.kind === "video" &&
+            handoff.assets
+              ?.filter((asset) => asset.mime.startsWith("video/"))
+              .map((asset, index) => (
+                <figure key={index}>
+                  <figcaption className={LABEL}>
+                    {t("STUDIO.COMMON.REFERENCE")}
+                  </figcaption>
+                  <video
+                    src={asset.url}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="mt-2 max-h-48 max-w-full"
+                  />
+                </figure>
+              ))}
           {needsReference && (
             <div>
               <span className={LABEL}>{t("STUDIO.COMMON.REFERENCE")}</span>
@@ -628,7 +959,7 @@ export function StudioWorkspace(props: {
                 <label
                   className={cn(
                     CTA_GHOST,
-                    "cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--mx-accent)",
+                    "focus-within:outline-ring cursor-pointer focus-within:outline-2 focus-within:outline-offset-2",
                   )}
                 >
                   <Icon name="upload" className="size-4" aria-hidden />
@@ -647,7 +978,10 @@ export function StudioWorkspace(props: {
                   <button
                     type="button"
                     onClick={() => setReference(null)}
-                    className={cn("matrix-link text-sm", FOCUS)}
+                    className={cn(
+                      "text-sm underline-offset-4 hover:underline",
+                      FOCUS,
+                    )}
                   >
                     {t("STUDIO.CREATE.REFERENCE_REMOVE")}
                   </button>
@@ -659,7 +993,7 @@ export function StudioWorkspace(props: {
             </div>
           )}
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 @md:grid-cols-2">
             {choice(
               t("STUDIO.COMMON.ASPECT"),
               caps.aspectRatios ?? [],
@@ -725,7 +1059,7 @@ export function StudioWorkspace(props: {
                       })
                     : priceText(cost)}
               </p>
-              <p className="mt-1 text-sm text-(--wm-text-secondary)">
+              <p className="text-muted-foreground mt-1 text-sm">
                 {cost?.kind === "fixed" && cost.total !== null
                   ? priceText(cost)
                   : cost?.kind === "fixed"
@@ -734,19 +1068,19 @@ export function StudioWorkspace(props: {
                       ? t("STUDIO.CREATE.COST_TOKENS_NOTE")
                       : null}
               </p>
-              <p className="mt-2 flex items-center gap-1.5 text-sm text-(--wm-text-secondary)">
+              <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-sm">
                 <Icon
                   name="shield-check"
-                  className="size-4 shrink-0 text-(--wm-ok)"
+                  className="text-primary size-4 shrink-0"
                   aria-hidden
                 />
                 {t("STUDIO.CREATE.SETTLE_NOTE")}
               </p>
             </div>
-            <div className="flex flex-col items-stretch gap-2 sm:items-end">
+            <div className="flex flex-col items-stretch gap-2 @md:items-end">
               <button
                 type="submit"
-                disabled={submit.isPending}
+                disabled={busy}
                 className={cn(CTA, "min-w-44 disabled:opacity-60")}
               >
                 <Icon
@@ -754,7 +1088,7 @@ export function StudioWorkspace(props: {
                   className="size-4"
                   aria-hidden
                 />
-                {submit.isPending
+                {busy
                   ? t("STUDIO.CREATE.SUBMITTING")
                   : !signedIn
                     ? t("STUDIO.CREATE.SUBMIT_LOGIN")
@@ -765,7 +1099,7 @@ export function StudioWorkspace(props: {
                       )}
               </button>
               {!signedIn && (
-                <p className="text-muted-foreground max-w-64 text-sm sm:text-right">
+                <p className="text-muted-foreground max-w-64 text-sm @md:text-right">
                   {t("STUDIO.CREATE.LOGIN_NOTE")}
                 </p>
               )}
@@ -774,7 +1108,7 @@ export function StudioWorkspace(props: {
           {problem && (
             <p
               role="alert"
-              className="flex items-center gap-2 text-sm text-(--wm-down)"
+              className="text-destructive flex items-center gap-2 text-sm"
             >
               <Icon name="circle-alert" className="size-4" aria-hidden />
               {t(problem)}
@@ -784,30 +1118,22 @@ export function StudioWorkspace(props: {
 
         <section
           aria-labelledby={`${uid}-result`}
-          aria-busy={submit.isPending}
-          className="border-border bg-card border p-5 lg:col-span-5"
+          aria-busy={busy}
+          className="border-border bg-card min-w-0 border p-5 @4xl:col-span-5"
         >
           <h2
             id={`${uid}-result`}
             className="text-foreground text-base font-semibold"
           >
             {apiCard
-              ? t(
-                  mediaType === "video"
-                    ? "STUDIO.CREATE.VIDEO_TITLE"
-                    : "STUDIO.CREATE.API_CARD_TITLE",
-                )
+              ? t("STUDIO.CREATE.API_CARD_TITLE")
               : t("STUDIO.CREATE.RESULT_TITLE")}
           </h2>
 
           {apiCard && model ? (
             <div className="mt-4 space-y-4 text-sm">
-              <p className="text-(--wm-text-secondary)">
-                {t(
-                  mediaType === "video"
-                    ? "STUDIO.CREATE.VIDEO_NOT_ENABLED"
-                    : "STUDIO.CREATE.IMAGE_NOT_ENABLED",
-                )}
+              <p className="text-muted-foreground">
+                {t("STUDIO.CREATE.IMAGE_NOT_ENABLED")}
               </p>
               <SnippetTabs
                 label={t("STUDIO.CREATE.JSON_PREVIEW")}
@@ -821,61 +1147,18 @@ export function StudioWorkspace(props: {
                   keyVar: props.keyVar,
                 })}
               />
-              {mediaType === "video" && (
-                <>
-                  <div>
-                    <p className="text-foreground font-medium">
-                      {t("STUDIO.CREATE.STATUS_LEGEND")}
-                    </p>
-                    <ol className="mt-2 flex flex-wrap items-center gap-1.5">
-                      {TASK_STATES.map((state, index) => (
-                        <li
-                          key={state.label}
-                          className="flex items-center gap-1.5"
-                        >
-                          {index > 0 &&
-                            (index === TASK_STATES.length - 1 ? (
-                              <span className="text-muted-foreground">/</span>
-                            ) : (
-                              <Icon
-                                name="arrow-right"
-                                className="text-muted-foreground size-3.5"
-                                aria-hidden
-                              />
-                            ))}
-                          <span className="border-border inline-flex h-7 items-center gap-1.5 border px-2 font-mono text-sm">
-                            <Icon
-                              name={state.icon}
-                              className="size-3.5"
-                              aria-hidden
-                            />
-                            {t(state.label)}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                  <p className="flex items-start gap-2 text-(--wm-text-secondary)">
-                    <Icon
-                      name="download"
-                      className="mt-0.5 size-4 shrink-0"
-                      aria-hidden
-                    />
-                    {t("STUDIO.CREATE.VIDEO_RETENTION")}
-                  </p>
-                  <p className="text-muted-foreground">
-                    {t("STUDIO.CREATE.VIDEO_FIELDS_NOTE")}
-                  </p>
-                </>
-              )}
+
               <div className="flex flex-wrap gap-x-5 gap-y-2">
-                <Link href="/token" className="matrix-link font-medium">
+                <Link
+                  href="/token"
+                  className="font-medium underline-offset-4 hover:underline"
+                >
                   {t("STUDIO.CREATE.GET_KEY")}
                 </Link>
                 <Link
                   href={modelHref(model.model_name, model.vendor)}
                   prefetch={false}
-                  className="matrix-link font-medium"
+                  className="font-medium underline-offset-4 hover:underline"
                 >
                   {t("STUDIO.COMMON.MODEL_PAGE")}
                 </Link>
@@ -883,7 +1166,7 @@ export function StudioWorkspace(props: {
             </div>
           ) : failure ? (
             <div role="alert" className="mt-4 space-y-2 text-sm">
-              <p className="flex items-center gap-2 font-semibold text-(--wm-down)">
+              <p className="text-destructive flex items-center gap-2 font-semibold">
                 <Icon name="circle-x" className="size-4" aria-hidden />
                 {t("STUDIO.CREATE.ERROR_TITLE")}
               </p>
@@ -892,52 +1175,36 @@ export function StudioWorkspace(props: {
                   ? t(failure as TranslationKey)
                   : failure}
               </p>
-              <p className="text-(--wm-text-secondary)">
+              <p className="text-muted-foreground">
                 {t("STUDIO.CREATE.ERROR_HINT")}
               </p>
-              <Link href="/billing" className="matrix-link font-medium">
+              <Link
+                href="/billing"
+                className="font-medium underline-offset-4 hover:underline"
+              >
                 {t("STUDIO.CREATE.BILLING_LINK")}
               </Link>
             </div>
-          ) : run && snapshot.data ? (
-            <div className="mt-4 space-y-3 text-sm">
-              <ul className="grid gap-3">
-                {snapshot.data.images.map((image, index) => (
-                  <li key={image.id}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- generated bytes from the local database, next/image cannot optimize them */}
-                    <img
-                      src={image.src}
-                      alt={t("STUDIO.CREATE.RESULT_ALT", { n: index + 1 })}
-                      width={image.width ?? undefined}
-                      height={image.height ?? undefined}
-                      className="border-border h-auto w-full border"
-                    />
-                  </li>
-                ))}
-              </ul>
-              <p className="text-muted-foreground">
-                {t("STUDIO.CREATE.RESULT_SAVED")}
-              </p>
-              <Link
-                href={{
-                  pathname: "/image/[id]",
-                  params: { id: run.sessionId },
-                }}
-                className={cn(CTA_GHOST, "w-full")}
-              >
-                {t("STUDIO.CREATE.RESULT_OPEN")}
-                <Icon name="arrow-right" className="size-4" aria-hidden />
-              </Link>
-            </div>
+          ) : run ? (
+            <MediaResult
+              run={run}
+              disabled={busy}
+              onReturnToChat={returnToChat}
+              onReplaySnapshot={replaySnapshot}
+              onReviewPrompt={() => {
+                if (!prompt) setProblem("STUDIO.CREATE.NEEDS_PROMPT");
+                promptInput.current?.focus();
+              }}
+            />
           ) : (
             <div className="border-border text-muted-foreground mt-4 flex aspect-video flex-col items-center justify-center gap-3 border border-dashed text-sm">
               <Icon
-                name={submit.isPending ? "loader" : mediaType}
-                className={cn("size-8", submit.isPending && "animate-spin")}
+                name={busy ? "loader" : mediaType}
+                className={cn("size-8", busy && "animate-spin")}
                 aria-hidden
               />
               {t(
-                submit.isPending
+                busy
                   ? "STUDIO.CREATE.SUBMITTING"
                   : "STUDIO.CREATE.RESULT_EMPTY",
               )}

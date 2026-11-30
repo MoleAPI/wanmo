@@ -212,6 +212,7 @@ export function useTaskStatusQuery(
   taskId: string,
   enabled = false,
   pollInterval: number | false = false,
+  stopOnSuccess = false,
 ) {
   return useElysiaQuery(
     queryKeys.taskStatus(taskId),
@@ -220,7 +221,10 @@ export function useTaskStatusQuery(
       enabled: enabled && !!taskId,
       retry: false,
       refetchInterval: (query) =>
-        query.state.data?.status === "FAILURE" ? false : pollInterval,
+        query.state.data?.status === "FAILURE" ||
+        (stopOnSuccess && query.state.data?.status === "SUCCESS")
+          ? false
+          : pollInterval,
       refetchIntervalInBackground: true,
     },
   );

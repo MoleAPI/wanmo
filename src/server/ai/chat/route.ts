@@ -315,6 +315,8 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
         body.model,
         body.prompt,
         body.group,
+        body.image,
+        { size: body.size, duration: body.duration },
       );
       return { success: true, data };
     },
