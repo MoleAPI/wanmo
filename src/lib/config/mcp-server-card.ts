@@ -13,8 +13,8 @@ type Translator = (
 
 /**
  * The WebMCP server card. `siteOrigin` is the origin the request was made
- * to (request-origin.ts), so https://test.wanmo.ai/.well-known/mcp/... names
- * test.wanmo.ai and production names wanmo.ai.
+ * to (request-origin.ts), so https://staging.example.com/.well-known/mcp/... names
+ * staging.example.com and production names wanmo.ai.
  *
  * This card describes the in-browser WebMCP tools and nothing else.
  * `documentation` points at /mcp/wanmo, the page of the separate remote

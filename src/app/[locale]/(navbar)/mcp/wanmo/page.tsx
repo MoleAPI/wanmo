@@ -39,7 +39,7 @@ export default async function WanmoMcpRoute(props: Props) {
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
   const language = skillLocale(locale);
-  // The host the reader is on (test.wanmo.ai vs wanmo.ai), resolved here
+  // The host the reader is on (staging.example.com vs wanmo.ai), resolved here
   // and passed down: the templates and the server card link follow it.
   // Canonical and JSON-LD stay on env.siteOrigin.
   const siteOrigin = await getRequestSiteOrigin();

@@ -556,8 +556,8 @@ describe("client config templates and the REST fallback", () => {
     expect(wanmoMcpEndpoint("https://wanmo.ai")).toBe(
       "https://mcp.wanmo.ai/mcp",
     );
-    expect(wanmoMcpEndpoint("https://test.wanmo.ai")).toBe(
-      "https://mcp.wanmo.ai/mcp",
+    expect(wanmoMcpEndpoint("https://staging.example.com")).toBe(
+      "https://mcp.example.com/mcp",
     );
     expect(wanmoMcpEndpoint("https://example.org")).toBe(
       "https://mcp.example.org/mcp",
@@ -566,8 +566,8 @@ describe("client config templates and the REST fallback", () => {
     expect(wanmoMcpEndpoint("http://localhost:3000", "https://wanmo.ai")).toBe(
       "https://mcp.wanmo.ai/mcp",
     );
-    expect(wanmoServerCardUrl("https://test.wanmo.ai")).toBe(
-      "https://test.wanmo.ai/.well-known/mcp/server-card.json",
+    expect(wanmoServerCardUrl("https://staging.example.com")).toBe(
+      "https://staging.example.com/.well-known/mcp/server-card.json",
     );
     expect(wanmoServerCardUrl("https://wanmo.ai/")).toBe(
       "https://wanmo.ai/.well-known/mcp/server-card.json",
@@ -630,11 +630,18 @@ describe("/.well-known/mcp/server-card.json", () => {
     expect(prod.transport.webmcp.homepage).toBe("https://wanmo.ai");
     expect(prod.serverInfo.documentation).toBe("https://wanmo.ai/en/mcp/wanmo");
 
-    const staging = card({ host: "test.wanmo.ai" });
-    expect(staging.serverInfo.homepage).toBe("https://test.wanmo.ai");
-    expect(staging.transport.webmcp.homepage).toBe("https://test.wanmo.ai");
+    // A staging subdomain of the configured site's apex.
+    const staging = buildMcpServerCard(
+      t,
+      resolveSiteOriginFromHeaders(
+        new Headers({ host: "staging.example.com" }),
+        "https://example.com",
+      ),
+    );
+    expect(staging.serverInfo.homepage).toBe("https://staging.example.com");
+    expect(staging.transport.webmcp.homepage).toBe("https://staging.example.com");
     expect(staging.serverInfo.documentation).toBe(
-      "https://test.wanmo.ai/en/mcp/wanmo",
+      "https://staging.example.com/en/mcp/wanmo",
     );
   });
 
@@ -646,7 +653,7 @@ describe("/.well-known/mcp/server-card.json", () => {
     }
     // Host is the cache key, so it wins over a forwarded value.
     expect(
-      card({ host: "wanmo.ai", "x-forwarded-host": "test.wanmo.ai" }).serverInfo
+      card({ host: "wanmo.ai", "x-forwarded-host": "staging.example.com" }).serverInfo
         .homepage,
     ).toBe("https://wanmo.ai");
   });

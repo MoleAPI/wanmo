@@ -169,7 +169,7 @@ describe("last touch moves only on a signal", () => {
     for (const referrer of [
       "https://wanmo.ai/en",
       "https://www.wanmo.ai/en/pricing",
-      "https://test.wanmo.ai/en/models",
+      "https://app.wanmo.ai/en/models",
       "http://localhost:3000/en",
     ])
       expect(step(existing, visit({ referrer, now: 2 }))).toBeNull();
@@ -434,7 +434,7 @@ describe("landing_path", () => {
 
 describe("own hosts", () => {
   test("apexHost reduces subdomains, keeps single labels and IPs", () => {
-    expect(apexHost("test.wanmo.ai")).toBe("wanmo.ai");
+    expect(apexHost("staging.example.com")).toBe("example.com");
     expect(apexHost("wanmo.ai")).toBe("wanmo.ai");
     expect(apexHost("localhost")).toBe("localhost");
     expect(apexHost("127.0.0.1")).toBe("127.0.0.1");

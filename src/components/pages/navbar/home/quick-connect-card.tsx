@@ -21,7 +21,7 @@ import {
  *
  * `siteOrigin` is the request's origin, resolved on the SERVER
  * (getRequestSiteOrigin, spec v2.5 item 4), so the prompt says
- * test.wanmo.ai/llms.txt on the test site and wanmo.ai/llms.txt in
+ * staging.example.com/llms.txt on the test site and wanmo.ai/llms.txt in
  * production. Never derive it from the browser's location here: the first
  * client render must print the same string the server did (React #418).
  */

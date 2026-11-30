@@ -184,7 +184,7 @@ export function sanitizeTouch(raw: unknown): AttributionTouch {
   };
 }
 
-/** The registrable part of a host, e.g. test.wanmo.ai -> wanmo.ai. */
+/** The registrable part of a host, e.g. staging.example.com -> example.com. */
 export function apexHost(hostname: string): string {
   const host = hostname.toLowerCase().replace(/\.$/, "");
   if (!host.includes(".") || /^[\d.]+$/.test(host) || host.includes(":"))

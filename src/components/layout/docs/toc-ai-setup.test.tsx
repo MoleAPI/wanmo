@@ -20,7 +20,7 @@ import { createTOC } from "./toc-utils";
  */
 
 const PROMPT =
-  "Help me configure Codex CLI to use Wanmo. Machine-readable setup rules: https://test.wanmo.ai/llms.txt.";
+  "Help me configure Codex CLI to use Wanmo. Machine-readable setup rules: https://staging.example.com/llms.txt.";
 
 const toc = createTOC(
   [
@@ -87,7 +87,7 @@ describe("TOCLayout AI setup card", () => {
 
   test("carries the server-built prompt verbatim, host included", () => {
     const card = tocCard(withPrompt);
-    expect(card).toContain("https://test.wanmo.ai/llms.txt");
+    expect(card).toContain("https://staging.example.com/llms.txt");
     expect(card).not.toContain("https://wanmo.ai/");
     expect(card).toContain("<details");
     // Closed until a copy is refused.
@@ -150,7 +150,7 @@ describe("in-page card (the one a phone reaches)", () => {
     expect(html).toContain("border-[#005efa]/45");
     expect(html).toContain("dark:border-[#00ff88]/45");
     expect(html).toContain("Copy for AI Setup");
-    expect(html).toContain("https://test.wanmo.ai/llms.txt");
+    expect(html).toContain("https://staging.example.com/llms.txt");
     expect(html).toMatch(/<span aria-live="polite">[^<]+<\/span>/);
   });
 });

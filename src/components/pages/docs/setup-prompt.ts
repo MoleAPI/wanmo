@@ -73,7 +73,7 @@ export function guideClientLabel(name: string, version?: string): string {
  *
  * `siteOrigin` is the request's origin, resolved by the SERVER caller with
  * getRequestSiteOrigin (spec v2.5 item 4), so "Send to your AI" on
- * test.wanmo.ai copies test.wanmo.ai/llms.txt. Required on purpose: a caller
+ * staging.example.com copies staging.example.com/llms.txt. Required on purpose: a caller
  * that forgets it would silently point the test site at production.
  */
 export function setupPromptValues(

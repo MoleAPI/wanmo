@@ -626,16 +626,16 @@ describe("/mcp/wanmo", () => {
   }
 
   test("the page follows the request host and renders the same twice", () => {
-    const staging = wanmo("en", "https://test.wanmo.ai");
+    const staging = wanmo("en", "https://staging.example.com");
     expect(staging).toContain(
-      'href="https://test.wanmo.ai/.well-known/mcp/server-card.json"',
+      'href="https://staging.example.com/.well-known/mcp/server-card.json"',
     );
     expect(staging).not.toContain("https://wanmo.ai/.well-known");
     // The planned endpoint is the apex's mcp subdomain on either host.
-    expect(plain(staging)).toContain("https://mcp.wanmo.ai/mcp");
+    expect(plain(staging)).toContain("https://mcp.example.com/mcp");
     // Everything host-dependent arrives as a prop, so a second render with
     // the same props is byte-identical: nothing reads window.location.
-    expect(wanmo("en", "https://test.wanmo.ai")).toBe(staging);
+    expect(wanmo("en", "https://staging.example.com")).toBe(staging);
     for (const file of ["wanmo-mcp-page.tsx", "config-switcher.tsx"]) {
       const source = readFileSync(join(HERE, file), "utf8");
       expect(source).not.toMatch(/window\.location|document\.location/);

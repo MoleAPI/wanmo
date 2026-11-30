@@ -22,8 +22,8 @@ const { apiUrl } = env;
 
 /**
  * Every site link in the file, rooted at the origin the request was made to
- * (spec v2.5 item 4, request-origin.ts): test.wanmo.ai serves links to
- * test.wanmo.ai, production to wanmo.ai. The API host stays `env.apiUrl`.
+ * (spec v2.5 item 4, request-origin.ts): staging.example.com serves links to
+ * staging.example.com, production to wanmo.ai. The API host stays `env.apiUrl`.
  */
 function siteLinks(siteOrigin: string) {
   const page = (href: Pathname) =>

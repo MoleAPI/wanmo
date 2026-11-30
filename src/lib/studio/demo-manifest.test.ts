@@ -326,7 +326,7 @@ describe("studioApiSnippets", () => {
     prompt: entry.prompt.en,
     aspectRatio: entry.params.aspectRatio,
     apiUrl: "https://api.wanmo.ai/",
-    siteOrigin: "https://test.wanmo.ai/",
+    siteOrigin: "https://staging.example.com/",
     keyVar: "WANMO_API_KEY",
   });
 
@@ -339,7 +339,7 @@ describe("studioApiSnippets", () => {
         "python",
       ]);
       for (const snippet of snippets) {
-        expect(snippet.code).toContain("https://test.wanmo.ai/token");
+        expect(snippet.code).toContain("https://staging.example.com/token");
         expect(snippet.code).toContain("WANMO_API_KEY");
         expect(snippet.code).toContain(entry.modelId);
         expect(snippet.code).not.toMatch(/sk-[A-Za-z0-9]{6}/);

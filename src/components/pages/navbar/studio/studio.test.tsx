@@ -182,7 +182,7 @@ const hrefsOf = (html: string) =>
     match[1].replace(/&amp;/g, "&"),
   );
 
-const SITE = "https://test.wanmo.ai";
+const SITE = "https://staging.example.com";
 
 function landing(
   mediaType: StudioMediaType,

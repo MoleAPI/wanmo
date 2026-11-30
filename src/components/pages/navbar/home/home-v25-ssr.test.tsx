@@ -123,12 +123,12 @@ describe("v2.5 item 1: trillion-scale live card", () => {
 });
 
 describe("v2.5 item 4: Quick Connect follows the served host", () => {
-  test("test.wanmo.ai prints test.wanmo.ai/llms.txt", () => {
+  test("staging.example.com prints staging.example.com/llms.txt", () => {
     const html = render(
-      <QuickConnectCard siteOrigin="https://test.wanmo.ai" />,
+      <QuickConnectCard siteOrigin="https://staging.example.com" />,
     );
     expect(plain(html)).toContain(
-      "Read https://test.wanmo.ai/llms.txt and set up Wanmo",
+      "Read https://staging.example.com/llms.txt and set up Wanmo",
     );
     expect(html).not.toContain("https://wanmo.ai/llms.txt");
   });
@@ -141,16 +141,16 @@ describe("v2.5 item 4: Quick Connect follows the served host", () => {
 
   test("zh-CN prompt carries the same origin", () => {
     const html = render(
-      <QuickConnectCard siteOrigin="https://test.wanmo.ai" />,
+      <QuickConnectCard siteOrigin="https://staging.example.com" />,
       { locale: "zh-CN" },
     );
-    expect(plain(html)).toContain("阅读 https://test.wanmo.ai/llms.txt");
+    expect(plain(html)).toContain("阅读 https://staging.example.com/llms.txt");
   });
 
   test("hydration parity: the prop is the only origin input", () => {
-    const a = render(<QuickConnectCard siteOrigin="https://test.wanmo.ai" />);
+    const a = render(<QuickConnectCard siteOrigin="https://staging.example.com" />);
     expect(
-      render(<QuickConnectCard siteOrigin="https://test.wanmo.ai" />),
+      render(<QuickConnectCard siteOrigin="https://staging.example.com" />),
     ).toBe(a);
     const source = readFileSync(
       join(import.meta.dir, "quick-connect-card.tsx"),

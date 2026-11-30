@@ -567,18 +567,18 @@ describe("v2.5 item 4: Send to your AI follows the served host", () => {
   const guide = getSetupGuide("opencode");
   if (!guide) throw new Error("opencode guide missing");
 
-  test("test.wanmo.ai copies test.wanmo.ai links, wanmo.ai copies wanmo.ai", () => {
+  test("staging.example.com copies staging.example.com links, wanmo.ai copies wanmo.ai", () => {
     const onTest = setupPromptValues(
       guide,
       "en",
       "OpenCode",
-      "https://test.wanmo.ai",
+      "https://staging.example.com",
     );
-    expect(onTest.llmsUrl).toBe("https://test.wanmo.ai/llms.txt");
+    expect(onTest.llmsUrl).toBe("https://staging.example.com/llms.txt");
     expect(onTest.guideUrl).toBe(
-      "https://test.wanmo.ai/en/docs/integrations/opencode",
+      "https://staging.example.com/en/docs/integrations/opencode",
     );
-    expect(onTest.modelsUrl).toBe("https://test.wanmo.ai/en/models");
+    expect(onTest.modelsUrl).toBe("https://staging.example.com/en/models");
     const onProd = setupPromptValues(
       guide,
       "zh-CN",
@@ -598,12 +598,12 @@ describe("v2.5 item 4: Send to your AI follows the served host", () => {
         guide,
         "en",
         "OpenCode",
-        "https://test.wanmo.ai",
+        "https://staging.example.com",
       );
       const text = String(
         new IntlMessageFormat(message, locale).format(values),
       );
-      expect(text).toContain("https://test.wanmo.ai/llms.txt");
+      expect(text).toContain("https://staging.example.com/llms.txt");
       expect(text).not.toContain("https://wanmo.ai/");
     }
   });

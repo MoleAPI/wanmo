@@ -5,7 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 /**
  * The site origin the CURRENT request was made to (spec v2.5 item 4), so
  * /llms.txt, /llms-full.txt and every "send to your AI" prompt point at the
- * host the reader is on: https://test.wanmo.ai/llms.txt on the test site,
+ * host the reader is on: https://staging.example.com/llms.txt on the test site,
  * https://wanmo.ai/llms.txt in production. `env.siteOrigin` stays the
  * fallback and the canonical origin for SEO surfaces (sitemaps, canonical,
  * hreflang), which must NOT follow the request.
@@ -46,7 +46,7 @@ function parseHost(raw: string | undefined) {
   return { host: raw, hostname };
 }
 
-/** The registrable apex of the configured site (wanmo.ai for test.wanmo.ai). */
+/** The registrable apex of the configured site (example.com for staging.example.com). */
 function apexOf(origin: string): string | undefined {
   try {
     const hostname = new URL(origin).hostname.toLowerCase();

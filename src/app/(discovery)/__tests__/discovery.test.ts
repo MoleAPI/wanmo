@@ -82,7 +82,7 @@ afterEach(() => mock.restore());
 
 test("robots protects preview request hosts and non-production site origins", async () => {
   for (const host of [
-    "test.wanmo.ai",
+    "staging.example.com",
     "localhost:3000",
     "wanmo-copy.vercel.app",
   ]) {
@@ -92,7 +92,7 @@ test("robots protects preview request hosts and non-production site origins", as
   }
   const configured = env.siteOrigin;
   try {
-    Reflect.set(env, "siteOrigin", "https://test.wanmo.ai");
+    Reflect.set(env, "siteOrigin", "https://staging.example.com");
     expect(await robots(request).text()).toBe("User-agent: *\nDisallow: /\n");
   } finally {
     Reflect.set(env, "siteOrigin", configured);
@@ -649,22 +649,31 @@ test("v2.5 item 4: llms.txt and llms-full.txt follow the request host", async ()
   const onTest = (url: string) =>
     new Request(url, {
       headers: {
-        "x-forwarded-host": "test.wanmo.ai",
+        "x-forwarded-host": "staging.example.com",
         "x-forwarded-proto": "https",
       },
     });
 
-  const body = await (await llms(onTest(`${origin}/llms.txt`))).text();
-  expect(body).toContain("https://test.wanmo.ai/llms-full.txt");
-  expect(body).toContain("https://test.wanmo.ai/en/docs/integrations/");
-  expect(body).toContain("https://test.wanmo.ai/en/token");
+  // The staging host is a subdomain of the configured site's apex.
+  const configured = env.siteOrigin;
+  Reflect.set(env, "siteOrigin", "https://example.com");
+  let body: string;
+  let full: string;
+  try {
+    body = await (await llms(onTest(`${origin}/llms.txt`))).text();
+    full = await (await llmsFull(onTest(`${origin}/llms-full.txt`))).text();
+  } finally {
+    Reflect.set(env, "siteOrigin", configured);
+  }
+  expect(body).toContain("https://staging.example.com/llms-full.txt");
+  expect(body).toContain("https://staging.example.com/en/docs/integrations/");
+  expect(body).toContain("https://staging.example.com/en/token");
   // Every site link moved; the API host and GitHub links did not.
   expect(body).not.toMatch(/https:\/\/wanmo\.ai[/\s)`]/);
   expect(body).toContain(`${env.apiUrl}/v1`);
 
-  const full = await (await llmsFull(onTest(`${origin}/llms-full.txt`))).text();
-  expect(full).toContain("> Quick reference: https://test.wanmo.ai/llms.txt");
-  expect(full).toContain("https://test.wanmo.ai/en/models/openai/gpt-6.1-sol");
+  expect(full).toContain("> Quick reference: https://staging.example.com/llms.txt");
+  expect(full).toContain("https://staging.example.com/en/models/openai/gpt-6.1-sol");
   expect(full).not.toMatch(/https:\/\/wanmo\.ai[/\s)`]/);
 
   // Production Host keeps production links.
@@ -674,7 +683,7 @@ test("v2.5 item 4: llms.txt and llms-full.txt follow the request host", async ()
     )
   ).text();
   expect(prod).toContain("https://wanmo.ai/llms-full.txt");
-  expect(prod).not.toContain("test.wanmo.ai");
+  expect(prod).not.toContain("staging.example.com");
 });
 
 test("v2.5 item 4: a spoofed or foreign host never reaches the edge-cached llms.txt", async () => {

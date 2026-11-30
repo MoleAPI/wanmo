@@ -96,8 +96,8 @@ const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 
 /**
  * The planned remote endpoint for a site origin: the `mcp` subdomain of the
- * site's own apex, so `https://test.wanmo.ai` and `https://wanmo.ai` both
- * give `https://mcp.wanmo.ai/mcp`. A local origin has no such subdomain and
+ * site's own apex, so `https://staging.example.com` and `https://example.com` both
+ * give `https://mcp.example.com/mcp`. A local origin has no such subdomain and
  * falls back to `fallbackOrigin` (the configured site).
  */
 export function wanmoMcpEndpoint(
