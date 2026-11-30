@@ -226,7 +226,7 @@ describe("per-event allowlist", () => {
     expect(sanitizeEventProps("api_key_copy", "surface")).toEqual({});
   });
 
-  test("the dictionary is exactly the eight v1 events with their keys", () => {
+  test("the dictionary is exactly the eight v1 events plus the enterprise funnel", () => {
     const shape = Object.fromEntries(
       Object.entries(ANALYTICS_EVENTS).map(([name, schema]) => [
         name,
@@ -242,6 +242,17 @@ describe("per-event allowlist", () => {
       api_key_copy: ["surface"],
       chat_first_prompt: ["model", "tools_enabled"],
       palette_switch: ["palette"],
+      enterprise_view: ["locale", "source"],
+      enterprise_cta_click: ["cta", "locale", "source"],
+      enterprise_form_start: ["cta", "locale", "source"],
+      enterprise_form_submit: ["cta", "locale", "source"],
+      enterprise_form_result: [
+        "cta",
+        "error_category",
+        "locale",
+        "result",
+        "source",
+      ],
     });
   });
 

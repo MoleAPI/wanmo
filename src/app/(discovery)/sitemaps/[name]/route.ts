@@ -19,7 +19,11 @@ import {
   routing,
 } from "@/i18n/routing";
 import { env } from "@/lib/config/env";
-import { getSeoTimestamps, MODEL_PAGE_LOCALES } from "@/lib/seo/metadata";
+import {
+  BILINGUAL_SEO_LOCALES,
+  getSeoTimestamps,
+  MODEL_PAGE_LOCALES,
+} from "@/lib/seo/metadata";
 import { hasRealVendor, modelSlug, vendorSlug } from "@/lib/utils/base";
 import { resolveModelVendor } from "@/lib/api/model-vendor";
 import { dayjs } from "@/lib/utils/format/date";
@@ -101,10 +105,22 @@ function localizedEntries(href: Pathname, options: EntryOptions): string[] {
   );
 }
 
+// Static pages that exist as real copy in fewer locales: only those locales
+// are listed and hreflang'd, matching the page's own metadata.
+const STATIC_ROUTE_OPTIONS: Partial<Record<StaticRoute, EntryOptions>> = {
+  "/enterprise": {
+    locales: BILINGUAL_SEO_LOCALES,
+    lastModified: "page/enterprise",
+  },
+};
+
 function sectionOptions(route: StaticRoute): EntryOptions {
-  return route in SECTION_PRIORITIES
-    ? SECTION_PRIORITIES[route as keyof typeof SECTION_PRIORITIES]
-    : DEFAULT_PRIORITY;
+  return {
+    ...(route in SECTION_PRIORITIES
+      ? SECTION_PRIORITIES[route as keyof typeof SECTION_PRIORITIES]
+      : DEFAULT_PRIORITY),
+    ...STATIC_ROUTE_OPTIONS[route],
+  };
 }
 
 function staticEntries() {

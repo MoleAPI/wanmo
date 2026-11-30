@@ -20,6 +20,7 @@ import type {
   Offer,
   Organization,
   SoftwareApplication,
+  WebPage,
   WebSite,
   WithContext,
 } from "schema-dts";
@@ -171,6 +172,33 @@ export function buildDatasetSchema(input: {
     isAccessibleForFree: true,
     creator: buildOrganizationSchema(),
     license: "https://creativecommons.org/licenses/by/4.0/",
+  };
+}
+
+// A plain marketing page. Only what the page itself shows: no offer, price
+// range, rating or certification rides along.
+export function buildWebPageSchema(input: {
+  locale: Locale;
+  /** Locale-prefixed path, the same one the page declares as canonical. */
+  path: string;
+  name: string;
+  description: string;
+  datePublished?: string;
+  dateModified?: string;
+}): WithContext<WebPage> {
+  const url = abs(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: input.locale,
+    isPartOf: { "@type": "WebSite", name: env.appName, url: env.siteOrigin },
+    publisher: { "@id": abs("/#organization") },
+    ...(input.datePublished && { datePublished: input.datePublished }),
+    ...(input.dateModified && { dateModified: input.dateModified }),
   };
 }
 

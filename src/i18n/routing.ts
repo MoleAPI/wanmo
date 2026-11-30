@@ -15,6 +15,9 @@ export type StaticRoute = Exclude<
 export const pathnames = {
   "/": "/",
   "/contact": "/contact",
+  // One slug for every locale: only en and zh-CN are real copy and indexed
+  // (BILINGUAL_SEO_LOCALES), the rest serve the English page as noindex.
+  "/enterprise": "/enterprise",
   "/models": {
     de: "/modelle",
     fr: "/modeles",

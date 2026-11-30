@@ -1,6 +1,10 @@
 import { t, type Static, type TSchema } from "elysia";
 import { Value } from "@sinclair/typebox/value";
 import type { RatioBand } from "@/lib/api/discount-rate";
+import {
+  enterpriseContactResult,
+  enterpriseCta,
+} from "@/lib/enterprise/contact-payload";
 
 /**
  * The ONLY door to the traffic tracker (self-hosted Umami, spec Layer 2).
@@ -114,6 +118,27 @@ export const analyticsPalette = t.Union([
 ]);
 export type AnalyticsPalette = Static<typeof analyticsPalette>;
 
+// Enterprise page funnel (enterprise PRD §9.2). Five properties, every one an
+// enum: no free text, so nothing a visitor types can ride along.
+// A locale tag by shape ("en", "zh-CN"), so this module stays free of the
+// app's config imports: two to five characters cannot carry anything typed.
+const enterpriseAnalyticsLocale = t.String({
+  pattern: "^[a-z]{2}(-[A-Z]{2})?$",
+});
+const enterpriseAnalyticsSource = t.Literal("enterprise");
+const enterpriseErrorCategory = t.Union([
+  t.Literal("validation"),
+  t.Literal("verification"),
+  t.Literal("rate_limit"),
+  t.Literal("unavailable"),
+]);
+export type EnterpriseErrorCategory = Static<typeof enterpriseErrorCategory>;
+const enterpriseFunnelStep = {
+  locale: enterpriseAnalyticsLocale,
+  cta: enterpriseCta,
+  source: enterpriseAnalyticsSource,
+};
+
 /** Event dictionary v1 (spec §3.3). Each property is a strict allowlist. */
 export const ANALYTICS_EVENTS = {
   cta_register_click: t.Object({ location: ctaLocation }),
@@ -139,6 +164,19 @@ export const ANALYTICS_EVENTS = {
   /** Retired with the palette switcher (light = blue, dark = phosphor is
    *  fixed now). Kept so the Umami dictionary and dashboards stay stable. */
   palette_switch: t.Object({ palette: analyticsPalette }),
+  enterprise_view: t.Object({
+    locale: enterpriseAnalyticsLocale,
+    source: enterpriseAnalyticsSource,
+  }),
+  enterprise_cta_click: t.Object(enterpriseFunnelStep),
+  enterprise_form_start: t.Object(enterpriseFunnelStep),
+  enterprise_form_submit: t.Object(enterpriseFunnelStep),
+  /** `sent` is the only conversion: it is the server's answer, not a click. */
+  enterprise_form_result: t.Object({
+    ...enterpriseFunnelStep,
+    result: enterpriseContactResult,
+    error_category: t.Optional(enterpriseErrorCategory),
+  }),
 } as const;
 
 type AnalyticsEvents = typeof ANALYTICS_EVENTS;

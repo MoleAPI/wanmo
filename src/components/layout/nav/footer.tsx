@@ -25,6 +25,7 @@ const NAV_LINKS = [
   { href: "/compare", key: msg("MODELS.COMPARE.TITLE") },
   { href: "/ai-api-model-tester", key: msg("NAV.MODEL_TESTER") },
   { href: "/pricing", key: msg("FOOTER.PRICING") },
+  { href: "/enterprise", key: msg("FOOTER.ENTERPRISE") },
   { href: "/docs/platform", key: msg("FOOTER.DOCUMENTATION") },
   { href: "/blog", key: msg("FOOTER.BLOG") },
 ] as const;

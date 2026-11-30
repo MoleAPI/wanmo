@@ -398,6 +398,33 @@ test("sitemap index and all six child XML documents parse and use canonical link
     } else if (name === "static") {
       expect(locations).toContain(`${origin}/en/contact`);
       expect(locations).not.toContain(`${origin}/en/login`);
+      // /enterprise is real copy in English and Simplified Chinese only.
+      const enterprise = locations.filter((loc) =>
+        loc?.endsWith("/enterprise"),
+      );
+      expect(enterprise).toEqual([
+        `${origin}/en/enterprise`,
+        `${origin}/zh-CN/enterprise`,
+      ]);
+      for (const loc of enterprise) {
+        const entry = all[locations.indexOf(loc)];
+        expect(
+          Array.from(entry.getElementsByTagNameNS(xhtmlNs, "link"), (link) => [
+            link.getAttribute("hreflang"),
+            link.getAttribute("href"),
+          ]),
+        ).toEqual([
+          ["en", `${origin}/en/enterprise`],
+          ["zh-CN", `${origin}/zh-CN/enterprise`],
+          ["x-default", `${origin}/en/enterprise`],
+        ]);
+        expect(
+          entry.getElementsByTagNameNS(xmlNs, "lastmod")[0].textContent,
+        ).toStartWith("2026-11-30");
+        expect(
+          entry.getElementsByTagNameNS(xmlNs, "priority")[0].textContent,
+        ).toBe("0.8");
+      }
     } else if (name === "coming-soon") {
       expect(locations).toContain(`${origin}/en/models/openai/upcoming`);
       expect(child.getElementsByTagNameNS(xmlNs, "lastmod")).toHaveLength(0);

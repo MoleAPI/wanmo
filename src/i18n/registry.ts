@@ -922,15 +922,27 @@ export const BLOG_REGISTRY = [
 
 export type BlogSlug = (typeof BLOG_REGISTRY)[number]["slug"];
 
+// Marketing pages outside docs, blog and legal that still publish a date
+// (sitemap lastmod, WebPage JSON-LD). Bump `updated` on real copy edits only.
+export const PAGE_REGISTRY = [
+  { slug: "page/enterprise", date: "2026-11-30" },
+] as const satisfies readonly {
+  slug: `page/${string}`;
+  date: string;
+  updated?: string;
+}[];
+
 export type SeoTimestampSlug =
   | (typeof DOCS_REGISTRY)[number]["slug"]
   | `blog/${BlogSlug}`
-  | (typeof LEGAL_REGISTRY)[number]["slug"];
+  | (typeof LEGAL_REGISTRY)[number]["slug"]
+  | (typeof PAGE_REGISTRY)[number]["slug"];
 
 export const SECTION_PRIORITIES = {
   "/": { priority: 1.0, changeFrequency: "daily" },
   "/models": { priority: 0.8, changeFrequency: "daily" },
   "/pricing": { priority: 0.8, changeFrequency: "daily" },
+  "/enterprise": { priority: 0.8, changeFrequency: "weekly" },
   "/blog": { priority: 0.8, changeFrequency: "weekly" },
 } as const satisfies SectionPriorities;
 

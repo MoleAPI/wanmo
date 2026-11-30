@@ -4,6 +4,7 @@ import {
   BLOG_REGISTRY,
   DOCS_REGISTRY,
   LEGAL_REGISTRY,
+  PAGE_REGISTRY,
   type SeoTimestampSlug,
 } from "@/i18n/registry";
 import type { Metadata } from "next";
@@ -33,6 +34,18 @@ export const MODEL_PAGE_LOCALES = [
   "pt-BR",
   "ru",
 ] as const satisfies readonly Locale[];
+
+// Pages written in English and Simplified Chinese only. Every other locale
+// renders the English copy, so it is noindex, has no hreflang and stays out of
+// the sitemap rather than posing as a translation.
+export const BILINGUAL_SEO_LOCALES = [
+  "en",
+  "zh-CN",
+] as const satisfies readonly Locale[];
+
+export function isBilingualSeoLocale(locale: string): boolean {
+  return BILINGUAL_SEO_LOCALES.some((l) => l === locale);
+}
 
 function buildAlternateLanguages(
   href: Pathname,
@@ -251,6 +264,7 @@ const seoTimestamps: Record<string, SeoTimestamp> = Object.fromEntries(
     ...DOCS_REGISTRY.map((d) => [d.slug, d] as const),
     ...BLOG_REGISTRY.map((b) => [`blog/${b.slug}`, b] as const),
     ...LEGAL_REGISTRY.map((l) => [l.slug, l] as const),
+    ...PAGE_REGISTRY.map((p) => [p.slug, p] as const),
   ].map(([slug, entry]) => [
     slug,
     {

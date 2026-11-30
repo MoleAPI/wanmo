@@ -29,7 +29,8 @@
     "STATUS": "Status",
     "LANGUAGE": "Sprache",
     "MODEL_TESTER": "Inspektor",
-    "DISCORD": "Discord"
+    "DISCORD": "Discord",
+    "ENTERPRISE": "Unternehmen"
   },
   "HOME": {
     "HERO": {
@@ -3212,7 +3213,8 @@
     "AUP": "Nutzungsrichtlinie",
     "IMPRESSUM": "Impressum",
     "CONSENTS": "Einwilligungen",
-    "EVALUATE_FREE": "Evaluate with :free models"
+    "EVALUATE_FREE": "Evaluate with :free models",
+    "ENTERPRISE": "Unternehmen"
   },
   "PRIVACY": {
     "META": {
@@ -7792,6 +7794,205 @@
         "TITLE": "Scoring and prioritization",
         "DESC": "Score leads, bugs or requests on your own scale with {name} and sort the queue by the answer.",
         "PROMPT": "Bug: Login page loads slowly on mobile for some users. How urgent is it: Low, Medium or High?"
+      }
+    }
+  },
+  "ENTERPRISE": {
+    "META": {
+      "TITLE": "Enterprise LLM API Gateway & Services · {appName}",
+      "DESCRIPTION": "Access {countKind, select, multiple {multiple models} other {{count} models}} through {appName} with OpenAI, Anthropic and Gemini native APIs. Review public pricing, non-expiring PAYG credit and enterprise options.",
+      "KEYWORDS": "enterprise llm api gateway, enterprise AI API, multi-model API gateway, native Anthropic API, Gemini API gateway, {appName}",
+      "OG_TITLE": "{appName} for Enterprise",
+      "OG_DESCRIPTION": "Review API access, usage pricing and procurement requirements. Share your enterprise needs.",
+      "OG_IMAGE_ALT": "{appName} enterprise API services: native API access and enterprise inquiries"
+    },
+    "STATUS": {
+      "AVAILABLE": "Available",
+      "PLANNED": "Planned",
+      "CONFIRM": "Requires confirmation"
+    },
+    "HERO": {
+      "EYEBROW": "{appName} for enterprise",
+      "TITLE": "Enterprise LLM API gateway for your applications",
+      "BODY": "Use OpenAI, Anthropic and Gemini native APIs through {appName}, with {countKind, select, multiple {multiple models} other {{count} models}} to choose from. Test your integration first, then discuss usage, procurement and support requirements.",
+      "CTA_PRIMARY": "Contact sales",
+      "CTA_SECONDARY": "View public pricing",
+      "FACT_ROUTING": "Priority routing in one shared pool",
+      "FACT_PAYG": "PAYG credit never expires",
+      "FACT_LICENSE": "AGPL-3.0 source code",
+      "NOTE": "Enterprise features and commercial terms require separate confirmation."
+    },
+    "GLANCE": {
+      "TITLE": "Pricing at a glance",
+      "BODY": "Review public prices by model and billing unit. Enterprise quotes specify eligible models, usage conditions and validity.",
+      "CAPTION": "Public prices for representative models",
+      "COL_MODEL": "Model",
+      "COL_API": "API",
+      "COL_INPUT": "Input",
+      "COL_OUTPUT": "Output",
+      "COL_CACHE": "Cache",
+      "COL_UNIT": "Unit",
+      "COL_UPDATED": "Updated",
+      "CACHE_READ": "Read {price}",
+      "CACHE_WRITE": "Write {price}",
+      "NOT_APPLICABLE": "N/A",
+      "SEE_DETAILS": "See details",
+      "UPDATED_FALLBACK": "See pricing details",
+      "UNIT": {
+        "TOKENS": "USD per 1M tokens",
+        "TOKENS_IMAGE": "USD per 1M tokens (image)",
+        "TOKENS_VIDEO": "USD per 1M tokens (video)",
+        "TOKENS_AUDIO": "USD per 1M tokens (audio)",
+        "IMAGE": "USD per image",
+        "SECOND": "USD per second of video",
+        "REQUEST": "USD per call"
+      },
+      "FOOTNOTE": "These are public prices, not enterprise contract rates. Cache reads and writes, long context and multimodal usage may have separate charges.",
+      "CTA": "View all model prices",
+      "UNAVAILABLE": "Prices are unavailable here. Check the pricing page for current rates."
+    },
+    "PRICING": {
+      "TITLE": "Enterprise pricing based on your usage",
+      "BODY": "Share your monthly budget, model mix and peak traffic needs. We will confirm available options. Volume discounts, channel fees and payment terms follow the written quote.",
+      "SELF_TITLE": "Self-service",
+      "SELF_BODY": "Use subscriptions or PAYG at public rates. Subscription allowances reset each cycle. PAYG top-up credit does not expire.",
+      "SELF_CTA": "View public pricing",
+      "USAGE_TITLE": "Enterprise usage plan",
+      "USAGE_STATUS": "Quote required",
+      "USAGE_BODY": "Pricing is assessed by eligible models, monthly usage and payment arrangements. Shared team wallets and member budgets are planned.",
+      "DEDICATED_TITLE": "Dedicated channel plan",
+      "DEDICATED_STATUS": "Planned; technical review required",
+      "DEDICATED_BODY": "Discuss a separate set of upstream channels for your organization. Capacity, regions, fees and failure handling require confirmation.",
+      "CTA": "Discuss your requirements"
+    },
+    "SCALE": {
+      "TITLE": "Plan capacity around your workload",
+      "AVAILABLE_BODY": "One shared pool selects available upstreams by priority. Performance depends on the model, upstream limits and request load.",
+      "ASSESS_BODY": "Share RPM, TPM, concurrency, input and output lengths, and streaming share to plan integration and load tests.",
+      "PLANNED_BODY": "Separate upstream channel pools for organizations that require isolation, with no default fallback to the shared pool.",
+      "BOUNDARY": "This page does not promise fixed throughput, latency or availability. Service commitments require an agreed scope."
+    },
+    "TEAMS": {
+      "TITLE": "One platform for your enterprise teams",
+      "ENGINEERING_TITLE": "Engineering",
+      "ENGINEERING_BODY": "Use familiar native APIs and check model parameters and responses. Validate existing tools before expanding usage.",
+      "FINANCE_TITLE": "Finance and operations",
+      "FINANCE_BODY": "PAYG credit does not expire.",
+      "FINANCE_PLANNED": "Shared wallets, member budgets and organization cost summaries are planned.",
+      "SECURITY_TITLE": "Security and risk",
+      "SECURITY_BODY": "Review source code and data handling information. Include providers, logs, regions and access requirements in your review.",
+      "PROCUREMENT_TITLE": "Procurement and legal",
+      "PROCUREMENT_BODY": "Share contract, business payment and invoicing requirements. We will check the applicable entity, region and available documents.",
+      "CTA": "Contact sales"
+    },
+    "MODELS": {
+      "TITLE": "{countKind, select, multiple {Multiple models} other {{count} models}} for different workloads",
+      "BODY": "Use OpenAI, Anthropic or Gemini native APIs. Check the model directory and integration docs for supported parameters, tool calls and billing.",
+      "CTA_MODELS": "Browse models",
+      "CTA_DOCS": "Read integration docs",
+      "NOTE": "Native API passthrough does not mean all models support the same features or that requests bypass {appName}."
+    },
+    "SECURITY": {
+      "TITLE": "Review data handling and procurement before rollout",
+      "SOURCE_TITLE": "Open source",
+      "SOURCE_BODY": "{appName} publishes source code under AGPL-3.0. Review the code and license for your intended use.",
+      "DATA_TITLE": "Data",
+      "DATA_BODY": "Requests pass through {appName} and are sent to the selected upstream. Review {appName} policies and the relevant provider terms for your data requirements.",
+      "COMPLIANCE_TITLE": "Compliance",
+      "COMPLIANCE_BODY": "Request certification evidence, retention details, processing regions or contract addenda before integration. Available materials require confirmation.",
+      "SUPPORT_TITLE": "Support",
+      "SUPPORT_BODY": "Discuss a technical contact and escalation process. Service hours, response targets and fees follow the agreed support terms.",
+      "LINK_SOURCE": "View source",
+      "LINK_PRIVACY": "Privacy policy",
+      "LINK_TERMS": "Terms of service"
+    },
+    "FAQ": {
+      "TITLE": "Enterprise FAQ",
+      "Q1": "Which models can we use?",
+      "A1": "{appName} offers {countKind, select, multiple {multiple models} other {{count} models}} with OpenAI, Anthropic and Gemini native API access. Check the directory for availability and supported features.",
+      "Q2": "Are volume discounts available?",
+      "A2": "Submit your usage and model requirements for a quote. Eligible usage, validity and payment conditions follow the written quote.",
+      "Q3": "Does credit expire?",
+      "A3": "PAYG top-up credit does not expire. Subscription allowances reset each plan cycle and unused allowances do not roll over. Check your plan terms.",
+      "Q4": "Can our team share a wallet?",
+      "A4": "Shared wallets, member permissions and budgets are planned. Share your team size and requirements. Do not share personal credentials or API keys.",
+      "Q5": "Can we use dedicated upstream channels?",
+      "A5": "Dedicated pools are planned and require a review of providers, capacity and isolation needs. The default service uses priority routing in one shared pool.",
+      "Q6": "Do you guarantee throughput or an SLA?",
+      "A6": "This page provides no such guarantee. Share your workload so both parties can agree on testing, dependencies and any contract terms.",
+      "Q7": "Can you provide contracts, business payments and invoices?",
+      "A7": "Share your procurement region and document requirements. We will confirm the entity, payment options and available documents. Specific tax invoices are not promised in advance.",
+      "Q8": "Which security certifications do you hold?",
+      "A8": "This page makes no unverified certification claims. Review the source and policies, then send your evidence requirements.",
+      "Q9": "How is dedicated support arranged?",
+      "A9": "Discuss a technical contact and escalation path. Time zone, service hours, response targets and fees require agreement.",
+      "Q10": "What happens after submission?",
+      "A10": "We will use your contact details to discuss your requirements. Submission does not activate a service, accept a quote or create a contract."
+    },
+    "CONTACT": {
+      "TITLE": "Tell us about your requirements",
+      "BODY": "Share your models, expected usage and procurement requirements so we can assess available options. Do not submit API keys, passwords or sensitive business data.",
+      "NAME": "Contact name",
+      "EMAIL": "Work email",
+      "COMPANY": "Company or organization",
+      "REGION": "Procurement region",
+      "REGION_PLACEHOLDER": "Select a region",
+      "REGION_OTHER": "Other",
+      "SPEND": "Expected monthly API budget (USD)",
+      "SPEND_PLACEHOLDER": "Select a range",
+      "SPEND_OPTION": {
+        "UNDER_1000": "Under $1,000",
+        "FROM_1000": "$1,000–$4,999",
+        "FROM_5000": "$5,000–$19,999",
+        "FROM_20000": "$20,000 or more",
+        "UNSURE": "Not sure"
+      },
+      "TEAM_SIZE": "Team size",
+      "TEAM_SIZE_PLACEHOLDER": "Select a size",
+      "TEAM_SIZE_OPTION": {
+        "SIZE_1_9": "1–9",
+        "SIZE_10_49": "10–49",
+        "SIZE_50_199": "50–199",
+        "SIZE_200_PLUS": "200+",
+        "UNSURE": "Not sure"
+      },
+      "OPTIONAL": "optional",
+      "INTERESTS": "Requirements",
+      "INTEREST_OPTION": {
+        "VOLUME_PRICING": "Volume pricing",
+        "TEAM_WALLET": "Team wallet (planned)",
+        "DEDICATED_POOL": "Dedicated pool (planned)",
+        "INVOICE_CONTRACT": "Contracts and invoices",
+        "SUPPORT": "Technical support",
+        "OTHER": "Other"
+      },
+      "MESSAGE": "Models, usage or procurement details",
+      "VERIFICATION": "Security verification",
+      "WEBSITE": "Leave this field empty",
+      "CONSENT": "I agree to {appName} processing this inquiry under its <privacy>Privacy Policy</privacy> and contacting me about this inquiry.",
+      "NOTE": "Submission does not subscribe you to marketing emails or activate paid services.",
+      "SUBMIT": "Submit enterprise inquiry",
+      "SUBMITTING": "Submitting…",
+      "SUCCESS": "Your inquiry has been sent. We will contact you using the details provided.",
+      "FAILED": "We could not submit your inquiry. Try again or use the contact page.",
+      "VERIFICATION_FAILED": "Security verification is incomplete or expired. Please verify again.",
+      "RATE_LIMITED": "Too many submissions. Please try again later.",
+      "CLOSED": "The enterprise inquiry form is not available right now. Use the contact page instead.",
+      "CONTACT_PAGE": "Contact page",
+      "FIELD": {
+        "NAME": "contact name",
+        "EMAIL": "work email",
+        "COMPANY": "company or organization",
+        "MESSAGE": "models, usage or procurement details"
+      },
+      "ERROR": {
+        "REQUIRED": "Enter {field}",
+        "FORMAT": "Check the format of {field}",
+        "TOO_LONG": "{field} must be {max} characters or fewer",
+        "TOO_SHORT": "Enter at least 10 characters",
+        "OPTION": "Select a valid option",
+        "CONSENT": "Read and agree to the privacy notice",
+        "SUMMARY": "Check the highlighted fields."
       }
     }
   }

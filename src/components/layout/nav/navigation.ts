@@ -141,6 +141,7 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
     ],
   },
   { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
+  { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
   // Labelled Workspace; the route stays /chat for SEO and existing links.
   { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
   { name: "NAV.IMAGE", href: "/image", iconName: "image" },

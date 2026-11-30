@@ -29,7 +29,8 @@
     "STATUS": "状态",
     "LANGUAGE": "语言",
     "MODEL_TESTER": "检测器",
-    "DISCORD": "Discord"
+    "DISCORD": "Discord",
+    "ENTERPRISE": "企业服务"
   },
   "HOME": {
     "HERO": {
@@ -3212,7 +3213,8 @@
     "AUP": "使用政策",
     "IMPRESSUM": "法律声明",
     "CONSENTS": "同意",
-    "EVALUATE_FREE": "用 :free 模型评估"
+    "EVALUATE_FREE": "用 :free 模型评估",
+    "ENTERPRISE": "企业服务"
   },
   "PRIVACY": {
     "META": {
@@ -7792,6 +7794,205 @@
         "TITLE": "评分与排序",
         "DESC": "用 {name} 按你自定义的标准给线索、缺陷或需求打分，再按结果排序队列。",
         "PROMPT": "缺陷：部分用户在手机上登录页加载缓慢。紧急程度是低、中还是高？"
+      }
+    }
+  },
+  "ENTERPRISE": {
+    "META": {
+      "TITLE": "企业大模型 API 网关与企业服务 · {appName}",
+      "DESCRIPTION": "通过 {appName} 接入 OpenAI、Anthropic、Gemini 原生协议与{countKind, select, multiple {多种模型} other { {count} 模型}}。查看公开价格，了解 PAYG 余额不过期、开源代码和企业方案咨询。",
+      "KEYWORDS": "企业大模型 API, 企业 AI 网关, enterprise llm api gateway, enterprise AI API, multi-model API gateway, {appName}",
+      "OG_TITLE": "{appName} 企业服务",
+      "OG_DESCRIPTION": "了解模型接入、用量报价与采购要求，提交你的企业需求。",
+      "OG_IMAGE_ALT": "{appName} 企业 API 服务：原生协议接入与企业需求咨询"
+    },
+    "STATUS": {
+      "AVAILABLE": "当前",
+      "PLANNED": "规划中",
+      "CONFIRM": "需确认"
+    },
+    "HERO": {
+      "EYEBROW": "{appName} 企业服务",
+      "TITLE": "为企业应用接入多家大模型 API",
+      "BODY": "通过 {appName} 接入 OpenAI、Anthropic 和 Gemini 原生协议，选择{countKind, select, multiple {多种模型} other { {count} 模型}}。先用现有接口验证，再根据用量、采购和支持要求讨论企业方案。",
+      "CTA_PRIMARY": "联系销售",
+      "CTA_SECONDARY": "查看公开价格",
+      "FACT_ROUTING": "单池优先级路由",
+      "FACT_PAYG": "PAYG 余额不过期",
+      "FACT_LICENSE": "AGPL-3.0 开源",
+      "NOTE": "企业专属功能和商务条款需单独确认。"
+    },
+    "GLANCE": {
+      "TITLE": "先看价格，再估算用量",
+      "BODY": "按模型和计费单位查看公开价格。企业报价会写明适用模型、用量条件和有效期。",
+      "CAPTION": "代表模型的公开价格",
+      "COL_MODEL": "模型",
+      "COL_API": "协议",
+      "COL_INPUT": "输入",
+      "COL_OUTPUT": "输出",
+      "COL_CACHE": "缓存",
+      "COL_UNIT": "单位",
+      "COL_UPDATED": "更新时间",
+      "CACHE_READ": "读取 {price}",
+      "CACHE_WRITE": "写入 {price}",
+      "NOT_APPLICABLE": "不适用",
+      "SEE_DETAILS": "查看详情",
+      "UPDATED_FALLBACK": "以价格详情为准",
+      "UNIT": {
+        "TOKENS": "USD / 100 万 token",
+        "TOKENS_IMAGE": "USD / 100 万 token（图像）",
+        "TOKENS_VIDEO": "USD / 100 万 token（视频）",
+        "TOKENS_AUDIO": "USD / 100 万 token（音频）",
+        "IMAGE": "USD / 每张图像",
+        "SECOND": "USD / 每秒视频",
+        "REQUEST": "USD / 每次调用"
+      },
+      "FOOTNOTE": "以下为公开价格，不是企业合同报价。缓存读写、长上下文和多模态可能单独计费。",
+      "CTA": "查看全部模型价格",
+      "UNAVAILABLE": "当前无法读取价格，请前往价格页核对。"
+    },
+    "PRICING": {
+      "TITLE": "根据实际用量讨论企业价格",
+      "BODY": "提供月度预算、模型组合和峰值需求，我们会确认可用方案。量级折扣、渠道费用和付款条件以书面报价为准。",
+      "SELF_TITLE": "自助接入",
+      "SELF_BODY": "按公开价格使用订阅或 PAYG。订阅额度按周期重置，PAYG 充值余额不过期。",
+      "SELF_CTA": "查看公开价格",
+      "USAGE_TITLE": "企业用量方案",
+      "USAGE_STATUS": "报价需确认",
+      "USAGE_BODY": "根据适用模型、月度用量和付款安排评估价格。共享团队钱包与成员预算正在规划。",
+      "DEDICATED_TITLE": "独立渠道方案",
+      "DEDICATED_STATUS": "规划中，需技术评估",
+      "DEDICATED_BODY": "评估企业专用的上游渠道集合。容量、地区、费用和故障处理范围需逐项确认。",
+      "CTA": "评估企业方案"
+    },
+    "SCALE": {
+      "TITLE": "按业务负载评估接入规模",
+      "AVAILABLE_BODY": "统一单池按优先级选择可用上游。实际表现受模型、上游限额和请求负载影响。",
+      "ASSESS_BODY": "提供 RPM、TPM、并发数、输入输出长度和流式比例，以便制定联调与压测计划。",
+      "PLANNED_BODY": "为有隔离要求的组织配置独立上游渠道池，默认不回退到共享池。",
+      "BOUNDARY": "本页不承诺固定吞吐量、延迟或可用性。需要服务保障条款时，请先确认适用范围。"
+    },
+    "TEAMS": {
+      "TITLE": "不同团队，各自关心的事",
+      "ENGINEERING_TITLE": "开发与工程",
+      "ENGINEERING_BODY": "使用熟悉的原生协议，核对模型参数和返回结果。先验证现有工具，再扩大接入范围。",
+      "FINANCE_TITLE": "财务与运营",
+      "FINANCE_BODY": "PAYG 余额不过期。",
+      "FINANCE_PLANNED": "共享团队钱包、成员预算和组织费用汇总正在规划。",
+      "SECURITY_TITLE": "安全与风控",
+      "SECURITY_BODY": "查看开源代码和数据处理说明。将模型供应商、日志、地区和访问要求列入接入评审。",
+      "PROCUREMENT_TITLE": "采购与法务",
+      "PROCUREMENT_BODY": "提交合同、对公付款和开票要求，我们会核实适用主体、地区和可提供的文件。",
+      "CTA": "联系销售"
+    },
+    "MODELS": {
+      "TITLE": "{countKind, select, multiple {多种模型} other {{count} 模型}}，按任务选择",
+      "BODY": "使用 OpenAI、Anthropic 或 Gemini 原生协议。具体模型支持的参数、工具调用和计费方式，以模型目录与接入文档为准。",
+      "CTA_MODELS": "浏览模型目录",
+      "CTA_DOCS": "阅读接入文档",
+      "NOTE": "原生协议直通不代表所有模型都支持同一套功能，也不代表请求绕过 {appName}。"
+    },
+    "SECURITY": {
+      "TITLE": "接入前，说明数据和采购边界",
+      "SOURCE_TITLE": "开源",
+      "SOURCE_BODY": "{appName} 以 AGPL-3.0 开源。你可以查看源码和许可证，评估与业务相关的实现。",
+      "DATA_TITLE": "数据",
+      "DATA_BODY": "请求会经过 {appName}，并发送到选定的上游。数据处理要求需结合 {appName} 政策和对应上游条款核对。",
+      "COMPLIANCE_TITLE": "合规",
+      "COMPLIANCE_BODY": "如需认证文件、数据保留说明、处理地区或协议附件，请在接入前提出。可提供的材料需逐项确认。",
+      "SUPPORT_TITLE": "支持",
+      "SUPPORT_BODY": "可讨论指定技术联系人和问题升级方式。服务时段、响应目标和费用以确认的支持条款为准。",
+      "LINK_SOURCE": "查看源码",
+      "LINK_PRIVACY": "隐私政策",
+      "LINK_TERMS": "服务条款"
+    },
+    "FAQ": {
+      "TITLE": "企业常见问题",
+      "Q1": "能接入哪些模型？",
+      "A1": "支持{countKind, select, multiple {多种模型} other { {count} 模型}}，包含 OpenAI、Anthropic 和 Gemini 原生协议接入。具体可用模型和能力以目录为准。",
+      "Q2": "企业是否有额外折扣？",
+      "A2": "可以提交用量和模型需求评估报价。折扣范围、有效期和付款条件以书面报价为准。",
+      "Q3": "余额会过期吗？",
+      "A3": "PAYG 充值余额不过期。订阅额度按套餐周期重置，未用额度不结转，具体以套餐说明为准。",
+      "Q4": "可以共用团队钱包吗？",
+      "A4": "共享钱包、成员权限和预算正在规划。请提交团队规模和管理要求，当前不要共用个人登录凭据或 API 密钥。",
+      "Q5": "能使用独立上游吗？",
+      "A5": "独立渠道池正在规划，需要评估上游、容量和隔离要求。默认服务仍使用统一单池优先级路由。",
+      "Q6": "有吞吐量或 SLA 保证吗？",
+      "A6": "本页不提供这类保证。请提交负载信息；如需保障条款，双方先确认测试、依赖范围和合同。",
+      "Q7": "可以签合同、对公付款和开票吗？",
+      "A7": "请提供采购地区与所需文件类型。我们会确认适用主体、付款方式和可提供的文件；不预先承诺特定税务发票。",
+      "Q8": "提供哪些安全认证？",
+      "A8": "本页不声明未经核实的认证。可以先查看源码与政策，再提交所需材料清单。",
+      "Q9": "专属支持如何安排？",
+      "A9": "可讨论技术联系人和升级路径。时区、服务时段、响应目标和费用须另行确认。",
+      "Q10": "提交需求后会发生什么？",
+      "A10": "我们会按你提供的联系方式沟通需求。提交表单不代表服务开通、报价接受或合同成立。"
+    },
+    "CONTACT": {
+      "TITLE": "告诉我们你的接入需求",
+      "BODY": "提供模型、预计用量和采购要求。我们会据此确认可行方案。请勿提交 API 密钥、密码或业务敏感数据。",
+      "NAME": "联系人",
+      "EMAIL": "工作邮箱",
+      "COMPANY": "公司或组织",
+      "REGION": "采购地区",
+      "REGION_PLACEHOLDER": "请选择地区",
+      "REGION_OTHER": "其他",
+      "SPEND": "预计月度 API 预算（USD）",
+      "SPEND_PLACEHOLDER": "请选择范围",
+      "SPEND_OPTION": {
+        "UNDER_1000": "低于 $1,000",
+        "FROM_1000": "$1,000–$4,999",
+        "FROM_5000": "$5,000–$19,999",
+        "FROM_20000": "$20,000 及以上",
+        "UNSURE": "尚不确定"
+      },
+      "TEAM_SIZE": "团队人数",
+      "TEAM_SIZE_PLACEHOLDER": "请选择人数",
+      "TEAM_SIZE_OPTION": {
+        "SIZE_1_9": "1–9",
+        "SIZE_10_49": "10–49",
+        "SIZE_50_199": "50–199",
+        "SIZE_200_PLUS": "200+",
+        "UNSURE": "尚不确定"
+      },
+      "OPTIONAL": "选填",
+      "INTERESTS": "需求",
+      "INTEREST_OPTION": {
+        "VOLUME_PRICING": "量级报价",
+        "TEAM_WALLET": "团队钱包（规划中）",
+        "DEDICATED_POOL": "独立渠道池（规划中）",
+        "INVOICE_CONTRACT": "合同与开票",
+        "SUPPORT": "技术支持",
+        "OTHER": "其他"
+      },
+      "MESSAGE": "模型、用量或采购说明",
+      "VERIFICATION": "安全验证",
+      "WEBSITE": "此项请留空",
+      "CONSENT": "我同意 {appName} 按<privacy>隐私政策</privacy>处理本次需求中的信息，并就本次需求联系我。",
+      "NOTE": "提交不会订阅营销邮件，也不会开通付费服务。",
+      "SUBMIT": "提交企业需求",
+      "SUBMITTING": "正在提交…",
+      "SUCCESS": "需求已发送。我们会按你提供的联系方式沟通。",
+      "FAILED": "暂时无法提交。请重试，或通过联系页与我们沟通。",
+      "VERIFICATION_FAILED": "安全验证未完成或已过期，请重新验证。",
+      "RATE_LIMITED": "提交次数较多，请稍后再试。",
+      "CLOSED": "企业需求表单暂未开放，请通过联系页与我们沟通。",
+      "CONTACT_PAGE": "联系页",
+      "FIELD": {
+        "NAME": "联系人",
+        "EMAIL": "工作邮箱",
+        "COMPANY": "公司或组织",
+        "MESSAGE": "模型、用量或采购说明"
+      },
+      "ERROR": {
+        "REQUIRED": "请填写{field}",
+        "FORMAT": "请检查{field}的格式",
+        "TOO_LONG": "{field}最多 {max} 个字符",
+        "TOO_SHORT": "请至少填写 10 个字符",
+        "OPTION": "请选择有效选项",
+        "CONSENT": "请阅读并同意隐私说明",
+        "SUMMARY": "请检查标出的字段。"
       }
     }
   }
