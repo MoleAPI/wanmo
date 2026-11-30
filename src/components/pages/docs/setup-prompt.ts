@@ -1,7 +1,6 @@
 import { localeUrl } from "@/i18n/navigation";
 import type { Pathname } from "@/i18n/routing";
 import { APP_VALUES } from "@/lib/config/constants";
-import { env } from "@/lib/config/env";
 import type { Locale } from "next-intl";
 import type { SetupCompatibility, SetupGuide } from "./setup-guides";
 
@@ -47,15 +46,22 @@ export function guideClientLabel(name: string, version?: string): string {
 
 /**
  * Values for DOCS.SETUP_GUIDE.AI_PROMPT. Public fields only: the client, the
- * protocol, the address form and canonical URLs. Never a key or a model the
+ * protocol, the address form and site URLs. Never a key or a model the
  * reader did not choose.
+ *
+ * `siteOrigin` is the request's origin, resolved by the SERVER caller with
+ * getRequestSiteOrigin (spec v2.5 item 4), so "Send to your AI" on
+ * test.wanmo.ai copies test.wanmo.ai/llms.txt. Required on purpose: a caller
+ * that forgets it would silently point the test site at production.
  */
 export function setupPromptValues(
   guide: SetupGuide,
   locale: Locale,
   clientName: string,
+  siteOrigin: string,
 ) {
-  const page = (href: Pathname) => env.siteOrigin + localeUrl(locale, href);
+  const origin = siteOrigin.replace(/\/+$/, "");
+  const page = (href: Pathname) => origin + localeUrl(locale, href);
   return {
     ...APP_VALUES,
     client: guideClientLabel(clientName, guide.verification?.version),
@@ -64,6 +70,6 @@ export function setupPromptValues(
     modelsUrl: page("/models"),
     guideUrl: page(guide.href),
     pricingUrl: page("/pricing"),
-    llmsUrl: `${env.siteOrigin}/llms.txt`,
+    llmsUrl: `${origin}/llms.txt`,
   };
 }

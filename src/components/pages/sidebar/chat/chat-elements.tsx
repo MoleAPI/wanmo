@@ -52,7 +52,7 @@ export function ChatControls() {
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-      <div className="min-w-0 flex-1 sm:w-48 sm:flex-none lg:w-52">
+      <div className="min-w-0 flex-1 sm:w-56 sm:flex-none lg:w-64">
         <ModelSelector
           value={chatModel}
           onChange={chooseChatModel}

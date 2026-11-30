@@ -27,6 +27,7 @@ import { OS } from "@/lib/types/enums";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { TOCItemType } from "fumadocs-core/toc";
 import { getTranslations } from "next-intl/server";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import {
   getGuideRelatedPosts,
   translated,
@@ -64,6 +65,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const guide = props.guide;
   const t = await getTranslations();
   const locale = await serverLocale();
+  const siteOrigin = await getRequestSiteOrigin();
   const docs = await getDocsApiKey();
   const freeList = await getCachedFreeChatModels(5);
   // An empty free tier must not leave a "best free models" heading over
@@ -91,7 +93,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const clientName = t(guide.badgeKey, APP_VALUES);
   const aiPrompt = t(
     "DOCS.SETUP_GUIDE.AI_PROMPT",
-    setupPromptValues(guide, locale, clientName),
+    setupPromptValues(guide, locale, clientName, siteOrigin),
   );
 
   const sections = [

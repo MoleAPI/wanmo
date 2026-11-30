@@ -13,6 +13,7 @@ import {
   buildReceiptPool,
   formatReceiptUsd,
   RECEIPT_PRINT_MS,
+  RECEIPT_ROW_REM,
   RECEIPT_VISIBLE,
   receiptSummary,
   receiptWindow,
@@ -29,6 +30,10 @@ import {
  * struck-through official price and the savings line appear ONLY for rows
  * whose model carries a verified provider_official list price; without any,
  * the footer shows the total billed instead of a saving.
+ *
+ * v2.5 item 1: flatter rows (RECEIPT_ROW_REM), a slimmer slot and tighter
+ * caption and footer, so card plus printer stay level with the left column
+ * above the fold at 1280x800. Still four rows and the savings footer.
  *
  * Hydration (React #418): the server and the first client render print the
  * same first four rows from the same prefetched catalog. Printing starts in
@@ -86,7 +91,7 @@ export function CallReceiptPrinter() {
       </div>
 
       <figure className="wm-receipt wm-phosphor relative mx-3 sm:mx-5">
-        <figcaption className="text-muted-foreground flex items-center gap-2 px-4 pt-4 pb-3 font-mono text-xs">
+        <figcaption className="text-muted-foreground flex items-center gap-2 px-4 pt-3 pb-2 font-mono text-xs">
           <Icon name="scroll-text" className="size-3.5 shrink-0" />
           <span className="truncate">{t("HOME.RECEIPT.TITLE")}</span>
         </figcaption>
@@ -95,7 +100,7 @@ export function CallReceiptPrinter() {
         {rows.length > 0 ? (
           <div
             className="wm-receipt-window relative overflow-hidden"
-            style={{ height: `${rows.length * 3.5}rem` }}
+            style={{ height: `${rows.length * RECEIPT_ROW_REM}rem` }}
           >
             {/* Keyed by the print position, so each step replays the feed:
                 the list slides down one row out of the slot. No feed on the
@@ -133,7 +138,7 @@ export function CallReceiptPrinter() {
         <p
           suppressHydrationWarning
           className={cn(
-            "flex min-h-12 items-center px-4 pt-3 pb-4 font-mono text-sm font-semibold tabular-nums",
+            "flex min-h-10 items-center px-4 pt-2 pb-3 font-mono text-sm font-semibold tabular-nums",
             summary.verified > 0
               ? "text-(--wm-discount-text)"
               : "text-foreground",
@@ -174,7 +179,7 @@ function ReceiptLine(props: {
     <li
       aria-hidden={props.hidden || undefined}
       inert={props.hidden || undefined}
-      className="wm-receipt-row flex flex-col justify-center gap-1"
+      className="wm-receipt-row flex flex-col justify-center gap-0.5"
     >
       <div className="flex items-baseline gap-3">
         <Link

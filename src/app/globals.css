@@ -525,20 +525,17 @@ html.dark .wanmo-wordmark-mo {
   fill: #00ff88;
 }
 
-/* Light: Modular Wan blue */
+/* Light: Modular Wan blue. --radius (v2.3: 0px, only small status dots stay
+   rounded-full), --background, --foreground, --primary(-foreground),
+   --mx-accent and the backdrop switches come from the shell registry
+   (src/lib/theme/shell-themes.ts, emitted into <style id="shell-theme">).
+   This block holds the derived tints and must not redeclare those. */
 .wanmo-shell,
 .wanmo-matrix-home {
-  /* v2.3: crisp 0px corners on every card, control and badge in the public
-     shell. Only small circular status dots stay rounded-full. */
-  --radius: 0px;
-  --background: #f7faff;
-  --foreground: #031846;
   --card: #ffffff;
   --card-foreground: #031846;
   --popover: #ffffff;
   --popover-foreground: #031846;
-  --primary: #005efa;
-  --primary-foreground: #ffffff;
   --secondary: #e8effa;
   --secondary-foreground: #031846;
   --muted: #e8effa;
@@ -597,7 +594,6 @@ html.dark .wanmo-wordmark-mo {
   --wm-printer: #0b1630;
   --wm-printer-lip: #2a3a5c;
 
-  --mx-accent: #005efa;
   --mx-ink: #004ac7;
   --mx-cta-hover: #004cd1;
   --mx-soft: rgb(0 94 250 / 0.08);
@@ -615,18 +611,14 @@ html.dark .wanmo-wordmark-mo {
    second line, links and active indicators. Body text runs on neutral cool
    gray-green (--foreground/--wm-text-secondary/--muted-foreground) and plain
    borders and fills are neutral white alpha, so the page stays layered
-   instead of reading as a flat neon wash. */
+   instead of reading as a flat neon wash. Core colours, --radius and the
+   rain opacity (--mx-rain) live in the shell registry (shell-themes.ts). */
 .dark .wanmo-shell,
 .dark .wanmo-matrix-home {
-  --radius: 0px;
-  --background: #030806;
-  --foreground: #f0f4f2;
   --card: #050c08;
   --card-foreground: #f0f4f2;
   --popover: #0a1a11;
   --popover-foreground: #f0f4f2;
-  --primary: #00ff88;
-  --primary-foreground: #02140a;
   --secondary: rgb(255 255 255 / 0.05);
   --secondary-foreground: #f0f4f2;
   --muted: rgb(255 255 255 / 0.04);
@@ -673,7 +665,6 @@ html.dark .wanmo-wordmark-mo {
   --wm-printer: #000000;
   --wm-printer-lip: #14281c;
 
-  --mx-accent: #00ff88;
   --mx-ink: #34d399;
   --mx-cta-hover: #5effb2;
   --mx-soft: rgb(0 255 136 / 0.07);
@@ -686,10 +677,6 @@ html.dark .wanmo-wordmark-mo {
   /* v2.4 §11: fine phosphor hairline on the home's core surfaces. */
   --mx-phosphor: rgb(0 255 136 / 0.26);
   --mx-phosphor-glow: rgb(0 255 136 / 0.42);
-  /* v2.4 §11: the rain reads at first glance (0.30-0.36 band), with
-     per-column depth in the canvas (matrix-rain-canvas.tsx). Dark only: light
-     mode shows the metallic ribbons instead (v2.4 §12). */
-  --mx-rain: 0.34;
 }
 
 /* Fixed backdrop behind every section: matrix colour, a dot lattice and a
@@ -723,30 +710,38 @@ html.dark .wanmo-wordmark-mo {
   );
 }
 
-/* The rain is dark only (v2.4 §12) and fades in once the canvas has drawn.
-   In light mode it stays display:none and the canvas never starts its loop. */
+/* The rain shows only in a mode whose registry backdrop is "rain" (dark,
+   v2.4 §12; --mx-rain-display from shell-themes.ts) and fades in once the
+   canvas has drawn. Elsewhere it stays display:none and the canvas never
+   starts its loop (matrix-rain-canvas.tsx asks shellBackdrop()). */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas {
-  display: none;
+  display: var(--mx-rain-display, none);
   opacity: 0;
   transition: opacity 1.4s ease-out;
-}
-
-.dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas {
-  display: block;
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas[data-ready="true"] {
   opacity: var(--mx-rain);
 }
 
-/* Light only (v2.4 §12): blue, ice-silver and champagne-gold metallic
-   ribbons on an ice-white field with no dark pixel. Multiply over #f7faff
-   keeps the field white, and the feathered mask melts the raster's edges
-   into the page so no rectangle ever shows. A very slow breath, off for
-   reduced motion. Hidden in dark (dark:hidden in home.tsx). */
+/* Metallic ribbons (v2.4 §12, v2.5 item 3): blue, ice-silver and
+   champagne-gold ribbons on an ice-white field with no dark pixel, shown in
+   every mode whose registry backdrop is "ribbons" (light;
+   --mx-ribbons-display, timings and opacity from shell-themes.ts).
+   Multiply over #f7faff keeps the field white and the feathered mask melts
+   the raster's edges into the page, so no rectangle ever shows.
+
+   Flow, GPU composited only (transform and opacity, nothing repaints): a
+   front layer and a mirrored back layer drift against each other on
+   different cycles, and a soft specular band sweeps across. Both layers
+   bleed 6% past the viewport and never scale below 1.1, so the largest
+   drift (1.6%) can never pull an edge into view. Still for reduced motion
+   (bottom of this file). */
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons {
-  opacity: 0.76;
+  display: var(--mx-ribbons-display, none);
+  opacity: var(--mx-ribbons-opacity, 0.76);
   mix-blend-mode: multiply;
+  isolation: isolate;
   -webkit-mask-image: radial-gradient(
     ellipse 78% 72% at 56% 46%,
     #000 52%,
@@ -757,16 +752,84 @@ html.dark .wanmo-wordmark-mo {
     #000 52%,
     transparent 100%
   );
-  transform-origin: 60% 45%;
-  animation: wm-ribbon-breathe 32s ease-in-out infinite alternate;
 }
 
-@keyframes wm-ribbon-breathe {
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-layer {
+  position: absolute;
+  inset: -6%;
+  display: block;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home)
+  .matrix-ribbons-layer[data-layer="front"] {
+  transform-origin: 60% 45%;
+  animation: wm-ribbon-drift-front var(--mx-ribbons-drift-front, 22s)
+    ease-in-out infinite alternate;
+}
+
+/* The back layer is the same raster mirrored and fainter, so its ribbons
+   cross the front ones and the two read as one slowly weaving field. */
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-layer[data-layer="back"] {
+  opacity: 0.3;
+  transform-origin: 40% 55%;
+  animation: wm-ribbon-drift-back var(--mx-ribbons-drift-back, 26s) ease-in-out
+    infinite alternate;
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-sheen::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 60%;
+  background-image: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgb(255 255 255 / 0) 30%,
+    rgb(255 255 255 / 0.55) 50%,
+    rgb(255 255 255 / 0) 70%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: wm-ribbon-sheen var(--mx-ribbons-sheen, 18s) ease-in-out infinite;
+}
+
+@keyframes wm-ribbon-drift-front {
   from {
-    transform: scale(1);
+    transform: translate3d(-1.2%, -0.8%, 0) scale(1.1);
   }
   to {
-    transform: scale(1.035) translate3d(-0.6%, -0.5%, 0);
+    transform: translate3d(1.6%, 1%, 0) scale(1.14);
+  }
+}
+
+@keyframes wm-ribbon-drift-back {
+  from {
+    transform: translate3d(1.4%, 0.9%, 0) scale(1.16) scaleX(-1);
+  }
+  to {
+    transform: translate3d(-1.6%, -1.2%, 0) scale(1.1) scaleX(-1);
+  }
+}
+
+/* One sweep left to right, then a long rest off-field before the next. */
+@keyframes wm-ribbon-sheen {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  55%,
+  100% {
+    transform: translate3d(190%, 0, 0);
   }
 }
 
@@ -1160,11 +1223,12 @@ html.dark .wanmo-wordmark-mo {
 /* Receipt printer (v2.4 §4, call-receipt-printer.tsx). A dark bezel with a
    recessed slit, thermal paper feeding out from under it, dashed rules and a
    serrated tear-off edge drawn by a conic gradient (crisp at any width, in
-   both themes, no image). One row is 3.5rem, so a feed step is one row. */
+   both themes, no image). One row is 3rem (RECEIPT_ROW_REM in
+   call-receipt.ts), so a feed step is one row. */
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-printer-slot {
   position: relative;
   z-index: 2;
-  height: 1.25rem;
+  height: 1rem;
   border: 1px solid var(--border);
   border-top: 0;
   border-radius: 0 0 var(--radius) var(--radius);
@@ -1178,7 +1242,7 @@ html.dark .wanmo-wordmark-mo {
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-printer-slit {
   position: absolute;
   inset-inline: 0.5rem;
-  bottom: 0.3rem;
+  bottom: 0.2rem;
   height: 3px;
   background-color: rgb(0 0 0 / 0.9);
   box-shadow:
@@ -1188,7 +1252,7 @@ html.dark .wanmo-wordmark-mo {
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-printer-led {
   position: absolute;
   inset-inline-end: 0.75rem;
-  top: 0.3rem;
+  top: 0.2rem;
   width: 4px;
   height: 4px;
   border-radius: 9999px;
@@ -1235,7 +1299,7 @@ html.dark .wanmo-wordmark-mo {
   border-top: 1px dashed var(--wm-paper-rule);
 }
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-row {
-  height: 3.5rem;
+  height: 3rem;
 }
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-row + .wm-receipt-row {
   border-top: 1px dotted
@@ -1243,7 +1307,7 @@ html.dark .wanmo-wordmark-mo {
 }
 @keyframes wm-receipt-feed {
   from {
-    transform: translateY(-3.5rem);
+    transform: translateY(-3rem);
   }
   to {
     transform: none;
@@ -1363,8 +1427,21 @@ html.dark .wanmo-wordmark-mo {
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
   }
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons {
+  /* Ribbons hold still: both layers at rest, no sweep (v2.5 item 3). */
+  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-layer {
     animation: none;
+    will-change: auto;
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home)
+    .matrix-ribbons-layer[data-layer="front"] {
+    transform: scale(1.1);
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home)
+    .matrix-ribbons-layer[data-layer="back"] {
+    transform: scale(1.1) scaleX(-1);
+  }
+  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-sheen {
+    display: none;
   }
   :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
     animation: none;

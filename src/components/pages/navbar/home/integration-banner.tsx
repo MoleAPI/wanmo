@@ -2,6 +2,7 @@ import { tintClass } from "@/components/elements/brand/tint";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
 import { categoryPaths } from "./featured-clients";
@@ -16,6 +17,8 @@ import { QuickConnectCard } from "./quick-connect-card";
 export async function IntegrationBanner() {
   const t = await getTranslations();
   const paths = categoryPaths();
+  // The prompt's llms.txt link follows the host being served (v2.5 item 4).
+  const siteOrigin = await getRequestSiteOrigin();
 
   return (
     <section className="relative z-10 py-16 lg:py-24">
@@ -79,7 +82,7 @@ export async function IntegrationBanner() {
         {/* Quick Connect sits right under the paths (spec v2.4 §6), which
             leaves the hero's right column to the live card and receipt. */}
         <div className="mt-6">
-          <QuickConnectCard />
+          <QuickConnectCard siteOrigin={siteOrigin} />
         </div>
       </div>
     </section>

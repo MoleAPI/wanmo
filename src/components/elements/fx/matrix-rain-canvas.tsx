@@ -1,5 +1,6 @@
 "use client";
 
+import { shellBackdrop } from "@/lib/theme/shell-themes";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 
@@ -92,9 +93,10 @@ export function MatrixRainCanvas() {
   const resolvedTheme = useTheme().resolvedTheme;
 
   useEffect(() => {
-    // Light mode never paints rain (the canvas is display:none there), so
-    // no context, loop, listeners or idle callback until the theme is dark.
-    if (resolvedTheme !== "dark") return;
+    // A mode whose registry backdrop is not rain (light: the ribbons) never
+    // paints it (the canvas is display:none there, shell-themes.ts), so no
+    // context, loop, listeners or idle callback until the theme is dark.
+    if (shellBackdrop(resolvedTheme).kind !== "rain") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");

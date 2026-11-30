@@ -18,6 +18,7 @@ import {
   quickConnectSiteUrl,
 } from "./quick-connect";
 import { quickstartSnippets } from "./quickstart-snippets";
+import { buildShellCss, SHELL_THEMES } from "@/lib/theme/shell-themes";
 
 const dir = import.meta.dir;
 const read = (name: string) => readFileSync(join(dir, name), "utf8");
@@ -62,13 +63,15 @@ describe("home section order", () => {
     expect(home).not.toContain("FeaturedPricingSection");
   });
 
-  test("hero grid: 1200px container, 7fr/5fr columns, right column centred", () => {
+  test("hero grid: 1200px container, 7fr/5fr columns, right column top-aligned with the H1", () => {
     const hero = read("hero-section.tsx");
     expect(hero).toContain("max-w-[1200px]");
     expect(hero).toContain(
-      "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16",
+      "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-16",
     );
-    expect(hero).toMatch(/className="grid items-center /);
+    // v2.5 item 1: the card's top edge sits level with the H1, not centred.
+    expect(hero).toMatch(/className="grid gap-10 /);
+    expect(hero).not.toMatch(/className="grid items-center /);
     // The dark-only rain mask hangs off the left column (globals.css).
     expect(hero).toContain('className="hero-copy');
     expect(hero).toContain("overflow-x-clip");
@@ -214,7 +217,13 @@ describe("home section order", () => {
     );
     expect(panel).toContain('"bg-border grid grid-cols-2 gap-px"');
     expect(panel).toContain('<Icon name="activity"');
-    expect(panel).toContain("font-bold tracking-tight tabular-nums");
+    // v2.5 item 1: sizes step down by formatted length (stats-size.ts),
+    // never truncated.
+    expect(panel).toContain('statNumberClass(tokens, "primary")');
+    expect(panel).toContain('statNumberClass(requests, "secondary")');
+    expect(panel).toContain('statNumberClass(tpm, "secondary")');
+    expect(panel).toContain("font-bold tracking-tight");
+    expect(panel).not.toMatch(/truncate text-(xl|2xl|4xl)/);
     // Never hidden: no early return, a zero shows as 0.
     expect(panel).not.toContain("return null");
     expect(panel).not.toContain(".filter(");
@@ -253,7 +262,11 @@ describe("home section order", () => {
     expect(card).toContain('"HOME.QUICK_CONNECT.COPIED"');
     expect(card).toContain('"HOME.QUICK_CONNECT.MANUAL"');
     expect(card).toContain('"HOME.QUICK_CONNECT.BASE_URL"');
-    expect(card).toContain("quickConnectSiteUrl(env.siteOrigin)");
+    // v2.5 item 4: the origin is a server-resolved prop, never env or window.
+    expect(card).toContain("quickConnectSiteUrl(props.siteOrigin)");
+    expect(card).toContain("QuickConnectCard(props: { siteOrigin: string })");
+    expect(card).not.toContain("env.siteOrigin");
+    expect(card).not.toContain("window.location");
     expect(card).toContain("quickConnectBaseUrl(env.apiUrl)");
     expect(card).toContain("quickConnectEnvSnippet(env.apiUrl)");
     // Default state: the prompt, clamped to four lines, and ONE Copy button.
@@ -379,13 +392,13 @@ describe("home section order", () => {
     expect(banner).toContain('className="size-5 text-(--wm-tint)"');
     expect(new Set(categoryPaths().map((p) => p.tint)).size).toBe(4);
     // Quick Connect sits after the grid, inside the same section.
-    expect(banner).toContain("<QuickConnectCard />");
-    expect(banner.indexOf("<QuickConnectCard />")).toBeGreaterThan(
-      banner.indexOf("paths.map("),
-    );
-    expect(banner.indexOf("<QuickConnectCard />")).toBeLessThan(
-      banner.indexOf("</section>"),
-    );
+    expect(banner).toContain("<QuickConnectCard siteOrigin={siteOrigin} />");
+    expect(
+      banner.indexOf("<QuickConnectCard siteOrigin={siteOrigin} />"),
+    ).toBeGreaterThan(banner.indexOf("paths.map("));
+    expect(
+      banner.indexOf("<QuickConnectCard siteOrigin={siteOrigin} />"),
+    ).toBeLessThan(banner.indexOf("</section>"));
     // Semantic tokens in globals.css, never palette classes.
     expect(banner).not.toMatch(
       /(bg|text|border)-(blue|pink|green|amber|emerald|violet|orange)-\d/,
@@ -647,12 +660,12 @@ describe("v2.3 shell: square corners and functional colour", () => {
   const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
 
   test("one variable sets every corner: --radius is 0px in both themes", () => {
-    const light = css.slice(css.indexOf(".wanmo-shell,\n.wanmo-matrix-home {"));
-    const dark = css.slice(
-      css.indexOf(".dark .wanmo-shell,\n.dark .wanmo-matrix-home {"),
-    );
-    expect(light).toMatch(/^[^}]*--radius: 0px;/);
-    expect(dark).toMatch(/^[^}]*--radius: 0px;/);
+    // v2.5 item 3: the shell registry owns --radius (shell-themes.ts).
+    expect(SHELL_THEMES.light.radius).toBe("0px");
+    expect(SHELL_THEMES.dark.radius).toBe("0px");
+    const [light, dark] = buildShellCss().split("}");
+    expect(light).toContain("--radius: 0px;");
+    expect(dark).toContain("--radius: 0px;");
     // Fixed-value radius utilities are folded onto the variable in the shell.
     expect(css).toMatch(
       /:is\(\.wanmo-shell, \.wanmo-matrix-home\)\s*:is\(\s*\.rounded,\s*\.rounded-xs,\s*\.rounded-xl,[\s\S]*?\{\s*border-radius: var\(--radius\);/,

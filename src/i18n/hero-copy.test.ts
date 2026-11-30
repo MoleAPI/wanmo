@@ -341,3 +341,26 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
         );
     });
 });
+
+describe("v2.5 item 2: the primary CTA is Get Started / 开始使用", () => {
+  test("en and zh-CN are locked", () => {
+    expect(hero("en").map.get("HOME.HERO.CTA_PRIMARY")).toBe("Get Started");
+    expect(hero("zh-CN").map.get("HOME.HERO.CTA_PRIMARY")).toBe("开始使用");
+    expect(hero("zh-TW").map.get("HOME.HERO.CTA_PRIMARY")).toBe("開始使用");
+  });
+
+  for (const locale of LOCALES)
+    test(`${locale}: a short, localized start label, not an API-key label`, () => {
+      const label = hero(locale).map.get("HOME.HERO.CTA_PRIMARY") ?? "";
+      expect(label.trim()).toBe(label);
+      expect(label.length).toBeGreaterThan(0);
+      expect(label.length).toBeLessThanOrEqual(16);
+      expect(label.split(/\s+/).length).toBeLessThanOrEqual(4);
+      expect(label).not.toMatch(/API|Key|密钥/i);
+      expect(() =>
+        new IntlMessageFormat(label, locale).format({}),
+      ).not.toThrow();
+      if (locale !== "en")
+        expect(label).not.toBe(hero("en").map.get("HOME.HERO.CTA_PRIMARY"));
+    });
+});

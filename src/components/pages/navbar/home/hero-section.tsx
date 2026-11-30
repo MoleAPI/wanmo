@@ -26,10 +26,12 @@ export async function HeroSection() {
       {/* Spec v2.4: left 7fr (the two-line display H1 with its rotating
           second line, subtitle with the product slot, the one-line tagline,
           three CTAs, three counts), right 5fr (the live card with the receipt
-          printer docked under it), right column centred. The two-row client
+          printer docked under it). v2.5 item 1: the right column is
+          top-aligned (lg:items-start), so the card's top edge sits level with
+          the top of the H1 instead of floating centred. The two-row client
           band runs full width under both. One column on mobile, so the DOM
           order is the 375px stack order. */}
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-16">
         <div className="hero-copy min-w-0 text-left">
           <h1 className="font-display text-foreground text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
             <span className="block">{t("HOME.HERO.TITLE_LINE1")}</span>
@@ -43,8 +45,9 @@ export async function HeroSection() {
 
           <HeroValueStrip />
 
-          {/* Spec v2.4 §3: Get API key (solid), Explore models (outline) and
-              Playground (outline with the chat icon), three equal buttons. */}
+          {/* Spec v2.4 §3, v2.5 item 2: Get Started (solid), Explore
+              models (outline) and Playground (outline with the chat icon),
+              three equal buttons. */}
           <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
             <GetStartedLink
               ctaLocation="hero"

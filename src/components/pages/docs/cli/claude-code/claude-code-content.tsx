@@ -10,6 +10,7 @@ import { APP_VALUES, msg } from "@/lib/config/constants";
 import { getDocsApiKey } from "@/lib/api/page-data";
 import Claude from "@lobehub/icons/es/Claude";
 import { getTranslations } from "next-intl/server";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import { CCSwitchSetup } from "../cc-switch/cc-switch-setup";
 import { OSCodeBlock } from "../../os/os-code-block";
 import { buildOSVariants, envVarCode } from "../../os/os-code-helpers";
@@ -24,6 +25,7 @@ export async function ClaudeCodeContent() {
   const t = await getTranslations();
   const docs = await getDocsApiKey();
   const locale = await serverLocale();
+  const siteOrigin = await getRequestSiteOrigin();
   const guide = getSetupGuide("claude-code");
 
   const toc = createTOC(
@@ -301,7 +303,12 @@ npm install -g @anthropic-ai/claude-code`}
             <SetupPromptCopy
               prompt={t(
                 "DOCS.SETUP_GUIDE.AI_PROMPT",
-                setupPromptValues(guide, locale, t("DOCS.CLAUDE_CODE.BADGE")),
+                setupPromptValues(
+                  guide,
+                  locale,
+                  t("DOCS.CLAUDE_CODE.BADGE"),
+                  siteOrigin,
+                ),
               )}
             />
           </section>

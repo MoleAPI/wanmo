@@ -3,6 +3,7 @@ import { BLOG_REGISTRY, DOCS_REGISTRY } from "@/i18n/registry";
 import { routing, type Pathname } from "@/i18n/routing";
 import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
+import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
 import { modelHref } from "@/lib/utils/base";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
@@ -11,10 +12,11 @@ import messages from "../../../../public/i18n/en.json";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+// Links follow the request's host (spec v2.5 item 4, request-origin.ts).
+export async function GET(request: Request) {
   const locale = routing.defaultLocale;
-  const page = (href: Pathname) =>
-    env.siteOrigin + getPathname({ locale, href });
+  const siteOrigin = resolveSiteOriginFromHeaders(request.headers);
+  const page = (href: Pathname) => siteOrigin + getPathname({ locale, href });
   const t = createTranslator({ locale, messages });
   const catalog = await getCatalog(false, true).catch(() => null);
   const models = new Map(
@@ -23,7 +25,7 @@ export async function GET() {
   const lines = [
     `# ${env.appName} full discovery index`,
     "",
-    `> Quick reference: ${env.siteOrigin}/llms.txt`,
+    `> Quick reference: ${siteOrigin}/llms.txt`,
     "",
     "## Models",
     "",

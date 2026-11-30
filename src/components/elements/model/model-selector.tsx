@@ -418,10 +418,12 @@ export function ModelSelector(props: ModelSelectorProps) {
         if (!next) setTypeFilter(null);
       }}
     >
+      {/* v2.5 item 5: the active model label anchors the /chat header's
+          top-left, text-sm in full ink (it was text-xs). */}
       <PopoverTrigger
         data-testid="model-selector-trigger"
         data-model={props.value || undefined}
-        className="border-input bg-background ring-offset-background hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-xs"
+        className="border-input bg-background ring-offset-background hover:bg-accent hover:text-accent-foreground text-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-sm font-medium"
       >
         <div className="flex items-center gap-2 truncate">
           {selected && <VendorIcon vendor={selected.vendor} size={14} />}
