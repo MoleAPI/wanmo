@@ -28,6 +28,7 @@ const NAV_LINKS = [
   { href: "/enterprise", key: msg("FOOTER.ENTERPRISE") },
   { href: "/ai-image", key: msg("FOOTER.AI_IMAGE") },
   { href: "/ai-video", key: msg("FOOTER.AI_VIDEO") },
+  { href: "/skills", key: msg("FOOTER.SKILLS") },
   { href: "/docs/platform", key: msg("FOOTER.DOCUMENTATION") },
   { href: "/blog", key: msg("FOOTER.BLOG") },
 ] as const;

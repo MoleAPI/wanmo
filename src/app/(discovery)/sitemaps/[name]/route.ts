@@ -20,6 +20,7 @@ import {
 } from "@/i18n/routing";
 import { ALTERNATIVE_SLUGS } from "@/lib/alternatives/types";
 import { env } from "@/lib/config/env";
+import { SKILL_SLUGS } from "@/lib/ecosystem/skills-registry";
 import {
   BILINGUAL_SEO_LOCALES,
   getSeoTimestamps,
@@ -121,6 +122,10 @@ const STATIC_ROUTE_OPTIONS: Partial<Record<StaticRoute, EntryOptions>> = {
     locales: BILINGUAL_SEO_LOCALES,
     lastModified: "page/ai-video",
   },
+  "/skills": {
+    locales: BILINGUAL_SEO_LOCALES,
+    lastModified: "page/skills",
+  },
 };
 
 function sectionOptions(route: StaticRoute): EntryOptions {
@@ -148,6 +153,23 @@ function alternativeEntries() {
   );
 }
 
+// Skill detail pages: one dynamic route, listed by registry slug. Every
+// registry entry is published, so every slug is listed. Filtered list URLs
+// (/skills?q=...) are noindex and never appear here.
+function skillEntries() {
+  return SKILL_SLUGS.flatMap((slug) =>
+    localizedEntries(
+      { pathname: "/skills/[slug]", params: { slug } },
+      {
+        priority: 0.6,
+        changeFrequency: "weekly",
+        locales: BILINGUAL_SEO_LOCALES,
+        lastModified: "page/skills",
+      },
+    ),
+  );
+}
+
 function staticEntries() {
   const staticRoutes = (
     Object.keys(pathnames) as (keyof typeof pathnames)[]
@@ -163,7 +185,8 @@ function staticEntries() {
         ),
     )
     .flatMap((route) => localizedEntries(route, sectionOptions(route)))
-    .concat(alternativeEntries());
+    .concat(alternativeEntries())
+    .concat(skillEntries());
 }
 
 async function entries(name: SitemapName) {

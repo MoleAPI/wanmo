@@ -3222,7 +3222,8 @@
     "EVALUATE_FREE": "用 :free 模型评估",
     "ENTERPRISE": "企业服务",
     "AI_IMAGE": "AI 图像 API",
-    "AI_VIDEO": "AI 视频 API"
+    "AI_VIDEO": "AI 视频 API",
+    "SKILLS": "Agent Skills"
   },
   "PRIVACY": {
     "META": {
@@ -8178,6 +8179,80 @@
       "EXAMPLE_VIDEO_1": "日出时缓慢掠过薄雾森林的航拍镜头",
       "EXAMPLE_VIDEO_2": "纸船顺着积水的街道漂流",
       "NOTE": "带着该模型进入工作台，确认前不会生成。"
+    }
+  },
+  "SKILLS": {
+    "META": {
+      "TITLE": "Agent Skills 技能库：开源 Claude Skills 精选 | {appName}",
+      "DESCRIPTION": "精选开源 Agent Skills，覆盖 Claude Code、Codex、Cursor、DSH 与 WorkBuddy。每一项都标明源仓库、固定版本、SPDX 许可与所需权限，并提供可复制的安全安装提示词。",
+      "KEYWORDS": "Agent Skills, Claude Skills Hub, Claude Code Skills, 开源 Skill, Skill 安装"
+    },
+    "BREADCRUMB": "Skills",
+    "H1": "Agent Skills 技能库",
+    "LEAD": "这里收录的开源 Agent Skills（常被称为 Claude Skills）都能追溯到公开仓库、固定版本与 SPDX 许可。选中一项，复制对应客户端的安装提示词。",
+    "STAT_SKILLS": "{count} 个 Skill",
+    "STAT_CATEGORIES": "{count} 个分类",
+    "STAT_CLIENTS": "{count} 个客户端",
+    "STAT_PINNED": "来源固定版本",
+    "SEARCH_LABEL": "搜索 Skill",
+    "SEARCH_PLACEHOLDER": "按名称、标签或作者搜索",
+    "FILTER_CATEGORY": "分类",
+    "FILTER_CLIENT": "已核查",
+    "FILTER_LICENSE": "许可",
+    "ALL": "全部",
+    "RESULTS": "{count, plural, =0 {没有匹配的 Skill} other {共 # 个 Skill}}",
+    "CLEAR": "清空筛选",
+    "EMPTY_TITLE": "没有匹配的 Skill",
+    "EMPTY_BODY": "客户端筛选只列出已针对该客户端核查过的 Skill；其余 Skill 同样提供五个客户端的安装提示词。可以清空筛选，或提交一个 Skill。",
+    "SUBMIT_TITLE": "提交 Skill",
+    "SUBMIT_BODY": "提供仓库地址、目录与许可信息。我们会在固定提交上阅读源码，并自行撰写摘要，核对通过后才会收录。",
+    "SUBMIT_CONTACT": "联系我们",
+    "SUBMIT_GITHUB": "提交 Pull Request",
+    "LEGEND_TITLE": "徽标含义",
+    "LEGEND_SOURCE_OFFICIAL": "由作者发布在其自己的仓库中。",
+    "LEGEND_OPEN_SOURCE_REVIEWED": "开源，托管在第三方仓库中；已在固定提交核对许可与文件。",
+    "LEGEND_CLIENT_UNVERIFIED": "尚未针对任何客户端核查；安装提示词会让客户端先检查格式是否受支持。",
+    "REVIEW_NOTE": "「已核查」指在固定版本上对照客户端文档的 Skill 格式阅读过源码，并非安装实测；这里的任何徽标都不是安全认证。",
+    "CLIENT_REVIEWED": "已核查",
+    "CLIENT_UNVERIFIED": "适配待验证",
+    "DETAIL": {
+      "META": {
+        "TITLE": "{title} Skill：来源、许可与安装 | {appName}",
+        "KEYWORDS": "{title} Skill, Agent Skills, Claude Code Skill, Codex Skill"
+      },
+      "SOURCE": "源仓库",
+      "CHECKED": "核查于 {date}",
+      "FIT_TITLE": "用途与边界",
+      "USE_FOR": "适用",
+      "NOT_FOR": "不适用",
+      "PERMISSIONS": "权限",
+      "INSTALL_TITLE": "安装",
+      "HOWTO_NAME": "安装 {title} Skill",
+      "STEP_1_NAME": "选择客户端",
+      "STEP_1_TEXT": "打开对应客户端的标签页，查看核查状态与作用域。",
+      "STEP_2_NAME": "复制安装提示词",
+      "STEP_2_TEXT": "粘贴到客户端中。它会先阅读固定版本的源码并列出文件变更，再进行安装。",
+      "STEP_3_NAME": "验证后决定去留",
+      "STEP_3_TEXT": "先运行一个不产生费用的任务。需要移除时，按下方卸载说明操作。",
+      "TAB_LABEL": "客户端",
+      "SCOPE_LABEL": "作用域",
+      "SCOPE_PROJECT": "项目级",
+      "SCOPE_USER": "用户级",
+      "SCOPE_UNSPECIFIED": "以客户端文档为准",
+      "COPY_PROMPT": "复制安全安装提示词",
+      "PROMPT_PREVIEW": "查看 {client} 的提示词",
+      "GIT_TITLE": "只读 Git 准备命令",
+      "GIT_NOTE": "只把固定版本的文件拉取到 {dir}，不安装任何内容，不执行仓库中的代码；目录已存在时会停止。",
+      "COPY_GIT": "复制 Git 准备命令",
+      "GIT_PREVIEW": "命令",
+      "SOURCE_INVALID": "暂不可用：该来源未通过校验。",
+      "COPIED": "已复制",
+      "COPY_FAILED": "复制被拦截。文本已在下方选中，请手动复制。",
+      "NO_CLI_NOTE": "这些客户端之间没有通用的安装命令，因此这里不提供。提示词会让客户端按其官方步骤操作，也不会要求你在聊天中粘贴密钥。",
+      "UNINSTALL": "卸载",
+      "WORKFLOW": "示例流程",
+      "RELATED_SKILLS": "相关 Skill",
+      "RELATED_MCP": "相关 MCP"
     }
   }
 }

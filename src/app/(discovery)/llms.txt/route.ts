@@ -7,6 +7,7 @@ import { env } from "@/lib/config/env";
 import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
 import { clientSetupMarkdown } from "@/lib/seo/client-setup";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
+import { skillsDiscoveryLines } from "@/lib/ecosystem/discovery";
 import { studioDiscoveryLines } from "@/lib/studio/discovery";
 import { hasRealVendor, modelHref } from "@/lib/utils/base";
 import { resolveModelVendor } from "@/lib/api/model-vendor";
@@ -203,6 +204,10 @@ export async function GET(request: Request) {
     "## Image and Video Generation",
     "",
     ...studioDiscoveryLines(page),
+    "",
+    "## Agent Skills",
+    "",
+    ...skillsDiscoveryLines(page),
     "",
     "## Questions & Answers",
     "",

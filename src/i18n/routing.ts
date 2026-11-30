@@ -27,6 +27,10 @@ export const pathnames = {
   "/ai-image": "/ai-image",
   "/ai-video": "/ai-video",
   "/create": "/create",
+  // Skill Hub: one English slug in every locale. Real copy and indexing are
+  // en and zh-CN only (BILINGUAL_SEO_LOCALES), like /enterprise.
+  "/skills": "/skills",
+  "/skills/[slug]": "/skills/[slug]",
   "/models": {
     de: "/modelle",
     fr: "/modeles",

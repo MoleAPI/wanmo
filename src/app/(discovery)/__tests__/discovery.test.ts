@@ -6,6 +6,7 @@ import { afterEach, expect, test, spyOn, mock } from "bun:test";
 import { GET as llms } from "../llms.txt/route";
 import { GET as llmsFull } from "../llms-full.txt/route";
 import { GET as robots } from "../robots.txt/route";
+import { SKILL_SLUGS } from "@/lib/ecosystem/skills-registry";
 import { GET as sitemapIndex } from "../sitemap.xml/route";
 import { GET as sitemap } from "../sitemaps/[name]/route";
 
@@ -151,6 +152,11 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
   );
   expect(body.indexOf("## Image and Video Generation")).toBeLessThan(
     body.indexOf("## Featured Models"),
+  );
+  // Wave-3B: the Skill Hub, counted from the registry.
+  expect(body).toContain("## Agent Skills");
+  expect(body).toContain(
+    `[Agent Skills Hub](https://wanmo.ai/en/skills): ${SKILL_SLUGS.length} open-source Agent Skills`,
   );
   expect(body).not.toContain("/create");
   expect(body).toContain(`${origin}/llms-full.txt`);
@@ -353,6 +359,7 @@ test("llms-full.txt includes all public model IDs, documentation and blogs", asy
   expect(body).toContain("/en/blog/");
   expect(body).toContain("https://wanmo.ai/en/ai-image");
   expect(body).toContain("https://wanmo.ai/en/ai-video");
+  expect(body).toContain("[Agent Skills Hub](https://wanmo.ai/en/skills)");
   expect(body).not.toContain("/create");
   fetch.mockRestore();
   mockCatalog([]);
@@ -471,6 +478,38 @@ test("sitemap index and all six child XML documents parse and use canonical link
         }
       }
       expect(locations.some((loc) => loc?.includes("/create"))).toBe(false);
+      // Skill Hub: the list and one entry per registry slug, en and zh-CN
+      // only, mutual hreflang. A filtered list URL is never a sitemap entry.
+      const skills = locations.filter((loc) =>
+        /\/skills(\/|$)/.test(loc ?? ""),
+      );
+      expect(skills).toEqual([
+        `${origin}/en/skills`,
+        `${origin}/zh-CN/skills`,
+        ...SKILL_SLUGS.flatMap((slug) => [
+          `${origin}/en/skills/${slug}`,
+          `${origin}/zh-CN/skills/${slug}`,
+        ]),
+      ]);
+      expect(skills).toHaveLength(34);
+      for (const loc of skills) {
+        const entry = all[locations.indexOf(loc)];
+        const path = loc!.replace(/^.*?\/(en|zh-CN)\//, "");
+        expect(
+          Array.from(entry.getElementsByTagNameNS(xhtmlNs, "link"), (link) => [
+            link.getAttribute("hreflang"),
+            link.getAttribute("href"),
+          ]),
+        ).toEqual([
+          ["en", `${origin}/en/${path}`],
+          ["zh-CN", `${origin}/zh-CN/${path}`],
+          ["x-default", `${origin}/en/${path}`],
+        ]);
+        expect(
+          entry.getElementsByTagNameNS(xmlNs, "lastmod")[0].textContent,
+        ).toStartWith("2026-11-30");
+      }
+      expect(locations.some((loc) => loc?.includes("?"))).toBe(false);
       // The three alternative pages: en and zh-CN only, mutual hreflang,
       // lastmod from the page registry.
       const alternatives = locations.filter((loc) =>

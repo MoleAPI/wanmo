@@ -3222,7 +3222,8 @@
     "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Kurumsal",
     "AI_IMAGE": "AI Image API",
-    "AI_VIDEO": "AI Video API"
+    "AI_VIDEO": "AI Video API",
+    "SKILLS": "Agent Skills"
   },
   "PRIVACY": {
     "META": {
@@ -8178,6 +8179,80 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    }
+  },
+  "SKILLS": {
+    "META": {
+      "TITLE": "Agent Skills Hub: Open-Source Claude Skills | {appName}",
+      "DESCRIPTION": "A curated hub of open-source Agent Skills for Claude Code, Codex, Cursor, DSH and WorkBuddy. Every entry has a source repository, a pinned ref, an SPDX license and a safe install prompt.",
+      "KEYWORDS": "agent skills hub, claude skills hub, claude code skills, codex skills, open source agent skills"
+    },
+    "BREADCRUMB": "Skills",
+    "H1": "Agent Skills Hub",
+    "LEAD": "Open-source skills you can trace: a public repository, a pinned ref and an SPDX license on every entry. Pick one, then copy the install prompt for your client.",
+    "STAT_SKILLS": "{count} skills",
+    "STAT_CATEGORIES": "{count} categories",
+    "STAT_CLIENTS": "{count} clients",
+    "STAT_PINNED": "Pinned source",
+    "SEARCH_LABEL": "Search skills",
+    "SEARCH_PLACEHOLDER": "Search by name, tag or author",
+    "FILTER_CATEGORY": "Category",
+    "FILTER_CLIENT": "Reviewed for",
+    "FILTER_LICENSE": "License",
+    "ALL": "All",
+    "RESULTS": "{count, plural, =0 {No skills} one {# skill} other {# skills}}",
+    "CLEAR": "Clear filters",
+    "EMPTY_TITLE": "No skill matches",
+    "EMPTY_BODY": "A client filter lists only the skills reviewed for that client. Every skill still has an install prompt for all five clients. Clear the filters, or propose a skill.",
+    "SUBMIT_TITLE": "Propose a skill",
+    "SUBMIT_BODY": "Send the repository, the path and the license. We read the source at a fixed commit and write our own summary before anything is listed.",
+    "SUBMIT_CONTACT": "Contact us",
+    "SUBMIT_GITHUB": "Open a pull request",
+    "LEGEND_TITLE": "What the badges mean",
+    "LEGEND_SOURCE_OFFICIAL": "Published by its author in the author's own repository.",
+    "LEGEND_OPEN_SOURCE_REVIEWED": "Open source, hosted in another party's repository. License and files were read at the pinned commit.",
+    "LEGEND_CLIENT_UNVERIFIED": "Not yet reviewed for any client. The install prompt has your client check the format first.",
+    "REVIEW_NOTE": "Reviewed means the source was read at its pinned ref against the client's documented skill format. It is not an install test, and no badge here is a security certification.",
+    "CLIENT_REVIEWED": "Reviewed",
+    "CLIENT_UNVERIFIED": "Unverified",
+    "DETAIL": {
+      "META": {
+        "TITLE": "{title} Skill: Source, License, Install | {appName}",
+        "KEYWORDS": "{title} skill, agent skills, claude code skill, codex skill"
+      },
+      "SOURCE": "Source repo",
+      "CHECKED": "Checked {date}",
+      "FIT_TITLE": "Purpose and limits",
+      "USE_FOR": "Use it for",
+      "NOT_FOR": "Not for",
+      "PERMISSIONS": "Permissions",
+      "INSTALL_TITLE": "Install",
+      "HOWTO_NAME": "Install the {title} skill",
+      "STEP_1_NAME": "Pick your client",
+      "STEP_1_TEXT": "Open the tab for your client and read its status and scope.",
+      "STEP_2_NAME": "Copy the install prompt",
+      "STEP_2_TEXT": "Paste it into the client. It reads the pinned source and lists the file changes before it installs.",
+      "STEP_3_NAME": "Verify, then keep or remove",
+      "STEP_3_TEXT": "Run one task that costs nothing. To remove the skill, follow the uninstall note below.",
+      "TAB_LABEL": "Client",
+      "SCOPE_LABEL": "Scope",
+      "SCOPE_PROJECT": "Project",
+      "SCOPE_USER": "User",
+      "SCOPE_UNSPECIFIED": "See client docs",
+      "COPY_PROMPT": "Copy safe install prompt",
+      "PROMPT_PREVIEW": "Show the prompt for {client}",
+      "GIT_TITLE": "Read-only Git prepare command",
+      "GIT_NOTE": "Fetches the pinned files into {dir} and nothing else. It installs nothing, runs no code from the repository, and stops if the folder already exists.",
+      "COPY_GIT": "Copy Git prepare command",
+      "GIT_PREVIEW": "Command",
+      "SOURCE_INVALID": "Not available: this source did not pass validation.",
+      "COPIED": "Copied",
+      "COPY_FAILED": "Copy was blocked. The text is selected below: copy it by hand.",
+      "NO_CLI_NOTE": "There is no install command that works across these clients, so none is shown. The prompt has your client follow its own documented steps and never asks for a key in chat.",
+      "UNINSTALL": "Uninstall",
+      "WORKFLOW": "Example workflow",
+      "RELATED_SKILLS": "Related skills",
+      "RELATED_MCP": "Related MCP"
     }
   }
 }
