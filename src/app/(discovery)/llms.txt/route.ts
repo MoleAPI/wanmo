@@ -7,6 +7,7 @@ import { env } from "@/lib/config/env";
 import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
 import { clientSetupMarkdown } from "@/lib/seo/client-setup";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
+import { studioDiscoveryLines } from "@/lib/studio/discovery";
 import { hasRealVendor, modelHref } from "@/lib/utils/base";
 import { resolveModelVendor } from "@/lib/api/model-vendor";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
@@ -198,6 +199,10 @@ export async function GET(request: Request) {
     "",
     "- One public price per model. Upstream choice and failover are automatic; an API key can optionally cap the discount rate it routes at.",
     `- [Quickstart](${quickstart}) · [Model pricing guide](${modelPricing}) · [Routing groups](${groupPinning})`,
+    "",
+    "## Image and Video Generation",
+    "",
+    ...studioDiscoveryLines(page),
     "",
     "## Questions & Answers",
     "",

@@ -5,6 +5,7 @@ import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
+import { studioDiscoveryLines } from "@/lib/studio/discovery";
 import { modelHref } from "@/lib/utils/base";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
 import { createTranslator } from "next-intl";
@@ -38,6 +39,10 @@ export async function GET(request: Request) {
       const availability = model.online ? "" : " (currently offline)";
       return `- [${model.model_name.replace(/[\[\]\r\n]/g, "")}](${url})${availability}: ${formatPublicModelPricing(model)}`;
     }),
+    "",
+    "## Image and Video Generation",
+    "",
+    ...studioDiscoveryLines(page),
     "",
     "## Documentation",
     "",

@@ -113,6 +113,14 @@ const STATIC_ROUTE_OPTIONS: Partial<Record<StaticRoute, EntryOptions>> = {
     locales: BILINGUAL_SEO_LOCALES,
     lastModified: "page/enterprise",
   },
+  "/ai-image": {
+    locales: BILINGUAL_SEO_LOCALES,
+    lastModified: "page/ai-image",
+  },
+  "/ai-video": {
+    locales: BILINGUAL_SEO_LOCALES,
+    lastModified: "page/ai-video",
+  },
 };
 
 function sectionOptions(route: StaticRoute): EntryOptions {

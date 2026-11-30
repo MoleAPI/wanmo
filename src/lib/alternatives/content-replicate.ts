@@ -463,8 +463,8 @@ export function replicateContent(locale: AltLocale): AlternativeContent {
             "Parameters or editing are not covered",
             "参数或编辑能力未覆盖",
           ),
-          href: "/pricing",
-          link: t("Current rates", "当前单价"),
+          href: "/ai-image",
+          link: t("AI image API", "AI 图像 API"),
         },
         {
           icon: "cpu",

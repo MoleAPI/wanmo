@@ -165,6 +165,8 @@ const comparisonTargetRoute = t.Union([
   t.Literal("/pricing"),
   t.Literal("/docs/integrations"),
   t.Literal("/enterprise"),
+  t.Literal("/ai-image"),
+  t.Literal("/ai-video"),
 ]);
 // A public catalog id ("claude-sonnet-4-6", "vendor/model:free"): no spaces,
 // no "@", so nothing typed by a visitor fits.

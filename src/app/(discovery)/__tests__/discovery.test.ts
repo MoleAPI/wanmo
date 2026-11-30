@@ -142,6 +142,17 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
   expect(body).toContain("https://github.com/MoleAPI/wanmo");
   expect(body).toContain("https://github.com/MoleAPI/wanmo-api");
   expect(body).toContain("## Good Fit");
+  // Wave-3B: both multimodal landing pages, never the noindex workspace.
+  expect(body).toContain(
+    "[AI Image Generator API](https://wanmo.ai/en/ai-image)",
+  );
+  expect(body).toContain(
+    "[AI Video Generator API](https://wanmo.ai/en/ai-video)",
+  );
+  expect(body.indexOf("## Image and Video Generation")).toBeLessThan(
+    body.indexOf("## Featured Models"),
+  );
+  expect(body).not.toContain("/create");
   expect(body).toContain(`${origin}/llms-full.txt`);
   const sources = [...body.matchAll(/^Source: (.+)$/gm)];
   expect(sources).toHaveLength(10);
@@ -340,6 +351,9 @@ test("llms-full.txt includes all public model IDs, documentation and blogs", asy
   expect(body).toContain("[public-model-20]");
   expect(body).toContain("/en/docs/integrations/opencode");
   expect(body).toContain("/en/blog/");
+  expect(body).toContain("https://wanmo.ai/en/ai-image");
+  expect(body).toContain("https://wanmo.ai/en/ai-video");
+  expect(body).not.toContain("/create");
   fetch.mockRestore();
   mockCatalog([]);
   expect((await llmsFull(request)).status).toBe(503);
@@ -425,6 +439,38 @@ test("sitemap index and all six child XML documents parse and use canonical link
           entry.getElementsByTagNameNS(xmlNs, "priority")[0].textContent,
         ).toBe("0.8");
       }
+      // Wave-3B landing pages: en and zh-CN only, mutual hreflang, dated
+      // from the page registry. The /create workspace is in no sitemap.
+      for (const slug of ["ai-image", "ai-video"]) {
+        const pages = locations.filter((loc) => loc?.endsWith(`/${slug}`));
+        expect(pages).toEqual([
+          `${origin}/en/${slug}`,
+          `${origin}/zh-CN/${slug}`,
+        ]);
+        for (const loc of pages) {
+          const entry = all[locations.indexOf(loc)];
+          expect(
+            Array.from(
+              entry.getElementsByTagNameNS(xhtmlNs, "link"),
+              (link) => [
+                link.getAttribute("hreflang"),
+                link.getAttribute("href"),
+              ],
+            ),
+          ).toEqual([
+            ["en", `${origin}/en/${slug}`],
+            ["zh-CN", `${origin}/zh-CN/${slug}`],
+            ["x-default", `${origin}/en/${slug}`],
+          ]);
+          expect(
+            entry.getElementsByTagNameNS(xmlNs, "lastmod")[0].textContent,
+          ).toStartWith("2026-11-30");
+          expect(
+            entry.getElementsByTagNameNS(xmlNs, "priority")[0].textContent,
+          ).toBe("0.8");
+        }
+      }
+      expect(locations.some((loc) => loc?.includes("/create"))).toBe(false);
       // The three alternative pages: en and zh-CN only, mutual hreflang,
       // lastmod from the page registry.
       const alternatives = locations.filter((loc) =>

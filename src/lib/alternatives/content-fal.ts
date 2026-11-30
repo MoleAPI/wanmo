@@ -486,8 +486,8 @@ export function falContent(locale: AltLocale): AlternativeContent {
             "Parameters or editing are not covered",
             "参数或编辑能力未覆盖",
           ),
-          href: "/models",
-          link: t("Image models", "图片模型"),
+          href: "/ai-image",
+          link: t("AI image API", "AI 图像 API"),
         },
         {
           icon: "layers",
@@ -510,8 +510,8 @@ export function falContent(locale: AltLocale): AlternativeContent {
             "A model, callback or quota is missing",
             "特定模型、回调或配额未覆盖",
           ),
-          href: "/docs/integrations",
-          link: t("Integration guides", "接入文档"),
+          href: "/ai-video",
+          link: t("AI video API", "AI 视频 API"),
         },
         {
           icon: "cpu",

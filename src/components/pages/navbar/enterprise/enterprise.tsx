@@ -307,6 +307,16 @@ export async function Enterprise(props: { modelCount: EnterpriseModelCount }) {
                 {t("ENTERPRISE.MODELS.CTA_DOCS")}
               </Link>
             </div>
+            {/* Image and video workloads have their own pages: presets,
+                live unit prices and request samples. */}
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+              <Link href="/ai-image" className="matrix-link">
+                {t("FOOTER.AI_IMAGE")}
+              </Link>
+              <Link href="/ai-video" className="matrix-link">
+                {t("FOOTER.AI_VIDEO")}
+              </Link>
+            </div>
             <p className="text-muted-foreground mt-6 max-w-3xl text-sm">
               {t("ENTERPRISE.MODELS.NOTE", values)}
             </p>

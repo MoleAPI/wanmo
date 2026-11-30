@@ -229,7 +229,7 @@ describe("page shell (server render, both languages)", () => {
     }
   });
 
-  test("every internal link goes to a live route, none to a later wave", () => {
+  test("every internal link goes to a live route, never to the workspace", () => {
     for (const page of ALL) {
       const hrefs = [...page.html.matchAll(/href="(\/[^"]*)"/g)].map(
         (match) => match[1],
@@ -237,7 +237,7 @@ describe("page shell (server render, both languages)", () => {
       expect(hrefs.length).toBeGreaterThan(10);
       for (const href of hrefs) {
         expect(href.startsWith(`/${page.locale}`)).toBe(true);
-        expect(href).not.toMatch(/ai-image|ai-video|\/create|\/compare\//);
+        expect(href).not.toMatch(/\/create|\/compare\//);
       }
       for (const route of ["/models", "/pricing", "/docs/integrations"])
         expect(hrefs).toContain(`/${page.locale}${route}`);
@@ -784,7 +784,7 @@ describe("analytics dictionary", () => {
         page_slug: "replicate-alternative",
         locale: "en",
         component: "teams",
-        target_route: "/ai-video",
+        target_route: "/create",
       }),
     ).toEqual({
       page_slug: "replicate-alternative",

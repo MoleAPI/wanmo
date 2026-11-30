@@ -111,13 +111,16 @@ export type MatrixStatus = "verified" | "unsupported" | "unverified";
 // locales render the English page as noindex.
 // ---------------------------------------------------------------------------
 
-/** Internal routes these pages may link to. All exist today: /ai-image and
- *  /ai-video ship in a later wave and must not be linked before they do. */
+/** Internal routes these pages may link to. All exist today. The image and
+ *  video team rows point at /ai-image and /ai-video (Wave-3B); /create is a
+ *  noindex workspace and is never linked from here. */
 export const ALTERNATIVE_LINK_ROUTES = [
   "/models",
   "/pricing",
   "/docs/integrations",
   "/enterprise",
+  "/ai-image",
+  "/ai-video",
 ] as const;
 export type AlternativeRoute = (typeof ALTERNATIVE_LINK_ROUTES)[number];
 

@@ -931,6 +931,10 @@ export const PAGE_REGISTRY = [
   { slug: "page/alternatives/openrouter-alternative", date: "2026-11-30" },
   { slug: "page/alternatives/fal-ai-alternative", date: "2026-11-30" },
   { slug: "page/alternatives/replicate-alternative", date: "2026-11-30" },
+  // Multimodal landing pages. `updated` moves with copy or demo manifest
+  // edits, never with a catalog price change.
+  { slug: "page/ai-image", date: "2026-11-30" },
+  { slug: "page/ai-video", date: "2026-11-30" },
 ] as const satisfies readonly {
   slug: `page/${string}`;
   date: string;
@@ -948,6 +952,8 @@ export const SECTION_PRIORITIES = {
   "/models": { priority: 0.8, changeFrequency: "daily" },
   "/pricing": { priority: 0.8, changeFrequency: "daily" },
   "/enterprise": { priority: 0.8, changeFrequency: "weekly" },
+  "/ai-image": { priority: 0.8, changeFrequency: "weekly" },
+  "/ai-video": { priority: 0.8, changeFrequency: "weekly" },
   "/blog": { priority: 0.8, changeFrequency: "weekly" },
 } as const satisfies SectionPriorities;
 

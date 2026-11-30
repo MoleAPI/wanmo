@@ -29,6 +29,12 @@ import {
 import { formatMsDate, formatYearMonth } from "@/lib/utils/format/date";
 import { cn } from "@/lib/utils";
 import { getDocsApiKey } from "@/lib/api/page-data";
+import {
+  defaultStudioParams,
+  estimateStudioCost,
+  studioCapabilities,
+  studioParamPills,
+} from "@/lib/studio/studio-params";
 import { usesInputsForOwnPurposes } from "@/lib/api/own-purpose";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -46,6 +52,7 @@ import { ModelBreadcrumb } from "./header/model-breadcrumb";
 import { BenchmarksSection } from "./tabs/benchmarks-section";
 import { ModelConsentSection } from "./model-consent-section";
 import { ModelCrossLinks } from "./model-cross-links";
+import { ModelQuickGeneratePanel } from "./model-quick-generate-panel";
 import { SectionHeading } from "./shared/section-heading";
 import { ModelRankingSection } from "./tabs/model-ranking-section";
 import { PerfUptimePanel } from "./tabs/perf-uptime-panel";
@@ -162,6 +169,11 @@ export async function ModelDetail(props: ModelDetailProps) {
         }
       : null,
   ].filter((row) => row !== null);
+
+  // Image and video models get the Quick Generate panel, by the catalog's
+  // own modality. An offline model cannot be run, so it gets none.
+  const studio = props.offline ? null : studioCapabilities(m);
+  const studioDefaults = studio && defaultStudioParams(studio);
 
   const glow = theme.primary ?? "var(--muted-foreground)";
   const apiTarget = modelApiTarget(m);
@@ -337,6 +349,17 @@ export async function ModelDetail(props: ModelDetailProps) {
           />
         )}
       </section>
+
+      {studio && studioDefaults && (
+        <ModelQuickGeneratePanel
+          modelName={m.model_name}
+          mediaType={studio.mediaType}
+          modes={studio.modes}
+          defaults={studioDefaults}
+          pills={studioParamPills(studioDefaults)}
+          price={estimateStudioCost(m)}
+        />
+      )}
 
       <ModelLiveStats
         modelName={m.model_name}

@@ -21,6 +21,12 @@ export const pathnames = {
   // Alternative / comparison pages: one English slug in every locale, like
   // /enterprise. Real copy and indexing are en and zh-CN only.
   "/alternatives/[slug]": "/alternatives/[slug]",
+  // Multimodal landing pages and the workspace: one English slug in every
+  // locale. /ai-image and /ai-video are real copy in en and zh-CN only
+  // (BILINGUAL_SEO_LOCALES); /create is a noindex workspace.
+  "/ai-image": "/ai-image",
+  "/ai-video": "/ai-video",
+  "/create": "/create",
   "/models": {
     de: "/modelle",
     fr: "/modeles",
@@ -1234,6 +1240,8 @@ export const privateRoutes = {
     "/login",
     "/register",
     "/recover",
+    // The creation workspace: per-visitor form state, nothing to index.
+    "/create",
   ],
   dynamicParents: ["/chat/[convId]", "/image/[id]", "/room/[roomId]"],
   publicChildren: ["/chat/presets", "/chat/cards", "/chat/providers"],

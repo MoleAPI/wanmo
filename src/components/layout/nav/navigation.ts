@@ -144,7 +144,19 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
   { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
   // Labelled Workspace; the route stays /chat for SEO and existing links.
   { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
-  { name: "NAV.IMAGE", href: "/image", iconName: "image" },
+  // Create: the workspace, the two public landing pages, and the image
+  // sessions page (/image keeps its own route and deep links).
+  {
+    name: "NAV.CREATE",
+    href: "/create",
+    iconName: "sparkles",
+    submenu: [
+      { name: "NAV.STUDIO", href: "/create", iconName: "sparkles" },
+      { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
+      { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
+      { name: "NAV.IMAGE", href: "/image", iconName: "layout-grid" },
+    ],
+  },
   {
     name: "NAV.MODEL_TESTER",
     href: "/ai-api-model-tester",

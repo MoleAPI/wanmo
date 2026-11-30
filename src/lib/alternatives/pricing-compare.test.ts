@@ -592,7 +592,7 @@ describe("page content", () => {
     }
   });
 
-  test("every internal link is one of the four live routes (no /ai-image, /ai-video)", () => {
+  test("every internal link is a live route, and media rows reach /ai-image and /ai-video", () => {
     const allowed: readonly string[] = ALTERNATIVE_LINK_ROUTES;
     for (const { content } of pages) {
       const hrefs = [
@@ -601,8 +601,18 @@ describe("page content", () => {
         ...content.teams.rows.map((row) => row.href),
       ];
       for (const href of hrefs) expect(allowed).toContain(href);
-      expect(JSON.stringify(content)).not.toMatch(/\/ai-(image|video)/);
+      expect(JSON.stringify(content)).not.toContain("/create");
+      // Wave-3B: an image or video team row links to its landing page.
+      for (const row of content.teams.rows) {
+        if (row.icon === "image") expect(row.href).toBe("/ai-image");
+        if (row.icon === "video") expect(row.href).toBe("/ai-video");
+      }
     }
+    const linked = new Set(
+      pages.flatMap(({ content }) => content.teams.rows.map((row) => row.href)),
+    );
+    expect(linked.has("/ai-image")).toBe(true);
+    expect(linked.has("/ai-video")).toBe(true);
   });
 
   test("four teams, three reasons, a keep-the-competitor card, four matrix providers", () => {
