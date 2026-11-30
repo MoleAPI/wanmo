@@ -272,8 +272,21 @@ npm install -g @anthropic-ai/claude-code`}
     },
   });
 
+  // One string for the in-page card and the sticky one under the TOC.
+  const aiPrompt = guide
+    ? t(
+        "DOCS.SETUP_GUIDE.AI_PROMPT",
+        setupPromptValues(
+          guide,
+          locale,
+          t("DOCS.CLAUDE_CODE.BADGE"),
+          siteOrigin,
+        ),
+      )
+    : undefined;
+
   return (
-    <TOCLayout toc={toc}>
+    <TOCLayout toc={toc} aiPrompt={aiPrompt}>
       <div className="mx-auto max-w-3xl px-6 py-16">
         <PageHeader
           badge={t("DOCS.CLAUDE_CODE.BADGE")}
@@ -298,19 +311,9 @@ npm install -g @anthropic-ai/claude-code`}
           </p>
         </Callout>
 
-        {guide ? (
+        {aiPrompt ? (
           <section className="mt-8">
-            <SetupPromptCopy
-              prompt={t(
-                "DOCS.SETUP_GUIDE.AI_PROMPT",
-                setupPromptValues(
-                  guide,
-                  locale,
-                  t("DOCS.CLAUDE_CODE.BADGE"),
-                  siteOrigin,
-                ),
-              )}
-            />
+            <SetupPromptCopy prompt={aiPrompt} />
           </section>
         ) : null}
 

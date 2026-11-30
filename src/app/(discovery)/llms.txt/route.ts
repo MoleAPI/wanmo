@@ -5,7 +5,7 @@ import { PAYG_PRESET_AMOUNTS } from "@/lib/api/payg";
 import { showFreeSurfaces } from "@/lib/api/pricing";
 import { env } from "@/lib/config/env";
 import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
-import { clientSetupMarkdown } from "@/lib/seo/client-setup";
+import { clientSetupMarkdown, protocolRuleLines } from "@/lib/seo/client-setup";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
 import {
   mcpDiscoveryLines,
@@ -66,7 +66,7 @@ function questions(
     ],
     [
       "What base URL should I use with the OpenAI SDK?",
-      `Set the SDK base URL to \`${apiUrl}/v1\` and use a Wanmo API key. For raw HTTP, call the full endpoint, such as \`${apiUrl}/v1/chat/completions\`. Responses and embeddings are available for models that support those endpoints.`,
+      `Set the SDK base URL to \`${apiUrl}/v1\` and use a Wanmo API key. Call the Responses API first: \`client.responses.create(...)\`, or raw HTTP \`POST ${apiUrl}/v1/responses\`. \`POST ${apiUrl}/v1/chat/completions\` remains supported for clients and existing code that only speak Chat Completions. Embeddings are available for models that support that endpoint.`,
       quickstart,
     ],
     [
@@ -181,9 +181,7 @@ export async function GET(request: Request) {
     "",
     "### Protocol rules",
     "",
-    `- OpenAI-compatible (\`/v1/chat/completions\`, \`/v1/responses\`, \`/v1/images/generations\`, \`/v1/audio/*\`, \`/v1/embeddings\`): base URL \`${apiUrl}/v1\`, header \`Authorization: Bearer $WANMO_API_KEY\`.`,
-    `- Anthropic Messages native (\`/v1/messages\`): base URL \`${apiUrl}\` (root host, do NOT append \`/v1\`), header \`x-api-key: $WANMO_API_KEY\`.`,
-    `- Google Gemini native (\`/v1beta/models/{model}:generateContent\`): base URL \`${apiUrl}\`, header \`x-goog-api-key: $WANMO_API_KEY\`.`,
+    ...protocolRuleLines(apiUrl),
     `- Model IDs: \`GET ${apiUrl}/v1/models\` with the bearer header.`,
     "- Pure pass-through: each request and response travels in its native protocol, untouched, with automatic multi-upstream failover.",
     "",
@@ -191,7 +189,7 @@ export async function GET(request: Request) {
     "",
     `- Claude Code: \`ANTHROPIC_BASE_URL=${apiUrl}\` (bare root, no \`/v1\`), \`ANTHROPIC_API_KEY=$WANMO_API_KEY\` and \`ANTHROPIC_MODEL=<MODEL_ID>\` (shell or the \`env\` block of \`~/.claude/settings.json\`). ${guide("claude-code")}`,
     `- Codex: in \`~/.codex/config.toml\` add \`[model_providers.wanmo]\` with \`base_url = "${apiUrl}/v1"\`, \`wire_api = "responses"\`, \`env_key = "WANMO_API_KEY"\` (export the key there), then \`model_provider = "wanmo"\`. ${guide("codex")}`,
-    `- OpenCode: base URL \`${apiUrl}/v1\`. Current \`opencode.jsonc\`: \`providers.<id>\` with \`"package": "@opencode/ai/providers/openai-compatible"\` and \`settings.baseURL\`. Legacy \`opencode.json\`: \`provider.<id>\` with \`"npm": "@ai-sdk/openai-compatible"\` and \`options.baseURL\`. Use the one the installed version documents. ${openCode}`,
+    `- OpenCode: base URL \`${apiUrl}/v1\`. Current \`opencode.jsonc\`: \`providers.<id>\` with \`"package": "@opencode/ai/providers/openai-compatible/responses"\` and \`settings.baseURL\`. Legacy \`opencode.json\`: \`provider.<id>\` with \`"npm": "@ai-sdk/openai"\` and \`options.baseURL\`. Both send \`POST /v1/responses\`; for \`/v1/chat/completions\` use \`@opencode/ai/providers/openai-compatible\` or \`@ai-sdk/openai-compatible\`. Use the format the installed version documents. ${openCode}`,
     `- DSH (DeepSeek Harness): Settings > Models > Add model provider > Custom model API, protocol OpenAI Chat Completions (\`openai-completions\`), base URL \`${apiUrl}/v1\`. ${guide("dsh")}`,
     `- DSH Desktop (Dataelem community build): same fields, added inside the desktop app; it keeps its own data directory and does not read \`~/.dsh\`. ${guide("dsh-desktop")}`,
     `- WorkBuddy: avatar > System settings > Models > Add model > Custom (OpenAI Chat Completions only). Custom protocol off: URL \`${apiUrl}/v1\`. Custom protocol on: full URL \`${apiUrl}/v1/chat/completions\`. Tick Tool calling for agent tasks. ${guide("workbuddy")}`,

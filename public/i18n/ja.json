@@ -206,7 +206,8 @@
     },
     "CODE": {
       "READ_DOCS": "APIドキュメントを読む",
-      "NO_CODE_CHAT_LINK": "チャットを開く"
+      "NO_CODE_CHAT_LINK": "チャットを開く",
+      "LEGACY_CHAT_COMPLETIONS": "旧 API 互換: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini ネイティブ",
       "MODELS_TITLE": "{app} で試せるモデル",
       "MODELS_DESC": "ライブカタログの最近のモデルです。任意のモデル ID をクライアントに貼り付けてください。",
-      "AI_COPY_TITLE": "この設定を AI に送る",
+      "AI_COPY_TITLE": "コピーして AI に設定させる",
+      "AI_COPY_SUBTITLE": "ワンクリック設定 · AI に貼り付けて完了",
+      "AI_COPY_BADGE": "ワンクリックで AI 設定",
       "AI_COPY_BUTTON": "AI 用にコピー",
       "AI_COPY_DONE": "コピーしました",
       "AI_COPY_PREVIEW": "プロンプトをプレビュー",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "完全な 1 往復を確認できれば合格です。モデルがツールを要求し、ツールが結果を返し、モデルがその結果をもとに回答します。",
       "TS_6_SYMPTOM": "429 またはクォータに関するメッセージ",
       "TS_6_CHECK": "そのキーの残高、同時実行数、レスポンスの Retry-After ヘッダーを確認します。",
-      "TS_6_FIX": "サーバーが示した時間が経ってから再試行し、アドレスは変えないでください。そのキーで使用が許可されていないモデルに切り替えないでください。"
+      "TS_6_FIX": "サーバーが示した時間が経ってから再試行し、アドレスは変えないでください。そのキーで使用が許可されていないモデルに切り替えないでください。",
+      "LEGACY_TITLE": "旧 API 互換（Chat Completions）",
+      "LEGACY_DESC": "お使いのビルドに Responses の選択肢がない場合や、モデルが /v1/responses でエラーを返す場合はこちらを使います。アドレスとキーは同じです。",
+      "LEGACY_STEP_TITLE": "Chat Completions に切り替える",
+      "LEGACY_STEP_DESC": "上の手順の値の代わりに次の値を入力します。リクエストは /v1/chat/completions に送られます。",
+      "PROTOCOL_NOTE_CHAT": "{client} のこの接続は OpenAI Chat Completions（/v1/chat/completions）のみを送信するため、本ガイドはこのルートのままです。",
+      "PROTOCOL_NOTE_RESPONSES": "本ガイドでは {client} を OpenAI Responses API（/v1/responses）で設定します。"
     },
     "GENERATE_API_KEY": "APIキーを生成",
     "GENERATE_API_KEY_DESC": "APIキーを生成して始めましょう",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio は多数のプロバイダーを1つのUIで扱えます。{appName} を OpenAI プロバイダーとして追加し、モデルを個別のエントリとして読み込みます。",
       "STEP_1_TITLE": "Model Provider を開く",
       "STEP_1_DESC": "Settings を開き、Model Services、続いて + Add Provider に進みます。",
-      "STEP_2_TITLE": "OpenAI を選ぶ",
-      "STEP_2_DESC": "プロバイダー種別を OpenAI にします。名前、ホスト、キーを入力します。",
+      "STEP_2_TITLE": "OpenAI-Response を選ぶ",
+      "STEP_2_DESC": "プロバイダータイプを OpenAI-Response に設定します。リクエストは /v1/responses に送られます。ビルドによっては OpenAI Responses という名前です。名前、ホスト、キーを入力します。",
       "STEP_3_TITLE": "モデルを追加する",
       "STEP_3_DESC": "Models の下の Manage、次に Add Model をクリックします。{appName} のモデル ID を 1 行に 1 つずつ貼り付けます。",
       "TS_1_DESC": "Cherry Studio はバージョンのパスを自動で付加するため、ホストは /v1 を付けずに入力してください。アドレスをそのまま送信したい場合は、完全な URL を入力し、末尾を # で終わらせます。",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "{appName} のカタログにある正確なモデル ID を使用してください。コピー時に付いたプロバイダー接頭辞は削除し、ID に :free が付く場合はそのまま残します。",
       "GOTCHA_4": "\"models\" ブロックのないカスタムプロバイダーキーは読み込むモデルが 0 件になるため、プロバイダー自体が選択画面から消えます。",
       "FORMAT_TITLE": "2 つの設定形式",
-      "FORMAT_DESC": "現行の OpenCode ドキュメントは、providers ブロックとパッケージ @opencode/ai/providers/openai-compatible を使う opencode.jsonc を説明しています。古いビルドは、provider ブロックと @ai-sdk/openai-compatible を使う opencode.json を読み込みます。インストール済みのバージョンのドキュメントにある形式を使い、1 つのファイルに 2 つを混在させないでください。",
+      "FORMAT_DESC": "現行の OpenCode ドキュメントは、providers ブロックとパッケージ @opencode/ai/providers/openai-compatible/responses を使う opencode.jsonc を説明しています。古いビルドは、provider ブロックと @ai-sdk/openai を使う opencode.json を読み込みます。インストール済みのバージョンのドキュメントにある形式を使い、1 つのファイルに 2 つを混在させないでください。",
       "JSONC_TITLE": "現行形式：opencode.jsonc",
       "JSONC_DESC": "フィールド名は公式のプロバイダードキュメントに従っています。providers の下の package、settings.baseURL、env、models です。このサンプルは実際のキーでは実行していないため、お使いのバージョンのドキュメントと照らし合わせてください。",
       "JSONC_STEP_1_TITLE": "プロバイダーブロックを追加",
       "JSONC_STEP_1_DESC": "このブロックを opencode.jsonc にマージし、使いたいモデル ID をそれぞれ正確な名前で列挙します。",
       "JSONC_STEP_2_TITLE": "キーをエクスポートしてモデルを選ぶ",
-      "JSONC_STEP_2_DESC": "OpenCode を起動するシェルで、env に指定した名前の変数をエクスポートしてから、/models でモデルを選びます。"
+      "JSONC_STEP_2_DESC": "OpenCode を起動するシェルで、env に指定した名前の変数をエクスポートしてから、/models でモデルを選びます。",
+      "LEGACY_STEP_TITLE": "package を差し替える",
+      "LEGACY_STEP_DESC": "お使いの設定形式に合わせて package の行だけを変更します。Base URL、キー、モデルはそのままにします。"
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": ":free で終わるモデルは無料です。それ以外のモデルは残高を使います。",
       "H_SDKS": "公式 SDK を使う",
       "P_SDKS_1": "どの OpenAI SDK もそのまま使えます。ベースURLとキーを設定してください：",
+      "H_LEGACY": "旧 API 互換（Chat Completions）",
+      "P_LEGACY_1": "/v1/chat/completions 向けに書いたコードは、同じ Base URL とキーでそのまま動きます。Chat Completions にしか対応しないクライアントではこちらを使い、新しいコードは /v1/responses で書き始めてください。",
       "H_NEXT": "次のステップ",
       "P_NEXT_1": "連携のページには SillyTavern、JanitorAI、Claude Code、Cline を含む30以上のアプリの設定があります。チャットのページは組み込みのロールプレイクライアントを説明します。",
       "P_NEXT_2": "価格・割引・可用性の仕組みは次を参照：",

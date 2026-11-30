@@ -228,7 +228,8 @@
     },
     "CODE": {
       "READ_DOCS": "Baca Dokumen API Lengkap",
-      "NO_CODE_CHAT_LINK": "Buka obrolan"
+      "NO_CODE_CHAT_LINK": "Buka obrolan",
+      "LEGACY_CHAT_COMPLETIONS": "API lama: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini native",
       "MODELS_TITLE": "Model untuk dicoba dengan {app}",
       "MODELS_DESC": "Model terbaru dari katalog live. Tempel ID model apa pun ke klien.",
-      "AI_COPY_TITLE": "Kirim setup ini ke AI Anda",
+      "AI_COPY_TITLE": "Salin untuk penyiapan AI",
+      "AI_COPY_SUBTITLE": "Penyiapan sekali klik · Tempel ke AI Anda",
+      "AI_COPY_BADGE": "Penyiapan AI sekali klik",
       "AI_COPY_BUTTON": "Salin untuk AI Anda",
       "AI_COPY_DONE": "Tersalin",
       "AI_COPY_PREVIEW": "Pratinjau prompt",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "Dinyatakan lolos saat Anda melihat satu putaran penuh: model meminta tool, tool mengembalikan hasil, dan model menjawab berdasarkan hasil itu.",
       "TS_6_SYMPTOM": "429 atau pesan kuota",
       "TS_6_CHECK": "Periksa saldo pada key tersebut, konkurensi Anda, dan header Retry-After di respons.",
-      "TS_6_FIX": "Coba lagi setelah waktu yang diberikan server dan pertahankan alamat yang sama. Jangan beralih ke model yang tidak boleh dipakai oleh key tersebut."
+      "TS_6_FIX": "Coba lagi setelah waktu yang diberikan server dan pertahankan alamat yang sama. Jangan beralih ke model yang tidak boleh dipakai oleh key tersebut.",
+      "LEGACY_TITLE": "API lama (Chat Completions)",
+      "LEGACY_DESC": "Gunakan ini jika versi Anda tidak punya opsi Responses, atau jika sebuah model mengembalikan galat di /v1/responses. Alamat dan kunci tetap sama.",
+      "LEGACY_STEP_TITLE": "Beralih ke Chat Completions",
+      "LEGACY_STEP_DESC": "Masukkan nilai berikut sebagai pengganti nilai pada langkah di atas. Permintaan kemudian dikirim ke /v1/chat/completions.",
+      "PROTOCOL_NOTE_CHAT": "{client} hanya mengirim OpenAI Chat Completions (/v1/chat/completions) pada koneksi ini, jadi panduan tetap memakai rute tersebut.",
+      "PROTOCOL_NOTE_RESPONSES": "Panduan ini menyiapkan {client} dengan OpenAI Responses API (/v1/responses)."
     },
     "GENERATE_API_KEY": "Buat Kunci API",
     "GENERATE_API_KEY_DESC": "Buat kunci API untuk memulai",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio mendukung banyak penyedia dalam satu UI. Tambahkan {appName} sebagai penyedia OpenAI dan muat model sebagai entri terpisah.",
       "STEP_1_TITLE": "Buka Model Provider",
       "STEP_1_DESC": "Buka Settings, lalu Model Services, kemudian + Add Provider.",
-      "STEP_2_TITLE": "Pilih OpenAI",
-      "STEP_2_DESC": "Setel tipe penyedia ke OpenAI. Isi nama, host, dan kunci.",
+      "STEP_2_TITLE": "Pilih OpenAI-Response",
+      "STEP_2_DESC": "Atur jenis penyedia ke OpenAI-Response, yang mengirim permintaan ke /v1/responses. Beberapa versi menamainya OpenAI Responses. Isi nama, host, dan kunci.",
       "STEP_3_TITLE": "Tambahkan model",
       "STEP_3_DESC": "Klik Manage di bawah Models, lalu Add Model. Tempel ID model {appName}, satu per baris.",
       "TS_1_DESC": "Cherry Studio menambahkan jalur versi sendiri, jadi masukkan host tanpa /v1. Untuk mengirim alamat apa adanya, ketik URL lengkap dan akhiri dengan #.",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "Gunakan id model yang persis dari katalog {appName}. Hapus awalan penyedia yang ikut tersalin, dan pertahankan akhiran :free bila id memilikinya.",
       "GOTCHA_4": "Kunci penyedia khusus tanpa blok \"models\" memuat nol model, sehingga penyedia hilang sepenuhnya dari pemilih.",
       "FORMAT_TITLE": "Dua format konfigurasi",
-      "FORMAT_DESC": "Dokumentasi OpenCode saat ini menjelaskan opencode.jsonc dengan blok providers dan paket @opencode/ai/providers/openai-compatible. Build yang lebih lama membaca opencode.json dengan blok provider dan @ai-sdk/openai-compatible. Gunakan format yang didokumentasikan versi terinstal Anda dan jangan mencampur keduanya dalam satu berkas.",
+      "FORMAT_DESC": "Dokumentasi OpenCode saat ini menjelaskan opencode.jsonc dengan blok providers dan paket @opencode/ai/providers/openai-compatible/responses. Build yang lebih lama membaca opencode.json dengan blok provider dan @ai-sdk/openai. Gunakan format yang didokumentasikan versi terinstal Anda dan jangan mencampur keduanya dalam satu berkas.",
       "JSONC_TITLE": "Format saat ini: opencode.jsonc",
       "JSONC_DESC": "Nama kolom mengikuti dokumentasi penyedia resmi: package, settings.baseURL, env, dan models di bawah providers. Contoh ini belum dijalankan dengan key asli, jadi bandingkan dengan dokumentasi untuk versi Anda.",
       "JSONC_STEP_1_TITLE": "Tambahkan blok penyedia",
       "JSONC_STEP_1_DESC": "Gabungkan blok ini ke opencode.jsonc dan cantumkan setiap ID model yang Anda inginkan dengan nama persisnya.",
       "JSONC_STEP_2_TITLE": "Ekspor key dan pilih model",
-      "JSONC_STEP_2_DESC": "Ekspor variabel yang disebut di env pada shell yang menjalankan OpenCode, lalu pilih model dengan /models."
+      "JSONC_STEP_2_DESC": "Ekspor variabel yang disebut di env pada shell yang menjalankan OpenCode, lalu pilih model dengan /models.",
+      "LEGACY_STEP_TITLE": "Ganti package",
+      "LEGACY_STEP_DESC": "Ubah hanya baris package untuk format konfigurasi Anda. Biarkan Base URL, kunci, dan model apa adanya."
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": "Model berakhiran :free tidak berbiaya. Model lain memakai saldo Anda.",
       "H_SDKS": "Menggunakan SDK resmi",
       "P_SDKS_1": "SDK OpenAI mana pun berfungsi tanpa perubahan. Setel base URL dan kuncinya:",
+      "H_LEGACY": "API lama (Chat Completions)",
+      "P_LEGACY_1": "Kode yang ditulis untuk /v1/chat/completions tetap berjalan dengan Base URL dan kunci yang sama. Pakai untuk klien yang hanya mendukung Chat Completions, dan tulis kode baru dengan /v1/responses.",
       "H_NEXT": "Langkah berikutnya",
       "P_NEXT_1": "Integrasi memuat penyiapan untuk 30+ aplikasi termasuk SillyTavern, JanitorAI, Claude Code, dan Cline. Chat mendokumentasikan klien roleplay bawaan.",
       "P_NEXT_2": "Untuk memahami harga, diskon, dan ketersediaan, baca",

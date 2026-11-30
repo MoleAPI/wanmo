@@ -228,7 +228,8 @@
     },
     "CODE": {
       "READ_DOCS": "पूर्ण API दस्तावेज़ पढ़ें",
-      "NO_CODE_CHAT_LINK": "चैट खोलें"
+      "NO_CODE_CHAT_LINK": "चैट खोलें",
+      "LEGACY_CHAT_COMPLETIONS": "पुराना API: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini नेटिव",
       "MODELS_TITLE": "{app} के साथ आज़माने लायक मॉडल",
       "MODELS_DESC": "लाइव कैटलॉग के हाल के मॉडल। कोई भी मॉडल ID क्लाइंट में पेस्ट करें।",
-      "AI_COPY_TITLE": "यह सेटअप अपने AI को भेजें",
+      "AI_COPY_TITLE": "AI सेटअप के लिए कॉपी करें",
+      "AI_COPY_SUBTITLE": "एक क्लिक में सेटअप · अपने AI में पेस्ट करें",
+      "AI_COPY_BADGE": "एक क्लिक में AI सेटअप",
       "AI_COPY_BUTTON": "अपने AI के लिए कॉपी करें",
       "AI_COPY_DONE": "कॉपी हो गया",
       "AI_COPY_PREVIEW": "प्रॉम्प्ट का पूर्वावलोकन",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "यह तब पास होता है जब आपको एक पूरा दौर दिखे: मॉडल टूल का अनुरोध करता है, टूल नतीजा लौटाता है, और मॉडल उसी नतीजे से जवाब देता है।",
       "TS_6_SYMPTOM": "429 या कोटा संदेश",
       "TS_6_CHECK": "उस key का बैलेंस, अपनी कॉन्करेंसी और रिस्पॉन्स में Retry-After हेडर जाँचें।",
-      "TS_6_FIX": "सर्वर के बताए समय के बाद दोबारा कोशिश करें और पता वही रखें। ऐसे मॉडल पर स्विच न करें जिसे इस्तेमाल करने की अनुमति key को नहीं है।"
+      "TS_6_FIX": "सर्वर के बताए समय के बाद दोबारा कोशिश करें और पता वही रखें। ऐसे मॉडल पर स्विच न करें जिसे इस्तेमाल करने की अनुमति key को नहीं है।",
+      "LEGACY_TITLE": "पुराना API (Chat Completions)",
+      "LEGACY_DESC": "जब आपके बिल्ड में Responses विकल्प न हो, या कोई मॉडल /v1/responses पर त्रुटि लौटाए, तब इसका उपयोग करें। पता और कुंजी वही रहते हैं।",
+      "LEGACY_STEP_TITLE": "Chat Completions पर जाएँ",
+      "LEGACY_STEP_DESC": "ऊपर के चरणों के मानों की जगह ये मान दर्ज करें। इसके बाद अनुरोध /v1/chat/completions पर जाते हैं।",
+      "PROTOCOL_NOTE_CHAT": "{client} इस कनेक्शन पर केवल OpenAI Chat Completions (/v1/chat/completions) भेजता है, इसलिए यह गाइड उसी रूट पर रहती है।",
+      "PROTOCOL_NOTE_RESPONSES": "यह गाइड {client} को OpenAI Responses API (/v1/responses) पर सेट करती है।"
     },
     "GENERATE_API_KEY": "API key बनाएं",
     "GENERATE_API_KEY_DESC": "शुरू करने के लिए एक API key बनाएं",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio एक ही इंटरफ़ेस में कई प्रदाताओं का समर्थन करता है। {appName} को OpenAI प्रदाता के रूप में जोड़ें और मॉडल अलग-अलग प्रविष्टियों के रूप में लोड करें।",
       "STEP_1_TITLE": "Model Provider खोलें",
       "STEP_1_DESC": "Settings पर जाएँ, फिर Model Services, और उसके बाद + Add Provider चुनें।",
-      "STEP_2_TITLE": "OpenAI चुनें",
-      "STEP_2_DESC": "प्रदाता का प्रकार OpenAI रखें। नाम, होस्ट और कुंजी भरें।",
+      "STEP_2_TITLE": "OpenAI-Response चुनें",
+      "STEP_2_DESC": "प्रदाता प्रकार को OpenAI-Response पर सेट करें, यह अनुरोध /v1/responses पर भेजता है। कुछ बिल्ड में इसका नाम OpenAI Responses है। नाम, होस्ट और कुंजी भरें।",
       "STEP_3_TITLE": "मॉडल जोड़ें",
       "STEP_3_DESC": "Models के तहत Manage पर क्लिक करें, फिर Add Model। {appName} मॉडल आईडी एक प्रति पंक्ति पेस्ट करें।",
       "TS_1_DESC": "Cherry Studio संस्करण पथ खुद जोड़ लेता है, इसलिए होस्ट को /v1 के बिना दर्ज करें। किसी पते को हूबहू भेजना हो तो पूरा URL टाइप करें और उसके अंत में # लगाएँ।",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "{appName} कैटलॉग की सटीक मॉडल id इस्तेमाल करें। कॉपी-पेस्ट से जुड़ा कोई प्रोवाइडर उपसर्ग हटा दें, और जहाँ id में :free हो वहाँ उसे बनाए रखें।",
       "GOTCHA_4": "\"models\" ब्लॉक के बिना कस्टम प्रोवाइडर की शून्य मॉडल लोड करती है, इसलिए प्रोवाइडर चयनकर्ता से पूरी तरह गायब हो जाता है।",
       "FORMAT_TITLE": "दो कॉन्फ़िग फ़ॉर्मैट",
-      "FORMAT_DESC": "मौजूदा OpenCode डॉक्यूमेंटेशन opencode.jsonc का वर्णन करता है जिसमें providers ब्लॉक और @opencode/ai/providers/openai-compatible पैकेज है। पुराने बिल्ड opencode.json पढ़ते हैं जिसमें provider ब्लॉक और @ai-sdk/openai-compatible है। वही फ़ॉर्मैट इस्तेमाल करें जो आपके इंस्टॉल किए गए वर्ज़न के डॉक्यूमेंटेशन में है, और दोनों को एक फ़ाइल में न मिलाएँ।",
+      "FORMAT_DESC": "मौजूदा OpenCode डॉक्यूमेंटेशन opencode.jsonc का वर्णन करता है जिसमें providers ब्लॉक और @opencode/ai/providers/openai-compatible/responses पैकेज है। पुराने बिल्ड opencode.json पढ़ते हैं जिसमें provider ब्लॉक और @ai-sdk/openai है। वही फ़ॉर्मैट इस्तेमाल करें जो आपके इंस्टॉल किए गए वर्ज़न के डॉक्यूमेंटेशन में है, और दोनों को एक फ़ाइल में न मिलाएँ।",
       "JSONC_TITLE": "मौजूदा फ़ॉर्मैट: opencode.jsonc",
       "JSONC_DESC": "फ़ील्ड नाम आधिकारिक प्रोवाइडर डॉक्यूमेंटेशन के अनुसार हैं: providers के नीचे package, settings.baseURL, env और models। यह नमूना असली key के साथ नहीं चलाया गया है, इसलिए इसकी तुलना अपने वर्ज़न के डॉक्यूमेंटेशन से करें।",
       "JSONC_STEP_1_TITLE": "प्रोवाइडर ब्लॉक जोड़ें",
       "JSONC_STEP_1_DESC": "इस ब्लॉक को opencode.jsonc में मर्ज करें और जो भी मॉडल ID चाहिए उसे उसके सटीक नाम से सूचीबद्ध करें।",
       "JSONC_STEP_2_TITLE": "Key export करें और मॉडल चुनें",
-      "JSONC_STEP_2_DESC": "env में बताए गए वेरिएबल को उस शेल में export करें जो OpenCode शुरू करता है, फिर /models से मॉडल चुनें।"
+      "JSONC_STEP_2_DESC": "env में बताए गए वेरिएबल को उस शेल में export करें जो OpenCode शुरू करता है, फिर /models से मॉडल चुनें।",
+      "LEGACY_STEP_TITLE": "package बदलें",
+      "LEGACY_STEP_DESC": "अपने कॉन्फ़िगरेशन प्रारूप के लिए केवल package वाली पंक्ति बदलें। Base URL, कुंजी और मॉडल वैसे ही रहने दें।"
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": ":free पर खत्म होने वाले मॉडल मुफ़्त हैं। बाकी हर मॉडल आपका बैलेंस खर्च करता है।",
       "H_SDKS": "आधिकारिक SDK का उपयोग करें",
       "P_SDKS_1": "कोई भी OpenAI SDK बिना बदलाव के चलता है। बस बेस URL और कुंजी सेट करें:",
+      "H_LEGACY": "पुराना API (Chat Completions)",
+      "P_LEGACY_1": "/v1/chat/completions के लिए लिखा गया कोड उसी Base URL और कुंजी के साथ चलता रहता है। जो क्लाइंट केवल Chat Completions समझते हैं उनमें इसे इस्तेमाल करें, और नया कोड /v1/responses पर लिखें।",
       "H_NEXT": "अगले कदम",
       "P_NEXT_1": "एकीकरण पेज पर 30 से ज़्यादा ऐप का सेटअप है, जिनमें SillyTavern, JanitorAI, Claude Code और Cline शामिल हैं। चैट पेज अंतर्निर्मित रोलप्ले क्लाइंट के बारे में बताता है।",
       "P_NEXT_2": "कीमतें, छूट और उपलब्धता कैसे काम करती हैं, पढ़ें",

@@ -15,6 +15,7 @@ import {
   guideAddressText,
   guideClientLabel,
   guideProtocol,
+  guideProtocolNoteKey,
   setupPromptValues,
 } from "./setup-prompt";
 
@@ -91,6 +92,10 @@ const SHARED_KEYS = [
   "MODELS_TITLE",
   "MODELS_DESC",
   "AI_COPY_TITLE",
+  "AI_COPY_SUBTITLE",
+  "AI_COPY_BADGE",
+  "PROTOCOL_NOTE_CHAT",
+  "PROTOCOL_NOTE_RESPONSES",
   "AI_COPY_BUTTON",
   "AI_COPY_DONE",
   "AI_COPY_PREVIEW",
@@ -133,7 +138,10 @@ describe("wave-2 client guides", () => {
   test("P0 and P1 guides state what they were checked against", () => {
     for (const slug of WAVE2) {
       const g = guide(slug);
-      expect(g.verification?.reviewed).toBe("2026-11-29");
+      // Pi was re-read for the Responses pass (wave-4 section 1.3).
+      expect(g.verification?.reviewed).toBe(
+        slug === "pi" ? "2026-11-30" : "2026-11-29",
+      );
       expect(g.verification?.sources.length).toBeGreaterThan(0);
       for (const source of g.verification?.sources ?? [])
         expect(source.url).toStartWith("https://");
@@ -236,14 +244,14 @@ describe("corrected guides", () => {
 
   test("OpenCode shows the current jsonc format apart from the legacy one", () => {
     const oc = guide("opencode");
-    expect(stepCode(oc.steps)).toContain('"npm": "@ai-sdk/openai-compatible"');
+    expect(stepCode(oc.steps)).toContain('"npm": "@ai-sdk/openai"');
     const current = stepCode(oc.sections?.[0].steps ?? []);
     expect(oc.sections?.[0].id).toBe("opencode-jsonc");
     expect(current).toContain(
-      '"package": "@opencode/ai/providers/openai-compatible"',
+      '"package": "@opencode/ai/providers/openai-compatible/responses"',
     );
     expect(current).toContain(`"baseURL": "${env.apiUrl}/v1"`);
-    expect(current).not.toContain("@ai-sdk/openai-compatible");
+    expect(current).not.toContain("@ai-sdk/");
     expect(oc.notice?.type).toBe("info");
   });
 
@@ -293,7 +301,7 @@ describe("corrected guides", () => {
       { label: "OPENAI_HOST", value: env.apiUrl },
       { label: "OPENAI_BASE_PATH", value: "v1/chat/completions" },
     ]);
-    expect(allCode(guide("pi"))).toContain('"api": "openai-completions"');
+    expect(allCode(guide("pi"))).toContain('"api": "openai-responses"');
     expect(guideAddressText(guide("amp"))).toBe(
       `OpenAI-type route: ${env.apiUrl}/v1; Anthropic-type route: ${env.apiUrl}`,
     );
@@ -312,6 +320,176 @@ describe("corrected guides", () => {
     expect(guideProtocol({ chatCompletions: true, messages: true })).toBe(
       "OpenAI Chat Completions",
     );
+    // Responses wins only when the guide says its steps configure it.
+    const both = { chatCompletions: true, responses: true };
+    expect(guideProtocol(both)).toBe("OpenAI Chat Completions");
+    expect(guideProtocol(both, true)).toBe("OpenAI Responses");
+    expect(guideProtocol({ chatCompletions: true }, true)).toBe(
+      "OpenAI Chat Completions",
+    );
+  });
+});
+
+/*
+ * Wave-4 section 1.3: which OpenAI route each guide configures. Responses goes
+ * first only where the client documents a Responses mode for a custom base
+ * URL; a client whose connection sends Chat Completions only stays there and
+ * says why in one line; native protocols are left alone.
+ */
+describe("protocol audit: Responses first, by what each client speaks", () => {
+  const RESPONSES_FIRST = ["cherry-studio", "opencode", "pi"];
+  const CHAT_ONLY = ["sillytavern", "janitor-ai", "cline", "roo-code"];
+  const legacy = (g: SetupGuide) =>
+    g.sections?.find((s) => s.id === "legacy-chat-completions");
+  const en = load("en");
+  const zh = load("zh-CN");
+
+  test("the two lists are exactly the flagged guides", () => {
+    const flagged = (key: "responsesFirst" | "chatCompletionsOnly") =>
+      SETUP_GUIDES.filter((g) => g[key])
+        .map((g) => g.slug)
+        .sort();
+    expect(flagged("responsesFirst")).toEqual([...RESPONSES_FIRST].sort());
+    expect(flagged("chatCompletionsOnly")).toEqual([...CHAT_ONLY].sort());
+  });
+
+  test("a Responses-first guide lists both routes and reports Responses", () => {
+    for (const slug of RESPONSES_FIRST) {
+      const g = guide(slug);
+      expect([slug, g.compatibility.responses]).toEqual([slug, true]);
+      expect([slug, g.compatibility.chatCompletions]).toEqual([slug, true]);
+      expect([slug, g.chatCompletionsOnly]).toEqual([slug, undefined]);
+      expect(guideProtocol(g.compatibility, g.responsesFirst)).toBe(
+        "OpenAI Responses",
+      );
+      expect(guideProtocolNoteKey(g)).toBe(
+        "DOCS.SETUP_GUIDE.PROTOCOL_NOTE_RESPONSES",
+      );
+      expect(
+        setupPromptValues(g, "en", slug, "https://wanmo.ai").protocol,
+      ).toBe("OpenAI Responses");
+      // Checked against a source, and the base address is unchanged.
+      expect(g.verification?.sources.length).toBeGreaterThan(0);
+      expect(g.baseUrl).toBe(`${env.apiUrl}/v1`);
+    }
+  });
+
+  test("Codex stays a Responses-only provider", () => {
+    const codex = guide("codex");
+    expect(codex.steps[1].code?.value).toContain('wire_api = "responses"');
+    expect(guideProtocol(codex.compatibility)).toBe("OpenAI Responses");
+    expect(guideProtocolNoteKey(codex)).toBe(
+      "DOCS.SETUP_GUIDE.PROTOCOL_NOTE_RESPONSES",
+    );
+    expect(legacy(codex)).toBeUndefined();
+    expect(allCode(codex)).not.toContain("chat/completions");
+  });
+
+  test("OpenCode: Responses packages in the steps, chat packages as legacy", () => {
+    const oc = guide("opencode");
+    expect(stepCode(oc.steps)).not.toContain("openai-compatible");
+    const fallback = stepCode(legacy(oc)?.steps ?? []);
+    expect(fallback).toContain('"npm": "@ai-sdk/openai-compatible"');
+    expect(fallback).toContain(
+      '"package": "@opencode/ai/providers/openai-compatible"\n',
+    );
+    expect(fallback).toContain("/v1/chat/completions");
+    expect(fallback).not.toContain("/responses");
+    expect(oc.sections?.map((s) => s.id)).toEqual([
+      "opencode-jsonc",
+      "legacy-chat-completions",
+    ]);
+  });
+
+  test("Cherry Studio: OpenAI-Response first, classic OpenAI as legacy", () => {
+    const cherry = guide("cherry-studio");
+    expect(stepCode(cherry.steps)).toContain("Provider Type: OpenAI-Response");
+    const fallback = stepCode(legacy(cherry)?.steps ?? []);
+    expect(fallback).toContain("Provider Type: OpenAI\n");
+    expect(fallback).toContain(`API Host: ${env.apiUrl}/v1`);
+    expect(lookup(en, "DOCS.CHERRY_STUDIO.STEP_2_DESC")).toContain(
+      "/v1/responses",
+    );
+  });
+
+  test("Pi: the sample uses openai-responses, the chat adapter stays listed", () => {
+    const pi = stepCode(guide("pi").steps);
+    expect(pi).toContain('"api": "openai-responses"');
+    expect(pi.indexOf("Responses (api: openai-responses)")).toBeLessThan(
+      pi.indexOf("Chat Completions (api: openai-completions)"),
+    );
+    expect(pi).toContain(
+      `Gemini native:                              ${env.apiUrl}/v1beta`,
+    );
+  });
+
+  test("native protocols are untouched", () => {
+    const cc = guide("claude-code");
+    expect(cc.baseUrl).toBe(env.apiUrl);
+    expect(guideProtocol(cc.compatibility, cc.responsesFirst)).toBe(
+      "Anthropic Messages",
+    );
+    expect(cc.agentConfig?.value).not.toContain("/v1");
+    const gemini = guide("gemini-cli");
+    expect(gemini.baseUrl).toBe(env.apiUrl);
+    expect(allCode(gemini)).toContain("GOOGLE_GEMINI_BASE_URL");
+    expect(guideProtocol(gemini.compatibility, gemini.responsesFirst)).toBe(
+      "Gemini native",
+    );
+    for (const g of [cc, gemini]) {
+      expect(g.compatibility.responses).toBeUndefined();
+      expect(guideProtocolNoteKey(g)).toBeNull();
+      expect(allCode(g)).not.toContain("/v1/responses");
+    }
+  });
+
+  test("Chat-Completions-only clients stay there and say why", () => {
+    for (const slug of CHAT_ONLY) {
+      const g = guide(slug);
+      expect([slug, g.compatibility.chatCompletions]).toEqual([slug, true]);
+      expect([slug, g.compatibility.responses]).toEqual([slug, undefined]);
+      expect([slug, g.responsesFirst]).toEqual([slug, undefined]);
+      expect(guideProtocol(g.compatibility, g.responsesFirst)).toBe(
+        "OpenAI Chat Completions",
+      );
+      expect(guideProtocolNoteKey(g)).toBe(
+        "DOCS.SETUP_GUIDE.PROTOCOL_NOTE_CHAT",
+      );
+      expect(allCode(g)).not.toContain("/responses");
+      expect(allCode(g)).not.toContain("openai-responses");
+      expect(legacy(g)).toBeUndefined();
+    }
+    expect(guideAddressText(guide("janitor-ai"))).toBe(
+      `${env.apiUrl}/v1/chat/completions`,
+    );
+    for (const tree of [en, zh]) {
+      const note = String(lookup(tree, "DOCS.SETUP_GUIDE.PROTOCOL_NOTE_CHAT"));
+      expect(note).toContain("/v1/chat/completions");
+      expect(note).toContain("{client}");
+      // One sentence, scoped to the connection the guide configures.
+      expect(note.match(/[.。]/g)?.length).toBe(1);
+    }
+  });
+
+  test("no other guide was moved off its route or given a claim", () => {
+    const touched = new Set([...RESPONSES_FIRST, ...CHAT_ONLY, "codex"]);
+    for (const g of SETUP_GUIDES) {
+      if (touched.has(g.slug) || g.customComponent) continue;
+      expect([g.slug, guideProtocolNoteKey(g)]).toEqual([g.slug, null]);
+      expect([g.slug, allCode(g).includes("/v1/responses")]).toEqual([
+        g.slug,
+        false,
+      ]);
+    }
+    // RisuAI and Chub stay on Chat Completions without an "only" claim:
+    // RisuAI has a Responses format of its own, Chub is unverified.
+    for (const slug of ["risuai", "chub"]) {
+      const g = guide(slug);
+      expect(g.chatCompletionsOnly).toBeUndefined();
+      expect(guideProtocol(g.compatibility, g.responsesFirst)).toBe(
+        "OpenAI Chat Completions",
+      );
+    }
   });
 });
 

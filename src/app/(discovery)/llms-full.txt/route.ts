@@ -4,6 +4,7 @@ import { routing, type Pathname } from "@/i18n/routing";
 import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
+import { protocolRuleLines } from "@/lib/seo/client-setup";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
 import {
   mcpDiscoveryLines,
@@ -31,6 +32,10 @@ export async function GET(request: Request) {
     `# ${env.appName} full discovery index`,
     "",
     `> Quick reference: ${siteOrigin}/llms.txt`,
+    "",
+    "## API Protocols",
+    "",
+    ...protocolRuleLines(env.apiUrl),
     "",
     "## Models",
     "",

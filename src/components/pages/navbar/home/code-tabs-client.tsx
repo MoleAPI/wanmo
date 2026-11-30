@@ -12,6 +12,8 @@ export type CodeTabItem = {
   filename: string;
   code: string;
   html: string;
+  /** Chat Completions form of the same call, shown collapsed under it. */
+  legacy?: { code: string; html: string };
 };
 
 export function CodeTabsClient(props: {
@@ -94,6 +96,38 @@ export function CodeTabsClient(props: {
               className="overflow-x-auto p-5 sm:p-6 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed md:[&_pre]:text-sm"
               dangerouslySetInnerHTML={{ __html: activeTab.html }}
             />
+
+            {/* Keyed by tab, so switching tabs closes it again. */}
+            {activeTab.legacy ? (
+              <details
+                key={activeTab.id}
+                className="group border-border border-t"
+              >
+                <summary className="text-muted-foreground hover:text-foreground flex h-11 cursor-pointer list-none items-center gap-1.5 px-4 text-sm transition-colors [&::-webkit-details-marker]:hidden">
+                  <Icon
+                    name="chevron-right"
+                    className="size-4 shrink-0 transition-transform group-open:rotate-90"
+                  />
+                  <span className="min-w-0 truncate">
+                    {t("HOME.CODE.LEGACY_CHAT_COMPLETIONS")}
+                  </span>
+                </summary>
+                <div className="border-border flex items-center justify-between gap-3 border-t bg-(--mx-bar) px-4 py-2">
+                  <span className="text-muted-foreground min-w-0 truncate font-mono text-sm">
+                    /v1/chat/completions
+                  </span>
+                  <CopyButton
+                    text={activeTab.legacy.code}
+                    label={t("COMMON.COPY")}
+                    className="shrink-0"
+                  />
+                </div>
+                <div
+                  className="overflow-x-auto p-5 sm:p-6 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed md:[&_pre]:text-sm"
+                  dangerouslySetInnerHTML={{ __html: activeTab.legacy.html }}
+                />
+              </details>
+            ) : null}
           </>
         )}
       </div>

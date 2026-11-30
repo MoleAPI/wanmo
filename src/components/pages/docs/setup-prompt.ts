@@ -1,21 +1,43 @@
 import { localeUrl } from "@/i18n/navigation";
 import type { Pathname } from "@/i18n/routing";
-import { APP_VALUES } from "@/lib/config/constants";
+import { APP_VALUES, type TranslationKey } from "@/lib/config/constants";
 import type { Locale } from "next-intl";
 import type { SetupCompatibility, SetupGuide } from "./setup-guides";
 
 /**
  * The protocol a guide's steps configure. Chat Completions wins when a client
- * offers several, because that is the route every multi-protocol guide here
- * walks through; single-protocol clients (Claude Code, Codex, Gemini CLI)
- * report their own.
+ * offers several, because that is the route most multi-protocol guides here
+ * walk through; a guide marked `responsesFirst` walks through Responses, and
+ * single-protocol clients (Claude Code, Codex, Gemini CLI) report their own.
  */
-export function guideProtocol(compat: SetupCompatibility): string {
+export function guideProtocol(
+  compat: SetupCompatibility,
+  responsesFirst = false,
+): string {
+  if (responsesFirst && compat.responses) return "OpenAI Responses";
   if (compat.chatCompletions) return "OpenAI Chat Completions";
   if (compat.responses) return "OpenAI Responses";
   if (compat.messages) return "Anthropic Messages";
   if (compat.gemini) return "Gemini native";
   return "OpenAI Chat Completions";
+}
+
+/**
+ * The one line under a guide's compatibility badges that says which OpenAI
+ * route its steps use and why. Native-protocol guides (Anthropic Messages,
+ * Gemini) and guides nobody has checked for a Responses mode get none.
+ */
+export function guideProtocolNoteKey(
+  guide: Pick<
+    SetupGuide,
+    "compatibility" | "responsesFirst" | "chatCompletionsOnly"
+  >,
+): TranslationKey | null {
+  if (guide.chatCompletionsOnly) return "DOCS.SETUP_GUIDE.PROTOCOL_NOTE_CHAT";
+  return guideProtocol(guide.compatibility, guide.responsesFirst) ===
+    "OpenAI Responses"
+    ? "DOCS.SETUP_GUIDE.PROTOCOL_NOTE_RESPONSES"
+    : null;
 }
 
 /**
@@ -65,7 +87,7 @@ export function setupPromptValues(
   return {
     ...APP_VALUES,
     client: guideClientLabel(clientName, guide.verification?.version),
-    protocol: guideProtocol(guide.compatibility),
+    protocol: guideProtocol(guide.compatibility, guide.responsesFirst),
     address: guideAddressText(guide),
     modelsUrl: page("/models"),
     guideUrl: page(guide.href),

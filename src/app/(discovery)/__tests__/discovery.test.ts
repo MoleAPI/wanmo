@@ -330,7 +330,11 @@ test("llms.txt opens with the agent Quick Connect protocol rules", async () => {
   expect(quick).toBeLessThan(body.indexOf("## Questions & Answers"));
   const section = body.slice(quick, body.indexOf("## Routing"));
   expect(section).toContain(
-    `OpenAI-compatible (\`/v1/chat/completions\`, \`/v1/responses\`, \`/v1/images/generations\`, \`/v1/audio/*\`, \`/v1/embeddings\`): base URL \`${env.apiUrl}/v1\`, header \`Authorization: Bearer $WANMO_API_KEY\``,
+    `OpenAI-compatible (\`/v1/responses\`, \`/v1/chat/completions\`, \`/v1/images/generations\`, \`/v1/audio/*\`, \`/v1/embeddings\`): base URL \`${env.apiUrl}/v1\`, header \`Authorization: Bearer $WANMO_API_KEY\``,
+  );
+  // Responses first for OpenAI SDK code, Chat Completions kept for the rest.
+  expect(section).toContain(
+    "use `POST /v1/responses` first. `/v1/chat/completions` remains supported for legacy clients",
   );
   expect(section).toContain(
     `Anthropic Messages native (\`/v1/messages\`): base URL \`${env.apiUrl}\` (root host, do NOT append \`/v1\`), header \`x-api-key: $WANMO_API_KEY\``,
@@ -354,6 +358,23 @@ test("llms.txt opens with the agent Quick Connect protocol rules", async () => {
   expect(
     body.split("## Featured Models")[1].match(/^- \[.+$/gm) ?? [],
   ).toHaveLength(20);
+});
+
+test("llms-full.txt repeats the protocol rules: Responses first, natives untouched", async () => {
+  mockCatalog();
+  const full = await (await llmsFull(new Request(origin))).text();
+  const section = full.slice(
+    full.indexOf("## API Protocols"),
+    full.indexOf("## Models"),
+  );
+  expect(section).toContain("use `POST /v1/responses` first");
+  expect(section).toContain(
+    "`/v1/chat/completions` remains supported for legacy clients",
+  );
+  expect(section).toContain(
+    `Anthropic Messages native (\`/v1/messages\`): base URL \`${env.apiUrl}\` (root host, do NOT append \`/v1\`)`,
+  );
+  expect(section).toContain("`/v1beta/models/{model}:generateContent`");
 });
 
 test("llms-full.txt includes all public model IDs, documentation and blogs", async () => {

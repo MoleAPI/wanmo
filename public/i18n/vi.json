@@ -206,7 +206,8 @@
     },
     "CODE": {
       "READ_DOCS": "Đọc toàn bộ tài liệu API",
-      "NO_CODE_CHAT_LINK": "Mở trò chuyện"
+      "NO_CODE_CHAT_LINK": "Mở trò chuyện",
+      "LEGACY_CHAT_COMPLETIONS": "API cũ: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini gốc",
       "MODELS_TITLE": "Mô hình nên thử với {app}",
       "MODELS_DESC": "Các mô hình gần đây từ danh mục trực tiếp. Dán bất kỳ ID mô hình nào vào ứng dụng khách.",
-      "AI_COPY_TITLE": "Gửi phần cài đặt này cho AI của bạn",
+      "AI_COPY_TITLE": "Sao chép để AI cài đặt",
+      "AI_COPY_SUBTITLE": "Cài đặt một chạm · Dán vào AI của bạn",
+      "AI_COPY_BADGE": "AI cài đặt một chạm",
       "AI_COPY_BUTTON": "Sao chép cho AI",
       "AI_COPY_DONE": "Đã sao chép",
       "AI_COPY_PREVIEW": "Xem trước prompt",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "Được coi là đạt khi bạn thấy trọn một vòng: mô hình yêu cầu công cụ, công cụ trả về kết quả, và mô hình trả lời dựa trên kết quả đó.",
       "TS_6_SYMPTOM": "429 hoặc thông báo về hạn mức",
       "TS_6_CHECK": "Kiểm tra số dư của key đó, số yêu cầu đồng thời của bạn và header Retry-After trong phản hồi.",
-      "TS_6_FIX": "Thử lại sau khoảng thời gian máy chủ đưa ra và giữ nguyên địa chỉ. Đừng chuyển sang mô hình mà key không được phép dùng."
+      "TS_6_FIX": "Thử lại sau khoảng thời gian máy chủ đưa ra và giữ nguyên địa chỉ. Đừng chuyển sang mô hình mà key không được phép dùng.",
+      "LEGACY_TITLE": "API cũ (Chat Completions)",
+      "LEGACY_DESC": "Dùng phần này khi bản của bạn không có tùy chọn Responses hoặc một mô hình trả về lỗi trên /v1/responses. Địa chỉ và khóa giữ nguyên.",
+      "LEGACY_STEP_TITLE": "Chuyển sang Chat Completions",
+      "LEGACY_STEP_DESC": "Nhập các giá trị này thay cho các giá trị ở những bước trên. Yêu cầu sẽ được gửi tới /v1/chat/completions.",
+      "PROTOCOL_NOTE_CHAT": "{client} chỉ gửi OpenAI Chat Completions (/v1/chat/completions) trên kết nối này, vì vậy hướng dẫn giữ nguyên tuyến đó.",
+      "PROTOCOL_NOTE_RESPONSES": "Hướng dẫn này thiết lập {client} với OpenAI Responses API (/v1/responses)."
     },
     "GENERATE_API_KEY": "Tạo API Key",
     "GENERATE_API_KEY_DESC": "Tạo API key để bắt đầu",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio hỗ trợ nhiều nhà cung cấp trong cùng một giao diện. Thêm {appName} làm nhà cung cấp OpenAI và tải các mô hình dưới dạng mục riêng.",
       "STEP_1_TITLE": "Mở Model Provider",
       "STEP_1_DESC": "Vào Settings, rồi Model Services, sau đó chọn + Add Provider.",
-      "STEP_2_TITLE": "Chọn OpenAI",
-      "STEP_2_DESC": "Đặt kiểu nhà cung cấp là OpenAI. Điền tên, máy chủ và khóa.",
+      "STEP_2_TITLE": "Chọn OpenAI-Response",
+      "STEP_2_DESC": "Đặt loại nhà cung cấp là OpenAI-Response, loại này gửi yêu cầu tới /v1/responses. Một số bản gọi nó là OpenAI Responses. Điền tên, host và khóa.",
       "STEP_3_TITLE": "Thêm mô hình",
       "STEP_3_DESC": "Nhấn Manage dưới Models, rồi Add Model. Dán các ID mô hình {appName}, mỗi dòng một ID.",
       "TS_1_DESC": "Cherry Studio tự thêm phần đường dẫn phiên bản, vì vậy hãy nhập máy chủ mà không có /v1. Nếu muốn gửi địa chỉ nguyên văn, hãy gõ URL đầy đủ và kết thúc bằng dấu #.",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "Dùng đúng id mô hình trong danh mục {appName}. Bỏ tiền tố nhà cung cấp do sao chép thêm vào, và giữ hậu tố :free ở những id có nó.",
       "GOTCHA_4": "Khóa nhà cung cấp tùy chỉnh mà không có khối \"models\" sẽ nạp không mô hình nào, nên nhà cung cấp biến mất hoàn toàn khỏi bộ chọn.",
       "FORMAT_TITLE": "Hai định dạng cấu hình",
-      "FORMAT_DESC": "Tài liệu OpenCode hiện tại mô tả opencode.jsonc với khối providers và gói @opencode/ai/providers/openai-compatible. Các bản dựng cũ hơn đọc opencode.json với khối provider và @ai-sdk/openai-compatible. Hãy dùng định dạng mà tài liệu của phiên bản bạn đã cài mô tả và đừng trộn hai định dạng trong một tệp.",
+      "FORMAT_DESC": "Tài liệu OpenCode hiện tại mô tả opencode.jsonc với khối providers và gói @opencode/ai/providers/openai-compatible/responses. Các bản dựng cũ hơn đọc opencode.json với khối provider và @ai-sdk/openai. Hãy dùng định dạng mà tài liệu của phiên bản bạn đã cài mô tả và đừng trộn hai định dạng trong một tệp.",
       "JSONC_TITLE": "Định dạng hiện tại: opencode.jsonc",
       "JSONC_DESC": "Tên trường bám theo tài liệu chính thức về nhà cung cấp: package, settings.baseURL, env và models nằm dưới providers. Mẫu này chưa được chạy với một key thật, nên hãy so với tài liệu cho phiên bản của bạn.",
       "JSONC_STEP_1_TITLE": "Thêm khối nhà cung cấp",
       "JSONC_STEP_1_DESC": "Gộp khối này vào opencode.jsonc và liệt kê từng ID mô hình bạn muốn theo đúng tên chính xác của nó.",
       "JSONC_STEP_2_TITLE": "Export key và chọn mô hình",
-      "JSONC_STEP_2_DESC": "Export biến có tên ghi trong env ngay trong shell dùng để khởi động OpenCode, rồi chọn mô hình bằng /models."
+      "JSONC_STEP_2_DESC": "Export biến có tên ghi trong env ngay trong shell dùng để khởi động OpenCode, rồi chọn mô hình bằng /models.",
+      "LEGACY_STEP_TITLE": "Đổi package",
+      "LEGACY_STEP_DESC": "Chỉ đổi dòng package theo định dạng cấu hình của bạn. Giữ nguyên Base URL, khóa và mô hình."
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": "Các mô hình kết thúc bằng :free không mất phí. Mọi mô hình khác đều dùng số dư của bạn.",
       "H_SDKS": "Dùng các SDK chính thức",
       "P_SDKS_1": "Mọi SDK của OpenAI đều dùng được mà không cần sửa. Chỉ cần đặt URL cơ sở và khóa:",
+      "H_LEGACY": "API cũ (Chat Completions)",
+      "P_LEGACY_1": "Mã viết cho /v1/chat/completions vẫn chạy với cùng Base URL và khóa. Dùng nó cho các ứng dụng chỉ hỗ trợ Chat Completions, còn mã mới hãy viết với /v1/responses.",
       "H_NEXT": "Các bước tiếp theo",
       "P_NEXT_1": "Phần tích hợp có hướng dẫn thiết lập cho hơn 30 ứng dụng, gồm SillyTavern, JanitorAI, Claude Code và Cline. Phần trò chuyện mô tả ứng dụng nhập vai tích hợp sẵn.",
       "P_NEXT_2": "Để hiểu giá, giảm giá và độ khả dụng, hãy đọc",

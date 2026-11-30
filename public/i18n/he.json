@@ -228,7 +228,8 @@
     },
     "CODE": {
       "READ_DOCS": "קראו את תיעוד ה-API המלא",
-      "NO_CODE_CHAT_LINK": "פתח את הצ'אט"
+      "NO_CODE_CHAT_LINK": "פתח את הצ'אט",
+      "LEGACY_CHAT_COMPLETIONS": "API קודם: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini מקורי",
       "MODELS_TITLE": "מודלים לנסות עם {app}",
       "MODELS_DESC": "מודלים עדכניים מהקטלוג החי. הדביקו כל מזהה מודל בלקוח.",
-      "AI_COPY_TITLE": "שלחו את ההגדרה הזו ל-AI שלכם",
+      "AI_COPY_TITLE": "העתקה להגדרה בעזרת AI",
+      "AI_COPY_SUBTITLE": "הגדרה בלחיצה אחת · הדביקו ב-AI שלכם",
+      "AI_COPY_BADGE": "הגדרת AI בלחיצה אחת",
       "AI_COPY_BUTTON": "העתקה עבור ה-AI שלכם",
       "AI_COPY_DONE": "הועתק",
       "AI_COPY_PREVIEW": "תצוגה מקדימה של הפרומפט",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "הבדיקה עוברת כשרואים סבב מלא אחד: המודל מבקש כלי, הכלי מחזיר תוצאה, והמודל עונה על סמך התוצאה הזו.",
       "TS_6_SYMPTOM": "429 או הודעת מכסה",
       "TS_6_CHECK": "בדקו את היתרה של המפתח הזה, את מספר הבקשות המקבילות שלכם ואת הכותרת Retry-After בתגובה.",
-      "TS_6_FIX": "נסו שוב לאחר הזמן שהשרת נותן והשאירו את אותה כתובת. אל תעברו למודל שהמפתח אינו רשאי להשתמש בו."
+      "TS_6_FIX": "נסו שוב לאחר הזמן שהשרת נותן והשאירו את אותה כתובת. אל תעברו למודל שהמפתח אינו רשאי להשתמש בו.",
+      "LEGACY_TITLE": "API קודם (Chat Completions)",
+      "LEGACY_DESC": "השתמשו בזה אם בגרסה שלכם אין אפשרות Responses, או אם מודל מחזיר שגיאה ב-/v1/responses. הכתובת והמפתח נשארים זהים.",
+      "LEGACY_STEP_TITLE": "מעבר ל-Chat Completions",
+      "LEGACY_STEP_DESC": "הזינו את הערכים האלה במקום הערכים שבשלבים למעלה. הבקשות יישלחו אל /v1/chat/completions.",
+      "PROTOCOL_NOTE_CHAT": "{client} שולח בחיבור הזה רק OpenAI Chat Completions (/v1/chat/completions), ולכן המדריך נשאר בנתיב הזה.",
+      "PROTOCOL_NOTE_RESPONSES": "המדריך הזה מגדיר את {client} מול OpenAI Responses API (/v1/responses)."
     },
     "GENERATE_API_KEY": "ייצור מפתח API",
     "GENERATE_API_KEY_DESC": "ייצרו מפתח API כדי להתחיל",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio תומך בספקים רבים בממשק אחד. הוסיפו את {appName} כספק OpenAI וטענו מודלים כרשומות נפרדות.",
       "STEP_1_TITLE": "פתחו את Model Provider",
       "STEP_1_DESC": "עברו אל Settings, לאחר מכן Model Services ואז + Add Provider.",
-      "STEP_2_TITLE": "בחרו OpenAI",
-      "STEP_2_DESC": "הגדירו את סוג הספק ל-OpenAI. מלאו שם, מארח ומפתח.",
+      "STEP_2_TITLE": "בחרו OpenAI-Response",
+      "STEP_2_DESC": "הגדירו את סוג הספק כ-OpenAI-Response, ששולח בקשות אל /v1/responses. בחלק מהגרסאות הוא נקרא OpenAI Responses. מלאו שם, מארח ומפתח.",
       "STEP_3_TITLE": "הוסיפו מודלים",
       "STEP_3_DESC": "לחצו Manage תחת Models ואז Add Model. הדביקו את מזהי המודלים של {appName}, אחד בכל שורה.",
       "TS_1_DESC": "‏Cherry Studio מוסיף בעצמו את נתיב הגרסה, לכן הזינו את המארח בלי /v1. כדי לשלוח כתובת בדיוק כפי שהיא, הקלידו את הכתובת המלאה וסיימו אותה בסימן #.",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "השתמש במזהי המודלים המדויקים מהקטלוג של {appName}. הסר קידומת ספק שנוספה בהעתקה, ושמור על הסיומת :free היכן שהמזהה כולל אותה.",
       "GOTCHA_4": "מפתח ספק מותאם אישית ללא בלוק \"models\" טוען אפס מודלים, ולכן הספק נעלם לחלוטין מהבורר.",
       "FORMAT_TITLE": "שני פורמטים של תצורה",
-      "FORMAT_DESC": "התיעוד הנוכחי של OpenCode מתאר את opencode.jsonc עם בלוק providers והחבילה @opencode/ai/providers/openai-compatible. גרסאות ישנות יותר קוראות את opencode.json עם בלוק provider ועם @ai-sdk/openai-compatible. השתמשו בפורמט שהגרסה המותקנת אצלכם מתעדת ואל תערבבו את השניים בקובץ אחד.",
+      "FORMAT_DESC": "התיעוד הנוכחי של OpenCode מתאר את opencode.jsonc עם בלוק providers והחבילה @opencode/ai/providers/openai-compatible/responses. גרסאות ישנות יותר קוראות את opencode.json עם בלוק provider ועם @ai-sdk/openai. השתמשו בפורמט שהגרסה המותקנת אצלכם מתעדת ואל תערבבו את השניים בקובץ אחד.",
       "JSONC_TITLE": "הפורמט הנוכחי: opencode.jsonc",
       "JSONC_DESC": "שמות השדות תואמים את תיעוד הספקים הרשמי: package, settings.baseURL, env ו-models תחת providers. הדוגמה לא הורצה עם מפתח אמיתי, לכן השוו אותה לתיעוד של הגרסה שלכם.",
       "JSONC_STEP_1_TITLE": "הוסיפו את בלוק הספק",
       "JSONC_STEP_1_DESC": "מזגו את הבלוק הזה לתוך opencode.jsonc ופרטו כל מזהה מודל רצוי בשמו המדויק.",
       "JSONC_STEP_2_TITLE": "ייצאו את המפתח ובחרו את המודל",
-      "JSONC_STEP_2_DESC": "ייצאו את המשתנה שמצוין ב-env ב-shell שמפעיל את OpenCode, ואז בחרו את המודל באמצעות /models."
+      "JSONC_STEP_2_DESC": "ייצאו את המשתנה שמצוין ב-env ב-shell שמפעיל את OpenCode, ואז בחרו את המודל באמצעות /models.",
+      "LEGACY_STEP_TITLE": "החליפו את ה-package",
+      "LEGACY_STEP_DESC": "שנו רק את שורת ה-package בפורמט התצורה שלכם. השאירו את ה-Base URL, המפתח והמודלים כמו שהם."
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": "מודלים שמסתיימים ב-:free לא עולים דבר. כל מודל אחר משתמש ביתרה שלכם.",
       "H_SDKS": "שימוש ב-SDK הרשמיים",
       "P_SDKS_1": "כל SDK של OpenAI עובד ללא שינוי. הגדירו את כתובת הבסיס ואת המפתח:",
+      "H_LEGACY": "API קודם (Chat Completions)",
+      "P_LEGACY_1": "קוד שנכתב עבור /v1/chat/completions ממשיך לעבוד עם אותו Base URL ואותו מפתח. השתמשו בו בלקוחות שתומכים רק ב-Chat Completions, וכתבו קוד חדש מול /v1/responses.",
       "H_NEXT": "השלבים הבאים",
       "P_NEXT_1": "פרק האינטגרציות כולל הגדרה ליותר מ-30 אפליקציות, בהן SillyTavern, JanitorAI, Claude Code ו-Cline. פרק הצ'אט מתעד את לקוח משחקי התפקידים המובנה.",
       "P_NEXT_2": "כדי להבין מחירים, הנחות וזמינות, קראו את",

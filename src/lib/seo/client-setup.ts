@@ -28,6 +28,22 @@ function origin(apiUrl: string): string {
   return apiUrl.replace(/\/+$/, "");
 }
 
+/**
+ * The protocol rules /llms.txt and /llms-full.txt both print. Responses is
+ * the first choice for OpenAI SDK code; Chat Completions stays listed because
+ * several clients speak nothing else. Anthropic and Gemini keep their own
+ * native routes.
+ */
+export function protocolRuleLines(apiUrl: string): string[] {
+  const root = origin(apiUrl);
+  return [
+    `- OpenAI-compatible (\`/v1/responses\`, \`/v1/chat/completions\`, \`/v1/images/generations\`, \`/v1/audio/*\`, \`/v1/embeddings\`): base URL \`${root}/v1\`, header \`Authorization: Bearer $WANMO_API_KEY\`.`,
+    "- OpenAI SDK and raw HTTP: use `POST /v1/responses` first. `/v1/chat/completions` remains supported for legacy clients and for clients that only speak Chat Completions; keep those on it.",
+    `- Anthropic Messages native (\`/v1/messages\`): base URL \`${root}\` (root host, do NOT append \`/v1\`), header \`x-api-key: $WANMO_API_KEY\`.`,
+    `- Google Gemini native (\`/v1beta/models/{model}:generateContent\`): base URL \`${root}\`, header \`x-goog-api-key: $WANMO_API_KEY\`.`,
+  ];
+}
+
 export function clientSetupManifest(apiUrl: string): ClientSetupManifest {
   return {
     format: CLIENT_SETUP_FORMAT,

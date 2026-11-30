@@ -80,6 +80,19 @@ export interface SetupGuide {
   baseUrl: string;
   apiPath?: string;
   compatibility: SetupCompatibility;
+  /**
+   * The steps set the client to the Responses API even though it also speaks
+   * Chat Completions. Set only where the client's own documentation or source
+   * shows a Responses mode for a custom endpoint; the Chat Completions form
+   * then stays on the page as the fallback.
+   */
+  responsesFirst?: boolean;
+  /**
+   * The client's OpenAI-compatible connection sends Chat Completions and
+   * offers no Responses mode. The page says so in one line, and the guide
+   * must never be moved to `/v1/responses`.
+   */
+  chatCompletionsOnly?: boolean;
   recommendedModels: string[];
   steps: SetupStep[];
   install?: {
@@ -137,6 +150,24 @@ wire_api = "responses"
 env_key = "WANMO_API_KEY"`;
 
 const REVIEWED = "2026-11-29";
+// Guides re-read for the Responses pass (wave-4 section 1.3).
+const REVIEWED_RESPONSES = "2026-11-30";
+
+/** The Chat Completions form of a Responses-first guide, as its own section. */
+function legacyChatSection(value: string): SetupSection {
+  return {
+    id: "legacy-chat-completions",
+    titleKey: "DOCS.SETUP_GUIDE.LEGACY_TITLE",
+    descKey: "DOCS.SETUP_GUIDE.LEGACY_DESC",
+    steps: [
+      {
+        titleKey: "DOCS.SETUP_GUIDE.LEGACY_STEP_TITLE",
+        bodyKey: "DOCS.SETUP_GUIDE.LEGACY_STEP_DESC",
+        code: { lang: "text", value },
+      },
+    ],
+  };
+}
 const PROVIDER_ID = env.appName.toLowerCase();
 
 // One table for every custom-endpoint client: the failure is almost always
@@ -394,9 +425,11 @@ Max Tokens: 8192`,
     baseUrl: `${env.apiUrl}/v1`,
     compatibility: {
       chatCompletions: true,
+      responses: true,
       streaming: true,
       toolCalling: true,
     },
+    responsesFirst: true,
     recommendedModels: [],
     steps: [
       {
@@ -409,7 +442,7 @@ Max Tokens: 8192`,
         code: {
           lang: "text",
           value: `Provider Name: ${env.appName}
-Provider Type: OpenAI
+Provider Type: OpenAI-Response
 API Host: ${env.apiUrl}/v1
 API Key: YOUR_API_KEY`,
         },
@@ -419,10 +452,29 @@ API Key: YOUR_API_KEY`,
         bodyKey: "DOCS.CHERRY_STUDIO.STEP_3_DESC",
       },
     ],
+    sections: [
+      legacyChatSection(`Provider Name: ${env.appName}
+Provider Type: OpenAI
+API Host: ${env.apiUrl}/v1
+API Key: YOUR_API_KEY`),
+    ],
     gotchaKeys: [
       "DOCS.CHERRY_STUDIO.TS_1_DESC",
       "DOCS.CHERRY_STUDIO.TS_2_DESC",
     ],
+    verification: {
+      reviewed: REVIEWED_RESPONSES,
+      sources: [
+        {
+          label: "Cherry Studio provider types (source)",
+          url: "https://github.com/CherryHQ/cherry-studio/blob/main/src/renderer/types/provider.ts",
+        },
+        {
+          label: "Cherry Studio custom providers",
+          url: "https://cherryai.com.cn/docs/zh-cn/pre-basic/providers/zi-ding-yi-fu-wu-shang/",
+        },
+      ],
+    },
   },
   {
     slug: "typingmind",
@@ -871,6 +923,7 @@ Base URL: ${env.apiUrl}/v1`,
       streaming: true,
       toolCalling: true,
     },
+    chatCompletionsOnly: true,
     recommendedModels: [],
     steps: [
       {
@@ -977,6 +1030,7 @@ Base URL: ${env.apiUrl}/v1`,
       chatCompletions: true,
       streaming: true,
     },
+    chatCompletionsOnly: true,
     recommendedModels: [],
     steps: [
       {
@@ -1221,11 +1275,16 @@ Request Format: OpenAI Compat (Chat)`,
     iconKey: "opencode",
     color: guideColor("cyan"),
     baseUrl: `${env.apiUrl}/v1`,
+    // OpenCode picks the wire API by package. Both config formats document a
+    // Responses package for a custom base URL, so the steps use those and the
+    // Chat Completions packages sit in the legacy section.
     compatibility: {
       chatCompletions: true,
+      responses: true,
       streaming: true,
       toolCalling: true,
     },
+    responsesFirst: true,
     recommendedModels: [],
     steps: [
       {
@@ -1259,7 +1318,7 @@ xdg-open ~/.config/opencode/opencode.json`,
   "provider": {
     "${env.appName.toLowerCase()}-live": {
       "name": "${env.appName}",
-      "npm": "@ai-sdk/openai-compatible",
+      "npm": "@ai-sdk/openai",
       "options": {
         "apiKey": "YOUR_API_KEY",
         "baseURL": "${env.apiUrl}/v1"
@@ -1302,7 +1361,7 @@ __FREE_MODEL_KEYS__
 {
   "providers": {
     "${PROVIDER_ID}": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@opencode/ai/providers/openai-compatible/responses",
       "settings": { "baseURL": "${env.apiUrl}/v1" },
       "env": ["WANMO_API_KEY"],
       "models": {
@@ -1336,6 +1395,23 @@ opencode`,
           },
         ],
       },
+      {
+        ...legacyChatSection(""),
+        steps: [
+          {
+            titleKey: "DOCS.OPENCODE.LEGACY_STEP_TITLE",
+            bodyKey: "DOCS.OPENCODE.LEGACY_STEP_DESC",
+            code: {
+              lang: "jsonc",
+              value: `// opencode.jsonc (current format), sends POST /v1/chat/completions
+"package": "@opencode/ai/providers/openai-compatible"
+
+// opencode.json (older format), sends POST /v1/chat/completions
+"npm": "@ai-sdk/openai-compatible"`,
+            },
+          },
+        ],
+      },
     ],
     gotchaKeys: [
       "DOCS.OPENCODE.GOTCHA_1",
@@ -1343,11 +1419,15 @@ opencode`,
       "DOCS.OPENCODE.GOTCHA_4",
     ],
     verification: {
-      reviewed: REVIEWED,
+      reviewed: REVIEWED_RESPONSES,
       sources: [
         {
           label: "OpenCode providers",
           url: "https://opencode.ai/docs/providers",
+        },
+        {
+          label: "OpenCode providers (v1, opencode.json)",
+          url: "https://opencode.ai/v1/docs/providers/",
         },
       ],
     },
@@ -1940,6 +2020,7 @@ export OPENAI_API_KEY="YOUR_API_KEY"`,
       streaming: true,
       toolCalling: true,
     },
+    chatCompletionsOnly: true,
     recommendedModels: [],
     steps: [
       {
@@ -1987,6 +2068,7 @@ Model ID: YOUR_MODEL_ID`,
       streaming: true,
       toolCalling: true,
     },
+    chatCompletionsOnly: true,
     recommendedModels: [],
     steps: [
       {
@@ -2629,6 +2711,7 @@ hermes --tui`,
       messages: true,
       gemini: true,
     },
+    responsesFirst: true,
     recommendedModels: [],
     steps: [
       {
@@ -2644,7 +2727,7 @@ hermes --tui`,
   "providers": {
     "${PROVIDER_ID}": {
       "baseUrl": "${env.apiUrl}/v1",
-      "api": "openai-completions",
+      "api": "openai-responses",
       "apiKey": "YOUR_API_KEY",
       "models": [{ "id": "YOUR_MODEL_ID" }]
     }
@@ -2657,8 +2740,8 @@ hermes --tui`,
         bodyKey: "DOCS.PI.STEP_3_DESC",
         code: {
           lang: "text",
-          value: `Chat Completions (api: openai-completions): ${env.apiUrl}/v1
-Responses:                                  ${env.apiUrl}/v1
+          value: `Responses (api: openai-responses):          ${env.apiUrl}/v1
+Chat Completions (api: openai-completions): ${env.apiUrl}/v1
 Anthropic Messages:                         ${env.apiUrl}
 Gemini native:                              ${env.apiUrl}/v1beta`,
         },
@@ -2671,7 +2754,7 @@ Gemini native:                              ${env.apiUrl}/v1beta`,
     gotchaKeys: ["DOCS.PI.GOTCHA_1", "DOCS.PI.GOTCHA_2"],
     troubleshooting: ENDPOINT_TROUBLESHOOTING,
     verification: {
-      reviewed: REVIEWED,
+      reviewed: REVIEWED_RESPONSES,
       sources: [
         {
           label: "Pi models configuration",

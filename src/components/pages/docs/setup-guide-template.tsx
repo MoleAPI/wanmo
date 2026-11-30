@@ -42,6 +42,7 @@ import {
 import {
   guideAddressLines,
   guideProtocol,
+  guideProtocolNoteKey,
   setupPromptValues,
 } from "./setup-prompt";
 import { SetupPromptCopy } from "./setup-prompt-copy";
@@ -91,6 +92,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   ].join("\n");
 
   const clientName = t(guide.badgeKey, APP_VALUES);
+  const protocolNoteKey = guideProtocolNoteKey(guide);
   const aiPrompt = t(
     "DOCS.SETUP_GUIDE.AI_PROMPT",
     setupPromptValues(guide, locale, clientName, siteOrigin),
@@ -222,7 +224,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   );
 
   return (
-    <TOCLayout toc={toc}>
+    <TOCLayout toc={toc} aiPrompt={aiPrompt}>
       <div className="mx-auto max-w-3xl px-6 py-16">
         <nav
           aria-label="Breadcrumb"
@@ -331,6 +333,14 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
                 ),
               )}
             </div>
+            {protocolNoteKey ? (
+              <p
+                className="text-muted-foreground mt-3 text-sm"
+                data-protocol-note
+              >
+                {t(protocolNoteKey, { client: clientName })}
+              </p>
+            ) : null}
           </section>
         ) : null}
 
@@ -612,7 +622,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
                 {t("DOCS.SETUP_GUIDE.VERIFIED_PROTOCOL")}
               </dt>
               <dd className="text-foreground">
-                {guideProtocol(guide.compatibility)}
+                {guideProtocol(guide.compatibility, guide.responsesFirst)}
               </dd>
               <dt className="text-muted-foreground">
                 {t("DOCS.SETUP_GUIDE.VERIFIED_REVIEWED")}

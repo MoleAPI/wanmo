@@ -206,7 +206,8 @@
     },
     "CODE": {
       "READ_DOCS": "查看全部客户端接入指南",
-      "NO_CODE_CHAT_LINK": "打开聊天"
+      "NO_CODE_CHAT_LINK": "打开聊天",
+      "LEGACY_CHAT_COMPLETIONS": "旧版兼容：/v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "用 {appName}",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini 原生",
       "MODELS_TITLE": "可在 {app} 中使用的模型",
       "MODELS_DESC": "来自实时目录的近期模型。把任意模型 ID 粘贴到客户端即可使用。",
-      "AI_COPY_TITLE": "把这份配置发给你的 AI",
+      "AI_COPY_TITLE": "复制让 AI 配置",
+      "AI_COPY_SUBTITLE": "支持一键配置 · 粘贴给 AI 自动完成",
+      "AI_COPY_BADGE": "支持一键配置",
       "AI_COPY_BUTTON": "复制发给 AI",
       "AI_COPY_DONE": "已复制",
       "AI_COPY_PREVIEW": "预览提示词",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "看到完整一轮才算通过：模型发起工具调用，工具返回结果，模型依据结果作答。",
       "TS_6_SYMPTOM": "429 或额度提示",
       "TS_6_CHECK": "核对该密钥的余额、并发数，以及响应中的 Retry-After。",
-      "TS_6_FIX": "按服务端给出的时间重试，地址保持不变。不要切换到该密钥无权使用的模型。"
+      "TS_6_FIX": "按服务端给出的时间重试，地址保持不变。不要切换到该密钥无权使用的模型。",
+      "LEGACY_TITLE": "旧版兼容（Chat Completions）",
+      "LEGACY_DESC": "如果你的版本没有 Responses 选项，或某个模型在 /v1/responses 上返回错误，请改用这组配置。地址和密钥不变。",
+      "LEGACY_STEP_TITLE": "改用 Chat Completions",
+      "LEGACY_STEP_DESC": "用下面的值替换上方步骤中的值。请求随后会发往 /v1/chat/completions。",
+      "PROTOCOL_NOTE_CHAT": "{client} 的这种接入方式仅支持 Chat Completions（/v1/chat/completions）接口，因此本指南保留该接口。",
+      "PROTOCOL_NOTE_RESPONSES": "本指南将 {client} 配置为使用 OpenAI Responses API（/v1/responses）。"
     },
     "GENERATE_API_KEY": "生成 API 密钥",
     "GENERATE_API_KEY_DESC": "生成 API 密钥以开始使用",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio 可以在一个界面里管理多个提供商。把 {appName} 添加为 OpenAI 提供商，并把模型作为独立条目加载。",
       "STEP_1_TITLE": "打开 Model Provider",
       "STEP_1_DESC": "依次打开 Settings、Model Services，然后点击 + Add Provider。",
-      "STEP_2_TITLE": "选择 OpenAI",
-      "STEP_2_DESC": "把提供商类型设为 OpenAI。填写名称、主机和密钥。",
+      "STEP_2_TITLE": "选择 OpenAI-Response",
+      "STEP_2_DESC": "将提供商类型设为 OpenAI-Response，请求会发往 /v1/responses。部分版本中该选项名为 OpenAI Responses。然后填写名称、地址和密钥。",
       "STEP_3_TITLE": "添加模型",
       "STEP_3_DESC": "在 Models 下点击 Manage，然后 Add Model。粘贴 {appName} 模型 ID，每行一个。",
       "TS_1_DESC": "Cherry Studio 会自行补上版本路径，所以填写主机地址时不要带 /v1。若想原样发送某个地址，请输入完整 URL 并以 # 结尾。",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "请使用 {appName} 目录中准确的模型 id。删除复制粘贴时带上的 provider 前缀，若 id 带有 :free 后缀则保留。",
       "GOTCHA_4": "自定义 provider 键若缺少 \"models\" 配置块，就会加载到零个模型，该 provider 会从选择器中彻底消失。",
       "FORMAT_TITLE": "两种配置格式",
-      "FORMAT_DESC": "当前的 OpenCode 文档使用 opencode.jsonc，其中是 providers 配置块和 @opencode/ai/providers/openai-compatible 包。旧版本读取 opencode.json，其中是 provider 配置块和 @ai-sdk/openai-compatible。请使用已安装版本文档对应的格式，不要在同一个文件里混用。",
+      "FORMAT_DESC": "当前的 OpenCode 文档使用 opencode.jsonc，其中是 providers 配置块和 @opencode/ai/providers/openai-compatible/responses 包。旧版本读取 opencode.json，其中是 provider 配置块和 @ai-sdk/openai。请使用已安装版本文档对应的格式，不要在同一个文件里混用。",
       "JSONC_TITLE": "当前格式：opencode.jsonc",
       "JSONC_DESC": "字段名依据官方提供商文档：providers 下的 package、settings.baseURL、env 和 models。该示例尚未使用真实密钥实测，请与你所用版本的文档对照。",
       "JSONC_STEP_1_TITLE": "添加提供商配置块",
       "JSONC_STEP_1_DESC": "把这段配置合并进 opencode.jsonc，并按准确名称列出需要的每个模型 ID。",
       "JSONC_STEP_2_TITLE": "导出密钥并选择模型",
-      "JSONC_STEP_2_DESC": "在启动 OpenCode 的 shell 中导出 env 里指定的变量，然后用 /models 选择模型。"
+      "JSONC_STEP_2_DESC": "在启动 OpenCode 的 shell 中导出 env 里指定的变量，然后用 /models 选择模型。",
+      "LEGACY_STEP_TITLE": "替换 package",
+      "LEGACY_STEP_DESC": "按你的配置格式只改 package 这一行。Base URL、密钥和模型保持不变。"
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": "以 :free 结尾的模型不收费。其他模型会消耗你的余额。",
       "H_SDKS": "使用官方 SDK",
       "P_SDKS_1": "任何 OpenAI SDK 都可以直接使用。只需设置基础 URL 和密钥：",
+      "H_LEGACY": "旧版兼容（Chat Completions）",
+      "P_LEGACY_1": "按 /v1/chat/completions 写的代码仍可使用，Base URL 和密钥不变。只支持 Chat Completions 的客户端继续用它，新代码请从 /v1/responses 开始。",
       "H_NEXT": "后续步骤",
       "P_NEXT_1": "集成页面提供 30 多个应用的配置方法，包括 SillyTavern、JanitorAI、Claude Code 和 Cline。聊天页面介绍内置的角色扮演客户端。",
       "P_NEXT_2": "价格、折扣和可用性的工作原理请阅读：",

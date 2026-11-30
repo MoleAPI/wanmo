@@ -228,7 +228,8 @@
     },
     "CODE": {
       "READ_DOCS": "اقرأ مستندات API الكاملة",
-      "NO_CODE_CHAT_LINK": "افتح الدردشة"
+      "NO_CODE_CHAT_LINK": "افتح الدردشة",
+      "LEGACY_CHAT_COMPLETIONS": "الواجهة السابقة: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini الأصلي",
       "MODELS_TITLE": "نماذج لتجربتها مع {app}",
       "MODELS_DESC": "نماذج حديثة من الكتالوج المباشر. الصق أي معرّف نموذج في العميل.",
-      "AI_COPY_TITLE": "أرسل هذا الإعداد إلى مساعدك الذكي",
+      "AI_COPY_TITLE": "انسخ ليُعِدّها الذكاء الاصطناعي",
+      "AI_COPY_SUBTITLE": "إعداد بنقرة واحدة · الصق في مساعدك الذكي",
+      "AI_COPY_BADGE": "إعداد بالذكاء الاصطناعي بنقرة واحدة",
       "AI_COPY_BUTTON": "انسخ لمساعدك الذكي",
       "AI_COPY_DONE": "تم النسخ",
       "AI_COPY_PREVIEW": "معاينة الموجّه",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "ينجح الاختبار عندما ترى جولة كاملة واحدة: النموذج يطلب أداة، والأداة تعيد نتيجة، والنموذج يجيب اعتمادًا على تلك النتيجة.",
       "TS_6_SYMPTOM": "429 أو رسالة حصة",
       "TS_6_CHECK": "تحقق من رصيد ذلك المفتاح، ومن عدد طلباتك المتزامنة، ومن ترويسة Retry-After في الاستجابة.",
-      "TS_6_FIX": "أعد المحاولة بعد المدة التي يحددها الخادم وأبقِ العنوان نفسه. لا تنتقل إلى نموذج لا يُسمح للمفتاح باستخدامه."
+      "TS_6_FIX": "أعد المحاولة بعد المدة التي يحددها الخادم وأبقِ العنوان نفسه. لا تنتقل إلى نموذج لا يُسمح للمفتاح باستخدامه.",
+      "LEGACY_TITLE": "الواجهة السابقة (Chat Completions)",
+      "LEGACY_DESC": "استخدم هذا إذا لم يكن في إصدارك خيار Responses، أو إذا أعاد نموذج خطأ على /v1/responses. العنوان والمفتاح لا يتغيران.",
+      "LEGACY_STEP_TITLE": "التبديل إلى Chat Completions",
+      "LEGACY_STEP_DESC": "أدخل هذه القيم بدلاً من القيم الواردة في الخطوات أعلاه. بعدها تُرسل الطلبات إلى /v1/chat/completions.",
+      "PROTOCOL_NOTE_CHAT": "يرسل {client} في هذا الاتصال طلبات OpenAI Chat Completions فقط (/v1/chat/completions)، لذلك يبقى الدليل على هذا المسار.",
+      "PROTOCOL_NOTE_RESPONSES": "يضبط هذا الدليل {client} على OpenAI Responses API (/v1/responses)."
     },
     "GENERATE_API_KEY": "توليد مفتاح API",
     "GENERATE_API_KEY_DESC": "ولّد مفتاح API للبدء",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "يدعم Cherry Studio مزوّدين كثيرين في واجهة واحدة. أضف {appName} كمزوّد OpenAI وحمّل النماذج كمدخلات منفصلة.",
       "STEP_1_TITLE": "افتح Model Provider",
       "STEP_1_DESC": "انتقل إلى Settings ثم Model Services ثم + Add Provider.",
-      "STEP_2_TITLE": "اختر OpenAI",
-      "STEP_2_DESC": "اضبط نوع المزوّد على OpenAI. املأ الاسم والمضيف والمفتاح.",
+      "STEP_2_TITLE": "اختر OpenAI-Response",
+      "STEP_2_DESC": "اضبط نوع المزوّد على OpenAI-Response، وهو يرسل الطلبات إلى /v1/responses. بعض الإصدارات تسميه OpenAI Responses. ثم أدخل الاسم والمضيف والمفتاح.",
       "STEP_3_TITLE": "أضف النماذج",
       "STEP_3_DESC": "انقر Manage تحت Models ثم Add Model. الصق معرّفات نماذج {appName}، واحدا لكل سطر.",
       "TS_1_DESC": "يضيف Cherry Studio مسار الإصدار من تلقاء نفسه، لذا أدخل المضيف من دون /v1. ولإرسال العنوان كما هو تمامًا، اكتب الرابط الكامل وأنهه بعلامة #.",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "استخدم معرّفات النماذج الدقيقة من دليل {appName}. احذف أي بادئة مزوّد أضافها النسخ واللصق، وأبقِ اللاحقة :free حيثما وردت في المعرّف.",
       "GOTCHA_4": "مفتاح مزوّد مخصّص بلا كتلة \"models\" يحمّل صفر نماذج، فيختفي المزوّد كليًّا من قائمة الاختيار.",
       "FORMAT_TITLE": "صيغتان للإعداد",
-      "FORMAT_DESC": "تصف وثائق OpenCode الحالية opencode.jsonc مع كتلة providers والحزمة @opencode/ai/providers/openai-compatible. النسخ الأقدم تقرأ opencode.json مع كتلة provider و@ai-sdk/openai-compatible. استخدم الصيغة التي توثّقها نسختك المثبتة ولا تخلط الاثنتين في ملف واحد.",
+      "FORMAT_DESC": "تصف وثائق OpenCode الحالية opencode.jsonc مع كتلة providers والحزمة @opencode/ai/providers/openai-compatible/responses. النسخ الأقدم تقرأ opencode.json مع كتلة provider و@ai-sdk/openai. استخدم الصيغة التي توثّقها نسختك المثبتة ولا تخلط الاثنتين في ملف واحد.",
       "JSONC_TITLE": "الصيغة الحالية: opencode.jsonc",
       "JSONC_DESC": "أسماء الحقول تتبع وثائق المزوّدين الرسمية: package وsettings.baseURL وenv وmodels تحت providers. لم يُشغَّل هذا المثال بمفتاح حقيقي، لذا قارنه بالوثائق الخاصة بإصدارك.",
       "JSONC_STEP_1_TITLE": "أضف كتلة المزوّد",
       "JSONC_STEP_1_DESC": "ادمج هذه الكتلة في opencode.jsonc واذكر كل معرّف نموذج تريده باسمه الدقيق.",
       "JSONC_STEP_2_TITLE": "صدّر المفتاح واختر النموذج",
-      "JSONC_STEP_2_DESC": "صدّر المتغير المسمّى في env داخل الـ shell الذي يشغّل OpenCode، ثم اختر النموذج عبر /models."
+      "JSONC_STEP_2_DESC": "صدّر المتغير المسمّى في env داخل الـ shell الذي يشغّل OpenCode، ثم اختر النموذج عبر /models.",
+      "LEGACY_STEP_TITLE": "استبدل package",
+      "LEGACY_STEP_DESC": "غيّر سطر package فقط بحسب صيغة الإعداد لديك. اترك Base URL والمفتاح والنماذج كما هي."
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": "النماذج المنتهية بـ ‎:free مجانية. وأي نموذج آخر يستهلك رصيدك.",
       "H_SDKS": "استخدام حِزم SDK الرسمية",
       "P_SDKS_1": "أي حزمة تطوير من OpenAI تعمل دون تغيير. اضبط الرابط الأساسي والمفتاح:",
+      "H_LEGACY": "الواجهة السابقة (Chat Completions)",
+      "P_LEGACY_1": "الشيفرة المكتوبة لـ /v1/chat/completions تواصل العمل بعنوان Base URL نفسه والمفتاح نفسه. استخدمها مع العملاء الذين لا يدعمون سوى Chat Completions، واكتب الشيفرة الجديدة على /v1/responses.",
       "H_NEXT": "الخطوات التالية",
       "P_NEXT_1": "يضمّ قسم التكاملات إعدادًا لأكثر من 30 تطبيقًا، منها SillyTavern وJanitorAI وClaude Code وCline. ويوثّق قسم الدردشة عميل تقمّص الأدوار المدمج.",
       "P_NEXT_2": "لفهم الأسعار والخصومات والتوافر، اقرأ",

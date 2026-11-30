@@ -206,7 +206,8 @@
     },
     "CODE": {
       "READ_DOCS": "閱讀完整 API 文件",
-      "NO_CODE_CHAT_LINK": "開啟聊天"
+      "NO_CODE_CHAT_LINK": "開啟聊天",
+      "LEGACY_CHAT_COMPLETIONS": "舊版相容：/v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "用 {appName}",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini 原生",
       "MODELS_TITLE": "可在 {app} 中使用的模型",
       "MODELS_DESC": "來自即時目錄的近期模型。把任意模型 ID 貼進用戶端即可使用。",
-      "AI_COPY_TITLE": "把這份設定傳給你的 AI",
+      "AI_COPY_TITLE": "複製讓 AI 設定",
+      "AI_COPY_SUBTITLE": "支援一鍵設定 · 貼給 AI 自動完成",
+      "AI_COPY_BADGE": "支援一鍵設定",
       "AI_COPY_BUTTON": "複製給 AI",
       "AI_COPY_DONE": "已複製",
       "AI_COPY_PREVIEW": "預覽提示詞",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "看到完整的一輪才算通過：模型發起工具呼叫，工具傳回結果，模型依據結果作答。",
       "TS_6_SYMPTOM": "429 或額度提示",
       "TS_6_CHECK": "核對該金鑰的餘額、並行數，以及回應中的 Retry-After 標頭。",
-      "TS_6_FIX": "依伺服器給出的時間重試，位址保持不變。不要切換到該金鑰無權使用的模型。"
+      "TS_6_FIX": "依伺服器給出的時間重試，位址保持不變。不要切換到該金鑰無權使用的模型。",
+      "LEGACY_TITLE": "舊版相容（Chat Completions）",
+      "LEGACY_DESC": "如果你的版本沒有 Responses 選項，或某個模型在 /v1/responses 上回傳錯誤，請改用這組設定。位址和金鑰不變。",
+      "LEGACY_STEP_TITLE": "改用 Chat Completions",
+      "LEGACY_STEP_DESC": "用下面的值取代上方步驟中的值。請求隨後會送往 /v1/chat/completions。",
+      "PROTOCOL_NOTE_CHAT": "{client} 的這種接入方式僅支援 Chat Completions（/v1/chat/completions）介面，因此本指南保留該介面。",
+      "PROTOCOL_NOTE_RESPONSES": "本指南將 {client} 設定為使用 OpenAI Responses API（/v1/responses）。"
     },
     "GENERATE_API_KEY": "產生 API 金鑰",
     "GENERATE_API_KEY_DESC": "產生一把 API 金鑰以開始使用",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio 可以在同一個介面中管理多個供應商。把 {appName} 加為 OpenAI 供應商，並把模型當作獨立項目載入。",
       "STEP_1_TITLE": "開啟 Model Provider",
       "STEP_1_DESC": "依序開啟 Settings、Model Services，然後點選 + Add Provider。",
-      "STEP_2_TITLE": "選擇 OpenAI",
-      "STEP_2_DESC": "把供應商類型設為 OpenAI。填入名稱、主機與金鑰。",
+      "STEP_2_TITLE": "選擇 OpenAI-Response",
+      "STEP_2_DESC": "將供應商類型設為 OpenAI-Response，請求會送往 /v1/responses。部分版本中該選項名為 OpenAI Responses。接著填寫名稱、位址和金鑰。",
       "STEP_3_TITLE": "加入模型",
       "STEP_3_DESC": "在 Models 下點擊 Manage，然後 Add Model。貼上 {appName} 模型 ID，每行一個。",
       "TS_1_DESC": "Cherry Studio 會自行補上版本路徑，所以填寫主機位址時不要帶 /v1。若想原樣送出某個位址，請輸入完整 URL 並以 # 結尾。",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "請使用 {appName} 目錄中正確的模型 id。移除複製貼上時附帶的 provider 前綴，若 id 帶有 :free 後綴則保留。",
       "GOTCHA_4": "自訂 provider 鍵若缺少 \"models\" 區塊，載入的模型數會是零，該 provider 會完全從選擇器中消失。",
       "FORMAT_TITLE": "兩種設定格式",
-      "FORMAT_DESC": "目前的 OpenCode 文件說明的是 opencode.jsonc，其中使用 providers 區塊和 @opencode/ai/providers/openai-compatible 套件。舊版本讀取 opencode.json，其中使用 provider 區塊和 @ai-sdk/openai-compatible。請使用已安裝版本的文件所記載的格式，不要在同一個檔案裡混用。",
+      "FORMAT_DESC": "目前的 OpenCode 文件說明的是 opencode.jsonc，其中使用 providers 區塊和 @opencode/ai/providers/openai-compatible/responses 套件。舊版本讀取 opencode.json，其中使用 provider 區塊和 @ai-sdk/openai。請使用已安裝版本的文件所記載的格式，不要在同一個檔案裡混用。",
       "JSONC_TITLE": "目前格式：opencode.jsonc",
       "JSONC_DESC": "欄位名稱依據官方提供者文件：providers 下的 package、settings.baseURL、env 和 models。此範例尚未使用真實金鑰執行過，請與你所用版本的文件對照。",
       "JSONC_STEP_1_TITLE": "新增提供者區塊",
       "JSONC_STEP_1_DESC": "把這段區塊合併進 opencode.jsonc，並依準確名稱列出需要的每個模型 ID。",
       "JSONC_STEP_2_TITLE": "匯出金鑰並選擇模型",
-      "JSONC_STEP_2_DESC": "在啟動 OpenCode 的 shell 中匯出 env 裡指定的變數，然後用 /models 選擇模型。"
+      "JSONC_STEP_2_DESC": "在啟動 OpenCode 的 shell 中匯出 env 裡指定的變數，然後用 /models 選擇模型。",
+      "LEGACY_STEP_TITLE": "替換 package",
+      "LEGACY_STEP_DESC": "依你的設定格式只改 package 這一行。Base URL、金鑰和模型保持不變。"
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": "以 :free 結尾的模型不收費。其他模型會消耗你的餘額。",
       "H_SDKS": "使用官方 SDK",
       "P_SDKS_1": "任何 OpenAI SDK 都能直接使用。只要設定基礎網址與金鑰：",
+      "H_LEGACY": "舊版相容（Chat Completions）",
+      "P_LEGACY_1": "依 /v1/chat/completions 寫的程式碼仍可使用，Base URL 和金鑰不變。只支援 Chat Completions 的用戶端繼續用它，新程式碼請從 /v1/responses 開始。",
       "H_NEXT": "後續步驟",
       "P_NEXT_1": "整合頁面提供 30 多個應用程式的設定方式，包括 SillyTavern、JanitorAI、Claude Code 與 Cline。聊天頁面介紹內建的角色扮演用戶端。",
       "P_NEXT_2": "價格、折扣與可用性的運作方式請閱讀：",

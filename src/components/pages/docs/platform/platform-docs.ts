@@ -30,6 +30,7 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
         ["api-key", "H_API_KEY"],
         ["first-request", "H_FIRST_REQUEST"],
         ["sdks", "H_SDKS"],
+        ["legacy-chat-completions", "H_LEGACY"],
         ["next", "H_NEXT"],
       ],
     },

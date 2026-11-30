@@ -228,7 +228,8 @@
     },
     "CODE": {
       "READ_DOCS": "Tam API Dokümantasyonunu Oku",
-      "NO_CODE_CHAT_LINK": "Sohbeti aç"
+      "NO_CODE_CHAT_LINK": "Sohbeti aç",
+      "LEGACY_CHAT_COMPLETIONS": "Eski API: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini yerel",
       "MODELS_TITLE": "{app} ile denenecek modeller",
       "MODELS_DESC": "Canlı katalogdan güncel modeller. Herhangi bir model kimliğini istemciye yapıştırın.",
-      "AI_COPY_TITLE": "Bu kurulumu yapay zekânıza gönderin",
+      "AI_COPY_TITLE": "Yapay zekâ kurulumu için kopyala",
+      "AI_COPY_SUBTITLE": "Tek tıkla kurulum · Yapay zekâna yapıştır",
+      "AI_COPY_BADGE": "Tek tıkla yapay zekâ kurulumu",
       "AI_COPY_BUTTON": "Yapay zekânız için kopyala",
       "AI_COPY_DONE": "Kopyalandı",
       "AI_COPY_PREVIEW": "İstemi önizle",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "Tek bir tam tur gördüğünüzde test geçer: model bir araç ister, araç bir sonuç döndürür ve model bu sonuca dayanarak yanıt verir.",
       "TS_6_SYMPTOM": "429 veya bir kota iletisi",
       "TS_6_CHECK": "O anahtarın bakiyesini, eşzamanlı istek sayınızı ve yanıttaki Retry-After başlığını kontrol edin.",
-      "TS_6_FIX": "Sunucunun verdiği süreden sonra yeniden deneyin ve aynı adresi koruyun. Anahtarın kullanmasına izin verilmeyen bir modele geçmeyin."
+      "TS_6_FIX": "Sunucunun verdiği süreden sonra yeniden deneyin ve aynı adresi koruyun. Anahtarın kullanmasına izin verilmeyen bir modele geçmeyin.",
+      "LEGACY_TITLE": "Eski API (Chat Completions)",
+      "LEGACY_DESC": "Sürümünüzde Responses seçeneği yoksa veya bir model /v1/responses üzerinde hata döndürüyorsa bunu kullanın. Adres ve anahtar aynı kalır.",
+      "LEGACY_STEP_TITLE": "Chat Completions'a geçin",
+      "LEGACY_STEP_DESC": "Yukarıdaki adımlardaki değerlerin yerine bu değerleri girin. İstekler /v1/chat/completions adresine gider.",
+      "PROTOCOL_NOTE_CHAT": "{client} bu bağlantıda yalnızca OpenAI Chat Completions (/v1/chat/completions) gönderir, bu yüzden kılavuz bu rotada kalır.",
+      "PROTOCOL_NOTE_RESPONSES": "Bu kılavuz {client} istemcisini OpenAI Responses API (/v1/responses) ile kurar."
     },
     "GENERATE_API_KEY": "API Anahtarı Oluştur",
     "GENERATE_API_KEY_DESC": "Başlamak için bir API anahtarı oluşturun",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio tek arayüzde birçok sağlayıcıyı destekler. {appName}''i OpenAI sağlayıcısı olarak ekleyin ve modelleri ayrı kayıtlar olarak yükleyin.",
       "STEP_1_TITLE": "Model Provider'i açın",
       "STEP_1_DESC": "Settings, ardından Model Services ve sonra + Add Provider yolunu izleyin.",
-      "STEP_2_TITLE": "OpenAI'yi seçin",
-      "STEP_2_DESC": "Sağlayıcı türünü OpenAI yapın. Ad, host ve anahtarı doldurun.",
+      "STEP_2_TITLE": "OpenAI-Response seçin",
+      "STEP_2_DESC": "Sağlayıcı türünü OpenAI-Response olarak ayarlayın, istekleri /v1/responses adresine gönderir. Bazı sürümlerde adı OpenAI Responses olarak geçer. Ad, host ve anahtarı doldurun.",
       "STEP_3_TITLE": "Modeller ekleyin",
       "STEP_3_DESC": "Models altında Manage''a, ardından Add Model''e tıklayın. {appName} model kimliklerini satır başına bir tane yapıştırın.",
       "TS_1_DESC": "Cherry Studio sürüm yolunu kendisi ekler, bu yüzden sunucu adresini /v1 olmadan girin. Bir adresi olduğu gibi göndermek isterseniz tam URL'yi yazın ve sonuna # koyun.",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "{appName} kataloğundaki tam model kimliklerini kullan. Kopyala yapıştır sırasında eklenen sağlayıcı ön ekini kaldır ve kimlikte varsa :free sonekini koru.",
       "GOTCHA_4": "\"models\" bloğu olmayan özel bir sağlayıcı anahtarı sıfır model yükler, bu yüzden sağlayıcı seçiciden tamamen kaybolur.",
       "FORMAT_TITLE": "İki yapılandırma biçimi",
-      "FORMAT_DESC": "Güncel OpenCode belgeleri, providers bloğu ve @opencode/ai/providers/openai-compatible paketiyle opencode.jsonc dosyasını anlatır. Eski derlemeler, provider bloğu ve @ai-sdk/openai-compatible ile opencode.json dosyasını okur. Kurulu sürümünüzün belgelediği biçimi kullanın ve ikisini tek dosyada karıştırmayın.",
+      "FORMAT_DESC": "Güncel OpenCode belgeleri, providers bloğu ve @opencode/ai/providers/openai-compatible/responses paketiyle opencode.jsonc dosyasını anlatır. Eski derlemeler, provider bloğu ve @ai-sdk/openai ile opencode.json dosyasını okur. Kurulu sürümünüzün belgelediği biçimi kullanın ve ikisini tek dosyada karıştırmayın.",
       "JSONC_TITLE": "Güncel biçim: opencode.jsonc",
       "JSONC_DESC": "Alan adları resmî sağlayıcı belgelerini izler: providers altında package, settings.baseURL, env ve models. Örnek gerçek bir anahtarla çalıştırılmadı; bu yüzden sürümünüzün belgeleriyle karşılaştırın.",
       "JSONC_STEP_1_TITLE": "Sağlayıcı bloğunu ekleyin",
       "JSONC_STEP_1_DESC": "Bu bloğu opencode.jsonc dosyasıyla birleştirin ve istediğiniz her model kimliğini tam adıyla listeleyin.",
       "JSONC_STEP_2_TITLE": "Anahtarı dışa aktarın ve modeli seçin",
-      "JSONC_STEP_2_DESC": "env içinde adı geçen değişkeni OpenCode’u başlatan kabukta dışa aktarın, ardından modeli /models ile seçin."
+      "JSONC_STEP_2_DESC": "env içinde adı geçen değişkeni OpenCode’u başlatan kabukta dışa aktarın, ardından modeli /models ile seçin.",
+      "LEGACY_STEP_TITLE": "package'i değiştirin",
+      "LEGACY_STEP_DESC": "Yalnızca yapılandırma biçiminize ait package satırını değiştirin. Base URL, anahtar ve modelleri olduğu gibi bırakın."
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": ":free ile biten modeller ücretsizdir. Diğer her model bakiyenizi kullanır.",
       "H_SDKS": "Resmi SDK'leri kullanma",
       "P_SDKS_1": "Her OpenAI SDK'si değişmeden çalışır. Temel URL'yi ve anahtarı ayarlayın:",
+      "H_LEGACY": "Eski API (Chat Completions)",
+      "P_LEGACY_1": "/v1/chat/completions için yazılmış kod aynı Base URL ve anahtarla çalışmaya devam eder. Yalnızca Chat Completions konuşan istemcilerde onu kullanın, yeni kodu /v1/responses ile yazın.",
       "H_NEXT": "Sonraki adımlar",
       "P_NEXT_1": "Entegrasyonlar bölümünde SillyTavern, JanitorAI, Claude Code ve Cline dahil 30'dan fazla uygulamanın kurulumu var. Sohbet bölümü yerleşik rol yapma istemcisini anlatır.",
       "P_NEXT_2": "Fiyatların, indirimlerin ve erişilebilirliğin nasıl çalıştığını okuyun:",

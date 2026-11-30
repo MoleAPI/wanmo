@@ -33,6 +33,12 @@ export async function CodeSection() {
       filename: tab.filename,
       code: tab.code,
       html: await highlightCode(tab.code, tab.lang),
+      legacy: tab.legacy
+        ? {
+            code: tab.legacy,
+            html: await highlightCode(tab.legacy, tab.lang),
+          }
+        : undefined,
     })),
   );
 

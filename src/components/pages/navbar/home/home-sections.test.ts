@@ -623,10 +623,56 @@ describe("three-step quickstart snippets", () => {
   const byId = Object.fromEntries(snippets.map((s) => [s.id, s.code]));
 
   test("OpenAI-style clients use <host>/v1", () => {
-    expect(byId.curl).toContain("https://api.wanmo.ai/v1/chat/completions");
+    expect(byId.curl).toContain("https://api.wanmo.ai/v1/responses");
     expect(byId.python).toContain('base_url="https://api.wanmo.ai/v1"');
     expect(byId.typescript).toContain('baseURL: "https://api.wanmo.ai/v1"');
     expect(byId.codex).toContain('OPENAI_BASE_URL="https://api.wanmo.ai/v1"');
+  });
+
+  test("OpenAI tabs call the Responses API by default (wave-4 §1.3)", () => {
+    expect(snippets.map((s) => s.id).slice(0, 3)).toEqual([
+      "curl",
+      "python",
+      "typescript",
+    ]);
+    expect(byId.curl).toContain("curl https://api.wanmo.ai/v1/responses");
+    expect(byId.curl).toContain('"input": "Hello!"');
+    expect(byId.python).toContain("client.responses.create(");
+    expect(byId.python).toContain("res.output_text");
+    expect(byId.typescript).toContain("client.responses.create({");
+    expect(byId.typescript).toContain("res.output_text");
+    for (const id of ["curl", "python", "typescript"]) {
+      expect(byId[id]).not.toContain("chat/completions");
+      expect(byId[id]).not.toContain("chat.completions");
+      expect(byId[id]).not.toContain('"messages"');
+    }
+  });
+
+  test("Chat Completions stays as the secondary legacy variant", () => {
+    const legacy = Object.fromEntries(snippets.map((s) => [s.id, s.legacy]));
+    expect(legacy.curl).toContain(
+      "curl https://api.wanmo.ai/v1/chat/completions",
+    );
+    expect(legacy.python).toContain("client.chat.completions.create(");
+    expect(legacy.python).toContain('base_url="https://api.wanmo.ai/v1"');
+    expect(legacy.typescript).toContain("client.chat.completions.create({");
+    expect(legacy.typescript).toContain('baseURL: "https://api.wanmo.ai/v1"');
+    // Same model and key source as the primary call.
+    for (const id of ["curl", "python", "typescript"]) {
+      expect(legacy[id]).toContain("gpt-x");
+      expect(legacy[id]).toContain("WANMO_API_KEY");
+      expect(legacy[id]).not.toContain("/responses");
+    }
+    // Native-protocol and client tabs have no OpenAI legacy form.
+    for (const id of ["anthropic-sdk", "claude-code", "codex"])
+      expect(legacy[id]).toBeUndefined();
+  });
+
+  test("Anthropic and Gemini-native routes are not rewritten to Responses", () => {
+    expect(byId["anthropic-sdk"]).toContain("client.messages.create({");
+    expect(byId["anthropic-sdk"]).not.toContain("responses");
+    expect(byId["claude-code"]).not.toContain("/v1");
+    expect(byId["claude-code"]).not.toContain("responses");
   });
 
   test("Anthropic-style clients use the root host", () => {

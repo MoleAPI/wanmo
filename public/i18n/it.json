@@ -228,7 +228,8 @@
     },
     "CODE": {
       "READ_DOCS": "Leggi la documentazione API completa",
-      "NO_CODE_CHAT_LINK": "Apri la chat"
+      "NO_CODE_CHAT_LINK": "Apri la chat",
+      "LEGACY_CHAT_COMPLETIONS": "API precedente: /v1/chat/completions"
     },
     "CTA": {
       "TITLE_1": "Ship on",
@@ -2048,7 +2049,9 @@
       "COMPAT_GEMINI": "Gemini nativo",
       "MODELS_TITLE": "Modelli da provare con {app}",
       "MODELS_DESC": "Modelli recenti dal catalogo live. Incolla un qualsiasi ID modello nel client.",
-      "AI_COPY_TITLE": "Invia questa configurazione alla tua IA",
+      "AI_COPY_TITLE": "Copia per la configurazione con IA",
+      "AI_COPY_SUBTITLE": "Configurazione in un clic · Incolla nella tua IA",
+      "AI_COPY_BADGE": "Configurazione IA in un clic",
       "AI_COPY_BUTTON": "Copia per la tua IA",
       "AI_COPY_DONE": "Copiato",
       "AI_COPY_PREVIEW": "Anteprima del prompt",
@@ -2081,7 +2084,13 @@
       "TS_5_FIX": "È superato quando vedi un giro completo: il modello richiede uno strumento, lo strumento restituisce un risultato e il modello risponde in base a quel risultato.",
       "TS_6_SYMPTOM": "429 o un messaggio di quota",
       "TS_6_CHECK": "Controlla il saldo di quella chiave, la tua concorrenza e l’header Retry-After nella risposta.",
-      "TS_6_FIX": "Riprova dopo il tempo indicato dal server e mantieni lo stesso indirizzo. Non passare a un modello che la chiave non è autorizzata a usare."
+      "TS_6_FIX": "Riprova dopo il tempo indicato dal server e mantieni lo stesso indirizzo. Non passare a un modello che la chiave non è autorizzata a usare.",
+      "LEGACY_TITLE": "API precedente (Chat Completions)",
+      "LEGACY_DESC": "Usala se la tua versione non ha l’opzione Responses o se un modello restituisce un errore su /v1/responses. Indirizzo e chiave restano gli stessi.",
+      "LEGACY_STEP_TITLE": "Passa a Chat Completions",
+      "LEGACY_STEP_DESC": "Inserisci questi valori al posto di quelli dei passaggi precedenti. Le richieste andranno a /v1/chat/completions.",
+      "PROTOCOL_NOTE_CHAT": "{client} invia solo OpenAI Chat Completions (/v1/chat/completions) su questa connessione, quindi la guida resta su quella route.",
+      "PROTOCOL_NOTE_RESPONSES": "Questa guida configura {client} sulla OpenAI Responses API (/v1/responses)."
     },
     "GENERATE_API_KEY": "Genera chiave API",
     "GENERATE_API_KEY_DESC": "Genera una chiave API per iniziare",
@@ -2631,8 +2640,8 @@
       "OVERVIEW_DESC": "Cherry Studio supporta molti provider in un''unica interfaccia. Aggiungi {appName} come provider OpenAI e carica i modelli come voci separate.",
       "STEP_1_TITLE": "Apri Model Provider",
       "STEP_1_DESC": "Vai su Settings, poi Model Services e infine + Add Provider.",
-      "STEP_2_TITLE": "Scegli OpenAI",
-      "STEP_2_DESC": "Imposta il tipo di provider su OpenAI. Compila nome, host e chiave.",
+      "STEP_2_TITLE": "Scegli OpenAI-Response",
+      "STEP_2_DESC": "Imposta il tipo di provider su OpenAI-Response, che invia le richieste a /v1/responses. Alcune versioni lo chiamano OpenAI Responses. Compila nome, host e chiave.",
       "STEP_3_TITLE": "Aggiungi modelli",
       "STEP_3_DESC": "Fai clic su Manage sotto Models, poi Add Model. Incolla gli identificatori di modello {appName}, uno per riga.",
       "TS_1_DESC": "Cherry Studio aggiunge da sé il percorso della versione, quindi inserisci l'host senza /v1. Per inviare un indirizzo esattamente com'è, digita l'URL completo e terminalo con #.",
@@ -2761,13 +2770,15 @@
       "GOTCHA_3": "Usa gli id esatti del catalogo {appName}. Rimuovi eventuali prefissi provider aggiunti da un copia e incolla e mantieni il suffisso :free dove l'id lo prevede.",
       "GOTCHA_4": "Una chiave provider personalizzata senza blocco \"models\" carica zero modelli, quindi il provider sparisce del tutto dal selettore.",
       "FORMAT_TITLE": "Due formati di configurazione",
-      "FORMAT_DESC": "La documentazione attuale di OpenCode descrive opencode.jsonc con un blocco providers e il pacchetto @opencode/ai/providers/openai-compatible. Le build più vecchie leggono opencode.json con un blocco provider e @ai-sdk/openai-compatible. Usa il formato documentato dalla versione che hai installato e non mescolare i due in un unico file.",
+      "FORMAT_DESC": "La documentazione attuale di OpenCode descrive opencode.jsonc con un blocco providers e il pacchetto @opencode/ai/providers/openai-compatible/responses. Le build più vecchie leggono opencode.json con un blocco provider e @ai-sdk/openai. Usa il formato documentato dalla versione che hai installato e non mescolare i due in un unico file.",
       "JSONC_TITLE": "Formato attuale: opencode.jsonc",
       "JSONC_DESC": "I nomi dei campi seguono la documentazione ufficiale dei provider: package, settings.baseURL, env e models sotto providers. L’esempio non è stato eseguito con una chiave reale, quindi confrontalo con la documentazione della tua versione.",
       "JSONC_STEP_1_TITLE": "Aggiungi il blocco del provider",
       "JSONC_STEP_1_DESC": "Unisci questo blocco in opencode.jsonc ed elenca ogni ID modello che vuoi con il suo nome esatto.",
       "JSONC_STEP_2_TITLE": "Esporta la chiave e scegli il modello",
-      "JSONC_STEP_2_DESC": "Esporta la variabile indicata in env nella shell che avvia OpenCode, poi scegli il modello con /models."
+      "JSONC_STEP_2_DESC": "Esporta la variabile indicata in env nella shell che avvia OpenCode, poi scegli il modello con /models.",
+      "LEGACY_STEP_TITLE": "Sostituisci il package",
+      "LEGACY_STEP_DESC": "Modifica solo la riga package del tuo formato di configurazione. Lascia invariati Base URL, chiave e modelli."
     },
     "KILO_CODE": {
       "META": {
@@ -6788,6 +6799,8 @@
       "P_FIRST_REQUEST_2": "I modelli che terminano con :free non costano nulla. Qualsiasi altro modello consuma il tuo credito.",
       "H_SDKS": "Usare gli SDK ufficiali",
       "P_SDKS_1": "Qualsiasi SDK OpenAI funziona senza modifiche. Imposta l'URL base e la chiave:",
+      "H_LEGACY": "API precedente (Chat Completions)",
+      "P_LEGACY_1": "Il codice scritto per /v1/chat/completions continua a funzionare con lo stesso URL di base e la stessa chiave. Usalo per i client che parlano solo Chat Completions e scrivi il nuovo codice su /v1/responses.",
       "H_NEXT": "Passaggi successivi",
       "P_NEXT_1": "Integrazioni contiene la configurazione per oltre 30 app, tra cui SillyTavern, JanitorAI, Claude Code e Cline. Chat documenta il client di roleplay integrato.",
       "P_NEXT_2": "Per capire prezzi, sconti e disponibilità, leggi",
