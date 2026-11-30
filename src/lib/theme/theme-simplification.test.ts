@@ -9,7 +9,7 @@ const ROOT = join(import.meta.dir, "../../..");
 // Built, not literal, so a repo-wide grep for the retired names stays at zero.
 const PALETTE_ATTR = ["data", "wanmo", "palette"].join("-");
 const SWITCHER = ["Palette", "Switcher"].join("");
-const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
+const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8").replaceAll("\r\n", "\n");
 
 /** The declarations inside the first block whose selector list is exactly `selector`. */
 function block(selector: string): string {

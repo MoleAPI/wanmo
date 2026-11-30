@@ -179,7 +179,7 @@ describe("skills registry", () => {
     for (const skill of own) {
       const file = join(ROOT, skill.sourcePath, "SKILL.md");
       expect(existsSync(file)).toBe(true);
-      const text = readFileSync(file, "utf8");
+      const text = readFileSync(file, "utf8").replaceAll("\r\n", "\n");
       expect(text).toStartWith(`---\nname: ${skill.slug}\n`);
       expect(text).toContain("license: AGPL-3.0");
       // The paid ones say so; the audit says it spends nothing.
