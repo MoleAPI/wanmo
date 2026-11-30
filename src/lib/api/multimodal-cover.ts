@@ -201,6 +201,7 @@ export function resolveMultimodalCover(
 export const CAPABILITY_TAGS = t.Union([
   t.Literal("image-generation"),
   t.Literal("image-edit"),
+  t.Literal("image-inpaint"),
   t.Literal("video-generation"),
   t.Literal("image-to-video"),
   t.Literal("speech-to-text"),
@@ -238,13 +239,11 @@ export function capabilityTags(model: TaggedModel): CapabilityTag[] {
 
   if (modality === "image") {
     tags.push("image-generation");
-    if (/(^|[-_.])edit([-_.]|$)/.test(id) || inputs.includes("image"))
-      tags.push("image-edit");
+    if (inputs.includes("image")) tags.push("image-edit");
   }
   if (modality === "video") {
     tags.push("video-generation");
-    if (/(^|[-_.])i2v([-_.]|$)/.test(id) || inputs.includes("image"))
-      tags.push("image-to-video");
+    if (inputs.includes("image")) tags.push("image-to-video");
   }
   if (modality === "audio") {
     if (/transcribe|whisper|(^|[-_.])(stt|asr)([-_.]|$)/.test(id))

@@ -1,7 +1,7 @@
 "use client";
 
 import { CountryFlags } from "@/components/elements/model/group-data-policy";
-import { ModelCardTitle } from "@/components/pages/navbar/models/browse/model-list-card";
+import { ModelNameCell } from "@/components/pages/navbar/models/browse/model-columns";
 import { Badge } from "@/components/ui/badge";
 import { useTranslations } from "next-intl";
 import {
@@ -20,7 +20,10 @@ export function ConsentModelCard(props: {
   return (
     <div className="border-border/60 flex items-start justify-between gap-4 border-b px-2 py-5">
       <div className="min-w-0 space-y-2">
-        <ModelCardTitle model={row.model} />
+        <ModelNameCell
+          model={row.model}
+          flatNoParamsLabel={t("MODELS.TABLE.FLAT_NO_PARAMS")}
+        />
         <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
           <span>
             {t("MODELS.LIST.BY")} {row.model.vendor}

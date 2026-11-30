@@ -181,7 +181,6 @@ export const clearFiltersAtom = atom(null, (get, set) => {
 export const activeFilterCountAtom = atom((get) => {
   let n = 0;
   if (get(searchAtom).trim().length > 0) n++;
-  if (get(outputModalityAtom) !== "all") n++;
   n += get(selectedVendorsAtom).length;
   n += get(inputModalitiesAtom).length;
   n += get(seriesAtom).length;
@@ -209,7 +208,8 @@ export const isDirtyAtom = atom(
 /** The SSR "popular by modality" directory competes with filtered results, so
  *  it shows only on the unfiltered catalog. */
 export const directoryVisibleAtom = atom(
-  (get) => get(activeFilterCountAtom) === 0,
+  (get) =>
+    get(activeFilterCountAtom) === 0 && get(outputModalityAtom) === "all",
 );
 
 /** A free-only filter over a catalog with no `:free` model would hide every

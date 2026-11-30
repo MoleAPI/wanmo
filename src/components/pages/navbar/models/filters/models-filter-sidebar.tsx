@@ -101,11 +101,15 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
 
   return (
     <FilterSidebarShell showReset={isDirty} onReset={() => clearFilters()}>
-      <InputModalitiesGroup
-        value={inputModalities}
-        onChange={setInputModalities}
-      />
-      <ToolsGroup value={toolsOnly} onChange={setToolsOnly} />
+      {!isMultimodalModality(outputModality) && (
+        <>
+          <InputModalitiesGroup
+            value={inputModalities}
+            onChange={setInputModalities}
+          />
+          <ToolsGroup value={toolsOnly} onChange={setToolsOnly} />
+        </>
+      )}
       <PricingGroup
         value={hideFree}
         onChange={setHideFree}
@@ -120,7 +124,9 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
             resolveModelPricing(m as ModelWithPublicPricing).discountPct > 0,
         )}
       />
-      <ContextGroup value={contextMin} onChange={setContextMin} />
+      {!isMultimodalModality(outputModality) && (
+        <ContextGroup value={contextMin} onChange={setContextMin} />
+      )}
       <PriceGroup
         label={t("MODELS.FILTER.PROMPT_PRICING")}
         value={priceRange[1]}
@@ -136,24 +142,28 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
         outputModality,
         maxAgeDays,
       }) && <ModelAgeGroup value={maxAgeDays} onChange={setMaxAgeDays} />}
-      <MultiSelectGroup
-        label={t("MODELS.FILTER.SERIES")}
-        options={seriesOptions}
-        value={series}
-        onChange={setSeries}
-      />
-      <MultiSelectGroup
-        label={t("MODELS.FILTER.CATEGORIES")}
-        options={categoryOptions}
-        value={categories}
-        onChange={setCategories}
-      />
-      <MultiSelectGroup
-        label={t("MODELS.FILTER.SUPPORTED_PARAMETERS")}
-        options={paramOptions}
-        value={supportedParameters}
-        onChange={setSupportedParameters}
-      />
+      {!isMultimodalModality(outputModality) && (
+        <>
+          <MultiSelectGroup
+            label={t("MODELS.FILTER.SERIES")}
+            options={seriesOptions}
+            value={series}
+            onChange={setSeries}
+          />
+          <MultiSelectGroup
+            label={t("MODELS.FILTER.CATEGORIES")}
+            options={categoryOptions}
+            value={categories}
+            onChange={setCategories}
+          />
+          <MultiSelectGroup
+            label={t("MODELS.FILTER.SUPPORTED_PARAMETERS")}
+            options={paramOptions}
+            value={supportedParameters}
+            onChange={setSupportedParameters}
+          />
+        </>
+      )}
       <MultiSelectGroup
         label={t("MODELS.FILTER.PROVIDERS")}
         options={vendorOptions}

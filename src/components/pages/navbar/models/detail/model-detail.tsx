@@ -1,10 +1,10 @@
+import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import {
   billingMethod,
   EMPTY_METADATA,
   fixedPriceUnitLabel,
 } from "@/lib/api/model-modality";
 import { CopyButton } from "@/components/elements/code/copy-button";
-import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
@@ -29,35 +29,26 @@ import {
 import { formatMsDate, formatYearMonth } from "@/lib/utils/format/date";
 import { cn } from "@/lib/utils";
 import { getDocsApiKey } from "@/lib/api/page-data";
-import {
-  defaultStudioParams,
-  estimateStudioCost,
-  studioCapabilities,
-  studioParamPills,
-} from "@/lib/studio/studio-params";
 import { usesInputsForOwnPurposes } from "@/lib/api/own-purpose";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AtCapacityBanner } from "./header/at-capacity-banner";
 import { OwnPurposeNotice } from "./header/own-purpose-notice";
-import { ModelDescription } from "./header/model-description";
 import { ModelFaq } from "./header/model-faq";
 import { ModelHeaderChips, ModelMetaStats } from "./header/model-header-chips";
 import { ModelLiveStats } from "./header/model-live-stats";
 import { GridPricingTable } from "./pricing/grid-pricing-table";
-import { GroupPricingSection } from "./pricing/group-pricing-section";
 import { PriceHistory } from "./pricing/price-history";
 import { hasAnyParameter } from "./header/capability-helpers";
 import { ModelBreadcrumb } from "./header/model-breadcrumb";
 import { BenchmarksSection } from "./tabs/benchmarks-section";
 import { ModelConsentSection } from "./model-consent-section";
 import { ModelCrossLinks } from "./model-cross-links";
-import { ModelQuickGeneratePanel } from "./model-quick-generate-panel";
 import { SectionHeading } from "./shared/section-heading";
 import { ModelRankingSection } from "./tabs/model-ranking-section";
 import { PerfUptimePanel } from "./tabs/perf-uptime-panel";
 import { SupportedParameters } from "./tabs/supported-parameters";
-import { TryInChatButton } from "./header/try-in-chat-button";
+import { ModelCard } from "@/components/elements/model/model-card";
 import { WatchModelButton } from "./header/watch-model-button";
 import { CompareSiblingsSection } from "./seo/compare-siblings-section";
 import { HowToCallSection } from "./seo/how-to-call-section";
@@ -170,40 +161,12 @@ export async function ModelDetail(props: ModelDetailProps) {
       : null,
   ].filter((row) => row !== null);
 
-  // Image and video models get the Quick Generate panel, by the catalog's
-  // own modality. An offline model cannot be run, so it gets none.
-  const studio = props.offline ? null : studioCapabilities(m);
-  const studioDefaults = studio && defaultStudioParams(studio);
-
   const glow = theme.primary ?? "var(--muted-foreground)";
   const apiTarget = modelApiTarget(m);
   // The headline price with its unit, right in the hero (P0-2). Tiered and
-  // grid models have no single figure, so only the billing line shows.
-  const heroPrice =
-    m.is_tiered || m.grid_pricing
-      ? null
-      : m.is_fixed_price || m.is_free
-        ? m.is_fixed_price
-          ? {
-              value: formatPrice(m.is_free ? 0 : m.fixed_price),
-              unit: t(FIXED_UNIT[fixedPriceUnitLabel(m)]),
-            }
-          : {
-              value: `${formatPrice(0)} / ${formatPrice(0)}`,
-              unit: t("MODEL_PAGE.PER_MILLION_IN_OUT_UNIT"),
-            }
-        : {
-            value: `${formatPrice(m.input_price)} / ${formatPrice(m.output_price)}`,
-            unit: t("MODEL_PAGE.PER_MILLION_IN_OUT_UNIT"),
-          };
   // Rendered twice: above the title on phones, beside it from sm up.
   const actions = (
     <>
-      <TryInChatButton
-        modelName={m.model_name}
-        label={t("MODEL_SEO.CTA_TRY")}
-        disabled={props.offline}
-      />
       <a href="#how-to-call" className={CTA}>
         <Icon name="code" className="size-4" />
         {t("MODEL_SEO.CTA_CODE")}
@@ -240,26 +203,7 @@ export async function ModelDetail(props: ModelDetailProps) {
         modelName={name}
       />
       <section className="pt-8 pb-6">
-        <div className="flex min-w-0 items-start gap-3">
-          <div
-            className={cn(
-              "flex size-12 shrink-0 items-center justify-center rounded-lg border",
-              theme.bg,
-              theme.border,
-            )}
-          >
-            <VendorIcon vendor={m.icon ?? m.vendor} size={28} />
-          </div>
-          <div className="min-w-0">
-            <p className={cn("text-sm font-medium", theme.text)}>
-              {vendorDisplayName(m.vendor)}
-            </p>
-            <h1 className="text-2xl font-semibold tracking-tight wrap-break-word sm:text-3xl">
-              {t("MODEL_SEO.H1", { name })}
-            </h1>
-          </div>
-        </div>
-
+        <ModelCard model={m} heading="h1" />
         <dl className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
           {specs.map((spec) => (
             <div key={spec.label} className="inline-flex items-center gap-1.5">
@@ -299,16 +243,6 @@ export async function ModelDetail(props: ModelDetailProps) {
         </div>
 
         <div className="mt-5">
-          {heroPrice && (
-            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <span className="text-foreground font-mono text-2xl font-semibold tabular-nums">
-                {heroPrice.value}
-              </span>
-              <span className="text-muted-foreground text-sm">
-                {heroPrice.unit}
-              </span>
-            </p>
-          )}
           <p className="text-muted-foreground mt-1 text-sm">
             <span className="text-foreground font-medium">
               {t("MODEL_PAGE.BILLING_LABEL")}
@@ -331,12 +265,6 @@ export async function ModelDetail(props: ModelDetailProps) {
           </div>
         )}
 
-        {m.description && (
-          <div className="mt-4">
-            <ModelDescription text={m.description} />
-          </div>
-        )}
-
         <div className="mt-4">
           <ModelMetaStats metadata={meta} />
         </div>
@@ -349,17 +277,6 @@ export async function ModelDetail(props: ModelDetailProps) {
           />
         )}
       </section>
-
-      {studio && studioDefaults && (
-        <ModelQuickGeneratePanel
-          modelName={m.model_name}
-          mediaType={studio.mediaType}
-          modes={studio.modes}
-          defaults={studioDefaults}
-          pills={studioParamPills(studioDefaults)}
-          price={estimateStudioCost(m)}
-        />
-      )}
 
       <ModelLiveStats
         modelName={m.model_name}
@@ -425,17 +342,6 @@ export async function ModelDetail(props: ModelDetailProps) {
           </div>
         )}
         {!m.is_fixed_price && <PriceHistory model={m} theme={theme} />}
-        {m.enable_groups.length > 0 && !m.is_tiered && (
-          <GroupPricingSection
-            model={m}
-            groupRatioMap={props.groupRatioMap}
-            groupProviders={m.group_providers ?? {}}
-            theme={theme}
-            // The consent section below names providers by account
-            // ("open"); this table is where each lane's host shows.
-            defaultOpen
-          />
-        )}
       </section>
 
       <ModelConsentSection model={m.model_name} theme={theme} />

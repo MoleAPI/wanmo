@@ -1,11 +1,11 @@
+import { CatalogBillingUnits } from "./studio-shared";
 import { Icon } from "@/components/ui/icon";
 import type { StudioLocale, StudioMediaType } from "@/lib/studio/demo-manifest";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { DemoGallery } from "./demo-gallery";
-import { DemoModelLinks } from "./demo-model-links";
-import { BILLING_UNITS, LANDING_KEYS, studioFaqItems } from "./landing-copy";
-import { QuickPromptBar } from "./quick-prompt-bar";
+import { LANDING_KEYS, studioFaqItems } from "./landing-copy";
+import { Link } from "@/i18n/navigation";
 import { SnippetTabs, type SnippetTab } from "./snippet-tabs";
 import { H2, SECTION, WRAP } from "./studio-style";
 
@@ -40,7 +40,12 @@ export function StudioLanding(props: {
           {t(keys.lead)}
         </p>
         <div className="mt-8 max-w-4xl">
-          <QuickPromptBar mediaType={props.mediaType} />
+          <Link
+            href={{ pathname: "/create", query: { tab: props.mediaType } }}
+            className="matrix-cta inline-flex min-h-11 items-center rounded-lg px-5 text-sm font-semibold"
+          >
+            {t("NAV.STUDIO")}
+          </Link>
         </div>
       </section>
 
@@ -56,26 +61,7 @@ export function StudioLanding(props: {
       <section id="billing" className={SECTION}>
         <div className={WRAP}>
           <h2 className={H2}>{t("STUDIO.LANDING.PRICING_TITLE")}</h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {BILLING_UNITS[props.mediaType].map((unit) => (
-              <li
-                key={unit.title}
-                className="border-border bg-card flex items-start gap-3 border p-5"
-              >
-                <span className="bg-primary/10 flex size-9 shrink-0 items-center justify-center text-(--mx-ink)">
-                  <Icon name={unit.icon} className="size-5" aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-foreground text-base font-semibold">
-                    {t(unit.title)}
-                  </h3>
-                  <p className="mt-1 text-sm leading-snug text-(--wm-text-secondary)">
-                    {t(unit.body)}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <CatalogBillingUnits mediaType={props.mediaType} />
           <p className="text-foreground mt-5 flex items-start gap-2 text-sm">
             <Icon
               name="shield-check"
@@ -130,15 +116,6 @@ export function StudioLanding(props: {
                 </p>
               </details>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="models" className={SECTION}>
-        <div className={WRAP}>
-          <h2 className={H2}>{t("STUDIO.LANDING.MODELS_TITLE")}</h2>
-          <div className="mt-6">
-            <DemoModelLinks mediaType={props.mediaType} />
           </div>
         </div>
       </section>

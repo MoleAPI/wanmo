@@ -1,6 +1,7 @@
 "use client";
 
-import { ModelShowcaseCard } from "@/components/pages/navbar/home/model-showcase-card";
+import { ModelCard } from "@/components/elements/model/model-card";
+
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
@@ -325,7 +326,7 @@ export function TextBatch({
             ))}
           </select>
         </label>
-        {model && <ModelShowcaseCard model={model} modality="text" picker />}
+        {model && <ModelCard model={model} picker />}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <span className="text-sm">
             {t("STUDIO.CREATE.COST_LABEL")} ·{" "}

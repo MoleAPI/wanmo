@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { priceSummary } from "@/components/pages/navbar/models/detail/seo/model-seo";
-import { PRICE_UNIT_LABEL } from "@/components/pages/navbar/models/browse/multimodal-model-card";
+import { PRICE_UNIT_LABEL } from "@/components/elements/model/model-card";
 import messages from "../../../public/i18n/en.json";
 import zh from "../../../public/i18n/zh-CN.json";
 import { createTranslator } from "next-intl";
