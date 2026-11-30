@@ -31,7 +31,7 @@
     "MODEL_TESTER": "Инспектор",
     "DISCORD": "Discord",
     "ENTERPRISE": "Для бизнеса",
-    "STUDIO": "Studio",
+    "STUDIO": "Создать",
     "AI_IMAGE": "Картинки",
     "AI_VIDEO": "Видео",
     "ECOSYSTEM": "Экосистема",
@@ -44,9 +44,9 @@
       "TITLE_LINE1": "ВСЁ В ОДНОМ:",
       "TITLE_ROTATE": "КОД.,АГЕНТЫ.,МЕДИА.,МОДЕЛИ.",
       "SUBTITLE": "Один ключ для <product></product> и вашего продакшен-кода.",
-      "CTA_PRIMARY": "Начать",
+      "CTA_PRIMARY": "Получить API Key",
       "SEO_HEADING": "Один API-ключ для любых ИИ-моделей, бесплатные модели включены",
-      "CTA_WORKSPACE": "Попробовать онлайн",
+      "CTA_WORKSPACE": "Чат",
       "CTA_MODELS": "Смотреть модели",
       "TAGLINE": "{modelCount}+ передовых моделей · Нативные протоколы · Официальные модели без подмены · Автоматическое переключение",
       "TAGLINE_COLD": "Передовые модели · Нативные протоколы · Официальные модели без подмены · Автоматическое переключение"
@@ -84,7 +84,8 @@
         "NATIVE_IMAGE": "Нативная мультимодальная генерация изображений",
         "IMAGE_EDIT": "Точное редактирование изображений",
         "IMAGE_GEN": "Качественные изображения из текста"
-      }
+      },
+      "CHAT": "Начать чат"
     },
     "QUICK_CONNECT": {
       "TITLE": "Быстрое подключение",
@@ -106,10 +107,11 @@
         "TOKENS_MIN": "Токены / мин",
         "LIVE": "Онлайн",
         "STATUS_LABEL": "Статус сервиса"
-      }
+      },
+      "READY_SAVING": "Максимальная проверенная экономия"
     },
     "RECEIPT": {
-      "TITLE": "Чек вызовов",
+      "TITLE": "Пример чека",
       "SUBTITLE": "Оценка по публичным ценам",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "Официальная цена",
@@ -159,48 +161,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "Докладываю, новобранец. Убери снаряжение, прыжок через десять.",
+        "MSG_AI": "`items?.map(render)`",
         "INPUT": "Введите сообщение...",
         "NEW_CHAT": "Новый чат",
-        "CONV1": "Капитан Элара Восс",
-        "CONV2": "Лира Алхимик",
-        "CONV3": "Мочи в кафе",
+        "CONV1": "Объяснить эту ошибку",
+        "CONV2": "Написать скрипт Python",
+        "CONV3": "Перевести на естественный английский",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "{in} вх. / {out} вых.",
         "MENU_LABEL": "Чат с персонажами",
-        "MSG_AI_2": "Тигель раскалился как раз в меру. Передашь мне тот флакон?",
-        "MSG_AI_3": "С возвращением! Как обычно, овсяный латте с двойной пенкой?",
+        "MSG_AI_2": "`python script.py`",
+        "MSG_AI_3": "Hello!",
         "NEW_CHAT_EMPTY": "Начните новую беседу...",
-        "DEMO_USER": "Расскажите о себе, капитан.",
-        "DEMO_AI": "Капитан Элара Восс, пятнадцать лет в глубоком космосе. Держись рядом, и вернёшься домой живым.",
+        "DEMO_USER": "Объяснить эту ошибку",
+        "DEMO_AI": "`items?.map(render)`",
         "DLG": {
-          "CHAR1": "Капитан звездолёта, закалённая в боях",
-          "CHAR2": "Любопытная зельеварка",
-          "CHAR3": "Бариста уютного кафе",
-          "PERSONA1": "Новобранец",
-          "PERSONA1_SUB": "Рьяный, задаёт много вопросов",
-          "PERSONA2": "Бывалый пилот",
-          "PERSONA2_SUB": "Хладнокровен под давлением",
-          "LORE1": "Внешний Предел",
-          "LORE1_SUB": "Звёздные карты и торговые пути",
-          "LORE2": "Судовой манифест",
-          "LORE2_SUB": "Список экипажа и груз",
-          "PRESET1": "Кинематографичная история",
-          "PRESET1_SUB": "Живая, образная проза",
-          "PRESET2": "Бойкие реплики",
-          "PRESET2_SUB": "Короткие, хлёсткие ответы",
-          "CARD1": "Капитан Элара (v2)",
-          "CARD1_SUB": "Карточка SillyTavern",
-          "CARD2": "Лира Алхимик",
-          "CARD2_SUB": "Импортированная карточка персонажа"
+          "CHAR1": "Объяснить эту ошибку",
+          "CHAR2": "Объяснить эту ошибку",
+          "CHAR3": "Объяснить эту ошибку",
+          "PERSONA1": "Исследовать тему",
+          "PERSONA1_SUB": "Исследовать тему",
+          "PERSONA2": "Исследовать тему",
+          "PERSONA2_SUB": "Исследовать тему",
+          "LORE1": "Исследовать тему",
+          "LORE1_SUB": "Исследовать тему",
+          "LORE2": "Исследовать тему",
+          "LORE2_SUB": "Исследовать тему",
+          "PRESET1": "Исследовать тему",
+          "PRESET1_SUB": "Исследовать тему",
+          "PRESET2": "Исследовать тему",
+          "PRESET2_SUB": "Исследовать тему",
+          "CARD1": "Написать скрипт Python",
+          "CARD1_SUB": "Написать скрипт Python",
+          "CARD2": "Написать скрипт Python",
+          "CARD2_SUB": "Написать скрипт Python"
         },
-        "DEMO_USER_2": "Что ты сегодня варишь?",
-        "DEMO_AI_2": "Эликсир ясности. Три капли, и разум станет острым, как огранённое стекло. Хочешь попробовать?",
-        "DEMO_USER_3": "Удиви меня каким-нибудь напитком.",
-        "DEMO_AI_3": "Лавандовый латте с мёдом, сейчас сделаю. Сироп я сварила сама сегодня утром.",
-        "NEW_CONV_TITLE": "Кай Навигатор",
-        "NEW_DEMO_USER": "Проложи курс до ближайшего порта.",
-        "NEW_DEMO_AI": "Прокладываю. Три прыжка, топлива с запасом. Пристегнитесь."
+        "DEMO_USER_2": "Написать скрипт Python",
+        "DEMO_AI_2": "`python script.py`",
+        "DEMO_USER_3": "Перевести на естественный английский",
+        "DEMO_AI_3": "Hello!",
+        "NEW_CONV_TITLE": "Сравнить модели для кода",
+        "NEW_DEMO_USER": "Сравнить модели для кода",
+        "NEW_DEMO_AI": "Claude · GPT · Gemini"
       }
     },
     "CODE": {
@@ -306,7 +308,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Попробовать онлайн",
+      "CTA": "Чат",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -627,7 +629,8 @@
       "MOD_TEXT": "Текст",
       "MOD_IMAGE": "Изображение",
       "MOD_VIDEO": "Видео",
-      "MOD_AUDIO": "Аудио"
+      "MOD_AUDIO": "Аудио",
+      "TRY": "Попробовать"
     },
     "CLEAR_FILTERS": "Сбросить фильтры"
   },
@@ -1846,7 +1849,7 @@
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
       "CREDIT_SENTENCE": "{refill} кредитов за {period}, {credit} в месяц{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Без переноса",
-      "RULE_OVERFLOW": "Перерасход списывается с баланса",
+      "RULE_OVERFLOW": "Пауза после исчерпания кредита",
       "RULE_FAILED_FREE": "$0 за неудачные вызовы"
     },
     "META": {
@@ -1860,7 +1863,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "Кредит исчерпан: повысьте тариф. Пополнение баланса скоро появится.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1904,23 +1907,23 @@
     "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
-        "NAME": "Starter",
+        "NAME": "Начальный",
         "OUTCOME": "Daily driver for one developer",
         "L1": "Claude Code, Codex and Cursor on one key",
         "L2": "Credit refills every week",
-        "L3": "Overflow to balance, never cut off",
+        "L3": "Кредит исчерпан: повысьте тариф. Пополнение баланса скоро появится.",
         "L4": "Multi-upstream failover on every call"
       },
       "PRO": {
-        "NAME": "Pro",
+        "NAME": "Про",
         "OUTCOME": "Uninterrupted agent sessions, all week",
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
         "L3": "Per-key discount & spend caps",
-        "L4": "Overflow to balance, never cut off"
+        "L4": "Кредит исчерпан: повысьте тариф. Пополнение баланса скоро появится."
       },
       "TEAM": {
-        "NAME": "Scale / Team",
+        "NAME": "Команда",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",
@@ -1934,9 +1937,9 @@
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
-      "N2_DESC": "Top-ups never expire",
-      "N3_TITLE": "Never cut off",
-      "N3_DESC": "Overflow is automatic",
+      "N2_DESC": "Пополнение баланса скоро откроется (суммы показаны для примера)",
+      "N3_TITLE": "Пауза после исчерпания кредита",
+      "N3_DESC": "Кредит исчерпан: повысьте тариф. Пополнение баланса скоро появится.",
       "ARROW": "used up",
       "PREFERENCE": "Billing preference",
       "TITLE": "Как устроена оплата"
@@ -3512,7 +3515,9 @@
     "TOGGLE_THEME": "Переключить тему",
     "SWITCH_LANGUAGE": "Сменить язык",
     "DRAG_TO_REORDER": "Перетащите, чтобы изменить порядок",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Закрыть",
+    "TOGGLE_SIDEBAR": "Переключить боковую панель"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4608,7 +4613,10 @@
       "LOGIN_REQUIRED": "Требуется вход",
       "CUSTOM_PROVIDERS": "Свои провайдеры",
       "UNAVAILABLE_TOOLTIP": "{model} (временно недоступна)",
-      "UPTIME_TITLE": "Время работы {pct}% (24 ч), активны {up}/{total} провайдеров"
+      "UPTIME_TITLE": "Время работы {pct}% (24 ч), активны {up}/{total} провайдеров",
+      "LOGIN_ALL": "Войдите для доступа ко всем моделям",
+      "RECENT": "Недавние",
+      "RECOMMENDED": "Рекомендуемые"
     },
     "GROUP": {
       "SELECT": "Провайдер",
@@ -4738,7 +4746,7 @@
     "DELETE_SELECTED": "Удалить ({count})",
     "DELETE_SELECTED_TITLE": "Удалить выбранные чаты?",
     "DELETE_SELECTED_DESC": "Выбранные чаты и все их сообщения будут удалены безвозвратно. Отменить это действие нельзя.",
-    "EMPTY_TITLE": "Начните переписку",
+    "EMPTY_TITLE": "Что вы хотите сделать сегодня?",
     "EMPTY_DESCRIPTION": "Выберите модель и начните чат, чтобы протестировать любую модель ИИ.",
     "LOADOUT": {
       "TITLE": "Снаряжение",
@@ -5047,7 +5055,7 @@
     },
     "DISCORD_CTA": "Нужен пресет или помощь? Спросите в Discord",
     "TRUNCATED_BEFORE_TEXT": "Лимит вывода был достигнут, пока модель ещё рассуждала, поэтому ответ не был написан. Увеличьте максимальное число токенов или отключите рассуждение для этой модели.",
-    "LOCAL_ONLY_NOTICE": "Ваши чаты остаются на этом устройстве. Мы их не видим и копий не храним, поэтому создавайте резервную копию сами.",
+    "LOCAL_ONLY_NOTICE": "Чаты хранятся на устройстве · Подробнее",
     "DB_HELD": "Другая вкладка или только что закрытая страница всё ещё удерживает локальную базу данных, поэтому чаты не загружаются. Закройте другие вкладки Wanmo или выйдите из браузера и откройте его снова, затем повторите попытку.",
     "DB_HELD_DOWNLOAD": "Скачать необработанный файл базы данных",
     "DB_EMPTIED": "Ваши чаты не загрузились: на этом устройстве были чаты, но локальная база данных открылась пустой. Продолжив, восстановите последнюю резервную копию через Инструменты, База данных, Импортировать SQLite-файл. Если вы сами всё удалили, просто продолжите.",
@@ -5131,7 +5139,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Опишите задачу…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5162,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Войдите для отправки. Черновик сохранён.",
+    "SHORTCUTS": {
+      "1": "Объяснить эту ошибку",
+      "2": "Написать скрипт Python",
+      "3": "Перевести на естественный английский",
+      "4": "Сравнить модели для кода",
+      "5": "Исследовать тему",
+      "6": "Написать промпт для постера продукта"
+    },
+    "HISTORY_YESTERDAY": "Вчера",
+    "HISTORY_WEEK": "Последние 7 дней",
+    "HISTORY_EARLIER": "Ранее"
   },
   "ROOM": {
     "HOST_TITLE": "Комната для совместной игры",
@@ -8060,7 +8081,7 @@
       "WORDS": "Количество слов: {n}"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "Open in Studio",
+      "OPEN_IN_STUDIO": "Попробовать",
       "RECREATE": "Recreate",
       "MODEL": "Model",
       "ASPECT": "Aspect ratio",
@@ -8084,7 +8105,8 @@
       "COVER_BADGE": "Model cover",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
-      "MODEL_PAGE": "Model page"
+      "MODEL_PAGE": "Model page",
+      "VIDEO_ESTIMATE": "8 секунд ≈ {price}"
     },
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
@@ -8114,10 +8136,10 @@
         "KEYWORDS": "ai image generator api, image generation api, text to image api, image to image api, {appName}"
       },
       "BREADCRUMB": "AI Image Generator API",
-      "H1": "AI Image Generator API",
+      "H1": "API генерации изображений",
       "LEAD": "Text to image and image to image through one API key, at the price the live catalog shows.",
       "QUICK_PLACEHOLDER": "Describe the image you want",
-      "GALLERY_TITLE": "Image presets by scene",
+      "GALLERY_TITLE": "Модели",
       "FAQ": {
         "Q1": "How is the image API priced?",
         "A1": "Each model has one public price in the live catalog. Some models charge a fixed price per image, others charge per million tokens. Every card on this page reads that price, with its unit, when the page loads.",
@@ -8138,13 +8160,13 @@
         "KEYWORDS": "ai video generator api, video generation api, text to video api, image to video api, {appName}"
       },
       "BREADCRUMB": "AI Video Generator API",
-      "H1": "AI Video Generator API",
+      "H1": "API генерации видео",
       "LEAD": "Text to video and image to video as async tasks through one API key, at the catalog price.",
       "QUICK_PLACEHOLDER": "Describe the clip you want",
-      "GALLERY_TITLE": "Video presets by scene",
+      "GALLERY_TITLE": "Модели",
       "FAQ": {
         "Q1": "How is video generation priced?",
-        "A1": "Each video model has one public price in the live catalog, shown on its card with the unit. Studio shows that unit price as listed and settles the total at billing. It does not guess a total from the clip length.",
+        "A1": "Единица указана в каталоге. Для посекундной цены умножьте её на длительность для оценки; итог зависит от фактического потребления.",
         "Q2": "How do I call the video API?",
         "A2": "Send a POST to {apiUrl}/v1/video/generations with your {appName} API key. The reply contains a task ID. Poll the same path with that ID until the task finishes, then download the file.",
         "Q3": "Why is video an async task?",
@@ -8152,7 +8174,7 @@
         "Q4": "Can I start from an image?",
         "A4": "Yes, on models whose catalog entry lists image input. If you switch to a model without it, Studio names the change instead of quietly turning the request into text to video.",
         "Q5": "Can I generate video inside Studio today?",
-        "A5": "Today Studio lets you prepare the request and see the catalog price. Submitting video from the browser is not enabled on the gateway yet, so Studio hands you the ready-to-run API request instead."
+        "A5": "Да. Войдите, выберите видеомодель в разделе создания и отправьте запрос. Там можно отслеживать задачу и скачать результат."
       }
     },
     "CREATE": {
@@ -8162,8 +8184,8 @@
         "DESCRIPTION": "Выберите модель, проверьте примерную стоимость и создавайте тексты, изображения и видео в {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "Studio",
-      "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
+      "H1": "Создать",
+      "LEAD": "Выберите модель, напишите запрос, создайте изображение или видео.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
       "PRESET_STALE": "This preset changed after the link was made. The current version is loaded.",
@@ -8205,7 +8227,7 @@
       "ERROR_HINT": "Check your balance or pick another model, then try again.",
       "BILLING_LINK": "Balance",
       "VIDEO_TITLE": "Video runs as an async task",
-      "VIDEO_NOT_ENABLED": "Submitting video from Studio is not enabled on the gateway yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
+      "VIDEO_NOT_ENABLED": "Да. Войдите, выберите видеомодель в разделе создания и отправьте запрос. Там можно отслеживать задачу и скачать результат.",
       "IMAGE_NOT_ENABLED": "This model cannot be run from Studio yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "API_CARD_TITLE": "Run it with the API",
       "REQUEST_NOTE": "Your prompt stays in this tab. It is never put in a link.",
@@ -8216,8 +8238,9 @@
       "STATUS_FAILED": "failed",
       "VIDEO_RETENTION": "Result links come from the upstream provider and can expire. Download the file once the task succeeds.",
       "VIDEO_FIELDS_NOTE": "Duration, aspect ratio and resolution fields differ per model. Check the model page before adding them.",
-      "GET_KEY": "Create an API key",
-      "JSON_PREVIEW": "Request preview"
+      "GET_KEY": "Получить API Key",
+      "JSON_PREVIEW": "Request preview",
+      "MODE_ALTERNATIVE": "Этот режим недоступен. Попробуйте {model}."
     },
     "QUICK_PANEL": {
       "TITLE": "Quick Generate",
@@ -8233,6 +8256,17 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "PURPOSE": {
+      "product": "Изображения товаров",
+      "poster": "Плакаты · текст",
+      "portrait": "Портреты",
+      "illustration": "Иллюстрации · концепты",
+      "edit": "Редактирование изображений",
+      "productVideo": "Презентация товаров",
+      "narrative": "Портрет · сюжет",
+      "interface": "Демонстрация интерфейса",
+      "establishing": "Общие планы"
     }
   },
   "SKILLS": {

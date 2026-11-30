@@ -31,7 +31,7 @@
     "MODEL_TESTER": "Trình kiểm tra",
     "DISCORD": "Discord",
     "ENTERPRISE": "Doanh nghiệp",
-    "STUDIO": "Studio",
+    "STUDIO": "Sáng tạo",
     "AI_IMAGE": "Ảnh",
     "AI_VIDEO": "Video",
     "ECOSYSTEM": "Hệ sinh thái",
@@ -44,9 +44,9 @@
       "TITLE_LINE1": "HỢP NHẤT",
       "TITLE_ROTATE": "MÃ NGUỒN.,AGENT.,MEDIA.,MÔ HÌNH.",
       "SUBTITLE": "Một key cho <product></product> và mã production của bạn.",
-      "CTA_PRIMARY": "Bắt đầu ngay",
+      "CTA_PRIMARY": "Lấy API Key",
       "SEO_HEADING": "Một khóa API cho mọi mô hình AI, có sẵn mô hình miễn phí",
-      "CTA_WORKSPACE": "Dùng thử trực tuyến",
+      "CTA_WORKSPACE": "Chat",
       "CTA_MODELS": "Xem mô hình",
       "TAGLINE": "{modelCount}+ mô hình tiên tiến · Giao thức gốc · Mô hình chính hãng, không pha loãng · Tự động chuyển dự phòng",
       "TAGLINE_COLD": "Mô hình tiên tiến · Giao thức gốc · Mô hình chính hãng, không pha loãng · Tự động chuyển dự phòng"
@@ -84,7 +84,8 @@
         "NATIVE_IMAGE": "Tạo ảnh đa phương thức gốc",
         "IMAGE_EDIT": "Chỉnh sửa ảnh chính xác",
         "IMAGE_GEN": "Tạo ảnh từ văn bản chất lượng cao"
-      }
+      },
+      "CHAT": "Bắt đầu trò chuyện"
     },
     "QUICK_CONNECT": {
       "TITLE": "Kết nối nhanh",
@@ -106,10 +107,11 @@
         "TOKENS_MIN": "Token / phút",
         "LIVE": "Trực tiếp",
         "STATUS_LABEL": "Xem trạng thái dịch vụ"
-      }
+      },
+      "READY_SAVING": "Mức tiết kiệm cao nhất đã xác minh"
     },
     "RECEIPT": {
-      "TITLE": "Biên lai trực tiếp",
+      "TITLE": "Biên nhận mẫu",
       "SUBTITLE": "Ước tính theo giá công khai",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "Giá niêm yết chính thức",
@@ -159,48 +161,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "Báo cáo đi, tân binh. Cắt độ nghẽ, mười giây nữa nhảy.",
+        "MSG_AI": "`items?.map(render)`",
         "INPUT": "Nhập tin nhắn...",
         "NEW_CHAT": "Trò chuyện mới",
-        "CONV1": "Thuyền trưởng Elara Voss",
-        "CONV2": "Lyra nhà giả kim",
-        "CONV3": "Mochi ở quán cà phê",
+        "CONV1": "Giải thích lỗi này",
+        "CONV2": "Viết tập lệnh Python",
+        "CONV3": "Dịch sang tiếng Anh tự nhiên",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "{in} vào / {out} ra",
         "MENU_LABEL": "Chat nhân vật",
-        "MSG_AI_2": "Lò nung đang rực lên vừa độ. Lấy giúp tôi cái lọ kia nhé?",
-        "MSG_AI_3": "Mừng bạn quay lại! Vẫn ly latte yến mạch như mọi khi, thêm bọt chứ?",
+        "MSG_AI_2": "`python script.py`",
+        "MSG_AI_3": "Hello!",
         "NEW_CHAT_EMPTY": "Bắt đầu cuộc trò chuyện mới...",
-        "DEMO_USER": "Hãy kể cho tôi nghe về cô, thuyền trưởng.",
-        "DEMO_AI": "Thuyền trưởng Elara Voss, mười lăm năm giữa vũ trụ sâu thẳm. Bám sát tôi thì cậu sẽ về nhà an toàn.",
+        "DEMO_USER": "Giải thích lỗi này",
+        "DEMO_AI": "`items?.map(render)`",
         "DLG": {
-          "CHAR1": "Nữ thuyền trưởng phi thuyền, dày dạn trận mạc",
-          "CHAR2": "Người pha chế thuốc tò mò",
-          "CHAR3": "Nhân viên pha chế quán cà phê ấm cúng",
-          "PERSONA1": "Tân binh",
-          "PERSONA1_SUB": "Hăng hái, hỏi rất nhiều",
-          "PERSONA2": "Phi công kỳ cựu",
-          "PERSONA2_SUB": "Điềm tĩnh trước áp lực",
-          "LORE1": "Vành Đai Ngoài",
-          "LORE1_SUB": "Bản đồ sao và tuyến thương mại",
-          "LORE2": "Bản kê khai phi thuyền",
-          "LORE2_SUB": "Danh sách thủy thủ và hàng hóa",
-          "PRESET1": "Câu chuyện điện ảnh",
-          "PRESET1_SUB": "Văn phong sống động, giàu mô tả",
-          "PRESET2": "Đối thoại nhanh gọn",
-          "PRESET2_SUB": "Câu trả lời ngắn, sắc bén",
-          "CARD1": "Thuyền trưởng Elara (v2)",
-          "CARD1_SUB": "Thẻ SillyTavern",
-          "CARD2": "Lyra nhà giả kim",
-          "CARD2_SUB": "Thẻ nhân vật đã nhập"
+          "CHAR1": "Giải thích lỗi này",
+          "CHAR2": "Giải thích lỗi này",
+          "CHAR3": "Giải thích lỗi này",
+          "PERSONA1": "Nghiên cứu một chủ đề",
+          "PERSONA1_SUB": "Nghiên cứu một chủ đề",
+          "PERSONA2": "Nghiên cứu một chủ đề",
+          "PERSONA2_SUB": "Nghiên cứu một chủ đề",
+          "LORE1": "Nghiên cứu một chủ đề",
+          "LORE1_SUB": "Nghiên cứu một chủ đề",
+          "LORE2": "Nghiên cứu một chủ đề",
+          "LORE2_SUB": "Nghiên cứu một chủ đề",
+          "PRESET1": "Nghiên cứu một chủ đề",
+          "PRESET1_SUB": "Nghiên cứu một chủ đề",
+          "PRESET2": "Nghiên cứu một chủ đề",
+          "PRESET2_SUB": "Nghiên cứu một chủ đề",
+          "CARD1": "Viết tập lệnh Python",
+          "CARD1_SUB": "Viết tập lệnh Python",
+          "CARD2": "Viết tập lệnh Python",
+          "CARD2_SUB": "Viết tập lệnh Python"
         },
-        "DEMO_USER_2": "Hôm nay cô đang pha chế gì thế?",
-        "DEMO_AI_2": "Một loại tiên dược minh mẫn. Ba giọt thôi là tâm trí sắc bén như thủy tinh mài. Muốn nếm thử không?",
-        "DEMO_USER_3": "Pha cho tôi một thức uống bất ngờ đi.",
-        "DEMO_AI_3": "Một ly latte mật ong oải hương, có ngay đây. Sáng nay tôi tự tay nấu siro đấy.",
-        "NEW_CONV_TITLE": "Kai Hoa Tiêu",
-        "NEW_DEMO_USER": "Vạch cho chúng ta một lộ trình đến bến cảng gần nhất.",
-        "NEW_DEMO_AI": "Đang tính toán đây. Ba bước nhảy nữa thôi, nhiên liệu vẫn còn dư. Cài dây an toàn vào."
+        "DEMO_USER_2": "Viết tập lệnh Python",
+        "DEMO_AI_2": "`python script.py`",
+        "DEMO_USER_3": "Dịch sang tiếng Anh tự nhiên",
+        "DEMO_AI_3": "Hello!",
+        "NEW_CONV_TITLE": "So sánh mô hình viết mã",
+        "NEW_DEMO_USER": "So sánh mô hình viết mã",
+        "NEW_DEMO_AI": "Claude · GPT · Gemini"
       }
     },
     "CODE": {
@@ -306,7 +308,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Dùng thử trực tuyến",
+      "CTA": "Chat",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -627,7 +629,8 @@
       "MOD_TEXT": "Văn bản",
       "MOD_IMAGE": "Hình ảnh",
       "MOD_VIDEO": "Video",
-      "MOD_AUDIO": "Âm thanh"
+      "MOD_AUDIO": "Âm thanh",
+      "TRY": "Dùng thử"
     },
     "CLEAR_FILTERS": "Xóa bộ lọc"
   },
@@ -1846,7 +1849,7 @@
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
       "CREDIT_SENTENCE": "{refill} tín dụng mỗi {period}, tổng {credit} mỗi tháng{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Không cộng dồn",
-      "RULE_OVERFLOW": "Phần vượt trừ vào số dư",
+      "RULE_OVERFLOW": "Tạm dừng khi hết tín dụng",
       "RULE_FAILED_FREE": "Lệnh gọi lỗi $0"
     },
     "META": {
@@ -1860,7 +1863,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "Hết tín dụng: nâng cấp gói. Nạp số dư sắp được mở.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1904,23 +1907,23 @@
     "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
-        "NAME": "Starter",
+        "NAME": "Khởi đầu",
         "OUTCOME": "Daily driver for one developer",
         "L1": "Claude Code, Codex and Cursor on one key",
         "L2": "Credit refills every week",
-        "L3": "Overflow to balance, never cut off",
+        "L3": "Hết tín dụng: nâng cấp gói. Nạp số dư sắp được mở.",
         "L4": "Multi-upstream failover on every call"
       },
       "PRO": {
-        "NAME": "Pro",
+        "NAME": "Chuyên nghiệp",
         "OUTCOME": "Uninterrupted agent sessions, all week",
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
         "L3": "Per-key discount & spend caps",
-        "L4": "Overflow to balance, never cut off"
+        "L4": "Hết tín dụng: nâng cấp gói. Nạp số dư sắp được mở."
       },
       "TEAM": {
-        "NAME": "Scale / Team",
+        "NAME": "Nhóm",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",
@@ -1934,9 +1937,9 @@
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
-      "N2_DESC": "Top-ups never expire",
-      "N3_TITLE": "Never cut off",
-      "N3_DESC": "Overflow is automatic",
+      "N2_DESC": "Nạp tiền trả theo mức dùng sắp mở (đang hiển thị các mức xem trước)",
+      "N3_TITLE": "Tạm dừng khi hết tín dụng",
+      "N3_DESC": "Hết tín dụng: nâng cấp gói. Nạp số dư sắp được mở.",
       "ARROW": "used up",
       "PREFERENCE": "Billing preference",
       "TITLE": "Cách tính phí"
@@ -3512,7 +3515,9 @@
     "TOGGLE_THEME": "Đổi giao diện",
     "SWITCH_LANGUAGE": "Đổi ngôn ngữ",
     "DRAG_TO_REORDER": "Kéo để sắp xếp lại",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Đóng",
+    "TOGGLE_SIDEBAR": "Bật/tắt thanh bên"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4608,7 +4613,10 @@
       "LOGIN_REQUIRED": "Yêu cầu đăng nhập",
       "CUSTOM_PROVIDERS": "Nhà cung cấp tùy chỉnh",
       "UNAVAILABLE_TOOLTIP": "{model} (tạm thời không khả dụng)",
-      "UPTIME_TITLE": "Thời gian hoạt động {pct}% (24 giờ), {up}/{total} nhà cung cấp đang hoạt động"
+      "UPTIME_TITLE": "Thời gian hoạt động {pct}% (24 giờ), {up}/{total} nhà cung cấp đang hoạt động",
+      "LOGIN_ALL": "Đăng nhập để dùng mọi mô hình",
+      "RECENT": "Đã dùng gần đây",
+      "RECOMMENDED": "Đề xuất"
     },
     "GROUP": {
       "SELECT": "Nhà cung cấp",
@@ -4738,7 +4746,7 @@
     "DELETE_SELECTED": "Xóa ({count})",
     "DELETE_SELECTED_TITLE": "Xóa các cuộc trò chuyện đã chọn?",
     "DELETE_SELECTED_DESC": "Các cuộc trò chuyện đã chọn và toàn bộ tin nhắn sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
-    "EMPTY_TITLE": "Bắt đầu một hội thoại",
+    "EMPTY_TITLE": "Hôm nay bạn muốn làm gì?",
     "EMPTY_DESCRIPTION": "Chọn mô hình và bắt đầu trò chuyện để thử nghiệm bất kỳ mô hình AI nào.",
     "LOADOUT": {
       "TITLE": "Trang bị",
@@ -5047,7 +5055,7 @@
     },
     "DISCORD_CTA": "Cần preset hay đang bí? Hỏi trên Discord",
     "TRUNCATED_BEFORE_TEXT": "Đã đạt giới hạn đầu ra khi mô hình vẫn đang suy luận, nên không có câu trả lời nào được viết. Hãy tăng số token tối đa hoặc tắt suy luận cho mô hình này.",
-    "LOCAL_ONLY_NOTICE": "Cuộc trò chuyện của bạn nằm lại trên thiết bị này. Chúng tôi không bao giờ xem và cũng không giữ bản sao, nên hãy tự sao lưu.",
+    "LOCAL_ONLY_NOTICE": "Trò chuyện lưu trên thiết bị này · Tìm hiểu thêm",
     "DB_HELD": "Một thẻ khác, hoặc một trang vừa đóng, vẫn đang giữ cơ sở dữ liệu cục bộ nên không thể tải các cuộc trò chuyện. Hãy đóng các thẻ Wanmo khác, hoặc thoát trình duyệt rồi mở lại, sau đó thử lại.",
     "DB_HELD_DOWNLOAD": "Tải tệp cơ sở dữ liệu thô",
     "DB_EMPTIED": "Không tải được các cuộc trò chuyện của bạn: thiết bị này từng có cuộc trò chuyện, nhưng cơ sở dữ liệu cục bộ lại mở ra trống. Sau khi tiếp tục, hãy khôi phục bản sao lưu mới nhất trong Công cụ, Cơ sở dữ liệu, Nhập tệp SQLite. Nếu chính bạn đã xóa hết, hãy cứ tiếp tục.",
@@ -5131,7 +5139,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Mô tả công việc…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5162,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Đăng nhập để gửi. Bản nháp đã được lưu.",
+    "SHORTCUTS": {
+      "1": "Giải thích lỗi này",
+      "2": "Viết tập lệnh Python",
+      "3": "Dịch sang tiếng Anh tự nhiên",
+      "4": "So sánh mô hình viết mã",
+      "5": "Nghiên cứu một chủ đề",
+      "6": "Viết lời nhắc áp phích sản phẩm"
+    },
+    "HISTORY_YESTERDAY": "Hôm qua",
+    "HISTORY_WEEK": "7 ngày qua",
+    "HISTORY_EARLIER": "Trước đó"
   },
   "ROOM": {
     "HOST_TITLE": "Phòng nhiều người",
@@ -8060,7 +8081,7 @@
       "WORDS": "{n} từ"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "Open in Studio",
+      "OPEN_IN_STUDIO": "Dùng thử",
       "RECREATE": "Recreate",
       "MODEL": "Model",
       "ASPECT": "Aspect ratio",
@@ -8084,7 +8105,8 @@
       "COVER_BADGE": "Model cover",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
-      "MODEL_PAGE": "Model page"
+      "MODEL_PAGE": "Model page",
+      "VIDEO_ESTIMATE": "8 giây ≈ {price}"
     },
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
@@ -8114,10 +8136,10 @@
         "KEYWORDS": "ai image generator api, image generation api, text to image api, image to image api, {appName}"
       },
       "BREADCRUMB": "AI Image Generator API",
-      "H1": "AI Image Generator API",
+      "H1": "API tạo ảnh",
       "LEAD": "Text to image and image to image through one API key, at the price the live catalog shows.",
       "QUICK_PLACEHOLDER": "Describe the image you want",
-      "GALLERY_TITLE": "Image presets by scene",
+      "GALLERY_TITLE": "Mô hình",
       "FAQ": {
         "Q1": "How is the image API priced?",
         "A1": "Each model has one public price in the live catalog. Some models charge a fixed price per image, others charge per million tokens. Every card on this page reads that price, with its unit, when the page loads.",
@@ -8138,13 +8160,13 @@
         "KEYWORDS": "ai video generator api, video generation api, text to video api, image to video api, {appName}"
       },
       "BREADCRUMB": "AI Video Generator API",
-      "H1": "AI Video Generator API",
+      "H1": "API tạo video",
       "LEAD": "Text to video and image to video as async tasks through one API key, at the catalog price.",
       "QUICK_PLACEHOLDER": "Describe the clip you want",
-      "GALLERY_TITLE": "Video presets by scene",
+      "GALLERY_TITLE": "Mô hình",
       "FAQ": {
         "Q1": "How is video generation priced?",
-        "A1": "Each video model has one public price in the live catalog, shown on its card with the unit. Studio shows that unit price as listed and settles the total at billing. It does not guess a total from the clip length.",
+        "A1": "Danh mục nêu đơn vị tính phí. Với giá mỗi giây, nhân với thời lượng để ước tính; tính phí theo mức dùng thực tế.",
         "Q2": "How do I call the video API?",
         "A2": "Send a POST to {apiUrl}/v1/video/generations with your {appName} API key. The reply contains a task ID. Poll the same path with that ID until the task finishes, then download the file.",
         "Q3": "Why is video an async task?",
@@ -8152,7 +8174,7 @@
         "Q4": "Can I start from an image?",
         "A4": "Yes, on models whose catalog entry lists image input. If you switch to a model without it, Studio names the change instead of quietly turning the request into text to video.",
         "Q5": "Can I generate video inside Studio today?",
-        "A5": "Today Studio lets you prepare the request and see the catalog price. Submitting video from the browser is not enabled on the gateway yet, so Studio hands you the ready-to-run API request instead."
+        "A5": "Có. Đăng nhập, chọn mô hình video trong Sáng tạo rồi gửi. Bạn có thể theo dõi tác vụ và tải kết quả tại đó."
       }
     },
     "CREATE": {
@@ -8162,8 +8184,8 @@
         "DESCRIPTION": "Chọn mô hình, xem chi phí ước tính và tạo văn bản, hình ảnh hoặc video bằng {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "Studio",
-      "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
+      "H1": "Sáng tạo",
+      "LEAD": "Chọn mô hình, viết lời nhắc, tạo ảnh hoặc video.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
       "PRESET_STALE": "This preset changed after the link was made. The current version is loaded.",
@@ -8205,7 +8227,7 @@
       "ERROR_HINT": "Check your balance or pick another model, then try again.",
       "BILLING_LINK": "Balance",
       "VIDEO_TITLE": "Video runs as an async task",
-      "VIDEO_NOT_ENABLED": "Submitting video from Studio is not enabled on the gateway yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
+      "VIDEO_NOT_ENABLED": "Có. Đăng nhập, chọn mô hình video trong Sáng tạo rồi gửi. Bạn có thể theo dõi tác vụ và tải kết quả tại đó.",
       "IMAGE_NOT_ENABLED": "This model cannot be run from Studio yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "API_CARD_TITLE": "Run it with the API",
       "REQUEST_NOTE": "Your prompt stays in this tab. It is never put in a link.",
@@ -8216,8 +8238,9 @@
       "STATUS_FAILED": "failed",
       "VIDEO_RETENTION": "Result links come from the upstream provider and can expire. Download the file once the task succeeds.",
       "VIDEO_FIELDS_NOTE": "Duration, aspect ratio and resolution fields differ per model. Check the model page before adding them.",
-      "GET_KEY": "Create an API key",
-      "JSON_PREVIEW": "Request preview"
+      "GET_KEY": "Lấy API Key",
+      "JSON_PREVIEW": "Request preview",
+      "MODE_ALTERNATIVE": "Chế độ này không khả dụng. Hãy thử {model}."
     },
     "QUICK_PANEL": {
       "TITLE": "Quick Generate",
@@ -8233,6 +8256,17 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "PURPOSE": {
+      "product": "Ảnh sản phẩm",
+      "poster": "Áp phích · chữ",
+      "portrait": "Chân dung",
+      "illustration": "Minh họa · ý tưởng",
+      "edit": "Chỉnh sửa ảnh",
+      "productVideo": "Trưng bày sản phẩm",
+      "narrative": "Chân dung · kể chuyện",
+      "interface": "Trình diễn giao diện",
+      "establishing": "Cảnh mở đầu"
     }
   },
   "SKILLS": {

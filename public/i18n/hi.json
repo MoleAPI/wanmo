@@ -31,7 +31,7 @@
     "MODEL_TESTER": "इंस्पेक्टर",
     "DISCORD": "Discord",
     "ENTERPRISE": "एंटरप्राइज़",
-    "STUDIO": "Studio",
+    "STUDIO": "बनाएँ",
     "AI_IMAGE": "इमेज",
     "AI_VIDEO": "वीडियो",
     "ECOSYSTEM": "इकोसिस्टम",
@@ -44,9 +44,9 @@
       "TITLE_LINE1": "एकीकृत",
       "TITLE_ROTATE": "कोड।,एजेंट।,मीडिया।,मॉडल।",
       "SUBTITLE": "<product></product> और आपके प्रोडक्शन कोड के लिए एक ही key।",
-      "CTA_PRIMARY": "शुरू करें",
+      "CTA_PRIMARY": "API Key पाएँ",
       "SEO_HEADING": "हर AI मॉडल के लिए एक API कुंजी, मुफ़्त मॉडल शामिल",
-      "CTA_WORKSPACE": "ऑनलाइन आज़माएँ",
+      "CTA_WORKSPACE": "चैट",
       "CTA_MODELS": "मॉडल देखें",
       "TAGLINE": "{modelCount}+ अग्रणी मॉडल · नेटिव प्रोटोकॉल · आधिकारिक मॉडल, बिना मिलावट · स्वचालित फ़ेलओवर",
       "TAGLINE_COLD": "अग्रणी मॉडल · नेटिव प्रोटोकॉल · आधिकारिक मॉडल, बिना मिलावट · स्वचालित फ़ेलओवर"
@@ -84,7 +84,8 @@
         "NATIVE_IMAGE": "नेटिव मल्टीमॉडल इमेज जनरेशन",
         "IMAGE_EDIT": "सटीक इमेज एडिटिंग",
         "IMAGE_GEN": "उच्च गुणवत्ता का टेक्स्ट से इमेज"
-      }
+      },
+      "CHAT": "चैट शुरू करें"
     },
     "QUICK_CONNECT": {
       "TITLE": "त्वरित कनेक्ट",
@@ -106,10 +107,11 @@
         "TOKENS_MIN": "टोकन / मिनट",
         "LIVE": "लाइव",
         "STATUS_LABEL": "सेवा की स्थिति देखें"
-      }
+      },
+      "READY_SAVING": "सबसे अधिक सत्यापित बचत"
     },
     "RECEIPT": {
-      "TITLE": "लाइव रसीद",
+      "TITLE": "उदाहरण रसीद",
       "SUBTITLE": "सार्वजनिक दरों से अनुमानित",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "आधिकारिक सूची मूल्य",
@@ -181,48 +183,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "रिपोर्ट करो, रंगरूट। सामान रखो, दस में छलांग है।",
+        "MSG_AI": "`items?.map(render)`",
         "INPUT": "संदेश लिखें...",
         "NEW_CHAT": "नई चैट",
-        "CONV1": "कैप्टन एलारा वॉस",
-        "CONV2": "कीमियागर लायरा",
-        "CONV3": "कैफे में मोची",
+        "CONV1": "यह त्रुटि समझाएँ",
+        "CONV2": "Python स्क्रिप्ट लिखें",
+        "CONV3": "स्वाभाविक अंग्रेज़ी में अनुवाद करें",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "{in} इन / {out} आउट",
         "MENU_LABEL": "कैरेक्टर चैट",
-        "MSG_AI_2": "भट्टी बिल्कुल सही दमक रही है। ज़रा वो शीशी पकड़ा दोगे?",
-        "MSG_AI_3": "फिर से स्वागत है! वही रोज़ वाली ओट लाटे, ऊपर एक्स्ट्रा झाग के साथ?",
+        "MSG_AI_2": "`python script.py`",
+        "MSG_AI_3": "Hello!",
         "NEW_CHAT_EMPTY": "नई बातचीत शुरू करें...",
-        "DEMO_USER": "अपने बारे में बताइए, कैप्टन।",
-        "DEMO_AI": "कैप्टन एलारा वॉस, गहरे अंतरिक्ष में पंद्रह साल। मेरे साथ बने रहो और सही-सलामत घर लौटोगे।",
+        "DEMO_USER": "यह त्रुटि समझाएँ",
+        "DEMO_AI": "`items?.map(render)`",
         "DLG": {
-          "CHAR1": "अंतरिक्ष यान की कप्तान, युद्धों की मारी",
-          "CHAR2": "जिज्ञासु औषधि-निर्माता",
-          "CHAR3": "आरामदायक कैफ़े की बरिस्ता",
-          "PERSONA1": "नया भर्ती सैनिक",
-          "PERSONA1_SUB": "उत्साही, ढेर सारे सवाल पूछता है",
-          "PERSONA2": "अनुभवी पायलट",
-          "PERSONA2_SUB": "दबाव में भी शांत",
-          "LORE1": "बाहरी छोर",
-          "LORE1_SUB": "तारा-मानचित्र और व्यापार मार्ग",
-          "LORE2": "जहाज़ की सूची",
-          "LORE2_SUB": "चालक दल और माल का ब्योरा",
-          "PRESET1": "सिनेमाई कहानी",
-          "PRESET1_SUB": "सजीव, वर्णनात्मक लेखन",
-          "PRESET2": "तेज़-तर्रार संवाद",
-          "PRESET2_SUB": "छोटे, सटीक जवाब",
-          "CARD1": "कैप्टन एलारा (v2)",
-          "CARD1_SUB": "SillyTavern कार्ड",
-          "CARD2": "लायरा कीमियागर",
-          "CARD2_SUB": "आयातित किरदार कार्ड"
+          "CHAR1": "यह त्रुटि समझाएँ",
+          "CHAR2": "यह त्रुटि समझाएँ",
+          "CHAR3": "यह त्रुटि समझाएँ",
+          "PERSONA1": "किसी विषय पर शोध करें",
+          "PERSONA1_SUB": "किसी विषय पर शोध करें",
+          "PERSONA2": "किसी विषय पर शोध करें",
+          "PERSONA2_SUB": "किसी विषय पर शोध करें",
+          "LORE1": "किसी विषय पर शोध करें",
+          "LORE1_SUB": "किसी विषय पर शोध करें",
+          "LORE2": "किसी विषय पर शोध करें",
+          "LORE2_SUB": "किसी विषय पर शोध करें",
+          "PRESET1": "किसी विषय पर शोध करें",
+          "PRESET1_SUB": "किसी विषय पर शोध करें",
+          "PRESET2": "किसी विषय पर शोध करें",
+          "PRESET2_SUB": "किसी विषय पर शोध करें",
+          "CARD1": "Python स्क्रिप्ट लिखें",
+          "CARD1_SUB": "Python स्क्रिप्ट लिखें",
+          "CARD2": "Python स्क्रिप्ट लिखें",
+          "CARD2_SUB": "Python स्क्रिप्ट लिखें"
         },
-        "DEMO_USER_2": "आज तुम क्या पका रही हो?",
-        "DEMO_AI_2": "स्पष्टता का अमृत। तीन बूँदें और तुम्हारा मन तराशे हुए काँच सा पैना हो जाएगा। चखोगे?",
-        "DEMO_USER_3": "कोई ड्रिंक देकर मुझे चौंका दो।",
-        "DEMO_AI_3": "एक लैवेंडर हनी लाटे, अभी हाज़िर। सिरप मैंने आज सुबह खुद बनाया है।",
-        "NEW_CONV_TITLE": "कै नाविक",
-        "NEW_DEMO_USER": "हमें सबसे नज़दीकी बंदरगाह का रास्ता बताओ।",
-        "NEW_DEMO_AI": "रास्ता तय कर रहा हूँ। तीन छलांग दूर, ईंधन भी भरपूर। सीट बेल्ट बाँध लो।"
+        "DEMO_USER_2": "Python स्क्रिप्ट लिखें",
+        "DEMO_AI_2": "`python script.py`",
+        "DEMO_USER_3": "स्वाभाविक अंग्रेज़ी में अनुवाद करें",
+        "DEMO_AI_3": "Hello!",
+        "NEW_CONV_TITLE": "कोडिंग मॉडल की तुलना करें",
+        "NEW_DEMO_USER": "कोडिंग मॉडल की तुलना करें",
+        "NEW_DEMO_AI": "Claude · GPT · Gemini"
       }
     },
     "CODE": {
@@ -306,7 +308,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "ऑनलाइन आज़माएँ",
+      "CTA": "चैट",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -627,7 +629,8 @@
       "MOD_TEXT": "टेक्स्ट",
       "MOD_IMAGE": "इमेज",
       "MOD_VIDEO": "वीडियो",
-      "MOD_AUDIO": "ऑडियो"
+      "MOD_AUDIO": "ऑडियो",
+      "TRY": "आज़माएँ"
     },
     "CLEAR_FILTERS": "फ़िल्टर हटाएँ"
   },
@@ -1846,7 +1849,7 @@
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
       "CREDIT_SENTENCE": "हर {period} {refill} क्रेडिट, महीने में कुल {credit}{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "कोई रोलओवर नहीं",
-      "RULE_OVERFLOW": "अधिक उपयोग बैलेंस से",
+      "RULE_OVERFLOW": "क्रेडिट समाप्त होने पर विराम",
       "RULE_FAILED_FREE": "विफल कॉल पर $0"
     },
     "META": {
@@ -1860,7 +1863,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "क्रेडिट समाप्त: योजना अपग्रेड करें। शेष राशि जोड़ना जल्द उपलब्ध होगा।",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1904,23 +1907,23 @@
     "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
-        "NAME": "Starter",
+        "NAME": "आरंभिक",
         "OUTCOME": "Daily driver for one developer",
         "L1": "Claude Code, Codex and Cursor on one key",
         "L2": "Credit refills every week",
-        "L3": "Overflow to balance, never cut off",
+        "L3": "क्रेडिट समाप्त: योजना अपग्रेड करें। शेष राशि जोड़ना जल्द उपलब्ध होगा।",
         "L4": "Multi-upstream failover on every call"
       },
       "PRO": {
-        "NAME": "Pro",
+        "NAME": "प्रो",
         "OUTCOME": "Uninterrupted agent sessions, all week",
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
         "L3": "Per-key discount & spend caps",
-        "L4": "Overflow to balance, never cut off"
+        "L4": "क्रेडिट समाप्त: योजना अपग्रेड करें। शेष राशि जोड़ना जल्द उपलब्ध होगा।"
       },
       "TEAM": {
-        "NAME": "Scale / Team",
+        "NAME": "टीम",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",
@@ -1934,9 +1937,9 @@
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
-      "N2_DESC": "Top-ups never expire",
-      "N3_TITLE": "Never cut off",
-      "N3_DESC": "Overflow is automatic",
+      "N2_DESC": "उपयोग-आधारित टॉप-अप जल्द शुरू होगा (राशियाँ पूर्वावलोकन हैं)",
+      "N3_TITLE": "क्रेडिट समाप्त होने पर विराम",
+      "N3_DESC": "क्रेडिट समाप्त: योजना अपग्रेड करें। शेष राशि जोड़ना जल्द उपलब्ध होगा।",
       "ARROW": "used up",
       "PREFERENCE": "Billing preference",
       "TITLE": "बिलिंग कैसे काम करती है"
@@ -3512,7 +3515,9 @@
     "TOGGLE_THEME": "Theme toggle करें",
     "SWITCH_LANGUAGE": "भाषा बदलें",
     "DRAG_TO_REORDER": "क्रम बदलने के लिए खींचें",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "बंद करें",
+    "TOGGLE_SIDEBAR": "साइडबार बदलें"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4608,7 +4613,10 @@
       "LOGIN_REQUIRED": "Login आवश्यक",
       "CUSTOM_PROVIDERS": "कस्टम प्रदाता",
       "UNAVAILABLE_TOOLTIP": "{model} (अस्थायी रूप से अनुपलब्ध)",
-      "UPTIME_TITLE": "{pct}% अपटाइम (24 घंटे), {up}/{total} प्रदाता सक्रिय"
+      "UPTIME_TITLE": "{pct}% अपटाइम (24 घंटे), {up}/{total} प्रदाता सक्रिय",
+      "LOGIN_ALL": "सभी मॉडल के लिए लॉग इन करें",
+      "RECENT": "हाल में उपयोग किए गए",
+      "RECOMMENDED": "अनुशंसित"
     },
     "GROUP": {
       "SELECT": "प्रदाता",
@@ -4738,7 +4746,7 @@
     "DELETE_SELECTED": "मिटाएँ ({count})",
     "DELETE_SELECTED_TITLE": "चुनी गई चैट मिटाएँ?",
     "DELETE_SELECTED_DESC": "चुनी गई चैट और उनके सभी संदेश स्थायी रूप से मिट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।",
-    "EMPTY_TITLE": "बातचीत शुरू करें",
+    "EMPTY_TITLE": "आज आप क्या करना चाहेंगे?",
     "EMPTY_DESCRIPTION": "एक मॉडल चुनें और किसी भी AI मॉडल का परीक्षण करने के लिए chat करना शुरू करें।",
     "LOADOUT": {
       "TITLE": "लोडआउट",
@@ -5047,7 +5055,7 @@
     },
     "DISCORD_CTA": "प्रीसेट चाहिए या अटक गए? Discord पर पूछें",
     "TRUNCATED_BEFORE_TEXT": "मॉडल के सोचते रहने के दौरान ही आउटपुट सीमा पूरी हो गई, इसलिए कोई उत्तर नहीं लिखा गया। अधिकतम टोकन बढ़ाएँ या इस मॉडल के लिए रीज़निंग बंद करें।",
-    "LOCAL_ONLY_NOTICE": "आपकी चैट इसी डिवाइस पर रहती हैं। हम उन्हें कभी नहीं देखते और कोई प्रति नहीं रखते, इसलिए बैकअप स्वयं लें।",
+    "LOCAL_ONLY_NOTICE": "चैट इस डिवाइस पर रहती हैं · अधिक जानें",
     "DB_HELD": "कोई दूसरा टैब, या अभी बंद हुआ पेज, अब भी स्थानीय डेटाबेस को रोके हुए है, इसलिए चैट लोड नहीं हो सकतीं। Wanmo के दूसरे टैब बंद करें, या ब्राउज़र बंद करके फिर से खोलें, फिर दोबारा कोशिश करें।",
     "DB_HELD_DOWNLOAD": "कच्ची डेटाबेस फ़ाइल डाउनलोड करें",
     "DB_EMPTIED": "आपकी चैट लोड नहीं हुईं: इस डिवाइस पर चैट थीं, लेकिन स्थानीय डेटाबेस खाली खुला। आगे बढ़ने के बाद उपकरण, डेटाबेस, SQLite फ़ाइल इम्पोर्ट करें में जाकर अपना सबसे नया बैकअप वापस लाएँ। अगर आपने सब कुछ खुद हटाया था, तो बस आगे बढ़ें।",
@@ -5131,7 +5139,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "कार्य का वर्णन करें…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5162,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "भेजने के लिए लॉग इन करें। ड्राफ़्ट सहेजा गया है।",
+    "SHORTCUTS": {
+      "1": "यह त्रुटि समझाएँ",
+      "2": "Python स्क्रिप्ट लिखें",
+      "3": "स्वाभाविक अंग्रेज़ी में अनुवाद करें",
+      "4": "कोडिंग मॉडल की तुलना करें",
+      "5": "किसी विषय पर शोध करें",
+      "6": "उत्पाद पोस्टर का प्रॉम्प्ट लिखें"
+    },
+    "HISTORY_YESTERDAY": "कल",
+    "HISTORY_WEEK": "पिछले 7 दिन",
+    "HISTORY_EARLIER": "पहले"
   },
   "ROOM": {
     "HOST_TITLE": "मल्टीप्लेयर रूम",
@@ -8060,7 +8081,7 @@
       "WORDS": "{n} शब्द"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "Open in Studio",
+      "OPEN_IN_STUDIO": "आज़माएँ",
       "RECREATE": "Recreate",
       "MODEL": "Model",
       "ASPECT": "Aspect ratio",
@@ -8084,7 +8105,8 @@
       "COVER_BADGE": "Model cover",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
-      "MODEL_PAGE": "Model page"
+      "MODEL_PAGE": "Model page",
+      "VIDEO_ESTIMATE": "8 सेकंड ≈ {price}"
     },
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
@@ -8114,10 +8136,10 @@
         "KEYWORDS": "ai image generator api, image generation api, text to image api, image to image api, {appName}"
       },
       "BREADCRUMB": "AI Image Generator API",
-      "H1": "AI Image Generator API",
+      "H1": "चित्र निर्माण API",
       "LEAD": "Text to image and image to image through one API key, at the price the live catalog shows.",
       "QUICK_PLACEHOLDER": "Describe the image you want",
-      "GALLERY_TITLE": "Image presets by scene",
+      "GALLERY_TITLE": "मॉडल",
       "FAQ": {
         "Q1": "How is the image API priced?",
         "A1": "Each model has one public price in the live catalog. Some models charge a fixed price per image, others charge per million tokens. Every card on this page reads that price, with its unit, when the page loads.",
@@ -8138,13 +8160,13 @@
         "KEYWORDS": "ai video generator api, video generation api, text to video api, image to video api, {appName}"
       },
       "BREADCRUMB": "AI Video Generator API",
-      "H1": "AI Video Generator API",
+      "H1": "वीडियो निर्माण API",
       "LEAD": "Text to video and image to video as async tasks through one API key, at the catalog price.",
       "QUICK_PLACEHOLDER": "Describe the clip you want",
-      "GALLERY_TITLE": "Video presets by scene",
+      "GALLERY_TITLE": "मॉडल",
       "FAQ": {
         "Q1": "How is video generation priced?",
-        "A1": "Each video model has one public price in the live catalog, shown on its card with the unit. Studio shows that unit price as listed and settles the total at billing. It does not guess a total from the clip length.",
+        "A1": "इकाई सूची में है। प्रति सेकंड दर को अवधि से गुणा कर अनुमान लगाएँ; बिल वास्तविक उपयोग पर बनता है।",
         "Q2": "How do I call the video API?",
         "A2": "Send a POST to {apiUrl}/v1/video/generations with your {appName} API key. The reply contains a task ID. Poll the same path with that ID until the task finishes, then download the file.",
         "Q3": "Why is video an async task?",
@@ -8152,7 +8174,7 @@
         "Q4": "Can I start from an image?",
         "A4": "Yes, on models whose catalog entry lists image input. If you switch to a model without it, Studio names the change instead of quietly turning the request into text to video.",
         "Q5": "Can I generate video inside Studio today?",
-        "A5": "Today Studio lets you prepare the request and see the catalog price. Submitting video from the browser is not enabled on the gateway yet, so Studio hands you the ready-to-run API request instead."
+        "A5": "हाँ। लॉग इन करें, बनाएँ में वीडियो मॉडल चुनें और भेजें। वहीं प्रगति देखें और परिणाम डाउनलोड करें।"
       }
     },
     "CREATE": {
@@ -8162,8 +8184,8 @@
         "DESCRIPTION": "मॉडल चुनें, अनुमानित लागत देखें और {appName} से टेक्स्ट, इमेज या वीडियो बनाएँ।",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "Studio",
-      "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
+      "H1": "बनाएँ",
+      "LEAD": "मॉडल चुनें, प्रॉम्प्ट लिखें, चित्र या वीडियो बनाएँ।",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
       "PRESET_STALE": "This preset changed after the link was made. The current version is loaded.",
@@ -8205,7 +8227,7 @@
       "ERROR_HINT": "Check your balance or pick another model, then try again.",
       "BILLING_LINK": "Balance",
       "VIDEO_TITLE": "Video runs as an async task",
-      "VIDEO_NOT_ENABLED": "Submitting video from Studio is not enabled on the gateway yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
+      "VIDEO_NOT_ENABLED": "हाँ। लॉग इन करें, बनाएँ में वीडियो मॉडल चुनें और भेजें। वहीं प्रगति देखें और परिणाम डाउनलोड करें।",
       "IMAGE_NOT_ENABLED": "This model cannot be run from Studio yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "API_CARD_TITLE": "Run it with the API",
       "REQUEST_NOTE": "Your prompt stays in this tab. It is never put in a link.",
@@ -8216,8 +8238,9 @@
       "STATUS_FAILED": "failed",
       "VIDEO_RETENTION": "Result links come from the upstream provider and can expire. Download the file once the task succeeds.",
       "VIDEO_FIELDS_NOTE": "Duration, aspect ratio and resolution fields differ per model. Check the model page before adding them.",
-      "GET_KEY": "Create an API key",
-      "JSON_PREVIEW": "Request preview"
+      "GET_KEY": "API Key पाएँ",
+      "JSON_PREVIEW": "Request preview",
+      "MODE_ALTERNATIVE": "यह मोड उपलब्ध नहीं है। {model} आज़माएँ।"
     },
     "QUICK_PANEL": {
       "TITLE": "Quick Generate",
@@ -8233,6 +8256,17 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "PURPOSE": {
+      "product": "उत्पाद चित्र",
+      "poster": "पोस्टर · पाठ",
+      "portrait": "पोर्ट्रेट",
+      "illustration": "चित्रण · अवधारणा",
+      "edit": "चित्र संपादन",
+      "productVideo": "उत्पाद प्रदर्शन",
+      "narrative": "पोर्ट्रेट · कथा",
+      "interface": "इंटरफ़ेस डेमो",
+      "establishing": "स्थापना दृश्य"
     }
   },
   "SKILLS": {

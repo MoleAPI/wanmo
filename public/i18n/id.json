@@ -31,7 +31,7 @@
     "MODEL_TESTER": "Inspektor",
     "DISCORD": "Discord",
     "ENTERPRISE": "Enterprise",
-    "STUDIO": "Studio",
+    "STUDIO": "Buat",
     "AI_IMAGE": "Gambar",
     "AI_VIDEO": "Video",
     "ECOSYSTEM": "Ekosistem",
@@ -44,9 +44,9 @@
       "TITLE_LINE1": "TERPADU",
       "TITLE_ROTATE": "KODE.,AGEN.,MEDIA.,MODEL.",
       "SUBTITLE": "Satu key untuk <product></product> dan kode produksi Anda.",
-      "CTA_PRIMARY": "Mulai sekarang",
+      "CTA_PRIMARY": "Dapatkan API Key",
       "SEO_HEADING": "Satu kunci API untuk semua model AI, termasuk model gratis",
-      "CTA_WORKSPACE": "Coba online",
+      "CTA_WORKSPACE": "Chat",
       "CTA_MODELS": "Lihat model",
       "TAGLINE": "{modelCount}+ model terdepan · Protokol native · Model resmi, tanpa campuran · Failover otomatis",
       "TAGLINE_COLD": "Model terdepan · Protokol native · Model resmi, tanpa campuran · Failover otomatis"
@@ -84,7 +84,8 @@
         "NATIVE_IMAGE": "Pembuatan gambar multimodal native",
         "IMAGE_EDIT": "Edit gambar yang presisi",
         "IMAGE_GEN": "Teks ke gambar berkualitas tinggi"
-      }
+      },
+      "CHAT": "Mulai obrolan"
     },
     "QUICK_CONNECT": {
       "TITLE": "Koneksi cepat",
@@ -106,10 +107,11 @@
         "TOKENS_MIN": "Token / mnt",
         "LIVE": "Langsung",
         "STATUS_LABEL": "Lihat status layanan"
-      }
+      },
+      "READY_SAVING": "Penghematan terverifikasi tertinggi"
     },
     "RECEIPT": {
-      "TITLE": "Struk langsung",
+      "TITLE": "Contoh tanda terima",
       "SUBTITLE": "Estimasi dari tarif publik",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "Harga resmi",
@@ -181,48 +183,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "Lapor, rekrut. Simpan perlengkapanmu, kita lompat sepuluh detik lagi.",
+        "MSG_AI": "`items?.map(render)`",
         "INPUT": "Ketik pesan...",
         "NEW_CHAT": "Obrolan baru",
-        "CONV1": "Kapten Elara Voss",
-        "CONV2": "Lyra sang Alkemis",
-        "CONV3": "Mochi di Kafe",
+        "CONV1": "Jelaskan galat ini",
+        "CONV2": "Tulis skrip Python",
+        "CONV3": "Terjemahkan ke bahasa Inggris alami",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "{in} masuk / {out} keluar",
         "MENU_LABEL": "Obrolan karakter",
-        "MSG_AI_2": "Wadah leburnya menyala pas sekali. Tolong ambilkan vial itu, ya?",
-        "MSG_AI_3": "Selamat datang kembali! Oat latte seperti biasa, busa ekstra?",
+        "MSG_AI_2": "`python script.py`",
+        "MSG_AI_3": "Hello!",
         "NEW_CHAT_EMPTY": "Mulai percakapan baru...",
-        "DEMO_USER": "Ceritakan tentang dirimu, Kapten.",
-        "DEMO_AI": "Kapten Elara Voss, lima belas tahun di luar angkasa. Tetap dekat denganku dan kau akan pulang dengan selamat.",
+        "DEMO_USER": "Jelaskan galat ini",
+        "DEMO_AI": "`items?.map(render)`",
         "DLG": {
-          "CHAR1": "Kapten kapal luar angkasa, kenyang bertempur",
-          "CHAR2": "Peramu ramuan yang penasaran",
-          "CHAR3": "Barista kafe yang nyaman",
-          "PERSONA1": "Rekrut pemula",
-          "PERSONA1_SUB": "Bersemangat, banyak bertanya",
-          "PERSONA2": "Pilot veteran",
-          "PERSONA2_SUB": "Tenang di bawah tekanan",
-          "LORE1": "Tepi Terluar",
-          "LORE1_SUB": "Peta bintang dan jalur dagang",
-          "LORE2": "Manifes Kapal",
-          "LORE2_SUB": "Daftar awak dan muatan",
-          "PRESET1": "Cerita sinematik",
-          "PRESET1_SUB": "Prosa hidup dan deskriptif",
-          "PRESET2": "Dialog Cepat",
-          "PRESET2_SUB": "Balasan singkat dan tajam",
-          "CARD1": "Kapten Elara (v2)",
-          "CARD1_SUB": "Kartu SillyTavern",
-          "CARD2": "Lyra sang Alkemis",
-          "CARD2_SUB": "Kartu karakter impor"
+          "CHAR1": "Jelaskan galat ini",
+          "CHAR2": "Jelaskan galat ini",
+          "CHAR3": "Jelaskan galat ini",
+          "PERSONA1": "Teliti sebuah topik",
+          "PERSONA1_SUB": "Teliti sebuah topik",
+          "PERSONA2": "Teliti sebuah topik",
+          "PERSONA2_SUB": "Teliti sebuah topik",
+          "LORE1": "Teliti sebuah topik",
+          "LORE1_SUB": "Teliti sebuah topik",
+          "LORE2": "Teliti sebuah topik",
+          "LORE2_SUB": "Teliti sebuah topik",
+          "PRESET1": "Teliti sebuah topik",
+          "PRESET1_SUB": "Teliti sebuah topik",
+          "PRESET2": "Teliti sebuah topik",
+          "PRESET2_SUB": "Teliti sebuah topik",
+          "CARD1": "Tulis skrip Python",
+          "CARD1_SUB": "Tulis skrip Python",
+          "CARD2": "Tulis skrip Python",
+          "CARD2_SUB": "Tulis skrip Python"
         },
-        "DEMO_USER_2": "Kamu lagi meracik apa hari ini?",
-        "DEMO_AI_2": "Ramuan kejernihan. Tiga tetes dan pikiranmu setajam kaca terasah. Mau cicip?",
-        "DEMO_USER_3": "Kejutkan aku dengan minuman.",
-        "DEMO_AI_3": "Satu latte lavender madu, segera datang. Sirupnya kubuat sendiri tadi pagi.",
-        "NEW_CONV_TITLE": "Kai sang Navigator",
-        "NEW_DEMO_USER": "Petakan jalur ke pelabuhan terdekat.",
-        "NEW_DEMO_AI": "Sedang menghitung. Tiga lompatan lagi, bahan bakar masih melimpah. Bersiaplah."
+        "DEMO_USER_2": "Tulis skrip Python",
+        "DEMO_AI_2": "`python script.py`",
+        "DEMO_USER_3": "Terjemahkan ke bahasa Inggris alami",
+        "DEMO_AI_3": "Hello!",
+        "NEW_CONV_TITLE": "Bandingkan model pemrograman",
+        "NEW_DEMO_USER": "Bandingkan model pemrograman",
+        "NEW_DEMO_AI": "Claude · GPT · Gemini"
       }
     },
     "CODE": {
@@ -306,7 +308,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "Coba online",
+      "CTA": "Chat",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -627,7 +629,8 @@
       "MOD_TEXT": "Teks",
       "MOD_IMAGE": "Gambar",
       "MOD_VIDEO": "Video",
-      "MOD_AUDIO": "Audio"
+      "MOD_AUDIO": "Audio",
+      "TRY": "Coba"
     },
     "CLEAR_FILTERS": "Hapus filter"
   },
@@ -1846,7 +1849,7 @@
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
       "CREDIT_SENTENCE": "{refill} kredit setiap {period}, total {credit} per bulan{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Tidak diakumulasi",
-      "RULE_OVERFLOW": "Kelebihan dari saldo",
+      "RULE_OVERFLOW": "Jeda saat kredit habis",
       "RULE_FAILED_FREE": "$0 untuk panggilan gagal"
     },
     "META": {
@@ -1860,7 +1863,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "Kredit habis: tingkatkan paket. Isi saldo segera tersedia.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1904,11 +1907,11 @@
     "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
-        "NAME": "Starter",
+        "NAME": "Pemula",
         "OUTCOME": "Daily driver for one developer",
         "L1": "Claude Code, Codex and Cursor on one key",
         "L2": "Credit refills every week",
-        "L3": "Overflow to balance, never cut off",
+        "L3": "Kredit habis: tingkatkan paket. Isi saldo segera tersedia.",
         "L4": "Multi-upstream failover on every call"
       },
       "PRO": {
@@ -1917,10 +1920,10 @@
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
         "L3": "Per-key discount & spend caps",
-        "L4": "Overflow to balance, never cut off"
+        "L4": "Kredit habis: tingkatkan paket. Isi saldo segera tersedia."
       },
       "TEAM": {
-        "NAME": "Scale / Team",
+        "NAME": "Tim",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",
@@ -1934,9 +1937,9 @@
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
-      "N2_DESC": "Top-ups never expire",
-      "N3_TITLE": "Never cut off",
-      "N3_DESC": "Overflow is automatic",
+      "N2_DESC": "Isi saldo bayar sesuai pemakaian segera dibuka (pratinjau nominal)",
+      "N3_TITLE": "Jeda saat kredit habis",
+      "N3_DESC": "Kredit habis: tingkatkan paket. Isi saldo segera tersedia.",
       "ARROW": "used up",
       "PREFERENCE": "Billing preference",
       "TITLE": "Cara penagihan"
@@ -3512,7 +3515,9 @@
     "TOGGLE_THEME": "Ganti tema",
     "SWITCH_LANGUAGE": "Ganti bahasa",
     "DRAG_TO_REORDER": "Seret untuk mengurutkan",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Tutup",
+    "TOGGLE_SIDEBAR": "Alihkan bilah samping"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4608,7 +4613,10 @@
       "LOGIN_REQUIRED": "Login diperlukan",
       "CUSTOM_PROVIDERS": "Penyedia khusus",
       "UNAVAILABLE_TOOLTIP": "{model} (sementara tidak tersedia)",
-      "UPTIME_TITLE": "Waktu aktif {pct}% (24 jam), {up}/{total} penyedia aktif"
+      "UPTIME_TITLE": "Waktu aktif {pct}% (24 jam), {up}/{total} penyedia aktif",
+      "LOGIN_ALL": "Masuk untuk memakai semua model",
+      "RECENT": "Terakhir dipakai",
+      "RECOMMENDED": "Rekomendasi"
     },
     "GROUP": {
       "SELECT": "Penyedia",
@@ -4738,7 +4746,7 @@
     "DELETE_SELECTED": "Hapus ({count})",
     "DELETE_SELECTED_TITLE": "Hapus obrolan terpilih?",
     "DELETE_SELECTED_DESC": "Obrolan terpilih dan semua pesannya akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.",
-    "EMPTY_TITLE": "Mulai Sohbet",
+    "EMPTY_TITLE": "Apa yang ingin Anda lakukan hari ini?",
     "EMPTY_DESCRIPTION": "Pilih model dan mulai chatting untuk menguji model AI apa pun.",
     "LOADOUT": {
       "TITLE": "Perlengkapan",
@@ -5047,7 +5055,7 @@
     },
     "DISCORD_CTA": "Butuh preset atau bingung? Tanya di Discord",
     "TRUNCATED_BEFORE_TEXT": "Batas keluaran tercapai saat model masih menalar, sehingga tidak ada balasan yang ditulis. Naikkan token maksimum atau matikan penalaran untuk model ini.",
-    "LOCAL_ONLY_NOTICE": "Obrolan Anda tetap di perangkat ini. Kami tidak pernah melihatnya dan tidak menyimpan salinan, jadi cadangkan sendiri.",
+    "LOCAL_ONLY_NOTICE": "Obrolan di perangkat ini · Pelajari lebih lanjut",
     "DB_HELD": "Tab lain, atau halaman yang baru saja ditutup, masih memegang basis data lokal sehingga obrolan tidak dapat dimuat. Tutup tab Wanmo lainnya, atau keluar dari peramban lalu buka kembali, kemudian coba lagi.",
     "DB_HELD_DOWNLOAD": "Unduh berkas basis data mentah",
     "DB_EMPTIED": "Obrolan Anda tidak termuat: perangkat ini punya obrolan, tetapi basis data lokal terbuka dalam keadaan kosong. Setelah melanjutkan, pulihkan cadangan terbaru Anda lewat Alat, Basis data, Impor file SQLite. Jika Anda sendiri yang menghapus semuanya, lanjutkan saja.",
@@ -5131,7 +5139,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Jelaskan tugasnya…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5162,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Masuk untuk mengirim. Draf Anda tersimpan.",
+    "SHORTCUTS": {
+      "1": "Jelaskan galat ini",
+      "2": "Tulis skrip Python",
+      "3": "Terjemahkan ke bahasa Inggris alami",
+      "4": "Bandingkan model pemrograman",
+      "5": "Teliti sebuah topik",
+      "6": "Tulis prompt poster produk"
+    },
+    "HISTORY_YESTERDAY": "Kemarin",
+    "HISTORY_WEEK": "7 hari terakhir",
+    "HISTORY_EARLIER": "Sebelumnya"
   },
   "ROOM": {
     "HOST_TITLE": "Ruang multipemain",
@@ -8060,7 +8081,7 @@
       "WORDS": "{n} kata"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "Open in Studio",
+      "OPEN_IN_STUDIO": "Coba",
       "RECREATE": "Recreate",
       "MODEL": "Model",
       "ASPECT": "Aspect ratio",
@@ -8084,7 +8105,8 @@
       "COVER_BADGE": "Model cover",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
-      "MODEL_PAGE": "Model page"
+      "MODEL_PAGE": "Model page",
+      "VIDEO_ESTIMATE": "8 detik ≈ {price}"
     },
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
@@ -8114,10 +8136,10 @@
         "KEYWORDS": "ai image generator api, image generation api, text to image api, image to image api, {appName}"
       },
       "BREADCRUMB": "AI Image Generator API",
-      "H1": "AI Image Generator API",
+      "H1": "API pembuatan gambar",
       "LEAD": "Text to image and image to image through one API key, at the price the live catalog shows.",
       "QUICK_PLACEHOLDER": "Describe the image you want",
-      "GALLERY_TITLE": "Image presets by scene",
+      "GALLERY_TITLE": "Model",
       "FAQ": {
         "Q1": "How is the image API priced?",
         "A1": "Each model has one public price in the live catalog. Some models charge a fixed price per image, others charge per million tokens. Every card on this page reads that price, with its unit, when the page loads.",
@@ -8138,13 +8160,13 @@
         "KEYWORDS": "ai video generator api, video generation api, text to video api, image to video api, {appName}"
       },
       "BREADCRUMB": "AI Video Generator API",
-      "H1": "AI Video Generator API",
+      "H1": "API pembuatan video",
       "LEAD": "Text to video and image to video as async tasks through one API key, at the catalog price.",
       "QUICK_PLACEHOLDER": "Describe the clip you want",
-      "GALLERY_TITLE": "Video presets by scene",
+      "GALLERY_TITLE": "Model",
       "FAQ": {
         "Q1": "How is video generation priced?",
-        "A1": "Each video model has one public price in the live catalog, shown on its card with the unit. Studio shows that unit price as listed and settles the total at billing. It does not guess a total from the clip length.",
+        "A1": "Katalog mencantumkan satuan. Untuk tarif per detik, kalikan durasi sebagai perkiraan; tagihan mengikuti penggunaan aktual.",
         "Q2": "How do I call the video API?",
         "A2": "Send a POST to {apiUrl}/v1/video/generations with your {appName} API key. The reply contains a task ID. Poll the same path with that ID until the task finishes, then download the file.",
         "Q3": "Why is video an async task?",
@@ -8152,7 +8174,7 @@
         "Q4": "Can I start from an image?",
         "A4": "Yes, on models whose catalog entry lists image input. If you switch to a model without it, Studio names the change instead of quietly turning the request into text to video.",
         "Q5": "Can I generate video inside Studio today?",
-        "A5": "Today Studio lets you prepare the request and see the catalog price. Submitting video from the browser is not enabled on the gateway yet, so Studio hands you the ready-to-run API request instead."
+        "A5": "Bisa. Masuk, pilih model video di Buat, lalu kirim. Pantau tugas dan unduh hasilnya di sana."
       }
     },
     "CREATE": {
@@ -8162,8 +8184,8 @@
         "DESCRIPTION": "Pilih model, periksa perkiraan biaya, lalu buat teks, gambar, atau video dengan {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "Studio",
-      "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
+      "H1": "Buat",
+      "LEAD": "Pilih model, tulis prompt, buat gambar atau video.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
       "PRESET_STALE": "This preset changed after the link was made. The current version is loaded.",
@@ -8205,7 +8227,7 @@
       "ERROR_HINT": "Check your balance or pick another model, then try again.",
       "BILLING_LINK": "Balance",
       "VIDEO_TITLE": "Video runs as an async task",
-      "VIDEO_NOT_ENABLED": "Submitting video from Studio is not enabled on the gateway yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
+      "VIDEO_NOT_ENABLED": "Bisa. Masuk, pilih model video di Buat, lalu kirim. Pantau tugas dan unduh hasilnya di sana.",
       "IMAGE_NOT_ENABLED": "This model cannot be run from Studio yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "API_CARD_TITLE": "Run it with the API",
       "REQUEST_NOTE": "Your prompt stays in this tab. It is never put in a link.",
@@ -8216,8 +8238,9 @@
       "STATUS_FAILED": "failed",
       "VIDEO_RETENTION": "Result links come from the upstream provider and can expire. Download the file once the task succeeds.",
       "VIDEO_FIELDS_NOTE": "Duration, aspect ratio and resolution fields differ per model. Check the model page before adding them.",
-      "GET_KEY": "Create an API key",
-      "JSON_PREVIEW": "Request preview"
+      "GET_KEY": "Dapatkan API Key",
+      "JSON_PREVIEW": "Request preview",
+      "MODE_ALTERNATIVE": "Mode ini tidak tersedia. Coba {model}."
     },
     "QUICK_PANEL": {
       "TITLE": "Quick Generate",
@@ -8233,6 +8256,17 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "PURPOSE": {
+      "product": "Gambar produk",
+      "poster": "Poster · teks",
+      "portrait": "Potret",
+      "illustration": "Ilustrasi · konsep",
+      "edit": "Pengeditan gambar",
+      "productVideo": "Tampilan produk",
+      "narrative": "Potret · narasi",
+      "interface": "Demo antarmuka",
+      "establishing": "Adegan pembuka"
     }
   },
   "SKILLS": {
