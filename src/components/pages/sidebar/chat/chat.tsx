@@ -1,5 +1,6 @@
 "use client";
 
+import { RoleDropImport } from "./role-import";
 import { useQueryState } from "nuqs";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
 import { ProviderConsentPanel } from "@/components/elements/model/provider-consent-panel";
@@ -13,11 +14,7 @@ import { useAuiState } from "@assistant-ui/react";
 import { useSetAtom } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import {
-  ActiveConfigBadge,
-  CharacterBackground,
-  NeedsTokenGate,
-} from "./chat-elements";
+import { CharacterBackground, NeedsTokenGate } from "./chat-elements";
 import { pickRequestedModel } from "./model-from-url";
 
 type ChatProps = {
@@ -95,8 +92,8 @@ export function Chat(props: ChatProps) {
 
   return (
     <div className="relative isolate flex min-h-0 min-w-0 flex-1 flex-col">
+      <RoleDropImport />
       <CharacterBackground convId={effectiveId} />
-      <ActiveConfigBadge />
       <SectionBoundary source="chat.thread">
         <Thread />
       </SectionBoundary>

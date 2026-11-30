@@ -1,16 +1,12 @@
 "use client";
 
 import { LoginLink } from "@/components/elements/brand/login-link";
-import { CompanyName } from "@/components/elements/brand/brand";
-import { Link } from "@/i18n/navigation";
-import { ChatStudioControls } from "@/components/pages/sidebar/chat/layout/chat-studio-split";
 import { Icon } from "@/components/ui/icon";
 import { DocsSearch } from "@/components/layout/docs/docs-search";
 import type { SidebarNavConfig } from "@/components/layout/sidebar/app-sidebar";
 import { UserAvatar } from "@/components/layout/user/user-avatar";
 import { UserDropdown } from "@/components/layout/user/user-dropdown";
 import { ChatActionsMenu } from "@/components/pages/sidebar/chat/chat-actions-menu";
-import { ChatControls } from "@/components/pages/sidebar/chat/chat-elements";
 import { ImageActionsMenu } from "@/components/pages/sidebar/image/image-actions-menu";
 import { NotifyBell } from "@/components/elements/notify/notify-bell";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
@@ -47,50 +43,12 @@ export function SidebarHeader(props: SidebarHeaderProps) {
   );
   if (props.navConfig === "chat") {
     return (
-      <header className="bg-header z-20 grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 gap-y-1 border-b p-2 lg:grid-cols-[auto_minmax(0,1fr)_auto_auto] lg:gap-x-2">
-        <div className="flex min-w-0 items-center">
-          <SidebarTrigger />
-          <nav aria-label={t("SIDEBAR.NAVIGATE")} className="flex items-center">
-            {(
-              [
-                ["/", "house", "NAV.HOME"],
-                ["/models", "layout-grid", "NAV.MODELS"],
-                ["/docs", "book-open", "NAV.DOCS"],
-              ] as const
-            ).map(([href, icon, label]) => (
-              <Link
-                key={href}
-                href={href}
-                title={t(label)}
-                aria-label={t(label)}
-                className="hover:bg-accent flex h-8 min-w-8 items-center justify-center rounded-md px-1"
-              >
-                <Icon
-                  name={icon}
-                  className={href === "/" ? "hidden size-4 md:block" : "size-4"}
-                />
-                {href === "/" && (
-                  <CompanyName glyphHeight={12} className="md:hidden" />
-                )}
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <div className="col-start-1 row-start-2 min-w-0 lg:col-start-2 lg:row-start-1">
-          <ChatControls />
-        </div>
-        <div className="col-start-2 row-start-2 flex justify-end lg:col-start-3 lg:row-start-1">
-          <ChatStudioControls />
-        </div>
-        <div className="col-start-2 row-start-1 flex items-center justify-end gap-1 lg:col-start-4">
-          <div className="hidden items-center xl:flex">
-            <NotifyBell />
-            <LanguageToggle />
-            <ThemeToggle />
-          </div>
-          <ChatActionsMenu />
-          {account}
-        </div>
+      <header className="bg-header z-20 flex h-12 shrink-0 items-center gap-2 border-b px-2">
+        <SidebarTrigger />
+        <span className="min-w-0 flex-1 truncate text-sm font-medium">
+          {t("NAV.CHAT")}
+        </span>
+        <ChatActionsMenu />
       </header>
     );
   }

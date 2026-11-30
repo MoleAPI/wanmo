@@ -1,10 +1,13 @@
 "use client";
 
+import { AGENT_TOOL_NAMES } from "./tools/registry";
 import { useChatSettingsQuery } from "@/hooks/ai/rp/conversations";
 import { rec } from "@/lib/utils/base";
 import type { StreamOverrides } from "@/lib/validation/chat";
 import {
   activeConvOverridesAtom,
+  agentModeByConversationAtom,
+  setAgentModeAtom,
   chatStore,
   chatWebSearchAtom,
   convIdAtom,
@@ -22,7 +25,16 @@ export function useConvIdSync(
   useEffect(() => {
     if (!isMain) return;
     const claimed = remoteId ?? null;
+    const previous = chatStore.get(convIdAtom);
     chatStore.set(convIdAtom, claimed);
+    const saved = claimed
+      ? chatStore.get(agentModeByConversationAtom)[claimed]
+      : false;
+    if (saved !== undefined || previous)
+      chatStore.set(setAgentModeAtom, {
+        on: saved ?? false,
+        agentTools: AGENT_TOOL_NAMES,
+      });
     if (claimed === null) return;
     return () => {
       if (chatStore.get(convIdAtom) === claimed)

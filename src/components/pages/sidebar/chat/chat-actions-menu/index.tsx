@@ -1,5 +1,6 @@
 "use client";
 
+import { ChatStudioControls } from "../layout/chat-studio-split";
 import { OwnPurposeObjectionToggle } from "@/components/elements/model/own-purpose-objection-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -77,8 +78,8 @@ export function ChatActionsMenu() {
             />
           }
         >
-          <Icon name="settings-2" className="size-4 shrink-0" />
-          <span className="truncate">{t("CHAT.STUDIO.SETTINGS")}</span>
+          <Icon name="ellipsis" className="size-5 shrink-0" />
+          <span className="sr-only">{t("CHAT.STUDIO.SETTINGS")}</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
@@ -99,6 +100,9 @@ export function ChatActionsMenu() {
               {t("CHAT.MORE.AUTHOR_NOTE")}
             </DropdownMenuItem>
           )}
+          <div className="hidden px-2 py-1 md:block">
+            <ChatStudioControls />
+          </div>
           <DropdownMenuSeparator />
           <RpNavItems />
           <DropdownMenuSeparator />
