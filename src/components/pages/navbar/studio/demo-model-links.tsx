@@ -1,13 +1,12 @@
 "use client";
 
-import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { ModelShowcaseCard } from "../home/model-showcase-card";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { demoModelIds, findStudioModel } from "@/lib/studio/catalog";
 import type { StudioMediaType } from "@/lib/studio/demo-manifest";
-import { modelHref } from "@/lib/utils/base";
 import { useTranslations } from "next-intl";
-import { LivePrice, useStudioCatalog } from "./studio-shared";
+import { useStudioCatalog } from "./studio-shared";
 
 /**
  * Links to the detail pages of the models this landing page demos. Only a
@@ -27,17 +26,7 @@ export function DemoModelLinks(props: { mediaType: StudioMediaType }) {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {listed.map((model) => (
             <li key={model.model_name}>
-              <Link
-                href={modelHref(model.model_name, model.vendor)}
-                prefetch={false}
-                className="border-border bg-card matrix-hover flex items-center gap-3 border px-4 py-3"
-              >
-                <VendorIcon vendor={model.vendor} size={18} color />
-                <span className="text-foreground min-w-0 flex-1 truncate font-mono text-sm">
-                  {model.model_name}
-                </span>
-                <LivePrice modelId={model.model_name} />
-              </Link>
+              <ModelShowcaseCard model={model} modality={props.mediaType} />
             </li>
           ))}
         </ul>

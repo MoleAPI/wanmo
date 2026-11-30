@@ -673,7 +673,12 @@ export function resolveStudioTemplate(
 
 export type StudioHref = {
   pathname: "/create";
-  query?: { template: string; v: string } | { model: string };
+  query?: {
+    tab?: "image" | "video" | "text";
+    template?: string;
+    v?: string;
+    model?: string;
+  };
 };
 
 /**
@@ -683,6 +688,7 @@ export type StudioHref = {
  */
 export function buildSafeStudioHref(
   input: {
+    tab?: unknown;
     templateId?: unknown;
     version?: unknown;
     model?: unknown;
@@ -693,11 +699,16 @@ export function buildSafeStudioHref(
     return {
       pathname: "/create",
       query: {
+        tab: template.demo.mediaType,
         template: template.demo.id,
         v: String(template.demo.version),
       },
     };
   const model = sanitizeStudioModelId(input.model);
-  if (model) return { pathname: "/create", query: { model } };
+  const { tab } = input;
+  const query: StudioHref["query"] = {};
+  if (tab === "image" || tab === "video" || tab === "text") query.tab = tab;
+  if (model) query.model = model;
+  if (Object.keys(query).length) return { pathname: "/create", query };
   return { pathname: "/create" };
 }

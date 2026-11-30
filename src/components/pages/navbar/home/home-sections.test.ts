@@ -21,7 +21,8 @@ import { quickstartSnippets } from "./quickstart-snippets";
 import { buildShellCss, SHELL_THEMES } from "@/lib/theme/shell-themes";
 
 const dir = import.meta.dir;
-const read = (name: string) => readFileSync(join(dir, name), "utf8");
+const read = (name: string) =>
+  readFileSync(join(dir, name), "utf8").replaceAll("\r\n", "\n");
 
 describe("home section order", () => {
   const home = read("home.tsx");
@@ -111,7 +112,7 @@ describe("home section order", () => {
     );
     // Reserved line height: a word switch never moves the subtitle.
     expect(hero).toContain('className="hero-accent block min-h-[1.15em]"');
-    const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+    const css = read("../../../../app/globals.css");
     // The only text glow on the page, and only in the dark theme.
     expect(css.match(/text-shadow:/g) ?? []).toHaveLength(1);
     expect(css).toMatch(
@@ -248,7 +249,7 @@ describe("home section order", () => {
       "utf8",
     );
     expect(hook).toMatch(/useEffect\(\(\) => \{[\s\S]*setInterval/);
-    const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+    const css = read("../../../../app/globals.css");
     expect(css).toContain("@keyframes wm-live-pulse");
     expect(css).toMatch(
       /prefers-reduced-motion: reduce\)[\s\S]*\.wm-live-pulse \{\s*animation: none;/,
@@ -299,7 +300,7 @@ describe("home section order", () => {
     expect(rotator).toContain("HERO_ROTATOR_STEP_S");
     // The CSS keyframe is timed for exactly this many items.
     expect(HERO_ROTATOR_SLUGS).toHaveLength(5);
-    const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+    const css = read("../../../../app/globals.css");
     expect(css).toContain(
       `animation: hero-rotator ${HERO_ROTATOR_SLUGS.length * HERO_ROTATOR_STEP_S}s`,
     );
@@ -328,7 +329,7 @@ describe("home section order", () => {
     expect(strip).not.toContain("WORKS_WITH");
     expect(strip).not.toContain("matrix-hud-card");
     expect(strip).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+    const css = read("../../../../app/globals.css");
     // Both edges fade through a mask: no logo is ever cut in half.
     expect(css).toContain(
       "mask-image: linear-gradient(\n    to right,\n    transparent,\n    black 8%,\n    black 92%,\n    transparent\n  );",
@@ -357,6 +358,7 @@ describe("home section order", () => {
   test("home sections carry no kickers and no terminal chrome", () => {
     for (const file of [
       "model-gallery-section.tsx",
+      "model-showcase-card.tsx",
       "integration-banner.tsx",
       "workspace-section.tsx",
       "code-section.tsx",
@@ -373,10 +375,10 @@ describe("home section order", () => {
       // Wave-4 1.2: the one bold element of a section is the gallery's
       // verified -XX% badge (the same weight as the receipt's saved total).
       expect(src.match(/font-bold/g) ?? []).toHaveLength(
-        file === "model-gallery-section.tsx" ? 1 : 0,
+        file === "model-showcase-card.tsx" ? 1 : 0,
       );
     }
-    const badge = read("model-gallery-section.tsx");
+    const badge = read("model-showcase-card.tsx");
     expect(badge.indexOf("font-bold")).toBeGreaterThan(
       badge.indexOf('data-discount-badge=""'),
     );
@@ -415,7 +417,7 @@ describe("home section order", () => {
     expect(banner).not.toMatch(
       /(bg|text|border)-(blue|pink|green|amber|emerald|violet|orange)-\d/,
     );
-    const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+    const css = read("../../../../app/globals.css");
     for (const cat of ["coding", "roleplay", "general", "cli"]) {
       expect(
         css.match(new RegExp(`--wm-cat-${cat}: #[0-9a-f]{6};`, "g")),
@@ -458,6 +460,7 @@ describe("home section order", () => {
       "quick-connect.ts",
       "stats-panel.tsx",
       "model-gallery-section.tsx",
+      "model-showcase-card.tsx",
       "model-gallery.ts",
       "call-receipt.ts",
       "call-receipt-printer.tsx",
@@ -715,7 +718,7 @@ describe("Quick Connect copy", () => {
 });
 
 describe("v2.3 shell: square corners and functional colour", () => {
-  const css = readFileSync(join(dir, "../../../../app/globals.css"), "utf8");
+  const css = read("../../../../app/globals.css");
 
   test("one variable sets every corner: --radius is 0px in both themes", () => {
     // v2.5 item 3: the shell registry owns --radius (shell-themes.ts).
@@ -755,6 +758,7 @@ describe("v2.3 shell: square corners and functional colour", () => {
       "hero-client-strip.tsx",
       "stats-panel.tsx",
       "model-gallery-section.tsx",
+      "model-showcase-card.tsx",
       "hero-value-strip.tsx",
       "call-receipt-printer.tsx",
       "showcase-cover.tsx",
@@ -771,7 +775,8 @@ describe("v2.3 shell: square corners and functional colour", () => {
   });
 
   test("v2.4 §5: two self-advancing rows, text covers on top, the shared one-model covers below", () => {
-    const gallery = read("model-gallery-section.tsx");
+    const gallery =
+      read("model-gallery-section.tsx") + read("model-showcase-card.tsx");
     // Row two draws the very same cover component as /models.
     expect(gallery).toContain("<MultimodalCover");
     expect(gallery).toContain("<TextShowcaseCover");
@@ -779,8 +784,8 @@ describe("v2.3 shell: square corners and functional colour", () => {
     // The price line comes from one pure helper; the card never works out
     // a percentage itself and never prints the model page's unit sentence.
     expect(
-      gallery.match(/<PriceLine price=\{galleryPrice\(model\)\} \/>/g),
-    ).toHaveLength(2);
+      gallery.match(/<PriceLine\s+price=\{galleryPrice\(model\)\}/g),
+    ).toHaveLength(1);
     expect(gallery).not.toContain("PER_MILLION_IN_OUT_UNIT");
     expect(gallery).not.toContain("PRICE_UNIT_LABEL");
     expect(gallery).toContain('"HOME.GALLERY.BROWSE_ALL"');

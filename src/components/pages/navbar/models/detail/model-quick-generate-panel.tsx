@@ -10,10 +10,9 @@ import {
   MODE_LABEL,
 } from "@/components/pages/navbar/studio/studio-style";
 import { Icon } from "@/components/ui/icon";
-import { Link } from "@/i18n/navigation";
+import { StudioEntryLink } from "../../studio/studio-entry-link";
 import type { TranslationKey } from "@/lib/config/constants";
 import {
-  buildSafeStudioHref,
   type StudioMediaType,
   type StudioMode,
 } from "@/lib/studio/demo-manifest";
@@ -190,11 +189,9 @@ export function ModelQuickGeneratePanel(props: {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Link
-          href={buildSafeStudioHref({ model: props.modelName })}
-          prefetch={false}
-          // The chosen example rides in this tab's storage, never in the URL.
-          onClick={() =>
+        <StudioEntryLink
+          data={{ kind: props.mediaType, model: props.modelName, prompt }}
+          saveDraft={() =>
             writeStudioDraft({
               mediaType: props.mediaType,
               model: props.modelName,
@@ -210,7 +207,7 @@ export function ModelQuickGeneratePanel(props: {
         >
           {t("STUDIO.COMMON.OPEN_IN_STUDIO")}
           <Icon name="arrow-right" className="size-4" aria-hidden />
-        </Link>
+        </StudioEntryLink>
         <p className="text-muted-foreground text-sm">
           {t("STUDIO.QUICK_PANEL.NOTE")}
         </p>

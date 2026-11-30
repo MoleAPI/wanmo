@@ -255,12 +255,12 @@ describe("buildSafeStudioHref", () => {
   test("a template link carries the id and the manifest version only", () => {
     expect(buildSafeStudioHref({ templateId: SAMPLE.id })).toEqual({
       pathname: "/create",
-      query: { template: SAMPLE.id, v: "1" },
+      query: { tab: SAMPLE.mediaType, template: SAMPLE.id, v: "1" },
     });
     // The manifest's version wins over whatever the caller passed.
     expect(
       buildSafeStudioHref({ templateId: SAMPLE.id, version: 99 }).query,
-    ).toEqual({ template: SAMPLE.id, v: "1" });
+    ).toEqual({ tab: SAMPLE.mediaType, template: SAMPLE.id, v: "1" });
   });
 
   test("a model link carries the model id only", () => {
@@ -306,7 +306,11 @@ describe("buildSafeStudioHref", () => {
         version: entry.version,
         model: entry.modelId,
       } as Parameters<typeof buildSafeStudioHref>[0]);
-      expect(Object.keys(href.query ?? {}).sort()).toEqual(["template", "v"]);
+      expect(Object.keys(href.query ?? {}).sort()).toEqual([
+        "tab",
+        "template",
+        "v",
+      ]);
       const text = flat(href);
       expect(text).not.toContain(entry.prompt.en.slice(0, 24));
       expect(text).not.toContain(entry.prompt["zh-CN"].slice(0, 8));

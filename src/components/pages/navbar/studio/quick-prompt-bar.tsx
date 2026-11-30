@@ -1,12 +1,9 @@
 "use client";
 
 import { Icon } from "@/components/ui/icon";
-import { Link } from "@/i18n/navigation";
+import { StudioEntryLink } from "./studio-entry-link";
 import { defaultStudioModel, selectStudioModels } from "@/lib/studio/catalog";
-import {
-  buildSafeStudioHref,
-  type StudioMediaType,
-} from "@/lib/studio/demo-manifest";
+import { type StudioMediaType } from "@/lib/studio/demo-manifest";
 import {
   baseCapabilities,
   defaultStudioParams,
@@ -158,15 +155,18 @@ export function QuickPromptBar(props: { mediaType: StudioMediaType }) {
 
         {model && <LivePrice modelId={model.model_name} className="ms-1" />}
 
-        <Link
-          href={buildSafeStudioHref({ model: model?.model_name })}
-          prefetch={false}
-          onClick={saveDraft}
+        <StudioEntryLink
+          data={{
+            kind: props.mediaType,
+            model: model?.model_name,
+            prompt: prompt.trim(),
+          }}
+          saveDraft={saveDraft}
           className={cn(CTA, "ms-auto w-full sm:w-auto")}
         >
           {t("STUDIO.COMMON.OPEN_IN_STUDIO")}
           <Icon name="arrow-right" className="size-4" aria-hidden />
-        </Link>
+        </StudioEntryLink>
       </div>
 
       <p className="text-muted-foreground mt-3 flex items-center gap-1.5 text-sm">

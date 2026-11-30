@@ -1,10 +1,6 @@
 "use client";
 
-import { tintClass, vendorTint } from "@/components/elements/brand/tint";
-import { VendorBrand } from "@/components/elements/brand/vendor-brand";
-import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { REDUCED_MOTION } from "@/components/elements/fx/rotate-words";
-import { MultimodalCover } from "@/components/pages/navbar/models/browse/multimodal-model-card";
 import { Icon } from "@/components/ui/icon";
 import {
   usePricingBrowseQuery,
@@ -12,11 +8,7 @@ import {
 } from "@/hooks/models/pricing-hook";
 import { useMediaQuery } from "@/hooks/ui/use-media-query";
 import { Link } from "@/i18n/navigation";
-import type { MultimodalPriceUnit } from "@/lib/api/multimodal-cover";
-import type { TranslationKey } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
-import { modelHref } from "@/lib/utils/base";
-import { formatPrice } from "@/lib/utils/format/number";
 import { useTranslations } from "next-intl";
 import {
   useCallback,
@@ -27,14 +19,8 @@ import {
   type ReactNode,
 } from "react";
 import { COLD_START_MIN_MODELS } from "./hero-value-strip";
-import {
-  galleryPrice,
-  selectGallery,
-  type GalleryMedia,
-  type GalleryPrice,
-  type GalleryText,
-} from "./model-gallery";
-import { TextShowcaseCover } from "./showcase-cover";
+import { selectGallery } from "./model-gallery";
+import { ModelShowcaseCard } from "./model-showcase-card";
 
 /** Milliseconds between two automatic flips; the second row runs half a beat
  *  behind the first so the two never move together. */
@@ -97,7 +83,11 @@ export function ModelGallerySection() {
               label={t("HOME.GALLERY.ROW_TEXT")}
               delayMs={0}
               cards={gallery.text.map((item) => (
-                <TextShowcaseCard key={item.model.model_name} item={item} />
+                <ModelShowcaseCard
+                  key={item.model.model_name}
+                  model={item.model}
+                  modality="text"
+                />
               ))}
             />
           )}
@@ -107,7 +97,11 @@ export function ModelGallerySection() {
               label={t("HOME.GALLERY.ROW_MEDIA")}
               delayMs={SHOWCASE_INTERVAL_MS / 2}
               cards={gallery.media.map((item) => (
-                <MediaShowcaseCard key={item.model.model_name} item={item} />
+                <ModelShowcaseCard
+                  key={item.model.model_name}
+                  model={item.model}
+                  modality={item.modality}
+                />
               ))}
             />
           )}
@@ -329,176 +323,5 @@ function ShowcaseRow(props: {
         })}
       </div>
     </div>
-  );
-}
-
-/** The live price with its compact unit ("$2.50 / M", "$0.04 / img"). The
- *  long unit sentence of the model page is deliberately not used here. */
-const GALLERY_PRICE_LABEL: Record<MultimodalPriceUnit, TranslationKey> = {
-  million: "HOME.GALLERY.PRICE.MILLION",
-  image: "HOME.GALLERY.PRICE.IMAGE",
-  request: "HOME.GALLERY.PRICE.CALL",
-  second: "HOME.GALLERY.PRICE.SECOND",
-};
-
-/** Line 2. A verified saving is the whole line: the badge and a short cue.
- *  Without one, the compact price, never a percentage. */
-function PriceLine(props: { price: GalleryPrice }) {
-  const t = useTranslations();
-  const { price } = props;
-  return (
-    <p
-      data-card-line="price"
-      className="flex min-h-8 min-w-0 items-center gap-2 whitespace-nowrap"
-    >
-      {price.kind === "discount" ? (
-        <>
-          <span
-            dir="ltr"
-            data-discount-badge=""
-            className="bg-primary text-primary-foreground inline-flex h-8 shrink-0 items-center rounded-(--radius) px-2.5 font-mono text-lg font-bold tabular-nums sm:text-xl"
-          >
-            {`-${price.pct}%`}
-          </span>
-          <span className="text-muted-foreground min-w-0 truncate text-sm">
-            {t("HOME.GALLERY.VS_OFFICIAL")}
-          </span>
-        </>
-      ) : (
-        <span className="text-foreground min-w-0 truncate font-mono text-base font-semibold tabular-nums">
-          {t(GALLERY_PRICE_LABEL[price.unit], {
-            amount: formatPrice(price.amount),
-          })}
-        </span>
-      )}
-    </p>
-  );
-}
-
-/** Line 1: the vendor's colour mark and the model name. A mono-only mark
- *  takes the VENDOR colour, not the card's modality colour. */
-function NameLine(props: { vendor: string; modelName: string }) {
-  const tint = vendorTint(props.vendor, props.modelName);
-  return (
-    <h4
-      data-card-line="name"
-      className="text-foreground flex min-w-0 items-center gap-2 text-base font-semibold"
-    >
-      <VendorIcon
-        vendor={props.vendor}
-        size={18}
-        color
-        className={tint ? `${tintClass(tint)} text-(--wm-tint)` : undefined}
-      />
-      <span className="truncate">{props.modelName}</span>
-    </h4>
-  );
-}
-
-/** Line 3: one audience / use-case tag. */
-function TagLine(props: { text: string }) {
-  return (
-    <p
-      data-card-line="tag"
-      className="truncate text-sm text-(--wm-text-secondary)"
-    >
-      {props.text}
-    </p>
-  );
-}
-
-function ShowcaseCard(props: {
-  tintClassName: string;
-  href: ReturnType<typeof modelHref>;
-  cover: ReactNode;
-  vendor: string;
-  modelName: string;
-  lines: ReactNode;
-}) {
-  return (
-    <article
-      className={cn(
-        props.tintClassName,
-        "wm-glow wm-phosphor wm-showcase-card group bg-card flex h-full flex-col overflow-hidden rounded-(--radius) border",
-      )}
-    >
-      <Link
-        href={props.href}
-        prefetch={false}
-        className="flex flex-1 flex-col focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--mx-accent)"
-      >
-        <div className="border-border relative aspect-video overflow-hidden border-b">
-          {props.cover}
-          <VendorBrand
-            vendor={props.vendor}
-            modelName={props.modelName}
-            size={14}
-            className="bg-card/95 border-border text-foreground absolute bottom-2 left-2 h-6 max-w-[calc(100%-1rem)] rounded-(--radius) border px-2 text-xs shadow-sm"
-          />
-        </div>
-        <div
-          data-card-lines=""
-          className="flex flex-1 flex-col gap-1.5 px-4 pt-3.5 pb-4"
-        >
-          {props.lines}
-        </div>
-      </Link>
-    </article>
-  );
-}
-
-function TextShowcaseCard(props: { item: GalleryText }) {
-  const t = useTranslations();
-  const { model, tint, tag } = props.item;
-
-  return (
-    <ShowcaseCard
-      tintClassName={tintClass(tint)}
-      href={modelHref(model.model_name, model.vendor)}
-      vendor={model.vendor}
-      modelName={model.model_name}
-      cover={
-        <TextShowcaseCover
-          modelName={model.model_name}
-          vendor={model.vendor}
-          tint={tint}
-        />
-      }
-      lines={
-        <>
-          <NameLine vendor={model.vendor} modelName={model.model_name} />
-          <PriceLine price={galleryPrice(model)} />
-          <TagLine text={t(tag)} />
-        </>
-      }
-    />
-  );
-}
-
-function MediaShowcaseCard(props: { item: GalleryMedia }) {
-  const t = useTranslations();
-  const { model, modality, tag } = props.item;
-
-  return (
-    <ShowcaseCard
-      tintClassName={tintClass(modality)}
-      href={modelHref(model.model_name, model.vendor)}
-      vendor={model.vendor}
-      modelName={model.model_name}
-      cover={
-        <MultimodalCover
-          vendor={model.vendor}
-          modelName={model.model_name}
-          modality={modality}
-        />
-      }
-      lines={
-        <>
-          <NameLine vendor={model.vendor} modelName={model.model_name} />
-          <PriceLine price={galleryPrice(model)} />
-          <TagLine text={t(tag)} />
-        </>
-      }
-    />
   );
 }
