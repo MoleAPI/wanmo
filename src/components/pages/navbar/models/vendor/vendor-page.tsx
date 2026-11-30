@@ -85,7 +85,7 @@ export function VendorModelsPage(props: { vendor: string }) {
 
           {busy.length > 0 && (
             <section className={live.length > 0 ? "mt-10" : undefined}>
-              <h2 className="text-muted-foreground mb-1 text-sm font-bold tracking-wider uppercase">
+              <h2 className="text-muted-foreground mb-1 text-sm font-bold">
                 {t("MODELS.VENDOR.AT_CAPACITY_HEADING")}
               </h2>
               <p className="text-muted-foreground mb-4 text-sm">
@@ -101,7 +101,7 @@ export function VendorModelsPage(props: { vendor: string }) {
 
           {pairs.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-muted-foreground mb-3 text-sm font-bold tracking-wider uppercase">
+              <h2 className="text-muted-foreground mb-3 text-sm font-bold">
                 {t("MODELS.COMPARE.POPULAR")}
               </h2>
               <div className="flex flex-wrap gap-2">

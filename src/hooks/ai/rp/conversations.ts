@@ -2,7 +2,12 @@
 
 import { useApiMutation } from "@/lib/react-query/hooks";
 import { isRecord, safeJsonParse } from "@/lib/utils/base";
-import { msg, NATIVE_VERSION, ORPG_VERSION } from "@/lib/config/constants";
+import {
+  LEGACY_NATIVE_VERSION,
+  msg,
+  NATIVE_VERSION,
+  ORPG_VERSION,
+} from "@/lib/config/constants";
 import {
   bumpLocalConvUpdatedAt,
   readLocalConversationBindings,
@@ -123,7 +128,10 @@ export function useImportConversationMutation() {
       if (looksLikeJanitorAiExport(parsed)) {
         return importJanitorAiExport(parsed);
       }
-      if (parsed.version === NATIVE_VERSION) {
+      if (
+        parsed.version === NATIVE_VERSION ||
+        parsed.version === LEGACY_NATIVE_VERSION
+      ) {
         return persistMappedImport(mapNativeImport(parsed));
       }
       if (parsed.version === ORPG_VERSION) {

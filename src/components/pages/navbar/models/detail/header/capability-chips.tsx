@@ -23,7 +23,7 @@ export function CapabilityChips(props: {
         <Badge
           key={chip.labelKey}
           variant="secondary"
-          className="px-1.5 py-0 font-mono text-[10px] tracking-wide uppercase"
+          className="px-1.5 py-0 text-xs"
         >
           <Icon name={chip.icon} className="mr-1 h-3 w-3" />
           {chip.count != null
@@ -32,7 +32,7 @@ export function CapabilityChips(props: {
         </Badge>
       ))}
       {overflow > 0 && (
-        <span className="text-muted-foreground font-mono text-[10px]">
+        <span className="text-muted-foreground font-mono text-xs">
           +{overflow}
         </span>
       )}

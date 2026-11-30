@@ -52,11 +52,18 @@ function buildAllowList(): string[] {
 // block-AI. They share the generic group: a crawler obeys only its most specific
 // group, so a separate "Allow: /" group would drop every Disallow for them.
 const AI_CRAWLERS = [
-  "GPTBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "Perplexity-User",
+  "DuckAssistBot",
   "OAI-SearchBot",
   "ChatGPT-User",
-  "ClaudeBot",
   "PerplexityBot",
+];
+
+const TRAINING_CRAWLERS = [
+  "GPTBot",
+  "ClaudeBot",
   "Google-Extended",
   "Applebot-Extended",
 ];
@@ -65,16 +72,32 @@ const AI_CRAWLERS = [
 // image (MODULE_NOT_FOUND, 500), and a 5xx robots.txt makes Google stop crawling.
 export const dynamic = "force-dynamic";
 
-export function GET() {
+export function GET(request: Request) {
+  const host = request.headers.get("host") ?? new URL(request.url).host;
+  if (
+    host.toLowerCase().split(":")[0] !== "wanmo.ai" ||
+    new URL(env.siteOrigin).hostname !== "wanmo.ai"
+  ) {
+    return new Response("User-agent: *\nDisallow: /\n", {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
   const disallow = buildDisallowList();
   const allow = buildAllowList();
   const lines: string[] = [
     ...AI_CRAWLERS.map((bot) => `User-Agent: ${bot}`),
     "User-Agent: *",
-    "Content-Signal: search=yes, ai-train=yes, ai-input=yes",
+    "Content-Signal: search=yes, ai-input=yes, ai-train=no",
     "Allow: /",
     ...allow.map((path) => `Allow: ${path}`),
     ...disallow.map((path) => `Disallow: ${path}`),
+    "",
+    ...TRAINING_CRAWLERS.map((bot) => `User-Agent: ${bot}`),
+    "Disallow: /",
     "",
     `Sitemap: ${env.siteOrigin}/sitemap.xml`,
     "",

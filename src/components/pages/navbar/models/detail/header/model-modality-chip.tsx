@@ -29,9 +29,7 @@ function ModalityIcon(props: { modality: string; sideLabel: string }) {
   const t = useTranslations();
   const entry = MODALITY[props.modality.toLowerCase()];
   if (!entry) {
-    return (
-      <span className="font-mono text-[10px] uppercase">{props.modality}</span>
-    );
+    return <span className="text-xs">{props.modality}</span>;
   }
   return (
     <Tooltip>
@@ -58,7 +56,7 @@ export function ModelModalityChip(props: { metadata: ModelMetadata }) {
   const outputLabel = t("MODELS.DETAIL.OUTPUT");
 
   return (
-    <span className="border-border/60 bg-muted/40 text-foreground inline-flex items-center gap-1.5 rounded-md border px-2 py-1">
+    <span className="border-border/60 bg-muted/40 text-foreground inline-flex items-center gap-1.5 rounded-sm border px-2 py-1">
       {inputs.map((mod) => (
         <ModalityIcon key={`in-${mod}`} modality={mod} sideLabel={inputLabel} />
       ))}

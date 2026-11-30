@@ -1,3 +1,4 @@
+import { resolveModelVendor } from "../api/model-vendor";
 import { msg, UID_ALPHABET } from "../config/constants";
 import type {
   ExcludeVoid,
@@ -147,7 +148,9 @@ export function hasRealVendor(vendorName: string): boolean {
 }
 
 export function modelHref(name: string, vendorName?: string) {
-  const vendor = vendorName ? vendorSlug(vendorName) : "";
+  // An "Unknown" vendor is filled from the model id (veo-* -> google), so the
+  // link matches the page's canonical.
+  const vendor = vendorSlug(resolveModelVendor(vendorName, name));
   const slug = [vendor || "unknown", modelSlug(name)];
   return { pathname: "/models/[...slug]" as const, params: { slug } };
 }

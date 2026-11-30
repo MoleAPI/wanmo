@@ -33,6 +33,33 @@ export const CHAT_TOOLS: ChatTool[] = [
 
 export const MAX_TOOL_STEPS = 8;
 
+/** The tool ids Agent Mode turns on: every built-in tool. */
+export const AGENT_TOOL_NAMES: readonly string[] = CHAT_TOOLS.map(
+  (tool) => tool.name,
+);
+
+/**
+ * Whether a model can take the tool list. A model with no catalog row (a
+ * custom provider) is the user's call, so it counts as capable.
+ */
+export function modelSupportsTools(
+  info:
+    | {
+        metadata?: {
+          supportsTools?: boolean;
+          supportedParameters?: string[] | null;
+        } | null;
+      }
+    | null
+    | undefined,
+): boolean {
+  if (!info) return true;
+  return (
+    info.metadata?.supportsTools === true ||
+    (info.metadata?.supportedParameters ?? []).includes("tools")
+  );
+}
+
 export function buildToolSet(
   enabled: string[],
   signedIn: boolean,

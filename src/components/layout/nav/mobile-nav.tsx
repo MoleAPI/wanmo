@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { Icon } from "@/components/ui/icon";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
@@ -52,10 +52,9 @@ export function MobileNav() {
               href="/"
               prefetch={false}
               onClick={handleNavigate}
-              className="flex items-center gap-2"
+              className="flex items-center"
             >
-              <LogoImage alt="" />
-              <CompanyName className="text-lg" />
+              <BrandLockup size={28} />
             </Link>
           </SheetTitle>
         </SheetHeader>

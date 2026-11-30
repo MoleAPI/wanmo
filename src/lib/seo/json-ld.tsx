@@ -10,7 +10,11 @@ import type { Thing, WithContext } from "schema-dts";
 import { getSeoTimestamps } from "./metadata";
 
 interface JsonLdProps {
-  data: WithContext<Thing> | WithContext<Thing>[];
+  /** One entity, a list, or a single `@graph` document. */
+  data:
+    | WithContext<Thing>
+    | WithContext<Thing>[]
+    | { "@context": "https://schema.org"; "@graph": object[] };
   id?: string;
 }
 
@@ -19,7 +23,9 @@ export function JsonLd(props: JsonLdProps) {
     <script
       key={props.id}
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(props.data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(props.data).replace(/</g, "\\u003c"),
+      }}
       suppressHydrationWarning
     />
   );

@@ -1,15 +1,26 @@
+import { getPathname } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import {
+  getDefaultPublicOffer,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
+import { hasLocale, type Locale } from "next-intl";
 import { env } from "@/lib/config/env";
 import { dayjs } from "@/lib/utils/format/date";
+import { formatUsdAmount, roundUsd } from "@/lib/utils/format/number";
 import type {
+  AboutPage,
   Article,
   BreadcrumbList,
   CollectionPage,
+  ContactPage,
   Dataset,
   FAQPage,
   HowTo,
   Offer,
   Organization,
   SoftwareApplication,
+  WebPage,
   WebSite,
   WithContext,
 } from "schema-dts";
@@ -29,26 +40,44 @@ export function buildOrganizationSchema(): WithContext<Organization> {
     env.telegramUrl,
     env.instagramUrl,
     env.trustpilotUrl,
-    "https://huggingface.co/unorouter",
   ].filter((v): v is string => Boolean(v));
 
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": abs("/#organization"),
     name: env.appName,
     url: env.siteOrigin,
-    logo: abs("/images/logo/logo.png"),
+    ...(env.legalName && { legalName: env.legalName }),
+    ...(env.legalAddress.trim() && { address: env.legalAddress }),
+    ...(env.legalIncorpDate && { foundingDate: env.legalIncorpDate }),
+    ...(env.legalRegNo && {
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "Company registration number",
+        value: env.legalRegNo,
+      },
+    }),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: env.supportEmail,
+    },
+    logo: { "@type": "ImageObject", url: abs("/images/logo/logo.png") },
     ...(sameAs.length && { sameAs }),
   };
 }
 
 export function buildWebSiteSchema(locale: string): WithContext<WebSite> {
+  const modelLocale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
   // schema-dts does not model Google's "query-input" shorthand.
   const searchAction = {
     "@type": "SearchAction" as const,
     target: {
       "@type": "EntryPoint" as const,
-      urlTemplate: `${env.siteOrigin}/${locale}/models?q={search_term_string}`,
+      urlTemplate: `${abs(getPathname({ locale: modelLocale, href: "/models" }))}?q={search_term_string}`,
     },
     "query-input": "required name=search_term_string",
   };
@@ -62,8 +91,30 @@ export function buildWebSiteSchema(locale: string): WithContext<WebSite> {
   };
 }
 
+export function buildAboutPageSchema(locale: Locale): WithContext<AboutPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: abs(getPathname({ locale, href: "/impressum" })),
+    inLanguage: locale,
+    about: { "@id": abs("/#organization") },
+  };
+}
+
+export function buildContactPageSchema(
+  locale: Locale,
+): WithContext<ContactPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    url: abs(getPathname({ locale, href: "/contact" })),
+    inLanguage: locale,
+    mainEntity: { "@id": abs("/#organization") },
+  };
+}
+
 type SoftwareApplicationInput = {
-  locale: string;
+  locale: Locale;
   description: string;
 };
 
@@ -80,12 +131,25 @@ export function buildSoftwareApplicationSchema(
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Web, Linux, macOS, Windows",
     description: input.description,
-    offers: {
-      "@type": "Offer",
-      price: 0,
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-    },
+    offers: [
+      {
+        "@type": "Offer",
+        name: "Free tier (:free)",
+        price: 0,
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+      },
+      {
+        "@type": "Offer",
+        name: "Pay-As-You-Go",
+        url: abs(getPathname({ locale: input.locale, href: "/pricing" })),
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          priceCurrency: "USD",
+          description: "Usage-based pricing varies by model.",
+        },
+      },
+    ],
     publisher: buildOrganizationSchema(),
   };
 }
@@ -108,6 +172,33 @@ export function buildDatasetSchema(input: {
     isAccessibleForFree: true,
     creator: buildOrganizationSchema(),
     license: "https://creativecommons.org/licenses/by/4.0/",
+  };
+}
+
+// A plain marketing page. Only what the page itself shows: no offer, price
+// range, rating or certification rides along.
+export function buildWebPageSchema(input: {
+  locale: Locale;
+  /** Locale-prefixed path, the same one the page declares as canonical. */
+  path: string;
+  name: string;
+  description: string;
+  datePublished?: string;
+  dateModified?: string;
+}): WithContext<WebPage> {
+  const url = abs(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: input.locale,
+    isPartOf: { "@type": "WebSite", name: env.appName, url: env.siteOrigin },
+    publisher: { "@id": abs("/#organization") },
+    ...(input.datePublished && { datePublished: input.datePublished }),
+    ...(input.dateModified && { dateModified: input.dateModified }),
   };
 }
 
@@ -246,15 +337,91 @@ export function buildArticleSchema(input: ArticleInput): WithContext<Article> {
   };
 }
 
+type ModelPrices = {
+  input_price?: number;
+  output_price?: number;
+  fixed_price?: number;
+};
+
+type PublicModelPricing = ModelWithPublicPricing<
+  ModelPrices & {
+    is_free: boolean;
+    is_fixed_price: boolean;
+    is_tiered?: boolean;
+    grid_pricing?: unknown;
+    type?: string;
+    price_updated_at?: string | number;
+  }
+>;
+
+function validPrice(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0;
+}
+
+// Read only the public amounts. Never copy routing groups or policy metadata.
+export function getPublicModelPricing(model: PublicModelPricing) {
+  const offer = getDefaultPublicOffer(model);
+  const updated = offer?.price_updated_at ?? model.price_updated_at;
+  const date = updated == null ? null : dayjs(updated);
+  const timestamp = date?.isValid() ? date.toISOString() : undefined;
+  if (model.is_free) return { kind: "free" as const, updated: timestamp };
+
+  if (model.grid_pricing || model.is_tiered) {
+    return { kind: "variable" as const, updated: timestamp };
+  }
+  const fixed = offer ? offer.rates.fixed : model.fixed_price;
+  if (
+    offer
+      ? offer.unit !== "usd_per_million_tokens" || fixed !== undefined
+      : model.is_fixed_price || (fixed ?? 0) > 0
+  ) {
+    return {
+      kind: "fixed" as const,
+      price:
+        validPrice(fixed) && (offer || fixed > 0) ? roundUsd(fixed) : undefined,
+      unit: (offer ? offer.unit === "usd_per_image" : model.type === "image")
+        ? ("image" as const)
+        : ("request" as const),
+      updated: timestamp,
+    };
+  }
+  const input = offer ? offer.rates.input : model.input_price;
+  const output = offer ? offer.rates.output : model.output_price;
+  const hasTokenPrice = offer || (input ?? 0) > 0 || (output ?? 0) > 0;
+  return {
+    kind: "tokens" as const,
+    input: hasTokenPrice && validPrice(input) ? roundUsd(input) : undefined,
+    output: hasTokenPrice && validPrice(output) ? roundUsd(output) : undefined,
+    updated: timestamp,
+  };
+}
+
+export function formatPublicModelPricing(model: PublicModelPricing) {
+  const pricing = getPublicModelPricing(model);
+  let rate = "See model page for usage rates";
+  if (pricing.kind === "free") rate = "Free ($0)";
+  if (pricing.kind === "fixed" && pricing.price != null)
+    rate = `$${formatUsdAmount(pricing.price)} per ${pricing.unit}`;
+  if (pricing.kind === "tokens") {
+    const amounts = [
+      pricing.input != null ? `$${formatUsdAmount(pricing.input)} input` : "",
+      pricing.output != null
+        ? `$${formatUsdAmount(pricing.output)} output`
+        : "",
+    ].filter(Boolean);
+    if (amounts.length) rate = `${amounts.join(" / ")} per 1M tokens`;
+  }
+  return pricing.updated ? `${rate}; price updated ${pricing.updated}` : rate;
+}
+
 type ModelSchemaInput = {
   name: string;
   description: string;
   url: string;
   image: string;
   vendorName: string;
-  inputPrice?: number;
-  outputPrice?: number;
-  isFree: boolean;
+  pricing: ReturnType<typeof getPublicModelPricing>;
+  hasFreeTwin: boolean;
 };
 
 function perMillionTokens(price: number, name: string): Offer {
@@ -284,16 +451,38 @@ function perMillionTokens(price: number, name: string): Offer {
 export function buildModelSchema(
   input: ModelSchemaInput,
 ): WithContext<SoftwareApplication> {
-  const offers: Offer[] = input.isFree
-    ? [perMillionTokens(0, "Free tier")]
-    : [
-        ...(input.inputPrice != null
-          ? [perMillionTokens(input.inputPrice, "Input tokens")]
-          : []),
-        ...(input.outputPrice != null
-          ? [perMillionTokens(input.outputPrice, "Output tokens")]
-          : []),
-      ];
+  const pricing = input.pricing;
+  const offers: Offer[] = [];
+  if (pricing.kind === "free" || input.hasFreeTwin) {
+    offers.push(perMillionTokens(0, "Free tier (:free)"));
+  }
+  if (pricing.kind === "tokens") {
+    if (pricing.input != null)
+      offers.push(perMillionTokens(pricing.input, "Input tokens"));
+    if (pricing.output != null)
+      offers.push(perMillionTokens(pricing.output, "Output tokens"));
+  }
+
+  if (pricing.kind === "fixed" || pricing.kind === "variable") {
+    const price = pricing.kind === "fixed" ? pricing.price : undefined;
+    const unit = pricing.kind === "fixed" ? pricing.unit : undefined;
+    offers.push({
+      "@type": "Offer",
+      name: "Pay-As-You-Go",
+      url: abs(input.url),
+      seller: { "@id": abs("/#organization") },
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "USD",
+        ...(price != null
+          ? { price, name: unit === "image" ? "Per image" : "Per request" }
+          : {
+              description:
+                "Rates vary with the request. See the model page for pricing.",
+            }),
+      },
+    });
+  }
 
   return {
     "@context": "https://schema.org",

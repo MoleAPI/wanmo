@@ -1,4 +1,5 @@
 import type { TranslationKey } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
 import type { DocI18nPrefix } from "@/lib/types";
 import { makeDocs, type Doc } from "../doc-registry";
 
@@ -29,6 +30,7 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
         ["api-key", "H_API_KEY"],
         ["first-request", "H_FIRST_REQUEST"],
         ["sdks", "H_SDKS"],
+        ["legacy-chat-completions", "H_LEGACY"],
         ["next", "H_NEXT"],
       ],
     },
@@ -153,7 +155,7 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
       ],
     },
   ],
-);
+).filter((doc) => doc.slug !== "discord-rewards" || env.discordRewardsEnabled);
 
 export const PLATFORM_DOC_SECTION_ORDER: PlatformDocSection[] = [
   "GUIDE",

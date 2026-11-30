@@ -115,16 +115,16 @@ function ScoreBar(props: { label: string; score: number; accent?: boolean }) {
     <div className="flex items-center gap-3">
       <span
         className={cn(
-          "text-muted-foreground w-40 shrink-0 font-mono text-[11px] tracking-wider uppercase",
+          "text-muted-foreground w-40 shrink-0 text-sm",
           props.accent && "text-foreground",
         )}
       >
         {props.label}
       </span>
-      <div className="bg-muted/40 relative h-2 flex-1 overflow-hidden rounded-full">
+      <div className="bg-muted/40 relative h-2 flex-1 overflow-hidden rounded-sm">
         <div
           className={cn(
-            "absolute inset-y-0 left-0 rounded-full",
+            "absolute inset-y-0 left-0 rounded-sm",
             props.accent ? "bg-foreground" : "bg-muted-foreground/50",
           )}
           style={{ width: `${pct}%` }}
@@ -257,10 +257,7 @@ function BenchHeads(props: { keys: TranslationKey[] }) {
   return props.keys.map((key, i) => (
     <TableHead
       key={key}
-      className={cn(
-        "text-muted-foreground h-9 text-[10px] tracking-wider uppercase",
-        i > 0 && "text-right",
-      )}
+      className={cn("text-muted-foreground h-9 text-xs", i > 0 && "text-right")}
     >
       {t(key)}
     </TableHead>
@@ -269,7 +266,7 @@ function BenchHeads(props: { keys: TranslationKey[] }) {
 
 function SourceFooter(props: { children: React.ReactNode }) {
   return (
-    <p className="text-muted-foreground/60 mt-2 flex items-center gap-1.5 font-mono text-[10px]">
+    <p className="text-muted-foreground/60 mt-2 flex items-center gap-1.5 font-mono text-xs">
       <Icon name="info" className="h-3 w-3" />
       {props.children}
     </p>

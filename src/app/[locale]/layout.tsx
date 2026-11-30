@@ -1,10 +1,13 @@
+import { UmamiScript } from "@/components/analytics/umami-script";
 import { AffiliateCapture } from "@/components/pages/auth/affiliate-capture";
+import { AttributionCapture } from "@/components/pages/auth/attribution-capture";
 import { AuthRedirectCapture } from "@/components/pages/auth/auth-redirect-capture";
 import { ClientRuntimeGuards } from "@/components/provider/app/client-runtime-guards";
 import { InteractiveWidgetMeta } from "@/components/provider/app/interactive-widget-meta";
 import { SwRegister } from "@/components/provider/app/sw-register";
 import { Providers } from "@/components/provider/providers";
 import { buildThemeCss, googleFontHref } from "@/lib/theme/build-css";
+import { buildShellCss } from "@/lib/theme/shell-themes";
 import { allFontVariablesClass } from "@/lib/theme/fonts";
 import { migrateTheme } from "@/lib/theme/migrate";
 import { INITIAL_USER_THEME, USER_THEME_KEY } from "@/lib/theme/theme-types";
@@ -94,6 +97,9 @@ const NotifyProvider = dynamic(() =>
 );
 
 const DEFAULT_THEME_CSS = buildThemeCss(INITIAL_USER_THEME);
+// Public-shell registry variables (shell-themes.ts), identical on every
+// request, so server HTML and client hydration always match.
+const SHELL_THEME_CSS = buildShellCss();
 
 export default async function LocaleLayout(props: Props) {
   const params = await props.params;
@@ -109,8 +115,12 @@ export default async function LocaleLayout(props: Props) {
             next-themes does not dedupe across React trees. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&matchMedia("(prefers-color-scheme: dark)").matches);var c=document.documentElement.classList;c.toggle("dark",d);c.toggle("light",!d)}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&matchMedia("(prefers-color-scheme: dark)").matches);var el=document.documentElement;el.classList.toggle("dark",d);el.classList.toggle("light",!d)}catch(e){}`,
           }}
+        />
+        <style
+          id="shell-theme"
+          dangerouslySetInnerHTML={{ __html: SHELL_THEME_CSS }}
         />
         {/* Plain style, no href/precedence: React's float cache discards the
             textContent UserThemeProvider mutates for live edits. */}
@@ -131,9 +141,11 @@ export default async function LocaleLayout(props: Props) {
           <NotifyProvider />
           <ClientRuntimeGuards />
           <AffiliateCapture />
+          <AttributionCapture />
           <AuthRedirectCapture />
           {props.children}
         </Providers>
+        <UmamiScript />
       </body>
     </html>
   );
