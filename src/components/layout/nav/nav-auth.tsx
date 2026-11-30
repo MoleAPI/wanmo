@@ -22,7 +22,7 @@ export async function NavAuth() {
         {/* The single primary action in the bar. */}
         <LoginLink
           ctaLocation="navbar"
-          className="matrix-cta hidden h-8 items-center px-3 text-[11px] font-bold tracking-wider whitespace-nowrap uppercase sm:inline-flex"
+          className="matrix-cta hidden h-8 items-center px-3 text-xs font-bold tracking-wider whitespace-nowrap sm:inline-flex"
         >
           {t("HOME.HERO.CTA_PRIMARY")}
         </LoginLink>
@@ -59,7 +59,7 @@ function NavLoginLink(props: { label: string }) {
   return (
     <LoginLink
       aria-label={props.label}
-      className="text-muted-foreground hover:text-foreground text-[11px] font-bold tracking-wider whitespace-nowrap uppercase transition-colors"
+      className="text-muted-foreground hover:text-foreground text-xs font-bold tracking-wider whitespace-nowrap uppercase transition-colors"
     >
       <Icon name="log-in" className="h-5 w-5 sm:hidden" />
       <span className="hidden sm:inline">{props.label}</span>

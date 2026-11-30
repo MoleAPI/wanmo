@@ -115,10 +115,6 @@ export const isActiveLink = (
   );
 };
 
-// The desktop bar, in order. Chat, Images, Video and Studio are four direct
-// links, never one drawer. Enterprise sits immediately left of Docs. Three
-// items open a submenu (Models, Ecosystem, Docs); the bar is nine items for
-// a visitor and ten signed in, and nav.test.ts holds the 1280px row to that.
 export const navigation = (authenticated?: boolean): NavigationItem[] => [
   { name: "NAV.HOME", href: "/", iconName: "house", hidden: true },
   {
@@ -149,39 +145,45 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
       },
     ],
   },
-  { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
-  { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
-  { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
-  { name: "NAV.STUDIO", href: "/create", iconName: "sparkles" },
-  // Ecosystem: the MCP hub, Wanmo's own MCP server and the Skill Hub behind
-  // ONE bar slot.
-  {
-    name: "NAV.ECOSYSTEM",
-    href: "/mcp",
-    iconName: "layers",
-    submenu: [
-      { name: "NAV.MCP", href: "/mcp", iconName: "server", exact: true },
-      { name: "NAV.WANMO_MCP", href: "/mcp/wanmo", iconName: "shield-check" },
-      { name: "NAV.SKILLS", href: "/skills", iconName: "book-open" },
-    ],
-  },
   { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
-  { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
+  { name: "NAV.STUDIO", href: "/create", iconName: "sparkles" },
+  { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
   {
     name: "NAV.DOCS",
     href: "/docs/platform",
     iconName: "book-open",
-    submenu: docsSubmenu(),
+    submenu: [
+      ...docsSubmenu(),
+      {
+        name: "NAV.MCP",
+        href: "/mcp",
+        iconName: "server",
+        group: "NAV.ECOSYSTEM",
+        exact: true,
+      },
+      {
+        name: "NAV.WANMO_MCP",
+        href: "/mcp/wanmo",
+        iconName: "shield-check",
+        group: "NAV.ECOSYSTEM",
+      },
+      {
+        name: "NAV.SKILLS",
+        href: "/skills",
+        iconName: "book-open",
+        group: "NAV.ECOSYSTEM",
+      },
+    ],
   },
+  { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
 ];
 
 export const barNavigation = (authenticated?: boolean): NavigationItem[] =>
-  navigation(authenticated).filter((item) => !item.hidden);
+  navigation(authenticated).filter(
+    (item) =>
+      !item.hidden && !["NAV.DASHBOARD", "NAV.ENTERPRISE"].includes(item.name),
+  );
 
-// isPartner gates the enterprise gift-card section. Presentation only: the
-// upstream API refuses a non-partner regardless of what the sidebar renders.
-// The entry is omitted rather than flagged `hidden`, because callers here render
-// the list as-is; only one of the three filters on `hidden`.
 export const sidebarNavigation = (isPartner = false): NavigationItem[] => {
   const items: (NavigationItem | false)[] = [
     {

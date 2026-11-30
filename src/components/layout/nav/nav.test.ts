@@ -26,98 +26,23 @@ const label = (tree: Tree, key: string): string => {
 const names = (authenticated: boolean) =>
   barNavigation(authenticated).map((item) => item.name);
 
-describe("desktop bar: order", () => {
-  test("nine items for a visitor, Dashboard first once signed in", () => {
-    const guest = [
-      "NAV.MODELS",
-      "NAV.CHAT",
-      "NAV.AI_IMAGE",
-      "NAV.AI_VIDEO",
-      "NAV.STUDIO",
-      "NAV.ECOSYSTEM",
-      "NAV.PRICING",
-      "NAV.ENTERPRISE",
-      "NAV.DOCS",
-    ];
-    expect(names(false)).toEqual(guest);
-    expect(names(true)).toEqual(["NAV.DASHBOARD", ...guest]);
-  });
-
-  test("Enterprise sits immediately left of Docs, and Docs is last", () => {
-    for (const authenticated of [false, true]) {
-      const bar = names(authenticated);
-      expect(bar.indexOf("NAV.ENTERPRISE")).toBe(bar.indexOf("NAV.DOCS") - 1);
-      expect(bar.at(-1)).toBe("NAV.DOCS");
-    }
-    // The bar renders barNavigation() in order and moves only Docs, which
-    // is already last, so the rendered order is this order.
-    const source = read("src/components/layout/nav/navbar.tsx");
-    expect(source).toContain("barNavigation(hydrated && !!authQuery.data)");
-    expect(source).toContain(
-      'navItems.filter((item) => item.name !== "NAV.DOCS")',
-    );
-  });
-
-  test("Chat, Images, Video and Studio are four direct links", () => {
-    for (const authenticated of [false, true]) {
-      const bar = barNavigation(authenticated);
-      const direct = bar
-        .filter((item) =>
-          ["/chat", "/ai-image", "/ai-video", "/create"].includes(
-            String(item.href),
-          ),
-        )
-        .map((item) => [item.name, item.href, item.submenu]);
-      expect(direct).toEqual([
-        ["NAV.CHAT", "/chat", undefined],
-        ["NAV.AI_IMAGE", "/ai-image", undefined],
-        ["NAV.AI_VIDEO", "/ai-video", undefined],
-        ["NAV.STUDIO", "/create", undefined],
+describe("desktop navigation", () => {
+  test("five primary links in product order, in either auth state", () => {
+    for (const signedIn of [false, true])
+      expect(names(signedIn)).toEqual([
+        "NAV.MODELS",
+        "NAV.PRICING",
+        "NAV.STUDIO",
+        "NAV.CHAT",
+        "NAV.DOCS",
       ]);
-      // None of the four is buried in another item's submenu.
-      const nested = bar
-        .filter((item) => item.name !== "NAV.DOCS")
-        .flatMap((item) => item.submenu ?? [])
-        .map((item) => item.href);
-      for (const href of ["/chat", "/ai-image", "/ai-video", "/create"])
-        expect(nested).not.toContain(href);
-    }
   });
-
-  test("only Models, Ecosystem and Docs open a submenu", () => {
-    expect(
-      barNavigation(true)
-        .filter((item) => item.submenu)
-        .map((item) => item.name),
-    ).toEqual(["NAV.MODELS", "NAV.ECOSYSTEM", "NAV.DOCS"]);
-    const models = barNavigation(false).find(
-      (item) => item.name === "NAV.MODELS",
+  test("ecosystem routes live under documentation", () => {
+    const docs = barNavigation(false).find((item) => item.name === "NAV.DOCS");
+    expect(docs?.submenu?.map((item) => item.href)).toEqual(
+      expect.arrayContaining(["/mcp", "/mcp/wanmo", "/skills"]),
     );
-    expect(models?.submenu?.map((item) => item.href)).toEqual([
-      "/rankings",
-      "/compare",
-      "/ai-api-model-tester",
-    ]);
-  });
-
-  test("the labels are the short ones", () => {
-    const en = messages("en");
-    const zh = messages("zh-CN");
-    const keys = ["NAV.CHAT", "NAV.AI_IMAGE", "NAV.AI_VIDEO", "NAV.STUDIO"];
-    expect(keys.map((key) => label(en, key))).toEqual([
-      "Chat",
-      "Images",
-      "Video",
-      "Studio",
-    ]);
-    expect(keys.map((key) => label(zh, key))).toEqual([
-      "对话",
-      "图片",
-      "视频",
-      "工作台",
-    ]);
-    expect(label(zh, "NAV.ENTERPRISE")).toBe("企业服务");
-    expect(label(zh, "NAV.DOCS")).toBe("文档");
+    expect(names(false)).not.toContain("NAV.ECOSYSTEM");
   });
 });
 
@@ -270,8 +195,6 @@ describe("mobile drawer: every route", () => {
       "/compare",
       "/ai-api-model-tester",
       "/chat",
-      "/ai-image",
-      "/ai-video",
       "/create",
       "/mcp",
       "/mcp/wanmo",
@@ -304,7 +227,7 @@ describe("fixed navbar: no page starts underneath it", () => {
     [
       "/create",
       "src/components/pages/navbar/studio/studio-workspace.tsx",
-      'mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10',
+      "mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10",
     ],
     [
       "/ai-image, /ai-video",

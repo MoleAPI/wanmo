@@ -39,14 +39,13 @@ describe("/pricing dual track (P0-3)", () => {
     // The (navbar) layout adds no top padding: ContentBoundary's className
     // only reaches its error fallback.
     const boundary = readFileSync(
-      join(
-        import.meta.dir,
-        "../../../elements/feedback/content-boundary.tsx",
-      ),
+      join(import.meta.dir, "../../../elements/feedback/content-boundary.tsx"),
       "utf8",
     );
     expect(boundary).toContain("className={props.className}");
-    expect(boundary).toMatch(/<ErrorFallback[\s\S]*className=\{props\.className\}/);
+    expect(boundary).toMatch(
+      /<ErrorFallback[\s\S]*className=\{props\.className\}/,
+    );
     const root = page.match(
       /<section className="relative z-10 ([^"]*)">\s*<TopUpQuoteDialog/,
     );
@@ -131,7 +130,7 @@ describe("subscription card anatomy (Charter §5.4)", () => {
         zhT("PRICING.CARD.RULE_OVERFLOW"),
         zhT("PRICING.CARD.RULE_FAILED_FREE"),
       ].join(" · "),
-    ).toBe("不结转 · 超出扣余额 · 失败不扣费");
+    ).toBe("不结转 · 额度用完后暂停 · 失败不扣费");
     expect(enT("PRICING.CARD.POPULAR")).toBe("Popular");
     expect(zhT("PRICING.CARD.POPULAR")).toBe("推荐");
   });

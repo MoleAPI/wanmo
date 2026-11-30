@@ -794,20 +794,22 @@ describe("navigation: Ecosystem", () => {
   test("Ecosystem holds MCP, Wanmo MCP and Skills behind one bar slot", () => {
     for (const authenticated of [false, true]) {
       const bar = barNavigation(authenticated);
-      const ecosystem = bar.find((item) => item.name === "NAV.ECOSYSTEM");
-      expect(ecosystem?.href).toBe("/mcp");
-      expect(ecosystem?.submenu?.map((item) => [item.name, item.href])).toEqual(
-        [
-          ["NAV.MCP", "/mcp"],
-          ["NAV.WANMO_MCP", "/mcp/wanmo"],
-          ["NAV.SKILLS", "/skills"],
-        ],
-      );
+      const ecosystem = bar.find((item) => item.name === "NAV.DOCS");
+      expect(ecosystem?.href).toBe("/docs/platform");
+      expect(
+        ecosystem?.submenu
+          ?.filter((item) => item.group === "NAV.ECOSYSTEM")
+          .map((item) => [item.name, item.href]),
+      ).toEqual([
+        ["NAV.MCP", "/mcp"],
+        ["NAV.WANMO_MCP", "/mcp/wanmo"],
+        ["NAV.SKILLS", "/skills"],
+      ]);
       // Three pages cost the bar one slot, never three.
       const top = bar.map((item) => item.href);
       expect(top).not.toContain("/skills");
       expect(top).not.toContain("/mcp/wanmo");
-      expect(top.filter((href) => href === "/mcp")).toHaveLength(1);
+      expect(top.filter((href) => href === "/mcp")).toHaveLength(0);
     }
     expect(en.NAV.ECOSYSTEM).toBe("Ecosystem");
     expect(zh.NAV.ECOSYSTEM).toBe("生态");

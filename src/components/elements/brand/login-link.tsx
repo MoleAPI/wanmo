@@ -21,7 +21,7 @@ export function LoginLink(props: LoginLinkProps) {
   return (
     <Link
       {...linkProps}
-      href="/login"
+      href={ctaLocation ? "/register" : "/login"}
       onClick={(e) => {
         if (ctaLocation)
           trackEvent("cta_register_click", { location: ctaLocation });

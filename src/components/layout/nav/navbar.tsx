@@ -210,7 +210,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                                     {t(link.name, APP_VALUES)}
                                   </span>
                                   {link.subtitle && (
-                                    <span className="text-muted-foreground col-start-2 truncate text-[11px] leading-snug">
+                                    <span className="text-muted-foreground col-start-2 truncate text-xs leading-snug">
                                       {t(link.subtitle, APP_VALUES)}
                                     </span>
                                   )}
@@ -230,6 +230,12 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+          <Link
+            href="/enterprise"
+            className="text-muted-foreground hover:text-foreground hidden text-xs whitespace-nowrap lg:inline"
+          >
+            {t("NAV.ENTERPRISE")}
+          </Link>
           {env.discordUrl && (
             <a
               href={env.discordUrl}
@@ -241,7 +247,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
               <Icon name="brand-discord" className="h-5 w-5" />
             </a>
           )}
-          <NotifyBell />
+          {hydrated && authQuery.data && <NotifyBell />}
           <LanguageToggle />
           <ThemeToggle />
           {props.authSlot ?? (
