@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Ticket d’appels en direct · estimé sur les tarifs publics",
-      "TOKENS": "{input} en entrée · {output} en sortie",
+      "TITLE": "Ticket en direct",
+      "SUBTITLE": "Estimé aux tarifs publics",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Prix catalogue officiel",
-      "SAVED": "{count, plural, one {{saved} économisés sur cet appel (−{percent} %)} other {{saved} économisés sur ces # appels (−{percent} %)}}",
-      "TOTAL": "{count, plural, one {{total} facturés pour cet appel} other {{total} facturés pour ces # appels}}",
+      "SAVED": "{count, plural, one {Économisé (# appel)} other {Économisé (# appels)}}",
+      "TOTAL": "{count, plural, one {Facturé (# appel)} other {Facturé (# appels)}}",
       "EMPTY": "Les prix viennent du catalogue en direct."
     },
     "INTEGRATION": {

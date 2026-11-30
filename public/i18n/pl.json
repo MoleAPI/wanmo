@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Paragon wywołań na żywo · szacunek wg cen publicznych",
-      "TOKENS": "{input} na wejściu · {output} na wyjściu",
+      "TITLE": "Paragon na żywo",
+      "SUBTITLE": "Szacunek wg cen publicznych",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Oficjalna cena katalogowa",
-      "SAVED": "{count, plural, one {Oszczędność {saved} na tym wywołaniu (−{percent}%)} other {Oszczędność {saved} na tych # wywołaniach (−{percent}%)}}",
-      "TOTAL": "{count, plural, one {Naliczono {total} za to wywołanie} other {Naliczono {total} za te wywołania: #}}",
+      "SAVED": "{count, plural, other {Oszczędność (wywołania: #)}}",
+      "TOTAL": "{count, plural, other {Naliczono (wywołania: #)}}",
       "EMPTY": "Ceny pochodzą z aktualnego katalogu."
     },
     "INTEGRATION": {

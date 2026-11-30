@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "실시간 호출 영수증 · 공개 요금 기준 추정",
-      "TOKENS": "입력 {input} · 출력 {output}",
+      "TITLE": "호출 영수증",
+      "SUBTITLE": "공개 요금 기준 추정",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "공식 정가",
-      "SAVED": "{count, plural, other {이 #건에서 {saved} 절약 ({percent}% 할인)}}",
-      "TOTAL": "{count, plural, other {이 #건 청구액 {total}}}",
+      "SAVED": "{count, plural, other {이 #건 절약}}",
+      "TOTAL": "{count, plural, other {이 #건 청구}}",
       "EMPTY": "요금은 실시간 모델 목록에서 불러옵니다."
     },
     "INTEGRATION": {

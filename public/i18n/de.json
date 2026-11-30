@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Live-Abrechnung pro Aufruf · geschätzt nach öffentlichen Preisen",
-      "TOKENS": "{input} rein · {output} raus",
+      "TITLE": "Live-Beleg",
+      "SUBTITLE": "Nach öffentlichen Preisen geschätzt",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Offizieller Listenpreis",
-      "SAVED": "{count, plural, one {{saved} gespart bei diesem Aufruf ({percent} % günstiger)} other {{saved} gespart bei diesen # Aufrufen ({percent} % günstiger)}}",
-      "TOTAL": "{count, plural, one {{total} berechnet für diesen Aufruf} other {{total} berechnet für diese # Aufrufe}}",
+      "SAVED": "{count, plural, one {Gespart (# Aufruf)} other {Gespart (# Aufrufe)}}",
+      "TOTAL": "{count, plural, one {Berechnet (# Aufruf)} other {Berechnet (# Aufrufe)}}",
       "EMPTY": "Preise kommen aus dem Live-Katalog."
     },
     "INTEGRATION": {

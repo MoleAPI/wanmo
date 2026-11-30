@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Biên lai lượt gọi trực tiếp · ước tính theo giá công khai",
-      "TOKENS": "{input} vào · {output} ra",
+      "TITLE": "Biên lai trực tiếp",
+      "SUBTITLE": "Ước tính theo giá công khai",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Giá niêm yết chính thức",
-      "SAVED": "{count, plural, other {Tiết kiệm {saved} cho # lượt gọi này (giảm {percent}%)}}",
-      "TOTAL": "{count, plural, other {Đã tính {total} cho # lượt gọi này}}",
+      "SAVED": "{count, plural, other {Tiết kiệm (# lượt gọi)}}",
+      "TOTAL": "{count, plural, other {Đã tính (# lượt gọi)}}",
       "EMPTY": "Giá được tải từ danh mục trực tiếp."
     },
     "INTEGRATION": {

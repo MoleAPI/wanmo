@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "लाइव कॉल रसीद · सार्वजनिक दरों से अनुमानित",
-      "TOKENS": "{input} इनपुट · {output} आउटपुट",
+      "TITLE": "लाइव रसीद",
+      "SUBTITLE": "सार्वजनिक दरों से अनुमानित",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "आधिकारिक सूची मूल्य",
-      "SAVED": "{count, plural, one {इस कॉल पर {saved} की बचत ({percent}% कम)} other {इन # कॉल पर {saved} की बचत ({percent}% कम)}}",
-      "TOTAL": "{count, plural, one {इस कॉल का बिल {total}} other {इन # कॉल का बिल {total}}}",
+      "SAVED": "{count, plural, other {बचत (# कॉल)}}",
+      "TOTAL": "{count, plural, other {बिल (# कॉल)}}",
       "EMPTY": "कीमतें लाइव कैटलॉग से लोड होती हैं।"
     },
     "INTEGRATION": {

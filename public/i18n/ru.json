@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Чек вызовов в реальном времени · оценка по публичным ценам",
-      "TOKENS": "{input} на входе · {output} на выходе",
+      "TITLE": "Чек вызовов",
+      "SUBTITLE": "Оценка по публичным ценам",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Официальная цена",
-      "SAVED": "{count, plural, one {Экономия {saved} на # вызове (−{percent}%)} other {Экономия {saved} на этих # вызовах (−{percent}%)}}",
-      "TOTAL": "{count, plural, one {Списано {total} за # вызов} few {Списано {total} за # вызова} other {Списано {total} за # вызовов}}",
+      "SAVED": "{count, plural, other {Экономия (вызовов: #)}}",
+      "TOTAL": "{count, plural, other {Списано (вызовов: #)}}",
       "EMPTY": "Цены загружаются из актуального каталога."
     },
     "INTEGRATION": {

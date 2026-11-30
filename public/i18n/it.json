@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Scontrino delle chiamate in tempo reale · stima sui prezzi pubblici",
-      "TOKENS": "{input} in ingresso · {output} in uscita",
+      "TITLE": "Scontrino live",
+      "SUBTITLE": "Stima sui prezzi pubblici",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Prezzo di listino ufficiale",
-      "SAVED": "{count, plural, one {Risparmiati {saved} su questa chiamata (−{percent}%)} other {Risparmiati {saved} su queste # chiamate (−{percent}%)}}",
-      "TOTAL": "{count, plural, one {{total} addebitati per questa chiamata} other {{total} addebitati per queste # chiamate}}",
+      "SAVED": "{count, plural, one {Risparmio (# chiamata)} other {Risparmio (# chiamate)}}",
+      "TOTAL": "{count, plural, one {Addebito (# chiamata)} other {Addebito (# chiamate)}}",
       "EMPTY": "I prezzi arrivano dal catalogo in tempo reale."
     },
     "INTEGRATION": {

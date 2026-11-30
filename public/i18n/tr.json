@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Canlı çağrı fişi · herkese açık fiyatlarla tahmini",
-      "TOKENS": "{input} giriş · {output} çıkış",
+      "TITLE": "Canlı fiş",
+      "SUBTITLE": "Açık fiyatlarla tahmini",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Resmi liste fiyatı",
-      "SAVED": "{count, plural, other {Bu # çağrıda {saved} tasarruf (%{percent} daha ucuz)}}",
-      "TOTAL": "{count, plural, other {Bu # çağrı için {total} ücretlendirildi}}",
+      "SAVED": "{count, plural, other {Tasarruf (# çağrı)}}",
+      "TOTAL": "{count, plural, other {Ücret (# çağrı)}}",
       "EMPTY": "Fiyatlar canlı katalogdan yüklenir."
     },
     "INTEGRATION": {

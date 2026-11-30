@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Live call receipt · estimated from public rates",
-      "TOKENS": "{input} in · {output} out",
+      "TITLE": "Live Receipt",
+      "SUBTITLE": "Est. public rates",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Official list price",
-      "SAVED": "{count, plural, one {Saved {saved} on this call ({percent}% off)} other {Saved {saved} on these # calls ({percent}% off)}}",
-      "TOTAL": "{count, plural, one {Billed {total} for this call} other {Billed {total} for these # calls}}",
+      "SAVED": "{count, plural, one {Saved (# call)} other {Saved (# calls)}}",
+      "TOTAL": "{count, plural, one {Billed (# call)} other {Billed (# calls)}}",
       "EMPTY": "Prices load from the live catalog."
     },
     "INTEGRATION": {

@@ -263,40 +263,41 @@ describe("v2.4 §2 StatsPanel: original two tiers, always visible", () => {
 });
 
 describe("v2.4 §4 CallReceiptPrinter: honest receipt from the catalog", () => {
-  test("header, four rows from the live catalog, struck official prices only where verified", () => {
+  test("header, four rows drawn from the verified models, each with a struck official price", () => {
     const html = main(render(<CallReceiptPrinter />, pageState(LIVE)));
     const text = plain(html);
-    expect(text).toContain("Live call receipt · estimated from public rates");
+    expect(text).toContain("Live Receipt");
+    expect(text).toContain("Est. public rates");
     for (const client of ["Claude Code", "Codex", "DSH", "Cursor"])
       expect(text).toContain(client);
-    for (const name of [
-      "claude-opus-5",
-      "gpt-6",
-      "deepseek-v4",
-      "gemini-3-pro",
-    ])
+    // Only the two models with a verified provider_official price are ever
+    // printed while the catalog has any.
+    for (const name of ["claude-opus-5", "deepseek-v4"])
       expect(text).toContain(name);
-    // Only the two models with a verified provider_official price, among
-    // the four visible rows (the inert outgoing row comes after them).
+    for (const name of ["gpt-6", "gemini-3-pro", "claude-sonnet-5", "qwen-4"])
+      expect(text).not.toContain(name);
+    // Every visible row is struck (the inert outgoing row comes after them).
     const visible = html.slice(0, html.indexOf('inert=""'));
-    expect(visible.match(/<s>/g) ?? []).toHaveLength(2);
-    // 24,816 in / 1,932 out on claude-opus-5 at $3 / $15 vs $5 / $25.
-    expect(text).toContain("24,816 in · 1,932 out");
+    expect(visible.match(/<s>/g) ?? []).toHaveLength(4);
+    // 24,816 in, 1,932 out on claude-opus-5 at $3 / $15 vs $5 / $25.
+    expect(text).toContain("24,816 → 1,932");
+    expect(text).not.toMatch(/\d in · /);
     expect(text).toContain("$0.1034");
     expect(text).toContain("$0.1724");
-    expect(text).toMatch(/Saved \$0\.\d{4} on these 2 calls \(\d+% off\)/);
+    expect(text).toMatch(/Saved \(4 calls\) -\d+% \$0\.\d{4}/);
     expect(html).toContain("wm-printer-slot");
     expect(html).toContain("wm-receipt-edge");
   });
 
-  test("the zh-CN footer uses the localized savings line", () => {
+  test("the zh-CN footer uses the localized savings label", () => {
     const text = plain(
       main(
         render(<CallReceiptPrinter />, pageState(LIVE), { locale: "zh-CN" }),
       ),
     );
-    expect(text).toContain("实时调用小票 · 按公开报价估算");
-    expect(text).toMatch(/这 2 笔共省下 \$0\.\d{4}（省 \d+%）/);
+    expect(text).toContain("调用小票");
+    expect(text).toContain("按公开报价估算");
+    expect(text).toMatch(/这 4 笔省下 -\d+% \$0\.\d{4}/);
   });
 
   test("no verified price anywhere: the total billed, never a saving", () => {
@@ -309,7 +310,7 @@ describe("v2.4 §4 CallReceiptPrinter: honest receipt from the catalog", () => {
     })();
     const html = main(render(<CallReceiptPrinter />, state));
     expect(html).not.toContain("<s>");
-    expect(plain(html)).toMatch(/Billed \$\d+\.\d+ for these 4 calls/);
+    expect(plain(html)).toMatch(/Billed \(4 calls\) \$\d+\.\d+/);
     expect(plain(html)).not.toContain("Saved");
   });
 

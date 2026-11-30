@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Struk panggilan langsung · estimasi dari tarif publik",
-      "TOKENS": "{input} masuk · {output} keluar",
+      "TITLE": "Struk langsung",
+      "SUBTITLE": "Estimasi dari tarif publik",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Harga resmi",
-      "SAVED": "{count, plural, other {Hemat {saved} untuk # panggilan ini ({percent}% lebih murah)}}",
-      "TOTAL": "{count, plural, other {Ditagih {total} untuk # panggilan ini}}",
+      "SAVED": "{count, plural, other {Hemat (# panggilan)}}",
+      "TOTAL": "{count, plural, other {Ditagih (# panggilan)}}",
       "EMPTY": "Harga dimuat dari katalog langsung."
     },
     "INTEGRATION": {

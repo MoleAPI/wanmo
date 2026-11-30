@@ -144,12 +144,29 @@ export function priceReceiptRow(
   };
 }
 
+/** Whether `client`'s call on `model` prints a struck official price: a
+ *  verified provider_official list price strictly above ours. */
+const isVerifiedDiscount = (client: ReceiptClient, model: GalleryModel) =>
+  priceReceiptRow(client, model).official !== null;
+
 /**
- * The receipt's full roll: one row per client, each on the best model of the
- * first vendor it is usually pointed at, preferring a model no earlier row
- * used. A client none of whose vendors is in the catalog takes the best model
- * left. Read only from the prefetched browse catalog, pure and deterministic,
- * so the server render and hydration print the same paper (React #418).
+ * The receipt's full roll: one row per client.
+ *
+ * Sprint 2b: when the catalog holds ANY model with a verified official price
+ * above ours, the roll is drawn EXCLUSIVELY from those, so every row on the
+ * paper carries a real struck price and the footer a real saving. A flagship
+ * without a comparison (the newest models often have none yet) used to win
+ * the slot and print a receipt with no saving at all. A client no verified
+ * model is cheaper for (mixed rates on its token split) prints no row rather
+ * than an unverified one. Only a catalog with no verified discount at all
+ * falls back to every paid token-priced text model.
+ *
+ * Per client: a fresh model of the first vendor it is usually pointed at,
+ * else the least-printed model of those vendors (Claude Code on a Claude
+ * model twice beats Claude Code on GPT), else the least-printed model left.
+ * Ties go to the flagship order. Read only from the prefetched browse
+ * catalog, pure and deterministic, so the server render and hydration print
+ * the same paper (React #418).
  */
 export function buildReceiptPool(
   models: readonly GalleryModel[],
@@ -158,26 +175,33 @@ export function buildReceiptPool(
   const candidates = receiptCandidates(models).sort(byFlagship);
   if (candidates.length === 0) return [];
 
-  const used = new Set<string>();
+  const verifiedOnly = candidates.some((m) =>
+    clients.some((client) => isVerifiedDiscount(client, m)),
+  );
+
+  const printed = new Map<string, number>();
+  const count = (m: GalleryModel) => printed.get(m.model_name) ?? 0;
+  // Stable: among equally printed models the earlier (flagship) one wins.
+  const leastPrinted = (list: readonly GalleryModel[]) =>
+    list.reduce<GalleryModel | undefined>(
+      (best, m) => (best && count(best) <= count(m) ? best : m),
+      undefined,
+    );
+
   const rows: ReceiptRow[] = [];
   for (const client of clients) {
-    // A fresh model of a preferred vendor, else that vendor's best again
-    // (Claude Code on a Claude model twice beats Claude Code on GPT), else
-    // any fresh model, else the catalog's best.
-    let pick: GalleryModel | undefined;
-    let reuse: GalleryModel | undefined;
-    for (const tint of client.vendors) {
-      const ofVendor = candidates.filter(
-        (m) => vendorTint(m.vendor, m.model_name) === tint,
-      );
-      pick = ofVendor.find((m) => !used.has(m.model_name));
-      if (pick) break;
-      reuse ??= ofVendor[0];
-    }
-    pick ??=
-      reuse ?? candidates.find((m) => !used.has(m.model_name)) ?? candidates[0];
+    const pool = verifiedOnly
+      ? candidates.filter((m) => isVerifiedDiscount(client, m))
+      : candidates;
+    const preferred = client.vendors.flatMap((tint) =>
+      pool.filter((m) => vendorTint(m.vendor, m.model_name) === tint),
+    );
+    const pick =
+      preferred.find((m) => count(m) === 0) ??
+      leastPrinted(preferred) ??
+      leastPrinted(pool);
     if (!pick) continue;
-    used.add(pick.model_name);
+    printed.set(pick.model_name, count(pick) + 1);
     rows.push(priceReceiptRow(client, pick));
   }
   return rows;

@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "リアルタイム呼び出しレシート · 公開料金で試算",
-      "TOKENS": "入力 {input} · 出力 {output}",
+      "TITLE": "呼び出しレシート",
+      "SUBTITLE": "公開料金で試算",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "公式定価",
-      "SAVED": "{count, plural, other {この # 件で {saved} 節約（{percent}% オフ）}}",
-      "TOTAL": "{count, plural, other {この # 件の請求額 {total}}}",
+      "SAVED": "{count, plural, other {この # 件の節約}}",
+      "TOTAL": "{count, plural, other {この # 件の請求}}",
       "EMPTY": "料金はリアルタイムのモデル一覧から読み込みます。"
     },
     "INTEGRATION": {

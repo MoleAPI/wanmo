@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "即時呼叫小票 · 依公開報價估算",
-      "TOKENS": "輸入 {input} · 輸出 {output}",
+      "TITLE": "呼叫小票",
+      "SUBTITLE": "依公開報價估算",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "官方原價",
-      "SAVED": "{count, plural, other {這 # 筆共省下 {saved}（省 {percent}%）}}",
-      "TOTAL": "{count, plural, other {這 # 筆合計實付 {total}}}",
+      "SAVED": "{count, plural, other {這 # 筆省下}}",
+      "TOTAL": "{count, plural, other {這 # 筆實付}}",
       "EMPTY": "價格從即時模型目錄載入。"
     },
     "INTEGRATION": {

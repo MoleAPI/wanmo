@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "实时调用小票 · 按公开报价估算",
-      "TOKENS": "输入 {input} · 输出 {output}",
+      "TITLE": "调用小票",
+      "SUBTITLE": "按公开报价估算",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "官方原价",
-      "SAVED": "{count, plural, other {这 # 笔共省下 {saved}（省 {percent}%）}}",
-      "TOTAL": "{count, plural, other {这 # 笔合计实付 {total}}}",
+      "SAVED": "{count, plural, other {这 # 笔省下}}",
+      "TOTAL": "{count, plural, other {这 # 笔实付}}",
       "EMPTY": "价格从实时模型目录加载。"
     },
     "INTEGRATION": {

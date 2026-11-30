@@ -591,6 +591,9 @@ html.dark .wanmo-wordmark-mo {
   --wm-paper: #fffefb;
   --wm-paper-edge: #cbd8ee;
   --wm-paper-rule: rgb(3 24 70 / 0.24);
+  /* Receipt ink (Sprint 2b): the paid price and the saved total. */
+  --wm-receipt-paid: #c85a32;
+  --wm-receipt-saved: #2e7d52;
   --wm-printer: #0b1630;
   --wm-printer-lip: #2a3a5c;
 
@@ -662,6 +665,8 @@ html.dark .wanmo-wordmark-mo {
   --wm-paper: #07110b;
   --wm-paper-edge: rgb(0 255 136 / 0.3);
   --wm-paper-rule: rgb(0 255 136 / 0.26);
+  --wm-receipt-paid: #fb923c;
+  --wm-receipt-saved: #00ff88;
   --wm-printer: #000000;
   --wm-printer-lip: #14281c;
 
@@ -1210,8 +1215,18 @@ html.dark .wanmo-wordmark-mo {
   height: 3rem;
 }
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-row + .wm-receipt-row {
-  border-top: 1px dotted
+  border-top: 1px dashed
     color-mix(in srgb, var(--wm-paper-rule) 70%, transparent);
+}
+/* The footer's "-35%" tag: the saved green on a soft fill of itself. */
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-receipt-off {
+  border: 1px solid color-mix(in srgb, var(--wm-receipt-saved) 40%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--wm-receipt-saved) 12%,
+    transparent
+  );
+  color: var(--wm-receipt-saved);
 }
 @keyframes wm-receipt-feed {
   from {

@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "קבלת קריאות בזמן אמת · הערכה לפי מחירון ציבורי",
-      "TOKENS": "{input} קלט · {output} פלט",
+      "TITLE": "קבלה חיה",
+      "SUBTITLE": "הערכה לפי מחירון ציבורי",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "מחיר מחירון רשמי",
-      "SAVED": "{count, plural, one {חיסכון של {saved} בקריאה זו ({percent}% פחות)} other {חיסכון של {saved} ב-# הקריאות האלה ({percent}% פחות)}}",
-      "TOTAL": "{count, plural, one {חויב {total} על קריאה זו} other {חויב {total} על # הקריאות האלה}}",
+      "SAVED": "{count, plural, other {חיסכון (קריאות: #)}}",
+      "TOTAL": "{count, plural, other {חיוב (קריאות: #)}}",
       "EMPTY": "המחירים נטענים מהקטלוג החי."
     },
     "INTEGRATION": {

@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "إيصال الاستدعاءات المباشر · تقدير وفق الأسعار المعلنة",
-      "TOKENS": "{input} إدخال · {output} إخراج",
+      "TITLE": "إيصال مباشر",
+      "SUBTITLE": "تقدير وفق الأسعار المعلنة",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "السعر الرسمي المعلن",
-      "SAVED": "{count, plural, other {توفير {saved} على هذه الاستدعاءات ({percent}% أقل)}}",
-      "TOTAL": "{count, plural, other {إجمالي المدفوع {total} لهذه الاستدعاءات}}",
+      "SAVED": "{count, plural, other {التوفير (عدد الاستدعاءات: #)}}",
+      "TOTAL": "{count, plural, other {المدفوع (عدد الاستدعاءات: #)}}",
       "EMPTY": "تُحمَّل الأسعار من الكتالوج المباشر."
     },
     "INTEGRATION": {

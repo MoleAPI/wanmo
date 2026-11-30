@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   buildReceiptPool,
   formatReceiptUsd,
@@ -190,8 +192,13 @@ const CATALOG: GalleryModel[] = [
   model({ model_name: "gpt-image-2", vendor: "OpenAI", type: "image" }),
 ];
 
+/** The same catalog with every comparison dropped: no verified discount. */
+const UNVERIFIED: GalleryModel[] = CATALOG.map(
+  ({ public_price: _drop, ...m }) => m,
+);
+
 describe("v2.4 §4 receipt: the roll comes from the real catalog", () => {
-  const pool = buildReceiptPool(CATALOG);
+  const pool = buildReceiptPool(UNVERIFIED);
 
   test("one row per client, on its usual vendor, preferring a fresh model", () => {
     expect(pool.map((r) => [r.client, r.modelName])).toEqual([
@@ -199,11 +206,12 @@ describe("v2.4 §4 receipt: the roll comes from the real catalog", () => {
       ["Codex", "gpt-6"],
       ["DSH", "deepseek-v4"],
       ["Cursor", "gemini-3-pro"],
-      // OpenCode's vendors are all used: their best model again
+      // OpenCode's vendors are all used: the first of them again
       ["OpenCode", "deepseek-v4"],
       ["Cline", "claude-sonnet-5"],
-      ["WorkBuddy", "deepseek-v4"],
-      ["Aider", "gpt-6"],
+      // then the least-printed model of the client's vendors
+      ["WorkBuddy", "gpt-6"],
+      ["Aider", "claude-opus-5"],
     ]);
     expect(pool).toHaveLength(RECEIPT_CLIENTS.length);
     expect(new Set(pool.map((r) => r.id)).size).toBe(pool.length);
@@ -216,7 +224,10 @@ describe("v2.4 §4 receipt: the roll comes from the real catalog", () => {
   });
 
   test("deterministic: catalog order never changes the paper (React #418)", () => {
-    expect(buildReceiptPool([...CATALOG].reverse())).toEqual(pool);
+    expect(buildReceiptPool([...UNVERIFIED].reverse())).toEqual(pool);
+    expect(buildReceiptPool([...CATALOG].reverse())).toEqual(
+      buildReceiptPool(CATALOG),
+    );
   });
 
   test("an empty or unpriceable catalog prints nothing", () => {
@@ -276,9 +287,9 @@ describe("v2.4 §4 receipt: the footer only counts verified savings", () => {
     expect(s).toEqual({ billed: 0.08, verified: 0, saved: 0, percent: 0 });
   });
 
-  test("the live catalog paper: two verified rows of four", () => {
+  test("the live catalog paper: every row of four is verified", () => {
     const s = receiptSummary(receiptWindow(buildReceiptPool(CATALOG), 0));
-    expect(s.verified).toBe(2);
+    expect(s.verified).toBe(RECEIPT_VISIBLE);
     expect(s.saved).toBeGreaterThan(0);
     expect(s.percent).toBeGreaterThan(0);
     expect(s.percent).toBeLessThan(100);
@@ -290,5 +301,190 @@ describe("v2.4 §4 receipt: the footer only counts verified savings", () => {
     expect(formatReceiptUsd(1.5)).toBe("$1.50");
     expect(formatReceiptUsd(0)).toBe("$0.00");
     expect(formatReceiptUsd(Number.NaN)).toBe("$0.00");
+  });
+});
+
+describe("Sprint 2b receipt: verified discounts win the whole roll", () => {
+  // The test catalog's shape on 2026-11-30: the newest flagships carry no
+  // official comparison, seven older ones do.
+  const MIXED: GalleryModel[] = [
+    offered(
+      "claude-fable-5",
+      "Anthropic",
+      { input: 4, output: 20 },
+      undefined,
+      99,
+    ),
+    offered("gpt-5.4-pro", "OpenAI", { input: 20, output: 120 }, undefined, 98),
+    offered("gpt-5.5-pro", "OpenAI", { input: 25, output: 150 }, undefined, 99),
+    offered("gemini-4-neon", "Google", { input: 2, output: 12 }, undefined, 99),
+    offered(
+      "claude-sonnet-4-6",
+      "Anthropic",
+      { input: 2.4, output: 12 },
+      { ...OFFICIAL, input: 3, output: 15 },
+      50,
+    ),
+    offered(
+      "gpt-5.4",
+      "OpenAI",
+      { input: 2, output: 12 },
+      { ...OFFICIAL, input: 2.5, output: 15 },
+      51,
+    ),
+    offered(
+      "gpt-4o",
+      "OpenAI",
+      { input: 1.9, output: 7.5 },
+      { ...OFFICIAL, input: 2.5, output: 10 },
+      30,
+    ),
+    offered(
+      "gemini-2.5-pro",
+      "Google",
+      { input: 0.9, output: 7 },
+      { ...OFFICIAL, input: 1.25, output: 10 },
+      40,
+    ),
+    offered(
+      "gemini-2.5-flash",
+      "Google",
+      { input: 0.2, output: 1.7 },
+      { ...OFFICIAL, input: 0.3, output: 2.5 },
+      40,
+    ),
+    // A comparison that is not a verified discount never joins the roll:
+    // the provider is cheaper, or the source is not https.
+    offered(
+      "deepseek-v4",
+      "DeepSeek",
+      { input: 0.5, output: 2 },
+      { ...OFFICIAL, input: 0.3, output: 1.2 },
+      60,
+    ),
+    offered(
+      "qwen-4",
+      "Alibaba",
+      { input: 1, output: 3 },
+      { ...OFFICIAL, source_url: "http://example.com", input: 2, output: 6 },
+      60,
+    ),
+  ];
+  const VERIFIED = new Set([
+    "claude-sonnet-4-6",
+    "gpt-5.4",
+    "gpt-4o",
+    "gemini-2.5-pro",
+    "gemini-2.5-flash",
+  ]);
+  const pool = buildReceiptPool(MIXED);
+
+  test("a full roll, drawn only from verified discounted models", () => {
+    expect(pool).toHaveLength(RECEIPT_CLIENTS.length);
+    for (const row of pool) {
+      expect(VERIFIED.has(row.modelName)).toBe(true);
+      expect(row.official).not.toBeNull();
+      expect(row.official as number).toBeGreaterThan(row.paid);
+    }
+    expect(new Set(pool.map((r) => r.id)).size).toBe(pool.length);
+  });
+
+  test("clients keep their usual vendor and rotate before reusing", () => {
+    const of = (client: string) =>
+      pool.find((r) => r.client === client)?.modelName;
+    expect(of("Claude Code")).toBe("claude-sonnet-4-6");
+    expect(of("Codex")).toBe("gpt-5.4");
+    // DSH has no DeepSeek model with a verified discount: the best fresh
+    // model, which leaves Cursor the next fresh Google one.
+    expect(of("DSH")).toBe("gemini-2.5-pro");
+    expect(of("Cursor")).toBe("gemini-2.5-flash");
+    // Every verified model is printed before any is printed three times.
+    expect(new Set(pool.map((r) => r.modelName))).toEqual(VERIFIED);
+  });
+
+  test("every window of four shows four struck prices and a saving", () => {
+    for (let start = 0; start > -pool.length; start--) {
+      const rows = receiptWindow(pool, start);
+      expect(rows).toHaveLength(RECEIPT_VISIBLE);
+      for (const row of rows) {
+        expect(row.official !== null && row.official > row.paid).toBe(true);
+      }
+      const s = receiptSummary(rows);
+      expect(s.verified).toBe(RECEIPT_VISIBLE);
+      expect(s.saved).toBeGreaterThan(0);
+    }
+  });
+
+  test("deterministic under catalog order (React #418)", () => {
+    expect(buildReceiptPool([...MIXED].reverse())).toEqual(pool);
+  });
+
+  test("a client no verified model is cheaper for prints no row", () => {
+    // Cheaper input, dearer output: a discount only for input-heavy calls.
+    const split = offered(
+      "split",
+      "OpenAI",
+      { input: 1, output: 20 },
+      { ...OFFICIAL, input: 2, output: 10 },
+    );
+    const heavyIn: ReceiptClient = { ...CLIENT, name: "in", input: 100_000 };
+    const heavyOut: ReceiptClient = { ...CLIENT, name: "out", output: 50_000 };
+    const rows = buildReceiptPool(
+      [split, offered("plain", "OpenAI", { input: 1, output: 2 })],
+      [heavyIn, heavyOut],
+    );
+    expect(rows.map((r) => [r.client, r.modelName])).toEqual([["in", "split"]]);
+    expect(rows[0]?.official).not.toBeNull();
+  });
+
+  test("no discounted model in the whole catalog: the plain roll", () => {
+    const none = MIXED.filter((m) => !VERIFIED.has(m.model_name));
+    const fallback = buildReceiptPool(none);
+    expect(fallback).toHaveLength(RECEIPT_CLIENTS.length);
+    for (const row of fallback) expect(row.official).toBeNull();
+    const first = receiptWindow(fallback, 0);
+    expect(first).toHaveLength(RECEIPT_VISIBLE);
+    expect(receiptSummary(first)).toMatchObject({ verified: 0, saved: 0 });
+    // The flagships are back on the paper.
+    expect(fallback[0]?.modelName).toBe("claude-fable-5");
+  });
+});
+
+describe("Sprint 2b receipt copy: 18 locales, short and symbolic", () => {
+  const DIR = join(import.meta.dir, "../../../../../public/i18n");
+  const LOCALES = readdirSync(DIR).filter((f) => f.endsWith(".json"));
+  const receipt = (file: string): Record<string, string> =>
+    JSON.parse(readFileSync(join(DIR, file), "utf8")).HOME.RECEIPT;
+  const KEYS = Object.keys(receipt("en.json")).sort();
+
+  test("all 18 carry the same receipt keys", () => {
+    expect(LOCALES).toHaveLength(18);
+    expect(KEYS).toEqual([
+      "EMPTY",
+      "OFFICIAL",
+      "SAVED",
+      "SUBTITLE",
+      "TITLE",
+      "TOKENS",
+      "TOTAL",
+    ]);
+    for (const file of LOCALES)
+      expect(Object.keys(receipt(file)).sort()).toEqual(KEYS);
+  });
+
+  test("tokens read in → out everywhere, with no in / out words", () => {
+    for (const file of LOCALES)
+      expect(receipt(file).TOKENS).toBe("{input} → {output}");
+  });
+
+  test("the footer labels carry the count and never the amount", () => {
+    for (const file of LOCALES) {
+      const { SAVED, TOTAL, TITLE } = receipt(file);
+      for (const label of [SAVED, TOTAL]) {
+        expect(label).toContain("{count, plural,");
+        expect(label).not.toMatch(/\{(saved|total|percent)\}/);
+      }
+      expect(TITLE).not.toContain("·");
+    }
   });
 });

@@ -1,11 +1,9 @@
 "use client";
 
 import { REDUCED_MOTION } from "@/components/elements/fx/rotate-words";
-import { Icon } from "@/components/ui/icon";
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useMediaQuery } from "@/hooks/ui/use-media-query";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -30,6 +28,11 @@ import {
  * struck-through official price and the savings line appear ONLY for rows
  * whose model carries a verified provider_official list price; without any,
  * the footer shows the total billed instead of a saving.
+ *
+ * Sprint 2b: a centred two-line header, the paid price in the warm receipt
+ * ink above the struck official one, and a footer that is a label on the
+ * left and one large amount on the right. The pool draws only from models
+ * with a verified discount whenever the catalog has any (call-receipt.ts).
  *
  * v2.5 item 1: flatter rows (RECEIPT_ROW_REM), a slimmer slot and tighter
  * caption and footer, so card plus printer stay level with the left column
@@ -69,6 +72,7 @@ export function CallReceiptPrinter() {
   const outgoing = canPrint
     ? receiptWindow(pool, start, RECEIPT_VISIBLE + 1)[RECEIPT_VISIBLE]
     : undefined;
+  const saving = summary.verified > 0 && summary.saved > 0;
   const number = (n: number) => n.toLocaleString(locale);
 
   return (
@@ -91,9 +95,13 @@ export function CallReceiptPrinter() {
       </div>
 
       <figure className="wm-receipt wm-phosphor relative mx-3 sm:mx-5">
-        <figcaption className="text-muted-foreground flex items-center gap-2 px-4 pt-3 pb-2 font-mono text-xs">
-          <Icon name="scroll-text" className="size-3.5 shrink-0" />
-          <span className="truncate">{t("HOME.RECEIPT.TITLE")}</span>
+        <figcaption className="flex flex-col items-center px-4 pt-3 pb-2 text-center">
+          <span className="text-foreground max-w-full truncate text-sm font-bold">
+            {t("HOME.RECEIPT.TITLE")}
+          </span>
+          <span className="text-muted-foreground max-w-full truncate text-xs">
+            {t("HOME.RECEIPT.SUBTITLE")}
+          </span>
         </figcaption>
         <div aria-hidden className="wm-receipt-rule mx-4" />
 
@@ -135,27 +143,35 @@ export function CallReceiptPrinter() {
         )}
 
         <div aria-hidden className="wm-receipt-rule mx-4" />
-        <p
-          suppressHydrationWarning
-          className={cn(
-            "flex min-h-10 items-center px-4 pt-2 pb-3 font-mono text-sm font-semibold tabular-nums",
-            summary.verified > 0
-              ? "text-(--wm-discount-text)"
-              : "text-foreground",
+        <p className="text-foreground flex min-h-10 items-center justify-between gap-3 px-4 pt-2 pb-3 text-sm font-semibold">
+          {rows.length === 0 ? (
+            t("HOME.RECEIPT.EMPTY")
+          ) : saving ? (
+            <>
+              <span className="min-w-0 truncate">
+                {t("HOME.RECEIPT.SAVED", { count: summary.verified })}
+              </span>
+              <span className="flex shrink-0 items-center gap-2 font-mono tabular-nums">
+                {summary.percent > 0 && (
+                  <span className="wm-receipt-off px-1.5 py-0.5 text-xs font-semibold">
+                    -{summary.percent}%
+                  </span>
+                )}
+                <span className="text-lg font-bold text-(--wm-receipt-saved) sm:text-xl">
+                  {formatReceiptUsd(summary.saved)}
+                </span>
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="min-w-0 truncate">
+                {t("HOME.RECEIPT.TOTAL", { count: rows.length })}
+              </span>
+              <span className="shrink-0 font-mono text-lg font-bold tabular-nums sm:text-xl">
+                {formatReceiptUsd(summary.billed)}
+              </span>
+            </>
           )}
-        >
-          {rows.length === 0
-            ? t("HOME.RECEIPT.EMPTY")
-            : summary.verified > 0 && summary.saved > 0
-              ? t("HOME.RECEIPT.SAVED", {
-                  count: summary.verified,
-                  saved: formatReceiptUsd(summary.saved),
-                  percent: summary.percent,
-                })
-              : t("HOME.RECEIPT.TOTAL", {
-                  count: rows.length,
-                  total: formatReceiptUsd(summary.billed),
-                })}
         </p>
         {/* The serrated tear-off edge (globals.css .wm-receipt-edge). */}
         <div aria-hidden className="wm-receipt-edge" />
@@ -164,8 +180,9 @@ export function CallReceiptPrinter() {
   );
 }
 
-/** One call: model and price on the first line; client, tokens and the
- *  struck official price (verified rows only) on the second. */
+/** One call. Left: the model, then client and tokens in to tokens out.
+ *  Right: what it costs here, and under it the struck official price
+ *  (verified rows only). */
 function ReceiptLine(props: {
   row: ReceiptRow;
   number: (n: number) => string;
@@ -179,35 +196,43 @@ function ReceiptLine(props: {
     <li
       aria-hidden={props.hidden || undefined}
       inert={props.hidden || undefined}
-      className="wm-receipt-row flex flex-col justify-center gap-0.5"
+      className="wm-receipt-row flex items-center gap-3"
     >
-      <div className="flex items-baseline gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <Link
           href={modelHref(row.modelName, row.vendor)}
           prefetch={false}
-          className="text-foreground min-w-0 truncate font-mono text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-(--mx-accent)"
+          className="text-foreground truncate font-mono text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-(--mx-accent)"
         >
           {row.modelName}
         </Link>
-        <span className="text-foreground ms-auto shrink-0 font-mono text-sm font-semibold tabular-nums">
+        <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
+          <span
+            aria-hidden
+            className="size-1.5 shrink-0 bg-(--wm-receipt-paid)"
+          />
+          <span className="shrink-0 font-medium">{row.client}</span>
+          <span aria-hidden>·</span>
+          {/* Numbers and the arrow stay left to right in RTL locales, so
+              the arrow always points from tokens in to tokens out. */}
+          <span
+            dir="ltr"
+            suppressHydrationWarning
+            className="truncate font-mono tabular-nums"
+          >
+            {t("HOME.RECEIPT.TOKENS", {
+              input: props.number(row.input),
+              output: props.number(row.output),
+            })}
+          </span>
+        </div>
+      </div>
+      <div className="flex shrink-0 flex-col items-end gap-0.5 font-mono tabular-nums">
+        <span className="text-sm font-semibold text-(--wm-receipt-paid)">
           {formatReceiptUsd(row.paid)}
         </span>
-      </div>
-      <div className="text-muted-foreground flex items-center gap-2 text-xs">
-        <span className="wm-pill inline-flex h-5 shrink-0 items-center rounded-(--radius) px-1.5 font-medium">
-          {row.client}
-        </span>
-        <span
-          suppressHydrationWarning
-          className="truncate font-mono tabular-nums"
-        >
-          {t("HOME.RECEIPT.TOKENS", {
-            input: props.number(row.input),
-            output: props.number(row.output),
-          })}
-        </span>
         {row.official !== null && (
-          <span className="ms-auto shrink-0 font-mono tabular-nums">
+          <span className="text-muted-foreground text-xs">
             <span className="sr-only">{t("HOME.RECEIPT.OFFICIAL")} </span>
             <s>{formatReceiptUsd(row.official)}</s>
           </span>

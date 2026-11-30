@@ -96,11 +96,12 @@
       }
     },
     "RECEIPT": {
-      "TITLE": "Recibo de chamadas ao vivo · estimado pelos preços públicos",
-      "TOKENS": "{input} de entrada · {output} de saída",
+      "TITLE": "Recibo ao vivo",
+      "SUBTITLE": "Estimado pelos preços públicos",
+      "TOKENS": "{input} → {output}",
       "OFFICIAL": "Preço oficial de tabela",
-      "SAVED": "{count, plural, one {Economia de {saved} nesta chamada ({percent}% a menos)} other {Economia de {saved} nestas # chamadas ({percent}% a menos)}}",
-      "TOTAL": "{count, plural, one {{total} cobrados nesta chamada} other {{total} cobrados nestas # chamadas}}",
+      "SAVED": "{count, plural, one {Economia (# chamada)} other {Economia (# chamadas)}}",
+      "TOTAL": "{count, plural, one {Cobrado (# chamada)} other {Cobrado (# chamadas)}}",
       "EMPTY": "Os preços vêm do catálogo ao vivo."
     },
     "INTEGRATION": {
