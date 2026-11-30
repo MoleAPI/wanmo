@@ -5,6 +5,7 @@ import {
   DocSection,
 } from "@/components/pages/docs/doc-parts";
 import { APP_VALUES } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
 import { getTranslations } from "next-intl/server";
 import { docKey } from "../../doc-template";
 
@@ -38,14 +39,16 @@ export async function AccountAndBillingContent() {
         <p>{k("P_TOPUP_2")}</p>
       </DocSection>
       <DocSection id="earn" title={k("H_EARN")}>
-        <p>
-          {k("P_EARN_1")}{" "}
-          <DocPageLink slug="discord-rewards">
-            {t("DOCS_PLATFORM.DISCORD_REWARDS.TITLE")}
-          </DocPageLink>
-        </p>
+        {env.discordRewardsEnabled && (
+          <p>
+            {k("P_EARN_1")}{" "}
+            <DocPageLink slug="discord-rewards">
+              {t("DOCS_PLATFORM.DISCORD_REWARDS.TITLE")}
+            </DocPageLink>
+          </p>
+        )}
         <p>{k("P_EARN_AFFILIATE")}</p>
-        <p>{k("P_EARN_2")}</p>
+        {env.discordRewardsEnabled && <p>{k("P_EARN_2")}</p>}
         <p>{k("P_EARN_3")}</p>
         <p>{k("P_EARN_EXPIRY")}</p>
       </DocSection>

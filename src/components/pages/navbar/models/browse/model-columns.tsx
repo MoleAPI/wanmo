@@ -1,8 +1,13 @@
 "use client";
 
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { CopyButton } from "@/components/elements/code/copy-button";
 import { OwnPurposeBadge } from "@/components/elements/model/group-data-policy";
-import { ModelRowActions } from "./model-row-actions";
+import {
+  DiscountBadge,
+  ZeroTrainBadge,
+} from "@/components/elements/pricing/discount-badge";
+import { PriceCompareCell } from "@/components/elements/pricing/price-compare-cell";
 import { DataTableColumnHeader } from "@/components/elements/table/data-table-column-header";
 import { Icon } from "@/components/ui/icon";
 import {
@@ -14,54 +19,27 @@ import {
   deriveOutputModality,
   inputPriceUnit,
   isFlatVariant,
-  modelPriceColumns,
   outputPriceUnit,
-  fmtUnit,
-  type PriceUnit,
 } from "@/lib/api/model-modality";
-import type { PricingCatalogModel } from "@/openapi";
-import type { RankedModel } from "@/openapi";
+import {
+  resolveModelPricing,
+  vendorDisplayName,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
+import type { TableFeats } from "@/lib/config/table-features";
+import { hasRealVendor } from "@/lib/utils/base";
 import { formatMsDate } from "@/lib/utils/format/date";
 import {
-  discountPercent,
   formatLatency,
   formatPct,
+  formatPrice,
   formatTokenCount,
   formatTokens,
 } from "@/lib/utils/format/number";
+import type { PricingCatalogModel, RankedModel } from "@/openapi";
 import type { ColumnDef } from "@tanstack/react-table";
-import type { TableFeats } from "@/lib/config/table-features";
 import { ModelPageLink } from "./model-page-link";
-
-function PriceCell(props: {
-  value: number;
-  original: number | null;
-  unit: PriceUnit;
-  offLabel: (pct: number) => string;
-  perCall?: boolean;
-}) {
-  if (props.unit === "dash" || props.value <= 0) {
-    return <span className="text-muted-foreground">-</span>;
-  }
-  const pct = discountPercent(props.value, props.original);
-  return (
-    <span className="flex flex-col items-end">
-      <span>{fmtUnit(props.value, props.unit, props.perCall)}</span>
-      {pct > 0 && (
-        <span className="flex flex-col items-end gap-0.5 text-[10px] lg:flex-row lg:items-center lg:gap-1">
-          {props.original !== null && (
-            <span className="text-muted-foreground/60 line-through">
-              {fmtUnit(props.original, props.unit, props.perCall)}
-            </span>
-          )}
-          <span className="rounded bg-green-500/15 px-1 text-green-600 dark:text-green-400">
-            {props.offLabel(pct)}
-          </span>
-        </span>
-      )}
-    </span>
-  );
-}
+import { ModelRowActions } from "./model-row-actions";
 
 function RateCell(props: { value: number | null | undefined }) {
   if (props.value == null) {
@@ -69,61 +47,78 @@ function RateCell(props: { value: number | null | undefined }) {
   }
   const tone =
     props.value >= 99
-      ? "text-green-600 dark:text-green-400"
+      ? "text-(--wm-ok)"
       : props.value >= 90
-        ? "text-amber-600 dark:text-amber-400"
-        : "text-red-600 dark:text-red-400";
+        ? "text-(--wm-warn)"
+        : "text-(--wm-down)";
   return <span className={tone}>{formatPct(props.value, 1)}</span>;
 }
 
 export function ModelNameCell(props: {
-  model: PricingCatalogModel;
-  freeLabel: string;
+  model: ModelWithPublicPricing<PricingCatalogModel>;
+  freeLabel?: string;
   flatNoParamsLabel: string;
   interceptLink?: boolean;
 }) {
   const m = props.model;
+  const resolved = resolveModelPricing(m);
+
+  // Vendor colour mark + name on every row (spec v2.3 §6.9), the name on a
+  // second line so the id keeps its width.
   return (
-    <span className="flex min-w-0 items-center gap-1.5">
-      <VendorIcon vendor={m.vendor} size={18} />
-      <ModelPageLink
-        model={m}
-        intercept={props.interceptLink}
-        className="truncate font-mono text-xs lg:text-sm @max-4xl:max-w-56"
-      >
-        {m.model_name}
-      </ModelPageLink>
-      {m.is_free && (
-        <span className="flex shrink-0 items-center gap-0.5 rounded bg-emerald-500/15 px-1 py-0.5 font-mono text-[10px] text-emerald-600 lg:px-1.5 dark:text-emerald-400">
-          <Icon name="gift" className="h-3 w-3" />
-          <span className="hidden lg:inline">{props.freeLabel}</span>
-        </span>
-      )}
-      <OwnPurposeBadge ownPurpose={m.own_purpose} />
-      {isFlatVariant(m) && (
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <span className="text-muted-foreground/70 hover:text-muted-foreground flex shrink-0 items-center" />
-            }
+    <span className="group/mc flex min-w-0 items-center gap-2">
+      <VendorIcon vendor={m.vendor} size={20} color className="shrink-0" />
+      <span className="flex min-w-0 flex-col">
+        <span className="flex min-w-0 items-center gap-1.5">
+          <ModelPageLink
+            model={m}
+            intercept={props.interceptLink}
+            className="max-w-52 truncate font-mono text-xs lg:max-w-64 lg:text-sm"
           >
-            <Icon name="circle-help" className="h-3.5 w-3.5" />
-          </TooltipTrigger>
-          <TooltipContent className="max-w-60 text-xs">
-            {props.flatNoParamsLabel}
-          </TooltipContent>
-        </Tooltip>
-      )}
+            {m.model_name}
+          </ModelPageLink>
+          <CopyButton
+            text={m.model_name}
+            iconSize="h-3 w-3"
+            className="text-muted-foreground flex size-5 shrink-0 items-center justify-center rounded-md opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
+          />
+          {m.is_free && <DiscountBadge isFree discountPct={0} compact />}
+          <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
+          <OwnPurposeBadge ownPurpose={m.own_purpose} />
+          {isFlatVariant(m) && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <span className="text-muted-foreground/70 hover:text-muted-foreground flex shrink-0 items-center" />
+                }
+              >
+                <Icon name="circle-help" className="h-3.5 w-3.5" />
+              </TooltipTrigger>
+              <TooltipContent className="max-w-60 text-xs">
+                {props.flatNoParamsLabel}
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </span>
+        {hasRealVendor(m.vendor) && (
+          <span className="text-muted-foreground truncate text-xs">
+            {vendorDisplayName(m.vendor)}
+          </span>
+        )}
+      </span>
     </span>
   );
 }
 
 export function buildModelColumns(opts: {
   rankMap: Map<string, RankedModel>;
-  offLabel: (pct: number) => string;
+  offLabel?: (pct: number) => string;
   freeLabel: string;
   flatNoParamsLabel: string;
-}): ColumnDef<TableFeats, PricingCatalogModel>[] {
+  /** Some model in the catalog has a verified comparison: reserve the badge
+   *  slot in every price cell (spec v2.3 §6.8). */
+  badgeSlot?: boolean;
+}): ColumnDef<TableFeats, ModelWithPublicPricing<PricingCatalogModel>>[] {
   const rankTokens = (m: PricingCatalogModel) =>
     opts.rankMap.get(m.model_name)?.total_tokens ?? 0;
   const ctxOf = (m: PricingCatalogModel) =>
@@ -137,7 +132,7 @@ export function buildModelColumns(opts: {
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="MODELS.TABLE.MODEL" />
       ),
-      meta: { headerClassName: "w-[40%]" },
+      meta: { headerClassName: "min-w-[220px] max-w-[320px]" },
       cell: ({ row }) => (
         <ModelNameCell
           model={row.original}
@@ -160,7 +155,7 @@ export function buildModelColumns(opts: {
       ),
       meta: {
         headerClassName: "text-right",
-        cellClassName: "text-right text-muted-foreground",
+        cellClassName: "text-right text-muted-foreground tabular-nums",
       },
       cell: ({ row }) => {
         const v = rankTokens(row.original);
@@ -169,7 +164,10 @@ export function buildModelColumns(opts: {
     },
     {
       id: "input",
-      accessorFn: (m) => modelPriceColumns(m).input,
+      accessorFn: (m) => {
+        const r = resolveModelPricing(m);
+        return r.fixed > 0 ? r.fixed : r.input;
+      },
       enableSorting: true,
       header: ({ column }) => (
         <DataTableColumnHeader
@@ -181,21 +179,42 @@ export function buildModelColumns(opts: {
       meta: { headerClassName: "text-right", cellClassName: "text-right" },
       cell: ({ row }) => {
         const m = row.original;
-        const price = modelPriceColumns(m);
+        const r = resolveModelPricing(m);
+        const modality = deriveOutputModality(m);
+        const isFixed =
+          m.is_fixed_price ||
+          r.unit === "usd_per_call" ||
+          r.unit === "usd_per_image";
+        const onOutput = modality === "image" || modality === "video";
+        const val = isFixed ? (onOutput ? 0 : r.fixed) : r.input;
+        const orig = isFixed
+          ? onOutput
+            ? null
+            : r.comparisonFixed
+          : r.comparisonInput;
         return (
-          <PriceCell
-            value={price.input}
-            original={price.originalInput}
-            unit={inputPriceUnit(deriveOutputModality(m), m.is_fixed_price)}
-            perCall={m.is_fixed_price}
-            offLabel={opts.offLabel}
+          <PriceCompareCell
+            value={val}
+            original={orig}
+            comparisonKind={r.comparisonKind}
+            sourceUrl={r.comparisonSourceUrl}
+            checkedAt={r.comparisonCheckedAt}
+            unit={inputPriceUnit(modality, isFixed)}
+            perCall={isFixed}
+            isFree={r.isFree}
+            badgeSlot={opts.badgeSlot}
           />
         );
       },
     },
     {
       id: "output",
-      accessorFn: (m) => modelPriceColumns(m).output,
+      accessorFn: (m) => {
+        const r = resolveModelPricing(m);
+        const modality = deriveOutputModality(m);
+        const onOutput = modality === "image" || modality === "video";
+        return r.fixed > 0 && onOutput ? r.fixed : r.output;
+      },
       enableSorting: true,
       header: ({ column }) => (
         <DataTableColumnHeader
@@ -207,16 +226,53 @@ export function buildModelColumns(opts: {
       meta: { headerClassName: "text-right", cellClassName: "text-right" },
       cell: ({ row }) => {
         const m = row.original;
-        const price = modelPriceColumns(m);
+        const r = resolveModelPricing(m);
+        const modality = deriveOutputModality(m);
+        const isFixed =
+          m.is_fixed_price ||
+          r.unit === "usd_per_call" ||
+          r.unit === "usd_per_image";
+        const onOutput = modality === "image" || modality === "video";
+        const val = isFixed ? (onOutput ? r.fixed : 0) : r.output;
+        const orig = isFixed
+          ? onOutput
+            ? r.comparisonFixed
+            : null
+          : r.comparisonOutput;
         return (
-          <PriceCell
-            value={price.output}
-            original={price.originalOutput}
-            unit={outputPriceUnit(deriveOutputModality(m), m.is_fixed_price)}
-            perCall={m.is_fixed_price}
-            offLabel={opts.offLabel}
+          <PriceCompareCell
+            value={val}
+            original={orig}
+            comparisonKind={r.comparisonKind}
+            sourceUrl={r.comparisonSourceUrl}
+            checkedAt={r.comparisonCheckedAt}
+            unit={outputPriceUnit(modality, isFixed)}
+            perCall={isFixed}
+            isFree={r.isFree}
+            badgeSlot={opts.badgeSlot}
           />
         );
+      },
+    },
+    {
+      id: "cacheRead",
+      accessorFn: (m) => resolveModelPricing(m).cacheRead ?? -1,
+      enableSorting: true,
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title="MODELS.TABLE.CACHE_READ"
+          className="justify-end"
+        />
+      ),
+      meta: {
+        headerClassName: "text-right",
+        cellClassName:
+          "text-right font-mono text-xs text-muted-foreground tabular-nums",
+      },
+      cell: ({ row }) => {
+        const c = resolveModelPricing(row.original).cacheRead;
+        return c != null && c > 0 ? formatPrice(c) : "-";
       },
     },
     {
@@ -232,7 +288,7 @@ export function buildModelColumns(opts: {
       ),
       meta: {
         headerClassName: "text-right",
-        cellClassName: "text-right text-muted-foreground",
+        cellClassName: "text-right text-muted-foreground tabular-nums",
       },
       cell: ({ row }) => formatTokenCount(ctxOf(row.original)),
     },
@@ -249,7 +305,7 @@ export function buildModelColumns(opts: {
       ),
       meta: {
         headerClassName: "text-right",
-        cellClassName: "text-right",
+        cellClassName: "text-right tabular-nums",
       },
       cell: ({ row }) => <RateCell value={row.original.uptime_24h} />,
     },
@@ -266,7 +322,7 @@ export function buildModelColumns(opts: {
       ),
       meta: {
         headerClassName: "text-right",
-        cellClassName: "text-right",
+        cellClassName: "text-right tabular-nums",
       },
       cell: ({ row }) => <RateCell value={row.original.success_rate} />,
     },
@@ -283,7 +339,7 @@ export function buildModelColumns(opts: {
       ),
       meta: {
         headerClassName: "text-right",
-        cellClassName: "text-right",
+        cellClassName: "text-right tabular-nums",
       },
       cell: ({ row }) =>
         row.original.avg_latency_ms == null ? (
@@ -308,7 +364,7 @@ export function buildModelColumns(opts: {
       ),
       meta: {
         headerClassName: "text-right",
-        cellClassName: "text-right text-muted-foreground",
+        cellClassName: "text-right text-muted-foreground tabular-nums",
       },
       cell: ({ row }) => {
         const ts = row.original.release_ts;

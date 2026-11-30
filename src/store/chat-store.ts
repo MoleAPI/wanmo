@@ -7,6 +7,7 @@ import { atom, createStore } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import type { AssistantRuntime } from "@assistant-ui/react";
 import type { ChatUIMessage } from "@/lib/types";
+import { applyAgentMode, type AgentModeState } from "@/lib/ai/chat/agent-mode";
 
 export const CHAT_STORE_KEY = "chat-store";
 
@@ -56,6 +57,7 @@ export type ChatState = {
   pullToRefresh: boolean;
   bestDeal: BestDeal;
   priceSeen: Record<string, number>;
+  agentMode: AgentModeState;
 };
 
 export const INITIAL_CHAT_STATE: ChatState = {
@@ -73,6 +75,7 @@ export const INITIAL_CHAT_STATE: ChatState = {
   pullToRefresh: false,
   bestDeal: { enabled: false, pool: [] },
   priceSeen: {},
+  agentMode: { on: false },
 };
 
 export const chatStoreStorage = splitCookieStorage<ChatState>([
@@ -106,6 +109,29 @@ export const pullToRefreshAtom = storeField("pullToRefresh");
 export const showThinkingTokensAtom = storeField("showThinkingTokens");
 export const bestDealAtom = storeField("bestDeal");
 export const priceSeenAtom = storeField("priceSeen");
+export const chatAgentModeAtom = storeField("agentMode");
+// One write for the toggle: webSearch, tools and the snapshot land together, so
+// a reload between them can never keep Agent tools with no way back.
+export const setAgentModeAtom = atom(
+  null,
+  (get, set, next: { on: boolean; agentTools: readonly string[] }) => {
+    const state = get(chatStoreAtom);
+    set(chatStoreAtom, {
+      ...state,
+      ...applyAgentMode(
+        {
+          webSearch: state.webSearch,
+          tools: state.tools,
+          agentMode: state.agentMode ?? INITIAL_CHAT_STATE.agentMode,
+        },
+        next.on,
+        next.agentTools,
+      ),
+    });
+  },
+);
+// Lets the empty-state "Compare two models" tile open the header model picker.
+export const chatModelPickerOpenAtom = atom(false);
 export const bestDealDialogOpenAtom = atom(false);
 // Models the gateway answered consent_required for, so the chat asks for
 // consent even while the cached catalog or consent list says otherwise.

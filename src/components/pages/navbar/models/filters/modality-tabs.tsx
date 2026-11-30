@@ -11,6 +11,7 @@ import {
 import type { PricingCatalogModel } from "@/openapi";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 const MODALITY_ICON: Record<OutputModality, IconName> = {
   all: "layout-grid",
@@ -32,19 +33,32 @@ const MODALITY_LABEL_KEY = {
   decisions: msg("MODELS.MODALITY.DECISIONS"),
 } satisfies Record<OutputModality, ReturnType<typeof msg>>;
 
+/**
+ * The ONE category filter row on /models (critic v2 P1-2): All plus every
+ * modality that has a model, then any capability shortcuts passed as
+ * children, in the same scroll strip. An empty modality is hidden unless it
+ * is the active one, so a hand-edited URL still shows what it selected.
+ */
 export function ModalityTabs(props: {
   models: PricingCatalogModel[];
   value: OutputModality;
   onChange: (value: OutputModality) => void;
+  children?: ReactNode;
 }) {
   const t = useTranslations();
   const counts = countByOutputModality(props.models);
   const countFor = (modality: OutputModality) =>
     modality === "all" ? props.models.length : counts[modality];
+  const visible = OUTPUT_MODALITIES.filter(
+    (modality) =>
+      modality === "all" ||
+      modality === props.value ||
+      countFor(modality) > 0,
+  );
 
   return (
-    <div className="border-border flex gap-1 overflow-x-auto border-b pb-px">
-      {OUTPUT_MODALITIES.map((modality) => {
+    <div className="border-border flex min-w-0 flex-1 gap-1 overflow-x-auto border-b pb-px">
+      {visible.map((modality) => {
         const active = props.value === modality;
         return (
           <button
@@ -67,6 +81,7 @@ export function ModalityTabs(props: {
           </button>
         );
       })}
+      {props.children}
     </div>
   );
 }

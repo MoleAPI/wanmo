@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeCustomizerSheet } from "@/components/elements/theme/customizer-sheet";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -8,15 +9,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Icon } from "@/components/ui/icon";
 import {
   createAnimation,
   getRandomAnimation,
 } from "@/components/ui/theme-animations";
-import { ThemeCustomizerSheet } from "@/components/elements/theme/customizer-sheet";
+import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useState } from "react";
-import { Icon } from "@/components/ui/icon";
 
 const THEME_OPTIONS = [
   { theme: "light", icon: "sun", label: "THEME.LIGHT" },
@@ -26,7 +27,8 @@ const THEME_OPTIONS = [
 
 export function ThemeToggle() {
   const t = useTranslations();
-  const setTheme = useTheme().setTheme;
+  const hydrated = useHydrated();
+  const { theme: activeMode, setTheme } = useTheme();
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const handleThemeChange = (theme: string) => {
@@ -64,17 +66,23 @@ export function ThemeToggle() {
             className="absolute h-4 w-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
           />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          {THEME_OPTIONS.map((option) => (
-            <DropdownMenuItem
-              key={option.theme}
-              onClick={() => handleThemeChange(option.theme)}
-              className="cursor-pointer"
-            >
-              <Icon name={option.icon} className="h-4 w-4" />
-              {t(option.label)}
-            </DropdownMenuItem>
-          ))}
+        <DropdownMenuContent align="end" className="min-w-44">
+          {THEME_OPTIONS.map((option) => {
+            const isSelected = hydrated && activeMode === option.theme;
+            return (
+              <DropdownMenuItem
+                key={option.theme}
+                onClick={() => handleThemeChange(option.theme)}
+                className="cursor-pointer justify-between"
+              >
+                <span className="flex items-center gap-2">
+                  <Icon name={option.icon} className="h-4 w-4" />
+                  {t(option.label)}
+                </span>
+                {isSelected && <Icon name="check" className="h-3.5 w-3.5" />}
+              </DropdownMenuItem>
+            );
+          })}
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onClick={() => setSheetOpen(true)}

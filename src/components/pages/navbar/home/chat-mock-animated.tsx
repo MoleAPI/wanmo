@@ -209,7 +209,7 @@ export function ChatMockAnimated(props: { data: MockData }) {
       >
         <div className="relative -translate-x-1/2 -translate-y-1/2">
           {clicking ? (
-            <span className="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-purple-500/40" />
+            <span className="bg-primary/40 absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full" />
           ) : null}
           <svg
             viewBox="0 0 24 24"
@@ -220,7 +220,7 @@ export function ChatMockAnimated(props: { data: MockData }) {
           >
             <path
               d="M5 3l14 7-6 2-2 6-6-15z"
-              className="fill-purple-600 stroke-white dark:fill-white dark:stroke-purple-900"
+              className="fill-(--mx-accent) stroke-(--background)"
               strokeWidth="1.5"
               strokeLinejoin="round"
             />

@@ -1,6 +1,10 @@
 "use client";
 
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import {
+  CompanyName,
+  LOGO_INK_RATIO,
+  LogoImage,
+} from "@/components/elements/brand/brand";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import {
@@ -44,7 +48,10 @@ export function AppSidebar(props: AppSidebarProps) {
                   className="flex w-full items-center gap-2 group-data-[collapsible=icon]:justify-center"
                 >
                   <LogoImage className="shrink-0" width={28} height={28} />
-                  <CompanyName className="text-lg group-data-[collapsible=icon]:hidden" />
+                  <CompanyName
+                    glyphHeight={28 * LOGO_INK_RATIO}
+                    className="group-data-[collapsible=icon]:hidden"
+                  />
                 </Link>
               }
             />

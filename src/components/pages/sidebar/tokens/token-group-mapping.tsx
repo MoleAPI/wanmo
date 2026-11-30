@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { discountLimitAnalyticsBand, trackEvent } from "@/lib/analytics";
 import {
   Command,
   CommandEmpty,
@@ -17,6 +18,22 @@ import {
 } from "@/components/ui/popover";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { groupDisplayLabel } from "@/lib/api/pricing";
+import {
+  bandFromSlider,
+  bandMatchStatus,
+  bandNeedsPremiumTrack,
+  clampToListPrice,
+  discountReadout,
+  DISCOUNT_PREMIUM_MAX,
+  DISCOUNT_STEP,
+  DISCOUNT_TRACK_MAX,
+  DISCOUNT_TRACK_MIN,
+  hasDiscountLimit,
+  lanesInBand,
+  toggleDiscountLimit,
+  toggleRangeMode,
+  type RatioBand,
+} from "@/lib/api/discount-rate";
 import { cn } from "@/lib/utils";
 import type { PricingVendorModel } from "@/openapi";
 import type { GroupDataPolicy, UserGroup } from "@/lib/validation/data-policy";
@@ -35,55 +52,6 @@ const MODEL_ROW_PX = 33;
 const LIST_VIEWPORT_PX = 288;
 
 export type GroupMapping = Record<string, TokenPinEntry>;
-
-/**
- * Slider geometry. The interesting choices are all cheap: of the live non-zero
- * lanes 66% sit under 1x and the median is 0.70x, so a linear 0-4 track would
- * squeeze every real decision into its left quarter. The first 150 steps cover
- * 0-1x and the last 50 cover 1-4x, which keeps the 0.02x-0.04x lanes on
- * distinct steps. The stored value is always the RATIO, never the position, so
- * this curve can be retuned later without rewriting anyone's saved band.
- */
-const BAND_STEPS = 200;
-const BAND_KNEE_POS = 150;
-const BAND_MAX = 4;
-
-function bandPosToRatio(pos: number): number {
-  if (pos <= BAND_KNEE_POS) return pos / BAND_KNEE_POS;
-  return (
-    1 + ((pos - BAND_KNEE_POS) / (BAND_STEPS - BAND_KNEE_POS)) * (BAND_MAX - 1)
-  );
-}
-
-function bandRatioToPos(ratio: number): number {
-  if (ratio <= 1) return Math.round(ratio * BAND_KNEE_POS);
-  return Math.round(
-    BAND_KNEE_POS +
-      ((ratio - 1) / (BAND_MAX - 1)) * (BAND_STEPS - BAND_KNEE_POS),
-  );
-}
-
-// A slider step lands on values like 0.2266666. Rounding here rather than at the
-// input keeps the two in step, so a typed ratio is stored and shown exactly.
-function roundBand(ratio: number): number {
-  return Number(ratio.toFixed(3));
-}
-
-/** Groups the band currently catches, cheapest first. */
-function groupsInBand(
-  options: GroupOption[],
-  min: number | undefined,
-  max: number | undefined,
-): GroupOption[] {
-  if (min === undefined && max === undefined) return [];
-  return options.filter(
-    (o) =>
-      o.ratio != null &&
-      o.online &&
-      (min === undefined || o.ratio >= min) &&
-      (max === undefined || o.ratio <= max),
-  );
-}
 
 const EMPTY_ENTRY: TokenPinEntry = { groups: [] };
 
@@ -302,45 +270,6 @@ function cheapestOptionRatio(options: GroupOption[]): number | null {
   return online ?? any;
 }
 
-// Typing a ratio is the only way to reach a value between two slider steps,
-// and the low end is where the steps are coarsest relative to the prices.
-function BandNumber(props: {
-  value: number | undefined;
-  placeholder: string;
-  ariaLabel: string;
-  onCommit: (next: number | undefined) => void;
-}) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const shown = draft ?? (props.value === undefined ? "" : String(props.value));
-
-  const commit = () => {
-    if (draft === null) return;
-    setDraft(null);
-    const trimmed = draft.trim();
-    if (trimmed === "") return props.onCommit(undefined);
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed) || parsed < 0) return;
-    props.onCommit(Math.min(parsed, BAND_MAX));
-  };
-
-  return (
-    <input
-      type="text"
-      inputMode="decimal"
-      value={shown}
-      placeholder={props.placeholder}
-      aria-label={props.ariaLabel}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") e.currentTarget.blur();
-        if (e.key === "Escape") setDraft(null);
-      }}
-      className="focus-visible:ring-ring/50 h-6 w-14 rounded bg-transparent px-1 text-center font-mono text-[11px] outline-none focus-visible:ring-2"
-    />
-  );
-}
-
 function CheckBox(props: { checked: boolean }) {
   return (
     <div
@@ -382,10 +311,8 @@ function ModelGroupPanel(props: {
   // toggle impossible to switch off: turning it off cleared the flag, the
   // derivation saw an empty entry and turned it straight back on.
   const isAuto = props.entry.auto === true;
-  const hasBand =
-    props.entry.min !== undefined || props.entry.max !== undefined;
-  const bandLow = props.entry.min ?? 0;
-  const bandHigh = props.entry.max ?? BAND_MAX;
+  const band: RatioBand = { min: props.entry.min, max: props.entry.max };
+  const hasBand = hasDiscountLimit(band);
   const allShownSelected =
     options.length > 0 && options.every((o) => selected.includes(o.group));
 
@@ -396,18 +323,11 @@ function ModelGroupPanel(props: {
     props.onChange({ ...props.entry, groups: next, auto: undefined });
   }
 
-  function setBand(low: number, high: number) {
-    // Typing a bigger number into the left box reads as intent, not as an empty
-    // band: order the pair rather than storing min above max, which matches nothing.
-    const lo = Math.min(low, high);
-    const hi = Math.max(low, high);
-    // The top thumb means "and above", so it stores no upper bound at all: a
-    // provider that later prices above the ceiling must not be silently
-    // excluded by a slider someone parked at the top.
+  function setBand(next: RatioBand) {
     props.onChange({
       ...props.entry,
-      min: lo <= 0 ? undefined : lo,
-      max: hi >= BAND_MAX ? undefined : hi,
+      min: next.min,
+      max: next.max,
       auto: undefined,
     });
   }
@@ -439,69 +359,12 @@ function ModelGroupPanel(props: {
           }
         />
       </div>
-      <div className={cn("border-b px-3 py-2", isAuto && "opacity-50")}>
-        {/* The two ends are one field: the boxes ARE the readout, so a drag and a
-              typed ratio land in the same place instead of being shown twice. */}
-        <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium">
-            {t("TOKEN.FORM.BAND_LABEL")}
-          </span>
-          <div className="border-input bg-background flex items-center rounded border">
-            <BandNumber
-              value={props.entry.min}
-              placeholder="0"
-              ariaLabel={t("TOKEN.FORM.BAND_MIN")}
-              onCommit={(next) =>
-                setBand(next ?? 0, props.entry.max ?? BAND_MAX)
-              }
-            />
-            <span className="text-muted-foreground px-0.5 text-[11px]">-</span>
-            <BandNumber
-              value={props.entry.max}
-              placeholder={`${BAND_MAX}+`}
-              ariaLabel={t("TOKEN.FORM.BAND_MAX")}
-              onCommit={(next) =>
-                setBand(props.entry.min ?? 0, next ?? BAND_MAX)
-              }
-            />
-          </div>
-        </div>
-        <Slider
-          min={0}
-          max={BAND_STEPS}
-          step={1}
-          value={[bandRatioToPos(bandLow), bandRatioToPos(bandHigh)]}
-          aria-label={t("TOKEN.FORM.BAND_LABEL")}
-          onValueChange={(value) => {
-            if (!Array.isArray(value)) return;
-            const [low, high] = value;
-            setBand(
-              roundBand(bandPosToRatio(low)),
-              roundBand(bandPosToRatio(high)),
-            );
-          }}
-        />
-        <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-muted-foreground text-[10px]">
-            {hasBand ? "" : t("TOKEN.FORM.BAND_HINT")}
-          </span>
-          {hasBand && (
-            <button
-              type="button"
-              className="text-muted-foreground hover:text-foreground text-[10px] underline"
-              onClick={() =>
-                props.onChange({
-                  ...props.entry,
-                  min: undefined,
-                  max: undefined,
-                })
-              }
-            >
-              {t("TOKEN.FORM.BAND_CLEAR")}
-            </button>
-          )}
-        </div>
-      </div>
+      <DiscountRateLimit
+        band={band}
+        options={props.options}
+        disabled={isAuto}
+        onChange={setBand}
+      />
       <Command shouldFilter={false}>
         {props.options.length > GROUP_SEARCH_THRESHOLD && (
           <div className="flex items-center border-b pl-3">
@@ -585,9 +448,7 @@ function ModelGroupPanel(props: {
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span
                       className="font-mono text-xs break-all"
-                      title={
-                        offline ? `${option.group} - ${offline}` : option.group
-                      }
+                      title={offline ?? undefined}
                     >
                       {groupDisplayLabel(
                         option.group,
@@ -620,6 +481,140 @@ function ModelGroupPanel(props: {
           disabled={isAuto}
           onChange={props.onChange}
         />
+      )}
+    </div>
+  );
+}
+
+/**
+ * The per-model discount-rate limit. Off = unlimited, the router picks the best
+ * lane. On = only lanes priced at or under the cap (or inside the range) are
+ * used. Reads and writes the entry's existing min / max ratio, so keys saved by
+ * the old price-band presets keep their exact bounds until the user moves it.
+ */
+function DiscountRateLimit(props: {
+  band: RatioBand;
+  options: GroupOption[];
+  disabled: boolean;
+  onChange: (band: RatioBand) => void;
+}) {
+  const t = useTranslations();
+  const { band } = props;
+  const on = hasDiscountLimit(band);
+  // A floor under 0.01 only kept free (0x) lanes out, so it reads as a cap.
+  const rangeMode = (band.min ?? 0) >= 0.01;
+  const [premiumOpen, setPremiumOpen] = useState(false);
+  const premium = premiumOpen || bandNeedsPremiumTrack(band);
+  const trackMax = premium ? DISCOUNT_PREMIUM_MAX : DISCOUNT_TRACK_MAX;
+  const clamp = (v: number) =>
+    Math.min(Math.max(v, DISCOUNT_TRACK_MIN), trackMax);
+  const sliderValue = rangeMode
+    ? [clamp(band.min ?? DISCOUNT_TRACK_MIN), clamp(band.max ?? trackMax)]
+    : [clamp(band.max ?? trackMax)];
+  const readout = discountReadout(band);
+  const status = bandMatchStatus(props.options, band);
+
+  const commit = (next: RatioBand) => {
+    trackEvent("price_band_preset_select", {
+      band: discountLimitAnalyticsBand(next),
+    });
+    props.onChange(next);
+  };
+
+  return (
+    <div className={cn("border-b px-3 py-2", props.disabled && "opacity-50")}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-xs font-medium">
+            {t("TOKEN.FORM.DISCOUNT.TITLE")}
+          </div>
+          <div className="text-muted-foreground text-[10px]">
+            {t(
+              on
+                ? "TOKEN.FORM.DISCOUNT.HINT_ON"
+                : "TOKEN.FORM.DISCOUNT.HINT_OFF",
+            )}
+          </div>
+        </div>
+        <Switch
+          checked={on}
+          aria-label={t("TOKEN.FORM.DISCOUNT.TITLE")}
+          onCheckedChange={(checked) =>
+            commit(toggleDiscountLimit(band, checked))
+          }
+        />
+      </div>
+      {on && (
+        <div className="mt-2 space-y-2">
+          {readout && (
+            <p className="text-foreground font-mono text-xs font-semibold">
+              {t(readout.key, readout.values)}
+            </p>
+          )}
+          <Slider
+            min={DISCOUNT_TRACK_MIN}
+            max={trackMax}
+            step={DISCOUNT_STEP}
+            value={sliderValue}
+            aria-label={t("TOKEN.FORM.DISCOUNT.TITLE")}
+            onValueChange={(value) =>
+              props.onChange(
+                bandFromSlider(
+                  band,
+                  Array.isArray(value) ? value : [value],
+                  rangeMode,
+                ),
+              )
+            }
+            onValueCommitted={() =>
+              trackEvent("price_band_preset_select", {
+                band: discountLimitAnalyticsBand(band),
+              })
+            }
+          />
+          <div className="text-muted-foreground flex justify-between font-mono text-[10px]">
+            <span>{`${DISCOUNT_TRACK_MIN.toFixed(2)}x`}</span>
+            <span>{`${trackMax.toFixed(2)}x`}</span>
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <label className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+              <Switch
+                checked={rangeMode}
+                onCheckedChange={(checked) =>
+                  commit(toggleRangeMode(band, checked))
+                }
+              />
+              {t("TOKEN.FORM.DISCOUNT.RANGE_MODE")}
+            </label>
+            <label className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+              <Switch
+                checked={premium}
+                onCheckedChange={(checked) => {
+                  setPremiumOpen(checked);
+                  if (!checked) commit(clampToListPrice(band));
+                }}
+              />
+              {t("TOKEN.FORM.DISCOUNT.PREMIUM")}
+            </label>
+          </div>
+          {status &&
+            (status.blocked ? (
+              <p
+                role="alert"
+                className="flex items-start gap-1.5 rounded-[2px] bg-(--wm-warn-bg) px-2 py-1.5 text-[11px] text-(--wm-warn)"
+              >
+                <Icon
+                  name="triangle-alert"
+                  className="mt-0.5 size-3 shrink-0"
+                />
+                {t("TOKEN.FORM.DISCOUNT.NO_MATCH")}
+              </p>
+            ) : (
+              <p className="text-muted-foreground text-[11px]">
+                {t("TOKEN.FORM.DISCOUNT.MATCHES", { count: status.count })}
+              </p>
+            ))}
+        </div>
       )}
     </div>
   );
@@ -1028,9 +1023,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                           const cheapest = options.find((o) =>
                             entry.groups.includes(o.group),
                           );
-                          const bandCount = bandOn
-                            ? groupsInBand(options, entry.min, entry.max).length
-                            : 0;
+                          const bandCount = lanesInBand(options, entry).length;
                           return (
                             <CommandItem
                               key={model.model_name}

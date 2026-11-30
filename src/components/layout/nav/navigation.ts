@@ -123,8 +123,53 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
     iconName: "layout-dashboard",
     hidden: !authenticated,
   },
-  { name: "NAV.MODELS", href: "/models", iconName: "layers" },
-  { name: "NAV.RANKINGS", href: "/rankings", iconName: "chart-column-big" },
+  {
+    name: "NAV.MODELS",
+    href: "/models",
+    iconName: "layers",
+    submenu: [
+      {
+        name: "NAV.RANKINGS",
+        href: "/rankings",
+        iconName: "chart-column-big",
+      },
+      {
+        name: "MODELS.COMPARE.TITLE",
+        href: "/compare",
+        iconName: "arrow-left-right",
+      },
+    ],
+  },
+  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
+  { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
+  // Labelled Workspace; the route stays /chat for SEO and existing links.
+  { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
+  // Create: the workspace, the two public landing pages, and the image
+  // sessions page (/image keeps its own route and deep links).
+  {
+    name: "NAV.CREATE",
+    href: "/create",
+    iconName: "sparkles",
+    submenu: [
+      { name: "NAV.STUDIO", href: "/create", iconName: "sparkles" },
+      { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
+      { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
+      { name: "NAV.IMAGE", href: "/image", iconName: "layout-grid" },
+    ],
+  },
+  // Ecosystem: the MCP hub, Wanmo's own MCP server and the Skill Hub behind
+  // ONE bar slot. Three pages, one word in the bar, so the 1280px row stays
+  // on a single line (the bar holds at most nine items when signed in).
+  {
+    name: "NAV.ECOSYSTEM",
+    href: "/mcp",
+    iconName: "layers",
+    submenu: [
+      { name: "NAV.MCP", href: "/mcp", iconName: "server", exact: true },
+      { name: "NAV.WANMO_MCP", href: "/mcp/wanmo", iconName: "shield-check" },
+      { name: "NAV.SKILLS", href: "/skills", iconName: "book-open" },
+    ],
+  },
   {
     name: "NAV.MODEL_TESTER",
     href: "/ai-api-model-tester",
@@ -144,9 +189,6 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
       },
     ],
   },
-  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
-  { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
-  { name: "NAV.IMAGE", href: "/image", iconName: "image" },
   {
     name: "NAV.DOCS",
     href: "/docs/platform",

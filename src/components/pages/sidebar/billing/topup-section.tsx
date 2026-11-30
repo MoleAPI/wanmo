@@ -1,12 +1,23 @@
 "use client";
 
+import { TopUpQuoteDialog } from "@/components/elements/billing/topup-quote-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
+import { topUpMinimum } from "@/lib/api/payment-checkout";
+import type { TopUpInfoData } from "@/openapi";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { LantuPaymentDialog, LantuPaymentResume } from "./lantu-payment-dialog";
 
-// Mirrors Creem's custom_price bounds in the upstream handler; NowPayments shares them.
+// Mirrors Creem's custom_price bounds in the upstream handler.
 const CUSTOM_MIN = 1;
 const CUSTOM_MAX = 100000;
 // PayPal is the chargeback-prone rail: preset amounts only, capped (gateway enforces it too).
@@ -16,6 +27,7 @@ function CustomAmountField(props: {
   min?: number;
   max?: number;
   integer?: boolean;
+  quote?: boolean;
   chargedAmount?: (amount: number) => number;
   onPay: (amount: number) => void;
 }) {
@@ -28,7 +40,7 @@ function CustomAmountField(props: {
   const valid =
     value.trim() !== "" &&
     Number.isFinite(parsed) &&
-    (!props.integer || Number.isInteger(parsed)) &&
+    (!props.integer || Number.isSafeInteger(parsed)) &&
     parsed >= min &&
     parsed <= max;
 
@@ -40,7 +52,8 @@ function CustomAmountField(props: {
       <div className="flex min-w-0 flex-wrap items-center gap-3">
         <Input
           type="number"
-          inputMode="decimal"
+          inputMode={props.integer ? "numeric" : "decimal"}
+          aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
           min={min}
           max={max}
           step={props.integer ? "1" : "0.01"}
@@ -49,22 +62,28 @@ function CustomAmountField(props: {
           placeholder={Number.isInteger(min) ? String(min) : min.toFixed(2)}
           className="max-w-40"
         />
-        <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
-          {t("BILLING.TOPUP.ACTUAL_PAYMENT")}{" "}
-          <span className="text-foreground tabular-nums">
-            $
-            {valid
-              ? (props.chargedAmount?.(parsed) ?? parsed).toFixed(2)
-              : "0.00"}
+        {props.quote ? (
+          <span className="text-muted-foreground text-xs">
+            {t("BILLING.TOPUP.MIN_AMOUNT", { amount: min })}
           </span>
-        </span>
+        ) : (
+          <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
+            {t("BILLING.TOPUP.ACTUAL_PAYMENT")}{" "}
+            <span className="text-foreground tabular-nums">
+              $
+              {valid
+                ? (props.chargedAmount?.(parsed) ?? parsed).toFixed(2)
+                : "0.00"}
+            </span>
+          </span>
+        )}
         <Button
           size="sm"
           className="ml-auto"
           disabled={!valid || props.disabled}
           onClick={() => props.onPay(parsed)}
         >
-          {t("BILLING.TOPUP.PAY")}
+          {t(props.quote ? "BILLING.TOPUP.VIEW_QUOTE" : "BILLING.TOPUP.PAY")}
         </Button>
       </div>
     </div>
@@ -73,8 +92,7 @@ function CustomAmountField(props: {
 
 function TopUpTile(props: {
   price: number;
-  actual: number;
-  save?: number;
+  actual?: number;
   disabled: boolean;
   onPay: () => void;
 }) {
@@ -89,12 +107,9 @@ function TopUpTile(props: {
         ${props.price}
       </span>
       <span className="text-muted-foreground font-mono text-[10px]">
-        {t("BILLING.TOPUP.ACTUAL_PAYMENT")} ${props.actual.toFixed(2)}
-        {(props.save ?? 0) > 0 && (
-          <>
-            , {t("BILLING.TOPUP.SAVE")} ${props.save!.toFixed(2)}
-          </>
-        )}
+        {props.actual === undefined
+          ? t("BILLING.TOPUP.VIEW_QUOTE")
+          : `${t("BILLING.TOPUP.ACTUAL_PAYMENT")} $${props.actual.toFixed(2)}`}
       </span>
     </button>
   );
@@ -104,6 +119,16 @@ export function TopUpSection() {
   const t = useTranslations();
   const billing = useBillingActions();
   const topUpInfo = billing.topUpInfo;
+  const [localMethodType, setLocalMethodType] = useState<string | null>(null);
+  const localMethods: TopUpInfoData["pay_methods"] = [
+    ...(billing.enableLantu
+      ? [{ type: "lantu", name: t("BILLING.TOPUP.LANTU") }]
+      : []),
+    ...billing.epayMethods,
+  ];
+  const localMethod =
+    localMethods.find((method) => method.type === localMethodType) ??
+    localMethods[0];
 
   const amountOptions = topUpInfo?.amount_options ?? [];
   const creemProducts = topUpInfo?.creemProducts ?? [];
@@ -111,15 +136,6 @@ export function TopUpSection() {
     creemProducts
       .filter((p) => p.price > 0)
       .sort((a, b) => a.price - b.price)[0]?.productId ?? "";
-
-  if (
-    !billing.enableStripe &&
-    !billing.enableCreem &&
-    !billing.enableNowPayments &&
-    !billing.enablePayPal &&
-    !billing.enableDigistore
-  )
-    return null;
 
   const showCrypto =
     billing.paymentMethod === "crypto" && billing.enableNowPayments;
@@ -131,18 +147,27 @@ export function TopUpSection() {
 
   return (
     <div className="space-y-6">
+      <TopUpQuoteDialog billing={billing} />
+      {billing.lantuCheckout && (
+        <LantuPaymentDialog
+          tradeNo={billing.lantuCheckout.trade_no}
+          checkout={billing.lantuCheckout}
+          onClose={billing.closeLantuCheckout}
+        />
+      )}
+      <LantuPaymentResume />
       {showCard && billing.enableStripe && amountOptions.length > 0 && (
         <div className={grid}>
-          {amountOptions.map((amount) => (
-            <TopUpTile
-              key={amount}
-              price={amount}
-              actual={billing.discountedAmount(amount)}
-              save={billing.discountSavings(amount)}
-              disabled={billing.isTopUpMutating}
-              onPay={() => billing.payStripe(amount)}
-            />
-          ))}
+          {amountOptions
+            .filter((amount) => amount >= billing.stripeMin)
+            .map((amount) => (
+              <TopUpTile
+                key={amount}
+                price={amount}
+                disabled={billing.isTopUpMutating}
+                onPay={() => billing.payStripe(amount)}
+              />
+            ))}
         </div>
       )}
 
@@ -170,21 +195,27 @@ export function TopUpSection() {
       )}
 
       {showCrypto && (
-        <div className="space-y-3">
+        <div
+          className="space-y-3"
+          role="group"
+          aria-label={t("BILLING.PAYMENT_METHOD.CRYPTO")}
+        >
           <div className={grid}>
-            {amountOptions.map((amount) => (
-              <TopUpTile
-                key={amount}
-                price={amount}
-                actual={billing.discountedAmount(amount)}
-                save={billing.discountSavings(amount)}
-                disabled={billing.isTopUpMutating}
-                onPay={() => billing.payNowPayments(amount)}
-              />
-            ))}
+            {amountOptions
+              .filter((amount) => amount >= billing.nowPaymentsMin)
+              .map((amount) => (
+                <TopUpTile
+                  key={amount}
+                  price={amount}
+                  disabled={billing.isTopUpMutating}
+                  onPay={() => billing.payNowPayments(amount)}
+                />
+              ))}
           </div>
           <CustomAmountField
             integer
+            quote
+            min={billing.nowPaymentsMin}
             disabled={billing.isTopUpMutating}
             onPay={(amount) => billing.payNowPayments(amount)}
           />
@@ -223,6 +254,58 @@ export function TopUpSection() {
           <p className="text-muted-foreground font-mono text-[10px]">
             {t("BILLING.TOPUP.DIGISTORE_VAT")}
           </p>
+        </div>
+      )}
+      {localMethod && (
+        <div
+          className="space-y-3"
+          role="group"
+          aria-label={localMethod.name || localMethod.type}
+        >
+          {localMethods.length === 1 ? (
+            <p className="text-sm font-medium">
+              {localMethod.name || localMethod.type}
+            </p>
+          ) : (
+            <Select value={localMethod.type} onValueChange={setLocalMethodType}>
+              <SelectTrigger
+                aria-label={t("BILLING.PAYMENT_METHOD.LABEL")}
+                className="w-fit max-w-full"
+              >
+                <SelectValue>
+                  {localMethod.name || localMethod.type}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {localMethods.map((method) => (
+                  <SelectItem key={method.type} value={method.type}>
+                    {method.name || method.type}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          <CustomAmountField
+            key={localMethod.type}
+            integer
+            quote
+            min={
+              localMethod.type === "lantu"
+                ? billing.lantuMin
+                : topUpMinimum(topUpInfo?.min_topup, localMethod.min_topup)
+            }
+            max={Number.MAX_SAFE_INTEGER}
+            disabled={billing.isTopUpMutating}
+            onPay={(amount) => {
+              if (localMethod.type === "lantu") billing.payLantu(amount);
+              else
+                billing.payEpay(
+                  amount,
+                  localMethod.type,
+                  localMethod.price_currency || "CNY",
+                );
+            }}
+          />
         </div>
       )}
     </div>

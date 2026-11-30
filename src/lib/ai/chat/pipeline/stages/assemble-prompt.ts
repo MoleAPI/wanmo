@@ -18,6 +18,7 @@ import type { CharacterRow } from "@/lib/db/schema/rows";
 import { runStartTriggers } from "../../triggers/run-triggers";
 import type { AssemblerDeps } from "../deps";
 import { rollSummary } from "@/lib/ai/chat/prompt/rolling-summary";
+import { AGENT_PLANNER_PROMPT } from "@/lib/ai/chat/prompt/agent-planner";
 import {
   assembleForStream,
   assembleFromOverrides,
@@ -119,8 +120,12 @@ export async function assemblePrompt(
 
   const perchance = await applyPerchanceScripts(convCtx, messages, body);
 
+  // The planner rides in the system content, so role-transform still decides
+  // how each adapter receives it (stripSystemRole and friends run after).
+  // First in the list: it is constant, the blocks after it change per turn.
   const assemblySystem =
     [
+      deps.agentMode ? AGENT_PLANNER_PROMPT : undefined,
       memory.memoryBlock,
       memory.retrievalBlock,
       searchSystemMessage,

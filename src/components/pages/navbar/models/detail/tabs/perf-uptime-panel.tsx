@@ -36,7 +36,7 @@ export function PerfUptimePanel(props: { modelName: string; theme: Theme }) {
           type="button"
           onClick={() => setKey(k)}
           className={cn(
-            "px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase transition-colors",
+            "px-2 py-0.5 text-xs transition-colors",
             key === k
               ? "bg-foreground text-background"
               : "text-muted-foreground hover:text-foreground",

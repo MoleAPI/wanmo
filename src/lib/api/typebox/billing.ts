@@ -17,6 +17,30 @@ export const stripePayBody = t.Object({
   cancel_url: t.Optional(t.String()),
 });
 
+const topUpAmount = t.Integer({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER });
+const paymentMethod = t.String({ minLength: 1 });
+
+export const topUpQuoteBody = t.Object({ amount: topUpAmount });
+
+export const lantuPayBody = t.Object({
+  amount: topUpAmount,
+  client: t.Union([t.Literal("native"), t.Literal("h5")]),
+});
+
+export const lantuStatusQuery = t.Object({
+  trade_no: t.String({ minLength: 1, maxLength: 255 }),
+});
+
+export const epayPayBody = t.Object({
+  amount: topUpAmount,
+  payment_method: paymentMethod,
+});
+
+export const subscriptionEpayPayBody = t.Object({
+  plan_id: t.Integer({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER }),
+  payment_method: paymentMethod,
+});
+
 export const creemPayBody = t.Object({
   product_id: t.String(),
   payment_method: t.String(),

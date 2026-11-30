@@ -20,7 +20,7 @@ export async function GettingStartedContent() {
         <p>{k("P_OVERVIEW_1")}</p>
         <p>{k("P_OVERVIEW_2")}</p>
         <DocImage
-          src="/images/docs/chat-overview.webp"
+          src="/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_CHAT_OVERVIEW.svg"
           alt={k("ALT_OVERVIEW")}
           width={2550}
           height={1280}

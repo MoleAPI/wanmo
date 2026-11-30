@@ -1,6 +1,8 @@
 import { ContactForm } from "@/components/pages/legal/contact-form";
 import { Link } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { buildContactPageSchema } from "@/lib/seo/structured-data";
 import { getPageMetadata } from "@/lib/seo/metadata";
 import { serverLocale } from "@/lib/utils/server";
 import { getTranslations } from "next-intl/server";
@@ -10,9 +12,7 @@ export async function generateMetadata(props: {
 }) {
   const locale = await serverLocale(props);
   const t = await getTranslations({ locale });
-  // Only the Impressum links here; it exists for § 5 DDG, not for search.
   return getPageMetadata({
-    robots: false,
     locale,
     href: "/contact",
     title: t("CONTACT.META.TITLE", APP_VALUES),
@@ -21,10 +21,14 @@ export async function generateMetadata(props: {
   });
 }
 
-export default async function ContactPage() {
-  const t = await getTranslations();
+export default async function ContactPage(props: {
+  params: Promise<{ locale: string }>;
+}) {
+  const locale = await serverLocale(props);
+  const t = await getTranslations({ locale });
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
+      <JsonLd id="contact-jsonld" data={buildContactPageSchema(locale)} />
       <Link
         href="/impressum"
         className="text-muted-foreground hover:text-foreground mb-8 inline-block text-sm"

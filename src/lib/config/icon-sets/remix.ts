@@ -141,10 +141,11 @@ import { RiCloseCircleLine as i137 } from "@remixicon/react";
 import { RiErrorWarningLine as i138 } from "@remixicon/react";
 import { RiFileTextLine as i139 } from "@remixicon/react";
 import { RiSquareLine as i140 } from "@remixicon/react";
-import { RiWrenchLine as i141 } from "@remixicon/react";
-import { RiListUnordered as i142 } from "@remixicon/react";
-import { RiAddCircleLine as i143 } from "@remixicon/react";
-import { RiBankCardLine as i144 } from "@remixicon/react";
+import { RiRobot2Line as i141 } from "@remixicon/react";
+import { RiWrenchLine as i142 } from "@remixicon/react";
+import { RiListUnordered as i143 } from "@remixicon/react";
+import { RiAddCircleLine as i144 } from "@remixicon/react";
+import { RiBankCardLine as i145 } from "@remixicon/react";
 
 export const ICONS: Record<string, IconComponent> = {
   "arrow-down": i0,
@@ -288,8 +289,9 @@ export const ICONS: Record<string, IconComponent> = {
   "alert-circle": i138,
   "file-text": i139,
   "square": i140,
-  "wrench": i141,
-  "list": i142,
-  "plus-circle": i143,
-  "credit-card": i144,
+  "bot": i141,
+  "wrench": i142,
+  "list": i143,
+  "plus-circle": i144,
+  "credit-card": i145,
 };

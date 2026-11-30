@@ -2387,6 +2387,19 @@ export const ICON_MAP: Record<string, IconEntry> = {
     iconoir: () =>
       import("iconoir-react/regular").then((m) => ({ default: m.Square })),
   },
+  bot: {
+    lucide: () => import("lucide-react/dist/esm/icons/bot.mjs"),
+    tabler: () => import("@tabler/icons-react/dist/esm/icons/IconRobot.mjs"),
+    phosphor: () =>
+      import("@phosphor-icons/react/dist/ssr/Robot").then((m) => ({
+        default: m.Robot,
+      })),
+    heroicons: () => import("@heroicons/react/24/outline/CpuChipIcon"),
+    remix: () =>
+      import("@remixicon/react").then((m) => ({
+        default: m.RiRobot2Line,
+      })),
+  },
   wrench: {
     lucide: () => import("lucide-react/dist/esm/icons/wrench.mjs"),
     tabler: () => import("@tabler/icons-react/dist/esm/icons/IconTool.mjs"),

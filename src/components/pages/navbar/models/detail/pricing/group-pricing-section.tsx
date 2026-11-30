@@ -72,7 +72,7 @@ export function GroupPricingSection(props: {
         className="hover:bg-muted/30 flex w-full items-center gap-2 px-4 py-2.5 transition-colors"
       >
         <Icon name="layers" className={cn("h-3.5 w-3.5", props.theme.text)} />
-        <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+        <span className="text-muted-foreground text-sm">
           {hasGrid
             ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
             : t("MODELS.DETAIL.GROUP_PRICING")}
@@ -114,7 +114,7 @@ export function GroupPricingSection(props: {
                   ? [
                       <>
                         {formatPrice(fixedPrice * ratio)}
-                        <span className="text-muted-foreground ml-1 text-[10px] font-normal">
+                        <span className="text-muted-foreground ml-1 text-xs font-normal">
                           <FixedPriceUnit model={model} />
                         </span>
                       </>,
@@ -183,7 +183,7 @@ function GroupHealthInline(props: { health: GroupHealth | undefined }) {
   const t = useTranslations();
   if (!props.health) return null;
   return (
-    <span className="text-muted-foreground font-mono text-[10px]">
+    <span className="text-muted-foreground font-mono text-xs">
       {props.health.ttftMs > 0 &&
         `${t("MODELS.DETAIL.PERF_TTFT")} ${formatLatency(props.health.ttftMs)}, `}
       {t("MODELS.DETAIL.PERF_SUCCESS")} {formatPct(props.health.successRate)}
@@ -289,12 +289,12 @@ function GroupGrid(props: {
       {props.entries.map((ge) => (
         <div key={ge.group}>
           <div className="mb-2 flex items-center gap-2">
-            <span className={cn("font-mono text-[11px]", props.theme.text)}>
+            <span className={cn("font-mono text-sm", props.theme.text)}>
               {ge.group}
             </span>
             <GroupDataPolicyBadges policy={props.providers[ge.group]} />
             <CopyButton text={ge.group} iconSize="h-3 w-3" />
-            <span className="text-muted-foreground font-mono text-[10px]">
+            <span className="text-muted-foreground font-mono text-xs">
               {ge.ratio}x
             </span>
             <GroupHealthInline health={props.health.get(ge.group)} />
