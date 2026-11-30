@@ -580,9 +580,8 @@
       "UNKNOWN": "このプロバイダーのデータ保護情報はありません"
     },
     "MARKET": {
-      "H1": "AI Model Marketplace — {count}+ Model APIs",
-      "H1_NO_COUNT": "AI Model Marketplace",
-      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
+      "H1": "AIモデルライブラリ",
+      "SR_SUMMARY": "1つのAPIキーでLLM・画像・動画・音声モデルを利用でき、モデルごとにリアルタイム価格を1つ表示します。",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",

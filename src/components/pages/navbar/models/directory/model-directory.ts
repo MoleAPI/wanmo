@@ -112,10 +112,3 @@ export function buildModelDirectory<T extends DirectoryModel>(
 
   return { families, popular };
 }
-
-/** "{count}+" in the H1: whole tens from 20 up, so it stays true as the
- *  catalog shifts by a model or two. */
-export function marketplaceCount(total: number): number {
-  if (total < 20) return total;
-  return Math.floor(total / 10) * 10;
-}

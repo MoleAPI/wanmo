@@ -8,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { showFreeSurfaces } from "@/lib/api/pricing";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
-import { marketplaceCount } from "../directory/model-directory";
 import { SortFilter } from "../filters/sort-filter";
 import { ViewModeToggle } from "../filters/view-mode-toggle";
 
@@ -133,20 +132,16 @@ export function ModelsToolbar(props: {
   onReset: () => void;
 }) {
   const t = useTranslations();
-  const total = useModelsFilter().models.length;
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2">
-      <div className="mr-2 basis-full @5xl:basis-auto">
-        <h1 className="text-lg font-semibold tracking-tight sm:text-xl">
-          {total > 0
-            ? t("MODELS.MARKET.H1", { count: marketplaceCount(total) })
-            : t("MODELS.MARKET.H1_NO_COUNT")}
-        </h1>
-        <p className="text-muted-foreground mt-0.5 text-xs sm:text-sm">
-          {t("MODELS.MARKET.SUBTITLE")}
-        </p>
-      </div>
-      <div className="ml-auto flex flex-1 items-center justify-end gap-2">
+      {/* v2.6 item 2: one short title on the controls' row (the row wraps
+          only when a long locale cannot fit beside them), and one
+          screen-reader sentence that says what the meta description says. */}
+      <h1 className="mr-2 shrink-0 text-lg font-semibold tracking-tight whitespace-nowrap sm:text-xl">
+        {t("MODELS.MARKET.H1")}
+      </h1>
+      <p className="sr-only">{t("MODELS.MARKET.SR_SUMMARY")}</p>
+      <div className="ml-auto flex min-w-fit flex-1 items-center justify-end gap-2">
         {props.showReset && (
           <ResetFiltersButton
             activeFilterCount={props.activeFilterCount}

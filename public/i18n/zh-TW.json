@@ -580,9 +580,8 @@
       "UNKNOWN": "目前沒有此供應商的資料保護資訊"
     },
     "MARKET": {
-      "H1": "AI 模型市集 — {count}+ 個模型 API",
-      "H1_NO_COUNT": "AI 模型市集",
-      "SUBTITLE": "一組 API 金鑰呼叫 LLM、圖像、影片和音訊模型，每個模型一個即時公開價。",
+      "H1": "AI 模型庫",
+      "SR_SUMMARY": "一組 API 金鑰接入大型語言、圖像、影片與音訊模型，每款模型一個即時透明公開價。",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "圖像 API",
       "CHIP_VIDEO": "影片 API",

@@ -178,7 +178,6 @@ describe("v2.5 item 3: declarative shell registry", () => {
   test("globals.css reads the backdrop switches instead of hard-coding a mode", () => {
     expect(css).toContain("display: var(--mx-rain-display, none);");
     expect(css).toContain("display: var(--mx-ribbons-display, none);");
-    expect(css).toContain("var(--mx-ribbons-drift-front, 22s)");
-    expect(css).toContain("var(--mx-ribbons-sheen, 18s)");
+    expect(css).toContain("opacity: var(--mx-ribbons-opacity, 0.76);");
   });
 });

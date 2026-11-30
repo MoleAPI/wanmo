@@ -580,9 +580,8 @@
       "UNKNOWN": "Không có thông tin bảo vệ dữ liệu cho nhà cung cấp này"
     },
     "MARKET": {
-      "H1": "AI Model Marketplace — {count}+ Model APIs",
-      "H1_NO_COUNT": "AI Model Marketplace",
-      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
+      "H1": "Thư viện mô hình AI",
+      "SR_SUMMARY": "Một khóa API cho các mô hình LLM, hình ảnh, video và âm thanh, với một mức giá trực tiếp cho mỗi mô hình.",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",

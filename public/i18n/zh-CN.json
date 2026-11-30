@@ -580,9 +580,8 @@
       "UNKNOWN": "暂无该提供商的数据保护信息"
     },
     "MARKET": {
-      "H1": "AI 模型市场 — {count}+ 个模型 API",
-      "H1_NO_COUNT": "AI 模型市场",
-      "SUBTITLE": "一个 API 密钥调用 LLM、图像、视频和音频模型，每个模型一个实时公开价。",
+      "H1": "AI 模型库",
+      "SR_SUMMARY": "一个 API Key 接入大语言、图像、视频与音频模型，每款模型一个实时透明公开价。",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "图像 API",
       "CHIP_VIDEO": "视频 API",

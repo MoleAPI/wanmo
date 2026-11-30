@@ -580,9 +580,8 @@
       "UNKNOWN": "لا تتوفر معلومات عن حماية البيانات لهذا المزوّد"
     },
     "MARKET": {
-      "H1": "AI Model Marketplace — {count}+ Model APIs",
-      "H1_NO_COUNT": "AI Model Marketplace",
-      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
+      "H1": "مكتبة نماذج الذكاء الاصطناعي",
+      "SR_SUMMARY": "مفتاح API واحد لنماذج اللغة والصور والفيديو والصوت، مع سعر مباشر واحد لكل نموذج.",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",

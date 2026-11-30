@@ -724,113 +724,21 @@ html.dark .wanmo-wordmark-mo {
   opacity: var(--mx-rain);
 }
 
-/* Metallic ribbons (v2.4 §12, v2.5 item 3): blue, ice-silver and
-   champagne-gold ribbons on an ice-white field with no dark pixel, shown in
-   every mode whose registry backdrop is "ribbons" (light;
-   --mx-ribbons-display, timings and opacity from shell-themes.ts).
-   Multiply over #f7faff keeps the field white and the feathered mask melts
-   the raster's edges into the page, so no rectangle ever shows.
-
-   Flow, GPU composited only (transform and opacity, nothing repaints): a
-   front layer and a mirrored back layer drift against each other on
-   different cycles, and a soft specular band sweeps across. Both layers
-   bleed 6% past the viewport and never scale below 1.1, so the largest
-   drift (1.6%) can never pull an edge into view. Still for reduced motion
-   (bottom of this file). */
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons {
+/* Silk ribbons (v2.6 item 3): live vector strands on a transparent canvas
+   over the ice-white page, so there is no raster to blur at 4K and no dark
+   pixel behind the content. Shown in every mode whose registry backdrop is
+   "ribbons" (light; --mx-ribbons-display and opacity from shell-themes.ts)
+   and faded in once the first frame is drawn. Colours, strand counts and
+   motion live in the registry and light-ribbons-canvas.tsx, not here. */
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-canvas {
   display: var(--mx-ribbons-display, none);
-  opacity: var(--mx-ribbons-opacity, 0.76);
-  mix-blend-mode: multiply;
-  isolation: isolate;
-  -webkit-mask-image: radial-gradient(
-    ellipse 78% 72% at 56% 46%,
-    #000 52%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 78% 72% at 56% 46%,
-    #000 52%,
-    transparent 100%
-  );
-}
-
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-layer {
-  position: absolute;
-  inset: -6%;
-  display: block;
-  will-change: transform;
-  backface-visibility: hidden;
+  opacity: 0;
+  transition: opacity 1.4s ease-out;
 }
 
 :is(.wanmo-shell, .wanmo-matrix-home)
-  .matrix-ribbons-layer[data-layer="front"] {
-  transform-origin: 60% 45%;
-  animation: wm-ribbon-drift-front var(--mx-ribbons-drift-front, 22s)
-    ease-in-out infinite alternate;
-}
-
-/* The back layer is the same raster mirrored and fainter, so its ribbons
-   cross the front ones and the two read as one slowly weaving field. */
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-layer[data-layer="back"] {
-  opacity: 0.3;
-  transform-origin: 40% 55%;
-  animation: wm-ribbon-drift-back var(--mx-ribbons-drift-back, 26s) ease-in-out
-    infinite alternate;
-}
-
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-sheen {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-sheen::before {
-  content: "";
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  left: 0;
-  width: 60%;
-  background-image: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgb(255 255 255 / 0) 30%,
-    rgb(255 255 255 / 0.55) 50%,
-    rgb(255 255 255 / 0) 70%,
-    transparent 100%
-  );
-  mix-blend-mode: screen;
-  will-change: transform;
-  animation: wm-ribbon-sheen var(--mx-ribbons-sheen, 18s) ease-in-out infinite;
-}
-
-@keyframes wm-ribbon-drift-front {
-  from {
-    transform: translate3d(-1.2%, -0.8%, 0) scale(1.1);
-  }
-  to {
-    transform: translate3d(1.6%, 1%, 0) scale(1.14);
-  }
-}
-
-@keyframes wm-ribbon-drift-back {
-  from {
-    transform: translate3d(1.4%, 0.9%, 0) scale(1.16) scaleX(-1);
-  }
-  to {
-    transform: translate3d(-1.6%, -1.2%, 0) scale(1.1) scaleX(-1);
-  }
-}
-
-/* One sweep left to right, then a long rest off-field before the next. */
-@keyframes wm-ribbon-sheen {
-  0% {
-    transform: translate3d(-110%, 0, 0);
-  }
-  55%,
-  100% {
-    transform: translate3d(190%, 0, 0);
-  }
+  .matrix-ribbons-canvas[data-ready="true"] {
+  opacity: var(--mx-ribbons-opacity, 0.76);
 }
 
 /* Light: a page-colour wash toward the upper left keeps the H1 and subtitle
@@ -1423,25 +1331,11 @@ html.dark .wanmo-wordmark-mo {
     animation: none;
     visibility: hidden;
   }
+  /* The ribbons canvas draws one still frame itself (ribbonRunMode). */
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas,
+  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-canvas,
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
-  }
-  /* Ribbons hold still: both layers at rest, no sweep (v2.5 item 3). */
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-layer {
-    animation: none;
-    will-change: auto;
-  }
-  :is(.wanmo-shell, .wanmo-matrix-home)
-    .matrix-ribbons-layer[data-layer="front"] {
-    transform: scale(1.1);
-  }
-  :is(.wanmo-shell, .wanmo-matrix-home)
-    .matrix-ribbons-layer[data-layer="back"] {
-    transform: scale(1.1) scaleX(-1);
-  }
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-sheen {
-    display: none;
   }
   :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
     animation: none;

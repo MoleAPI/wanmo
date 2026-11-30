@@ -580,9 +580,8 @@
       "UNKNOWN": "Tidak ada informasi perlindungan data untuk penyedia ini"
     },
     "MARKET": {
-      "H1": "AI Model Marketplace — {count}+ Model APIs",
-      "H1_NO_COUNT": "AI Model Marketplace",
-      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
+      "H1": "Perpustakaan Model AI",
+      "SR_SUMMARY": "Satu kunci API untuk model LLM, gambar, video, dan audio, dengan satu harga langsung per model.",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",

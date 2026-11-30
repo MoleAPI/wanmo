@@ -580,9 +580,8 @@
       "UNKNOWN": "이 제공업체의 데이터 보호 정보가 없습니다"
     },
     "MARKET": {
-      "H1": "AI Model Marketplace — {count}+ Model APIs",
-      "H1_NO_COUNT": "AI Model Marketplace",
-      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
+      "H1": "AI 모델 라이브러리",
+      "SR_SUMMARY": "API 키 하나로 LLM, 이미지, 비디오, 오디오 모델을 사용하며, 모델마다 실시간 가격은 하나입니다.",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",

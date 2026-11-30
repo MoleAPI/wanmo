@@ -580,9 +580,8 @@
       "UNKNOWN": "Bu sağlayıcı için veri koruma bilgisi yok"
     },
     "MARKET": {
-      "H1": "AI Model Marketplace — {count}+ Model APIs",
-      "H1_NO_COUNT": "AI Model Marketplace",
-      "SUBTITLE": "One API key for LLM, image, video and audio models, with one live price per model.",
+      "H1": "Yapay Zeka Model Kütüphanesi",
+      "SR_SUMMARY": "LLM, görsel, video ve ses modelleri için tek API anahtarı; her model için tek bir canlı fiyat.",
       "CHIP_LLM": "LLM API",
       "CHIP_IMAGE": "Image API",
       "CHIP_VIDEO": "Video API",

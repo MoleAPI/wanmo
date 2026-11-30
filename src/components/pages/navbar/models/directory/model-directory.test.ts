@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildModelDirectory, marketplaceCount } from "./model-directory";
+import { buildModelDirectory } from "./model-directory";
 
 const row = (
   model_name: string,
@@ -40,10 +40,5 @@ describe("models directory", () => {
       "claude-x",
       "glm-5",
     ]);
-  });
-
-  test("H1 count rounds down to whole tens", () => {
-    expect(marketplaceCount(7)).toBe(7);
-    expect(marketplaceCount(347)).toBe(340);
   });
 });

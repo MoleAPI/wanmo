@@ -22,7 +22,7 @@ export async function HeroSection() {
   const rotate = rotateWords(t("HOME.HERO.TITLE_ROTATE"));
 
   return (
-    <section className="relative z-10 mx-auto max-w-[1200px] overflow-x-clip px-5 pt-12 pb-12 lg:px-10 lg:pt-20 lg:pb-16">
+    <section className="relative z-10 mx-auto max-w-[1200px] overflow-x-clip px-5 pt-24 pb-12 sm:pt-28 lg:px-10 lg:pt-32 lg:pb-16 xl:pt-36">
       {/* Spec v2.4: left 7fr (the two-line display H1 with its rotating
           second line, subtitle with the product slot, the one-line tagline,
           three CTAs, three counts), right 5fr (the live card with the receipt

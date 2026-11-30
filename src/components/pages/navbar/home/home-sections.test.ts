@@ -39,11 +39,11 @@ describe("home section order", () => {
     const positions = order.map((tag) => home.indexOf(tag));
     for (const pos of positions) expect(pos).toBeGreaterThan(-1);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-    // Every top-level section tag is one of the seven (the backdrop canvas
-    // is not a section).
+    // Every top-level section tag is one of the seven (the backdrop
+    // canvases are not sections).
     const sections = [...home.matchAll(/<([A-Z]\w+) \/>/g)]
       .map((m) => m[1])
-      .filter((name) => name !== "MatrixRainCanvasLazy");
+      .filter((name) => !name?.endsWith("CanvasLazy"));
     expect(sections).toEqual(order.map((tag) => tag.slice(1, -3)));
   });
 

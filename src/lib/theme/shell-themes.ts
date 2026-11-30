@@ -10,8 +10,9 @@ import { t, type Static } from "elysia";
  * Emitted as CSS variables by `buildShellCss` below into the root layout's
  * `<style id="shell-theme">` (build-css.ts stays the user-theme emitter; it
  * pulls next/font, which this registry and its tests must not). globals.css only READS them (the
- * derived `--wm-*` / `--mx-*` tints and every backdrop rule). The rain canvas
- * reads `shellBackdrop()` to decide whether to start at all.
+ * derived `--wm-*` / `--mx-*` tints and every backdrop rule). Each backdrop
+ * canvas reads `shellBackdrop()` to decide whether to start at all, and the
+ * ribbons canvas takes its whole configuration from it.
  *
  * One light/dark pair, toggled by the `.dark` class. There is deliberately no
  * runtime palette picker; that switcher was removed in v2.3.
@@ -26,17 +27,56 @@ export const shellBackdropKind = t.Union([
 ]);
 export type ShellBackdropKind = Static<typeof shellBackdropKind>;
 
+/** One stop of the ribbons' scroll journey (home, top to bottom). */
+export type RibbonCheckpoint = {
+  /** Normalized scroll progress of this stop, 0 (top) to 1 (page end). */
+  at: number;
+  /** Strand body colour. */
+  primary: string;
+  /** Luminous highlight in the middle of the arc. */
+  highlight: string;
+  /** Warm specular crossover right after the highlight. */
+  specular: string;
+  /** Where the bundles meet, as viewport fractions [x, y]. */
+  focus: readonly [x: number, y: number];
+};
+
+export type RibbonsBackdrop = {
+  /** Vector silk ribbons drawn live on a transparent canvas
+   *  (light-ribbons-canvas.tsx). Every knob of the look is here. */
+  kind: "ribbons";
+  /** Canvas opacity once drawn, `--mx-ribbons-opacity`. */
+  opacity: number;
+  /** Intersecting ribbon bundles; compact is < 768px or a low-power device. */
+  bundles: { desktop: number; compact: number };
+  /** Strands per bundle, [fewest, most], spread across the bundles. */
+  strands: {
+    desktop: readonly [min: number, max: number];
+    compact: readonly [min: number, max: number];
+  };
+  /** Strand stroke width in CSS px, [thinnest, thickest]. */
+  strandWidth: readonly [min: number, max: number];
+  /** Strand alpha, [faintest, brightest], before `opacity`. The ceiling
+   *  keeps ink over a single strand at 7:1 or better (test-enforced). */
+  strandAlpha: readonly [min: number, max: number];
+  /** Ambient flow, radians of wave phase per second. */
+  speed: number;
+  /** Wave height as a fraction of the viewport height. */
+  amplitude: number;
+  /** Bundle thickness at its widest, as a fraction of the viewport height. */
+  spread: number;
+  /** Light dust motes drifting along the bundles (halved when compact). */
+  dust: number;
+  /** Per-frame easing (at 60 fps) toward the scroll target. */
+  damping: number;
+  /** Most extra phase speed a fast scroll may add, radians per second. */
+  scrollNudge: number;
+  /** Colour and focus stops, ascending by `at`, first 0 and last 1. */
+  checkpoints: readonly RibbonCheckpoint[];
+};
+
 export type ShellBackdrop =
-  | {
-      /** Metallic ribbons raster, two counter-drifting layers and a sheen. */
-      kind: "ribbons";
-      /** Peak opacity of the ribbon group over the page. */
-      opacity: number;
-      /** Drift cycle of the front and the mirrored back layer, seconds. */
-      driftSeconds: readonly [front: number, back: number];
-      /** One specular sweep across the field, seconds. */
-      sheenSeconds: number;
-    }
+  | RibbonsBackdrop
   | {
       /** Matrix rain canvas (matrix-rain-canvas.tsx). */
       kind: "rain";
@@ -57,17 +97,10 @@ export type ShellTheme = {
   backdrop: ShellBackdrop;
 };
 
-/** The ribbons raster, shared by every mode that uses the ribbons backdrop. */
-export const RIBBONS_ASSET = {
-  avif: "/images/home/light-metallic-ribbons.avif",
-  webp: "/images/home/light-metallic-ribbons.webp",
-  width: 1376,
-  height: 768,
-};
-
 export const SHELL_THEMES: Record<ShellMode, ShellTheme> = {
-  // Modular Wan blue on ice white, with flowing metallic ribbons (v2.4 §12,
-  // v2.5 item 3). No rain in light.
+  // Modular Wan blue on ice white, with live vector silk ribbons whose hue
+  // and focus follow the scroll (v2.6 item 3). No rain in light, and never a
+  // dark pixel: the canvas is transparent over `background`.
   light: {
     radius: "0px",
     background: "#f7faff",
@@ -77,8 +110,51 @@ export const SHELL_THEMES: Record<ShellMode, ShellTheme> = {
     backdrop: {
       kind: "ribbons",
       opacity: 0.76,
-      driftSeconds: [22, 26],
-      sheenSeconds: 18,
+      bundles: { desktop: 4, compact: 3 },
+      strands: { desktop: [18, 26], compact: [10, 14] },
+      strandWidth: [0.75, 1.65],
+      strandAlpha: [0.18, 0.62],
+      speed: 0.16,
+      amplitude: 0.075,
+      spread: 0.085,
+      dust: 28,
+      damping: 0.06,
+      scrollNudge: 0.9,
+      // The focus travels upper right, mid left, lower right.
+      checkpoints: [
+        // Hero.
+        {
+          at: 0,
+          primary: "#005efa",
+          highlight: "#38bdf8",
+          specular: "#d9a441",
+          focus: [0.78, 0.26],
+        },
+        // Model gallery.
+        {
+          at: 0.33,
+          primary: "#2563eb",
+          highlight: "#6366f1",
+          specular: "#93c5fd",
+          focus: [0.4, 0.44],
+        },
+        // Clients and workspace.
+        {
+          at: 0.66,
+          primary: "#0284c7",
+          highlight: "#0d9488",
+          specular: "#cbd5e1",
+          focus: [0.3, 0.58],
+        },
+        // Quickstart, FAQ, CTA.
+        {
+          at: 1,
+          primary: "#1d4ed8",
+          highlight: "#005efa",
+          specular: "#c8964b",
+          focus: [0.74, 0.76],
+        },
+      ],
     },
   },
   // Matrix phosphor green on obsidian. The rain reads at first glance
@@ -111,7 +187,7 @@ export function shellUsesBackdrop(kind: ShellBackdropKind): boolean {
  * The CSS variables one mode sets, names without the leading `--` (the
  * emitter adds it, like every other theme token). Backdrop layers are switched with
  * `--mx-ribbons-display` / `--mx-rain-display` (read by globals.css), so a
- * hidden layer is `display: none` and its lazy image is never fetched.
+ * hidden layer is `display: none` and its canvas never starts a loop.
  */
 export function shellThemeVars(theme: ShellTheme): Record<string, string> {
   const { backdrop } = theme;
@@ -127,9 +203,6 @@ export function shellThemeVars(theme: ShellTheme): Record<string, string> {
     "mx-rain": backdrop.kind === "rain" ? String(backdrop.opacity) : "0",
     ...(backdrop.kind === "ribbons" && {
       "mx-ribbons-opacity": String(backdrop.opacity),
-      "mx-ribbons-drift-front": `${backdrop.driftSeconds[0]}s`,
-      "mx-ribbons-drift-back": `${backdrop.driftSeconds[1]}s`,
-      "mx-ribbons-sheen": `${backdrop.sheenSeconds}s`,
     }),
   };
 }
