@@ -31,11 +31,11 @@ export type ShellBackdropKind = Static<typeof shellBackdropKind>;
 export type RibbonCheckpoint = {
   /** Normalized scroll progress of this stop, 0 (top) to 1 (page end). */
   at: number;
-  /** Strand body colour. */
+  /** First silk hue: the brand-blue family, the body of most bundles. */
   primary: string;
-  /** Luminous highlight in the middle of the arc. */
+  /** Second silk hue, the metallic counterpoint (gold, rose-gold, mint). */
   highlight: string;
-  /** Warm specular crossover right after the highlight. */
+  /** Third silk hue, the pale glint (lilac, ice silver, pale gold, sky). */
   specular: string;
   /** Where the bundles meet, as viewport fractions [x, y]. */
   focus: readonly [x: number, y: number];
@@ -45,20 +45,42 @@ export type RibbonsBackdrop = {
   /** Vector silk ribbons drawn live on a transparent canvas
    *  (light-ribbons-canvas.tsx). Every knob of the look is here. */
   kind: "ribbons";
-  /** Canvas opacity once drawn, `--mx-ribbons-opacity`. */
+  /** Canvas opacity once drawn, `--mx-ribbons-opacity`. This is the contrast
+   *  budget of the whole field: layers stack, the canvas opacity caps them. */
   opacity: number;
   /** Intersecting ribbon bundles; compact is < 768px or a low-power device. */
   bundles: { desktop: number; compact: number };
-  /** Strands per bundle, [fewest, most], spread across the bundles. */
+  /**
+   * Layer 1, the silk body: translucent bands filled under each bundle so it
+   * reads as sheer cloth, not loose wires. `scales` are the band half-widths
+   * in bundle half-widths, widest first (the stack is the soft edge), and
+   * `alpha` is one band's alpha before `opacity`.
+   */
+  halo: { scales: readonly number[]; alpha: number };
+  /** Layer 2, fibres per bundle, [fewest, most], spread across the bundles. */
   strands: {
     desktop: readonly [min: number, max: number];
     compact: readonly [min: number, max: number];
   };
-  /** Strand stroke width in CSS px, [thinnest, thickest]. */
+  /** Fibre stroke width in CSS px, [thinnest, thickest]. */
   strandWidth: readonly [min: number, max: number];
-  /** Strand alpha, [faintest, brightest], before `opacity`. The ceiling
-   *  keeps ink over a single strand at 7:1 or better (test-enforced). */
+  /** Fibre alpha, [faintest, brightest], before `opacity`. */
   strandAlpha: readonly [min: number, max: number];
+  /** How far a fibre wanders off its lane, as a fraction of the viewport
+   *  height: each fibre's own small wave, so neighbours never run parallel. */
+  microPhase: number;
+  /**
+   * Layer 3, the specular ridge: near-white strokes along `lanes` (-1 to 1
+   * across the bundle), added with the `lighter` operation so they can only
+   * brighten. `span` is the half-length of the lit window along the arc.
+   */
+  crest: {
+    color: string;
+    lanes: readonly number[];
+    width: number;
+    alpha: number;
+    span: number;
+  };
   /** Ambient flow, radians of wave phase per second. */
   speed: number;
   /** Wave height as a fraction of the viewport height. */
@@ -98,9 +120,11 @@ export type ShellTheme = {
 };
 
 export const SHELL_THEMES: Record<ShellMode, ShellTheme> = {
-  // Modular Wan blue on ice white, with live vector silk ribbons whose hue
-  // and focus follow the scroll (v2.6 item 3). No rain in light, and never a
-  // dark pixel: the canvas is transparent over `background`.
+  // Modular Wan blue on ice white, with live vector silk ribbons whose hues
+  // and focus follow the scroll (v2.6 item 3). Wave-4 1.1 draws each bundle
+  // in three layers: a sheer body, the fibres, a specular ridge. No rain in
+  // light, and never a dark pixel: the canvas is transparent over
+  // `background`.
   light: {
     radius: "0px",
     background: "#f7faff",
@@ -109,11 +133,23 @@ export const SHELL_THEMES: Record<ShellMode, ShellTheme> = {
     accentForeground: "#ffffff",
     backdrop: {
       kind: "ribbons",
-      opacity: 0.76,
+      // Low on purpose: at this opacity even a fully opaque stack of the
+      // darkest hue keeps ink at 7:1, so no pixel of any frame can go dark
+      // (test-enforced). The layer alphas below are sized against it.
+      opacity: 0.48,
       bundles: { desktop: 4, compact: 3 },
-      strands: { desktop: [18, 26], compact: [10, 14] },
-      strandWidth: [0.75, 1.65],
-      strandAlpha: [0.18, 0.62],
+      halo: { scales: [1.8, 1.5, 1.2, 0.9, 0.55], alpha: 0.085 },
+      strands: { desktop: [14, 18], compact: [9, 12] },
+      strandWidth: [0.65, 1.5],
+      strandAlpha: [0.24, 0.76],
+      microPhase: 0.0022,
+      crest: {
+        color: "#fff8ea",
+        lanes: [-0.42, 0.18, 0.66],
+        width: 1.15,
+        alpha: 0.9,
+        span: 0.2,
+      },
       speed: 0.16,
       amplitude: 0.075,
       spread: 0.085,
@@ -122,36 +158,36 @@ export const SHELL_THEMES: Record<ShellMode, ShellTheme> = {
       scrollNudge: 0.9,
       // The focus travels upper right, mid left, lower right.
       checkpoints: [
-        // Hero.
+        // Hero: electric blue, champagne gold, pale lilac.
         {
           at: 0,
           primary: "#005efa",
-          highlight: "#38bdf8",
-          specular: "#d9a441",
+          highlight: "#d9a441",
+          specular: "#a78bfa",
           focus: [0.78, 0.26],
         },
-        // Model gallery.
+        // Model gallery: cobalt, coral rose-gold, ice silver.
         {
           at: 0.33,
           primary: "#2563eb",
-          highlight: "#6366f1",
+          highlight: "#e07a9a",
           specular: "#93c5fd",
           focus: [0.4, 0.44],
         },
-        // Clients and workspace.
+        // Clients and workspace: gulf cyan, emerald mint, pale gold.
         {
           at: 0.66,
           primary: "#0284c7",
           highlight: "#0d9488",
-          specular: "#cbd5e1",
+          specular: "#e2c07d",
           focus: [0.3, 0.58],
         },
-        // Quickstart, FAQ, CTA.
+        // Quickstart, FAQ, CTA: royal indigo, rose champagne, luminous sky.
         {
           at: 1,
           primary: "#1d4ed8",
-          highlight: "#005efa",
-          specular: "#c8964b",
+          highlight: "#c8964b",
+          specular: "#38bdf8",
           focus: [0.74, 0.76],
         },
       ],

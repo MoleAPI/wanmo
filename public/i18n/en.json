@@ -57,7 +57,13 @@
       "SUBTITLE": "Frontier text flagships and popular video and image models, at the price you pay today.",
       "BROWSE_ALL": "Browse all {modelCount}+ models",
       "BROWSE_ALL_COLD": "Browse all models",
-      "SAVE": "Save {pct}%",
+      "VS_OFFICIAL": "vs official price",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / img",
+        "CALL": "{amount} / call",
+        "SECOND": "{amount} / s"
+      },
       "ROW_TEXT": "Frontier text models",
       "ROW_MEDIA": "Video and image models",
       "PREV": "Previous models",

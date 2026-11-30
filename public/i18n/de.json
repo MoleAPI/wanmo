@@ -57,7 +57,13 @@
       "SUBTITLE": "Text-Flaggschiffe und gefragte Video- und Bildmodelle, zum Preis, den du heute zahlst.",
       "BROWSE_ALL": "Alle {modelCount}+ Modelle ansehen",
       "BROWSE_ALL_COLD": "Alle Modelle ansehen",
-      "SAVE": "{pct}% sparen",
+      "VS_OFFICIAL": "ggü. offiziellem Preis",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / Bild",
+        "CALL": "{amount} / Aufruf",
+        "SECOND": "{amount} / s"
+      },
       "ROW_TEXT": "Text-Spitzenmodelle",
       "ROW_MEDIA": "Video- und Bildmodelle",
       "PREV": "Vorherige Modelle",

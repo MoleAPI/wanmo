@@ -57,7 +57,13 @@
       "SUBTITLE": "Modelos de texto insignia y modelos de video e imagen populares, al precio que pagas hoy.",
       "BROWSE_ALL": "Ver los {modelCount}+ modelos",
       "BROWSE_ALL_COLD": "Ver todos los modelos",
-      "SAVE": "Ahorra {pct}%",
+      "VS_OFFICIAL": "frente al precio oficial",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / img",
+        "CALL": "{amount} / llamada",
+        "SECOND": "{amount} / s"
+      },
       "ROW_TEXT": "Modelos de texto de frontera",
       "ROW_MEDIA": "Modelos de video e imagen",
       "PREV": "Modelos anteriores",

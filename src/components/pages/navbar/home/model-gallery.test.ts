@@ -5,8 +5,11 @@ import {
 } from "@/lib/api/multimodal-cover";
 import { resolveModelPricing } from "@/lib/api/pricing";
 import {
+  GALLERY_FLAGSHIP_POOL,
   GALLERY_ROW_MAX,
+  galleryPrice,
   mediaTag,
+  pickFlagship,
   selectGallery,
   textTag,
   verifiedSavingsPct,
@@ -350,5 +353,400 @@ describe("home gallery: Save X% only against provider_official", () => {
         comparisonSourceUrl: "https://example.com",
       }),
     ).toBe(null);
+  });
+});
+
+/** A token-priced model with a provider_official list price next to ours. */
+const tokenOffer = (
+  over: Partial<GalleryModel>,
+  rates: { input: number; output: number },
+  list?: { input: number; output: number },
+  comparison: Record<string, unknown> = {
+    kind: "provider_official",
+    source_url: "https://example.com/pricing",
+    source_checked_at: "2026-11-01",
+  },
+) =>
+  model({
+    input_price: rates.input,
+    output_price: rates.output,
+    public_price: {
+      tier: "default",
+      ratio: 1,
+      unit: "usd_per_million_tokens",
+      rates,
+      ...(list ? { comparison: { ...comparison, rates: list } } : {}),
+    },
+    ...over,
+  } as Partial<GalleryModel>);
+
+/** A fixed-price model (per image or per call) with an optional list price. */
+const fixedOffer = (
+  over: Partial<GalleryModel>,
+  unit: "usd_per_image" | "usd_per_call",
+  fixed: number,
+  list?: number,
+  comparison: Record<string, unknown> = {
+    kind: "provider_official",
+    source_url: "https://example.com/pricing",
+    source_checked_at: "2026-11-01",
+  },
+) =>
+  model({
+    is_fixed_price: true,
+    fixed_price: fixed,
+    public_price: {
+      tier: "default",
+      ratio: 1,
+      unit,
+      rates: { fixed },
+      ...(list !== undefined
+        ? { comparison: { ...comparison, rates: { fixed: list } } }
+        : {}),
+    },
+    ...over,
+  } as Partial<GalleryModel>);
+
+describe("Wave-4 1.2: the card price line, verified discount first", () => {
+  test("a verified official list price above ours is the -XX% badge", () => {
+    expect(
+      galleryPrice(
+        tokenOffer(
+          { model_name: "claude-opus-5", vendor: "Anthropic" },
+          { input: 9.75, output: 48.75 },
+          { input: 15, output: 75 },
+        ),
+      ),
+    ).toEqual({ kind: "discount", pct: 35 });
+    expect(
+      galleryPrice(
+        tokenOffer(
+          { model_name: "gpt-6", vendor: "OpenAI" },
+          { input: 1.7, output: 6.8 },
+          { input: 2, output: 8 },
+        ),
+      ),
+    ).toEqual({ kind: "discount", pct: 15 });
+    // Per image and per call, against the verified fixed list price.
+    expect(
+      galleryPrice(
+        fixedOffer(
+          { model_name: "seedream-5", vendor: "ByteDance", type: "image" },
+          "usd_per_image",
+          0.03,
+          0.04,
+        ),
+      ),
+    ).toEqual({ kind: "discount", pct: 25 });
+    expect(
+      galleryPrice(
+        fixedOffer(
+          { model_name: "kling-v3", vendor: "Kling", type: "video" },
+          "usd_per_call",
+          0.21,
+          0.3,
+        ),
+      ),
+    ).toEqual({ kind: "discount", pct: 30 });
+  });
+
+  test("no official price: the compact live price, per M / image / call / second", () => {
+    // Token models quote the output rate, the dearer side of the pair.
+    expect(
+      galleryPrice(
+        model({ model_name: "gpt-6", input_price: 0.5, output_price: 2.5 }),
+      ),
+    ).toEqual({ kind: "price", amount: 2.5, unit: "million" });
+    // Priced on input alone: that rate, not a zero.
+    expect(
+      galleryPrice(
+        model({ model_name: "embed-4", input_price: 0.13, output_price: 0 }),
+      ),
+    ).toEqual({ kind: "price", amount: 0.13, unit: "million" });
+    expect(
+      galleryPrice(
+        fixedOffer(
+          { model_name: "seedream-5", vendor: "ByteDance", type: "image" },
+          "usd_per_image",
+          0.04,
+        ),
+      ),
+    ).toEqual({ kind: "price", amount: 0.04, unit: "image" });
+    expect(
+      galleryPrice(
+        model({
+          model_name: "search-agent-2",
+          is_fixed_price: true,
+          fixed_price: 0.2,
+        }),
+      ),
+    ).toEqual({ kind: "price", amount: 0.2, unit: "request" });
+    expect(
+      galleryPrice(
+        model({
+          model_name: "kling-v3",
+          vendor: "Kling",
+          type: "video",
+          is_fixed_price: true,
+          fixed_price: 0.3,
+        }),
+      ),
+    ).toEqual({ kind: "price", amount: 0.3, unit: "second" });
+  });
+
+  test("a percentage is never made up", () => {
+    const rates = { input: 9, output: 45 };
+    const list = { input: 15, output: 75 };
+    const base = { model_name: "claude-opus-5", vendor: "Anthropic" };
+    const price = { kind: "price", amount: 45, unit: "million" } as const;
+    // provider_official without a source link is not verified.
+    expect(
+      galleryPrice(
+        tokenOffer(base, rates, list, { kind: "provider_official" }),
+      ),
+    ).toEqual(price);
+    // A plain http source is not accepted either.
+    expect(
+      galleryPrice(
+        tokenOffer(base, rates, list, {
+          kind: "provider_official",
+          source_url: "http://example.com/pricing",
+        }),
+      ),
+    ).toEqual(price);
+    // Our own standard lane is not an official price.
+    expect(
+      galleryPrice(
+        tokenOffer(base, rates, list, {
+          kind: "wanmo_standard",
+          source_url: "https://wanmo.ai",
+          source_checked_at: "2026-11-01",
+        }),
+      ),
+    ).toEqual(price);
+    // Verified, but the official price is the same or lower: no badge.
+    expect(galleryPrice(tokenOffer(base, rates, rates))).toEqual(price);
+    expect(
+      galleryPrice(tokenOffer(base, rates, { input: 8, output: 40 })),
+    ).toEqual(price);
+    // A saving that rounds to 0% is not a "-0%" badge.
+    expect(
+      galleryPrice(tokenOffer(base, { input: 14.97, output: 74.85 }, list)),
+    ).toEqual({ kind: "price", amount: 74.85, unit: "million" });
+    // Fixed prices follow the same rules.
+    const image = {
+      model_name: "seedream-5",
+      vendor: "ByteDance",
+      type: "image",
+    };
+    const flat = { kind: "price", amount: 0.04, unit: "image" } as const;
+    expect(
+      galleryPrice(fixedOffer(image, "usd_per_image", 0.04, 0.04)),
+    ).toEqual(flat);
+    expect(
+      galleryPrice(fixedOffer(image, "usd_per_image", 0.04, 0.03)),
+    ).toEqual(flat);
+    expect(
+      galleryPrice(
+        fixedOffer(image, "usd_per_image", 0.04, 0.08, {
+          kind: "provider_official",
+        }),
+      ),
+    ).toEqual(flat);
+    // No comparison at all, and a free model, never reach the badge.
+    expect(galleryPrice(model({ model_name: "gpt-6" })).kind).toBe("price");
+    expect(
+      galleryPrice(
+        model({
+          model_name: "deepseek-v4:free",
+          is_free: true,
+          input_price: 0,
+          output_price: 0,
+        }),
+      ).kind,
+    ).toBe("price");
+  });
+});
+
+describe("Wave-4 1.2: selectGallery prefers verified discounted flagships", () => {
+  const discounted = (name: string) =>
+    CATALOG.map((m) =>
+      m.model_name === name
+        ? tokenOffer(
+            m,
+            { input: m.input_price * 0.6, output: m.output_price * 0.6 },
+            { input: m.input_price, output: m.output_price },
+          )
+        : m,
+    );
+  const names = (catalog: GalleryModel[]) =>
+    selectGallery(catalog).text.map((t) => t.model.model_name);
+
+  test("with no verified price the row is exactly what it was", () => {
+    expect(names(CATALOG)).toEqual([
+      "claude-opus-5",
+      "gpt-6",
+      "gemini-3-pro",
+      "deepseek-v4",
+      "qwen-4",
+      "claude-sonnet-5",
+    ]);
+  });
+
+  test("a verified sibling takes the vendor's slot inside the flagship pool", () => {
+    // claude-sonnet-5 is as new as claude-opus-5 and loses only on price
+    // rank; once it carries a verified saving it is Anthropic's card, and it
+    // opens the row. Every vendor keeps exactly one first-pass card.
+    const row = names(discounted("claude-sonnet-5"));
+    expect(row[0]).toBe("claude-sonnet-5");
+    expect(row.slice(1, 5)).toEqual([
+      "gpt-6",
+      "gemini-3-pro",
+      "deepseek-v4",
+      "qwen-4",
+    ]);
+    // The undiscounted flagship is still shown, as the runner-up.
+    expect(row[5]).toBe("claude-opus-5");
+    expect(
+      galleryPrice(selectGallery(discounted("claude-sonnet-5")).text[0]!.model),
+    ).toEqual({ kind: "discount", pct: 40 });
+  });
+
+  test("cards with a verified saving lead the row, vendor order kept in each group", () => {
+    const catalog = discounted("deepseek-v4").map((m) =>
+      m.model_name === "gemini-3-pro"
+        ? tokenOffer(m, { input: 1.7, output: 10.2 }, { input: 2, output: 12 })
+        : m,
+    );
+    expect(names(catalog)).toEqual([
+      // verified, in vendor order (google before deepseek)
+      "gemini-3-pro",
+      "deepseek-v4",
+      // then the rest, in vendor order
+      "claude-opus-5",
+      "gpt-6",
+      "qwen-4",
+      "claude-sonnet-5",
+    ]);
+    const kinds = selectGallery(catalog).text.map(
+      (t) => galleryPrice(t.model).kind,
+    );
+    expect(kinds).toEqual([
+      "discount",
+      "discount",
+      "price",
+      "price",
+      "price",
+      "price",
+    ]);
+  });
+
+  test("a verified light tier never displaces the full flagship", () => {
+    for (const light of ["claude-haiku-5", "gpt-6-mini", "gemini-3-flash"])
+      expect(names(discounted(light))).not.toContain(light);
+  });
+
+  test("a verified retired generation outside the pool does not displace the flagship", () => {
+    expect(GALLERY_FLAGSHIP_POOL).toBe(3);
+    const anthropic = (name: string, release: number) =>
+      model({
+        model_name: name,
+        vendor: "Anthropic",
+        input_price: 3,
+        output_price: 15,
+        release_ts: release * DAY,
+      });
+    const old = tokenOffer(
+      { model_name: "claude-opus-3", vendor: "Anthropic", release_ts: 1 * DAY },
+      { input: 9, output: 45 },
+      { input: 15, output: 75 },
+    );
+    const line = [
+      anthropic("claude-opus-5", 9),
+      anthropic("claude-opus-4-5", 8),
+      anthropic("claude-opus-4", 7),
+      old,
+    ];
+    // Fourth by flagship order: out of the pool, the newest model stays.
+    expect(pickFlagship(line)?.model_name).toBe("claude-opus-5");
+    // Third by flagship order: in the pool, the verified saving wins.
+    expect(pickFlagship(line.slice(1))?.model_name).toBe("claude-opus-3");
+    expect(pickFlagship([])).toBe(undefined);
+    // Two verified models in the pool: the higher-ranked flagship.
+    const both = [
+      tokenOffer(
+        {
+          model_name: "claude-opus-5",
+          vendor: "Anthropic",
+          release_ts: 9 * DAY,
+        },
+        { input: 9, output: 45 },
+        { input: 15, output: 75 },
+      ),
+      old,
+    ];
+    expect(pickFlagship(both)?.model_name).toBe("claude-opus-5");
+  });
+
+  test("an uncoloured vendor with a verified saving comes before a newer one without", () => {
+    const catalog = [
+      ...CATALOG,
+      tokenOffer(
+        { model_name: "kimi-k3", vendor: "Moonshot", release_ts: 2 * DAY },
+        { input: 0.6, output: 2.4 },
+        { input: 1, output: 4 },
+      ),
+    ];
+    const row = names(catalog);
+    // qwen-4 is newer, kimi-k3 has the verified saving and opens the row.
+    expect(row[0]).toBe("kimi-k3");
+    expect(row).toContain("qwen-4");
+    expect(row.indexOf("kimi-k3")).toBeLessThan(row.indexOf("qwen-4"));
+    expect(row).toHaveLength(GALLERY_ROW_MAX);
+    // Vendor diversity is intact: six cards, six vendors.
+    expect(
+      new Set(selectGallery(catalog).text.map((t) => t.model.vendor)).size,
+    ).toBe(6);
+  });
+
+  test("the media row leads with verified savings and still alternates across vendors", () => {
+    const catalog = CATALOG.map((m) =>
+      m.model_name === "veo-3.1"
+        ? fixedOffer(m, "usd_per_call", 0.28, 0.4)
+        : m.model_name === "doubao-seedream-5-5-261028"
+          ? fixedOffer({ ...m, type: "image" }, "usd_per_image", 0.03, 0.04)
+          : m,
+    );
+    const { media } = selectGallery(catalog);
+    expect(
+      media.slice(0, 2).map((c) => [c.model.model_name, c.modality]),
+    ).toEqual([
+      ["veo-3.1", "video"],
+      ["doubao-seedream-5-5-261028", "image"],
+    ]);
+    expect(media.slice(0, 2).map((c) => galleryPrice(c.model))).toEqual([
+      { kind: "discount", pct: 30 },
+      { kind: "discount", pct: 25 },
+    ]);
+    expect(media).toHaveLength(GALLERY_ROW_MAX);
+    // Same six models as without the savings: only the order changed.
+    expect(media.map((c) => c.model.model_name).sort()).toEqual(
+      selectGallery(CATALOG)
+        .media.map((c) => c.model.model_name)
+        .sort(),
+    );
+    expect(media.map((c) => c.modality).slice(0, 4)).toEqual([
+      "video",
+      "image",
+      "video",
+      "image",
+    ]);
+  });
+
+  test("the pick stays deterministic with savings in the catalog", () => {
+    const catalog = discounted("claude-sonnet-5");
+    expect(selectGallery([...catalog].reverse())).toEqual(
+      selectGallery(catalog),
+    );
   });
 });

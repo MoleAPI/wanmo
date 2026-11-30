@@ -370,9 +370,21 @@ describe("home section order", () => {
       expect(src).not.toContain("matrix-term-bar");
       expect(src).not.toContain("matrix-caret");
       expect(src).not.toContain("@matrix:~$");
-      expect(src).not.toContain("font-bold");
+      // Wave-4 1.2: the one bold element of a section is the gallery's
+      // verified -XX% badge (the same weight as the receipt's saved total).
+      expect(src.match(/font-bold/g) ?? []).toHaveLength(
+        file === "model-gallery-section.tsx" ? 1 : 0,
+      );
     }
-    // v2.4 §1/§2: bold only on the display H1 and the live card's counts.
+    const badge = read("model-gallery-section.tsx");
+    expect(badge.indexOf("font-bold")).toBeGreaterThan(
+      badge.indexOf('data-discount-badge=""'),
+    );
+    expect(badge.indexOf("font-bold")).toBeLessThan(
+      badge.indexOf("{`-${price.pct}%`}"),
+    );
+    // v2.4 §1/§2: otherwise bold only on the display H1 and the live card's
+    // counts.
     const hero = read("hero-section.tsx");
     expect(hero).not.toContain("KICKER");
     expect(hero).not.toContain("matrix-kicker");
@@ -718,7 +730,13 @@ describe("v2.3 shell: square corners and functional colour", () => {
     expect(gallery).toContain("<MultimodalCover");
     expect(gallery).toContain("<TextShowcaseCover");
     expect(gallery).toContain("usePricingBrowseQuery()");
-    expect(gallery).toContain("verifiedSavingsPct(price)");
+    // The price line comes from one pure helper; the card never works out
+    // a percentage itself and never prints the model page's unit sentence.
+    expect(
+      gallery.match(/<PriceLine price=\{galleryPrice\(model\)\} \/>/g),
+    ).toHaveLength(2);
+    expect(gallery).not.toContain("PER_MILLION_IN_OUT_UNIT");
+    expect(gallery).not.toContain("PRICE_UNIT_LABEL");
     expect(gallery).toContain('"HOME.GALLERY.BROWSE_ALL"');
     expect(gallery).toContain('href="/models"');
     // Every card and cover carries the vendor mark (spec v2.3 §6.9).

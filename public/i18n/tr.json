@@ -57,7 +57,13 @@
       "SUBTITLE": "Öncü metin modelleri ve popüler video ile görsel modelleri, bugün ödediğin fiyatla.",
       "BROWSE_ALL": "{modelCount}+ modelin tümüne göz atın",
       "BROWSE_ALL_COLD": "Tüm modellere göz atın",
-      "SAVE": "%{pct} tasarruf",
+      "VS_OFFICIAL": "resmî fiyata göre",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / görsel",
+        "CALL": "{amount} / çağrı",
+        "SECOND": "{amount} / sn"
+      },
       "ROW_TEXT": "Öncü metin modelleri",
       "ROW_MEDIA": "Video ve görsel modelleri",
       "PREV": "Önceki modeller",

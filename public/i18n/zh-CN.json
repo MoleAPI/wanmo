@@ -57,7 +57,13 @@
       "SUBTITLE": "前沿文本旗舰与热门视频、图像模型同屏展示，价格即当前实付单价。",
       "BROWSE_ALL": "浏览全部 {modelCount}+ 模型",
       "BROWSE_ALL_COLD": "浏览全部模型",
-      "SAVE": "省 {pct}%",
+      "VS_OFFICIAL": "对比官方价",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / 张",
+        "CALL": "{amount} / 次",
+        "SECOND": "{amount} / 秒"
+      },
       "ROW_TEXT": "前沿文本旗舰",
       "ROW_MEDIA": "视频与图像模型",
       "PREV": "上一组模型",

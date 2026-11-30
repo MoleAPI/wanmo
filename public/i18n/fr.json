@@ -57,7 +57,13 @@
       "SUBTITLE": "Les modèles texte phares et les modèles vidéo et image populaires, au prix payé aujourd’hui.",
       "BROWSE_ALL": "Voir les {modelCount}+ modèles",
       "BROWSE_ALL_COLD": "Voir tous les modèles",
-      "SAVE": "Économisez {pct} %",
+      "VS_OFFICIAL": "vs prix officiel",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / img",
+        "CALL": "{amount} / appel",
+        "SECOND": "{amount} / s"
+      },
       "ROW_TEXT": "Modèles texte de pointe",
       "ROW_MEDIA": "Modèles vidéo et image",
       "PREV": "Modèles précédents",

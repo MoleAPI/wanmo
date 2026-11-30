@@ -57,7 +57,13 @@
       "SUBTITLE": "Flagowe modele tekstowe oraz popularne modele wideo i obrazu w cenie, którą płacisz dziś.",
       "BROWSE_ALL": "Zobacz wszystkie {modelCount}+ modeli",
       "BROWSE_ALL_COLD": "Zobacz wszystkie modele",
-      "SAVE": "Oszczędzasz {pct}%",
+      "VS_OFFICIAL": "wobec ceny oficjalnej",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / obraz",
+        "CALL": "{amount} / wywołanie",
+        "SECOND": "{amount} / s"
+      },
       "ROW_TEXT": "Czołowe modele tekstowe",
       "ROW_MEDIA": "Modele wideo i obrazu",
       "PREV": "Poprzednie modele",

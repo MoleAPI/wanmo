@@ -4,23 +4,40 @@ import { join } from "node:path";
 import {
   bundleCentre,
   bundleHalfWidth,
+  bundleHues,
   bundleShape,
   clamp01,
   dampFactor,
+  effectiveRibbonDpr,
+  fiberProfile,
+  fiberWander,
+  haloCover,
   hexToRgb,
   isCompactField,
   isLowPowerDevice,
   mixRgb,
   RIBBON_COMPACT_BREAKPOINT,
-  RIBBON_MAX_DPR,
-  ribbonDpr,
+  RIBBON_DPR_CAP_DESKTOP,
+  RIBBON_DPR_CAP_MOBILE,
+  RIBBON_FRAME_SLACK_MS,
+  RIBBON_IDLE_FRAME_MS,
+  RIBBON_SCROLL_FRAME_MS,
+  RIBBON_SCROLL_SETTLE_MS,
+  RIBBON_START_FALLBACK_MS,
+  RIBBON_START_IDLE_TIMEOUT_MS,
   ribbonFocus,
+  ribbonFrameInterval,
   ribbonHash,
   ribbonPalette,
   ribbonRunMode,
+  scheduleRibbonStart,
   scrollNudge,
   scrollProgress,
+  shouldPaintRibbonFrame,
+  SILK_FIBER_BAND,
+  SILK_FIBER_WIDTH_BAND,
   strandBudget,
+  validateSilkConfig,
 } from "./light-ribbons-canvas";
 import {
   buildShellCss,
@@ -59,10 +76,14 @@ function luminance(hex: string): number {
 describe("v2.6 item 3: checkpoint colour interpolation", () => {
   test("each checkpoint returns exactly its three colours", () => {
     const expected: [number, string, string, string][] = [
-      [0, "#005efa", "#38bdf8", "#d9a441"],
-      [0.33, "#2563eb", "#6366f1", "#93c5fd"],
-      [0.66, "#0284c7", "#0d9488", "#cbd5e1"],
-      [1, "#1d4ed8", "#005efa", "#c8964b"],
+      // Electric blue, champagne gold, pale lilac.
+      [0, "#005efa", "#d9a441", "#a78bfa"],
+      // Cobalt, coral rose-gold, ice silver.
+      [0.33, "#2563eb", "#e07a9a", "#93c5fd"],
+      // Gulf cyan, emerald mint, pale gold.
+      [0.66, "#0284c7", "#0d9488", "#e2c07d"],
+      // Royal indigo, rose champagne gold, luminous sky.
+      [1, "#1d4ed8", "#c8964b", "#38bdf8"],
     ];
     for (const [p, primary, highlight, specular] of expected) {
       expect(ribbonPalette(p, checkpoints)).toEqual({
@@ -76,38 +97,60 @@ describe("v2.6 item 3: checkpoint colour interpolation", () => {
   test("halfway between two checkpoints is the midpoint of both", () => {
     expect(ribbonPalette(0.165, checkpoints)).toEqual({
       primary: mixRgb(hexToRgb("#005efa"), hexToRgb("#2563eb"), 0.5),
-      highlight: mixRgb(hexToRgb("#38bdf8"), hexToRgb("#6366f1"), 0.5),
-      specular: mixRgb(hexToRgb("#d9a441"), hexToRgb("#93c5fd"), 0.5),
+      highlight: mixRgb(hexToRgb("#d9a441"), hexToRgb("#e07a9a"), 0.5),
+      specular: mixRgb(hexToRgb("#a78bfa"), hexToRgb("#93c5fd"), 0.5),
     });
     expect(ribbonPalette(0.495, checkpoints).primary).toEqual(
       mixRgb(hexToRgb("#2563eb"), hexToRgb("#0284c7"), 0.5),
     );
     expect(ribbonPalette(0.83, checkpoints).specular).toEqual(
-      mixRgb(hexToRgb("#cbd5e1"), hexToRgb("#c8964b"), 0.5),
+      mixRgb(hexToRgb("#e2c07d"), hexToRgb("#38bdf8"), (0.83 - 0.66) / 0.34),
     );
     expect(mixRgb([0, 0, 0], [255, 100, 51], 0.5)).toEqual([128, 50, 26]);
   });
 
-  test("every channel moves monotonically inside a segment, no hue jump", () => {
-    for (let i = 0; i < checkpoints.length - 1; i++) {
-      const from = checkpoints[i]!;
-      const to = checkpoints[i + 1]!;
-      const a = hexToRgb(from.primary);
-      const b = hexToRgb(to.primary);
-      let previous = a;
-      for (let step = 1; step <= 20; step++) {
-        const p = from.at + ((to.at - from.at) * step) / 20;
-        const now = ribbonPalette(p, checkpoints).primary;
-        for (let c = 0; c < 3; c++) {
-          const direction = Math.sign(b[c]! - a[c]!);
-          expect((now[c]! - previous[c]!) * direction).toBeGreaterThanOrEqual(
-            0,
-          );
+  test("every channel of all three hues moves monotonically inside a segment, no hue jump", () => {
+    for (const hue of ["primary", "highlight", "specular"] as const)
+      for (let i = 0; i < checkpoints.length - 1; i++) {
+        const from = checkpoints[i]!;
+        const to = checkpoints[i + 1]!;
+        const a = hexToRgb(from[hue]);
+        const b = hexToRgb(to[hue]);
+        let previous = a;
+        for (let step = 1; step <= 20; step++) {
+          const p = from.at + ((to.at - from.at) * step) / 20;
+          const now = ribbonPalette(p, checkpoints)[hue];
+          for (let c = 0; c < 3; c++) {
+            const direction = Math.sign(b[c]! - a[c]!);
+            expect((now[c]! - previous[c]!) * direction).toBeGreaterThanOrEqual(
+              0,
+            );
+          }
+          previous = now;
         }
-        previous = now;
+        expect(previous).toEqual(b);
       }
-      expect(previous).toEqual(b);
+  });
+
+  test("the scroll target is eased, so a jump in progress is a glide in hue", () => {
+    expect(config.damping).toBe(0.06);
+    // From the hero stop toward the last one at 30 fps: closer every frame,
+    // never past it, and the palette on the way is always a blend.
+    let progress = 0;
+    let previous = ribbonPalette(0, checkpoints).primary;
+    for (let frame = 0; frame < 240; frame++) {
+      const next =
+        progress +
+        (1 - progress) * dampFactor(config.damping, RIBBON_IDLE_FRAME_MS);
+      expect(next).toBeGreaterThan(progress);
+      expect(next).toBeLessThanOrEqual(1);
+      // One 30 fps frame moves the blue channel by a few steps at most.
+      const now = ribbonPalette(next, checkpoints).primary;
+      expect(Math.abs(now[2] - previous[2])).toBeLessThanOrEqual(8);
+      previous = now;
+      progress = next;
     }
+    expect(progress).toBeGreaterThan(0.999);
   });
 
   test("out-of-range progress clamps to the first and last checkpoint", () => {
@@ -219,22 +262,23 @@ describe("v2.6 item 3: scroll progress and focus parallax", () => {
 });
 
 describe("v2.6 item 3: strand budget", () => {
-  test("desktop bundles carry 18-26 strands, compact ones 10-14", () => {
+  test("desktop bundles carry 14-18 fibres, compact ones 9-12", () => {
     const desktop = Array.from({ length: config.bundles.desktop }, (_, i) =>
       strandBudget(config.strands.desktop, i, config.bundles.desktop),
     );
     const compact = Array.from({ length: config.bundles.compact }, (_, i) =>
       strandBudget(config.strands.compact, i, config.bundles.compact),
     );
-    expect(desktop).toEqual([18, 21, 23, 26]);
-    expect(compact).toEqual([10, 12, 14]);
+    expect(desktop).toEqual([14, 15, 17, 18]);
+    expect(compact).toEqual([9, 11, 12]);
+    expect(SILK_FIBER_BAND).toEqual({ desktop: [14, 18], compact: [9, 12] });
     for (const n of desktop) {
-      expect(n).toBeGreaterThanOrEqual(18);
-      expect(n).toBeLessThanOrEqual(26);
+      expect(n).toBeGreaterThanOrEqual(14);
+      expect(n).toBeLessThanOrEqual(18);
     }
     for (const n of compact) {
-      expect(n).toBeGreaterThanOrEqual(10);
-      expect(n).toBeLessThanOrEqual(14);
+      expect(n).toBeGreaterThanOrEqual(9);
+      expect(n).toBeLessThanOrEqual(12);
     }
     expect(Math.max(...compact)).toBeLessThan(Math.min(...desktop));
     expect(strandBudget([18, 26], 0, 1)).toBe(26);
@@ -271,18 +315,6 @@ describe("v2.6 item 3: strand budget", () => {
     expect(isCompactField(1440, false)).toBe(false);
     expect(isCompactField(3840, true)).toBe(true);
   });
-
-  test("the device pixel ratio is capped at 2.5", () => {
-    expect(RIBBON_MAX_DPR).toBe(2.5);
-    expect(ribbonDpr(1)).toBe(1);
-    expect(ribbonDpr(2)).toBe(2);
-    expect(ribbonDpr(2.5)).toBe(2.5);
-    expect(ribbonDpr(3)).toBe(2.5);
-    expect(ribbonDpr(undefined)).toBe(1);
-    expect(ribbonDpr(0)).toBe(1);
-    expect(src).toContain("const dpr = ribbonDpr(window.devicePixelRatio);");
-    expect(src).toContain("canvas.width = Math.round(width * dpr);");
-  });
 });
 
 describe("v2.6 item 3: when the loop may run", () => {
@@ -290,35 +322,47 @@ describe("v2.6 item 3: when the loop may run", () => {
     for (const kind of ["rain", "none"] as const)
       for (const hidden of [true, false])
         for (const reducedMotion of [true, false])
-          expect(ribbonRunMode({ kind, hidden, reducedMotion })).toBe(
-            "stopped",
-          );
+          for (const offscreen of [true, false])
+            expect(
+              ribbonRunMode({ kind, hidden, offscreen, reducedMotion }),
+            ).toBe("stopped");
     expect(shellBackdrop("dark").kind).toBe("rain");
     expect(shellBackdrop("light").kind).toBe("ribbons");
     expect(shellBackdrop(undefined).kind).toBe("ribbons");
   });
 
-  test("a hidden tab stops, a visible light tab animates", () => {
-    expect(
-      ribbonRunMode({ kind: "ribbons", hidden: true, reducedMotion: false }),
-    ).toBe("stopped");
-    expect(
-      ribbonRunMode({ kind: "ribbons", hidden: false, reducedMotion: false }),
-    ).toBe("animate");
+  test("a hidden tab or an offscreen canvas stops, a visible light one animates", () => {
+    const run = (hidden: boolean, offscreen: boolean) =>
+      ribbonRunMode({
+        kind: "ribbons",
+        hidden,
+        offscreen,
+        reducedMotion: false,
+      });
+    expect(run(true, false)).toBe("stopped");
+    expect(run(false, true)).toBe("stopped");
+    expect(run(true, true)).toBe("stopped");
+    expect(run(false, false)).toBe("animate");
   });
 
   test("reduced motion is one still frame, never the loop", () => {
     for (const hidden of [true, false])
-      expect(
-        ribbonRunMode({ kind: "ribbons", hidden, reducedMotion: true }),
-      ).toBe("static");
+      for (const offscreen of [true, false])
+        expect(
+          ribbonRunMode({
+            kind: "ribbons",
+            hidden,
+            offscreen,
+            reducedMotion: true,
+          }),
+        ).toBe("static");
     const play = src.slice(
       src.indexOf("const play = () => {"),
-      src.indexOf("const rebuild = () => {"),
+      src.indexOf("const resume = () => {"),
     );
     const still = play.slice(
       play.indexOf('if (mode === "static") {'),
-      play.indexOf("lastFrame = performance.now();"),
+      play.indexOf("lastPaint = performance.now();"),
     );
     expect(still).toContain("draw();");
     expect(still).toContain("return;");
@@ -328,6 +372,12 @@ describe("v2.6 item 3: when the loop may run", () => {
     expect(play.indexOf('if (mode === "stopped") return;')).toBeLessThan(
       play.indexOf("requestAnimationFrame("),
     );
+    // Nothing brings the loop back under reduced motion: not the tab coming
+    // forward, not the canvas scrolling into view.
+    expect(src).toMatch(
+      /const resume = \(\) => \{\s*if \(rafId === 0 && !reducedQuery\.matches\) play\(\);\s*\};/,
+    );
+    expect(src.match(/requestAnimationFrame\(/g) ?? []).toHaveLength(2);
     // Mount and resize both go through play(); a preference change rebuilds.
     expect(src).toMatch(/const rebuild = \(\) => \{\s*resize\(\);\s*play\(\);/);
     expect(src).toContain('reducedQuery.addEventListener("change", rebuild);');
@@ -346,8 +396,10 @@ describe("v2.6 item 3: when the loop may run", () => {
       'window.removeEventListener("scroll", onScroll);',
     );
     expect(cleanup).toContain("pageObserver?.disconnect();");
+    expect(cleanup).toContain("viewObserver?.disconnect();");
+    expect(cleanup).toContain("if (!started) cancelStart();");
     expect(effect).toMatch(
-      /const onVisibilityChange = \(\) => \{\s*if \(document\.hidden\) stop\(\);\s*else if \(rafId === 0 && !reducedQuery\.matches\) play\(\);/,
+      /const onVisibilityChange = \(\) => \{\s*if \(document\.hidden\) stop\(\);\s*else resume\(\);/,
     );
     expect(effect).toMatch(
       /const stop = \(\) => \{\s*cancelAnimationFrame\(rafId\);\s*rafId = 0;/,
@@ -406,8 +458,9 @@ describe("v2.6 item 3: geometry", () => {
     expect(src).toContain("ctx.clearRect(0, 0, width, height);");
     expect(src).not.toContain("fillRect(");
     expect(src).not.toMatch(/#0{3,6}\b|rgba?\(0, ?0, ?0/);
-    // The only fills are the dust motes, in a palette colour.
-    expect(src.match(/ctx\.fill\(\)/g) ?? []).toHaveLength(1);
+    // Two fills only: the translucent silk body and the dust motes, both in
+    // a palette colour.
+    expect(src.match(/ctx\.fill\(\)/g) ?? []).toHaveLength(2);
     expect(src).toContain("ctx.bezierCurveTo(");
     expect(src).toContain("ctx.createLinearGradient(");
   });
@@ -419,10 +472,10 @@ describe("v2.6 item 3: registry invariants (shell-themes.ts)", () => {
     expect(
       checkpoints.map((c) => [c.primary, c.highlight, c.specular]),
     ).toEqual([
-      ["#005efa", "#38bdf8", "#d9a441"],
-      ["#2563eb", "#6366f1", "#93c5fd"],
-      ["#0284c7", "#0d9488", "#cbd5e1"],
-      ["#1d4ed8", "#005efa", "#c8964b"],
+      ["#005efa", "#d9a441", "#a78bfa"],
+      ["#2563eb", "#e07a9a", "#93c5fd"],
+      ["#0284c7", "#0d9488", "#e2c07d"],
+      ["#1d4ed8", "#c8964b", "#38bdf8"],
     ]);
     for (const checkpoint of checkpoints) {
       for (const colour of [
@@ -456,12 +509,14 @@ describe("v2.6 item 3: registry invariants (shell-themes.ts)", () => {
     expect(config.bundles.desktop).toBeLessThanOrEqual(4);
     expect(config.bundles.compact).toBeGreaterThanOrEqual(3);
     expect(config.bundles.compact).toBeLessThanOrEqual(config.bundles.desktop);
-    expect(config.strands.desktop).toEqual([18, 26]);
-    expect(config.strands.compact).toEqual([10, 14]);
-    expect(config.strandWidth).toEqual([0.75, 1.65]);
+    expect(config.strands.desktop).toEqual([14, 18]);
+    expect(config.strands.compact).toEqual([9, 12]);
+    expect(config.strandWidth).toEqual([0.65, 1.5]);
+    expect(SILK_FIBER_WIDTH_BAND).toEqual([0.65, 1.5]);
     expect(config.damping).toBe(0.06);
-    expect(config.opacity).toBeGreaterThanOrEqual(0.65);
-    expect(config.opacity).toBeLessThanOrEqual(0.8);
+    // Visible, and inside the contrast budget (see the 7:1 tests below).
+    expect(config.opacity).toBeGreaterThanOrEqual(0.4);
+    expect(config.opacity).toBeLessThanOrEqual(0.5);
     expect(config.speed).toBeGreaterThan(0);
     expect(config.speed).toBeLessThanOrEqual(0.3);
     expect(config.amplitude).toBeGreaterThan(0);
@@ -483,6 +538,14 @@ describe("v2.6 item 3: registry invariants (shell-themes.ts)", () => {
       "config.strands.",
       "config.strandWidth",
       "config.strandAlpha",
+      "config.halo.alpha",
+      "config.halo.scales",
+      "config.microPhase",
+      "config.crest.color",
+      "config.crest.lanes",
+      "config.crest.width",
+      "config.crest.alpha",
+      "config.crest.span",
       "config.speed",
       "config.amplitude",
       "config.spread",
@@ -553,7 +616,7 @@ describe("v2.6 item 3: home wiring, bitmap retired", () => {
       /:is\(\.wanmo-shell, \.wanmo-matrix-home\) \.matrix-ribbons-canvas \{\s*display: var\(--mx-ribbons-display, none\);\s*opacity: 0;/,
     );
     expect(css).toMatch(
-      /\.matrix-ribbons-canvas\[data-ready="true"\] \{\s*opacity: var\(--mx-ribbons-opacity, 0\.76\);/,
+      /\.matrix-ribbons-canvas\[data-ready="true"\] \{\s*opacity: var\(--mx-ribbons-opacity, 0\.48\);/,
     );
     expect(src).toContain(
       'className="matrix-ribbons-canvas absolute top-0 left-0"',
@@ -578,25 +641,526 @@ describe("v2.6 item 3: home wiring, bitmap retired", () => {
       "color-mix(in srgb, var(--background) 62%, transparent) 0%",
     );
   });
+});
 
-  test("ink over the brightest single strand stays at 7:1 without the veil", () => {
-    const ink = luminance(SHELL_THEMES.light.foreground);
+const FRAME_60 = 1000 / 60;
+const NEVER = Number.NEGATIVE_INFINITY;
+
+/** WCAG contrast of the ink over `hex` laid on the page at `cover`. */
+function inkContrastOver(hex: string, cover: number): number {
+  const page = hexToRgb(SHELL_THEMES.light.background);
+  const [r, g, b] = mixRgb(page, hexToRgb(hex), cover);
+  const mixed = `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+  return (
+    (luminance(mixed) + 0.05) /
+    (luminance(SHELL_THEMES.light.foreground) + 0.05)
+  );
+}
+
+const everyHue = checkpoints.flatMap((c) => [
+  c.primary,
+  c.highlight,
+  c.specular,
+]);
+
+describe("Wave-4 1.1: the frame gate, 30 fps drifting and 60 fps scrolling", () => {
+  test("the intervals are the spec's: 33.3 ms idle, 16 ms for 450 ms after a scroll", () => {
+    expect(RIBBON_IDLE_FRAME_MS).toBe(33.3);
+    expect(RIBBON_SCROLL_FRAME_MS).toBe(16);
+    expect(RIBBON_SCROLL_SETTLE_MS).toBe(450);
+    expect(ribbonFrameInterval(10_000, NEVER)).toBe(33.3);
+    expect(ribbonFrameInterval(10_000, 10_000)).toBe(16);
+    expect(ribbonFrameInterval(10_000, 9_550)).toBe(16);
+    expect(ribbonFrameInterval(10_000, 9_549)).toBe(33.3);
+    // A scroll stamped after the frame's own timestamp is an active scroll.
+    expect(ribbonFrameInterval(10_000, 10_004)).toBe(16);
+  });
+
+  test("idle: a 60 Hz display paints every second frame, never two in a row", () => {
+    expect(shouldPaintRibbonFrame(1000 + FRAME_60, 1000, NEVER)).toBe(false);
+    expect(shouldPaintRibbonFrame(1000 + 2 * FRAME_60, 1000, NEVER)).toBe(true);
+    expect(shouldPaintRibbonFrame(1000 + 30, 1000, NEVER)).toBe(false);
+    expect(shouldPaintRibbonFrame(1000, 1000, NEVER)).toBe(false);
+    // The browser's 0.1 ms clock reads two frames as 33.2 to 33.4 ms.
+    for (const measured of [33.2, 33.3, 33.4])
+      expect(shouldPaintRibbonFrame(1000 + measured, 1000, NEVER)).toBe(true);
+    // The slack is a hair, far less than a frame at any refresh rate.
+    expect(RIBBON_FRAME_SLACK_MS).toBeLessThanOrEqual(1);
+    expect(RIBBON_FRAME_SLACK_MS).toBeLessThan(1000 / 240);
+  });
+
+  test("a simulated loop paints 30 times a second idle at 60, 90 and 120 Hz", () => {
+    for (const hz of [60, 90, 120]) {
+      let lastPaint = 0;
+      let paints = 0;
+      let shortest = Number.POSITIVE_INFINITY;
+      for (let tick = 1; tick <= hz * 4; tick++) {
+        const now = (tick * 1000) / hz;
+        if (!shouldPaintRibbonFrame(now, lastPaint, NEVER)) continue;
+        shortest = Math.min(shortest, now - lastPaint);
+        lastPaint = now;
+        paints++;
+      }
+      expect(paints / 4).toBeCloseTo(30, 0);
+      expect(shortest).toBeGreaterThanOrEqual(33.3);
+    }
+  });
+
+  test("scrolling lifts it to 60 fps, and it settles back to 30 after 450 ms", () => {
+    const scrolledAt = 5000;
+    let lastPaint = scrolledAt;
+    // Frame numbers (60 Hz ticks after the scroll) that were painted.
+    const painted: number[] = [];
+    for (let tick = 1; tick <= 120; tick++) {
+      const now = scrolledAt + tick * FRAME_60;
+      if (!shouldPaintRibbonFrame(now, lastPaint, scrolledAt)) continue;
+      lastPaint = now;
+      painted.push(tick);
+    }
+    // 450 ms is 27 frames at 60 Hz: every one of them is painted.
+    expect(painted.slice(0, 27)).toEqual(
+      Array.from({ length: 27 }, (_, i) => i + 1),
+    );
+    // After the window, every second frame only.
+    const settled = painted.filter((tick) => tick > 30);
+    for (let i = 1; i < settled.length; i++)
+      expect(settled[i]! - settled[i - 1]!).toBe(2);
+    expect(settled.length).toBeGreaterThan(20);
+    // A 120 Hz display is held to 60 while scrolling, too.
+    expect(shouldPaintRibbonFrame(5000 + 1000 / 120, 5000, 5000)).toBe(false);
+    expect(shouldPaintRibbonFrame(5000 + 2000 / 120, 5000, 5000)).toBe(true);
+  });
+
+  test("the loop gates every frame and the scroll handler only stamps a time", () => {
+    const frame = src.slice(
+      src.indexOf("const frame = (now: number) => {"),
+      src.indexOf("const stop = () => {"),
+    );
+    const gate = frame.indexOf(
+      "if (!shouldPaintRibbonFrame(now, lastPaint, lastScrollAt)) return;",
+    );
+    expect(gate).toBeGreaterThan(-1);
+    expect(gate).toBeLessThan(frame.indexOf("draw();"));
+    expect(gate).toBeLessThan(frame.indexOf("lastPaint = now;"));
+    // The easing runs on the real time since the last paint, so 30 fps and
+    // 60 fps flow at the same speed.
+    expect(frame).toContain(
+      "const dt = Math.min(now - lastPaint, MAX_FRAME_MS);",
+    );
+    const handler = src.slice(
+      src.indexOf("const onScroll = () => {"),
+      src.indexOf("const onVisibilityChange"),
+    );
+    expect(handler).toContain("lastScrollAt = now;");
+    expect(src).toContain("let lastScrollAt = Number.NEGATIVE_INFINITY;");
+  });
+});
+
+describe("Wave-4 1.1: device pixel ratio caps", () => {
+  test("phones stop at 1.5, desktops at 2", () => {
+    expect(RIBBON_DPR_CAP_MOBILE).toBe(1.5);
+    expect(RIBBON_DPR_CAP_DESKTOP).toBe(2);
+    // Phones: 2x and 3x panels both draw at 1.5.
+    expect(effectiveRibbonDpr(3, 390)).toBe(1.5);
+    expect(effectiveRibbonDpr(2, 414)).toBe(1.5);
+    expect(effectiveRibbonDpr(2.625, 767)).toBe(1.5);
+    expect(effectiveRibbonDpr(1.25, 600)).toBe(1.25);
+    expect(effectiveRibbonDpr(1, 360)).toBe(1);
+    // The breakpoint itself is desktop: Retina and 4K at 2, never more.
+    expect(effectiveRibbonDpr(3, 768)).toBe(2);
+    expect(effectiveRibbonDpr(2, 1440)).toBe(2);
+    expect(effectiveRibbonDpr(2.5, 2560)).toBe(2);
+    expect(effectiveRibbonDpr(4, 3840)).toBe(2);
+    expect(effectiveRibbonDpr(1.5, 1920)).toBe(1.5);
+    expect(effectiveRibbonDpr(1, 3840)).toBe(1);
+  });
+
+  test("a missing or broken ratio is 1, and the cap holds across the range", () => {
+    for (const broken of [undefined, 0, -2, Number.NaN])
+      for (const width of [390, 1440])
+        expect(effectiveRibbonDpr(broken, width)).toBe(1);
+    expect(effectiveRibbonDpr(Number.POSITIVE_INFINITY, 390)).toBe(1.5);
+    for (let dpr = 0.5; dpr <= 5; dpr += 0.25) {
+      expect(effectiveRibbonDpr(dpr, 390)).toBeLessThanOrEqual(1.5);
+      expect(effectiveRibbonDpr(dpr, 1440)).toBeLessThanOrEqual(2);
+      expect(effectiveRibbonDpr(dpr, 390)).toBeLessThanOrEqual(
+        effectiveRibbonDpr(dpr, 1440),
+      );
+    }
+  });
+
+  test("the backing store is sized from the capped ratio of the current viewport", () => {
+    const resize = src.slice(
+      src.indexOf("const resize = () => {"),
+      src.indexOf("const traceSamples"),
+    );
+    expect(resize).toContain(
+      "const dpr = effectiveRibbonDpr(window.devicePixelRatio, width);",
+    );
+    expect(resize.indexOf("width = window.innerWidth;")).toBeLessThan(
+      resize.indexOf("effectiveRibbonDpr("),
+    );
+    expect(resize).toContain("canvas.width = Math.round(width * dpr);");
+    expect(resize).toContain("canvas.height = Math.round(height * dpr);");
+    expect(src).not.toContain("RIBBON_MAX_DPR");
+  });
+});
+
+describe("Wave-4 1.1: the first frame waits for an idle main thread", () => {
+  type Call = { kind: string; ms?: number; timeout?: number; handle?: number };
+
+  function fakeHost(withIdle: boolean) {
+    const calls: Call[] = [];
+    const queued: (() => void)[] = [];
+    const host = {
+      setTimeout(callback: () => void, ms: number) {
+        calls.push({ kind: "setTimeout", ms });
+        queued.push(callback);
+        return 41;
+      },
+      clearTimeout(handle: number) {
+        calls.push({ kind: "clearTimeout", handle });
+      },
+      ...(withIdle && {
+        requestIdleCallback(
+          callback: () => void,
+          options?: { timeout: number },
+        ) {
+          calls.push({
+            kind: "requestIdleCallback",
+            timeout: options?.timeout,
+          });
+          queued.push(callback);
+          return 7;
+        },
+        cancelIdleCallback(handle: number) {
+          calls.push({ kind: "cancelIdleCallback", handle });
+        },
+      }),
+    };
+    return { host, calls, queued };
+  }
+
+  test("requestIdleCallback with a 300 ms timeout, and nothing runs before it fires", () => {
+    expect(RIBBON_START_IDLE_TIMEOUT_MS).toBe(300);
+    const { host, calls, queued } = fakeHost(true);
+    let started = 0;
+    const cancel = scheduleRibbonStart(host, () => started++);
+    expect(calls).toEqual([{ kind: "requestIdleCallback", timeout: 300 }]);
+    expect(started).toBe(0);
+    queued[0]!();
+    expect(started).toBe(1);
+    cancel();
+    expect(calls.at(-1)).toEqual({ kind: "cancelIdleCallback", handle: 7 });
+  });
+
+  test("without requestIdleCallback (Safari), a 120 ms timer", () => {
+    expect(RIBBON_START_FALLBACK_MS).toBe(120);
+    const { host, calls, queued } = fakeHost(false);
+    let started = 0;
+    const cancel = scheduleRibbonStart(host, () => started++);
+    expect(calls).toEqual([{ kind: "setTimeout", ms: 120 }]);
+    expect(started).toBe(0);
+    queued[0]!();
+    expect(started).toBe(1);
+    cancel();
+    expect(calls.at(-1)).toEqual({ kind: "clearTimeout", handle: 41 });
+  });
+
+  test("the effect sizes, draws and listens only inside the deferred start", () => {
+    const effect = src.slice(src.indexOf("useEffect(() => {"));
+    const start = effect.slice(
+      effect.indexOf("const start = () => {"),
+      effect.indexOf("const cancelStart"),
+    );
+    expect(effect).toContain(
+      "const cancelStart = scheduleRibbonStart(window, start);",
+    );
+    for (const deferred of [
+      "resize();",
+      "play();",
+      'canvas.dataset.ready = "true";',
+      'window.addEventListener("scroll", onScroll, { passive: true });',
+      "new IntersectionObserver(onIntersection)",
+      "viewObserver.observe(canvas);",
+    ])
+      expect(start).toContain(deferred);
+    // Outside start(), the effect body calls none of them.
+    const outside = effect.replace(start, "");
+    expect(outside).not.toMatch(/^ {4}(resize|play|draw|rebuild)\(\);/m);
+    expect(lazy).toContain("{ ssr: false }");
+  });
+
+  test("an offscreen canvas stops the loop and coming back resumes it", () => {
+    expect(src).toMatch(
+      /offscreen = !entry\.isIntersecting;\s*if \(offscreen\) stop\(\);\s*else resume\(\);/,
+    );
+    const play = src.slice(
+      src.indexOf("const play = () => {"),
+      src.indexOf("const resume = () => {"),
+    );
+    expect(play).toContain("offscreen,");
+    expect(play).toContain("hidden: document.hidden,");
+  });
+});
+
+describe("Wave-4 1.1: the three-layer silk model", () => {
+  test("the registry entry is a valid silk configuration", () => {
+    expect(validateSilkConfig(config)).toEqual([]);
+  });
+
+  test("validation names what is wrong with a broken entry", () => {
+    const broken = (over: Partial<RibbonsBackdrop>) =>
+      validateSilkConfig({ ...config, ...over });
+    expect(
+      broken({ strands: { desktop: [18, 26], compact: [9, 12] } }),
+    ).toContain("strands.desktop: inside 14-18");
+    expect(
+      broken({ strands: { desktop: [14, 18], compact: [6, 12] } }),
+    ).toContain("strands.compact: inside 9-12");
+    expect(broken({ strands: { desktop: [14, 14], compact: [9, 9] } })).toEqual(
+      [],
+    );
+    expect(broken({ strandWidth: [0.75, 1.65] })).toContain(
+      "strandWidth: inside 0.65-1.5px",
+    );
+    expect(broken({ strandAlpha: [0.5, 0.2] })).toContain(
+      "strandAlpha: 0 < faintest < brightest <= 1",
+    );
+    expect(broken({ halo: { scales: [1], alpha: 0.05 } })).toContain(
+      "halo: at least two bands for a soft edge",
+    );
+    expect(broken({ halo: { scales: [0.6, 1.2], alpha: 0.05 } })).toContain(
+      "halo: band scales positive, widest first",
+    );
+    // An opaque body would be a block, not a sheer cloth.
+    expect(broken({ halo: { scales: [1.5, 1], alpha: 0.6 } })).toContain(
+      "halo: translucent (stacked alpha at most 0.4)",
+    );
+    expect(broken({ crest: { ...config.crest, lanes: [1.4] } })).toContain(
+      "crest.lanes: inside the bundle (-1 to 1)",
+    );
+    expect(broken({ crest: { ...config.crest, color: "white" } })).toContain(
+      "crest.color: #rrggbb",
+    );
+    expect(broken({ crest: { ...config.crest, lanes: [] } })).toContain(
+      "crest.lanes: inside the bundle (-1 to 1)",
+    );
+    expect(broken({ checkpoints: checkpoints.slice(0, 3) })).toEqual([
+      "checkpoints: exactly four stops",
+      "checkpoints: first at 0, last at 1",
+    ]);
+    expect(broken({ checkpoints: [...checkpoints].reverse() })).toContain(
+      "checkpoints: ascending",
+    );
+    expect(
+      broken({
+        checkpoints: checkpoints.map((c, i) =>
+          i === 2 ? { ...c, highlight: "teal" } : c,
+        ),
+      }),
+    ).toContain("checkpoints: three #rrggbb hues each");
+    expect(broken({ damping: 1 })).toContain("damping: 0 to 1");
+    expect(broken({ opacity: 0 })).toContain("opacity: 0 to 1");
+    expect(broken({ microPhase: 0.2 })).toContain("microPhase: 0 to 0.01");
+  });
+
+  test("layer 1: a soft translucent body, drawn under the fibres", () => {
+    expect(config.halo.scales.length).toBeGreaterThanOrEqual(3);
+    // Wider than the fibres themselves, so it reads as cloth around them.
+    expect(config.halo.scales[0]!).toBeGreaterThan(1.2);
+    expect(haloCover(config.halo)).toBeCloseTo(
+      1 - (1 - config.halo.alpha) ** config.halo.scales.length,
+      12,
+    );
+    expect(haloCover(config.halo)).toBeGreaterThan(0.15);
+    expect(haloCover(config.halo)).toBeLessThan(0.4);
+    expect(haloCover({ scales: [], alpha: 0.5 })).toBe(0);
+    const draw = src.slice(
+      src.indexOf("const draw = () => {"),
+      src.indexOf("const frame = (now: number) => {"),
+    );
+    const body = draw.indexOf(
+      "for (const scale of config.halo.scales) fillBand(scale);",
+    );
+    const fibres = draw.indexOf("for (let s = 0; s < strands; s++) {");
+    const ridge = draw.indexOf('ctx.globalCompositeOperation = "lighter";');
+    expect(body).toBeGreaterThan(-1);
+    expect(body).toBeLessThan(fibres);
+    expect(fibres).toBeLessThan(ridge);
+    expect(draw).toContain("ctx.globalAlpha = config.halo.alpha;");
+  });
+
+  test("layer 1: every bundle carries the checkpoint's three hues, each from its own start", () => {
+    const palette = ribbonPalette(0, checkpoints);
+    const blue = hexToRgb("#005efa");
+    const gold = hexToRgb("#d9a441");
+    const lilac = hexToRgb("#a78bfa");
+    expect(bundleHues(palette, 0)).toEqual([blue, gold, lilac]);
+    expect(bundleHues(palette, 1)).toEqual([gold, lilac, blue]);
+    expect(bundleHues(palette, 2)).toEqual([lilac, blue, gold]);
+    expect(bundleHues(palette, 3)).toEqual(bundleHues(palette, 0));
+    // The four desktop bundles show all three body colours, brand blue twice.
+    const bodies = Array.from(
+      { length: config.bundles.desktop },
+      (_, i) => bundleHues(palette, i)[0],
+    );
+    expect(new Set(bodies.map(String)).size).toBe(3);
+    expect(bodies.filter((b) => String(b) === String(blue))).toHaveLength(2);
+    for (let i = 0; i < 6; i++)
+      expect(new Set(bundleHues(palette, i).map(String)).size).toBe(3);
+  });
+
+  test("layer 2: fibres breathe in alpha and width across the bundle, smoothly", () => {
+    for (const time of [0, 2.4, 77])
+      for (const phase of [0, 1.3, 4.8]) {
+        let previous = fiberProfile(-1, phase, time);
+        for (let lane = -1; lane <= 1.0001; lane += 0.02) {
+          const now = fiberProfile(lane, phase, time);
+          for (const value of [now.alpha, now.width]) {
+            expect(value).toBeGreaterThanOrEqual(0);
+            expect(value).toBeLessThanOrEqual(1);
+          }
+          // Neighbouring lanes differ a little, never in a jump.
+          expect(Math.abs(now.alpha - previous.alpha)).toBeLessThan(0.08);
+          expect(Math.abs(now.width - previous.width)).toBeLessThan(0.08);
+          previous = now;
+        }
+      }
+    // Not flat: across one bundle both alpha and width really vary.
+    const lanes = Array.from({ length: 17 }, (_, i) => i / 8 - 1);
+    const alphas = lanes.map((lane) => fiberProfile(lane, 0.7, 3).alpha);
+    const widths = lanes.map((lane) => fiberProfile(lane, 0.7, 3).width);
+    expect(Math.max(...alphas) - Math.min(...alphas)).toBeGreaterThan(0.3);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeGreaterThan(0.3);
+    // The cloth thins toward its edges: the brightest an edge fibre can be
+    // is dimmer than the brightest a centre fibre can be.
+    const peak = (lane: number) =>
+      Math.max(
+        ...Array.from(
+          { length: 200 },
+          (_, i) => fiberProfile(lane, 0, i * 0.1).alpha,
+        ),
+      );
+    expect(peak(1)).toBeLessThan(peak(0) * 0.7);
+    expect(peak(-1)).toBeCloseTo(peak(1), 2);
+    // And it moves: the same fibre is not the same a moment later.
+    expect(fiberProfile(0.3, 1, 0)).not.toEqual(fiberProfile(0.3, 1, 2));
+  });
+
+  test("layer 2: each fibre wanders on its own micro phase, by a few pixels at most", () => {
+    for (let u = 0; u <= 1; u += 0.1)
+      for (const seed of [0, 0.31, 0.99]) {
+        const offset = fiberWander(u, seed, 12.5);
+        expect(offset).toBeGreaterThanOrEqual(-1);
+        expect(offset).toBeLessThanOrEqual(1);
+      }
+    // Two neighbours with different seeds are not parallel copies.
+    const a = Array.from({ length: 13 }, (_, k) => fiberWander(k / 12, 0.2, 5));
+    const b = Array.from({ length: 13 }, (_, k) => fiberWander(k / 12, 0.6, 5));
+    expect(a).not.toEqual(b);
+    expect(a.some((value, k) => Math.sign(value) !== Math.sign(b[k]!))).toBe(
+      true,
+    );
+    // Deterministic: a still frame never flickers between draws.
+    expect(fiberWander(0.4, 0.2, 5)).toBe(fiberWander(0.4, 0.2, 5));
+    // The wander is hair-fine against the bundle: under 4 px at 1080p.
+    expect(config.microPhase * 1080).toBeLessThan(4);
+    expect(config.microPhase).toBeGreaterThan(0);
+    expect(config.microPhase).toBeLessThan(config.spread / 10);
+    expect(src).toContain("wander * fiberWander(us[k] ?? 0, seed, time)");
+  });
+
+  test("layer 3: the specular ridge is near-white, crisp and the only additive paint", () => {
+    const [r, g, b] = hexToRgb(config.crest.color);
+    // Near-white with a warm (champagne) cast: red >= green >= blue.
+    expect(luminance(config.crest.color)).toBeGreaterThan(0.9);
+    expect(r).toBeGreaterThanOrEqual(g);
+    expect(g).toBeGreaterThanOrEqual(b);
+    expect(config.crest.width).toBeGreaterThanOrEqual(0.8);
+    expect(config.crest.width).toBeLessThanOrEqual(1.5);
+    expect(config.crest.alpha).toBeGreaterThanOrEqual(0.8);
+    expect(config.crest.lanes.length).toBeGreaterThanOrEqual(2);
+    for (const lane of config.crest.lanes)
+      expect(Math.abs(lane)).toBeLessThan(1);
+
+    // `lighter` adds alpha as well as colour, so a coloured additive stroke
+    // would darken the white page. It is switched on once, with the stroke
+    // style already the ridge colour, and switched off before anything else.
+    expect(
+      src.match(/globalCompositeOperation = "lighter"/g) ?? [],
+    ).toHaveLength(1);
+    expect(
+      src.match(/globalCompositeOperation = "source-over"/g) ?? [],
+    ).toHaveLength(1);
+    const ridge = src.slice(
+      src.indexOf("const lit = ctx.createLinearGradient("),
+      src.indexOf('ctx.globalCompositeOperation = "source-over";'),
+    );
+    expect(ridge).toContain("ctx.strokeStyle = lit;");
+    expect(ridge.indexOf("ctx.strokeStyle = lit;")).toBeLessThan(
+      ridge.indexOf('ctx.globalCompositeOperation = "lighter";'),
+    );
+    const stops = ridge.match(/lit\.addColorStop\([^;]+;/g) ?? [];
+    expect(stops.length).toBeGreaterThanOrEqual(3);
+    for (const stop of stops) expect(stop).toContain("rgba(crestColour,");
+    expect(ridge).not.toContain("ctx.fill");
+    expect(ridge).not.toContain("palette.");
+    expect(src).toContain("const crestColour = hexToRgb(config.crest.color);");
+  });
+});
+
+describe("Wave-4 1.1: no dark pixel, ink at 7:1 over anything the canvas can paint", () => {
+  test("a fully opaque stack of any hue still leaves ink at 7:1", () => {
+    // Layers stack (body, fibres, two bundles crossing, a twist where every
+    // fibre meets), and the canvas alpha saturates at 1. The canvas opacity
+    // is then the most any pixel can be covered, whatever the frame.
+    expect(SHELL_THEMES.light.background).toBe("#f7faff");
+    for (const hue of [...everyHue, config.crest.color])
+      expect(inkContrastOver(hue, config.opacity)).toBeGreaterThanOrEqual(7);
+    // With real margin on the darkest hue, not a rounding pass.
+    expect(
+      Math.min(...everyHue.map((hue) => inkContrastOver(hue, config.opacity))),
+    ).toBeGreaterThan(7.2);
+  });
+
+  test("the worst pixel is a pale tint, far from a dark block", () => {
     const page = hexToRgb(SHELL_THEMES.light.background);
-    // The most a strand can cover: its alpha ceiling times the canvas opacity.
-    const cover = config.strandAlpha[1] * config.opacity;
+    for (const hue of everyHue) {
+      const [r, g, b] = mixRgb(page, hexToRgb(hue), config.opacity);
+      const hex = `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+      expect(luminance(hex)).toBeGreaterThan(0.38);
+    }
+  });
+
+  test("the body plus its brightest fibre, the common case, sits well above 7:1", () => {
+    const stacked =
+      1 - (1 - haloCover(config.halo)) * (1 - config.strandAlpha[1]);
+    expect(stacked).toBeLessThan(1);
     expect(config.strandAlpha[0]).toBeGreaterThan(0);
     expect(config.strandAlpha[0]).toBeLessThan(config.strandAlpha[1]);
-    for (const checkpoint of checkpoints)
-      for (const colour of [
-        checkpoint.primary,
-        checkpoint.highlight,
-        checkpoint.specular,
-      ]) {
-        const [r, g, b] = mixRgb(page, hexToRgb(colour), cover);
-        const hex = `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
-        expect((luminance(hex) + 0.05) / (ink + 0.05)).toBeGreaterThanOrEqual(
-          7,
-        );
-      }
+    for (const hue of everyHue)
+      expect(
+        inkContrastOver(hue, stacked * config.opacity),
+      ).toBeGreaterThanOrEqual(7.5);
+  });
+
+  test("the hue hand-over is lifted toward the ridge colour, never a dull mix", () => {
+    expect(src).toContain(
+      "mixRgb(mixRgb(from, to, 0.5), crestColour, SILK_BRIDGE_LIFT);",
+    );
+    // Straight blue-to-gold meets in grey; the lifted bridge is paler than
+    // both of its neighbours.
+    const blue = hexToRgb("#005efa");
+    const gold = hexToRgb("#d9a441");
+    const bridge = mixRgb(
+      mixRgb(blue, gold, 0.5),
+      hexToRgb(config.crest.color),
+      0.55,
+    );
+    const hex = (c: readonly number[]) =>
+      `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    expect(luminance(hex(bridge))).toBeGreaterThan(luminance("#d9a441"));
+    expect(luminance(hex(bridge))).toBeGreaterThan(luminance("#005efa"));
   });
 });

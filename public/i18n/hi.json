@@ -57,7 +57,13 @@
       "SUBTITLE": "अग्रणी टेक्स्ट मॉडल और लोकप्रिय वीडियो व इमेज मॉडल, आज की असल कीमत पर।",
       "BROWSE_ALL": "सभी {modelCount}+ मॉडल देखें",
       "BROWSE_ALL_COLD": "सभी मॉडल देखें",
-      "SAVE": "{pct}% बचत",
+      "VS_OFFICIAL": "आधिकारिक मूल्य की तुलना में",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / छवि",
+        "CALL": "{amount} / कॉल",
+        "SECOND": "{amount} / से."
+      },
       "ROW_TEXT": "अग्रणी टेक्स्ट मॉडल",
       "ROW_MEDIA": "वीडियो और इमेज मॉडल",
       "PREV": "पिछले मॉडल",

@@ -7,9 +7,11 @@ import { deriveOutputModality } from "@/lib/api/model-modality";
 import { withResolvedVendor } from "@/lib/api/model-vendor";
 import {
   capabilityTags,
+  cardPrice,
   modelCoverSlug,
   multimodalModality,
   type MultimodalModality,
+  type MultimodalPriceUnit,
 } from "@/lib/api/multimodal-cover";
 import {
   isVerifiedOfficialComparison,
@@ -44,6 +46,21 @@ export type GallerySelection = {
   text: GalleryText[];
   media: GalleryMedia[];
 };
+
+/**
+ * The one price line of a home card (Wave-4 1.2). A verified saving against
+ * the provider's official list price is the whole line; anything else is the
+ * live price with a compact unit. The full input / output table stays on the
+ * model page.
+ */
+export type GalleryPrice =
+  | { kind: "discount"; pct: number }
+  | { kind: "price"; amount: number; unit: MultimodalPriceUnit };
+
+/** How many of a vendor's newest full-tier models compete for its slot. A
+ *  verified saving may lift a model over a newer sibling inside this pool,
+ *  never a retired generation over the current flagship. */
+export const GALLERY_FLAGSHIP_POOL = 3;
 
 /** Cards per row. Three are on screen at a time on desktop, so each row has
  *  two pages to flip through. */
@@ -103,10 +120,64 @@ export function byFlagship(a: GalleryModel, b: GalleryModel): number {
   );
 }
 
-// A model with its own raster artwork leads a model drawn procedurally.
-function byArtwork(a: GalleryModel, b: GalleryModel): number {
+/**
+ * What a card prints. The percentage exists only against a verified
+ * `provider_official` price that is above ours; it is never derived from our
+ * own lanes or a guess. Token prices quote the output rate (the dearer side
+ * of the pair), or the input rate for a model priced on input alone.
+ */
+export function galleryPrice(model: GalleryModel): GalleryPrice {
+  const resolved = resolveModelPricing(model);
+  const price = cardPrice(model, resolved);
+  if (price.kind === "tokens") {
+    const pct = verifiedSavingsPct(resolved);
+    if (pct !== null) return { kind: "discount", pct };
+    return {
+      kind: "price",
+      amount: price.output > 0 ? price.output : price.input,
+      unit: price.unit,
+    };
+  }
+  // cardPrice keeps `official` only when it is verified and above our price.
+  const pct =
+    price.official === null
+      ? 0
+      : Math.round((1 - price.value / price.official) * 100);
+  return pct > 0
+    ? { kind: "discount", pct }
+    : { kind: "price", amount: price.value, unit: price.unit };
+}
+
+/** 0 for a model whose card shows a verified saving, 1 otherwise: a sort key
+ *  that puts real `-XX%` badges first. */
+function withoutSaving(model: GalleryModel): number {
+  return galleryPrice(model).kind === "discount" ? 0 : 1;
+}
+
+// Verified savings first, then a model with its own raster artwork ahead of
+// one drawn procedurally, then the newest.
+function byMediaAppeal(a: GalleryModel, b: GalleryModel): number {
   const art = (m: GalleryModel) => (modelCoverSlug(m.model_name) ? 0 : 1);
-  return art(a) - art(b) || byNewest(a, b);
+  return (
+    withoutSaving(a) - withoutSaving(b) || art(a) - art(b) || byNewest(a, b)
+  );
+}
+
+/**
+ * One vendor's card: the flagship order decides who is in the running (the
+ * first GALLERY_FLAGSHIP_POOL, and no light tier while a full model exists),
+ * then a verified saving wins inside that pool.
+ */
+export function pickFlagship(
+  models: readonly GalleryModel[],
+): GalleryModel | undefined {
+  const ranked = [...models].sort(byFlagship);
+  const top = ranked[0];
+  if (!top) return undefined;
+  const pool = ranked
+    .slice(0, GALLERY_FLAGSHIP_POOL)
+    .filter((m) => isLight(m) === isLight(top));
+  return pool.find((m) => withoutSaving(m) === 0) ?? top;
 }
 
 /**
@@ -158,7 +229,7 @@ function pickMedia(models: GalleryModel[]): GalleryMedia[] {
         ? [{ model, modality }]
         : [];
     })
-    .sort((a, b) => byArtwork(a.model, b.model));
+    .sort((a, b) => byMediaAppeal(a.model, b.model));
 
   const picked: { model: GalleryModel; modality: GalleryMediaModality }[] = [];
   const vendors = new Set<string>();
@@ -189,7 +260,7 @@ function pickMedia(models: GalleryModel[]): GalleryMedia[] {
     if (!progressed || round > GALLERY_ROW_MAX) break;
   }
 
-  // Then anything left, newest artwork first. Every model has its own cover,
+  // Then anything left, in the same order. Every model has its own cover,
   // so no two cards can show the same picture.
   for (const c of candidates) {
     if (picked.length >= GALLERY_ROW_MAX) break;
@@ -208,32 +279,35 @@ function pickText(models: GalleryModel[]): GalleryText[] {
       picked.push(m);
   };
 
-  // 1. The five coloured vendors, one flagship each, in order.
-  for (const tint of GALLERY_TEXT_VENDORS)
-    take(
-      text
-        .filter((m) => vendorTint(m.vendor, m.model_name) === tint)
-        .sort(byFlagship)[0],
+  const ofTint = (tint: VendorTint) =>
+    text.filter(
+      (m) => vendorTint(m.vendor, m.model_name) === tint && !picked.includes(m),
     );
 
-  // 2. Every other vendor's flagship, newest first.
-  const others = new Map<string, GalleryModel>();
-  for (const m of [...text].sort(byFlagship)) {
+  // 1. The five coloured vendors, one flagship each, in order.
+  for (const tint of GALLERY_TEXT_VENDORS) take(pickFlagship(ofTint(tint)));
+
+  // 2. Every other vendor's flagship: verified savings, then newest first.
+  const others = new Map<string, GalleryModel[]>();
+  for (const m of text) {
     if (vendorTint(m.vendor, m.model_name)) continue;
-    if (!others.has(m.vendor)) others.set(m.vendor, m);
+    others.set(m.vendor, [...(others.get(m.vendor) ?? []), m]);
   }
-  for (const m of [...others.values()].sort(byNewest)) take(m);
+  const flagships = [...others.values()].flatMap((models) => {
+    const flagship = pickFlagship(models);
+    return flagship ? [flagship] : [];
+  });
+  for (const m of flagships.sort(
+    (a, b) => withoutSaving(a) - withoutSaving(b) || byNewest(a, b),
+  ))
+    take(m);
 
   // 3. A small catalog fills up with each coloured vendor's runner-up.
-  for (const tint of GALLERY_TEXT_VENDORS)
-    take(
-      text
-        .filter(
-          (m) =>
-            vendorTint(m.vendor, m.model_name) === tint && !picked.includes(m),
-        )
-        .sort(byFlagship)[0],
-    );
+  for (const tint of GALLERY_TEXT_VENDORS) take(pickFlagship(ofTint(tint)));
+
+  // The row opens on the cards with a verified saving (three are on screen
+  // at once), the vendor order kept inside each group.
+  picked.sort((a, b) => withoutSaving(a) - withoutSaving(b));
 
   return picked.map((model) => ({
     model,
@@ -246,15 +320,17 @@ function pickText(models: GalleryModel[]): GalleryText[] {
  * The home showcase's two rows, read only from the prefetched browse
  * catalog: up to six flagship text models (one per coloured vendor first) and
  * up to six video / image models alternating modality and spread across
- * vendors (own artwork first). Free and unpriced models are left out (the
- * gallery is a price list). Pure and deterministic.
+ * vendors (own artwork first). In both rows a model with a verified
+ * provider_official saving goes first among its peers, so real `-XX%` badges
+ * lead the row as soon as official baselines exist. Free and unpriced models
+ * are left out (the gallery is a price list). Pure and deterministic.
  */
 export function selectGallery(raw: readonly GalleryModel[]): GallerySelection {
   const models = raw.map(withResolvedVendor);
   return { text: pickText(models), media: pickMedia(models) };
 }
 
-/** "Save X%" only against a verified provider_official list price, else null.
+/** The saving only against a verified provider_official list price, else null.
  *  Never against our own lanes (the dropped wanmo_standard kind). */
 export function verifiedSavingsPct(
   price: Pick<

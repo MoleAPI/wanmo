@@ -361,9 +361,12 @@ describe("v2.4 §5 ModelGallerySection: two rows, at most three text lines per c
     expect(html).toContain("/images/models/veo-3.1-generate-preview.webp");
   });
 
-  test("Save X% only on verified provider_official models", () => {
+  test("-XX% only on verified provider_official models", () => {
     // claude-opus-5 ($3/$15 vs $5/$25) and deepseek-v4 ($0.3/$1.2 vs $0.5/$2).
-    expect(html.match(/Save 40%/g) ?? []).toHaveLength(2);
+    expect(html.match(/data-discount-badge=""/g) ?? []).toHaveLength(2);
+    expect(plain(html).match(/-40% vs official price/g) ?? []).toHaveLength(2);
+    expect(plain(html).match(/-\d+%/g) ?? []).toHaveLength(2);
+    expect(plain(html)).not.toContain("Save ");
     expect(plain(html)).toContain("Top pick for Claude Code");
     expect(plain(html)).toContain("Cinema-grade text-to-video");
   });
@@ -420,5 +423,259 @@ describe("v2.4 §9 two-tone wordmark and the matched lockup", () => {
     expect(html).toContain(`height:calc(28px * ${LOGO_INK_RATIO})`);
     const css = renderToString(<BrandLockup size="var(--wanmo-mark)" />);
     expect(css).toContain(`height:calc(var(--wanmo-mark) * ${LOGO_INK_RATIO})`);
+  });
+});
+
+describe("Wave-4 1.2 home cards: verified -XX% badge, else a compact price", () => {
+  const fixed = (
+    name: string,
+    vendor: string,
+    type: string,
+    unit: "usd_per_image" | "usd_per_call",
+    price: number,
+    list?: number,
+  ) =>
+    model({
+      model_name: name,
+      vendor,
+      type,
+      is_fixed_price: true,
+      fixed_price: price,
+      public_price: {
+        tier: "default",
+        ratio: 1,
+        unit,
+        rates: { fixed: price },
+        ...(list !== undefined && {
+          comparison: {
+            kind: "provider_official",
+            rates: { fixed: list },
+            source_url: "https://example.com/pricing",
+            source_checked_at: "2026-11-01",
+          },
+        }),
+      },
+    } as Partial<GalleryModel>);
+
+  const CATALOG = {
+    models: [
+      // Text row. Verified: -35% and -15%.
+      verified(
+        "claude-opus-5",
+        "Anthropic",
+        { input: 9.75, output: 48.75 },
+        { input: 15, output: 75 },
+      ),
+      verified(
+        "gpt-6",
+        "OpenAI",
+        { input: 1.7, output: 6.8 },
+        { input: 2, output: 8 },
+      ),
+      // Not verified: token price, and a per-call text model.
+      model({
+        model_name: "gemini-3-pro",
+        vendor: "Google",
+        input_price: 0.5,
+        output_price: 2.5,
+      }),
+      model({
+        model_name: "search-agent-2",
+        vendor: "Perplexity",
+        is_fixed_price: true,
+        fixed_price: 0.2,
+      }),
+      // An official price that is not above ours: no badge.
+      verified(
+        "deepseek-v4",
+        "DeepSeek",
+        { input: 0.5, output: 2 },
+        { input: 0.5, output: 2 },
+      ),
+      // Media row. Verified per image: -25%.
+      fixed(
+        "doubao-seedream-5-5-261028",
+        "ByteDance",
+        "image",
+        "usd_per_image",
+        0.03,
+        0.04,
+      ),
+      // Not verified: per image, per second, token-priced image.
+      fixed("flux-2-pro", "Black Forest Labs", "image", "usd_per_image", 0.04),
+      model({
+        model_name: "kling-v3",
+        vendor: "Kling",
+        type: "video",
+        is_fixed_price: true,
+        fixed_price: 0.3,
+      }),
+      model({
+        model_name: "gpt-image-2",
+        vendor: "OpenAI",
+        type: "image",
+        input_price: 5,
+        output_price: 40,
+      }),
+    ],
+  };
+
+  function catalogState(): DehydratedState {
+    const server = new QueryClient();
+    server.setQueryData(queryKeys.pricingCounts(), COUNTS);
+    server.setQueryData(queryKeys.pricingBrowse(), CATALOG);
+    return dehydrate(server);
+  }
+
+  const html = main(render(<ModelGallerySection />, catalogState()));
+  const zhHtml = main(
+    render(<ModelGallerySection />, catalogState(), { locale: "zh-CN" }),
+  );
+
+  /** The text of the element that carries `marker`, up to the next line. */
+  function lineText(body: string, marker: string, next?: string): string {
+    const from = body.indexOf(">", body.indexOf(marker)) + 1;
+    const to = next ? body.lastIndexOf("<", body.indexOf(next)) : body.length;
+    return plain(body.slice(from, to));
+  }
+
+  /** model name -> the plain text of its price line, in card order. */
+  function priceLines(source: string): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const card of source.split('data-card-lines=""').slice(1)) {
+      const body = card.slice(0, card.indexOf("</a>"));
+      // The model name itself; the vendor mark before it is not text.
+      const name = /<span class="truncate">([^<]*)<\/span>/.exec(body)?.[1];
+      if (!name) throw new Error("card without a model name");
+      out[name] = lineText(
+        body,
+        'data-card-line="price"',
+        'data-card-line="tag"',
+      );
+    }
+    return out;
+  }
+
+  const lines = priceLines(html);
+
+  test("every card of both rows is in the render", () => {
+    expect(Object.keys(lines).sort()).toEqual(
+      CATALOG.models.map((m) => m.model_name).sort(),
+    );
+  });
+
+  test("verified text and media cards show a prominent -XX% badge with a short cue", () => {
+    expect(lines["claude-opus-5"]).toBe("-35% vs official price");
+    expect(lines["gpt-6"]).toBe("-15% vs official price");
+    expect(lines["doubao-seedream-5-5-261028"]).toBe("-25% vs official price");
+    const badges = html.match(/<span[^>]*data-discount-badge=""[^>]*>[^<]*</g);
+    expect(badges).toHaveLength(3);
+    for (const badge of badges ?? []) {
+      // Large, bold, tabular, high contrast (accent fill), square corners.
+      for (const cls of [
+        "text-lg",
+        "sm:text-xl",
+        "font-bold",
+        "tabular-nums",
+        "bg-primary",
+        "text-primary-foreground",
+        "rounded-(--radius)",
+      ])
+        expect(badge).toContain(cls);
+      // Left to right in every locale, so RTL never prints "%35-".
+      expect(badge).toContain('dir="ltr"');
+      expect(badge).toMatch(/>-\d{1,2}%<$/);
+    }
+  });
+
+  test("unverified cards show no percentage, only the compact price", () => {
+    expect(lines["gemini-3-pro"]).toBe("$2.50 / M");
+    expect(lines["gpt-image-2"]).toBe("$40.00 / M");
+    expect(lines["flux-2-pro"]).toBe("$0.04 / img");
+    expect(lines["search-agent-2"]).toBe("$0.20 / call");
+    expect(lines["kling-v3"]).toBe("$0.30 / s");
+    // An official price equal to ours is not a discount.
+    expect(lines["deepseek-v4"]).toBe("$2.00 / M");
+    for (const name of [
+      "gemini-3-pro",
+      "gpt-image-2",
+      "flux-2-pro",
+      "search-agent-2",
+      "kling-v3",
+      "deepseek-v4",
+    ]) {
+      expect(lines[name]).not.toContain("%");
+      expect(lines[name]).not.toContain("official");
+      expect(lines[name]).toMatch(/^\$\d+\.\d{2} \/ (M|img|call|s)$/);
+    }
+    // Three badges in the whole section, one per verified model.
+    expect(plain(html).match(/-\d+%/g) ?? []).toHaveLength(3);
+  });
+
+  test("no verbose unit copy and no struck price on any card, en or zh-CN", () => {
+    for (const source of [html, zhHtml]) {
+      const text = plain(source);
+      for (const verbose of [
+        "100 万 token",
+        "输入 / 输出",
+        "1M tokens",
+        "per 1M",
+        "(in / out)",
+        "input / output",
+        "/ image",
+        "/ request",
+        "/ second",
+        "次请求",
+      ])
+        expect(text).not.toContain(verbose);
+      expect(source).not.toMatch(/<s[ >]/);
+      expect(source).not.toContain("line-through");
+    }
+    const zh = priceLines(zhHtml);
+    expect(zh["claude-opus-5"]).toBe("-35% 对比官方价");
+    expect(zh["doubao-seedream-5-5-261028"]).toBe("-25% 对比官方价");
+    expect(zh["gemini-3-pro"]).toBe("$2.50 / M");
+    expect(zh["flux-2-pro"]).toBe("$0.04 / 张");
+    expect(zh["search-agent-2"]).toBe("$0.20 / 次");
+    expect(zh["kling-v3"]).toBe("$0.30 / 秒");
+  });
+
+  test("the verified cards are on the first screen of each row", () => {
+    const order = Object.keys(lines);
+    expect(order.slice(0, 2)).toEqual(["claude-opus-5", "gpt-6"]);
+    // Row two still opens video then image (v2.4): the verified image model
+    // is the first image card, ahead of the unverified ones.
+    const mediaRow = html.slice(html.indexOf('data-showcase="media"'));
+    expect(Object.keys(priceLines(mediaRow)).slice(0, 2)).toEqual([
+      "kling-v3",
+      "doubao-seedream-5-5-261028",
+    ]);
+  });
+
+  test("still three lines per card, nothing under 12px, no uppercase or wide tracking", () => {
+    const cards = html.split('data-card-lines=""').slice(1);
+    for (const card of cards) {
+      const body = card.slice(0, card.indexOf("</a>"));
+      expect(body.match(/data-card-line="(\w+)"/g)).toEqual([
+        'data-card-line="name"',
+        'data-card-line="price"',
+        'data-card-line="tag"',
+      ]);
+      // The price line this sprint owns: token sizes only, square corners.
+      const price = body.slice(
+        body.indexOf('data-card-line="price"'),
+        body.indexOf('data-card-line="tag"'),
+      );
+      expect(price).not.toMatch(/text-\[\d/);
+      expect(price).not.toMatch(/text-(2xs|3xs)\b/);
+      expect(price).not.toMatch(/\buppercase\b/);
+      expect(price).not.toMatch(/tracking-(wide|wider|widest|\[)/);
+      expect(price).not.toMatch(/rounded-(sm|md|lg|xl|full)\b/);
+      expect(price).toMatch(/text-(sm|base|lg)/);
+    }
+  });
+
+  test("hydration parity with badges and compact prices on screen", () => {
+    expectHydrationParity(<ModelGallerySection />, catalogState());
   });
 });

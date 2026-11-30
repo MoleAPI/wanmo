@@ -57,7 +57,13 @@
       "SUBTITLE": "Modelos de texto de ponta e modelos de vídeo e imagem populares, pelo preço que você paga hoje.",
       "BROWSE_ALL": "Ver todos os {modelCount}+ modelos",
       "BROWSE_ALL_COLD": "Ver todos os modelos",
-      "SAVE": "Economize {pct}%",
+      "VS_OFFICIAL": "vs. preço oficial",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / img",
+        "CALL": "{amount} / chamada",
+        "SECOND": "{amount} / s"
+      },
       "ROW_TEXT": "Modelos de texto de ponta",
       "ROW_MEDIA": "Modelos de vídeo e imagem",
       "PREV": "Modelos anteriores",

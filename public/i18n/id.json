@@ -57,7 +57,13 @@
       "SUBTITLE": "Model teks unggulan serta model video dan gambar populer, dengan harga yang Anda bayar hari ini.",
       "BROWSE_ALL": "Lihat semua {modelCount}+ model",
       "BROWSE_ALL_COLD": "Lihat semua model",
-      "SAVE": "Hemat {pct}%",
+      "VS_OFFICIAL": "vs harga resmi",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / gambar",
+        "CALL": "{amount} / panggilan",
+        "SECOND": "{amount} / dtk"
+      },
       "ROW_TEXT": "Model teks terdepan",
       "ROW_MEDIA": "Model video dan gambar",
       "PREV": "Model sebelumnya",

@@ -743,7 +743,7 @@ html.dark .wanmo-wordmark-mo {
 
 :is(.wanmo-shell, .wanmo-matrix-home)
   .matrix-ribbons-canvas[data-ready="true"] {
-  opacity: var(--mx-ribbons-opacity, 0.76);
+  opacity: var(--mx-ribbons-opacity, 0.48);
 }
 
 /* Light: a page-colour wash toward the upper left keeps the H1 and subtitle

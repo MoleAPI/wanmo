@@ -57,7 +57,13 @@
       "SUBTITLE": "前沿文字旗艦與熱門影片、圖像模型同屏展示，價格即目前實付單價。",
       "BROWSE_ALL": "瀏覽全部 {modelCount}+ 模型",
       "BROWSE_ALL_COLD": "瀏覽全部模型",
-      "SAVE": "省 {pct}%",
+      "VS_OFFICIAL": "對比官方價",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / 張",
+        "CALL": "{amount} / 次",
+        "SECOND": "{amount} / 秒"
+      },
       "ROW_TEXT": "前沿文字旗艦",
       "ROW_MEDIA": "影片與圖像模型",
       "PREV": "上一組模型",

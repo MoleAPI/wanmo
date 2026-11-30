@@ -57,7 +57,13 @@
       "SUBTITLE": "最先端テキストモデルと人気の動画・画像モデルを、今の実際の料金で。",
       "BROWSE_ALL": "{modelCount}+ のモデルをすべて見る",
       "BROWSE_ALL_COLD": "すべてのモデルを見る",
-      "SAVE": "{pct}% お得",
+      "VS_OFFICIAL": "公式価格比",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / 枚",
+        "CALL": "{amount} / 回",
+        "SECOND": "{amount} / 秒"
+      },
       "ROW_TEXT": "最先端テキストモデル",
       "ROW_MEDIA": "動画・画像モデル",
       "PREV": "前のモデル",

@@ -4,10 +4,7 @@ import { tintClass, vendorTint } from "@/components/elements/brand/tint";
 import { VendorBrand } from "@/components/elements/brand/vendor-brand";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { REDUCED_MOTION } from "@/components/elements/fx/rotate-words";
-import {
-  MultimodalCover,
-  PRICE_UNIT_LABEL,
-} from "@/components/pages/navbar/models/browse/multimodal-model-card";
+import { MultimodalCover } from "@/components/pages/navbar/models/browse/multimodal-model-card";
 import { Icon } from "@/components/ui/icon";
 import {
   usePricingBrowseQuery,
@@ -15,8 +12,8 @@ import {
 } from "@/hooks/models/pricing-hook";
 import { useMediaQuery } from "@/hooks/ui/use-media-query";
 import { Link } from "@/i18n/navigation";
-import { cardPrice } from "@/lib/api/multimodal-cover";
-import { resolveModelPricing } from "@/lib/api/pricing";
+import type { MultimodalPriceUnit } from "@/lib/api/multimodal-cover";
+import type { TranslationKey } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
 import { formatPrice } from "@/lib/utils/format/number";
@@ -31,9 +28,10 @@ import {
 } from "react";
 import { COLD_START_MIN_MODELS } from "./hero-value-strip";
 import {
+  galleryPrice,
   selectGallery,
-  verifiedSavingsPct,
   type GalleryMedia,
+  type GalleryPrice,
   type GalleryText,
 } from "./model-gallery";
 import { TextShowcaseCover } from "./showcase-cover";
@@ -48,8 +46,10 @@ export const SHOWCASE_INTERVAL_MS = 5200;
  * their own home-only covers (vendor emblem over the vendor's motif), row two
  * video and image models on their one-model-one-picture covers (§6.9). Each
  * card is at most three lines of text: the vendor mark + model name, the
- * live price (+ a Save X% pill against a verified provider_official price
- * only), and one audience tag.
+ * price line, and one audience tag. The price line is a large `-XX%` badge
+ * when the model has a verified provider_official saving, otherwise the live
+ * price with a compact unit (Wave-4 1.2). The full input / output table is on
+ * the model page the card links to.
  *
  * Everything comes from the browse catalog the home page prefetches, so the
  * server and the first client render match (React #418): both show each row
@@ -332,34 +332,43 @@ function ShowcaseRow(props: {
   );
 }
 
-/** Line 2: the price, its unit and, against a verified official price only,
- *  the saving. One line; the unit gives way first. */
-function PriceLine(props: {
-  amount: string;
-  unit: string;
-  savings: number | null;
-  strike?: string | null;
-}) {
+/** The live price with its compact unit ("$2.50 / M", "$0.04 / img"). The
+ *  long unit sentence of the model page is deliberately not used here. */
+const GALLERY_PRICE_LABEL: Record<MultimodalPriceUnit, TranslationKey> = {
+  million: "HOME.GALLERY.PRICE.MILLION",
+  image: "HOME.GALLERY.PRICE.IMAGE",
+  request: "HOME.GALLERY.PRICE.CALL",
+  second: "HOME.GALLERY.PRICE.SECOND",
+};
+
+/** Line 2. A verified saving is the whole line: the badge and a short cue.
+ *  Without one, the compact price, never a percentage. */
+function PriceLine(props: { price: GalleryPrice }) {
   const t = useTranslations();
+  const { price } = props;
   return (
     <p
       data-card-line="price"
-      className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap"
+      className="flex min-h-8 min-w-0 items-center gap-2 whitespace-nowrap"
     >
-      <span className="text-foreground shrink-0 font-mono text-base font-semibold tabular-nums">
-        {props.amount}
-      </span>
-      {props.strike && (
-        <s className="text-muted-foreground shrink-0 font-mono text-sm tabular-nums">
-          {props.strike}
-        </s>
-      )}
-      <span className="text-muted-foreground min-w-0 truncate text-sm">
-        {props.unit}
-      </span>
-      {props.savings !== null && (
-        <span className="ms-auto inline-flex h-6 shrink-0 items-center self-center rounded-(--radius) border border-(--mx-line-strong) bg-(--wm-discount-bg) px-2 font-mono text-xs font-semibold text-(--wm-discount-text) tabular-nums">
-          {t("HOME.GALLERY.SAVE", { pct: props.savings })}
+      {price.kind === "discount" ? (
+        <>
+          <span
+            dir="ltr"
+            data-discount-badge=""
+            className="bg-primary text-primary-foreground inline-flex h-8 shrink-0 items-center rounded-(--radius) px-2.5 font-mono text-lg font-bold tabular-nums sm:text-xl"
+          >
+            {`-${price.pct}%`}
+          </span>
+          <span className="text-muted-foreground min-w-0 truncate text-sm">
+            {t("HOME.GALLERY.VS_OFFICIAL")}
+          </span>
+        </>
+      ) : (
+        <span className="text-foreground min-w-0 truncate font-mono text-base font-semibold tabular-nums">
+          {t(GALLERY_PRICE_LABEL[price.unit], {
+            amount: formatPrice(price.amount),
+          })}
         </span>
       )}
     </p>
@@ -441,7 +450,6 @@ function ShowcaseCard(props: {
 function TextShowcaseCard(props: { item: GalleryText }) {
   const t = useTranslations();
   const { model, tint, tag } = props.item;
-  const price = resolveModelPricing(model);
 
   return (
     <ShowcaseCard
@@ -459,11 +467,7 @@ function TextShowcaseCard(props: { item: GalleryText }) {
       lines={
         <>
           <NameLine vendor={model.vendor} modelName={model.model_name} />
-          <PriceLine
-            amount={`${formatPrice(price.input)} / ${formatPrice(price.output)}`}
-            unit={t("MODEL_PAGE.PER_MILLION_IN_OUT_UNIT")}
-            savings={verifiedSavingsPct(price)}
-          />
+          <PriceLine price={galleryPrice(model)} />
           <TagLine text={t(tag)} />
         </>
       }
@@ -474,14 +478,6 @@ function TextShowcaseCard(props: { item: GalleryText }) {
 function MediaShowcaseCard(props: { item: GalleryMedia }) {
   const t = useTranslations();
   const { model, modality, tag } = props.item;
-  const resolved = resolveModelPricing(model);
-  const price = cardPrice(model, resolved);
-  const savings =
-    price.kind === "tokens"
-      ? verifiedSavingsPct(resolved)
-      : price.official !== null && price.official > price.value
-        ? Math.round((1 - price.value / price.official) * 100) || null
-        : null;
 
   return (
     <ShowcaseCard
@@ -499,20 +495,7 @@ function MediaShowcaseCard(props: { item: GalleryMedia }) {
       lines={
         <>
           <NameLine vendor={model.vendor} modelName={model.model_name} />
-          <PriceLine
-            amount={
-              price.kind === "tokens"
-                ? `${formatPrice(price.input)} / ${formatPrice(price.output)}`
-                : formatPrice(price.value)
-            }
-            strike={
-              price.kind === "fixed" && price.official !== null
-                ? formatPrice(price.official)
-                : null
-            }
-            unit={t(PRICE_UNIT_LABEL[price.unit])}
-            savings={savings}
-          />
+          <PriceLine price={galleryPrice(model)} />
           <TagLine text={t(tag)} />
         </>
       }

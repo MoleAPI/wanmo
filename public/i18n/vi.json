@@ -57,7 +57,13 @@
       "SUBTITLE": "Các mô hình văn bản hàng đầu cùng mô hình video và hình ảnh phổ biến, theo giá bạn trả hôm nay.",
       "BROWSE_ALL": "Xem tất cả {modelCount}+ mô hình",
       "BROWSE_ALL_COLD": "Xem tất cả mô hình",
-      "SAVE": "Tiết kiệm {pct}%",
+      "VS_OFFICIAL": "so với giá chính hãng",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / ảnh",
+        "CALL": "{amount} / lượt gọi",
+        "SECOND": "{amount} / giây"
+      },
       "ROW_TEXT": "Mô hình văn bản hàng đầu",
       "ROW_MEDIA": "Mô hình video và hình ảnh",
       "PREV": "Mô hình trước",

@@ -307,7 +307,14 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
       expect(map.get("HOME.GALLERY.BROWSE_ALL_COLD")).not.toContain(
         "{modelCount}",
       );
-      expect(map.get("HOME.GALLERY.SAVE")).toContain("{pct}");
+      // The saving is a bare "-XX%" badge now: its cue carries no number,
+      // and every compact price carries the amount.
+      expect(map.has("HOME.GALLERY.SAVE")).toBe(false);
+      expect(map.get("HOME.GALLERY.VS_OFFICIAL")).not.toMatch(/[{}\d%]/);
+      for (const unit of ["MILLION", "IMAGE", "CALL", "SECOND"])
+        expect(map.get(`HOME.GALLERY.PRICE.${unit}`)).toMatch(
+          /^\{amount\} \/ \S/,
+        );
       for (const [key, message] of map) {
         if (
           ![
@@ -327,6 +334,7 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
             siteUrl: "https://wanmo.ai",
             modelCount: "300",
             pct: "35",
+            amount: "$2.50",
             index: 2,
             total: 6,
           }),

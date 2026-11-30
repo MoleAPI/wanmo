@@ -57,7 +57,13 @@
       "SUBTITLE": "מודלי טקסט מובילים ומודלי וידאו ותמונה פופולריים, במחיר שמשלמים היום.",
       "BROWSE_ALL": "לכל {modelCount}+ המודלים",
       "BROWSE_ALL_COLD": "לכל המודלים",
-      "SAVE": "חיסכון של {pct}%",
+      "VS_OFFICIAL": "לעומת המחיר הרשמי",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / תמונה",
+        "CALL": "{amount} / קריאה",
+        "SECOND": "{amount} / שנ׳"
+      },
       "ROW_TEXT": "מודלי טקסט מובילים",
       "ROW_MEDIA": "מודלי וידאו ותמונה",
       "PREV": "המודלים הקודמים",

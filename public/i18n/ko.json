@@ -57,7 +57,13 @@
       "SUBTITLE": "최신 텍스트 플래그십과 인기 영상·이미지 모델을 지금 결제하는 가격으로 보여 줍니다.",
       "BROWSE_ALL": "{modelCount}+ 모델 모두 보기",
       "BROWSE_ALL_COLD": "모든 모델 보기",
-      "SAVE": "{pct}% 절약",
+      "VS_OFFICIAL": "공식가 대비",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / 장",
+        "CALL": "{amount} / 회",
+        "SECOND": "{amount} / 초"
+      },
       "ROW_TEXT": "최신 텍스트 모델",
       "ROW_MEDIA": "영상·이미지 모델",
       "PREV": "이전 모델",

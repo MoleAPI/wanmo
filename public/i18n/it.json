@@ -57,7 +57,13 @@
       "SUBTITLE": "Modelli di testo di punta e modelli video e immagine più usati, al prezzo che paghi oggi.",
       "BROWSE_ALL": "Sfoglia tutti i {modelCount}+ modelli",
       "BROWSE_ALL_COLD": "Sfoglia tutti i modelli",
-      "SAVE": "Risparmi {pct}%",
+      "VS_OFFICIAL": "rispetto al prezzo ufficiale",
+      "PRICE": {
+        "MILLION": "{amount} / M",
+        "IMAGE": "{amount} / img",
+        "CALL": "{amount} / chiamata",
+        "SECOND": "{amount} / s"
+      },
       "ROW_TEXT": "Modelli di testo di frontiera",
       "ROW_MEDIA": "Modelli video e immagine",
       "PREV": "Modelli precedenti",
