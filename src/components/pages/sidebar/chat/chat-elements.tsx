@@ -52,7 +52,7 @@ export function ChatControls() {
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-      <div className="min-w-0 flex-1 sm:w-56 sm:flex-none lg:w-64">
+      <div className="min-w-0 flex-1 sm:max-w-56 lg:max-w-64">
         <ModelSelector
           value={chatModel}
           onChange={chooseChatModel}
@@ -71,12 +71,12 @@ export function ChatControls() {
       )}
       <Button
         size="sm"
-        className="h-8 shrink-0 lg:px-3"
+        className="h-8 shrink-0 px-2"
         onClick={handleNewChat}
         aria-label={t("CHAT.NEW_CONVERSATION")}
       >
-        <Icon name="plus" className="h-3.5 w-3.5 lg:mr-1.5" />
-        <span className="hidden lg:inline">{t("CHAT.NEW_CONVERSATION")}</span>
+        <Icon name="plus" className="size-3.5" />
+        <span className="hidden 2xl:inline">{t("CHAT.NEW_CONVERSATION")}</span>
       </Button>
     </div>
   );

@@ -226,9 +226,9 @@ describe("v2.5 item 5: legible top-left text", () => {
     ).toBe(html);
   });
 
-  test("/chat sidebar: Workspace title text-base, links text-sm in near-foreground ink", () => {
+  test("/chat sidebar: Agent title text-base, links text-sm in near-foreground ink", () => {
     const html = render(<WorkspaceSidebarHeader />);
-    expect(classOf(html, "Workspace")).toContain(
+    expect(classOf(html, "Agent")).toContain(
       "text-foreground text-base leading-snug font-semibold",
     );
     expect(html).toContain(

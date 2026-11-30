@@ -121,7 +121,12 @@ import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
+import { useOpenStudio } from "@/components/pages/sidebar/chat/layout/chat-studio-split";
+import { messageToStudio } from "@/components/pages/sidebar/chat/message-handoff";
+import { useStudioHandoff, type StudioHandoff } from "@/lib/studio/handoff";
+import { mediaStore } from "@/lib/db/client/data/media/media";
+import { mediaBlobUrl } from "@/lib/db/client/data/media/blob-url";
 import {
   createContext,
   type FC,
@@ -484,7 +489,7 @@ const ThreadWelcome: FC = () => {
   return (
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-(--thread-max-width) grow flex-col pt-6">
       <div className="aui-thread-welcome-center flex w-full grow flex-col items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex w-full flex-col items-center gap-4">
           <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-full">
             <Icon
               name="message-circle"
@@ -569,6 +574,9 @@ function useComposerDraft(convId: string | null) {
   const settingsQuery = useChatSettingsQuery(convId ?? undefined);
   const loaded = settingsQuery.data !== undefined;
   const stored = settingsQuery.data?.draft ?? null;
+  const query = useSearchParams();
+  const incoming = useStudioHandoff("chat", query.get("handoff"));
+  const received = useRef<StudioHandoff | null>(null);
   const restoredFor = useRef<string | null>(null);
   const lastSaved = useRef<string | null>(null);
   useEffect(() => {
@@ -577,6 +585,45 @@ function useComposerDraft(convId: string | null) {
     lastSaved.current = stored;
     if (stored && text === "") aui.composer().setText(stored);
   }, [aui, convId, loaded, stored, text]);
+  useEffect(() => {
+    if (
+      !incoming ||
+      received.current === incoming ||
+      (incoming.sourceConvId && incoming.sourceConvId !== convId) ||
+      (convId && !loaded && !settingsQuery.isError)
+    )
+      return;
+    received.current = incoming;
+    const composer = aui.composer();
+    const assets = incoming.assets ?? [];
+    const links = assets.filter((asset) => !/^(data|blob):/.test(asset.url));
+    const citation = [incoming.prompt, ...links.map((asset) => asset.url)]
+      .filter(Boolean)
+      .join("\n");
+    if (citation)
+      composer.setText(
+        [composer.getState().text, citation].filter(Boolean).join("\n\n"),
+      );
+    // A local blob URL expires after reload. Attach the original file, without fetching remote links.
+    for (const asset of assets.filter((asset) =>
+      /^(data|blob):/.test(asset.url),
+    )) {
+      void fetch(asset.url)
+        .then((r) => r.blob())
+        .then((blob) => {
+          const ext = asset.mime.split("/")[1];
+          return composer.addAttachment(
+            new File([blob], "studio." + ext, { type: asset.mime }),
+          );
+        })
+        .catch((e) => handleError(e));
+    }
+    if (query.has("handoff")) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("handoff");
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [aui, convId, incoming, loaded, query, settingsQuery.isError]);
   useEffect(() => {
     if (!convId || restoredFor.current !== convId) return;
     const next = text || null;
@@ -1495,6 +1542,56 @@ const BranchButton: FC = () => {
   );
 };
 
+function SendToStudioAction() {
+  const t = useTranslations();
+  const aui = useAui();
+  const meta = useMessageMeta();
+  const openStudio = useOpenStudio();
+  const send = async () => {
+    const message = aui.message().getState();
+    const raw = getExternalStoreMessages<ChatUIMessage>(message)[0];
+    const parts =
+      raw?.parts ??
+      message.content.flatMap((part): MessagePart[] => {
+        if (part.type === "text") return [{ type: "text", text: part.text }];
+        if (part.type === "image")
+          return [{ type: "file", url: part.image, mediaType: "image/png" }];
+        if (part.type === "file")
+          return [{ type: "file", url: part.data, mediaType: part.mimeType }];
+        return [];
+      });
+    const sourceConvId = aui.threadListItem().getState().remoteId ?? undefined;
+    const handoff = await messageToStudio(
+      parts,
+      {
+        sourceConvId,
+        sourceMessageId: message.id,
+        model: meta?.model ?? undefined,
+      },
+      async (id) => {
+        const media = await mediaStore.get(id);
+        if (!media || !/^(image|video)\//.test(media.mimeType)) return null;
+        const url =
+          media.r2Url ??
+          (media.dataBase64 &&
+            mediaBlobUrl(id, media.dataBase64, media.mimeType));
+        return url
+          ? { url, mime: media.mimeType, prompt: media.promptText }
+          : null;
+      },
+    );
+    openStudio(handoff);
+  };
+  return (
+    <TooltipIconButton
+      tooltip={t("CHAT.STUDIO.SEND")}
+      onClick={() => send().catch((e) => handleError(e, t))}
+    >
+      <Icon name="arrow-right" />
+    </TooltipIconButton>
+  );
+}
+
 const AssistantActionBar: FC = () => {
   const t = useTranslations();
   const beginEdit = useContext(AssistantEditContext);
@@ -1539,6 +1636,7 @@ const AssistantActionBar: FC = () => {
           <Icon name="pencil" />
         </TooltipIconButton>
       )}
+      <SendToStudioAction />
       <DeleteMessageButton />
     </ActionBarPrimitive.Root>
   );
@@ -1682,6 +1780,7 @@ const UserActionBar: FC = () => {
           <Icon name="pencil" />
         </TooltipIconButton>
       )}
+      <SendToStudioAction />
       <DeleteMessageButton />
     </ActionBarPrimitive.Root>
   );

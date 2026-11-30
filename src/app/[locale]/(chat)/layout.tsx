@@ -16,6 +16,12 @@ import { rpc } from "@/lib/rpc";
 import { getCookieValue } from "@/lib/utils/server";
 import { CHAT_STORE_KEY, type ChatState } from "@/store/chat-store";
 
+import { ChatStudioSplit } from "@/components/pages/sidebar/chat/layout/chat-studio-split";
+import { API_KEY_ENV_VAR } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
+import { studioLocale } from "@/lib/studio/demo-manifest";
+
 type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
@@ -27,8 +33,10 @@ type Props = {
 // pricing list stays out of here.
 export default async function ChatLayout(props: Props) {
   const queryClient = getQueryClient();
-  const [chatStoreCookie] = await Promise.all([
+  const [chatStoreCookie, { locale }, siteOrigin] = await Promise.all([
     getCookieValue<ChatState>(CHAT_STORE_KEY),
+    props.params,
+    getRequestSiteOrigin(),
     prefetchElysia(queryClient, queryKeys.pricingCatalog(), () =>
       rpc.api.models.pricing.catalog.get(),
     ),
@@ -50,7 +58,14 @@ export default async function ChatLayout(props: Props) {
             navConfig="chat"
             chatContent={<ConversationList />}
           >
-            {props.children}
+            <ChatStudioSplit
+              locale={studioLocale(locale)}
+              apiUrl={env.apiUrl}
+              siteOrigin={siteOrigin}
+              keyVar={API_KEY_ENV_VAR}
+            >
+              {props.children}
+            </ChatStudioSplit>
           </SidebarLayout>
           <RpDialogs />
         </ChatRuntimeProvider>

@@ -56,7 +56,11 @@ export function Chat(props: ChatProps) {
       if (!threadId || props.convId) return;
     }
     const url = threadId ? `/${locale}/chat/${threadId}` : `/${locale}/chat`;
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(
+      null,
+      "",
+      url + window.location.search + window.location.hash,
+    );
   }, [threadId, locale, props.convId]);
 
   useEffect(() => {

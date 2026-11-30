@@ -71,13 +71,14 @@ export function ChatActionsMenu() {
           render={
             <Button
               variant="ghost"
-              size="icon-sm"
-              aria-label={t("CHAT.MORE.OPEN")}
-              title={t("CHAT.MORE.OPEN")}
+              size="sm"
+              className="max-w-40 gap-1.5 px-2"
+              title={t("CHAT.STUDIO.SETTINGS")}
             />
           }
         >
-          <Icon name="ellipsis-vertical" className="size-4" />
+          <Icon name="settings-2" className="size-4 shrink-0" />
+          <span className="truncate">{t("CHAT.STUDIO.SETTINGS")}</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
@@ -85,7 +86,7 @@ export function ChatActionsMenu() {
         >
           <DropdownMenuItem onClick={() => setSettingsOpen(true)}>
             <Icon name="settings-2" className="size-4" />
-            {t("CHAT.OVERRIDES.OPEN")}
+            {t("CHAT.STUDIO.DEFAULT_SETTINGS")}
           </DropdownMenuItem>
           {convId && (
             <DropdownMenuItem

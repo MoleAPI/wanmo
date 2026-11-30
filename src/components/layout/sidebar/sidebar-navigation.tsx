@@ -30,7 +30,6 @@ import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { usePathname } from "@/i18n/navigation";
 import { PrefetchLink } from "@/components/layout/nav/prefetch-link";
 import { cn } from "@/lib/utils";
-import { useAui } from "@assistant-ui/react";
 import { useTranslations } from "next-intl";
 import type { SidebarNavConfig } from "./app-sidebar";
 
@@ -97,11 +96,7 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   // A negotiated top-up bonus is what marks an enterprise partner account.
   const isPartner = (user?.topup_bonus_percent ?? 0) > 0;
 
-  if (props.navConfig === "chat") {
-    return (
-      <ChatSidebarNav authenticated={authenticated} isPartner={isPartner} />
-    );
-  }
+  if (props.navConfig === "chat") return <WorkspaceSidebarHeader />;
 
   if (props.navConfig === "generate") {
     return <GenerateSidebarNav authenticated={authenticated} />;
@@ -152,48 +147,8 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   );
 }
 
-function ChatSidebarNav(props: { authenticated: boolean; isPartner: boolean }) {
-  const t = useTranslations();
-  const aui = useAui();
-
-  const newThread = () => aui.threads().switchToNewThread();
-
-  if (props.authenticated) {
-    const accountItems = sidebarNavigation(props.isPartner);
-    // /image is drawer-only in the top bar; here it stays a first-level
-    // entry next to /chat.
-    const entries = navigation(true)
-      .filter((item) => item.href === "/chat" || item.href === "/image")
-      .map((item) =>
-        item.href === "/chat" ? { ...item, onClick: newThread } : item,
-      );
-    const items = accountItems.toSpliced(1, 0, ...entries);
-    return (
-      <>
-        <WorkspaceSidebarHeader />
-        <NavGroup label={t("SIDEBAR.MENU")} items={items} />
-      </>
-    );
-  }
-
-  const items = navigation(false)
-    .filter((item) => !item.hidden)
-    .map((item) =>
-      item.href === "/chat" ? { ...item, onClick: newThread } : item,
-    );
-
-  return (
-    <>
-      <WorkspaceSidebarHeader />
-      <NavGroup label={t("SIDEBAR.NAVIGATE")} items={items} />
-    </>
-  );
-}
-
 function GenerateSidebarNav(props: { authenticated: boolean }) {
   const t = useTranslations();
-  // /image is drawer-only in the top bar; this sidebar is the image page's
-  // own, so it keeps its first-level entry (navigation() still lists it).
   const items = navigation(props.authenticated).filter((item) => !item.hidden);
   return <NavGroup label={t("SIDEBAR.NAVIGATE")} items={items} />;
 }

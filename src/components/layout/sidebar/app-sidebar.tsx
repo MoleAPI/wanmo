@@ -33,6 +33,7 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 export function AppSidebar(props: AppSidebarProps) {
   const { navConfig = "default", chatContent, ...sidebarProps } = props;
   const t = useTranslations();
+  const markSize = navConfig === "chat" ? 34 : 28;
 
   return (
     <Sidebar collapsible="icon" {...sidebarProps}>
@@ -41,15 +42,23 @@ export function AppSidebar(props: AppSidebarProps) {
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              className="py-0"
+              className={
+                navConfig === "chat"
+                  ? "py-0 [&_.wanmo-brand-wordmark_svg]:w-auto"
+                  : "py-0"
+              }
               render={
                 <Link
                   href="/"
                   className="flex w-full items-center gap-2 group-data-[collapsible=icon]:justify-center"
                 >
-                  <LogoImage className="shrink-0" width={28} height={28} />
+                  <LogoImage
+                    className="shrink-0"
+                    width={markSize}
+                    height={markSize}
+                  />
                   <CompanyName
-                    glyphHeight={28 * LOGO_INK_RATIO}
+                    glyphHeight={markSize * LOGO_INK_RATIO}
                     className="group-data-[collapsible=icon]:hidden"
                   />
                 </Link>
@@ -68,30 +77,34 @@ export function AppSidebar(props: AppSidebarProps) {
           <SidebarNavigation navConfig={navConfig} />
         </SidebarContent>
       )}
-      <SidebarFooter className="border-t">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              tooltip={t("FOOTER.STATUS")}
-              render={
-                <NextLink
-                  href={env.statusUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-full items-center gap-2 group-data-[collapsible=icon]:justify-center"
-                >
-                  <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
-                  </span>
-                  <span className="group-data-[collapsible=icon]:hidden">
-                    {t("FOOTER.STATUS")}
-                  </span>
-                </NextLink>
-              }
-            />
-          </SidebarMenuItem>
-        </SidebarMenu>
+      <SidebarFooter
+        className={navConfig === "chat" ? "border-t md:hidden" : "border-t"}
+      >
+        {navConfig !== "chat" && (
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                tooltip={t("FOOTER.STATUS")}
+                render={
+                  <NextLink
+                    href={env.statusUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center gap-2 group-data-[collapsible=icon]:justify-center"
+                  >
+                    <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
+                    </span>
+                    <span className="group-data-[collapsible=icon]:hidden">
+                      {t("FOOTER.STATUS")}
+                    </span>
+                  </NextLink>
+                }
+              />
+            </SidebarMenuItem>
+          </SidebarMenu>
+        )}
         <div className="flex items-center gap-1 px-1 group-data-[collapsible=icon]:hidden md:hidden">
           <LanguageToggle />
           <ThemeToggle />

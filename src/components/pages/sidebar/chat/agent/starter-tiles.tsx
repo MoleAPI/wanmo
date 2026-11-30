@@ -40,7 +40,7 @@ export function WorkspaceStarterTiles() {
   };
 
   return (
-    <div className="grid w-full max-w-xl grid-cols-1 gap-2 sm:grid-cols-3">
+    <div className="grid w-full max-w-[44rem] grid-cols-1 gap-2 @2xl:grid-cols-3">
       {STARTER_TILES.map((tile) =>
         tile.id === "import" ? (
           <Link
