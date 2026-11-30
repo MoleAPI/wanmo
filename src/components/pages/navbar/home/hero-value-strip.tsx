@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 export const COLD_START_MIN_MODELS = 10;
 
 /**
- * Spec v2.3 §6.5: the hero's selling points as ONE natural line, "87+
+ * Spec v2.3 §6.5: the hero's selling points as ONE natural line, "{live count}+
  * frontier models · Native protocols · Official models, zero dilution ·
  * Automatic failover". The message carries its own " · " separators, which
  * render as small accent squares; the line wraps between phrases, never

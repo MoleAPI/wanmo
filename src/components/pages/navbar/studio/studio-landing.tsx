@@ -31,7 +31,7 @@ export function StudioLanding(props: {
     <div className="relative">
       <section
         id="overview"
-        className={cn(WRAP, "scroll-mt-20 pt-10 pb-12 sm:pt-14 lg:pb-16")}
+        className={cn(WRAP, "scroll-mt-20 pt-24 pb-12 sm:pt-28 lg:pb-16")}
       >
         <h1 className="font-display text-foreground max-w-4xl text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
           {t(keys.h1)}

@@ -1,5 +1,5 @@
 import { ModelQuickGeneratePanel } from "@/components/pages/navbar/models/detail/model-quick-generate-panel";
-import { navigation } from "@/components/layout/nav/navigation";
+import { barNavigation, navigation } from "@/components/layout/nav/navigation";
 import { pathnames, privateRoutes } from "@/i18n/routing";
 import { env } from "@/lib/config/env";
 import { queryKeys } from "@/lib/react-query/keys";
@@ -224,7 +224,6 @@ function leaves(node: Tree, prefix = ""): [string, string][] {
   });
 }
 const SCOPED = [
-  "NAV.CREATE",
   "NAV.STUDIO",
   "NAV.AI_IMAGE",
   "NAV.AI_VIDEO",
@@ -1064,31 +1063,42 @@ describe("SEO: metadata, JSON-LD, registry", () => {
 });
 
 describe("navigation and footer", () => {
-  test("Create replaces Image in the bar and keeps /image one click away", () => {
+  test("Images, Video and Studio are direct bar links; /image stays reachable", () => {
     for (const authenticated of [false, true]) {
-      const bar = navigation(authenticated).filter((item) => !item.hidden);
-      const create = bar.find((item) => item.name === "NAV.CREATE");
-      expect(create?.href).toBe("/create");
-      expect(create?.submenu?.map((item) => item.href)).toEqual([
-        "/create",
-        "/ai-image",
-        "/ai-video",
-        "/image",
-      ]);
+      const bar = barNavigation(authenticated);
+      for (const [name, href] of [
+        ["NAV.AI_IMAGE", "/ai-image"],
+        ["NAV.AI_VIDEO", "/ai-video"],
+        ["NAV.STUDIO", "/create"],
+      ] as const) {
+        const item = bar.find((entry) => entry.name === name);
+        expect([name, item?.href, item?.submenu]).toEqual([
+          name,
+          href,
+          undefined,
+        ]);
+      }
+      // The image sessions page is out of the desktop bar and still in
+      // navigation(), which the mobile drawer and the sidebars render.
       expect(bar.some((item) => item.href === "/image")).toBe(false);
-      // One slot swapped for one slot. Wave-3B C then added exactly one
-      // more, Ecosystem (MCP + Skills), which mcp.test.tsx holds to nine.
-      expect(bar).toHaveLength(authenticated ? 9 : 8);
+      const image = navigation(authenticated).find(
+        (item) => item.href === "/image",
+      );
+      expect([image?.drawerOnly, image?.hidden]).toEqual([true, undefined]);
     }
   });
 
-  test("the bar labels stay short enough for one row", () => {
-    for (const locale of ["en", "zh-CN"] as const) {
-      const nav = MESSAGES[locale].NAV;
-      expect(nav.CREATE.length).toBeLessThanOrEqual(nav.IMAGE.length + 2);
-    }
-    expect(en.NAV.CREATE).toBe("Create");
-    expect(zh.NAV.CREATE).toBe("创作");
+  test("the bar labels are one short word each", () => {
+    expect([en.NAV.AI_IMAGE, en.NAV.AI_VIDEO, en.NAV.STUDIO]).toEqual([
+      "Images",
+      "Video",
+      "Studio",
+    ]);
+    expect([zh.NAV.AI_IMAGE, zh.NAV.AI_VIDEO, zh.NAV.STUDIO]).toEqual([
+      "图片",
+      "视频",
+      "工作台",
+    ]);
   });
 
   test("the footer links both landing pages and not the workspace", () => {
@@ -1110,7 +1120,9 @@ describe("navigation and footer", () => {
       join(ROOT, "src/components/layout/sidebar/sidebar-navigation.tsx"),
       "utf8",
     );
-    expect(source.match(/item\.submenu \?\? \[\]/g)).toHaveLength(2);
+    // Both sidebars read navigation(), not the desktop bar, so the
+    // drawer-only /image entry is still there.
+    expect(source).not.toMatch(/\bbarNavigation\b/);
     expect(source).toContain('item.href === "/chat" || item.href === "/image"');
   });
 });

@@ -133,7 +133,7 @@ export function SkillDetail(props: { skill: SkillEntry; locale: SkillLocale }) {
 
   return (
     <div className="relative">
-      <section className={cn(WRAP, "pt-8 pb-10 sm:pt-10")}>
+      <section className={cn(WRAP, "pt-24 pb-10 sm:pt-28")}>
         <nav
           aria-label="Breadcrumb"
           className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm"

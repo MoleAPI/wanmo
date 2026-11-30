@@ -16,7 +16,10 @@ export default async function NavbarLayout(props: Props) {
           Without it these pages have no surface at all and the image runs
           straight behind the tables. SidebarInset gives the other groups theirs. */}
       <main className="bg-background flex-1">
-        <ContentBoundary className="pt-20 pb-24">
+        {/* The className pads the error fallback only. A page pads itself
+            past the fixed 56px navbar (pt-24 sm:pt-28 on its first block);
+            padding here would double the home hero's. */}
+        <ContentBoundary className="pt-24 pb-24">
           {props.children}
         </ContentBoundary>
       </main>

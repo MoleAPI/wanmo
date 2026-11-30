@@ -35,7 +35,7 @@ export function SkillsList(props: { locale: SkillLocale; repoUrl: string }) {
   const t = useTranslations();
   return (
     <div className="relative">
-      <section className={cn(WRAP, "pt-10 pb-8 sm:pt-14")}>
+      <section className={cn(WRAP, "pt-24 pb-8 sm:pt-28")}>
         <h1 className="font-display text-foreground max-w-4xl text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
           {t("SKILLS.H1")}
         </h1>

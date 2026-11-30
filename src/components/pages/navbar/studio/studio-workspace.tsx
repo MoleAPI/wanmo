@@ -435,7 +435,7 @@ export function StudioWorkspace(props: {
               : null;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pt-8 pb-10 lg:px-10">
+    <div className="mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-foreground text-3xl font-bold tracking-tight">

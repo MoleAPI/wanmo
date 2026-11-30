@@ -1,5 +1,6 @@
 "use client";
 
+import { DiscountBadge } from "@/components/elements/pricing/discount-badge";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { Link } from "@/i18n/navigation";
 import type { BillingMethod } from "@/lib/api/model-modality";
@@ -103,9 +104,19 @@ export function PriceGlance() {
           {rows.map((row) => (
             <tr key={row.modelId}>
               <th scope="row" className={`${TD} text-left font-medium`}>
-                <Link href={row.detailHref} className="matrix-link break-all">
-                  {row.modelName}
-                </Link>
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <Link href={row.detailHref} className="matrix-link break-all">
+                    {row.modelName}
+                  </Link>
+                  {/* Only a verified saving against the provider's own list
+                      price; a row without one shows no badge. */}
+                  {row.discountPct !== null && (
+                    <DiscountBadge discountPct={row.discountPct} />
+                  )}
+                </span>
+                <span className="text-muted-foreground mt-0.5 block text-xs font-normal">
+                  {row.vendor}
+                </span>
               </th>
               <td className={TD}>
                 {row.nativeProtocols.length > 0

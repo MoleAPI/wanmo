@@ -1,4 +1,7 @@
-import { isActiveLink, navigation } from "@/components/layout/nav/navigation";
+import {
+  barNavigation,
+  isActiveLink,
+} from "@/components/layout/nav/navigation";
 import { pathnames, privateRoutes } from "@/i18n/routing";
 import {
   buildWanmoClientConfigs,
@@ -785,15 +788,13 @@ describe("routing and registry", () => {
 
 // ---------------------------------------------------------------------------
 
-describe("navigation: one row at 1280px", () => {
-  const bar = (authenticated: boolean) =>
-    navigation(authenticated).filter((item) => !item.hidden);
-
+// The 1280px row budget and the bar's order live in
+// src/components/layout/nav/nav.test.ts.
+describe("navigation: Ecosystem", () => {
   test("Ecosystem holds MCP, Wanmo MCP and Skills behind one bar slot", () => {
     for (const authenticated of [false, true]) {
-      const ecosystem = bar(authenticated).find(
-        (item) => item.name === "NAV.ECOSYSTEM",
-      );
+      const bar = barNavigation(authenticated);
+      const ecosystem = bar.find((item) => item.name === "NAV.ECOSYSTEM");
       expect(ecosystem?.href).toBe("/mcp");
       expect(ecosystem?.submenu?.map((item) => [item.name, item.href])).toEqual(
         [
@@ -803,53 +804,11 @@ describe("navigation: one row at 1280px", () => {
         ],
       );
       // Three pages cost the bar one slot, never three.
-      const top = bar(authenticated).map((item) => item.href);
+      const top = bar.map((item) => item.href);
       expect(top).not.toContain("/skills");
       expect(top).not.toContain("/mcp/wanmo");
       expect(top.filter((href) => href === "/mcp")).toHaveLength(1);
     }
-  });
-
-  test("the bar stays within nine items and its labels within the row", () => {
-    expect(bar(false)).toHaveLength(8);
-    expect(bar(true)).toHaveLength(9);
-    // The 1280px row, measured in Chrome on the production build
-    // (2026-11-30). The bar is 12px mono, upper-cased, 0.12em tracking: a
-    // Latin glyph advances 8.64px, a CJK one 13.45px. Items sit a full
-    // 28px apart with a 16px spacer at each end. The row is 1216px wide
-    // (1280 minus two 32px gutters). The brand (170px) plus the right-hand
-    // controls take SIDES.guest of it for a visitor, and SIDES.signedIn
-    // once "Log in" and the call to action give way to the account icon.
-    const ROW = 1216;
-    const SIDES = { guest: 462, signedIn: 318 };
-    const GAP = 28;
-    const EDGES = 2 * 16;
-    const advance = (label: string) =>
-      [...label].reduce(
-        (sum, char) => sum + (/[\u2e80-\uffff]/.test(char) ? 13.45 : 8.64),
-        0,
-      );
-    // English and Simplified Chinese (the two locales with real copy) fit
-    // at FULL spacing, signed in or not: no gap has to shrink for them.
-    for (const locale of LOCALES)
-      for (const state of ["guest", "signedIn"] as const) {
-        const items = bar(state === "signedIn");
-        const nav: Record<string, string> = MESSAGES[locale].NAV;
-        const width =
-          items.reduce(
-            (sum, item) => sum + advance(nav[item.name.replace("NAV.", "")]),
-            0,
-          ) +
-          (items.length - 1) * GAP +
-          EDGES;
-        const room = ROW - SIDES[state];
-        expect([locale, state, Math.round(width), width <= room]).toEqual([
-          locale,
-          state,
-          Math.round(width),
-          true,
-        ]);
-      }
     expect(en.NAV.ECOSYSTEM).toBe("Ecosystem");
     expect(zh.NAV.ECOSYSTEM).toBe("生态");
   });
@@ -859,40 +818,6 @@ describe("navigation: one row at 1280px", () => {
       const label = all(locale).get("NAV.ECOSYSTEM")!;
       expect([locale, [...label].length <= 12]).toEqual([locale, true]);
     }
-  });
-
-  test("nothing in the bar can wrap, overlap or be squeezed onto two lines", () => {
-    const source = readFileSync(
-      join(ROOT, "src/components/layout/nav/navbar.tsx"),
-      "utf8",
-    );
-    // Both submenu triggers, the plain links and the fallback login link.
-    expect(
-      source.match(/tracking-\[0\.12em\] whitespace-nowrap/g),
-    ).toHaveLength(4);
-    // The bar may shrink; what shrinks is the spacers, never a label.
-    expect(source).toContain(
-      '<div data-nav-bar className="hidden min-w-0 items-center lg:flex">',
-    );
-    expect(source).toContain(
-      'className={cn("min-w-1 shrink", props.edge ? "w-4" : "w-7")}',
-    );
-    expect(source.match(/<BarGap edge \/>/g)).toHaveLength(2);
-    expect(source).toContain("{index > 0 && <BarGap />}");
-    expect(source).toContain("{docsItem && <BarGap />}");
-    expect(source).toContain('"shrink-0 text-xs font-medium tracking-[0.12em]');
-    // The brand and the controls keep their width: a full bar cannot squeeze
-    // "Log in" or the call to action onto two lines.
-    expect(source).toContain('className="flex shrink-0 items-center gap-2"');
-    expect(source).toContain(
-      'className="flex shrink-0 items-center gap-2 sm:gap-4"',
-    );
-    expect(source).not.toContain("flex-wrap");
-    const auth = readFileSync(
-      join(ROOT, "src/components/layout/nav/nav-auth.tsx"),
-      "utf8",
-    );
-    expect(auth.match(/tracking-wider whitespace-nowrap/g)).toHaveLength(2);
   });
 
   test("the mobile drawer reaches all three pages", () => {

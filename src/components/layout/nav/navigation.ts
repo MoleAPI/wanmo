@@ -77,6 +77,8 @@ export type NavigationItem = {
     logoMono?: boolean;
   };
   hidden?: boolean;
+  /** Shown in the mobile drawer and the sidebars, never in the desktop bar. */
+  drawerOnly?: boolean;
   exact?: boolean;
   onClick?: (e: React.MouseEvent) => void;
   submenu?: NavigationItem[];
@@ -115,6 +117,10 @@ export const isActiveLink = (
   );
 };
 
+// The desktop bar, in order. Chat, Images, Video and Studio are four direct
+// links, never one drawer. Enterprise sits immediately left of Docs. Three
+// items open a submenu (Models, Ecosystem, Docs); the bar is nine items for
+// a visitor and ten signed in, and nav.test.ts holds the 1280px row to that.
 export const navigation = (authenticated?: boolean): NavigationItem[] => [
   { name: "NAV.HOME", href: "/", iconName: "house", hidden: true },
   {
@@ -138,28 +144,27 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
         href: "/compare",
         iconName: "arrow-left-right",
       },
+      {
+        name: "NAV.MODEL_TESTER",
+        href: "/ai-api-model-tester",
+        iconName: "search",
+      },
     ],
   },
-  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
-  { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
-  // Labelled Workspace; the route stays /chat for SEO and existing links.
   { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
-  // Create: the workspace, the two public landing pages, and the image
-  // sessions page (/image keeps its own route and deep links).
+  { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
+  { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
+  { name: "NAV.STUDIO", href: "/create", iconName: "sparkles" },
+  // The image sessions page keeps its route and deep links. It is in the
+  // mobile drawer and the sidebars, not in the desktop bar.
   {
-    name: "NAV.CREATE",
-    href: "/create",
-    iconName: "sparkles",
-    submenu: [
-      { name: "NAV.STUDIO", href: "/create", iconName: "sparkles" },
-      { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
-      { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
-      { name: "NAV.IMAGE", href: "/image", iconName: "layout-grid" },
-    ],
+    name: "IMAGE.META_TITLE",
+    href: "/image",
+    iconName: "layout-grid",
+    drawerOnly: true,
   },
   // Ecosystem: the MCP hub, Wanmo's own MCP server and the Skill Hub behind
-  // ONE bar slot. Three pages, one word in the bar, so the 1280px row stays
-  // on a single line (the bar holds at most nine items when signed in).
+  // ONE bar slot.
   {
     name: "NAV.ECOSYSTEM",
     href: "/mcp",
@@ -170,25 +175,8 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
       { name: "NAV.SKILLS", href: "/skills", iconName: "book-open" },
     ],
   },
-  {
-    name: "NAV.MODEL_TESTER",
-    href: "/ai-api-model-tester",
-    iconName: "search",
-    submenu: [
-      {
-        name: "MODEL_TESTER.TABS.HISTORY",
-        subtitle: "MODEL_TESTER.NAV.HISTORY_DESC",
-        href: "/ai-api-model-tester/history",
-        iconName: "scroll-text",
-      },
-      {
-        name: "MODEL_TESTER.TABS.RANKINGS",
-        subtitle: "MODEL_TESTER.NAV.RANKINGS_DESC",
-        href: "/ai-api-model-tester/rankings",
-        iconName: "chart-column-big",
-      },
-    ],
-  },
+  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
+  { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
   {
     name: "NAV.DOCS",
     href: "/docs/platform",
@@ -196,6 +184,10 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
     submenu: docsSubmenu(),
   },
 ];
+
+/** What the desktop bar renders: everything visible that is not drawer-only. */
+export const barNavigation = (authenticated?: boolean): NavigationItem[] =>
+  navigation(authenticated).filter((item) => !item.hidden && !item.drawerOnly);
 
 // isPartner gates the enterprise gift-card section. Presentation only: the
 // upstream API refuses a non-partner regardless of what the sidebar renders.

@@ -55,7 +55,7 @@ const scoped = (locale: string) =>
 const ICU_VALUES = {
   appName: "Wanmo",
   countKind: "known",
-  count: "87+",
+  count: "92",
   price: "$1.00",
   field: "name",
   max: 100,
@@ -116,18 +116,15 @@ describe("enterprise copy: one model count everywhere", () => {
     "ENTERPRISE.FAQ.A1",
   ];
 
-  test("a confirmed baseline prints 87+", () => {
+  test("the live count is printed as it is", () => {
     for (const key of KEYS) {
-      expect(format("en", key)).toContain("87+ models");
-      expect(format("zh-CN", key)).toContain("87+ 模型");
+      expect(format("en", key)).toContain("92 models");
+      expect(format("zh-CN", key)).toContain("92 模型");
     }
-  });
-
-  test("a smaller catalog prints its real number", () => {
     const values = { ...ICU_VALUES, count: "42" };
     for (const key of KEYS) {
       expect(format("en", key, values)).toContain("42 models");
-      expect(format("en", key, values)).not.toContain("87");
+      expect(format("en", key, values)).not.toContain("92");
       expect(format("zh-CN", key, values)).toContain("42 模型");
     }
   });
@@ -135,20 +132,24 @@ describe("enterprise copy: one model count everywhere", () => {
   test("an unknown count removes the number", () => {
     const values = { ...ICU_VALUES, countKind: "multiple", count: "" };
     for (const key of KEYS) {
-      expect(format("en", key, values)).toMatch(/multiple models/i);
+      expect(format("en", key, values)).toMatch(/leading multimodal models/i);
       expect(format("en", key, values)).not.toMatch(/\d/);
-      expect(format("zh-CN", key, values)).toContain("多种模型");
+      expect(format("zh-CN", key, values)).toContain("主流多模态模型");
       expect(format("zh-CN", key, values)).not.toMatch(/\d/);
     }
     expect(format("en", "ENTERPRISE.MODELS.TITLE", values)).toBe(
-      "Multiple models for different workloads",
+      "Leading multimodal models for different workloads",
     );
   });
 
-  test("no message hardcodes the baseline", () => {
-    for (const locale of ["en", "zh-CN"])
-      for (const [, message] of scoped(locale))
-        expect(message).not.toContain("87");
+  test("no message types a model count", () => {
+    for (const locale of LOCALES)
+      for (const [key, message] of scoped(locale)) {
+        const bare = message.replace(/\{[^{}]*\}/g, "");
+        expect(
+          `${locale} ${key}: ${/\d+\+?\s*(models|模型)/i.test(bare)}`,
+        ).toBe(`${locale} ${key}: false`);
+      }
   });
 });
 
@@ -164,15 +165,20 @@ describe("enterprise copy: redlines", () => {
         expect(`${key}: ${banned.test(message)}`).toBe(`${key}: false`);
   });
 
-  test("no discount tier, percentage, uptime or customer figure", () => {
+  test("the only figures are the one policy: \u00a510,000 and 5%", () => {
     for (const locale of ["en", "zh-CN"])
       for (const [key, message] of copy(locale)) {
-        expect(`${key}: ${message.includes("%")}`).toBe(`${key}: false`);
-        // Dollar amounts appear only as the budget ranges of the form.
+        // Every percentage is the policy's 5%.
+        expect(`${key}: ${message.match(/\d+(\.\d+)?\s?%/g) ?? []}`).toMatch(
+          /: (5%(,5%)*)?$/,
+        );
+        // Every amount is the threshold, apart from the form's budget ranges.
         if (!key.startsWith("ENTERPRISE.CONTACT.SPEND_OPTION."))
-          expect(`${key}: ${/[$¥€]\s?\d/.test(message)}`).toBe(`${key}: false`);
+          expect(
+            `${key}: ${message.match(/[$\u00a5\u20ac]\s?[\d,]+/g) ?? []}`,
+          ).toMatch(/: (\u00a510,000(,\u00a510,000)*)?$/);
         expect(
-          `${key}: ${/\d[\d,]*\+? (customers|companies|teams)|家企业|位客户|99\.\d/.test(message)}`,
+          `${key}: ${/\d[\d,]*\+? (customers|companies|teams)|\u5bb6\u4f01\u4e1a|\u4f4d\u5ba2\u6237|99\.\d/.test(message)}`,
         ).toBe(`${key}: false`);
       }
   });
@@ -191,18 +197,103 @@ describe("enterprise copy: redlines", () => {
     expect(format("zh-CN", "ENTERPRISE.PRICING.DEDICATED_STATUS")).toBe(
       "规划中，需技术评估",
     );
-    expect(format("en", "ENTERPRISE.PRICING.USAGE_STATUS")).toBe(
-      "Quote required",
-    );
-    expect(format("zh-CN", "ENTERPRISE.PRICING.USAGE_STATUS")).toBe(
-      "报价需确认",
-    );
     expect(
       format("en", "ENTERPRISE.CONTACT.INTEREST_OPTION.TEAM_WALLET"),
     ).toContain("(planned)");
     expect(
       format("zh-CN", "ENTERPRISE.CONTACT.INTEREST_OPTION.DEDICATED_POOL"),
     ).toContain("规划中");
+  });
+});
+
+describe("enterprise copy: the commercial policy", () => {
+  const POLICY = {
+    en: "Top up \u00a510,000+ (or USD equivalent) in a single or cumulative payment to receive an extra 5% credit bonus with invoice tax absorbed by us; invoices below that threshold carry a standard 5% tax fee.",
+    "zh-CN":
+      "\u5355\u6b21\u6216\u7d2f\u8ba1\u5145\u503c\u6ee1 \u00a510,000\uff08\u6216\u7b49\u503c USD\uff09\uff0c\u989d\u5916\u52a0\u8d60 5% \u989d\u5ea6\uff0c\u4e14\u5f00\u7968\u7a0e\u8d39\u7531\u6211\u65b9\u627f\u62c5\uff1b\u672a\u8fbe\u95e8\u69db\u5982\u9700\u5f00\u7968\uff0c\u9ed8\u8ba4\u52a0\u6536 5% \u7a0e\u52a1\u6210\u672c\u3002",
+  };
+
+  test("the exact policy sentence is the pricing lead and FAQ answer 2", () => {
+    for (const locale of LOCALES) {
+      const expected = locale === "zh-CN" ? POLICY["zh-CN"] : POLICY.en;
+      expect(scoped(locale).get("ENTERPRISE.PRICING.BODY")).toBe(expected);
+      expect(scoped(locale).get("ENTERPRISE.FAQ.A2")).toBe(expected);
+    }
+  });
+
+  test("the summary cards and the invoice answer carry both sides of it", () => {
+    const en = (key: string) => format("en", `ENTERPRISE.${key}`);
+    const zhCopy = (key: string) => format("zh-CN", `ENTERPRISE.${key}`);
+    expect(en("PRICING.BONUS_BODY")).toMatch(
+      /\u00a510,000.*extra 5% credit.*invoice tax is absorbed by us/,
+    );
+    expect(en("PRICING.BELOW_BODY")).toMatch(/below the threshold.*5% tax fee/);
+    expect(en("FAQ.A7")).toMatch(/absorbed by us.*5% tax fee/);
+    expect(en("HERO.FACT_BONUS")).toContain("5%");
+    expect(en("HERO.FACT_INVOICE")).toContain("\u00a510,000");
+    expect(zhCopy("PRICING.BONUS_BODY")).toMatch(
+      /\u00a510,000.*\u52a0\u8d60 5% \u989d\u5ea6.*\u5f00\u7968\u7a0e\u8d39\u7531\u6211\u65b9\u627f\u62c5/,
+    );
+    expect(zhCopy("PRICING.BELOW_BODY")).toContain(
+      "\u52a0\u6536 5% \u7a0e\u52a1\u6210\u672c",
+    );
+    expect(zhCopy("FAQ.A7")).toMatch(
+      /\u7531\u6211\u65b9\u627f\u62c5.*\u52a0\u6536 5%/,
+    );
+  });
+
+  test("no quote-only or invented term survives", () => {
+    const banned =
+      /written quote|quote required|volume discount|channel fee|\u4e66\u9762\u62a5\u4ef7|\u62a5\u4ef7\u9700\u786e\u8ba4|\u91cf\u7ea7\u6298\u6263|\u6e20\u9053\u8d39\u7528/i;
+    for (const locale of LOCALES)
+      for (const [key, message] of scoped(locale))
+        expect(`${locale} ${key}: ${banned.test(message)}`).toBe(
+          `${locale} ${key}: false`,
+        );
+  });
+});
+
+describe("enterprise page: no pool routing, no licence talk", () => {
+  const NOISE =
+    /AGPL|\u5355\u6c60|shared pool|priority routing|\u4f18\u5148\u7ea7\u8def\u7531|\u5171\u4eab\u6c60|open[- ]source|source code|\u5f00\u6e90|\u6e90\u7801/i;
+
+  test("no ENTERPRISE message in any of the 18 locales", () => {
+    for (const locale of LOCALES)
+      for (const [key, message] of scoped(locale))
+        if (key.startsWith("ENTERPRISE."))
+          expect(`${locale} ${key}: ${NOISE.test(message)}`).toBe(
+            `${locale} ${key}: false`,
+          );
+  });
+
+  test("no page source file, and no link to the repository", () => {
+    for (const file of readdirSync(HERE).filter(
+      (name) => /\.tsx?$/.test(name) && !name.includes(".test."),
+    )) {
+      const source = readFileSync(join(HERE, file), "utf8");
+      expect(`${file}: ${NOISE.test(source)}`).toBe(`${file}: false`);
+      expect(`${file}: ${source.includes("githubUrl")}`).toBe(`${file}: false`);
+    }
+    const route = readFileSync(
+      join(HERE, "../../../../app/[locale]/(navbar)/enterprise/page.tsx"),
+      "utf8",
+    );
+    expect(NOISE.test(route)).toBe(false);
+  });
+
+  test("the retired keys are gone everywhere", () => {
+    for (const locale of LOCALES)
+      for (const key of [
+        "ENTERPRISE.HERO.FACT_ROUTING",
+        "ENTERPRISE.HERO.FACT_LICENSE",
+        "ENTERPRISE.SECURITY.SOURCE_TITLE",
+        "ENTERPRISE.SECURITY.SOURCE_BODY",
+        "ENTERPRISE.SECURITY.LINK_SOURCE",
+        "ENTERPRISE.PRICING.USAGE_STATUS",
+      ])
+        expect(`${locale} ${key}: ${scoped(locale).has(key)}`).toBe(
+          `${locale} ${key}: false`,
+        );
   });
 });
 
@@ -277,10 +368,24 @@ describe("page structure", () => {
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 
-  test("the source link renders only when configured, never as '#'", () => {
-    expect(page).toContain("{env.githubUrl && (");
+  test("no dead link and no external link", () => {
     expect(page).not.toMatch(/href="#"/);
-    expect(page).toContain('rel="noopener noreferrer"');
+    expect(page).not.toContain('target="_blank"');
+  });
+
+  test("the policy section leads with the policy and has its three cards", () => {
+    const section = page.slice(
+      page.indexOf('id="enterprise-pricing"'),
+      page.indexOf('id="scale"'),
+    );
+    expect(section.match(/<article/g)).toHaveLength(3);
+    for (const key of [
+      "ENTERPRISE.PRICING.BODY",
+      "ENTERPRISE.PRICING.BONUS_BODY",
+      "ENTERPRISE.PRICING.BELOW_BODY",
+      "ENTERPRISE.PRICING.DEDICATED_BODY",
+    ])
+      expect(section).toContain(`t("${key}")`);
   });
 
   test("the FAQ is native details/summary, so every answer is server HTML", () => {
@@ -319,9 +424,20 @@ const CATALOG = {
         ratio: 1,
         unit: "usd_per_million_tokens",
         rates: { input: 2, output: 8, cache_read: 0.2 },
+        // A verified provider list price above ours: the row's badge.
+        comparison: {
+          kind: "provider_official",
+          rates: { input: 2.5, output: 10, cache_read: 0.25 },
+          source_url: "https://openai.com/api/pricing",
+          source_checked_at: "2026-11-28",
+        },
         price_updated_at: "2026-11-20T00:00:00Z",
       },
     }),
+    // Premium re-packs and an older generation: none may reach the table.
+    model({ model_name: "gpt-6-pro", release_ts: 60, output_price: 90 }),
+    model({ model_name: "gpt-5.5-pro", release_ts: 45, output_price: 80 }),
+    model({ model_name: "gpt-5.5", release_ts: 44 }),
     model({
       model_name: "claude-opus-5",
       vendor: "Anthropic",
@@ -411,21 +527,63 @@ describe("pricing at a glance (server render)", () => {
     const html = render(<PriceGlance />, catalogState(CATALOG));
     const text = plain(html);
     expect(text).toContain(
-      "gpt-6 OpenAI $2.00 $8.00 Read $0.20 USD per 1M tokens 2026-11-20",
+      "gpt-6 -20% OpenAI OpenAI $2.00 $8.00 Read $0.20 USD per 1M tokens 2026-11-20",
     );
     expect(html).toContain('<time dateTime="2026-11-20">2026-11-20</time>');
     // Legacy row: cache unknown and no source date.
     expect(text).toContain(
-      "claude-opus-5 Anthropic $3.00 $15.00 See details USD per 1M tokens See pricing details",
+      "claude-opus-5 Anthropic Anthropic $3.00 $15.00 See details USD per 1M tokens See pricing details",
     );
     // Offer without cache rates: cache does not apply.
     expect(text).toContain(
-      "gemini-3-pro Gemini $2.00 $12.00 N/A USD per 1M tokens",
+      "gemini-3-pro Google Gemini $2.00 $12.00 N/A USD per 1M tokens",
     );
-    // Image model: its own unit, input and cache not applicable.
-    expect(text).toContain(
-      "doubao-seedream-5-5 See details N/A $0.03 N/A USD per image",
+  });
+
+  test("a live -XX% badge only where the catalog verifies a saving", () => {
+    const html = render(<PriceGlance />, catalogState(CATALOG));
+    const badges = [...html.matchAll(/>-(?:<!-- -->)?(\d+)(?:<!-- -->)?%</g)];
+    expect(badges.map((match) => match[1])).toEqual(["20"]);
+    expect(html.indexOf("-20%")).toBeGreaterThan(html.indexOf(">gpt-6<"));
+    expect(html.indexOf("-20%")).toBeLessThan(html.indexOf(">claude-opus-5<"));
+    // The figure follows the catalog: a different list price, a different
+    // badge; no comparison, no badge.
+    const cheaper = structuredClone(CATALOG);
+    cheaper.models[0].public_price!.comparison!.rates = {
+      input: 4,
+      output: 16,
+      cache_read: 0.4,
+    };
+    expect(plain(render(<PriceGlance />, catalogState(cheaper)))).toContain(
+      "gpt-6 -50% OpenAI",
     );
+    // A list price nobody dated is not verified: no badge.
+    const undated = structuredClone(CATALOG);
+    delete undated.models[0].public_price!.comparison!.source_checked_at;
+    expect(plain(render(<PriceGlance />, catalogState(undated)))).not.toMatch(
+      /-\d+%/,
+    );
+    const none = structuredClone(CATALOG);
+    delete none.models[0].public_price!.comparison;
+    expect(plain(render(<PriceGlance />, catalogState(none)))).not.toMatch(
+      /-\d+%/,
+    );
+  });
+
+  test("one current flagship line per vendor: no pro pile-up", () => {
+    const html = render(<PriceGlance />, catalogState(CATALOG));
+    const rows = [
+      ...html.matchAll(/<th scope="row"[^>]*>.*?<a[^>]*>([^<]+)</g),
+    ];
+    expect(rows.map((match) => match[1])).toEqual([
+      "gpt-6",
+      "claude-opus-5",
+      "gemini-3-pro",
+    ]);
+    expect(html).not.toContain("gpt-6-pro");
+    expect(html).not.toContain("gpt-5.5");
+    // An image model is not a flagship text row while the six vendors exist.
+    expect(html).not.toContain("doubao-seedream-5-5");
   });
 
   test("every row links to its model page; no price is zero", () => {
@@ -434,7 +592,6 @@ describe("pricing at a glance (server render)", () => {
       "/en/models/openai/gpt-6",
       "/en/models/anthropic/claude-opus-5",
       "/en/models/google/gemini-3-pro",
-      "/en/models/bytedance/doubao-seedream-5-5",
     ])
       expect(html).toContain(`href="${path}"`);
     expect(plain(html)).not.toMatch(/\$0(\.0+)?(\s|$)/);

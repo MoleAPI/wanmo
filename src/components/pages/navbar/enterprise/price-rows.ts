@@ -1,6 +1,9 @@
 import {
   byFlagship,
+  galleryPrice,
+  GALLERY_FLAGSHIP_POOL,
   isPaid,
+  LIGHT_TIER,
   type GalleryModel,
 } from "@/components/pages/navbar/home/model-gallery";
 import {
@@ -10,7 +13,11 @@ import {
   type BillingMethod,
 } from "@/lib/api/model-modality";
 import { withResolvedVendor } from "@/lib/api/model-vendor";
-import { modelDisplayName, resolveModelPricing } from "@/lib/api/pricing";
+import {
+  modelDisplayName,
+  resolveModelPricing,
+  vendorDisplayName,
+} from "@/lib/api/pricing";
 import { hasRealVendor, modelHref, vendorSlug } from "@/lib/utils/base";
 import { dayjs } from "@/lib/utils/format/date";
 import { formatPrice } from "@/lib/utils/format/number";
@@ -27,6 +34,12 @@ export type EnterprisePriceColumn = "input" | "output" | "cache";
 export type EnterprisePriceRow = {
   modelId: string;
   modelName: string;
+  /** Vendor as the catalog names it, for the row's vendor line. */
+  vendor: string;
+  /** Whole percent below the provider's own list price, only when the
+   *  catalog carries a verified `provider_official` comparison above our
+   *  price. null is "no badge", never a guessed or zero saving. */
+  discountPct: number | null;
   /** Native wire formats the model is served over: OpenAI, Anthropic, Gemini. */
   nativeProtocols: string[];
   currency: "USD";
@@ -48,18 +61,40 @@ export type EnterprisePriceRow = {
   detailHref: ReturnType<typeof modelHref>;
 };
 
-export const ENTERPRISE_PRICE_ROW_MAX = 6;
+/** Rows per vendor, and rows shown when none of the curated vendors is in
+ *  the catalog. */
+export const ENTERPRISE_ROWS_PER_VENDOR = 2;
+export const ENTERPRISE_FALLBACK_ROW_MAX = 6;
 
-/** Native protocols in display order, each with the vendor whose flagship
- *  models represent it in the table. */
-const NATIVE_PROTOCOLS = [
+/**
+ * The vendors the table represents, in display order. A vendor is matched by
+ * the catalog's vendor slug or, for a row the gateway left unattributed, by
+ * the model id. Which models appear is decided by the live catalog alone.
+ */
+export const ENTERPRISE_VENDORS = [
+  { key: "openai", slugs: ["openai"], id: /^(gpt-|chatgpt|o\d)/ },
+  { key: "anthropic", slugs: ["anthropic", "claude"], id: /^claude/ },
   {
-    label: "OpenAI",
-    endpoints: ["openai", "openai-response"],
-    vendor: "openai",
+    key: "google",
+    slugs: ["google", "google-ai", "google-vertex", "vertex-ai", "gemini"],
+    id: /^gemini/,
   },
-  { label: "Anthropic", endpoints: ["anthropic"], vendor: "anthropic" },
-  { label: "Gemini", endpoints: ["gemini"], vendor: "google" },
+  { key: "deepseek", slugs: ["deepseek"], id: /^deepseek/ },
+  {
+    key: "qwen",
+    slugs: ["alibaba", "alibaba-cloud", "aliyun", "qwen", "tongyi"],
+    id: /^(qwen|qwq)/,
+  },
+  { key: "xai", slugs: ["xai", "x-ai", "grok"], id: /^grok/ },
+] as const;
+
+export type EnterpriseVendorKey = (typeof ENTERPRISE_VENDORS)[number]["key"];
+
+/** Native protocols in display order. */
+const NATIVE_PROTOCOLS = [
+  { label: "OpenAI", endpoints: ["openai", "openai-response"] },
+  { label: "Anthropic", endpoints: ["anthropic"] },
+  { label: "Gemini", endpoints: ["gemini"] },
 ] as const;
 
 function nativeProtocols(model: GalleryModel): string[] {
@@ -119,9 +154,13 @@ export function buildEnterprisePriceRow(raw: GalleryModel): EnterprisePriceRow {
       notApplicable.push("cache");
   }
 
+  const price = galleryPrice(model);
+
   return {
     modelId: model.model_name,
     modelName: modelDisplayName(model),
+    vendor: vendorDisplayName(model.vendor),
+    discountPct: price.kind === "discount" ? price.pct : null,
     nativeProtocols: nativeProtocols(model),
     currency: "USD",
     unit,
@@ -145,42 +184,117 @@ function isRepresentative(model: GalleryModel): boolean {
   );
 }
 
+const bareId = (model: GalleryModel) =>
+  model.model_name
+    .toLowerCase()
+    .replace(/:[a-z]+$/, "")
+    .replace(/^.*\//, "");
+
+export function enterpriseVendorOf(
+  model: GalleryModel,
+): EnterpriseVendorKey | null {
+  const slug = vendorSlug(model.vendor);
+  const id = bareId(model);
+  const hit = ENTERPRISE_VENDORS.find(
+    (vendor) =>
+      vendor.slugs.some((known) => known === slug) || vendor.id.test(id),
+  );
+  return hit?.key ?? null;
+}
+
+// A dated snapshot, a release-channel word or a premium re-pack names a
+// variant of a model, not another model.
+const SNAPSHOT = /[-_.@](20\d{2}[-_.]?\d{2}[-_.]?\d{2}|\d{4,8})(?=$|[-_.])/g;
+const CHANNEL =
+  /[-_.](latest|preview|exp|experimental|beta|stable)(?=$|[-_.])/g;
+const PREMIUM = /[-_.](pro|max|ultra|plus|high|xhigh)$/;
+
+const canonicalId = (model: GalleryModel) =>
+  bareId(model).replace(SNAPSHOT, "").replace(CHANNEL, "");
+
 /**
- * Up to six representative models: two flagship text models for each native
- * protocol first (OpenAI, Anthropic, Gemini in turn), then other models
- * served over a native protocol, then anything else. Deterministic, so the
+ * The product line a model belongs to: its id without snapshot, channel and
+ * version numbers ("gpt-5.5" and "gpt-5.4" are both "gpt", "claude-opus-5"
+ * is "claude-opus"). One line gives the table one row, its newest model.
+ */
+export function modelLine(model: GalleryModel): string {
+  return canonicalId(model)
+    .replace(/\d+([._]\d+)*[a-z]?/g, "")
+    .replace(/[-_.]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+const isLight = (model: GalleryModel) => LIGHT_TIER.test(bareId(model));
+const hasSaving = (model: GalleryModel) =>
+  galleryPrice(model).kind === "discount";
+
+/**
+ * One vendor's rows. Ranked full tier first and newest first, then:
+ * a premium re-pack ("gpt-5.5-pro") is dropped while the model it re-packs
+ * ("gpt-5.5") is on sale, so the table never stacks "pro" variants;
+ * each product line keeps its newest model only, so an older generation
+ * never sits next to the current one;
+ * inside the first GALLERY_FLAGSHIP_POOL lines a verified saving goes first,
+ * but a light tier never passes a full model.
+ */
+export function pickVendorFlagships(
+  models: readonly GalleryModel[],
+): GalleryModel[] {
+  const ranked = [...models].sort(byFlagship);
+  const onSale = new Set(ranked.map(canonicalId));
+  const lines = new Set<string>();
+  const representatives: GalleryModel[] = [];
+  for (const model of ranked) {
+    const id = canonicalId(model);
+    if (PREMIUM.test(id) && onSale.has(id.replace(PREMIUM, ""))) continue;
+    const line = modelLine(model);
+    if (lines.has(line)) continue;
+    lines.add(line);
+    representatives.push(model);
+  }
+  return representatives
+    .slice(0, GALLERY_FLAGSHIP_POOL)
+    .map((model, index) => ({ model, index }))
+    .sort(
+      (a, b) =>
+        Number(isLight(a.model)) - Number(isLight(b.model)) ||
+        Number(!hasSaving(a.model)) - Number(!hasSaving(b.model)) ||
+        a.index - b.index,
+    )
+    .slice(0, ENTERPRISE_ROWS_PER_VENDOR)
+    .map((entry) => entry.model);
+}
+
+/**
+ * The models in the table: for OpenAI, Anthropic, Google Gemini, DeepSeek,
+ * Qwen and xAI in turn, up to two current flagship text models each (see
+ * pickVendorFlagships). A catalog with none of those vendors shows one
+ * flagship per vendor it does have, text models first. Deterministic, so the
  * server render and hydration pick the same rows.
  */
 export function selectEnterpriseModels(
   raw: readonly GalleryModel[] | null | undefined,
 ): GalleryModel[] {
-  const eligible = (raw ?? [])
-    .map(withResolvedVendor)
-    .filter(isRepresentative)
-    .sort(byFlagship);
+  const eligible = (raw ?? []).map(withResolvedVendor).filter(isRepresentative);
   const text = eligible.filter((m) => deriveOutputModality(m) === "text");
-  const picked: GalleryModel[] = [];
-  const take = (model: GalleryModel | undefined) => {
-    if (
-      model &&
-      picked.length < ENTERPRISE_PRICE_ROW_MAX &&
-      !picked.includes(model)
-    )
-      picked.push(model);
-  };
 
-  for (let round = 0; round < 2; round++)
-    for (const protocol of NATIVE_PROTOCOLS)
-      take(
-        text.find(
-          (m) =>
-            !picked.includes(m) &&
-            vendorSlug(m.vendor) === protocol.vendor &&
-            nativeProtocols(m).includes(protocol.label),
-        ),
-      );
-  for (const m of text) if (nativeProtocols(m).length > 0) take(m);
-  for (const m of eligible) take(m);
+  const curated = ENTERPRISE_VENDORS.flatMap((vendor) =>
+    pickVendorFlagships(
+      text.filter((m) => enterpriseVendorOf(m) === vendor.key),
+    ),
+  );
+  if (curated.length > 0) return curated;
+
+  const picked: GalleryModel[] = [];
+  const vendors = new Set<string>();
+  const nonText = eligible.filter((m) => deriveOutputModality(m) !== "text");
+  for (const model of [...text.sort(byFlagship), ...nonText.sort(byFlagship)]) {
+    const vendor = vendorSlug(model.vendor);
+    if (vendors.has(vendor) || picked.length >= ENTERPRISE_FALLBACK_ROW_MAX)
+      continue;
+    vendors.add(vendor);
+    picked.push(model);
+  }
   return picked;
 }
 

@@ -1,7 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
-import { env } from "@/lib/config/env";
 import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -96,9 +95,9 @@ export async function Enterprise(props: { modelCount: EnterpriseModelCount }) {
           <ul className="text-foreground divide-border mt-10 flex flex-col gap-2 text-sm font-medium sm:flex-row sm:gap-0 sm:divide-x">
             {(
               [
-                "ENTERPRISE.HERO.FACT_ROUTING",
+                "ENTERPRISE.HERO.FACT_BONUS",
+                "ENTERPRISE.HERO.FACT_INVOICE",
                 "ENTERPRISE.HERO.FACT_PAYG",
-                "ENTERPRISE.HERO.FACT_LICENSE",
               ] as const
             ).map((key) => (
               <li key={key} className="sm:px-5 sm:first:pl-0">
@@ -133,35 +132,27 @@ export async function Enterprise(props: { modelCount: EnterpriseModelCount }) {
           </div>
         </section>
 
-        {/* E03. No discount tiers or thresholds: enterprise prices exist only
-            in a written quote. */}
+        {/* E03. The one commercial policy: the top-up bonus and how invoice
+            tax is handled on each side of the threshold. Nothing else about
+            price is promised here. */}
         <section id="enterprise-pricing" className={SECTION}>
           <div className={WRAP}>
             <h2 className={H2}>{t("ENTERPRISE.PRICING.TITLE")}</h2>
-            <p className={LEAD}>{t("ENTERPRISE.PRICING.BODY")}</p>
+            <p className={cn(LEAD, "text-foreground font-medium")}>
+              {t("ENTERPRISE.PRICING.BODY")}
+            </p>
             <div className="mt-8 grid gap-5 lg:grid-cols-3">
               <article className={CARD}>
                 <h3 className={CARD_TITLE}>
-                  {t("ENTERPRISE.PRICING.SELF_TITLE")}
-                </h3>
-                <p className={cn(CARD_BODY, "mt-3 flex-1")}>
-                  {t("ENTERPRISE.PRICING.SELF_BODY")}
-                </p>
-                <Link href="/pricing" className={cn(CTA_GHOST, "mt-6")}>
-                  {t("ENTERPRISE.PRICING.SELF_CTA")}
-                </Link>
-              </article>
-              <article className={CARD}>
-                <h3 className={CARD_TITLE}>
-                  {t("ENTERPRISE.PRICING.USAGE_TITLE")}
+                  {t("ENTERPRISE.PRICING.BONUS_TITLE")}
                 </h3>
                 <div className="mt-3">
-                  <StatusBadge status="confirm">
-                    {t("ENTERPRISE.PRICING.USAGE_STATUS")}
+                  <StatusBadge status="available">
+                    {t("ENTERPRISE.PRICING.BONUS_STATUS")}
                   </StatusBadge>
                 </div>
                 <p className={cn(CARD_BODY, "mt-3 flex-1")}>
-                  {t("ENTERPRISE.PRICING.USAGE_BODY")}
+                  {t("ENTERPRISE.PRICING.BONUS_BODY")}
                 </p>
                 <ContactCta
                   cta="pricing"
@@ -170,6 +161,22 @@ export async function Enterprise(props: { modelCount: EnterpriseModelCount }) {
                 >
                   {t("ENTERPRISE.PRICING.CTA")}
                 </ContactCta>
+              </article>
+              <article className={CARD}>
+                <h3 className={CARD_TITLE}>
+                  {t("ENTERPRISE.PRICING.BELOW_TITLE")}
+                </h3>
+                <div className="mt-3">
+                  <StatusBadge status="confirm">
+                    {t("ENTERPRISE.PRICING.BELOW_STATUS")}
+                  </StatusBadge>
+                </div>
+                <p className={cn(CARD_BODY, "mt-3 flex-1")}>
+                  {t("ENTERPRISE.PRICING.BELOW_BODY")}
+                </p>
+                <Link href="/pricing" className={cn(CTA_GHOST, "mt-6")}>
+                  {t("ENTERPRISE.PRICING.BELOW_CTA")}
+                </Link>
               </article>
               <article className={CARD}>
                 <h3 className={CARD_TITLE}>
@@ -323,15 +330,14 @@ export async function Enterprise(props: { modelCount: EnterpriseModelCount }) {
           </div>
         </section>
 
-        {/* E07. Licence, data path and process only: no certification badge,
+        {/* E07. Data path and process only: no certification badge,
             retention promise or customer figure. */}
         <section id="security" className={SECTION}>
           <div className={WRAP}>
             <h2 className={H2}>{t("ENTERPRISE.SECURITY.TITLE")}</h2>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
               {(
                 [
-                  ["SOURCE_TITLE", "SOURCE_BODY"],
                   ["DATA_TITLE", "DATA_BODY"],
                   ["COMPLIANCE_TITLE", "COMPLIANCE_BODY"],
                   ["SUPPORT_TITLE", "SUPPORT_BODY"],
@@ -348,19 +354,6 @@ export async function Enterprise(props: { modelCount: EnterpriseModelCount }) {
               ))}
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              {env.githubUrl && (
-                <li>
-                  <a
-                    href={env.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="matrix-link inline-flex items-center gap-1.5"
-                  >
-                    {t("ENTERPRISE.SECURITY.LINK_SOURCE")}
-                    <Icon name="external-link" className="size-3.5" />
-                  </a>
-                </li>
-              )}
               <li>
                 <Link href="/privacy" className="matrix-link">
                   {t("ENTERPRISE.SECURITY.LINK_PRIVACY")}

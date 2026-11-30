@@ -4,7 +4,7 @@ import {
   INITIAL_INQUIRY_SELECTION,
   toggleInterest,
 } from "./contact-intent";
-import { ENTERPRISE_MODEL_BASELINE, enterpriseModelCount } from "./model-count";
+import { enterpriseModelCount } from "./model-count";
 
 describe("CTA intent", () => {
   test("a CTA records its position and pre-selects its requirement", () => {
@@ -85,24 +85,12 @@ describe("CTA intent", () => {
 });
 
 describe("enterpriseModelCount", () => {
-  test("the baseline shows only while the catalog confirms it", () => {
-    expect(ENTERPRISE_MODEL_BASELINE).toBe(87);
-    expect(enterpriseModelCount(87)).toEqual({
-      countKind: "known",
-      count: "87+",
-    });
-    expect(enterpriseModelCount(140)).toEqual({
-      countKind: "known",
-      count: "87+",
-    });
-  });
-
-  test("a smaller catalog shows its real number, not the stale baseline", () => {
-    expect(enterpriseModelCount(86)).toEqual({
-      countKind: "known",
-      count: "86",
-    });
-    expect(enterpriseModelCount(1)).toEqual({ countKind: "known", count: "1" });
+  test("the count is the live catalog's own number, with no baseline", () => {
+    for (const live of [1, 86, 87, 140, 412])
+      expect(enterpriseModelCount(live)).toEqual({
+        countKind: "known",
+        count: String(live),
+      });
   });
 
   test("an unknown count drops the number", () => {

@@ -24,7 +24,7 @@ import { useTranslations } from "next-intl";
 import { Fragment, useRef } from "react";
 import { MobileNav } from "./mobile-nav";
 import { PrefetchLink } from "./prefetch-link";
-import { isActiveLink, navigation, type NavigationItem } from "./navigation";
+import { barNavigation, isActiveLink, type NavigationItem } from "./navigation";
 
 /**
  * The space between two bar items: 28px, shrinking to 4px under pressure.
@@ -41,6 +41,16 @@ function BarGap(props: { edge?: boolean }) {
   );
 }
 
+/**
+ * A bar item that opens a submenu. It has to read as one before it is
+ * clicked: on hover and while open the label darkens, a faint surface
+ * appears behind it and it sinks 1.5px; the chevron turns 180deg while open.
+ * The surface is drawn in negative margin (-mx-1 px-1), so it costs the row
+ * no width. Reduced motion keeps the colour change and drops the movement.
+ */
+const SUBMENU_TRIGGER =
+  "-mx-1 h-auto min-h-0 rounded-sm bg-transparent px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:translate-y-[1.5px] hover:bg-foreground/[0.06] hover:text-foreground focus:bg-transparent focus-visible:bg-foreground/[0.06] data-open:translate-y-[1.5px] data-open:bg-foreground/[0.08] data-open:text-foreground data-open:hover:bg-foreground/[0.08] data-open:focus:bg-foreground/[0.08] data-popup-open:translate-y-[1.5px] data-popup-open:bg-foreground/[0.08] data-popup-open:text-foreground data-popup-open:hover:bg-foreground/[0.08] motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
+
 export function Navbar(props: { authSlot?: React.ReactNode }) {
   const t = useTranslations();
   const pathname = usePathname();
@@ -49,9 +59,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
   const navRowRef = useRef<HTMLDivElement>(null);
 
   // Gate on hydrated or the first client render mismatches the logged-out shell.
-  const navItems = navigation(hydrated && !!authQuery.data).filter(
-    (item) => !item.hidden,
-  );
+  const navItems = barNavigation(hydrated && !!authQuery.data);
   const docsItem = navItems.find((item) => item.name === "NAV.DOCS");
   // Rendered in navigation() order; only Docs (its own mega menu) sits last.
   const barItems = navItems.filter((item) => item.name !== "NAV.DOCS");
@@ -94,8 +102,8 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
             there is room and down to 4px when a locale's labels are long,
             with a 16px one at each end.
             The brand and the controls are shrink-0, so a full bar tightens
-            its own gaps instead of pushing into them or wrapping. Nine
-            items (signed in, Ecosystem included) fit the 1280px row. */}
+            its own gaps instead of pushing into them or wrapping. Ten
+            items (signed in) fit the 1280px row in all 18 locales. */}
         <div data-nav-bar className="hidden min-w-0 items-center lg:flex">
           <BarGap edge />
           {barItems.map((item, index) => (
@@ -107,7 +115,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                     <NavigationMenuItem className="flex items-center">
                       <NavigationMenuTrigger
                         nativeButton={false}
-                        className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                        className={SUBMENU_TRIGGER}
                         render={<Link href={item.href}>{t(item.name)}</Link>}
                       />
                       <NavigationMenuContent>
@@ -167,7 +175,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <NavigationMenuItem className="flex items-center">
                   <NavigationMenuTrigger
                     nativeButton={false}
-                    className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                    className={SUBMENU_TRIGGER}
                     render={
                       <Link href={docsItem.href}>{t(docsItem.name)}</Link>
                     }

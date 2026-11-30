@@ -159,17 +159,20 @@ if (process.env.ENTERPRISE_PAGE_FIXTURE === "1") {
       own.HERO.EYEBROW.replace("{appName}", "Wanmo"),
       own.HERO.CTA_PRIMARY,
       own.HERO.CTA_SECONDARY,
-      own.HERO.FACT_ROUTING,
+      own.HERO.FACT_BONUS,
+      own.HERO.FACT_INVOICE,
       own.HERO.FACT_PAYG,
-      own.HERO.FACT_LICENSE,
       own.HERO.NOTE,
       own.GLANCE.TITLE,
       own.GLANCE.FOOTNOTE,
       own.GLANCE.CTA,
       own.GLANCE.UNAVAILABLE,
-      own.PRICING.SELF_TITLE,
-      own.PRICING.USAGE_TITLE,
-      own.PRICING.USAGE_STATUS,
+      // The one commercial policy, word for word, and its two cards.
+      own.PRICING.BODY,
+      own.PRICING.BONUS_TITLE,
+      own.PRICING.BONUS_BODY,
+      own.PRICING.BELOW_TITLE,
+      own.PRICING.BELOW_BODY,
       own.PRICING.DEDICATED_TITLE,
       own.PRICING.DEDICATED_STATUS,
       own.PRICING.CTA,
@@ -187,7 +190,6 @@ if (process.env.ENTERPRISE_PAGE_FIXTURE === "1") {
       own.MODELS.CTA_MODELS,
       own.MODELS.CTA_DOCS,
       own.SECURITY.COMPLIANCE_BODY,
-      own.SECURITY.LINK_SOURCE,
       own.SECURITY.LINK_PRIVACY,
       own.SECURITY.LINK_TERMS,
       own.CONTACT.TITLE,
@@ -196,9 +198,16 @@ if (process.env.ENTERPRISE_PAGE_FIXTURE === "1") {
     ])
       assert.ok(body.includes(copy), `${current}: missing "${copy}"`);
 
-    // The catalog confirms the baseline: 87+ in hero, models heading, FAQ.
-    assert.equal(body.match(/87\+/g)?.length, 3, `${current}: 87+ three times`);
-    assert.ok(!body.includes("120"), `${current}: no raw count`);
+    // The live count, as the catalog gives it: hero, models heading, FAQ.
+    assert.equal(
+      body.match(/\b120\b/g)?.length,
+      3,
+      `${current}: live count three times`,
+    );
+    assert.ok(
+      !/\d\+\s*(models|\u6a21\u578b)/i.test(body),
+      `${current}: no "N+ models" floor`,
+    );
     assert.ok(!body.includes("{"), `${current}: no unformatted placeholder`);
     assert.ok(!body.includes("ENTERPRISE."), `${current}: no bare key`);
 
@@ -216,8 +225,26 @@ if (process.env.ENTERPRISE_PAGE_FIXTURE === "1") {
       `${current}: confirmation badge inside the procurement card`,
     );
 
-    // Redlines: no internal discount tier, certification or retention claim.
-    assert.ok(!/\d\s?%/.test(body), `${current}: no percentage`);
+    // The only percentage on the page is the policy's 5%, and the policy
+    // sentence is in the pricing section and in the FAQ.
+    assert.deepEqual(
+      [...new Set(body.match(/\d+(\.\d+)?\s?%/g) ?? [])],
+      ["5%"],
+      `${current}: only the 5% of the policy`,
+    );
+    assert.equal(
+      body.split(own.PRICING.BODY).length - 1,
+      2,
+      `${current}: the policy sentence twice (pricing lead, FAQ)`,
+    );
+    assert.ok(body.includes("\u00a510,000"), `${current}: the threshold`);
+    // Purged for good: pool routing and licence talk.
+    assert.ok(
+      !/AGPL|\u5355\u6c60|shared pool|priority routing|open[- ]source|source code|\u5f00\u6e90|\u6e90\u7801|github\.com/i.test(
+        html,
+      ),
+      `${current}: no pool routing, AGPL or source link`,
+    );
     assert.ok(
       !/SOC ?2|HIPAA|ISO ?\d|zero data retention|零数据保留|never used for training|不用于训练/i.test(
         html,
@@ -235,12 +262,6 @@ if (process.env.ENTERPRISE_PAGE_FIXTURE === "1") {
       "#contact",
     ])
       assert.ok(html.includes(`href="${href}"`), `${current}: link ${href}`);
-    assert.ok(
-      /href="https:\/\/github\.com\/[^"]+" target="_blank" rel="noopener noreferrer"/.test(
-        html,
-      ),
-      `${current}: source link opens safely`,
-    );
     assert.equal(
       html.match(/href="#contact"/g)?.length,
       4,
@@ -253,8 +274,10 @@ if (process.env.ENTERPRISE_PAGE_FIXTURE === "1") {
   const small = text(renderToString(await page(42)));
   assert.ok(small.includes("42 models") && !small.includes("87"));
   const unknown = text(renderToString(await page(null)));
-  assert.ok(unknown.includes("Multiple models for different workloads"));
-  assert.ok(unknown.includes("with multiple models to choose from"));
+  assert.ok(
+    unknown.includes("Leading multimodal models for different workloads"),
+  );
+  assert.ok(unknown.includes("with leading multimodal models to choose from"));
   assert.ok(!unknown.includes("87"));
 
   // ---- Interaction ------------------------------------------------------

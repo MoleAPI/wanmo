@@ -3,7 +3,12 @@ import { describe, expect, test } from "bun:test";
 import {
   buildEnterprisePriceRow,
   buildEnterprisePriceRows,
-  ENTERPRISE_PRICE_ROW_MAX,
+  ENTERPRISE_FALLBACK_ROW_MAX,
+  ENTERPRISE_ROWS_PER_VENDOR,
+  ENTERPRISE_VENDORS,
+  enterpriseVendorOf,
+  modelLine,
+  pickVendorFlagships,
   selectEnterpriseModels,
 } from "./price-rows";
 
@@ -52,6 +57,8 @@ describe("buildEnterprisePriceRow", () => {
     expect(row).toEqual({
       modelId: "claude-opus-5",
       modelName: "claude-opus-5",
+      vendor: "Anthropic",
+      discountPct: null,
       nativeProtocols: ["OpenAI", "Anthropic"],
       currency: "USD",
       unit: "tokens",
@@ -204,9 +211,185 @@ describe("buildEnterprisePriceRow", () => {
   });
 });
 
+// A verified provider list price above ours.
+const official = (input: number, output: number) => ({
+  kind: "provider_official" as const,
+  rates: { input, output },
+  source_url: "https://example.com/pricing",
+  source_checked_at: "2026-11-28",
+});
+
+describe("discount badge value", () => {
+  test("the saving against a verified provider list price, rounded", () => {
+    const row = buildEnterprisePriceRow(
+      model({
+        public_price: offer(
+          { input: 6, output: 30 },
+          { comparison: official(10, 50) },
+        ),
+      }),
+    );
+    expect(row.discountPct).toBe(40);
+    expect(row.input).toBe("$6.00");
+  });
+
+  test("no comparison, an undated one or a dearer price gives no badge", () => {
+    const undated = { ...official(10, 50), source_checked_at: undefined };
+    for (const public_price of [
+      offer({ input: 6, output: 30 }),
+      offer({ input: 6, output: 30 }, { comparison: undated }),
+      offer({ input: 6, output: 30 }, { comparison: official(5, 25) }),
+    ])
+      expect(buildEnterprisePriceRow(model({ public_price })).discountPct).toBe(
+        null,
+      );
+    // A legacy row without offers has nothing to compare against.
+    expect(buildEnterprisePriceRow(model({})).discountPct).toBe(null);
+  });
+});
+
+describe("enterpriseVendorOf / modelLine", () => {
+  test("the six vendors, by catalog vendor or by model id", () => {
+    expect(ENTERPRISE_VENDORS.map((vendor) => vendor.key)).toEqual([
+      "openai",
+      "anthropic",
+      "google",
+      "deepseek",
+      "qwen",
+      "xai",
+    ]);
+    const cases: [string, string, string | null][] = [
+      ["gpt-6", "OpenAI", "openai"],
+      ["claude-opus-5", "Anthropic", "anthropic"],
+      ["gemini-3-pro", "Google", "google"],
+      ["deepseek-v4", "DeepSeek", "deepseek"],
+      ["qwen3-max", "Alibaba", "qwen"],
+      ["grok-5", "xAI", "xai"],
+      ["grok-5", "Unknown", "xai"],
+      ["qwen3-max", "", "qwen"],
+      ["kling-v3", "Kling", null],
+      ["doubao-pro", "ByteDance", null],
+    ];
+    for (const [model_name, vendor, expected] of cases)
+      expect([
+        model_name,
+        vendor,
+        enterpriseVendorOf(model({ model_name, vendor })),
+      ]).toEqual([model_name, vendor, expected]);
+  });
+
+  test("a line is the id without version, snapshot or channel", () => {
+    const line = (model_name: string) => modelLine(model({ model_name }));
+    expect(line("gpt-5.5")).toBe("gpt");
+    expect(line("gpt-5.4")).toBe("gpt");
+    expect(line("gpt-5.5-2026-03-01")).toBe("gpt");
+    expect(line("gpt-5.5-preview")).toBe("gpt");
+    expect(line("gpt-5.5-mini")).toBe("gpt-mini");
+    expect(line("claude-opus-5")).toBe("claude-opus");
+    expect(line("claude-opus-4-5-20251101")).toBe("claude-opus");
+    expect(line("claude-sonnet-5")).toBe("claude-sonnet");
+    expect(line("gemini-3-pro")).toBe("gemini-pro");
+    expect(line("gemini-3-flash")).toBe("gemini-flash");
+    expect(line("qwen3-max")).toBe("qwen-max");
+  });
+});
+
+describe("pickVendorFlagships: no pro pile-up", () => {
+  const names = (models: GalleryModel[]) =>
+    pickVendorFlagships(models).map((m) => m.model_name);
+
+  test("a premium re-pack is dropped while its base model is on sale", () => {
+    // Newest first, dearest first is exactly the order that used to fill
+    // the table with pro variants.
+    expect(
+      names([
+        model({ model_name: "gpt-5.5-pro", release_ts: 90, output_price: 120 }),
+        model({ model_name: "gpt-5.4-pro", release_ts: 80, output_price: 110 }),
+        model({ model_name: "o3-pro", release_ts: 70, output_price: 100 }),
+        model({ model_name: "gpt-5.5", release_ts: 60 }),
+        model({ model_name: "gpt-5.4", release_ts: 50 }),
+        model({ model_name: "o3", release_ts: 40 }),
+      ]),
+    ).toEqual(["gpt-5.5", "o3"]);
+  });
+
+  test("a flagship that is itself named pro stays", () => {
+    expect(
+      names([
+        model({ model_name: "gemini-3-pro", vendor: "Google", release_ts: 50 }),
+        model({
+          model_name: "gemini-3-flash",
+          vendor: "Google",
+          release_ts: 55,
+        }),
+        model({
+          model_name: "gemini-2.5-pro",
+          vendor: "Google",
+          release_ts: 30,
+        }),
+      ]),
+    ).toEqual(["gemini-3-pro", "gemini-3-flash"]);
+  });
+
+  test("an older generation or a dated snapshot never sits beside the current model", () => {
+    expect(
+      names([
+        model({ model_name: "claude-opus-5", release_ts: 50 }),
+        model({ model_name: "claude-opus-5-20261101", release_ts: 50 }),
+        model({ model_name: "claude-opus-4-5", release_ts: 40 }),
+        model({ model_name: "claude-sonnet-5", release_ts: 45 }),
+        model({ model_name: "claude-haiku-5", release_ts: 48 }),
+      ]),
+    ).toEqual(["claude-opus-5", "claude-sonnet-5"]);
+  });
+
+  test("never more than two rows, at most one row whose id ends in pro", () => {
+    const picked = names([
+      model({ model_name: "grok-5-pro", release_ts: 9, output_price: 50 }),
+      model({ model_name: "grok-5", release_ts: 8 }),
+      model({ model_name: "grok-4-pro", release_ts: 7, output_price: 40 }),
+      model({ model_name: "grok-4", release_ts: 6 }),
+      model({ model_name: "grok-code", release_ts: 5 }),
+      model({ model_name: "grok-vision", release_ts: 4 }),
+    ]);
+    expect(picked).toHaveLength(ENTERPRISE_ROWS_PER_VENDOR);
+    expect(picked).toEqual(["grok-5", "grok-code"]);
+    expect(picked.filter((name) => /pro$/.test(name))).toHaveLength(0);
+  });
+
+  test("a verified saving goes first among the current lines, never a light tier over a full model", () => {
+    const saving = offer(
+      { input: 1, output: 4 },
+      { comparison: official(2, 8) },
+    );
+    expect(
+      names([
+        model({ model_name: "deepseek-chat", release_ts: 50 }),
+        model({
+          model_name: "deepseek-reasoner",
+          release_ts: 40,
+          public_price: saving,
+        }),
+        model({ model_name: "deepseek-coder", release_ts: 30 }),
+      ]),
+    ).toEqual(["deepseek-reasoner", "deepseek-chat"]);
+    expect(
+      names([
+        model({ model_name: "gpt-6", release_ts: 50 }),
+        model({
+          model_name: "gpt-6-mini",
+          release_ts: 60,
+          public_price: saving,
+        }),
+      ]),
+    ).toEqual(["gpt-6", "gpt-6-mini"]);
+  });
+});
+
 describe("selectEnterpriseModels", () => {
   const catalog = [
     model({ model_name: "gpt-6", release_ts: 50 }),
+    model({ model_name: "gpt-6-pro", release_ts: 55, output_price: 90 }),
     model({ model_name: "gpt-6-mini", release_ts: 60 }),
     model({ model_name: "gpt-5", release_ts: 40 }),
     model({
@@ -234,25 +417,59 @@ describe("selectEnterpriseModels", () => {
       supported_endpoint_types: ["gemini"],
     }),
     model({ model_name: "deepseek-v4", vendor: "DeepSeek", release_ts: 99 }),
+    model({ model_name: "qwen3-max", vendor: "Alibaba", release_ts: 70 }),
+    model({
+      model_name: "qwen3-max-2026-09-23",
+      vendor: "Alibaba",
+      release_ts: 70,
+    }),
+    model({ model_name: "grok-5", vendor: "xAI", release_ts: 80 }),
+    model({ model_name: "glm-5", vendor: "Zhipu", release_ts: 95 }),
+    model({
+      model_name: "veo-4",
+      vendor: "Google",
+      type: "video",
+      is_fixed_price: true,
+      fixed_price: 0.4,
+      supported_endpoint_types: [],
+    }),
   ];
 
-  test("two flagships per native protocol, the three protocols in turn", () => {
+  test("the six vendors in turn, one or two current flagships each", () => {
     expect(selectEnterpriseModels(catalog).map((m) => m.model_name)).toEqual([
       "gpt-6",
+      "gpt-6-mini",
       "claude-opus-5",
-      "gemini-3-pro",
-      "gpt-5",
       "claude-sonnet-5",
+      "gemini-3-pro",
       "gemini-3-flash",
+      "deepseek-v4",
+      "qwen3-max",
+      "grok-5",
     ]);
   });
 
-  test("never more than six, and the order does not depend on input order", () => {
+  test("every vendor is represented and none has more than two rows", () => {
     const picked = selectEnterpriseModels(catalog);
-    expect(picked).toHaveLength(ENTERPRISE_PRICE_ROW_MAX);
+    const perVendor = new Map<string | null, number>();
+    for (const m of picked) {
+      const vendor = enterpriseVendorOf(m);
+      perVendor.set(vendor, (perVendor.get(vendor) ?? 0) + 1);
+    }
+    expect([...perVendor.keys()]).toEqual(
+      ENTERPRISE_VENDORS.map((vendor) => vendor.key),
+    );
+    for (const count of perVendor.values())
+      expect(count).toBeLessThanOrEqual(ENTERPRISE_ROWS_PER_VENDOR);
+    // No two rows of one product line, and no pro re-pack.
+    expect(new Set(picked.map(modelLine)).size).toBe(picked.length);
+    expect(picked.map((m) => m.model_name)).not.toContain("gpt-6-pro");
+  });
+
+  test("the order does not depend on input order", () => {
     expect(
       selectEnterpriseModels([...catalog].reverse()).map((m) => m.model_name),
-    ).toEqual(picked.map((m) => m.model_name));
+    ).toEqual(selectEnterpriseModels(catalog).map((m) => m.model_name));
   });
 
   test("free, offline, unpriced, :flat and vendor-less models are left out", () => {
@@ -267,7 +484,7 @@ describe("selectEnterpriseModels", () => {
     expect(picked.map((m) => m.model_name)).toEqual(["gpt-6"]);
   });
 
-  test("a small catalog fills up with what it has, non-token models last", () => {
+  test("a catalog without the six vendors shows one flagship per vendor it has", () => {
     const picked = selectEnterpriseModels([
       model({
         model_name: "kling-v3",
@@ -277,14 +494,16 @@ describe("selectEnterpriseModels", () => {
         fixed_price: 0.3,
         supported_endpoint_types: [],
       }),
-      model({ model_name: "deepseek-v4", vendor: "DeepSeek" }),
-      model({ model_name: "gpt-6" }),
+      model({ model_name: "glm-5", vendor: "Zhipu", release_ts: 9 }),
+      model({ model_name: "glm-4", vendor: "Zhipu", release_ts: 5 }),
+      model({ model_name: "kimi-k3", vendor: "Moonshot", release_ts: 7 }),
     ]);
     expect(picked.map((m) => m.model_name)).toEqual([
-      "gpt-6",
-      "deepseek-v4",
+      "glm-5",
+      "kimi-k3",
       "kling-v3",
     ]);
+    expect(picked.length).toBeLessThanOrEqual(ENTERPRISE_FALLBACK_ROW_MAX);
   });
 });
 

@@ -160,10 +160,9 @@ function ChatSidebarNav(props: { authenticated: boolean; isPartner: boolean }) {
 
   if (props.authenticated) {
     const accountItems = sidebarNavigation(props.isPartner);
-    // /image sits in the Create submenu of the top bar; here it stays a
-    // first-level entry next to /chat.
+    // /image is drawer-only in the top bar; here it stays a first-level
+    // entry next to /chat.
     const entries = navigation(true)
-      .flatMap((item) => [item, ...(item.submenu ?? [])])
       .filter((item) => item.href === "/chat" || item.href === "/image")
       .map((item) =>
         item.href === "/chat" ? { ...item, onClick: newThread } : item,
@@ -193,13 +192,8 @@ function ChatSidebarNav(props: { authenticated: boolean; isPartner: boolean }) {
 
 function GenerateSidebarNav(props: { authenticated: boolean }) {
   const t = useTranslations();
-  // /image sits in the Create submenu of the top bar; this sidebar is the
-  // image page's own, so it keeps its first-level entry.
-  const items = navigation(props.authenticated)
-    .filter((item) => !item.hidden)
-    .flatMap((item) => [
-      item,
-      ...(item.submenu ?? []).filter((sub) => sub.href === "/image"),
-    ]);
+  // /image is drawer-only in the top bar; this sidebar is the image page's
+  // own, so it keeps its first-level entry (navigation() still lists it).
+  const items = navigation(props.authenticated).filter((item) => !item.hidden);
   return <NavGroup label={t("SIDEBAR.NAVIGATE")} items={items} />;
 }

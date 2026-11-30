@@ -82,7 +82,7 @@ export function WanmoMcpPage(props: {
 
   return (
     <div className="relative" data-track="official">
-      <section className={cn(WRAP, "pt-20 pb-10 sm:pt-24")}>
+      <section className={cn(WRAP, "pt-24 pb-10 sm:pt-28")}>
         <nav
           aria-label="Breadcrumb"
           className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm"
