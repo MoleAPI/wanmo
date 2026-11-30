@@ -1420,6 +1420,9 @@ html.dark .wanmo-wordmark-mo {
   margin: 28px auto 0;
 }
 
+:root:not(.dark) .hero-copy .hero-accent {
+  color: #004ac7;
+}
 :root:not(.dark) .hero-copy {
   color: #07152d;
 }
