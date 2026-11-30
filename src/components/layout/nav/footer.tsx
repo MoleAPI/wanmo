@@ -29,6 +29,8 @@ const NAV_LINKS = [
   { href: "/ai-image", key: msg("FOOTER.AI_IMAGE") },
   { href: "/ai-video", key: msg("FOOTER.AI_VIDEO") },
   { href: "/skills", key: msg("FOOTER.SKILLS") },
+  { href: "/mcp", key: msg("FOOTER.MCP") },
+  { href: "/mcp/wanmo", key: msg("FOOTER.WANMO_MCP") },
   { href: "/docs/platform", key: msg("FOOTER.DOCUMENTATION") },
   { href: "/blog", key: msg("FOOTER.BLOG") },
 ] as const;

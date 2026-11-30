@@ -583,13 +583,20 @@ describe("/skills/[slug] detail, server render", () => {
           ...SKILL_SLUGS.filter((slug) => slug !== skill.slug).map(
             (slug) => `/${locale}/skills/${slug}`,
           ),
+          ...skill.relatedMcpSlugs.map((slug) => `/${locale}/mcp/${slug}`),
         ]);
         for (const href of internal)
           expect([href, allowed.has(href)]).toEqual([href, true]);
         expect(internal.length).toBeGreaterThan(2);
-        // /mcp does not exist yet: no link to it, and no dangling MCP block.
-        expect(hrefs.filter((href) => /\/mcp(\/|$)/.test(href))).toEqual([]);
-        expect(html).not.toContain("data-related-mcp");
+        // Related MCP: one link per slug, to /mcp/wanmo or /mcp/<slug>, and
+        // no MCP block at all for a skill that names none.
+        const mcpLinks = hrefs.filter((href) => /\/mcp(\/|$)/.test(href));
+        expect(mcpLinks).toEqual(
+          skill.relatedMcpSlugs.map((slug) => `/${locale}/mcp/${slug}`),
+        );
+        expect(html.includes("data-related-mcp")).toBe(
+          skill.relatedMcpSlugs.length > 0,
+        );
         expect(text).not.toMatch(
           /★|⭐|\bstars?\b|downloads?|\brating|星标|下载量|评分/i,
         );

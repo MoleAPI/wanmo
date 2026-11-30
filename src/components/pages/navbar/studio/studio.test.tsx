@@ -1076,8 +1076,9 @@ describe("navigation and footer", () => {
         "/image",
       ]);
       expect(bar.some((item) => item.href === "/image")).toBe(false);
-      // One slot swapped for one slot: the 1280px bar gains no item.
-      expect(bar).toHaveLength(authenticated ? 8 : 7);
+      // One slot swapped for one slot. Wave-3B C then added exactly one
+      // more, Ecosystem (MCP + Skills), which mcp.test.tsx holds to nine.
+      expect(bar).toHaveLength(authenticated ? 9 : 8);
     }
   });
 

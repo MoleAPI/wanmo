@@ -157,6 +157,19 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
       { name: "NAV.IMAGE", href: "/image", iconName: "layout-grid" },
     ],
   },
+  // Ecosystem: the MCP hub, Wanmo's own MCP server and the Skill Hub behind
+  // ONE bar slot. Three pages, one word in the bar, so the 1280px row stays
+  // on a single line (the bar holds at most nine items when signed in).
+  {
+    name: "NAV.ECOSYSTEM",
+    href: "/mcp",
+    iconName: "layers",
+    submenu: [
+      { name: "NAV.MCP", href: "/mcp", iconName: "server", exact: true },
+      { name: "NAV.WANMO_MCP", href: "/mcp/wanmo", iconName: "shield-check" },
+      { name: "NAV.SKILLS", href: "/skills", iconName: "book-open" },
+    ],
+  },
   {
     name: "NAV.MODEL_TESTER",
     href: "/ai-api-model-tester",

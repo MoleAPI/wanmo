@@ -1,5 +1,6 @@
 import type { IconName } from "@/lib/config/icon-map";
 import { t, type Static } from "elysia";
+import { MCP_SLUGS, WANMO_MCP_SLUG } from "./mcp-registry";
 
 /**
  * The Skill Hub registry behind /skills and /skills/[slug] (Wave-3B B).
@@ -1266,11 +1267,12 @@ export function deriveVerificationStatus(
 }
 
 /**
- * MCP pages a skill may link to. Empty until /mcp ships: a skill keeps its
- * `relatedMcpSlugs`, and the detail page links only the ones listed here,
- * so no page ever points at a route that does not exist.
+ * MCP pages a skill may link to: the official server (/mcp/wanmo) and every
+ * third-party entry of the MCP registry (/mcp/[slug]). The detail page
+ * links only a `relatedMcpSlugs` value listed here, so no page ever points
+ * at a route that does not exist.
  */
-export const LIVE_MCP_SLUGS: readonly string[] = [];
+export const LIVE_MCP_SLUGS: readonly string[] = [WANMO_MCP_SLUG, ...MCP_SLUGS];
 
 /** Other skills of the same category, registry order, without the skill itself. */
 export function relatedSkills(skill: SkillEntry, limit = 3): SkillEntry[] {

@@ -261,8 +261,17 @@ describe("skills registry", () => {
     }
   });
 
-  test("related MCP slugs are kept as data but nothing links to /mcp yet", () => {
-    expect(LIVE_MCP_SLUGS).toEqual([]);
+  test("a related MCP slug is one a page exists for", () => {
+    // /mcp shipped: the official server and every MCP registry entry.
+    expect(LIVE_MCP_SLUGS[0]).toBe("wanmo");
+    expect(LIVE_MCP_SLUGS.length).toBeGreaterThan(1);
+    for (const skill of SKILLS)
+      for (const slug of skill.relatedMcpSlugs)
+        expect([skill.slug, slug, LIVE_MCP_SLUGS.includes(slug)]).toEqual([
+          skill.slug,
+          slug,
+          true,
+        ]);
     expect(getSkill("wanmo-short-video-storyboard")!.relatedMcpSlugs).toEqual([
       "wanmo",
     ]);

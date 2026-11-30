@@ -31,6 +31,12 @@ export const pathnames = {
   // en and zh-CN only (BILINGUAL_SEO_LOCALES), like /enterprise.
   "/skills": "/skills",
   "/skills/[slug]": "/skills/[slug]",
+  // MCP: the two-track hub, Wanmo's own server page (a static segment, so
+  // it wins over [slug]) and one page per third-party server. Same locale
+  // rule as /skills.
+  "/mcp": "/mcp",
+  "/mcp/wanmo": "/mcp/wanmo",
+  "/mcp/[slug]": "/mcp/[slug]",
   "/models": {
     de: "/modelle",
     fr: "/modeles",

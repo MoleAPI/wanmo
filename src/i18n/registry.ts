@@ -938,6 +938,10 @@ export const PAGE_REGISTRY = [
   // Skill Hub. One date for the list and every detail page: `updated` moves
   // when the registry (src/lib/ecosystem/skills-registry.ts) is re-verified.
   { slug: "page/skills", date: "2026-11-30" },
+  // MCP hub, the official server page and every third-party detail page.
+  // `updated` moves when src/lib/ecosystem/mcp-registry.ts is re-verified
+  // or the official server changes stage (Preview to live).
+  { slug: "page/mcp", date: "2026-11-30" },
 ] as const satisfies readonly {
   slug: `page/${string}`;
   date: string;
@@ -958,6 +962,8 @@ export const SECTION_PRIORITIES = {
   "/ai-image": { priority: 0.8, changeFrequency: "weekly" },
   "/ai-video": { priority: 0.8, changeFrequency: "weekly" },
   "/skills": { priority: 0.8, changeFrequency: "weekly" },
+  "/mcp": { priority: 0.8, changeFrequency: "weekly" },
+  "/mcp/wanmo": { priority: 0.8, changeFrequency: "weekly" },
   "/blog": { priority: 0.8, changeFrequency: "weekly" },
 } as const satisfies SectionPriorities;
 

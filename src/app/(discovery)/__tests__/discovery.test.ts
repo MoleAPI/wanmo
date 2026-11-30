@@ -6,6 +6,7 @@ import { afterEach, expect, test, spyOn, mock } from "bun:test";
 import { GET as llms } from "../llms.txt/route";
 import { GET as llmsFull } from "../llms-full.txt/route";
 import { GET as robots } from "../robots.txt/route";
+import { MCP_SLUGS } from "@/lib/ecosystem/mcp-registry";
 import { SKILL_SLUGS } from "@/lib/ecosystem/skills-registry";
 import { GET as sitemapIndex } from "../sitemap.xml/route";
 import { GET as sitemap } from "../sitemaps/[name]/route";
@@ -157,6 +158,19 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
   expect(body).toContain("## Agent Skills");
   expect(body).toContain(
     `[Agent Skills Hub](https://wanmo.ai/en/skills): ${SKILL_SLUGS.length} open-source Agent Skills`,
+  );
+  // Wave-3B C: the MCP pages. The official server is listed as a preview,
+  // never as connectable, and the directory is counted from the registry.
+  expect(body).toContain("## MCP");
+  expect(body).toContain(
+    "[Wanmo MCP Server](https://wanmo.ai/en/mcp/wanmo): Preview, not connectable yet.",
+  );
+  expect(body).toContain(
+    `[MCP Server Directory](https://wanmo.ai/en/mcp): ${MCP_SLUGS.length} third-party open-source MCP servers`,
+  );
+  expect(body.indexOf("## Agent Skills")).toBeLessThan(body.indexOf("## MCP"));
+  expect(body.indexOf("## MCP")).toBeLessThan(
+    body.indexOf("## Questions & Answers"),
   );
   expect(body).not.toContain("/create");
   expect(body).toContain(`${origin}/llms-full.txt`);
@@ -360,6 +374,8 @@ test("llms-full.txt includes all public model IDs, documentation and blogs", asy
   expect(body).toContain("https://wanmo.ai/en/ai-image");
   expect(body).toContain("https://wanmo.ai/en/ai-video");
   expect(body).toContain("[Agent Skills Hub](https://wanmo.ai/en/skills)");
+  expect(body).toContain("[Wanmo MCP Server](https://wanmo.ai/en/mcp/wanmo)");
+  expect(body).toContain("[MCP Server Directory](https://wanmo.ai/en/mcp)");
   expect(body).not.toContain("/create");
   fetch.mockRestore();
   mockCatalog([]);
@@ -493,6 +509,35 @@ test("sitemap index and all six child XML documents parse and use canonical link
       ]);
       expect(skills).toHaveLength(34);
       for (const loc of skills) {
+        const entry = all[locations.indexOf(loc)];
+        const path = loc!.replace(/^.*?\/(en|zh-CN)\//, "");
+        expect(
+          Array.from(entry.getElementsByTagNameNS(xhtmlNs, "link"), (link) => [
+            link.getAttribute("hreflang"),
+            link.getAttribute("href"),
+          ]),
+        ).toEqual([
+          ["en", `${origin}/en/${path}`],
+          ["zh-CN", `${origin}/zh-CN/${path}`],
+          ["x-default", `${origin}/en/${path}`],
+        ]);
+        expect(
+          entry.getElementsByTagNameNS(xmlNs, "lastmod")[0].textContent,
+        ).toStartWith("2026-11-30");
+      }
+      // MCP: the hub, the official server page and one entry per
+      // third-party registry slug, en and zh-CN only, mutual hreflang.
+      const mcp = locations.filter((loc) => /\/mcp(\/|$)/.test(loc ?? ""));
+      expect([...mcp].sort()).toEqual(
+        ["", "/wanmo", ...MCP_SLUGS.map((slug) => `/${slug}`)]
+          .flatMap((tail) => [
+            `${origin}/en/mcp${tail}`,
+            `${origin}/zh-CN/mcp${tail}`,
+          ])
+          .sort(),
+      );
+      expect(mcp).toHaveLength(28);
+      for (const loc of mcp) {
         const entry = all[locations.indexOf(loc)];
         const path = loc!.replace(/^.*?\/(en|zh-CN)\//, "");
         expect(

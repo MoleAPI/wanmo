@@ -20,6 +20,7 @@ import {
 } from "@/i18n/routing";
 import { ALTERNATIVE_SLUGS } from "@/lib/alternatives/types";
 import { env } from "@/lib/config/env";
+import { MCP_SLUGS } from "@/lib/ecosystem/mcp-registry";
 import { SKILL_SLUGS } from "@/lib/ecosystem/skills-registry";
 import {
   BILINGUAL_SEO_LOCALES,
@@ -126,6 +127,14 @@ const STATIC_ROUTE_OPTIONS: Partial<Record<StaticRoute, EntryOptions>> = {
     locales: BILINGUAL_SEO_LOCALES,
     lastModified: "page/skills",
   },
+  "/mcp": {
+    locales: BILINGUAL_SEO_LOCALES,
+    lastModified: "page/mcp",
+  },
+  "/mcp/wanmo": {
+    locales: BILINGUAL_SEO_LOCALES,
+    lastModified: "page/mcp",
+  },
 };
 
 function sectionOptions(route: StaticRoute): EntryOptions {
@@ -170,6 +179,23 @@ function skillEntries() {
   );
 }
 
+// Third-party MCP detail pages: one dynamic route, listed by registry slug.
+// /mcp and /mcp/wanmo are static routes and come from the pathnames walk.
+// Filtered list URLs (/mcp?q=...) are noindex and never appear here.
+function mcpEntries() {
+  return MCP_SLUGS.flatMap((slug) =>
+    localizedEntries(
+      { pathname: "/mcp/[slug]", params: { slug } },
+      {
+        priority: 0.6,
+        changeFrequency: "weekly",
+        locales: BILINGUAL_SEO_LOCALES,
+        lastModified: "page/mcp",
+      },
+    ),
+  );
+}
+
 function staticEntries() {
   const staticRoutes = (
     Object.keys(pathnames) as (keyof typeof pathnames)[]
@@ -186,7 +212,8 @@ function staticEntries() {
     )
     .flatMap((route) => localizedEntries(route, sectionOptions(route)))
     .concat(alternativeEntries())
-    .concat(skillEntries());
+    .concat(skillEntries())
+    .concat(mcpEntries());
 }
 
 async function entries(name: SitemapName) {

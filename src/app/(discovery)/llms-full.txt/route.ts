@@ -5,7 +5,10 @@ import { APP_VALUES } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
-import { skillsDiscoveryLines } from "@/lib/ecosystem/discovery";
+import {
+  mcpDiscoveryLines,
+  skillsDiscoveryLines,
+} from "@/lib/ecosystem/discovery";
 import { studioDiscoveryLines } from "@/lib/studio/discovery";
 import { modelHref } from "@/lib/utils/base";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
@@ -48,6 +51,10 @@ export async function GET(request: Request) {
     "## Agent Skills",
     "",
     ...skillsDiscoveryLines(page),
+    "",
+    "## MCP",
+    "",
+    ...mcpDiscoveryLines(page),
     "",
     "## Documentation",
     "",

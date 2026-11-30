@@ -1,11 +1,17 @@
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
+import type { LinkHref } from "@/i18n/routing";
 import type { TranslationKey } from "@/lib/config/constants";
 import {
   buildSafeGitPrepareCommand,
   buildSkillInstallPrompt,
   SKILL_SOURCE_DIR,
 } from "@/lib/ecosystem/command-safety";
+import {
+  getMcpServer,
+  WANMO_MCP_SLUG,
+  WANMO_OFFICIAL_MCP,
+} from "@/lib/ecosystem/mcp-registry";
 import {
   getSkillCategory,
   LIVE_MCP_SLUGS,
@@ -37,6 +43,22 @@ const SCOPE_LABEL: Record<SkillClientScope, TranslationKey> = {
   user: "SKILLS.DETAIL.SCOPE_USER",
   unspecified: "SKILLS.DETAIL.SCOPE_UNSPECIFIED",
 };
+
+/**
+ * Where a related MCP slug leads: Wanmo's own server has a static page,
+ * every other live slug is a third-party entry of the MCP registry.
+ */
+function mcpHref(slug: string): LinkHref {
+  return slug === WANMO_MCP_SLUG
+    ? "/mcp/wanmo"
+    : { pathname: "/mcp/[slug]", params: { slug } };
+}
+
+function mcpTitle(slug: string): string {
+  return slug === WANMO_MCP_SLUG
+    ? WANMO_OFFICIAL_MCP.name
+    : (getMcpServer(slug)?.title ?? slug);
+}
 
 /** A full commit SHA is shown by its first seven characters, a branch whole. */
 function shortRef(ref: string): string {
@@ -336,9 +358,23 @@ export function SkillDetail(props: { skill: SkillEntry; locale: SkillLocale }) {
                 <ul data-related-mcp className="mt-4 mb-8 flex flex-wrap gap-2">
                   {mcp.map((slug) => (
                     <li key={slug}>
-                      <Pill icon="server" mono>
-                        {slug}
-                      </Pill>
+                      <Link
+                        href={mcpHref(slug)}
+                        data-mcp-link={slug}
+                        className={cn(
+                          CARD,
+                          FOCUS,
+                          "text-foreground inline-flex h-10 items-center gap-2 px-3 text-sm font-medium transition-colors hover:border-(--mx-accent)",
+                        )}
+                      >
+                        <Icon name="server" className="size-4" aria-hidden />
+                        {mcpTitle(slug)}
+                        <Icon
+                          name="arrow-right"
+                          className="size-3.5"
+                          aria-hidden
+                        />
+                      </Link>
                     </li>
                   ))}
                 </ul>
