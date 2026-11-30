@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { LoginLink } from "@/components/elements/brand/login-link";
 import { NotifyBell } from "@/components/elements/notify/notify-bell";
 import { Icon } from "@/components/ui/icon";
@@ -38,10 +38,8 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
     (item) => !item.hidden,
   );
   const docsItem = navItems.find((item) => item.name === "NAV.DOCS");
-  const dropdownItems = navItems.filter(
-    (item) => item.submenu && item.name !== "NAV.DOCS",
-  );
-  const topLevelItems = navItems.filter((item) => !item.submenu);
+  // Rendered in navigation() order; only Docs (its own mega menu) sits last.
+  const barItems = navItems.filter((item) => item.name !== "NAV.DOCS");
 
   const docsSubmenuGroups: {
     group: TranslationKey;
@@ -58,78 +56,79 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
   }
 
   return (
-    <nav className="navbar-scroll fixed top-0 right-0 left-0 z-50 border-b border-transparent bg-transparent">
+    <nav className="navbar-scroll border-border/70 bg-header/75 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md">
       <div
         ref={navRowRef}
-        className="mx-auto flex h-14 max-w-360 items-center justify-between px-3 font-mono sm:px-6"
+        className="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-4 font-mono sm:px-6 lg:px-8"
       >
         <div className="flex items-center gap-2">
           <MobileNav />
-          <Link
-            href="/"
-            prefetch={false}
-            className="group flex items-center gap-2"
-          >
-            <LogoImage alt="" />
-            <CompanyName className="text-foreground group-hover:text-muted-foreground text-lg transition-colors" />
+          <Link href="/" prefetch={false} className="flex items-center">
+            {/* Spec v2.4 §9: mark and WAN/MO wordmark at one visual height on
+                one centre line; an 18px box on phones keeps the old footprint (the
+                bar is full there), 28px from sm. */}
+            <BrandLockup
+              size="var(--wanmo-mark)"
+              className="[--wanmo-mark:18px] sm:[--wanmo-mark:28px]"
+            />
           </Link>
         </div>
 
-        <div className="hidden items-center gap-8 lg:flex">
-          {topLevelItems.map((link) => (
-            <PrefetchLink
-              key={link.name}
-              href={link.href}
-              className={cn(
-                "text-[11px] font-medium tracking-widest uppercase transition-colors",
-                isActiveLink(pathname, link.href, link.exact)
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {t(link.name)}
-            </PrefetchLink>
-          ))}
-
-          {dropdownItems.map((item) => (
-            <NavigationMenu key={item.name} className="flex-none">
-              <NavigationMenuList>
-                <NavigationMenuItem className="flex items-center">
-                  <NavigationMenuTrigger
-                    nativeButton={false}
-                    className="text-muted-foreground hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-[11px] font-medium tracking-widest uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
-                    render={<Link href={item.href}>{t(item.name)}</Link>}
-                  />
-                  <NavigationMenuContent>
-                    <ul className="grid w-max min-w-40 gap-0.5 p-1">
-                      {(item.submenu ?? []).map((sub) => (
-                        <li key={sub.name}>
-                          <NavigationMenuLink
-                            render={
-                              <PrefetchLink
-                                href={sub.href}
-                                className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-md px-2.5 py-1.5 transition-colors"
-                              >
-                                {sub.iconName ? (
-                                  <Icon
-                                    name={sub.iconName}
-                                    className="text-muted-foreground size-4"
-                                  />
-                                ) : null}
-                                <span className="text-foreground text-[13px] font-medium">
-                                  {t(sub.name)}
-                                </span>
-                              </PrefetchLink>
-                            }
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-          ))}
+        <div className="hidden items-center gap-7 lg:flex">
+          {barItems.map((item) =>
+            item.submenu ? (
+              <NavigationMenu key={item.name} className="flex-none">
+                <NavigationMenuList>
+                  <NavigationMenuItem className="flex items-center">
+                    <NavigationMenuTrigger
+                      nativeButton={false}
+                      className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                      render={<Link href={item.href}>{t(item.name)}</Link>}
+                    />
+                    <NavigationMenuContent>
+                      <ul className="grid w-max min-w-40 gap-0.5 p-1">
+                        {(item.submenu ?? []).map((sub) => (
+                          <li key={sub.name}>
+                            <NavigationMenuLink
+                              render={
+                                <PrefetchLink
+                                  href={sub.href}
+                                  className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-sm px-2.5 py-1.5 transition-colors"
+                                >
+                                  {sub.iconName ? (
+                                    <Icon
+                                      name={sub.iconName}
+                                      className="text-muted-foreground size-4"
+                                    />
+                                  ) : null}
+                                  <span className="text-foreground text-[13px] font-medium">
+                                    {t(sub.name)}
+                                  </span>
+                                </PrefetchLink>
+                              }
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+            ) : (
+              <PrefetchLink
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "text-xs font-medium tracking-[0.12em] uppercase transition-colors",
+                  isActiveLink(pathname, item.href, item.exact)
+                    ? "font-semibold text-(--mx-ink)"
+                    : "hover:text-foreground text-(--wm-text-secondary)",
+                )}
+              >
+                {t(item.name)}
+              </PrefetchLink>
+            ),
+          )}
 
           {docsItem && (
             <NavigationMenu
@@ -142,7 +141,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <NavigationMenuItem className="flex items-center">
                   <NavigationMenuTrigger
                     nativeButton={false}
-                    className="text-muted-foreground hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-[11px] font-medium tracking-widest uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
+                    className="hover:text-foreground h-auto min-h-0 bg-transparent p-0 text-xs font-medium tracking-[0.12em] text-(--wm-text-secondary) uppercase hover:bg-transparent focus:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent"
                     render={
                       <Link href={docsItem.href}>{t(docsItem.name)}</Link>
                     }
@@ -152,7 +151,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                       {docsSubmenuGroups.map((grp) => (
                         <Fragment key={grp.group}>
                           <span
-                            className="text-muted-foreground/60 col-span-full px-1 pt-2 pb-1 font-mono text-[10px] tracking-[0.15em] uppercase first:pt-0"
+                            className="text-muted-foreground col-span-full px-1 pt-2 pb-1 font-mono text-[10px] tracking-[0.15em] uppercase first:pt-0"
                             aria-hidden="true"
                           >
                             {t(grp.group)}
@@ -163,7 +162,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                               render={
                                 <PrefetchLink
                                   href={link.href}
-                                  className="border-border/60 bg-card/40 hover:border-primary/40 hover:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-md border px-3 py-2 transition-colors"
+                                  className="border-border/70 bg-card/60 hover:border-primary/40 hover:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-sm border px-3 py-2 transition-colors"
                                 >
                                   <span className="row-span-2 flex size-5 shrink-0 items-center justify-center self-center">
                                     {link.iconName && (
@@ -202,7 +201,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("NAV.DISCORD")}
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="hover:text-foreground text-(--wm-text-secondary) transition-colors"
             >
               <Icon name="brand-discord" className="h-5 w-5" />
             </a>
@@ -213,7 +212,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
           {props.authSlot ?? (
             <LoginLink
               aria-label={t("NAV.LOG_IN")}
-              className="text-muted-foreground hover:text-foreground text-[11px] font-bold tracking-wider uppercase transition-colors"
+              className="hover:text-foreground text-xs font-bold tracking-[0.12em] text-(--wm-text-secondary) uppercase transition-colors"
             >
               <Icon name="log-in" className="h-5 w-5 sm:hidden" />
               <span className="hidden sm:inline">{t("NAV.LOG_IN")}</span>

@@ -28,6 +28,7 @@ export default async function HomePage(props: {
   const t = await getTranslations({ locale });
 
   const queryClient = getQueryClient();
+  // No plans on home (they live on /pricing), so no plans prefetch here.
   await Promise.all([
     prefetchElysia(
       queryClient,
@@ -39,6 +40,12 @@ export default async function HomePage(props: {
       queryClient,
       queryKeys.pricingVendors(),
       () => rpc.api.models.pricing.vendors.get(),
+      { public: true },
+    ),
+    prefetchElysia(
+      queryClient,
+      queryKeys.pricingBrowse(),
+      () => rpc.api.models.pricing.browse.get(),
       { public: true },
     ),
     prefetchElysia(

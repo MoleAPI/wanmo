@@ -14,6 +14,7 @@ import {
   navigation,
   sidebarNavigation,
 } from "@/components/layout/nav/navigation";
+import { WorkspaceSidebarHeader } from "@/components/pages/sidebar/chat/sidebar/workspace-header";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -165,7 +166,12 @@ function ChatSidebarNav(props: { authenticated: boolean; isPartner: boolean }) {
         item.href === "/chat" ? { ...item, onClick: newThread } : item,
       );
     const items = accountItems.toSpliced(1, 0, ...entries);
-    return <NavGroup label={t("SIDEBAR.MENU")} items={items} />;
+    return (
+      <>
+        <WorkspaceSidebarHeader />
+        <NavGroup label={t("SIDEBAR.MENU")} items={items} />
+      </>
+    );
   }
 
   const items = navigation(false)
@@ -174,7 +180,12 @@ function ChatSidebarNav(props: { authenticated: boolean; isPartner: boolean }) {
       item.href === "/chat" ? { ...item, onClick: newThread } : item,
     );
 
-  return <NavGroup label={t("SIDEBAR.NAVIGATE")} items={items} />;
+  return (
+    <>
+      <WorkspaceSidebarHeader />
+      <NavGroup label={t("SIDEBAR.NAVIGATE")} items={items} />
+    </>
+  );
 }
 
 function GenerateSidebarNav(props: { authenticated: boolean }) {

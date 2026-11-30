@@ -12,6 +12,8 @@ export interface SetupCompatibility {
   chatCompletions?: boolean;
   messages?: boolean;
   responses?: boolean;
+  /** Google Gemini native (generateContent), not an OpenAI-compatible route. */
+  gemini?: boolean;
   streaming?: boolean;
   toolCalling?: boolean;
   images?: boolean;
@@ -25,12 +27,48 @@ export interface SetupStep {
   osCode?: Record<OS, { lang: string; value: string }>;
 }
 
+/** A second entry point (terminal UI, local config file) with its own steps. */
+export interface SetupSection {
+  id: string;
+  titleKey: TranslationKey;
+  descKey: TranslationKey;
+  steps: SetupStep[];
+}
+
+/**
+ * What the guide was checked against. Docs-only until someone runs it with a
+ * live key: the page says so instead of implying a tested integration.
+ */
+export interface SetupVerification {
+  /** Client build the steps were read against. Omit when no build is pinned. */
+  version?: string;
+  /** ISO date of the last review. */
+  reviewed: string;
+  sources: { label: string; url: string }[];
+}
+
+export interface SetupTroubleRow {
+  symptomKey: TranslationKey;
+  checkKey: TranslationKey;
+  fixKey: TranslationKey;
+}
+
+export interface SetupNotice {
+  type: "info" | "warn";
+  titleKey: TranslationKey;
+  bodyKey: TranslationKey;
+  /** Guides to hand the reader on to (a maintained replacement). */
+  guides?: string[];
+}
+
 export interface SetupGuide {
   slug: string;
   href: Pathname;
   i18nPrefix: DocI18nPrefix;
   kind: "cli" | "rp" | "general";
   category: SetupCategory;
+  /** Plain text in every locale, no placeholder: `pruneClientMessages`
+   *  detects a guide by a string TITLE. Put the brand in META.TITLE. */
   titleKey: TranslationKey;
   subtitleKey: TranslationKey;
   badgeKey: TranslationKey;
@@ -52,7 +90,17 @@ export interface SetupGuide {
   gotchaKeys?: TranslationKey[];
   faq?: { questionKey: TranslationKey; answerKey: TranslationKey }[];
   quickStart?: Record<OS, string>;
-  quickConfig?: string;
+  /** Replaces the single Base URL line for clients that split the address. */
+  quickConfig?: { label: string; value: string }[];
+  /** Shown above everything else (end of maintenance, format split). */
+  notice?: SetupNotice;
+  sections?: SetupSection[];
+  verification?: SetupVerification;
+  troubleshooting?: SetupTroubleRow[];
+  /** Slugs of sibling guides, linked both ways. */
+  relatedGuides?: string[];
+  /** Ready-to-paste client config for the chat "Connect your agent" sheet. */
+  agentConfig?: { lang: string; label: string; value: string };
   customComponent?: "cc-switch" | "claude-code";
 }
 
@@ -73,6 +121,58 @@ const FREE_GUIDE_MODEL = "glm-5.3-flash:free";
 const PAID_GUIDE_MODEL = "claude-sonnet-5-5";
 const GUIDE_MODEL_IDS = `${FREE_GUIDE_MODEL}
 ${PAID_GUIDE_MODEL}`;
+
+// Shared by a guide's steps and its agentConfig, so the two never drift.
+const CURSOR_SETTINGS = `OpenAI API Key: YOUR_API_KEY
+Override OpenAI Base URL: ${env.apiUrl}/v1`;
+
+const CODEX_CONFIG_TOML = `# ~/.codex/config.toml
+model = "YOUR_MODEL_ID"
+model_provider = "wanmo"
+
+[model_providers.wanmo]
+name = "Wanmo"
+base_url = "${env.apiUrl}/v1"
+wire_api = "responses"
+env_key = "WANMO_API_KEY"`;
+
+const REVIEWED = "2026-11-29";
+const PROVIDER_ID = env.appName.toLowerCase();
+
+// One table for every custom-endpoint client: the failure is almost always
+// the address form (base vs full), not the key.
+const ENDPOINT_TROUBLESHOOTING: SetupTroubleRow[] = (
+  [1, 2, 3, 4, 5, 6] as const
+).map((n) => ({
+  symptomKey: `DOCS.SETUP_GUIDE.TS_${n}_SYMPTOM` as const,
+  checkKey: `DOCS.SETUP_GUIDE.TS_${n}_CHECK` as const,
+  fixKey: `DOCS.SETUP_GUIDE.TS_${n}_FIX` as const,
+}));
+
+const DSH_PROVIDER_FIELDS = `Provider ID: ${PROVIDER_ID}
+Display name: ${env.appName}
+Protocol: OpenAI Chat Completions
+Base URL: ${env.apiUrl}/v1
+API key: YOUR_API_KEY`;
+
+const DSH_SOURCES = {
+  providers:
+    "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/guide/providers.zh.md",
+  readme:
+    "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/README.md",
+};
+
+// Mirrors the settings.json in the Claude Code guide (claude-code-content.tsx).
+const CLAUDE_CODE_SETTINGS = `{
+  "env": {
+    "ANTHROPIC_BASE_URL": "${env.apiUrl}",
+    "ANTHROPIC_API_KEY": "YOUR_API_KEY",
+    "ANTHROPIC_MODEL": "YOUR_MODEL_ID",
+    "MAX_THINKING_TOKENS": "0",
+    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}`;
 
 export const SETUP_GUIDES: SetupGuide[] = [
   {
@@ -106,7 +206,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
           value: `endpoints:
   custom:
     - name: '${env.appName}'
-      apiKey: '\${UNOROUTER_API_KEY}'
+      apiKey: '\${WANMO_API_KEY}'
       baseURL: '${env.apiUrl}/v1'
       models:
         fetch: true
@@ -119,7 +219,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         bodyKey: "DOCS.LIBRECHAT.STEP_2_DESC",
         code: {
           lang: "bash",
-          value: `UNOROUTER_API_KEY=YOUR_API_KEY`,
+          value: `WANMO_API_KEY=YOUR_API_KEY`,
         },
       },
       {
@@ -207,7 +307,7 @@ OpenAI API Key: YOUR_API_KEY`,
         code: {
           lang: "text",
           value: `Provider Name: ${env.appName}
-Provider ID: unorouter
+Provider ID: wanmo
 Request Format (SDK Type): openai
 Proxy URL: ${env.apiUrl}/v1
 API Key: YOUR_API_KEY`,
@@ -483,6 +583,11 @@ API Key: YOUR_API_KEY`,
     color: guideColor("fuchsia"),
     baseUrl: env.apiUrl,
     apiPath: "/v1/chat/completions",
+    // Two fields in the client, so two lines here: never one joined URL.
+    quickConfig: [
+      { label: "API Host", value: env.apiUrl },
+      { label: "API Path", value: "/v1/chat/completions" },
+    ],
     compatibility: {
       chatCompletions: true,
       streaming: true,
@@ -746,57 +851,6 @@ Base URL: ${env.apiUrl}/v1`,
     gotchaKeys: ["DOCS.N8N.GOTCHA_1", "DOCS.N8N.GOTCHA_2"],
   },
   {
-    slug: "dify",
-    href: { pathname: "/docs/integrations/[slug]", params: { slug: "dify" } },
-    i18nPrefix: "DOCS.DIFY",
-    kind: "general",
-    category: "general",
-    titleKey: "DOCS.DIFY.TITLE",
-    subtitleKey: "DOCS.DIFY.SUBTITLE",
-    badgeKey: "DOCS.DIFY.BADGE",
-    iconKey: "dify",
-    color: guideColor("blue"),
-    baseUrl: `${env.apiUrl}/v1`,
-    compatibility: {
-      chatCompletions: true,
-      streaming: true,
-      toolCalling: true,
-    },
-    recommendedModels: [],
-    steps: [
-      {
-        titleKey: "DOCS.DIFY.STEP_1_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_1_DESC",
-        code: {
-          lang: "text",
-          value: "https://marketplace.dify.ai/plugins/unorouter/unorouter",
-        },
-      },
-      {
-        titleKey: "DOCS.DIFY.STEP_2_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_2_DESC",
-      },
-      {
-        titleKey: "DOCS.DIFY.STEP_3_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_3_DESC",
-        code: {
-          lang: "text",
-          value: `Model Name: ${FREE_GUIDE_MODEL}
-API Key: YOUR_API_KEY
-API Base URL: ${env.apiUrl}/v1
-Model context size: 128000
-Upper bound for max tokens: 16000
-Function Call Type: Tool Call`,
-        },
-      },
-      {
-        titleKey: "DOCS.DIFY.STEP_4_TITLE",
-        bodyKey: "DOCS.DIFY.STEP_4_DESC",
-      },
-    ],
-    gotchaKeys: ["DOCS.DIFY.GOTCHA_1", "DOCS.DIFY.GOTCHA_2"],
-  },
-  {
     slug: "sillytavern",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -898,7 +952,9 @@ Function Call Type: Tool Call`,
       "DOCS.SILLYTAVERN.GOTCHA_2",
       "DOCS.SILLYTAVERN.GOTCHA_3",
       "DOCS.SILLYTAVERN.GOTCHA_4",
+      "DOCS.SILLYTAVERN.GOTCHA_5",
     ],
+    relatedGuides: ["janitor-ai"],
   },
   {
     slug: "janitor-ai",
@@ -958,7 +1014,9 @@ Function Call Type: Tool Call`,
       "DOCS.JANITOR_AI.GOTCHA_3",
       "DOCS.JANITOR_AI.GOTCHA_4",
       "DOCS.JANITOR_AI.GOTCHA_5",
+      "DOCS.JANITOR_AI.GOTCHA_6",
     ],
+    relatedGuides: ["sillytavern"],
     faq: [
       {
         questionKey: "DOCS.JANITOR_AI.FAQ_1_Q",
@@ -1107,54 +1165,6 @@ Function Call Type: Tool Call`,
     ],
   },
   {
-    slug: "nevika",
-    href: { pathname: "/docs/integrations/[slug]", params: { slug: "nevika" } },
-    i18nPrefix: "DOCS.NEVIKA",
-    kind: "rp",
-    category: "roleplay",
-    titleKey: "DOCS.NEVIKA.TITLE",
-    subtitleKey: "DOCS.NEVIKA.SUBTITLE",
-    badgeKey: "DOCS.NEVIKA.BADGE",
-    iconKey: "nevika",
-    logoSrc: "/images/icons/nevika.png",
-    color: guideColor("violet"),
-    baseUrl: `${env.apiUrl}/v1`,
-    apiPath: "/chat/completions",
-    compatibility: {
-      chatCompletions: true,
-      streaming: true,
-    },
-    recommendedModels: [],
-    steps: [
-      {
-        titleKey: "DOCS.NEVIKA.STEP_1_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_1_DESC",
-      },
-      {
-        titleKey: "DOCS.NEVIKA.STEP_2_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_2_DESC",
-      },
-      {
-        titleKey: "DOCS.NEVIKA.STEP_3_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_3_DESC",
-        code: {
-          lang: "text",
-          value: `API Base URL: ${env.apiUrl}/v1
-API Key: YOUR_API_KEY`,
-        },
-      },
-      {
-        titleKey: "DOCS.NEVIKA.STEP_4_TITLE",
-        bodyKey: "DOCS.NEVIKA.STEP_4_DESC",
-      },
-    ],
-    gotchaKeys: [
-      "DOCS.NEVIKA.GOTCHA_1",
-      "DOCS.NEVIKA.GOTCHA_2",
-      "DOCS.NEVIKA.GOTCHA_3",
-    ],
-  },
-  {
     slug: "agnai",
     href: { pathname: "/docs/integrations/[slug]", params: { slug: "agnai" } },
     i18nPrefix: "DOCS.AGNAI",
@@ -1272,12 +1282,75 @@ __FREE_MODEL_KEYS__
         bodyKey: "DOCS.OPENCODE.STEP_4_DESC",
       },
     ],
+    notice: {
+      type: "info",
+      titleKey: "DOCS.OPENCODE.FORMAT_TITLE",
+      bodyKey: "DOCS.OPENCODE.FORMAT_DESC",
+    },
+    sections: [
+      {
+        id: "opencode-jsonc",
+        titleKey: "DOCS.OPENCODE.JSONC_TITLE",
+        descKey: "DOCS.OPENCODE.JSONC_DESC",
+        steps: [
+          {
+            titleKey: "DOCS.OPENCODE.JSONC_STEP_1_TITLE",
+            bodyKey: "DOCS.OPENCODE.JSONC_STEP_1_DESC",
+            code: {
+              lang: "jsonc",
+              value: `// opencode.jsonc
+{
+  "providers": {
+    "${PROVIDER_ID}": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "${env.apiUrl}/v1" },
+      "env": ["WANMO_API_KEY"],
+      "models": {
+        "YOUR_MODEL_ID": {}
+      }
+    }
+  }
+}`,
+            },
+          },
+          {
+            titleKey: "DOCS.OPENCODE.JSONC_STEP_2_TITLE",
+            bodyKey: "DOCS.OPENCODE.JSONC_STEP_2_DESC",
+            osCode: {
+              windows: {
+                lang: "powershell",
+                value: `$env:WANMO_API_KEY="YOUR_API_KEY"
+opencode`,
+              },
+              macos: {
+                lang: "bash",
+                value: `export WANMO_API_KEY="YOUR_API_KEY"
+opencode`,
+              },
+              linux: {
+                lang: "bash",
+                value: `export WANMO_API_KEY="YOUR_API_KEY"
+opencode`,
+              },
+            },
+          },
+        ],
+      },
+    ],
     gotchaKeys: [
       "DOCS.OPENCODE.GOTCHA_1",
-      "DOCS.OPENCODE.GOTCHA_2",
       "DOCS.OPENCODE.GOTCHA_3",
       "DOCS.OPENCODE.GOTCHA_4",
     ],
+    verification: {
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "OpenCode providers",
+          url: "https://opencode.ai/docs/providers",
+        },
+      ],
+    },
   },
   {
     slug: "kilo-code",
@@ -1384,6 +1457,473 @@ API key: YOUR_API_KEY`,
     gotchaKeys: ["DOCS.ZED.GOTCHA_1", "DOCS.ZED.GOTCHA_2"],
   },
   {
+    slug: "dsh",
+    href: { pathname: "/docs/integrations/[slug]", params: { slug: "dsh" } },
+    i18nPrefix: "DOCS.DSH",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.DSH.TITLE",
+    subtitleKey: "DOCS.DSH.SUBTITLE",
+    badgeKey: "DOCS.DSH.BADGE",
+    iconKey: "dsh",
+    logoSrc: "/images/icons/dsh.svg",
+    logoMono: true,
+    color: guideColor("indigo"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DSH.STEP_1_TITLE",
+        bodyKey: "DOCS.DSH.STEP_1_DESC",
+        code: { lang: "bash", value: "npx @deepseek-ai/dsh web" },
+      },
+      {
+        titleKey: "DOCS.DSH.STEP_2_TITLE",
+        bodyKey: "DOCS.DSH.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.DSH.STEP_3_TITLE",
+        bodyKey: "DOCS.DSH.STEP_3_DESC",
+        code: { lang: "text", value: DSH_PROVIDER_FIELDS },
+      },
+      {
+        titleKey: "DOCS.DSH.STEP_4_TITLE",
+        bodyKey: "DOCS.DSH.STEP_4_DESC",
+      },
+      {
+        titleKey: "DOCS.DSH.STEP_5_TITLE",
+        bodyKey: "DOCS.DSH.STEP_5_DESC",
+      },
+    ],
+    sections: [
+      {
+        id: "tui",
+        titleKey: "DOCS.DSH.TUI_TITLE",
+        descKey: "DOCS.DSH.TUI_DESC",
+        steps: [
+          {
+            titleKey: "DOCS.DSH.TUI_STEP_1_TITLE",
+            bodyKey: "DOCS.DSH.TUI_STEP_1_DESC",
+            code: {
+              lang: "bash",
+              value: `npm install -g @deepseek-ai/dsh@0.2.2-rc.5 @deepseek-harness-tui/dsh-tui@0.20.2
+dsh-tui`,
+            },
+          },
+          {
+            titleKey: "DOCS.DSH.TUI_STEP_2_TITLE",
+            bodyKey: "DOCS.DSH.TUI_STEP_2_DESC",
+            code: {
+              lang: "text",
+              value: `/provider
+Route ID: ${PROVIDER_ID}
+API key: YOUR_API_KEY
+Base URL: ${env.apiUrl}/v1
+Protocol: openai-completions`,
+            },
+          },
+          {
+            titleKey: "DOCS.DSH.TUI_STEP_3_TITLE",
+            bodyKey: "DOCS.DSH.TUI_STEP_3_DESC",
+          },
+          {
+            titleKey: "DOCS.DSH.TUI_STEP_4_TITLE",
+            bodyKey: "DOCS.DSH.TUI_STEP_4_DESC",
+          },
+        ],
+      },
+      {
+        id: "auto-config",
+        titleKey: "DOCS.DSH.AUTO_TITLE",
+        descKey: "DOCS.DSH.AUTO_DESC",
+        steps: [
+          {
+            titleKey: "DOCS.DSH.AUTO_STEP_1_TITLE",
+            bodyKey: "DOCS.DSH.AUTO_STEP_1_DESC",
+            code: {
+              lang: "yaml",
+              value: `# $DSH_HOME/profiles/web/cordis.patch.yml
+- id: llm-pi-ai
+  config:
+    providers:
+      ${PROVIDER_ID}:
+        apiKeyEnv: WANMO_API_KEY
+        api: openai-completions
+        baseURL: ${env.apiUrl}/v1
+        models:
+          - id: "YOUR_MODEL_ID"`,
+            },
+          },
+        ],
+      },
+    ],
+    gotchaKeys: ["DOCS.DSH.GOTCHA_1", "DOCS.DSH.GOTCHA_2"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    relatedGuides: ["dsh-desktop"],
+    verification: {
+      version: "DSH 0.2.2-rc.5 · dsh-TUI 0.20.2",
+      reviewed: REVIEWED,
+      sources: [
+        { label: "DSH provider guide", url: DSH_SOURCES.providers },
+        { label: "DSH README", url: DSH_SOURCES.readme },
+        {
+          label: "dsh-TUI install notes",
+          url: "https://github.com/ccch1mneyyy/dsh-TUI/tree/v0.20.2",
+        },
+        {
+          label: "dsh-TUI provider wizard test",
+          url: "https://github.com/ccch1mneyyy/dsh-TUI/blob/v0.20.2/scripts/verify-provider-wizard.mjs",
+        },
+      ],
+    },
+  },
+  {
+    slug: "dsh-desktop",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "dsh-desktop" },
+    },
+    i18nPrefix: "DOCS.DSH_DESKTOP",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.DSH_DESKTOP.TITLE",
+    subtitleKey: "DOCS.DSH_DESKTOP.SUBTITLE",
+    badgeKey: "DOCS.DSH_DESKTOP.BADGE",
+    iconKey: "dsh-desktop",
+    color: guideColor("indigo"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DSH_DESKTOP.STEP_1_TITLE",
+        bodyKey: "DOCS.DSH_DESKTOP.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.DSH_DESKTOP.STEP_2_TITLE",
+        bodyKey: "DOCS.DSH_DESKTOP.STEP_2_DESC",
+        code: { lang: "text", value: DSH_PROVIDER_FIELDS },
+      },
+      {
+        titleKey: "DOCS.DSH_DESKTOP.STEP_3_TITLE",
+        bodyKey: "DOCS.DSH_DESKTOP.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.DSH_DESKTOP.STEP_4_TITLE",
+        bodyKey: "DOCS.DSH_DESKTOP.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.DSH_DESKTOP.GOTCHA_1", "DOCS.DSH_DESKTOP.GOTCHA_2"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    relatedGuides: ["dsh"],
+    verification: {
+      version: "DSH Desktop v0.14.1 (DSH 0.2.2-rc.5)",
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "Product and downloads",
+          url: "https://www.dshdesktop.com/zh/",
+        },
+        {
+          label: "Bundled DSH version",
+          url: "https://github.com/dataelement/dsh-desktop/blob/v0.14.1/package.json",
+        },
+        {
+          label: "Desktop model settings patch",
+          url: "https://github.com/dataelement/dsh-desktop/blob/v0.14.1/patches/%40deepseek-ai%2Bdsh-client-ui-settings-models%2B0.2.2-rc.5.patch",
+        },
+        {
+          label: "Data directory",
+          url: "https://github.com/dataelement/dsh-desktop/blob/64c72122a08bf0b2392c62f47a80aadb8b30226f/docs/architecture.md",
+        },
+      ],
+    },
+  },
+  {
+    slug: "workbuddy",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "workbuddy" },
+    },
+    i18nPrefix: "DOCS.WORKBUDDY",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.WORKBUDDY.TITLE",
+    subtitleKey: "DOCS.WORKBUDDY.SUBTITLE",
+    badgeKey: "DOCS.WORKBUDDY.BADGE",
+    iconKey: "workbuddy",
+    logoSrc: "/images/icons/workbuddy.svg",
+    logoMono: true,
+    color: guideColor("violet"),
+    baseUrl: `${env.apiUrl}/v1`,
+    // The address form depends on the Custom protocol switch, so one
+    // "Base URL" line would be wrong for half the readers.
+    quickConfig: [
+      { label: "URL (Custom protocol off)", value: `${env.apiUrl}/v1` },
+      {
+        label: "URL (Custom protocol on)",
+        value: `${env.apiUrl}/v1/chat/completions`,
+      },
+    ],
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_1_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_2_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `URL: ${env.apiUrl}/v1
+API Key: YOUR_API_KEY
+Model name: YOUR_MODEL_ID`,
+        },
+      },
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_3_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_3_DESC",
+        code: {
+          lang: "text",
+          value: `Custom protocol OFF: ${env.apiUrl}/v1
+Custom protocol ON:  ${env.apiUrl}/v1/chat/completions`,
+        },
+      },
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_4_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_4_DESC",
+      },
+      {
+        titleKey: "DOCS.WORKBUDDY.STEP_5_TITLE",
+        bodyKey: "DOCS.WORKBUDDY.STEP_5_DESC",
+      },
+    ],
+    sections: [
+      {
+        id: "models-json",
+        titleKey: "DOCS.WORKBUDDY.FILE_TITLE",
+        descKey: "DOCS.WORKBUDDY.FILE_DESC",
+        steps: [
+          {
+            titleKey: "DOCS.WORKBUDDY.FILE_STEP_1_TITLE",
+            bodyKey: "DOCS.WORKBUDDY.FILE_STEP_1_DESC",
+            code: {
+              lang: "text",
+              value: `International, macOS / Linux: ~/.workbuddy-ai/models.json
+International, Windows:       %USERPROFILE%\\.workbuddy-ai\\models.json
+China edition, macOS:         ~/.workbuddy/models.json`,
+            },
+          },
+          {
+            titleKey: "DOCS.WORKBUDDY.FILE_STEP_2_TITLE",
+            bodyKey: "DOCS.WORKBUDDY.FILE_STEP_2_DESC",
+            code: {
+              lang: "json",
+              value: `{
+  "models": [
+    {
+      "id": "YOUR_MODEL_ID",
+      "name": "YOUR_MODEL_ID",
+      "vendor": "OpenAI",
+      "url": "${env.apiUrl}/v1/chat/completions",
+      "apiKey": "YOUR_API_KEY"
+    }
+  ]
+}`,
+            },
+          },
+          {
+            titleKey: "DOCS.WORKBUDDY.FILE_STEP_3_TITLE",
+            bodyKey: "DOCS.WORKBUDDY.FILE_STEP_3_DESC",
+          },
+        ],
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.WORKBUDDY.GOTCHA_1",
+      "DOCS.WORKBUDDY.GOTCHA_2",
+      "DOCS.WORKBUDDY.GOTCHA_3",
+    ],
+    faq: [
+      {
+        questionKey: "DOCS.WORKBUDDY.FAQ_1_Q",
+        answerKey: "DOCS.WORKBUDDY.FAQ_1_A",
+      },
+      {
+        questionKey: "DOCS.WORKBUDDY.FAQ_2_Q",
+        answerKey: "DOCS.WORKBUDDY.FAQ_2_A",
+      },
+      {
+        questionKey: "DOCS.WORKBUDDY.FAQ_3_Q",
+        answerKey: "DOCS.WORKBUDDY.FAQ_3_A",
+      },
+    ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "WorkBuddy model configuration (international)",
+          url: "https://www.workbuddy.ai/docs/zh/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model-Configuration",
+        },
+        {
+          label: "WorkBuddy model configuration (China)",
+          url: "https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model",
+        },
+        {
+          label: "Tencent Cloud manual, WorkBuddy example",
+          url: "https://main.qcloudimg.com/raw/document/product/pdf/1823_130657_cn.pdf#page=117",
+        },
+        {
+          label: "WorkBuddy changelog",
+          url: "https://www.codebuddy.cn/docs/workbuddy/Changelog",
+        },
+      ],
+    },
+  },
+  {
+    slug: "amp",
+    href: { pathname: "/docs/integrations/[slug]", params: { slug: "amp" } },
+    i18nPrefix: "DOCS.AMP",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.AMP.TITLE",
+    subtitleKey: "DOCS.AMP.SUBTITLE",
+    badgeKey: "DOCS.AMP.BADGE",
+    iconKey: "amp",
+    color: guideColor("rose"),
+    baseUrl: `${env.apiUrl}/v1`,
+    // Amp routes per provider type, so both address forms are shown.
+    quickConfig: [
+      { label: "OpenAI-type route", value: `${env.apiUrl}/v1` },
+      { label: "Anthropic-type route", value: env.apiUrl },
+    ],
+    compatibility: { chatCompletions: true, messages: true },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.AMP.STEP_1_TITLE",
+        bodyKey: "DOCS.AMP.STEP_1_DESC",
+        code: { lang: "bash", value: "amp config model-providers" },
+      },
+      {
+        titleKey: "DOCS.AMP.STEP_2_TITLE",
+        bodyKey: "DOCS.AMP.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `OpenAI-type route:    ${env.apiUrl}/v1
+Anthropic-type route: ${env.apiUrl}
+API key: YOUR_API_KEY
+Model: YOUR_MODEL_ID`,
+        },
+      },
+      {
+        titleKey: "DOCS.AMP.STEP_3_TITLE",
+        bodyKey: "DOCS.AMP.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.AMP.STEP_4_TITLE",
+        bodyKey: "DOCS.AMP.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.AMP.GOTCHA_1", "DOCS.AMP.GOTCHA_2"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "Amp model routing",
+          url: "https://ampcode.com/docs/customize/model-routing",
+        },
+      ],
+    },
+  },
+  {
+    slug: "goose",
+    href: { pathname: "/docs/integrations/[slug]", params: { slug: "goose" } },
+    i18nPrefix: "DOCS.GOOSE",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.GOOSE.TITLE",
+    subtitleKey: "DOCS.GOOSE.SUBTITLE",
+    badgeKey: "DOCS.GOOSE.BADGE",
+    iconKey: "goose",
+    color: guideColor("slate"),
+    baseUrl: env.apiUrl,
+    // The built-in OpenAI provider takes host and path in separate variables.
+    quickConfig: [
+      { label: "OPENAI_HOST", value: env.apiUrl },
+      { label: "OPENAI_BASE_PATH", value: "v1/chat/completions" },
+    ],
+    compatibility: { chatCompletions: true, messages: true },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.GOOSE.STEP_1_TITLE",
+        bodyKey: "DOCS.GOOSE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.GOOSE.STEP_2_TITLE",
+        bodyKey: "DOCS.GOOSE.STEP_2_DESC",
+        code: { lang: "bash", value: "goose configure" },
+      },
+      {
+        titleKey: "DOCS.GOOSE.STEP_3_TITLE",
+        bodyKey: "DOCS.GOOSE.STEP_3_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:OPENAI_HOST="${env.apiUrl}"
+$env:OPENAI_BASE_PATH="v1/chat/completions"
+$env:OPENAI_API_KEY="YOUR_API_KEY"`,
+          },
+          macos: {
+            lang: "bash",
+            value: `export OPENAI_HOST="${env.apiUrl}"
+export OPENAI_BASE_PATH="v1/chat/completions"
+export OPENAI_API_KEY="YOUR_API_KEY"`,
+          },
+          linux: {
+            lang: "bash",
+            value: `export OPENAI_HOST="${env.apiUrl}"
+export OPENAI_BASE_PATH="v1/chat/completions"
+export OPENAI_API_KEY="YOUR_API_KEY"`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.GOOSE.STEP_4_TITLE",
+        bodyKey: "DOCS.GOOSE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.GOOSE.GOTCHA_1", "DOCS.GOOSE.GOTCHA_2"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "Goose provider documentation",
+          url: "https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md",
+        },
+      ],
+    },
+  },
+  {
     slug: "cline",
     href: { pathname: "/docs/integrations/[slug]", params: { slug: "cline" } },
     i18nPrefix: "DOCS.CLINE",
@@ -1472,7 +2012,26 @@ Model: YOUR_MODEL_ID`,
         },
       },
     ],
+    notice: {
+      type: "warn",
+      titleKey: "DOCS.ROO_CODE.SUNSET_TITLE",
+      bodyKey: "DOCS.ROO_CODE.SUNSET_DESC",
+      guides: ["cline", "kilo-code"],
+    },
     gotchaKeys: ["DOCS.ROO_CODE.GOTCHA_1", "DOCS.ROO_CODE.GOTCHA_2"],
+    verification: {
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "Roo Code sunset notice",
+          url: "https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md",
+        },
+        {
+          label: "Roo Code OpenAI Compatible provider",
+          url: "https://github.com/RooCodeInc/Roo-Code/blob/main/apps/docs/docs/providers/openai-compatible.md",
+        },
+      ],
+    },
   },
   {
     slug: "continue-dev",
@@ -1573,6 +2132,11 @@ model: openai/YOUR_MODEL_ID`,
   },
   {
     slug: "cursor",
+    agentConfig: {
+      lang: "text",
+      label: "Cursor Settings → Models",
+      value: CURSOR_SETTINGS,
+    },
     href: { pathname: "/docs/integrations/[slug]", params: { slug: "cursor" } },
     i18nPrefix: "DOCS.CURSOR",
     kind: "general",
@@ -1597,11 +2161,7 @@ model: openai/YOUR_MODEL_ID`,
       {
         titleKey: "DOCS.CURSOR.STEP_2_TITLE",
         bodyKey: "DOCS.CURSOR.STEP_2_DESC",
-        code: {
-          lang: "text",
-          value: `OpenAI API Key: YOUR_API_KEY
-Override OpenAI Base URL: ${env.apiUrl}/v1`,
-        },
+        code: { lang: "text", value: CURSOR_SETTINGS },
       },
       {
         titleKey: "DOCS.CURSOR.STEP_3_TITLE",
@@ -1730,15 +2290,20 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
     badgeKey: "DOCS.CLAUDE_CODE.BADGE",
     iconKey: "claude-code",
     color: guideColor("orange"),
-    baseUrl: `${env.apiUrl}/v1`,
+    // Bare root: Claude Code appends /v1/messages itself.
+    baseUrl: env.apiUrl,
     compatibility: {
-      chatCompletions: true,
       messages: true,
       streaming: true,
       toolCalling: true,
     },
     recommendedModels: [],
     steps: [],
+    agentConfig: {
+      lang: "json",
+      label: "~/.claude/settings.json",
+      value: CLAUDE_CODE_SETTINGS,
+    },
     customComponent: "claude-code",
   },
   {
@@ -1754,7 +2319,6 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
     color: guideColor("emerald"),
     baseUrl: `${env.apiUrl}/v1`,
     compatibility: {
-      chatCompletions: true,
       responses: true,
       streaming: true,
       toolCalling: true,
@@ -1769,25 +2333,18 @@ Override OpenAI Base URL: ${env.apiUrl}/v1`,
       {
         titleKey: "DOCS.CODEX.STEP_2_TITLE",
         bodyKey: "DOCS.CODEX.STEP_2_DESC",
-        code: {
-          lang: "toml",
-          value: `# ~/.codex/config.toml
-model = "YOUR_MODEL_ID"
-model_provider = "unorouter"
-
-[model_providers.unorouter]
-name = "UnoRouter"
-base_url = "${env.apiUrl}/v1"
-wire_api = "responses"
-env_key = "OPENAI_API_KEY"`,
-        },
+        code: { lang: "toml", value: CODEX_CONFIG_TOML },
       },
       {
         titleKey: "DOCS.CODEX.STEP_3_TITLE",
         bodyKey: "DOCS.CODEX.STEP_3_DESC",
-        code: {
-          lang: "bash",
-          value: `export OPENAI_API_KEY="YOUR_API_KEY"`,
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY="YOUR_API_KEY"`,
+          },
+          macos: { lang: "bash", value: `export WANMO_API_KEY="YOUR_API_KEY"` },
+          linux: { lang: "bash", value: `export WANMO_API_KEY="YOUR_API_KEY"` },
         },
       },
       {
@@ -1802,35 +2359,39 @@ env_key = "OPENAI_API_KEY"`,
           lang: "toml",
           value: `# ~/.codex/config.toml
 model = "YOUR_MODEL_ID"
-model_provider = "unorouter"
+model_provider = "wanmo"
 
-[model_providers.unorouter]
-name = "UnoRouter"
+[model_providers.wanmo]
+name = "Wanmo"
 base_url = "${env.apiUrl}/v1"
 wire_api = "responses"
 experimental_bearer_token = "YOUR_API_KEY"`,
         },
       },
     ],
+    agentConfig: {
+      lang: "toml",
+      label: "~/.codex/config.toml",
+      value: `${CODEX_CONFIG_TOML}
+
+# shell
+export WANMO_API_KEY="YOUR_API_KEY"`,
+    },
     gotchaKeys: [
       "DOCS.CODEX.TS_1_DESC",
       "DOCS.CODEX.TS_2_DESC",
       "DOCS.CODEX.TS_3_DESC",
       "DOCS.CODEX.TS_4_DESC",
+      "DOCS.CODEX.TS_5_DESC",
     ],
-    quickStart: {
-      windows: `$env:OPENAI_BASE_URL="${env.apiUrl}/v1"
-$env:OPENAI_API_KEY="YOUR_API_KEY"
-
-codex`,
-      macos: `export OPENAI_BASE_URL="${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
-
-codex`,
-      linux: `export OPENAI_BASE_URL="${env.apiUrl}/v1"
-export OPENAI_API_KEY="YOUR_API_KEY"
-
-codex`,
+    verification: {
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "Codex configuration reference",
+          url: "https://developers.openai.com/codex/config-reference/",
+        },
+      ],
     },
   },
   {
@@ -1848,8 +2409,9 @@ codex`,
     iconKey: "gemini",
     color: guideColor("blue"),
     baseUrl: env.apiUrl,
+    // Gemini native only: the CLI never speaks Chat Completions.
     compatibility: {
-      chatCompletions: true,
+      gemini: true,
       streaming: true,
       toolCalling: true,
       images: true,
@@ -2050,68 +2612,73 @@ hermes --tui`,
     },
   },
   {
-    slug: "mcp",
-    href: { pathname: "/docs/integrations/[slug]", params: { slug: "mcp" } },
-    i18nPrefix: "DOCS.MCP",
+    slug: "pi",
+    href: { pathname: "/docs/integrations/[slug]", params: { slug: "pi" } },
+    i18nPrefix: "DOCS.PI",
     kind: "cli",
     category: "cli",
-    titleKey: "DOCS.MCP.TITLE",
-    subtitleKey: "DOCS.MCP.SUBTITLE",
-    badgeKey: "DOCS.MCP.BADGE",
-    iconKey: "mcp",
-    color: guideColor("purple"),
+    titleKey: "DOCS.PI.TITLE",
+    subtitleKey: "DOCS.PI.SUBTITLE",
+    badgeKey: "DOCS.PI.BADGE",
+    iconKey: "pi",
+    color: guideColor("amber"),
     baseUrl: `${env.apiUrl}/v1`,
     compatibility: {
       chatCompletions: true,
+      responses: true,
+      messages: true,
+      gemini: true,
     },
     recommendedModels: [],
     steps: [
       {
-        titleKey: "DOCS.MCP.STEP_1_TITLE",
-        bodyKey: "DOCS.MCP.STEP_1_DESC",
-        code: {
-          lang: "bash",
-          value: `UNOROUTER_API_KEY=YOUR_API_KEY
-UNOROUTER_BASE_URL=${env.apiUrl}`,
-        },
+        titleKey: "DOCS.PI.STEP_1_TITLE",
+        bodyKey: "DOCS.PI.STEP_1_DESC",
       },
       {
-        titleKey: "DOCS.MCP.STEP_2_TITLE",
-        bodyKey: "DOCS.MCP.STEP_2_DESC",
+        titleKey: "DOCS.PI.STEP_2_TITLE",
+        bodyKey: "DOCS.PI.STEP_2_DESC",
         code: {
           lang: "json",
           value: `{
-  "mcpServers": {
-    "unorouter": {
-      "command": "npx",
-      "args": ["-y", "unorouter-mcp"],
-      "env": { "UNOROUTER_API_KEY": "YOUR_API_KEY" }
+  "providers": {
+    "${PROVIDER_ID}": {
+      "baseUrl": "${env.apiUrl}/v1",
+      "api": "openai-completions",
+      "apiKey": "YOUR_API_KEY",
+      "models": [{ "id": "YOUR_MODEL_ID" }]
     }
   }
 }`,
         },
       },
       {
-        titleKey: "DOCS.MCP.STEP_3_TITLE",
-        bodyKey: "DOCS.MCP.STEP_3_DESC",
+        titleKey: "DOCS.PI.STEP_3_TITLE",
+        bodyKey: "DOCS.PI.STEP_3_DESC",
         code: {
-          lang: "bash",
-          value:
-            "claude mcp add unorouter -e UNOROUTER_API_KEY=YOUR_API_KEY -- npx -y unorouter-mcp",
+          lang: "text",
+          value: `Chat Completions (api: openai-completions): ${env.apiUrl}/v1
+Responses:                                  ${env.apiUrl}/v1
+Anthropic Messages:                         ${env.apiUrl}
+Gemini native:                              ${env.apiUrl}/v1beta`,
         },
       },
       {
-        titleKey: "DOCS.MCP.STEP_4_TITLE",
-        bodyKey: "DOCS.MCP.STEP_4_DESC",
-        code: {
-          lang: "text",
-          value: `search_models  filter the live catalog (free_only option)
-get_pricing    USD list prices per 1M tokens
-chat           send a prompt to any model`,
-        },
+        titleKey: "DOCS.PI.STEP_4_TITLE",
+        bodyKey: "DOCS.PI.STEP_4_DESC",
       },
     ],
-    gotchaKeys: ["DOCS.MCP.GOTCHA_1", "DOCS.MCP.GOTCHA_2", "DOCS.MCP.GOTCHA_3"],
+    gotchaKeys: ["DOCS.PI.GOTCHA_1", "DOCS.PI.GOTCHA_2"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: REVIEWED,
+      sources: [
+        {
+          label: "Pi models configuration",
+          url: "https://docs.pi.dev/latest/models-configuration",
+        },
+      ],
+    },
   },
 ];
 

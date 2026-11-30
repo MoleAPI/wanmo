@@ -3,8 +3,8 @@ import { type StatIntent } from "@/lib/utils/format/math";
 
 const STAT_INTENT_CLASS: Record<StatIntent, string> = {
   default: "",
-  warning: "text-amber-700 dark:text-amber-400",
-  success: "text-emerald-700 dark:text-emerald-400",
+  warning: "text-(--wm-warn)",
+  success: "text-(--wm-ok)",
 };
 
 export function StatCard(props: {
@@ -15,9 +15,7 @@ export function StatCard(props: {
 }) {
   return (
     <div className="border-border bg-background flex flex-col gap-1 rounded-md border p-3">
-      <span className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
-        {props.label}
-      </span>
+      <span className="text-muted-foreground text-xs">{props.label}</span>
       <span
         className={cn(
           "text-foreground font-mono text-base font-semibold tabular-nums",
@@ -27,9 +25,7 @@ export function StatCard(props: {
         {props.value}
       </span>
       {props.hint && (
-        <span className="text-muted-foreground/70 text-[10px]">
-          {props.hint}
-        </span>
+        <span className="text-muted-foreground/70 text-xs">{props.hint}</span>
       )}
     </div>
   );

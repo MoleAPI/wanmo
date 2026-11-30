@@ -44,6 +44,7 @@ import {
 } from "@/lib/utils/chat-debug-log";
 import {
   activeConvOverridesAtom,
+  chatAgentModeAtom,
   chatDefaultsAtom,
   chatGroupAtom,
   chatModelAtom,
@@ -69,6 +70,7 @@ import { GUEST_USER_ID } from "@/lib/config/constants";
 import {
   buildToolSet,
   MAX_TOOL_STEPS,
+  modelSupportsTools,
 } from "@/components/pages/sidebar/chat/runtime/tools/registry";
 
 type SendOptions = Parameters<ChatTransport<ChatUIMessage>["sendMessages"]>[0];
@@ -235,11 +237,7 @@ async function runClientStream(args: {
   let tools: ReturnType<typeof buildToolSet>;
   if (enabledTools.length > 0) {
     const info = await args.deps.getModelInfo(args.model);
-    const supportsTools =
-      !info ||
-      info.metadata?.supportsTools === true ||
-      (info.metadata?.supportedParameters ?? []).includes("tools");
-    if (supportsTools)
+    if (modelSupportsTools(info))
       tools = buildToolSet(
         enabledTools,
         authUserId() !== GUEST_USER_ID,
@@ -531,7 +529,13 @@ export function makeRoutingTransport(
         apiKey: target.apiKey,
         baseURL: target.baseURL,
         model: target.model,
-        deps: target.deps,
+        deps: {
+          ...target.deps,
+          // Agent tools need a session, so a signed-out send gets no planner.
+          agentMode:
+            chatStore.get(chatAgentModeAtom).on &&
+            authUserId() !== GUEST_USER_ID,
+        },
         options,
         getConvId,
         ...(target.tokenizer ? { tokenizer: target.tokenizer } : {}),

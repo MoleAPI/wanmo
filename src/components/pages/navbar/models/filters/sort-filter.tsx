@@ -134,7 +134,7 @@ export function SortMenu<K extends string>(props: {
               {rank >= 0 && (
                 // The menu item forces text-accent-foreground onto every descendant while
                 // focused, erasing this number against its own background.
-                <span className="bg-primary text-primary-foreground! flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-[10px]">
+                <span className="bg-primary text-primary-foreground! flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-xs">
                   {rank + 1}
                 </span>
               )}

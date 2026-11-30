@@ -22,6 +22,8 @@ const { fromTypes } = await import("@elysiajs/openapi/gen");
 const REL = ".next/.openapi-types/references.json";
 
 const refs = fromTypes("src/app/api/[[...route]]/route.ts", {
+  // fromTypes writes this path directly into its generated tsconfig.
+  projectRoot: process.cwd().replaceAll("\\", "/"),
   silent: true,
 })();
 

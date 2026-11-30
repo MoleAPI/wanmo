@@ -1,11 +1,22 @@
 import { withSerwist } from "@serwist/turbopack";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { version as packageVersion } from "./package.json";
+import { pathnames } from "./src/i18n/routing";
 import { LOCALES } from "./src/lib/config/constants";
+import { env } from "./src/lib/config/env";
 
 const localePattern = `/:locale(${LOCALES.join("|")})`;
 
-const statusHost = [{ type: "host", value: "status\\..*" }] as const;
+const statusTarget = env.statusUrl.startsWith("/")
+  ? null
+  : new URL(env.statusUrl);
+const statusHost =
+  statusTarget?.pathname === "/" && statusTarget.origin !== env.siteOrigin
+    ? ([
+        { type: "host", value: statusTarget.hostname.replaceAll(".", "\\.") },
+      ] as const)
+    : [];
 
 const nextConfig: NextConfig = {
   // Turbopack reuses chunk filenames across builds with different bytes; the
@@ -17,6 +28,8 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   env: {
     NEXT_PUBLIC_BUILD_DATE: new Date().toISOString().slice(0, 10),
+    // env.appVersion's fallback; only this string reaches the bundle.
+    NEXT_PUBLIC_PACKAGE_VERSION: packageVersion,
   },
   turbopack: {
     // GlitchTip matches stacks to source maps by these ids.
@@ -62,9 +75,61 @@ const nextConfig: NextConfig = {
       "default-src 'self'; script-src 'none'; sandbox; style-src 'unsafe-inline';",
   },
   async redirects() {
+    const chineseLocale = "/:locale(zh-CN|zh-TW)";
+    const legacyChinesePaths = [
+      ["/moxing", "/models"],
+      ["/moxing/:slug+", "/models/:slug+"],
+      ["/dingjia", "/pricing"],
+      ["/paihangbang", "/rankings"],
+      ["/duibi", "/compare"],
+      ["/duibi/:slugs+", "/compare/:slugs+"],
+      ["/zhuangtai", "/status"],
+      ["/denglu", "/login"],
+      ["/wangji-mima", "/forgot-password"],
+      ["/chongzhi", "/reset"],
+      ["/shouquan", "/consent"],
+      ["/lixian", "/offline"],
+      ["/zhuce", "/register"],
+      ["/kongzhitai", "/dashboard"],
+      ["/changshang-tubiao", "/vendor-icons"],
+      ["/lingpai", "/token"],
+      ["/rizhi", "/logs"],
+      ["/jiefei", "/billing"],
+      ["/tuiguang", "/affiliate"],
+      ["/lipinka", "/gift-cards"],
+      ["/shezhi", "/settings"],
+      ["/boke", "/blog"],
+      ["/boke/:slug", "/blog/:slug"],
+      ["/tuxiang", "/image"],
+      ["/tuxiang/:id", "/image/:id"],
+      ["/tongyi", "/consents"],
+      ["/duihua", "/chat"],
+      ["/fangjian/:roomId", "/room/:roomId"],
+      ["/duihua/yushezhi", "/chat/presets"],
+      ["/duihua/kapian", "/chat/cards"],
+      ["/duihua/tigongshang", "/chat/providers"],
+      ["/duihua/:convId", "/chat/:convId"],
+      ["/yinsi", "/privacy"],
+      ["/tiaokuan", "/terms"],
+      ["/tuikuan", "/refund"],
+      ["/shiyong-zhengce", "/aup"],
+      ["/falv-shengming", "/impressum"],
+    ];
     const guideSlug = ":slug((?!chat$|platform$|integrations$)[^/]+)";
+    const comparison =
+      ":product(nano-gpt|portkey|megallm|risuai|litellm|openrouter|janitorai|character-ai|sillytavern|chub|marinara|lumiverse|librechat|open-webui|agnai|spicychat)";
+    const oldPosts = (blog: string) => [
+      [`${blog}/unorouter-vs-${comparison}`, `${blog}/wanmo-vs-:product`],
+      [`${blog}/how-to-connect-unorouter-to-nevika`, "/docs/integrations"],
+      [`${blog}/:slug(featured-on|qronos-joins-partners|agent-ready)`, blog],
+    ];
     // Old asset and guide URLs stay alive for hotlinks and indexed pages.
     return [
+      ...legacyChinesePaths.map(([source, destination]) => ({
+        source: chineseLocale + source,
+        destination: "/:locale" + destination,
+        permanent: true,
+      })),
       {
         source: "/icons/:path*",
         destination: "/images/icons/:path*",
@@ -81,6 +146,27 @@ const nextConfig: NextConfig = {
         destination: "/:locale/docs/platform",
         permanent: true,
       },
+      ...["", localePattern].flatMap((prefix) => {
+        const locale = prefix ? "/:locale" : "";
+        return [
+          ...oldPosts("/blog"),
+          ["/docs/:guide(dify|nevika|mcp)", "/docs/integrations"],
+          ["/docs/integrations/:guide(dify|nevika|mcp)", "/docs/integrations"],
+        ].map(([source, destination]) => ({
+          source: `${prefix}${source}`,
+          destination: `${locale}${destination}`,
+          permanent: true,
+        }));
+      }),
+      ...Object.entries(pathnames["/blog"])
+        .filter(([, blog]) => blog !== "/blog")
+        .flatMap(([locale, blog]) =>
+          oldPosts(encodeURI(blog)).map(([source, destination]) => ({
+            source: `/${locale}${source}`,
+            destination: `/${locale}${destination}`,
+            permanent: true,
+          })),
+        ),
       {
         source: `/docs/${guideSlug}`,
         destination: "/docs/integrations/:slug",
@@ -104,39 +190,31 @@ const nextConfig: NextConfig = {
         source: "/apple-touch-icon-precomposed.png",
         destination: "/images/icons/apple-icon.png",
       },
-      // next-intl redirects bare / to /<locale> first, so both are caught.
-      {
-        source: "/",
-        has: [...statusHost],
-        destination: `/${LOCALES[0]}/status`,
-      },
-      {
-        source: localePattern,
-        has: [...statusHost],
-        destination: "/:locale/status",
-      },
+      ...(statusHost.length
+        ? [
+            {
+              source: "/",
+              has: [...statusHost],
+              destination: `/${LOCALES[0]}/status`,
+            },
+            {
+              source: localePattern,
+              has: [...statusHost],
+              destination: "/:locale/status",
+            },
+          ]
+        : []),
     ];
   },
   async headers() {
     return [
       {
-        source: `/:path((?!(?:${LOCALES.join("|")})?$).*)`,
+        source: "/:path*",
         headers: [
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
-      // Directories preview the home page in an iframe before listing us.
-      ...["/", localePattern].map((source) => ({
-        source,
-        headers: [
-          {
-            key: "Content-Security-Policy",
-            value:
-              "frame-ancestors 'self' https://buildhop.io https://*.buildhop.io",
-          },
-        ],
-      })),
       {
         source: "/images/:path*",
         headers: [

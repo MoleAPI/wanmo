@@ -1,0 +1,169 @@
+/**
+ * `wanmo-client-setup/1`: the machine-readable recipes /llms.txt hands to an
+ * agent told "read <site>/llms.txt and configure <client>". Four clients,
+ * four different address rules, so each recipe states its own suffix and the
+ * request path it must end up calling. Pure: the API origin is passed in.
+ */
+
+export const CLIENT_SETUP_FORMAT = "wanmo-client-setup/1";
+export const CLIENT_SETUP_SECRET_ENV = "WANMO_API_KEY";
+
+export type ClientSetupRecipe = {
+  id: "dsh" | "workbuddy" | "claude-code" | "codex";
+  recipe:
+    "dsh-profile" | "workbuddy-model" | "claude-process-env" | "codex-provider";
+  request_path: string;
+  [field: string]: string | boolean;
+};
+
+export type ClientSetupManifest = {
+  format: typeof CLIENT_SETUP_FORMAT;
+  api_origin: string;
+  secret_env: typeof CLIENT_SETUP_SECRET_ENV;
+  model_catalog: "/v1/models";
+  clients: ClientSetupRecipe[];
+};
+
+function origin(apiUrl: string): string {
+  return apiUrl.replace(/\/+$/, "");
+}
+
+export function clientSetupManifest(apiUrl: string): ClientSetupManifest {
+  return {
+    format: CLIENT_SETUP_FORMAT,
+    api_origin: origin(apiUrl),
+    secret_env: CLIENT_SETUP_SECRET_ENV,
+    model_catalog: "/v1/models",
+    clients: [
+      {
+        id: "dsh",
+        recipe: "dsh-profile",
+        profile: "web",
+        adapter: "openai-completions",
+        base_suffix: "/v1",
+        request_path: "/v1/chat/completions",
+      },
+      {
+        id: "workbuddy",
+        recipe: "workbuddy-model",
+        resolve_file: "model_settings_displayed_path",
+        requires_matching_local_schema: true,
+        gui_fallback: true,
+        request_path: "/v1/chat/completions",
+      },
+      {
+        id: "claude-code",
+        recipe: "claude-process-env",
+        base_suffix: "",
+        request_path: "/v1/messages",
+      },
+      {
+        id: "codex",
+        recipe: "codex-provider",
+        base_suffix: "/v1",
+        wire_api: "responses",
+        request_path: "/v1/responses",
+      },
+    ],
+  };
+}
+
+/** One native config template per recipe, keyed by the manifest's `recipe`. */
+export function clientSetupTemplates(
+  apiUrl: string,
+): Record<ClientSetupRecipe["recipe"], { lang: string; body: string }> {
+  const root = origin(apiUrl);
+  return {
+    "dsh-profile": {
+      lang: "yaml",
+      body: `- id: llm-pi-ai
+  config:
+    providers:
+      wanmo:
+        apiKeyEnv: ${CLIENT_SETUP_SECRET_ENV}
+        api: openai-completions
+        baseURL: ${root}/v1
+        models:
+          - id: "<MODEL_ID>"`,
+    },
+    "workbuddy-model": {
+      lang: "json",
+      body: JSON.stringify(
+        {
+          models: [
+            {
+              id: "<MODEL_ID>",
+              name: "<MODEL_ID>",
+              vendor: "OpenAI",
+              url: `${root}/v1/chat/completions`,
+              apiKey: "<LOCAL_SECRET>",
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+    },
+    "claude-process-env": {
+      lang: "json",
+      body: JSON.stringify(
+        {
+          ANTHROPIC_BASE_URL: root,
+          ANTHROPIC_API_KEY: "<LOCAL_SECRET>",
+          ANTHROPIC_MODEL: "<MODEL_ID>",
+        },
+        null,
+        2,
+      ),
+    },
+    "codex-provider": {
+      lang: "toml",
+      body: `model = "<MODEL_ID>"
+model_provider = "wanmo"
+
+[model_providers.wanmo]
+name = "Wanmo"
+base_url = "${root}/v1"
+env_key = "${CLIENT_SETUP_SECRET_ENV}"
+wire_api = "responses"`,
+    },
+  };
+}
+
+const RECIPE_NOTES: Record<ClientSetupRecipe["recipe"], string> = {
+  "dsh-profile":
+    "Merge into the active DSH Web profile, `$DSH_HOME/profiles/web/cordis.patch.yml`. Keep at most one `id: llm-pi-ai` entry and merge its existing `config` and `providers`; a new override replaces that entry's whole config, so read the effective config first or use Settings > Models instead. DSH Desktop (`profiles/desktop`, inside the app's own data directory) and dsh-TUI (`dsh-tui` profile) do not share it.",
+  "workbuddy-model":
+    "Structure from the China edition manual. Read the path shown on the model settings page (international `~/.workbuddy-ai/models.json`, China `~/.workbuddy/models.json`), copy the field names from an entry that the same build created in its GUI, and merge by model ID. If that template is missing or the schema differs, use the GUI: avatar > System settings > Models > Add model > Custom. In the GUI, Custom protocol off takes the base URL ending in `/v1`; on takes the full `/v1/chat/completions` URL.",
+  "claude-process-env":
+    "Set in the process that starts Claude Code, or in the `env` block of `~/.claude/settings.json`. The base URL is the bare origin: the client appends `/v1/messages`, so never add `/v1`.",
+  "codex-provider":
+    "Merge into `~/.codex/config.toml` (or `$CODEX_HOME`). `model` and `model_provider` are top-level keys and go above any table. The model must support streaming on the Responses API; a listing in `/v1/models` does not prove that.",
+};
+
+/** The Markdown block /llms.txt embeds under Quick Connect. */
+export function clientSetupMarkdown(apiUrl: string): string[] {
+  const manifest = clientSetupManifest(apiUrl);
+  const templates = clientSetupTemplates(apiUrl);
+  return [
+    `### Machine-readable setup (${CLIENT_SETUP_FORMAT})`,
+    "",
+    `Apply the recipe whose \`id\` matches the client the user named. Replace \`<MODEL_ID>\` with a model the user picks from \`GET ${manifest.api_origin}/v1/models\` and \`<LOCAL_SECRET>\` with the value of \`$${CLIENT_SETUP_SECRET_ENV}\` read on the user's machine. Show the target file, address and model first; stop at that preview while a placeholder is unresolved. Merge, never overwrite other providers, and never print, log or upload the key. Afterwards make one real request and report the model, path and status.`,
+    "",
+    "```json",
+    JSON.stringify(manifest),
+    "```",
+    "",
+    ...manifest.clients.flatMap((client) => {
+      const template = templates[client.recipe];
+      return [
+        `**${client.recipe}** (${client.id}, ends at \`POST ${client.request_path}\`). ${RECIPE_NOTES[client.recipe]}`,
+        "",
+        "```" + template.lang,
+        template.body,
+        "```",
+        "",
+      ];
+    }),
+  ];
+}

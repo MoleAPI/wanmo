@@ -2,6 +2,7 @@ import { env } from "@/lib/config/env";
 import { getRankings, getTopUpInfo } from "@/openapi";
 import { queryKeys } from "@/lib/react-query/keys";
 import { modelMatchesSlug, unwrap } from "@/lib/utils/base";
+import { resolveModelVendor, withResolvedVendor } from "@/lib/api/model-vendor";
 import { fetchPerfSummary } from "@/server/models/perf-metrics/perf-metrics.service";
 import {
   getCatalog,
@@ -19,6 +20,19 @@ export async function getCachedFreeChatModels(limit?: number) {
     })
     .map((m) => ({ name: m.model_name, vendor: m.vendor || m.model_name }));
   return limit == null ? free : free.slice(0, limit);
+}
+
+// Newest paid chat models, for marketing mocks that must not show :free ids.
+export async function getCachedPaidChatModels(limit: number) {
+  const catalog = await getCatalog();
+  return catalog.models
+    .filter((m) => !m.is_free && m.chat && m.type === "text")
+    .sort((a, b) => {
+      const diff = b.release_ts - a.release_ts;
+      return diff !== 0 ? diff : a.model_name.localeCompare(b.model_name);
+    })
+    .slice(0, limit)
+    .map((m) => ({ name: m.model_name, vendor: m.vendor || m.model_name }));
 }
 
 // Only the full catalog carries metadata; models without a known window are left out.
@@ -86,17 +100,22 @@ export async function getModelsPageData() {
   ]);
   return {
     dehydrated: dehydrate(seeded.qc),
+    // Feeds the server-rendered directory under the table (crawlable links).
+    // Vendor fallback (veo-* -> Google) is display-side, never in the BFF.
+    catalogModels: seeded.browse.models.map(withResolvedVendor),
     topModels: seeded.browse.models
       .filter((m) => m.type === "text")
       .slice(0, 24)
       .map((m) => ({
         name: m.model_name,
-        vendorName: m.vendor,
+        vendorName: resolveModelVendor(m.vendor, m.model_name),
         description: m.description ?? null,
       })),
     vendorNames: [
       ...new Set(
-        (everyVendor?.models ?? seeded.browse.models).map((m) => m.vendor),
+        (everyVendor?.models ?? seeded.browse.models).map((m) =>
+          resolveModelVendor(m.vendor, m.model_name),
+        ),
       ),
     ].sort((a, b) => a.localeCompare(b)),
   };
@@ -120,6 +139,7 @@ export function emptyPageData() {
   return {
     dehydrated: dehydrate(new QueryClient()),
     topModels: [],
+    catalogModels: [],
     models: [],
     missing: false,
     vendorNames: [],

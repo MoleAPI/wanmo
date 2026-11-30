@@ -21,6 +21,7 @@ import {
   bestDealDialogOpenAtom,
   chatGroupAtom,
   chatModelAtom,
+  chatModelPickerOpenAtom,
   chooseChatModelAtom,
   conversationSettingsOpenAtom,
   showStatsCostAtom,
@@ -39,6 +40,7 @@ export function ChatControls() {
   const bestDeal = useAtomValue(bestDealAtom);
   const [dealOpen, setDealOpen] = useAtom(bestDealDialogOpenAtom);
   const [chatGroup, setChatGroup] = useAtom(chatGroupAtom);
+  const [pickerOpen, setPickerOpen] = useAtom(chatModelPickerOpenAtom);
   const aui = useAui();
   const router = useRouter();
   const pathname = usePathname();
@@ -50,7 +52,7 @@ export function ChatControls() {
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-      <div className="min-w-0 flex-1 sm:w-48 sm:flex-none lg:w-52">
+      <div className="min-w-0 flex-1 sm:w-56 sm:flex-none lg:w-64">
         <ModelSelector
           value={chatModel}
           onChange={chooseChatModel}
@@ -60,6 +62,8 @@ export function ChatControls() {
             active: bestDeal.enabled,
             onOpen: () => setDealOpen(true),
           }}
+          open={pickerOpen}
+          onOpenChange={setPickerOpen}
         />
       </div>
       {dealOpen && (

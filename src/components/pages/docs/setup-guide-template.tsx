@@ -1,5 +1,6 @@
 import { ApiKeyCodeBlock } from "@/components/elements/code/api-key-code-block";
 import { highlightCode } from "@/components/elements/code/code-block";
+import { Callout } from "@/components/elements/content/callout";
 import { PageHeader } from "@/components/elements/content/page-header";
 import { GetStartedButton } from "@/components/elements/brand/get-started-link";
 import { Badge } from "@/components/ui/badge";
@@ -15,20 +16,35 @@ import { Link } from "@/i18n/navigation";
 import { modelHref } from "@/lib/utils/base";
 import {
   getCachedFreeChatModels,
+  getCachedPaidChatModels,
   getDocsApiKey,
   getModelTokenLimits,
 } from "@/lib/api/page-data";
 import { APP_VALUES } from "@/lib/config/constants";
+import { dayjs } from "@/lib/utils/format/date";
+import { serverLocale } from "@/lib/utils/server";
 import { OS } from "@/lib/types/enums";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { TOCItemType } from "fumadocs-core/toc";
 import { getTranslations } from "next-intl/server";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import {
   getGuideRelatedPosts,
   translated,
 } from "@/components/pages/blog/posts";
 import { docKey } from "./doc-template";
-import type { SetupCompatibility, SetupGuide } from "./setup-guides";
+import {
+  getSetupGuide,
+  type SetupCompatibility,
+  type SetupGuide,
+  type SetupStep,
+} from "./setup-guides";
+import {
+  guideAddressLines,
+  guideProtocol,
+  setupPromptValues,
+} from "./setup-prompt";
+import { SetupPromptCopy } from "./setup-prompt-copy";
 
 type CompatRow = { key: keyof SetupCompatibility; labelKey: TranslationKey };
 
@@ -39,6 +55,7 @@ const COMPAT_ROWS: CompatRow[] = [
   },
   { key: "messages", labelKey: "DOCS.SETUP_GUIDE.COMPAT_MESSAGES" },
   { key: "responses", labelKey: "DOCS.SETUP_GUIDE.COMPAT_RESPONSES" },
+  { key: "gemini", labelKey: "DOCS.SETUP_GUIDE.COMPAT_GEMINI" },
   { key: "streaming", labelKey: "DOCS.SETUP_GUIDE.COMPAT_STREAMING" },
   { key: "toolCalling", labelKey: "DOCS.SETUP_GUIDE.COMPAT_TOOL_CALLING" },
   { key: "images", labelKey: "DOCS.SETUP_GUIDE.COMPAT_IMAGES" },
@@ -47,11 +64,17 @@ const COMPAT_ROWS: CompatRow[] = [
 export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const guide = props.guide;
   const t = await getTranslations();
+  const locale = await serverLocale();
+  const siteOrigin = await getRequestSiteOrigin();
   const docs = await getDocsApiKey();
   const freeList = await getCachedFreeChatModels(5);
-  const freeModels = freeList.map((m) => m.name);
-  const models = freeModels.length > 0 ? freeModels : guide.recommendedModels;
-  const vendorOf = new Map(freeList.map((m) => [m.name, m.vendor]));
+  // An empty free tier must not leave a "best free models" heading over
+  // nothing: fall back to recent paid models under a neutral heading.
+  const hasFree = freeList.length > 0;
+  const modelList = hasFree ? freeList : await getCachedPaidChatModels(5);
+  const listed = modelList.map((m) => m.name);
+  const models = listed.length > 0 ? listed : guide.recommendedModels;
+  const vendorOf = new Map(modelList.map((m) => [m.name, m.vendor]));
 
   const hasSteps = guide.steps.length > 0;
   const hasCompat = COMPAT_ROWS.some((row) => guide.compatibility[row.key]);
@@ -59,11 +82,39 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const faq = guide.faq ?? [];
   const relatedPosts = getGuideRelatedPosts(guide.slug);
 
-  const fullUrl = guide.apiPath
-    ? `${guide.baseUrl}${guide.apiPath}`
-    : guide.baseUrl;
-  const quickConfigCode = `${t("DOCS.SETUP_GUIDE.BASE_URL_LABEL")}: ${fullUrl}
-${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
+  const quickConfigCode = [
+    ...guideAddressLines(guide).map(
+      (line) =>
+        `${line.label ?? t("DOCS.SETUP_GUIDE.BASE_URL_LABEL")}: ${line.value}`,
+    ),
+    `${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`,
+  ].join("\n");
+
+  const clientName = t(guide.badgeKey, APP_VALUES);
+  const aiPrompt = t(
+    "DOCS.SETUP_GUIDE.AI_PROMPT",
+    setupPromptValues(guide, locale, clientName, siteOrigin),
+  );
+
+  const sections = [
+    ...(guide.install ? [{ id: "install", ...guide.install }] : []),
+    ...(guide.sections ?? []),
+  ];
+  const troubleshooting = guide.troubleshooting ?? [];
+  const linkedGuides = (slugs: string[] | undefined) =>
+    (slugs ?? [])
+      .map((slug) => getSetupGuide(slug))
+      .filter((g): g is SetupGuide => g !== undefined);
+  const relatedGuides = linkedGuides(guide.relatedGuides);
+  const noticeGuides = linkedGuides(guide.notice?.guides);
+  const reviewedDate = guide.verification
+    ? new Intl.DateTimeFormat(locale, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC",
+      }).format(dayjs(guide.verification.reviewed).toDate())
+    : null;
 
   const hasOverview = t.has(docKey(guide.i18nPrefix, "OVERVIEW_DESC"));
 
@@ -90,12 +141,18 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           })),
         ]
       : []),
-    ...(guide.install
-      ? [h2(t(guide.install.titleKey, APP_VALUES), "#install")]
-      : []),
+    ...sections.map((section) =>
+      h2(t(section.titleKey, APP_VALUES), `#${section.id}`),
+    ),
     h2(t("DOCS.SETUP_GUIDE.TOC_MODELS"), "#models"),
     ...(hasGotchas ? [h2(t("DOCS.SETUP_GUIDE.TOC_GOTCHAS"), "#gotchas")] : []),
+    ...(troubleshooting.length > 0
+      ? [h2(t("DOCS.SETUP_GUIDE.TROUBLESHOOTING"), "#troubleshooting")]
+      : []),
     ...(faq.length > 0 ? [h2(t("DOCS.SETUP_GUIDE.TOC_FAQ"), "#faq")] : []),
+    ...(guide.verification
+      ? [h2(t("DOCS.SETUP_GUIDE.VERIFIED_TITLE"), "#verified")]
+      : []),
   ];
 
   const toc = createTOC(tocItems, t("DOCS.TOC_TITLE"));
@@ -135,26 +192,33 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
     ),
   );
 
-  const installCodeHtml = await Promise.all(
-    (guide.install?.steps ?? []).map((step) =>
-      step.code ? highlightCode(step.code.value, step.code.lang) : null,
-    ),
-  );
-
   const osInput = (c: { lang: string; value: string }) => ({
     code: c.value,
     language: c.lang,
   });
-  const stepOsVariants = await Promise.all(
-    guide.steps.map((step) =>
-      step.osCode
-        ? buildOSVariants({
-            windows: osInput(step.osCode[OS.WINDOWS]),
-            macos: osInput(step.osCode[OS.MACOS]),
-            linux: osInput(step.osCode[OS.LINUX]),
-          })
-        : null,
-    ),
+  const osVariantsFor = (steps: SetupStep[]) =>
+    Promise.all(
+      steps.map((step) =>
+        step.osCode
+          ? buildOSVariants({
+              windows: osInput(step.osCode[OS.WINDOWS]),
+              macos: osInput(step.osCode[OS.MACOS]),
+              linux: osInput(step.osCode[OS.LINUX]),
+            })
+          : null,
+      ),
+    );
+  const stepOsVariants = await osVariantsFor(guide.steps);
+
+  const sectionCode = await Promise.all(
+    sections.map(async (section) => ({
+      html: await Promise.all(
+        section.steps.map((step) =>
+          step.code ? highlightCode(step.code.value, step.code.lang) : null,
+        ),
+      ),
+      os: await osVariantsFor(section.steps),
+    })),
   );
 
   return (
@@ -199,6 +263,29 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           }
         />
 
+        {guide.notice ? (
+          <Callout
+            type={guide.notice.type}
+            title={t(guide.notice.titleKey, APP_VALUES)}
+            className="mt-8"
+          >
+            <p>{t(guide.notice.bodyKey, APP_VALUES)}</p>
+            {noticeGuides.length > 0 ? (
+              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                {noticeGuides.map((g) => (
+                  <Link
+                    key={g.slug}
+                    href={g.href}
+                    className="text-foreground underline underline-offset-4"
+                  >
+                    {t(g.titleKey, APP_VALUES)}
+                  </Link>
+                ))}
+              </p>
+            ) : null}
+          </Callout>
+        ) : null}
+
         {/* Overview (only when the guide defines a description) */}
         {hasOverview && (
           <section className="mt-12">
@@ -210,6 +297,10 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
             </p>
           </section>
         )}
+
+        <section className="mt-12">
+          <SetupPromptCopy prompt={aiPrompt} />
+        </section>
 
         <section className="mt-12">
           <h2 className="mb-4 text-2xl font-semibold" id="quick-config">
@@ -330,51 +421,70 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           </section>
         ) : null}
 
-        {guide.install ? (
-          <section className="mt-12">
-            <h2 className="mb-4 text-2xl font-semibold" id="install">
-              {t(guide.install.titleKey, APP_VALUES)}
+        {sections.map((section, sectionIdx) => (
+          <section className="mt-12" key={section.id}>
+            <h2 className="mb-4 text-2xl font-semibold" id={section.id}>
+              {t(section.titleKey, APP_VALUES)}
             </h2>
             <p className="text-muted-foreground mb-6 text-sm">
-              {t(guide.install.descKey, APP_VALUES)}
+              {t(section.descKey, APP_VALUES)}
             </p>
             <ol className="text-muted-foreground space-y-6 text-sm">
-              {guide.install.steps.map((step, idx) => (
-                <li key={step.titleKey} className="flex gap-3">
-                  <span className="bg-muted text-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
-                    {idx + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <strong className="text-foreground">
-                      {t(step.titleKey, APP_VALUES)}
-                    </strong>
-                    <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
-                    {step.code && installCodeHtml[idx] ? (
-                      <div className="mt-3">
-                        <ApiKeyCodeBlock
-                          html={installCodeHtml[idx]}
-                          code={step.code.value}
-                          language={step.code.lang}
-                          placeholder={docs.placeholder}
-                        />
-                      </div>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
+              {section.steps.map((step, idx) => {
+                const html = sectionCode[sectionIdx].html[idx];
+                const os = sectionCode[sectionIdx].os[idx];
+                return (
+                  <li key={step.titleKey} className="flex gap-3">
+                    <span className="bg-muted text-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
+                      {idx + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <strong className="text-foreground">
+                        {t(step.titleKey, APP_VALUES)}
+                      </strong>
+                      <p className="mt-1">{t(step.bodyKey, APP_VALUES)}</p>
+                      {step.code && html ? (
+                        <div className="mt-3">
+                          <ApiKeyCodeBlock
+                            html={html}
+                            code={step.code.value}
+                            language={step.code.lang}
+                            placeholder={docs.placeholder}
+                          />
+                        </div>
+                      ) : null}
+                      {os ? (
+                        <div className="mt-3">
+                          <OSCodeBlock
+                            variants={os}
+                            placeholder={docs.placeholder}
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </section>
-        ) : null}
+        ))}
 
         {/* Recommended models (runtime free-model list) */}
         <section className="mt-12">
           <h2 className="mb-4 text-2xl font-semibold" id="models">
-            {t("DOCS.SETUP_GUIDE.BEST_FREE_MODELS", {
-              app: t(guide.badgeKey),
-            })}
+            {t(
+              hasFree
+                ? "DOCS.SETUP_GUIDE.BEST_FREE_MODELS"
+                : "DOCS.SETUP_GUIDE.MODELS_TITLE",
+              { app: clientName },
+            )}
           </h2>
           <p className="text-muted-foreground mb-4 text-sm">
-            {t("DOCS.SETUP_GUIDE.RECOMMENDED_MODELS_DESC")}
+            {t(
+              hasFree
+                ? "DOCS.SETUP_GUIDE.RECOMMENDED_MODELS_DESC"
+                : "DOCS.SETUP_GUIDE.MODELS_DESC",
+            )}
           </p>
           <div className="flex flex-wrap gap-2">
             {models.map((model) => (
@@ -413,6 +523,55 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
           </section>
         ) : null}
 
+        {troubleshooting.length > 0 ? (
+          <section className="mt-12">
+            <h2 className="mb-4 text-2xl font-semibold" id="troubleshooting">
+              {t("DOCS.SETUP_GUIDE.TROUBLESHOOTING")}
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="border-border w-full border-collapse text-sm">
+                <thead>
+                  <tr className="border-border border-b">
+                    {(
+                      [
+                        "DOCS.SETUP_GUIDE.TS_COL_SYMPTOM",
+                        "DOCS.SETUP_GUIDE.TS_COL_CHECK",
+                        "DOCS.SETUP_GUIDE.TS_COL_FIX",
+                      ] as const
+                    ).map((key) => (
+                      <th
+                        key={key}
+                        scope="col"
+                        className="text-muted-foreground px-3 py-3 text-left font-semibold"
+                      >
+                        {t(key)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-border divide-y">
+                  {troubleshooting.map((row) => (
+                    <tr key={row.symptomKey} className="align-top">
+                      <th
+                        scope="row"
+                        className="text-foreground px-3 py-3 text-left font-medium"
+                      >
+                        {t(row.symptomKey, APP_VALUES)}
+                      </th>
+                      <td className="text-muted-foreground px-3 py-3">
+                        {t(row.checkKey, APP_VALUES)}
+                      </td>
+                      <td className="text-muted-foreground px-3 py-3">
+                        {t(row.fixKey, APP_VALUES)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ) : null}
+
         {faq.length > 0 ? (
           <section className="mt-12">
             <h2 className="mb-4 text-2xl font-semibold" id="faq">
@@ -430,6 +589,79 @@ ${t("DOCS.SETUP_GUIDE.API_KEY_LABEL")}: ${docs.placeholder}`;
                 </div>
               ))}
             </dl>
+          </section>
+        ) : null}
+
+        {guide.verification ? (
+          <section className="mt-12">
+            <h2 className="mb-4 text-2xl font-semibold" id="verified">
+              {t("DOCS.SETUP_GUIDE.VERIFIED_TITLE")}
+            </h2>
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+              {guide.verification.version ? (
+                <>
+                  <dt className="text-muted-foreground">
+                    {t("DOCS.SETUP_GUIDE.VERIFIED_VERSION")}
+                  </dt>
+                  <dd className="text-foreground">
+                    {guide.verification.version}
+                  </dd>
+                </>
+              ) : null}
+              <dt className="text-muted-foreground">
+                {t("DOCS.SETUP_GUIDE.VERIFIED_PROTOCOL")}
+              </dt>
+              <dd className="text-foreground">
+                {guideProtocol(guide.compatibility)}
+              </dd>
+              <dt className="text-muted-foreground">
+                {t("DOCS.SETUP_GUIDE.VERIFIED_REVIEWED")}
+              </dt>
+              <dd className="text-foreground">
+                <time dateTime={guide.verification.reviewed}>
+                  {reviewedDate}
+                </time>
+              </dd>
+              <dt className="text-muted-foreground">
+                {t("DOCS.SETUP_GUIDE.VERIFIED_SOURCES")}
+              </dt>
+              <dd>
+                <ul className="space-y-1">
+                  {guide.verification.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground underline underline-offset-4"
+                      >
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </dl>
+            <p className="text-muted-foreground mt-4 text-sm">
+              {t("DOCS.SETUP_GUIDE.STATUS_DOCS_ONLY", APP_VALUES)}
+            </p>
+          </section>
+        ) : null}
+
+        {relatedGuides.length > 0 ? (
+          <section className="mt-12">
+            <h2 className="mb-4 text-lg font-semibold">
+              {t("DOCS.SETUP_GUIDE.RELATED_GUIDES")}
+            </h2>
+            <ul className="space-y-2 text-sm">
+              {relatedGuides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={g.href} className="underline underline-offset-4">
+                    {t(g.titleKey, APP_VALUES)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

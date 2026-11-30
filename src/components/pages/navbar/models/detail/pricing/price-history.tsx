@@ -54,7 +54,7 @@ export function PriceHistory(props: {
           name="trending-down"
           className={cn("h-3.5 w-3.5", props.theme.text)}
         />
-        <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+        <span className="text-muted-foreground text-sm">
           {t("MODEL_PAGE.PRICE_LOW_TITLE")}
         </span>
         <span className={cn("font-mono text-xs", props.theme.text)}>
@@ -65,9 +65,9 @@ export function PriceHistory(props: {
         </span>
         <span
           className={cn(
-            "rounded-sm px-1.5 py-0.5 font-mono text-[10px] uppercase",
+            "rounded-sm px-1.5 py-0.5 text-xs",
             live
-              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+              ? "bg-(--wm-ok-bg) text-(--wm-ok)"
               : "bg-muted text-muted-foreground",
           )}
         >
@@ -76,7 +76,7 @@ export function PriceHistory(props: {
             : t("MODEL_PAGE.PRICE_LOW_OFFLINE")}
         </span>
       </div>
-      <div className="text-muted-foreground border-border/60 flex flex-wrap items-center gap-x-3 gap-y-1 border-t px-4 py-2 font-mono text-[11px]">
+      <div className="text-muted-foreground border-border/60 flex flex-wrap items-center gap-x-3 gap-y-1 border-t px-4 py-2 font-mono text-sm">
         <span className="inline-flex items-center gap-1.5">
           {best.group}
           <CopyButton text={best.group} iconSize="h-3 w-3" />

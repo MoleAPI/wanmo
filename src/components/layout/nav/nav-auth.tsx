@@ -16,7 +16,18 @@ export async function NavAuth() {
   const isLoggedIn = !!queryClient.getQueryData(queryKeys.auth());
 
   if (!isLoggedIn) {
-    return <NavLoginLink label={t("NAV.LOG_IN")} />;
+    return (
+      <div className="flex items-center gap-3">
+        <NavLoginLink label={t("NAV.LOG_IN")} />
+        {/* The single primary action in the bar. */}
+        <LoginLink
+          ctaLocation="navbar"
+          className="matrix-cta hidden h-8 items-center px-3 text-[11px] font-bold tracking-wider uppercase sm:inline-flex"
+        >
+          {t("HOME.HERO.CTA_PRIMARY")}
+        </LoginLink>
+      </div>
+    );
   }
 
   await prefetchElysia(queryClient, queryKeys.subscriptionSelf(), (cookies) =>

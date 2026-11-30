@@ -28,12 +28,14 @@ import { captureFailedRequest, logChatDebug } from "@/lib/utils/chat-debug-log";
 import { gatewayCodeMessage, CONSENT_REQUIRED } from "@/lib/api/own-purpose";
 import { isTranslationKey, msg } from "@/lib/config/constants";
 import { rec } from "@/lib/utils/base";
+import { trackEvent } from "@/lib/analytics";
 import { queryKeys } from "@/lib/react-query/keys";
 import { extractErrorDetail, handleError } from "@/lib/utils/client";
 import {
   assistantRuntimeAtom,
   chatModelAtom,
   chatStore,
+  chatToolsAtom,
   consentDemandedModelsAtom,
   convIdAtom,
   freshConvId,
@@ -285,6 +287,11 @@ function ChatRuntimeHook() {
           handleError(e, t);
           return;
         }
+        // First prompt of a new conversation: once per conversation, no text.
+        trackEvent("chat_first_prompt", {
+          model: chatStore.get(chatModelAtom) ?? "",
+          tools_enabled: chatStore.get(chatToolsAtom).length > 0,
+        });
       }
       const convId = chatStore.get(convIdAtom);
       logChatDebug("send.start", {

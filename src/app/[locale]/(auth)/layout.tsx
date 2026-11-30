@@ -1,4 +1,4 @@
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { Link } from "@/i18n/navigation";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
@@ -29,9 +29,8 @@ export default async function AuthLayout(props: Props) {
     <HydrationBoundary state={dehydrate(queryClient)}>
       <main className="from-background via-muted to-background flex min-h-dvh flex-col items-center justify-center bg-linear-to-br px-4 py-12">
         <div className="animate-slide-up mb-8 flex items-center gap-2">
-          <Link href="/" className="flex items-center gap-2">
-            <LogoImage width={36} height={36} priority />
-            <CompanyName className="text-foreground font-mono text-xl" />
+          <Link href="/" className="flex items-center">
+            <BrandLockup size={36} priority />
           </Link>
         </div>
 

@@ -1,10 +1,10 @@
 "use client";
 
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { BreakoutDialog } from "@/components/ui/breakout/breakout-dialog";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
-import { APP_VALUES, msg } from "@/lib/config/constants";
+import { APP_VALUES, msg, SOURCE_CODE_URL } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { cn } from "@/lib/utils";
 import { dayjs } from "@/lib/utils/format/date";
@@ -13,7 +13,10 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
+import { useStatusQuery } from "@/hooks/ops/status-hook";
+import { readStatusVersionFields } from "@/lib/api/status-version";
 import { FOOTER_BADGES, FOOTER_TEXT_LINKS } from "./footer-badges";
+import { FooterFreeLink } from "./footer-free-link";
 import { isActiveLink } from "./navigation";
 
 const NAV_LINKS = [
@@ -22,6 +25,7 @@ const NAV_LINKS = [
   { href: "/compare", key: msg("MODELS.COMPARE.TITLE") },
   { href: "/ai-api-model-tester", key: msg("NAV.MODEL_TESTER") },
   { href: "/pricing", key: msg("FOOTER.PRICING") },
+  { href: "/enterprise", key: msg("FOOTER.ENTERPRISE") },
   { href: "/docs/platform", key: msg("FOOTER.DOCUMENTATION") },
   { href: "/blog", key: msg("FOOTER.BLOG") },
 ] as const;
@@ -42,6 +46,48 @@ const LEGAL_LINKS = [
 // These directories delist us when their plain text backlink is removed.
 // Same scroll speed on every row: the duration scales with the row length.
 const BADGE_ROWS = 3;
+
+const NEW_API_URL = "https://github.com/QuantumNous/new-api";
+const UNOROUTER_URL = "https://github.com/unorouter/unorouter";
+const ATTRIBUTION_LINK =
+  "hover:text-foreground/80 underline-offset-2 transition-colors hover:underline";
+
+// AGPL-3.0 attribution for the two upstreams this site derives from (New API by
+// QuantumNous for the gateway, UnoRouter for this frontend). Do not remove it.
+// The gateway versions come from /api/status and simply drop out until the
+// gateway serves them. Left in English like any licence notice.
+function VersionAttribution() {
+  const statusQuery = useStatusQuery();
+  const versions = readStatusVersionFields(statusQuery.data);
+  return (
+    <p className="text-foreground/50 mt-3 text-center font-mono text-[11px] text-balance">
+      {env.appName}
+      {env.appVersion && ` ${env.appVersion}`}
+      {env.gitSha && ` · ${env.gitSha}`}
+      {` · Powered by ${env.appName} API`}
+      {versions.project_version && ` ${versions.project_version}`}
+      {" · Based on "}
+      <a
+        href={NEW_API_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={ATTRIBUTION_LINK}
+      >
+        New API
+        {versions.upstream_version && ` ${versions.upstream_version}`}
+      </a>
+      {" & "}
+      <a
+        href={UNOROUTER_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={ATTRIBUTION_LINK}
+      >
+        UnoRouter
+      </a>
+    </p>
+  );
+}
 
 function FooterLinks(props: {
   links: typeof NAV_LINKS | typeof LEGAL_LINKS;
@@ -99,7 +145,7 @@ export function Footer() {
   const socialLinks = [
     {
       id: "github",
-      href: env.githubUrl,
+      href: SOURCE_CODE_URL,
       icon: "brand-github",
       label: "GitHub",
     },
@@ -143,17 +189,12 @@ export function Footer() {
   ] as const;
 
   return (
-    <footer className="bg-footer relative overflow-hidden rounded-t-3xl border-t md:rounded-t-[4rem]">
-      <div className="absolute inset-0 -z-10">
-        <div className="bg-primary/30 dark:bg-primary/10 absolute bottom-0 left-0 h-64 w-64 rounded-full blur-3xl"></div>
-        <div className="bg-primary/30 dark:bg-primary/10 absolute top-1/4 right-0 h-72 w-72 rounded-full blur-3xl"></div>
-      </div>
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-8">
+    <footer className="bg-footer border-border relative overflow-hidden border-t">
+      <div className="mx-auto max-w-[1280px] px-4 pt-14 pb-8 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-5">
           <div className="col-span-1 text-center md:col-span-2 md:text-left">
-            <div className="mb-4 flex items-center justify-center gap-2 md:justify-start">
-              <LogoImage alt="" />
-              <CompanyName className="text-2xl" />
+            <div className="mb-4 flex items-center justify-center md:justify-start">
+              <BrandLockup size={32} />
             </div>
             <p className="text-foreground/70 mx-auto mb-6 max-w-md md:mx-0">
               {t("FOOTER.DESCRIPTION")}
@@ -167,7 +208,7 @@ export function Footer() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-background hover:bg-muted rounded-full p-2 transition-colors"
+                      className="bg-background hover:bg-muted rounded-md p-2 transition-colors"
                       aria-label={social.label}
                     >
                       <Icon name={social.icon} className="h-5 w-5" />
@@ -202,11 +243,15 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className="text-foreground/70 hover:text-foreground inline-flex items-center justify-center gap-2 transition-colors md:justify-start"
                     >
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-(--wm-ok)" />
                       {t(item.key)}
                     </NextLink>
                   </li>
                 ))}
+                {/* The one :free entry point outside the /models chip, shown
+                    only while the catalog has free models. Post-hydration
+                    only: see footer-free-link.tsx (React #418). */}
+                <FooterFreeLink label={t("FOOTER.EVALUATE_FREE")} />
               </ul>
             </div>
 
@@ -214,6 +259,14 @@ export function Footer() {
               <h2 className="mb-4 font-semibold">{t("FOOTER.LEGAL")}</h2>
               <ul className="space-y-2">
                 <FooterLinks links={LEGAL_LINKS} pathname={pathname} />
+                <li>
+                  <NextLink
+                    href={SOURCE_CODE_URL}
+                    className="text-foreground/70 hover:text-foreground transition-colors"
+                  >
+                    {t("FOOTER.SOURCE_CODE")}
+                  </NextLink>
+                </li>
               </ul>
             </div>
           </div>
@@ -237,7 +290,7 @@ export function Footer() {
             They are sponsored nofollow because a required badge is a link exchange
             under Google's link spam policy; `follow` badges are the exceptions whose
             directory delists on a nofollow link. */}
-        {isHome && (
+        {isHome && badgeItems.length > 0 && (
           <div className="border-muted/50 space-y-4 border-t pt-8 pb-4">
             {badgeRows.map((row, rowIndex) => (
               <div
@@ -350,6 +403,7 @@ export function Footer() {
               ▞
             </button>
           </div>
+          <VersionAttribution />
         </div>
       </div>
       <BreakoutDialog open={breakoutOpen} onOpenChange={setBreakoutOpen} />

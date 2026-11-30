@@ -39,6 +39,13 @@ const ConversationOverridesDrawer = dynamic(
     ),
   { ssr: false },
 );
+const ConnectAgentSheet = dynamic(
+  () =>
+    import("@/components/pages/sidebar/chat/agent/connect-agent-sheet").then(
+      (m) => m.ConnectAgentSheet,
+    ),
+  { ssr: false },
+);
 const ThemeCustomizerSheet = dynamic(
   () =>
     import("@/components/elements/theme/customizer-sheet").then(
@@ -52,6 +59,7 @@ export function ChatActionsMenu() {
   const convId = useAuiState((s) => s.threadListItem?.remoteId) ?? null;
   const [themeOpen, setThemeOpen] = useState(false);
   const [logsOpen, setLogsOpen] = useState(false);
+  const [connectOpen, setConnectOpen] = useState(false);
   const [consentsOpen, setConsentsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useAtom(conversationSettingsOpenAtom);
   const setFocusMemory = useSetAtom(focusMemoryFieldAtom);
@@ -97,6 +105,7 @@ export function ChatActionsMenu() {
           <ToolsSubmenu
             convId={convId}
             onOpenRequestLogs={() => setLogsOpen(true)}
+            onOpenConnectAgent={() => setConnectOpen(true)}
           />
           <DropdownMenuSeparator />
           {/* Guests have no settings page, so revoking lives here too. */}
@@ -115,6 +124,9 @@ export function ChatActionsMenu() {
       )}
       {themeOpen && (
         <ThemeCustomizerSheet open={themeOpen} onOpenChange={setThemeOpen} />
+      )}
+      {connectOpen && (
+        <ConnectAgentSheet open={connectOpen} onOpenChange={setConnectOpen} />
       )}
       <Dialog open={consentsOpen} onOpenChange={setConsentsOpen}>
         <DialogContent>

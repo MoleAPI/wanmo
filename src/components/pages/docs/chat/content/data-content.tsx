@@ -21,7 +21,7 @@ export async function DataContent() {
         <DocTable
           headers={[k("TH_FORMAT"), k("TH_USE")]}
           rows={[
-            [<DocKbd key="f">unorouter.1.0</DocKbd>, k("X_NATIVE")],
+            [<DocKbd key="f">wanmo.1.0</DocKbd>, k("X_NATIVE")],
             [<DocKbd key="f">orpg.3.0</DocKbd>, k("X_ORPG")],
             [<DocKbd key="f">SillyTavern JSONL</DocKbd>, k("X_ST")],
             [

@@ -50,7 +50,7 @@ function checkUrl(url: string): URL {
       : 80;
   if (!ALLOWED_PORTS.has(port))
     throw new FetchRefusedError(msg("ERRORS.BLOCKED_URL"));
-  // DNS and Cloudflare read "api.unorouter.com." as "api.unorouter.com".
+  // DNS and Cloudflare read "api.wanmo.ai." as "api.wanmo.ai".
   const host = parsed.hostname.toLowerCase().replace(/\.$/, "");
   if (OWN_DOMAINS.some((d) => host === d || host.endsWith("." + d))) {
     throw new FetchRefusedError(msg("ERRORS.BLOCKED_URL"));

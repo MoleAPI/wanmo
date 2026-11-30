@@ -1,0 +1,17 @@
+Wanmo
+Copyright (C) 2026 MoleAPI and contributors
+
+Wanmo is a modified version of UnoRouter, the open source frontend published at
+https://github.com/unorouter/unorouter, Copyright (C) the UnoRouter authors and
+contributors. Wanmo branding and deployment modifications are dated 2026-11-28
+and are recorded in this repository's git history.
+
+Both the original work and these modifications are licensed under the GNU
+Affero General Public License, version 3 only (AGPL-3.0-only). The full text is
+in the LICENSE file. The source of the version running at any Wanmo deployment
+is available at https://github.com/MoleAPI/wanmo.
+
+Third-party components keep their own notices:
+
+- The chat plugin runtime in src/lib/ai/chat/plugins is a port of the RisuAI
+  plugin API v3, Copyright (C) Kwaroran, GPL-3.0.
