@@ -19,16 +19,30 @@ import { byFlagship, isPaid, type GalleryModel } from "./model-gallery";
 export type ReceiptClient = {
   name: string;
   vendors: readonly VendorTint[];
+  featuredModel?: string;
   input: number;
   output: number;
 };
 
 export const RECEIPT_CLIENTS: readonly ReceiptClient[] = [
-  { name: "Claude Code", vendors: ["anthropic"], input: 24_816, output: 1_932 },
-  { name: "Codex", vendors: ["openai"], input: 12_480, output: 2_316 },
+  {
+    name: "Claude Code",
+    vendors: ["anthropic"],
+    featuredModel: "claude-opus-5-5",
+    input: 24_816,
+    output: 1_932,
+  },
+  {
+    name: "Codex",
+    vendors: ["openai"],
+    featuredModel: "gpt-6.2-sol",
+    input: 12_480,
+    output: 2_316,
+  },
   { name: "DSH", vendors: ["deepseek"], input: 8_192, output: 1_204 },
   {
     name: "Cursor",
+    featuredModel: "gemini-4-neon",
     vendors: ["google", "anthropic", "openai"],
     input: 6_350,
     output: 845,
@@ -95,11 +109,14 @@ const usd = (n: number) => Number(n.toFixed(8));
  *  price honestly. */
 function receiptCandidates(models: readonly GalleryModel[]): GalleryModel[] {
   return models.map(withResolvedVendor).filter((m) => {
-    if (deriveOutputModality(m) !== "text" || !isPaid(m)) return false;
+    if (!m.online || deriveOutputModality(m) !== "text" || !isPaid(m))
+      return false;
     const price = resolveModelPricing(m);
     return (
       price.unit === "usd_per_million_tokens" &&
+      Number.isFinite(price.input) &&
       price.input > 0 &&
+      Number.isFinite(price.output) &&
       price.output > 0
     );
   });
@@ -152,14 +169,9 @@ const isVerifiedDiscount = (client: ReceiptClient, model: GalleryModel) =>
 /**
  * The receipt's full roll: one row per client.
  *
- * Sprint 2b: when the catalog holds ANY model with a verified official price
- * above ours, the roll is drawn EXCLUSIVELY from those, so every row on the
- * paper carries a real struck price and the footer a real saving. A flagship
- * without a comparison (the newest models often have none yet) used to win
- * the slot and print a receipt with no saving at all. A client no verified
- * model is cheaper for (mixed rates on its token split) prints no row rather
- * than an unverified one. Only a catalog with no verified discount at all
- * falls back to every paid token-priced text model.
+ * Featured models can print at their public rate without an official
+ * comparison. Other slots prefer models with verified savings, falling
+ * back to the paid catalog when none qualify for any client.
  *
  * Per client: a fresh model of the first vendor it is usually pointed at,
  * else the least-printed model of those vendors (Claude Code on a Claude
@@ -190,6 +202,9 @@ export function buildReceiptPool(
 
   const rows: ReceiptRow[] = [];
   for (const client of clients) {
+    const featured = candidates.find(
+      (m) => m.model_name === client.featuredModel,
+    );
     const pool = verifiedOnly
       ? candidates.filter((m) => isVerifiedDiscount(client, m))
       : candidates;
@@ -197,6 +212,7 @@ export function buildReceiptPool(
       pool.filter((m) => vendorTint(m.vendor, m.model_name) === tint),
     );
     const pick =
+      featured ??
       preferred.find((m) => count(m) === 0) ??
       leastPrinted(preferred) ??
       leastPrinted(pool);

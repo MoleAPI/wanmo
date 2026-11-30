@@ -304,7 +304,7 @@ describe("v2.4 §4 receipt: the footer only counts verified savings", () => {
   });
 });
 
-describe("Sprint 2b receipt: verified discounts win the whole roll", () => {
+describe("receipt selection with and without featured models", () => {
   // The test catalog's shape on 2026-11-30: the newest flagships carry no
   // official comparison, seven older ones do.
   const MIXED: GalleryModel[] = [
@@ -317,7 +317,7 @@ describe("Sprint 2b receipt: verified discounts win the whole roll", () => {
     ),
     offered("gpt-5.4-pro", "OpenAI", { input: 20, output: 120 }, undefined, 98),
     offered("gpt-5.5-pro", "OpenAI", { input: 25, output: 150 }, undefined, 99),
-    offered("gemini-4-neon", "Google", { input: 2, output: 12 }, undefined, 99),
+    offered("gemini-3-pro", "Google", { input: 2, output: 12 }, undefined, 99),
     offered(
       "claude-sonnet-4-6",
       "Anthropic",
@@ -378,6 +378,64 @@ describe("Sprint 2b receipt: verified discounts win the whole roll", () => {
     "gemini-2.5-flash",
   ]);
   const pool = buildReceiptPool(MIXED);
+
+  test("featured models use their own catalog rates on the first paper", () => {
+    const opus = offered("claude-opus-5-5", "Anthropic", {
+      input: 4,
+      output: 8,
+    });
+    const sol = offered(
+      "gpt-6.2-sol",
+      "OpenAI",
+      { input: 1, output: 5 },
+      {
+        ...OFFICIAL,
+        input: 2,
+        output: 10,
+      },
+    );
+    const neon = offered("gemini-4-neon", "Google", { input: 3, output: 9 });
+    const catalog = [...MIXED, opus, sol, neon];
+    const paper = receiptWindow(buildReceiptPool(catalog), 0);
+    expect(paper[0]).toMatchObject({
+      modelName: opus.model_name,
+      client: "Claude Code",
+      paid: 0.11472,
+      official: null,
+    });
+    expect(paper[1]).toMatchObject({
+      modelName: sol.model_name,
+      client: "Codex",
+      paid: 0.02406,
+      official: 0.04812,
+    });
+    expect(paper[3]).toMatchObject({
+      modelName: neon.model_name,
+      client: "Cursor",
+      paid: 0.026655,
+      official: null,
+    });
+    expect(receiptWindow(buildReceiptPool(catalog.reverse()), 0)).toEqual(
+      paper,
+    );
+  });
+
+  test("offline or unpriceable featured models leave their slots to the usual pool", () => {
+    const unavailable = [
+      {
+        ...offered("claude-opus-5-5", "Anthropic", { input: 1, output: 2 }),
+        online: false,
+      },
+      offered("gpt-6.2-sol", "OpenAI", { input: 0, output: 3 }),
+      model({
+        model_name: "gemini-4-neon",
+        vendor: "Google",
+        is_fixed_price: true,
+        fixed_price: 3,
+      }),
+    ];
+    expect(buildReceiptPool([...MIXED, ...unavailable])).toEqual(pool);
+  });
 
   test("a full roll, drawn only from verified discounted models", () => {
     expect(pool).toHaveLength(RECEIPT_CLIENTS.length);
