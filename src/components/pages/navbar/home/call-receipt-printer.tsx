@@ -1,16 +1,13 @@
 "use client";
 
-import { REDUCED_MOTION } from "@/components/elements/fx/rotate-words";
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
-import { useMediaQuery } from "@/hooks/ui/use-media-query";
 import { Link } from "@/i18n/navigation";
 import { modelHref } from "@/lib/utils/base";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   buildReceiptPool,
   formatReceiptUsd,
-  RECEIPT_PRINT_MS,
   RECEIPT_ROW_REM,
   RECEIPT_VISIBLE,
   receiptSummary,
@@ -18,75 +15,19 @@ import {
   type ReceiptRow,
 } from "./call-receipt";
 
-/**
- * The receipt printer docked under the live card (spec v2.4 §4): a dark
- * printer slot, then a thermal receipt that feeds out of it, one call per
- * row, newest under the slot, a serrated tear-off edge at the foot.
- *
- * Rows and prices come from the live browse catalog the home page prefetches
- * (call-receipt.ts); the header says the token counts are an estimate. A
- * struck-through official price and the savings line appear ONLY for rows
- * whose model carries a verified provider_official list price; without any,
- * the footer shows the total billed instead of a saving.
- *
- * Sprint 2b: a centred two-line header, the paid price in the warm receipt
- * ink above the struck official one, and a footer that is a label on the
- * left and one large amount on the right. The pool draws only from models
- * with a verified discount whenever the catalog has any (call-receipt.ts).
- *
- * v2.5 item 1: flatter rows (RECEIPT_ROW_REM), a slimmer slot and tighter
- * caption and footer, so card plus printer stay level with the left column
- * above the fold at 1280x800. Still four rows and the savings footer.
- *
- * Hydration (React #418): the server and the first client render print the
- * same first four rows from the same prefetched catalog. Printing starts in
- * an effect, pauses while the pointer or keyboard focus is inside, and never
- * starts under reduced motion (useMediaQuery is false until hydrated).
- */
+/** A stable example priced from the live public catalog, never a usage feed. */
 export function CallReceiptPrinter() {
   const t = useTranslations();
   const locale = useLocale();
   const models = usePricingBrowseQuery().data?.models;
   const pool = useMemo(() => buildReceiptPool(models ?? []), [models]);
-  const reduced = useMediaQuery(REDUCED_MOTION);
-  const [start, setStart] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const canPrint = pool.length > RECEIPT_VISIBLE && !reduced;
-  const paused = hovered || focused;
-
-  useEffect(() => {
-    if (!canPrint || paused) return;
-    const id = setInterval(() => {
-      if (document.visibilityState === "hidden") return;
-      setStart((s) => s - 1);
-    }, RECEIPT_PRINT_MS);
-    return () => clearInterval(id);
-  }, [canPrint, paused]);
-
-  const rows = receiptWindow(pool, start);
+  const rows = receiptWindow(pool, 0);
   const summary = receiptSummary(rows);
-  // While printing, the row that is about to fall off stays in the list one
-  // more step (clipped below the window, hidden from assistive tech), so the
-  // feed slides it out instead of dropping it.
-  const outgoing = canPrint
-    ? receiptWindow(pool, start, RECEIPT_VISIBLE + 1)[RECEIPT_VISIBLE]
-    : undefined;
   const saving = summary.verified > 0 && summary.saved > 0;
   const number = (n: number) => n.toLocaleString(locale);
 
   return (
-    <div
-      className="wm-printer relative -mt-px"
-      data-paused={paused ? "" : undefined}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
-          setFocused(false);
-      }}
-    >
+    <div className="wm-printer relative" data-paused="">
       {/* The printer's output slot: a dark recessed bezel the paper feeds
           out of. Decorative. */}
       <div aria-hidden className="wm-printer-slot">
@@ -110,25 +51,10 @@ export function CallReceiptPrinter() {
             className="wm-receipt-window relative overflow-hidden"
             style={{ height: `${rows.length * RECEIPT_ROW_REM}rem` }}
           >
-            {/* Keyed by the print position, so each step replays the feed:
-                the list slides down one row out of the slot. No feed on the
-                first paint, only after a step. */}
-            <ul
-              key={start}
-              className="wm-receipt-feed px-4"
-              data-feed={start !== 0 ? "" : undefined}
-            >
+            <ul className="wm-receipt-feed px-4">
               {rows.map((row) => (
                 <ReceiptLine key={row.id} row={row} number={number} />
               ))}
-              {outgoing && (
-                <ReceiptLine
-                  key={`out:${outgoing.id}`}
-                  row={outgoing}
-                  number={number}
-                  hidden
-                />
-              )}
             </ul>
           </div>
         ) : (

@@ -729,39 +729,6 @@ html.dark .wanmo-wordmark-mo {
   opacity: var(--mx-rain);
 }
 
-/* Silk ribbons (v2.6 item 3): live vector strands on a transparent canvas
-   over the ice-white page, so there is no raster to blur at 4K and no dark
-   pixel behind the content. Shown in every mode whose registry backdrop is
-   "ribbons" (light; --mx-ribbons-display and opacity from shell-themes.ts)
-   and faded in once the first frame is drawn. Colours, strand counts and
-   motion live in the registry and light-ribbons-canvas.tsx, not here. */
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-canvas {
-  display: var(--mx-ribbons-display, none);
-  opacity: 0;
-  transition: opacity 1.4s ease-out;
-}
-
-:is(.wanmo-shell, .wanmo-matrix-home)
-  .matrix-ribbons-canvas[data-ready="true"] {
-  opacity: var(--mx-ribbons-opacity, 0.48);
-}
-
-/* Light: a page-colour wash toward the upper left keeps the H1 and subtitle
-   crisp over the ribbons, plus a soft foot. Dark: the rain stays vivid at
-   the edges and margins (v2.4 §11), the veil only takes a light edge off;
-   the hero copy has its own pool (.hero-copy::before) and cards are solid
-   --card. */
-:is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
-  background-image:
-    linear-gradient(
-      105deg,
-      color-mix(in srgb, var(--background) 62%, transparent) 0%,
-      color-mix(in srgb, var(--background) 34%, transparent) 40%,
-      transparent 66%
-    ),
-    linear-gradient(to bottom, transparent 72%, var(--background) 100%);
-}
-
 .dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
   background-image:
     linear-gradient(
@@ -1348,7 +1315,6 @@ html.dark .wanmo-wordmark-mo {
   }
   /* The ribbons canvas draws one still frame itself (ribbonRunMode). */
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas,
-  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-canvas,
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
   }
@@ -1422,5 +1388,48 @@ html.dark .wanmo-wordmark-mo {
   }
   .hero-rotator > :first-child {
     opacity: 1;
+  }
+}
+
+/* The hero leaves the copy column quiet; folds belong only to this surface. */
+.silk-backdrop {
+  mask-image: linear-gradient(105deg, transparent 0 38%, #000 58%);
+}
+.silk-fallback {
+  background: repeating-linear-gradient(
+    66deg,
+    transparent 0 18%,
+    #005efa 20%,
+    #b9f6ff 24%,
+    #22d3ee 27%,
+    #303a9c 30%,
+    #8b5cf6 33%,
+    #ff7a59 35%,
+    transparent 38% 46%
+  );
+}
+.wm-stats-panel {
+  position: relative;
+  border-radius: 12px;
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.12),
+    0 15px 35px rgba(48, 49, 61, 0.08);
+}
+.wm-printer {
+  max-width: 340px;
+  margin: 28px auto 0;
+}
+
+:root:not(.dark) .hero-copy {
+  color: #07152d;
+}
+:root:not(.dark) .hero-copy .matrix-cta {
+  background: #0045ba;
+  color: #fff;
+}
+
+@media (max-width: 639px) {
+  .silk-backdrop {
+    mask-image: linear-gradient(to bottom, transparent 0 440px, #000 620px);
   }
 }

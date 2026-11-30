@@ -9,7 +9,10 @@ const ROOT = join(import.meta.dir, "../../..");
 // Built, not literal, so a repo-wide grep for the retired names stays at zero.
 const PALETTE_ATTR = ["data", "wanmo", "palette"].join("-");
 const SWITCHER = ["Palette", "Switcher"].join("");
-const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8").replaceAll("\r\n", "\n");
+const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8").replaceAll(
+  "\r\n",
+  "\n",
+);
 
 /** The declarations inside the first block whose selector list is exactly `selector`. */
 function block(selector: string): string {
@@ -177,7 +180,7 @@ describe("v2.5 item 3: declarative shell registry", () => {
 
   test("globals.css reads the backdrop switches instead of hard-coding a mode", () => {
     expect(css).toContain("display: var(--mx-rain-display, none);");
-    expect(css).toContain("display: var(--mx-ribbons-display, none);");
-    expect(css).toContain("opacity: var(--mx-ribbons-opacity, 0.48);");
+    expect(css).toContain(".silk-backdrop {");
+    expect(css).toContain("transparent 0 38%");
   });
 });

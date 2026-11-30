@@ -1,5 +1,7 @@
 "use client";
 
+import { ModelCard } from "@/components/elements/model/model-card";
+
 import { REDUCED_MOTION } from "@/components/elements/fx/rotate-words";
 import { Icon } from "@/components/ui/icon";
 import {
@@ -20,7 +22,6 @@ import {
 } from "react";
 import { COLD_START_MIN_MODELS } from "./hero-value-strip";
 import { selectGallery } from "./model-gallery";
-import { ModelShowcaseCard } from "./model-showcase-card";
 
 /** Milliseconds between two automatic flips; the second row runs half a beat
  *  behind the first so the two never move together. */
@@ -83,11 +84,7 @@ export function ModelGallerySection() {
               label={t("HOME.GALLERY.ROW_TEXT")}
               delayMs={0}
               cards={gallery.text.map((item) => (
-                <ModelShowcaseCard
-                  key={item.model.model_name}
-                  model={item.model}
-                  modality="text"
-                />
+                <ModelCard key={item.model.model_name} model={item.model} />
               ))}
             />
           )}
@@ -97,11 +94,7 @@ export function ModelGallerySection() {
               label={t("HOME.GALLERY.ROW_MEDIA")}
               delayMs={SHOWCASE_INTERVAL_MS / 2}
               cards={gallery.media.map((item) => (
-                <ModelShowcaseCard
-                  key={item.model.model_name}
-                  model={item.model}
-                  modality={item.modality}
-                />
+                <ModelCard key={item.model.model_name} model={item.model} />
               ))}
             />
           )}

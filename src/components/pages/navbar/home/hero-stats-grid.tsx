@@ -1,11 +1,10 @@
 "use client";
 
-import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
+import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
-/** OpenAI, Anthropic and Gemini wire formats (charter 10-2: static but true). */
-const NATIVE_PROTOCOLS = 3;
+import { platformStats } from "./platform-stats";
 
 /**
  * Charter 4.3: three borderless counts on the page itself, split by 1px
@@ -14,9 +13,10 @@ const NATIVE_PROTOCOLS = 3;
  */
 export function HeroStatsGrid() {
   const t = useTranslations();
-  const data = usePricingCountsQuery().data;
-  const models = data?.models ?? 0;
-  const vendors = data?.vendors ?? 0;
+  const data = usePricingCatalogQuery().data;
+  const ready = platformStats(data?.models ?? []);
+  const models = ready.models;
+  const vendors = ready.vendors;
 
   const stats = [
     { label: t("HOME.STATS.MODELS"), value: models, display: String(models) },
@@ -27,8 +27,8 @@ export function HeroStatsGrid() {
     },
     {
       label: t("HOME.STATS.PROTOCOLS"),
-      value: NATIVE_PROTOCOLS,
-      display: String(NATIVE_PROTOCOLS),
+      value: ready.protocols,
+      display: String(ready.protocols),
     },
   ].filter((s) => s.value > 0);
 

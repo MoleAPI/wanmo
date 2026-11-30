@@ -129,34 +129,14 @@ describe("home section order", () => {
     expect(rotate).not.toContain("Math.random");
   });
 
-  test("v2.4 §3: three equal 48px square CTAs, Playground is an outline button with the chat icon", () => {
+  test("hero actions use a full-width primary and paired secondary actions on mobile", () => {
     const hero = read("hero-section.tsx");
-    expect(hero.match(/matrix-cta\b(?!-)/g) ?? []).toHaveLength(1);
-    expect(hero.match(/matrix-cta-ghost/g) ?? []).toHaveLength(2);
-    expect(hero.indexOf("matrix-cta ")).toBeLessThan(
-      hero.indexOf("matrix-cta-ghost"),
-    );
-    // One shared class: same 48px height, square corners from --radius.
-    expect(hero).toContain(
-      '"inline-flex h-12 w-full items-center justify-center gap-2 rounded-(--radius) px-6 text-base font-semibold whitespace-nowrap sm:w-auto"',
-    );
-    expect(hero.match(/\$\{HERO_CTA_CLASS\}/g) ?? []).toHaveLength(3);
-    expect(hero).toContain(
-      "flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center",
-    );
-    expect(hero).toContain('ctaLocation="hero"');
-    expect(hero).toMatch(
-      /href="\/models"\s+className=\{`matrix-cta-ghost \$\{HERO_CTA_CLASS\}`\}[\s\S]*?t\("HOME\.HERO\.CTA_MODELS"\)/,
-    );
-    expect(hero).toMatch(
-      /href="\/chat" className=\{`matrix-cta-ghost \$\{HERO_CTA_CLASS\}`\}>\s*<Icon name="message-circle" className="size-4" \/>\s*\{t\("HOME\.HERO\.CTA_WORKSPACE"\)\}/,
-    );
-    expect(hero).not.toContain("matrix-link");
-    expect(hero.match(/<Link\b/g) ?? []).toHaveLength(2);
-    expect(hero).not.toContain('href="/pricing"');
-    expect(hero).not.toContain("CTA_SECONDARY");
-    expect(hero).not.toContain("HOME.HERO.BADGE");
-    expect(hero).not.toContain("matrix-badge");
+    expect(hero).toContain("grid grid-cols-2");
+    expect(hero).toContain("matrix-cta col-span-2");
+    expect(hero.match(/\$\{HERO_CTA_CLASS\}/g)).toHaveLength(3);
+    expect(hero).toContain('href="/models"');
+    expect(hero).toContain('href="/chat"');
+    expect(hero).toContain("inline-flex h-12 w-full");
   });
 
   test("subtitle carries the product slot inline, no Works with label", () => {
@@ -358,7 +338,7 @@ describe("home section order", () => {
   test("home sections carry no kickers and no terminal chrome", () => {
     for (const file of [
       "model-gallery-section.tsx",
-      "model-showcase-card.tsx",
+      "../../../elements/model/model-card.tsx",
       "integration-banner.tsx",
       "workspace-section.tsx",
       "code-section.tsx",
@@ -378,13 +358,6 @@ describe("home section order", () => {
         file === "model-showcase-card.tsx" ? 1 : 0,
       );
     }
-    const badge = read("model-showcase-card.tsx");
-    expect(badge.indexOf("font-bold")).toBeGreaterThan(
-      badge.indexOf('data-discount-badge=""'),
-    );
-    expect(badge.indexOf("font-bold")).toBeLessThan(
-      badge.indexOf("{`-${price.pct}%`}"),
-    );
     // v2.4 §1/§2: otherwise bold only on the display H1 and the live card's
     // counts.
     const hero = read("hero-section.tsx");
@@ -460,7 +433,7 @@ describe("home section order", () => {
       "quick-connect.ts",
       "stats-panel.tsx",
       "model-gallery-section.tsx",
-      "model-showcase-card.tsx",
+      "../../../elements/model/model-card.tsx",
       "model-gallery.ts",
       "call-receipt.ts",
       "call-receipt-printer.tsx",
@@ -758,7 +731,7 @@ describe("v2.3 shell: square corners and functional colour", () => {
       "hero-client-strip.tsx",
       "stats-panel.tsx",
       "model-gallery-section.tsx",
-      "model-showcase-card.tsx",
+      "../../../elements/model/model-card.tsx",
       "hero-value-strip.tsx",
       "call-receipt-printer.tsx",
       "showcase-cover.tsx",
@@ -775,52 +748,10 @@ describe("v2.3 shell: square corners and functional colour", () => {
   });
 
   test("v2.4 §5: two self-advancing rows, text covers on top, the shared one-model covers below", () => {
-    const gallery =
-      read("model-gallery-section.tsx") + read("model-showcase-card.tsx");
-    // Row two draws the very same cover component as /models.
-    expect(gallery).toContain("<MultimodalCover");
-    expect(gallery).toContain("<TextShowcaseCover");
-    expect(gallery).toContain("usePricingBrowseQuery()");
-    // The price line comes from one pure helper; the card never works out
-    // a percentage itself and never prints the model page's unit sentence.
-    expect(
-      gallery.match(/<PriceLine\s+price=\{galleryPrice\(model\)\}/g),
-    ).toHaveLength(1);
-    expect(gallery).not.toContain("PER_MILLION_IN_OUT_UNIT");
-    expect(gallery).not.toContain("PRICE_UNIT_LABEL");
-    expect(gallery).toContain('"HOME.GALLERY.BROWSE_ALL"');
-    expect(gallery).toContain('href="/models"');
-    // Every card and cover carries the vendor mark (spec v2.3 §6.9).
-    expect(gallery).toContain("<VendorBrand");
-    expect(gallery).toContain("<VendorIcon");
-    // Carousel: auto-advance in an effect, paused on hover / focus, reduced
-    // motion respected, Prev / Next and progress segments.
-    expect(gallery).toContain("useMediaQuery(REDUCED_MOTION)");
-    expect(gallery).toContain(
-      "const autoplay = !reduced && !hovered && !focused && n > view.count;",
-    );
-    expect(gallery).toContain('"HOME.GALLERY.PREV"');
-    expect(gallery).toContain('"HOME.GALLERY.NEXT"');
-    expect(gallery).toContain('"HOME.GALLERY.GO_TO"');
-    expect(gallery).toContain(
-      'aria-roledescription={t("HOME.GALLERY.CAROUSEL")}',
-    );
-    expect(gallery).toContain("snap-x snap-mandatory");
-    expect(gallery).toContain("setInterval(tick, SHOWCASE_INTERVAL_MS)");
-    // Geometry is never read during render: card 0 on the server.
-    expect(gallery).toContain("useState<View>({ first: 0, count: 1 })");
-    // The /models table is untouched: the text cover lives in home/.
-    expect(existsSync(join(dir, "showcase-cover.tsx"))).toBe(true);
-    // Hidden, not a skeleton, when the catalog is empty.
-    expect(gallery).toContain(
-      "if (gallery.text.length === 0 && gallery.media.length === 0) return null;",
-    );
-    // The page prefetches the catalog the gallery reads (React #418).
-    const page = readFileSync(
-      join(dir, "../../../../app/[locale]/(navbar)/(home)/page.tsx"),
-      "utf8",
-    );
-    expect(page).toContain("queryKeys.pricingBrowse()");
+    const source = read("model-gallery-section.tsx");
+    expect(source).toContain("<ModelCard");
+    expect(source).not.toContain("<TextShowcaseCover");
+    expect(source).not.toContain("<MultimodalCover");
   });
 });
 

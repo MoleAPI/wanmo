@@ -1,41 +1,47 @@
 "use client";
 
+import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
+import { platformStats, showLiveThroughput } from "./platform-stats";
+
 import { Icon } from "@/components/ui/icon";
 import { useLiveStats } from "@/hooks/ui/use-live-stats";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { statNumberClass } from "./stats-size";
 
-/**
- * Hero live card (spec v2.4 §2), top of the right column, in its original
- * two-tier layout: Tokens served across the full width with a breathing live
- * dot, then Requests and Tokens / min side by side, split by 1px rules (the
- * `gap-px` over a border-coloured fill). Nothing else in the box.
- *
- * Always rendered, a cold or test catalog included: a count of 0 shows as 0,
- * it never hides the card. The receipt printer (call-receipt-printer.tsx)
- * docks under its bottom edge.
- *
- * Spec v2.5 item 1: compact padding so the card and the printer under it
- * sit level with the H1 (the hero grid is `lg:items-start`), and every number
- * steps its type size down by formatted length (stats-size.ts), so a
- * trillion-scale count stays whole on one line at 375, 1024 and 1280.
- *
- * Hydration (React #418): useLiveStats renders the prefetched snapshot on the
- * server and on the first client render, and only starts ticking inside its
- * effect, after hydration. Numbers format with the explicit page locale, so
- * the server runtime and the browser agree, on the digits and on the size
- * step they pick.
- */
+/** Cold catalogs show readiness; both cumulative thresholds enable throughput. */
 export function StatsPanel() {
   const t = useTranslations();
   const locale = useLocale();
   const liveStats = useLiveStats();
+  const catalog = usePricingCatalogQuery();
+  const ready = platformStats(catalog.data?.models ?? []);
   const format = (n: number) =>
     (Number.isFinite(n) && n > 0 ? Math.round(n) : 0).toLocaleString(locale);
   const tokens = format(liveStats.tokens);
   const requests = format(liveStats.requests);
   const tpm = format(liveStats.tpm);
+
+  if (!showLiveThroughput(liveStats.tokens, liveStats.requests)) {
+    const items = [
+      ["HOME.STATS.MODELS", format(ready.models)],
+      ["HOME.STATS.PROVIDERS", format(ready.vendors)],
+      ["HOME.STATS.READY_SAVING", ready.saving > 0 ? `${ready.saving}%` : "—"],
+      ["HOME.STATS.PROTOCOLS", format(ready.protocols)],
+    ] as const;
+    return (
+      <div className="wm-stats-panel bg-card grid grid-cols-2 gap-6 border p-6">
+        {items.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <p className="text-muted-foreground text-xs">{t(label)}</p>
+            <p className="text-foreground mt-2 text-3xl font-semibold tabular-nums">
+              {catalog.data ? value : "—"}
+            </p>
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="wm-stats-panel wm-phosphor bg-border border-border flex w-full flex-col gap-px overflow-hidden rounded-(--radius) border">
