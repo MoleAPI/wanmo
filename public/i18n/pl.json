@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "Pierwsze kroki z czatem online",
     "GUIDES": "Szybki start / popularne poradniki",
     "CLIENTS": "Popularne integracje klientów",
     "ECOSYSTEM": "Ekosystem i czat",

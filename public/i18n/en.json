@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "Chat getting started",
     "GUIDES": "Quick start / common guides",
     "CLIENTS": "Popular client integrations",
     "ECOSYSTEM": "Ecosystem & chat",

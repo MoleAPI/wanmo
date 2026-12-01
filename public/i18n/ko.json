@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "온라인 채팅 시작하기",
     "GUIDES": "빠른 시작 / 자주 찾는 가이드",
     "CLIENTS": "인기 클라이언트 연동",
     "ECOSYSTEM": "생태계 및 채팅",

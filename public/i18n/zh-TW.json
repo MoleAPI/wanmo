@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "線上聊天入門",
     "GUIDES": "快速開始 / 常用指南",
     "CLIENTS": "熱門用戶端串接",
     "ECOSYSTEM": "生態與對話",

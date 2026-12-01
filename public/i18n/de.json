@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "Einstieg in den Online-Chat",
     "GUIDES": "Schnellstart / häufige Anleitungen",
     "CLIENTS": "Beliebte Client-Anbindungen",
     "ECOSYSTEM": "Ökosystem und Chat",

@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "オンラインチャット入門",
     "GUIDES": "クイックスタート / よく使うガイド",
     "CLIENTS": "人気クライアントの連携",
     "ECOSYSTEM": "エコシステムとチャット",

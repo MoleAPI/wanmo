@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "在线聊天入门",
     "GUIDES": "快速开始 / 常用指南",
     "CLIENTS": "热门客户端接入",
     "ECOSYSTEM": "生态与对话",

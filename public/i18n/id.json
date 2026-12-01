@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "Mulai menggunakan obrolan daring",
     "GUIDES": "Mulai cepat / panduan umum",
     "CLIENTS": "Integrasi klien populer",
     "ECOSYSTEM": "Ekosistem dan percakapan",

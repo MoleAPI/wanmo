@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "Bắt đầu trò chuyện trực tuyến",
     "GUIDES": "Bắt đầu nhanh / hướng dẫn thường dùng",
     "CLIENTS": "Tích hợp ứng dụng phổ biến",
     "ECOSYSTEM": "Hệ sinh thái và trò chuyện",

@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "Primeros pasos en el chat en línea",
     "GUIDES": "Inicio rápido / guías habituales",
     "CLIENTS": "Integraciones populares",
     "ECOSYSTEM": "Ecosistema y chat",

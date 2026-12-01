@@ -14,6 +14,8 @@ import { Icon } from "@/components/ui/icon";
 import { useSearchQuery } from "@/hooks/ops/search-hook";
 import { useRouter } from "@/i18n/navigation";
 import { docsSearchRecommendations } from "./docs-navigation";
+import { env } from "@/lib/config/env";
+import type { TranslationKey } from "@/lib/config/constants";
 import type { LinkHref } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -77,25 +79,39 @@ export function DocsSearch() {
             {query.trim() === "" ? (
               docsSearchRecommendations.map((group) => (
                 <CommandGroup key={group.labelKey} heading={t(group.labelKey)}>
-                  {group.items.map((item) => (
-                    <CommandItem
-                      key={item.name}
-                      value={item.name}
-                      onSelect={() => handleSelect(item.href)}
-                      className={itemClass}
-                    >
-                      <Icon
-                        name={item.iconName ?? "book-open"}
-                        className="size-4"
-                      />
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="font-medium">{t(item.name)}</span>
-                        <span className="text-muted-foreground text-xs">
-                          {t(group.labelKey)}
+                  {group.items.map((item) => {
+                    const descriptionKey = item.name.replace(
+                      /\.TITLE$/,
+                      ".SUBTITLE",
+                    ) as TranslationKey;
+                    return (
+                      <CommandItem
+                        key={item.name}
+                        value={item.name}
+                        onSelect={() => handleSelect(item.href)}
+                        className={itemClass}
+                      >
+                        <Icon
+                          name={item.iconName ?? "book-open"}
+                          className="size-4"
+                        />
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="font-medium">
+                            {t(
+                              item.name === "DOCS_CHAT.GETTING_STARTED.TITLE"
+                                ? "SEARCH.CHAT_GETTING_STARTED"
+                                : item.name,
+                            )}
+                          </span>
+                          {t.has(descriptionKey) && (
+                            <span className="text-muted-foreground line-clamp-1 text-xs">
+                              {t(descriptionKey, { appName: env.appName })}
+                            </span>
+                          )}
                         </span>
-                      </span>
-                    </CommandItem>
-                  ))}
+                      </CommandItem>
+                    );
+                  })}
                 </CommandGroup>
               ))
             ) : (

@@ -4584,6 +4584,7 @@
     }
   },
   "SEARCH": {
+    "CHAT_GETTING_STARTED": "Çevrimiçi sohbete başlangıç",
     "GUIDES": "Hızlı başlangıç / yaygın kılavuzlar",
     "CLIENTS": "Popüler istemci entegrasyonları",
     "ECOSYSTEM": "Ekosistem ve sohbet",
