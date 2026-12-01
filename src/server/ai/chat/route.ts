@@ -44,6 +44,9 @@ import { abortStream, tailStream } from "./stream-buffer";
 import { mirrorTail, publishAbort } from "./stream-mirror";
 import { resolveWebSearch } from "./web-search.service";
 import { fetchPage } from "./tools/fetch-page.service";
+import { mcpProxy, mcpProxyBody } from "./tools/mcp-proxy.service";
+
+const mcpLimit = rateLimit("chat-mcp-user", 30);
 
 const customForwardLimit = rateLimit("chat-custom-forward", 120);
 
@@ -265,6 +268,16 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
       return { success: true, data: await fetchPage(body) };
     },
     { body: fetchPageBody, beforeHandle: rateLimit("chat-tool-fetch", 30) },
+  )
+
+  .post(
+    "/tools/mcp-proxy",
+    async ({ body, userId, request }) => {
+      requireMember(userId);
+      const limited = await mcpLimit({ request, key: String(userId) });
+      return limited ?? mcpProxy(userId, body);
+    },
+    { body: mcpProxyBody },
   )
 
   .post(

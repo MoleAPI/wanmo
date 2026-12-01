@@ -31,11 +31,13 @@ export function rateLimit(name: string, limit: number, windowMs = 60_000) {
     : memory;
   return async ({
     request,
+    key,
   }: {
     request: Request;
+    key?: string;
   }): Promise<Response | undefined> => {
     try {
-      await limiter.consume(getClientIp(request.headers) ?? "unknown");
+      await limiter.consume(key ?? getClientIp(request.headers) ?? "unknown");
       return;
     } catch (rejected) {
       if (!(rejected instanceof RateLimiterRes)) throw rejected;

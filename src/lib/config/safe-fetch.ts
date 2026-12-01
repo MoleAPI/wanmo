@@ -318,7 +318,12 @@ export async function safeFetchRaw(
     body?: string;
     maxBytes?: number;
   } = {},
-): Promise<{ buffer: Buffer; contentType: string | null; status: number }> {
+): Promise<{
+  buffer: Buffer;
+  contentType: string | null;
+  status: number;
+  sessionId: string | null;
+}> {
   const { res, deadline } = await safeFetch(url, opts);
   return {
     buffer: await readBodyWithLimit(
@@ -328,5 +333,6 @@ export async function safeFetchRaw(
     ),
     contentType: res.headers.get("content-type"),
     status: res.status,
+    sessionId: res.headers.get("mcp-session-id"),
   };
 }
