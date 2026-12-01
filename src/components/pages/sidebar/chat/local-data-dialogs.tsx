@@ -37,24 +37,38 @@ export function LocalDataDialogs() {
             <DialogTitle>{t("CHAT.DATA.PRIVACY_TITLE")}</DialogTitle>
             <DialogDescription>{t("CHAT.DATA.PRIVACY_BODY")}</DialogDescription>
           </DialogHeader>
-          <div
-            aria-hidden="true"
-            className="bg-accent text-primary flex items-center justify-center gap-4 border p-5"
-          >
-            <Icon name="monitor" className="size-12" />
-            <div className="border-primary/40 flex items-center gap-2 border-2 border-dashed p-4">
-              <Icon
-                name="file-text"
-                className="size-6 motion-safe:animate-pulse"
-              />
-              <Icon name="arrow-right" className="size-4" />
-              <Icon name="database" className="size-8" />
-              <Icon name="lock" className="size-5" />
-            </div>
-          </div>
+          <ol className="space-y-4">
+            {(["database", "download", "lock"] as const).map((icon, index) => (
+              <li key={icon} className="flex gap-3">
+                <Icon
+                  name={icon}
+                  className="text-primary mt-0.5 size-5 shrink-0"
+                />
+                <span className="text-primary font-semibold">{index + 1}</span>
+                <p className="text-sm leading-relaxed">
+                  {t(
+                    ("CHAT.LIBRARY.PRIVACY_" +
+                      (index + 1)) as "CHAT.LIBRARY.PRIVACY_1",
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
           <div className="border-destructive/40 bg-destructive/5 flex gap-3 border p-4 text-red-700 dark:text-red-300">
-            <Icon name="triangle-alert" className="size-6 shrink-0" />
-            <p>{t("CHAT.DATA.PRIVACY_WARNING")}</p>
+            <Icon name="triangle-alert" className="size-5 shrink-0" />
+            <ol className="space-y-3 text-sm leading-relaxed">
+              {[1, 2, 3].map((index) => (
+                <li key={index} className="flex gap-3">
+                  <span className="font-semibold">{index}</span>
+                  <p>
+                    {t(
+                      ("CHAT.LIBRARY.WARNING_" +
+                        index) as "CHAT.LIBRARY.WARNING_1",
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
