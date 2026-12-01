@@ -15,6 +15,15 @@ const src = readFileSync(
   "utf8",
 );
 const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
+
+test("theme changes paint immediately and disconnect on unmount", () => {
+  expect(src).toContain('attributeFilter: ["class"]');
+  expect(src).toContain("if (!initial) start();");
+  expect(src).toMatch(
+    /tick\(\);\s*lastTick = performance.now\(\);\s*rafId = requestAnimationFrame\(frame\);/,
+  );
+  expect(src).toContain("observer.disconnect();");
+});
 describe("v2.4 §11 rain depth", () => {
   test("three planes: far is dimmer and slower, near is full strength", () => {
     expect(RAIN_DEPTH_LAYERS).toHaveLength(3);
@@ -93,7 +102,7 @@ describe("v2.4 §12 light mode: ribbons, no rain", () => {
   test("the canvas starts nothing until the theme is dark", () => {
     const effect = src.slice(src.indexOf("useEffect(() => {"));
     const guard = effect.indexOf(
-      'if (shellBackdrop(resolvedTheme).kind !== "rain") return;',
+      'if (shellBackdrop(theme).kind !== "rain") return;',
     );
     expect(guard).toBeGreaterThan(-1);
     expect(guard).toBeLessThan(effect.indexOf("canvasRef.current"));

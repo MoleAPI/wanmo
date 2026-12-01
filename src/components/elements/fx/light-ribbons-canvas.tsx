@@ -6,7 +6,6 @@ import {
   type RibbonsBackdrop,
   type ShellBackdropKind,
 } from "@/lib/theme/shell-themes";
-import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 
 /**
@@ -495,446 +494,472 @@ function rgba(color: Rgb, alpha: number): string {
 
 export function LightRibbonsCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const resolvedTheme = useTheme().resolvedTheme;
 
   useEffect(() => {
-    // A mode whose registry backdrop is not ribbons (dark: the rain) never
-    // paints them (the canvas is display:none there, shell-themes.ts), so no
-    // context, loop or listeners until the theme is light again. The cleanup
-    // of the previous run has already cancelled the frame.
-    const backdrop = shellBackdrop(resolvedTheme);
-    if (backdrop.kind !== "ribbons") return;
-    const config: RibbonsBackdrop = backdrop;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const root = document.documentElement;
+    const currentTheme = () =>
+      root.classList.contains("dark") ? "dark" : "light";
+    let theme = currentTheme();
+    let initial = true;
+    const setup = () => {
+      // A mode whose registry backdrop is not ribbons (dark: the rain) never
+      // paints them (the canvas is display:none there, shell-themes.ts), so no
+      // context, loop or listeners until the theme is light again. The cleanup
+      // of the previous run has already cancelled the frame.
+      const backdrop = shellBackdrop(theme);
+      if (backdrop.kind !== "ribbons") return;
+      const config: RibbonsBackdrop = backdrop;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
 
-    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const lowPower = isLowPowerDevice(navigator);
+      const reducedQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      const lowPower = isLowPowerDevice(navigator);
 
-    let width = 0;
-    let height = 0;
-    let maxScroll = 0;
-    let bundles: { shape: BundleShape; strands: number }[] = [];
-    let dust = 0;
-    let rafId = 0;
-    let lastPaint = 0;
-    let offscreen = false;
-    let time = 0;
-    let progress = 0;
-    let targetProgress = 0;
-    let nudge = 0;
-    let targetNudge = 0;
-    let lastScrollY = 0;
-    // No scroll yet: the loop opens in the calm 30 fps state.
-    let lastScrollAt = Number.NEGATIVE_INFINITY;
-    let started = false;
-    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
-    let dprQuery: MediaQueryList | undefined;
-    let pageObserver: ResizeObserver | undefined;
-    let viewObserver: IntersectionObserver | undefined;
-    let compact = false;
-    const crestColour = hexToRgb(config.crest.color);
+      let width = 0;
+      let height = 0;
+      let maxScroll = 0;
+      let bundles: { shape: BundleShape; strands: number }[] = [];
+      let dust = 0;
+      let rafId = 0;
+      let lastPaint = 0;
+      let offscreen = false;
+      let time = 0;
+      let progress = 0;
+      let targetProgress = 0;
+      let nudge = 0;
+      let targetNudge = 0;
+      let lastScrollY = 0;
+      // No scroll yet: the loop opens in the calm 30 fps state.
+      let lastScrollAt = Number.NEGATIVE_INFINITY;
+      let started = false;
+      let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+      let dprQuery: MediaQueryList | undefined;
+      let pageObserver: ResizeObserver | undefined;
+      let viewObserver: IntersectionObserver | undefined;
+      let compact = false;
+      const crestColour = hexToRgb(config.crest.color);
 
-    const silkBridge = (from: Rgb, to: Rgb) =>
-      mixRgb(mixRgb(from, to, 0.5), crestColour, SILK_BRIDGE_LIFT);
+      const silkBridge = (from: Rgb, to: Rgb) =>
+        mixRgb(mixRgb(from, to, 0.5), crestColour, SILK_BRIDGE_LIFT);
 
-    // Reused every frame: the loop allocates nothing but gradient objects.
-    const centreY = new Float32Array(SAMPLES);
-    const halfWidth = new Float32Array(SAMPLES);
-    const us = new Float32Array(SAMPLES);
-    const xs = new Float32Array(SAMPLES);
-    const ys = new Float32Array(SAMPLES);
-    const backYs = new Float32Array(SAMPLES);
+      // Reused every frame: the loop allocates nothing but gradient objects.
+      const centreY = new Float32Array(SAMPLES);
+      const halfWidth = new Float32Array(SAMPLES);
+      const us = new Float32Array(SAMPLES);
+      const xs = new Float32Array(SAMPLES);
+      const ys = new Float32Array(SAMPLES);
+      const backYs = new Float32Array(SAMPLES);
 
-    // Layout is read here only (resize, and when the page grows or shrinks),
-    // never in the scroll handler or the frame.
-    const measurePage = () => {
-      maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      targetProgress = scrollProgress(window.scrollY, maxScroll);
-    };
+      // Layout is read here only (resize, and when the page grows or shrinks),
+      // never in the scroll handler or the frame.
+      const measurePage = () => {
+        maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        targetProgress = scrollProgress(window.scrollY, maxScroll);
+      };
 
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const dpr = effectiveRibbonDpr(window.devicePixelRatio, width);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
+      const resize = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = effectiveRibbonDpr(window.devicePixelRatio, width);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
-      compact = isCompactField(width, lowPower);
-      const count = compact ? config.bundles.compact : config.bundles.desktop;
-      const range = compact ? config.strands.compact : config.strands.desktop;
-      bundles = Array.from({ length: count }, (_, index) => ({
-        shape: bundleShape(index, count),
-        strands: strandBudget(range, index, count),
-      }));
-      dust = compact ? Math.round(config.dust / 2) : config.dust;
-      for (let k = 0; k < SAMPLES; k++) {
-        us[k] = U_START + (U_SPAN * k) / (SAMPLES - 1);
-        xs[k] = (us[k] ?? 0) * width;
-      }
-      measurePage();
-    };
-
-    /** Add a sampled curve to the path as a Catmull-Rom spline in cubic
-     *  Beziers, left to right (`step` 1) or back again (`step` -1). */
-    const traceSamples = (line: Float32Array, step: 1 | -1) => {
-      const last = SAMPLES - 1;
-      const clampIndex = (k: number) => Math.min(Math.max(k, 0), last);
-      for (let i = 0; i < last; i++) {
-        const k = step === 1 ? i : last - i;
-        const next = k + step;
-        const before = clampIndex(k - step);
-        const after = clampIndex(next + step);
-        const x1 = xs[k] ?? 0;
-        const y1 = line[k] ?? 0;
-        const x2 = xs[next] ?? 0;
-        const y2 = line[next] ?? 0;
-        ctx.bezierCurveTo(
-          x1 + (x2 - (xs[before] ?? 0)) / 6,
-          y1 + (y2 - (line[before] ?? 0)) / 6,
-          x2 - ((xs[after] ?? 0) - x1) / 6,
-          y2 - ((line[after] ?? 0) - y1) / 6,
-          x2,
-          y2,
-        );
-      }
-    };
-
-    const strokeSamples = () => {
-      ctx.beginPath();
-      ctx.moveTo(xs[0] ?? 0, ys[0] ?? 0);
-      traceSamples(ys, 1);
-      ctx.stroke();
-    };
-
-    /** Fill the band between the two edges `scale` half-widths either side
-     *  of the centre line. It closes on itself where the ribbon twists. */
-    const fillBand = (scale: number) => {
-      const last = SAMPLES - 1;
-      for (let k = 0; k < SAMPLES; k++) {
-        const reach = scale * (halfWidth[k] ?? 0);
-        ys[k] = (centreY[k] ?? 0) + reach;
-        backYs[k] = (centreY[k] ?? 0) - reach;
-      }
-      ctx.beginPath();
-      ctx.moveTo(xs[0] ?? 0, ys[0] ?? 0);
-      traceSamples(ys, 1);
-      ctx.lineTo(xs[last] ?? 0, backYs[last] ?? 0);
-      traceSamples(backYs, -1);
-      ctx.closePath();
-      ctx.fill();
-    };
-
-    const gradientCache = new Map<
-      string,
-      { key: string; value: CanvasGradient }
-    >();
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      const palette = ribbonPalette(progress, config.checkpoints);
-      const focus = ribbonFocus(progress, config.checkpoints);
-      const [minWidth, maxWidth] = config.strandWidth;
-      const [minAlpha, maxAlpha] = config.strandAlpha;
-      const wander = config.microPhase * height;
-
-      for (let b = 0; b < bundles.length; b++) {
-        const bundle = bundles[b];
-        if (!bundle) continue;
-        const { shape, strands } = bundle;
+        compact = isCompactField(width, lowPower);
+        const count = compact ? config.bundles.compact : config.bundles.desktop;
+        const range = compact ? config.strands.compact : config.strands.desktop;
+        bundles = Array.from({ length: count }, (_, index) => ({
+          shape: bundleShape(index, count),
+          strands: strandBudget(range, index, count),
+        }));
+        dust = compact ? Math.round(config.dust / 2) : config.dust;
         for (let k = 0; k < SAMPLES; k++) {
-          const u = U_START + (U_SPAN * k) / (SAMPLES - 1);
-          centreY[k] =
-            bundleCentre(shape, u, time, focus, config.amplitude) * height;
-          halfWidth[k] =
-            bundleHalfWidth(shape, u, time, config.spread) * height;
+          us[k] = U_START + (U_SPAN * k) / (SAMPLES - 1);
+          xs[k] = (us[k] ?? 0) * width;
         }
+        measurePage();
+      };
 
-        // One gradient along the arc per bundle, shared by the body and the
-        // fibres: transparent ends, the body hue, then the two other hues
-        // of the checkpoint in a band that slides slowly along the ribbon.
-        const [body, mid, tip] = bundleHues(palette, b);
-        const fromX = shape.mirrored
-          ? (xs[SAMPLES - 1] ?? width)
-          : (xs[0] ?? 0);
-        const toX = shape.mirrored ? (xs[0] ?? 0) : (xs[SAMPLES - 1] ?? width);
-        const fromY = centreY[shape.mirrored ? SAMPLES - 1 : 0] ?? 0;
-        const toY = centreY[shape.mirrored ? 0 : SAMPLES - 1] ?? 0;
-        const glint = 0.5 + 0.16 * Math.sin(time * 0.22 + shape.phase);
-        // Reuse colour fields until their endpoints move a quarter pixel or
-        // their highlight moves by 1/4096 of the arc. Geometry stays exact.
-        const gradientKey = JSON.stringify([
-          width,
-          height,
-          body,
-          mid,
-          tip,
-          Math.round(fromY * 4),
-          Math.round(toY * 4),
-          Math.round(glint * 4096),
-        ]);
-        const gradientFor = (layer: string, create: () => CanvasGradient) => {
-          const cached = gradientCache.get(layer);
-          if (cached?.key === gradientKey) return cached.value;
-          const value = create();
-          gradientCache.set(layer, { key: gradientKey, value });
-          return value;
-        };
-        const gradient = gradientFor(`body:${b}`, () => {
-          const gradient = ctx.createLinearGradient(fromX, fromY, toX, toY);
-          // Two hues far apart on the wheel (blue to gold) meet in a dull
-          // grey when mixed straight, so each hand-over passes through a pale
-          // sheen instead: the cloth catches the light where its colour turns.
-          gradient.addColorStop(0, rgba(body, 0));
-          gradient.addColorStop(0.1, rgba(body, 0.9));
-          gradient.addColorStop(glint - 0.24, rgba(body, 1));
-          gradient.addColorStop(glint - 0.17, rgba(silkBridge(body, mid), 1));
-          gradient.addColorStop(glint - 0.1, rgba(mid, 1));
-          gradient.addColorStop(glint, rgba(silkBridge(mid, tip), 1));
-          gradient.addColorStop(glint + 0.1, rgba(tip, 1));
-          gradient.addColorStop(glint + 0.17, rgba(silkBridge(tip, body), 1));
-          gradient.addColorStop(glint + 0.24, rgba(body, 1));
-          gradient.addColorStop(0.9, rgba(body, 0.9));
-          gradient.addColorStop(1, rgba(body, 0));
-          return gradient;
-        });
-
-        // Layer 1, the silk body: nested bands, the stack is the soft edge.
-        ctx.fillStyle = gradient;
-        ctx.globalAlpha = config.halo.alpha;
-        for (const scale of config.halo.scales) fillBand(scale);
-
-        // Layer 2, the fibres.
-        ctx.strokeStyle = gradient;
-        for (let s = 0; s < strands; s++) {
-          const lane = strands > 1 ? (s / (strands - 1)) * 2 - 1 : 0;
-          const seed = ribbonHash(b + 1, s + 1);
-          for (let k = 0; k < SAMPLES; k++) {
-            ys[k] =
-              (centreY[k] ?? 0) +
-              lane * (halfWidth[k] ?? 0) +
-              wander * fiberWander(us[k] ?? 0, seed, time);
-          }
-          const profile = fiberProfile(lane, shape.phase, time);
-          ctx.globalAlpha = minAlpha + (maxAlpha - minAlpha) * profile.alpha;
-          ctx.lineWidth =
-            minWidth +
-            (maxWidth - minWidth) * (0.6 * profile.width + 0.4 * seed);
-          strokeSamples();
+      /** Add a sampled curve to the path as a Catmull-Rom spline in cubic
+       *  Beziers, left to right (`step` 1) or back again (`step` -1). */
+      const traceSamples = (line: Float32Array, step: 1 | -1) => {
+        const last = SAMPLES - 1;
+        const clampIndex = (k: number) => Math.min(Math.max(k, 0), last);
+        for (let i = 0; i < last; i++) {
+          const k = step === 1 ? i : last - i;
+          const next = k + step;
+          const before = clampIndex(k - step);
+          const after = clampIndex(next + step);
+          const x1 = xs[k] ?? 0;
+          const y1 = line[k] ?? 0;
+          const x2 = xs[next] ?? 0;
+          const y2 = line[next] ?? 0;
+          ctx.bezierCurveTo(
+            x1 + (x2 - (xs[before] ?? 0)) / 6,
+            y1 + (y2 - (line[before] ?? 0)) / 6,
+            x2 - ((xs[after] ?? 0) - x1) / 6,
+            y2 - ((line[after] ?? 0) - y1) / 6,
+            x2,
+            y2,
+          );
         }
+      };
 
-        // Layer 3, the specular ridge: a lit window around the glint, a soft
-        // bloom under a crisp line. Near-white and additive, so it brightens
-        // the silk under it and can never darken the page.
-        const lit = gradientFor(`crest:${b}`, () => {
-          const lit = ctx.createLinearGradient(fromX, fromY, toX, toY);
-          lit.addColorStop(0, rgba(crestColour, 0));
-          lit.addColorStop(glint - config.crest.span, rgba(crestColour, 0));
-          lit.addColorStop(glint, rgba(crestColour, 1));
-          lit.addColorStop(glint + config.crest.span, rgba(crestColour, 0));
-          lit.addColorStop(1, rgba(crestColour, 0));
-          return lit;
-        });
-        ctx.strokeStyle = lit;
-        ctx.globalCompositeOperation = "lighter";
-        for (const lane of config.crest.lanes) {
+      const strokeSamples = () => {
+        ctx.beginPath();
+        ctx.moveTo(xs[0] ?? 0, ys[0] ?? 0);
+        traceSamples(ys, 1);
+        ctx.stroke();
+      };
+
+      /** Fill the band between the two edges `scale` half-widths either side
+       *  of the centre line. It closes on itself where the ribbon twists. */
+      const fillBand = (scale: number) => {
+        const last = SAMPLES - 1;
+        for (let k = 0; k < SAMPLES; k++) {
+          const reach = scale * (halfWidth[k] ?? 0);
+          ys[k] = (centreY[k] ?? 0) + reach;
+          backYs[k] = (centreY[k] ?? 0) - reach;
+        }
+        ctx.beginPath();
+        ctx.moveTo(xs[0] ?? 0, ys[0] ?? 0);
+        traceSamples(ys, 1);
+        ctx.lineTo(xs[last] ?? 0, backYs[last] ?? 0);
+        traceSamples(backYs, -1);
+        ctx.closePath();
+        ctx.fill();
+      };
+
+      const gradientCache = new Map<
+        string,
+        { key: string; value: CanvasGradient }
+      >();
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        const palette = ribbonPalette(progress, config.checkpoints);
+        const focus = ribbonFocus(progress, config.checkpoints);
+        const [minWidth, maxWidth] = config.strandWidth;
+        const [minAlpha, maxAlpha] = config.strandAlpha;
+        const wander = config.microPhase * height;
+
+        for (let b = 0; b < bundles.length; b++) {
+          const bundle = bundles[b];
+          if (!bundle) continue;
+          const { shape, strands } = bundle;
           for (let k = 0; k < SAMPLES; k++) {
-            ys[k] = (centreY[k] ?? 0) + lane * (halfWidth[k] ?? 0);
+            const u = U_START + (U_SPAN * k) / (SAMPLES - 1);
+            centreY[k] =
+              bundleCentre(shape, u, time, focus, config.amplitude) * height;
+            halfWidth[k] =
+              bundleHalfWidth(shape, u, time, config.spread) * height;
           }
-          if (!compact) {
-            ctx.globalAlpha = config.crest.alpha * 0.28;
-            ctx.lineWidth = config.crest.width * 4;
+
+          // One gradient along the arc per bundle, shared by the body and the
+          // fibres: transparent ends, the body hue, then the two other hues
+          // of the checkpoint in a band that slides slowly along the ribbon.
+          const [body, mid, tip] = bundleHues(palette, b);
+          const fromX = shape.mirrored
+            ? (xs[SAMPLES - 1] ?? width)
+            : (xs[0] ?? 0);
+          const toX = shape.mirrored
+            ? (xs[0] ?? 0)
+            : (xs[SAMPLES - 1] ?? width);
+          const fromY = centreY[shape.mirrored ? SAMPLES - 1 : 0] ?? 0;
+          const toY = centreY[shape.mirrored ? 0 : SAMPLES - 1] ?? 0;
+          const glint = 0.5 + 0.16 * Math.sin(time * 0.22 + shape.phase);
+          // Reuse colour fields until their endpoints move a quarter pixel or
+          // their highlight moves by 1/4096 of the arc. Geometry stays exact.
+          const gradientKey = JSON.stringify([
+            width,
+            height,
+            body,
+            mid,
+            tip,
+            Math.round(fromY * 4),
+            Math.round(toY * 4),
+            Math.round(glint * 4096),
+          ]);
+          const gradientFor = (layer: string, create: () => CanvasGradient) => {
+            const cached = gradientCache.get(layer);
+            if (cached?.key === gradientKey) return cached.value;
+            const value = create();
+            gradientCache.set(layer, { key: gradientKey, value });
+            return value;
+          };
+          const gradient = gradientFor(`body:${b}`, () => {
+            const gradient = ctx.createLinearGradient(fromX, fromY, toX, toY);
+            // Two hues far apart on the wheel (blue to gold) meet in a dull
+            // grey when mixed straight, so each hand-over passes through a pale
+            // sheen instead: the cloth catches the light where its colour turns.
+            gradient.addColorStop(0, rgba(body, 0));
+            gradient.addColorStop(0.1, rgba(body, 0.9));
+            gradient.addColorStop(glint - 0.24, rgba(body, 1));
+            gradient.addColorStop(glint - 0.17, rgba(silkBridge(body, mid), 1));
+            gradient.addColorStop(glint - 0.1, rgba(mid, 1));
+            gradient.addColorStop(glint, rgba(silkBridge(mid, tip), 1));
+            gradient.addColorStop(glint + 0.1, rgba(tip, 1));
+            gradient.addColorStop(glint + 0.17, rgba(silkBridge(tip, body), 1));
+            gradient.addColorStop(glint + 0.24, rgba(body, 1));
+            gradient.addColorStop(0.9, rgba(body, 0.9));
+            gradient.addColorStop(1, rgba(body, 0));
+            return gradient;
+          });
+
+          // Layer 1, the silk body: nested bands, the stack is the soft edge.
+          ctx.fillStyle = gradient;
+          ctx.globalAlpha = config.halo.alpha;
+          for (const scale of config.halo.scales) fillBand(scale);
+
+          // Layer 2, the fibres.
+          ctx.strokeStyle = gradient;
+          for (let s = 0; s < strands; s++) {
+            const lane = strands > 1 ? (s / (strands - 1)) * 2 - 1 : 0;
+            const seed = ribbonHash(b + 1, s + 1);
+            for (let k = 0; k < SAMPLES; k++) {
+              ys[k] =
+                (centreY[k] ?? 0) +
+                lane * (halfWidth[k] ?? 0) +
+                wander * fiberWander(us[k] ?? 0, seed, time);
+            }
+            const profile = fiberProfile(lane, shape.phase, time);
+            ctx.globalAlpha = minAlpha + (maxAlpha - minAlpha) * profile.alpha;
+            ctx.lineWidth =
+              minWidth +
+              (maxWidth - minWidth) * (0.6 * profile.width + 0.4 * seed);
             strokeSamples();
           }
-          ctx.globalAlpha = config.crest.alpha;
-          ctx.lineWidth = config.crest.width;
-          strokeSamples();
+
+          // Layer 3, the specular ridge: a lit window around the glint, a soft
+          // bloom under a crisp line. Near-white and additive, so it brightens
+          // the silk under it and can never darken the page.
+          const lit = gradientFor(`crest:${b}`, () => {
+            const lit = ctx.createLinearGradient(fromX, fromY, toX, toY);
+            lit.addColorStop(0, rgba(crestColour, 0));
+            lit.addColorStop(glint - config.crest.span, rgba(crestColour, 0));
+            lit.addColorStop(glint, rgba(crestColour, 1));
+            lit.addColorStop(glint + config.crest.span, rgba(crestColour, 0));
+            lit.addColorStop(1, rgba(crestColour, 0));
+            return lit;
+          });
+          ctx.strokeStyle = lit;
+          ctx.globalCompositeOperation = "lighter";
+          for (const lane of config.crest.lanes) {
+            for (let k = 0; k < SAMPLES; k++) {
+              ys[k] = (centreY[k] ?? 0) + lane * (halfWidth[k] ?? 0);
+            }
+            if (!compact) {
+              ctx.globalAlpha = config.crest.alpha * 0.28;
+              ctx.lineWidth = config.crest.width * 4;
+              strokeSamples();
+            }
+            ctx.globalAlpha = config.crest.alpha;
+            ctx.lineWidth = config.crest.width;
+            strokeSamples();
+          }
+          ctx.globalCompositeOperation = "source-over";
         }
-        ctx.globalCompositeOperation = "source-over";
-      }
 
-      // Light dust riding the bundles, a mote every few strands at most.
-      for (let i = 0; i < dust; i++) {
-        const bundle = bundles[i % Math.max(bundles.length, 1)];
-        if (!bundle) continue;
-        const speed = 0.02 + 0.05 * ribbonHash(i + 1, 7);
-        const travelled = ribbonHash(i + 1, 3) + time * speed;
-        const u = U_START + (travelled - Math.floor(travelled)) * U_SPAN;
-        const lane = (ribbonHash(i + 1, 11) * 2 - 1) * 1.5;
-        const x = u * width;
-        const y =
-          (bundleCentre(bundle.shape, u, time, focus, config.amplitude) +
-            lane * bundleHalfWidth(bundle.shape, u, time, config.spread)) *
-          height;
-        const twinkle = 0.5 + 0.5 * Math.sin(time * 1.3 + i * GOLDEN_ANGLE);
-        // Fade in and out at the ends of the run, like the strands do.
-        const edge = Math.min(1, (0.5 - Math.abs(u - 0.5)) * 8);
-        ctx.globalAlpha =
-          Math.max(0, edge) * (minAlpha + (maxAlpha - minAlpha) * twinkle);
-        ctx.fillStyle = rgba(
-          i % 3 === 0 ? palette.specular : palette.highlight,
-          1,
-        );
-        ctx.beginPath();
-        ctx.arc(x, y, 0.6 + 0.8 * ribbonHash(i + 1, 5), 0, TAU);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    };
+        // Light dust riding the bundles, a mote every few strands at most.
+        for (let i = 0; i < dust; i++) {
+          const bundle = bundles[i % Math.max(bundles.length, 1)];
+          if (!bundle) continue;
+          const speed = 0.02 + 0.05 * ribbonHash(i + 1, 7);
+          const travelled = ribbonHash(i + 1, 3) + time * speed;
+          const u = U_START + (travelled - Math.floor(travelled)) * U_SPAN;
+          const lane = (ribbonHash(i + 1, 11) * 2 - 1) * 1.5;
+          const x = u * width;
+          const y =
+            (bundleCentre(bundle.shape, u, time, focus, config.amplitude) +
+              lane * bundleHalfWidth(bundle.shape, u, time, config.spread)) *
+            height;
+          const twinkle = 0.5 + 0.5 * Math.sin(time * 1.3 + i * GOLDEN_ANGLE);
+          // Fade in and out at the ends of the run, like the strands do.
+          const edge = Math.min(1, (0.5 - Math.abs(u - 0.5)) * 8);
+          ctx.globalAlpha =
+            Math.max(0, edge) * (minAlpha + (maxAlpha - minAlpha) * twinkle);
+          ctx.fillStyle = rgba(
+            i % 3 === 0 ? palette.specular : palette.highlight,
+            1,
+          );
+          ctx.beginPath();
+          ctx.arc(x, y, 0.6 + 0.8 * ribbonHash(i + 1, 5), 0, TAU);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      };
 
-    const frame = (now: number) => {
-      rafId = requestAnimationFrame(frame);
-      // Keep the same cadence throughout scrolling.
-      if (!shouldPaintRibbonFrame(now, lastPaint)) return;
-      const dt = Math.min(now - lastPaint, MAX_FRAME_MS);
-      lastPaint = now;
-      const ease = dampFactor(config.damping * 0.9, dt);
-      progress += (targetProgress - progress) * ease;
-      nudge += (targetNudge - nudge) * ease;
-      // The push from a scroll fades back to the calm ambient flow.
-      targetNudge -= targetNudge * ease;
-      time += ((config.speed + nudge) * dt) / 1000;
-      draw();
-    };
-
-    const stop = () => {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    };
-
-    const play = () => {
-      stop();
-      const mode = ribbonRunMode({
-        kind: config.kind,
-        hidden: document.hidden,
-        offscreen,
-        reducedMotion: reducedQuery.matches,
-      });
-      if (mode === "stopped") return;
-      if (mode === "static") {
-        // One still frame for where the page is now, and no loop.
-        progress = targetProgress;
+      const frame = (now: number) => {
+        rafId = requestAnimationFrame(frame);
+        // Keep the same cadence throughout scrolling.
+        if (!shouldPaintRibbonFrame(now, lastPaint)) return;
+        const dt = Math.min(now - lastPaint, MAX_FRAME_MS);
+        lastPaint = now;
+        const ease = dampFactor(config.damping * 0.9, dt);
+        progress += (targetProgress - progress) * ease;
+        nudge += (targetNudge - nudge) * ease;
+        // The push from a scroll fades back to the calm ambient flow.
+        targetNudge -= targetNudge * ease;
+        time += ((config.speed + nudge) * dt) / 1000;
         draw();
-        return;
-      }
-      // Paint now, so the canvas is never empty while it fades in or after
-      // a resize cleared it; the loop takes over on the next frame.
-      draw();
-      lastPaint = performance.now();
-      rafId = requestAnimationFrame(frame);
-    };
+      };
 
-    /** Back in view: restart the loop, unless it runs or motion is reduced
-     *  (that mode already holds its one still frame). */
-    const resume = () => {
-      if (rafId === 0 && !reducedQuery.matches) play();
-    };
+      const stop = () => {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      };
 
-    const rebuild = () => {
-      resize();
-      play();
-    };
-
-    // Passive, and it only stores numbers: the frame eases toward them.
-    const onScroll = () => {
-      const y = window.scrollY;
-      const now = performance.now();
-      const elapsed = now - lastScrollAt;
-      if (elapsed > 0 && elapsed < 250) {
-        targetNudge = scrollNudge(
-          (y - lastScrollY) / elapsed,
-          config.scrollNudge,
-        );
-      }
-      lastScrollY = y;
-      lastScrollAt = now;
-      targetProgress = scrollProgress(y, maxScroll);
-    };
-
-    const onVisibilityChange = () => {
-      if (document.hidden) stop();
-      else resume();
-    };
-
-    // The canvas scrolled or clipped out of view paints for nobody.
-    const onIntersection: IntersectionObserverCallback = (entries) => {
-      const entry = entries[entries.length - 1];
-      if (!entry) return;
-      offscreen = !entry.isIntersecting;
-      if (offscreen) stop();
-      else resume();
-    };
-
-    const onResize = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        // A mobile URL bar collapsing only shortens the viewport: keep the
-        // frame instead of rebuilding on every scroll direction change.
-        if (window.innerWidth === width && window.innerHeight <= height) {
-          measurePage();
+      const play = () => {
+        stop();
+        const mode = ribbonRunMode({
+          kind: config.kind,
+          hidden: document.hidden,
+          offscreen,
+          reducedMotion: reducedQuery.matches,
+        });
+        if (mode === "stopped") return;
+        if (mode === "static") {
+          // One still frame for where the page is now, and no loop.
+          progress = targetProgress;
+          draw();
           return;
         }
+        // Paint now, so the canvas is never empty while it fades in or after
+        // a resize cleared it; the loop takes over on the next frame.
+        draw();
+        lastPaint = performance.now();
+        rafId = requestAnimationFrame(frame);
+      };
+
+      /** Back in view: restart the loop, unless it runs or motion is reduced
+       *  (that mode already holds its one still frame). */
+      const resume = () => {
+        if (rafId === 0 && !reducedQuery.matches) play();
+      };
+
+      const rebuild = () => {
+        resize();
+        play();
+      };
+
+      // Passive, and it only stores numbers: the frame eases toward them.
+      const onScroll = () => {
+        const y = window.scrollY;
+        const now = performance.now();
+        const elapsed = now - lastScrollAt;
+        if (elapsed > 0 && elapsed < 250) {
+          targetNudge = scrollNudge(
+            (y - lastScrollY) / elapsed,
+            config.scrollNudge,
+          );
+        }
+        lastScrollY = y;
+        lastScrollAt = now;
+        targetProgress = scrollProgress(y, maxScroll);
+      };
+
+      const onVisibilityChange = () => {
+        if (document.hidden) stop();
+        else resume();
+      };
+
+      // The canvas scrolled or clipped out of view paints for nobody.
+      const onIntersection: IntersectionObserverCallback = (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        offscreen = !entry.isIntersecting;
+        if (offscreen) stop();
+        else resume();
+      };
+
+      const onResize = () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          // A mobile URL bar collapsing only shortens the viewport: keep the
+          // frame instead of rebuilding on every scroll direction change.
+          if (window.innerWidth === width && window.innerHeight <= height) {
+            measurePage();
+            return;
+          }
+          rebuild();
+        }, 150);
+      };
+
+      const onDprChange = () => {
+        watchDpr();
         rebuild();
-      }, 150);
-    };
+      };
+      const watchDpr = () => {
+        dprQuery?.removeEventListener("change", onDprChange);
+        dprQuery = window.matchMedia(
+          `(resolution: ${window.devicePixelRatio || 1}dppx)`,
+        );
+        dprQuery.addEventListener("change", onDprChange);
+      };
 
-    const onDprChange = () => {
-      watchDpr();
-      rebuild();
-    };
-    const watchDpr = () => {
-      dprQuery?.removeEventListener("change", onDprChange);
-      dprQuery = window.matchMedia(
-        `(resolution: ${window.devicePixelRatio || 1}dppx)`,
-      );
-      dprQuery.addEventListener("change", onDprChange);
-    };
+      const start = () => {
+        started = true;
+        resize();
+        progress = targetProgress;
+        lastScrollY = window.scrollY;
+        play();
+        canvas.dataset.ready = "true";
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onResize);
+        reducedQuery.addEventListener("change", rebuild);
+        watchDpr();
+        if (typeof ResizeObserver === "function") {
+          pageObserver = new ResizeObserver(measurePage);
+          pageObserver.observe(document.body);
+        }
+        if (typeof IntersectionObserver === "function") {
+          viewObserver = new IntersectionObserver(onIntersection);
+          viewObserver.observe(canvas);
+        }
+      };
 
-    const start = () => {
-      started = true;
-      resize();
-      progress = targetProgress;
-      lastScrollY = window.scrollY;
-      play();
-      canvas.dataset.ready = "true";
-      document.addEventListener("visibilitychange", onVisibilityChange);
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onResize);
-      reducedQuery.addEventListener("change", rebuild);
-      watchDpr();
-      if (typeof ResizeObserver === "function") {
-        pageObserver = new ResizeObserver(measurePage);
-        pageObserver.observe(document.body);
-      }
-      if (typeof IntersectionObserver === "function") {
-        viewObserver = new IntersectionObserver(onIntersection);
-        viewObserver.observe(canvas);
-      }
+      // Nothing above has touched the canvas yet: context aside, the set-up
+      // and the first draw wait for an idle main thread.
+      const cancelStart = initial
+        ? scheduleRibbonStart(window, start)
+        : (start(), () => {});
+
+      return () => {
+        if (!started) cancelStart();
+        stop();
+        clearTimeout(resizeTimer);
+        pageObserver?.disconnect();
+        viewObserver?.disconnect();
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onResize);
+        reducedQuery.removeEventListener("change", rebuild);
+        dprQuery?.removeEventListener("change", onDprChange);
+      };
     };
-
-    // Nothing above has touched the canvas yet: context aside, the set-up
-    // and the first draw wait for an idle main thread.
-    const cancelStart = scheduleRibbonStart(window, start);
-
+    let cleanup = setup();
+    initial = false;
+    const observer = new MutationObserver(() => {
+      const nextTheme = currentTheme();
+      if (nextTheme === theme) return;
+      cleanup?.();
+      theme = nextTheme;
+      cleanup = setup();
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
     return () => {
-      if (!started) cancelStart();
-      stop();
-      clearTimeout(resizeTimer);
-      pageObserver?.disconnect();
-      viewObserver?.disconnect();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      reducedQuery.removeEventListener("change", rebuild);
-      dprQuery?.removeEventListener("change", onDprChange);
+      observer.disconnect();
+      cleanup?.();
     };
-  }, [resolvedTheme]);
+  }, []);
 
   return (
     <canvas

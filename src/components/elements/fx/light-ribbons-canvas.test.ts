@@ -387,7 +387,7 @@ describe("v2.6 item 3: when the loop may run", () => {
     expect(guard).toBeGreaterThan(-1);
     expect(guard).toBeLessThan(effect.indexOf("canvasRef.current"));
     expect(guard).toBeLessThan(effect.indexOf("getContext"));
-    expect(effect).toContain("}, [resolvedTheme]);");
+    expect(effect).toContain("}, []);");
     const cleanup = effect.slice(effect.indexOf("return () => {"));
     expect(cleanup).toContain("stop();");
     expect(cleanup).toContain(
@@ -850,9 +850,7 @@ describe("Wave-4 1.1: the first frame waits for an idle main thread", () => {
       effect.indexOf("const start = () => {"),
       effect.indexOf("const cancelStart"),
     );
-    expect(effect).toContain(
-      "const cancelStart = scheduleRibbonStart(window, start);",
-    );
+    expect(effect).toContain("const cancelStart = initial");
     for (const deferred of [
       "resize();",
       "play();",
@@ -864,7 +862,7 @@ describe("Wave-4 1.1: the first frame waits for an idle main thread", () => {
       expect(start).toContain(deferred);
     // Outside start(), the effect body calls none of them.
     const outside = effect.replace(start, "");
-    expect(outside).not.toMatch(/^ {4}(resize|play|draw|rebuild)\(\);/m);
+    expect(outside).not.toMatch(/^ {4,6}(resize|play|draw|rebuild)\(\);/m);
     expect(lazy).toContain("{ ssr: false }");
   });
 
