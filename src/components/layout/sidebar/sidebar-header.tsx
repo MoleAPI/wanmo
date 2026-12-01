@@ -1,5 +1,8 @@
 "use client";
 
+import { AgentRunningBadge } from "../nav/agent-running-badge";
+import { useAtomValue } from "jotai";
+import { chatAgentModeAtom } from "@/store/chat-store";
 import { DocsTabs } from "@/components/layout/docs/docs-tabs";
 import { LoginLink } from "@/components/elements/brand/login-link";
 import { Icon } from "@/components/ui/icon";
@@ -25,6 +28,7 @@ interface SidebarHeaderProps {
 
 export function SidebarHeader(props: SidebarHeaderProps) {
   const t = useTranslations();
+  const agent = useAtomValue(chatAgentModeAtom).on;
   const userDisplay = useUserDisplay();
   const account = userDisplay.user ? (
     <UserDropdown>
@@ -48,8 +52,9 @@ export function SidebarHeader(props: SidebarHeaderProps) {
       <header className="bg-header z-20 flex h-12 shrink-0 items-center gap-2 border-b px-2">
         <SidebarTrigger />
         <span className="min-w-0 flex-1 truncate text-sm font-medium">
-          {t("NAV.CHAT")}
+          {t(agent ? "CHAT.AGENT.TOGGLE" : "NAV.CHAT")}
         </span>
+        <AgentRunningBadge />
         <ChatStudioControls />
         <div className="hidden items-center gap-2 border-x px-2 md:flex">
           <NotifyBell />
@@ -81,6 +86,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
               <DocsSearch />
             </div>
           )}
+          <AgentRunningBadge />
           <NotifyBell />
           <div className="hidden items-center gap-2 md:flex">
             <LanguageToggle />

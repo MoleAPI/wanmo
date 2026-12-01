@@ -1,5 +1,6 @@
 "use client";
 
+import { AgentRunningBadge } from "./agent-running-badge";
 import { BrandLockup } from "@/components/elements/brand/brand";
 import { LoginLink } from "@/components/elements/brand/login-link";
 import { NotifyBell } from "@/components/elements/notify/notify-bell";
@@ -251,6 +252,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
               <Icon name="brand-discord" className="h-5 w-5" />
             </a>
           )}
+          <AgentRunningBadge />
           <NotifyBell />
           <LanguageToggle />
           <ThemeToggle />

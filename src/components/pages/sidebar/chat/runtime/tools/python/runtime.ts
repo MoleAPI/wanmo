@@ -1,5 +1,7 @@
 "use client";
 
+import { ConversationPool } from "./conversation-pool";
+import { readWorkspace, writeWorkspace, deleteWorkspace } from "./workspace";
 import { rec } from "@/lib/utils/base";
 import { frameSrcdoc } from "./frame-source";
 
@@ -18,43 +20,48 @@ export type PythonRun =
 // whole call still has a ceiling.
 const LOAD_CEILING_MS = 180_000;
 
-let frame: HTMLIFrameElement | null = null;
-let frameConv: string | null = null;
-let frameReady: Promise<void> | null = null;
+type SandboxSlot = {
+  frame: HTMLIFrameElement | null;
+  ready: Promise<void> | null;
+  restored: boolean;
+};
 let seq = 0;
-let queue: Promise<unknown> = Promise.resolve();
-
-function teardown() {
-  frame?.remove();
-  frame = null;
-  frameReady = null;
-  frameConv = null;
+const pool = new ConversationPool<SandboxSlot>(
+  () => ({ frame: null, ready: null, restored: false }),
+  teardown,
+);
+function teardown(slot: SandboxSlot) {
+  slot.frame?.remove();
+  slot.frame = null;
+  slot.ready = null;
+  slot.restored = false;
 }
-
-function ensureFrame(convId: string | null): Promise<void> {
-  // Variables and files persist within one chat; another chat starts clean.
-  if (frame && frameConv !== convId) teardown();
-  if (frameReady) return frameReady;
+function ensureFrame(slot: SandboxSlot): Promise<void> {
+  if (slot.ready) return slot.ready;
   const el = document.createElement("iframe");
   // Never allow-same-origin: the code must not reach this origin's cookies or
   // the local chat database.
   el.setAttribute("sandbox", "allow-scripts");
   el.style.display = "none";
   el.srcdoc = frameSrcdoc();
-  frame = el;
-  frameConv = convId;
-  frameReady = new Promise<void>((resolve, reject) => {
+  slot.frame = el;
+  slot.ready = new Promise<void>((resolve, reject) => {
     const onMsg = (e: MessageEvent) => {
       if (e.source !== el.contentWindow) return;
       if (rec(e.data)?.type !== "frame-ready") return;
+      clearTimeout(timer);
       window.removeEventListener("message", onMsg);
       resolve();
     };
     window.addEventListener("message", onMsg);
-    setTimeout(() => reject(new Error("Python sandbox did not start")), 15_000);
+    const timer = setTimeout(() => {
+      window.removeEventListener("message", onMsg);
+      teardown(slot);
+      reject(new Error("Python sandbox did not start"));
+    }, 15_000);
   });
   document.body.appendChild(el);
-  return frameReady;
+  return slot.ready;
 }
 
 function filesOf(v: unknown): PythonFile[] {
@@ -70,14 +77,19 @@ function filesOf(v: unknown): PythonFile[] {
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 
 async function runOnce(
+  slot: SandboxSlot,
   convId: string | null,
   code: string,
   packages: string[],
   timeoutMs: number,
   signal?: AbortSignal,
 ): Promise<PythonRun> {
-  await ensureFrame(convId);
-  const target = frame;
+  if (signal?.aborted) throw new Error("Aborted");
+  await ensureFrame(slot);
+  const restoredFiles =
+    !slot.restored && convId ? await readWorkspace(convId) : [];
+  if (signal?.aborted) throw new Error("Aborted");
+  const target = slot.frame;
   if (!target?.contentWindow)
     throw new Error("Python sandbox is not available");
   const id = ++seq;
@@ -85,7 +97,7 @@ async function runOnce(
     let runTimer: ReturnType<typeof setTimeout> | undefined;
     const fail = (message: string) => {
       cleanup();
-      teardown();
+      teardown(slot);
       reject(new Error(message));
     };
     const ceiling = setTimeout(
@@ -112,21 +124,28 @@ async function runOnce(
       }
       if (m.type !== "done") return;
       cleanup();
-      resolve(
-        m.ok === true
-          ? {
-              ok: true,
-              stdout: str(m.stdout),
-              stderr: str(m.stderr),
-              result: typeof m.result === "string" ? m.result : null,
-              files: filesOf(m.files),
-            }
-          : {
-              ok: false,
-              stdout: str(m.stdout),
-              stderr: str(m.stderr),
-              error: str(m.error),
-            },
+      const persist = convId
+        ? writeWorkspace(convId, filesOf(m.workspace))
+        : Promise.resolve();
+      persist.then(
+        () =>
+          resolve(
+            m.ok === true
+              ? {
+                  ok: true,
+                  stdout: str(m.stdout),
+                  stderr: str(m.stderr),
+                  result: typeof m.result === "string" ? m.result : null,
+                  files: filesOf(m.files),
+                }
+              : {
+                  ok: false,
+                  stdout: str(m.stdout),
+                  stderr: str(m.stderr),
+                  error: str(m.error),
+                },
+          ),
+        reject,
       );
     };
     const cleanup = () => {
@@ -137,11 +156,15 @@ async function runOnce(
     };
     window.addEventListener("message", onMsg);
     signal?.addEventListener("abort", onAbort, { once: true });
-    target.contentWindow?.postMessage({ id, code, packages }, "*");
+    target.contentWindow?.postMessage(
+      { id, code, packages, workspace: restoredFiles },
+      "*",
+    );
+    slot.restored = true;
   });
 }
 
-// One run at a time per tab: the interpreter is single-threaded and shared.
+// Each conversation owns a queue; up to three interpreters can run concurrently.
 export function runPython(
   convId: string | null,
   code: string,
@@ -149,9 +172,11 @@ export function runPython(
   timeoutMs: number,
   signal?: AbortSignal,
 ): Promise<PythonRun> {
-  const next = queue.then(() =>
-    runOnce(convId, code, packages, timeoutMs, signal),
+  return pool.run(convId ?? "draft", (slot) =>
+    runOnce(slot, convId, code, packages, timeoutMs, signal),
   );
-  queue = next.catch(() => undefined);
-  return next;
+}
+export async function deletePythonWorkspace(convId: string) {
+  await pool.remove(convId);
+  await deleteWorkspace(convId);
 }

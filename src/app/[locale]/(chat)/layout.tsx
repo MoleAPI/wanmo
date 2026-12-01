@@ -4,17 +4,13 @@ import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-re
 import { PriceWatch } from "@/components/pages/sidebar/chat/layout/price-watch";
 import { SidebarLayout } from "@/components/layout/sidebar/sidebar-layout";
 import { RpDialogs } from "@/components/pages/sidebar/chat/rp/rp-dialogs";
-import { ChatRuntimeProvider } from "@/components/pages/sidebar/chat/runtime/chat-runtime-provider";
 import { ViewportFixes } from "@/components/pages/sidebar/chat/layout/viewport-fixes";
 import { ConversationList } from "@/components/pages/sidebar/chat/sidebar/conversation-list";
 import { AuthHydration } from "@/components/provider/state/auth-hydration";
-import { ChatStoreProvider } from "@/components/provider/state/chat-store-provider";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
 import { prefetchElysia } from "@/lib/react-query/prefetch";
 import { rpc } from "@/lib/rpc";
-import { getCookieValue } from "@/lib/utils/server";
-import { CHAT_STORE_KEY, type ChatState } from "@/store/chat-store";
 
 import { ChatStudioSplit } from "@/components/pages/sidebar/chat/layout/chat-studio-split";
 import { API_KEY_ENV_VAR } from "@/lib/config/constants";
@@ -33,8 +29,7 @@ type Props = {
 // pricing list stays out of here.
 export default async function ChatLayout(props: Props) {
   const queryClient = getQueryClient();
-  const [chatStoreCookie, { locale }, siteOrigin] = await Promise.all([
-    getCookieValue<ChatState>(CHAT_STORE_KEY),
+  const [{ locale }, siteOrigin] = await Promise.all([
     props.params,
     getRequestSiteOrigin(),
     prefetchElysia(queryClient, queryKeys.pricingCatalog(), () =>
@@ -47,29 +42,25 @@ export default async function ChatLayout(props: Props) {
 
   return (
     <AuthHydration withBestKey>
-      <ChatStoreProvider data={chatStoreCookie}>
-        <ChatRuntimeProvider>
-          <ViewportFixes />
-          <BackupReminder />
-          <PriceWatch />
-          <PullToRefresh />
-          <SidebarLayout
-            before={<AuthRedirectCleanup />}
-            navConfig="chat"
-            chatContent={<ConversationList />}
-          >
-            <ChatStudioSplit
-              locale={studioLocale(locale)}
-              apiUrl={env.apiUrl}
-              siteOrigin={siteOrigin}
-              keyVar={API_KEY_ENV_VAR}
-            >
-              {props.children}
-            </ChatStudioSplit>
-          </SidebarLayout>
-          <RpDialogs />
-        </ChatRuntimeProvider>
-      </ChatStoreProvider>
+      <ViewportFixes />
+      <BackupReminder />
+      <PriceWatch />
+      <PullToRefresh />
+      <SidebarLayout
+        before={<AuthRedirectCleanup />}
+        navConfig="chat"
+        chatContent={<ConversationList />}
+      >
+        <ChatStudioSplit
+          locale={studioLocale(locale)}
+          apiUrl={env.apiUrl}
+          siteOrigin={siteOrigin}
+          keyVar={API_KEY_ENV_VAR}
+        >
+          {props.children}
+        </ChatStudioSplit>
+      </SidebarLayout>
+      <RpDialogs />
     </AuthHydration>
   );
 }

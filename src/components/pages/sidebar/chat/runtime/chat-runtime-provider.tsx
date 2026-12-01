@@ -2,6 +2,11 @@
 /* eslint-disable react-hooks/refs -- assistant-ui calls runtimeHook per render;
    transport/adapter built once in refs, latest-value refs feed async callbacks. */
 
+import { ChatStoreProvider } from "@/components/provider/state/chat-store-provider";
+import type { ChatState } from "@/store/chat-store";
+import { runningTasksAtom } from "@/store/chat-tasks";
+import { extensionsAtom, requestToolApproval } from "../agent/extensions-store";
+import { useAtomValue } from "jotai";
 import { textOf } from "@/lib/ai/chat/pipeline/transforms";
 import { maybeAutoContinue } from "@/components/pages/sidebar/chat/runtime/auto-continue";
 import {
@@ -33,6 +38,7 @@ import { queryKeys } from "@/lib/react-query/keys";
 import { extractErrorDetail, handleError } from "@/lib/utils/client";
 import {
   assistantRuntimeAtom,
+  chatAgentModeAtom,
   chatModelAtom,
   chatStore,
   chatToolsAtom,
@@ -104,7 +110,7 @@ function ChatRuntimeHook() {
   useSettingsSync(remoteId, isMain);
   const remoteIdRef = useRef<string | null>(remoteId ?? null);
   remoteIdRef.current = remoteId ?? null;
-  const getConvId = () => remoteIdRef.current ?? chatStore.get(convIdAtom);
+  const getConvId = () => remoteIdRef.current ?? freshConvId(threadId);
   useEffect(() => {
     logChatDebug("thread.active", {
       threadId,
@@ -258,6 +264,31 @@ function ChatRuntimeHook() {
   });
 
   // useChat stops a chat it owns on unmount, which ends a reply still streaming.
+  const isRunning = chat.status === "submitted" || chat.status === "streaming";
+  const runModeRef = useRef(false);
+  useEffect(() => {
+    if (isRunning) {
+      chatStore.set(runningTasksAtom, (tasks) => ({
+        ...tasks,
+        [threadId]: {
+          convId: remoteId ?? freshConvId(threadId),
+          agent: runModeRef.current,
+        },
+      }));
+    } else {
+      chatStore.set(runningTasksAtom, (tasks) => {
+        const next = { ...tasks };
+        delete next[threadId];
+        return next;
+      });
+    }
+    return () =>
+      chatStore.set(runningTasksAtom, (tasks) => {
+        const next = { ...tasks };
+        delete next[threadId];
+        return next;
+      });
+  }, [isRunning, threadId, remoteId]);
   const statusRef = useRef(chat.status);
   statusRef.current = chat.status;
   useEffect(
@@ -273,6 +304,7 @@ function ChatRuntimeHook() {
   const wrappedChat: typeof chat = {
     ...chat,
     sendMessage: async (...args: Parameters<typeof chat.sendMessage>) => {
+      runModeRef.current = chatStore.get(chatAgentModeAtom).on;
       const hasText = args[0] != null;
       if (hasText && !remoteId) {
         // Seed BEFORE useChat snapshots its state, so the greeting rows exist
@@ -358,13 +390,40 @@ function ChatRuntimeHook() {
   });
 }
 
-export function ChatRuntimeProvider(props: { children: React.ReactNode }) {
+function RuntimeProvider(props: { children: React.ReactNode }) {
+  useAtomValue(extensionsAtom);
   const params = useParams<{ convId?: string }>();
   const queryClient = useQueryClient();
   const t = useTranslations();
   usePendingDrainScheduler();
   useJsPluginLoader();
   const adapterRef = useRef(createThreadListAdapter(queryClient, t));
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development") return;
+    const preview = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ running?: boolean; approval?: boolean }>
+      ).detail;
+      if (detail.running !== undefined)
+        chatStore.set(runningTasksAtom, (tasks) => {
+          const next = { ...tasks };
+          if (detail.running)
+            next.preview = {
+              convId: chatStore.get(convIdAtom) ?? "preview",
+              agent: true,
+            };
+          else delete next.preview;
+          return next;
+        });
+      if (detail.approval)
+        void requestToolApproval(chatStore.get(convIdAtom), "fetch_page", {
+          url: "https://example.com",
+        });
+    };
+    window.addEventListener("chat:preview", preview);
+    return () => window.removeEventListener("chat:preview", preview);
+  }, []);
 
   const runtime = useRemoteThreadListRuntime({
     runtimeHook: ChatRuntimeHook,
@@ -382,5 +441,16 @@ export function ChatRuntimeProvider(props: { children: React.ReactNode }) {
       {props.children}
       <ImagePromptDialogHost />
     </AssistantRuntimeProvider>
+  );
+}
+
+export function ChatRuntimeProvider(props: {
+  children: React.ReactNode;
+  data?: ChatState;
+}) {
+  return (
+    <ChatStoreProvider data={props.data}>
+      <RuntimeProvider>{props.children}</RuntimeProvider>
+    </ChatStoreProvider>
   );
 }

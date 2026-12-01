@@ -1,3 +1,4 @@
+import { CHAT_STORE_KEY, type ChatState } from "@/store/chat-store";
 import { UmamiScript } from "@/components/analytics/umami-script";
 import { AffiliateCapture } from "@/components/pages/auth/affiliate-capture";
 import { AttributionCapture } from "@/components/pages/auth/attribution-capture";
@@ -103,6 +104,7 @@ const SHELL_THEME_CSS = buildShellCss();
 
 export default async function LocaleLayout(props: Props) {
   const params = await props.params;
+  const chatState = await getCookieValue<ChatState>(CHAT_STORE_KEY);
   const rawTheme = await getCookieValue<unknown>(USER_THEME_KEY);
   const userTheme = rawTheme === undefined ? undefined : migrateTheme(rawTheme);
   const themeCss = userTheme ? buildThemeCss(userTheme) : DEFAULT_THEME_CSS;
@@ -134,7 +136,7 @@ export default async function LocaleLayout(props: Props) {
       >
         <JsonLd id="organization-jsonld" data={buildOrganizationSchema()} />
         <JsonLd id="website-jsonld" data={buildWebSiteSchema(params.locale)} />
-        <Providers userTheme={userTheme}>
+        <Providers userTheme={userTheme} chatState={chatState}>
           <Toaster richColors />
           <InteractiveWidgetMeta />
           <SwRegister />
