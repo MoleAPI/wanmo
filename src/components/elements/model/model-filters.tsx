@@ -49,72 +49,78 @@ export function ModelFilters({
   const purposes = PURPOSES[kind].filter(
     (purpose) =>
       models.filter((model) => modelPurposes(model, kind).includes(purpose))
-        .length > 1,
+        .length > 0,
   );
   const button =
     "min-h-10 rounded-lg border px-3 py-2 text-sm aria-pressed:bg-muted";
   return (
     <div className="space-y-3">
-      <div
-        className="flex flex-wrap gap-2"
-        role="group"
-        aria-label={t("MODELS.FILTER.PROVIDERS")}
-      >
-        <button
-          type="button"
-          aria-pressed={!filter.vendors.length}
-          className={button}
-          onClick={() => filter.setVendors([])}
+      {vendors.length > 0 && (
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label={t("MODELS.FILTER.PROVIDERS")}
         >
-          {t("CHAT.FILTER_ALL")}
-        </button>
-        {vendors.map((vendor) => (
           <button
-            key={vendor}
             type="button"
-            aria-pressed={filter.vendors.includes(vendor)}
-            className={`${button} inline-flex items-center gap-2`}
-            onClick={() =>
-              filter.setVendors(filter.vendors.includes(vendor) ? [] : [vendor])
-            }
-          >
-            <VendorIcon vendor={vendor} size={18} color />
-            {vendor}{" "}
-            <span>
-              {models.filter((model) => model.vendor === vendor).length}
-            </span>
-          </button>
-        ))}
-      </div>
-      <div
-        className="flex flex-wrap gap-2"
-        role="group"
-        aria-label={t("MODELS.FILTER.CATEGORIES")}
-      >
-        <button
-          type="button"
-          aria-pressed={!filter.purposes.length}
-          className={button}
-          onClick={() => filter.setPurposes([])}
-        >
-          {t("CHAT.FILTER_ALL")}
-        </button>
-        {purposes.map((purpose) => (
-          <button
-            key={purpose}
-            type="button"
-            aria-pressed={filter.purposes.includes(purpose)}
+            aria-pressed={!filter.vendors.length}
             className={button}
-            onClick={() =>
-              filter.setPurposes(
-                filter.purposes.includes(purpose) ? [] : [purpose],
-              )
-            }
+            onClick={() => filter.setVendors([])}
           >
-            {t(`STUDIO.PURPOSE.${purpose}`)}
+            {t("CHAT.FILTER_ALL")}
           </button>
-        ))}
-      </div>
+          {vendors.map((vendor) => (
+            <button
+              key={vendor}
+              type="button"
+              aria-pressed={filter.vendors.includes(vendor)}
+              className={`${button} inline-flex items-center gap-2`}
+              onClick={() =>
+                filter.setVendors(
+                  filter.vendors.includes(vendor) ? [] : [vendor],
+                )
+              }
+            >
+              <VendorIcon vendor={vendor} size={18} color />
+              {vendor}{" "}
+              <span>
+                {models.filter((model) => model.vendor === vendor).length}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      {purposes.length > 0 && (
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label={t("MODELS.FILTER.CATEGORIES")}
+        >
+          <button
+            type="button"
+            aria-pressed={!filter.purposes.length}
+            className={button}
+            onClick={() => filter.setPurposes([])}
+          >
+            {t("CHAT.FILTER_ALL")}
+          </button>
+          {purposes.map((purpose) => (
+            <button
+              key={purpose}
+              type="button"
+              aria-pressed={filter.purposes.includes(purpose)}
+              className={button}
+              onClick={() =>
+                filter.setPurposes(
+                  filter.purposes.includes(purpose) ? [] : [purpose],
+                )
+              }
+            >
+              {t(`STUDIO.PURPOSE.${purpose}`)}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

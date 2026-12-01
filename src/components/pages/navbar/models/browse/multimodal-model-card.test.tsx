@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import zh from "../../../../../../public/i18n/zh-CN.json";
 import type { PricingCatalogModel } from "@/openapi";
+import { ModelFilters } from "@/components/elements/model/model-filters";
 import { ModelCard } from "@/components/elements/model/model-card";
 
 const model = (over: Partial<PricingCatalogModel>) =>
@@ -61,6 +62,14 @@ describe("shared model card", () => {
     );
     expect(plain).not.toContain(zh.MODELS.MULTIMODAL.TAG_IMAGE_EDIT);
     expect(edit).toContain(zh.MODELS.MULTIMODAL.TAG_IMAGE_EDIT);
+    const endpoint = render(
+      model({ type: "image", supported_endpoint_types: ["image2image"] }),
+    );
+    expect(endpoint).toContain(zh.MODELS.MULTIMODAL.TAG_IMAGE_EDIT);
+    const video = render(
+      model({ type: "video", supported_endpoint_types: ["image2video"] }),
+    );
+    expect(video).toContain(zh.MODELS.MULTIMODAL.TAG_IMAGE_TO_VIDEO);
   });
   test("each interactive link is a sibling, never nested", () => {
     for (const chunk of render(model({})).split("<a ").slice(1))
@@ -69,7 +78,37 @@ describe("shared model card", () => {
 });
 
 test("the crawlable model directory keeps server translations on the server", () => {
-  const source = readFileSync(new URL("../directory/model-directory-section.tsx", import.meta.url), "utf8");
+  const source = readFileSync(
+    new URL("../directory/model-directory-section.tsx", import.meta.url),
+    "utf8",
+  );
   expect(source).toContain('from "next-intl/server"');
   expect(source).not.toContain('"use client"');
+});
+
+test("shared media filters omit empty option rows", () => {
+  const renderFilters = (models: PricingCatalogModel[]) =>
+    renderToStaticMarkup(
+      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+        <ModelFilters
+          models={models}
+          kind="image"
+          filter={{
+            models,
+            vendors: [],
+            purposes: [],
+            setVendors: () => {},
+            setPurposes: () => {},
+          }}
+        />
+      </NextIntlClientProvider>,
+    );
+  expect(renderFilters([])).not.toContain('role="group"');
+  const plain = renderFilters([model({ type: "image" })]);
+  expect(plain).not.toContain(zh.MODELS.FILTER.CATEGORIES);
+  expect(plain).toContain(zh.MODELS.FILTER.PROVIDERS);
+  const known = renderFilters([
+    model({ type: "image", metadata: { categories: ["product"] } }),
+  ]);
+  expect(known).toContain(zh.STUDIO.PURPOSE.product);
 });

@@ -214,6 +214,7 @@ type TaggedModel = {
   model_name: string;
   type: string;
   metadata?: ModelMetadata;
+  supported_endpoint_types?: readonly string[];
 };
 
 function canonicalId(name: string): string {
@@ -235,15 +236,22 @@ export function capabilityTags(model: TaggedModel): CapabilityTag[] {
   if (!modality) return [];
   const id = canonicalId(model.model_name);
   const inputs = model.metadata?.inputModalities ?? [];
+  const endpoints = (model.supported_endpoint_types ?? []).join(" ");
+  const imageInput = inputs.includes("image");
   const tags: CapabilityTag[] = [];
 
   if (modality === "image") {
     tags.push("image-generation");
-    if (inputs.includes("image")) tags.push("image-edit");
+    if (
+      imageInput ||
+      /image2image|image-to-image|image[-_ /]?edit|inpaint/i.test(endpoints)
+    )
+      tags.push("image-edit");
   }
   if (modality === "video") {
     tags.push("video-generation");
-    if (inputs.includes("image")) tags.push("image-to-video");
+    if (imageInput || /image2video|image-to-video|i2v/i.test(endpoints))
+      tags.push("image-to-video");
   }
   if (modality === "audio") {
     if (/transcribe|whisper|(^|[-_.])(stt|asr)([-_.]|$)/.test(id))
