@@ -45,7 +45,7 @@ export function ChatControls() {
   const [pickerOpen, setPickerOpen] = useAtom(chatModelPickerOpenAtom);
   return (
     <div className="flex min-w-0 items-center gap-1.5">
-      <div className="w-36 min-w-0 sm:w-52">
+      <div className="w-36 max-w-60 min-w-0 sm:w-60">
         <ModelSelector
           value={chatModel}
           onChange={chooseChatModel}

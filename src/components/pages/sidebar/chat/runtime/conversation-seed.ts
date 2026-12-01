@@ -23,6 +23,7 @@ import type { ChatUIMessage } from "@/lib/types";
 import type { PricingCatalogData } from "@/openapi";
 import { invalidateAndBroadcast } from "@/lib/react-query/cross-tab-invalidate";
 import { queryKeys } from "@/lib/react-query/keys";
+import { pickDefaultChatModel } from "@/lib/ai/chat/default-model";
 import { pickBestDeal } from "@/lib/ai/chat/best-deal";
 import {
   CHAT_STORE_KEY,
@@ -72,7 +73,7 @@ async function seed(args: SeedArgs): Promise<void> {
     : null;
   if (dealPick) chatStore.set(chatModelAtom, dealPick.model_name);
   let model = chatStore.get(chatModelAtom);
-  if (!model) model = pricing?.first_free_model ?? null;
+  if (!model) model = pickDefaultChatModel(pricing?.models)?.model_name ?? null;
   if (!model) throw new Error(args.noModelsError);
 
   const now = dayjs().toDate();
