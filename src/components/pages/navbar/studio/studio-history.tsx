@@ -95,7 +95,7 @@ export function StudioHistory({
                   : null,
               ]
                 .filter(Boolean)
-                .join(" �� ")}
+                .join(" · ")}
             </p>
             {entry.hasReference && (
               <p className="text-muted-foreground text-xs">

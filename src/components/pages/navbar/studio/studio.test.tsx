@@ -1183,6 +1183,7 @@ describe("design charter (source)", () => {
     expect(files.length).toBeGreaterThanOrEqual(8);
     for (const file of files) {
       const source = readFileSync(file, "utf8");
+      expect(source).not.toContain("\uFFFD");
       expect(source).not.toMatch(/text-\[[0-9.]+(px|rem)\]/);
       expect(source).not.toMatch(
         /matrix-(hud-card|term-bar|kicker|badge|pulse)/,
