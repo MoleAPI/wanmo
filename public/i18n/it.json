@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Impossibile leggere i dati locali. Riprova."
     },
     "LIBRARY": {
-      "TITLE": "Assistenti e istruzioni",
+      "TITLE": "Personaggi e assistenti",
       "INTRO": "Scegli un modello integrato o un elemento locale.",
       "MANAGE": "Gestisci",
       "BUILTIN": "Integrato",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "Importa nella raccolta locale dei personaggi",
       "EXPORT_JSON": "Esporta .json",
       "GENERATE_PROMPT": "Crea una SillyTavern Character Card v2. Restituisci solo un blocco di codice JSON con campi di testo. Non includere script, estensioni o collegamenti. Descrizione del personaggio:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "Genera istruzioni con IA",
+      "GENERATE_PRESET": "Genera un assistente con IA",
       "SAVE_ENABLE": "Salva e attiva",
       "SAVE_ONLY": "Salva solo nella raccolta",
-      "GENERATE_PRESET_PROMPT": "Crea istruzioni dalla descrizione seguente. Restituisci un solo blocco di codice JSON wanmo_preset_v1, versione 1.0. name è obbligatorio; description, mainPrompt e i campi di campionamento seguenti sono facoltativi. Usa solo questi campi, senza script, estensioni o collegamenti.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "Crea una configurazione per un assistente dalla descrizione seguente. Restituisci un solo blocco di codice JSON wanmo_preset_v1, versione 1.0. name è obbligatorio; description, mainPrompt e i campi di campionamento seguenti sono facoltativi. Usa solo questi campi, senza script, estensioni o collegamenti.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Strumenti ed estensioni",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} sta giocando il suo turno..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Assistenti",
+    "CHARACTERS_TITLE": "Personaggi",
     "CHARACTERS_NEW": "Nuovo personaggio",
     "CHARACTERS_IMPORT": "Importa scheda personaggio",
     "CHARACTERS_EXPORT": "Esporta carta",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "User",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "System",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Ruolo usato quando si inietta nell'array di messaggi. Ricade automaticamente su 'user' su provider che rifiutano messaggi di sistema a metà conversazione (es. Gemini).",
-    "PRESETS_TITLE": "Istruzioni",
+    "PRESETS_TITLE": "Assistenti",
     "PRESETS_NEW": "Nuovo preset",
     "PRESETS_IMPORT": "Importa preimpostazione",
     "PRESETS_EXPORT": "Esporta preset",

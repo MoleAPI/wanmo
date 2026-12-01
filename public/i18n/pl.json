@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Nie można odczytać danych lokalnych. Spróbuj ponownie."
     },
     "LIBRARY": {
-      "TITLE": "Asystenci i polecenia",
+      "TITLE": "Postacie i asystenci",
       "INTRO": "Wybierz szablon wbudowany lub lokalny.",
       "MANAGE": "Zarządzaj",
       "BUILTIN": "Wbudowane",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "Importuj do lokalnej biblioteki postaci",
       "EXPORT_JSON": "Eksportuj .json",
       "GENERATE_PROMPT": "Utwórz SillyTavern Character Card v2. Zwróć tylko blok kodu JSON z polami tekstowymi. Bez skryptów, rozszerzeń i odnośników. Opis postaci:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "Generuj polecenie z AI",
+      "GENERATE_PRESET": "Generuj asystenta z AI",
       "SAVE_ENABLE": "Zapisz i włącz",
       "SAVE_ONLY": "Zapisz tylko w bibliotece",
-      "GENERATE_PRESET_PROMPT": "Utwórz polecenie na podstawie opisu poniżej. Zwróć tylko jeden blok kodu JSON wanmo_preset_v1 w wersji 1.0. name jest wymagane; description, mainPrompt i poniższe parametry próbkowania są opcjonalne. Używaj tylko tych pól, bez skryptów, rozszerzeń i linków.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "Utwórz konfigurację asystenta na podstawie opisu poniżej. Zwróć tylko jeden blok kodu JSON wanmo_preset_v1 w wersji 1.0. name jest wymagane; description, mainPrompt i poniższe parametry próbkowania są opcjonalne. Używaj tylko tych pól, bez skryptów, rozszerzeń i linków.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Narzędzia i rozszerzenia",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} wykonuje swoją turę..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Asystenci",
+    "CHARACTERS_TITLE": "Postacie",
     "CHARACTERS_NEW": "Nowa postać",
     "CHARACTERS_IMPORT": "Importuj kartę postaci",
     "CHARACTERS_EXPORT": "Eksportuj kartę",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "Użytkownik",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "System",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Rola używana przy wstrzykiwaniu do tablicy wiadomości. Automatycznie wraca do 'user' u dostawców, którzy odrzucają wiadomości systemowe w środku rozmowy (np. Gemini).",
-    "PRESETS_TITLE": "Polecenia",
+    "PRESETS_TITLE": "Asystenci",
     "PRESETS_NEW": "Nowy preset",
     "PRESETS_IMPORT": "Importuj ustawienia wstępne",
     "PRESETS_EXPORT": "Eksportuj preset",

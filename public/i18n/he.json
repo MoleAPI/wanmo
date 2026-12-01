@@ -5209,7 +5209,7 @@
       "READ_FAILED": "לא ניתן לקרוא נתונים מקומיים. יש לנסות שוב."
     },
     "LIBRARY": {
-      "TITLE": "עוזרים והנחיות",
+      "TITLE": "דמויות ועוזרים",
       "INTRO": "בחרו תבנית מובנית או פריט מקומי.",
       "MANAGE": "ניהול",
       "BUILTIN": "מובנה",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "ייבוא לספריית הדמויות המקומית",
       "EXPORT_JSON": "ייצוא .json",
       "GENERATE_PROMPT": "צור SillyTavern Character Card v2. החזר רק בלוק קוד JSON עם שדות טקסט. אל תכלול סקריפטים, הרחבות או קישורים. תיאור הדמות:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "יצירת הנחיות באמצעות AI",
+      "GENERATE_PRESET": "יצירת עוזר באמצעות בינה מלאכותית",
       "SAVE_ENABLE": "שמירה והפעלה",
       "SAVE_ONLY": "שמירה בספרייה בלבד",
-      "GENERATE_PRESET_PROMPT": "צור הנחיות לפי התיאור שלהלן. החזר בלוק קוד JSON אחד בלבד בתבנית wanmo_preset_v1 גרסה 1.0. השדה name נדרש; description, mainPrompt ושדות הדגימה שלהלן הם רשות. השתמש רק בשדות האלה, ללא סקריפטים, הרחבות או קישורים.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "צור הגדרות לעוזר לפי התיאור שלהלן. החזר בלוק קוד JSON אחד בלבד בתבנית wanmo_preset_v1 גרסה 1.0. השדה name נדרש; description, mainPrompt ושדות הדגימה שלהלן הם רשות. השתמש רק בשדות האלה, ללא סקריפטים, הרחבות או קישורים.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "כלים ותוספים",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} משחק את התור..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "עוזרים",
+    "CHARACTERS_TITLE": "דמויות",
     "CHARACTERS_NEW": "דמות חדשה",
     "CHARACTERS_IMPORT": "ייבוא כרטיס דמות",
     "CHARACTERS_EXPORT": "ייצוא כרטיס",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "משתמש",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "מערכת",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Role שמשמש בהזרקה למערך ההודעות. נופל אוטומטית ל-'user' על ספקים שדוחים הודעות מערכת באמצע שיחה (לדוגמה Gemini).",
-    "PRESETS_TITLE": "הנחיות",
+    "PRESETS_TITLE": "עוזרים",
     "PRESETS_NEW": "Preset חדש",
     "PRESETS_IMPORT": "ייבוא הגדרה מוכנה",
     "PRESETS_EXPORT": "ייצוא preset",

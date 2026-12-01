@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Data lokal tidak dapat dibaca. Coba lagi."
     },
     "LIBRARY": {
-      "TITLE": "Asisten dan instruksi",
+      "TITLE": "Karakter dan asisten",
       "INTRO": "Pilih templat bawaan atau item lokal.",
       "MANAGE": "Kelola",
       "BUILTIN": "Bawaan",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "Impor ke pustaka karakter lokal",
       "EXPORT_JSON": "Ekspor .json",
       "GENERATE_PROMPT": "Buat SillyTavern Character Card v2. Kembalikan hanya blok kode JSON dengan bidang teks. Jangan sertakan skrip, ekstensi, atau tautan. Deskripsi karakter:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "Buat instruksi dengan AI",
+      "GENERATE_PRESET": "Buat asisten dengan AI",
       "SAVE_ENABLE": "Simpan dan aktifkan",
       "SAVE_ONLY": "Simpan ke pustaka saja",
-      "GENERATE_PRESET_PROMPT": "Buat instruksi berdasarkan deskripsi berikut. Keluarkan hanya satu blok kode JSON wanmo_preset_v1 versi 1.0. name wajib diisi; description, mainPrompt dan kolom sampling berikut bersifat opsional. Gunakan hanya kolom ini, tanpa skrip, ekstensi, atau tautan.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "Buat konfigurasi asisten berdasarkan deskripsi berikut. Keluarkan hanya satu blok kode JSON wanmo_preset_v1 versi 1.0. name wajib diisi; description, mainPrompt dan kolom sampling berikut bersifat opsional. Gunakan hanya kolom ini, tanpa skrip, ekstensi, atau tautan.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Alat dan ekstensi",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} sedang mengambil giliran..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Asisten",
+    "CHARACTERS_TITLE": "Karakter",
     "CHARACTERS_NEW": "Karakter baru",
     "CHARACTERS_IMPORT": "Impor kartu karakter",
     "CHARACTERS_EXPORT": "Ekspor kartu",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "User",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "System",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Peran yang digunakan saat menyuntikkan ke dalam array pesan. Otomatis kembali ke 'user' pada penyedia yang menolak pesan sistem di tengah sohbet (mis. Gemini).",
-    "PRESETS_TITLE": "Instruksi",
+    "PRESETS_TITLE": "Asisten",
     "PRESETS_NEW": "Preset baru",
     "PRESETS_IMPORT": "Impor prasetel",
     "PRESETS_EXPORT": "Ekspor preset",

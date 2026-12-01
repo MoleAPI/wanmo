@@ -5209,7 +5209,7 @@
       "READ_FAILED": "無法讀取本機資料，請稍後再試。"
     },
     "LIBRARY": {
-      "TITLE": "助手與提示詞",
+      "TITLE": "角色與助手",
       "INTRO": "選擇內建範本或本機自訂內容。",
       "MANAGE": "管理",
       "BUILTIN": "內建",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "一鍵匯入本機角色庫",
       "EXPORT_JSON": "匯出 .json",
       "GENERATE_PROMPT": "請根據下方描述產生 SillyTavern Character Card v2。只回傳 JSON 程式碼區塊，欄位使用字串。不要包含指令碼、擴充功能或連結。角色描述：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "AI 生成提示詞",
+      "GENERATE_PRESET": "AI 生成助手",
       "SAVE_ENABLE": "儲存並啟用",
       "SAVE_ONLY": "僅儲存到資料庫",
-      "GENERATE_PRESET_PROMPT": "根據下方需求產生提示詞。只輸出一個 wanmo_preset_v1、版本 1.0 的 JSON 程式碼區塊。必須包含 name，可選 description、mainPrompt 與下列取樣欄位。只能使用這些欄位，不含指令碼、擴充功能或連結。\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "請根據以下描述生成一個助手配置。只輸出一個 wanmo_preset_v1、版本 1.0 的 JSON 程式碼區塊。必須包含 name，可選 description、mainPrompt 與下列取樣欄位。只能使用這些欄位，不含指令碼、擴充功能或連結。\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "工具與擴充",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} 正在進行回合……"
   },
   "RP": {
-    "CHARACTERS_TITLE": "助手",
+    "CHARACTERS_TITLE": "角色",
     "CHARACTERS_NEW": "新增角色",
     "CHARACTERS_IMPORT": "匯入角色卡",
     "CHARACTERS_EXPORT": "匯出角色卡",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "使用者",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "系統",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "注入訊息陣列時使用的角色。對於不接受對話中系統訊息的供應商（例如 Gemini），自動回退為「使用者」。",
-    "PRESETS_TITLE": "提示詞",
+    "PRESETS_TITLE": "助手",
     "PRESETS_NEW": "新增預設",
     "PRESETS_IMPORT": "匯入預設",
     "PRESETS_EXPORT": "匯出預設",

@@ -5209,7 +5209,7 @@
       "READ_FAILED": "无法读取本地数据，请稍后重试。"
     },
     "LIBRARY": {
-      "TITLE": "助手与提示词",
+      "TITLE": "角色与助手",
       "INTRO": "选择内置模板或本地自定义内容。",
       "MANAGE": "管理",
       "BUILTIN": "内置",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "一键导入到本地角色库",
       "EXPORT_JSON": "导出 .json",
       "GENERATE_PROMPT": "请根据下方描述生成 SillyTavern Character Card v2。只返回 JSON 代码块，字段使用字符串。不要包含脚本、扩展或链接。角色描述：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "AI 生成提示词",
+      "GENERATE_PRESET": "AI 生成助手",
       "SAVE_ENABLE": "保存并启用",
       "SAVE_ONLY": "仅保存到库",
-      "GENERATE_PRESET_PROMPT": "根据下面的需求生成提示词。只输出一个 wanmo_preset_v1、版本 1.0 的 JSON 代码块。必须包含 name，可选 description、mainPrompt 和下列采样字段。只能使用这些字段，不含脚本、扩展或链接。\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "请根据以下描述生成一个助手配置。只输出一个 wanmo_preset_v1、版本 1.0 的 JSON 代码块。必须包含 name，可选 description、mainPrompt 和下列采样字段。只能使用这些字段，不含脚本、扩展或链接。\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "工具与扩展",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} 正在进行回合……"
   },
   "RP": {
-    "CHARACTERS_TITLE": "助手",
+    "CHARACTERS_TITLE": "角色",
     "CHARACTERS_NEW": "新建角色",
     "CHARACTERS_IMPORT": "导入角色卡",
     "CHARACTERS_EXPORT": "导出角色卡",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "用户",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "系统",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "注入消息数组时使用的角色。对于不接受会话中系统消息的提供商（如 Gemini），自动回退为「用户」。",
-    "PRESETS_TITLE": "提示词",
+    "PRESETS_TITLE": "助手",
     "PRESETS_NEW": "新建预设",
     "PRESETS_IMPORT": "导入预设",
     "PRESETS_EXPORT": "导出预设",

@@ -5209,7 +5209,7 @@
       "READ_FAILED": "로컬 데이터를 읽을 수 없습니다. 다시 시도하세요."
     },
     "LIBRARY": {
-      "TITLE": "어시스턴트 및 프롬프트",
+      "TITLE": "캐릭터 및 어시스턴트",
       "INTRO": "기본 템플릿이나 로컬 사용자 항목을 선택하세요.",
       "MANAGE": "관리",
       "BUILTIN": "기본 제공",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "로컬 캐릭터 라이브러리로 가져오기",
       "EXPORT_JSON": ".json 내보내기",
       "GENERATE_PROMPT": "SillyTavern Character Card v2를 생성하세요. 문자열 필드를 포함하는 JSON 코드 블록만 반환하세요. 스크립트, 확장 기능, 링크는 포함하지 마세요. 캐릭터 설명:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "AI로 프롬프트 생성",
+      "GENERATE_PRESET": "AI로 어시스턴트 생성",
       "SAVE_ENABLE": "저장 후 활성화",
       "SAVE_ONLY": "라이브러리에만 저장",
-      "GENERATE_PRESET_PROMPT": "아래 요구 사항에 따라 프롬프트를 만드세요. wanmo_preset_v1 버전 1.0 JSON 코드 블록 하나만 출력하세요. name은 필수이며 description, mainPrompt 및 아래 샘플링 필드는 선택 사항입니다. 이 필드만 사용하고 스크립트, 확장 기능, 링크는 포함하지 마세요.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "아래 요구 사항에 따라 어시스턴트 설정을 만드세요. wanmo_preset_v1 버전 1.0 JSON 코드 블록 하나만 출력하세요. name은 필수이며 description, mainPrompt 및 아래 샘플링 필드는 선택 사항입니다. 이 필드만 사용하고 스크립트, 확장 기능, 링크는 포함하지 마세요.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "도구 및 확장",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name}님이 차례를 진행 중입니다..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "어시스턴트",
+    "CHARACTERS_TITLE": "캐릭터",
     "CHARACTERS_NEW": "새 캐릭터",
     "CHARACTERS_IMPORT": "캐릭터 카드 가져오기",
     "CHARACTERS_EXPORT": "카드 내보내기",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "사용자",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "시스템",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "메시지 배열에 주입할 때 사용되는 역할. 대화 중간 시스템 메시지를 거부하는 공급자 (예: Gemini)에서는 자동으로 'user'로 폴백됩니다.",
-    "PRESETS_TITLE": "프롬프트",
+    "PRESETS_TITLE": "어시스턴트",
     "PRESETS_NEW": "새 프리셋",
     "PRESETS_IMPORT": "프리셋 가져오기",
     "PRESETS_EXPORT": "프리셋 내보내기",

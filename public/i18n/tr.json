@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Yerel veriler okunamıyor. Yeniden deneyin."
     },
     "LIBRARY": {
-      "TITLE": "Asistanlar ve istemler",
+      "TITLE": "Karakterler ve asistanlar",
       "INTRO": "Yerleşik şablon veya yerel öğe seçin.",
       "MANAGE": "Yönet",
       "BUILTIN": "Yerleşik",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "Yerel karakter kitaplığına aktar",
       "EXPORT_JSON": ".json dışa aktar",
       "GENERATE_PROMPT": "Bir SillyTavern Character Card v2 oluştur. Yalnızca metin alanları içeren JSON kod bloğu döndür. Betik, uzantı veya bağlantı ekleme. Karakter açıklaması:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "Yapay zekâ ile istem oluştur",
+      "GENERATE_PRESET": "Yapay zekâ ile asistan oluştur",
       "SAVE_ENABLE": "Kaydet ve etkinleştir",
       "SAVE_ONLY": "Yalnızca kitaplığa kaydet",
-      "GENERATE_PRESET_PROMPT": "Aşağıdaki açıklamadan bir istem oluştur. Yalnızca wanmo_preset_v1 sürüm 1.0 biçiminde tek bir JSON kod bloğu döndür. name zorunludur; description, mainPrompt ve aşağıdaki örnekleme alanları isteğe bağlıdır. Yalnızca bu alanları kullan; betik, uzantı veya bağlantı ekleme.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "Aşağıdaki açıklamadan bir asistan yapılandırması oluştur. Yalnızca wanmo_preset_v1 sürüm 1.0 biçiminde tek bir JSON kod bloğu döndür. name zorunludur; description, mainPrompt ve aşağıdaki örnekleme alanları isteğe bağlıdır. Yalnızca bu alanları kullan; betik, uzantı veya bağlantı ekleme.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Araçlar ve uzantılar",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} sırasını oynuyor..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Asistanlar",
+    "CHARACTERS_TITLE": "Karakterler",
     "CHARACTERS_NEW": "Yeni karakter",
     "CHARACTERS_IMPORT": "Karakter kartını içe aktar",
     "CHARACTERS_EXPORT": "Kart dışa aktar",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "User",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "System",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Mesaj dizisine enjekte ederken kullanılan rol. Sohbet ortası system mesajlarını reddeden sağlayıcılarda (ör. Gemini) otomatik olarak 'user'a geri döner.",
-    "PRESETS_TITLE": "İstemler",
+    "PRESETS_TITLE": "Asistanlar",
     "PRESETS_NEW": "Yeni preset",
     "PRESETS_IMPORT": "Ön ayarı içe aktar",
     "PRESETS_EXPORT": "Preset dışa aktar",

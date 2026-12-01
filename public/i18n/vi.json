@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Không thể đọc dữ liệu cục bộ. Hãy thử lại."
     },
     "LIBRARY": {
-      "TITLE": "Trợ lý và lời nhắc",
+      "TITLE": "Nhân vật và trợ lý",
       "INTRO": "Chọn mẫu có sẵn hoặc mục tùy chỉnh cục bộ.",
       "MANAGE": "Quản lý",
       "BUILTIN": "Có sẵn",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "Nhập vào thư viện nhân vật cục bộ",
       "EXPORT_JSON": "Xuất .json",
       "GENERATE_PROMPT": "Tạo SillyTavern Character Card v2. Chỉ trả về khối mã JSON với các trường chuỗi. Không chứa tập lệnh, tiện ích mở rộng hoặc liên kết. Mô tả nhân vật:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "Tạo lời nhắc bằng AI",
+      "GENERATE_PRESET": "Tạo trợ lý bằng AI",
       "SAVE_ENABLE": "Lưu và bật",
       "SAVE_ONLY": "Chỉ lưu vào thư viện",
-      "GENERATE_PRESET_PROMPT": "Tạo lời nhắc theo mô tả bên dưới. Chỉ xuất một khối mã JSON wanmo_preset_v1 phiên bản 1.0. name là bắt buộc; description, mainPrompt và các trường lấy mẫu bên dưới là tùy chọn. Chỉ dùng các trường này, không có tập lệnh, tiện ích mở rộng hay liên kết.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "Tạo cấu hình trợ lý theo mô tả bên dưới. Chỉ xuất một khối mã JSON wanmo_preset_v1 phiên bản 1.0. name là bắt buộc; description, mainPrompt và các trường lấy mẫu bên dưới là tùy chọn. Chỉ dùng các trường này, không có tập lệnh, tiện ích mở rộng hay liên kết.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Công cụ và tiện ích",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} đang đến lượt..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Trợ lý",
+    "CHARACTERS_TITLE": "Nhân vật",
     "CHARACTERS_NEW": "Nhân vật mới",
     "CHARACTERS_IMPORT": "Nhập thẻ nhân vật",
     "CHARACTERS_EXPORT": "Xuất thẻ",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "Người dùng",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "Hệ thống",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Vai trò khi chèn vào mảng tin nhắn. Tự động chuyển về 'Người dùng' với nhà cung cấp không nhận tin nhắn hệ thống giữa hội thoại (ví dụ: Gemini).",
-    "PRESETS_TITLE": "Lời nhắc",
+    "PRESETS_TITLE": "Trợ lý",
     "PRESETS_NEW": "Preset mới",
     "PRESETS_IMPORT": "Nhập thiết lập sẵn",
     "PRESETS_EXPORT": "Xuất preset",

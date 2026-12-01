@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Не удалось прочитать локальные данные. Повторите попытку."
     },
     "LIBRARY": {
-      "TITLE": "Помощники и промпты",
+      "TITLE": "Персонажи и помощники",
       "INTRO": "Выберите встроенный шаблон или локальный элемент.",
       "MANAGE": "Управление",
       "BUILTIN": "Встроено",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "Импортировать в локальную библиотеку персонажей",
       "EXPORT_JSON": "Экспорт .json",
       "GENERATE_PROMPT": "Создай SillyTavern Character Card v2. Верни только блок кода JSON со строковыми полями. Без скриптов, расширений и ссылок. Описание персонажа:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "Создать промпт с ИИ",
+      "GENERATE_PRESET": "Создать помощника с ИИ",
       "SAVE_ENABLE": "Сохранить и включить",
       "SAVE_ONLY": "Только сохранить в библиотеку",
-      "GENERATE_PRESET_PROMPT": "Создай промпт по описанию ниже. Выведи только один блок кода JSON wanmo_preset_v1 версии 1.0. Поле name обязательно; description, mainPrompt и перечисленные ниже параметры генерации необязательны. Используй только эти поля, без скриптов, расширений и ссылок.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "Создай конфигурацию помощника по описанию ниже. Выведи только один блок кода JSON wanmo_preset_v1 версии 1.0. Поле name обязательно; description, mainPrompt и перечисленные ниже параметры генерации необязательны. Используй только эти поля, без скриптов, расширений и ссылок.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Инструменты и расширения",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name} делает ход..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Помощники",
+    "CHARACTERS_TITLE": "Персонажи",
     "CHARACTERS_NEW": "Новый персонаж",
     "CHARACTERS_IMPORT": "Импортировать карточку персонажа",
     "CHARACTERS_EXPORT": "Экспорт карточки",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "Пользователь",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "Система",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Роль при вставке в массив сообщений. Автоматически возвращается к 'Пользователь' для провайдеров, не принимающих системные сообщения в середине диалога (например, Gemini).",
-    "PRESETS_TITLE": "Промпты",
+    "PRESETS_TITLE": "Помощники",
     "PRESETS_NEW": "Новый пресет",
     "PRESETS_IMPORT": "Импортировать пресет",
     "PRESETS_EXPORT": "Экспорт пресета",

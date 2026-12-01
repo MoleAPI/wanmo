@@ -5209,7 +5209,7 @@
       "READ_FAILED": "ローカルデータを読めません。再試行してください。"
     },
     "LIBRARY": {
-      "TITLE": "アシスタントとプロンプト",
+      "TITLE": "キャラクターとアシスタント",
       "INTRO": "組み込みテンプレートまたはローカル項目を選択。",
       "MANAGE": "管理",
       "BUILTIN": "組み込み",
@@ -5250,10 +5250,10 @@
       "IMPORT_GENERATED": "ローカルのキャラクターライブラリに取り込む",
       "EXPORT_JSON": ".json を書き出す",
       "GENERATE_PROMPT": "SillyTavern Character Card v2 を生成してください。文字列フィールドの JSON コードブロックのみを返してください。スクリプト、拡張機能、リンクは含めないでください。キャラクターの説明：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
-      "GENERATE_PRESET": "AIでプロンプトを生成",
+      "GENERATE_PRESET": "AIでアシスタントを生成",
       "SAVE_ENABLE": "保存して有効化",
       "SAVE_ONLY": "ライブラリに保存のみ",
-      "GENERATE_PRESET_PROMPT": "以下の要望からプロンプトを作成してください。wanmo_preset_v1、バージョン1.0のJSONコードブロックを1つだけ出力してください。nameは必須、description、mainPromptと以下のサンプリング項目は任意です。これらの項目のみを使い、スクリプト、拡張機能、リンクは含めないでください。\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
+      "GENERATE_PRESET_PROMPT": "以下の要望からアシスタントの設定を作成してください。wanmo_preset_v1、バージョン1.0のJSONコードブロックを1つだけ出力してください。nameは必須、description、mainPromptと以下のサンプリング項目は任意です。これらの項目のみを使い、スクリプト、拡張機能、リンクは含めないでください。\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "ツールと拡張機能",
@@ -5320,7 +5320,7 @@
     "TURN_WRITING": "{name}がターンを進めています..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "アシスタント",
+    "CHARACTERS_TITLE": "キャラクター",
     "CHARACTERS_NEW": "新しいキャラクター",
     "CHARACTERS_IMPORT": "キャラクターカードをインポート",
     "CHARACTERS_EXPORT": "カードをエクスポート",
@@ -5418,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "ユーザー",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "システム",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "メッセージ配列に挿入する際のロール。会話中のシステムメッセージを拒否するプロバイダ（Gemini等）では自動的に「ユーザー」にフォールバック。",
-    "PRESETS_TITLE": "プロンプト",
+    "PRESETS_TITLE": "アシスタント",
     "PRESETS_NEW": "新しいプリセット",
     "PRESETS_IMPORT": "プリセットをインポート",
     "PRESETS_EXPORT": "プリセットをエクスポート",

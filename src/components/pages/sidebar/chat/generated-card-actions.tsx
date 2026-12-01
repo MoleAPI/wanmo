@@ -5,6 +5,7 @@ import { useCreateCharacterMutation } from "@/hooks/ai/rp/characters";
 import { useCreatePresetMutation } from "@/hooks/ai/rp/presets";
 import {
   useChatBindingsQuery,
+  useChatSettingsQuery,
   useUpdateChatBindingsMutation,
   useUpdateChatSettingsMutation,
 } from "@/hooks/ai/rp/conversations";
@@ -35,25 +36,35 @@ function CardActions({
   const convId = useAuiState((s) => s.threadListItem?.remoteId);
   const bindings = useChatBindingsQuery(convId ?? undefined);
   const store = useStore();
-  const [, setLoadout] = useAtom(chatLoadoutAtom);
+  const [loadout, setLoadout] = useAtom(chatLoadoutAtom);
+  const settings = useChatSettingsQuery(convId ?? undefined);
   const [, setBuiltins] = useAtom(builtinLoadoutsAtom);
-  const savedId = useRef<string | null>(null);
+  const [savedId, setSavedId] = useState<string | null>(null);
   const busy = useRef(false);
   const [pending, setPending] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const active =
+    !!savedId &&
+    (card.kind === "character"
+      ? convId
+        ? !!bindings.data?.characters.some(
+            (item) => item.characterId === savedId && item.isActive,
+          )
+        : loadout.characterIds.includes(savedId)
+      : (convId ? settings.data?.presetId : loadout.presetId) === savedId);
   const save = async (enable: boolean) => {
     if (busy.current) return;
     busy.current = true;
     setPending(true);
     try {
-      if (!savedId.current) {
+      let id = savedId;
+      if (!id) {
         const create =
           card.kind === "character" ? createCharacter : createPreset;
-        savedId.current = (await create.mutateAsync({ body: card.body })).id;
-        setSaved(true);
+        id = (await create.mutateAsync({ body: card.body })).id;
+        setSavedId(id);
       }
       if (enable) {
-        await enableGeneratedCard(card.kind, savedId.current, {
+        await enableGeneratedCard(card.kind, id, {
           convId,
           setLoadout: (update) =>
             setLoadout(update(store.get(chatLoadoutAtom))),
@@ -90,20 +101,23 @@ function CardActions({
       </span>
       <Button
         size="sm"
+        variant={active ? "secondary" : "default"}
         disabled={
-          pending || (!!convId && (bindings.isPending || bindings.isError))
+          active ||
+          pending ||
+          (!!convId && (bindings.isPending || bindings.isError))
         }
         onClick={() => void save(true)}
       >
-        {t("CHAT.LIBRARY.SAVE_ENABLE")}
+        {t(active ? "CHAT.LIBRARY.ACTIVE" : "CHAT.LIBRARY.SAVE_ENABLE")}
       </Button>
       <Button
         size="sm"
         variant="outline"
-        disabled={pending || saved}
+        disabled={pending || !!savedId}
         onClick={() => void save(false)}
       >
-        {t(saved ? "COMMON.SAVED" : "CHAT.LIBRARY.SAVE_ONLY")}
+        {t(savedId ? "COMMON.SAVED" : "CHAT.LIBRARY.SAVE_ONLY")}
       </Button>
       <Button
         size="sm"
