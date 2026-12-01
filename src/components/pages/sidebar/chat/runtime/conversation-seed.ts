@@ -73,7 +73,10 @@ async function seed(args: SeedArgs): Promise<void> {
     : null;
   if (dealPick) chatStore.set(chatModelAtom, dealPick.model_name);
   let model = chatStore.get(chatModelAtom);
-  if (!model) model = pickDefaultChatModel(pricing?.models)?.model_name ?? null;
+  if (!model)
+    model =
+      pickDefaultChatModel(pricing?.models, pricing?.first_free_model)
+        ?.model_name ?? null;
   if (!model) throw new Error(args.noModelsError);
 
   const now = dayjs().toDate();

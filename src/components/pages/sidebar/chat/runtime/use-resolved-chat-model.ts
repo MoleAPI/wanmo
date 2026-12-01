@@ -42,7 +42,10 @@ export function useResolvedChatModel(
 
   const pricingReady = pricingQuery.isSuccess;
   const defaultModel =
-    pickDefaultChatModel(pricingQuery.data?.models)?.model_name ?? null;
+    pickDefaultChatModel(
+      pricingQuery.data?.models,
+      pricingQuery.data?.first_free_model,
+    )?.model_name ?? null;
   const bestDeal = useAtomValue(bestDealAtom);
   const dealPick = bestDeal.enabled
     ? (pickBestDeal(pricingQuery.data?.models, bestDeal.pool)?.model_name ??

@@ -26,10 +26,9 @@ test("first visit skips training warnings in both catalog fields", () => {
     own_purpose: { trains_or_retains: true },
   });
   const safe = model("primary", { chat: false });
-  expect(pickDefaultChatModel([warning, retained, safe])?.model_name).toBe(
-    "primary",
-  );
-  expect(pickDefaultChatModel([warning, retained])).toBeNull();
+  expect(
+    pickDefaultChatModel([warning, retained, safe], warning.model_name),
+  ).toBe(safe);
   expect(
     pickDefaultChatModel([
       model("offline", { online: false }),
@@ -37,4 +36,29 @@ test("first visit skips training warnings in both catalog fields", () => {
       safe,
     ]),
   ).toBe(safe);
+});
+
+test("all warned candidates fall back to the online text server default", () => {
+  const first = model("first", { own_purpose: { trains_or_retains: true } });
+  const server = model("server", { own_purpose: { trains_or_retains: true } });
+  expect(pickDefaultChatModel([first, server], "server")).toBe(server);
+});
+
+test("missing, offline or non-text server defaults fall back to catalog order", () => {
+  const first = model("first", { own_purpose: { trains_or_retains: true } });
+  const offline = model("offline", { online: false });
+  const image = model("image", { type: "image" });
+  const models = [offline, image, first];
+  for (const server of [undefined, "missing", "offline", "image"])
+    expect(pickDefaultChatModel(models, server)).toBe(first);
+});
+
+test("no online text model is the only empty-result case", () => {
+  const models = [
+    model("offline", { online: false }),
+    model("image", { type: "image" }),
+  ];
+  expect(pickDefaultChatModel(models, "offline")).toBeNull();
+  expect(pickDefaultChatModel(models, "image")).toBeNull();
+  expect(pickDefaultChatModel()).toBeNull();
 });
