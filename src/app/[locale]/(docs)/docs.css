@@ -1,0 +1,36 @@
+.docs-theme {
+  container-type: inline-size;
+}
+.docs-theme header > div > .ml-auto {
+  flex-shrink: 0;
+}
+@container (min-width: 1120px) {
+  .docs-main-nav {
+    display: flex;
+  }
+}
+.docs-theme:not(.dark *) {
+  --background: #fff;
+  --card: #fff;
+  --header: #fff;
+  --foreground: #031846;
+  --muted-foreground: #465875;
+  --primary: #005efa;
+  --border: #e3eaf5;
+  --muted: #f7faff;
+  --sidebar: #f7faff;
+  --sidebar-border: #e3eaf5;
+  --sidebar-primary: #005efa;
+  --sidebar-accent: #eaf2ff;
+  --sidebar-accent-foreground: #005efa;
+}
+.docs-theme:not(.dark *) h1,
+.docs-theme:not(.dark *) h2 {
+  color: #031846;
+}
+.docs-theme:not(.dark *) [data-slot="sidebar-inner"] {
+  border-color: var(--sidebar-border);
+}
+.docs-theme .text-center > .mb-6.inline-flex {
+  display: none;
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { barNavigation } from "@/components/layout/nav/navigation";
+import { PrefetchLink } from "@/components/layout/nav/prefetch-link";
 import { LoginLink } from "@/components/elements/brand/login-link";
 import { Icon } from "@/components/ui/icon";
 import { DocsSearch } from "@/components/layout/docs/docs-search";
@@ -62,6 +64,19 @@ export function SidebarHeader(props: SidebarHeaderProps) {
           orientation="vertical"
           className="mx-1 h-8 self-auto! sm:mx-2"
         />
+        {props.navConfig === "docs" && (
+          <nav className="docs-main-nav hidden min-w-0 shrink-0 items-center gap-3 whitespace-nowrap text-xs font-medium">
+            {barNavigation(!!userDisplay.user).map((item) => (
+              <PrefetchLink
+                key={item.name}
+                href={item.href}
+                className="hover:text-primary"
+              >
+                {t(item.name)}
+              </PrefetchLink>
+            ))}
+          </nav>
+        )}
         {props.showSearch && (
           <div className="max-w-56 min-w-0 flex-1">
             <DocsSearch />

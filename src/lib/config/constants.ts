@@ -14,7 +14,7 @@ import {
   PL,
   RU,
   TR,
-  TW,
+  HK,
   US,
   VN,
 } from "country-flag-icons/react/3x2";
@@ -150,7 +150,7 @@ export const LANGUAGES: {
   { code: "PL", locale: "pl", Flag: PL, ogLocale: "pl-PL" },
   { code: "VI", locale: "vi", Flag: VN, ogLocale: "vi-VN" },
   { code: "ZH_CN", locale: "zh-CN", Flag: CN, ogLocale: "zh-CN" },
-  { code: "ZH_TW", locale: "zh-TW", Flag: TW, ogLocale: "zh-TW" },
+  { code: "ZH_TW", locale: "zh-TW", Flag: HK, ogLocale: "zh-TW" },
 ];
 
 export const msg = <T extends TranslationKey>(key: T): T => key;

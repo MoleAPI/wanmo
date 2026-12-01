@@ -1,3 +1,4 @@
+import "./docs.css";
 import { DocsTabs } from "@/components/layout/docs/docs-tabs";
 import { SidebarLayout } from "@/components/layout/sidebar/sidebar-layout";
 import { AuthHydration } from "@/components/provider/state/auth-hydration";

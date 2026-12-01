@@ -42,6 +42,7 @@ export function SidebarLayout(props: SidebarLayoutProps) {
     <SidebarProvider
       open={open}
       onOpenChange={setOpen}
+      className={props.navConfig === "docs" ? "docs-theme" : undefined}
       data-theme-scope={
         props.navConfig === "chat"
           ? "chat"

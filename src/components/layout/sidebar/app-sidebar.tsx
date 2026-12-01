@@ -39,7 +39,7 @@ export function AppSidebar(props: AppSidebarProps) {
   const { navConfig = "default", chatContent, ...sidebarProps } = props;
   const t = useTranslations();
   const auth = useAuthQuery();
-  const markSize = navConfig === "chat" ? 34 : 28;
+  const markSize = navConfig === "default" ? 28 : 34;
 
   return (
     <Sidebar collapsible="icon" {...sidebarProps}>
@@ -48,11 +48,7 @@ export function AppSidebar(props: AppSidebarProps) {
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              className={
-                navConfig === "chat"
-                  ? "py-0 [&_.wanmo-brand-wordmark_svg]:w-auto"
-                  : "py-0"
-              }
+              className="py-0 [&_.wanmo-brand-wordmark_svg]:w-auto"
               render={
                 <Link
                   href="/"
