@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "प्रेरक उदाहरण",
+      "HISTORY": "इतिहास",
+      "REUSE": "सेटिंग फिर भरें",
+      "VIEW": "देखें",
+      "CLEAR": "मिटाएँ",
+      "CLEAR_CONFIRM": "इस ब्राउज़र का पूरा इतिहास मिटाएँ?",
+      "HISTORY_EMPTY": "अभी कोई परिणाम सहेजा नहीं गया है।",
+      "HISTORY_NOTE": "केवल इस ब्राउज़र में अधिकतम 20 रिकॉर्ड। संदर्भ चित्र नहीं सहेजे जाते।",
+      "RANDOM": "कोई उदाहरण चुनें",
+      "APPLIED": "सेटिंग भर दी गई हैं। बनाने से पहले जाँच लें।",
+      "API": "API कोड",
+      "PREVIEW": "पूर्वावलोकन",
+      "DENSITY": "कॉलम",
+      "TO_VIDEO": "चित्र से वीडियो बनाएँ",
+      "EXPIRED": "पूर्वावलोकन उपलब्ध नहीं है। सेटिंग फिर इस्तेमाल कर सकते हैं।",
+      "REFERENCE_SAVED": "संदर्भ चित्र इस्तेमाल हुआ था"
     }
   },
   "SKILLS": {

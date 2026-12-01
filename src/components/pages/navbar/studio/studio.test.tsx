@@ -674,7 +674,7 @@ function workspace(
 }
 
 const selected = (html: string) =>
-  /<option[^>]*value="([^"]*)"[^>]*selected/.exec(html)?.[1];
+  /data-studio-model="([^"]*)"/.exec(html)?.[1];
 
 describe("/create (server render)", () => {
   test("a blank workspace: both tabs, a live model, guest submit", () => {
@@ -687,7 +687,8 @@ describe("/create (server render)", () => {
     expect(text).toContain("Log in to generate");
     expect(text).toContain("Your draft stays in this tab");
     expect(html).not.toContain('role="status"');
-    expect(text).toContain("Your result appears here.");
+    expect(text).toContain("Inspiration");
+    expect(html).not.toContain("<select");
   });
 
   test("a template preset fills the form and waits for a confirmation", () => {
@@ -707,8 +708,9 @@ describe("/create (server render)", () => {
     // Nothing ran: no pending state, no result, no API card.
     expect(text).not.toContain("Generating");
     expect(html).toContain('aria-busy="false"');
-    expect(text).toContain("Your result appears here.");
-    expect(html.split('aria-labelledby="').at(-1)).not.toContain("<img");
+    expect(text).toContain("Inspiration");
+    expect(html).not.toContain("<select");
+    expect(html).toContain("/images/models/");
     const zhHtml = workspace(
       { kind: "template", templateId: entry.id, stale: false },
       "zh-CN",
@@ -740,7 +742,7 @@ describe("/create (server render)", () => {
     );
     expect(selected(html)).toBe("veo-3.1-fast-generate-preview");
     expect(text).toContain("Text to video");
-    expect(text).toContain("Image to video");
+    expect(text).toContain("Reference image");
     expect(text).toContain("Duration");
   });
 
@@ -823,8 +825,9 @@ describe("/create (server render)", () => {
       expect(href).not.toContain(
         encodeURIComponent(entry.prompt.en.slice(0, 12)),
       );
-    expect(plain(html)).toContain('"size": "1024x1024"');
-    expect(plain(html)).toContain("It is never put in a link.");
+    expect(plain(html)).toContain("API code");
+    expect(html).not.toContain("<pre");
+    expect(html).not.toContain("<select");
   });
 });
 
@@ -1091,7 +1094,9 @@ describe("navigation and footer", () => {
           undefined,
         ]);
       }
-      expect(navigation(authenticated).some(item => item.href === "/image")).toBe(false);
+      expect(
+        navigation(authenticated).some((item) => item.href === "/image"),
+      ).toBe(false);
     }
   });
 

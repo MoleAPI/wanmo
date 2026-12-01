@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "أمثلة ملهمة",
+      "HISTORY": "السجل",
+      "REUSE": "إعادة استخدام الإعدادات",
+      "VIEW": "عرض",
+      "CLEAR": "مسح",
+      "CLEAR_CONFIRM": "مسح كل السجل في هذا المتصفح؟",
+      "HISTORY_EMPTY": "لا توجد نتائج محفوظة بعد.",
+      "HISTORY_NOTE": "حتى 20 سجلاً في هذا المتصفح فقط. لا تُحفظ الصور المرجعية.",
+      "RANDOM": "مثال عشوائي",
+      "APPLIED": "تم تحميل الإعدادات. راجعها قبل التوليد.",
+      "API": "كود API",
+      "PREVIEW": "معاينة",
+      "DENSITY": "الأعمدة",
+      "TO_VIDEO": "تحريك الصورة",
+      "EXPIRED": "المعاينة غير متاحة. لا يزال بإمكانك استخدام الإعدادات.",
+      "REFERENCE_SAVED": "استُخدمت صورة مرجعية"
     }
   },
   "SKILLS": {

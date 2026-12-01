@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "İlham örnekleri",
+      "HISTORY": "Geçmiş",
+      "REUSE": "Ayarları yeniden kullan",
+      "VIEW": "Görüntüle",
+      "CLEAR": "Temizle",
+      "CLEAR_CONFIRM": "Bu tarayıcıdaki tüm geçmiş temizlensin mi?",
+      "HISTORY_EMPTY": "Henüz kaydedilmiş sonuç yok.",
+      "HISTORY_NOTE": "Yalnızca bu tarayıcıda en fazla 20 kayıt. Referans görseller kaydedilmez.",
+      "RANDOM": "Rastgele örnek",
+      "APPLIED": "Ayarlar yüklendi. Oluşturmadan önce kontrol edin.",
+      "API": "API kodu",
+      "PREVIEW": "Önizleme",
+      "DENSITY": "Sütunlar",
+      "TO_VIDEO": "Görseli canlandır",
+      "EXPIRED": "Önizleme kullanılamıyor. Ayarlar yeniden kullanılabilir.",
+      "REFERENCE_SAVED": "Referans görsel kullanıldı"
     }
   },
   "SKILLS": {

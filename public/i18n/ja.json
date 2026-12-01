@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "作例から探す",
+      "HISTORY": "履歴",
+      "REUSE": "設定を再利用",
+      "VIEW": "表示",
+      "CLEAR": "消去",
+      "CLEAR_CONFIRM": "このブラウザーの履歴をすべて消去しますか？",
+      "HISTORY_EMPTY": "生成履歴はまだありません。",
+      "HISTORY_NOTE": "最大20件をこのブラウザーにのみ保存します。参照画像は保存しません。",
+      "RANDOM": "ランダムな作例",
+      "APPLIED": "設定を読み込みました。生成前に確認してください。",
+      "API": "APIコード",
+      "PREVIEW": "プレビュー",
+      "DENSITY": "列数",
+      "TO_VIDEO": "画像から動画へ",
+      "EXPIRED": "プレビューを表示できません。設定は再利用できます。",
+      "REFERENCE_SAVED": "参照画像を使用"
     }
   },
   "SKILLS": {

@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "דוגמאות להשראה",
+      "HISTORY": "היסטוריה",
+      "REUSE": "שימוש חוזר בהגדרות",
+      "VIEW": "הצגה",
+      "CLEAR": "ניקוי",
+      "CLEAR_CONFIRM": "לנקות את כל ההיסטוריה בדפדפן זה?",
+      "HISTORY_EMPTY": "אין עדיין תוצאות שמורות.",
+      "HISTORY_NOTE": "עד 20 רשומות בדפדפן זה בלבד. תמונות ייחוס אינן נשמרות.",
+      "RANDOM": "דוגמה אקראית",
+      "APPLIED": "ההגדרות נטענו. יש לבדוק לפני היצירה.",
+      "API": "קוד API",
+      "PREVIEW": "תצוגה מקדימה",
+      "DENSITY": "עמודות",
+      "TO_VIDEO": "הנפשת תמונה",
+      "EXPIRED": "התצוגה אינה זמינה. אפשר להשתמש שוב בהגדרות.",
+      "REFERENCE_SAVED": "נעשה שימוש בתמונת ייחוס"
     }
   },
   "SKILLS": {

@@ -38,6 +38,9 @@ const MEDIA_PILL =
 export function DemoGallery(props: {
   mediaType: StudioMediaType;
   locale: StudioLocale;
+  columns?: 1 | 2 | 4;
+  onRecreate?: (demo: StudioDemo) => void;
+  onAnimate?: (url: string) => void;
 }) {
   const t = useTranslations();
   const [scene, setScene] = useState<DemoSceneId | "all">("all");
@@ -56,8 +59,8 @@ export function DemoGallery(props: {
         "inline-flex h-9 shrink-0 items-center gap-1.5 border px-3 text-sm font-medium transition-colors",
         FOCUS,
         scene === id
-          ? "text-foreground border-(--mx-accent) bg-(--mx-soft)"
-          : "border-border hover:text-foreground text-(--wm-text-secondary)",
+          ? "text-foreground border-primary bg-primary/10"
+          : "border-border hover:text-foreground text-muted-foreground",
       )}
     >
       {icon && <Icon name={icon} className="size-4" aria-hidden />}
@@ -78,7 +81,18 @@ export function DemoGallery(props: {
         )}
       </div>
 
-      <ul className="mt-6 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <ul
+        className={cn(
+          "mt-4 grid grid-cols-1 items-start gap-4",
+          props.columns
+            ? props.columns === 1
+              ? ""
+              : props.columns === 2
+                ? "@2xl:grid-cols-2"
+                : "@2xl:grid-cols-2 @4xl:grid-cols-4"
+            : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+        )}
+      >
         {demos.map((entry, index) => (
           <li
             key={entry.id}
@@ -89,6 +103,8 @@ export function DemoGallery(props: {
               demo={entry}
               locale={props.locale}
               eager={index < EAGER_CARDS}
+              onRecreate={props.onRecreate}
+              onAnimate={props.onAnimate}
             />
           </li>
         ))}
@@ -110,6 +126,8 @@ function DemoCard(props: {
   demo: StudioDemo;
   locale: StudioLocale;
   eager: boolean;
+  onRecreate?: (demo: StudioDemo) => void;
+  onAnimate?: (url: string) => void;
 }) {
   const t = useTranslations();
   const catalog = useStudioCatalog();
@@ -215,7 +233,7 @@ function DemoCard(props: {
               <span
                 className={cn(
                   MEDIA_PILL,
-                  "bottom-2 left-2 text-(--wm-text-secondary)",
+                  "text-muted-foreground bottom-2 left-2",
                 )}
               >
                 {t("STUDIO.COMMON.COVER_BADGE")}
@@ -230,7 +248,7 @@ function DemoCard(props: {
         <h3 className="text-foreground truncate text-base font-semibold">
           {title}
         </h3>
-        <p className="flex min-w-0 items-center gap-1.5 text-sm text-(--wm-text-secondary)">
+        <p className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm">
           <VendorIcon vendor={vendor} size={14} color />
           {listed ? (
             <Link
@@ -253,14 +271,34 @@ function DemoCard(props: {
           />
           <LivePrice modelId={entry.modelId} className="ms-auto" />
         </div>
-        <Link
-          href={href}
-          prefetch={false}
-          className={cn(CTA_GHOST, "mt-1 w-full")}
-        >
-          {t("STUDIO.COMMON.RECREATE")}
-          <Icon name="arrow-right" className="size-4" aria-hidden />
-        </Link>
+        {props.onRecreate ? (
+          <button
+            type="button"
+            onClick={() => props.onRecreate?.(entry)}
+            className={cn(CTA_GHOST, "mt-1 w-full")}
+          >
+            {t("STUDIO.COMMON.RECREATE")}
+            <Icon name="arrow-right" className="size-4" aria-hidden />
+          </button>
+        ) : (
+          <Link
+            href={href}
+            prefetch={false}
+            className={cn(CTA_GHOST, "mt-1 w-full")}
+          >
+            {t("STUDIO.COMMON.RECREATE")}
+            <Icon name="arrow-right" className="size-4" aria-hidden />
+          </Link>
+        )}
+        {props.onAnimate && !isVideo && (
+          <button
+            type="button"
+            className={cn("min-h-10 text-sm hover:underline", FOCUS)}
+            onClick={() => props.onAnimate?.(media.posterWebp)}
+          >
+            {t("STUDIO.WORKSPACE.TO_VIDEO")}
+          </button>
+        )}
       </div>
     </article>
   );

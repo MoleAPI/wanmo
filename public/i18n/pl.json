@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "Inspiracje",
+      "HISTORY": "Historia",
+      "REUSE": "Użyj ustawień",
+      "VIEW": "Zobacz",
+      "CLEAR": "Wyczyść",
+      "CLEAR_CONFIRM": "Wyczyścić całą historię w tej przeglądarce?",
+      "HISTORY_EMPTY": "Brak zapisanych wyników.",
+      "HISTORY_NOTE": "Do 20 wpisów tylko w tej przeglądarce. Obrazy referencyjne nie są zapisywane.",
+      "RANDOM": "Losowy przykład",
+      "APPLIED": "Wczytano ustawienia. Sprawdź je przed generowaniem.",
+      "API": "Kod API",
+      "PREVIEW": "Podgląd",
+      "DENSITY": "Kolumny",
+      "TO_VIDEO": "Animuj obraz",
+      "EXPIRED": "Podgląd niedostępny. Ustawienia nadal można wykorzystać.",
+      "REFERENCE_SAVED": "Użyto obrazu referencyjnego"
     }
   },
   "SKILLS": {

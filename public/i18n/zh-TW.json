@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "範例靈感",
+      "HISTORY": "歷史紀錄",
+      "REUSE": "重用參數",
+      "VIEW": "查看",
+      "CLEAR": "清空",
+      "CLEAR_CONFIRM": "清空此瀏覽器的所有歷史紀錄？",
+      "HISTORY_EMPTY": "尚無生成紀錄。",
+      "HISTORY_NOTE": "最多保留 20 筆，僅存於此瀏覽器。參考圖不會儲存。",
+      "RANDOM": "隨機範例",
+      "APPLIED": "參數已帶入，請確認後生成。",
+      "API": "API 程式碼",
+      "PREVIEW": "預覽",
+      "DENSITY": "網格欄數",
+      "TO_VIDEO": "轉為圖生影片",
+      "EXPIRED": "預覽已失效，仍可重用參數。",
+      "REFERENCE_SAVED": "曾使用參考圖"
     }
   },
   "SKILLS": {

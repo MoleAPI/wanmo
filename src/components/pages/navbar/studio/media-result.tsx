@@ -9,12 +9,16 @@ import type { StudioHandoff } from "@/lib/studio/handoff";
 import type { SnapshotView } from "@/lib/types";
 import { parseDataUri } from "@/lib/utils/base";
 import { useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef } from "react";
+import type { StudioHistoryEntry } from "@/lib/studio/media-receipt";
+import { MediaPreview } from "./media-preview";
 
 export type StudioMediaRun = {
   input: StudioHandoff;
   snapshotId?: string;
   taskId?: string;
   regenerate?: () => void;
+  history?: Pick<StudioHistoryEntry, "draft" | "hasReference" | "createdAt">;
 };
 
 export function MediaResult({
@@ -23,12 +27,18 @@ export function MediaResult({
   onReturnToChat,
   onReplaySnapshot,
   onReviewPrompt,
+  onOutputs,
+  onReuse,
+  onAnimate,
 }: {
   run: StudioMediaRun;
   disabled: boolean;
   onReturnToChat: (output: StudioHandoff) => void;
   onReplaySnapshot: (snapshot: SnapshotView) => void;
   onReviewPrompt: () => void;
+  onOutputs?: (assets: { url: string; mime: string }[]) => void;
+  onReuse?: () => void;
+  onAnimate?: (url: string) => void;
 }) {
   const t = useTranslations();
   const snapshot = useSnapshotQuery(run.snapshotId ?? null);
@@ -47,19 +57,30 @@ export function MediaResult({
     !!error ||
     task.data?.status === "FAILURE" ||
     (snapshot.isSuccess && snapshot.data.images.length === 0);
-  const assets = run.snapshotId
-    ? (snapshot.data?.images ?? []).map((image) => ({
-        url: image.src,
-        mime: image.mimeType ?? "image/png",
-      }))
-    : video.data
-      ? [
-          {
-            url: video.data.url,
-            mime: parseDataUri(video.data.url)?.mime ?? "video/mp4",
-          },
-        ]
-      : [];
+  const assets = useMemo(
+    () =>
+      run.snapshotId
+        ? (snapshot.data?.images ?? []).map((image) => ({
+            url: image.src,
+            mime: image.mimeType ?? "image/png",
+          }))
+        : video.data
+          ? [
+              {
+                url: video.data.url,
+                mime: parseDataUri(video.data.url)?.mime ?? "video/mp4",
+              },
+            ]
+          : [],
+    [run.snapshotId, snapshot.data, video.data],
+  );
+  const recorded = useRef("");
+  const outputKey = JSON.stringify([run.snapshotId, run.taskId, assets]);
+  useEffect(() => {
+    if (!assets.length || recorded.current === outputKey) return;
+    recorded.current = outputKey;
+    onOutputs?.(assets);
+  }, [assets, outputKey, onOutputs]);
   const action =
     "inline-flex min-h-10 items-center gap-1.5 px-2 text-sm font-medium hover:bg-muted focus-visible:outline-ring";
   const running = task.data?.status === "IN_PROGRESS";
@@ -89,22 +110,26 @@ export function MediaResult({
       )}
       {assets.map((asset, index) => (
         <div className="space-y-2" key={index}>
-          {asset.mime.startsWith("video/") ? (
-            <video
-              src={asset.url}
-              controls
-              playsInline
-              className="w-full border"
-            />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- private, browser-local generated media
-            <img
-              src={asset.url}
-              alt={t("STUDIO.CREATE.RESULT_ALT", { n: index + 1 })}
-              className="w-full border"
-            />
-          )}
+          <MediaPreview
+            key={asset.url}
+            {...asset}
+            alt={t("STUDIO.CREATE.RESULT_ALT", { n: index + 1 })}
+          />
           <div className="flex flex-wrap items-center gap-1">
+            {onReuse && (
+              <button type="button" className={action} onClick={onReuse}>
+                {t("STUDIO.WORKSPACE.REUSE")}
+              </button>
+            )}
+            {onAnimate && asset.mime.startsWith("image/") && (
+              <button
+                type="button"
+                className={action}
+                onClick={() => onAnimate(asset.url)}
+              >
+                {t("STUDIO.WORKSPACE.TO_VIDEO")}
+              </button>
+            )}
             <a
               className={action}
               href={asset.url}

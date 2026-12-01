@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "Cảm hứng",
+      "HISTORY": "Lịch sử",
+      "REUSE": "Dùng lại cài đặt",
+      "VIEW": "Xem",
+      "CLEAR": "Xóa",
+      "CLEAR_CONFIRM": "Xóa toàn bộ lịch sử trên trình duyệt này?",
+      "HISTORY_EMPTY": "Chưa có kết quả đã lưu.",
+      "HISTORY_NOTE": "Tối đa 20 bản ghi chỉ trên trình duyệt này. Không lưu ảnh tham chiếu.",
+      "RANDOM": "Ví dụ ngẫu nhiên",
+      "APPLIED": "Đã điền cài đặt. Hãy kiểm tra trước khi tạo.",
+      "API": "Mã API",
+      "PREVIEW": "Xem trước",
+      "DENSITY": "Số cột",
+      "TO_VIDEO": "Tạo video từ ảnh",
+      "EXPIRED": "Không thể xem trước. Vẫn có thể dùng lại cài đặt.",
+      "REFERENCE_SAVED": "Đã dùng ảnh tham chiếu"
     }
   },
   "SKILLS": {

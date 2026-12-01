@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "Inspirasi",
+      "HISTORY": "Riwayat",
+      "REUSE": "Gunakan ulang pengaturan",
+      "VIEW": "Lihat",
+      "CLEAR": "Kosongkan",
+      "CLEAR_CONFIRM": "Hapus seluruh riwayat di browser ini?",
+      "HISTORY_EMPTY": "Belum ada hasil tersimpan.",
+      "HISTORY_NOTE": "Maksimal 20 catatan hanya di browser ini. Gambar referensi tidak disimpan.",
+      "RANDOM": "Contoh acak",
+      "APPLIED": "Pengaturan dimuat. Periksa sebelum membuat.",
+      "API": "Kode API",
+      "PREVIEW": "Pratinjau",
+      "DENSITY": "Kolom",
+      "TO_VIDEO": "Animasikan gambar",
+      "EXPIRED": "Pratinjau tidak tersedia. Pengaturan masih dapat digunakan ulang.",
+      "REFERENCE_SAVED": "Gambar referensi digunakan"
     }
   },
   "SKILLS": {

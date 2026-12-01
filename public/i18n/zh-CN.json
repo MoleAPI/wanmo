@@ -8358,6 +8358,24 @@
       "EXAMPLE_VIDEO_1": "日出时缓慢掠过薄雾森林的航拍镜头",
       "EXAMPLE_VIDEO_2": "纸船顺着积水的街道漂流",
       "NOTE": "带着该模型进入工作台，确认前不会生成。"
+    },
+    "WORKSPACE": {
+      "INSPIRATION": "示例灵感",
+      "HISTORY": "历史记录",
+      "REUSE": "复用参数",
+      "VIEW": "查看",
+      "CLEAR": "清空",
+      "CLEAR_CONFIRM": "清空此浏览器的全部历史记录？",
+      "HISTORY_EMPTY": "还没有生成记录。",
+      "HISTORY_NOTE": "最多保留 20 条，仅存在此浏览器中。参考图不会保存。",
+      "RANDOM": "随机示例",
+      "APPLIED": "参数已带入，请确认后生成。",
+      "API": "API 代码",
+      "PREVIEW": "预览",
+      "DENSITY": "网格列数",
+      "TO_VIDEO": "转为图生视频",
+      "EXPIRED": "预览已失效，仍可复用参数。",
+      "REFERENCE_SAVED": "曾使用参考图"
     }
   },
   "SKILLS": {

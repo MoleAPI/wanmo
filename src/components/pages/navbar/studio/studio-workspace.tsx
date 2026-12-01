@@ -1,6 +1,9 @@
 "use client";
 
-import { ModelShowcaseCard } from "../home/model-showcase-card";
+import { ModelSelector } from "@/components/elements/model/model-selector";
+import { toast } from "sonner";
+import { DemoGallery } from "./demo-gallery";
+import { StudioHistory } from "./studio-history";
 
 import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
@@ -8,6 +11,11 @@ import { useSubmitGenerationMutation } from "@/hooks/ai/image-hook";
 import { rpc } from "@/lib/rpc";
 import { fileToBase64, handleElysia } from "@/lib/utils/base";
 import {
+  clearStudioHistory,
+  readStudioHistory,
+  saveStudioHistory,
+  reuseStudioHistory,
+  type StudioHistoryEntry,
   readMediaReceipt,
   writeMediaReceipt,
 } from "@/lib/studio/media-receipt";
@@ -30,6 +38,8 @@ import {
 import {
   buildSafeStudioHref,
   resolveStudioTemplate,
+  demosFor,
+  type StudioDemo,
   type StudioLocale,
   type StudioMediaType,
   type StudioMode,
@@ -241,6 +251,15 @@ export function StudioWorkspace(props: {
   const [reference, setReference] = useState<Reference | null>(null);
   const [problem, setProblem] = useState<TranslationKey | null>(null);
   const [apiCard, setApiCard] = useState(false);
+  const [canvas, setCanvas] = useState<"inspiration" | "results" | "history">(
+    "inspiration",
+  );
+  const [columns, setColumns] = useState<1 | 2 | 4>(2);
+  const [history, setHistory] = useState<StudioHistoryEntry[]>([]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only local history after hydration.
+    setHistory(readStudioHistory());
+  }, []);
   const [failure, setFailure] = useState<string | null>(null);
   type Runs = Partial<Record<StudioMediaType, StudioMediaRun | null>>;
   const scope = auth.data?.id
@@ -453,6 +472,9 @@ export function StudioWorkspace(props: {
     reader.onload = () => {
       if (typeof reader.result !== "string") return;
       setReference({ name: file.name, dataUrl: reader.result });
+      patch({
+        mode: mediaType === "image" ? "image-to-image" : "image-to-video",
+      });
       setProblem(null);
     };
     reader.readAsDataURL(file);
@@ -511,6 +533,7 @@ export function StudioWorkspace(props: {
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     setFailure(null);
+    setCanvas("results");
     if (!model) return setProblem("STUDIO.CREATE.NEEDS_MODEL");
     if (!prompt) return setProblem("STUDIO.CREATE.NEEDS_PROMPT");
     if (needsReference && !reference)
@@ -524,6 +547,12 @@ export function StudioWorkspace(props: {
       model: model.model_name,
       sourceConvId,
       sourceMessageId: handoff?.sourceMessageId,
+    };
+    const historyInput = {
+      draft: draft(),
+      hasReference: !!reference,
+      // eslint-disable-next-line react-hooks/purity -- explicit submit handler, never called during render.
+      createdAt: Date.now(),
     };
     const generate = async (previousSession?: string) => {
       setBusy(true);
@@ -557,7 +586,12 @@ export function StudioWorkspace(props: {
               ),
             }),
           );
-          setRun({ input, taskId: task.taskId, regenerate: generate });
+          setRun({
+            input,
+            taskId: task.taskId,
+            regenerate: generate,
+            history: { ...historyInput, createdAt: Date.now() },
+          });
         } else {
           const size =
             params.aspectRatio && params.aspectRatio in IMAGE_SIZES
@@ -582,6 +616,7 @@ export function StudioWorkspace(props: {
           });
           setRun({
             input,
+            history: { ...historyInput, createdAt: Date.now() },
             snapshotId: result.snapshotId,
             regenerate: () => generate(result.sessionId),
           });
@@ -612,6 +647,12 @@ export function StudioWorkspace(props: {
       });
       setRun({
         input: { ...run.input, prompt: snapshot.prompt, model: snapshot.model },
+        history: {
+          draft: { ...draft(), prompt: snapshot.prompt, model: snapshot.model },
+          hasReference: !!snapshot.references?.length,
+          // eslint-disable-next-line react-hooks/purity -- explicit replay handler after a submitted request.
+          createdAt: Date.now(),
+        },
         snapshotId: result.snapshotId,
       });
     } catch (error) {
@@ -624,11 +665,48 @@ export function StudioWorkspace(props: {
   const requestBody = studioRequestBody({
     mediaType,
     model: model?.model_name ?? form.modelId ?? "",
-    prompt: prompt || "…",
+    prompt,
     aspectRatio: params.aspectRatio,
     resolution: params.resolution,
     durationSeconds: params.durationSeconds,
   });
+  const videoModel = selectStudioModels(catalog.models, "video").find((entry) =>
+    studioCapabilities(entry)?.modes.includes("image-to-video"),
+  );
+  const animate = videoModel
+    ? (url: string) => {
+        switchKind("video");
+        patch({
+          mediaType: "video",
+          modelId: videoModel.model_name,
+          mode: "image-to-video",
+          resolution: null,
+          templateId: null,
+        });
+        setReference({ name: t("STUDIO.COMMON.REFERENCE"), dataUrl: url });
+        toast.success(t("STUDIO.WORKSPACE.APPLIED"));
+      }
+    : undefined;
+  const applyDemo = (demo: StudioDemo) => {
+    setReference(null);
+    patch(
+      initialForm(
+        { kind: "template", templateId: demo.id, stale: false },
+        props.locale,
+      ),
+    );
+    setTab(demo.mediaType);
+    setBanner(null);
+    toast.success(t("STUDIO.WORKSPACE.APPLIED"));
+  };
+  const reuse = (entry: StudioHistoryEntry) => {
+    const saved = reuseStudioHistory(entry);
+    setReference(null);
+    setTab(saved.mediaType);
+    patch({ ...saved, modelId: saved.model });
+    setBanner(null);
+    toast.success(t("STUDIO.WORKSPACE.APPLIED"));
+  };
 
   const choice = <T extends string | number>(
     label: string,
@@ -701,76 +779,74 @@ export function StudioWorkspace(props: {
       className={cn(
         "@container min-w-0",
         props.embedded
-          ? "p-3"
-          : "mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:pt-28 lg:px-10",
+          ? "flex min-h-0 flex-col p-3"
+          : "flex h-svh flex-col overflow-hidden px-3 pt-14 sm:px-5",
       )}
     >
       {navigation && <ReturnToChat {...navigation} />}
-      {!props.embedded && (
-        <Link
-          className="text-muted-foreground hover:text-foreground mb-2 inline-flex min-h-10 items-center gap-1.5 text-sm"
-          href={
-            sourceConvId
-              ? {
-                  pathname: "/chat/[convId]",
-                  params: { convId: sourceConvId },
-                }
-              : "/chat"
-          }
-        >
-          <Icon name="arrow-left" className="size-4" aria-hidden />
-          {t("RP.BACK_TO_CHAT")}
-        </Link>
-      )}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Heading className="font-display text-foreground text-3xl font-bold tracking-tight">
-            {t("STUDIO.CREATE.H1")}
-          </Heading>
-          <p className="text-muted-foreground mt-2 text-sm">
-            {t("STUDIO.CREATE.LEAD")}
-          </p>
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b py-2">
+        {!props.embedded && (
+          <Link
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 text-sm"
+            href={
+              sourceConvId
+                ? {
+                    pathname: "/chat/[convId]",
+                    params: { convId: sourceConvId },
+                  }
+                : "/chat"
+            }
+          >
+            <Icon name="arrow-left" className="size-4" aria-hidden />
+            {t("RP.BACK_TO_CHAT")}
+          </Link>
+        )}
+        <div className="flex flex-1 flex-wrap items-center justify-between gap-2">
+          <div>
+            <Heading className="font-display text-foreground text-lg font-semibold tracking-tight">
+              {t("STUDIO.CREATE.H1")}
+            </Heading>
+          </div>
+          <div
+            role="group"
+            aria-label={t("STUDIO.CREATE.H1")}
+            className="border-border flex max-w-full border"
+          >
+            {(["image", "video", "text"] as const).map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={kind === activeTab}
+                onClick={() => switchKind(kind)}
+                className={cn(
+                  "inline-flex min-h-11 min-w-0 items-center gap-1.5 px-2.5 text-sm font-semibold transition-colors @md:px-4",
+                  FOCUS,
+                  kind === activeTab
+                    ? "bg-primary text-primary-foreground"
+                    : "hover:text-foreground text-muted-foreground",
+                )}
+              >
+                <Icon
+                  name={kind === "text" ? "file-text" : kind}
+                  className="size-4 shrink-0"
+                  aria-hidden
+                />
+                {t(
+                  kind === "image"
+                    ? "STUDIO.COMMON.TAB_IMAGE"
+                    : kind === "video"
+                      ? "STUDIO.COMMON.TAB_VIDEO"
+                      : "MODELS.MODALITY.TEXT",
+                )}
+              </button>
+            ))}
+          </div>
         </div>
-        <div
-          role="group"
-          aria-label={t("STUDIO.CREATE.H1")}
-          className="border-border flex max-w-full border"
-        >
-          {(["image", "video", "text"] as const).map((kind) => (
-            <button
-              key={kind}
-              type="button"
-              aria-pressed={kind === activeTab}
-              onClick={() => switchKind(kind)}
-              className={cn(
-                "inline-flex min-h-11 min-w-0 items-center gap-1.5 px-2.5 text-sm font-semibold transition-colors @md:px-4",
-                FOCUS,
-                kind === activeTab
-                  ? "bg-primary text-primary-foreground"
-                  : "hover:text-foreground text-muted-foreground",
-              )}
-            >
-              <Icon
-                name={kind === "text" ? "file-text" : kind}
-                className="size-4 shrink-0"
-                aria-hidden
-              />
-              {t(
-                kind === "image"
-                  ? "STUDIO.COMMON.TAB_IMAGE"
-                  : kind === "video"
-                    ? "STUDIO.COMMON.TAB_VIDEO"
-                    : "MODELS.MODALITY.TEXT",
-              )}
-            </button>
-          ))}
-        </div>
-      </div>
-
+      </header>
       {activeTab !== "text" && bannerText && (
         <div
           role="status"
-          className="text-foreground border-primary bg-primary/10 mt-6 flex items-center gap-3 border px-4 py-3 text-sm font-medium"
+          className="text-foreground border-primary bg-primary/10 my-2 flex items-center gap-3 border px-4 py-3 text-sm font-medium"
         >
           <Icon name="info" className="size-4 shrink-0" aria-hidden />
           <span className="flex-1">{bannerText}</span>
@@ -789,7 +865,10 @@ export function StudioWorkspace(props: {
       )}
 
       {visitedText && (
-        <div hidden={activeTab !== "text"} className="mt-6">
+        <div
+          hidden={activeTab !== "text"}
+          className="min-h-0 flex-1 overflow-y-auto py-3"
+        >
           <TextBatch
             handoff={handoff?.kind === "text" ? handoff : textPreset}
             onReturnToChat={returnToChat}
@@ -798,255 +877,272 @@ export function StudioWorkspace(props: {
       )}
       <div
         className={
-          activeTab === "text" ? "hidden" : "mt-6 grid gap-4 @4xl:grid-cols-12"
+          activeTab === "text"
+            ? "hidden"
+            : "grid min-h-0 flex-1 gap-3 overflow-y-auto py-3 @4xl:grid-cols-[400px_minmax(0,1fr)] @4xl:overflow-hidden"
         }
       >
         <form
           onSubmit={onSubmit}
           noValidate
-          className="border-border bg-card min-w-0 space-y-5 border p-5 @4xl:col-span-7"
+          className="border-border bg-card flex max-h-[calc(100svh-12rem)] min-h-96 min-w-0 flex-col border @4xl:h-full @4xl:max-h-none"
         >
-          <div>
-            <label htmlFor={`${uid}-model`} className={LABEL}>
-              {t("STUDIO.COMMON.MODEL")}
-            </label>
-            <select
-              id={`${uid}-model`}
-              value={model?.model_name ?? form.modelId ?? ""}
-              onChange={(event) => patch({ modelId: event.target.value })}
-              aria-busy={catalog.status === "loading"}
-              className={cn(INPUT, FOCUS, "mt-2 h-11 w-full font-mono")}
-            >
-              {!model && (
-                <option value={form.modelId ?? ""} disabled={!!form.modelId}>
-                  {form.modelId ??
-                    t(
-                      catalog.status === "loading"
-                        ? "STUDIO.COMMON.PRICE_LOADING"
-                        : listed.length
-                          ? "STUDIO.CREATE.MODEL_PLACEHOLDER"
-                          : "STUDIO.CREATE.NO_MODELS",
-                    )}
-                </option>
-              )}
-              {listed.map((entry) => (
-                <option key={entry.model_name} value={entry.model_name}>
-                  {entry.model_name}
-                </option>
-              ))}
-            </select>
-            {model && (
-              <div className="mt-2">
-                <ModelShowcaseCard model={model} modality={mediaType} picker />
-              </div>
-            )}
-            {missingModel && (
-              <p
-                role="alert"
-                className="text-destructive mt-2 flex items-start gap-2 text-sm"
-              >
-                <Icon
-                  name="triangle-alert"
-                  className="mt-0.5 size-4 shrink-0"
-                  aria-hidden
-                />
-                {t("STUDIO.CREATE.MODEL_MISSING", {
-                  model: form.modelId ?? "",
-                })}
-              </p>
-            )}
-            {catalog.status === "error" && (
-              <p role="alert" className="text-destructive mt-2 text-sm">
-                {t("STUDIO.COMMON.CATALOG_UNAVAILABLE")}
-              </p>
-            )}
-          </div>
-
-          {validation.changes.length > 0 && (
-            <div
-              role="status"
-              className="border-destructive border px-4 py-3 text-sm"
-            >
-              <p className="text-foreground flex items-center gap-2 font-semibold">
-                <Icon
-                  name="triangle-alert"
-                  className="text-destructive size-4 shrink-0"
-                  aria-hidden
-                />
-                {t("STUDIO.CREATE.CHANGES_TITLE", {
-                  model: model?.model_name ?? "",
-                })}
-              </p>
-              <ul className="text-muted-foreground mt-2 space-y-1">
-                {validation.changes.map((change) => (
-                  <li key={change.field}>{printChange(change)}</li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={acceptChanges}
-                className={cn(
-                  "mt-2 text-sm font-medium underline-offset-4 hover:underline",
-                  FOCUS,
-                )}
-              >
-                {t("STUDIO.CREATE.DISMISS")}
-              </button>
-            </div>
-          )}
-
-          {choice(
-            t("STUDIO.COMMON.MODE"),
-            baseCapabilities(mediaType).modes,
-            params.mode,
-            (mode) => patch({ mode }),
-            (mode) => t(MODE_LABEL[mode]),
-            (mode) => caps.modes.includes(mode),
-          )}
-
-          <div>
-            <label htmlFor={`${uid}-prompt`} className={LABEL}>
-              {t("STUDIO.COMMON.PROMPT")}
-            </label>
-            <textarea
-              ref={promptInput}
-              id={`${uid}-prompt`}
-              value={form.prompt}
-              maxLength={STUDIO_PROMPT_MAX}
-              rows={5}
-              onChange={(event) => patch({ prompt: event.target.value })}
-              placeholder={t(
-                mediaType === "image"
-                  ? "STUDIO.CREATE.PROMPT_PLACEHOLDER_IMAGE"
-                  : "STUDIO.CREATE.PROMPT_PLACEHOLDER_VIDEO",
-              )}
-              className={cn(INPUT, FOCUS, "mt-2 w-full py-2.5 leading-relaxed")}
-            />
-          </div>
-
-          {activeTab === "video" &&
-            handoff?.kind === "video" &&
-            handoff.assets
-              ?.filter((asset) => asset.mime.startsWith("video/"))
-              .map((asset, index) => (
-                <figure key={index}>
-                  <figcaption className={LABEL}>
-                    {t("STUDIO.COMMON.REFERENCE")}
-                  </figcaption>
-                  <video
-                    src={asset.url}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="mt-2 max-h-48 max-w-full"
-                  />
-                </figure>
-              ))}
-          {needsReference && (
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
             <div>
-              <span className={LABEL}>{t("STUDIO.COMMON.REFERENCE")}</span>
-              <div className="mt-2 flex flex-wrap items-center gap-3">
-                {reference && (
-                  // eslint-disable-next-line @next/next/no-img-element -- local data-URL preview, next/image cannot optimize it
-                  <img
-                    src={reference.dataUrl}
-                    alt={reference.name}
-                    width={64}
-                    height={64}
-                    className="border-border size-16 border object-cover"
+              <label htmlFor={`${uid}-model`} className={LABEL}>
+                {t("STUDIO.COMMON.MODEL")}
+              </label>
+              <div
+                className="mt-2"
+                id={`${uid}-model`}
+                data-studio-model={model?.model_name ?? form.modelId ?? ""}
+              >
+                <ModelSelector
+                  models={listed}
+                  value={model?.model_name ?? form.modelId}
+                  onChange={(modelId) => patch({ modelId })}
+                  group={null}
+                  onGroupChange={() => {}}
+                />
+              </div>
+              {model && (
+                <p className="text-muted-foreground mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span>{t(MODE_LABEL[params.mode])}</span>
+                  <Link
+                    href={modelHref(model.model_name, model.vendor)}
+                    prefetch={false}
+                    className="hover:text-foreground underline-offset-4 hover:underline"
+                  >
+                    {t("STUDIO.COMMON.MODEL_PAGE")}
+                  </Link>
+                </p>
+              )}
+              {missingModel && (
+                <p
+                  role="alert"
+                  className="text-destructive mt-2 flex items-start gap-2 text-sm"
+                >
+                  <Icon
+                    name="triangle-alert"
+                    className="mt-0.5 size-4 shrink-0"
+                    aria-hidden
                   />
-                )}
-                <label
+                  {t("STUDIO.CREATE.MODEL_MISSING", {
+                    model: form.modelId ?? "",
+                  })}
+                </p>
+              )}
+              {catalog.status === "error" && (
+                <p role="alert" className="text-destructive mt-2 text-sm">
+                  {t("STUDIO.COMMON.CATALOG_UNAVAILABLE")}
+                </p>
+              )}
+            </div>
+
+            {validation.changes.length > 0 && (
+              <div
+                role="status"
+                className="border-destructive border px-4 py-3 text-sm"
+              >
+                <p className="text-foreground flex items-center gap-2 font-semibold">
+                  <Icon
+                    name="triangle-alert"
+                    className="text-destructive size-4 shrink-0"
+                    aria-hidden
+                  />
+                  {t("STUDIO.CREATE.CHANGES_TITLE", {
+                    model: model?.model_name ?? "",
+                  })}
+                </p>
+                <ul className="text-muted-foreground mt-2 space-y-1">
+                  {validation.changes.map((change) => (
+                    <li key={change.field}>{printChange(change)}</li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={acceptChanges}
                   className={cn(
-                    CTA_GHOST,
-                    "focus-within:outline-ring cursor-pointer focus-within:outline-2 focus-within:outline-offset-2",
+                    "mt-2 text-sm font-medium underline-offset-4 hover:underline",
+                    FOCUS,
                   )}
                 >
-                  <Icon name="upload" className="size-4" aria-hidden />
-                  {t("STUDIO.CREATE.REFERENCE_ADD")}
-                  <input
-                    type="file"
-                    accept={REFERENCE_TYPES.join(",")}
-                    className="sr-only"
-                    onChange={(event) => {
-                      onFile(event.target.files?.[0]);
-                      event.target.value = "";
-                    }}
-                  />
+                  {t("STUDIO.CREATE.DISMISS")}
+                </button>
+              </div>
+            )}
+
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor={`${uid}-prompt`} className={LABEL}>
+                  {t("STUDIO.COMMON.PROMPT")}
                 </label>
-                {reference && (
+                <div className="flex gap-3 text-xs">
                   <button
                     type="button"
-                    onClick={() => setReference(null)}
+                    className={cn("min-h-8 hover:underline", FOCUS)}
+                    onClick={() => {
+                      const examples = demosFor(mediaType);
+                      const example =
+                        examples[Math.floor(Math.random() * examples.length)];
+                      if (example) {
+                        patch({ prompt: example.prompt[props.locale] });
+                        toast.success(t("STUDIO.WORKSPACE.APPLIED"));
+                      }
+                    }}
+                  >
+                    {t("STUDIO.WORKSPACE.RANDOM")}
+                  </button>
+                  <button
+                    type="button"
+                    className={cn("min-h-8 hover:underline", FOCUS)}
+                    onClick={() => patch({ prompt: "" })}
+                  >
+                    {t("STUDIO.WORKSPACE.CLEAR")}
+                  </button>
+                </div>
+              </div>
+              <textarea
+                ref={promptInput}
+                id={`${uid}-prompt`}
+                value={form.prompt}
+                maxLength={STUDIO_PROMPT_MAX}
+                rows={5}
+                onChange={(event) => patch({ prompt: event.target.value })}
+                placeholder={t(
+                  mediaType === "image"
+                    ? "STUDIO.CREATE.PROMPT_PLACEHOLDER_IMAGE"
+                    : "STUDIO.CREATE.PROMPT_PLACEHOLDER_VIDEO",
+                )}
+                className={cn(
+                  INPUT,
+                  FOCUS,
+                  "mt-2 w-full py-2.5 leading-relaxed",
+                )}
+              />
+            </div>
+
+            {activeTab === "video" &&
+              handoff?.kind === "video" &&
+              handoff.assets
+                ?.filter((asset) => asset.mime.startsWith("video/"))
+                .map((asset, index) => (
+                  <figure key={index}>
+                    <figcaption className={LABEL}>
+                      {t("STUDIO.COMMON.REFERENCE")}
+                    </figcaption>
+                    <video
+                      src={asset.url}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="mt-2 max-h-48 max-w-full"
+                    />
+                  </figure>
+                ))}
+            {caps.modes.some((mode) => mode.startsWith("image-to-")) && (
+              <div>
+                <span className={LABEL}>{t("STUDIO.COMMON.REFERENCE")}</span>
+                <div
+                  className="border-border mt-2 flex flex-wrap items-center gap-3 border border-dashed p-3"
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    onFile(event.dataTransfer.files[0]);
+                  }}
+                >
+                  {reference && (
+                    // eslint-disable-next-line @next/next/no-img-element -- local data-URL preview, next/image cannot optimize it
+                    <img
+                      src={reference.dataUrl}
+                      alt={reference.name}
+                      width={64}
+                      height={64}
+                      className="border-border size-16 border object-cover"
+                    />
+                  )}
+                  <label
                     className={cn(
-                      "text-sm underline-offset-4 hover:underline",
-                      FOCUS,
+                      CTA_GHOST,
+                      "focus-within:outline-ring cursor-pointer focus-within:outline-2 focus-within:outline-offset-2",
                     )}
                   >
-                    {t("STUDIO.CREATE.REFERENCE_REMOVE")}
-                  </button>
-                )}
+                    <Icon name="upload" className="size-4" aria-hidden />
+                    {t("STUDIO.CREATE.REFERENCE_ADD")}
+                    <input
+                      type="file"
+                      accept={REFERENCE_TYPES.join(",")}
+                      className="sr-only"
+                      onChange={(event) => {
+                        onFile(event.target.files?.[0]);
+                        event.target.value = "";
+                      }}
+                    />
+                  </label>
+                  {reference && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReference(null);
+                        patch({
+                          mode:
+                            mediaType === "image"
+                              ? "text-to-image"
+                              : "text-to-video",
+                        });
+                      }}
+                      className={cn(
+                        "text-sm underline-offset-4 hover:underline",
+                        FOCUS,
+                      )}
+                    >
+                      {t("STUDIO.CREATE.REFERENCE_REMOVE")}
+                    </button>
+                  )}
+                </div>
+                <p className="text-muted-foreground mt-2 text-sm">
+                  {t("STUDIO.CREATE.REFERENCE_HINT")}
+                </p>
               </div>
-              <p className="text-muted-foreground mt-2 text-sm">
-                {t("STUDIO.CREATE.REFERENCE_HINT")}
-              </p>
-            </div>
-          )}
+            )}
 
-          <div className="grid gap-5 @md:grid-cols-2">
-            {choice(
-              t("STUDIO.COMMON.ASPECT"),
-              caps.aspectRatios ?? [],
-              params.aspectRatio,
-              (aspectRatio) => patch({ aspectRatio }),
-              (option) => option,
-            )}
-            {choice(
-              t("STUDIO.COMMON.RESOLUTION"),
-              caps.resolutions,
-              params.resolution,
-              (resolution) => patch({ resolution }),
-              (option) => option,
-            )}
-            {choice(
-              t("STUDIO.COMMON.DURATION"),
-              caps.durations,
-              params.durationSeconds,
-              (durationSeconds) => patch({ durationSeconds }),
-              (option) => `${option}s`,
+            <div className="grid gap-4">
+              {choice(
+                t("STUDIO.COMMON.ASPECT"),
+                caps.aspectRatios ?? [],
+                params.aspectRatio,
+                (aspectRatio) => patch({ aspectRatio }),
+                (option) => option,
+              )}
+              {choice(
+                t("STUDIO.COMMON.RESOLUTION"),
+                caps.resolutions,
+                params.resolution,
+                (resolution) => patch({ resolution }),
+                (option) => option,
+              )}
+              {choice(
+                t("STUDIO.COMMON.DURATION"),
+                caps.durations,
+                params.durationSeconds,
+                (durationSeconds) => patch({ durationSeconds }),
+                (option) => `${option}s`,
+              )}
+            </div>
+
+            {problem && (
+              <p role="alert" className="text-destructive text-sm">
+                {t(problem)}
+              </p>
             )}
           </div>
-
-          <details className="group">
-            <summary
-              className={cn(
-                "text-foreground flex cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden",
-                FOCUS,
-              )}
-            >
-              <Icon name="code" className="size-4" aria-hidden />
-              {t("STUDIO.CREATE.JSON_PREVIEW")}
-              <Icon
-                name="chevron-down"
-                className="text-muted-foreground size-4 transition-transform group-open:rotate-180"
-                aria-hidden
-              />
-            </summary>
-            <pre className="border-border bg-background mt-3 overflow-x-auto border p-3 font-mono text-sm leading-relaxed">
-              <code>{JSON.stringify(requestBody, null, 2)}</code>
-            </pre>
-            <p className="text-muted-foreground mt-2 text-sm">
-              {t("STUDIO.CREATE.REQUEST_NOTE")}
-            </p>
-          </details>
-
-          <div className="border-border flex flex-wrap items-end justify-between gap-4 border-t pt-5">
+          <div className="border-border bg-card sticky bottom-0 z-10 shrink-0 space-y-2 border-t p-3">
             <div className="min-w-0" data-cost={cost?.kind ?? "loading"}>
               <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
                 <Icon name="dollar-sign" className="size-4" aria-hidden />
                 {t("STUDIO.CREATE.COST_LABEL")}
               </p>
-              <p className="text-foreground mt-1 font-mono text-xl font-semibold tabular-nums">
+              <p className="text-foreground mt-1 text-sm font-semibold tabular-nums">
                 {!cost
                   ? t(
                       catalog.status === "loading"
@@ -1068,7 +1164,7 @@ export function StudioWorkspace(props: {
                       ? t("STUDIO.CREATE.COST_TOKENS_NOTE")
                       : null}
               </p>
-              <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-sm">
+              <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs">
                 <Icon
                   name="shield-check"
                   className="text-primary size-4 shrink-0"
@@ -1077,11 +1173,11 @@ export function StudioWorkspace(props: {
                 {t("STUDIO.CREATE.SETTLE_NOTE")}
               </p>
             </div>
-            <div className="flex flex-col items-stretch gap-2 @md:items-end">
+            <div className="flex flex-col items-stretch gap-2">
               <button
                 type="submit"
                 disabled={busy}
-                className={cn(CTA, "min-w-44 disabled:opacity-60")}
+                className={cn(CTA, "w-full disabled:opacity-60")}
               >
                 <Icon
                   name={signedIn ? "sparkles" : "log-in"}
@@ -1097,55 +1193,141 @@ export function StudioWorkspace(props: {
                           ? "STUDIO.CREATE.SUBMIT_IMAGE"
                           : "STUDIO.CREATE.SUBMIT_VIDEO",
                       )}
+                {!busy && cost?.kind === "fixed" && cost.total !== null && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    {t("STUDIO.CREATE.COST_TOTAL", {
+                      total: formatPrice(cost.total),
+                    })}
+                  </>
+                )}
               </button>
               {!signedIn && (
-                <p className="text-muted-foreground max-w-64 text-sm @md:text-right">
+                <p className="text-muted-foreground text-xs">
                   {t("STUDIO.CREATE.LOGIN_NOTE")}
                 </p>
               )}
             </div>
           </div>
-          {problem && (
-            <p
-              role="alert"
-              className="text-destructive flex items-center gap-2 text-sm"
-            >
-              <Icon name="circle-alert" className="size-4" aria-hidden />
-              {t(problem)}
-            </p>
-          )}
         </form>
 
         <section
           aria-labelledby={`${uid}-result`}
           aria-busy={busy}
-          className="border-border bg-card min-w-0 border p-5 @4xl:col-span-5"
+          className="border-border bg-card @container/canvas min-h-0 min-w-0 border p-3 @4xl:overflow-y-auto"
         >
-          <h2
-            id={`${uid}-result`}
-            className="text-foreground text-base font-semibold"
-          >
-            {apiCard
-              ? t("STUDIO.CREATE.API_CARD_TITLE")
-              : t("STUDIO.CREATE.RESULT_TITLE")}
-          </h2>
+          <div className="border-border mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+            <div
+              className="flex flex-wrap gap-1"
+              role="group"
+              aria-label={t("STUDIO.CREATE.RESULT_TITLE")}
+              id={`${uid}-result`}
+            >
+              {(["inspiration", "results", "history"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={canvas === value}
+                  onClick={() => {
+                    setCanvas(value);
+                    setApiCard(false);
+                  }}
+                  className={cn(
+                    "min-h-10 px-3 text-sm font-medium",
+                    FOCUS,
+                    canvas === value && !apiCard
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  {t(
+                    value === "inspiration"
+                      ? "STUDIO.WORKSPACE.INSPIRATION"
+                      : value === "history"
+                        ? "STUDIO.WORKSPACE.HISTORY"
+                        : "STUDIO.CREATE.RESULT_TITLE",
+                  )}
+                </button>
+              ))}
+            </div>
+            <div
+              className="flex items-center gap-1"
+              role="group"
+              aria-label={t("STUDIO.WORKSPACE.API")}
+            >
+              <button
+                type="button"
+                aria-pressed={!apiCard}
+                className={cn(
+                  "min-h-10 px-3 text-sm",
+                  FOCUS,
+                  !apiCard && "bg-muted",
+                )}
+                onClick={() => setApiCard(false)}
+              >
+                {t("STUDIO.WORKSPACE.PREVIEW")}
+              </button>
+              <button
+                type="button"
+                aria-pressed={apiCard}
+                className={cn(
+                  "min-h-10 px-3 text-sm",
+                  FOCUS,
+                  apiCard && "bg-muted",
+                )}
+                onClick={() => setApiCard(true)}
+              >
+                {t("STUDIO.WORKSPACE.API")}
+              </button>
+            </div>
+            {!apiCard && canvas !== "results" && (
+              <div
+                className="hidden gap-1 @2xl/canvas:flex"
+                role="group"
+                aria-label={t("STUDIO.WORKSPACE.DENSITY")}
+              >
+                {([1, 2, 4] as const).map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-pressed={columns === n}
+                    onClick={() => setColumns(n)}
+                    className={cn(
+                      "size-8 text-xs",
+                      FOCUS,
+                      columns === n && "bg-muted",
+                    )}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           {apiCard && model ? (
             <div className="mt-4 space-y-4 text-sm">
-              <p className="text-muted-foreground">
-                {t("STUDIO.CREATE.IMAGE_NOT_ENABLED")}
-              </p>
               <SnippetTabs
                 label={t("STUDIO.CREATE.JSON_PREVIEW")}
-                tabs={studioApiSnippets({
-                  mediaType,
-                  model: model.model_name,
-                  prompt,
-                  aspectRatio: params.aspectRatio,
-                  apiUrl: props.apiUrl,
-                  siteOrigin: props.siteOrigin,
-                  keyVar: props.keyVar,
-                })}
+                tabs={[
+                  {
+                    id: "json",
+                    label: "JSON",
+                    code: JSON.stringify(requestBody, null, 2),
+                  },
+                  ...studioApiSnippets({
+                    mediaType,
+                    model: model.model_name,
+                    prompt,
+                    aspectRatio: params.aspectRatio,
+                    resolution: params.resolution,
+                    durationSeconds: params.durationSeconds,
+                    apiUrl: props.apiUrl,
+                    siteOrigin: props.siteOrigin,
+                    keyVar: props.keyVar,
+                  }),
+                ]}
               />
 
               <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -1164,6 +1346,22 @@ export function StudioWorkspace(props: {
                 </Link>
               </div>
             </div>
+          ) : canvas === "inspiration" ? (
+            <DemoGallery
+              mediaType={mediaType}
+              locale={props.locale}
+              columns={columns}
+              onRecreate={applyDemo}
+              onAnimate={animate}
+            />
+          ) : canvas === "history" ? (
+            <StudioHistory
+              entries={history}
+              columns={columns}
+              onReuse={reuse}
+              onClear={() => setHistory(clearStudioHistory())}
+              onAnimate={animate}
+            />
           ) : failure ? (
             <div role="alert" className="mt-4 space-y-2 text-sm">
               <p className="text-destructive flex items-center gap-2 font-semibold">
@@ -1185,18 +1383,7 @@ export function StudioWorkspace(props: {
                 {t("STUDIO.CREATE.BILLING_LINK")}
               </Link>
             </div>
-          ) : run ? (
-            <MediaResult
-              run={run}
-              disabled={busy}
-              onReturnToChat={returnToChat}
-              onReplaySnapshot={replaySnapshot}
-              onReviewPrompt={() => {
-                if (!prompt) setProblem("STUDIO.CREATE.NEEDS_PROMPT");
-                promptInput.current?.focus();
-              }}
-            />
-          ) : (
+          ) : run ? null : (
             <div className="border-border text-muted-foreground mt-4 flex aspect-video flex-col items-center justify-center gap-3 border border-dashed text-sm">
               <Icon
                 name={busy ? "loader" : mediaType}
@@ -1208,6 +1395,33 @@ export function StudioWorkspace(props: {
                   ? "STUDIO.CREATE.SUBMITTING"
                   : "STUDIO.CREATE.RESULT_EMPTY",
               )}
+            </div>
+          )}
+          {run && (
+            <div hidden={apiCard || canvas !== "results" || !!failure}>
+              <MediaResult
+                run={run}
+                disabled={busy}
+                onReturnToChat={returnToChat}
+                onReplaySnapshot={replaySnapshot}
+                onReuse={() => {
+                  if (run.history)
+                    reuse({ id: "current", ...run.history, outputs: [] });
+                }}
+                onAnimate={animate}
+                onOutputs={(outputs) => {
+                  if (!run.history) return;
+                  const id = run.snapshotId ?? run.taskId;
+                  if (id)
+                    setHistory(
+                      saveStudioHistory({ id, ...run.history, outputs }),
+                    );
+                }}
+                onReviewPrompt={() => {
+                  if (!prompt) setProblem("STUDIO.CREATE.NEEDS_PROMPT");
+                  promptInput.current?.focus();
+                }}
+              />
             </div>
           )}
         </section>

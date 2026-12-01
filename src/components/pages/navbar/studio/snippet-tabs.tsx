@@ -61,7 +61,7 @@ export function SnippetTabs(props: { tabs: SnippetTab[]; label: string }) {
                   "-mb-px h-10 shrink-0 border-b-2 px-3 text-sm font-medium transition-colors",
                   FOCUS,
                   selected
-                    ? "text-foreground border-(--mx-accent)"
+                    ? "text-foreground border-primary"
                     : "text-muted-foreground hover:text-foreground border-transparent",
                 )}
               >
