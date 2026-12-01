@@ -31,6 +31,9 @@ import {
   chatDefaultsAtom,
   chatGroupAtom,
   chatLoadoutAtom,
+  builtinLoadoutsAtom,
+  chatAgentModeAtom,
+  agentModeByConversationAtom,
   bestDealAtom,
   chatModelAtom,
   chatStore,
@@ -91,7 +94,19 @@ async function seed(args: SeedArgs): Promise<void> {
     ...(cookieState.defaults ?? {}),
     ...chatStore.get(chatDefaultsAtom),
   };
-  const loadout = chatStore.get(chatLoadoutAtom);
+  const agent = chatStore.get(chatAgentModeAtom).on;
+  const loadout = agent
+    ? INITIAL_CHAT_STATE.loadout
+    : chatStore.get(chatLoadoutAtom);
+  chatStore.set(agentModeByConversationAtom, {
+    ...chatStore.get(agentModeByConversationAtom),
+    [id]: agent,
+  });
+  const builtins = chatStore.get(builtinLoadoutsAtom);
+  if (!agent && builtins.draft) {
+    const { draft, ...sessions } = builtins;
+    chatStore.set(builtinLoadoutsAtom, { ...sessions, [id]: draft });
+  }
   const hasPreset = !!loadout.presetId;
   const seedField = <K extends keyof typeof defaults>(key: K) =>
     hasPreset ? null : (defaults[key] ?? null);

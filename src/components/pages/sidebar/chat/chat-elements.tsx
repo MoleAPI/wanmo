@@ -21,6 +21,8 @@ import { formatPrice } from "@/lib/utils/format/number";
 import { BestDealDialog } from "@/components/pages/sidebar/chat/best-deal-dialog";
 import {
   bestDealAtom,
+  builtinLoadoutsAtom,
+  chatAgentModeAtom,
   bestDealDialogOpenAtom,
   chatGroupAtom,
   chatModelAtom,
@@ -68,7 +70,11 @@ export function ChatControls() {
 
 export function ActiveConfigBadge() {
   const t = useTranslations();
+  const agent = useAtomValue(chatAgentModeAtom).on;
+  const [builtins, setBuiltins] = useAtom(builtinLoadoutsAtom);
   const threadId = useAuiState((s) => s.threadListItem?.remoteId);
+  const builtinKey = threadId ?? "draft";
+  const selection = builtins[builtinKey] ?? {};
   const [loadout, setLoadout] = useAtom(chatLoadoutAtom);
   const settings = useChatSettingsQuery(threadId ?? undefined).data;
   const bindings = useChatBindingsQuery(threadId ?? undefined).data;
@@ -76,17 +82,41 @@ export function ActiveConfigBadge() {
   const characters = useCharactersQuery().data;
   const updateBindings = useUpdateChatBindingsMutation();
   const updateSettings = useUpdateChatSettingsMutation();
-  const ids = threadId
-    ? (bindings?.characters
-        .filter((role) => role.isActive)
-        .map((role) => role.characterId) ?? [])
-    : loadout.characterIds;
-  const preset = threadId ? settings?.presetId : loadout.presetId;
+  const ids = selection.role
+    ? []
+    : threadId
+      ? (bindings?.characters
+          .filter((role) => role.isActive)
+          .map((role) => role.characterId) ?? [])
+      : loadout.characterIds;
+  const preset = selection.preset
+    ? null
+    : threadId
+      ? settings?.presetId
+      : loadout.presetId;
   const chips = [
+    ...(["role", "preset"] as const).flatMap((field) =>
+      selection[field]
+        ? [
+            {
+              id: selection[field]!,
+              label: t(
+                ("CHAT.LIBRARY." +
+                  selection[
+                    field
+                  ]!.toUpperCase()) as import("@/lib/config/constants").TranslationKey,
+              ),
+              preset: field === "preset",
+              builtin: field,
+            },
+          ]
+        : [],
+    ),
     ...ids.map((id) => ({
       id,
       label: characters?.find((role) => role.id === id)?.name,
       preset: false,
+      builtin: undefined,
     })),
     ...(preset && preset !== NONE_VALUE
       ? [
@@ -94,11 +124,12 @@ export function ActiveConfigBadge() {
             id: preset,
             label: presets?.find((item) => item.id === preset)?.name,
             preset: true,
+            builtin: undefined,
           },
         ]
       : []),
   ].filter((chip) => chip.label);
-  if (!chips.length) return null;
+  if (agent || !chips.length) return null;
   return (
     <div className="mb-2 flex flex-wrap gap-2">
       {chips.map((chip) => (
@@ -108,7 +139,12 @@ export function ActiveConfigBadge() {
           className="bg-muted inline-flex items-center gap-2 rounded-none border px-3 py-1.5 text-xs"
           aria-label={`${t("COMMON.DELETE")}: ${chip.label}`}
           onClick={() => {
-            if (chip.preset) {
+            if (chip.builtin) {
+              setBuiltins({
+                ...builtins,
+                [builtinKey]: { ...selection, [chip.builtin]: undefined },
+              });
+            } else if (chip.preset) {
               if (threadId)
                 updateSettings.mutate({
                   convId: threadId,

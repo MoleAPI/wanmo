@@ -44,6 +44,7 @@ import {
 } from "@/lib/utils/chat-debug-log";
 import {
   activeConvOverridesAtom,
+  builtinLoadoutsAtom,
   chatAgentModeAtom,
   chatDefaultsAtom,
   chatGroupAtom,
@@ -72,6 +73,8 @@ import {
   MAX_TOOL_STEPS,
   modelSupportsTools,
 } from "@/components/pages/sidebar/chat/runtime/tools/registry";
+
+import { applyBuiltinLoadout } from "../../builtin-loadout";
 
 type SendOptions = Parameters<ChatTransport<ChatUIMessage>["sendMessages"]>[0];
 
@@ -166,16 +169,22 @@ async function buildChatRequestBody(
   const chatContext = convId
     ? await buildChatContextFromLocalDb(convId, db?.tipVars ?? null)
     : undefined;
+  const applied = applyBuiltinLoadout(
+    chatContext,
+    chatStore.get(activeConvOverridesAtom) ?? chatStore.get(chatDefaultsAtom),
+    chatStore.get(builtinLoadoutsAtom)[convId ?? "draft"] ?? {},
+    chatStore.get(chatAgentModeAtom).on,
+  );
   return {
     model: chatStore.get(chatModelAtom),
     convId,
     webSearch: chatStore.get(chatWebSearchAtom),
     group: chatStore.get(chatGroupAtom),
-    overrides:
-      chatStore.get(activeConvOverridesAtom) ?? chatStore.get(chatDefaultsAtom),
-    chatContext,
+    ...applied,
     globalVars: chatStore.get(globalVarsAtom),
-    speakingCharacterId: chatStore.get(speakingCharacterIdAtom),
+    speakingCharacterId: chatStore.get(chatAgentModeAtom).on
+      ? null
+      : chatStore.get(speakingCharacterIdAtom),
     messageTimes: db?.times,
     clientEnv: {
       viewportW: window.innerWidth,

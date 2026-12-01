@@ -5,6 +5,7 @@ import { useImportPresetMutation } from "@/hooks/ai/rp/presets";
 import { readJsonFile } from "@/hooks/ai/rp/factory";
 import { useImportCardFromFileMutation } from "@/hooks/ai/rp/cards";
 import { roleImportKind } from "./role-import-kind";
+import { chatAgentModeAtom, chatStore } from "@/store/chat-store";
 import { rec } from "@/lib/utils/base";
 import { handleError, pickFile } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
@@ -17,6 +18,7 @@ export function useRoleImport() {
   const preset = useImportPresetMutation();
   const card = useImportCardFromFileMutation();
   const importFile = async (file: File) => {
+    if (chatStore.get(chatAgentModeAtom).on) return;
     if (file.size > 20 * 1024 * 1024) {
       toast.error(t("ERRORS.CARD_FILE_INVALID"));
       return;

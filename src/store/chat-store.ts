@@ -101,6 +101,13 @@ export const chatWebSearchAtom = storeField("webSearch");
 export const chatToolsAtom = storeField("tools");
 export const chatDefaultsAtom = storeField("defaults");
 export const chatLoadoutAtom = storeField("loadout");
+// Selections belong to a draft or conversation, never to the entity tables.
+export const builtinLoadoutsAtom = atomWithStorage<
+  Record<
+    string,
+    import("@/components/pages/sidebar/chat/builtin-loadout").BuiltinLoadout
+  >
+>("chat-builtin-loadouts", {}, undefined, { getOnInit: true });
 export const samplerMemoryByModelAtom = storeField("samplerMemoryByModel");
 export const showStatsTokensAtom = storeField("showStatsTokens");
 export const showStatsCostAtom = storeField("showStatsCost");

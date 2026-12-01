@@ -79,7 +79,6 @@ import {
   ChatLoginBar,
   chatLoginRequiredAtom,
 } from "@/components/pages/sidebar/chat/login-bar";
-import { ComposerAgentToggle } from "@/components/pages/sidebar/chat/agent/agent-toggle";
 import { AgentModeNudge } from "@/components/pages/sidebar/chat/agent/agent-nudge";
 import { AgentPlanHeader } from "@/components/pages/sidebar/chat/agent/plan-header";
 import { WorkspaceStarterTiles } from "@/components/pages/sidebar/chat/agent/starter-tiles";
@@ -499,24 +498,25 @@ const ThreadHistorySkeleton: FC = () => {
 
 const ThreadWelcome: FC = () => {
   const t = useTranslations();
+  const agent = useAtomValue(chatAgentModeAtom).on;
   return (
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-(--thread-max-width) grow flex-col pt-6">
       <div className="aui-thread-welcome-center flex w-full grow flex-col items-center justify-center">
         <div className="flex w-full flex-col items-center gap-4">
           <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-none">
             <Icon
-              name="message-circle"
+              name={agent ? "wrench" : "message-circle"}
               className="text-muted-foreground h-8 w-8"
             />
           </div>
           <div className="text-center">
             <h1 className="text-foreground text-lg font-semibold">
-              {t("CHAT.EMPTY_TITLE")}
+              {t(agent ? "CHAT.LIBRARY.AGENT_TITLE" : "CHAT.EMPTY_TITLE")}
             </h1>
           </div>
           <StorageBlockedNotice />
           <WorkspaceStarterTiles />
-          <GreetingPreview />
+          {!agent && <GreetingPreview />}
           {env.discordUrl && (
             <a
               href={env.discordUrl}
@@ -747,7 +747,7 @@ const ComposerWebSearchToggle: FC = () => {
     <TooltipIconButton
       tooltip={webSearch ? t("CHAT.WEB_SEARCH.ON") : t("CHAT.WEB_SEARCH.OFF")}
       variant={webSearch ? "default" : "ghost"}
-      className="aui-composer-web-search size-8 rounded-none transition-colors"
+      className="aui-composer-web-search h-8 w-8 rounded-none transition-colors md:w-auto md:px-2"
       onClick={() => {
         if (!authQuery.data) return requireLogin(true);
         setWebSearch(!webSearch);
@@ -758,6 +758,7 @@ const ComposerWebSearchToggle: FC = () => {
       ) : (
         <Icon name="globe-lock" className="size-4" />
       )}
+      <span className="hidden md:inline">{t("CHAT.LIBRARY.WEB")}</span>
     </TooltipIconButton>
   );
 };
@@ -783,11 +784,12 @@ const ComposerToolsMenu: FC = () => {
             variant={active > 0 ? "default" : "ghost"}
             size="icon"
             aria-label={t("CHAT.TOOLS.MENU")}
-            className="aui-composer-tools relative size-8 rounded-none transition-colors"
+            className="aui-composer-tools relative h-8 w-8 rounded-none transition-colors md:w-auto md:px-2"
           />
         }
       >
         <Icon name="wrench" className="size-4" />
+        <span className="hidden md:inline">{t("CHAT.LIBRARY.TOOLS")}</span>
         {active > 0 && (
           <span className="bg-primary text-primary-foreground absolute -top-1 -right-1 px-1 text-xs">
             {active}
@@ -912,6 +914,7 @@ const CONTINUE_PROMPT = "(OOC: Continue.)";
 
 const ComposerAction: FC = () => {
   const importer = useRoleImport();
+  const agent = useAtomValue(chatAgentModeAtom).on;
   const t = useTranslations();
   const threadRuntime = useAui().thread;
   const composerEmpty = useAuiState((s) => s.composer.text.trim().length === 0);
@@ -962,16 +965,19 @@ const ComposerAction: FC = () => {
                 />
               ),
             )}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={importer.pick}>
-              <Icon name="upload" className="size-4" />
-              {t("CHAT.WELCOME.IMPORT")}
-            </DropdownMenuItem>
+            {!agent && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={importer.pick}>
+                  <Icon name="upload" className="size-4" />
+                  {t("CHAT.WELCOME.IMPORT")}
+                </DropdownMenuItem>
+              </>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
         <ComposerWebSearchToggle />
         <ComposerToolsMenu />
-        <ComposerAgentToggle />
         <ComposerContinueButton />
       </div>
       <div className="ml-auto flex w-full min-w-0 items-center gap-2 sm:w-auto">

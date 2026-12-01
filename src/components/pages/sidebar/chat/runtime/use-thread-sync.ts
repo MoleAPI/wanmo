@@ -9,6 +9,7 @@ import {
   agentModeByConversationAtom,
   setAgentModeAtom,
   chatStore,
+  chatAgentModeAtom,
   chatWebSearchAtom,
   convIdAtom,
 } from "@/store/chat-store";
@@ -29,7 +30,7 @@ export function useConvIdSync(
     chatStore.set(convIdAtom, claimed);
     const saved = claimed
       ? chatStore.get(agentModeByConversationAtom)[claimed]
-      : false;
+      : chatStore.get(chatAgentModeAtom).on;
     if (saved !== undefined || previous)
       chatStore.set(setAgentModeAtom, {
         on: saved ?? false,

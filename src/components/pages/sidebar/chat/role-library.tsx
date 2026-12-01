@@ -1,62 +1,111 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useCharactersQuery } from "@/hooks/ai/rp/characters";
-import { usePresetsQuery } from "@/hooks/ai/rp/presets";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import {
+  useCharactersQuery,
+  useCreateCharacterMutation,
+} from "@/hooks/ai/rp/characters";
+import {
+  usePresetsQuery,
+  useCreatePresetMutation,
+} from "@/hooks/ai/rp/presets";
 import {
   useChatBindingsQuery,
   useUpdateChatBindingsMutation,
   useUpdateChatSettingsMutation,
 } from "@/hooks/ai/rp/conversations";
-import { chatLoadoutAtom } from "@/store/chat-store";
+import { builtinLoadoutsAtom, chatLoadoutAtom } from "@/store/chat-store";
 import { useAuiState } from "@assistant-ui/react";
 import { useAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ChatLoadout } from "./chat-loadout";
+import type { TranslationKey } from "@/lib/config/constants";
 import { CharacterList } from "./rp/character/list";
+import { PresetsPage } from "./rp/preset/page";
+import { BUILTIN_PRESETS, BUILTIN_ROLES } from "./builtin-loadout";
+import { useRoleImport } from "./role-import";
 
 export function RoleLibrary({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
   const [tab, setTab] = useState<"characters" | "presets">("characters");
   const [editing, setEditing] = useState(false);
-  const [advanced, setAdvanced] = useState(false);
+  const [search, setSearch] = useState("");
   const chars = useCharactersQuery().data ?? [];
   const presets = usePresetsQuery().data ?? [];
   const [loadout, setLoadout] = useAtom(chatLoadoutAtom);
+  const [builtins, setBuiltins] = useAtom(builtinLoadoutsAtom);
   const convId = useAuiState((s) => s.threadListItem?.remoteId);
+  const key = convId ?? "draft";
+  const selected = builtins[key] ?? {};
   const bindings = useChatBindingsQuery(convId ?? undefined).data;
   const updateBindings = useUpdateChatBindingsMutation();
   const updateSettings = useUpdateChatSettingsMutation();
-  const [search, setSearch] = useState("");
+  const createCharacter = useCreateCharacterMutation();
+  const createPreset = useCreatePresetMutation();
+  const importer = useRoleImport();
+  const field = tab === "characters" ? "role" : "preset";
+  const copyBusy = createCharacter.isPending || createPreset.isPending;
   return (
     <>
       <Dialog
-        open={!editing && !advanced}
+        open={!editing}
         onOpenChange={(open) => {
-          if (!open && !advanced && !editing) onClose();
+          if (!open && !editing) onClose();
         }}
       >
-        <DialogContent className="flex max-h-[85dvh] flex-col overflow-y-auto sm:max-w-2xl">
-          <DialogTitle>{t("RP.SIDEBAR_TAB_CHARACTERS")}</DialogTitle>
-          <div className="flex gap-2" role="tablist">
-            {(["characters", "presets"] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                role="tab"
-                aria-selected={value === tab}
-                className="aria-selected:bg-muted min-h-10 rounded-none border px-4"
-                onClick={() => setTab(value)}
-              >
-                {t(
-                  value === "characters"
-                    ? "RP.SIDEBAR_TAB_CHARACTERS"
-                    : "RP.SIDEBAR_TAB_PRESETS",
-                )}
-              </button>
-            ))}
+        <DialogContent className="flex max-h-[85dvh] flex-col overflow-y-auto rounded-none sm:max-w-2xl">
+          <DialogTitle>{t("CHAT.LIBRARY.TITLE")}</DialogTitle>
+          <DialogDescription>{t("CHAT.LIBRARY.INTRO")}</DialogDescription>
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="flex gap-2"
+              role="tablist"
+              aria-label={t("CHAT.LIBRARY.TITLE")}
+            >
+              {(["characters", "presets"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={value === tab}
+                  className="aria-selected:bg-primary aria-selected:text-primary-foreground min-h-10 rounded-none border px-4"
+                  onClick={() => setTab(value)}
+                >
+                  {t(
+                    value === "characters"
+                      ? "RP.SIDEBAR_TAB_CHARACTERS"
+                      : "RP.SIDEBAR_TAB_PRESETS",
+                  )}
+                </button>
+              ))}
+            </div>
+            <Button
+              variant="outline"
+              className="ml-auto rounded-none"
+              onClick={() => setEditing(true)}
+            >
+              <Icon name="settings" className="size-4" />
+              {t("CHAT.LIBRARY.MANAGE")}
+            </Button>
+            <Button
+              variant="outline"
+              className="rounded-none"
+              onClick={importer.pick}
+            >
+              <Icon name="upload" className="size-4" />
+              {t(
+                tab === "characters"
+                  ? "RP.CHARACTERS_IMPORT"
+                  : "RP.PRESETS_IMPORT",
+              )}
+            </Button>
           </div>
           <input
             aria-label={t("COMMON.SEARCH")}
@@ -65,10 +114,95 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
             onChange={(event) => setSearch(event.target.value)}
             className="bg-background min-h-10 rounded-none border px-3"
           />
-          <div className="flex flex-col gap-2" role="tabpanel">
+          <div className="flex flex-col gap-3" role="tabpanel">
+            {(tab === "characters" ? BUILTIN_ROLES : BUILTIN_PRESETS).map(
+              (item) => {
+                const name = t(
+                  ("CHAT.LIBRARY." + item.id.toUpperCase()) as TranslationKey,
+                );
+                const description = t(
+                  ("CHAT.LIBRARY." +
+                    item.id.toUpperCase() +
+                    "_DESC") as TranslationKey,
+                );
+                if (
+                  !(name + description)
+                    .toLocaleLowerCase()
+                    .includes(search.toLocaleLowerCase())
+                )
+                  return null;
+                const active = selected[field] === item.id;
+                return (
+                  <article
+                    key={item.id}
+                    className="space-y-3 rounded-none border p-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-medium">{name}</h3>
+                      <span className="text-primary bg-primary/5 border-primary/25 border px-2 py-0.5 text-xs">
+                        {t("CHAT.LIBRARY.BUILTIN")}
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {description}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        className="rounded-none"
+                        variant={active ? "outline" : "default"}
+                        aria-pressed={active}
+                        onClick={() => {
+                          setBuiltins({
+                            ...builtins,
+                            [key]: { ...selected, [field]: item.id },
+                          });
+                        }}
+                      >
+                        {t(
+                          active
+                            ? "CHAT.LIBRARY.ACTIVE"
+                            : "CHAT.LIBRARY.ENABLE",
+                        )}
+                      </Button>
+                      <Button
+                        className="rounded-none"
+                        variant="ghost"
+                        disabled={copyBusy}
+                        onClick={() => {
+                          const body = {
+                            name,
+                            description,
+                            ...(tab === "characters"
+                              ? { systemPrompt: item.prompt }
+                              : { mainPrompt: item.prompt }),
+                            ...(tab === "presets"
+                              ? {
+                                  ...("temperature" in item
+                                    ? {
+                                        temperature: item.temperature,
+                                        topP: item.topP,
+                                      }
+                                    : {}),
+                                }
+                              : {}),
+                          };
+                          if (tab === "characters")
+                            createCharacter.mutate({ body });
+                          else createPreset.mutate({ body });
+                        }}
+                      >
+                        {t("CHAT.LIBRARY.COPY")}
+                      </Button>
+                    </div>
+                  </article>
+                );
+              },
+            )}
             {(tab === "characters" ? chars : presets)
               .filter((item) =>
-                item.name.toLowerCase().includes(search.toLowerCase()),
+                item.name
+                  .toLocaleLowerCase()
+                  .includes(search.toLocaleLowerCase()),
               )
               .map((item) => (
                 <button
@@ -76,6 +210,10 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
                   type="button"
                   className="hover:bg-accent min-h-11 rounded-none border px-4 py-3 text-left text-sm"
                   onClick={() => {
+                    setBuiltins({
+                      ...builtins,
+                      [key]: { ...selected, [field]: undefined },
+                    });
                     if (tab === "characters") {
                       if (convId)
                         updateBindings.mutate({
@@ -102,29 +240,19 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
                 </button>
               ))}
           </div>
-          <button
-            type="button"
-            className="min-h-10 rounded-none border px-4 text-sm"
-            onClick={() => setAdvanced(true)}
-          >
-            {t("CHAT.STUDIO.SETTINGS")}
-          </button>
         </DialogContent>
       </Dialog>
-      <Sheet open={advanced} onOpenChange={setAdvanced}>
-        <SheetContent className="overflow-y-auto p-6">
-          <SheetTitle>{t("CHAT.STUDIO.SETTINGS")}</SheetTitle>
-          <ChatLoadout />
-          <button
-            type="button"
-            className="mt-3 min-h-10 rounded-none border px-4 text-sm"
-            onClick={() => { setAdvanced(false); setEditing(true); }}
-          >
-            {t("COMMON.EDIT")}
-          </button>
-        </SheetContent>
-      </Sheet>
-      {editing && <CharacterList open onOpenChange={() => setEditing(false)} />}
+      {editing &&
+        (tab === "characters" ? (
+          <CharacterList open onOpenChange={() => setEditing(false)} />
+        ) : (
+          <Dialog open onOpenChange={() => setEditing(false)}>
+            <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-3xl">
+              <DialogTitle>{t("RP.SIDEBAR_TAB_PRESETS")}</DialogTitle>
+              <PresetsPage />
+            </DialogContent>
+          </Dialog>
+        ))}
     </>
   );
 }

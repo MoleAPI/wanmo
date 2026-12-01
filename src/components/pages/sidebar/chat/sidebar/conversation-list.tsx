@@ -38,12 +38,17 @@ import { dayjs } from "@/lib/utils/format/date";
 import { ConversationItem } from "./conversation-item";
 import { ChatGroupSection } from "./chat-group-section";
 import { useDebouncedValue } from "@/hooks/ui/use-debounced-value";
-import { useAtom } from "jotai";
-import { chatHistorySearchAtom } from "@/store/chat-store";
+import { useAtomValue, useAtom } from "jotai";
+import {
+  agentModeByConversationAtom,
+  chatAgentModeAtom,
+  chatHistorySearchAtom,
+} from "@/store/chat-store";
 import { PAGE_SIZE } from "@/lib/config/constants";
 
 export function ConversationSearch() {
   const t = useTranslations();
+  const agent = useAtomValue(chatAgentModeAtom).on;
   const [search, setSearch] = useAtom(chatHistorySearchAtom);
   return (
     <div className="relative">
@@ -52,7 +57,9 @@ export function ConversationSearch() {
         className="text-muted-foreground absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2"
       />
       <Input
-        placeholder={t("CHAT.SEARCH_PLACEHOLDER")}
+        placeholder={t(
+          agent ? "CHAT.LIBRARY.SEARCH_TASKS" : "CHAT.SEARCH_PLACEHOLDER",
+        )}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         className="border-input bg-background focus-visible:border-primary h-9 truncate rounded-none pr-8 pl-9 text-xs"
@@ -91,7 +98,11 @@ export function ConversationList() {
   const createGroup = useCreateChatGroupMutation();
   const updateGroup = useUpdateChatGroupMutation();
 
-  const conversations = conversationsQuery.data ?? [];
+  const agent = useAtomValue(chatAgentModeAtom).on;
+  const modes = useAtomValue(agentModeByConversationAtom);
+  const conversations = (conversationsQuery.data ?? []).filter(
+    (c) => !!modes[c.id] === agent,
+  );
   const empty = conversations.length === 0;
   const groups = groupsQuery.data ?? [];
   const grouped = !debouncedSearch && groups.length > 0;
@@ -228,7 +239,9 @@ export function ConversationList() {
         ))
       ) : conversations.length === 0 ? (
         <div className="text-muted-foreground p-4 text-center text-xs">
-          {search ? t("CHAT.NO_RESULTS") : t("CHAT.NO_CONVERSATIONS")}
+          {search
+            ? t("CHAT.NO_RESULTS")
+            : t(agent ? "CHAT.LIBRARY.NO_TASKS" : "CHAT.NO_CONVERSATIONS")}
         </div>
       ) : (
         <>

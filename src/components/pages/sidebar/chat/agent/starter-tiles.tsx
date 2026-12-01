@@ -2,8 +2,8 @@
 
 import { useAui } from "@assistant-ui/react";
 import { useTranslations } from "next-intl";
-import { useSetAtom } from "jotai";
-import { chatModelPickerOpenAtom } from "@/store/chat-store";
+import { useAtomValue, useSetAtom } from "jotai";
+import { chatAgentModeAtom, chatModelPickerOpenAtom } from "@/store/chat-store";
 import { useRoleImport } from "../role-import";
 import { chatLoginRequiredAtom } from "../login-bar";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
@@ -15,23 +15,41 @@ export function WorkspaceStarterTiles() {
   const importer = useRoleImport();
   const requireLogin = useSetAtom(chatLoginRequiredAtom);
   const auth = useAuthQuery();
+  const agent = useAtomValue(chatAgentModeAtom).on;
+  const keys = agent
+    ? (["1", "2", "3"] as const)
+    : (["1", "2", "3", "4", "5", "6"] as const);
   return (
     <div className="w-full max-w-xl">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {(["1", "2", "3", "4", "5", "6"] as const).map((key) => (
+        {keys.map((key) => (
           <button
             key={key}
             type="button"
             className="hover:bg-accent min-h-11 rounded-none border px-3 py-2 text-sm"
             onClick={() => {
-              aui.composer().setText(t(`CHAT.SHORTCUTS.${key}`));
+              aui
+                .composer()
+                .setText(
+                  t(
+                    (agent
+                      ? "CHAT.LIBRARY.TASK_" + key
+                      : "CHAT.SHORTCUTS." +
+                        key) as import("@/lib/config/constants").TranslationKey,
+                  ),
+                );
               document
                 .querySelector<HTMLTextAreaElement>(".aui-composer-input")
                 ?.focus();
               if (!auth.data) requireLogin(true);
             }}
           >
-            {t(`CHAT.SHORTCUTS.${key}`)}
+            {t(
+              (agent
+                ? "CHAT.LIBRARY.TASK_" + key
+                : "CHAT.SHORTCUTS." +
+                  key) as import("@/lib/config/constants").TranslationKey,
+            )}
           </button>
         ))}
       </div>
@@ -43,13 +61,15 @@ export function WorkspaceStarterTiles() {
         >
           {t("CHAT.WELCOME.COMPARE")}
         </button>
-        <button
-          type="button"
-          className="hover:underline"
-          onClick={importer.pick}
-        >
-          {t("RP.CHARACTERS_IMPORT")}
-        </button>
+        {!agent && (
+          <button
+            type="button"
+            className="hover:underline"
+            onClick={importer.pick}
+          >
+            {t("RP.CHARACTERS_IMPORT")}
+          </button>
+        )}
       </div>
     </div>
   );

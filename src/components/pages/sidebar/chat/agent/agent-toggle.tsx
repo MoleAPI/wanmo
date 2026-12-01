@@ -1,11 +1,10 @@
 "use client";
 
-import { chatLoginRequiredAtom } from "../login-bar";
+import { Icon } from "@/components/ui/icon";
 import {
   AGENT_TOOL_NAMES,
   modelSupportsTools,
 } from "@/components/pages/sidebar/chat/runtime/tools/registry";
-import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useModelDetailQuery } from "@/hooks/models/pricing-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { isCustomModelId } from "@/lib/ai/chat/custom-provider-id";
@@ -27,19 +26,15 @@ export function useAgentModeSupported(): boolean {
   return custom || modelSupportsTools(detail.data);
 }
 
-// Agent Mode Phase 1: a preset over web search + the built-in tools. Signed-in
-// only, like the tools it switches on.
+// Mode selection is available before sign-in; requests keep their tool access checks.
 export function ComposerAgentToggle() {
   const t = useTranslations();
   const hydrated = useHydrated();
-  const authQuery = useAuthQuery();
   const agentMode = useAtomValue(chatAgentModeAtom);
   const setAgentMode = useSetAtom(setAgentModeAtom);
   const supported = useAgentModeSupported();
-  const requireLogin = useSetAtom(chatLoginRequiredAtom);
   if (!hydrated) return null;
 
-  // Turning it off always works, even after switching to a tool-less model.
   const blocked = !agentMode.on && !supported;
   const tooltip = blocked
     ? t("CHAT.AGENT.NEEDS_TOOLS")
@@ -48,39 +43,49 @@ export function ComposerAgentToggle() {
       : t("CHAT.AGENT.OFF");
 
   return (
-    <div className="bg-muted flex rounded-none p-0.5 text-xs">
-      <button
-        type="button"
-        className={cn(
-          "rounded-none px-2 py-1.5",
-          !agentMode.on && "bg-background shadow-sm",
-        )}
-        aria-pressed={!agentMode.on}
-        onClick={() =>
-          setAgentMode({ on: false, agentTools: AGENT_TOOL_NAMES })
-        }
-      >
-        {t("NAV.CHAT")}
-      </button>
-      <button
-        type="button"
-        title={tooltip}
-        className={cn(
-          "rounded-none px-2 py-1.5",
-          agentMode.on && "bg-background shadow-sm",
-        )}
-        aria-pressed={agentMode.on}
-        onClick={() => {
-          if (!authQuery.data) {
-            requireLogin(true);
-            return;
+    <div className="space-y-2">
+      <div className="flex w-full gap-1 rounded-none border p-1 text-sm group-data-[collapsible=icon]:flex-col">
+        <button
+          type="button"
+          className={cn(
+            "flex min-h-9 flex-1 items-center justify-center gap-2 rounded-none px-2 py-1.5",
+            !agentMode.on && "bg-primary text-primary-foreground",
+          )}
+          aria-label={t("NAV.CHAT")}
+          aria-pressed={!agentMode.on}
+          onClick={() =>
+            setAgentMode({ on: false, agentTools: AGENT_TOOL_NAMES })
           }
-          if (blocked) return;
-          setAgentMode({ on: true, agentTools: AGENT_TOOL_NAMES });
-        }}
-      >
-        {t("CHAT.AGENT.TOGGLE")}
-      </button>
+        >
+          <Icon name="message-circle" className="size-4 shrink-0" />
+          <span className="group-data-[collapsible=icon]:hidden">
+            {t("NAV.CHAT")}
+          </span>
+        </button>
+        <button
+          type="button"
+          title={tooltip}
+          className={cn(
+            "flex min-h-9 flex-1 items-center justify-center gap-2 rounded-none px-2 py-1.5",
+            agentMode.on && "bg-primary text-primary-foreground",
+          )}
+          aria-label={t("CHAT.AGENT.TOGGLE")}
+          aria-pressed={agentMode.on}
+          onClick={() => {
+            setAgentMode({ on: true, agentTools: AGENT_TOOL_NAMES });
+          }}
+        >
+          <Icon name="wrench" className="size-4 shrink-0" />
+          <span className="group-data-[collapsible=icon]:hidden">
+            {t("CHAT.AGENT.TOGGLE")}
+          </span>
+        </button>
+      </div>
+      {agentMode.on && !supported && (
+        <p className="text-muted-foreground text-xs group-data-[collapsible=icon]:hidden">
+          {t("CHAT.AGENT.NEEDS_TOOLS")}
+        </p>
+      )}
     </div>
   );
 }
