@@ -5245,6 +5245,30 @@
       "WARNING_3": "更换浏览器或设备不会自动同步。切换前请先导出备份或跨设备传输。",
       "SEARCH_TASKS": "搜索任务…",
       "NO_TASKS": "还没有任务"
+    },
+    "EXTENSIONS": {
+      "TITLE": "工具与扩展",
+      "BUILTIN": "内置工具",
+      "REMOTE": "远程 MCP 服务器",
+      "SKILLS": "Skills 技能",
+      "AUTO": "自动执行",
+      "ASK": "每次询问",
+      "DISABLED": "禁用",
+      "AUTH": "认证请求头",
+      "SYNC": "测试并同步工具",
+      "LOCAL_ONLY": "仅存于本机浏览器。导出数据不包含认证请求头和 Skills。",
+      "CLI": "需本地 CLI",
+      "KEEP_OPEN": "浏览器保持打开时，切换对话或站内页面可继续运行。",
+      "APPROVE": "批准",
+      "DENY": "拒绝",
+      "APPROVAL": "工具执行确认",
+      "IMPORT_SKILL": "导入 SKILL.md",
+      "PASTE": "粘贴 SKILL.md",
+      "SELECT_MODEL": "选择支持工具的模型",
+      "BADGE": "Agent 运行中",
+      "ERROR": "操作未完成。请检查配置和登录状态。",
+      "ENABLED": "启用",
+      "REGISTRY": "从目录导入"
     }
   },
   "ROOM": {

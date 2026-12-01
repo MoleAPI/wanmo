@@ -5245,6 +5245,30 @@
       "WARNING_3": "Brak automatycznej synchronizacji między przeglądarkami lub urządzeniami. Najpierw eksportuj lub prześlij dane.",
       "SEARCH_TASKS": "Szukaj zadań…",
       "NO_TASKS": "Brak zadań"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Narzędzia i rozszerzenia",
+      "BUILTIN": "Wbudowane narzędzia",
+      "REMOTE": "Zdalne serwery MCP",
+      "SKILLS": "Umiejętności",
+      "AUTO": "Automatycznie",
+      "ASK": "Pytaj za każdym razem",
+      "DISABLED": "Wyłączone",
+      "AUTH": "Nagłówek uwierzytelniania",
+      "SYNC": "Testuj i synchronizuj narzędzia",
+      "LOCAL_ONLY": "Zapis tylko w tej przeglądarce. Nagłówki uwierzytelniania i umiejętności nie są eksportowane.",
+      "CLI": "Wymaga lokalnego CLI",
+      "KEEP_OPEN": "Nie zamykaj przeglądarki, aby kontynuować po zmianie rozmowy lub strony serwisu.",
+      "APPROVE": "Zatwierdź",
+      "DENY": "Odrzuć",
+      "APPROVAL": "Zgoda na narzędzie",
+      "IMPORT_SKILL": "Importuj SKILL.md",
+      "PASTE": "Wklej SKILL.md",
+      "SELECT_MODEL": "Wybierz model z narzędziami",
+      "BADGE": "Agent działa",
+      "ERROR": "Nie udało się zakończyć. Sprawdź konfigurację i logowanie.",
+      "ENABLED": "Włączone",
+      "REGISTRY": "Importuj z katalogu"
     }
   },
   "ROOM": {

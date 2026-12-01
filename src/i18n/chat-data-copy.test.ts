@@ -31,12 +31,15 @@ test("all 18 locales have identical keys and valid ICU messages", () => {
       }
       if (
         key.startsWith("CHAT.DATA.") ||
+        key.startsWith("CHAT.EXTENSIONS.") ||
         /CHAT.ATTACHMENT.(CATEGORY_|OFFICE_FAILED|LEGACY_OFFICE)/.test(key)
       ) {
         expect(value.trim().length).toBeGreaterThan(0);
         if (
           file !== "en.json" &&
-          /PRIVACY_BODY|OFFICE_FAILED|LEGACY_OFFICE/.test(key)
+          /PRIVACY_BODY|OFFICE_FAILED|LEGACY_OFFICE|CHAT\.EXTENSIONS\./.test(
+            key,
+          )
         )
           expect(value).not.toBe(en.get(key));
       }

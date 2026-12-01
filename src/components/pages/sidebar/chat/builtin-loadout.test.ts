@@ -96,7 +96,6 @@ test("unknown template IDs do not change the request", () => {
   ).toEqual({ chatContext: undefined, overrides: { temperature: 0.4 } });
 });
 
-
 test("built-ins replace stored templates without mutating the stored context", async () => {
   const context = {
     settings: { temperature: 1.4 },
@@ -104,18 +103,56 @@ test("built-ins replace stored templates without mutating the stored context", a
     persona: undefined,
     extraPersonas: [],
     personaNames: {},
-    preset: { mainPrompt: "Old preset instructions", promptTemplate: '[{"type":"chat","rangeStart":-1000,"rangeEnd":"end"}]' },
+    preset: {
+      mainPrompt: "Old preset instructions",
+      promptTemplate: '[{"type":"chat","rangeStart":-1000,"rangeEnd":"end"}]',
+    },
     lbRows: [],
     lbEntries: [],
   } as unknown as LoadedConvContext;
-  const applied = applyBuiltinLoadout(context, {}, { role: "coach", preset: "general" }, false);
-  const request = await prepareChatRequest("test", { ...body, convId: "conversation", ...applied }, 1, {
-    ...deps,
-    triggerOps: () => ({} as ReturnType<AssemblerDeps["triggerOps"]>),
-  });
+  const applied = applyBuiltinLoadout(
+    context,
+    {},
+    { role: "coach", preset: "general" },
+    false,
+  );
+  const request = await prepareChatRequest(
+    "test",
+    { ...body, convId: "conversation", ...applied },
+    1,
+    {
+      ...deps,
+      triggerOps: () => ({}) as ReturnType<AssemblerDeps["triggerOps"]>,
+    },
+  );
   expect(request.effectiveSystem).toContain(BUILTIN_ROLES[2].prompt);
   expect(request.effectiveSystem).toContain(BUILTIN_PRESETS[0].prompt);
   expect(request.effectiveSystem).not.toContain("Old preset instructions");
   expect(request.modelParams.temperature).toBe(0.7);
   expect(context.preset?.mainPrompt).toBe("Old preset instructions");
+});
+
+test("prepared chat requests exclude enabled Skills while Agent requests include them", async () => {
+  const { skillSystemPrompt } = await import("./agent/extensions-store");
+  const skills = [
+    {
+      id: "example",
+      name: "Example",
+      content: "local-only skill instruction",
+      enabled: true,
+    },
+  ];
+  for (const agent of [false, true]) {
+    const applied = applyBuiltinLoadout(undefined, {}, {}, agent);
+    if (agent)
+      applied.overrides.systemPromptOverride = skillSystemPrompt(agent, skills);
+    const request = await prepareChatRequest(
+      "test",
+      { ...body, ...applied },
+      1,
+      { ...deps, agentMode: agent },
+    );
+    if (agent) expect(request.effectiveSystem).toContain(skills[0].content);
+    else expect(request.effectiveSystem ?? "").not.toContain(skills[0].content);
+  }
 });

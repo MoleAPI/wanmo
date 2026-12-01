@@ -5245,6 +5245,30 @@
       "WARNING_3": "Nessuna sincronizzazione automatica tra browser o dispositivi. Esporta o trasferisci prima del cambio.",
       "SEARCH_TASKS": "Cerca attività…",
       "NO_TASKS": "Nessuna attività"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Strumenti ed estensioni",
+      "BUILTIN": "Strumenti integrati",
+      "REMOTE": "Server MCP remoti",
+      "SKILLS": "Competenze",
+      "AUTO": "Automatico",
+      "ASK": "Chiedi ogni volta",
+      "DISABLED": "Disattivato",
+      "AUTH": "Intestazione di autenticazione",
+      "SYNC": "Prova e sincronizza strumenti",
+      "LOCAL_ONLY": "Salvati solo in questo browser. Intestazioni di autenticazione e competenze sono escluse dalle esportazioni.",
+      "CLI": "Richiede CLI locale",
+      "KEEP_OPEN": "Tieni aperto il browser per continuare cambiando conversazione o pagina del sito.",
+      "APPROVE": "Approva",
+      "DENY": "Rifiuta",
+      "APPROVAL": "Autorizzazione strumento",
+      "IMPORT_SKILL": "Importa SKILL.md",
+      "PASTE": "Incolla SKILL.md",
+      "SELECT_MODEL": "Scegli un modello con strumenti",
+      "BADGE": "Agent in esecuzione",
+      "ERROR": "Operazione non completata. Controlla configurazione e accesso.",
+      "ENABLED": "Attivato",
+      "REGISTRY": "Importa dal catalogo"
     }
   },
   "ROOM": {

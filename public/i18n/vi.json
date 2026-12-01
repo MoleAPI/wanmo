@@ -5245,6 +5245,30 @@
       "WARNING_3": "Không tự đồng bộ giữa trình duyệt hoặc thiết bị. Hãy sao lưu hoặc truyền trước khi đổi.",
       "SEARCH_TASKS": "Tìm tác vụ…",
       "NO_TASKS": "Chưa có tác vụ"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Công cụ và tiện ích",
+      "BUILTIN": "Công cụ tích hợp",
+      "REMOTE": "Máy chủ MCP từ xa",
+      "SKILLS": "Kỹ năng",
+      "AUTO": "Tự động",
+      "ASK": "Hỏi mỗi lần",
+      "DISABLED": "Tắt",
+      "AUTH": "Tiêu đề xác thực",
+      "SYNC": "Kiểm tra và đồng bộ công cụ",
+      "LOCAL_ONLY": "Chỉ lưu trong trình duyệt này. Tiêu đề xác thực và kỹ năng không được xuất.",
+      "CLI": "Cần CLI cục bộ",
+      "KEEP_OPEN": "Giữ trình duyệt mở để tiếp tục khi chuyển cuộc trò chuyện hoặc trang trong website.",
+      "APPROVE": "Chấp thuận",
+      "DENY": "Từ chối",
+      "APPROVAL": "Xác nhận công cụ",
+      "IMPORT_SKILL": "Nhập SKILL.md",
+      "PASTE": "Dán SKILL.md",
+      "SELECT_MODEL": "Chọn mô hình hỗ trợ công cụ",
+      "BADGE": "Agent đang chạy",
+      "ERROR": "Không thể hoàn tất. Hãy kiểm tra cấu hình và trạng thái đăng nhập.",
+      "ENABLED": "Bật",
+      "REGISTRY": "Nhập từ danh mục"
     }
   },
   "ROOM": {

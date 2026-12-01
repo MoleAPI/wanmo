@@ -5,13 +5,17 @@ import {
   AGENT_TOOL_NAMES,
   modelSupportsTools,
 } from "@/components/pages/sidebar/chat/runtime/tools/registry";
-import { useModelDetailQuery } from "@/hooks/models/pricing-hook";
+import {
+  usePricingBrowseQuery,
+  useModelDetailQuery,
+} from "@/hooks/models/pricing-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { isCustomModelId } from "@/lib/ai/chat/custom-provider-id";
 import { cn } from "@/lib/utils";
 import {
   chatAgentModeAtom,
   chatModelAtom,
+  chooseChatModelAtom,
   setAgentModeAtom,
 } from "@/store/chat-store";
 import { useAtomValue, useSetAtom } from "jotai";
@@ -23,7 +27,12 @@ export function useAgentModeSupported(): boolean {
   const custom = !!model && isCustomModelId(model);
   // Same query key the transport's getModelInfo reads, so no extra request.
   const detail = useModelDetailQuery(model && !custom ? model : null);
-  return custom || modelSupportsTools(detail.data);
+  return (
+    custom ||
+    detail.isPending ||
+    detail.isError ||
+    modelSupportsTools(detail.data)
+  );
 }
 
 // Mode selection is available before sign-in; requests keep their tool access checks.
@@ -33,6 +42,11 @@ export function ComposerAgentToggle() {
   const agentMode = useAtomValue(chatAgentModeAtom);
   const setAgentMode = useSetAtom(setAgentModeAtom);
   const supported = useAgentModeSupported();
+  const chooseModel = useSetAtom(chooseChatModelAtom);
+  const candidates = usePricingBrowseQuery(agentMode.on && !supported);
+  const fallback = candidates.data?.models?.find(
+    (model) => model.chat && modelSupportsTools(model),
+  );
   if (!hydrated) return null;
 
   const blocked = !agentMode.on && !supported;
@@ -84,6 +98,15 @@ export function ComposerAgentToggle() {
       {agentMode.on && !supported && (
         <p className="text-muted-foreground text-xs group-data-[collapsible=icon]:hidden">
           {t("CHAT.AGENT.NEEDS_TOOLS")}
+          {fallback && (
+            <button
+              type="button"
+              className="mt-2 block underline"
+              onClick={() => chooseModel(fallback.model_name)}
+            >
+              {t("CHAT.EXTENSIONS.SELECT_MODEL")} · {fallback.model_name}
+            </button>
+          )}
         </p>
       )}
     </div>

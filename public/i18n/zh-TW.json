@@ -5245,6 +5245,30 @@
       "WARNING_3": "更換瀏覽器或裝置不會自動同步。切換前請先匯出備份或跨裝置傳輸。",
       "SEARCH_TASKS": "搜尋任務…",
       "NO_TASKS": "尚無任務"
+    },
+    "EXTENSIONS": {
+      "TITLE": "工具與擴充",
+      "BUILTIN": "內建工具",
+      "REMOTE": "遠端 MCP 伺服器",
+      "SKILLS": "Skills 技能",
+      "AUTO": "自動執行",
+      "ASK": "每次詢問",
+      "DISABLED": "停用",
+      "AUTH": "驗證請求標頭",
+      "SYNC": "測試並同步工具",
+      "LOCAL_ONLY": "僅儲存於本機瀏覽器。匯出資料不包含驗證標頭與 Skills。",
+      "CLI": "需本機 CLI",
+      "KEEP_OPEN": "瀏覽器保持開啟時，切換對話或站內頁面可繼續執行。",
+      "APPROVE": "核准",
+      "DENY": "拒絕",
+      "APPROVAL": "工具執行確認",
+      "IMPORT_SKILL": "匯入 SKILL.md",
+      "PASTE": "貼上 SKILL.md",
+      "SELECT_MODEL": "選擇支援工具的模型",
+      "BADGE": "Agent 執行中",
+      "ERROR": "操作未完成。請檢查設定與登入狀態。",
+      "ENABLED": "啟用",
+      "REGISTRY": "從目錄匯入"
     }
   },
   "ROOM": {

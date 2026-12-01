@@ -5245,6 +5245,30 @@
       "WARNING_3": "Tarayıcılar veya cihazlar arasında otomatik eşitleme yoktur. Önce yedekleyin veya aktarın.",
       "SEARCH_TASKS": "Görev ara…",
       "NO_TASKS": "Henüz görev yok"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Araçlar ve uzantılar",
+      "BUILTIN": "Yerleşik araçlar",
+      "REMOTE": "Uzak MCP sunucuları",
+      "SKILLS": "Beceriler",
+      "AUTO": "Otomatik",
+      "ASK": "Her seferinde sor",
+      "DISABLED": "Devre dışı",
+      "AUTH": "Kimlik doğrulama başlığı",
+      "SYNC": "Araçları test et ve eşitle",
+      "LOCAL_ONLY": "Yalnızca bu tarayıcıda saklanır. Kimlik doğrulama başlıkları ve beceriler dışa aktarılmaz.",
+      "CLI": "Yerel CLI gerekir",
+      "KEEP_OPEN": "Sohbet veya site sayfası değiştirirken devam etmek için tarayıcıyı açık tutun.",
+      "APPROVE": "Onayla",
+      "DENY": "Reddet",
+      "APPROVAL": "Araç onayı",
+      "IMPORT_SKILL": "SKILL.md içe aktar",
+      "PASTE": "SKILL.md yapıştır",
+      "SELECT_MODEL": "Araç destekleyen model seç",
+      "BADGE": "Agent çalışıyor",
+      "ERROR": "İşlem tamamlanamadı. Yapılandırmayı ve oturumu kontrol edin.",
+      "ENABLED": "Etkin",
+      "REGISTRY": "Dizinden içe aktar"
     }
   },
   "ROOM": {

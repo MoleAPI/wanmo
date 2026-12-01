@@ -5245,6 +5245,30 @@
       "WARNING_3": "Another browser or device will not sync automatically. Export a backup or transfer your data first.",
       "SEARCH_TASKS": "Search tasks…",
       "NO_TASKS": "No tasks yet"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Tools & extensions",
+      "BUILTIN": "Built-in tools",
+      "REMOTE": "Remote MCP servers",
+      "SKILLS": "Skills",
+      "AUTO": "Automatic",
+      "ASK": "Ask each time",
+      "DISABLED": "Disabled",
+      "AUTH": "Authentication header",
+      "SYNC": "Test & sync tools",
+      "LOCAL_ONLY": "Stored only in this browser. Authentication headers and Skills are excluded from exports.",
+      "CLI": "Requires local CLI",
+      "KEEP_OPEN": "Keep this browser open to continue running while switching conversations or site pages.",
+      "APPROVE": "Approve",
+      "DENY": "Reject",
+      "APPROVAL": "Tool approval",
+      "IMPORT_SKILL": "Import SKILL.md",
+      "PASTE": "Paste SKILL.md",
+      "SELECT_MODEL": "Choose a model with tools",
+      "BADGE": "Agent running",
+      "ERROR": "Could not complete this action. Check the configuration and sign-in status.",
+      "ENABLED": "Enabled",
+      "REGISTRY": "Import from registry"
     }
   },
   "ROOM": {

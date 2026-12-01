@@ -1,5 +1,13 @@
 "use client";
 
+import { chatStore, chatAgentModeAtom } from "@/store/chat-store";
+import {
+  extensionsAtom,
+  toolPermission,
+  remoteToolName,
+  requestToolApproval,
+} from "../../agent/extensions-store";
+import { callRemoteTool } from "../../agent/mcp-client";
 import { dynamicTool, jsonSchema, type ToolSet } from "ai";
 import type { TSchema } from "@sinclair/typebox";
 import type { TranslationKey } from "@/lib/config/constants";
@@ -38,27 +46,7 @@ export const AGENT_TOOL_NAMES: readonly string[] = CHAT_TOOLS.map(
   (tool) => tool.name,
 );
 
-/**
- * Whether a model can take the tool list. A model with no catalog row (a
- * custom provider) is the user's call, so it counts as capable.
- */
-export function modelSupportsTools(
-  info:
-    | {
-        metadata?: {
-          supportsTools?: boolean;
-          supportedParameters?: string[] | null;
-        } | null;
-      }
-    | null
-    | undefined,
-): boolean {
-  if (!info) return true;
-  return (
-    info.metadata?.supportsTools === true ||
-    (info.metadata?.supportedParameters ?? []).includes("tools")
-  );
-}
+export { modelSupportsTools } from "../../agent/model-tools";
 
 export function buildToolSet(
   enabled: string[],
@@ -66,14 +54,67 @@ export function buildToolSet(
   convId: string | null,
 ): ToolSet | undefined {
   const set: ToolSet = {};
+  const agent = chatStore.get(chatAgentModeAtom).on;
+  const settings = chatStore.get(extensionsAtom);
+  const execute = async (
+    name: string,
+    input: unknown,
+    signal: AbortSignal | undefined,
+    run: () => Promise<unknown>,
+    remote = false,
+  ) => {
+    const permission = toolPermission(
+      chatStore.get(extensionsAtom),
+      name,
+      remote,
+    );
+    if (permission === "disabled")
+      return { cancelled: true, reason: "Tool disabled by user" };
+    if (
+      permission === "ask" &&
+      !(await requestToolApproval(convId, name, input, signal))
+    )
+      return {
+        cancelled: true,
+        reason: "User declined the tool call. Continue without this tool.",
+      };
+    if (signal?.aborted)
+      return { cancelled: true, reason: "Tool call aborted" };
+    return run();
+  };
   for (const tool of CHAT_TOOLS) {
     if (!enabled.includes(tool.name) || (tool.signedIn && !signedIn)) continue;
+    if (agent && toolPermission(settings, tool.name) === "disabled") continue;
     set[tool.name] = dynamicTool({
       description: tool.description,
       inputSchema: jsonSchema(tool.input),
       execute: (input, options) =>
-        tool.execute(input, { convId, abortSignal: options.abortSignal }),
+        agent
+          ? execute(tool.name, input, options.abortSignal, () =>
+              tool.execute(input, { convId, abortSignal: options.abortSignal }),
+            )
+          : tool.execute(input, { convId, abortSignal: options.abortSignal }),
     });
   }
+  if (agent && signedIn)
+    for (const server of settings.servers.filter((server) => server.enabled)) {
+      for (const tool of server.tools) {
+        const name = remoteToolName(server.id, tool.name);
+        if (toolPermission(settings, name, true) === "disabled") continue;
+        set[name] = dynamicTool({
+          description: `${server.name}: ${tool.description ?? tool.name}`,
+          inputSchema: jsonSchema(tool.inputSchema),
+          execute: (input, options) =>
+            execute(
+              name,
+              input,
+              options.abortSignal,
+              () =>
+                callRemoteTool(server, tool.name, input, options.abortSignal),
+              true,
+            ),
+        });
+      }
+    }
   return Object.keys(set).length > 0 ? set : undefined;
 }

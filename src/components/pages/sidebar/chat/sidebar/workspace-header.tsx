@@ -1,5 +1,6 @@
 "use client";
 
+import { extensionsOpenAtom } from "../agent/extensions-store";
 import { ConversationSearch } from "./conversation-list";
 import { chatLoginRequiredAtom } from "../login-bar";
 import { Icon } from "@/components/ui/icon";
@@ -18,6 +19,7 @@ import { useTranslations } from "next-intl";
 
 export function WorkspaceSidebarHeader() {
   const t = useTranslations();
+  const openExtensions = useSetAtom(extensionsOpenAtom);
   const open = useSetAtom(openRpTabAtom);
   const requireLogin = useSetAtom(chatLoginRequiredAtom);
   const aui = useAui();
@@ -43,6 +45,16 @@ export function WorkspaceSidebarHeader() {
           {t(agent ? "CHAT.LIBRARY.NEW_TASK" : "CHAT.NEW_CONVERSATION")}
         </button>
         <ConversationSearch />
+        {agent && (
+          <button
+            type="button"
+            className="border-primary/30 bg-primary/5 text-primary hover:bg-accent flex min-h-12 items-center gap-2 rounded-none border px-3 text-sm font-medium"
+            onClick={() => openExtensions(true)}
+          >
+            <Icon name="wrench" className="size-4" />
+            {t("CHAT.EXTENSIONS.TITLE")}
+          </button>
+        )}
         {!agent && (
           <button
             type="button"

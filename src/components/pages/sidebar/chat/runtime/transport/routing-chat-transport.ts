@@ -74,6 +74,10 @@ import {
   modelSupportsTools,
 } from "@/components/pages/sidebar/chat/runtime/tools/registry";
 
+import {
+  extensionsAtom,
+  skillSystemPrompt,
+} from "../../agent/extensions-store";
 import { applyBuiltinLoadout } from "../../builtin-loadout";
 
 type SendOptions = Parameters<ChatTransport<ChatUIMessage>["sendMessages"]>[0];
@@ -181,6 +185,17 @@ async function buildChatRequestBody(
     webSearch: chatStore.get(chatWebSearchAtom),
     group: chatStore.get(chatGroupAtom),
     ...applied,
+    ...(chatStore.get(chatAgentModeAtom).on
+      ? {
+          overrides: {
+            ...applied.overrides,
+            systemPromptOverride: skillSystemPrompt(
+              true,
+              chatStore.get(extensionsAtom).skills,
+            ),
+          },
+        }
+      : {}),
     globalVars: chatStore.get(globalVarsAtom),
     speakingCharacterId: chatStore.get(chatAgentModeAtom).on
       ? null
@@ -244,7 +259,7 @@ async function runClientStream(args: {
   const enabledTools = chatStore.get(chatToolsAtom);
   const toolAlerts: { kind: string; text: string }[] = [];
   let tools: ReturnType<typeof buildToolSet>;
-  if (enabledTools.length > 0) {
+  if (enabledTools.length > 0 || chatStore.get(chatAgentModeAtom).on) {
     const info = await args.deps.getModelInfo(args.model);
     if (modelSupportsTools(info))
       tools = buildToolSet(

@@ -5245,6 +5245,30 @@
       "WARNING_3": "Keine automatische Synchronisierung mit anderen Browsern oder Geräten. Vorher sichern oder übertragen.",
       "SEARCH_TASKS": "Aufgaben suchen…",
       "NO_TASKS": "Noch keine Aufgaben"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Werkzeuge und Erweiterungen",
+      "BUILTIN": "Integrierte Werkzeuge",
+      "REMOTE": "Entfernte MCP-Server",
+      "SKILLS": "Fähigkeiten",
+      "AUTO": "Automatisch",
+      "ASK": "Jedes Mal fragen",
+      "DISABLED": "Deaktiviert",
+      "AUTH": "Authentifizierungsheader",
+      "SYNC": "Werkzeuge testen und abgleichen",
+      "LOCAL_ONLY": "Nur in diesem Browser gespeichert. Authentifizierungsheader und Fähigkeiten werden nicht exportiert.",
+      "CLI": "Lokale CLI erforderlich",
+      "KEEP_OPEN": "Bei geöffnetem Browser laufen Aufgaben beim Wechsel von Chats oder Seiten weiter.",
+      "APPROVE": "Genehmigen",
+      "DENY": "Ablehnen",
+      "APPROVAL": "Werkzeug freigeben",
+      "IMPORT_SKILL": "SKILL.md importieren",
+      "PASTE": "SKILL.md einfügen",
+      "SELECT_MODEL": "Modell mit Werkzeugen wählen",
+      "BADGE": "Agent läuft",
+      "ERROR": "Aktion fehlgeschlagen. Konfiguration und Anmeldung prüfen.",
+      "ENABLED": "Aktiviert",
+      "REGISTRY": "Aus Verzeichnis importieren"
     }
   },
   "ROOM": {

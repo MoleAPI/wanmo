@@ -5245,6 +5245,30 @@
       "WARNING_3": "Aucune synchronisation automatique entre navigateurs ou appareils. Sauvegardez ou transférez avant de changer.",
       "SEARCH_TASKS": "Rechercher une tâche…",
       "NO_TASKS": "Aucune tâche"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Outils et extensions",
+      "BUILTIN": "Outils intégrés",
+      "REMOTE": "Serveurs MCP distants",
+      "SKILLS": "Compétences",
+      "AUTO": "Automatique",
+      "ASK": "Demander à chaque fois",
+      "DISABLED": "Désactivé",
+      "AUTH": "En-tête d’authentification",
+      "SYNC": "Tester et synchroniser les outils",
+      "LOCAL_ONLY": "Stockage dans ce navigateur uniquement. Les en-têtes d’authentification et compétences sont exclus des exports.",
+      "CLI": "CLI locale requise",
+      "KEEP_OPEN": "Gardez le navigateur ouvert pour poursuivre les tâches en changeant de conversation ou de page.",
+      "APPROVE": "Approuver",
+      "DENY": "Refuser",
+      "APPROVAL": "Autorisation de l’outil",
+      "IMPORT_SKILL": "Importer SKILL.md",
+      "PASTE": "Coller SKILL.md",
+      "SELECT_MODEL": "Choisir un modèle avec outils",
+      "BADGE": "Agent en cours",
+      "ERROR": "Échec de l’opération. Vérifiez la configuration et la connexion.",
+      "ENABLED": "Activé",
+      "REGISTRY": "Importer du répertoire"
     }
   },
   "ROOM": {

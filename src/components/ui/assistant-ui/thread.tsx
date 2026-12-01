@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolApprovalCards } from "@/components/pages/sidebar/chat/agent/tool-approval-cards";
 import type { ChatUIMessage, CssVars } from "@/lib/types";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
@@ -291,6 +292,7 @@ export const Thread: FC = () => {
         </AuiIf>
 
         <ThreadMessageWindow key={threadId} />
+        <ToolApprovalCards />
 
         {/* sticky bottom-0 INSIDE the scroller (not fixed to the viewport):
             when the iOS keyboard pans the visual viewport, Safari scrolls the

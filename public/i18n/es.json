@@ -5245,6 +5245,30 @@
       "WARNING_3": "No hay sincronización automática entre navegadores o dispositivos. Exporta o transfiere antes de cambiar.",
       "SEARCH_TASKS": "Buscar tareas…",
       "NO_TASKS": "Aún no hay tareas"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Herramientas y extensiones",
+      "BUILTIN": "Herramientas integradas",
+      "REMOTE": "Servidores MCP remotos",
+      "SKILLS": "Habilidades",
+      "AUTO": "Automático",
+      "ASK": "Preguntar siempre",
+      "DISABLED": "Desactivado",
+      "AUTH": "Cabecera de autenticación",
+      "SYNC": "Probar y sincronizar herramientas",
+      "LOCAL_ONLY": "Solo se guarda en este navegador. Las cabeceras de autenticación y habilidades no se exportan.",
+      "CLI": "Requiere CLI local",
+      "KEEP_OPEN": "Mantén el navegador abierto para continuar al cambiar de conversación o página del sitio.",
+      "APPROVE": "Aprobar",
+      "DENY": "Rechazar",
+      "APPROVAL": "Autorizar herramienta",
+      "IMPORT_SKILL": "Importar SKILL.md",
+      "PASTE": "Pegar SKILL.md",
+      "SELECT_MODEL": "Elegir un modelo con herramientas",
+      "BADGE": "Agent en ejecución",
+      "ERROR": "No se pudo completar. Revisa la configuración y el inicio de sesión.",
+      "ENABLED": "Activado",
+      "REGISTRY": "Importar del directorio"
     }
   },
   "ROOM": {

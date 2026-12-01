@@ -5245,6 +5245,30 @@
       "WARNING_3": "Tidak ada sinkronisasi otomatis antarperamban atau perangkat. Cadangkan atau transfer lebih dahulu.",
       "SEARCH_TASKS": "Cari tugas…",
       "NO_TASKS": "Belum ada tugas"
+    },
+    "EXTENSIONS": {
+      "TITLE": "Alat dan ekstensi",
+      "BUILTIN": "Alat bawaan",
+      "REMOTE": "Server MCP jarak jauh",
+      "SKILLS": "Keterampilan",
+      "AUTO": "Otomatis",
+      "ASK": "Tanya setiap kali",
+      "DISABLED": "Dinonaktifkan",
+      "AUTH": "Header autentikasi",
+      "SYNC": "Uji dan sinkronkan alat",
+      "LOCAL_ONLY": "Hanya disimpan di peramban ini. Header autentikasi dan keterampilan tidak disertakan dalam ekspor.",
+      "CLI": "Memerlukan CLI lokal",
+      "KEEP_OPEN": "Biarkan peramban terbuka agar tugas berlanjut saat berpindah percakapan atau halaman situs.",
+      "APPROVE": "Setujui",
+      "DENY": "Tolak",
+      "APPROVAL": "Persetujuan alat",
+      "IMPORT_SKILL": "Impor SKILL.md",
+      "PASTE": "Tempel SKILL.md",
+      "SELECT_MODEL": "Pilih model yang mendukung alat",
+      "BADGE": "Agent berjalan",
+      "ERROR": "Tindakan gagal diselesaikan. Periksa konfigurasi dan status masuk.",
+      "ENABLED": "Diaktifkan",
+      "REGISTRY": "Impor dari direktori"
     }
   },
   "ROOM": {
