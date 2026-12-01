@@ -33,13 +33,11 @@ import { useEffect, useRef } from "react";
 
 /** Device pixels per CSS pixel, capped: a phone stops at 1.5 (a 3x panel
  *  would paint four times the pixels for hair lines nobody resolves), a
- *  desktop at 2 (Retina and 4K stay crisp). */
+ *  desktop at 1.5. */
 export const RIBBON_DPR_CAP_MOBILE = 1.5;
-export const RIBBON_DPR_CAP_DESKTOP = 2;
+export const RIBBON_DPR_CAP_DESKTOP = 1.5;
 /** The calm drift paints at 30 fps: at least this long between two paints. */
 export const RIBBON_IDLE_FRAME_MS = 33.3;
-/** Let document scrolling finish before resuming the calm drift. */
-export const RIBBON_SCROLL_SETTLE_MS = 200;
 /**
  * rAF timestamps are vsync ticks read off a clock the browser coarsens to
  * 0.1 ms, so two 60 Hz frames measure 33.2 to 33.4 ms. Without this slack
@@ -174,11 +172,9 @@ export function effectiveRibbonDpr(
   return Math.min(ratio, cap);
 }
 
-/** Active scrolling pauses painting, then the drift resumes at 30 fps. */
-export function ribbonFrameInterval(now: number, lastScrollAt: number): number {
-  return now - lastScrollAt <= RIBBON_SCROLL_SETTLE_MS
-    ? Number.POSITIVE_INFINITY
-    : RIBBON_IDLE_FRAME_MS;
+/** Scrolling and resting share the same calm paint cadence. */
+export function ribbonFrameInterval(): number {
+  return RIBBON_IDLE_FRAME_MS;
 }
 
 /** The frame gate: rAF fires at the display rate, a paint happens only when
@@ -186,12 +182,8 @@ export function ribbonFrameInterval(now: number, lastScrollAt: number): number {
 export function shouldPaintRibbonFrame(
   now: number,
   lastPaint: number,
-  lastScrollAt: number,
 ): boolean {
-  return (
-    now - lastPaint + RIBBON_FRAME_SLACK_MS >=
-    ribbonFrameInterval(now, lastScrollAt)
-  );
+  return now - lastPaint + RIBBON_FRAME_SLACK_MS >= ribbonFrameInterval();
 }
 
 type IdleHost = {
@@ -798,11 +790,11 @@ export function LightRibbonsCanvas() {
 
     const frame = (now: number) => {
       rafId = requestAnimationFrame(frame);
-      // Keep canvas painting off the active scroll path.
-      if (!shouldPaintRibbonFrame(now, lastPaint, lastScrollAt)) return;
+      // Keep the same cadence throughout scrolling.
+      if (!shouldPaintRibbonFrame(now, lastPaint)) return;
       const dt = Math.min(now - lastPaint, MAX_FRAME_MS);
       lastPaint = now;
-      const ease = dampFactor(config.damping, dt);
+      const ease = dampFactor(config.damping * 0.9, dt);
       progress += (targetProgress - progress) * ease;
       nudge += (targetNudge - nudge) * ease;
       // The push from a scroll fades back to the calm ambient flow.

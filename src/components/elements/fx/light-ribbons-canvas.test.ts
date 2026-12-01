@@ -21,7 +21,6 @@ import {
   RIBBON_DPR_CAP_MOBILE,
   RIBBON_FRAME_SLACK_MS,
   RIBBON_IDLE_FRAME_MS,
-  RIBBON_SCROLL_SETTLE_MS,
   RIBBON_START_FALLBACK_MS,
   RIBBON_START_IDLE_TIMEOUT_MS,
   ribbonFocus,
@@ -643,7 +642,6 @@ describe("v2.6 item 3: home wiring, bitmap retired", () => {
 });
 
 const FRAME_60 = 1000 / 60;
-const NEVER = Number.NEGATIVE_INFINITY;
 
 /** WCAG contrast of the ink over `hex` laid on the page at `cover`. */
 function inkContrastOver(hex: string, cover: number): number {
@@ -662,24 +660,20 @@ const everyHue = checkpoints.flatMap((c) => [
   c.specular,
 ]);
 
-describe("Wave-4 1.1: the frame gate, 30 fps drifting and paused scrolling", () => {
-  test("pauses until 200 ms after the last scroll", () => {
+describe("Wave-4 1.1: the frame gate, 30 fps throughout scrolling", () => {
+  test("scrolling and resting use the same interval", () => {
     expect(RIBBON_IDLE_FRAME_MS).toBe(33.3);
-    expect(RIBBON_SCROLL_SETTLE_MS).toBe(200);
-    expect(ribbonFrameInterval(10_000, NEVER)).toBe(33.3);
-    for (const last of [10_004, 10_000, 9_800])
-      expect(ribbonFrameInterval(10_000, last)).toBe(Infinity);
-    expect(ribbonFrameInterval(10_000, 9_799)).toBe(33.3);
+    expect(ribbonFrameInterval()).toBe(33.3);
   });
 
   test("idle: a 60 Hz display paints every second frame, never two in a row", () => {
-    expect(shouldPaintRibbonFrame(1000 + FRAME_60, 1000, NEVER)).toBe(false);
-    expect(shouldPaintRibbonFrame(1000 + 2 * FRAME_60, 1000, NEVER)).toBe(true);
-    expect(shouldPaintRibbonFrame(1000 + 30, 1000, NEVER)).toBe(false);
-    expect(shouldPaintRibbonFrame(1000, 1000, NEVER)).toBe(false);
+    expect(shouldPaintRibbonFrame(1000 + FRAME_60, 1000)).toBe(false);
+    expect(shouldPaintRibbonFrame(1000 + 2 * FRAME_60, 1000)).toBe(true);
+    expect(shouldPaintRibbonFrame(1000 + 30, 1000)).toBe(false);
+    expect(shouldPaintRibbonFrame(1000, 1000)).toBe(false);
     // The browser's 0.1 ms clock reads two frames as 33.2 to 33.4 ms.
     for (const measured of [33.2, 33.3, 33.4])
-      expect(shouldPaintRibbonFrame(1000 + measured, 1000, NEVER)).toBe(true);
+      expect(shouldPaintRibbonFrame(1000 + measured, 1000)).toBe(true);
     // The slack is a hair, far less than a frame at any refresh rate.
     expect(RIBBON_FRAME_SLACK_MS).toBeLessThanOrEqual(1);
     expect(RIBBON_FRAME_SLACK_MS).toBeLessThan(1000 / 240);
@@ -692,7 +686,7 @@ describe("Wave-4 1.1: the frame gate, 30 fps drifting and paused scrolling", () 
       let shortest = Number.POSITIVE_INFINITY;
       for (let tick = 1; tick <= hz * 4; tick++) {
         const now = (tick * 1000) / hz;
-        if (!shouldPaintRibbonFrame(now, lastPaint, NEVER)) continue;
+        if (!shouldPaintRibbonFrame(now, lastPaint)) continue;
         shortest = Math.min(shortest, now - lastPaint);
         lastPaint = now;
         paints++;
@@ -702,15 +696,17 @@ describe("Wave-4 1.1: the frame gate, 30 fps drifting and paused scrolling", () 
     }
   });
 
-  test("continuous scroll paints nothing and settle restores 30 fps", () => {
-    for (let tick = 1; tick <= 96; tick++) {
+  test("continuous scroll paints without a settle gap", () => {
+    let lastPaint = 5000;
+    let paints = 0;
+    for (let tick = 1; tick <= 180; tick++) {
       const now = 5000 + tick * FRAME_60;
-      expect(shouldPaintRibbonFrame(now, 5000, now)).toBe(false);
+      if (shouldPaintRibbonFrame(now, lastPaint)) {
+        lastPaint = now;
+        paints++;
+      }
     }
-    expect(shouldPaintRibbonFrame(6800, 5000, 6600)).toBe(false);
-    expect(shouldPaintRibbonFrame(6817, 5000, 6600)).toBe(true);
-    expect(shouldPaintRibbonFrame(6833, 6817, 6600)).toBe(false);
-    expect(shouldPaintRibbonFrame(6850.3, 6817, 6600)).toBe(true);
+    expect(paints).toBe(90);
   });
 
   test("the loop gates every frame and the scroll handler only stamps a time", () => {
@@ -719,13 +715,12 @@ describe("Wave-4 1.1: the frame gate, 30 fps drifting and paused scrolling", () 
       src.indexOf("const stop = () => {"),
     );
     const gate = frame.indexOf(
-      "if (!shouldPaintRibbonFrame(now, lastPaint, lastScrollAt)) return;",
+      "if (!shouldPaintRibbonFrame(now, lastPaint)) return;",
     );
     expect(gate).toBeGreaterThan(-1);
     expect(gate).toBeLessThan(frame.indexOf("draw();"));
     expect(gate).toBeLessThan(frame.indexOf("lastPaint = now;"));
-    // The easing runs on the real time since the last paint, so 30 fps and
-    // 60 fps flow at the same speed.
+    // Easing uses elapsed time so missed paints retain the same flow.
     expect(frame).toContain(
       "const dt = Math.min(now - lastPaint, MAX_FRAME_MS);",
     );
@@ -739,9 +734,9 @@ describe("Wave-4 1.1: the frame gate, 30 fps drifting and paused scrolling", () 
 });
 
 describe("Wave-4 1.1: device pixel ratio caps", () => {
-  test("phones stop at 1.5, desktops at 2", () => {
+  test("phones and desktops stop at 1.5", () => {
     expect(RIBBON_DPR_CAP_MOBILE).toBe(1.5);
-    expect(RIBBON_DPR_CAP_DESKTOP).toBe(2);
+    expect(RIBBON_DPR_CAP_DESKTOP).toBe(1.5);
     // Phones: 2x and 3x panels both draw at 1.5.
     expect(effectiveRibbonDpr(3, 390)).toBe(1.5);
     expect(effectiveRibbonDpr(2, 414)).toBe(1.5);
@@ -749,10 +744,10 @@ describe("Wave-4 1.1: device pixel ratio caps", () => {
     expect(effectiveRibbonDpr(1.25, 600)).toBe(1.25);
     expect(effectiveRibbonDpr(1, 360)).toBe(1);
     // The breakpoint itself is desktop: Retina and 4K at 2, never more.
-    expect(effectiveRibbonDpr(3, 768)).toBe(2);
-    expect(effectiveRibbonDpr(2, 1440)).toBe(2);
-    expect(effectiveRibbonDpr(2.5, 2560)).toBe(2);
-    expect(effectiveRibbonDpr(4, 3840)).toBe(2);
+    expect(effectiveRibbonDpr(3, 768)).toBe(1.5);
+    expect(effectiveRibbonDpr(2, 1440)).toBe(1.5);
+    expect(effectiveRibbonDpr(2.5, 2560)).toBe(1.5);
+    expect(effectiveRibbonDpr(4, 3840)).toBe(1.5);
     expect(effectiveRibbonDpr(1.5, 1920)).toBe(1.5);
     expect(effectiveRibbonDpr(1, 3840)).toBe(1);
   });
@@ -764,7 +759,7 @@ describe("Wave-4 1.1: device pixel ratio caps", () => {
     expect(effectiveRibbonDpr(Number.POSITIVE_INFINITY, 390)).toBe(1.5);
     for (let dpr = 0.5; dpr <= 5; dpr += 0.25) {
       expect(effectiveRibbonDpr(dpr, 390)).toBeLessThanOrEqual(1.5);
-      expect(effectiveRibbonDpr(dpr, 1440)).toBeLessThanOrEqual(2);
+      expect(effectiveRibbonDpr(dpr, 1440)).toBeLessThanOrEqual(1.5);
       expect(effectiveRibbonDpr(dpr, 390)).toBeLessThanOrEqual(
         effectiveRibbonDpr(dpr, 1440),
       );
