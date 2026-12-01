@@ -172,3 +172,28 @@ test("MCP rate limits count each signed-in user separately", async () => {
   expect(await limit({ request, key: "user-b" })).toBeUndefined();
   expect((await limit({ request, key: "user-a" }))?.status).toBe(429);
 });
+
+test("JSON-RPC error messages and data never reveal authentication", async () => {
+  const response = await mcpProxy(
+    1,
+    { ...input, headers: { Authorization: "credential-not-for-errors" } },
+    answer(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        error: {
+          code: -32603,
+          message: "Authorization: credential-not-for-errors",
+          data: { Authorization: "credential-not-for-errors" },
+        },
+      }),
+    ),
+  );
+  const body = await response.text();
+  expect(body).not.toContain("Authorization");
+  expect(body).not.toContain("credential-not-for-errors");
+  expect(JSON.parse(body).error).toEqual({
+    code: -32000,
+    message: "upstream_rpc_error",
+  });
+});

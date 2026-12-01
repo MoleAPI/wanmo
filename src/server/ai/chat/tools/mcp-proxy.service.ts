@@ -121,6 +121,12 @@ export async function mcpProxy(
       message.id !== body.message.id
     )
       return fail("invalid_response", 502);
+    if ("error" in message)
+      message = {
+        jsonrpc: "2.0",
+        id: body.message.id,
+        error: { code: -32000, message: "upstream_rpc_error" },
+      };
     return Response.json(message, { headers: responseHeaders });
   } catch (error) {
     return fail(
