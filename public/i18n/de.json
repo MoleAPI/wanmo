@@ -4694,7 +4694,14 @@
       "LABEL": "Anhang",
       "UNSUPPORTED_TYPE": "Dateityp {type} wird nicht unterstützt. Lade ein Bild, PDF, Video, ZIP, HTML oder eine Textdatei hoch.",
       "VIDEO_TOO_LARGE": "Videos dürfen höchstens 15 MB groß sein.",
-      "ZIP_NO_TEXT": "Diese ZIP-Datei enthält keine Textdateien, die das Modell lesen kann."
+      "ZIP_NO_TEXT": "Diese ZIP-Datei enthält keine Textdateien, die das Modell lesen kann.",
+      "CATEGORY_IMAGE": "Bilder",
+      "CATEGORY_PDF": "PDF-Dokumente",
+      "CATEGORY_WORD": "Word-Dokumente",
+      "CATEGORY_TABLE": "Tabellen",
+      "CATEGORY_TEXT": "Text / Code",
+      "LEGACY_OFFICE": "Speichere die Datei als .docx oder .xlsx und versuche es erneut.",
+      "OFFICE_FAILED": "Dokument nicht lesbar. Es ist möglicherweise verschlüsselt, beschädigt, leer oder zu groß."
     },
     "WEB_SEARCH": {
       "ON": "Websuche aktiviert",

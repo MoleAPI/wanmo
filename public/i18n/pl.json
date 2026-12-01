@@ -4694,7 +4694,14 @@
       "LABEL": "załącznik",
       "UNSUPPORTED_TYPE": "Typ pliku {type} nie jest obsługiwany. Prześlij obraz, PDF, wideo, ZIP, HTML lub plik tekstowy.",
       "VIDEO_TOO_LARGE": "Filmy mogą mieć maksymalnie 15 MB.",
-      "ZIP_NO_TEXT": "To archiwum ZIP nie zawiera plików tekstowych, które model może odczytać."
+      "ZIP_NO_TEXT": "To archiwum ZIP nie zawiera plików tekstowych, które model może odczytać.",
+      "CATEGORY_IMAGE": "Obrazy",
+      "CATEGORY_PDF": "Dokumenty PDF",
+      "CATEGORY_WORD": "Dokumenty Word",
+      "CATEGORY_TABLE": "Arkusze kalkulacyjne",
+      "CATEGORY_TEXT": "Tekst / kod",
+      "LEGACY_OFFICE": "Zapisz plik jako .docx lub .xlsx i spróbuj ponownie.",
+      "OFFICE_FAILED": "Nie można odczytać dokumentu. Może być zaszyfrowany, uszkodzony, pusty lub zbyt duży."
     },
     "WEB_SEARCH": {
       "ON": "Wyszukiwanie web włączone",

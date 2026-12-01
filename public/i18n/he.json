@@ -4694,7 +4694,14 @@
       "LABEL": "קובץ מצורף",
       "UNSUPPORTED_TYPE": "סוג קובץ {type} לא נתמך. העלו תמונה, PDF, סרטון, ZIP, HTML או קובץ טקסט.",
       "VIDEO_TOO_LARGE": "סרטונים יכולים להיות בגודל של עד 15 MB.",
-      "ZIP_NO_TEXT": "קובץ ה־ZIP הזה לא מכיל קובצי טקסט שהמודל יכול לקרוא."
+      "ZIP_NO_TEXT": "קובץ ה־ZIP הזה לא מכיל קובצי טקסט שהמודל יכול לקרוא.",
+      "CATEGORY_IMAGE": "תמונות",
+      "CATEGORY_PDF": "מסמכי PDF",
+      "CATEGORY_WORD": "מסמכי Word",
+      "CATEGORY_TABLE": "גיליונות",
+      "CATEGORY_TEXT": "טקסט / קוד",
+      "LEGACY_OFFICE": "יש לשמור כקובץ .docx או .xlsx ולנסות שוב.",
+      "OFFICE_FAILED": "לא ניתן לקרוא את המסמך. ייתכן שהוא מוצפן, פגום, ריק או גדול מדי."
     },
     "WEB_SEARCH": {
       "ON": "חיפוש באינטרנט מופעל",

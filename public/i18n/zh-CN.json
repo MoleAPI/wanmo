@@ -4694,7 +4694,14 @@
       "LABEL": "附件",
       "UNSUPPORTED_TYPE": "不支持的文件类型 {type}。请上传图片、PDF、视频、ZIP、HTML 或文本文件。",
       "VIDEO_TOO_LARGE": "视频最大为 15 MB。",
-      "ZIP_NO_TEXT": "此 ZIP 中没有模型可读取的文本文件。"
+      "ZIP_NO_TEXT": "此 ZIP 中没有模型可读取的文本文件。",
+      "CATEGORY_IMAGE": "图片",
+      "CATEGORY_PDF": "PDF 文档",
+      "CATEGORY_WORD": "Word 文档",
+      "CATEGORY_TABLE": "Excel / 表格",
+      "CATEGORY_TEXT": "文本 / 代码",
+      "LEGACY_OFFICE": "请先将文件另存为 .docx 或 .xlsx，再试一次。",
+      "OFFICE_FAILED": "无法读取此文档。文件可能已加密、损坏、没有文本或过大。"
     },
     "WEB_SEARCH": {
       "ON": "联网搜索已开启",

@@ -4694,7 +4694,14 @@
       "LABEL": "attachment",
       "UNSUPPORTED_TYPE": "फ़ाइल प्रकार {type} समर्थित नहीं है। कोई इमेज, PDF, वीडियो, ZIP, HTML या टेक्स्ट फ़ाइल अपलोड करें।",
       "VIDEO_TOO_LARGE": "वीडियो अधिकतम 15 MB के हो सकते हैं।",
-      "ZIP_NO_TEXT": "इस ZIP में ऐसी कोई टेक्स्ट फ़ाइल नहीं है जिसे मॉडल पढ़ सके।"
+      "ZIP_NO_TEXT": "इस ZIP में ऐसी कोई टेक्स्ट फ़ाइल नहीं है जिसे मॉडल पढ़ सके।",
+      "CATEGORY_IMAGE": "चित्र",
+      "CATEGORY_PDF": "PDF दस्तावेज़",
+      "CATEGORY_WORD": "Word दस्तावेज़",
+      "CATEGORY_TABLE": "स्प्रेडशीट",
+      "CATEGORY_TEXT": "पाठ / कोड",
+      "LEGACY_OFFICE": "फ़ाइल को .docx या .xlsx में सहेजकर फिर कोशिश करें।",
+      "OFFICE_FAILED": "दस्तावेज़ पढ़ा नहीं जा सका। यह एन्क्रिप्टेड, क्षतिग्रस्त, खाली या बहुत बड़ा हो सकता है।"
     },
     "WEB_SEARCH": {
       "ON": "Web search सक्षम",

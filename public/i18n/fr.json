@@ -4694,7 +4694,14 @@
       "LABEL": "pièce jointe",
       "UNSUPPORTED_TYPE": "Le type de fichier {type} n'est pas pris en charge. Téléversez une image, un PDF, une vidéo, un ZIP, un HTML ou un fichier texte.",
       "VIDEO_TOO_LARGE": "Les vidéos peuvent faire jusqu'à 15 Mo.",
-      "ZIP_NO_TEXT": "Ce ZIP ne contient aucun fichier texte lisible par le modèle."
+      "ZIP_NO_TEXT": "Ce ZIP ne contient aucun fichier texte lisible par le modèle.",
+      "CATEGORY_IMAGE": "Images",
+      "CATEGORY_PDF": "Documents PDF",
+      "CATEGORY_WORD": "Documents Word",
+      "CATEGORY_TABLE": "Tableurs",
+      "CATEGORY_TEXT": "Texte / code",
+      "LEGACY_OFFICE": "Enregistrez le fichier en .docx ou .xlsx, puis réessayez.",
+      "OFFICE_FAILED": "Document illisible. Il peut être chiffré, endommagé, vide ou trop volumineux."
     },
     "WEB_SEARCH": {
       "ON": "Recherche web activée",

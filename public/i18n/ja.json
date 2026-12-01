@@ -4694,7 +4694,14 @@
       "LABEL": "添付",
       "UNSUPPORTED_TYPE": "ファイル形式 {type} はサポートされていません。画像、PDF、動画、ZIP、HTML、またはテキストファイルをアップロードしてください。",
       "VIDEO_TOO_LARGE": "動画は 15 MB までです。",
-      "ZIP_NO_TEXT": "この ZIP にはモデルが読めるテキストファイルがありません。"
+      "ZIP_NO_TEXT": "この ZIP にはモデルが読めるテキストファイルがありません。",
+      "CATEGORY_IMAGE": "画像",
+      "CATEGORY_PDF": "PDF 文書",
+      "CATEGORY_WORD": "Word 文書",
+      "CATEGORY_TABLE": "表計算",
+      "CATEGORY_TEXT": "テキスト / コード",
+      "LEGACY_OFFICE": ".docx または .xlsx で保存してから再試行してください。",
+      "OFFICE_FAILED": "文書を読み取れません。暗号化、破損、空の文書、容量超過の可能性があります。"
     },
     "WEB_SEARCH": {
       "ON": "ウェブ検索を有効化",

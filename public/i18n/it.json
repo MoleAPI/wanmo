@@ -4694,7 +4694,14 @@
       "LABEL": "allegato",
       "UNSUPPORTED_TYPE": "Il tipo di file {type} non è supportato. Carica un'immagine, un PDF, un video, uno ZIP, un HTML o un file di testo.",
       "VIDEO_TOO_LARGE": "I video possono pesare fino a 15 MB.",
-      "ZIP_NO_TEXT": "Questo ZIP non contiene file di testo leggibili dal modello."
+      "ZIP_NO_TEXT": "Questo ZIP non contiene file di testo leggibili dal modello.",
+      "CATEGORY_IMAGE": "Immagini",
+      "CATEGORY_PDF": "Documenti PDF",
+      "CATEGORY_WORD": "Documenti Word",
+      "CATEGORY_TABLE": "Fogli di calcolo",
+      "CATEGORY_TEXT": "Testo / codice",
+      "LEGACY_OFFICE": "Salva il file come .docx o .xlsx e riprova.",
+      "OFFICE_FAILED": "Documento illeggibile. Potrebbe essere cifrato, danneggiato, vuoto o troppo grande."
     },
     "WEB_SEARCH": {
       "ON": "Ricerca web abilitata",

@@ -4694,7 +4694,14 @@
       "LABEL": "attachment",
       "UNSUPPORTED_TYPE": "File type {type} is not supported. Upload an image, PDF, video, zip, HTML or text file.",
       "VIDEO_TOO_LARGE": "Videos can be up to 15 MB.",
-      "ZIP_NO_TEXT": "This zip has no text files the model can read."
+      "ZIP_NO_TEXT": "This zip has no text files the model can read.",
+      "CATEGORY_IMAGE": "Images",
+      "CATEGORY_PDF": "PDF documents",
+      "CATEGORY_WORD": "Word documents",
+      "CATEGORY_TABLE": "Spreadsheets",
+      "CATEGORY_TEXT": "Text / code",
+      "LEGACY_OFFICE": "Save this file as .docx or .xlsx, then try again.",
+      "OFFICE_FAILED": "Cannot read this document. It may be encrypted, damaged, empty or too large."
     },
     "WEB_SEARCH": {
       "ON": "Web search enabled",

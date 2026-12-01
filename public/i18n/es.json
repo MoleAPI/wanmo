@@ -4694,7 +4694,14 @@
       "LABEL": "adjunto",
       "UNSUPPORTED_TYPE": "El tipo de archivo {type} no es compatible. Sube una imagen, un PDF, un vídeo, un ZIP, un HTML o un archivo de texto.",
       "VIDEO_TOO_LARGE": "Los vídeos pueden pesar hasta 15 MB.",
-      "ZIP_NO_TEXT": "Este ZIP no contiene archivos de texto que el modelo pueda leer."
+      "ZIP_NO_TEXT": "Este ZIP no contiene archivos de texto que el modelo pueda leer.",
+      "CATEGORY_IMAGE": "Imágenes",
+      "CATEGORY_PDF": "Documentos PDF",
+      "CATEGORY_WORD": "Documentos Word",
+      "CATEGORY_TABLE": "Hojas de cálculo",
+      "CATEGORY_TEXT": "Texto / código",
+      "LEGACY_OFFICE": "Guarda el archivo como .docx o .xlsx e inténtalo de nuevo.",
+      "OFFICE_FAILED": "No se puede leer. El documento puede estar cifrado, dañado, vacío o ser demasiado grande."
     },
     "WEB_SEARCH": {
       "ON": "Búsqueda web activada",

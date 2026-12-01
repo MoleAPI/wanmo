@@ -80,3 +80,99 @@ export async function mhtmlToHtml(file: File): Promise<File> {
     .replace(/(src|href)="data:[^"]*"/gi, '$1=""');
   return new File([cleaned], file.name, { type: "text/html" });
 }
+
+const MAX_OFFICE_BYTES = 16 * 1024 * 1024;
+const elements = (node: Document | Element, name: string) =>
+  Array.from(node.querySelectorAll("*")).filter(
+    (el) => el.localName.split(":").pop() === name,
+  );
+
+// Office archives are read locally; only bounded document XML is inflated.
+export async function officeToText(file: File): Promise<File> {
+  try {
+    if (file.size > MAX_OFFICE_BYTES) throw new Error("Archive too large");
+    const { unzipSync, strFromU8 } = await import("fflate");
+    let total = 0;
+    const entries = unzipSync(new Uint8Array(await file.arrayBuffer()), {
+      filter: (entry) => {
+        if (
+          !/^(word\/document\.xml|xl\/sharedStrings\.xml|xl\/worksheets\/sheet\d+\.xml)$/.test(
+            entry.name,
+          )
+        )
+          return false;
+        total += entry.originalSize;
+        if (total > MAX_OFFICE_BYTES)
+          throw new Error("Expanded archive too large");
+        return true;
+      },
+    });
+    const xml = (name: string) => {
+      if (!entries[name]) throw new Error("Missing document XML");
+      const source = strFromU8(entries[name]);
+      if (/<!DOCTYPE|<!ENTITY/i.test(source))
+        throw new Error("Unsupported XML");
+      const doc = new DOMParser().parseFromString(source, "application/xml");
+      if (doc.getElementsByTagName("parsererror").length)
+        throw new Error("Invalid XML");
+      return doc;
+    };
+    const textRuns = (node: Document | Element) =>
+      elements(node, "t")
+        .map((t) => t.textContent ?? "")
+        .join("");
+    let text: string;
+    if (/\.docx$/i.test(file.name)) {
+      const doc = xml("word/document.xml");
+      text = elements(doc, "p")
+        .map((p) => textRuns(p))
+        .join("\n");
+    } else {
+      const shared = entries["xl/sharedStrings.xml"]
+        ? elements(xml("xl/sharedStrings.xml"), "si").map(textRuns)
+        : [];
+      const sheets = Object.keys(entries)
+        .filter((name) => /^xl\/worksheets\/sheet\d+\.xml$/.test(name))
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      if (!sheets.length) throw new Error("Missing worksheets");
+      text = sheets
+        .map((name) => {
+          const rows = elements(xml(name), "row").map((row) => {
+            const cells: string[] = [];
+            for (const cell of elements(row, "c")) {
+              const ref = /^([A-Z]+)\d+$/.exec(cell.getAttribute("r") ?? "");
+              const index = ref
+                ? Array.from(ref[1]).reduce(
+                    (n, c) => n * 26 + c.charCodeAt(0) - 64,
+                    0,
+                  ) - 1
+                : cells.length;
+              if (index < 0 || index >= 16384)
+                throw new Error("Invalid cell reference");
+              const value = elements(cell, "v")[0]?.textContent ?? "";
+              const type = cell.getAttribute("t");
+              if (
+                type === "s" &&
+                (!/^\d+$/.test(value) || shared[Number(value)] === undefined)
+              )
+                throw new Error("Invalid shared string");
+              cells[index] =
+                type === "s"
+                  ? shared[Number(value)]
+                  : type === "inlineStr"
+                    ? textRuns(cell)
+                    : value;
+            }
+            return Array.from(cells, (c) => c ?? "").join("\t");
+          });
+          return `--- ${name.split("/").pop()} ---\n${rows.join("\n")}`;
+        })
+        .join("\n\n");
+    }
+    if (!text.trim() || text.length > MAX_TEXT_CHARS)
+      throw new Error("No readable text or text too large");
+    return new File([text], file.name, { type: "text/plain" });
+  } catch {
+    throw new Error(msg("CHAT.ATTACHMENT.OFFICE_FAILED"));
+  }
+}

@@ -4694,7 +4694,14 @@
       "LABEL": "anexo",
       "UNSUPPORTED_TYPE": "Tipo de arquivo {type} não é suportado. Envie uma imagem, PDF, vídeo, ZIP, HTML ou arquivo de texto.",
       "VIDEO_TOO_LARGE": "Vídeos podem ter até 15 MB.",
-      "ZIP_NO_TEXT": "Este ZIP não tem arquivos de texto que o modelo consiga ler."
+      "ZIP_NO_TEXT": "Este ZIP não tem arquivos de texto que o modelo consiga ler.",
+      "CATEGORY_IMAGE": "Imagens",
+      "CATEGORY_PDF": "Documentos PDF",
+      "CATEGORY_WORD": "Documentos Word",
+      "CATEGORY_TABLE": "Planilhas",
+      "CATEGORY_TEXT": "Texto / código",
+      "LEGACY_OFFICE": "Salve como .docx ou .xlsx e tente novamente.",
+      "OFFICE_FAILED": "Não foi possível ler. O documento pode estar criptografado, danificado, vazio ou ser grande demais."
     },
     "WEB_SEARCH": {
       "ON": "Busca web ativada",

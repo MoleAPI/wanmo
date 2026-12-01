@@ -4694,7 +4694,14 @@
       "LABEL": "ek",
       "UNSUPPORTED_TYPE": "Dosya tipi {type} desteklenmiyor. Bir görsel, PDF, video, ZIP, HTML veya metin dosyası yükleyin.",
       "VIDEO_TOO_LARGE": "Videolar en fazla 15 MB olabilir.",
-      "ZIP_NO_TEXT": "Bu ZIP, modelin okuyabileceği bir metin dosyası içermiyor."
+      "ZIP_NO_TEXT": "Bu ZIP, modelin okuyabileceği bir metin dosyası içermiyor.",
+      "CATEGORY_IMAGE": "Görseller",
+      "CATEGORY_PDF": "PDF belgeleri",
+      "CATEGORY_WORD": "Word belgeleri",
+      "CATEGORY_TABLE": "Hesap tabloları",
+      "CATEGORY_TEXT": "Metin / kod",
+      "LEGACY_OFFICE": "Dosyayı .docx veya .xlsx olarak kaydedip yeniden deneyin.",
+      "OFFICE_FAILED": "Belge okunamıyor. Şifreli, bozuk, boş veya çok büyük olabilir."
     },
     "WEB_SEARCH": {
       "ON": "Web arama etkin",

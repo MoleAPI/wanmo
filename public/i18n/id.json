@@ -4694,7 +4694,14 @@
       "LABEL": "lampiran",
       "UNSUPPORTED_TYPE": "Tipe file {type} tidak didukung. Unggah gambar, PDF, video, ZIP, HTML, atau file teks.",
       "VIDEO_TOO_LARGE": "Ukuran video maksimal 15 MB.",
-      "ZIP_NO_TEXT": "ZIP ini tidak berisi file teks yang bisa dibaca model."
+      "ZIP_NO_TEXT": "ZIP ini tidak berisi file teks yang bisa dibaca model.",
+      "CATEGORY_IMAGE": "Gambar",
+      "CATEGORY_PDF": "Dokumen PDF",
+      "CATEGORY_WORD": "Dokumen Word",
+      "CATEGORY_TABLE": "Lembar kerja",
+      "CATEGORY_TEXT": "Teks / kode",
+      "LEGACY_OFFICE": "Simpan sebagai .docx atau .xlsx, lalu coba lagi.",
+      "OFFICE_FAILED": "Dokumen tidak dapat dibaca. Mungkin terenkripsi, rusak, kosong, atau terlalu besar."
     },
     "WEB_SEARCH": {
       "ON": "Pencarian web diaktifkan",

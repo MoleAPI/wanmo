@@ -29,6 +29,7 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
@@ -178,7 +179,7 @@ const AssistantEditContext = createContext<(() => void) | null>(null);
 
 const THREAD_VARS: CssVars = {
   "--thread-max-width": "44rem",
-  "--composer-radius": "24px",
+  "--composer-radius": "0px",
   "--composer-padding": "10px",
 };
 
@@ -738,16 +739,15 @@ const ComposerWebSearchToggle: FC = () => {
   const hydrated = useHydrated();
   const authQuery = useAuthQuery();
   const [webSearch, setWebSearch] = useAtom(chatWebSearchAtom);
-  // Auth-gated: the streamed auth data can be present on the server but not yet in the client query
-  // cache during the hydration render (or vice versa), mismatching this subtree. Render nothing until
-  // hydration so server + first client paint agree; the toggle pops in right after for logged-in users.
-  if (!hydrated || !authQuery.data) return null;
+  const requireLogin = useSetAtom(chatLoginRequiredAtom);
+  if (!hydrated) return null;
   return (
     <TooltipIconButton
       tooltip={webSearch ? t("CHAT.WEB_SEARCH.ON") : t("CHAT.WEB_SEARCH.OFF")}
       variant={webSearch ? "default" : "ghost"}
       className="aui-composer-web-search size-8 rounded-none transition-colors"
       onClick={() => {
+        if (!authQuery.data) return requireLogin(true);
         setWebSearch(!webSearch);
       }}
     >
@@ -765,21 +765,32 @@ const ComposerToolsMenu: FC = () => {
   const hydrated = useHydrated();
   const authQuery = useAuthQuery();
   const [enabled, setEnabled] = useAtom(chatToolsAtom);
-  if (!hydrated || !authQuery.data) return null;
+  const requireLogin = useSetAtom(chatLoginRequiredAtom);
+  if (!hydrated) return null;
   const active = CHAT_TOOLS.filter((c) => enabled.includes(c.name)).length;
   return (
-    <DropdownMenu>
+    <DropdownMenu
+      onOpenChange={(open) => {
+        if (open && !authQuery.data) requireLogin(true);
+      }}
+      open={authQuery.data ? undefined : false}
+    >
       <DropdownMenuTrigger
         render={
           <Button
             variant={active > 0 ? "default" : "ghost"}
             size="icon"
             aria-label={t("CHAT.TOOLS.MENU")}
-            className="aui-composer-tools size-8 rounded-none transition-colors"
+            className="aui-composer-tools relative size-8 rounded-none transition-colors"
           />
         }
       >
         <Icon name="wrench" className="size-4" />
+        {active > 0 && (
+          <span className="bg-primary text-primary-foreground absolute -top-1 -right-1 px-1 text-xs">
+            {active}
+          </span>
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-72">
         {CHAT_TOOLS.map((tool) => (
@@ -940,7 +951,16 @@ const ComposerAction: FC = () => {
             <Icon name="plus" className="size-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" align="start">
-            <ComposerAddAttachment menuItem />
+            {(["IMAGE", "PDF", "WORD", "TABLE", "TEXT"] as const).map(
+              (category) => (
+                <ComposerAddAttachment
+                  key={category}
+                  menuItem
+                  category={category}
+                />
+              ),
+            )}
+            <DropdownMenuSeparator />
             <DropdownMenuItem onClick={importer.pick}>
               <Icon name="upload" className="size-4" />
               {t("CHAT.WELCOME.IMPORT")}

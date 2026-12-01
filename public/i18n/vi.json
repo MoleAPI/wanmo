@@ -4694,7 +4694,14 @@
       "LABEL": "đính kèm",
       "UNSUPPORTED_TYPE": "Định dạng tệp {type} không được hỗ trợ. Hãy tải lên hình ảnh, PDF, video, ZIP, HTML hoặc tệp văn bản.",
       "VIDEO_TOO_LARGE": "Video có dung lượng tối đa 15 MB.",
-      "ZIP_NO_TEXT": "Tệp ZIP này không có tệp văn bản nào mà mô hình đọc được."
+      "ZIP_NO_TEXT": "Tệp ZIP này không có tệp văn bản nào mà mô hình đọc được.",
+      "CATEGORY_IMAGE": "Hình ảnh",
+      "CATEGORY_PDF": "Tài liệu PDF",
+      "CATEGORY_WORD": "Tài liệu Word",
+      "CATEGORY_TABLE": "Bảng tính",
+      "CATEGORY_TEXT": "Văn bản / mã",
+      "LEGACY_OFFICE": "Hãy lưu tệp thành .docx hoặc .xlsx rồi thử lại.",
+      "OFFICE_FAILED": "Không thể đọc tài liệu. Tệp có thể bị mã hóa, hỏng, trống hoặc quá lớn."
     },
     "WEB_SEARCH": {
       "ON": "Đã bật tìm kiếm web",
