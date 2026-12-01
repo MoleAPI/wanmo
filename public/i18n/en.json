@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "Assistants",
     "CHARACTERS_NEW": "New character",
-    "CHARACTERS_IMPORT": "Import card",
+    "CHARACTERS_IMPORT": "Import character card",
     "CHARACTERS_EXPORT": "Export card",
     "CHARACTERS_IMPORT_LINK": "Import from link",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "Paste a character link or a card link",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Role used when injecting into the message array. Auto-falls back to 'user' on providers that reject mid-conversation system messages (e.g. Gemini).",
     "PRESETS_TITLE": "Prompts",
     "PRESETS_NEW": "New preset",
-    "PRESETS_IMPORT": "Import",
+    "PRESETS_IMPORT": "Import preset",
     "PRESETS_EXPORT": "Export preset",
     "PRESETS_EMPTY": "No presets yet.",
     "PRESETS_PAGE_SUBTITLE": "Save sampling settings and advanced prompt knobs you can reuse across chats.",

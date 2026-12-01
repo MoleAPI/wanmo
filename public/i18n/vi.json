@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "Trợ lý",
     "CHARACTERS_NEW": "Nhân vật mới",
-    "CHARACTERS_IMPORT": "Nhập thẻ",
+    "CHARACTERS_IMPORT": "Nhập thẻ nhân vật",
     "CHARACTERS_EXPORT": "Xuất thẻ",
     "CHARACTERS_IMPORT_LINK": "Nhập từ liên kết",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "Dán liên kết nhân vật hoặc liên kết thẻ",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Vai trò khi chèn vào mảng tin nhắn. Tự động chuyển về 'Người dùng' với nhà cung cấp không nhận tin nhắn hệ thống giữa hội thoại (ví dụ: Gemini).",
     "PRESETS_TITLE": "Lời nhắc",
     "PRESETS_NEW": "Preset mới",
-    "PRESETS_IMPORT": "Nhập",
+    "PRESETS_IMPORT": "Nhập thiết lập sẵn",
     "PRESETS_EXPORT": "Xuất preset",
     "PRESETS_EMPTY": "Chưa có preset.",
     "PRESETS_PAGE_SUBTITLE": "Lưu cài đặt sampling và tuỳ chỉnh prompt nâng cao để dùng lại giữa các chat.",

@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "Assistants",
     "CHARACTERS_NEW": "Nouveau personnage",
-    "CHARACTERS_IMPORT": "Importer une carte",
+    "CHARACTERS_IMPORT": "Importer une fiche de personnage",
     "CHARACTERS_EXPORT": "Exporter la carte",
     "CHARACTERS_IMPORT_LINK": "Importer depuis un lien",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "Collez un lien de personnage ou de carte",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Rôle utilisé lors de l'injection dans la liste des messages. Bascule automatiquement sur 'Utilisateur' pour les fournisseurs qui rejettent les messages système en cours de conversation (ex : Gemini).",
     "PRESETS_TITLE": "Instructions",
     "PRESETS_NEW": "Nouveau préréglage",
-    "PRESETS_IMPORT": "Importer",
+    "PRESETS_IMPORT": "Importer un préréglage",
     "PRESETS_EXPORT": "Exporter le préréglage",
     "PRESETS_EMPTY": "Aucun préréglage.",
     "PRESETS_PAGE_SUBTITLE": "Enregistre les réglages d'échantillonnage et les options avancées de prompt à réutiliser entre les chats.",

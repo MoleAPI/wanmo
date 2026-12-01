@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "注入消息数组时使用的角色。对于不接受会话中系统消息的提供商（如 Gemini），自动回退为「用户」。",
     "PRESETS_TITLE": "提示词",
     "PRESETS_NEW": "新建预设",
-    "PRESETS_IMPORT": "导入",
+    "PRESETS_IMPORT": "导入预设",
     "PRESETS_EXPORT": "导出预设",
     "PRESETS_EMPTY": "暂无预设。",
     "PRESETS_PAGE_SUBTITLE": "保存采样设置与高级提示词选项，在多个对话间复用。",

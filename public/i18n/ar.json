@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "المساعدون",
     "CHARACTERS_NEW": "شخصية جديدة",
-    "CHARACTERS_IMPORT": "استيراد بطاقة",
+    "CHARACTERS_IMPORT": "استيراد بطاقة شخصية",
     "CHARACTERS_EXPORT": "تصدير بطاقة",
     "CHARACTERS_IMPORT_LINK": "استيراد من رابط",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "الصق رابط شخصية أو رابط بطاقة",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "الدور المستخدم عند الحقن في مصفوفة الرسائل. يتراجع تلقائياً إلى 'user' على المزوّدين الذين يرفضون رسائل النظام في منتصف المحادثة (مثل Gemini).",
     "PRESETS_TITLE": "التعليمات",
     "PRESETS_NEW": "إعداد مسبق جديد",
-    "PRESETS_IMPORT": "استيراد",
+    "PRESETS_IMPORT": "استيراد إعداد مسبق",
     "PRESETS_EXPORT": "تصدير إعداد مسبق",
     "PRESETS_EMPTY": "لا توجد إعدادات مسبقة بعد.",
     "PRESETS_PAGE_SUBTITLE": "احفظ إعدادات العيّنات ومقابض المطالبات المتقدّمة لإعادة استخدامها عبر الدردشات.",

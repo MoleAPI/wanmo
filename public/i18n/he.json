@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "עוזרים",
     "CHARACTERS_NEW": "דמות חדשה",
-    "CHARACTERS_IMPORT": "ייבוא כרטיס",
+    "CHARACTERS_IMPORT": "ייבוא כרטיס דמות",
     "CHARACTERS_EXPORT": "ייצוא כרטיס",
     "CHARACTERS_IMPORT_LINK": "ייבוא מקישור",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "הדביקו קישור לדמות או לכרטיס",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Role שמשמש בהזרקה למערך ההודעות. נופל אוטומטית ל-'user' על ספקים שדוחים הודעות מערכת באמצע שיחה (לדוגמה Gemini).",
     "PRESETS_TITLE": "הנחיות",
     "PRESETS_NEW": "Preset חדש",
-    "PRESETS_IMPORT": "ייבוא",
+    "PRESETS_IMPORT": "ייבוא הגדרה מוכנה",
     "PRESETS_EXPORT": "ייצוא preset",
     "PRESETS_EMPTY": "אין presets עדיין.",
     "PRESETS_PAGE_SUBTITLE": "שמרו הגדרות sampling וכפתורי הנחיה מתקדמים שאתם יכולים להשתמש בהם שוב בצ'אטים שונים.",

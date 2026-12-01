@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "Asisten",
     "CHARACTERS_NEW": "Karakter baru",
-    "CHARACTERS_IMPORT": "Impor kartu",
+    "CHARACTERS_IMPORT": "Impor kartu karakter",
     "CHARACTERS_EXPORT": "Ekspor kartu",
     "CHARACTERS_IMPORT_LINK": "Impor dari tautan",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "Tempel tautan karakter atau tautan kartu",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Peran yang digunakan saat menyuntikkan ke dalam array pesan. Otomatis kembali ke 'user' pada penyedia yang menolak pesan sistem di tengah sohbet (mis. Gemini).",
     "PRESETS_TITLE": "Instruksi",
     "PRESETS_NEW": "Preset baru",
-    "PRESETS_IMPORT": "Impor",
+    "PRESETS_IMPORT": "Impor prasetel",
     "PRESETS_EXPORT": "Ekspor preset",
     "PRESETS_EMPTY": "Belum ada preset.",
     "PRESETS_PAGE_SUBTITLE": "Simpan pengaturan sampling dan tombol prompt lanjutan yang dapat Anda gunakan kembali di sohbet.",

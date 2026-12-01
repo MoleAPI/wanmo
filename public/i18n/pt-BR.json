@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "Assistentes",
     "CHARACTERS_NEW": "Novo personagem",
-    "CHARACTERS_IMPORT": "Importar carta",
+    "CHARACTERS_IMPORT": "Importar cartão de personagem",
     "CHARACTERS_EXPORT": "Exportar carta",
     "CHARACTERS_IMPORT_LINK": "Importar de link",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "Cole um link de personagem ou de card",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Papel usado ao injetar no array de mensagens. Recai automaticamente para 'user' em provedores que rejeitam mensagens de sistema no meio da conversa (ex. Gemini).",
     "PRESETS_TITLE": "Instruções",
     "PRESETS_NEW": "Novo preset",
-    "PRESETS_IMPORT": "Importar",
+    "PRESETS_IMPORT": "Importar predefinição",
     "PRESETS_EXPORT": "Exportar preset",
     "PRESETS_EMPTY": "Ainda sem presets.",
     "PRESETS_PAGE_SUBTITLE": "Salve configurações de sampling e ajustes avançados de prompt que você pode reutilizar entre chats.",

@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "Assistenten",
     "CHARACTERS_NEW": "Neuer Charakter",
-    "CHARACTERS_IMPORT": "Karte importieren",
+    "CHARACTERS_IMPORT": "Charakterkarte importieren",
     "CHARACTERS_EXPORT": "Karte exportieren",
     "CHARACTERS_IMPORT_LINK": "Per Link importieren",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "Charakter-Link oder Karten-Link einfügen",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Rolle beim Einfügen in das Nachrichten-Array. Fällt automatisch auf 'Benutzer' zurück bei Anbietern, die Mid-Conversation-System-Nachrichten ablehnen (z. B. Gemini).",
     "PRESETS_TITLE": "Prompts",
     "PRESETS_NEW": "Neue Voreinstellung",
-    "PRESETS_IMPORT": "Importieren",
+    "PRESETS_IMPORT": "Voreinstellung importieren",
     "PRESETS_EXPORT": "Voreinstellung exportieren",
     "PRESETS_EMPTY": "Noch keine Voreinstellungen.",
     "PRESETS_PAGE_SUBTITLE": "Speichere Sampler-Werte und erweiterte Prompt-Stellschrauben, die du über Chats hinweg wiederverwendest.",

@@ -5322,7 +5322,7 @@
   "RP": {
     "CHARACTERS_TITLE": "सहायक",
     "CHARACTERS_NEW": "नया character",
-    "CHARACTERS_IMPORT": "Card import करें",
+    "CHARACTERS_IMPORT": "पात्र कार्ड आयात करें",
     "CHARACTERS_EXPORT": "Card export करें",
     "CHARACTERS_IMPORT_LINK": "लिंक से इंपोर्ट करें",
     "CHARACTERS_IMPORT_LINK_PLACEHOLDER": "किरदार का लिंक या कार्ड का लिंक चिपकाएँ",
@@ -5420,7 +5420,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Message array में inject करते समय उपयोग किया गया role। Mid-conversation system messages को reject करने वाले providers (जैसे Gemini) पर 'user' पर auto-falls back होता है।",
     "PRESETS_TITLE": "प्रॉम्प्ट",
     "PRESETS_NEW": "नया preset",
-    "PRESETS_IMPORT": "आयात करें",
+    "PRESETS_IMPORT": "प्रीसेट आयात करें",
     "PRESETS_EXPORT": "Preset export करें",
     "PRESETS_EMPTY": "अभी तक कोई presets नहीं।",
     "PRESETS_PAGE_SUBTITLE": "Sampling settings और advanced prompt knobs सहेजें जिन्हें आप chats में पुन: उपयोग कर सकते हैं।",
