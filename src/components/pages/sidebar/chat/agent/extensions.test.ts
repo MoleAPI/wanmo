@@ -13,6 +13,39 @@ import { chatStore } from "@/store/chat-store";
 import { modelSupportsTools } from "./model-tools";
 const settings = { permissions: {}, servers: [], skills: [] };
 describe("Agent extensions", () => {
+  test("allows missing tool capabilities only for conversation models", () => {
+    expect(modelSupportsTools({ metadata: { mode: "chat" } })).toBe(true);
+    expect(modelSupportsTools({ metadata: { supportedParameters: [] } })).toBe(
+      true,
+    );
+    expect(
+      modelSupportsTools({
+        metadata: { supportedParameters: ["temperature"] },
+      }),
+    ).toBe(false);
+    expect(
+      modelSupportsTools({
+        metadata: { supportedParametersAll: ["temperature"] },
+      }),
+    ).toBe(false);
+    expect(
+      modelSupportsTools({
+        metadata: { supportsTools: false, supportedParameters: ["tools"] },
+      }),
+    ).toBe(false);
+    expect(modelSupportsTools({ chat: false })).toBe(false);
+    for (const type of ["image", "video", "audio", "embedding"]) {
+      expect(modelSupportsTools({ type })).toBe(false);
+      expect(modelSupportsTools({ metadata: { mode: type } })).toBe(false);
+      expect(
+        modelSupportsTools({ metadata: { outputModalities: [type] } }),
+      ).toBe(false);
+    }
+    expect(modelSupportsTools({ model_name: "gpt-image-1" })).toBe(false);
+    expect(
+      modelSupportsTools({ metadata: { outputModalities: ["text", "audio"] } }),
+    ).toBe(true);
+  });
   test("preserves auto defaults for built-ins and asks for remote tools", () => {
     for (const name of ["fetch_page", "run_python", "create_document"])
       expect(toolPermission(settings, name)).toBe("auto");
