@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Cambia tema",
     "SWITCH_LANGUAGE": "Cambia lingua",
     "DRAG_TO_REORDER": "Trascina per riordinare",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Chiudi",
+    "TOGGLE_SIDEBAR": "Mostra barra laterale"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Dividi area di lavoro",
-      "FULLSCREEN": "Area di lavoro a schermo intero",
+      "SPLIT": "Dividi",
       "SEND": "Invia all’area di lavoro",
       "RESIZE": "Ridimensiona area di lavoro",
       "SETTINGS": "Impostazioni della chat",
-      "DEFAULT_SETTINGS": "Impostazioni predefinite della chat"
+      "DEFAULT_SETTINGS": "Impostazioni predefinite della chat",
+      "WORKSPACE": "Area di lavoro"
     },
     "SHARE": {
       "LINK_COPIED": "Link copiato negli appunti"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Login richiesto",
       "CUSTOM_PROVIDERS": "Provider personalizzati",
       "UNAVAILABLE_TOOLTIP": "{model} (temporaneamente non disponibile)",
-      "UPTIME_TITLE": "{pct}% di disponibilità (24 h), {up}/{total} provider attivi"
+      "UPTIME_TITLE": "{pct}% di disponibilità (24 h), {up}/{total} provider attivi",
+      "LOGIN_ALL": "Accedi per usare tutti i modelli",
+      "RECENT": "Recenti",
+      "RECOMMENDED": "Consigliati"
     },
     "GROUP": {
       "SELECT": "Provider",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Elimina ({count})",
     "DELETE_SELECTED_TITLE": "Eliminare le chat selezionate?",
     "DELETE_SELECTED_DESC": "Le chat selezionate e tutti i loro messaggi verranno eliminati definitivamente. L'operazione non è reversibile.",
-    "EMPTY_TITLE": "Inizia una conversazione",
+    "EMPTY_TITLE": "Cosa vuoi fare oggi?",
     "EMPTY_DESCRIPTION": "Seleziona un modello e inizia a chattare per testare qualsiasi modello AI.",
     "LOADOUT": {
       "TITLE": "Equipaggiamento",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Ti serve un preset o aiuto? Chiedi su Discord",
     "TRUNCATED_BEFORE_TEXT": "Il limite di output è stato raggiunto mentre il modello stava ancora ragionando, quindi non è stata scritta alcuna risposta. Aumenta il numero massimo di token o disattiva il ragionamento per questo modello.",
-    "LOCAL_ONLY_NOTICE": "Le tue chat restano su questo dispositivo. Non le vediamo mai e non ne conserviamo copie, quindi il backup spetta a te.",
+    "LOCAL_ONLY_NOTICE": "Chat su questo dispositivo · Scopri di più",
     "DB_HELD": "Un'altra scheda, o una pagina appena chiusa, trattiene ancora il database locale, quindi le chat non possono essere caricate. Chiudi le altre schede di Wanmo, oppure esci dal browser e riaprilo, poi riprova.",
     "DB_HELD_DOWNLOAD": "Scarica il file grezzo del database",
     "DB_EMPTIED": "Le tue chat non sono state caricate: su questo dispositivo c'erano delle chat, ma il database locale si è aperto vuoto. Dopo aver continuato, ripristina il backup più recente da Strumenti, Database, Importa file SQLite. Se hai eliminato tutto tu, continua pure.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Descrivi il compito…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Accedi per inviare. La bozza è salvata.",
+    "SHORTCUTS": {
+      "1": "Spiegare questo errore",
+      "2": "Scrivere uno script Python",
+      "3": "Tradurre in inglese naturale",
+      "4": "Confrontare modelli di codice",
+      "5": "Ricercare un argomento",
+      "6": "Scrivere un prompt per un poster di prodotto"
+    },
+    "HISTORY_YESTERDAY": "Ieri",
+    "HISTORY_WEEK": "Ultimi 7 giorni",
+    "HISTORY_EARLIER": "Precedenti"
   },
   "ROOM": {
     "HOST_TITLE": "Stanza multigiocatore",

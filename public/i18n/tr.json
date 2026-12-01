@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Tema değiştir",
     "SWITCH_LANGUAGE": "Dili değiştir",
     "DRAG_TO_REORDER": "Sıralamak için sürükleyin",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Kapat",
+    "TOGGLE_SIDEBAR": "Kenar çubuğunu değiştir"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Çalışma alanını böl",
-      "FULLSCREEN": "Tam ekran çalışma alanı",
+      "SPLIT": "Böl",
       "SEND": "Çalışma alanına gönder",
       "RESIZE": "Çalışma alanını yeniden boyutlandır",
       "SETTINGS": "Sohbet ayarları",
-      "DEFAULT_SETTINGS": "Varsayılan sohbet ayarları"
+      "DEFAULT_SETTINGS": "Varsayılan sohbet ayarları",
+      "WORKSPACE": "Çalışma alanı"
     },
     "SHARE": {
       "LINK_COPIED": "Bağlantı panoya kopyalandı"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Giriş gerekli",
       "CUSTOM_PROVIDERS": "Özel sağlayıcılar",
       "UNAVAILABLE_TOOLTIP": "{model} (geçici olarak kullanılamıyor)",
-      "UPTIME_TITLE": "%{pct} çalışma süresi (24 sa), {up}/{total} sağlayıcı çevrimiçi"
+      "UPTIME_TITLE": "%{pct} çalışma süresi (24 sa), {up}/{total} sağlayıcı çevrimiçi",
+      "LOGIN_ALL": "Tüm modeller için giriş yapın",
+      "RECENT": "Son kullanılanlar",
+      "RECOMMENDED": "Önerilenler"
     },
     "GROUP": {
       "SELECT": "Sağlayıcı",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Sil ({count})",
     "DELETE_SELECTED_TITLE": "Seçili sohbetler silinsin mi?",
     "DELETE_SELECTED_DESC": "Seçili sohbetler ve tüm mesajları kalıcı olarak silinir. Bu işlem geri alınamaz.",
-    "EMPTY_TITLE": "Sohbet Başlat",
+    "EMPTY_TITLE": "Bugün ne yapmak istersiniz?",
     "EMPTY_DESCRIPTION": "Herhangi bir AI modelini test etmek için bir model seçin ve sohbete başlayın.",
     "LOADOUT": {
       "TITLE": "Donanım",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Preset mi lazım yoksa takıldın mı? Discord'da sor",
     "TRUNCATED_BEFORE_TEXT": "Model hâlâ düşünürken çıktı sınırına ulaşıldı, bu yüzden hiçbir yanıt yazılmadı. Maksimum token sayısını artırın veya bu model için akıl yürütmeyi kapatın.",
-    "LOCAL_ONLY_NOTICE": "Sohbetleriniz bu cihazda kalır. Onları hiç görmeyiz ve kopyasını saklamayız, bu yüzden yedeği kendiniz alın.",
+    "LOCAL_ONLY_NOTICE": "Sohbetler bu cihazda saklanır · Bilgi alın",
     "DB_HELD": "Başka bir sekme ya da az önce kapatılan bir sayfa yerel veritabanını hâlâ tutuyor, bu yüzden sohbetler yüklenemiyor. Diğer Wanmo sekmelerini kapatın veya tarayıcıdan çıkıp yeniden açın, ardından tekrar deneyin.",
     "DB_HELD_DOWNLOAD": "Ham veritabanı dosyasını indir",
     "DB_EMPTIED": "Sohbetleriniz yüklenmedi: bu cihazda sohbetler vardı ama yerel veritabanı boş açıldı. Devam ettikten sonra en son yedeğinizi Araçlar, Veritabanı, SQLite dosyasını içe aktar üzerinden geri yükleyin. Her şeyi kendiniz sildiyseniz devam etmeniz yeterli.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Görevi açıklayın…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Göndermek için giriş yapın. Taslağınız kaydedildi.",
+    "SHORTCUTS": {
+      "1": "Bu hatayı açıkla",
+      "2": "Python betiği yaz",
+      "3": "Doğal İngilizceye çevir",
+      "4": "Kodlama modellerini karşılaştır",
+      "5": "Bir konuyu araştır",
+      "6": "Ürün posteri istemi yaz"
+    },
+    "HISTORY_YESTERDAY": "Dün",
+    "HISTORY_WEEK": "Son 7 gün",
+    "HISTORY_EARLIER": "Daha önce"
   },
   "ROOM": {
     "HOST_TITLE": "Çok oyunculu oda",

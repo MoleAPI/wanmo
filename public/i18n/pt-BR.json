@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Alternar tema",
     "SWITCH_LANGUAGE": "Mudar idioma",
     "DRAG_TO_REORDER": "Arraste para reordenar",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Fechar",
+    "TOGGLE_SIDEBAR": "Alternar barra lateral"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Dividir espaço de trabalho",
-      "FULLSCREEN": "Espaço de trabalho em tela cheia",
+      "SPLIT": "Dividir",
       "SEND": "Enviar para o espaço de trabalho",
       "RESIZE": "Redimensionar espaço de trabalho",
       "SETTINGS": "Configurações do chat",
-      "DEFAULT_SETTINGS": "Configurações padrão do chat"
+      "DEFAULT_SETTINGS": "Configurações padrão do chat",
+      "WORKSPACE": "Área de trabalho"
     },
     "SHARE": {
       "LINK_COPIED": "Link copiado para a área de transferência"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Login necessário",
       "CUSTOM_PROVIDERS": "Provedores personalizados",
       "UNAVAILABLE_TOOLTIP": "{model} (temporariamente indisponível)",
-      "UPTIME_TITLE": "{pct}% de tempo de atividade (24 h), {up}/{total} provedores ativos"
+      "UPTIME_TITLE": "{pct}% de tempo de atividade (24 h), {up}/{total} provedores ativos",
+      "LOGIN_ALL": "Entre para usar todos os modelos",
+      "RECENT": "Recentes",
+      "RECOMMENDED": "Recomendados"
     },
     "GROUP": {
       "SELECT": "Provedor",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Excluir ({count})",
     "DELETE_SELECTED_TITLE": "Excluir as conversas selecionadas?",
     "DELETE_SELECTED_DESC": "As conversas selecionadas e todas as suas mensagens serão excluídas permanentemente. Isso não pode ser desfeito.",
-    "EMPTY_TITLE": "Iniciar uma conversa",
+    "EMPTY_TITLE": "O que você quer fazer hoje?",
     "EMPTY_DESCRIPTION": "Selecione um modelo e comece a conversar para testar qualquer modelo de IA.",
     "LOADOUT": {
       "TITLE": "Equipamento",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Precisa de um preset ou ajuda? Pergunte no Discord",
     "TRUNCATED_BEFORE_TEXT": "O limite de saída foi atingido enquanto o modelo ainda estava raciocinando, então nenhuma resposta foi escrita. Aumente o máximo de tokens ou desative o raciocínio para este modelo.",
-    "LOCAL_ONLY_NOTICE": "Suas conversas ficam neste aparelho. Nunca as vemos e não guardamos cópia, então faça o backup você mesmo.",
+    "LOCAL_ONLY_NOTICE": "Conversas neste dispositivo · Saiba mais",
     "DB_HELD": "Outra aba, ou uma página que acabou de fechar, ainda está segurando o banco de dados local, então os chats não podem ser carregados. Feche as outras abas do Wanmo, ou saia do navegador e abra-o novamente, depois tente de novo.",
     "DB_HELD_DOWNLOAD": "Baixar o arquivo bruto do banco de dados",
     "DB_EMPTIED": "Seus chats não carregaram: este dispositivo tinha chats, mas o banco de dados local abriu vazio. Depois de continuar, restaure seu backup mais recente em Ferramentas, Banco de dados, Importar arquivo SQLite. Se foi você quem apagou tudo, é só continuar.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Descreva a tarefa…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Entre para enviar. Seu rascunho está salvo.",
+    "SHORTCUTS": {
+      "1": "Explicar este erro",
+      "2": "Escrever um script Python",
+      "3": "Traduzir para inglês natural",
+      "4": "Comparar modelos de código",
+      "5": "Pesquisar um tema",
+      "6": "Criar um prompt para pôster de produto"
+    },
+    "HISTORY_YESTERDAY": "Ontem",
+    "HISTORY_WEEK": "Últimos 7 dias",
+    "HISTORY_EARLIER": "Anterior"
   },
   "ROOM": {
     "HOST_TITLE": "Sala multijogador",

@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Ganti tema",
     "SWITCH_LANGUAGE": "Ganti bahasa",
     "DRAG_TO_REORDER": "Seret untuk mengurutkan",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Tutup",
+    "TOGGLE_SIDEBAR": "Alihkan bilah samping"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Bagi ruang kerja",
-      "FULLSCREEN": "Ruang kerja layar penuh",
+      "SPLIT": "Bagi",
       "SEND": "Kirim ke ruang kerja",
       "RESIZE": "Ubah ukuran ruang kerja",
       "SETTINGS": "Pengaturan obrolan",
-      "DEFAULT_SETTINGS": "Pengaturan obrolan bawaan"
+      "DEFAULT_SETTINGS": "Pengaturan obrolan bawaan",
+      "WORKSPACE": "Ruang kerja"
     },
     "SHARE": {
       "LINK_COPIED": "Tautan disalin ke clipboard"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Login diperlukan",
       "CUSTOM_PROVIDERS": "Penyedia khusus",
       "UNAVAILABLE_TOOLTIP": "{model} (sementara tidak tersedia)",
-      "UPTIME_TITLE": "Waktu aktif {pct}% (24 jam), {up}/{total} penyedia aktif"
+      "UPTIME_TITLE": "Waktu aktif {pct}% (24 jam), {up}/{total} penyedia aktif",
+      "LOGIN_ALL": "Masuk untuk memakai semua model",
+      "RECENT": "Terakhir dipakai",
+      "RECOMMENDED": "Rekomendasi"
     },
     "GROUP": {
       "SELECT": "Penyedia",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Hapus ({count})",
     "DELETE_SELECTED_TITLE": "Hapus obrolan terpilih?",
     "DELETE_SELECTED_DESC": "Obrolan terpilih dan semua pesannya akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.",
-    "EMPTY_TITLE": "Mulai Sohbet",
+    "EMPTY_TITLE": "Apa yang ingin Anda lakukan hari ini?",
     "EMPTY_DESCRIPTION": "Pilih model dan mulai chatting untuk menguji model AI apa pun.",
     "LOADOUT": {
       "TITLE": "Perlengkapan",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Butuh preset atau bingung? Tanya di Discord",
     "TRUNCATED_BEFORE_TEXT": "Batas keluaran tercapai saat model masih menalar, sehingga tidak ada balasan yang ditulis. Naikkan token maksimum atau matikan penalaran untuk model ini.",
-    "LOCAL_ONLY_NOTICE": "Obrolan Anda tetap di perangkat ini. Kami tidak pernah melihatnya dan tidak menyimpan salinan, jadi cadangkan sendiri.",
+    "LOCAL_ONLY_NOTICE": "Obrolan di perangkat ini · Pelajari lebih lanjut",
     "DB_HELD": "Tab lain, atau halaman yang baru saja ditutup, masih memegang basis data lokal sehingga obrolan tidak dapat dimuat. Tutup tab Wanmo lainnya, atau keluar dari peramban lalu buka kembali, kemudian coba lagi.",
     "DB_HELD_DOWNLOAD": "Unduh berkas basis data mentah",
     "DB_EMPTIED": "Obrolan Anda tidak termuat: perangkat ini punya obrolan, tetapi basis data lokal terbuka dalam keadaan kosong. Setelah melanjutkan, pulihkan cadangan terbaru Anda lewat Alat, Basis data, Impor file SQLite. Jika Anda sendiri yang menghapus semuanya, lanjutkan saja.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Jelaskan tugasnya…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Masuk untuk mengirim. Draf Anda tersimpan.",
+    "SHORTCUTS": {
+      "1": "Jelaskan galat ini",
+      "2": "Tulis skrip Python",
+      "3": "Terjemahkan ke bahasa Inggris alami",
+      "4": "Bandingkan model pemrograman",
+      "5": "Teliti sebuah topik",
+      "6": "Tulis prompt poster produk"
+    },
+    "HISTORY_YESTERDAY": "Kemarin",
+    "HISTORY_WEEK": "7 hari terakhir",
+    "HISTORY_EARLIER": "Sebelumnya"
   },
   "ROOM": {
     "HOST_TITLE": "Ruang multipemain",

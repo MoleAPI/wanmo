@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Toggle theme",
     "SWITCH_LANGUAGE": "Switch language",
     "DRAG_TO_REORDER": "Drag to reorder",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Close",
+    "TOGGLE_SIDEBAR": "Toggle sidebar"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Split workspace",
-      "FULLSCREEN": "Full-screen workspace",
+      "SPLIT": "Split",
       "SEND": "Send to workspace",
       "RESIZE": "Resize workspace",
       "SETTINGS": "Chat Settings",
-      "DEFAULT_SETTINGS": "Default Chat Settings"
+      "DEFAULT_SETTINGS": "Default Chat Settings",
+      "WORKSPACE": "Workspace"
     },
     "SHARE": {
       "LINK_COPIED": "Link copied to clipboard"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Login required",
       "CUSTOM_PROVIDERS": "Custom providers",
       "UNAVAILABLE_TOOLTIP": "{model} (temporarily unavailable)",
-      "UPTIME_TITLE": "{pct}% uptime (24h), {up}/{total} providers up"
+      "UPTIME_TITLE": "{pct}% uptime (24h), {up}/{total} providers up",
+      "LOGIN_ALL": "Log in for all models",
+      "RECENT": "Recently used",
+      "RECOMMENDED": "Recommended"
     },
     "GROUP": {
       "SELECT": "Provider",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Delete ({count})",
     "DELETE_SELECTED_TITLE": "Delete selected chats?",
     "DELETE_SELECTED_DESC": "This permanently deletes the selected chats and all of their messages. It cannot be undone.",
-    "EMPTY_TITLE": "Start a Conversation",
+    "EMPTY_TITLE": "What would you like to do today?",
     "EMPTY_DESCRIPTION": "Select a model and start chatting to test any AI model.",
     "LOADOUT": {
       "TITLE": "Loadout",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Need a preset or stuck? Ask on Discord",
     "TRUNCATED_BEFORE_TEXT": "The output limit was reached while the model was still thinking, so no reply was written. Raise max tokens or turn off reasoning for this model.",
-    "LOCAL_ONLY_NOTICE": "Your chats stay on this device. We never see them, and we keep no copy, so back them up yourself.",
+    "LOCAL_ONLY_NOTICE": "Chats stay on this device · Learn more",
     "DB_HELD": "Another tab, or a page that just closed, still holds the local database, so chats cannot load. Close other Wanmo tabs, or quit and reopen the browser, then try again.",
     "DB_HELD_DOWNLOAD": "Download the raw database file",
     "DB_EMPTIED": "Your chats did not load: this device had chats, but the local database opened empty. After you continue, restore your latest backup under Tools, Database, Import SQLite file. If you deleted everything yourself, just continue.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Describe the task…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Log in to send. Your draft is saved.",
+    "SHORTCUTS": {
+      "1": "Explain this error",
+      "2": "Write a Python script",
+      "3": "Translate into natural English",
+      "4": "Compare coding models",
+      "5": "Research a topic",
+      "6": "Draft a product poster prompt"
+    },
+    "HISTORY_YESTERDAY": "Yesterday",
+    "HISTORY_WEEK": "Last 7 days",
+    "HISTORY_EARLIER": "Earlier"
   },
   "ROOM": {
     "HOST_TITLE": "Multiplayer room",

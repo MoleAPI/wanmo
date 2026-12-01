@@ -77,8 +77,8 @@ export function ChatActionsMenu() {
             />
           }
         >
-          <Icon name="settings-2" className="size-4 shrink-0" />
-          <span className="truncate">{t("CHAT.STUDIO.SETTINGS")}</span>
+          <Icon name="ellipsis" className="size-5 shrink-0" />
+          <span className="sr-only">{t("CHAT.STUDIO.SETTINGS")}</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"

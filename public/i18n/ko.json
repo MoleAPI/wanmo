@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "테마 전환",
     "SWITCH_LANGUAGE": "언어 전환",
     "DRAG_TO_REORDER": "드래그하여 순서 변경",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "닫기",
+    "TOGGLE_SIDEBAR": "사이드바 전환"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "작업 공간 분할",
-      "FULLSCREEN": "전체 화면 작업 공간",
+      "SPLIT": "분할",
       "SEND": "작업 공간으로 보내기",
       "RESIZE": "작업 공간 크기 조절",
       "SETTINGS": "채팅 설정",
-      "DEFAULT_SETTINGS": "기본 채팅 설정"
+      "DEFAULT_SETTINGS": "기본 채팅 설정",
+      "WORKSPACE": "작업 공간"
     },
     "SHARE": {
       "LINK_COPIED": "링크가 클립보드에 복사됨"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "로그인 필요",
       "CUSTOM_PROVIDERS": "사용자 지정 공급자",
       "UNAVAILABLE_TOOLTIP": "{model} (일시적으로 사용 불가)",
-      "UPTIME_TITLE": "가동 시간 {pct}% (24시간), {up}/{total} 제공자 가동 중"
+      "UPTIME_TITLE": "가동 시간 {pct}% (24시간), {up}/{total} 제공자 가동 중",
+      "LOGIN_ALL": "로그인하여 모든 모델 이용",
+      "RECENT": "최근 사용",
+      "RECOMMENDED": "추천"
     },
     "GROUP": {
       "SELECT": "프로바이더",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "삭제 ({count})",
     "DELETE_SELECTED_TITLE": "선택한 채팅을 삭제할까요?",
     "DELETE_SELECTED_DESC": "선택한 채팅과 모든 메시지가 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
-    "EMPTY_TITLE": "대화 시작",
+    "EMPTY_TITLE": "오늘 무엇을 할까요?",
     "EMPTY_DESCRIPTION": "모델을 선택하고 채팅을 시작하여 AI 모델을 테스트하세요.",
     "LOADOUT": {
       "TITLE": "장비",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "프리셋이 필요하거나 막히셨나요? Discord에서 물어보세요",
     "TRUNCATED_BEFORE_TEXT": "모델이 아직 추론하는 중에 출력 한도에 도달하여 답변이 작성되지 않았습니다. 최대 토큰 수를 늘리거나 이 모델의 추론을 끄세요.",
-    "LOCAL_ONLY_NOTICE": "대화는 이 기기에 남습니다. 저희는 볼 수도 없고 사본도 보관하지 않으니 백업은 직접 해 주세요.",
+    "LOCAL_ONLY_NOTICE": "대화는 이 기기에 저장됩니다 · 자세히",
     "DB_HELD": "다른 탭이나 방금 닫힌 페이지가 아직 로컬 데이터베이스를 붙잡고 있어 채팅을 불러올 수 없습니다. 다른 Wanmo 탭을 닫거나 브라우저를 종료했다가 다시 연 뒤 다시 시도하세요.",
     "DB_HELD_DOWNLOAD": "데이터베이스 원본 파일 다운로드",
     "DB_EMPTIED": "채팅을 불러오지 못했습니다. 이 기기에는 채팅이 있었지만 로컬 데이터베이스가 빈 상태로 열렸습니다. 계속한 다음 도구, 데이터베이스, SQLite 파일 가져오기 순서로 열어 최신 백업을 복원하세요. 모두 직접 삭제했다면 그대로 계속하세요.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "수행할 작업을 설명하세요…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "로그인 후 전송할 수 있습니다. 초안은 저장되었습니다.",
+    "SHORTCUTS": {
+      "1": "이 오류 설명하기",
+      "2": "Python 스크립트 작성",
+      "3": "자연스러운 영어로 번역",
+      "4": "코딩 모델 비교",
+      "5": "주제 조사",
+      "6": "제품 포스터 프롬프트 작성"
+    },
+    "HISTORY_YESTERDAY": "어제",
+    "HISTORY_WEEK": "최근 7일",
+    "HISTORY_EARLIER": "이전"
   },
   "ROOM": {
     "HOST_TITLE": "멀티플레이 방",

@@ -13,7 +13,6 @@ import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import en from "../../../../../public/i18n/en.json";
 import zh from "../../../../../public/i18n/zh-CN.json";
-import { WorkspaceSidebarHeader } from "@/components/pages/sidebar/chat/sidebar/workspace-header";
 import { queryKeys } from "@/lib/react-query/keys";
 import {
   ChatMockView,
@@ -148,7 +147,9 @@ describe("v2.5 item 4: Quick Connect follows the served host", () => {
   });
 
   test("hydration parity: the prop is the only origin input", () => {
-    const a = render(<QuickConnectCard siteOrigin="https://staging.example.com" />);
+    const a = render(
+      <QuickConnectCard siteOrigin="https://staging.example.com" />,
+    );
     expect(
       render(<QuickConnectCard siteOrigin="https://staging.example.com" />),
     ).toBe(a);
@@ -226,16 +227,15 @@ describe("v2.5 item 5: legible top-left text", () => {
     ).toBe(html);
   });
 
-  test("/chat sidebar: Agent title text-base, links text-sm in near-foreground ink", () => {
-    const html = render(<WorkspaceSidebarHeader />);
-    expect(classOf(html, "Agent")).toContain(
-      "text-foreground text-base leading-snug font-semibold",
+  test("/chat sidebar has three actionable entries and no static Agent label", () => {
+    const source = readFileSync(
+      join(import.meta.dir, "../../sidebar/chat/sidebar/workspace-header.tsx"),
+      "utf8",
     );
-    expect(html).toContain(
-      "text-foreground/80 mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm",
-    );
-    expect(html).not.toContain("text-xs");
-    expect(render(<WorkspaceSidebarHeader />)).toBe(html);
+    expect(source).toContain("CHAT.NEW_CONVERSATION");
+    expect(source).toContain("ConversationSearch");
+    expect(source).toContain("RP.SIDEBAR_TAB_CHARACTERS");
+    expect(source).not.toContain(">Agent<");
   });
 
   test("/chat header: the active model label is text-sm, no --mx-/--wm- tokens in /chat", () => {

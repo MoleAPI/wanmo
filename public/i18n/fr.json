@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Changer de thème",
     "SWITCH_LANGUAGE": "Changer de langue",
     "DRAG_TO_REORDER": "Faire glisser pour réorganiser",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Fermer",
+    "TOGGLE_SIDEBAR": "Afficher la barre latérale"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Diviser l’espace de travail",
-      "FULLSCREEN": "Espace de travail en plein écran",
+      "SPLIT": "Partager",
       "SEND": "Envoyer vers l’espace de travail",
       "RESIZE": "Redimensionner l’espace de travail",
       "SETTINGS": "Paramètres du chat",
-      "DEFAULT_SETTINGS": "Paramètres par défaut du chat"
+      "DEFAULT_SETTINGS": "Paramètres par défaut du chat",
+      "WORKSPACE": "Espace de travail"
     },
     "SHARE": {
       "LINK_COPIED": "Lien copié dans le presse-papiers"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Connexion requise",
       "CUSTOM_PROVIDERS": "Fournisseurs personnalisés",
       "UNAVAILABLE_TOOLTIP": "{model} (temporairement indisponible)",
-      "UPTIME_TITLE": "{pct}% de disponibilité (24 h), {up}/{total} fournisseurs actifs"
+      "UPTIME_TITLE": "{pct}% de disponibilité (24 h), {up}/{total} fournisseurs actifs",
+      "LOGIN_ALL": "Connectez-vous pour accéder à tous les modèles",
+      "RECENT": "Récents",
+      "RECOMMENDED": "Recommandés"
     },
     "GROUP": {
       "SELECT": "Fournisseur",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Supprimer ({count})",
     "DELETE_SELECTED_TITLE": "Supprimer les discussions sélectionnées ?",
     "DELETE_SELECTED_DESC": "Les discussions sélectionnées et tous leurs messages seront définitivement supprimés. Cette action est irréversible.",
-    "EMPTY_TITLE": "Démarrer une conversation",
+    "EMPTY_TITLE": "Que souhaitez-vous faire aujourd’hui ?",
     "EMPTY_DESCRIPTION": "Sélectionnez un modèle et commencez à discuter pour tester n'importe quel modèle IA.",
     "LOADOUT": {
       "TITLE": "Équipement",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Besoin d'un preset ou d'aide ? Demandez sur Discord",
     "TRUNCATED_BEFORE_TEXT": "La limite de sortie a été atteinte pendant que le modèle réfléchissait encore, aucune réponse n'a donc été écrite. Augmentez le nombre maximal de tokens ou désactivez le raisonnement pour ce modèle.",
-    "LOCAL_ONLY_NOTICE": "Vos discussions restent sur cet appareil. Nous ne les voyons jamais et n’en gardons aucune copie : sauvegardez-les vous-même.",
+    "LOCAL_ONLY_NOTICE": "Conversations sur cet appareil · En savoir plus",
     "DB_HELD": "Un autre onglet, ou une page qui vient de se fermer, retient encore la base de données locale, donc les conversations ne peuvent pas se charger. Fermez les autres onglets Wanmo, ou quittez et rouvrez le navigateur, puis réessayez.",
     "DB_HELD_DOWNLOAD": "Télécharger le fichier brut de la base de données",
     "DB_EMPTIED": "Vos conversations ne se sont pas chargées : cet appareil avait des conversations, mais la base de données locale s'est ouverte vide. Après avoir continué, restaurez votre dernière sauvegarde dans Outils, Base de données, Importer un fichier SQLite. Si vous avez tout supprimé vous-même, continuez simplement.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Décrivez la tâche…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Connectez-vous pour envoyer. Votre brouillon est enregistré.",
+    "SHORTCUTS": {
+      "1": "Expliquer cette erreur",
+      "2": "Écrire un script Python",
+      "3": "Traduire en anglais naturel",
+      "4": "Comparer les modèles de code",
+      "5": "Étudier un sujet",
+      "6": "Rédiger un prompt pour une affiche de produit"
+    },
+    "HISTORY_YESTERDAY": "Hier",
+    "HISTORY_WEEK": "7 derniers jours",
+    "HISTORY_EARLIER": "Plus ancien"
   },
   "ROOM": {
     "HOST_TITLE": "Salon multijoueur",

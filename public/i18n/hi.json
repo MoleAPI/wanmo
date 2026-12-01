@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Theme toggle करें",
     "SWITCH_LANGUAGE": "भाषा बदलें",
     "DRAG_TO_REORDER": "क्रम बदलने के लिए खींचें",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "बंद करें",
+    "TOGGLE_SIDEBAR": "साइडबार बदलें"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "कार्यस्थान विभाजित करें",
-      "FULLSCREEN": "पूर्ण स्क्रीन कार्यस्थान",
+      "SPLIT": "विभाजित करें",
       "SEND": "कार्यस्थान पर भेजें",
       "RESIZE": "कार्यस्थान का आकार बदलें",
       "SETTINGS": "चैट सेटिंग्स",
-      "DEFAULT_SETTINGS": "डिफ़ॉल्ट चैट सेटिंग्स"
+      "DEFAULT_SETTINGS": "डिफ़ॉल्ट चैट सेटिंग्स",
+      "WORKSPACE": "कार्यक्षेत्र"
     },
     "SHARE": {
       "LINK_COPIED": "Link clipboard पर copy किया गया"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Login आवश्यक",
       "CUSTOM_PROVIDERS": "कस्टम प्रदाता",
       "UNAVAILABLE_TOOLTIP": "{model} (अस्थायी रूप से अनुपलब्ध)",
-      "UPTIME_TITLE": "{pct}% अपटाइम (24 घंटे), {up}/{total} प्रदाता सक्रिय"
+      "UPTIME_TITLE": "{pct}% अपटाइम (24 घंटे), {up}/{total} प्रदाता सक्रिय",
+      "LOGIN_ALL": "सभी मॉडल के लिए लॉग इन करें",
+      "RECENT": "हाल में उपयोग किए गए",
+      "RECOMMENDED": "अनुशंसित"
     },
     "GROUP": {
       "SELECT": "प्रदाता",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "मिटाएँ ({count})",
     "DELETE_SELECTED_TITLE": "चुनी गई चैट मिटाएँ?",
     "DELETE_SELECTED_DESC": "चुनी गई चैट और उनके सभी संदेश स्थायी रूप से मिट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।",
-    "EMPTY_TITLE": "बातचीत शुरू करें",
+    "EMPTY_TITLE": "आज आप क्या करना चाहेंगे?",
     "EMPTY_DESCRIPTION": "एक मॉडल चुनें और किसी भी AI मॉडल का परीक्षण करने के लिए chat करना शुरू करें।",
     "LOADOUT": {
       "TITLE": "लोडआउट",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "प्रीसेट चाहिए या अटक गए? Discord पर पूछें",
     "TRUNCATED_BEFORE_TEXT": "मॉडल के सोचते रहने के दौरान ही आउटपुट सीमा पूरी हो गई, इसलिए कोई उत्तर नहीं लिखा गया। अधिकतम टोकन बढ़ाएँ या इस मॉडल के लिए रीज़निंग बंद करें।",
-    "LOCAL_ONLY_NOTICE": "आपकी चैट इसी डिवाइस पर रहती हैं। हम उन्हें कभी नहीं देखते और कोई प्रति नहीं रखते, इसलिए बैकअप स्वयं लें।",
+    "LOCAL_ONLY_NOTICE": "चैट इस डिवाइस पर रहती हैं · अधिक जानें",
     "DB_HELD": "कोई दूसरा टैब, या अभी बंद हुआ पेज, अब भी स्थानीय डेटाबेस को रोके हुए है, इसलिए चैट लोड नहीं हो सकतीं। Wanmo के दूसरे टैब बंद करें, या ब्राउज़र बंद करके फिर से खोलें, फिर दोबारा कोशिश करें।",
     "DB_HELD_DOWNLOAD": "कच्ची डेटाबेस फ़ाइल डाउनलोड करें",
     "DB_EMPTIED": "आपकी चैट लोड नहीं हुईं: इस डिवाइस पर चैट थीं, लेकिन स्थानीय डेटाबेस खाली खुला। आगे बढ़ने के बाद उपकरण, डेटाबेस, SQLite फ़ाइल इम्पोर्ट करें में जाकर अपना सबसे नया बैकअप वापस लाएँ। अगर आपने सब कुछ खुद हटाया था, तो बस आगे बढ़ें।",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "कार्य का वर्णन करें…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "भेजने के लिए लॉग इन करें। ड्राफ़्ट सहेजा गया है।",
+    "SHORTCUTS": {
+      "1": "यह त्रुटि समझाएँ",
+      "2": "Python स्क्रिप्ट लिखें",
+      "3": "स्वाभाविक अंग्रेज़ी में अनुवाद करें",
+      "4": "कोडिंग मॉडल की तुलना करें",
+      "5": "किसी विषय पर शोध करें",
+      "6": "उत्पाद पोस्टर का प्रॉम्प्ट लिखें"
+    },
+    "HISTORY_YESTERDAY": "कल",
+    "HISTORY_WEEK": "पिछले 7 दिन",
+    "HISTORY_EARLIER": "पहले"
   },
   "ROOM": {
     "HOST_TITLE": "मल्टीप्लेयर रूम",

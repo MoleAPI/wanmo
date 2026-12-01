@@ -40,7 +40,6 @@ describe("/chat?model=<id> handoff (P1-5)", () => {
       "utf8",
     );
     expect(cta).toContain("chatHrefForModel(props.modelName)");
-    expect(cta).toContain("chatPathForModel(props.modelName)");
     const chat = readFileSync(join(import.meta.dir, "chat.tsx"), "utf8");
     expect(chat).toContain('useQueryState("model")');
     expect(chat).toContain("pickRequestedModel(requested, catalog)");

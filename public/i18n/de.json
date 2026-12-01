@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Theme wechseln",
     "SWITCH_LANGUAGE": "Sprache wechseln",
     "DRAG_TO_REORDER": "Zum Neuordnen ziehen",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Schließen",
+    "TOGGLE_SIDEBAR": "Seitenleiste umschalten"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Arbeitsbereich teilen",
-      "FULLSCREEN": "Arbeitsbereich im Vollbild",
+      "SPLIT": "Teilen",
       "SEND": "An Arbeitsbereich senden",
       "RESIZE": "Größe des Arbeitsbereichs ändern",
       "SETTINGS": "Chat-Einstellungen",
-      "DEFAULT_SETTINGS": "Standard-Chat-Einstellungen"
+      "DEFAULT_SETTINGS": "Standard-Chat-Einstellungen",
+      "WORKSPACE": "Arbeitsbereich"
     },
     "SHARE": {
       "LINK_COPIED": "Link in die Zwischenablage kopiert"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Anmeldung erforderlich",
       "CUSTOM_PROVIDERS": "Eigene Anbieter",
       "UNAVAILABLE_TOOLTIP": "{model} (vorübergehend nicht verfügbar)",
-      "UPTIME_TITLE": "{pct}% Verfügbarkeit (24 Std.), {up}/{total} Anbieter online"
+      "UPTIME_TITLE": "{pct}% Verfügbarkeit (24 Std.), {up}/{total} Anbieter online",
+      "LOGIN_ALL": "Für alle Modelle anmelden",
+      "RECENT": "Zuletzt verwendet",
+      "RECOMMENDED": "Empfohlen"
     },
     "GROUP": {
       "SELECT": "Anbieter",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Löschen ({count})",
     "DELETE_SELECTED_TITLE": "Ausgewählte Chats löschen?",
     "DELETE_SELECTED_DESC": "Die ausgewählten Chats und alle ihre Nachrichten werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
-    "EMPTY_TITLE": "Unterhaltung starten",
+    "EMPTY_TITLE": "Was möchten Sie heute tun?",
     "EMPTY_DESCRIPTION": "Wähle ein Modell aus und teste beliebige KI-Modelle im Chat.",
     "LOADOUT": {
       "TITLE": "Ausrüstung",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Brauchst du ein Preset oder Hilfe? Frag auf Discord",
     "TRUNCATED_BEFORE_TEXT": "Das Ausgabelimit wurde erreicht, während das Modell noch nachdachte, daher wurde keine Antwort geschrieben. Erhöhe die maximale Tokenzahl oder deaktiviere das Reasoning für dieses Modell.",
-    "LOCAL_ONLY_NOTICE": "Deine Chats bleiben auf diesem Gerät. Wir sehen sie nie und bewahren keine Kopie auf, also sichere sie selbst.",
+    "LOCAL_ONLY_NOTICE": "Chats bleiben auf diesem Gerät · Mehr erfahren",
     "DB_HELD": "Ein anderer Tab oder eine gerade geschlossene Seite hält die lokale Datenbank noch, deshalb können Chats nicht geladen werden. Schließe andere Wanmo-Tabs oder beende den Browser und öffne ihn erneut, dann versuche es noch einmal.",
     "DB_HELD_DOWNLOAD": "Rohdatei der Datenbank herunterladen",
     "DB_EMPTIED": "Deine Chats wurden nicht geladen: Auf diesem Gerät gab es Chats, aber die lokale Datenbank wurde leer geöffnet. Stell nach dem Fortfahren dein neuestes Backup unter Werkzeuge, Datenbank, SQLite-Datei importieren wieder her. Wenn du alles selbst gelöscht hast, fahre einfach fort.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Aufgabe beschreiben…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Zum Senden anmelden. Der Entwurf ist gespeichert.",
+    "SHORTCUTS": {
+      "1": "Diesen Fehler erklären",
+      "2": "Ein Python-Skript schreiben",
+      "3": "In natürliches Englisch übersetzen",
+      "4": "Programmiermodelle vergleichen",
+      "5": "Ein Thema recherchieren",
+      "6": "Einen Produktposter-Prompt schreiben"
+    },
+    "HISTORY_YESTERDAY": "Gestern",
+    "HISTORY_WEEK": "Letzte 7 Tage",
+    "HISTORY_EARLIER": "Früher"
   },
   "ROOM": {
     "HOST_TITLE": "Mehrspieler-Raum",

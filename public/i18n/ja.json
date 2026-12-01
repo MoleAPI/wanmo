@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "テーマを切り替え",
     "SWITCH_LANGUAGE": "言語を切り替え",
     "DRAG_TO_REORDER": "ドラッグして並べ替え",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "閉じる",
+    "TOGGLE_SIDEBAR": "サイドバーを切り替え"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "ワークスペースを分割",
-      "FULLSCREEN": "ワークスペースを全画面表示",
+      "SPLIT": "分割",
       "SEND": "ワークスペースに送信",
       "RESIZE": "ワークスペースのサイズを変更",
       "SETTINGS": "チャット設定",
-      "DEFAULT_SETTINGS": "チャットの既定設定"
+      "DEFAULT_SETTINGS": "チャットの既定設定",
+      "WORKSPACE": "ワークスペース"
     },
     "SHARE": {
       "LINK_COPIED": "リンクをクリップボードにコピーしました"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "ログインが必要です",
       "CUSTOM_PROVIDERS": "カスタムプロバイダー",
       "UNAVAILABLE_TOOLTIP": "{model}（一時的に利用できません）",
-      "UPTIME_TITLE": "稼働率{pct}%（24時間）、{up}/{total}プロバイダー稼働中"
+      "UPTIME_TITLE": "稼働率{pct}%（24時間）、{up}/{total}プロバイダー稼働中",
+      "LOGIN_ALL": "ログインして全モデルを利用",
+      "RECENT": "最近使用",
+      "RECOMMENDED": "おすすめ"
     },
     "GROUP": {
       "SELECT": "プロバイダー",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "削除 ({count})",
     "DELETE_SELECTED_TITLE": "選択したチャットを削除しますか？",
     "DELETE_SELECTED_DESC": "選択したチャットとそのメッセージがすべて完全に削除されます。元に戻すことはできません。",
-    "EMPTY_TITLE": "会話を始めましょう",
+    "EMPTY_TITLE": "今日は何をしますか？",
     "EMPTY_DESCRIPTION": "モデルを選んでチャットを始め、どんな AI モデルでも試せます。",
     "LOADOUT": {
       "TITLE": "装備",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "プリセットが必要、または困ったときは Discord で質問",
     "TRUNCATED_BEFORE_TEXT": "モデルが思考している間に出力上限に達したため、返答は書かれませんでした。最大トークン数を増やすか、このモデルの推論をオフにしてください。",
-    "LOCAL_ONLY_NOTICE": "チャットはこの端末に留まります。当社が見ることはなく、控えも保持しないため、バックアップはご自身で行ってください。",
+    "LOCAL_ONLY_NOTICE": "会話はこの端末に保存 · 詳細",
     "DB_HELD": "別のタブ、または閉じたばかりのページがまだローカルデータベースを保持しているため、チャットを読み込めません。他の Wanmo のタブを閉じるか、ブラウザを終了して開き直してから、もう一度お試しください。",
     "DB_HELD_DOWNLOAD": "データベースの生ファイルをダウンロード",
     "DB_EMPTIED": "チャットを読み込めませんでした。このデバイスにはチャットがありましたが、ローカルデータベースが空の状態で開きました。続行したあと、ツール、データベース、SQLiteファイルをインポートの順に開いて、最新のバックアップを復元してください。すべてご自身で削除した場合は、そのまま続行してください。",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "実行するタスクを説明…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "送信にはログインが必要です。下書きは保存済みです。",
+    "SHORTCUTS": {
+      "1": "このエラーを説明",
+      "2": "Pythonスクリプトを書く",
+      "3": "自然な英語に翻訳",
+      "4": "コーディングモデルを比較",
+      "5": "テーマを調査",
+      "6": "製品ポスターのプロンプトを書く"
+    },
+    "HISTORY_YESTERDAY": "昨日",
+    "HISTORY_WEEK": "過去7日間",
+    "HISTORY_EARLIER": "それ以前"
   },
   "ROOM": {
     "HOST_TITLE": "マルチプレイルーム",

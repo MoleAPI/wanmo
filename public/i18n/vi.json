@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Đổi giao diện",
     "SWITCH_LANGUAGE": "Đổi ngôn ngữ",
     "DRAG_TO_REORDER": "Kéo để sắp xếp lại",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Đóng",
+    "TOGGLE_SIDEBAR": "Bật/tắt thanh bên"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Chia đôi không gian làm việc",
-      "FULLSCREEN": "Không gian làm việc toàn màn hình",
+      "SPLIT": "Chia đôi",
       "SEND": "Gửi đến không gian làm việc",
       "RESIZE": "Đổi kích thước không gian làm việc",
       "SETTINGS": "Cài đặt trò chuyện",
-      "DEFAULT_SETTINGS": "Cài đặt trò chuyện mặc định"
+      "DEFAULT_SETTINGS": "Cài đặt trò chuyện mặc định",
+      "WORKSPACE": "Không gian làm việc"
     },
     "SHARE": {
       "LINK_COPIED": "Đã sao chép liên kết vào bộ nhớ tạm"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Yêu cầu đăng nhập",
       "CUSTOM_PROVIDERS": "Nhà cung cấp tùy chỉnh",
       "UNAVAILABLE_TOOLTIP": "{model} (tạm thời không khả dụng)",
-      "UPTIME_TITLE": "Thời gian hoạt động {pct}% (24 giờ), {up}/{total} nhà cung cấp đang hoạt động"
+      "UPTIME_TITLE": "Thời gian hoạt động {pct}% (24 giờ), {up}/{total} nhà cung cấp đang hoạt động",
+      "LOGIN_ALL": "Đăng nhập để dùng mọi mô hình",
+      "RECENT": "Đã dùng gần đây",
+      "RECOMMENDED": "Đề xuất"
     },
     "GROUP": {
       "SELECT": "Nhà cung cấp",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Xóa ({count})",
     "DELETE_SELECTED_TITLE": "Xóa các cuộc trò chuyện đã chọn?",
     "DELETE_SELECTED_DESC": "Các cuộc trò chuyện đã chọn và toàn bộ tin nhắn sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
-    "EMPTY_TITLE": "Bắt đầu một hội thoại",
+    "EMPTY_TITLE": "Hôm nay bạn muốn làm gì?",
     "EMPTY_DESCRIPTION": "Chọn mô hình và bắt đầu trò chuyện để thử nghiệm bất kỳ mô hình AI nào.",
     "LOADOUT": {
       "TITLE": "Trang bị",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Cần preset hay đang bí? Hỏi trên Discord",
     "TRUNCATED_BEFORE_TEXT": "Đã đạt giới hạn đầu ra khi mô hình vẫn đang suy luận, nên không có câu trả lời nào được viết. Hãy tăng số token tối đa hoặc tắt suy luận cho mô hình này.",
-    "LOCAL_ONLY_NOTICE": "Cuộc trò chuyện của bạn nằm lại trên thiết bị này. Chúng tôi không bao giờ xem và cũng không giữ bản sao, nên hãy tự sao lưu.",
+    "LOCAL_ONLY_NOTICE": "Trò chuyện lưu trên thiết bị này · Tìm hiểu thêm",
     "DB_HELD": "Một thẻ khác, hoặc một trang vừa đóng, vẫn đang giữ cơ sở dữ liệu cục bộ nên không thể tải các cuộc trò chuyện. Hãy đóng các thẻ Wanmo khác, hoặc thoát trình duyệt rồi mở lại, sau đó thử lại.",
     "DB_HELD_DOWNLOAD": "Tải tệp cơ sở dữ liệu thô",
     "DB_EMPTIED": "Không tải được các cuộc trò chuyện của bạn: thiết bị này từng có cuộc trò chuyện, nhưng cơ sở dữ liệu cục bộ lại mở ra trống. Sau khi tiếp tục, hãy khôi phục bản sao lưu mới nhất trong Công cụ, Cơ sở dữ liệu, Nhập tệp SQLite. Nếu chính bạn đã xóa hết, hãy cứ tiếp tục.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Mô tả công việc…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Đăng nhập để gửi. Bản nháp đã được lưu.",
+    "SHORTCUTS": {
+      "1": "Giải thích lỗi này",
+      "2": "Viết tập lệnh Python",
+      "3": "Dịch sang tiếng Anh tự nhiên",
+      "4": "So sánh mô hình viết mã",
+      "5": "Nghiên cứu một chủ đề",
+      "6": "Viết lời nhắc áp phích sản phẩm"
+    },
+    "HISTORY_YESTERDAY": "Hôm qua",
+    "HISTORY_WEEK": "7 ngày qua",
+    "HISTORY_EARLIER": "Trước đó"
   },
   "ROOM": {
     "HOST_TITLE": "Phòng nhiều người",

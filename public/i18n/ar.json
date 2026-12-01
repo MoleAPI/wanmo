@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "تبديل السمة",
     "SWITCH_LANGUAGE": "تغيير اللغة",
     "DRAG_TO_REORDER": "اسحب لإعادة الترتيب",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "إغلاق",
+    "TOGGLE_SIDEBAR": "تبديل الشريط الجانبي"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "تقسيم مساحة العمل",
-      "FULLSCREEN": "مساحة العمل بملء الشاشة",
+      "SPLIT": "تقسيم",
       "SEND": "إرسال إلى مساحة العمل",
       "RESIZE": "تغيير حجم مساحة العمل",
       "SETTINGS": "إعدادات المحادثة",
-      "DEFAULT_SETTINGS": "إعدادات المحادثة الافتراضية"
+      "DEFAULT_SETTINGS": "إعدادات المحادثة الافتراضية",
+      "WORKSPACE": "مساحة العمل"
     },
     "SHARE": {
       "LINK_COPIED": "تمّ نسخ الرابط إلى الحافظة"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "تسجيل الدخول مطلوب",
       "CUSTOM_PROVIDERS": "مزودون مخصصون",
       "UNAVAILABLE_TOOLTIP": "{model} (غير متاح مؤقتًا)",
-      "UPTIME_TITLE": "مدة تشغيل {pct}% (٢٤ ساعة)، {up}/{total} مزودين يعملون"
+      "UPTIME_TITLE": "مدة تشغيل {pct}% (٢٤ ساعة)، {up}/{total} مزودين يعملون",
+      "LOGIN_ALL": "سجّل الدخول لاستخدام جميع النماذج",
+      "RECENT": "المستخدمة مؤخرًا",
+      "RECOMMENDED": "مقترحة"
     },
     "GROUP": {
       "SELECT": "المزوّد",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "حذف ({count})",
     "DELETE_SELECTED_TITLE": "حذف المحادثات المحددة؟",
     "DELETE_SELECTED_DESC": "سيتم حذف المحادثات المحددة وكل رسائلها نهائيا. لا يمكن التراجع عن هذا الإجراء.",
-    "EMPTY_TITLE": "ابدأ محادثة",
+    "EMPTY_TITLE": "ماذا تريد أن تفعل اليوم؟",
     "EMPTY_DESCRIPTION": "اختر نموذجاً وابدأ الدردشة لاختبار أيّ نموذج ذكاء اصطناعي.",
     "LOADOUT": {
       "TITLE": "التجهيز",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "تحتاج إعدادًا مسبقًا أو مساعدة؟ اسأل على ديسكورد",
     "TRUNCATED_BEFORE_TEXT": "تم الوصول إلى حد الإخراج بينما كان النموذج لا يزال يفكر، لذلك لم تتم كتابة أي رد. ارفع الحد الأقصى للرموز أو أوقف التفكير لهذا النموذج.",
-    "LOCAL_ONLY_NOTICE": "محادثاتك تبقى على هذا الجهاز. نحن لا نراها ولا نحتفظ بنسخة منها، لذا احرص على نسخها احتياطيًا بنفسك.",
+    "LOCAL_ONLY_NOTICE": "المحادثات محفوظة على هذا الجهاز · المزيد",
     "DB_HELD": "لا يزال تبويب آخر، أو صفحة أُغلقت للتو، يحتفظ بقاعدة البيانات المحلية، لذا يتعذر تحميل المحادثات. أغلق تبويبات Wanmo الأخرى، أو أغلق المتصفح وأعد فتحه، ثم حاول مرة أخرى.",
     "DB_HELD_DOWNLOAD": "تنزيل ملف قاعدة البيانات الخام",
     "DB_EMPTIED": "لم تُحمَّل محادثاتك: كان على هذا الجهاز محادثات، لكن قاعدة البيانات المحلية فُتحت فارغة. بعد المتابعة، استعد أحدث نسخة احتياطية لديك من الأدوات، ثم قاعدة البيانات، ثم استيراد ملف SQLite. إذا كنت قد حذفت كل شيء بنفسك، فتابع فحسب.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "صِف المهمة…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "سجّل الدخول للإرسال. تم حفظ المسودة.",
+    "SHORTCUTS": {
+      "1": "اشرح هذا الخطأ",
+      "2": "اكتب برنامج Python",
+      "3": "ترجم إلى إنجليزية طبيعية",
+      "4": "قارن نماذج البرمجة",
+      "5": "ابحث في موضوع",
+      "6": "اكتب وصفًا لملصق منتج"
+    },
+    "HISTORY_YESTERDAY": "أمس",
+    "HISTORY_WEEK": "آخر 7 أيام",
+    "HISTORY_EARLIER": "أقدم"
   },
   "ROOM": {
     "HOST_TITLE": "غرفة متعددة اللاعبين",

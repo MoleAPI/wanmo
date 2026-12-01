@@ -110,12 +110,21 @@ export const showThinkingTokensAtom = storeField("showThinkingTokens");
 export const bestDealAtom = storeField("bestDeal");
 export const priceSeenAtom = storeField("priceSeen");
 export const chatAgentModeAtom = storeField("agentMode");
+export const agentModeByConversationAtom = atomWithStorage<
+  Record<string, boolean>
+>("chat-agent-modes", {}, undefined, { getOnInit: true });
 // One write for the toggle: webSearch, tools and the snapshot land together, so
 // a reload between them can never keep Agent tools with no way back.
 export const setAgentModeAtom = atom(
   null,
   (get, set, next: { on: boolean; agentTools: readonly string[] }) => {
     const state = get(chatStoreAtom);
+    const thread = get(convIdAtom);
+    if (thread)
+      set(agentModeByConversationAtom, {
+        ...get(agentModeByConversationAtom),
+        [thread]: next.on,
+      });
     set(chatStoreAtom, {
       ...state,
       ...applyAgentMode(
@@ -132,6 +141,7 @@ export const setAgentModeAtom = atom(
 );
 // Lets the empty-state "Compare two models" tile open the header model picker.
 export const chatModelPickerOpenAtom = atom(false);
+export const chatHistorySearchAtom = atom("");
 export const bestDealDialogOpenAtom = atom(false);
 // Models the gateway answered consent_required for, so the chat asks for
 // consent even while the cached catalog or consent list says otherwise.

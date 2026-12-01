@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "切換主題",
     "SWITCH_LANGUAGE": "切換語言",
     "DRAG_TO_REORDER": "拖曳以重新排序",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "關閉",
+    "TOGGLE_SIDEBAR": "切換側欄"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "分割工作區",
-      "FULLSCREEN": "全螢幕工作區",
+      "SPLIT": "分割",
       "SEND": "傳送至工作區",
       "RESIZE": "調整工作區大小",
       "SETTINGS": "聊天設定",
-      "DEFAULT_SETTINGS": "預設聊天設定"
+      "DEFAULT_SETTINGS": "預設聊天設定",
+      "WORKSPACE": "工作區"
     },
     "SHARE": {
       "LINK_COPIED": "連結已複製到剪貼簿"
@@ -4605,10 +4607,13 @@
       "NO_RESULTS": "找不到模型",
       "FREE_BADGE": "免費",
       "OPEN_PAGE": "開啟模型頁面",
-      "LOGIN_REQUIRED": "需先登入",
+      "LOGIN_REQUIRED": "登入後可用",
       "CUSTOM_PROVIDERS": "自訂提供商",
       "UNAVAILABLE_TOOLTIP": "{model}（暫時無法使用）",
-      "UPTIME_TITLE": "在線時長 {pct}%（24小時），{up}/{total} 個供應商在線"
+      "UPTIME_TITLE": "在線時長 {pct}%（24小時），{up}/{total} 個供應商在線",
+      "LOGIN_ALL": "登入後可使用全部模型",
+      "RECENT": "最近使用",
+      "RECOMMENDED": "推薦"
     },
     "GROUP": {
       "SELECT": "服務商",
@@ -4738,13 +4743,13 @@
     "DELETE_SELECTED": "刪除 ({count})",
     "DELETE_SELECTED_TITLE": "刪除選取的聊天？",
     "DELETE_SELECTED_DESC": "選取的聊天及其所有訊息將被永久刪除，且無法復原。",
-    "EMPTY_TITLE": "開始一段對話",
+    "EMPTY_TITLE": "今天想做什麼？",
     "EMPTY_DESCRIPTION": "選擇模型並開始聊天，就能測試任何 AI 模型。",
     "LOADOUT": {
       "TITLE": "配裝",
       "HINT": "套用於此對話及今後所有新對話，直到你變更為止。"
     },
-    "INPUT_PLACEHOLDER": "輸入您的訊息...",
+    "INPUT_PLACEHOLDER": "輸入訊息…",
     "THINKING": "思考中",
     "HIDDEN_BLOCK": "{count, plural, other {{count} 個隱藏區塊}}",
     "MESSAGE_INPUT": "訊息輸入",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "需要預設或遇到問題？在 Discord 上提問",
     "TRUNCATED_BEFORE_TEXT": "模型仍在思考時就達到了輸出上限，因此沒有寫出回覆。請提高最大權杖數，或關閉該模型的推理。",
-    "LOCAL_ONLY_NOTICE": "你的對話留在這台裝置上。我們看不到，也不保留副本，所以請自己做好備份。",
+    "LOCAL_ONLY_NOTICE": "對話僅儲存在本裝置 · 了解更多",
     "DB_HELD": "另一個分頁或剛關閉的頁面仍佔用著本機資料庫，因此無法載入聊天。請關閉其他 Wanmo 分頁，或結束瀏覽器後重新開啟，然後再試一次。",
     "DB_HELD_DOWNLOAD": "下載原始資料庫檔案",
     "DB_EMPTIED": "你的聊天沒有載入：這台裝置上原本有聊天，但本機資料庫開啟時是空的。繼續後，請依序開啟工具、資料庫、匯入 SQLite 檔案，還原你最新的備份。如果是你自己刪除了所有內容，直接繼續即可。",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent 執行消耗方案額度。查看方案 →",
       "NUDGE_DISMISS": "關閉",
       "PLAN": "計畫",
-      "PLAN_PROGRESS": "已完成 {done}/{total}"
+      "PLAN_PROGRESS": "已完成 {done}/{total}",
+      "INPUT_PLACEHOLDER": "描述要完成的任務…"
     },
     "WELCOME": {
       "AGENT": "開始 Agent 任務",
@@ -5153,7 +5159,19 @@
       "GUIDE": "完整接入指南",
       "MCP": "支援 MCP 的用戶端可讀取",
       "ERROR": "Key 已建立但讀取失敗，請前往 API Key 頁面複製。"
-    }
+    },
+    "LOGIN_DRAFT": "登入後即可傳送，草稿已保留",
+    "SHORTCUTS": {
+      "1": "解釋這段錯誤",
+      "2": "寫一個 Python 腳本",
+      "3": "翻譯成自然英文",
+      "4": "比較模型寫程式",
+      "5": "研究一個主題",
+      "6": "寫一條產品海報提示詞"
+    },
+    "HISTORY_YESTERDAY": "昨天",
+    "HISTORY_WEEK": "7 天內",
+    "HISTORY_EARLIER": "更早"
   },
   "ROOM": {
     "HOST_TITLE": "多人房間",

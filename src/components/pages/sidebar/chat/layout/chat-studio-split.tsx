@@ -69,26 +69,28 @@ export function ChatStudioControls() {
   };
   return (
     <div className="flex shrink-0 gap-1">
-      <Button
-        variant="outline"
-        size="sm"
-        aria-label={t("SPLIT")}
-        title={t("SPLIT")}
-        aria-pressed={isDesktop ? split === "open" : undefined}
-        onClick={() => open(false)}
-      >
-        <Icon name="panel-left" className="size-4 rotate-180" />
-        <span className="hidden xl:inline">{t("SPLIT")}</span>
-      </Button>
+      {isDesktop && (
+        <Button
+          variant="outline"
+          size="sm"
+          aria-label={t("SPLIT")}
+          title={t("SPLIT")}
+          aria-pressed={isDesktop ? split === "open" : undefined}
+          onClick={() => open(false)}
+        >
+          <Icon name="panel-left" className="size-4 rotate-180" />
+          <span>{t("SPLIT")}</span>
+        </Button>
+      )}
       <Button
         variant="ghost"
         size="sm"
-        aria-label={t("FULLSCREEN")}
-        title={t("FULLSCREEN")}
+        aria-label={t("WORKSPACE")}
+        title={t("WORKSPACE")}
         onClick={() => open(true)}
       >
         <Icon name="external-link" className="size-4" />
-        <span className="hidden xl:inline">{t("FULLSCREEN")}</span>
+        <span>{t("WORKSPACE")}</span>
       </Button>
     </div>
   );

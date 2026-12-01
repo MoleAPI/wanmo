@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "Przełącz motyw",
     "SWITCH_LANGUAGE": "Zmień język",
     "DRAG_TO_REORDER": "Przeciągnij, aby zmienić kolejność",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "Zamknij",
+    "TOGGLE_SIDEBAR": "Przełącz panel boczny"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "Podziel obszar roboczy",
-      "FULLSCREEN": "Obszar roboczy na pełnym ekranie",
+      "SPLIT": "Podziel",
       "SEND": "Wyślij do obszaru roboczego",
       "RESIZE": "Zmień rozmiar obszaru roboczego",
       "SETTINGS": "Ustawienia czatu",
-      "DEFAULT_SETTINGS": "Domyślne ustawienia czatu"
+      "DEFAULT_SETTINGS": "Domyślne ustawienia czatu",
+      "WORKSPACE": "Obszar roboczy"
     },
     "SHARE": {
       "LINK_COPIED": "Link skopiowany do schowka"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "Wymagane logowanie",
       "CUSTOM_PROVIDERS": "Niestandardowi dostawcy",
       "UNAVAILABLE_TOOLTIP": "{model} (chwilowo niedostępny)",
-      "UPTIME_TITLE": "{pct}% dostępności (24 godz.), {up}/{total} dostawców online"
+      "UPTIME_TITLE": "{pct}% dostępności (24 godz.), {up}/{total} dostawców online",
+      "LOGIN_ALL": "Zaloguj się, aby używać wszystkich modeli",
+      "RECENT": "Ostatnio używane",
+      "RECOMMENDED": "Polecane"
     },
     "GROUP": {
       "SELECT": "Dostawca",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "Usuń ({count})",
     "DELETE_SELECTED_TITLE": "Usunąć zaznaczone czaty?",
     "DELETE_SELECTED_DESC": "Zaznaczone czaty i wszystkie ich wiadomości zostaną trwale usunięte. Tej operacji nie można cofnąć.",
-    "EMPTY_TITLE": "Rozpocznij rozmowę",
+    "EMPTY_TITLE": "Co chcesz dziś zrobić?",
     "EMPTY_DESCRIPTION": "Wybierz model i zacznij czatować, aby przetestować dowolny model AI.",
     "LOADOUT": {
       "TITLE": "Wyposażenie",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "Potrzebujesz presetu lub pomocy? Zapytaj na Discordzie",
     "TRUNCATED_BEFORE_TEXT": "Limit wyjścia został osiągnięty, gdy model wciąż rozumował, więc nie napisano żadnej odpowiedzi. Zwiększ maksymalną liczbę tokenów lub wyłącz rozumowanie dla tego modelu.",
-    "LOCAL_ONLY_NOTICE": "Twoje czaty zostają na tym urządzeniu. Nigdy ich nie widzimy i nie przechowujemy kopii, więc zrób kopię zapasową sam.",
+    "LOCAL_ONLY_NOTICE": "Czaty na tym urządzeniu · Więcej informacji",
     "DB_HELD": "Inna karta lub właśnie zamknięta strona nadal przetrzymuje lokalną bazę danych, więc czaty nie mogą się załadować. Zamknij pozostałe karty Wanmo albo zamknij i ponownie otwórz przeglądarkę, a potem spróbuj jeszcze raz.",
     "DB_HELD_DOWNLOAD": "Pobierz surowy plik bazy danych",
     "DB_EMPTIED": "Twoje czaty się nie załadowały: na tym urządzeniu były czaty, ale lokalna baza danych otworzyła się pusta. Po kontynuowaniu przywróć najnowszą kopię zapasową w Narzędzia, Baza danych, Importuj plik SQLite. Jeśli usunięcie wszystkiego było celowe, po prostu kontynuuj.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "Opisz zadanie…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "Zaloguj się, aby wysłać. Szkic jest zapisany.",
+    "SHORTCUTS": {
+      "1": "Wyjaśnij ten błąd",
+      "2": "Napisz skrypt Python",
+      "3": "Przetłumacz na naturalny angielski",
+      "4": "Porównaj modele kodowania",
+      "5": "Zbadaj temat",
+      "6": "Napisz prompt plakatu produktu"
+    },
+    "HISTORY_YESTERDAY": "Wczoraj",
+    "HISTORY_WEEK": "Ostatnie 7 dni",
+    "HISTORY_EARLIER": "Wcześniej"
   },
   "ROOM": {
     "HOST_TITLE": "Pokój wieloosobowy",

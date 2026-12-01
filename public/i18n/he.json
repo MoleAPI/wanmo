@@ -3512,7 +3512,9 @@
     "TOGGLE_THEME": "החלף ערכת נושא",
     "SWITCH_LANGUAGE": "החלפת שפה",
     "DRAG_TO_REORDER": "גרור כדי לשנות סדר",
-    "COPY": "Copy"
+    "COPY": "Copy",
+    "CLOSE": "סגירה",
+    "TOGGLE_SIDEBAR": "החלפת סרגל צד"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4589,12 +4591,12 @@
   },
   "CHAT": {
     "STUDIO": {
-      "SPLIT": "פיצול סביבת העבודה",
-      "FULLSCREEN": "סביבת עבודה במסך מלא",
+      "SPLIT": "פיצול",
       "SEND": "שליחה לסביבת העבודה",
       "RESIZE": "שינוי גודל סביבת העבודה",
       "SETTINGS": "הגדרות צ׳אט",
-      "DEFAULT_SETTINGS": "הגדרות ברירת מחדל לצ׳אט"
+      "DEFAULT_SETTINGS": "הגדרות ברירת מחדל לצ׳אט",
+      "WORKSPACE": "סביבת עבודה"
     },
     "SHARE": {
       "LINK_COPIED": "הקישור הועתק ללוח"
@@ -4608,7 +4610,10 @@
       "LOGIN_REQUIRED": "התחברות נדרשת",
       "CUSTOM_PROVIDERS": "ספקים מותאמים אישית",
       "UNAVAILABLE_TOOLTIP": "{model} (לא זמין באופן זמני)",
-      "UPTIME_TITLE": "{pct}% זמן פעילות (24 שעות), {up}/{total} ספקים פעילים"
+      "UPTIME_TITLE": "{pct}% זמן פעילות (24 שעות), {up}/{total} ספקים פעילים",
+      "LOGIN_ALL": "התחברות לשימוש בכל המודלים",
+      "RECENT": "בשימוש לאחרונה",
+      "RECOMMENDED": "מומלצים"
     },
     "GROUP": {
       "SELECT": "ספק",
@@ -4738,7 +4743,7 @@
     "DELETE_SELECTED": "מחיקה ({count})",
     "DELETE_SELECTED_TITLE": "למחוק את השיחות שנבחרו?",
     "DELETE_SELECTED_DESC": "השיחות שנבחרו וכל ההודעות שלהן יימחקו לצמיתות. לא ניתן לבטל את הפעולה.",
-    "EMPTY_TITLE": "התחילו שיחה",
+    "EMPTY_TITLE": "מה תרצו לעשות היום?",
     "EMPTY_DESCRIPTION": "בחרו מודל והתחילו לצ'אט כדי לבדוק כל מודל AI.",
     "LOADOUT": {
       "TITLE": "ציוד",
@@ -5047,7 +5052,7 @@
     },
     "DISCORD_CTA": "צריך פריסט או נתקעת? שאל בדיסקורד",
     "TRUNCATED_BEFORE_TEXT": "מגבלת הפלט הושגה בזמן שהמודל עדיין חשב, ולכן לא נכתבה תשובה. הגדל את מספר הטוקנים המרבי או כבה את החשיבה עבור מודל זה.",
-    "LOCAL_ONLY_NOTICE": "השיחות שלך נשארות במכשיר הזה. אנחנו לא רואים אותן ולא שומרים עותק, לכן גבה אותן בעצמך.",
+    "LOCAL_ONLY_NOTICE": "השיחות נשמרות במכשיר זה · מידע נוסף",
     "DB_HELD": "לשונית אחרת, או דף שנסגר זה עתה, עדיין מחזיקים במסד הנתונים המקומי, ולכן לא ניתן לטעון שיחות. סגרו לשוניות אחרות של Wanmo, או צאו מהדפדפן ופתחו אותו מחדש, ואז נסו שוב.",
     "DB_HELD_DOWNLOAD": "הורדת קובץ מסד הנתונים הגולמי",
     "DB_EMPTIED": "השיחות שלכם לא נטענו: במכשיר הזה היו שיחות, אבל מסד הנתונים המקומי נפתח ריק. אחרי שתמשיכו, שחזרו את הגיבוי האחרון שלכם דרך כלים, מסד נתונים, ייבוא קובץ SQLite. אם מחקתם הכול בעצמכם, פשוט המשיכו.",
@@ -5131,7 +5136,8 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done"
+      "PLAN_PROGRESS": "{done}/{total} done",
+      "INPUT_PLACEHOLDER": "תארו את המשימה…"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5153,7 +5159,19 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    }
+    },
+    "LOGIN_DRAFT": "יש להתחבר כדי לשלוח. הטיוטה נשמרה.",
+    "SHORTCUTS": {
+      "1": "הסבירו את השגיאה",
+      "2": "כתבו סקריפט Python",
+      "3": "תרגמו לאנגלית טבעית",
+      "4": "השוו מודלים לתכנות",
+      "5": "חקרו נושא",
+      "6": "כתבו הנחיה לפוסטר מוצר"
+    },
+    "HISTORY_YESTERDAY": "אתמול",
+    "HISTORY_WEEK": "7 הימים האחרונים",
+    "HISTORY_EARLIER": "מוקדם יותר"
   },
   "ROOM": {
     "HOST_TITLE": "חדר מרובה משתתפים",
