@@ -38,9 +38,8 @@ export const RIBBON_DPR_CAP_MOBILE = 1.5;
 export const RIBBON_DPR_CAP_DESKTOP = 2;
 /** The calm drift paints at 30 fps: at least this long between two paints. */
 export const RIBBON_IDLE_FRAME_MS = 33.3;
-/** While the page scrolls, and for the settle window after, 60 fps. */
-export const RIBBON_SCROLL_FRAME_MS = 16;
-export const RIBBON_SCROLL_SETTLE_MS = 450;
+/** Let document scrolling finish before resuming the calm drift. */
+export const RIBBON_SCROLL_SETTLE_MS = 200;
 /**
  * rAF timestamps are vsync ticks read off a clock the browser coarsens to
  * 0.1 ms, so two 60 Hz frames measure 33.2 to 33.4 ms. Without this slack
@@ -175,11 +174,10 @@ export function effectiveRibbonDpr(
   return Math.min(ratio, cap);
 }
 
-/** Least time between two paints: 60 fps while a scroll is at most the
- *  settle window old (a scroll stamped after this frame counts), else 30. */
+/** Active scrolling pauses painting, then the drift resumes at 30 fps. */
 export function ribbonFrameInterval(now: number, lastScrollAt: number): number {
   return now - lastScrollAt <= RIBBON_SCROLL_SETTLE_MS
-    ? RIBBON_SCROLL_FRAME_MS
+    ? Number.POSITIVE_INFINITY
     : RIBBON_IDLE_FRAME_MS;
 }
 
@@ -642,6 +640,10 @@ export function LightRibbonsCanvas() {
       ctx.fill();
     };
 
+    const gradientCache = new Map<
+      string,
+      { key: string; value: CanvasGradient }
+    >();
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
       const palette = ribbonPalette(progress, config.checkpoints);
@@ -672,22 +674,44 @@ export function LightRibbonsCanvas() {
         const toX = shape.mirrored ? (xs[0] ?? 0) : (xs[SAMPLES - 1] ?? width);
         const fromY = centreY[shape.mirrored ? SAMPLES - 1 : 0] ?? 0;
         const toY = centreY[shape.mirrored ? 0 : SAMPLES - 1] ?? 0;
-        const gradient = ctx.createLinearGradient(fromX, fromY, toX, toY);
         const glint = 0.5 + 0.16 * Math.sin(time * 0.22 + shape.phase);
-        // Two hues far apart on the wheel (blue to gold) meet in a dull
-        // grey when mixed straight, so each hand-over passes through a pale
-        // sheen instead: the cloth catches the light where its colour turns.
-        gradient.addColorStop(0, rgba(body, 0));
-        gradient.addColorStop(0.1, rgba(body, 0.9));
-        gradient.addColorStop(glint - 0.24, rgba(body, 1));
-        gradient.addColorStop(glint - 0.17, rgba(silkBridge(body, mid), 1));
-        gradient.addColorStop(glint - 0.1, rgba(mid, 1));
-        gradient.addColorStop(glint, rgba(silkBridge(mid, tip), 1));
-        gradient.addColorStop(glint + 0.1, rgba(tip, 1));
-        gradient.addColorStop(glint + 0.17, rgba(silkBridge(tip, body), 1));
-        gradient.addColorStop(glint + 0.24, rgba(body, 1));
-        gradient.addColorStop(0.9, rgba(body, 0.9));
-        gradient.addColorStop(1, rgba(body, 0));
+        // Reuse colour fields until their endpoints move a quarter pixel or
+        // their highlight moves by 1/4096 of the arc. Geometry stays exact.
+        const gradientKey = JSON.stringify([
+          width,
+          height,
+          body,
+          mid,
+          tip,
+          Math.round(fromY * 4),
+          Math.round(toY * 4),
+          Math.round(glint * 4096),
+        ]);
+        const gradientFor = (layer: string, create: () => CanvasGradient) => {
+          const cached = gradientCache.get(layer);
+          if (cached?.key === gradientKey) return cached.value;
+          const value = create();
+          gradientCache.set(layer, { key: gradientKey, value });
+          return value;
+        };
+        const gradient = gradientFor(`body:${b}`, () => {
+          const gradient = ctx.createLinearGradient(fromX, fromY, toX, toY);
+          // Two hues far apart on the wheel (blue to gold) meet in a dull
+          // grey when mixed straight, so each hand-over passes through a pale
+          // sheen instead: the cloth catches the light where its colour turns.
+          gradient.addColorStop(0, rgba(body, 0));
+          gradient.addColorStop(0.1, rgba(body, 0.9));
+          gradient.addColorStop(glint - 0.24, rgba(body, 1));
+          gradient.addColorStop(glint - 0.17, rgba(silkBridge(body, mid), 1));
+          gradient.addColorStop(glint - 0.1, rgba(mid, 1));
+          gradient.addColorStop(glint, rgba(silkBridge(mid, tip), 1));
+          gradient.addColorStop(glint + 0.1, rgba(tip, 1));
+          gradient.addColorStop(glint + 0.17, rgba(silkBridge(tip, body), 1));
+          gradient.addColorStop(glint + 0.24, rgba(body, 1));
+          gradient.addColorStop(0.9, rgba(body, 0.9));
+          gradient.addColorStop(1, rgba(body, 0));
+          return gradient;
+        });
 
         // Layer 1, the silk body: nested bands, the stack is the soft edge.
         ctx.fillStyle = gradient;
@@ -716,12 +740,15 @@ export function LightRibbonsCanvas() {
         // Layer 3, the specular ridge: a lit window around the glint, a soft
         // bloom under a crisp line. Near-white and additive, so it brightens
         // the silk under it and can never darken the page.
-        const lit = ctx.createLinearGradient(fromX, fromY, toX, toY);
-        lit.addColorStop(0, rgba(crestColour, 0));
-        lit.addColorStop(glint - config.crest.span, rgba(crestColour, 0));
-        lit.addColorStop(glint, rgba(crestColour, 1));
-        lit.addColorStop(glint + config.crest.span, rgba(crestColour, 0));
-        lit.addColorStop(1, rgba(crestColour, 0));
+        const lit = gradientFor(`crest:${b}`, () => {
+          const lit = ctx.createLinearGradient(fromX, fromY, toX, toY);
+          lit.addColorStop(0, rgba(crestColour, 0));
+          lit.addColorStop(glint - config.crest.span, rgba(crestColour, 0));
+          lit.addColorStop(glint, rgba(crestColour, 1));
+          lit.addColorStop(glint + config.crest.span, rgba(crestColour, 0));
+          lit.addColorStop(1, rgba(crestColour, 0));
+          return lit;
+        });
         ctx.strokeStyle = lit;
         ctx.globalCompositeOperation = "lighter";
         for (const lane of config.crest.lanes) {
@@ -771,7 +798,7 @@ export function LightRibbonsCanvas() {
 
     const frame = (now: number) => {
       rafId = requestAnimationFrame(frame);
-      // 30 fps while the field only drifts, 60 while the page scrolls.
+      // Keep canvas painting off the active scroll path.
       if (!shouldPaintRibbonFrame(now, lastPaint, lastScrollAt)) return;
       const dt = Math.min(now - lastPaint, MAX_FRAME_MS);
       lastPaint = now;

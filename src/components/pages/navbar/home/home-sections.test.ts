@@ -252,7 +252,7 @@ describe("home section order", () => {
     const css = read("../../../../app/globals.css");
     expect(css).toContain("@keyframes wm-live-pulse");
     expect(css).toMatch(
-      /prefers-reduced-motion: reduce\)[\s\S]*\.wm-live-pulse \{\s*animation: none;/,
+      /prefers-reduced-motion: reduce\)[\s\S]*\.wm-live-pulse::before \{\s*animation: none;/,
     );
   });
 
@@ -797,7 +797,7 @@ describe("v2.3 shell: square corners and functional colour", () => {
     // motion respected, Prev / Next and progress segments.
     expect(gallery).toContain("useMediaQuery(REDUCED_MOTION)");
     expect(gallery).toContain(
-      "const autoplay = !reduced && !hovered && !focused && n > view.count;",
+      "const autoplay = active && !reduced && !hovered && !focused && n > view.count;",
     );
     expect(gallery).toContain('"HOME.GALLERY.PREV"');
     expect(gallery).toContain('"HOME.GALLERY.NEXT"');

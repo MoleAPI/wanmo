@@ -2,11 +2,12 @@
 
 import { REDUCED_MOTION } from "@/components/elements/fx/rotate-words";
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
+import { useAnimationActive } from "@/hooks/ui/use-animation-active";
 import { useMediaQuery } from "@/hooks/ui/use-media-query";
 import { Link } from "@/i18n/navigation";
 import { modelHref } from "@/lib/utils/base";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   buildReceiptPool,
   formatReceiptUsd,
@@ -44,6 +45,8 @@ import {
  * starts under reduced motion (useMediaQuery is false until hydrated).
  */
 export function CallReceiptPrinter() {
+  const ref = useRef<HTMLDivElement>(null);
+  const active = useAnimationActive(ref);
   const t = useTranslations();
   const locale = useLocale();
   const models = usePricingBrowseQuery().data?.models;
@@ -56,13 +59,13 @@ export function CallReceiptPrinter() {
   const paused = hovered || focused;
 
   useEffect(() => {
-    if (!canPrint || paused) return;
+    if (!canPrint || paused || !active) return;
     const id = setInterval(() => {
       if (document.visibilityState === "hidden") return;
       setStart((s) => s - 1);
     }, RECEIPT_PRINT_MS);
     return () => clearInterval(id);
-  }, [canPrint, paused]);
+  }, [canPrint, paused, active]);
 
   const rows = receiptWindow(pool, start);
   const summary = receiptSummary(rows);
@@ -77,6 +80,7 @@ export function CallReceiptPrinter() {
 
   return (
     <div
+      ref={ref}
       className="wm-printer relative -mt-px"
       data-paused={paused ? "" : undefined}
       onPointerEnter={() => setHovered(true)}

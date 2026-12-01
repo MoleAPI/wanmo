@@ -1,8 +1,9 @@
 "use client";
 
 import { useMediaQuery } from "@/hooks/ui/use-media-query";
+import { useAnimationActive } from "@/hooks/ui/use-animation-active";
 import { cn } from "@/lib/utils";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { REDUCED_MOTION } from "./rotate-words";
 import { ScrambleText } from "./scramble-text";
 
@@ -34,13 +35,15 @@ export function ScrambleRotate(props: ScrambleRotateProps) {
   // False on the server and during hydration (useSyncExternalStore), so the
   // reduced-motion branch never changes the hydrated HTML.
   const reduced = useMediaQuery(REDUCED_MOTION);
+  const ref = useRef<HTMLSpanElement>(null);
+  const active = useAnimationActive(ref);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (count <= 1 || reduced) return;
+    if (count <= 1 || reduced || !active) return;
     const id = setInterval(() => setStep((s) => s + 1), intervalMs);
     return () => clearInterval(id);
-  }, [count, intervalMs, reduced]);
+  }, [count, intervalMs, reduced, active]);
 
   const index = reduced ? 0 : step % Math.max(count, 1);
   const current = props.words[index] ?? "";
@@ -50,6 +53,7 @@ export function ScrambleRotate(props: ScrambleRotateProps) {
       <span className="sr-only">{props.words.join(" ")}</span>
       <span
         aria-hidden
+        ref={ref}
         data-scramble-rotate=""
         className={cn("whitespace-nowrap", props.className)}
       >

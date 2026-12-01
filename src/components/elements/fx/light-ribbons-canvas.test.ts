@@ -21,7 +21,6 @@ import {
   RIBBON_DPR_CAP_MOBILE,
   RIBBON_FRAME_SLACK_MS,
   RIBBON_IDLE_FRAME_MS,
-  RIBBON_SCROLL_FRAME_MS,
   RIBBON_SCROLL_SETTLE_MS,
   RIBBON_START_FALLBACK_MS,
   RIBBON_START_IDLE_TIMEOUT_MS,
@@ -663,17 +662,14 @@ const everyHue = checkpoints.flatMap((c) => [
   c.specular,
 ]);
 
-describe("Wave-4 1.1: the frame gate, 30 fps drifting and 60 fps scrolling", () => {
-  test("the intervals are the spec's: 33.3 ms idle, 16 ms for 450 ms after a scroll", () => {
+describe("Wave-4 1.1: the frame gate, 30 fps drifting and paused scrolling", () => {
+  test("pauses until 200 ms after the last scroll", () => {
     expect(RIBBON_IDLE_FRAME_MS).toBe(33.3);
-    expect(RIBBON_SCROLL_FRAME_MS).toBe(16);
-    expect(RIBBON_SCROLL_SETTLE_MS).toBe(450);
+    expect(RIBBON_SCROLL_SETTLE_MS).toBe(200);
     expect(ribbonFrameInterval(10_000, NEVER)).toBe(33.3);
-    expect(ribbonFrameInterval(10_000, 10_000)).toBe(16);
-    expect(ribbonFrameInterval(10_000, 9_550)).toBe(16);
-    expect(ribbonFrameInterval(10_000, 9_549)).toBe(33.3);
-    // A scroll stamped after the frame's own timestamp is an active scroll.
-    expect(ribbonFrameInterval(10_000, 10_004)).toBe(16);
+    for (const last of [10_004, 10_000, 9_800])
+      expect(ribbonFrameInterval(10_000, last)).toBe(Infinity);
+    expect(ribbonFrameInterval(10_000, 9_799)).toBe(33.3);
   });
 
   test("idle: a 60 Hz display paints every second frame, never two in a row", () => {
@@ -706,29 +702,15 @@ describe("Wave-4 1.1: the frame gate, 30 fps drifting and 60 fps scrolling", () 
     }
   });
 
-  test("scrolling lifts it to 60 fps, and it settles back to 30 after 450 ms", () => {
-    const scrolledAt = 5000;
-    let lastPaint = scrolledAt;
-    // Frame numbers (60 Hz ticks after the scroll) that were painted.
-    const painted: number[] = [];
-    for (let tick = 1; tick <= 120; tick++) {
-      const now = scrolledAt + tick * FRAME_60;
-      if (!shouldPaintRibbonFrame(now, lastPaint, scrolledAt)) continue;
-      lastPaint = now;
-      painted.push(tick);
+  test("continuous scroll paints nothing and settle restores 30 fps", () => {
+    for (let tick = 1; tick <= 96; tick++) {
+      const now = 5000 + tick * FRAME_60;
+      expect(shouldPaintRibbonFrame(now, 5000, now)).toBe(false);
     }
-    // 450 ms is 27 frames at 60 Hz: every one of them is painted.
-    expect(painted.slice(0, 27)).toEqual(
-      Array.from({ length: 27 }, (_, i) => i + 1),
-    );
-    // After the window, every second frame only.
-    const settled = painted.filter((tick) => tick > 30);
-    for (let i = 1; i < settled.length; i++)
-      expect(settled[i]! - settled[i - 1]!).toBe(2);
-    expect(settled.length).toBeGreaterThan(20);
-    // A 120 Hz display is held to 60 while scrolling, too.
-    expect(shouldPaintRibbonFrame(5000 + 1000 / 120, 5000, 5000)).toBe(false);
-    expect(shouldPaintRibbonFrame(5000 + 2000 / 120, 5000, 5000)).toBe(true);
+    expect(shouldPaintRibbonFrame(6800, 5000, 6600)).toBe(false);
+    expect(shouldPaintRibbonFrame(6817, 5000, 6600)).toBe(true);
+    expect(shouldPaintRibbonFrame(6833, 6817, 6600)).toBe(false);
+    expect(shouldPaintRibbonFrame(6850.3, 6817, 6600)).toBe(true);
   });
 
   test("the loop gates every frame and the scroll handler only stamps a time", () => {

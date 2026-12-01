@@ -6,6 +6,7 @@ import {
   usePricingBrowseQuery,
   usePricingCountsQuery,
 } from "@/hooks/models/pricing-hook";
+import { useAnimationActive } from "@/hooks/ui/use-animation-active";
 import { useMediaQuery } from "@/hooks/ui/use-media-query";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -131,6 +132,7 @@ function ShowcaseRow(props: {
 }) {
   const t = useTranslations();
   const trackRef = useRef<HTMLUListElement>(null);
+  const active = useAnimationActive(trackRef);
   const reduced = useMediaQuery(REDUCED_MOTION);
   const [view, setView] = useState<View>({ first: 0, count: 1 });
   const [hovered, setHovered] = useState(false);
@@ -200,7 +202,7 @@ function ShowcaseRow(props: {
   );
   const prev = () => go(view.first <= 0 ? lastFirst : view.first - 1);
 
-  const autoplay = !reduced && !hovered && !focused && n > view.count;
+  const autoplay = active && !reduced && !hovered && !focused && n > view.count;
   const nextRef = useRef(next);
   useEffect(() => {
     nextRef.current = next;

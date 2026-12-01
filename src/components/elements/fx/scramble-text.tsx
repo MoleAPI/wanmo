@@ -1,5 +1,6 @@
 "use client";
 
+import { useAnimationActive } from "@/hooks/ui/use-animation-active";
 import { pick } from "@/lib/utils/base";
 
 import { useEffect, useRef, useState } from "react";
@@ -24,6 +25,8 @@ interface ScrambleTextProps {
 }
 
 export function ScrambleText(props: ScrambleTextProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const active = useAnimationActive(ref);
   const [displayed, setDisplayed] = useState<string[]>(() =>
     props.text.split(""),
   );
@@ -41,7 +44,11 @@ export function ScrambleText(props: ScrambleTextProps) {
         randomGlyph(props.text[i]),
       ),
     );
+  }, [props.text]);
 
+  useEffect(() => {
+    if (!active) return;
+    const totalLetters = props.text.length;
     const scrambleInterval = setInterval(() => {
       const s = settledRef.current;
       if (s >= totalLetters) return;
@@ -76,14 +83,18 @@ export function ScrambleText(props: ScrambleTextProps) {
       clearInterval(scrambleInterval);
       clearInterval(settleInterval);
     };
-  }, [props.text]);
+  }, [props.text, active]);
 
   if (settled >= props.text.length) {
-    return <span className={props.className}>{props.text}</span>;
+    return (
+      <span ref={ref} className={props.className}>
+        {props.text}
+      </span>
+    );
   }
 
   return (
-    <span className={props.className} aria-label={props.text}>
+    <span ref={ref} className={props.className} aria-label={props.text}>
       {displayed.map((char, i) => {
         const wide = isWideChar(props.text[i]);
         return (

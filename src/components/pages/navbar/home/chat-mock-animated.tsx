@@ -1,5 +1,6 @@
 "use client";
 
+import { useAnimationActive } from "@/hooks/ui/use-animation-active";
 import { sleep } from "@/lib/utils/base";
 import {
   ChatMockView,
@@ -8,21 +9,21 @@ import {
   type MockState,
 } from "@/components/pages/navbar/home/chat-mock-view";
 import { useAnimate, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const BASE: MockState = { ...DEFAULT_MOCK_STATE, rpOpen: false, rpActive: 0 };
 
 export function ChatMockAnimated(props: { data: MockData }) {
   const reduced = useReducedMotion();
   const [scope, animate] = useAnimate();
-  const [state, setState] = useState<MockState>(DEFAULT_MOCK_STATE);
-  const [clicking, setClicking] = useState(false);
-  const [cursorShown, setCursorShown] = useState(false);
+  const [state, updateState] = useState<MockState>(DEFAULT_MOCK_STATE);
+  const [clicking, updateClicking] = useState(false);
+  const [cursorShown, updateCursorShown] = useState(false);
 
-  const visibleRef = useRef(true);
+  const active = useAnimationActive(scope);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !active) return;
     const root: HTMLElement | null = scope.current;
     if (!root) return;
 
@@ -30,15 +31,21 @@ export function ChatMockAnimated(props: { data: MockData }) {
     const menuLen = data.menu.length;
     let alive = true;
 
-    const waitVisible = async () => {
-      while (alive && !(visibleRef.current && !document.hidden)) {
-        await sleep(200);
-      }
+    const running = () => alive && !document.hidden;
+    const setState = (next: MockState) => {
+      if (running()) updateState(next);
+    };
+    const setClicking = (next: boolean) => {
+      if (running()) updateClicking(next);
+    };
+    const setCursorShown = (next: boolean) => {
+      if (running()) updateCursorShown(next);
     };
 
     const cursor = () => root.querySelector<HTMLElement>("[data-cursor]");
 
     const moveTo = async (key: string) => {
+      if (!running()) return;
       const el = root.querySelector<HTMLElement>(`[data-demo="${key}"]`);
       const cur = cursor();
       if (!el || !cur) return;
@@ -106,7 +113,6 @@ export function ChatMockAnimated(props: { data: MockData }) {
 
     const loop = async () => {
       while (alive) {
-        await waitVisible();
         await chatSim(
           { ...BASE, activeConv: 0 },
           data.convs[0].demoUser,
@@ -118,7 +124,6 @@ export function ChatMockAnimated(props: { data: MockData }) {
           const last = c === convCount - 1;
           await beat({ ...BASE, activeConv: c }, `conv${c}`, last ? 900 : 1600);
           if (last) {
-            await waitVisible();
             await chatSim(
               { ...BASE, activeConv: c },
               data.convs[c].demoUser,
@@ -136,7 +141,6 @@ export function ChatMockAnimated(props: { data: MockData }) {
           newConvTitle: data.strings.newChat,
         });
         await sleep(700);
-        await waitVisible();
         await chatSim(
           { ...BASE, isNewChat: true },
           data.newChat.demoUser,
@@ -179,21 +183,15 @@ export function ChatMockAnimated(props: { data: MockData }) {
       }
     };
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        visibleRef.current = entries[0]?.isIntersecting ?? false;
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(root);
-
     void loop();
 
     return () => {
       alive = false;
-      io.disconnect();
+      root
+        .getAnimations({ subtree: true })
+        .forEach((animation) => animation.cancel());
     };
-  }, [reduced, scope, animate, props.data]);
+  }, [reduced, active, scope, animate, props.data]);
 
   if (reduced) {
     return <ChatMockView data={props.data} state={DEFAULT_MOCK_STATE} />;

@@ -376,41 +376,50 @@
   animation: shimmer-sweep 1.5s linear infinite;
 }
 
-/* Navbar scroll-driven background */
-@keyframes navbar-scroll-bg {
-  0% {
-    background-color: color-mix(in srgb, var(--header) 74%, transparent);
-    border-color: color-mix(in srgb, var(--border) 65%, transparent);
-    backdrop-filter: blur(12px);
+/* Composite the original scroll surfaces without repainting their colours. */
+@keyframes navbar-scroll-opacity {
+  from {
+    opacity: 0;
   }
-  100% {
-    background-color: color-mix(in srgb, var(--header) 92%, transparent);
-    border-color: var(--border);
-    backdrop-filter: blur(12px);
+  to {
+    opacity: 1;
   }
 }
-
+.navbar-scroll,
+.scroll-surface {
+  isolation: isolate;
+  background-color: color-mix(in srgb, var(--header) 74%, transparent);
+  border-color: color-mix(in srgb, var(--border) 65%, transparent);
+  backdrop-filter: blur(12px);
+}
+.navbar-scroll::before,
+.scroll-surface::before,
+.navbar-scroll::after,
+.scroll-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+}
+.navbar-scroll::before,
+.scroll-surface::before {
+  background-color: color-mix(in srgb, var(--header) 69.230769%, transparent);
+}
+.navbar-scroll::after,
+.scroll-surface::after {
+  inset: -1px 0;
+  border-bottom: 1px solid var(--border);
+}
 @supports (animation-timeline: scroll()) {
-  .navbar-scroll,
-  .scroll-surface {
-    animation: navbar-scroll-bg linear both;
+  .navbar-scroll::before,
+  .scroll-surface::before,
+  .navbar-scroll::after,
+  .scroll-surface::after {
+    animation: navbar-scroll-opacity linear both;
     animation-timeline: scroll(root);
     animation-range: 0px 11px;
-  }
-}
-
-/* Safari has no scroll-timeline, so the scroll-driven background never runs and
-   the fixed navbar stays transparent, letting scrolled content bleed through it.
-   Fall back to a permanently-solid navbar there.
-   .scroll-surface is the same effect for sticky bars inside the page. It cannot
-   use bg-background: the wallpaper theme zeroes a .bg-background nested in
-   another one, which left the models tab bar see-through. */
-@supports not (animation-timeline: scroll()) {
-  .navbar-scroll,
-  .scroll-surface {
-    background-color: color-mix(in srgb, var(--header) 90%, transparent);
-    border-color: var(--border);
-    backdrop-filter: blur(12px);
   }
 }
 
@@ -1120,16 +1129,24 @@ html.dark .wanmo-wordmark-mo {
 /* The live dot breathes a soft ring (v2.3 restores motion here only). */
 @keyframes wm-live-pulse {
   0% {
-    box-shadow: 0 0 0 0
-      color-mix(in srgb, var(--wm-pulse, var(--mx-accent)) 55%, transparent);
+    transform: scale(1);
+    opacity: 0.55;
   }
   70%,
   100% {
-    box-shadow: 0 0 0 6px transparent;
+    transform: scale(3);
+    opacity: 0;
   }
 }
-
 :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
+  position: relative;
+}
+:is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--wm-pulse, var(--mx-accent));
   animation: wm-live-pulse 2s ease-out infinite;
 }
 
@@ -1352,8 +1369,9 @@ html.dark .wanmo-wordmark-mo {
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
   }
-  :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse {
+  :is(.wanmo-shell, .wanmo-matrix-home) .wm-live-pulse::before {
     animation: none;
+    opacity: 0;
   }
   /* Motion-sensitive users get every client at once: no drift, no fade, the
      list wraps and the duplicate copy is dropped. */
@@ -1423,4 +1441,15 @@ html.dark .wanmo-wordmark-mo {
   .hero-rotator > :first-child {
     opacity: 1;
   }
+}
+
+/* The home page scrolls as a document; app shells retain scroll containment. */
+html:has(.wanmo-matrix-home),
+html:has(.wanmo-matrix-home) body {
+  overscroll-behavior: auto;
+}
+
+.wanmo-matrix-home > section:not(:nth-of-type(1)) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }
