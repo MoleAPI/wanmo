@@ -73,6 +73,7 @@ export default async function CreatePage(props: Props) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <style>{`.wanmo-shell:has([data-studio-page]) > div.bg-background { display: none; }`}</style>
       <StudioWorkspace
         key={JSON.stringify([
           query.tab,

@@ -432,6 +432,7 @@ export function StudioWorkspace(props: {
       setVisitedText(true);
       return;
     }
+    setCanvas(runs[next] ? "results" : "inspiration");
     if (next === mediaType) return;
     // The visitor's own switch: the mode follows it and the resolution list
     // is a different one. The ratio and duration stay and are validated.
@@ -784,6 +785,7 @@ export function StudioWorkspace(props: {
 
   return (
     <div
+      data-studio-page={props.embedded ? undefined : true}
       className={cn(
         "@container min-w-0",
         props.embedded
@@ -900,12 +902,13 @@ export function StudioWorkspace(props: {
         >
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
             <div>
-              <label htmlFor={`${uid}-model`} className={LABEL}>
+              <span id={`${uid}-model-label`} className={LABEL}>
                 {t("STUDIO.COMMON.MODEL")}
-              </label>
+              </span>
               <div
                 className="mt-2"
-                id={`${uid}-model`}
+                role="group"
+                aria-labelledby={`${uid}-model-label`}
                 data-studio-model={model?.model_name ?? form.modelId ?? ""}
               >
                 <ModelSelector
@@ -1424,10 +1427,12 @@ export function StudioWorkspace(props: {
                 onOutputs={(outputs) => {
                   if (!run.history) return;
                   const id = run.snapshotId ?? run.taskId;
-                  if (id)
+                  if (id) {
+                    setCanvas("results");
                     setHistory(
                       saveStudioHistory({ id, ...run.history, outputs }),
                     );
+                  }
                 }}
                 onReviewPrompt={() => {
                   if (!prompt) setProblem("STUDIO.CREATE.NEEDS_PROMPT");

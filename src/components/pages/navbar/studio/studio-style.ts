@@ -17,9 +17,9 @@ export const CTA =
 export const CTA_GHOST =
   "matrix-cta-ghost inline-flex h-10 items-center justify-center gap-2 px-4 text-sm font-semibold";
 export const PILL =
-  "border-border inline-flex h-6 items-center gap-1 border px-2 font-mono text-xs whitespace-nowrap text-(--wm-text-secondary)";
+  "border-border inline-flex h-6 items-center gap-1 border px-2 font-mono text-xs whitespace-nowrap text-muted-foreground";
 export const FOCUS =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent)";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export const MODE_LABEL: Record<StudioMode, TranslationKey> = {
   "text-to-image": "STUDIO.COMMON.MODE_TEXT_TO_IMAGE",

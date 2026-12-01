@@ -677,6 +677,31 @@ const selected = (html: string) =>
   /data-studio-model="([^"]*)"/.exec(html)?.[1];
 
 describe("/create (server render)", () => {
+  test("text and embedded workspaces use the standard picker without a second model card", () => {
+    for (const embedded of [true, false]) {
+      const html = render(
+        <StudioWorkspace
+          locale="en"
+          preset={{ kind: "none" }}
+          initialTab="text"
+          embedded={embedded}
+          apiUrl="https://api.example.com"
+          siteOrigin="https://example.com"
+          keyVar="WANMO_API_KEY"
+        />,
+        stateOf(CATALOG),
+        "en",
+      );
+      expect(html).not.toContain("<select");
+      expect(html).toContain('data-testid="model-selector-trigger"');
+      expect(plain(html)).toContain("API code");
+      expect(html).not.toContain(
+        "data-studio-page" + (embedded ? '="true"' : '="false"'),
+      );
+      expect(html).toContain("@4xl:grid-cols-[400px_minmax(0,1fr)]");
+    }
+  });
+
   test("a blank workspace: both tabs, a live model, guest submit", () => {
     const html = workspace({ kind: "none" });
     const text = plain(html);
