@@ -13,7 +13,6 @@ export function pickDefaultChatModel(
     models.find(
       (model) =>
         model.online &&
-        model.chat &&
         deriveOutputModality(model) === "text" &&
         !model.own_purpose?.trains_or_retains &&
         resolveModelPricing(model).trainingPolicy !== "may_train",

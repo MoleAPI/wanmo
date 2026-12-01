@@ -25,7 +25,7 @@ test("first visit skips training warnings in both catalog fields", () => {
   const retained = model("retained", {
     own_purpose: { trains_or_retains: true },
   });
-  const safe = model("primary");
+  const safe = model("primary", { chat: false });
   expect(pickDefaultChatModel([warning, retained, safe])?.model_name).toBe(
     "primary",
   );
