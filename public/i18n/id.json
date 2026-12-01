@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Panduan Agent Skills",
+      "SUBTITLE": "Pilih petunjuk tugas yang dapat digunakan ulang untuk asisten pemrograman.",
+      "OVERVIEW": "Agent Skills menyimpan petunjuk tugas dalam SKILL.md. Paket dapat menyertakan skrip dan berkas referensi. Baca berkas sebelum mengizinkan eksekusi.",
+      "CONNECT": "Buka direktori Skills. Periksa tugas, sumber, lisensi, izin, dan status klien. Pada halaman detail, pilih klien dan salin permintaan pemasangan. Baca sebelum mengirim. Tidak ada tab OpenCode di sini. Periksa dukungan pada dokumentasinya dan ikuti petunjuk sumber.",
+      "USAGE": "SKILL.md dimulai dengan name dan description, lalu langkah tugas dan batasan. Tulis secara spesifik. Contoh berikut menetapkan tugas peninjauan singkat.",
+      "FAQ": "Ditinjau berarti format sumber diperiksa, bukan pemasangan telah diuji. Jika gagal, periksa versi klien dan petunjuk sumber. Ikuti catatan penghapusan pada halaman detail untuk mencopotnya.",
+      "EXAMPLE": "Ringkas perubahan dan sebutkan pemeriksaan yang belum dijalankan.",
+      "LINK": "Jelajahi Skills",
+      "H_OVERVIEW": "Ringkasan",
+      "H_CONNECT": "Mulai",
+      "H_USAGE": "Penggunaan",
+      "H_FAQ": "Pertanyaan umum",
+      "META": {
+        "TITLE": "Panduan Agent Skills",
+        "DESCRIPTION": "Pilih petunjuk tugas yang dapat digunakan ulang untuk asisten pemrograman.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "Panduan MCP",
+      "SUBTITLE": "Hubungkan alat dan sumber data ke asisten.",
+      "OVERVIEW": "Model Context Protocol (MCP) menyediakan alat dan data server bagi asisten. Gateway API menangani permintaan model. Server MCP menyediakan alat. Keduanya perlu dikonfigurasi terpisah.",
+      "CONNECT": "Buka halaman server resmi dan pilih klien. Periksa transportasi dan autentikasi. JSON berikut memakai pembuat konfigurasi yang sama. Simpan token dalam variabel lingkungan.",
+      "PREVIEW": "Endpoint jarak jauh resmi belum aktif. Templat ini menunjukkan konfigurasi yang direncanakan. Tunggu perubahan status server sebelum terhubung.",
+      "USAGE": "Pilih server pihak ketiga berdasarkan tugas, sumber, izin, dan transportasi. Ikuti petunjuknya. Atur koneksi model melalui gateway secara terpisah. Entri direktori tidak membuktikan koneksi gateway berfungsi.",
+      "FAQ": "Kunci gateway tidak otomatis menjadi token MCP. Koneksi alat tidak menanggung biaya model. Jika gagal, periksa status, transportasi, dukungan klien, dan autentikasi. Jangan masukkan rahasia ke konfigurasi bersama.",
+      "LINK": "Server resmi dan templat klien",
+      "DIRECTORY": "Jelajahi server MCP pihak ketiga",
+      "H_OVERVIEW": "Ringkasan",
+      "H_CONNECT": "Mulai",
+      "H_USAGE": "Penggunaan",
+      "H_FAQ": "Pertanyaan umum",
+      "META": {
+        "TITLE": "Panduan MCP",
+        "DESCRIPTION": "Hubungkan alat dan sumber data ke asisten.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

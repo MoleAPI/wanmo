@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Agent Skills",
+      "SUBTITLE": "Choose reusable instructions for your coding assistant.",
+      "OVERVIEW": "Agent Skills package task instructions in SKILL.md. A skill can also include scripts and reference files. Read those files before allowing execution.",
+      "CONNECT": "Open the Skills directory. Filter by task, then check source, license, permissions and client status. Select your client on the detail page and copy its install prompt. Read it before sending. OpenCode has no install tab here: check its documented skill support and follow the source instructions.",
+      "USAGE": "SKILL.md starts with name and description, followed by steps and limits. Keep instructions specific. The example defines a small review task.",
+      "FAQ": "Reviewed means the source format was checked, not that installation was tested. If installation fails, check the client version and source instructions. Follow the removal notes on the detail page to uninstall.",
+      "EXAMPLE": "Summarize changes and list checks that were not run.",
+      "LINK": "Browse Skills",
+      "H_OVERVIEW": "Overview",
+      "H_CONNECT": "Get started",
+      "H_USAGE": "Usage",
+      "H_FAQ": "Common questions",
+      "META": {
+        "TITLE": "Agent Skills",
+        "DESCRIPTION": "Choose reusable instructions for your coding assistant.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "MCP guide",
+      "SUBTITLE": "Connect tools and data sources to an assistant.",
+      "OVERVIEW": "Model Context Protocol (MCP) lets an assistant use tools and data from a server. A model API gateway handles model requests; an MCP server provides tools. Configure them separately.",
+      "CONNECT": "Open the official server page and select your client. Check transport and authentication. The JSON below uses the same configuration generator. Store tokens in environment variables.",
+      "PREVIEW": "The official remote endpoint is not live. This template shows the planned configuration. Wait for the server status to change before connecting.",
+      "USAGE": "Choose third-party servers by task, source, permissions and transport. Follow their instructions. Configure the assistant’s model connection through the gateway separately. Directory inclusion does not confirm a working gateway connection.",
+      "FAQ": "A gateway key is not automatically an MCP token. A tool connection does not cover model charges. If a connection fails, check status, transport, client support and authentication. Never paste secrets into shared configuration.",
+      "LINK": "Official server and client templates",
+      "DIRECTORY": "Browse third-party MCP servers",
+      "H_OVERVIEW": "Overview",
+      "H_CONNECT": "Get started",
+      "H_USAGE": "Usage",
+      "H_FAQ": "Common questions",
+      "META": {
+        "TITLE": "MCP guide",
+        "DESCRIPTION": "Connect tools and data sources to an assistant.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

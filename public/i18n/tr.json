@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Agent Skills rehberi",
+      "SUBTITLE": "Kodlama asistanınız için yeniden kullanılabilir görev yönergeleri seçin.",
+      "OVERVIEW": "Agent Skills görev yönergelerini SKILL.md içinde saklar. Betikler ve başvuru dosyaları da içerebilir. Çalıştırmaya izin vermeden önce dosyaları okuyun.",
+      "CONNECT": "Skills dizinini açın. Görev, kaynak, lisans, izinler ve istemci durumunu kontrol edin. Ayrıntı sayfasında istemciyi seçip kurulum istemini kopyalayın. Göndermeden önce okuyun. Burada OpenCode kurulum sekmesi yoktur. Kendi belgelerindeki desteği kontrol edin ve kaynak yönergelerini izleyin.",
+      "USAGE": "SKILL.md, name ve description ile başlar. Ardından adımlar ve sınırlar gelir. Açık yönergeler yazın. Aşağıdaki örnek kısa bir inceleme görevi tanımlar.",
+      "FAQ": "İncelendi, kaynak biçiminin kontrol edildiğini belirtir; kurulum testi anlamına gelmez. Hata durumunda istemci sürümünü ve kaynak yönergelerini kontrol edin. Kaldırmak için ayrıntı sayfasındaki notları izleyin.",
+      "EXAMPLE": "Değişiklikleri özetleyin ve çalıştırılmayan kontrolleri listeleyin.",
+      "LINK": "Skills dizinine göz atın",
+      "H_OVERVIEW": "Genel bakış",
+      "H_CONNECT": "Başlangıç",
+      "H_USAGE": "Kullanım",
+      "H_FAQ": "Sık sorulan sorular",
+      "META": {
+        "TITLE": "Agent Skills rehberi",
+        "DESCRIPTION": "Kodlama asistanınız için yeniden kullanılabilir görev yönergeleri seçin.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "MCP bağlantı rehberi",
+      "SUBTITLE": "Asistanınıza araçlar ve veri kaynakları bağlayın.",
+      "OVERVIEW": "Model Context Protocol (MCP), sunucunun araçlarını ve verilerini asistana sunar. API ağ geçidi model isteklerini işler. MCP sunucusu araç sağlar. İkisi ayrı yapılandırılır.",
+      "CONNECT": "Resmî sunucu sayfasını açıp istemcinizi seçin. Aktarım ve kimlik doğrulamayı kontrol edin. Aşağıdaki JSON aynı yapılandırma üreticisini kullanır. Belirteçleri ortam değişkenlerinde saklayın.",
+      "PREVIEW": "Resmî uzak uç nokta henüz etkin değil. Şablon planlanan yapılandırmayı gösterir. Bağlanmadan önce sunucu durumunun değişmesini bekleyin.",
+      "USAGE": "Üçüncü taraf sunucuyu görev, kaynak, izinler ve aktarıma göre seçin. Kendi yönergelerini izleyin. Asistanın model bağlantısını ağ geçidi üzerinden ayrıca yapılandırın. Dizinde yer almak bu bağlantının doğrulandığı anlamına gelmez.",
+      "FAQ": "Ağ geçidi anahtarı kendiliğinden MCP belirteci olmaz. Araç bağlantısı model ücretlerini karşılamaz. Hata durumunda durum, aktarım, istemci desteği ve kimlik doğrulamayı kontrol edin. Paylaşılan yapılandırmalara sır eklemeyin.",
+      "LINK": "Resmî sunucu ve istemci şablonları",
+      "DIRECTORY": "Üçüncü taraf MCP sunucularına göz atın",
+      "H_OVERVIEW": "Genel bakış",
+      "H_CONNECT": "Başlangıç",
+      "H_USAGE": "Kullanım",
+      "H_FAQ": "Sık sorulan sorular",
+      "META": {
+        "TITLE": "MCP bağlantı rehberi",
+        "DESCRIPTION": "Asistanınıza araçlar ve veri kaynakları bağlayın.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

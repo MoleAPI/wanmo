@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Agent Skills 指南",
+      "SUBTITLE": "為程式設計助手選擇可重用的任務說明。",
+      "OVERVIEW": "Agent Skills 用 SKILL.md 儲存任務說明，也可以附帶指令碼和參考檔案。允許執行前，先閱讀這些檔案。",
+      "CONNECT": "開啟 Skills 目錄。按任務篩選，再檢查來源、授權條款、權限和用戶端狀態。在詳細頁選擇用戶端，複製安裝提示詞。傳送前先閱讀提示詞。本站沒有 OpenCode 安裝分頁：請核對其文件中的技能支援，並按來源說明操作。",
+      "USAGE": "SKILL.md 以 name 和 description 開頭，後面寫任務步驟和限制。說明要具體。下方範例定義一個簡短的審查任務。",
+      "FAQ": "已審查表示檢查過來源格式，不代表安裝測試通過。安裝失敗時，核對用戶端版本和來源說明。解除安裝時按詳細頁的移除說明操作。",
+      "EXAMPLE": "概述變更，並列出未執行的檢查。",
+      "LINK": "瀏覽 Skills",
+      "H_OVERVIEW": "概覽",
+      "H_CONNECT": "開始使用",
+      "H_USAGE": "使用方式",
+      "H_FAQ": "常見問題",
+      "META": {
+        "TITLE": "Agent Skills 指南",
+        "DESCRIPTION": "為程式設計助手選擇可重用的任務說明。",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "MCP 連線指南",
+      "SUBTITLE": "讓助手連接工具和資料來源。",
+      "OVERVIEW": "模型上下文協定（MCP）讓助手使用伺服器提供的工具和資料。模型 API 閘道負責模型請求，MCP 伺服器負責工具。兩者需要分別設定。",
+      "CONNECT": "開啟官方伺服器頁面，選擇用戶端。核對傳輸方式和身分驗證。下方 JSON 與該頁使用同一套設定產生邏輯。權杖儲存在環境變數中。",
+      "PREVIEW": "官方遠端端點尚未上線。此範本展示計畫中的設定；請等伺服器狀態更新後再連線。",
+      "USAGE": "按任務、來源、權限和傳輸方式選擇第三方伺服器。按照該伺服器的說明安裝。助手的模型連線另行設定為閘道。收錄進目錄不代表已驗證閘道連線。",
+      "FAQ": "閘道金鑰不會自動成為 MCP 權杖。工具連線不包含模型費用。連線失敗時，檢查伺服器狀態、傳輸方式、用戶端支援和身分驗證。不要把金鑰貼到共用設定。",
+      "LINK": "官方伺服器與用戶端範本",
+      "DIRECTORY": "瀏覽第三方 MCP 伺服器",
+      "H_OVERVIEW": "概覽",
+      "H_CONNECT": "開始使用",
+      "H_USAGE": "使用方式",
+      "H_FAQ": "常見問題",
+      "META": {
+        "TITLE": "MCP 連線指南",
+        "DESCRIPTION": "讓助手連接工具和資料來源。",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

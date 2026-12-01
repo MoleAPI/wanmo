@@ -29,6 +29,8 @@ export const pathnames = {
   "/create": "/create",
   // Skill Hub: one English slug in every locale. Real copy and indexing are
   // en and zh-CN only (BILINGUAL_SEO_LOCALES), like /enterprise.
+  "/docs/skills": "/docs/skills",
+  "/docs/mcp": "/docs/mcp",
   "/skills": "/skills",
   "/skills/[slug]": "/skills/[slug]",
   // MCP: the two-track hub, Wanmo's own server page (a static segment, so

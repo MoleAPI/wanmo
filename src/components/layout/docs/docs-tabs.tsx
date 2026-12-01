@@ -23,7 +23,7 @@ export function DocsTabs() {
   // Must stay opaque and above the sidebar's z-10, else its links ghost through.
   return (
     <div className="border-border bg-background sticky top-12 z-20 border-b">
-      <nav className="flex gap-4 px-4 md:px-6">
+      <nav className="flex gap-4 overflow-x-auto whitespace-nowrap px-4 md:px-6">
         <PrefetchLink
           href="/docs/platform"
           className={tabClass(platformActive)}
@@ -39,6 +39,15 @@ export function DocsTabs() {
         <PrefetchLink href="/docs/chat" className={tabClass(chatActive)}>
           {t("DOCS_CHAT.COMMON.TAB_CHAT")}
         </PrefetchLink>
+        {(["skills", "mcp"] as const).map((section) => (
+          <PrefetchLink
+            key={section}
+            href={`/docs/${section}`}
+            className={tabClass(pathname.startsWith(`/docs/${section}`))}
+          >
+            {section === "skills" ? "Skills" : "MCP"}
+          </PrefetchLink>
+        ))}
       </nav>
     </div>
   );

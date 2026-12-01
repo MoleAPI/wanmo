@@ -3,6 +3,7 @@
 import {
   chatDocsNavGroups,
   chatDocsNavItemsOverview,
+  ecosystemDocsNavItems,
   docsNavGroups,
   docsNavItemsOverview,
   platformDocsNavGroups,
@@ -103,21 +104,23 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   }
 
   if (props.navConfig === "docs") {
-    const mainNavItems = navigation(authenticated).filter(
-      (item) => !item.hidden && item.href !== "/docs/platform",
-    );
     const platformDocs = pathname.startsWith("/docs/platform");
     const chatDocs = !platformDocs && pathname.startsWith("/docs/chat");
-    const overview = platformDocs
-      ? platformDocsNavItemsOverview
-      : chatDocs
-        ? chatDocsNavItemsOverview
-        : docsNavItemsOverview;
-    const groups = platformDocs
-      ? platformDocsNavGroups
-      : chatDocs
-        ? chatDocsNavGroups
-        : docsNavGroups;
+    const ecosystemDocs = /^\/docs\/(skills|mcp)/.test(pathname);
+    const overview = ecosystemDocs
+      ? ecosystemDocsNavItems
+      : platformDocs
+        ? platformDocsNavItemsOverview
+        : chatDocs
+          ? chatDocsNavItemsOverview
+          : docsNavItemsOverview;
+    const groups = ecosystemDocs
+      ? []
+      : platformDocs
+        ? platformDocsNavGroups
+        : chatDocs
+          ? chatDocsNavGroups
+          : docsNavGroups;
     return (
       <>
         <NavGroup label={t("DOCS_SIDEBAR.TITLE")} items={overview} />
@@ -128,7 +131,6 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
             items={group.items}
           />
         ))}
-        <NavGroup label={t("SIDEBAR.NAVIGATE")} items={mainNavItems} />
       </>
     );
   }

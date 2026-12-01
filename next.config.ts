@@ -116,7 +116,7 @@ const nextConfig: NextConfig = {
       ["/shiyong-zhengce", "/aup"],
       ["/falv-shengming", "/impressum"],
     ];
-    const guideSlug = ":slug((?!chat$|platform$|integrations$)[^/]+)";
+    const guideSlug = ":slug((?!chat$|platform$|integrations$|skills$|mcp$)[^/]+)";
     const comparison =
       ":product(nano-gpt|portkey|megallm|risuai|litellm|openrouter|janitorai|character-ai|sillytavern|chub|marinara|lumiverse|librechat|open-webui|agnai|spicychat)";
     const oldPosts = (blog: string) => [
@@ -163,7 +163,7 @@ const nextConfig: NextConfig = {
         const locale = prefix ? "/:locale" : "";
         return [
           ...oldPosts("/blog"),
-          ["/docs/:guide(dify|nevika|mcp)", "/docs/integrations"],
+          ["/docs/:guide(dify|nevika)", "/docs/integrations"],
           ["/docs/integrations/:guide(dify|nevika|mcp)", "/docs/integrations"],
         ].map(([source, destination]) => ({
           source: `${prefix}${source}`,

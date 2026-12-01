@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Hướng dẫn Agent Skills",
+      "SUBTITLE": "Chọn chỉ dẫn có thể dùng lại cho trợ lý lập trình.",
+      "OVERVIEW": "Agent Skills lưu chỉ dẫn công việc trong SKILL.md. Có thể kèm tập lệnh và tài liệu tham khảo. Hãy đọc các tệp trước khi cho phép chạy.",
+      "CONNECT": "Mở danh mục Skills. Kiểm tra tác vụ, nguồn, giấy phép, quyền và trạng thái ứng dụng. Trên trang chi tiết, chọn ứng dụng và sao chép lời nhắc cài đặt. Đọc trước khi gửi. Không có thẻ cài đặt OpenCode ở đây. Kiểm tra tài liệu hỗ trợ của ứng dụng và làm theo hướng dẫn nguồn.",
+      "USAGE": "SKILL.md bắt đầu bằng name và description, sau đó là các bước và giới hạn. Viết cụ thể. Ví dụ dưới đây định nghĩa một tác vụ rà soát ngắn.",
+      "FAQ": "Đã rà soát nghĩa là đã kiểm tra định dạng nguồn, không phải đã thử cài đặt. Nếu lỗi, kiểm tra phiên bản ứng dụng và hướng dẫn nguồn. Gỡ cài đặt theo ghi chú trên trang chi tiết.",
+      "EXAMPLE": "Tóm tắt thay đổi và liệt kê các kiểm tra chưa chạy.",
+      "LINK": "Xem Skills",
+      "H_OVERVIEW": "Tổng quan",
+      "H_CONNECT": "Bắt đầu",
+      "H_USAGE": "Cách dùng",
+      "H_FAQ": "Câu hỏi thường gặp",
+      "META": {
+        "TITLE": "Hướng dẫn Agent Skills",
+        "DESCRIPTION": "Chọn chỉ dẫn có thể dùng lại cho trợ lý lập trình.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "Hướng dẫn MCP",
+      "SUBTITLE": "Kết nối công cụ và nguồn dữ liệu với trợ lý.",
+      "OVERVIEW": "Model Context Protocol (MCP) cho trợ lý dùng công cụ và dữ liệu từ máy chủ. Cổng API xử lý yêu cầu mô hình. Máy chủ MCP cung cấp công cụ. Cần cấu hình riêng từng kết nối.",
+      "CONNECT": "Mở trang máy chủ chính thức và chọn ứng dụng. Kiểm tra giao thức truyền và xác thực. JSON dưới đây dùng cùng bộ tạo cấu hình. Lưu mã truy cập trong biến môi trường.",
+      "PREVIEW": "Điểm kết nối từ xa chính thức chưa hoạt động. Mẫu này thể hiện cấu hình dự kiến. Chờ trạng thái máy chủ thay đổi trước khi kết nối.",
+      "USAGE": "Chọn máy chủ bên thứ ba theo tác vụ, nguồn, quyền và giao thức. Làm theo hướng dẫn của máy chủ. Cấu hình riêng kết nối mô hình qua cổng. Có tên trong danh mục không có nghĩa là đã kiểm tra kết nối cổng.",
+      "FAQ": "Khóa cổng không tự trở thành mã MCP. Kết nối công cụ không bao gồm phí mô hình. Nếu lỗi, kiểm tra trạng thái, giao thức, ứng dụng và xác thực. Không đưa bí mật vào cấu hình chia sẻ.",
+      "LINK": "Máy chủ chính thức và mẫu cấu hình",
+      "DIRECTORY": "Xem máy chủ MCP bên thứ ba",
+      "H_OVERVIEW": "Tổng quan",
+      "H_CONNECT": "Bắt đầu",
+      "H_USAGE": "Cách dùng",
+      "H_FAQ": "Câu hỏi thường gặp",
+      "META": {
+        "TITLE": "Hướng dẫn MCP",
+        "DESCRIPTION": "Kết nối công cụ và nguồn dữ liệu với trợ lý.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Agent Skills",
+      "SUBTITLE": "Wiederverwendbare Anweisungen für Ihren Programmierassistenten.",
+      "OVERVIEW": "Agent Skills speichern Anweisungen in SKILL.md. Dazu können Skripte und Referenzdateien gehören. Lesen Sie diese vor der Ausführung.",
+      "CONNECT": "Öffnen Sie das Skills-Verzeichnis. Prüfen Sie Aufgabe, Quelle, Lizenz, Berechtigungen und Clientstatus. Wählen Sie auf der Detailseite Ihren Client und kopieren Sie den Installationsprompt. Lesen Sie ihn vor dem Senden. Für OpenCode gibt es hier keinen Installationsreiter. Prüfen Sie dessen Dokumentation und die Quellanleitung.",
+      "USAGE": "SKILL.md beginnt mit name und description. Danach folgen konkrete Schritte und Grenzen. Das Beispiel beschreibt eine kleine Prüfaufgabe.",
+      "FAQ": "Geprüft bezieht sich auf das Quellformat, nicht auf einen Installationstest. Bei Fehlern prüfen Sie Clientversion und Quellanleitung. Nutzen Sie zum Entfernen die Hinweise auf der Detailseite.",
+      "EXAMPLE": "Fassen Sie Änderungen zusammen und nennen Sie nicht ausgeführte Prüfungen.",
+      "LINK": "Skills durchsuchen",
+      "H_OVERVIEW": "Überblick",
+      "H_CONNECT": "Erste Schritte",
+      "H_USAGE": "Verwendung",
+      "H_FAQ": "Häufige Fragen",
+      "META": {
+        "TITLE": "Agent Skills",
+        "DESCRIPTION": "Wiederverwendbare Anweisungen für Ihren Programmierassistenten.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "MCP-Anleitung",
+      "SUBTITLE": "Werkzeuge und Datenquellen mit einem Assistenten verbinden.",
+      "OVERVIEW": "Das Model Context Protocol (MCP) stellt einem Assistenten Werkzeuge und Daten bereit. Ein Modell-API-Gateway verarbeitet Modellanfragen. Ein MCP-Server stellt Werkzeuge bereit. Beides wird separat eingerichtet.",
+      "CONNECT": "Öffnen Sie die offizielle Serverseite und wählen Sie Ihren Client. Prüfen Sie Transport und Authentifizierung. Das JSON unten nutzt denselben Konfigurationsgenerator. Speichern Sie Token in Umgebungsvariablen.",
+      "PREVIEW": "Der offizielle entfernte Endpunkt ist noch nicht aktiv. Diese Vorlage zeigt die geplante Konfiguration. Warten Sie vor dem Verbinden auf einen neuen Serverstatus.",
+      "USAGE": "Wählen Sie Drittanbieter nach Aufgabe, Quelle, Berechtigungen und Transport. Folgen Sie deren Anleitung. Richten Sie die Modellverbindung separat über das Gateway ein. Ein Verzeichniseintrag bestätigt keine Gateway-Verbindung.",
+      "FAQ": "Ein Gateway-Schlüssel ist nicht automatisch ein MCP-Token. Werkzeugverbindungen decken keine Modellkosten. Prüfen Sie bei Fehlern Status, Transport, Clientunterstützung und Anmeldung. Teilen Sie keine Konfiguration mit Geheimnissen.",
+      "LINK": "Offizieller Server und Clientvorlagen",
+      "DIRECTORY": "MCP-Server von Drittanbietern",
+      "H_OVERVIEW": "Überblick",
+      "H_CONNECT": "Erste Schritte",
+      "H_USAGE": "Verwendung",
+      "H_FAQ": "Häufige Fragen",
+      "META": {
+        "TITLE": "MCP-Anleitung",
+        "DESCRIPTION": "Werkzeuge und Datenquellen mit einem Assistenten verbinden.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Guía de Agent Skills",
+      "SUBTITLE": "Elige instrucciones reutilizables para tu asistente de programación.",
+      "OVERVIEW": "Agent Skills guarda instrucciones en SKILL.md. Puede incluir scripts y archivos de referencia. Léelos antes de permitir su ejecución.",
+      "CONNECT": "Abre el directorio Skills. Revisa la tarea, la fuente, la licencia, los permisos y el estado del cliente. En la ficha, elige el cliente y copia la instrucción de instalación. Léela antes de enviarla. Aquí no hay una pestaña de OpenCode. Consulta su documentación y las instrucciones de la fuente.",
+      "USAGE": "SKILL.md empieza con name y description, seguidos de pasos y límites. Usa instrucciones concretas. El ejemplo define una tarea breve de revisión.",
+      "FAQ": "Revisado indica que se comprobó el formato de origen, no la instalación. Si falla, revisa la versión del cliente y las instrucciones de la fuente. Para desinstalar, sigue las notas de eliminación de la ficha.",
+      "EXAMPLE": "Resume los cambios e indica las comprobaciones no ejecutadas.",
+      "LINK": "Explorar Skills",
+      "H_OVERVIEW": "Resumen",
+      "H_CONNECT": "Primeros pasos",
+      "H_USAGE": "Uso",
+      "H_FAQ": "Preguntas frecuentes",
+      "META": {
+        "TITLE": "Guía de Agent Skills",
+        "DESCRIPTION": "Elige instrucciones reutilizables para tu asistente de programación.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "Guía de MCP",
+      "SUBTITLE": "Conecta herramientas y fuentes de datos a un asistente.",
+      "OVERVIEW": "Model Context Protocol (MCP) permite usar herramientas y datos de un servidor. La pasarela API gestiona solicitudes al modelo. El servidor MCP proporciona herramientas. Configura ambos por separado.",
+      "CONNECT": "Abre la página del servidor oficial y elige tu cliente. Revisa el transporte y la autenticación. El JSON inferior usa el mismo generador de configuración. Guarda los tokens en variables de entorno.",
+      "PREVIEW": "El punto de acceso remoto oficial aún no está activo. Esta plantilla muestra la configuración prevista. Espera al cambio de estado antes de conectar.",
+      "USAGE": "Elige servidores externos por tarea, fuente, permisos y transporte. Sigue sus instrucciones. Configura por separado el modelo mediante la pasarela. Aparecer en el directorio no confirma esa conexión.",
+      "FAQ": "Una clave de pasarela no es automáticamente un token MCP. La conexión de herramientas no cubre el coste del modelo. Si falla, comprueba el estado, transporte, cliente y autenticación. No compartas configuraciones con secretos.",
+      "LINK": "Servidor oficial y plantillas de cliente",
+      "DIRECTORY": "Explorar servidores MCP externos",
+      "H_OVERVIEW": "Resumen",
+      "H_CONNECT": "Primeros pasos",
+      "H_USAGE": "Uso",
+      "H_FAQ": "Preguntas frecuentes",
+      "META": {
+        "TITLE": "Guía de MCP",
+        "DESCRIPTION": "Conecta herramientas y fuentes de datos a un asistente.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Przewodnik Agent Skills",
+      "SUBTITLE": "Wybierz instrukcje wielokrotnego użytku dla asystenta programowania.",
+      "OVERVIEW": "Agent Skills zapisuje instrukcje w SKILL.md. Pakiet może zawierać skrypty i pliki pomocnicze. Przeczytaj je przed zezwoleniem na wykonanie.",
+      "CONNECT": "Otwórz katalog Skills. Sprawdź zadanie, źródło, licencję, uprawnienia i status klienta. Na stronie szczegółów wybierz klienta i skopiuj prośbę o instalację. Przeczytaj ją przed wysłaniem. Nie ma tu zakładki OpenCode. Sprawdź jego dokumentację i instrukcje źródła.",
+      "USAGE": "SKILL.md zaczyna się od name i description, a następnie opisuje kroki i ograniczenia. Pisz konkretnie. Poniższy przykład określa krótkie zadanie przeglądu.",
+      "FAQ": "Sprawdzono oznacza kontrolę formatu źródła, a nie test instalacji. Przy błędzie sprawdź wersję klienta i instrukcje źródła. Usuwanie opisano na stronie szczegółów.",
+      "EXAMPLE": "Podsumuj zmiany i wymień niewykonane kontrole.",
+      "LINK": "Przeglądaj Skills",
+      "H_OVERVIEW": "Przegląd",
+      "H_CONNECT": "Pierwsze kroki",
+      "H_USAGE": "Użycie",
+      "H_FAQ": "Częste pytania",
+      "META": {
+        "TITLE": "Przewodnik Agent Skills",
+        "DESCRIPTION": "Wybierz instrukcje wielokrotnego użytku dla asystenta programowania.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "Przewodnik MCP",
+      "SUBTITLE": "Połącz narzędzia i źródła danych z asystentem.",
+      "OVERVIEW": "Model Context Protocol (MCP) udostępnia asystentowi narzędzia i dane serwera. Brama API obsługuje żądania modelu. Serwer MCP dostarcza narzędzia. Oba połączenia konfiguruje się osobno.",
+      "CONNECT": "Otwórz stronę oficjalnego serwera i wybierz klienta. Sprawdź transport i uwierzytelnianie. Poniższy JSON korzysta z tego samego generatora konfiguracji. Tokeny przechowuj w zmiennych środowiskowych.",
+      "PREVIEW": "Oficjalny zdalny punkt dostępu jeszcze nie działa. Szablon pokazuje planowaną konfigurację. Zaczekaj na zmianę statusu serwera przed połączeniem.",
+      "USAGE": "Wybierz serwer zewnętrzny według zadania, źródła, uprawnień i transportu. Postępuj zgodnie z jego instrukcją. Osobno ustaw połączenie modelu przez bramę. Wpis w katalogu nie potwierdza działania tego połączenia.",
+      "FAQ": "Klucz bramy nie staje się automatycznie tokenem MCP. Połączenie z narzędziami nie pokrywa opłat za model. Przy błędzie sprawdź status, transport, obsługę klienta i uwierzytelnianie. Nie udostępniaj konfiguracji z sekretami.",
+      "LINK": "Oficjalny serwer i szablony klientów",
+      "DIRECTORY": "Przeglądaj zewnętrzne serwery MCP",
+      "H_OVERVIEW": "Przegląd",
+      "H_CONNECT": "Pierwsze kroki",
+      "H_USAGE": "Użycie",
+      "H_FAQ": "Częste pytania",
+      "META": {
+        "TITLE": "Przewodnik MCP",
+        "DESCRIPTION": "Połącz narzędzia i źródła danych z asystentem.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

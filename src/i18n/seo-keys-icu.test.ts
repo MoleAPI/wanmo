@@ -21,6 +21,7 @@ function leaves(node: Tree, prefix = ""): [string, string][] {
 
 // Namespaces this change added or rewrote.
 const SCOPES = [
+  "DOCS_ECOSYSTEM.",
   "MODEL_SEO.",
   "MODELS.MARKET.",
   "HOME.QUICKSTART.",

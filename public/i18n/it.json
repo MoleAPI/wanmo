@@ -8436,5 +8436,46 @@
       "RELATED_SKILLS": "Related skills",
       "RELATED_MCP": "More in this category"
     }
+  },
+  "DOCS_ECOSYSTEM": {
+    "SKILLS": {
+      "TITLE": "Guida Agent Skills",
+      "SUBTITLE": "Scegli istruzioni riutilizzabili per il tuo assistente di programmazione.",
+      "OVERVIEW": "Agent Skills raccoglie istruzioni in SKILL.md. Può includere script e file di riferimento. Leggili prima di autorizzarne l’esecuzione.",
+      "CONNECT": "Apri il catalogo Skills. Controlla attività, fonte, licenza, permessi e stato del client. Nella scheda scegli il client e copia il messaggio di installazione. Leggilo prima di inviarlo. Non è presente una scheda OpenCode. Consulta la sua documentazione e le istruzioni della fonte.",
+      "USAGE": "SKILL.md inizia con name e description, poi indica passaggi e limiti. Usa istruzioni precise. L’esempio definisce una breve verifica.",
+      "FAQ": "Revisionato indica il controllo del formato sorgente, non un test di installazione. In caso di errore verifica versione del client e istruzioni della fonte. Per disinstallare segui le note di rimozione nella scheda.",
+      "EXAMPLE": "Riassumi le modifiche ed elenca i controlli non eseguiti.",
+      "LINK": "Sfoglia Skills",
+      "H_OVERVIEW": "Panoramica",
+      "H_CONNECT": "Primi passi",
+      "H_USAGE": "Uso",
+      "H_FAQ": "Domande frequenti",
+      "META": {
+        "TITLE": "Guida Agent Skills",
+        "DESCRIPTION": "Scegli istruzioni riutilizzabili per il tuo assistente di programmazione.",
+        "KEYWORDS": "Agent Skills, SKILL.md"
+      }
+    },
+    "MCP": {
+      "TITLE": "Guida MCP",
+      "SUBTITLE": "Collega strumenti e fonti di dati a un assistente.",
+      "OVERVIEW": "Model Context Protocol (MCP) consente di usare strumenti e dati di un server. Il gateway API gestisce le richieste al modello. Il server MCP fornisce strumenti. Le due connessioni vanno configurate separatamente.",
+      "CONNECT": "Apri la pagina del server ufficiale e scegli il client. Verifica trasporto e autenticazione. Il JSON seguente usa lo stesso generatore di configurazione. Conserva i token nelle variabili di ambiente.",
+      "PREVIEW": "L’endpoint remoto ufficiale non è ancora attivo. Questo modello mostra la configurazione prevista. Attendi un nuovo stato del server prima di collegarti.",
+      "USAGE": "Scegli un server esterno per attività, fonte, permessi e trasporto. Segui le sue istruzioni. Configura separatamente il modello tramite il gateway. La presenza nel catalogo non conferma tale connessione.",
+      "FAQ": "Una chiave del gateway non è automaticamente un token MCP. Il collegamento agli strumenti non copre i costi del modello. In caso di errore verifica stato, trasporto, client e autenticazione. Non condividere configurazioni con segreti.",
+      "LINK": "Server ufficiale e modelli per i client",
+      "DIRECTORY": "Sfoglia server MCP esterni",
+      "H_OVERVIEW": "Panoramica",
+      "H_CONNECT": "Primi passi",
+      "H_USAGE": "Uso",
+      "H_FAQ": "Domande frequenti",
+      "META": {
+        "TITLE": "Guida MCP",
+        "DESCRIPTION": "Collega strumenti e fonti di dati a un assistente.",
+        "KEYWORDS": "MCP, Wanmo"
+      }
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { ECOSYSTEM_DOCS } from "@/components/pages/docs/doc-registry";
 import { CHAT_DOCS } from "@/components/pages/docs/chat/chat-docs";
 import { PLATFORM_DOCS } from "@/components/pages/docs/platform/platform-docs";
 import { SETUP_GUIDES } from "@/components/pages/docs/setup-guides";
@@ -158,6 +159,14 @@ export const DOCS_REGISTRY: readonly DocEntry[] = [
     priority: 0.8,
     changeFrequency: "weekly",
   },
+  ...ECOSYSTEM_DOCS.map((doc): DocEntry => ({
+    slug: `docs/${doc.slug}`,
+    path: doc.href,
+    i18nPrefix: doc.i18nPrefix,
+    date: "2026-12-01",
+    priority: 0.7,
+    changeFrequency: "weekly",
+  })),
   ...GUIDE_ENTRIES,
   ...CHAT_DOC_ENTRIES,
   ...PLATFORM_DOC_ENTRIES,
