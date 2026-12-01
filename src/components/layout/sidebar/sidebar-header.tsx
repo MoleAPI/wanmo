@@ -51,6 +51,12 @@ export function SidebarHeader(props: SidebarHeaderProps) {
           {t("NAV.CHAT")}
         </span>
         <ChatStudioControls />
+        <div className="hidden items-center gap-2 border-x px-2 md:flex">
+          <NotifyBell />
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
+        {account}
         <ChatActionsMenu />
       </header>
     );

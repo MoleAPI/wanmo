@@ -55,8 +55,18 @@ export function ConversationSearch() {
         placeholder={t("CHAT.SEARCH_PLACEHOLDER")}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="h-8 truncate pl-9 text-xs"
+        className="border-input bg-background focus-visible:border-primary h-9 truncate rounded-none pr-8 pl-9 text-xs"
       />
+      {search && (
+        <button
+          type="button"
+          aria-label={t("COMMON.RESET")}
+          onClick={() => setSearch("")}
+          className="hover:bg-accent absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center"
+        >
+          <Icon name="x" className="size-4" />
+        </button>
+      )}
     </div>
   );
 }

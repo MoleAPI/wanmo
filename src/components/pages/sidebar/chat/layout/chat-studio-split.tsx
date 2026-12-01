@@ -9,9 +9,13 @@ import type { StudioLocale } from "@/lib/studio/demo-manifest";
 import { sendStudioHandoff, type StudioHandoff } from "@/lib/studio/handoff";
 import { studioMediaType } from "@/lib/studio/studio-params";
 import { webStorage } from "@/lib/utils/base";
-import { chatModelAtom } from "@/store/chat-store";
+import {
+  chatModelAtom,
+  studioSplitAtom,
+  conversationSettingsOpenAtom,
+} from "@/store/chat-store";
 import { useAui, useAuiState } from "@assistant-ui/react";
-import { atom, useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
@@ -21,14 +25,17 @@ const Studio = dynamic(() =>
     (m) => m.StudioWorkspace,
   ),
 );
-const splitAtom = atom<"new" | "open" | "closed">("new");
+const ConversationOverridesDrawer = dynamic(
+  () => import("../overrides").then((m) => m.ConversationOverridesDrawer),
+  { ssr: false },
+);
 const desktop = "(min-width: 1280px)";
 const widthKey = "wanmo.chat.studio.width";
 const clamp = (n: number) => Math.max(35, Math.min(65, n));
 
 export function useOpenStudio() {
   const router = useRouter();
-  const setSplit = useSetAtom(splitAtom);
+  const setSplit = useSetAtom(studioSplitAtom);
   return (data: StudioHandoff, fullscreen = false) => {
     const acrossPages = fullscreen || !window.matchMedia(desktop).matches;
     const id = sendStudioHandoff("studio", data, acrossPages);
@@ -47,8 +54,8 @@ export function ChatStudioControls() {
   const sourceConvId = useAuiState((s) => s.threadListItem?.remoteId);
   const model = useAtomValue(chatModelAtom);
   const catalog = usePricingCatalogQuery().data?.models;
-  const split = useAtomValue(splitAtom);
-  const setSplit = useSetAtom(splitAtom);
+  const split = useAtomValue(studioSplitAtom);
+  const setSplit = useSetAtom(studioSplitAtom);
   const isDesktop = useMediaQuery(desktop);
   const openStudio = useOpenStudio();
   const open = (fullscreen: boolean) => {
@@ -106,7 +113,7 @@ type Props = {
 
 export function ChatStudioSplit({ children, ...studio }: Props) {
   const t = useTranslations("CHAT.STUDIO");
-  const split = useAtomValue(splitAtom);
+  const split = useAtomValue(studioSplitAtom);
   const isDesktop = useMediaQuery(desktop);
   const sourceConvId =
     useAuiState((s) => s.threadListItem?.remoteId) ?? undefined;
@@ -146,10 +153,20 @@ export function ChatStudioSplit({ children, ...studio }: Props) {
           : { pathname: "/chat", query: { handoff: id } },
       );
   };
+  const [settingsOpen, setSettingsOpen] = useAtom(conversationSettingsOpenAtom);
+  const settingsDesktop = useMediaQuery("(min-width: 1024px)");
   const visible = isDesktop && split === "open";
   return (
     <div ref={container} className="flex min-h-0 min-w-0 flex-1">
       <div className="flex min-h-0 min-w-0 flex-1">{children}</div>
+      {settingsOpen && (
+        <ConversationOverridesDrawer
+          convId={sourceConvId ?? null}
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          embedded={settingsDesktop}
+        />
+      )}
       {visible && (
         <div
           role="separator"

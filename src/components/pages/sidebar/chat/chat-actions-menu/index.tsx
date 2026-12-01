@@ -32,13 +32,6 @@ import { RpNavItems } from "./rp-nav-items";
 import { RequestLogListSheet } from "../request-log/request-log-list-sheet";
 import { ToolsSubmenu } from "./tools-submenu";
 
-const ConversationOverridesDrawer = dynamic(
-  () =>
-    import("@/components/pages/sidebar/chat/overrides").then(
-      (m) => m.ConversationOverridesDrawer,
-    ),
-  { ssr: false },
-);
 const ConnectAgentSheet = dynamic(
   () =>
     import("@/components/pages/sidebar/chat/agent/connect-agent-sheet").then(
@@ -66,6 +59,16 @@ export function ChatActionsMenu() {
 
   return (
     <>
+      <Button
+        variant={settingsOpen ? "secondary" : "ghost"}
+        size="sm"
+        aria-label={t("CHAT.STUDIO.SETTINGS")}
+        aria-pressed={settingsOpen}
+        onClick={() => setSettingsOpen(!settingsOpen)}
+      >
+        <Icon name="settings-2" className="size-4" />
+        <span className="hidden lg:inline">{t("CHAT.STUDIO.SETTINGS")}</span>
+      </Button>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -73,12 +76,12 @@ export function ChatActionsMenu() {
               variant="ghost"
               size="sm"
               className="max-w-40 gap-1.5 px-2"
-              title={t("CHAT.STUDIO.SETTINGS")}
+              title={t("COMMON.OPEN_MENU")}
             />
           }
         >
           <Icon name="ellipsis" className="size-5 shrink-0" />
-          <span className="sr-only">{t("CHAT.STUDIO.SETTINGS")}</span>
+          <span className="sr-only">{t("COMMON.OPEN_MENU")}</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
@@ -116,13 +119,6 @@ export function ChatActionsMenu() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      {settingsOpen && (
-        <ConversationOverridesDrawer
-          convId={convId}
-          open={settingsOpen}
-          onOpenChange={setSettingsOpen}
-        />
-      )}
       {themeOpen && (
         <ThemeCustomizerSheet open={themeOpen} onOpenChange={setThemeOpen} />
       )}

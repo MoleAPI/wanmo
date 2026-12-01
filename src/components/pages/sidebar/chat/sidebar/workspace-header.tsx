@@ -19,14 +19,14 @@ export function WorkspaceSidebarHeader() {
     <nav className="flex flex-col gap-1 px-3 pt-3 group-data-[collapsible=icon]:hidden">
       <button
         type="button"
-        className="hover:bg-accent flex min-h-10 items-center gap-2 rounded-none px-2 text-sm"
+        className="border-primary/25 bg-primary/5 text-primary hover:bg-accent flex min-h-10 items-center gap-2 rounded-none border px-2 text-sm font-medium"
         onClick={() => {
           requireLogin(false);
           aui.threads().switchToNewThread();
           router.push("/chat");
         }}
       >
-        <Icon name="pencil" className="size-4" />
+        <Icon name="square-pen" className="size-4" />
         {t("CHAT.NEW_CONVERSATION")}
       </button>
       <ConversationSearch />

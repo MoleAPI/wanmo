@@ -5,11 +5,9 @@ import {
   LOGO_INK_RATIO,
   LogoImage,
 } from "@/components/elements/brand/brand";
-import { LoginLink } from "@/components/elements/brand/login-link";
-import { UserAvatar } from "@/components/layout/user/user-avatar";
-import { UserDropdown } from "@/components/layout/user/user-dropdown";
-import { useAuthQuery } from "@/hooks/auth/auth-hook";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Icon } from "@/components/ui/icon";
+import { localDataOpenAtom } from "@/store/chat-store";
+import { useSetAtom } from "jotai";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import {
@@ -38,7 +36,7 @@ interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 export function AppSidebar(props: AppSidebarProps) {
   const { navConfig = "default", chatContent, ...sidebarProps } = props;
   const t = useTranslations();
-  const auth = useAuthQuery();
+  const setDataOpen = useSetAtom(localDataOpenAtom);
   const markSize = navConfig === "default" ? 28 : 34;
 
   return (
@@ -68,9 +66,6 @@ export function AppSidebar(props: AppSidebarProps) {
             />
           </SidebarMenuItem>
         </SidebarMenu>
-        {navConfig === "chat" && (
-          <SidebarTrigger className="absolute top-4 right-2" />
-        )}
       </SidebarHeader>
       {navConfig === "chat" || navConfig === "generate" ? (
         <>
@@ -84,23 +79,13 @@ export function AppSidebar(props: AppSidebarProps) {
       )}
       <SidebarFooter className="border-t">
         {navConfig === "chat" && (
-          <div className="flex items-center gap-2 px-2 py-1">
-            {auth.data ? (
-              <UserDropdown>
-                <button type="button" aria-label={t("COMMON.OPEN_MENU")}>
-                  <UserAvatar />
-                </button>
-              </UserDropdown>
-            ) : (
-              <LoginLink className="text-sm font-medium">
-                {t("NAV.LOG_IN")}
-              </LoginLink>
-            )}
-            <div className="ml-auto flex items-center">
-              <LanguageToggle />
-              <ThemeToggle />
-            </div>
-          </div>
+          <SidebarMenuButton
+            onClick={() => setDataOpen(true)}
+            tooltip={t("CHAT.MORE.LOCAL_DB")}
+          >
+            <Icon name="database" className="size-4" />
+            <span>{t("CHAT.MORE.LOCAL_DB")}</span>
+          </SidebarMenuButton>
         )}
         {navConfig !== "chat" && (
           <SidebarMenu>

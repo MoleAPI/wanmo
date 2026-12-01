@@ -234,7 +234,23 @@ function runtimeField<K extends keyof ChatRuntimeState>(key: K) {
 
 export const convIdAtom = runtimeField("convId");
 export const historyLoadedAtom = runtimeField("historyLoaded");
-export const conversationSettingsOpenAtom = runtimeField("settingsOpen");
+const settingsOpenAtom = runtimeField("settingsOpen");
+const studioSplitStateAtom = atom<"new" | "open" | "closed">("new");
+export const studioSplitAtom = atom(
+  (get) => get(studioSplitStateAtom),
+  (_get, set, value: "new" | "open" | "closed") => {
+    if (value === "open") set(settingsOpenAtom, false);
+    set(studioSplitStateAtom, value);
+  },
+);
+export const conversationSettingsOpenAtom = atom(
+  (get) => get(settingsOpenAtom),
+  (_get, set, value: boolean) => {
+    if (value) set(studioSplitStateAtom, "closed");
+    set(settingsOpenAtom, value);
+  },
+);
+export const localDataOpenAtom = atom(false);
 export const lastStreamErrorAtom = runtimeField("lastStreamError");
 export const speakingCharacterIdAtom = runtimeField("speakingCharacterId");
 export const rotatingGroupTurnAtom = runtimeField("rotatingGroupTurn");
