@@ -5244,7 +5244,12 @@
       "WARNING_2": "無痕 / 私密工作階段結束後，本機記錄通常會被清除，實際行為取決於瀏覽器。",
       "WARNING_3": "更換瀏覽器或裝置不會自動同步。切換前請先匯出備份或跨裝置傳輸。",
       "SEARCH_TASKS": "搜尋任務…",
-      "NO_TASKS": "尚無任務"
+      "NO_TASKS": "尚無任務",
+      "CUSTOM": "自訂",
+      "GENERATE": "AI 產生角色卡",
+      "IMPORT_GENERATED": "一鍵匯入本機角色庫",
+      "EXPORT_JSON": "匯出 .json",
+      "GENERATE_PROMPT": "請根據下方描述產生 SillyTavern Character Card v2。只回傳 JSON 程式碼區塊，欄位使用字串。不要包含指令碼、擴充功能或連結。角色描述：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "工具與擴充",

@@ -5244,7 +5244,12 @@
       "WARNING_2": "Catatan privat biasanya dihapus saat sesi berakhir, bergantung pada peramban.",
       "WARNING_3": "Tidak ada sinkronisasi otomatis antarperamban atau perangkat. Cadangkan atau transfer lebih dahulu.",
       "SEARCH_TASKS": "Cari tugas…",
-      "NO_TASKS": "Belum ada tugas"
+      "NO_TASKS": "Belum ada tugas",
+      "CUSTOM": "Kustom",
+      "GENERATE": "Buat kartu karakter dengan AI",
+      "IMPORT_GENERATED": "Impor ke pustaka karakter lokal",
+      "EXPORT_JSON": "Ekspor .json",
+      "GENERATE_PROMPT": "Buat SillyTavern Character Card v2. Kembalikan hanya blok kode JSON dengan bidang teks. Jangan sertakan skrip, ekstensi, atau tautan. Deskripsi karakter:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Alat dan ekstensi",

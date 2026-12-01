@@ -21,9 +21,13 @@ import {
   useUpdateChatBindingsMutation,
   useUpdateChatSettingsMutation,
 } from "@/hooks/ai/rp/conversations";
-import { builtinLoadoutsAtom, chatLoadoutAtom } from "@/store/chat-store";
-import { useAuiState } from "@assistant-ui/react";
-import { useAtom } from "jotai";
+import {
+  builtinLoadoutsAtom,
+  chatLoadoutAtom,
+  chatAgentModeAtom,
+} from "@/store/chat-store";
+import { useAui, useAuiState } from "@assistant-ui/react";
+import { useAtom, useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { TranslationKey } from "@/lib/config/constants";
@@ -31,9 +35,14 @@ import { CharacterList } from "./rp/character/list";
 import { PresetsPage } from "./rp/preset/page";
 import { BUILTIN_PRESETS, BUILTIN_ROLES } from "./builtin-loadout";
 import { useRoleImport } from "./role-import";
+import { CharacterEditor } from "./rp/character/editor";
+import { PresetForm } from "./rp/preset/form";
 
 export function RoleLibrary({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
+  const aui = useAui();
+  const agent = useAtomValue(chatAgentModeAtom).on;
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [tab, setTab] = useState<"characters" | "presets">("characters");
   const [editing, setEditing] = useState(false);
   const [search, setSearch] = useState("");
@@ -55,9 +64,9 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
   return (
     <>
       <Dialog
-        open={!editing}
+        open={!editing && !editingId}
         onOpenChange={(open) => {
-          if (!open && !editing) onClose();
+          if (!open && !editing && !editingId) onClose();
         }}
       >
         <DialogContent className="flex max-h-[85dvh] flex-col overflow-y-auto rounded-none sm:max-w-2xl">
@@ -107,6 +116,18 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
               )}
             </Button>
           </div>
+          {tab === "characters" && !agent && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                aui.composer().setText(t("CHAT.LIBRARY.GENERATE_PROMPT"));
+                onClose();
+              }}
+            >
+              <Icon name="sparkles" className="size-4" />
+              {t("CHAT.LIBRARY.GENERATE")}
+            </Button>
+          )}
           <input
             aria-label={t("COMMON.SEARCH")}
             placeholder={t("COMMON.SEARCH")}
@@ -114,7 +135,7 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
             onChange={(event) => setSearch(event.target.value)}
             className="bg-background min-h-10 rounded-none border px-3"
           />
-          <div className="flex flex-col gap-3" role="tabpanel">
+          <div className="flex flex-col gap-2" role="tabpanel">
             {(tab === "characters" ? BUILTIN_ROLES : BUILTIN_PRESETS).map(
               (item) => {
                 const name = t(
@@ -135,65 +156,72 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
                 return (
                   <article
                     key={item.id}
-                    className="space-y-3 rounded-none border p-4"
+                    className="space-y-1 rounded-none border px-3 py-2"
                   >
                     <div className="flex items-center gap-2">
-                      <h3 className="font-medium">{name}</h3>
-                      <span className="text-primary bg-primary/5 border-primary/25 border px-2 py-0.5 text-xs">
+                      <h3 className="min-w-0 truncate text-sm font-medium">
+                        {name}
+                      </h3>
+                      <span className="text-primary bg-primary/5 border-primary/25 shrink-0 border px-2 py-0.5 text-xs">
                         {t("CHAT.LIBRARY.BUILTIN")}
                       </span>
+                      <div className="ml-auto flex shrink-0 gap-1">
+                        <Button
+                          className="rounded-none"
+                          size="sm"
+                          variant={active ? "outline" : "default"}
+                          aria-pressed={active}
+                          onClick={() => {
+                            setBuiltins({
+                              ...builtins,
+                              [key]: { ...selected, [field]: item.id },
+                            });
+                          }}
+                        >
+                          {t(
+                            active
+                              ? "CHAT.LIBRARY.ACTIVE"
+                              : "CHAT.LIBRARY.ENABLE",
+                          )}
+                        </Button>
+                        <Button
+                          className="rounded-none"
+                          size="sm"
+                          variant="ghost"
+                          disabled={copyBusy}
+                          onClick={() => {
+                            const body = {
+                              name,
+                              description,
+                              ...(tab === "characters"
+                                ? { systemPrompt: item.prompt }
+                                : { mainPrompt: item.prompt }),
+                              ...(tab === "presets"
+                                ? {
+                                    ...("temperature" in item
+                                      ? {
+                                          temperature: item.temperature,
+                                          topP: item.topP,
+                                        }
+                                      : {}),
+                                  }
+                                : {}),
+                            };
+                            if (tab === "characters")
+                              createCharacter.mutate({ body });
+                            else createPreset.mutate({ body });
+                          }}
+                        >
+                          {t("COMMON.COPY")}
+                        </Button>
+                      </div>
                     </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p
+                      className="text-muted-foreground line-clamp-1 text-sm"
+                      title={description}
+                    >
                       {description}
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      <Button
-                        className="rounded-none"
-                        variant={active ? "outline" : "default"}
-                        aria-pressed={active}
-                        onClick={() => {
-                          setBuiltins({
-                            ...builtins,
-                            [key]: { ...selected, [field]: item.id },
-                          });
-                        }}
-                      >
-                        {t(
-                          active
-                            ? "CHAT.LIBRARY.ACTIVE"
-                            : "CHAT.LIBRARY.ENABLE",
-                        )}
-                      </Button>
-                      <Button
-                        className="rounded-none"
-                        variant="ghost"
-                        disabled={copyBusy}
-                        onClick={() => {
-                          const body = {
-                            name,
-                            description,
-                            ...(tab === "characters"
-                              ? { systemPrompt: item.prompt }
-                              : { mainPrompt: item.prompt }),
-                            ...(tab === "presets"
-                              ? {
-                                  ...("temperature" in item
-                                    ? {
-                                        temperature: item.temperature,
-                                        topP: item.topP,
-                                      }
-                                    : {}),
-                                }
-                              : {}),
-                          };
-                          if (tab === "characters")
-                            createCharacter.mutate({ body });
-                          else createPreset.mutate({ body });
-                        }}
-                      >
-                        {t("CHAT.LIBRARY.COPY")}
-                      </Button>
-                    </div>
                   </article>
                 );
               },
@@ -205,43 +233,102 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
                   .includes(search.toLocaleLowerCase()),
               )
               .map((item) => (
-                <button
+                <article
                   key={item.id}
-                  type="button"
-                  className="hover:bg-accent min-h-11 rounded-none border px-4 py-3 text-left text-sm"
-                  onClick={() => {
-                    setBuiltins({
-                      ...builtins,
-                      [key]: { ...selected, [field]: undefined },
-                    });
-                    if (tab === "characters") {
-                      if (convId)
-                        updateBindings.mutate({
-                          convId,
-                          body: {
-                            characters: [{ characterId: item.id }],
-                            lorebookIds:
-                              bindings?.lorebooks.map(
-                                (book) => book.lorebookId,
-                              ) ?? [],
-                          },
-                        });
-                      else setLoadout({ ...loadout, characterIds: [item.id] });
-                    } else if (convId)
-                      updateSettings.mutate({
-                        convId,
-                        body: { presetId: item.id },
-                      });
-                    else setLoadout({ ...loadout, presetId: item.id });
-                    onClose();
-                  }}
+                  className="space-y-1 rounded-none border px-3 py-2"
                 >
-                  {item.name}
-                </button>
+                  <div className="flex items-center gap-2">
+                    <h3 className="min-w-0 truncate text-sm font-medium">
+                      {item.name}
+                    </h3>
+                    <span className="text-muted-foreground shrink-0 border px-2 py-0.5 text-xs">
+                      {t("CHAT.LIBRARY.CUSTOM")}
+                    </span>
+                    <div className="ml-auto flex shrink-0 gap-1">
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          setBuiltins({
+                            ...builtins,
+                            [key]: { ...selected, [field]: undefined },
+                          });
+                          if (tab === "characters") {
+                            if (convId)
+                              updateBindings.mutate({
+                                convId,
+                                body: {
+                                  characters: [{ characterId: item.id }],
+                                  lorebookIds:
+                                    bindings?.lorebooks.map(
+                                      (book) => book.lorebookId,
+                                    ) ?? [],
+                                },
+                              });
+                            else
+                              setLoadout({
+                                ...loadout,
+                                characterIds: [item.id],
+                              });
+                          } else if (convId)
+                            updateSettings.mutate({
+                              convId,
+                              body: { presetId: item.id },
+                            });
+                          else setLoadout({ ...loadout, presetId: item.id });
+                          onClose();
+                        }}
+                      >
+                        {t("CHAT.LIBRARY.ENABLE")}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setEditingId(item.id)}
+                      >
+                        {t("COMMON.EDIT")}
+                      </Button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-muted-foreground line-clamp-1 text-sm"
+                    title={
+                      ("description" in item
+                        ? item.description
+                        : item.mainPrompt) ?? ""
+                    }
+                  >
+                    {("description" in item
+                      ? item.description
+                      : item.mainPrompt) || item.name}
+                  </p>
+                </article>
               ))}
           </div>
         </DialogContent>
       </Dialog>
+      {editingId && (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open) setEditingId(null);
+          }}
+        >
+          <DialogContent className="max-h-[85dvh] overflow-y-auto rounded-none sm:max-w-3xl">
+            <DialogTitle>{t("COMMON.EDIT")}</DialogTitle>
+            {tab === "characters" ? (
+              <CharacterEditor
+                characterId={editingId}
+                onSaved={() => setEditingId(null)}
+              />
+            ) : (
+              <PresetForm
+                editingId={editingId}
+                onDone={() => setEditingId(null)}
+              />
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
       {editing &&
         (tab === "characters" ? (
           <CharacterList open onOpenChange={() => setEditing(false)} />

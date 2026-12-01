@@ -5244,7 +5244,12 @@
       "WARNING_2": "Gizli oturum bitince kayıtlar genellikle silinir; davranış tarayıcıya bağlıdır.",
       "WARNING_3": "Tarayıcılar veya cihazlar arasında otomatik eşitleme yoktur. Önce yedekleyin veya aktarın.",
       "SEARCH_TASKS": "Görev ara…",
-      "NO_TASKS": "Henüz görev yok"
+      "NO_TASKS": "Henüz görev yok",
+      "CUSTOM": "Özel",
+      "GENERATE": "Yapay zekâyla karakter kartı",
+      "IMPORT_GENERATED": "Yerel karakter kitaplığına aktar",
+      "EXPORT_JSON": ".json dışa aktar",
+      "GENERATE_PROMPT": "Bir SillyTavern Character Card v2 oluştur. Yalnızca metin alanları içeren JSON kod bloğu döndür. Betik, uzantı veya bağlantı ekleme. Karakter açıklaması:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Araçlar ve uzantılar",

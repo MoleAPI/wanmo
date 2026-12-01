@@ -5244,7 +5244,12 @@
       "WARNING_2": "निजी सत्र समाप्त होने पर रिकॉर्ड आम तौर पर मिटते हैं; व्यवहार ब्राउज़र पर निर्भर है।",
       "WARNING_3": "अन्य ब्राउज़र या डिवाइस पर अपने आप सिंक नहीं होता। पहले बैकअप या स्थानांतरण करें।",
       "SEARCH_TASKS": "कार्य खोजें…",
-      "NO_TASKS": "अभी कोई कार्य नहीं"
+      "NO_TASKS": "अभी कोई कार्य नहीं",
+      "CUSTOM": "कस्टम",
+      "GENERATE": "AI से पात्र कार्ड बनाएँ",
+      "IMPORT_GENERATED": "स्थानीय पात्र संग्रह में आयात करें",
+      "EXPORT_JSON": ".json निर्यात करें",
+      "GENERATE_PROMPT": "SillyTavern Character Card v2 बनाएँ। केवल टेक्स्ट फ़ील्ड वाला JSON कोड ब्लॉक लौटाएँ। स्क्रिप्ट, एक्सटेंशन या लिंक शामिल न करें। पात्र का विवरण:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "टूल और एक्सटेंशन",

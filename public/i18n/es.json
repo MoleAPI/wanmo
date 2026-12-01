@@ -5244,7 +5244,12 @@
       "WARNING_2": "Los registros privados suelen borrarse al terminar la sesión; depende del navegador.",
       "WARNING_3": "No hay sincronización automática entre navegadores o dispositivos. Exporta o transfiere antes de cambiar.",
       "SEARCH_TASKS": "Buscar tareas…",
-      "NO_TASKS": "Aún no hay tareas"
+      "NO_TASKS": "Aún no hay tareas",
+      "CUSTOM": "Personalizado",
+      "GENERATE": "Crear ficha con IA",
+      "IMPORT_GENERATED": "Importar a la biblioteca local de personajes",
+      "EXPORT_JSON": "Exportar .json",
+      "GENERATE_PROMPT": "Crea una SillyTavern Character Card v2. Devuelve solo un bloque de código JSON con campos de texto. No incluyas scripts, extensiones ni enlaces. Descripción del personaje:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Herramientas y extensiones",

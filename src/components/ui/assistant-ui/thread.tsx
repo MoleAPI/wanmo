@@ -1250,6 +1250,12 @@ const StreamingIndicator: FC = () => {
 
 const HideReasoning: FC = () => null;
 
+const GeneratedCardActions = dynamic(() =>
+  import("@/components/pages/sidebar/chat/generated-card-actions").then(
+    (m) => m.GeneratedCardActions,
+  ),
+);
+
 const AssistantMessage: FC = () => {
   const [editing, setEditing] = useState(false);
   const showReasoning = useStreamFlag("showReasoning");
@@ -1306,6 +1312,7 @@ const AssistantMessage: FC = () => {
               <MessageError />
             </div>
 
+            <GeneratedCardActions />
             <div className="aui-assistant-message-footer mt-1 ml-4 flex min-h-6 flex-wrap items-center gap-y-1">
               <BranchPicker />
               <AssistantActionBar />

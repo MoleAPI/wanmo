@@ -5244,7 +5244,12 @@
       "WARNING_2": "Bản ghi riêng tư thường bị xóa khi phiên kết thúc, tùy trình duyệt.",
       "WARNING_3": "Không tự đồng bộ giữa trình duyệt hoặc thiết bị. Hãy sao lưu hoặc truyền trước khi đổi.",
       "SEARCH_TASKS": "Tìm tác vụ…",
-      "NO_TASKS": "Chưa có tác vụ"
+      "NO_TASKS": "Chưa có tác vụ",
+      "CUSTOM": "Tùy chỉnh",
+      "GENERATE": "Tạo thẻ nhân vật bằng AI",
+      "IMPORT_GENERATED": "Nhập vào thư viện nhân vật cục bộ",
+      "EXPORT_JSON": "Xuất .json",
+      "GENERATE_PROMPT": "Tạo SillyTavern Character Card v2. Chỉ trả về khối mã JSON với các trường chuỗi. Không chứa tập lệnh, tiện ích mở rộng hoặc liên kết. Mô tả nhân vật:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Công cụ và tiện ích",

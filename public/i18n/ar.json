@@ -5244,7 +5244,12 @@
       "WARNING_2": "تُحذف السجلات الخاصة عادة عند انتهاء الجلسة؛ يختلف السلوك حسب المتصفح.",
       "WARNING_3": "لا توجد مزامنة تلقائية مع متصفح أو جهاز آخر. صدّر نسخة أو انقل البيانات أولًا.",
       "SEARCH_TASKS": "البحث عن مهام…",
-      "NO_TASKS": "لا توجد مهام بعد"
+      "NO_TASKS": "لا توجد مهام بعد",
+      "CUSTOM": "مخصص",
+      "GENERATE": "إنشاء بطاقة شخصية بالذكاء الاصطناعي",
+      "IMPORT_GENERATED": "استيراد إلى مكتبة الشخصيات المحلية",
+      "EXPORT_JSON": "تصدير .json",
+      "GENERATE_PROMPT": "أنشئ SillyTavern Character Card v2. أعد كتلة شيفرة JSON بحقول نصية فقط. لا تضف نصوصًا برمجية أو إضافات أو روابط. وصف الشخصية:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "الأدوات والإضافات",

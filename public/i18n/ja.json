@@ -5244,7 +5244,12 @@
       "WARNING_2": "プライベートセッション終了時、通常は記録が消えます。動作はブラウザーにより異なります。",
       "WARNING_3": "別のブラウザーや端末には自動同期されません。先にバックアップか転送を行ってください。",
       "SEARCH_TASKS": "タスクを検索…",
-      "NO_TASKS": "タスクはまだありません"
+      "NO_TASKS": "タスクはまだありません",
+      "CUSTOM": "カスタム",
+      "GENERATE": "AIでキャラクターカードを生成",
+      "IMPORT_GENERATED": "ローカルのキャラクターライブラリに取り込む",
+      "EXPORT_JSON": ".json を書き出す",
+      "GENERATE_PROMPT": "SillyTavern Character Card v2 を生成してください。文字列フィールドの JSON コードブロックのみを返してください。スクリプト、拡張機能、リンクは含めないでください。キャラクターの説明：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "ツールと拡張機能",

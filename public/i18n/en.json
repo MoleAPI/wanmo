@@ -5244,7 +5244,12 @@
       "WARNING_2": "Private browsing usually removes local records when the private session ends. Browser behavior can vary.",
       "WARNING_3": "Another browser or device will not sync automatically. Export a backup or transfer your data first.",
       "SEARCH_TASKS": "Search tasks…",
-      "NO_TASKS": "No tasks yet"
+      "NO_TASKS": "No tasks yet",
+      "CUSTOM": "Custom",
+      "GENERATE": "AI character card",
+      "IMPORT_GENERATED": "Import into local character library",
+      "EXPORT_JSON": "Export .json",
+      "GENERATE_PROMPT": "Create a SillyTavern Character Card v2 from the description below. Return only a JSON code block with string fields. No scripts, extensions or links. Character description:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Tools & extensions",

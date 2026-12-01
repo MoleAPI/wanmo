@@ -5244,7 +5244,12 @@
       "WARNING_2": "无痕 / 隐私会话结束后，本地记录通常会被清除，具体行为取决于浏览器。",
       "WARNING_3": "更换浏览器或设备不会自动同步。切换前请先导出备份或跨设备传输。",
       "SEARCH_TASKS": "搜索任务…",
-      "NO_TASKS": "还没有任务"
+      "NO_TASKS": "还没有任务",
+      "CUSTOM": "自定义",
+      "GENERATE": "AI 生成角色卡",
+      "IMPORT_GENERATED": "一键导入到本地角色库",
+      "EXPORT_JSON": "导出 .json",
+      "GENERATE_PROMPT": "请根据下方描述生成 SillyTavern Character Card v2。只返回 JSON 代码块，字段使用字符串。不要包含脚本、扩展或链接。角色描述：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "工具与扩展",

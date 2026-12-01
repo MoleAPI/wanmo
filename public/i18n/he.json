@@ -5244,7 +5244,12 @@
       "WARNING_2": "רשומות פרטיות נמחקות בדרך כלל בסיום ההפעלה; הדבר תלוי בדפדפן.",
       "WARNING_3": "אין סנכרון אוטומטי בין דפדפנים או מכשירים. גבו או העבירו לפני המעבר.",
       "SEARCH_TASKS": "חיפוש משימות…",
-      "NO_TASKS": "אין משימות עדיין"
+      "NO_TASKS": "אין משימות עדיין",
+      "CUSTOM": "מותאם אישית",
+      "GENERATE": "יצירת כרטיס דמות עם AI",
+      "IMPORT_GENERATED": "ייבוא לספריית הדמויות המקומית",
+      "EXPORT_JSON": "ייצוא .json",
+      "GENERATE_PROMPT": "צור SillyTavern Character Card v2. החזר רק בלוק קוד JSON עם שדות טקסט. אל תכלול סקריפטים, הרחבות או קישורים. תיאור הדמות:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "כלים ותוספים",

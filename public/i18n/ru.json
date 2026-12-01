@@ -5244,7 +5244,12 @@
       "WARNING_2": "Приватные записи обычно удаляются в конце сеанса; поведение зависит от браузера.",
       "WARNING_3": "Автосинхронизации с другим браузером или устройством нет. Сначала экспортируйте или передайте данные.",
       "SEARCH_TASKS": "Поиск задач…",
-      "NO_TASKS": "Пока нет задач"
+      "NO_TASKS": "Пока нет задач",
+      "CUSTOM": "Свой",
+      "GENERATE": "Создать карточку с ИИ",
+      "IMPORT_GENERATED": "Импортировать в локальную библиотеку персонажей",
+      "EXPORT_JSON": "Экспорт .json",
+      "GENERATE_PROMPT": "Создай SillyTavern Character Card v2. Верни только блок кода JSON со строковыми полями. Без скриптов, расширений и ссылок. Описание персонажа:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Инструменты и расширения",
