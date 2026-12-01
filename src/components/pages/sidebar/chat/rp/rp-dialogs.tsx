@@ -50,8 +50,12 @@ export function RpDialogs() {
     <>
       {extensionsOpen && <ExtensionsPanel />}
       {roomOpen && <RoomHostPanel open onOpenChange={setRoomOpen} />}
-      {openTab === "characters" && (
-        <RoleLibrary onClose={() => setOpenTab(null)} />
+      {(openTab === "characters" || openTab === "presets") && (
+        <RoleLibrary
+          key={openTab}
+          initialTab={openTab}
+          onClose={() => setOpenTab(null)}
+        />
       )}
       {openTab === "personas" && (
         <PersonaList

@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Lokale Daten nicht lesbar. Erneut versuchen."
     },
     "LIBRARY": {
-      "TITLE": "Rollen & Vorlagen",
+      "TITLE": "Assistenten und Prompts",
       "INTRO": "Integrierte oder eigene lokale Vorlagen auswählen.",
       "MANAGE": "Verwalten",
       "BUILTIN": "Integriert",
@@ -5249,7 +5249,11 @@
       "GENERATE": "KI-Charakterkarte",
       "IMPORT_GENERATED": "In lokale Charakterbibliothek importieren",
       "EXPORT_JSON": ".json exportieren",
-      "GENERATE_PROMPT": "Erstelle eine SillyTavern Character Card v2. Antworte nur mit einem JSON-Codeblock mit Zeichenkettenfeldern. Keine Skripte, Erweiterungen oder Links. Charakterbeschreibung:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "Erstelle eine SillyTavern Character Card v2. Antworte nur mit einem JSON-Codeblock mit Zeichenkettenfeldern. Keine Skripte, Erweiterungen oder Links. Charakterbeschreibung:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "Prompt mit KI erstellen",
+      "SAVE_ENABLE": "Speichern und aktivieren",
+      "SAVE_ONLY": "Nur in Bibliothek speichern",
+      "GENERATE_PRESET_PROMPT": "Erstelle einen Prompt anhand der folgenden Beschreibung. Gib nur einen JSON-Codeblock mit wanmo_preset_v1, Version 1.0 aus. name ist erforderlich; description, mainPrompt und die folgenden Sampling-Felder sind optional. Verwende nur diese Felder, ohne Skripte, Erweiterungen oder Links.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Werkzeuge und Erweiterungen",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name} ist am Zug..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Charaktere",
+    "CHARACTERS_TITLE": "Assistenten",
     "CHARACTERS_NEW": "Neuer Charakter",
     "CHARACTERS_IMPORT": "Karte importieren",
     "CHARACTERS_EXPORT": "Karte exportieren",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "Benutzer",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "System",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Rolle beim Einfügen in das Nachrichten-Array. Fällt automatisch auf 'Benutzer' zurück bei Anbietern, die Mid-Conversation-System-Nachrichten ablehnen (z. B. Gemini).",
-    "PRESETS_TITLE": "Sampling-Voreinstellungen",
+    "PRESETS_TITLE": "Prompts",
     "PRESETS_NEW": "Neue Voreinstellung",
     "PRESETS_IMPORT": "Importieren",
     "PRESETS_EXPORT": "Voreinstellung exportieren",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "Stellt jeder Anfrage eine zufällige, einmalige Zeile voran, sodass der Anbieter seinen Prompt-Cache nicht wiederverwenden kann. Eingabe-Tokens werden dann zum vollen Preis berechnet, lange Chats kosten also spürbar mehr.",
     "PRESET_KEEP_REASONING": "Denken im Verlauf behalten",
     "PRESET_KEEP_REASONING_HINT": "Schickt das frühere Denken des Modells mit dem Chatverlauf mit. Kimi K3 hört ohne das in langen Chats oft auf zu denken. Jedes frühere Denken wird bei jeder Nachricht erneut als Eingabe berechnet.",
-    "SIDEBAR_TAB_CHARACTERS": "Charaktere",
+    "SIDEBAR_TAB_CHARACTERS": "Assistenten",
     "SIDEBAR_TAB_PERSONAS": "Personas",
     "SIDEBAR_TAB_LOREBOOKS": "Lorebücher",
-    "SIDEBAR_TAB_PRESETS": "Voreinstellungen",
+    "SIDEBAR_TAB_PRESETS": "Prompts",
     "SIDEBAR_TAB_CARDS": "Karten",
     "CARDS_TITLE": "Karten",
     "CARDS_PAGE_SUBTITLE": "Charaktere + Persona + Lorebücher als kreatives Bundle speichern. Mit einem Klick auf einen Chat anwenden.",

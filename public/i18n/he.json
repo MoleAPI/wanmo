@@ -5209,7 +5209,7 @@
       "READ_FAILED": "לא ניתן לקרוא נתונים מקומיים. יש לנסות שוב."
     },
     "LIBRARY": {
-      "TITLE": "תפקידים והגדרות מוכנות",
+      "TITLE": "עוזרים והנחיות",
       "INTRO": "בחרו תבנית מובנית או פריט מקומי.",
       "MANAGE": "ניהול",
       "BUILTIN": "מובנה",
@@ -5249,7 +5249,11 @@
       "GENERATE": "יצירת כרטיס דמות עם AI",
       "IMPORT_GENERATED": "ייבוא לספריית הדמויות המקומית",
       "EXPORT_JSON": "ייצוא .json",
-      "GENERATE_PROMPT": "צור SillyTavern Character Card v2. החזר רק בלוק קוד JSON עם שדות טקסט. אל תכלול סקריפטים, הרחבות או קישורים. תיאור הדמות:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "צור SillyTavern Character Card v2. החזר רק בלוק קוד JSON עם שדות טקסט. אל תכלול סקריפטים, הרחבות או קישורים. תיאור הדמות:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "יצירת הנחיות באמצעות AI",
+      "SAVE_ENABLE": "שמירה והפעלה",
+      "SAVE_ONLY": "שמירה בספרייה בלבד",
+      "GENERATE_PRESET_PROMPT": "צור הנחיות לפי התיאור שלהלן. החזר בלוק קוד JSON אחד בלבד בתבנית wanmo_preset_v1 גרסה 1.0. השדה name נדרש; description, mainPrompt ושדות הדגימה שלהלן הם רשות. השתמש רק בשדות האלה, ללא סקריפטים, הרחבות או קישורים.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "כלים ותוספים",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name} משחק את התור..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "דמויות",
+    "CHARACTERS_TITLE": "עוזרים",
     "CHARACTERS_NEW": "דמות חדשה",
     "CHARACTERS_IMPORT": "ייבוא כרטיס",
     "CHARACTERS_EXPORT": "ייצוא כרטיס",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "משתמש",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "מערכת",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Role שמשמש בהזרקה למערך ההודעות. נופל אוטומטית ל-'user' על ספקים שדוחים הודעות מערכת באמצע שיחה (לדוגמה Gemini).",
-    "PRESETS_TITLE": "Presets של sampling",
+    "PRESETS_TITLE": "הנחיות",
     "PRESETS_NEW": "Preset חדש",
     "PRESETS_IMPORT": "ייבוא",
     "PRESETS_EXPORT": "ייצוא preset",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "מוסיף שורה אקראית חד־פעמית בתחילת כל בקשה כדי שהספק לא יוכל לעשות שימוש חוזר במטמון הפרומפט שלו. טוקני הקלט מחויבים אז במחיר מלא, ולכן שיחות ארוכות עולות יותר באופן ניכר.",
     "PRESET_KEEP_REASONING": "לשמור את החשיבה בהיסטוריה",
     "PRESET_KEEP_REASONING_HINT": "שולח את החשיבה הקודמת של המודל יחד עם היסטוריית הצ'אט. בלי זה Kimi K3 נוטה להפסיק לחשוב בצ'אטים ארוכים. כל חשיבה קודמת מחויבת שוב כקלט בכל הודעה.",
-    "SIDEBAR_TAB_CHARACTERS": "דמויות",
+    "SIDEBAR_TAB_CHARACTERS": "עוזרים",
     "SIDEBAR_TAB_PERSONAS": "פרסונות",
     "SIDEBAR_TAB_LOREBOOKS": "Lorebooks",
-    "SIDEBAR_TAB_PRESETS": "Presets",
+    "SIDEBAR_TAB_PRESETS": "הנחיות",
     "SIDEBAR_TAB_CARDS": "כרטיסים",
     "CARDS_TITLE": "כרטיסים",
     "CARDS_PAGE_SUBTITLE": "שמרו דמויות + פרסונה + lorebooks יחד כחבילה יצירתית. החילו אחד על צ'אט בלחיצה אחת.",

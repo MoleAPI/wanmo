@@ -38,12 +38,18 @@ import { useRoleImport } from "./role-import";
 import { CharacterEditor } from "./rp/character/editor";
 import { PresetForm } from "./rp/preset/form";
 
-export function RoleLibrary({ onClose }: { onClose: () => void }) {
+export function RoleLibrary({
+  onClose,
+  initialTab = "characters",
+}: {
+  onClose: () => void;
+  initialTab?: "characters" | "presets";
+}) {
   const t = useTranslations();
   const aui = useAui();
   const agent = useAtomValue(chatAgentModeAtom).on;
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [tab, setTab] = useState<"characters" | "presets">("characters");
+  const [tab, setTab] = useState<"characters" | "presets">(initialTab);
   const [editing, setEditing] = useState(false);
   const [search, setSearch] = useState("");
   const chars = useCharactersQuery().data ?? [];
@@ -116,16 +122,28 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
               )}
             </Button>
           </div>
-          {tab === "characters" && !agent && (
+          {!agent && (
             <Button
               variant="outline"
               onClick={() => {
-                aui.composer().setText(t("CHAT.LIBRARY.GENERATE_PROMPT"));
+                aui
+                  .composer()
+                  .setText(
+                    t(
+                      tab === "characters"
+                        ? "CHAT.LIBRARY.GENERATE_PROMPT"
+                        : "CHAT.LIBRARY.GENERATE_PRESET_PROMPT",
+                    ),
+                  );
                 onClose();
               }}
             >
               <Icon name="sparkles" className="size-4" />
-              {t("CHAT.LIBRARY.GENERATE")}
+              {t(
+                tab === "characters"
+                  ? "CHAT.LIBRARY.GENERATE"
+                  : "CHAT.LIBRARY.GENERATE_PRESET",
+              )}
             </Button>
           )}
           <input

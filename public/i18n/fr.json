@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Lecture des données locales impossible. Réessayez."
     },
     "LIBRARY": {
-      "TITLE": "Rôles et préréglages",
+      "TITLE": "Assistants et instructions",
       "INTRO": "Choisissez un modèle intégré ou un élément local.",
       "MANAGE": "Gérer",
       "BUILTIN": "Intégré",
@@ -5249,7 +5249,11 @@
       "GENERATE": "Créer une fiche avec l’IA",
       "IMPORT_GENERATED": "Importer dans la bibliothèque locale de personnages",
       "EXPORT_JSON": "Exporter en .json",
-      "GENERATE_PROMPT": "Crée une SillyTavern Character Card v2. Renvoie uniquement un bloc de code JSON avec des champs texte. Aucun script, extension ou lien. Description du personnage :\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "Crée une SillyTavern Character Card v2. Renvoie uniquement un bloc de code JSON avec des champs texte. Aucun script, extension ou lien. Description du personnage :\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "Générer des instructions avec l’IA",
+      "SAVE_ENABLE": "Enregistrer et activer",
+      "SAVE_ONLY": "Enregistrer dans la bibliothèque",
+      "GENERATE_PRESET_PROMPT": "Crée des instructions selon la description ci-dessous. Renvoie un seul bloc de code JSON wanmo_preset_v1, version 1.0. name est obligatoire ; description, mainPrompt et les paramètres d’échantillonnage ci-dessous sont facultatifs. Utilise uniquement ces champs, sans scripts, extensions ni liens.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Outils et extensions",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name} joue son tour..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Personnages",
+    "CHARACTERS_TITLE": "Assistants",
     "CHARACTERS_NEW": "Nouveau personnage",
     "CHARACTERS_IMPORT": "Importer une carte",
     "CHARACTERS_EXPORT": "Exporter la carte",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "Utilisateur",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "Système",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Rôle utilisé lors de l'injection dans la liste des messages. Bascule automatiquement sur 'Utilisateur' pour les fournisseurs qui rejettent les messages système en cours de conversation (ex : Gemini).",
-    "PRESETS_TITLE": "Préréglages d'échantillonnage",
+    "PRESETS_TITLE": "Instructions",
     "PRESETS_NEW": "Nouveau préréglage",
     "PRESETS_IMPORT": "Importer",
     "PRESETS_EXPORT": "Exporter le préréglage",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "Ajoute une ligne aléatoire à usage unique au début de chaque requête pour que le fournisseur ne puisse pas réutiliser son cache de prompts. Les tokens d'entrée sont alors facturés au plein tarif, donc les longues conversations coûtent nettement plus cher.",
     "PRESET_KEEP_REASONING": "Garder la réflexion dans l'historique",
     "PRESET_KEEP_REASONING_HINT": "Renvoie la réflexion précédente du modèle avec l'historique du chat. Sans cela, Kimi K3 a tendance à ne plus réfléchir dans les longs chats. Chaque réflexion précédente est facturée à nouveau en entrée à chaque message.",
-    "SIDEBAR_TAB_CHARACTERS": "Personnages",
+    "SIDEBAR_TAB_CHARACTERS": "Assistants",
     "SIDEBAR_TAB_PERSONAS": "Personas",
     "SIDEBAR_TAB_LOREBOOKS": "Lorebooks",
-    "SIDEBAR_TAB_PRESETS": "Préréglages",
+    "SIDEBAR_TAB_PRESETS": "Instructions",
     "SIDEBAR_TAB_CARDS": "Cartes",
     "CARDS_TITLE": "Cartes",
     "CARDS_PAGE_SUBTITLE": "Regroupe personnages + persona + lorebooks dans un bundle créatif. Applique-le à un chat d'un clic.",

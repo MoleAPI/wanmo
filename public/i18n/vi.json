@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Không thể đọc dữ liệu cục bộ. Hãy thử lại."
     },
     "LIBRARY": {
-      "TITLE": "Vai trò và thiết lập",
+      "TITLE": "Trợ lý và lời nhắc",
       "INTRO": "Chọn mẫu có sẵn hoặc mục tùy chỉnh cục bộ.",
       "MANAGE": "Quản lý",
       "BUILTIN": "Có sẵn",
@@ -5249,7 +5249,11 @@
       "GENERATE": "Tạo thẻ nhân vật bằng AI",
       "IMPORT_GENERATED": "Nhập vào thư viện nhân vật cục bộ",
       "EXPORT_JSON": "Xuất .json",
-      "GENERATE_PROMPT": "Tạo SillyTavern Character Card v2. Chỉ trả về khối mã JSON với các trường chuỗi. Không chứa tập lệnh, tiện ích mở rộng hoặc liên kết. Mô tả nhân vật:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "Tạo SillyTavern Character Card v2. Chỉ trả về khối mã JSON với các trường chuỗi. Không chứa tập lệnh, tiện ích mở rộng hoặc liên kết. Mô tả nhân vật:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "Tạo lời nhắc bằng AI",
+      "SAVE_ENABLE": "Lưu và bật",
+      "SAVE_ONLY": "Chỉ lưu vào thư viện",
+      "GENERATE_PRESET_PROMPT": "Tạo lời nhắc theo mô tả bên dưới. Chỉ xuất một khối mã JSON wanmo_preset_v1 phiên bản 1.0. name là bắt buộc; description, mainPrompt và các trường lấy mẫu bên dưới là tùy chọn. Chỉ dùng các trường này, không có tập lệnh, tiện ích mở rộng hay liên kết.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Công cụ và tiện ích",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name} đang đến lượt..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Nhân vật",
+    "CHARACTERS_TITLE": "Trợ lý",
     "CHARACTERS_NEW": "Nhân vật mới",
     "CHARACTERS_IMPORT": "Nhập thẻ",
     "CHARACTERS_EXPORT": "Xuất thẻ",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "Người dùng",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "Hệ thống",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Vai trò khi chèn vào mảng tin nhắn. Tự động chuyển về 'Người dùng' với nhà cung cấp không nhận tin nhắn hệ thống giữa hội thoại (ví dụ: Gemini).",
-    "PRESETS_TITLE": "Preset sampling",
+    "PRESETS_TITLE": "Lời nhắc",
     "PRESETS_NEW": "Preset mới",
     "PRESETS_IMPORT": "Nhập",
     "PRESETS_EXPORT": "Xuất preset",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "Thêm một dòng ngẫu nhiên dùng một lần vào đầu mỗi yêu cầu để nhà cung cấp không thể dùng lại bộ nhớ đệm prompt. Khi đó token đầu vào được tính đủ giá, nên các cuộc trò chuyện dài sẽ tốn hơn đáng kể.",
     "PRESET_KEEP_REASONING": "Giữ phần suy nghĩ trong lịch sử",
     "PRESET_KEEP_REASONING_HINT": "Gửi lại phần suy nghĩ trước đó của mô hình cùng lịch sử trò chuyện. Không có nó, Kimi K3 thường ngừng suy nghĩ trong các cuộc trò chuyện dài. Mỗi phần suy nghĩ trước đó bị tính phí lại như đầu vào ở mỗi tin nhắn.",
-    "SIDEBAR_TAB_CHARACTERS": "Nhân vật",
+    "SIDEBAR_TAB_CHARACTERS": "Trợ lý",
     "SIDEBAR_TAB_PERSONAS": "Persona",
     "SIDEBAR_TAB_LOREBOOKS": "Lorebook",
-    "SIDEBAR_TAB_PRESETS": "Preset",
+    "SIDEBAR_TAB_PRESETS": "Lời nhắc",
     "SIDEBAR_TAB_CARDS": "Thẻ",
     "CARDS_TITLE": "Thẻ",
     "CARDS_PAGE_SUBTITLE": "Lưu nhân vật + persona + lorebook thành một bộ sáng tạo. Áp dụng vào chat chỉ với một cú nhấp.",

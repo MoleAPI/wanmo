@@ -5209,7 +5209,7 @@
       "READ_FAILED": "ローカルデータを読めません。再試行してください。"
     },
     "LIBRARY": {
-      "TITLE": "ロールとプリセット",
+      "TITLE": "アシスタントとプロンプト",
       "INTRO": "組み込みテンプレートまたはローカル項目を選択。",
       "MANAGE": "管理",
       "BUILTIN": "組み込み",
@@ -5249,7 +5249,11 @@
       "GENERATE": "AIでキャラクターカードを生成",
       "IMPORT_GENERATED": "ローカルのキャラクターライブラリに取り込む",
       "EXPORT_JSON": ".json を書き出す",
-      "GENERATE_PROMPT": "SillyTavern Character Card v2 を生成してください。文字列フィールドの JSON コードブロックのみを返してください。スクリプト、拡張機能、リンクは含めないでください。キャラクターの説明：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "SillyTavern Character Card v2 を生成してください。文字列フィールドの JSON コードブロックのみを返してください。スクリプト、拡張機能、リンクは含めないでください。キャラクターの説明：\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "AIでプロンプトを生成",
+      "SAVE_ENABLE": "保存して有効化",
+      "SAVE_ONLY": "ライブラリに保存のみ",
+      "GENERATE_PRESET_PROMPT": "以下の要望からプロンプトを作成してください。wanmo_preset_v1、バージョン1.0のJSONコードブロックを1つだけ出力してください。nameは必須、description、mainPromptと以下のサンプリング項目は任意です。これらの項目のみを使い、スクリプト、拡張機能、リンクは含めないでください。\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "ツールと拡張機能",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name}がターンを進めています..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "キャラクター",
+    "CHARACTERS_TITLE": "アシスタント",
     "CHARACTERS_NEW": "新しいキャラクター",
     "CHARACTERS_IMPORT": "カードをインポート",
     "CHARACTERS_EXPORT": "カードをエクスポート",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "ユーザー",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "システム",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "メッセージ配列に挿入する際のロール。会話中のシステムメッセージを拒否するプロバイダ（Gemini等）では自動的に「ユーザー」にフォールバック。",
-    "PRESETS_TITLE": "サンプリングプリセット",
+    "PRESETS_TITLE": "プロンプト",
     "PRESETS_NEW": "新しいプリセット",
     "PRESETS_IMPORT": "インポート",
     "PRESETS_EXPORT": "プリセットをエクスポート",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "各リクエストの先頭に一度きりのランダムな行を追加し、プロバイダーがプロンプトキャッシュを再利用できないようにします。入力トークンは通常料金で課金されるため、長いチャットでは費用が大きく増えます。",
     "PRESET_KEEP_REASONING": "履歴に思考を残す",
     "PRESET_KEEP_REASONING_HINT": "モデルの過去の思考をチャット履歴と一緒に送り返します。これがないと、Kimi K3 は長いチャットで思考しなくなりがちです。過去の思考はメッセージごとに入力として再度課金されます。",
-    "SIDEBAR_TAB_CHARACTERS": "キャラクター",
+    "SIDEBAR_TAB_CHARACTERS": "アシスタント",
     "SIDEBAR_TAB_PERSONAS": "ペルソナ",
     "SIDEBAR_TAB_LOREBOOKS": "ロアブック",
-    "SIDEBAR_TAB_PRESETS": "プリセット",
+    "SIDEBAR_TAB_PRESETS": "プロンプト",
     "SIDEBAR_TAB_CARDS": "カード",
     "CARDS_TITLE": "カード",
     "CARDS_PAGE_SUBTITLE": "キャラ＋ペルソナ＋ロアブックを創作バンドルとして保存。ワンクリックでチャットに適用。",

@@ -5209,7 +5209,7 @@
       "READ_FAILED": "Не удалось прочитать локальные данные. Повторите попытку."
     },
     "LIBRARY": {
-      "TITLE": "Роли и настройки",
+      "TITLE": "Помощники и промпты",
       "INTRO": "Выберите встроенный шаблон или локальный элемент.",
       "MANAGE": "Управление",
       "BUILTIN": "Встроено",
@@ -5249,7 +5249,11 @@
       "GENERATE": "Создать карточку с ИИ",
       "IMPORT_GENERATED": "Импортировать в локальную библиотеку персонажей",
       "EXPORT_JSON": "Экспорт .json",
-      "GENERATE_PROMPT": "Создай SillyTavern Character Card v2. Верни только блок кода JSON со строковыми полями. Без скриптов, расширений и ссылок. Описание персонажа:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "Создай SillyTavern Character Card v2. Верни только блок кода JSON со строковыми полями. Без скриптов, расширений и ссылок. Описание персонажа:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "Создать промпт с ИИ",
+      "SAVE_ENABLE": "Сохранить и включить",
+      "SAVE_ONLY": "Только сохранить в библиотеку",
+      "GENERATE_PRESET_PROMPT": "Создай промпт по описанию ниже. Выведи только один блок кода JSON wanmo_preset_v1 версии 1.0. Поле name обязательно; description, mainPrompt и перечисленные ниже параметры генерации необязательны. Используй только эти поля, без скриптов, расширений и ссылок.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "Инструменты и расширения",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name} делает ход..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Персонажи",
+    "CHARACTERS_TITLE": "Помощники",
     "CHARACTERS_NEW": "Новый персонаж",
     "CHARACTERS_IMPORT": "Импорт карточки",
     "CHARACTERS_EXPORT": "Экспорт карточки",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "Пользователь",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "Система",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Роль при вставке в массив сообщений. Автоматически возвращается к 'Пользователь' для провайдеров, не принимающих системные сообщения в середине диалога (например, Gemini).",
-    "PRESETS_TITLE": "Пресеты сэмплинга",
+    "PRESETS_TITLE": "Промпты",
     "PRESETS_NEW": "Новый пресет",
     "PRESETS_IMPORT": "Импорт",
     "PRESETS_EXPORT": "Экспорт пресета",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "Добавляет случайную одноразовую строку в начало каждого запроса, чтобы провайдер не мог повторно использовать кэш промпта. Входные токены при этом оплачиваются по полной цене, поэтому длинные чаты обходятся заметно дороже.",
     "PRESET_KEEP_REASONING": "Сохранять размышления в истории",
     "PRESET_KEEP_REASONING_HINT": "Отправляет прежние размышления модели вместе с историей чата. Без этого Kimi K3 в длинных чатах часто перестаёт размышлять. Каждое прежнее размышление при каждом сообщении снова оплачивается как ввод.",
-    "SIDEBAR_TAB_CHARACTERS": "Персонажи",
+    "SIDEBAR_TAB_CHARACTERS": "Помощники",
     "SIDEBAR_TAB_PERSONAS": "Персоны",
     "SIDEBAR_TAB_LOREBOOKS": "Лорбуки",
-    "SIDEBAR_TAB_PRESETS": "Пресеты",
+    "SIDEBAR_TAB_PRESETS": "Промпты",
     "SIDEBAR_TAB_CARDS": "Карточки",
     "CARDS_TITLE": "Карточки",
     "CARDS_PAGE_SUBTITLE": "Сохраняйте персонажей + персону + лорбуки одним творческим набором. Применяйте к чату в один клик.",

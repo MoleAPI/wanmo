@@ -5209,7 +5209,7 @@
       "READ_FAILED": "تعذرت قراءة البيانات المحلية. حاول مجددًا."
     },
     "LIBRARY": {
-      "TITLE": "الأدوار والإعدادات المسبقة",
+      "TITLE": "المساعدون والتعليمات",
       "INTRO": "اختر قالبًا مدمجًا أو عنصرًا محليًا.",
       "MANAGE": "إدارة",
       "BUILTIN": "مدمج",
@@ -5249,7 +5249,11 @@
       "GENERATE": "إنشاء بطاقة شخصية بالذكاء الاصطناعي",
       "IMPORT_GENERATED": "استيراد إلى مكتبة الشخصيات المحلية",
       "EXPORT_JSON": "تصدير .json",
-      "GENERATE_PROMPT": "أنشئ SillyTavern Character Card v2. أعد كتلة شيفرة JSON بحقول نصية فقط. لا تضف نصوصًا برمجية أو إضافات أو روابط. وصف الشخصية:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "أنشئ SillyTavern Character Card v2. أعد كتلة شيفرة JSON بحقول نصية فقط. لا تضف نصوصًا برمجية أو إضافات أو روابط. وصف الشخصية:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "إنشاء تعليمات بالذكاء الاصطناعي",
+      "SAVE_ENABLE": "حفظ وتفعيل",
+      "SAVE_ONLY": "حفظ في المكتبة فقط",
+      "GENERATE_PRESET_PROMPT": "أنشئ تعليمات حسب الوصف أدناه. أخرج كتلة شيفرة JSON واحدة فقط بتنسيق wanmo_preset_v1 الإصدار 1.0. الحقل name مطلوب؛ والحقول description وmainPrompt وحقول أخذ العينات أدناه اختيارية. استخدم هذه الحقول فقط دون نصوص برمجية أو إضافات أو روابط.\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "الأدوات والإضافات",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name} يلعب دوره الآن..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "الشخصيات",
+    "CHARACTERS_TITLE": "المساعدون",
     "CHARACTERS_NEW": "شخصية جديدة",
     "CHARACTERS_IMPORT": "استيراد بطاقة",
     "CHARACTERS_EXPORT": "تصدير بطاقة",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "مستخدم",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "نظام",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "الدور المستخدم عند الحقن في مصفوفة الرسائل. يتراجع تلقائياً إلى 'user' على المزوّدين الذين يرفضون رسائل النظام في منتصف المحادثة (مثل Gemini).",
-    "PRESETS_TITLE": "إعدادات العيّنات المسبقة",
+    "PRESETS_TITLE": "التعليمات",
     "PRESETS_NEW": "إعداد مسبق جديد",
     "PRESETS_IMPORT": "استيراد",
     "PRESETS_EXPORT": "تصدير إعداد مسبق",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "يضيف سطرًا عشوائيًا يُستخدم مرة واحدة في بداية كل طلب حتى لا يتمكن المزوّد من إعادة استخدام ذاكرة التخزين المؤقت للموجّه. تُحتسب رموز الإدخال عندها بالسعر الكامل، لذا تكلّف المحادثات الطويلة أكثر بشكل ملحوظ.",
     "PRESET_KEEP_REASONING": "الاحتفاظ بالتفكير في السجل",
     "PRESET_KEEP_REASONING_HINT": "يرسل تفكير النموذج السابق مع سجل المحادثة. بدونه يميل Kimi K3 إلى التوقف عن التفكير في المحادثات الطويلة. يُحتسب كل تفكير سابق مرة أخرى كمدخلات مع كل رسالة.",
-    "SIDEBAR_TAB_CHARACTERS": "الشخصيات",
+    "SIDEBAR_TAB_CHARACTERS": "المساعدون",
     "SIDEBAR_TAB_PERSONAS": "الهويات",
     "SIDEBAR_TAB_LOREBOOKS": "كتب التاريخ",
-    "SIDEBAR_TAB_PRESETS": "الإعدادات المسبقة",
+    "SIDEBAR_TAB_PRESETS": "التعليمات",
     "SIDEBAR_TAB_CARDS": "البطاقات",
     "CARDS_TITLE": "البطاقات",
     "CARDS_PAGE_SUBTITLE": "احفظ الشخصيات + الهوية + كتب التاريخ معاً كحزمة إبداعية. طبّق واحدة على دردشة بنقرة واحدة.",

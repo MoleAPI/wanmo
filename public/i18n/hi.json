@@ -5209,7 +5209,7 @@
       "READ_FAILED": "स्थानीय डेटा पढ़ा नहीं जा सका। फिर कोशिश करें।"
     },
     "LIBRARY": {
-      "TITLE": "भूमिकाएँ और प्रीसेट",
+      "TITLE": "सहायक और प्रॉम्प्ट",
       "INTRO": "अंतर्निहित टेम्पलेट या स्थानीय विकल्प चुनें।",
       "MANAGE": "प्रबंधित करें",
       "BUILTIN": "अंतर्निहित",
@@ -5249,7 +5249,11 @@
       "GENERATE": "AI से पात्र कार्ड बनाएँ",
       "IMPORT_GENERATED": "स्थानीय पात्र संग्रह में आयात करें",
       "EXPORT_JSON": ".json निर्यात करें",
-      "GENERATE_PROMPT": "SillyTavern Character Card v2 बनाएँ। केवल टेक्स्ट फ़ील्ड वाला JSON कोड ब्लॉक लौटाएँ। स्क्रिप्ट, एक्सटेंशन या लिंक शामिल न करें। पात्र का विवरण:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n"
+      "GENERATE_PROMPT": "SillyTavern Character Card v2 बनाएँ। केवल टेक्स्ट फ़ील्ड वाला JSON कोड ब्लॉक लौटाएँ। स्क्रिप्ट, एक्सटेंशन या लिंक शामिल न करें। पात्र का विवरण:\n\nspec: chara_card_v2\nspec_version: 2.0\ndata: name, description, personality, scenario, first_mes, system_prompt\n\n",
+      "GENERATE_PRESET": "AI से प्रॉम्प्ट बनाएँ",
+      "SAVE_ENABLE": "सहेजें और सक्रिय करें",
+      "SAVE_ONLY": "केवल लाइब्रेरी में सहेजें",
+      "GENERATE_PRESET_PROMPT": "नीचे दिए गए विवरण से प्रॉम्प्ट बनाएँ। wanmo_preset_v1 संस्करण 1.0 का केवल एक JSON कोड ब्लॉक दें। name आवश्यक है; description, mainPrompt और नीचे दिए गए सैंपलिंग फ़ील्ड वैकल्पिक हैं। केवल इन्हीं फ़ील्ड का उपयोग करें; स्क्रिप्ट, एक्सटेंशन या लिंक न जोड़ें।\nspec: \"wanmo_preset_v1\"\nspec_version: \"1.0\"\nname: string (1–200); description, mainPrompt: string (0–200000)\ntemperature: 0–2; topP: 0–1; topK: integer (1–1000); frequencyPenalty, presencePenalty: −2–2; maxTokens: integer (1–9007199254740991)\n\n"
     },
     "EXTENSIONS": {
       "TITLE": "टूल और एक्सटेंशन",
@@ -5316,7 +5320,7 @@
     "TURN_WRITING": "{name} अपनी बारी ले रहे हैं..."
   },
   "RP": {
-    "CHARACTERS_TITLE": "Characters",
+    "CHARACTERS_TITLE": "सहायक",
     "CHARACTERS_NEW": "नया character",
     "CHARACTERS_IMPORT": "Card import करें",
     "CHARACTERS_EXPORT": "Card export करें",
@@ -5414,7 +5418,7 @@
     "LOREBOOK_ENTRY_INJECTION_ROLE_USER": "User",
     "LOREBOOK_ENTRY_INJECTION_ROLE_SYSTEM": "System",
     "LOREBOOK_ENTRY_INJECTION_ROLE_HINT": "Message array में inject करते समय उपयोग किया गया role। Mid-conversation system messages को reject करने वाले providers (जैसे Gemini) पर 'user' पर auto-falls back होता है।",
-    "PRESETS_TITLE": "Sampling presets",
+    "PRESETS_TITLE": "प्रॉम्प्ट",
     "PRESETS_NEW": "नया preset",
     "PRESETS_IMPORT": "आयात करें",
     "PRESETS_EXPORT": "Preset export करें",
@@ -5499,10 +5503,10 @@
     "PRESET_DISABLE_CACHING_HINT": "हर अनुरोध की शुरुआत में एक बार इस्तेमाल होने वाली यादृच्छिक पंक्ति जोड़ता है ताकि प्रदाता अपने प्रॉम्प्ट कैश का दोबारा उपयोग न कर सके। तब इनपुट टोकन पूरी कीमत पर बिल होते हैं, इसलिए लंबी चैट काफ़ी महंगी पड़ती हैं।",
     "PRESET_KEEP_REASONING": "इतिहास में सोच रखें",
     "PRESET_KEEP_REASONING_HINT": "मॉडल की पिछली सोच को चैट इतिहास के साथ वापस भेजता है। इसके बिना Kimi K3 लंबी चैट में सोचना बंद कर देता है। हर पिछली सोच हर संदेश पर फिर से इनपुट के रूप में बिल होती है।",
-    "SIDEBAR_TAB_CHARACTERS": "Characters",
+    "SIDEBAR_TAB_CHARACTERS": "सहायक",
     "SIDEBAR_TAB_PERSONAS": "Personas",
     "SIDEBAR_TAB_LOREBOOKS": "Lorebooks",
-    "SIDEBAR_TAB_PRESETS": "Presets",
+    "SIDEBAR_TAB_PRESETS": "प्रॉम्प्ट",
     "SIDEBAR_TAB_CARDS": "Cards",
     "CARDS_TITLE": "Cards",
     "CARDS_PAGE_SUBTITLE": "Chars + persona + lorebooks को एक creative bundle के रूप में एक साथ सहेजें। एक click में chat पर एक apply करें।",
