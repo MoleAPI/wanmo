@@ -95,8 +95,8 @@ export function RoleLibrary({
                 >
                   {t(
                     value === "characters"
-                      ? "RP.SIDEBAR_TAB_CHARACTERS"
-                      : "RP.SIDEBAR_TAB_PRESETS",
+                      ? "RP.CHARACTERS_TITLE"
+                      : "RP.PRESETS_TITLE",
                   )}
                 </button>
               ))}
@@ -353,7 +353,7 @@ export function RoleLibrary({
         ) : (
           <Dialog open onOpenChange={() => setEditing(false)}>
             <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-3xl">
-              <DialogTitle>{t("RP.SIDEBAR_TAB_PRESETS")}</DialogTitle>
+              <DialogTitle>{t("RP.PRESETS_TITLE")}</DialogTitle>
               <PresetsPage />
             </DialogContent>
           </Dialog>

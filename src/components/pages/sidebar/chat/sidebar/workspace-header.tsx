@@ -86,8 +86,8 @@ export function WorkspaceSidebarHeader() {
                   />
                   {t(
                     tab === "characters"
-                      ? "RP.SIDEBAR_TAB_CHARACTERS"
-                      : "RP.SIDEBAR_TAB_PRESETS",
+                      ? "RP.CHARACTERS_TITLE"
+                      : "RP.PRESETS_TITLE",
                   )}
                   {active && <Icon name="check" className="size-3 shrink-0" />}
                 </button>

@@ -234,7 +234,8 @@ describe("v2.5 item 5: legible top-left text", () => {
     );
     expect(source).toContain("CHAT.NEW_CONVERSATION");
     expect(source).toContain("ConversationSearch");
-    expect(source).toContain("RP.SIDEBAR_TAB_CHARACTERS");
+    expect(source).toContain("RP.CHARACTERS_TITLE");
+    expect(source).toContain("RP.PRESETS_TITLE");
     expect(source).not.toContain(">Agent<");
   });
 
