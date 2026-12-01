@@ -11,6 +11,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { NONE_VALUE } from "@/lib/config/constants";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -37,24 +45,40 @@ function Permission({
   const t = useTranslations();
   const [settings, set] = useAtom(extensionsAtom);
   return (
-    <select
-      aria-label={name}
-      className="bg-background min-h-9 max-w-40 border px-2 text-xs"
+    <Select
       value={toolPermission(settings, name, remote)}
-      onChange={(e) =>
+      onValueChange={(value) =>
         set({
           ...settings,
           permissions: {
             ...settings.permissions,
-            [name]: e.target.value as ToolPermission,
+            [name]: value as ToolPermission,
           },
         })
       }
     >
-      <option value="auto">{t("CHAT.EXTENSIONS.AUTO")}</option>
-      <option value="ask">{t("CHAT.EXTENSIONS.ASK")}</option>
-      <option value="disabled">{t("CHAT.EXTENSIONS.DISABLED")}</option>
-    </select>
+      <SelectTrigger
+        aria-label={name}
+        className="max-w-40 rounded-none text-xs"
+      >
+        <SelectValue>
+          {t(
+            toolPermission(settings, name, remote) === "auto"
+              ? "CHAT.EXTENSIONS.AUTO"
+              : toolPermission(settings, name, remote) === "ask"
+                ? "CHAT.EXTENSIONS.ASK"
+                : "CHAT.EXTENSIONS.DISABLED",
+          )}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent className="rounded-none">
+        <SelectItem value="auto">{t("CHAT.EXTENSIONS.AUTO")}</SelectItem>
+        <SelectItem value="ask">{t("CHAT.EXTENSIONS.ASK")}</SelectItem>
+        <SelectItem value="disabled">
+          {t("CHAT.EXTENSIONS.DISABLED")}
+        </SelectItem>
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -289,15 +313,28 @@ export function ExtensionsPanel() {
             />
             <label className="flex items-center gap-2 text-xs">
               {t("CHAT.EXTENSIONS.AUTH")}
-              <select
-                className="bg-background min-h-9 border px-2"
-                value={headerName}
-                onChange={(e) => setHeaderName(e.target.value)}
+              <Select
+                value={headerName || NONE_VALUE}
+                onValueChange={(value) =>
+                  setHeaderName(value === NONE_VALUE ? "" : (value ?? ""))
+                }
               >
-                <option value="">{t("CHAT.OVERRIDES.NONE")}</option>
-                <option>Authorization</option>
-                <option>X-API-Key</option>
-              </select>
+                <SelectTrigger
+                  aria-label={t("CHAT.EXTENSIONS.AUTH")}
+                  className="rounded-none"
+                >
+                  <SelectValue>
+                    {headerName || t("CHAT.OVERRIDES.NONE")}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent className="rounded-none">
+                  <SelectItem value={NONE_VALUE}>
+                    {t("CHAT.OVERRIDES.NONE")}
+                  </SelectItem>
+                  <SelectItem value="Authorization">Authorization</SelectItem>
+                  <SelectItem value="X-API-Key">X-API-Key</SelectItem>
+                </SelectContent>
+              </Select>
             </label>
             <Input
               type="password"
@@ -401,14 +438,11 @@ export function ExtensionsPanel() {
               </Button>
             </div>
           ))}
-          <select
-            className="bg-background min-h-9 w-full border px-2 text-sm"
-            aria-label={t("CHAT.EXTENSIONS.REGISTRY")}
+          <Select
             disabled={busy}
-            defaultValue=""
-            onChange={async (e) => {
-              const entry = SKILLS.find((row) => row.slug === e.target.value);
-              e.target.value = "";
+            value={NONE_VALUE}
+            onValueChange={async (value) => {
+              const entry = SKILLS.find((row) => row.slug === value);
               if (!entry) return;
               setBusy(true);
               try {
@@ -430,13 +464,23 @@ export function ExtensionsPanel() {
               }
             }}
           >
-            <option value="">{t("CHAT.EXTENSIONS.REGISTRY")}</option>
-            {SKILLS.map((entry) => (
-              <option key={entry.slug} value={entry.slug}>
-                {entry.title[locale]}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              aria-label={t("CHAT.EXTENSIONS.REGISTRY")}
+              className="w-full rounded-none"
+            >
+              <SelectValue>{t("CHAT.EXTENSIONS.REGISTRY")}</SelectValue>
+            </SelectTrigger>
+            <SelectContent className="rounded-none">
+              <SelectItem value={NONE_VALUE}>
+                {t("CHAT.EXTENSIONS.REGISTRY")}
+              </SelectItem>
+              {SKILLS.map((entry) => (
+                <SelectItem key={entry.slug} value={entry.slug}>
+                  {entry.title[locale]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <div className="grid gap-2 sm:grid-cols-2">
             <Input
               aria-label={t("COMMON.NAME")}

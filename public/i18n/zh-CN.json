@@ -4597,11 +4597,11 @@
   "CHAT": {
     "STUDIO": {
       "SPLIT": "分屏",
-      "SEND": "发送到工作区",
-      "RESIZE": "调整工作区大小",
+      "SEND": "发送到工作台",
+      "RESIZE": "调整工作台大小",
       "SETTINGS": "聊天设置",
       "DEFAULT_SETTINGS": "默认聊天设置",
-      "WORKSPACE": "工作区"
+      "WORKSPACE": "工作台"
     },
     "SHARE": {
       "LINK_COPIED": "链接已复制到剪贴板"
