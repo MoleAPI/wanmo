@@ -20,7 +20,7 @@ export function AgentPlanHeader() {
   const done = items.filter((item) => item.done).length;
 
   return (
-    <div className="border-border bg-muted/40 mb-2 rounded-lg border px-3 py-2 text-xs">
+    <div className="border-border bg-muted/40 mb-2 rounded-none border px-3 py-2 text-xs">
       <div className="text-muted-foreground mb-1 flex items-center gap-1.5 font-medium">
         <Icon name="list" className="size-3.5" />
         <span>{t("CHAT.AGENT.PLAN")}</span>

@@ -49,7 +49,7 @@ function BarGap(props: { edge?: boolean }) {
  * no width. Reduced motion keeps the colour change and drops the movement.
  */
 const SUBMENU_TRIGGER =
-  "-mx-1 h-auto min-h-0 rounded-sm bg-transparent px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:translate-y-[1.5px] hover:bg-foreground/[0.06] hover:text-foreground focus:bg-transparent focus-visible:bg-foreground/[0.06] data-open:translate-y-[1.5px] data-open:bg-foreground/[0.08] data-open:text-foreground data-open:hover:bg-foreground/[0.08] data-open:focus:bg-foreground/[0.08] data-popup-open:translate-y-[1.5px] data-popup-open:bg-foreground/[0.08] data-popup-open:text-foreground data-popup-open:hover:bg-foreground/[0.08] motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
+  "-mx-1 h-auto min-h-0 rounded-sm bg-transparent px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:translate-y-[1.5px] hover:bg-accent hover:text-primary active:translate-y-[1.5px] active:bg-accent active:text-primary focus-visible:bg-accent data-open:translate-y-[1.5px] data-open:bg-accent data-open:text-primary data-open:hover:bg-accent data-open:focus:bg-accent data-popup-open:translate-y-[1.5px] data-popup-open:bg-accent data-popup-open:text-primary data-popup-open:hover:bg-accent motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
 
 export function Navbar(props: { authSlot?: React.ReactNode }) {
   const t = useTranslations();
@@ -126,7 +126,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                                 render={
                                   <PrefetchLink
                                     href={sub.href}
-                                    className="hover:bg-muted/50 focus:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-sm px-2.5 py-1.5 transition-colors"
+                                    className="hover:bg-accent focus:bg-accent grid grid-cols-[auto_1fr] items-center gap-x-2.5 rounded-sm px-2.5 py-1.5 transition-colors"
                                   >
                                     {sub.iconName ? (
                                       <Icon
@@ -151,10 +151,10 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <PrefetchLink
                   href={item.href}
                   className={cn(
-                    "shrink-0 text-xs font-medium tracking-[0.12em] whitespace-nowrap uppercase transition-colors",
+                    "shrink-0 text-xs font-medium tracking-[0.12em] whitespace-nowrap uppercase -mx-1 rounded-none px-1 py-1 transition-all duration-150 hover:translate-y-[1.5px] hover:bg-accent hover:text-primary active:translate-y-[1.5px] active:bg-accent active:text-primary motion-reduce:transform-none",
                     isActiveLink(pathname, item.href, item.exact)
-                      ? "font-semibold text-(--mx-ink)"
-                      : "hover:text-foreground text-(--wm-text-secondary)",
+                      ? "translate-y-[1.5px] bg-accent font-semibold text-primary"
+                      : "text-(--wm-text-secondary)",
                   )}
                 >
                   {t(item.name)}
@@ -196,7 +196,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                               render={
                                 <PrefetchLink
                                   href={link.href}
-                                  className="border-border/70 bg-card/60 hover:border-primary/40 hover:bg-muted/50 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-sm border px-3 py-2 transition-colors"
+                                  className="border-border/70 bg-card/60 hover:border-primary/40 hover:bg-accent grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-0.5 rounded-sm border px-3 py-2 transition-colors"
                                 >
                                   <span className="row-span-2 flex size-5 shrink-0 items-center justify-center self-center">
                                     {link.iconName && (

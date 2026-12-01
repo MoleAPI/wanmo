@@ -63,7 +63,7 @@ export function BestDealDialog(props: {
             {t("CHAT.BEST_DEAL.POOL")}
           </span>
           {pool.length === 0 && (
-            <p className="text-muted-foreground rounded-md border border-dashed p-3 text-xs">
+            <p className="text-muted-foreground rounded-none border border-dashed p-3 text-xs">
               {t("CHAT.BEST_DEAL.POOL_EMPTY")}
             </p>
           )}
@@ -71,7 +71,7 @@ export function BestDealDialog(props: {
             return (
               <div
                 key={m.model_name}
-                className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs"
+                className="flex items-center gap-2 rounded-none border px-2 py-1.5 text-xs"
               >
                 <VendorIcon vendor={m.vendor} size={14} />
                 <span className="min-w-0 flex-1">

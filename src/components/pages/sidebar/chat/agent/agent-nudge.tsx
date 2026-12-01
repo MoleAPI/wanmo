@@ -73,7 +73,7 @@ export function AgentModeNudge() {
         type="button"
         onClick={() => setDismissed(true)}
         aria-label={t("CHAT.AGENT.NUDGE_DISMISS")}
-        className="hover:text-foreground rounded-sm p-0.5 transition-colors"
+        className="hover:text-foreground rounded-none p-0.5 transition-colors"
       >
         <Icon name="x" className="size-3" />
       </button>

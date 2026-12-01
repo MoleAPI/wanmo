@@ -173,7 +173,7 @@ function ClientPanel(props: { client: ClientId }) {
       )}
 
       {config && snippet && (
-        <div className="border-border overflow-hidden rounded-lg border">
+        <div className="border-border overflow-hidden rounded-none border">
           <div className="bg-muted/60 border-border text-muted-foreground flex items-center justify-between gap-2 border-b px-3 py-1.5 font-mono text-[11px]">
             <span className="truncate">{config.label}</span>
             <CopyButton
@@ -184,7 +184,7 @@ function ClientPanel(props: { client: ClientId }) {
                   : undefined
               }
               iconSize="h-3.5 w-3.5"
-              className="hover:text-foreground flex size-6 shrink-0 items-center justify-center rounded-md transition-colors"
+              className="hover:text-foreground flex size-6 shrink-0 items-center justify-center rounded-none transition-colors"
             />
           </div>
           <pre className="bg-card text-foreground max-h-72 overflow-auto p-3 font-mono text-xs leading-relaxed">

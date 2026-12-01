@@ -300,7 +300,7 @@ export const Thread: FC = () => {
             Every glitch-free reference client keeps the composer inside the
             scroller's coordinate space; it is also what assistant-ui's docs
             recommend for ViewportFooter. */}
-        <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer bg-background sticky bottom-0 z-10 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-4 overflow-visible rounded-t-(--composer-radius) pb-[max(--spacing(1),env(safe-area-inset-bottom))] md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))]">
+        <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer bg-background sticky bottom-0 z-10 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-4 overflow-visible rounded-none pb-[max(--spacing(1),env(safe-area-inset-bottom))] md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))]">
           <ThreadScrollToBottom viewportEl={viewportEl} />
           <Composer />
         </ThreadPrimitive.ViewportFooter>
@@ -465,7 +465,7 @@ const ThreadScrollToBottom: FC<{ viewportEl: HTMLDivElement | null }> = (
       tooltip={t("CHAT.ACTION.SCROLL_TO_BOTTOM")}
       variant="outline"
       onClick={jump}
-      className="aui-thread-scroll-to-bottom dark:border-border dark:bg-background dark:hover:bg-accent absolute -top-12 z-10 self-center rounded-full p-4"
+      className="aui-thread-scroll-to-bottom dark:border-border dark:bg-background dark:hover:bg-accent absolute -top-12 z-10 self-center rounded-none p-4"
     >
       <Icon name="arrow-down" />
     </TooltipIconButton>
@@ -488,10 +488,10 @@ const ThreadWelcomeGate: FC = () => {
 const ThreadHistorySkeleton: FC = () => {
   return (
     <div className="mx-auto my-8 flex w-full max-w-(--thread-max-width) grow flex-col gap-6">
-      <Skeleton className="h-16 w-2/5 self-end rounded-2xl" />
-      <Skeleton className="h-28 w-4/5 rounded-2xl" />
-      <Skeleton className="h-16 w-1/3 self-end rounded-2xl" />
-      <Skeleton className="h-36 w-4/5 rounded-2xl" />
+      <Skeleton className="h-16 w-2/5 self-end rounded-none" />
+      <Skeleton className="h-28 w-4/5 rounded-none" />
+      <Skeleton className="h-16 w-1/3 self-end rounded-none" />
+      <Skeleton className="h-36 w-4/5 rounded-none" />
     </div>
   );
 };
@@ -502,7 +502,7 @@ const ThreadWelcome: FC = () => {
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-(--thread-max-width) grow flex-col pt-6">
       <div className="aui-thread-welcome-center flex w-full grow flex-col items-center justify-center">
         <div className="flex w-full flex-col items-center gap-4">
-          <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-full">
+          <div className="bg-muted flex h-16 w-16 items-center justify-center rounded-none">
             <Icon
               name="message-circle"
               className="text-muted-foreground h-8 w-8"
@@ -550,7 +550,7 @@ const ThreadSuggestionItem: FC = () => {
       <SuggestionPrimitive.Trigger send asChild>
         <Button
           variant="ghost"
-          className="aui-thread-welcome-suggestion bg-background hover:bg-muted h-auto w-full flex-wrap items-start justify-start gap-1 rounded-3xl border px-4 py-3 text-left text-sm transition-colors @md:flex-col"
+          className="aui-thread-welcome-suggestion bg-background hover:bg-muted h-auto w-full flex-wrap items-start justify-start gap-1 rounded-none border px-4 py-3 text-left text-sm transition-colors @md:flex-col"
         >
           <SuggestionPrimitive.Title className="aui-thread-welcome-suggestion-text-1 font-medium" />
           <SuggestionPrimitive.Description className="aui-thread-welcome-suggestion-text-2 text-muted-foreground empty:hidden" />
@@ -698,7 +698,7 @@ const Composer: FC = () => {
       <ComposerPrimitive.AttachmentDropzone asChild>
         <div
           data-slot="composer-shell"
-          className="bg-composer focus-within:border-ring/75 focus-within:ring-ring/20 data-[dragging=true]:border-ring data-[dragging=true]:bg-accent/50 flex w-full flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-shadow focus-within:ring-2 data-[dragging=true]:border-dashed"
+          className="bg-composer focus-within:border-ring/75 focus-within:ring-ring/20 data-[dragging=true]:border-ring data-[dragging=true]:bg-accent/50 flex w-full flex-col gap-2 rounded-none border p-(--composer-padding) transition-shadow focus-within:ring-2 data-[dragging=true]:border-dashed"
         >
           <ComposerAttachments />
           <ComposerPrimitive.Input
@@ -746,7 +746,7 @@ const ComposerWebSearchToggle: FC = () => {
     <TooltipIconButton
       tooltip={webSearch ? t("CHAT.WEB_SEARCH.ON") : t("CHAT.WEB_SEARCH.OFF")}
       variant={webSearch ? "default" : "ghost"}
-      className="aui-composer-web-search size-8 rounded-full transition-colors"
+      className="aui-composer-web-search size-8 rounded-none transition-colors"
       onClick={() => {
         setWebSearch(!webSearch);
       }}
@@ -775,7 +775,7 @@ const ComposerToolsMenu: FC = () => {
             variant={active > 0 ? "default" : "ghost"}
             size="icon"
             aria-label={t("CHAT.TOOLS.MENU")}
-            className="aui-composer-tools size-8 rounded-full transition-colors"
+            className="aui-composer-tools size-8 rounded-none transition-colors"
           />
         }
       >
@@ -818,7 +818,7 @@ const ComposerContinueButton: FC = () => {
     <TooltipIconButton
       tooltip={t("CHAT.ACTION.CONTINUE_SCENE")}
       variant="ghost"
-      className="aui-composer-continue size-8 rounded-full"
+      className="aui-composer-continue size-8 rounded-none"
       onClick={async () => {
         const presetId = chatStore.get(chatLoadoutAtom).presetId;
         const custom = presetId
@@ -851,7 +851,7 @@ const StorageBlockedNotice: FC = () => {
     void qc.invalidateQueries();
   };
   return (
-    <div className="border-destructive/40 bg-destructive/10 text-foreground flex max-w-md flex-col gap-2 rounded-lg border px-3 py-2 text-xs">
+    <div className="border-destructive/40 bg-destructive/10 text-foreground flex max-w-md flex-col gap-2 rounded-none border px-3 py-2 text-xs">
       <div className="flex items-start gap-2">
         <Icon
           name="triangle-alert"
@@ -915,7 +915,7 @@ const ComposerAction: FC = () => {
       tooltip={t("CHAT.ACTION.SEND")}
       side="bottom"
       variant="default"
-      className="aui-composer-send size-8 rounded-full"
+      className="aui-composer-send size-8 rounded-none"
       aria-label={t("CHAT.ACTION.SEND")}
       onClick={emptySend ? runFromTip : undefined}
     >
@@ -932,7 +932,7 @@ const ComposerAction: FC = () => {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-full"
+                className="size-8 rounded-none"
                 aria-label={t("COMMON.OPEN_MENU")}
               />
             }
@@ -969,7 +969,7 @@ const ComposerAction: FC = () => {
               type="button"
               variant="default"
               size="icon"
-              className="aui-composer-cancel size-8 rounded-full"
+              className="aui-composer-cancel size-8 rounded-none"
               aria-label={t("CHAT.ACTION.STOP")}
             >
               <Icon
@@ -1062,7 +1062,7 @@ const ErrorCard: FC<{
   return (
     <div
       role="alert"
-      className="aui-message-error-root border-destructive bg-destructive/10 text-destructive dark:bg-destructive/5 mt-2 max-w-full min-w-0 rounded-md border p-3 text-sm [overflow-wrap:anywhere] dark:text-red-200"
+      className="aui-message-error-root border-destructive bg-destructive/10 text-destructive dark:bg-destructive/5 mt-2 max-w-full min-w-0 rounded-none border p-3 text-sm [overflow-wrap:anywhere] dark:text-red-200"
     >
       <div className="flex items-start justify-between gap-2">
         <span className="aui-message-error-message min-w-0">
@@ -1239,7 +1239,7 @@ const AssistantMessage: FC = () => {
             {/* Same bubble as the user turn, so a reply reads as its own block
                 rather than as loose text under the previous one. Header and
                 footer stay outside it, matching the user side. */}
-            <div className="aui-assistant-message-content bg-bubble-assistant text-foreground mx-2 rounded-2xl px-4 py-2.5 leading-relaxed wrap-break-word empty:hidden">
+            <div className="aui-assistant-message-content bg-bubble-assistant text-foreground mx-2 rounded-none px-4 py-2.5 leading-relaxed wrap-break-word empty:hidden">
               <StreamingIndicator />
               <AgentPlanHeader />
               {/* Per MESSAGE, not per thread: a reply whose markdown throws
@@ -1759,7 +1759,7 @@ const UserMessage: FC = () => {
             <UserPersonaAvatar />
             <UserMessageAttachments />
 
-            <div className="aui-user-message-content peer bg-bubble-user text-foreground col-start-2 row-start-3 max-w-full rounded-2xl px-4 py-2.5 wrap-break-word empty:hidden">
+            <div className="aui-user-message-content peer bg-bubble-user text-foreground col-start-2 row-start-3 max-w-full rounded-none px-4 py-2.5 wrap-break-word empty:hidden">
               <MessagePrimitive.Parts components={{ Text: MarkdownText }} />
             </div>
 
@@ -1814,7 +1814,7 @@ const EditComposer: FC = () => {
   }, [setEditing]);
   return (
     <MessagePrimitive.Root className="aui-edit-composer-wrapper mx-auto flex w-full max-w-(--thread-max-width) flex-col px-2 py-3">
-      <ComposerPrimitive.Root className="aui-edit-composer-root bg-muted ml-auto flex w-full max-w-[85%] flex-col rounded-2xl">
+      <ComposerPrimitive.Root className="aui-edit-composer-root bg-muted ml-auto flex w-full max-w-[85%] flex-col rounded-none">
         <ComposerPrimitive.Input
           className="aui-edit-composer-input text-foreground max-h-[40dvh] min-h-14 w-full resize-none overflow-y-auto bg-transparent p-4 text-base outline-none sm:text-sm"
           autoFocus

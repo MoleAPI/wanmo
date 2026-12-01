@@ -102,7 +102,7 @@ export function AvatarPositionDialog(props: {
             className={`border-border/40 relative touch-none overflow-hidden border select-none ${
               props.shape === "circle"
                 ? "size-56 rounded-full"
-                : "h-40 w-full rounded-lg"
+                : "h-40 w-full rounded-none"
             } cursor-grab active:cursor-grabbing`}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);

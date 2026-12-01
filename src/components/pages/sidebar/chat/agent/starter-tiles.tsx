@@ -22,7 +22,7 @@ export function WorkspaceStarterTiles() {
           <button
             key={key}
             type="button"
-            className="hover:bg-accent min-h-11 rounded-full border px-3 py-2 text-sm"
+            className="hover:bg-accent min-h-11 rounded-none border px-3 py-2 text-sm"
             onClick={() => {
               aui.composer().setText(t(`CHAT.SHORTCUTS.${key}`));
               document

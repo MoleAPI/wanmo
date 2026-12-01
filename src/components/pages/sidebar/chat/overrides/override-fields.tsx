@@ -199,7 +199,7 @@ export function OverridesGenerationFields(props: {
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border p-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-none border p-3">
         <SwitchField
           control={props.control}
           name="streamingEnabled"

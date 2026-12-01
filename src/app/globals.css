@@ -82,45 +82,45 @@
   /* Region surfaces default to the shadcn token they used to share. */
   --header: var(--background);
   --composer: var(--background);
-  --bubble-user: var(--muted);
-  --bubble-assistant: var(--muted);
+  --bubble-user: light-dark(#eaf2ff, var(--muted));
+  --bubble-assistant: light-dark(#f5f8fe, var(--muted));
   --footer: color-mix(in srgb, var(--muted) 30%, transparent);
   --overlay: color-mix(in srgb, var(--card) 95%, transparent);
   --background: #ffffff;
-  --foreground: #09090b;
+  --foreground: #031846;
   --card: #ffffff;
-  --card-foreground: #09090b;
+  --card-foreground: #031846;
   --popover: #ffffff;
-  --popover-foreground: #09090b;
+  --popover-foreground: #031846;
   /* Modular Wan blue accent app-wide (auth, sidebar, chat buttons). */
   --primary: #005efa;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
+  --secondary: #f2f6fc;
+  --secondary-foreground: #031846;
+  --muted: #f2f6fc;
+  --muted-foreground: #526484;
+  --accent: #e8f0fe;
+  --accent-foreground: #005efa;
   --destructive: #ef4444;
   --success: #10b981;
   --warning: #f59e0b;
   --info: #3b82f6;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
+  --border: #dce6f5;
+  --input: #dce6f5;
   --ring: rgb(0 94 250 / 0.45);
   --chart-1: oklch(0.55 0.2 250);
   --chart-2: oklch(0.55 0.18 160);
   --chart-3: oklch(0.52 0.18 300);
   --chart-4: oklch(0.6 0.16 85);
   --chart-5: oklch(0.55 0.15 30);
-  --sidebar: #fafafa;
-  --sidebar-foreground: #09090b;
-  --sidebar-primary: #18181b;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #a1a1aa;
+  --sidebar: #f7faff;
+  --sidebar-foreground: #031846;
+  --sidebar-primary: #005efa;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f0fe;
+  --sidebar-accent-foreground: #005efa;
+  --sidebar-border: #e1eaf7;
+  --sidebar-ring: rgb(0 94 250 / 0.45);
 }
 
 .dark {

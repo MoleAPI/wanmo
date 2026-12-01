@@ -66,7 +66,7 @@ export function ComposerPersonaSwitcher() {
             size="icon"
             aria-label={t("CHAT.PERSONA_SWITCH.SPEAK_AS")}
             title={t("CHAT.PERSONA_SWITCH.SPEAK_AS")}
-            className="aui-composer-persona size-8 rounded-full"
+            className="aui-composer-persona size-8 rounded-none"
           />
         }
       >

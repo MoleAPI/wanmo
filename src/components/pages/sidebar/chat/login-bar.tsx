@@ -25,7 +25,7 @@ export function ChatLoginBar() {
   return (
     <div
       role="status"
-      className="bg-muted mb-2 flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 text-sm"
+      className="bg-muted mb-2 flex flex-wrap items-center gap-3 rounded-none border px-4 py-3 text-sm"
     >
       <span className="flex-1">{t("CHAT.LOGIN_DRAFT")}</span>
       <LoginLink onClick={saveDraft} className="font-medium underline">

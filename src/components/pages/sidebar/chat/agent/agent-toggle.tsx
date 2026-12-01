@@ -48,11 +48,11 @@ export function ComposerAgentToggle() {
       : t("CHAT.AGENT.OFF");
 
   return (
-    <div className="bg-muted flex rounded-full p-0.5 text-xs">
+    <div className="bg-muted flex rounded-none p-0.5 text-xs">
       <button
         type="button"
         className={cn(
-          "rounded-full px-2 py-1.5",
+          "rounded-none px-2 py-1.5",
           !agentMode.on && "bg-background shadow-sm",
         )}
         aria-pressed={!agentMode.on}
@@ -66,7 +66,7 @@ export function ComposerAgentToggle() {
         type="button"
         title={tooltip}
         className={cn(
-          "rounded-full px-2 py-1.5",
+          "rounded-none px-2 py-1.5",
           agentMode.on && "bg-background shadow-sm",
         )}
         aria-pressed={agentMode.on}

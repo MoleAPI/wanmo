@@ -47,7 +47,7 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
                 type="button"
                 role="tab"
                 aria-selected={value === tab}
-                className="aria-selected:bg-muted min-h-10 rounded-lg border px-4"
+                className="aria-selected:bg-muted min-h-10 rounded-none border px-4"
                 onClick={() => setTab(value)}
               >
                 {t(
@@ -63,7 +63,7 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
             placeholder={t("COMMON.SEARCH")}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            className="bg-background min-h-10 rounded-lg border px-3"
+            className="bg-background min-h-10 rounded-none border px-3"
           />
           <div className="flex flex-col gap-2" role="tabpanel">
             {(tab === "characters" ? chars : presets)
@@ -74,7 +74,7 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
                 <button
                   key={item.id}
                   type="button"
-                  className="hover:bg-accent min-h-11 rounded-lg border px-4 py-3 text-left text-sm"
+                  className="hover:bg-accent min-h-11 rounded-none border px-4 py-3 text-left text-sm"
                   onClick={() => {
                     if (tab === "characters") {
                       if (convId)
@@ -104,7 +104,7 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
           </div>
           <button
             type="button"
-            className="min-h-10 rounded-lg border px-4 text-sm"
+            className="min-h-10 rounded-none border px-4 text-sm"
             onClick={() => setAdvanced(true)}
           >
             {t("CHAT.STUDIO.SETTINGS")}
@@ -117,7 +117,7 @@ export function RoleLibrary({ onClose }: { onClose: () => void }) {
           <ChatLoadout />
           <button
             type="button"
-            className="mt-3 min-h-10 rounded-lg border px-4 text-sm"
+            className="mt-3 min-h-10 rounded-none border px-4 text-sm"
             onClick={() => { setAdvanced(false); setEditing(true); }}
           >
             {t("COMMON.EDIT")}

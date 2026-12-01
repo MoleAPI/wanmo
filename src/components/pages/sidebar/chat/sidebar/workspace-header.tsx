@@ -19,7 +19,7 @@ export function WorkspaceSidebarHeader() {
     <nav className="flex flex-col gap-1 px-3 pt-3 group-data-[collapsible=icon]:hidden">
       <button
         type="button"
-        className="hover:bg-accent flex min-h-10 items-center gap-2 rounded-md px-2 text-sm"
+        className="hover:bg-accent flex min-h-10 items-center gap-2 rounded-none px-2 text-sm"
         onClick={() => {
           requireLogin(false);
           aui.threads().switchToNewThread();
@@ -32,7 +32,7 @@ export function WorkspaceSidebarHeader() {
       <ConversationSearch />
       <button
         type="button"
-        className="hover:bg-accent flex min-h-10 items-center gap-2 rounded-md px-2 text-sm"
+        className="hover:bg-accent flex min-h-10 items-center gap-2 rounded-none px-2 text-sm"
         onClick={() => open("characters")}
       >
         <Icon name="users" className="size-4" />

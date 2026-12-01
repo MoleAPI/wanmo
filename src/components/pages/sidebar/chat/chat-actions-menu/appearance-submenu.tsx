@@ -86,7 +86,7 @@ export function AppearanceSubmenu(props: { onOpenCustomizer: () => void }) {
                   key={lang.locale}
                   onClick={() => switchLocale(lang.locale)}
                 >
-                  <lang.Flag className="h-3.5 w-5 rounded-sm" />
+                  <lang.Flag className="h-3.5 w-5 rounded-none" />
                   {t(`LANGUAGE.${lang.code}`)}
                 </DropdownMenuItem>
               ))}
