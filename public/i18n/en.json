@@ -52,8 +52,8 @@
       "TAGLINE_COLD": "Frontier models · Native protocols · Official models, zero dilution · Automatic failover"
     },
     "GALLERY": {
-      "TITLE": "Models and live prices",
-      "SUBTITLE": "Frontier text flagships and popular video and image models, at the price you pay today.",
+      "TITLE": "Models & live pricing",
+      "SUBTITLE": "Text, image, and video models. The price you see is what you pay.",
       "BROWSE_ALL": "Browse all {modelCount}+ models",
       "BROWSE_ALL_COLD": "Browse all models",
       "VS_OFFICIAL": "vs official price",
@@ -151,13 +151,13 @@
         "TITLE": "Character chat clients",
         "DESCRIPTION": "Connect {appName} as a first-party reverse proxy in your favorite character chat client. One URL, one key, every model."
       },
-      "PICK_TITLE": "Works with your clients.",
-      "PICK_DESC": "{appName} works as a custom OpenAI-compatible API across coding agents, character chat clients, AI chat clients, and CLI tools."
+      "PICK_TITLE": "Works with your clients",
+      "PICK_DESC": "Drop into coding tools, CLIs, and chat apps. Just swap the base URL."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Get started",
-      "TITLE": "For developers:",
-      "SUBTITLE": "from sign-up to your first request.",
+      "TITLE": "Start in three steps",
+      "SUBTITLE": "Create a key, change one URL, send your first request.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Sign up",
       "STEP1_DESC": "Create an account in under a minute. No credit card needed to start.",
@@ -233,7 +233,7 @@
     "CTA": {
       "TITLE_1": "Ship on",
       "TITLE_2": "{appName}",
-      "SUBTITLE": "One key for every model your team runs in production.",
+      "SUBTITLE": "One key for every model.",
       "PRIMARY": "Get API key",
       "SECONDARY": "Browse Setup Guides",
       "CHAT": "Open Chat",
@@ -248,7 +248,7 @@
       "KEYWORDS": "AI API gateway, multi-protocol LLM router, Claude Code API, Codex API, Cursor custom API, unified AI API, pay-as-you-go LLM API, AI API subscription, OpenAI-compatible gateway, Anthropic Messages API, Gemini API gateway, Wanmo"
     },
     "FAQ": {
-      "TITLE": "Frequently asked questions about {appName}",
+      "TITLE": "FAQ",
       "Q1": "What is {appName}, and how is it different from calling providers directly?",
       "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
@@ -264,7 +264,7 @@
       "Q7": "Are my prompts and code used for training?",
       "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
       "Q8": "How do I stop an agent from overspending?",
-      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
+      "A8": "Give each project or agent its own key with a spend cap and track per-request token logs. If you notice unusual usage, contact {supportEmail}."
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "A unified router—and an instant web chat client.",
-      "SUBTITLE": "Chat, compare, and test every frontier model right in your browser—no setup, no wait.",
-      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
-      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
-      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
-      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "TITLE": "Chat right away, the way you know",
+      "SUBTITLE": "Switch and compare models straight in your browser. Nothing to install.",
+      "PILLAR_CHAT": "Multi-model chat, switch anytime",
+      "PILLAR_AGENT": "Agent mode to plan and deliver files",
+      "PILLAR_IMPORT": "Drag and drop presets or character cards",
+      "PRIVACY": "Chats stay in your browser. Nothing stored on our servers.",
       "CTA": "Playground",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "Get your API key",
-      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_DESC": "Create one key in the dashboard for every model.",
       "STEP1_CTA": "Create a key",
       "STEP2_TITLE": "Point your base URL at {appName}",
-      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP2_DESC": "Replace the base URL in your SDK or client. Keep the rest.",
       "STEP3_TITLE": "Send your first request",
-      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "STEP3_DESC": "Pick a model ID and call it with your existing SDK or cURL.",
       "BASE_URL_LABEL": "Base URL"
     }
   },

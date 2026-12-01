@@ -437,13 +437,36 @@ describe("home section order", () => {
     );
   });
 
-  test("v2.4 §8: the quickstart heading is two lines addressed to developers", () => {
+  test("quickstart separates the heading and subtitle", () => {
     const code = read("code-section.tsx");
-    expect(code).toContain(
-      '<span className="block">{t("HOME.HOW_IT_WORKS.TITLE")}</span>',
+    expect(code).toMatch(
+      /<h2[^>]*>\s*\{t\("HOME\.HOW_IT_WORKS\.TITLE"\)\}\s*<\/h2>/,
     );
     expect(code).toMatch(
-      /<span className="block text-\(--wm-text-secondary\)">\s*\{t\("HOME\.HOW_IT_WORKS\.SUBTITLE"\)\}/,
+      /<p className="text-base text-\(--wm-text-secondary\) md:text-lg">\s*\{t\("HOME\.HOW_IT_WORKS\.SUBTITLE"\)\}/,
+    );
+    expect(code).toContain('className="space-y-3"');
+  });
+
+  test("home headings share a scale and only the workspace surface is removed", () => {
+    for (const file of [
+      "model-gallery-section.tsx",
+      "integration-banner.tsx",
+      "workspace-section.tsx",
+      "code-section.tsx",
+      "faq-section.tsx",
+      "cta-section.tsx",
+    ]) {
+      const heading = read(file).match(/<h2 className="([^"]+)"/)!;
+      expect(heading[1].replace("mb-8 ", "")).toBe(
+        "font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl",
+      );
+    }
+    expect(read("workspace-section.tsx")).toContain(
+      '<section className="relative z-10 py-16 lg:py-24">',
+    );
+    expect(read("faq-section.tsx")).toContain(
+      '<section className="matrix-surface relative z-10 py-16 lg:py-24">',
     );
   });
 

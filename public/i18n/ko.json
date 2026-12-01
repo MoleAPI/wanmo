@@ -52,8 +52,8 @@
       "TAGLINE_COLD": "최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버"
     },
     "GALLERY": {
-      "TITLE": "모델과 실시간 가격",
-      "SUBTITLE": "최신 텍스트 플래그십과 인기 영상·이미지 모델을 지금 결제하는 가격으로 보여 줍니다.",
+      "TITLE": "모델과 실시간 요금",
+      "SUBTITLE": "텍스트, 이미지, 영상 모델. 표시된 가격이 실제 결제 금액입니다.",
       "BROWSE_ALL": "{modelCount}+ 모델 모두 보기",
       "BROWSE_ALL_COLD": "모든 모델 보기",
       "VS_OFFICIAL": "공식가 대비",
@@ -151,13 +151,13 @@
         "TITLE": "캐릭터 채팅 클라이언트",
         "DESCRIPTION": "{appName}을(를) 좋아하는 캐릭터 채팅 클라이언트에 퍼스트파티 리버스 프록시로 연결하세요. 하나의 URL, 하나의 키, 모든 모델."
       },
-      "PICK_TITLE": "쓰던 클라이언트 그대로 연결하세요.",
-      "PICK_DESC": "{appName}은(는) 코딩 에이전트, 캐릭터 채팅 클라이언트, AI 채팅 클라이언트, CLI 도구 전반에서 커스텀 OpenAI 호환 API로 작동합니다."
+      "PICK_TITLE": "익숙한 클라이언트에서 사용",
+      "PICK_DESC": "개발 도구, CLI, 채팅 앱에서 Base URL을 바꾸면 됩니다."
     },
     "HOW_IT_WORKS": {
       "LABEL": "시작하기",
-      "TITLE": "개발자를 위한 빠른 연결:",
-      "SUBTITLE": "가입부터 첫 요청까지.",
+      "TITLE": "세 단계로 API 시작",
+      "SUBTITLE": "키를 만들고 URL을 바꾼 뒤 요청을 보내세요.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "회원가입",
       "STEP1_DESC": "1분도 안 되어 계정을 만드세요. 시작에 신용카드가 필요 없습니다.",
@@ -233,7 +233,7 @@
     "CTA": {
       "TITLE_1": "Ship on",
       "TITLE_2": "{appName}",
-      "SUBTITLE": "One key for every model your team runs in production.",
+      "SUBTITLE": "키 하나로 모든 모델 호출.",
       "PRIMARY": "Get API key",
       "SECONDARY": "통합 둘러보기",
       "CHAT": "채팅 열기",
@@ -248,7 +248,7 @@
       "KEYWORDS": "Janitor AI 프록시, SillyTavern API, AI API, OpenAI 대안, Claude API, GPT API, Gemini API, DeepSeek API, AI 라우터, AI 게이트웨이"
     },
     "FAQ": {
-      "TITLE": "{appName} 자주 묻는 질문",
+      "TITLE": "자주 묻는 질문",
       "Q1": "What is {appName}, and how is it different from calling providers directly?",
       "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
@@ -264,7 +264,7 @@
       "Q7": "Are my prompts and code used for training?",
       "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
       "Q8": "How do I stop an agent from overspending?",
-      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
+      "A8": "프로젝트나 Agent마다 별도 키와 사용 한도를 설정하고 요청별 토큰 기록을 확인하세요. 사용량이 이상하면 {supportEmail}로 연락하세요."
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "모델 라우터이자, 바로 쓰는 웹 채팅 클라이언트입니다.",
-      "SUBTITLE": "브라우저에서 바로 최신 모델을 바꿔 가며 대화하고 비교하고 테스트하세요. 설치도 대기도 없습니다.",
-      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
-      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
-      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
-      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "TITLE": "익숙한 방식으로 바로 대화",
+      "SUBTITLE": "브라우저에서 모델을 바꾸고 결과를 비교하세요. 설치가 필요 없습니다.",
+      "PILLAR_CHAT": "여러 모델과 대화, 언제든 전환",
+      "PILLAR_AGENT": "Agent 모드로 자동 계획 및 파일 전달",
+      "PILLAR_IMPORT": "프리셋과 캐릭터 카드를 끌어다 사용",
+      "PRIVACY": "대화는 브라우저에만 저장됩니다. 서버에는 보관하지 않습니다.",
       "CTA": "온라인 체험",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "Get your API key",
-      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_DESC": "대시보드에서 키 하나를 만들어 모든 모델에 사용하세요.",
       "STEP1_CTA": "Create a key",
       "STEP2_TITLE": "Point your base URL at {appName}",
-      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP2_DESC": "SDK나 클라이언트의 Base URL만 바꾸세요. 나머지 코드는 그대로 둡니다.",
       "STEP3_TITLE": "Send your first request",
-      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "STEP3_DESC": "모델 ID를 골라 기존 SDK나 cURL로 호출하세요.",
       "BASE_URL_LABEL": "Base URL"
     }
   },

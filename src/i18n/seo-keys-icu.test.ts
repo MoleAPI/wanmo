@@ -24,6 +24,13 @@ const SCOPES = [
   "MODEL_SEO.",
   "MODELS.MARKET.",
   "HOME.QUICKSTART.",
+  "HOME.GALLERY.TITLE",
+  "HOME.GALLERY.SUBTITLE",
+  "HOME.WORKSPACE.",
+  "HOME.HOW_IT_WORKS.",
+  "HOME.FAQ.A8",
+  "HOME.FAQ.TITLE",
+  "HOME.CTA.SUBTITLE",
   "HOME.INTEGRATION.PICK_",
   "MODEL_PAGE.META_",
 ];
@@ -50,6 +57,7 @@ describe("SEO / home keys", () => {
             siblingSpec: "b",
             uses: "u",
             appName: "App",
+            supportEmail: "support@example.com",
             count: 2,
             modality: "LLM",
             family: "GPT",
@@ -76,18 +84,20 @@ describe("SEO / home keys", () => {
     });
   }
 
-  test("v2.4 §6/§8 headlines: short client line, quickstart addressed to developers", () => {
+  test("home headlines use the final client and quickstart copy", () => {
     expect(en.get("HOME.INTEGRATION.PICK_TITLE")).toBe(
-      "Works with your clients.",
+      "Works with your clients",
     );
     const home = new Map(leaves(load("en")));
-    expect(home.get("HOME.HOW_IT_WORKS.TITLE")).toBe("For developers:");
+    expect(home.get("HOME.HOW_IT_WORKS.TITLE")).toBe("Start in three steps");
     expect(home.get("HOME.HOW_IT_WORKS.SUBTITLE")).toBe(
-      "from sign-up to your first request.",
+      "Create a key, change one URL, send your first request.",
     );
     const zh = new Map(leaves(load("zh-CN")));
     expect(zh.get("HOME.INTEGRATION.PICK_TITLE")).toBe("兼容你常用的客户端");
-    expect(zh.get("HOME.HOW_IT_WORKS.TITLE")).toBe("给开发者的极速接入：");
-    expect(zh.get("HOME.HOW_IT_WORKS.SUBTITLE")).toBe("从注册到首个请求。");
+    expect(zh.get("HOME.HOW_IT_WORKS.TITLE")).toBe("三步接入 API");
+    expect(zh.get("HOME.HOW_IT_WORKS.SUBTITLE")).toBe(
+      "拿到 Key、改一行地址，直接发请求。",
+    );
   });
 });

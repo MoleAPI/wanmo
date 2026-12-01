@@ -52,8 +52,8 @@
       "TAGLINE_COLD": "Modelos de vanguardia · Protocolos nativos · Modelos oficiales, sin diluir · Failover automático"
     },
     "GALLERY": {
-      "TITLE": "Modelos y precios en vivo",
-      "SUBTITLE": "Modelos de texto insignia y modelos de video e imagen populares, al precio que pagas hoy.",
+      "TITLE": "Modelos y precios en tiempo real",
+      "SUBTITLE": "Modelos de texto, imagen y vídeo. El precio que ves es el que pagas.",
       "BROWSE_ALL": "Ver los {modelCount}+ modelos",
       "BROWSE_ALL_COLD": "Ver todos los modelos",
       "VS_OFFICIAL": "frente al precio oficial",
@@ -151,13 +151,13 @@
         "TITLE": "Clientes de chat de personajes",
         "DESCRIPTION": "Conecta {appName} como proxy inverso de origen en tu cliente de chat de personajes favorito. Una URL, una clave, todos los modelos."
       },
-      "PICK_TITLE": "Funciona con tus clientes.",
-      "PICK_DESC": "{appName} funciona como una API personalizada compatible con OpenAI en agentes de programación, clientes de chat de personajes, clientes de chat de IA y herramientas de CLI."
+      "PICK_TITLE": "Compatible con tus clientes",
+      "PICK_DESC": "Úsalo en herramientas de código, CLI y apps de chat. Cambia la URL base."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Comenzar",
-      "TITLE": "Para desarrolladores:",
-      "SUBTITLE": "del registro a tu primera solicitud.",
+      "TITLE": "Empieza en tres pasos",
+      "SUBTITLE": "Crea una clave, cambia una URL y envía tu primera petición.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Regístrate",
       "STEP1_DESC": "Crea una cuenta en menos de un minuto. No se necesita tarjeta de crédito para empezar.",
@@ -233,7 +233,7 @@
     "CTA": {
       "TITLE_1": "Ship on",
       "TITLE_2": "{appName}",
-      "SUBTITLE": "One key for every model your team runs in production.",
+      "SUBTITLE": "Una clave para todos los modelos.",
       "PRIMARY": "Get API key",
       "SECONDARY": "Explorar integraciones",
       "CHAT": "Abrir chat",
@@ -248,7 +248,7 @@
       "KEYWORDS": "proxy Janitor AI, API SillyTavern, API de IA, alternativa a OpenAI, API de Claude, API de GPT, API de Gemini, API de DeepSeek, router de IA, gateway de IA"
     },
     "FAQ": {
-      "TITLE": "Preguntas frecuentes sobre {appName}",
+      "TITLE": "Preguntas frecuentes",
       "Q1": "What is {appName}, and how is it different from calling providers directly?",
       "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
@@ -264,7 +264,7 @@
       "Q7": "Are my prompts and code used for training?",
       "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
       "Q8": "How do I stop an agent from overspending?",
-      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
+      "A8": "Crea una clave por proyecto o agente con límite de gasto y consulta los registros de tokens por petición. Si detectas un uso inusual, contacta con {supportEmail}."
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "Un router de modelos y, a la vez, un cliente de chat web listo para usar.",
-      "SUBTITLE": "Chatea, compara y prueba cada modelo de frontera en tu navegador, sin instalar nada y sin esperas.",
-      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
-      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
-      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
-      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "TITLE": "Chatea al momento, como siempre",
+      "SUBTITLE": "Cambia de modelo y compara resultados en el navegador. Sin instalar nada.",
+      "PILLAR_CHAT": "Chat con varios modelos, cambia cuando quieras",
+      "PILLAR_AGENT": "Modo Agent para planificar y entregar archivos",
+      "PILLAR_IMPORT": "Arrastra preajustes o fichas de personaje para usarlos",
+      "PRIVACY": "Los chats quedan en tu navegador. No los guardamos en nuestros servidores.",
       "CTA": "Probar en línea",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "Get your API key",
-      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_DESC": "Crea una clave en el panel para todos los modelos.",
       "STEP1_CTA": "Create a key",
       "STEP2_TITLE": "Point your base URL at {appName}",
-      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP2_DESC": "Sustituye la URL base de tu SDK o cliente. Conserva el resto del código.",
       "STEP3_TITLE": "Send your first request",
-      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "STEP3_DESC": "Elige un ID de modelo y úsalo con tu SDK actual o cURL.",
       "BASE_URL_LABEL": "Base URL"
     }
   },

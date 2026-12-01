@@ -12,7 +12,7 @@ export async function CtaSection() {
     <section className="matrix-rule relative z-10 py-16 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-5 text-center lg:px-10">
         <div className="border-border bg-card space-y-6 rounded-lg border px-5 py-12 sm:px-10 lg:py-16">
-          <h2 className="font-display text-foreground text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
             {t("HOME.CTA.TITLE_1", APP_VALUES)}{" "}
             <span className="matrix-accent">
               {t("HOME.CTA.TITLE_2", APP_VALUES)}

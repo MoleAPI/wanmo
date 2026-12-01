@@ -53,7 +53,7 @@
     },
     "GALLERY": {
       "TITLE": "模型與即時價格",
-      "SUBTITLE": "前沿文字旗艦與熱門影片、圖像模型同屏展示，價格即目前實付單價。",
+      "SUBTITLE": "文字、圖像、影片模型明碼標價，看到的就是實付價格。",
       "BROWSE_ALL": "瀏覽全部 {modelCount}+ 模型",
       "BROWSE_ALL_COLD": "瀏覽全部模型",
       "VS_OFFICIAL": "對比官方價",
@@ -152,7 +152,7 @@
         "DESCRIPTION": "在你喜愛的角色聊天用戶端中，將 {appName} 連接為第一方反向代理。一個 URL，一把金鑰，所有模型。"
       },
       "PICK_TITLE": "相容你常用的用戶端",
-      "PICK_DESC": "{appName} 可作為自訂的 OpenAI 相容 API，在程式設計代理、角色聊天用戶端、AI 聊天用戶端與 CLI 工具之間通用。"
+      "PICK_DESC": "直接填入程式開發工具、CLI 和聊天用戶端，換掉 Base URL 就能用。"
     },
     "PRICING": {
       "LABEL": "價格"
@@ -211,7 +211,7 @@
     "CTA": {
       "TITLE_1": "用 {appName}",
       "TITLE_2": "上線",
-      "SUBTITLE": "一把 Key，涵蓋團隊生產環境的全部模型。",
+      "SUBTITLE": "一把 Key，呼叫全站模型。",
       "PRIMARY": "取得 API Key",
       "SECONDARY": "查看整合",
       "CHAT": "開啟聊天",
@@ -227,8 +227,8 @@
     },
     "HOW_IT_WORKS": {
       "LABEL": "開始使用",
-      "TITLE": "給開發者的極速接入：",
-      "SUBTITLE": "從註冊到第一個請求。",
+      "TITLE": "三步串接 API",
+      "SUBTITLE": "取得 Key、改一行網址，直接傳送請求。",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "註冊帳號",
       "STEP1_DESC": "一分鐘內完成註冊，開始時無需信用卡。",
@@ -248,7 +248,7 @@
       "API_KEY_COMPATIBLE": "完全相容 OpenAI"
     },
     "FAQ": {
-      "TITLE": "關於 {appName} 的常見問題",
+      "TITLE": "常見問題",
       "Q1": "{appName} 是什麼？和直接呼叫廠商 API 有什麼區別？",
       "A1": "{appName} 是一個模型閘道，用一把 API Key 和一份餘額接入 OpenAI、Anthropic、Gemini 等模型。原生協定、依模型自動切換上游、單 Key 預算上限，無需分別維護各家帳號。",
       "Q2": "如何接入 Claude Code、Codex 或 Cursor？",
@@ -264,7 +264,7 @@
       "Q7": "我的提示詞和程式碼會被用於訓練嗎？",
       "A7": "{appName} 絕不使用或出售你的提示詞、程式碼與補全內容。目錄逐一標註各上游的資料政策，並支援事前同意與攔截可能訓練的上游。",
       "Q8": "如何防止 Agent 超額消費？",
-      "A8": "為每個專案或 Agent 簽發獨立 Key 並設定預算上限，隨時查看按請求的 Token 明細。退款條款見退款政策（/refund），或聯絡 {supportEmail}。"
+      "A8": "為每個專案或 Agent 建立獨立 Key 並設定額度上限，隨時查看逐筆 Token 明細；若有異常用量，請聯絡 {supportEmail}。"
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "不只是模型路由，也是開箱即用的線上聊天用戶端。",
-      "SUBTITLE": "打開瀏覽器就能切換全球前沿模型對話、比較與除錯——不需本機安裝，不必等待。",
-      "PILLAR_CHAT": "多模型對話 · 對話中隨時切換",
-      "PILLAR_AGENT": "Agent 模式 · 規劃、檢索、執行、交付檔案",
-      "PILLAR_IMPORT": "預設與角色卡 · 拖入即匯入",
-      "PRIVACY": "對話僅保存在你的瀏覽器，伺服器不留副本。",
+      "TITLE": "用你熟悉的方式，開啟即聊",
+      "SUBTITLE": "直接在瀏覽器切換模型對話、比較結果，不用安裝用戶端。",
+      "PILLAR_CHAT": "多模型對話，隨時切換",
+      "PILLAR_AGENT": "Agent 模式，自動規劃並交付檔案",
+      "PILLAR_IMPORT": "預設與角色卡，拖入即用",
+      "PRIVACY": "對話只存於本機瀏覽器，伺服器不留存。",
       "CTA": "線上體驗",
       "CTA_IMPORT": "匯入預設或角色卡",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "取得 API 金鑰",
-      "STEP1_DESC": "免費註冊，在控制台建立金鑰。一組 {appName} 金鑰即可呼叫全部模型。",
+      "STEP1_DESC": "在控制台建立一把 Key，全站模型通用。",
       "STEP1_CTA": "建立金鑰",
       "STEP2_TITLE": "把 Base URL 指向 {appName}",
-      "STEP2_DESC": "在 SDK、CLI 或用戶端中替換 Base URL，程式碼其餘部分無需修改。",
+      "STEP2_DESC": "替換 SDK 或用戶端的 Base URL，業務程式碼不動。",
       "STEP3_TITLE": "送出第一個請求",
-      "STEP3_DESC": "使用任何 OpenAI 或 Anthropic SDK、Claude Code、Codex 或 cURL，從模型目錄中選一個模型 ID 即可。",
+      "STEP3_DESC": "選個模型 ID，用現有 SDK 或 cURL 直接呼叫。",
       "BASE_URL_LABEL": "Base URL"
     }
   },

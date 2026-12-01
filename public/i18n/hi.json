@@ -52,8 +52,8 @@
       "TAGLINE_COLD": "अग्रणी मॉडल · नेटिव प्रोटोकॉल · आधिकारिक मॉडल, बिना मिलावट · स्वचालित फ़ेलओवर"
     },
     "GALLERY": {
-      "TITLE": "मॉडल और लाइव कीमतें",
-      "SUBTITLE": "अग्रणी टेक्स्ट मॉडल और लोकप्रिय वीडियो व इमेज मॉडल, आज की असल कीमत पर।",
+      "TITLE": "मॉडल और मौजूदा कीमतें",
+      "SUBTITLE": "टेक्स्ट, इमेज और वीडियो मॉडल। जो कीमत दिखती है, वही चुकाते हैं।",
       "BROWSE_ALL": "सभी {modelCount}+ मॉडल देखें",
       "BROWSE_ALL_COLD": "सभी मॉडल देखें",
       "VS_OFFICIAL": "आधिकारिक मूल्य की तुलना में",
@@ -151,13 +151,13 @@
         "TITLE": "कैरेक्टर चैट क्लाइंट",
         "DESCRIPTION": "अपने पसंदीदा कैरेक्टर चैट क्लाइंट में {appName} को फर्स्ट-पार्टी रिवर्स प्रॉक्सी के रूप में जोड़ें। एक URL, एक कुंजी, हर मॉडल।"
       },
-      "PICK_TITLE": "आपके क्लाइंट के साथ काम करता है।",
-      "PICK_DESC": "{appName} कोडिंग एजेंट, कैरेक्टर चैट क्लाइंट, AI चैट क्लाइंट और CLI टूल में एक कस्टम OpenAI-संगत API के रूप में काम करता है।"
+      "PICK_TITLE": "आपके पसंदीदा क्लाइंट के साथ काम करता है",
+      "PICK_DESC": "कोडिंग टूल, CLI और चैट ऐप में इस्तेमाल करें। बेस URL बदलें।"
     },
     "HOW_IT_WORKS": {
       "LABEL": "शुरू करें",
-      "TITLE": "डेवलपर्स के लिए:",
-      "SUBTITLE": "साइन-अप से पहले अनुरोध तक।",
+      "TITLE": "तीन चरणों में शुरू करें",
+      "SUBTITLE": "की बनाएँ, एक URL बदलें और पहला अनुरोध भेजें।",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "साइन अप करें",
       "STEP1_DESC": "एक मिनट से कम में अकाउंट बनाएं। शुरू करने के लिए क्रेडिट कार्ड की जरूरत नहीं।",
@@ -233,7 +233,7 @@
     "CTA": {
       "TITLE_1": "Ship on",
       "TITLE_2": "{appName}",
-      "SUBTITLE": "One key for every model your team runs in production.",
+      "SUBTITLE": "सभी मॉडल के लिए एक की।",
       "PRIMARY": "Get API key",
       "SECONDARY": "एकीकरण ब्राउज़ करें",
       "CHAT": "चैट खोलें",
@@ -248,7 +248,7 @@
       "KEYWORDS": "Janitor AI प्रॉक्सी, SillyTavern API, AI API, OpenAI विकल्प, Claude API, GPT API, Gemini API, DeepSeek API, AI राउटर, AI गेटवे"
     },
     "FAQ": {
-      "TITLE": "{appName} के बारे में अक्सर पूछे जाने वाले सवाल",
+      "TITLE": "अक्सर पूछे जाने वाले सवाल",
       "Q1": "What is {appName}, and how is it different from calling providers directly?",
       "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
@@ -264,7 +264,7 @@
       "Q7": "Are my prompts and code used for training?",
       "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
       "Q8": "How do I stop an agent from overspending?",
-      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
+      "A8": "हर प्रोजेक्ट या एजेंट के लिए खर्च सीमा वाली अलग की बनाएँ और हर अनुरोध का टोकन रिकॉर्ड देखें। असामान्य उपयोग दिखे तो {supportEmail} से संपर्क करें।"
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "मॉडल राउटर भी, और तुरंत चलने वाला वेब चैट क्लाइंट भी।",
-      "SUBTITLE": "हर अग्रणी मॉडल से ब्राउज़र में ही चैट करें, तुलना करें और परखें, बिना इंस्टॉल और बिना इंतज़ार।",
-      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
-      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
-      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
-      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "TITLE": "अपने परिचित तरीके से तुरंत चैट करें",
+      "SUBTITLE": "ब्राउज़र में मॉडल बदलें और नतीजे तुलना करें। कुछ इंस्टॉल नहीं करना।",
+      "PILLAR_CHAT": "कई मॉडल से चैट, कभी भी बदलें",
+      "PILLAR_AGENT": "योजना बनाने और फ़ाइलें देने के लिए Agent मोड",
+      "PILLAR_IMPORT": "प्रीसेट या कैरेक्टर कार्ड खींचकर इस्तेमाल करें",
+      "PRIVACY": "चैट केवल आपके ब्राउज़र में रहती है। हमारे सर्वर पर सेव नहीं होती।",
       "CTA": "ऑनलाइन आज़माएँ",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "Get your API key",
-      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_DESC": "डैशबोर्ड में सभी मॉडल के लिए एक की बनाएँ।",
       "STEP1_CTA": "Create a key",
       "STEP2_TITLE": "Point your base URL at {appName}",
-      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP2_DESC": "SDK या क्लाइंट में बेस URL बदलें। बाकी कोड वैसा ही रखें।",
       "STEP3_TITLE": "Send your first request",
-      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "STEP3_DESC": "मॉडल ID चुनें और अपने मौजूदा SDK या cURL से कॉल करें।",
       "BASE_URL_LABEL": "Base URL"
     }
   },

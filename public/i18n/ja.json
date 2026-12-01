@@ -52,8 +52,8 @@
       "TAGLINE_COLD": "最先端モデル · ネイティブプロトコル · 公式モデルを混ぜものなしで · 自動フェイルオーバー"
     },
     "GALLERY": {
-      "TITLE": "モデルと最新価格",
-      "SUBTITLE": "最先端テキストモデルと人気の動画・画像モデルを、今の実際の料金で。",
+      "TITLE": "モデルとリアルタイム料金",
+      "SUBTITLE": "テキスト・画像・動画モデル。表示価格がそのまま支払額です。",
       "BROWSE_ALL": "{modelCount}+ のモデルをすべて見る",
       "BROWSE_ALL_COLD": "すべてのモデルを見る",
       "VS_OFFICIAL": "公式価格比",
@@ -151,8 +151,8 @@
         "TITLE": "キャラクターチャットクライアント",
         "DESCRIPTION": "{appName} をお気に入りのキャラクターチャットクライアントにファーストパーティのリバースプロキシとして接続。1つのURL、1つのキー、すべてのモデル。"
       },
-      "PICK_TITLE": "いつものクライアントでそのまま使えます。",
-      "PICK_DESC": "{appName} は、コーディングエージェント、キャラクターチャットクライアント、AIチャットクライアント、CLIツールにまたがって、カスタムのOpenAI互換APIとして動作します。"
+      "PICK_TITLE": "いつものクライアントで使える",
+      "PICK_DESC": "開発ツール、CLI、チャットアプリの Base URL を差し替えて使えます。"
     },
     "PRICING": {
       "LABEL": "料金"
@@ -211,7 +211,7 @@
     "CTA": {
       "TITLE_1": "Ship on",
       "TITLE_2": "{appName}",
-      "SUBTITLE": "One key for every model your team runs in production.",
+      "SUBTITLE": "1つのキーですべてのモデルを。",
       "PRIMARY": "Get API key",
       "SECONDARY": "連携を見る",
       "CHAT": "チャットを開く",
@@ -227,8 +227,8 @@
     },
     "HOW_IT_WORKS": {
       "LABEL": "はじめに",
-      "TITLE": "開発者向けクイック接続：",
-      "SUBTITLE": "登録から最初のリクエストまで。",
+      "TITLE": "3 ステップで API を使う",
+      "SUBTITLE": "キーを作成し、URL を変更してリクエストを送信。",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "サインアップ",
       "STEP1_DESC": "1分以内にアカウント作成。クレジットカードは不要です。",
@@ -248,7 +248,7 @@
       "API_KEY_COMPATIBLE": "OpenAI と完全互換"
     },
     "FAQ": {
-      "TITLE": "{appName} についてよくある質問",
+      "TITLE": "よくある質問",
       "Q1": "What is {appName}, and how is it different from calling providers directly?",
       "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
@@ -264,7 +264,7 @@
       "Q7": "Are my prompts and code used for training?",
       "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
       "Q8": "How do I stop an agent from overspending?",
-      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
+      "A8": "プロジェクトや Agent ごとにキーと利用上限を設定し、リクエスト別のトークン記録を確認できます。異常な利用量に気づいたら {supportEmail} へご連絡ください。"
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "モデルルーターであり、すぐ使えるWebチャットクライアントでもあります。",
-      "SUBTITLE": "ブラウザを開くだけで、世界の最先端モデルを切り替えて会話・比較・検証。インストールも待ち時間も不要です。",
-      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
-      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
-      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
-      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "TITLE": "慣れた操作ですぐチャット",
+      "SUBTITLE": "ブラウザでモデルを切り替えて結果を比較。インストール不要。",
+      "PILLAR_CHAT": "複数モデルで対話、いつでも切り替え",
+      "PILLAR_AGENT": "Agent モードで自動計画とファイル作成",
+      "PILLAR_IMPORT": "プリセットやキャラクターカードをドラッグして使用",
+      "PRIVACY": "対話はブラウザ内にのみ保存。サーバーには保存しません。",
       "CTA": "オンラインで試す",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "Get your API key",
-      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_DESC": "管理画面でキーを1つ作成。全モデルに使えます。",
       "STEP1_CTA": "Create a key",
       "STEP2_TITLE": "Point your base URL at {appName}",
-      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP2_DESC": "SDK やクライアントの Base URL を変更。他のコードはそのまま。",
       "STEP3_TITLE": "Send your first request",
-      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "STEP3_DESC": "モデル ID を選び、既存の SDK や cURL で呼び出します。",
       "BASE_URL_LABEL": "Base URL"
     }
   },

@@ -53,7 +53,7 @@
     },
     "GALLERY": {
       "TITLE": "Modeller ve güncel fiyatlar",
-      "SUBTITLE": "Öncü metin modelleri ve popüler video ile görsel modelleri, bugün ödediğin fiyatla.",
+      "SUBTITLE": "Metin, görsel ve video modelleri. Gördüğünüz fiyat, ödediğiniz fiyattır.",
       "BROWSE_ALL": "{modelCount}+ modelin tümüne göz atın",
       "BROWSE_ALL_COLD": "Tüm modellere göz atın",
       "VS_OFFICIAL": "resmî fiyata göre",
@@ -151,13 +151,13 @@
         "TITLE": "Karakter sohbet istemcileri",
         "DESCRIPTION": "{appName}'i favori karakter sohbet istemcinize birinci taraf ters proxy olarak bağlayın. Tek URL, tek anahtar, tüm modeller."
       },
-      "PICK_TITLE": "Kullandığın istemcilerle çalışır.",
-      "PICK_DESC": "{appName}, kodlama ajanları, karakter sohbet istemcileri, yapay zeka sohbet istemcileri ve CLI araçları arasında özel OpenAI uyumlu bir API olarak çalışır."
+      "PICK_TITLE": "Kullandığınız istemcilerle çalışır",
+      "PICK_DESC": "Kod araçlarında, CLI ve sohbet uygulamalarında kullanın. Temel URL’yi değiştirin."
     },
     "HOW_IT_WORKS": {
       "LABEL": "Başla",
-      "TITLE": "Geliştiriciler için:",
-      "SUBTITLE": "kayıttan ilk isteğine.",
+      "TITLE": "Üç adımda başlayın",
+      "SUBTITLE": "Anahtar oluşturun, bir URL değiştirin ve ilk isteğinizi gönderin.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Kaydol",
       "STEP1_DESC": "Bir dakikadan kısa sürede hesap oluşturun. Başlamak için kredi kartı gerekmez.",
@@ -233,7 +233,7 @@
     "CTA": {
       "TITLE_1": "Ship on",
       "TITLE_2": "{appName}",
-      "SUBTITLE": "One key for every model your team runs in production.",
+      "SUBTITLE": "Tüm modeller için tek anahtar.",
       "PRIMARY": "Get API key",
       "SECONDARY": "Entegrasyonlara Göz At",
       "CHAT": "Sohbeti aç",
@@ -248,7 +248,7 @@
       "KEYWORDS": "Janitor AI proxy, SillyTavern API, yapay zeka API, OpenAI alternatifi, Claude API, GPT API, Gemini API, DeepSeek API, yapay zeka yönlendirici"
     },
     "FAQ": {
-      "TITLE": "{appName} hakkında sık sorulan sorular",
+      "TITLE": "Sık sorulan sorular",
       "Q1": "What is {appName}, and how is it different from calling providers directly?",
       "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
@@ -264,7 +264,7 @@
       "Q7": "Are my prompts and code used for training?",
       "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
       "Q8": "How do I stop an agent from overspending?",
-      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
+      "A8": "Her proje veya ajan için harcama limitli ayrı anahtar oluşturun ve istek başına token kayıtlarını izleyin. Olağandışı kullanımda {supportEmail} ile iletişime geçin."
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "Hem model yönlendirici hem de hazır bir web sohbet istemcisi.",
-      "SUBTITLE": "Öncü modellerle tarayıcında sohbet et, karşılaştır ve test et; kurulum yok, bekleme yok.",
-      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
-      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
-      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
-      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "TITLE": "Bildiğiniz şekilde hemen sohbet edin",
+      "SUBTITLE": "Tarayıcıda model değiştirin ve sonuçları karşılaştırın. Kurulum gerekmez.",
+      "PILLAR_CHAT": "Birden fazla modelle sohbet, istediğiniz an geçiş",
+      "PILLAR_AGENT": "Planlama ve dosya üretimi için Agent modu",
+      "PILLAR_IMPORT": "Hazır ayarları veya karakter kartlarını sürükleyip bırakın",
+      "PRIVACY": "Sohbetler tarayıcınızda kalır. Sunucularımızda saklanmaz.",
       "CTA": "Çevrimiçi dene",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "Get your API key",
-      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_DESC": "Tüm modeller için panelden tek anahtar oluşturun.",
       "STEP1_CTA": "Create a key",
       "STEP2_TITLE": "Point your base URL at {appName}",
-      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP2_DESC": "SDK veya istemcinizde temel URL’yi değiştirin. Diğer kodlar aynı kalır.",
       "STEP3_TITLE": "Send your first request",
-      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "STEP3_DESC": "Model ID’sini seçip mevcut SDK veya cURL ile çağırın.",
       "BASE_URL_LABEL": "Base URL"
     }
   },

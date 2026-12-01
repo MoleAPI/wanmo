@@ -53,7 +53,7 @@
     },
     "GALLERY": {
       "TITLE": "Mô hình và giá trực tiếp",
-      "SUBTITLE": "Các mô hình văn bản hàng đầu cùng mô hình video và hình ảnh phổ biến, theo giá bạn trả hôm nay.",
+      "SUBTITLE": "Mô hình văn bản, hình ảnh và video. Giá hiển thị là giá bạn trả.",
       "BROWSE_ALL": "Xem tất cả {modelCount}+ mô hình",
       "BROWSE_ALL_COLD": "Xem tất cả mô hình",
       "VS_OFFICIAL": "so với giá chính hãng",
@@ -151,8 +151,8 @@
         "TITLE": "Ứng dụng chat nhân vật",
         "DESCRIPTION": "Kết nối {appName} làm reverse proxy bên thứ nhất trong ứng dụng chat nhân vật yêu thích của bạn. Một URL, một khóa, mọi mô hình."
       },
-      "PICK_TITLE": "Dùng được với ứng dụng của bạn.",
-      "PICK_DESC": "{appName} hoạt động như một API tùy chỉnh tương thích OpenAI trên các tác nhân lập trình, ứng dụng chat nhân vật, ứng dụng chat AI và công cụ CLI."
+      "PICK_TITLE": "Dùng với ứng dụng quen thuộc",
+      "PICK_DESC": "Dùng trong công cụ lập trình, CLI và ứng dụng chat. Đổi URL cơ sở là được."
     },
     "PRICING": {
       "LABEL": "Bảng giá"
@@ -211,7 +211,7 @@
     "CTA": {
       "TITLE_1": "Ship on",
       "TITLE_2": "{appName}",
-      "SUBTITLE": "One key for every model your team runs in production.",
+      "SUBTITLE": "Một khóa cho mọi mô hình.",
       "PRIMARY": "Get API key",
       "SECONDARY": "Tích hợp",
       "CHAT": "Mở trò chuyện",
@@ -227,8 +227,8 @@
     },
     "HOW_IT_WORKS": {
       "LABEL": "Bắt đầu",
-      "TITLE": "Dành cho nhà phát triển:",
-      "SUBTITLE": "từ đăng ký đến yêu cầu đầu tiên.",
+      "TITLE": "Bắt đầu qua ba bước",
+      "SUBTITLE": "Tạo khóa, đổi một URL rồi gửi yêu cầu đầu tiên.",
       "STEP1_NUM": "1",
       "STEP1_TITLE": "Đăng ký",
       "STEP1_DESC": "Tạo tài khoản trong chưa tới một phút. Không cần thẻ để bắt đầu.",
@@ -248,7 +248,7 @@
       "API_KEY_COMPATIBLE": "Tương thích hoàn toàn với OpenAI"
     },
     "FAQ": {
-      "TITLE": "Câu hỏi thường gặp về {appName}",
+      "TITLE": "Câu hỏi thường gặp",
       "Q1": "What is {appName}, and how is it different from calling providers directly?",
       "A1": "{appName} is a model gateway that puts OpenAI, Anthropic, Gemini and more behind one API key and one balance. You get native protocols, per-model failover and per-key spend caps without managing separate vendor accounts.",
       "Q2": "How do I connect Claude Code, Codex or Cursor?",
@@ -264,7 +264,7 @@
       "Q7": "Are my prompts and code used for training?",
       "A7": "{appName} never trains on or sells your prompts, code or completions. Each upstream's own data policy is labelled in the catalog, and you can require consent or block training-enabled upstreams.",
       "Q8": "How do I stop an agent from overspending?",
-      "A8": "Give each project or agent its own key with a hard spend cap and watch per-request token logs. Refund terms live in the Refund Policy (/refund), or contact {supportEmail}."
+      "A8": "Tạo khóa riêng có giới hạn chi tiêu cho từng dự án hoặc agent và xem nhật ký token theo yêu cầu. Nếu thấy mức dùng bất thường, liên hệ {supportEmail}."
     },
     "TERMINAL": {
       "FAILOVER_READY": "CIRCUIT BREAKER ARMED",
@@ -300,24 +300,24 @@
       "VIEW_ALL": "All 30+ setup guides"
     },
     "WORKSPACE": {
-      "TITLE": "Vừa là bộ định tuyến mô hình, vừa là ứng dụng chat web dùng ngay.",
-      "SUBTITLE": "Trò chuyện, so sánh và thử mọi mô hình hàng đầu ngay trong trình duyệt, không cài đặt, không chờ đợi.",
-      "PILLAR_CHAT": "Multi-model chat · switch mid-thread",
-      "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
-      "PILLAR_IMPORT": "Presets & character cards · import in one drop",
-      "PRIVACY": "Conversations stay in your browser. No server copy.",
+      "TITLE": "Mở lên là chat theo cách quen thuộc",
+      "SUBTITLE": "Đổi mô hình và so sánh kết quả ngay trong trình duyệt. Không cần cài đặt.",
+      "PILLAR_CHAT": "Chat với nhiều mô hình, đổi bất cứ lúc nào",
+      "PILLAR_AGENT": "Chế độ Agent tự lập kế hoạch và tạo tệp",
+      "PILLAR_IMPORT": "Kéo thả cấu hình sẵn hoặc thẻ nhân vật để dùng",
+      "PRIVACY": "Hội thoại chỉ lưu trong trình duyệt. Máy chủ không lưu lại.",
       "CTA": "Dùng thử trực tuyến",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
     "QUICKSTART": {
       "STEP1_TITLE": "Get your API key",
-      "STEP1_DESC": "Sign up free and create a key in the dashboard. One {appName} key works across the whole catalog.",
+      "STEP1_DESC": "Tạo một khóa trong bảng điều khiển để dùng mọi mô hình.",
       "STEP1_CTA": "Create a key",
       "STEP2_TITLE": "Point your base URL at {appName}",
-      "STEP2_DESC": "Swap the base URL in your SDK, CLI or client. Nothing else in your code changes.",
+      "STEP2_DESC": "Thay URL cơ sở trong SDK hoặc ứng dụng. Giữ nguyên mã còn lại.",
       "STEP3_TITLE": "Send your first request",
-      "STEP3_DESC": "Use any OpenAI or Anthropic SDK, Claude Code, Codex or plain cURL, and pick a model ID from the catalog.",
+      "STEP3_DESC": "Chọn ID mô hình rồi gọi bằng SDK hiện có hoặc cURL.",
       "BASE_URL_LABEL": "Base URL"
     }
   },
