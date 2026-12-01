@@ -21,6 +21,7 @@ import {
   type RemoteServer,
   type ToolPermission,
 } from "./extensions-store";
+import { registryRemoteUrl } from "./mcp-registry-import";
 import { syncRemoteTools } from "./mcp-client";
 import { MCP_SERVERS } from "@/lib/ecosystem/mcp-registry";
 import { SKILLS, skillLocale } from "@/lib/ecosystem/skills-registry";
@@ -55,26 +56,6 @@ function Permission({
       <option value="disabled">{t("CHAT.EXTENSIONS.DISABLED")}</option>
     </select>
   );
-}
-
-export function registryRemoteUrl(code: string): string | null {
-  try {
-    const config = JSON.parse(code);
-    const rows = Object.values(config.mcpServers ?? {}) as {
-      url?: unknown;
-      command?: unknown;
-    }[];
-    const remote = rows.find(
-      (row) =>
-        !row.command &&
-        typeof row.url === "string" &&
-        row.url.startsWith("https://") &&
-        !/[<>{}]/.test(row.url),
-    );
-    return typeof remote?.url === "string" ? remote.url : null;
-  } catch {
-    return null;
-  }
 }
 
 export function ExtensionsPanel() {
@@ -353,8 +334,20 @@ export function ExtensionsPanel() {
                     className="min-h-9 border p-2 text-left text-xs disabled:opacity-60"
                     onClick={() => {
                       if (remoteUrl) {
-                        setName(entry.title);
-                        setUrl(remoteUrl);
+                        set((current) => ({
+                          ...current,
+                          servers: [
+                            ...current.servers,
+                            {
+                              id: crypto.randomUUID().slice(0, 8),
+                              name: entry.title,
+                              url: remoteUrl,
+                              headers: {},
+                              enabled: true,
+                              tools: [],
+                            },
+                          ],
+                        }));
                       }
                     }}
                   >

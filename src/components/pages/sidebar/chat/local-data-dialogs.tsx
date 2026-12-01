@@ -32,10 +32,12 @@ export function LocalDataDialogs() {
   return (
     <>
       <Dialog open={privacy} onOpenChange={setPrivacy}>
-        <DialogContent className="border-border max-h-[90dvh] overflow-y-auto rounded-none border sm:max-w-lg">
+        <DialogContent
+          aria-describedby={undefined}
+          className="border-border max-h-[90dvh] overflow-y-auto rounded-none border sm:max-w-lg"
+        >
           <DialogHeader>
             <DialogTitle>{t("CHAT.DATA.PRIVACY_TITLE")}</DialogTitle>
-            <DialogDescription>{t("CHAT.DATA.PRIVACY_BODY")}</DialogDescription>
           </DialogHeader>
           <ol className="space-y-4">
             {(["database", "download", "lock"] as const).map((icon, index) => (

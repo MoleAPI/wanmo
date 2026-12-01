@@ -29,6 +29,7 @@ def _uno_save_figures(save):
 const WORKER = `
 importScripts("${PYODIDE_BASE}pyodide.js");
 let py = null;
+let workspaceRestored = false;
 let out = [];
 let err = [];
 const MAX_TEXT = 6000;
@@ -37,7 +38,8 @@ function walk(dir, acc) {
   for (const name of py.FS.readdir(dir)) {
     if (name === "." || name === "..") continue;
     const path = dir + "/" + name;
-    const st = py.FS.stat(path);
+    const st = py.FS.lstat(path);
+    if (py.FS.isLink(st.mode)) continue;
     if (py.FS.isDir(st.mode)) walk(path, acc);
     else acc.set(path, st.mtime + ":" + st.size);
   }
@@ -58,6 +60,7 @@ self.onmessage = async (e) => {
       py.FS.mkdirTree(file.name.slice(0, file.name.lastIndexOf("/")));
       py.FS.writeFile(file.name, file.bytes);
     }
+    workspaceRestored = true;
     const quiet = { messageCallback: () => {}, errorCallback: (m) => err.push(m) };
     await py.loadPackagesFromImports(job.code, quiet);
     if (job.packages.length > 0) await py.loadPackage(job.packages, quiet);
@@ -85,7 +88,7 @@ self.onmessage = async (e) => {
     self.postMessage({ type: "done", id: job.id, ok: true, workspace, stdout: clip(out.join("\\n")), stderr: clip(err.join("\\n")), result: repr ? clip(repr) : null, files }, transfer);
   } catch (ex) {
     const msg = String(ex && ex.message || ex);
-    const workspace = py ? [...walk("/work", new Map()).keys()].map((name) => ({ name, bytes: py.FS.readFile(name) })) : [];
+    const workspace = workspaceRestored ? [...walk("/work", new Map()).keys()].map((name) => ({ name, bytes: py.FS.readFile(name) })) : undefined;
     self.postMessage({ type: "done", id: job.id, ok: false, workspace, stdout: clip(out.join("\\n")), stderr: clip(err.join("\\n")), error: clip(msg) });
   }
 };

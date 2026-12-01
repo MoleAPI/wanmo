@@ -31,8 +31,38 @@ export const mcpProxyBody = t.Object(
   { additionalProperties: false },
 );
 
+export function mcpRequestError(code: unknown, pathname: string) {
+  if (
+    pathname.endsWith("/chat/tools/mcp-proxy") &&
+    (code === "VALIDATION" || code === "PARSE")
+  )
+    return Response.json({ error: "invalid_request" }, { status: 400 });
+}
+
 type ProxyInput = typeof mcpProxyBody.static;
 const allowedHeaders = new Set(["authorization", "x-api-key"]);
+
+function sseMessage(raw: string, id: string | number | undefined): unknown {
+  for (const event of raw.replaceAll("\r\n", "\n").split("\n\n")) {
+    const data = event
+      .split("\n")
+      .filter((line) => line.startsWith("data:"))
+      .map((line) => line.slice(5).trimStart())
+      .join("\n");
+    if (!data) continue;
+    try {
+      const message = JSON.parse(data);
+      if (
+        message?.jsonrpc === "2.0" &&
+        message.id === id &&
+        ("result" in message || "error" in message)
+      )
+        return message;
+    } catch {
+      /* An incomplete event may finish in the next chunk. */
+    }
+  }
+}
 
 export async function mcpProxy(
   userId: number | null,
@@ -42,7 +72,8 @@ export async function mcpProxy(
   // Errors deliberately contain categories only: upstream bodies and exceptions may hold credentials.
   const fail = (error: string, status: number) =>
     Response.json({ error }, { status });
-  if (userId === null || userId === GUEST_USER_ID) return fail("unauthorized", 401);
+  if (userId === null || userId === GUEST_USER_ID)
+    return fail("unauthorized", 401);
   try {
     const url = new URL(body.url);
     if (url.protocol !== "https:" || url.username || url.password)
@@ -65,6 +96,8 @@ export async function mcpProxy(
       headers,
       body: encoded,
       maxBytes: 1024 * 1024,
+      stopWhen: (buffer) =>
+        sseMessage(buffer.toString("utf8"), body.message.id) !== undefined,
     });
     if (result.status >= 400)
       return fail(result.status < 500 ? "upstream_4xx" : "upstream_5xx", 502);
@@ -76,25 +109,16 @@ export async function mcpProxy(
     const raw = result.buffer.toString("utf8");
     let message: unknown;
     if (result.contentType?.startsWith("text/event-stream")) {
-      const events = raw.replaceAll("\r\n", "\n").split("\n\n");
-      for (const event of events) {
-        const data = event
-          .split("\n")
-          .filter((line) => line.startsWith("data:"))
-          .map((line) => line.slice(5).trimStart())
-          .join("\n");
-        if (!data) continue;
-        const candidate = JSON.parse(data);
-        if (candidate.jsonrpc === "2.0" && candidate.id === body.message.id)
-          message = candidate;
-      }
+      message = sseMessage(raw, body.message.id);
     } else if (result.contentType?.startsWith("application/json"))
       message = JSON.parse(raw);
     if (
       !message ||
       typeof message !== "object" ||
       !("jsonrpc" in message) ||
-      message.jsonrpc !== "2.0"
+      message.jsonrpc !== "2.0" ||
+      !("id" in message) ||
+      message.id !== body.message.id
     )
       return fail("invalid_response", 502);
     return Response.json(message, { headers: responseHeaders });

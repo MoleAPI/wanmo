@@ -132,3 +132,26 @@ test("tool sets enforce approval before execution and omit disabled tools", asyn
     chatStore.set(setAgentModeAtom, { on: originalMode.on, agentTools: [] });
   }
 });
+
+test("registry import accepts only real HTTPS endpoints and never invents stdio URLs", async () => {
+  const { registryRemoteUrl } = await import("./mcp-registry-import");
+  expect(
+    registryRemoteUrl(
+      JSON.stringify({
+        mcpServers: { local: { command: "npx", args: ["example-server"] } },
+      }),
+    ),
+  ).toBeNull();
+  expect(
+    registryRemoteUrl(
+      JSON.stringify({
+        mcpServers: { remote: { url: "https://example.com/mcp" } },
+      }),
+    ),
+  ).toBe("https://example.com/mcp");
+  expect(
+    registryRemoteUrl(
+      JSON.stringify({ mcpServers: { remote: { url: "https://{host}/mcp" } } }),
+    ),
+  ).toBeNull();
+});

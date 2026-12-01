@@ -78,8 +78,11 @@ export function buildToolSet(
         cancelled: true,
         reason: "User declined the tool call. Continue without this tool.",
       };
-    if (signal?.aborted)
-      return { cancelled: true, reason: "Tool call aborted" };
+    if (
+      signal?.aborted ||
+      toolPermission(chatStore.get(extensionsAtom), name, remote) === "disabled"
+    )
+      return { cancelled: true, reason: "Tool call cancelled" };
     return run();
   };
   for (const tool of CHAT_TOOLS) {
@@ -109,8 +112,25 @@ export function buildToolSet(
               name,
               input,
               options.abortSignal,
-              () =>
-                callRemoteTool(server, tool.name, input, options.abortSignal),
+              () => {
+                const current = chatStore
+                  .get(extensionsAtom)
+                  .servers.find((item) => item.id === server.id);
+                if (
+                  !current?.enabled ||
+                  !current.tools.some((item) => item.name === tool.name)
+                )
+                  return Promise.resolve({
+                    cancelled: true,
+                    reason: "Remote server disabled or changed",
+                  });
+                return callRemoteTool(
+                  current,
+                  tool.name,
+                  input,
+                  options.abortSignal,
+                );
+              },
               true,
             ),
         });

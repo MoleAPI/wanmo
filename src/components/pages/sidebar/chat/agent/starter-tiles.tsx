@@ -54,13 +54,15 @@ export function WorkspaceStarterTiles() {
         ))}
       </div>
       <div className="text-muted-foreground mt-4 flex justify-center gap-4 text-xs">
-        <button
-          type="button"
-          className="hover:underline"
-          onClick={() => picker(true)}
-        >
-          {t("CHAT.WELCOME.COMPARE")}
-        </button>
+        {!agent && (
+          <button
+            type="button"
+            className="hover:underline"
+            onClick={() => picker(true)}
+          >
+            {t("CHAT.WELCOME.COMPARE")}
+          </button>
+        )}
         {!agent && (
           <button
             type="button"

@@ -39,6 +39,7 @@ import { extractErrorDetail, handleError } from "@/lib/utils/client";
 import {
   assistantRuntimeAtom,
   chatAgentModeAtom,
+  agentModeByConversationAtom,
   chatModelAtom,
   chatStore,
   chatToolsAtom,
@@ -266,7 +267,14 @@ function ChatRuntimeHook() {
   // useChat stops a chat it owns on unmount, which ends a reply still streaming.
   const isRunning = chat.status === "submitted" || chat.status === "streaming";
   const runModeRef = useRef(false);
+  const wasRunningRef = useRef(false);
   useEffect(() => {
+    if (isRunning && !wasRunningRef.current)
+      runModeRef.current =
+        chatStore.get(agentModeByConversationAtom)[
+          remoteId ?? freshConvId(threadId)
+        ] ?? chatStore.get(chatAgentModeAtom).on;
+    wasRunningRef.current = isRunning;
     if (isRunning) {
       chatStore.set(runningTasksAtom, (tasks) => ({
         ...tasks,
@@ -304,7 +312,6 @@ function ChatRuntimeHook() {
   const wrappedChat: typeof chat = {
     ...chat,
     sendMessage: async (...args: Parameters<typeof chat.sendMessage>) => {
-      runModeRef.current = chatStore.get(chatAgentModeAtom).on;
       const hasText = args[0] != null;
       if (hasText && !remoteId) {
         // Seed BEFORE useChat snapshots its state, so the greeting rows exist

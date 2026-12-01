@@ -171,13 +171,15 @@ async function readBefore(
   }
 }
 
-async function readBodyWithLimit(
+export async function readBodyWithLimit(
   res: Response,
   maxBytes: number,
   deadline: number,
+  stopWhen?: (buffer: Buffer) => boolean,
 ): Promise<Buffer> {
   const declared = Number(res.headers.get("content-length") ?? "0");
   if (declared && declared > maxBytes) {
+    void res.body?.cancel();
     throw new FetchRefusedError(msg("ERRORS.RESPONSE_TOO_LARGE"));
   }
   const reader = res.body?.getReader();
@@ -193,6 +195,10 @@ async function readBodyWithLimit(
       throw new FetchRefusedError(msg("ERRORS.RESPONSE_TOO_LARGE"));
     }
     chunks.push(next.value);
+    if (stopWhen?.(Buffer.concat(chunks, total))) {
+      void reader.cancel().catch(() => {});
+      break;
+    }
   }
   return Buffer.concat(chunks);
 }
@@ -317,6 +323,7 @@ export async function safeFetchRaw(
     headers?: Record<string, string>;
     body?: string;
     maxBytes?: number;
+    stopWhen?: (buffer: Buffer) => boolean;
   } = {},
 ): Promise<{
   buffer: Buffer;
@@ -330,6 +337,9 @@ export async function safeFetchRaw(
       res,
       opts.maxBytes ?? MAX_DOWNLOAD_BYTES,
       deadline,
+      res.headers.get("content-type")?.startsWith("text/event-stream")
+        ? opts.stopWhen
+        : undefined,
     ),
     contentType: res.headers.get("content-type"),
     status: res.status,

@@ -35,14 +35,20 @@ export async function mcpRequest(
 }
 export async function syncRemoteTools(
   server: RemoteServer,
+  signal?: AbortSignal,
 ): Promise<RemoteTool[]> {
   sessions.delete(server.id);
-  await mcpRequest(server, "initialize", {
-    protocolVersion: "2025-03-26",
-    capabilities: {},
-    clientInfo: { name: "Wanmo", version: "1.0" },
-  });
-  await mcpRequest(server, "notifications/initialized");
+  await mcpRequest(
+    server,
+    "initialize",
+    {
+      protocolVersion: "2025-03-26",
+      capabilities: {},
+      clientInfo: { name: "Wanmo", version: "1.0" },
+    },
+    signal,
+  );
+  await mcpRequest(server, "notifications/initialized", undefined, signal);
   const tools: RemoteTool[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < 10; page++) {
@@ -50,6 +56,7 @@ export async function syncRemoteTools(
       server,
       "tools/list",
       cursor ? { cursor } : {},
+      signal,
     );
     if (!Array.isArray(result?.tools)) throw new Error("Invalid MCP tool list");
     for (const tool of result.tools) {
@@ -83,6 +90,6 @@ export async function callRemoteTool(
   input: unknown,
   signal?: AbortSignal,
 ) {
-  if (!sessions.has(server.id)) await syncRemoteTools(server);
+  if (!sessions.has(server.id)) await syncRemoteTools(server, signal);
   return mcpRequest(server, "tools/call", { name, arguments: input }, signal);
 }

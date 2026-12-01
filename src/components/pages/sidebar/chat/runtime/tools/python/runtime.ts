@@ -124,9 +124,11 @@ async function runOnce(
       }
       if (m.type !== "done") return;
       cleanup();
-      const persist = convId
-        ? writeWorkspace(convId, filesOf(m.workspace))
-        : Promise.resolve();
+      slot.restored = Array.isArray(m.workspace);
+      const persist =
+        convId && slot.restored
+          ? writeWorkspace(convId, filesOf(m.workspace))
+          : Promise.resolve();
       persist.then(
         () =>
           resolve(
@@ -160,7 +162,6 @@ async function runOnce(
       { id, code, packages, workspace: restoredFiles },
       "*",
     );
-    slot.restored = true;
   });
 }
 

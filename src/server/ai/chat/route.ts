@@ -44,7 +44,11 @@ import { abortStream, tailStream } from "./stream-buffer";
 import { mirrorTail, publishAbort } from "./stream-mirror";
 import { resolveWebSearch } from "./web-search.service";
 import { fetchPage } from "./tools/fetch-page.service";
-import { mcpProxy, mcpProxyBody } from "./tools/mcp-proxy.service";
+import {
+  mcpProxy,
+  mcpProxyBody,
+  mcpRequestError,
+} from "./tools/mcp-proxy.service";
 
 const mcpLimit = rateLimit("chat-mcp-user", 30);
 
@@ -74,6 +78,10 @@ async function capRequestBody(request: Request) {
 }
 
 export const chatRoute = new Elysia({ prefix: "/chat" })
+  .onError(
+    ({ code, request }): undefined =>
+      mcpRequestError(code, new URL(request.url).pathname) as never,
+  )
   .onRequest(({ request }) => capRequestBody(request))
 
   // Open to guests by design; the caller's own Authorization is what stops this
