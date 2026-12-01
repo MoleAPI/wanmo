@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "Démarrage rapide / guides courants",
+    "CLIENTS": "Intégrations populaires",
+    "ECOSYSTEM": "Écosystème et discussion",
+    "KEYBOARD_HINT": "↑↓ Sélectionner · ↵ Ouvrir · Esc Fermer",
     "PLACEHOLDER": "Rechercher dans la doc...",
     "START_TYPING": "Commencez à taper pour rechercher dans la documentation",
     "LOADING": "Chargement de l'index de recherche...",

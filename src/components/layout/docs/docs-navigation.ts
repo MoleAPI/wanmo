@@ -128,3 +128,54 @@ export const ecosystemDocsNavItems: DocsNavItem[] = ECOSYSTEM_DOCS.map(
     exact: true,
   }),
 );
+
+export const docsSearchRecommendations: DocsNavGroup[] = [
+  {
+    labelKey: "SEARCH.GUIDES",
+    items: [
+      "quickstart",
+      "models-and-pricing",
+      "errors-and-rate-limits",
+      "account-and-billing",
+    ].map((slug) =>
+      platformDocsNavGroups
+        .flatMap((group) => group.items)
+        .find(
+          (item) =>
+            typeof item.href === "object" &&
+            "params" in item.href &&
+            "slug" in item.href.params &&
+            item.href.params.slug === slug,
+        )!,
+    ),
+  },
+  {
+    labelKey: "SEARCH.CLIENTS",
+    items: ["claude-code", "cursor", "sillytavern"].map((slug) =>
+      docsNavGroups
+        .flatMap((group) => group.items)
+        .find(
+          (item) =>
+            typeof item.href === "object" &&
+            "params" in item.href &&
+            "slug" in item.href.params &&
+            item.href.params.slug === slug,
+        )!,
+    ),
+  },
+  {
+    labelKey: "SEARCH.ECOSYSTEM",
+    items: [
+      ...ecosystemDocsNavItems,
+      chatDocsNavGroups
+        .flatMap((group) => group.items)
+        .find(
+          (item) =>
+            typeof item.href === "object" &&
+            "params" in item.href &&
+            "slug" in item.href.params &&
+            item.href.params.slug === "getting-started",
+        )!,
+    ],
+  },
+];

@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "クイックスタート / よく使うガイド",
+    "CLIENTS": "人気クライアントの連携",
+    "ECOSYSTEM": "エコシステムとチャット",
+    "KEYBOARD_HINT": "↑↓ 選択 · ↵ 開く · Esc 閉じる",
     "PLACEHOLDER": "ドキュメントを検索...",
     "START_TYPING": "入力してドキュメントを検索",
     "LOADING": "検索インデックスを読み込み中...",

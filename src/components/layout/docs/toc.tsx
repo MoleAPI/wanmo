@@ -198,7 +198,7 @@ function TOCPanel(props: {
       className={cn(
         // A column, so a long list scrolls inside its own box and the AI setup
         // card below it never leaves the viewport.
-        "sticky top-24 hidden h-fit max-h-[calc(100svh-8rem)] w-56 shrink-0 flex-col overflow-hidden lg:flex",
+        "sticky top-16 hidden h-fit max-h-[calc(100svh-5rem)] w-56 shrink-0 flex-col overflow-hidden lg:flex",
         "animate-in fade-in duration-150",
         props.className,
       )}

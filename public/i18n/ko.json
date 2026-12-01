@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "빠른 시작 / 자주 찾는 가이드",
+    "CLIENTS": "인기 클라이언트 연동",
+    "ECOSYSTEM": "생태계 및 채팅",
+    "KEYBOARD_HINT": "↑↓ 선택 · ↵ 열기 · Esc 닫기",
     "PLACEHOLDER": "문서 검색...",
     "START_TYPING": "문서를 검색하려면 입력을 시작하세요",
     "LOADING": "검색 인덱스 로딩 중...",

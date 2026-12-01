@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "Schnellstart / häufige Anleitungen",
+    "CLIENTS": "Beliebte Client-Anbindungen",
+    "ECOSYSTEM": "Ökosystem und Chat",
+    "KEYBOARD_HINT": "↑↓ Auswählen · ↵ Öffnen · Esc Schließen",
     "PLACEHOLDER": "Docs durchsuchen...",
     "START_TYPING": "Tippen Sie, um die Dokumentation zu durchsuchen",
     "LOADING": "Suchindex wird geladen...",

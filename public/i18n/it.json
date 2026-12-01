@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "Avvio rapido / guide comuni",
+    "CLIENTS": "Integrazioni client popolari",
+    "ECOSYSTEM": "Ecosistema e chat",
+    "KEYBOARD_HINT": "↑↓ Seleziona · ↵ Apri · Esc Chiudi",
     "PLACEHOLDER": "Cerca documentazione...",
     "START_TYPING": "Inizia a digitare per cercare nella documentazione",
     "LOADING": "Caricamento indice di ricerca...",

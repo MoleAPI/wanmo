@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "Mulai cepat / panduan umum",
+    "CLIENTS": "Integrasi klien populer",
+    "ECOSYSTEM": "Ekosistem dan percakapan",
+    "KEYBOARD_HINT": "↑↓ Pilih · ↵ Buka · Esc Tutup",
     "PLACEHOLDER": "Cari dokumen...",
     "START_TYPING": "Mulai mengetik untuk mencari dokumentasi",
     "LOADING": "Memuat indeks pencarian...",

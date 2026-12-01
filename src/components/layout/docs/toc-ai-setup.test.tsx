@@ -60,7 +60,7 @@ describe("TOCLayout AI setup card", () => {
       withPrompt.indexOf("<aside"),
       withPrompt.indexOf("</aside>"),
     );
-    expect(aside).toContain("sticky top-24");
+    expect(aside).toContain("sticky top-16");
     expect(aside).toContain('data-ai-setup="toc"');
     expect(aside.indexOf("</nav>")).toBeGreaterThan(-1);
     expect(aside.indexOf('data-ai-setup="toc"')).toBeGreaterThan(

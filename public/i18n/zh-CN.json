@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "快速开始 / 常用指南",
+    "CLIENTS": "热门客户端接入",
+    "ECOSYSTEM": "生态与对话",
+    "KEYBOARD_HINT": "↑↓ 选择 · ↵ 打开 · Esc 关闭",
     "PLACEHOLDER": "搜索文档...",
     "START_TYPING": "开始输入以搜索文档",
     "LOADING": "正在加载搜索索引...",

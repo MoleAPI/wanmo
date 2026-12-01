@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "Bắt đầu nhanh / hướng dẫn thường dùng",
+    "CLIENTS": "Tích hợp ứng dụng phổ biến",
+    "ECOSYSTEM": "Hệ sinh thái và trò chuyện",
+    "KEYBOARD_HINT": "↑↓ Chọn · ↵ Mở · Esc Đóng",
     "PLACEHOLDER": "Tìm tài liệu...",
     "START_TYPING": "Bắt đầu gõ để tìm tài liệu",
     "LOADING": "Đang tải chỉ mục tìm kiếm...",

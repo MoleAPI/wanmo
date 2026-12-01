@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "त्वरित शुरुआत / सामान्य गाइड",
+    "CLIENTS": "लोकप्रिय क्लाइंट एकीकरण",
+    "ECOSYSTEM": "इकोसिस्टम और चैट",
+    "KEYBOARD_HINT": "↑↓ चुनें · ↵ खोलें · Esc बंद करें",
     "PLACEHOLDER": "Docs खोजें...",
     "START_TYPING": "Documentation खोजने के लिए type करना शुरू करें",
     "LOADING": "Search index लोड हो रहा है...",

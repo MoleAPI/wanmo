@@ -1,7 +1,6 @@
 "use client";
 
-import { barNavigation } from "@/components/layout/nav/navigation";
-import { PrefetchLink } from "@/components/layout/nav/prefetch-link";
+import { DocsTabs } from "@/components/layout/docs/docs-tabs";
 import { LoginLink } from "@/components/elements/brand/login-link";
 import { Icon } from "@/components/ui/icon";
 import { DocsSearch } from "@/components/layout/docs/docs-search";
@@ -64,25 +63,18 @@ export function SidebarHeader(props: SidebarHeaderProps) {
           orientation="vertical"
           className="mx-1 h-8 self-auto! sm:mx-2"
         />
-        {props.navConfig === "docs" && (
-          <nav className="docs-main-nav hidden min-w-0 shrink-0 items-center gap-3 whitespace-nowrap text-xs font-medium">
-            {barNavigation(!!userDisplay.user).map((item) => (
-              <PrefetchLink
-                key={item.name}
-                href={item.href}
-                className="hover:text-primary"
-              >
-                {t(item.name)}
-              </PrefetchLink>
-            ))}
-          </nav>
-        )}
-        {props.showSearch && (
+        {props.navConfig === "docs" && <DocsTabs />}
+        {props.showSearch && props.navConfig !== "docs" && (
           <div className="max-w-56 min-w-0 flex-1">
             <DocsSearch />
           </div>
         )}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          {props.showSearch && props.navConfig === "docs" && (
+            <div className="w-8 shrink-0 md:w-48 lg:w-60">
+              <DocsSearch />
+            </div>
+          )}
           <NotifyBell />
           <div className="hidden items-center gap-2 md:flex">
             <LanguageToggle />

@@ -1,13 +1,5 @@
-.docs-theme {
-  container-type: inline-size;
-}
 .docs-theme header > div > .ml-auto {
   flex-shrink: 0;
-}
-@container (min-width: 1120px) {
-  .docs-main-nav {
-    display: flex;
-  }
 }
 .docs-theme:not(.dark *) {
   --background: #fff;

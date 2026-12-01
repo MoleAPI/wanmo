@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "Hızlı başlangıç / yaygın kılavuzlar",
+    "CLIENTS": "Popüler istemci entegrasyonları",
+    "ECOSYSTEM": "Ekosistem ve sohbet",
+    "KEYBOARD_HINT": "↑↓ Seç · ↵ Aç · Esc Kapat",
     "PLACEHOLDER": "Dokümanları ara...",
     "START_TYPING": "Dokümantasyonu aramak için yazmaya başlayın",
     "LOADING": "Arama dizini yükleniyor...",

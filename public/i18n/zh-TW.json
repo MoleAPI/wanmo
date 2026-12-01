@@ -4584,6 +4584,10 @@
     }
   },
   "SEARCH": {
+    "GUIDES": "快速開始 / 常用指南",
+    "CLIENTS": "熱門用戶端串接",
+    "ECOSYSTEM": "生態與對話",
+    "KEYBOARD_HINT": "↑↓ 選擇 · ↵ 開啟 · Esc 關閉",
     "PLACEHOLDER": "搜尋文件...",
     "START_TYPING": "開始輸入以搜尋文件",
     "LOADING": "載入搜尋索引中...",
