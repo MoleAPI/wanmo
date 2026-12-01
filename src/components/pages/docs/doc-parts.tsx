@@ -1,9 +1,8 @@
 import { CodeBlock } from "@/components/elements/code/code-block";
 import { HeadingAnchor } from "@/components/pages/docs/heading-anchor";
 import { Icon } from "@/components/ui/icon";
-import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
+export { DocImage } from "./doc-image";
 
 export function DocSection(props: {
   id: string;
@@ -79,38 +78,6 @@ export function DocAppLink(props: {
     <Link href={props.href} className="text-primary hover:underline">
       {props.children}
     </Link>
-  );
-}
-
-export function DocImage(props: {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  // Screenshots of small UI (a menu, a single control) blur when stretched to
-  // the default column width, so they cap at their own pixel size instead.
-  natural?: boolean;
-  // Set on the first image of a page: it is the LCP element, and lazy loading
-  // it costs the paint.
-  priority?: boolean;
-  // The optimizer picks a candidate from the viewport width unless told the
-  // real rendered size, which upscales a small screenshot into its own box.
-  sizes?: string;
-}) {
-  return (
-    <Image
-      src={props.src}
-      alt={props.alt}
-      width={props.width}
-      height={props.height}
-      priority={props.priority}
-      sizes={props.sizes}
-      className={cn(
-        "border-border w-full rounded-lg border",
-        !props.natural && "max-w-xl",
-      )}
-      style={props.natural ? { maxWidth: props.width } : undefined}
-    />
   );
 }
 
