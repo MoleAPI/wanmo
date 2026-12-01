@@ -83,3 +83,50 @@ test("every API language carries the video dimensions and duration", () => {
     expect(snippet.code).toContain("WANMO_API_KEY");
   }
 });
+
+test("text snippets use the batch request unchanged and escape shell quotes", () => {
+  const textRequest = {
+    model: "text-model",
+    input: "A writer's brief",
+    instructions: "Write one draft",
+  };
+  const snippets = studioApiSnippets({
+    mediaType: "text",
+    model: textRequest.model,
+    prompt: textRequest.input,
+    textRequest,
+    apiUrl: "https://api.example.com",
+    siteOrigin: "https://example.com",
+    keyVar: "WANMO_API_KEY",
+  });
+  for (const snippet of snippets) {
+    expect(snippet.code).toContain("Write one draft");
+    expect(snippet.code).toContain("text-model");
+  }
+  expect(snippets[0].code).toContain("/v1/responses");
+  expect(snippets[0].code).toContain("writer'" + "\\" + "''s");
+});
+
+test("reference snippets select edits for images and carry video references", () => {
+  for (const mediaType of ["image", "video"] as const) {
+    const snippets = studioApiSnippets({
+      mediaType,
+      model: "media-model",
+      prompt: "A quiet sea",
+      reference: "https://example.com/reference.png",
+      apiUrl: "https://api.example.com",
+      siteOrigin: "https://example.com",
+      keyVar: "WANMO_API_KEY",
+    });
+    for (const snippet of snippets)
+      expect(snippet.code).toContain("https://example.com/reference.png");
+    expect(snippets[0].code).toContain(
+      mediaType === "image" ? "/v1/images/edits" : "/v1/video/generations",
+    );
+    expect(snippets[0].code).toContain(
+      mediaType === "image" ? "image_url" : '"image"',
+    );
+    if (mediaType === "image")
+      expect(snippets[1].code).not.toContain("Poll GET");
+  }
+});

@@ -8375,7 +8375,8 @@
       "DENSITY": "网格列数",
       "TO_VIDEO": "转为图生视频",
       "EXPIRED": "预览已失效，仍可复用参数。",
-      "REFERENCE_SAVED": "曾使用参考图"
+      "REFERENCE_SAVED": "曾使用参考图",
+      "SAME": "用同款"
     }
   },
   "SKILLS": {

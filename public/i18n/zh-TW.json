@@ -8375,7 +8375,8 @@
       "DENSITY": "網格欄數",
       "TO_VIDEO": "轉為圖生影片",
       "EXPIRED": "預覽已失效，仍可重用參數。",
-      "REFERENCE_SAVED": "曾使用參考圖"
+      "REFERENCE_SAVED": "曾使用參考圖",
+      "SAME": "用同款"
     }
   },
   "SKILLS": {

@@ -8375,7 +8375,8 @@
       "DENSITY": "Grid columns",
       "TO_VIDEO": "Animate image",
       "EXPIRED": "Preview unavailable. Settings can still be reused.",
-      "REFERENCE_SAVED": "Reference image was used"
+      "REFERENCE_SAVED": "Reference image was used",
+      "SAME": "Use settings"
     }
   },
   "SKILLS": {

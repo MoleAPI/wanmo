@@ -1,6 +1,9 @@
 "use client";
 
-import { ModelShowcaseCard } from "@/components/pages/navbar/home/model-showcase-card";
+import { ModelSelector } from "@/components/elements/model/model-selector";
+import { SnippetTabs } from "./snippet-tabs";
+import { studioApiSnippets } from "@/lib/studio/snippets";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
@@ -88,8 +91,14 @@ function sendDraft(body: DraftRequest, signal: AbortSignal) {
 export function TextBatch({
   handoff,
   onReturnToChat,
+  apiUrl,
+  siteOrigin,
+  keyVar,
 }: {
   handoff: StudioHandoff | null;
+  apiUrl: string;
+  siteOrigin: string;
+  keyVar: string;
   onReturnToChat: (value: StudioHandoff) => void;
 }) {
   const t = useTranslations();
@@ -107,6 +116,7 @@ export function TextBatch({
   const [draft, setDraft] = useState(() => parseTextDraft(null));
   const [cards, setCards] = useState<Card[]>([]);
   const [busy, setBusy] = useState(false);
+  const [api, setApi] = useState(false);
   const [retryAt, setRetryAt] = useState(0);
   const [now, setNow] = useState(0);
   const controller = useRef<AbortController | null>(null);
@@ -248,85 +258,72 @@ export function TextBatch({
       sourceMessageId: draft.sourceMessageId,
     }));
     setCards(next);
+    setApi(false);
     void run(next);
   }
   return (
-    <div className="mx-auto grid w-full max-w-4xl min-w-0 gap-5">
+    <div className="grid min-h-0 min-w-0 gap-3 @4xl:h-full @4xl:grid-cols-[400px_minmax(0,1fr)]">
       <form
-        className="bg-card text-card-foreground grid min-w-0 gap-5 rounded-(--radius) border p-4 sm:p-6"
+        className="bg-card text-card-foreground flex max-h-[calc(100svh-12rem)] min-h-96 min-w-0 flex-col border @4xl:h-full @4xl:max-h-none"
         onSubmit={(event) => {
           event.preventDefault();
           submit();
         }}
       >
-        <Choice
-          label={t("STUDIO.BATCH.SCENE")}
-          options={SCENES}
-          value={draft.scene}
-          onChange={(scene) => setDraft({ ...draft, scene })}
-          render={(value) => t(`STUDIO.BATCH.${value}`)}
-        />
-        <label className="grid gap-1.5 text-sm font-medium">
-          {t("STUDIO.COMMON.PROMPT")}
-          <textarea
-            className="bg-background min-h-28 w-full resize-y rounded-(--radius) border p-3 text-base font-normal"
-            maxLength={STUDIO_PROMPT_MAX}
-            value={draft.prompt}
-            onChange={(event) =>
-              setDraft({ ...draft, prompt: event.target.value })
-            }
-          />
-        </label>
-        <div className="flex flex-wrap gap-x-8 gap-y-3">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
           <Choice
-            label={t("STUDIO.BATCH.COUNT")}
-            options={COUNTS}
-            value={draft.count}
-            onChange={(count) => setDraft({ ...draft, count })}
-            render={String}
-          />
-          <Choice
-            label={t("STUDIO.BATCH.STYLE")}
-            options={STYLES}
-            value={draft.style}
-            onChange={(style) => setDraft({ ...draft, style })}
+            label={t("STUDIO.BATCH.SCENE")}
+            options={SCENES}
+            value={draft.scene}
+            onChange={(scene) => setDraft({ ...draft, scene })}
             render={(value) => t(`STUDIO.BATCH.${value}`)}
           />
-          <Choice
-            label={t("STUDIO.BATCH.LENGTH")}
-            options={LENGTHS}
-            value={draft.length}
-            onChange={(length) => setDraft({ ...draft, length })}
-            render={(value) => t(`STUDIO.BATCH.${value}`)}
-          />
+          <label className="grid gap-1.5 text-sm font-medium">
+            {t("STUDIO.COMMON.PROMPT")}
+            <textarea
+              className="bg-background min-h-28 w-full resize-y rounded-(--radius) border p-3 text-base font-normal"
+              maxLength={STUDIO_PROMPT_MAX}
+              value={draft.prompt}
+              onChange={(event) =>
+                setDraft({ ...draft, prompt: event.target.value })
+              }
+            />
+          </label>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <Choice
+              label={t("STUDIO.BATCH.COUNT")}
+              options={COUNTS}
+              value={draft.count}
+              onChange={(count) => setDraft({ ...draft, count })}
+              render={String}
+            />
+            <Choice
+              label={t("STUDIO.BATCH.STYLE")}
+              options={STYLES}
+              value={draft.style}
+              onChange={(style) => setDraft({ ...draft, style })}
+              render={(value) => t(`STUDIO.BATCH.${value}`)}
+            />
+            <Choice
+              label={t("STUDIO.BATCH.LENGTH")}
+              options={LENGTHS}
+              value={draft.length}
+              onChange={(length) => setDraft({ ...draft, length })}
+              render={(value) => t(`STUDIO.BATCH.${value}`)}
+            />
+          </div>
+          <div className="grid min-w-0 gap-1.5 text-sm font-medium">
+            <span>{t("STUDIO.COMMON.MODEL")}</span>
+            <ModelSelector
+              models={models}
+              value={model?.model_name ?? null}
+              onChange={(model) => setDraft({ ...draft, model })}
+              group={null}
+              onGroupChange={() => {}}
+            />
+          </div>
         </div>
-        <label className="grid min-w-0 gap-1.5 text-sm font-medium">
-          {t("STUDIO.COMMON.MODEL")}
-          <select
-            className="bg-background h-10 w-full min-w-0 rounded-(--radius) border px-3 font-normal"
-            value={model?.model_name ?? ""}
-            onChange={(event) =>
-              setDraft({ ...draft, model: event.target.value })
-            }
-          >
-            {!model && (
-              <option value="">
-                {t(
-                  catalog.status === "ready" && !models.length
-                    ? "STUDIO.CREATE.NO_MODELS"
-                    : "STUDIO.CREATE.MODEL_PLACEHOLDER",
-                )}
-              </option>
-            )}
-            {models.map((m) => (
-              <option key={m.model_name} value={m.model_name}>
-                {m.model_name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {model && <ModelShowcaseCard model={model} modality="text" picker />}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+        <div className="bg-card sticky bottom-0 z-10 grid shrink-0 gap-3 border-t p-3">
           <span className="text-sm">
             {t("STUDIO.CREATE.COST_LABEL")} ·{" "}
             <strong>
@@ -360,135 +357,207 @@ export function TextBatch({
                   ? "STUDIO.BATCH.GENERATE"
                   : "STUDIO.CREATE.SUBMIT_LOGIN",
               )}
+              {cost !== null && (
+                <>
+                  {" "}
+                  ·{" "}
+                  {t("STUDIO.CREATE.COST_TOTAL", {
+                    total: formatPrice(cost * draft.count),
+                  })}
+                </>
+              )}
             </Button>
           )}
         </div>
       </form>
-      <div className="grid min-w-0 gap-3" aria-live="polite">
-        {cards.map((card) => {
-          const result = card.result;
-          const retryable = ["cancelled", "failed", "limited"].includes(
-            result.state,
-          );
-          return (
-            <article
-              key={card.index}
-              className="bg-card text-card-foreground min-w-0 rounded-(--radius) border p-4"
+      <div
+        className="min-h-0 min-w-0 space-y-3 border p-3 @4xl:overflow-y-auto"
+        aria-live="polite"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+          <h2 className="text-sm font-semibold">
+            {t("STUDIO.CREATE.RESULT_TITLE")}
+          </h2>
+          <div
+            role="group"
+            aria-label={t("STUDIO.WORKSPACE.API")}
+            className="flex gap-1"
+          >
+            <Button
+              type="button"
+              variant={api ? "ghost" : "secondary"}
+              aria-pressed={!api}
+              onClick={() => setApi(false)}
             >
-              <header className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-semibold">{title(card.index)}</h3>
-                {result.state === "done" && (
-                  <span className="text-muted-foreground text-xs">
-                    {t("STUDIO.BATCH.WORDS", {
-                      n: Array.from(
-                        new Intl.Segmenter(locale, {
-                          granularity: "word",
-                        }).segment(result.text),
-                      ).filter((word) => word.isWordLike).length,
-                    })}
-                  </span>
+              {t("STUDIO.WORKSPACE.PREVIEW")}
+            </Button>
+            <Button
+              type="button"
+              variant={api ? "secondary" : "ghost"}
+              aria-pressed={api}
+              onClick={() => setApi(true)}
+            >
+              {t("STUDIO.WORKSPACE.API")}
+            </Button>
+          </div>
+        </div>
+        {api && (
+          <div className="space-y-3">
+            <SnippetTabs
+              label={t("STUDIO.WORKSPACE.API")}
+              tabs={[
+                {
+                  id: "json",
+                  label: "JSON",
+                  code: JSON.stringify(requestFor(0), null, 2),
+                },
+                ...studioApiSnippets({
+                  mediaType: "text",
+                  model: model?.model_name ?? "",
+                  prompt: draft.prompt,
+                  textRequest: requestFor(0),
+                  apiUrl,
+                  siteOrigin,
+                  keyVar,
+                }),
+              ]}
+            />
+            <Link href="/token" className="text-sm hover:underline">
+              {t("STUDIO.CREATE.GET_KEY")}
+            </Link>
+          </div>
+        )}
+        <div hidden={api} className="grid gap-3">
+          {!cards.length && (
+            <p className="text-muted-foreground py-16 text-center text-sm">
+              {t("STUDIO.CREATE.RESULT_EMPTY")}
+            </p>
+          )}
+          {cards.map((card) => {
+            const result = card.result;
+            const retryable = ["cancelled", "failed", "limited"].includes(
+              result.state,
+            );
+            return (
+              <article
+                key={card.index}
+                className="bg-card text-card-foreground min-w-0 rounded-(--radius) border p-4"
+              >
+                <header className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-semibold">{title(card.index)}</h3>
+                  {result.state === "done" && (
+                    <span className="text-muted-foreground text-xs">
+                      {t("STUDIO.BATCH.WORDS", {
+                        n: Array.from(
+                          new Intl.Segmenter(locale, {
+                            granularity: "word",
+                          }).segment(result.text),
+                        ).filter((word) => word.isWordLike).length,
+                      })}
+                    </span>
+                  )}
+                </header>
+                {result.state === "done" ? (
+                  <>
+                    <p className="text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap">
+                      {result.text}
+                    </p>
+                    <footer className="mt-3 flex flex-wrap items-center gap-1 border-t pt-2">
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t("COMMON.COPY")}
+                        title={t("COMMON.COPY")}
+                        onClick={() =>
+                          void copyText(t, result.text, t("COMMON.COPIED"))
+                        }
+                      >
+                        <Icon name="copy" className="size-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t("STUDIO.BATCH.EXPORT")}
+                        title={t("STUDIO.BATCH.EXPORT")}
+                        onClick={() =>
+                          downloadBlob(
+                            new Blob([result.text], {
+                              type: "text/markdown;charset=utf-8",
+                            }),
+                            `wanmo-draft-${card.index + 1}.md`,
+                          )
+                        }
+                      >
+                        <Icon name="download" className="size-4" />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          onReturnToChat({
+                            kind: "text",
+                            model: card.request.model,
+                            prompt: result.text,
+                            sourceConvId: card.sourceConvId,
+                            sourceMessageId: card.sourceMessageId,
+                          })
+                        }
+                      >
+                        <Icon name="arrow-left" className="size-4" />
+                        {t("STUDIO.CREATE.REFERENCE_IN_CHAT")}
+                      </Button>
+                    </footer>
+                  </>
+                ) : (
+                  <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span>
+                      {result.state === "limited" && result.retryAt > now
+                        ? t("STUDIO.BATCH.RATE_WAIT", {
+                            seconds: Math.ceil((result.retryAt - now) / 1000),
+                          })
+                        : result.state === "cancelled"
+                          ? t("STUDIO.BATCH.CANCELLED")
+                          : result.state === "queued"
+                            ? t("STUDIO.CREATE.STATUS_QUEUED")
+                            : result.state === "running"
+                              ? t("STUDIO.CREATE.STATUS_RUNNING")
+                              : t("STUDIO.CREATE.STATUS_FAILED")}
+                    </span>
+                    {retryable && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={!signedIn || busy || retryAt > now}
+                        onClick={() => void run([card])}
+                      >
+                        {t("STUDIO.BATCH.RETRY")}
+                      </Button>
+                    )}
+                    {(result.state === "queued" ||
+                      result.state === "running") && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          draftControllers.current.get(card.index)?.abort();
+                          setCards((prev) =>
+                            prev.map((item) =>
+                              item.index === card.index
+                                ? { ...item, result: { state: "cancelled" } }
+                                : item,
+                            ),
+                          );
+                        }}
+                      >
+                        {t("COMMON.CANCEL")}
+                      </Button>
+                    )}
+                  </div>
                 )}
-              </header>
-              {result.state === "done" ? (
-                <>
-                  <p className="text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap">
-                    {result.text}
-                  </p>
-                  <footer className="mt-3 flex flex-wrap items-center gap-1 border-t pt-2">
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={t("COMMON.COPY")}
-                      title={t("COMMON.COPY")}
-                      onClick={() =>
-                        void copyText(t, result.text, t("COMMON.COPIED"))
-                      }
-                    >
-                      <Icon name="copy" className="size-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={t("STUDIO.BATCH.EXPORT")}
-                      title={t("STUDIO.BATCH.EXPORT")}
-                      onClick={() =>
-                        downloadBlob(
-                          new Blob([result.text], {
-                            type: "text/markdown;charset=utf-8",
-                          }),
-                          `wanmo-draft-${card.index + 1}.md`,
-                        )
-                      }
-                    >
-                      <Icon name="download" className="size-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        onReturnToChat({
-                          kind: "text",
-                          model: card.request.model,
-                          prompt: result.text,
-                          sourceConvId: card.sourceConvId,
-                          sourceMessageId: card.sourceMessageId,
-                        })
-                      }
-                    >
-                      <Icon name="arrow-left" className="size-4" />
-                      {t("STUDIO.CREATE.REFERENCE_IN_CHAT")}
-                    </Button>
-                  </footer>
-                </>
-              ) : (
-                <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <span>
-                    {result.state === "limited" && result.retryAt > now
-                      ? t("STUDIO.BATCH.RATE_WAIT", {
-                          seconds: Math.ceil((result.retryAt - now) / 1000),
-                        })
-                      : result.state === "cancelled"
-                        ? t("STUDIO.BATCH.CANCELLED")
-                        : result.state === "queued"
-                          ? t("STUDIO.CREATE.STATUS_QUEUED")
-                          : result.state === "running"
-                            ? t("STUDIO.CREATE.STATUS_RUNNING")
-                            : t("STUDIO.CREATE.STATUS_FAILED")}
-                  </span>
-                  {retryable && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={!signedIn || busy || retryAt > now}
-                      onClick={() => void run([card])}
-                    >
-                      {t("STUDIO.BATCH.RETRY")}
-                    </Button>
-                  )}
-                  {(result.state === "queued" ||
-                    result.state === "running") && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        draftControllers.current.get(card.index)?.abort();
-                        setCards((prev) =>
-                          prev.map((item) =>
-                            item.index === card.index
-                              ? { ...item, result: { state: "cancelled" } }
-                              : item,
-                          ),
-                        );
-                      }}
-                    >
-                      {t("COMMON.CANCEL")}
-                    </Button>
-                  )}
-                </div>
-              )}
-            </article>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

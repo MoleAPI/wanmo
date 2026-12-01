@@ -418,11 +418,13 @@ export function studioRequestBody(input: {
   aspectRatio?: string | null;
   resolution?: string | null;
   durationSeconds?: number | null;
-}): Record<string, string | number> {
+  reference?: string | null;
+}): Record<string, unknown> {
   if (input.mediaType === "video")
     return {
       model: input.model,
       prompt: input.prompt,
+      ...(input.reference ? { image: input.reference } : {}),
       ...studioVideoOptions(
         input.aspectRatio ?? null,
         input.resolution ?? null,
@@ -437,13 +439,19 @@ export function studioRequestBody(input: {
     model: input.model,
     prompt: input.prompt,
     n: 1,
+    ...(input.reference ? { images: [{ image_url: input.reference }] } : {}),
     ...(size ? { size: `${size.width}x${size.height}` } : {}),
   };
 }
 
-export function studioApiPath(mediaType: StudioMediaType): string {
+export function studioApiPath(
+  mediaType: StudioMediaType,
+  reference = false,
+): string {
   return mediaType === "image"
-    ? "/v1/images/generations"
+    ? reference
+      ? "/v1/images/edits"
+      : "/v1/images/generations"
     : "/v1/video/generations";
 }
 

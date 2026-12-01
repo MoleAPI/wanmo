@@ -277,7 +277,7 @@ function DemoCard(props: {
             onClick={() => props.onRecreate?.(entry)}
             className={cn(CTA_GHOST, "mt-1 w-full")}
           >
-            {t("STUDIO.COMMON.RECREATE")}
+            {t("STUDIO.WORKSPACE.SAME")}
             <Icon name="arrow-right" className="size-4" aria-hidden />
           </button>
         ) : (

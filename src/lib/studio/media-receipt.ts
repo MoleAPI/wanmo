@@ -59,7 +59,7 @@ function outputUrl(value: unknown): value is string {
     const url = new URL(value);
     return url.protocol === "https:" || url.protocol === "http:";
   } catch {
-    return typeof value === "string" && value.startsWith("/demos/");
+    return typeof value === "string" && value.startsWith("/images/models/");
   }
 }
 
@@ -79,7 +79,9 @@ export function readStudioHistory(): StudioHistoryEntry[] {
           typeof row.id !== "string" ||
           row.id.length > 256 ||
           typeof row.createdAt !== "number" ||
-          !Number.isFinite(row.createdAt)
+          !Number.isFinite(row.createdAt) ||
+          row.createdAt < 0 ||
+          row.createdAt > 8640000000000000
         )
           return [];
         const draft = parseStudioDraft(JSON.stringify(row.draft));

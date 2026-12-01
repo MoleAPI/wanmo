@@ -8375,7 +8375,8 @@
       "DENSITY": "Kolumny",
       "TO_VIDEO": "Animuj obraz",
       "EXPIRED": "Podgląd niedostępny. Ustawienia nadal można wykorzystać.",
-      "REFERENCE_SAVED": "Użyto obrazu referencyjnego"
+      "REFERENCE_SAVED": "Użyto obrazu referencyjnego",
+      "SAME": "Użyj przykładu"
     }
   },
   "SKILLS": {

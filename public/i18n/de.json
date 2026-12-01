@@ -8375,7 +8375,8 @@
       "DENSITY": "Rasterspalten",
       "TO_VIDEO": "Bild animieren",
       "EXPIRED": "Vorschau nicht verfügbar. Einstellungen bleiben verwendbar.",
-      "REFERENCE_SAVED": "Referenzbild wurde verwendet"
+      "REFERENCE_SAVED": "Referenzbild wurde verwendet",
+      "SAME": "Vorlage übernehmen"
     }
   },
   "SKILLS": {

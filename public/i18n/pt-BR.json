@@ -8375,7 +8375,8 @@
       "DENSITY": "Colunas",
       "TO_VIDEO": "Animar imagem",
       "EXPIRED": "Prévia indisponível. Os ajustes ainda podem ser reutilizados.",
-      "REFERENCE_SAVED": "Imagem de referência utilizada"
+      "REFERENCE_SAVED": "Imagem de referência utilizada",
+      "SAME": "Usar exemplo"
     }
   },
   "SKILLS": {

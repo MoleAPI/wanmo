@@ -662,6 +662,13 @@ export function StudioWorkspace(props: {
     }
   };
 
+  const apiReference =
+    needsReference && reference
+      ? reference.dataUrl.startsWith("data:") ||
+        reference.dataUrl.startsWith("blob:")
+        ? "https://example.com/reference.png"
+        : new URL(reference.dataUrl, props.siteOrigin).href
+      : null;
   const requestBody = studioRequestBody({
     mediaType,
     model: model?.model_name ?? form.modelId ?? "",
@@ -669,6 +676,7 @@ export function StudioWorkspace(props: {
     aspectRatio: params.aspectRatio,
     resolution: params.resolution,
     durationSeconds: params.durationSeconds,
+    reference: apiReference,
   });
   const videoModel = selectStudioModels(catalog.models, "video").find((entry) =>
     studioCapabilities(entry)?.modes.includes("image-to-video"),
@@ -700,10 +708,10 @@ export function StudioWorkspace(props: {
     toast.success(t("STUDIO.WORKSPACE.APPLIED"));
   };
   const reuse = (entry: StudioHistoryEntry) => {
-    const saved = reuseStudioHistory(entry);
+    const { model: modelId, ...saved } = reuseStudioHistory(entry);
     setReference(null);
     setTab(saved.mediaType);
-    patch({ ...saved, modelId: saved.model });
+    patch({ ...saved, modelId });
     setBanner(null);
     toast.success(t("STUDIO.WORKSPACE.APPLIED"));
   };
@@ -872,6 +880,9 @@ export function StudioWorkspace(props: {
           <TextBatch
             handoff={handoff?.kind === "text" ? handoff : textPreset}
             onReturnToChat={returnToChat}
+            apiUrl={props.apiUrl}
+            siteOrigin={props.siteOrigin}
+            keyVar={props.keyVar}
           />
         </div>
       )}
@@ -1323,6 +1334,7 @@ export function StudioWorkspace(props: {
                     aspectRatio: params.aspectRatio,
                     resolution: params.resolution,
                     durationSeconds: params.durationSeconds,
+                    reference: apiReference,
                     apiUrl: props.apiUrl,
                     siteOrigin: props.siteOrigin,
                     keyVar: props.keyVar,

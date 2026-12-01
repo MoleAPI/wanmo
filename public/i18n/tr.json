@@ -8375,7 +8375,8 @@
       "DENSITY": "Sütunlar",
       "TO_VIDEO": "Görseli canlandır",
       "EXPIRED": "Önizleme kullanılamıyor. Ayarlar yeniden kullanılabilir.",
-      "REFERENCE_SAVED": "Referans görsel kullanıldı"
+      "REFERENCE_SAVED": "Referans görsel kullanıldı",
+      "SAME": "Örneği kullan"
     }
   },
   "SKILLS": {

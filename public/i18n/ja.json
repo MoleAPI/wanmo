@@ -8375,7 +8375,8 @@
       "DENSITY": "列数",
       "TO_VIDEO": "画像から動画へ",
       "EXPIRED": "プレビューを表示できません。設定は再利用できます。",
-      "REFERENCE_SAVED": "参照画像を使用"
+      "REFERENCE_SAVED": "参照画像を使用",
+      "SAME": "この作例を使う"
     }
   },
   "SKILLS": {
