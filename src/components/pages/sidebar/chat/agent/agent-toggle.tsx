@@ -1,6 +1,7 @@
 "use client";
 
-import { chatLoginRequiredAtom } from "../login-bar";
+import { TooltipIconButton } from "@/components/ui/assistant-ui/tooltip-icon-button";
+import { Icon } from "@/components/ui/icon";
 import {
   AGENT_TOOL_NAMES,
   modelSupportsTools,
@@ -36,8 +37,8 @@ export function ComposerAgentToggle() {
   const agentMode = useAtomValue(chatAgentModeAtom);
   const setAgentMode = useSetAtom(setAgentModeAtom);
   const supported = useAgentModeSupported();
-  const requireLogin = useSetAtom(chatLoginRequiredAtom);
-  if (!hydrated) return null;
+  // Same hydration gate as the web-search toggle beside it.
+  if (!hydrated || !authQuery.data) return null;
 
   // Turning it off always works, even after switching to a tool-less model.
   const blocked = !agentMode.on && !supported;
@@ -48,39 +49,21 @@ export function ComposerAgentToggle() {
       : t("CHAT.AGENT.OFF");
 
   return (
-    <div className="bg-muted flex rounded-full p-0.5 text-xs">
-      <button
-        type="button"
-        className={cn(
-          "rounded-full px-2 py-1.5",
-          !agentMode.on && "bg-background shadow-sm",
-        )}
-        aria-pressed={!agentMode.on}
-        onClick={() =>
-          setAgentMode({ on: false, agentTools: AGENT_TOOL_NAMES })
-        }
-      >
-        {t("NAV.CHAT")}
-      </button>
-      <button
-        type="button"
-        title={tooltip}
-        className={cn(
-          "rounded-full px-2 py-1.5",
-          agentMode.on && "bg-background shadow-sm",
-        )}
-        aria-pressed={agentMode.on}
-        onClick={() => {
-          if (!authQuery.data) {
-            requireLogin(true);
-            return;
-          }
-          if (blocked) return;
-          setAgentMode({ on: true, agentTools: AGENT_TOOL_NAMES });
-        }}
-      >
-        {t("CHAT.AGENT.TOGGLE")}
-      </button>
-    </div>
+    <TooltipIconButton
+      tooltip={tooltip}
+      variant={agentMode.on ? "default" : "ghost"}
+      aria-pressed={agentMode.on}
+      aria-disabled={blocked || undefined}
+      className={cn(
+        "aui-composer-agent size-8 rounded-full transition-colors",
+        blocked && "cursor-not-allowed opacity-50",
+      )}
+      onClick={() => {
+        if (blocked) return;
+        setAgentMode({ on: !agentMode.on, agentTools: AGENT_TOOL_NAMES });
+      }}
+    >
+      <Icon name="bot" className="size-4" />
+    </TooltipIconButton>
   );
 }

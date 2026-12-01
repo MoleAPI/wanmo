@@ -1,10 +1,5 @@
 "use client";
 
-import { LoginLink } from "@/components/elements/brand/login-link";
-import { withResolvedVendor } from "@/lib/api/model-vendor";
-import { cardPrice } from "@/lib/api/multimodal-cover";
-import { PRICE_UNIT_LABEL } from "./model-card";
-import type { PricingCatalogModel } from "@/openapi";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { Icon } from "@/components/ui/icon";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -28,8 +23,6 @@ import { useCustomProvidersQuery } from "@/hooks/ai/custom-providers-hook";
 import { AUTO_GROUP } from "@/lib/config/constants";
 import {
   type GroupEntry,
-  resolveModelPricing,
-  type ModelWithPublicPricing,
   groupDisplayLabel,
   groupModelsByType,
 } from "@/lib/api/pricing";
@@ -51,18 +44,14 @@ import {
   OwnPurposeBadge,
 } from "@/components/elements/model/group-data-policy";
 import type { GroupProviders } from "@/lib/validation/data-policy";
+import type { OwnPurposeSummary } from "@/openapi";
+import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { atomWithStorage } from "jotai/utils";
-import { useAtom } from "jotai";
-import type { TranslationKey } from "@/lib/config/constants";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-const recentModelsAtom = atomWithStorage<string[]>("recent-chat-models", []);
-
 type ModelSelectorProps = {
-  models?: readonly PricingCatalogModel[];
   value: string | null;
   onChange: (model: string) => void;
   group: string | null;
@@ -101,7 +90,7 @@ function TypeFilterBadges(props: {
       <Badge
         variant={props.typeFilter === null ? "default" : "outline"}
         data-testid="model-type-filter-all"
-        className="cursor-pointer text-xs"
+        className="cursor-pointer text-[10px]"
         onClick={() => props.onFilterChange(null)}
       >
         {t("CHAT.FILTER_ALL")}
@@ -111,28 +100,27 @@ function TypeFilterBadges(props: {
           key={tag}
           variant={props.typeFilter === tag ? "default" : "outline"}
           data-testid={`model-type-filter-${tag}`}
-          className="cursor-pointer text-xs"
+          className="cursor-pointer text-[10px]"
           onClick={() =>
             props.onFilterChange(props.typeFilter === tag ? null : tag)
           }
         >
-          {t(
-            (
-              {
-                text: "MODELS.MODALITY.TEXT",
-                image: "MODELS.MODALITY.IMAGE",
-                video: "MODELS.MODALITY.VIDEO",
-                audio: "MODELS.MODALITY.AUDIO",
-              } as Record<string, TranslationKey>
-            )[tag.toLowerCase()] ?? "DASHBOARD.OTHER",
-          )}
+          {tag}
         </Badge>
       ))}
     </div>
   );
 }
 
-type CatalogModel = ModelWithPublicPricing<PricingCatalogModel>;
+type CatalogModel = {
+  model_name: string;
+  vendor: string;
+  is_free: boolean;
+  type: string;
+  input_price?: number;
+  output_price?: number;
+  own_purpose?: OwnPurposeSummary;
+};
 
 function CatalogModelItem(props: {
   model: CatalogModel;
@@ -140,71 +128,40 @@ function CatalogModelItem(props: {
   disabled: boolean;
   status?: ModelStatusInfo;
   onPick: () => void;
-  section?: string;
+  onLoginRedirect: () => void;
 }) {
   const t = useTranslations();
   const model = props.model;
-  const price = cardPrice(model, resolveModelPricing(model));
   return (
     <CommandItem
-      value={`${props.section ?? "vendor"}:${model.model_name}`}
-      keywords={[
-        model.model_name,
-        model.vendor,
-        ...(model.is_free ? ["free"] : []),
-      ]}
+      value={model.model_name}
+      keywords={[model.vendor, ...(model.is_free ? ["free"] : [])]}
       data-testid={`model-option-${model.model_name}`}
       data-model={model.model_name}
       data-model-type={model.type}
       data-free={model.is_free || undefined}
       data-checked={props.checked || undefined}
       onSelect={() => {
+        if (props.disabled) {
+          props.onLoginRedirect();
+          return;
+        }
         props.onPick();
       }}
-      className={cn("flex-wrap text-xs sm:flex-nowrap", props.disabled && "cursor-pointer")}
+      className={cn("text-xs", props.disabled && "cursor-pointer opacity-50")}
     >
-      <VendorIcon vendor={model.vendor} size={14} color />
-      <span className="min-w-0 basis-[calc(100%-2rem)] sm:flex-1 sm:basis-auto">
-        <span className="block truncate font-mono">{model.model_name}</span>
-        {model.metadata?.contextWindow && (
-          <span className="text-muted-foreground text-xs">
-            {model.metadata.contextWindow.toLocaleString()} ·{" "}
-            {t("MODELS.LIST.CONTEXT")}
-          </span>
-        )}
-      </span>
-      <span className="text-muted-foreground flex shrink-0 items-center gap-1">
-        {model.metadata?.supportsVision && (
-          <Icon
-            name="eye"
-            className="size-3"
-            aria-label={t("MODELS.CAPABILITY.VISION")}
-          />
-        )}
-        {model.metadata?.supportsTools && (
-          <Icon
-            name="wrench"
-            className="size-3"
-            aria-label={t("MODELS.CAPABILITY.TOOLS")}
-          />
-        )}
-        {model.metadata?.isReasoning && (
-          <Icon
-            name="brain"
-            className="size-3"
-            aria-label={t("MODELS.CAPABILITY.REASONING")}
-          />
-        )}
-      </span>
+      <VendorIcon vendor={model.vendor} size={14} />
+      <span className="min-w-0 flex-1 font-mono">{model.model_name}</span>
       <UptimeDot info={props.status} />
       <OwnPurposeBadge ownPurpose={model.own_purpose} />
-      {!model.is_free && (
-        <span className="text-muted-foreground ml-6 shrink-0 text-xs tabular-nums sm:ml-0">
-          {price.kind === "tokens"
-            ? `${formatPriceCompact(price.input)} / ${formatPriceCompact(price.output)} / M`
-            : `${formatPriceCompact(price.value)} ${t(PRICE_UNIT_LABEL[price.unit])}`}
-        </span>
-      )}
+      {!model.is_free &&
+        model.input_price !== undefined &&
+        model.output_price !== undefined && (
+          <span className="text-muted-foreground shrink-0 tabular-nums">
+            {formatPriceCompact(model.input_price)} /{" "}
+            {formatPriceCompact(model.output_price)}
+          </span>
+        )}
       {model.is_free && <FreeBadge label={t("CHAT.MODEL.FREE_BADGE")} shrink />}
       <Link
         href={modelHref(model.model_name, model.vendor)}
@@ -222,10 +179,7 @@ function CatalogModelItem(props: {
           className="text-muted-foreground shrink-0"
           title={t("CHAT.MODEL.LOGIN_REQUIRED")}
         >
-          <span className="flex items-center gap-1 text-xs">
-            <Icon name="lock" className="h-3 w-3" />
-            {t("CHAT.MODEL.LOGIN_REQUIRED")}
-          </span>
+          <Icon name="lock" className="h-3 w-3" />
         </span>
       )}
     </CommandItem>
@@ -398,8 +352,9 @@ function GroupSubmenu(props: {
   );
 }
 
-export function ModelPicker(props: ModelSelectorProps) {
+export function ModelSelector(props: ModelSelectorProps) {
   const t = useTranslations();
+  const loginRedirect = useLoginRedirect();
   const [localOpen, setLocalOpen] = useState(false);
   const open = props.open ?? localOpen;
   const setOpen = (next: boolean) => {
@@ -410,16 +365,13 @@ export function ModelPicker(props: ModelSelectorProps) {
   // Kept across close: picking a model closes the popover, and comparing
   // several models of one family otherwise means retyping the query each time.
   const [search, setSearch] = useState("");
-  const [recentModels, setRecentModels] = useAtom(recentModelsAtom);
   const pricingQuery = usePricingCatalogQuery();
   const authQuery = useAuthQuery();
   const isLoggedIn = !!authQuery.data;
   const pricingData = pricingQuery.data;
   // Embeddings, moderation and decisions models sit in the catalog but answer
   // no chat completion; the gateway marks those chat false.
-  const models = (props.models ?? pricingData?.models ?? []).map(
-    withResolvedVendor,
-  );
+  const models = (pricingData?.models ?? []).filter((m) => m.chat);
   const modelsByType = groupModelsByType(models);
   const statusMap = useModelStatusMap();
 
@@ -450,9 +402,11 @@ export function ModelPicker(props: ModelSelectorProps) {
 
   function pickModel(id: string) {
     props.onChange(id);
-    setRecentModels(
-      [id, ...recentModels.filter((model) => model !== id)].slice(0, 5),
-    );
+    setOpen(false);
+  }
+
+  function redirectToLogin() {
+    loginRedirect();
     setOpen(false);
   }
 
@@ -469,11 +423,6 @@ export function ModelPicker(props: ModelSelectorProps) {
       <PopoverTrigger
         data-testid="model-selector-trigger"
         data-model={props.value || undefined}
-        title={
-          selected
-            ? `${formatPriceCompact(selected.input_price)} / ${formatPriceCompact(selected.output_price)} / M`
-            : undefined
-        }
         className="border-input bg-background ring-offset-background hover:bg-accent hover:text-accent-foreground text-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-sm font-medium"
       >
         <div className="flex items-center gap-2 truncate">
@@ -504,16 +453,10 @@ export function ModelPicker(props: ModelSelectorProps) {
         />
       </PopoverTrigger>
       <PopoverContent
-        className="w-[calc(100vw-1rem)] p-0 sm:w-[34rem]"
-        side="top"
-        align="end"
+        className="w-[calc(100vw-1rem)] p-0 sm:w-96"
+        align="start"
       >
-        {!isLoggedIn && !props.models && (
-          <LoginLink className="block border-b px-3 py-3 text-sm font-medium">
-            {t("CHAT.MODEL.LOGIN_ALL")}
-          </LoginLink>
-        )}
-        <Command label={t("CHAT.MODEL.SELECT")}>
+        <Command>
           <CommandInput
             value={search}
             onValueChange={setSearch}
@@ -527,7 +470,7 @@ export function ModelPicker(props: ModelSelectorProps) {
               onFilterChange={setTypeFilter}
             />
           )}
-          <CommandList aria-label={t("CHAT.MODEL.SELECT")}>
+          <CommandList>
             <CommandEmpty>{t("CHAT.MODEL.NO_RESULTS")}</CommandEmpty>
             {customProviders.length > 0 && (
               <CustomProviderItems
@@ -537,72 +480,22 @@ export function ModelPicker(props: ModelSelectorProps) {
                 onPick={pickModel}
               />
             )}
-            {!props.models &&
-              !search &&
-              (
-                [
-                  [
-                    "CHAT.MODEL.RECENT",
-                    recentModels.flatMap((id) =>
-                      models.filter((model) => model.model_name === id),
-                    ),
-                  ],
-                  [
-                    "CHAT.MODEL.RECOMMENDED",
-                    models
-                      .filter(
-                        (model) =>
-                          model.online &&
-                          model.chat &&
-                          !model.own_purpose?.trains_or_retains,
-                      )
-                      .slice(0, 3),
-                  ],
-                ] as const
-              ).map(
-                ([label, items]) =>
-                  items.length > 0 && (
-                    <CommandGroup key={label} heading={t(label)}>
-                      {items.map((model) => (
-                        <CatalogModelItem
-                          key={model.model_name}
-                          section={label}
-                          model={model}
-                          checked={model.model_name === props.value}
-                          disabled={!isLoggedIn && !model.is_free}
-                          status={statusMap.get(model.model_name)}
-                          onPick={() => pickModel(model.model_name)}
-                        />
-                      ))}
-                    </CommandGroup>
-                  ),
-              )}
-            {[...new Set(models.map((model) => model.vendor))].map((vendor) => (
-              <CommandGroup
-                key={vendor}
-                heading={
-                  /^(other|unknown)$/i.test(vendor)
-                    ? t("DASHBOARD.OTHER")
-                    : vendor
-                }
-              >
-                {models
-                  .filter(
-                    (model) =>
-                      model.vendor === vendor &&
-                      (!typeFilter ||
-                        groupModelsByType([model])[0]?.tag === typeFilter),
-                  )
-                  .map((model) => (
-                    <CatalogModelItem
-                      key={model.model_name}
-                      model={model}
-                      checked={model.model_name === props.value}
-                      disabled={!isLoggedIn && !model.is_free && !props.models}
-                      status={statusMap.get(model.model_name)}
-                      onPick={() => pickModel(model.model_name)}
-                    />
-                  ))}
+            {(typeFilter
+              ? modelsByType.filter(({ tag }) => tag === typeFilter)
+              : modelsByType
+            ).map(({ tag, models: tagModels }) => (
+              <CommandGroup key={tag} heading={tag}>
+                {tagModels.map((model) => (
+                  <CatalogModelItem
+                    key={model.model_name}
+                    model={model}
+                    checked={model.model_name === props.value}
+                    disabled={!isLoggedIn && !model.is_free}
+                    status={statusMap.get(model.model_name)}
+                    onPick={() => pickModel(model.model_name)}
+                    onLoginRedirect={redirectToLogin}
+                  />
+                ))}
               </CommandGroup>
             ))}
           </CommandList>
@@ -644,5 +537,3 @@ export function ModelPicker(props: ModelSelectorProps) {
     </Popover>
   );
 }
-
-export { ModelPicker as ModelSelector };

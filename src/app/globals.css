@@ -592,8 +592,8 @@ html.dark .wanmo-wordmark-mo {
   --wm-paper-edge: #cbd8ee;
   --wm-paper-rule: rgb(3 24 70 / 0.24);
   /* Receipt ink (Sprint 2b): the paid price and the saved total. */
-  --wm-receipt-paid: #031846;
-  --wm-receipt-saved: #031846;
+  --wm-receipt-paid: #c85a32;
+  --wm-receipt-saved: #2e7d52;
   --wm-printer: #0b1630;
   --wm-printer-lip: #2a3a5c;
 
@@ -665,7 +665,7 @@ html.dark .wanmo-wordmark-mo {
   --wm-paper: #07110b;
   --wm-paper-edge: rgb(0 255 136 / 0.3);
   --wm-paper-rule: rgb(0 255 136 / 0.26);
-  --wm-receipt-paid: #e6eeea;
+  --wm-receipt-paid: #fb923c;
   --wm-receipt-saved: #00ff88;
   --wm-printer: #000000;
   --wm-printer-lip: #14281c;
@@ -727,6 +727,39 @@ html.dark .wanmo-wordmark-mo {
 
 :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas[data-ready="true"] {
   opacity: var(--mx-rain);
+}
+
+/* Silk ribbons (v2.6 item 3): live vector strands on a transparent canvas
+   over the ice-white page, so there is no raster to blur at 4K and no dark
+   pixel behind the content. Shown in every mode whose registry backdrop is
+   "ribbons" (light; --mx-ribbons-display and opacity from shell-themes.ts)
+   and faded in once the first frame is drawn. Colours, strand counts and
+   motion live in the registry and light-ribbons-canvas.tsx, not here. */
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-canvas {
+  display: var(--mx-ribbons-display, none);
+  opacity: 0;
+  transition: opacity 1.4s ease-out;
+}
+
+:is(.wanmo-shell, .wanmo-matrix-home)
+  .matrix-ribbons-canvas[data-ready="true"] {
+  opacity: var(--mx-ribbons-opacity, 0.48);
+}
+
+/* Light: a page-colour wash toward the upper left keeps the H1 and subtitle
+   crisp over the ribbons, plus a soft foot. Dark: the rain stays vivid at
+   the edges and margins (v2.4 §11), the veil only takes a light edge off;
+   the hero copy has its own pool (.hero-copy::before) and cards are solid
+   --card. */
+:is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
+  background-image:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--background) 62%, transparent) 0%,
+      color-mix(in srgb, var(--background) 34%, transparent) 40%,
+      transparent 66%
+    ),
+    linear-gradient(to bottom, transparent 72%, var(--background) 100%);
 }
 
 .dark :is(.wanmo-shell, .wanmo-matrix-home) .matrix-veil {
@@ -1315,6 +1348,7 @@ html.dark .wanmo-wordmark-mo {
   }
   /* The ribbons canvas draws one still frame itself (ribbonRunMode). */
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-rain-canvas,
+  :is(.wanmo-shell, .wanmo-matrix-home) .matrix-ribbons-canvas,
   :is(.wanmo-shell, .wanmo-matrix-home) .matrix-cta {
     transition: none;
   }
@@ -1389,80 +1423,4 @@ html.dark .wanmo-wordmark-mo {
   .hero-rotator > :first-child {
     opacity: 1;
   }
-}
-
-/* Full-bleed cloth with independently feathered horizontal and vertical edges. */
-.silk-backdrop {
-  left: calc(50% - 50vw);
-  top: 35%;
-  width: 100vw;
-  height: 55%;
-  min-height: 320px;
-  mask-image:
-    linear-gradient(90deg, transparent, #000 10% 90%, transparent),
-    linear-gradient(180deg, transparent, #000 18% 82%, transparent);
-  mask-composite: intersect;
-}
-.wm-stats-panel {
-  position: relative;
-  border-radius: var(--radius);
-  box-shadow: none;
-}
-:root:not(.dark) .wm-stats-panel {
-  border-color: #cbd8ee;
-  background: #fff;
-}
-.wm-printer {
-  max-width: 340px;
-  margin: 28px auto 0;
-}
-:root:not(.dark) .hero-copy,
-:root:not(.dark) .hero-copy .hero-accent {
-  color: #031846;
-}
-:root:not(.dark) .hero-copy .matrix-cta {
-  background: #005efa;
-  color: #fff;
-}
-:root:not(.dark) .hero-copy .matrix-cta:hover {
-  background: #0045ba;
-}
-.wanmo-matrix-home {
-  overflow-x: clip;
-  font-variant-numeric: tabular-nums;
-}
-:root:not(.dark) .wanmo-matrix-home::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  z-index: 20;
-  width: min(calc(100% - 40px), 1120px);
-  border-inline: 1px solid #e3eaf5;
-  pointer-events: none;
-}
-:root:not(.dark) .wanmo-matrix-home > section {
-  border-bottom: 1px solid #e3eaf5;
-}
-:root:not(.dark) .wanmo-matrix-home > section:first-of-type {
-  border-top: 1px solid #e3eaf5;
-}
-.wanmo-matrix-home h2 {
-  font-weight: 500;
-}
-:root:not(.dark) .wanmo-matrix-home h2 {
-  color: #031846;
-}
-:root:not(.dark) .wanmo-matrix-home h2 > .home-heading-detail {
-  color: #5b6b86;
-}
-
-:root:not(.dark) .wm-receipt-off {
-  color: #267547;
-  border-color: #a9d9bc;
-  background: #edf8f1;
-}
-
-:root:not(.dark) .wanmo-matrix-home {
-  background: #fff;
 }

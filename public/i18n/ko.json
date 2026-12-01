@@ -31,7 +31,7 @@
     "MODEL_TESTER": "인스펙터",
     "DISCORD": "Discord",
     "ENTERPRISE": "엔터프라이즈",
-    "STUDIO": "만들기",
+    "STUDIO": "Studio",
     "AI_IMAGE": "이미지",
     "AI_VIDEO": "동영상",
     "ECOSYSTEM": "생태계",
@@ -44,9 +44,9 @@
       "TITLE_LINE1": "모델은 하나로,",
       "TITLE_ROTATE": "코드 작성.,에이전트 실행.,이미지와 영상.,프로덕션까지.",
       "SUBTITLE": "<product></product>도, 프로덕션 코드도 키 하나로.",
-      "CTA_PRIMARY": "API Key 받기",
+      "CTA_PRIMARY": "시작하기",
       "SEO_HEADING": "모든 AI 모델을 위한 하나의 API 키, 무료 모델 포함",
-      "CTA_WORKSPACE": "채팅",
+      "CTA_WORKSPACE": "온라인 체험",
       "CTA_MODELS": "모델 보기",
       "TAGLINE": "{modelCount}+ 최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버",
       "TAGLINE_COLD": "최신 모델 · 네이티브 프로토콜 · 공식 모델 그대로 · 자동 페일오버"
@@ -84,8 +84,7 @@
         "NATIVE_IMAGE": "네이티브 멀티모달 이미지 생성",
         "IMAGE_EDIT": "정밀한 이미지 편집",
         "IMAGE_GEN": "고품질 텍스트-이미지 생성"
-      },
-      "CHAT": "대화 시작"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "빠른 연결",
@@ -107,11 +106,10 @@
         "TOKENS_MIN": "토큰 / 분",
         "LIVE": "실시간",
         "STATUS_LABEL": "서비스 상태 보기"
-      },
-      "READY_SAVING": "공식 가격 대비 최대 할인"
+      }
     },
     "RECEIPT": {
-      "TITLE": "호출 영수증 예시",
+      "TITLE": "호출 영수증",
       "SUBTITLE": "공개 요금 기준 추정",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "공식 정가",
@@ -183,48 +181,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "`items?.map(render)`",
+        "MSG_AI": "보고해라, 신병. 장비 챙기고, 10초 후 점프한다.",
         "INPUT": "메시지 입력...",
         "NEW_CHAT": "새 채팅",
-        "CONV1": "이 오류 설명하기",
-        "CONV2": "Python 스크립트 작성",
-        "CONV3": "자연스러운 영어로 번역",
+        "CONV1": "엘라라 보스 함장",
+        "CONV2": "연금술사 리라",
+        "CONV3": "카페의 모치",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "입력 {in} / 출력 {out}",
         "MENU_LABEL": "캐릭터 채팅",
-        "MSG_AI_2": "`python script.py`",
-        "MSG_AI_3": "Hello!",
+        "MSG_AI_2": "도가니가 딱 알맞게 빛나고 있어. 거기 그 병 좀 건네줄래?",
+        "MSG_AI_3": "어서 오세요! 늘 드시던 오트 라떼, 거품 많이 드릴까요?",
         "NEW_CHAT_EMPTY": "새 대화 시작하기...",
-        "DEMO_USER": "이 오류 설명하기",
-        "DEMO_AI": "`items?.map(render)`",
+        "DEMO_USER": "당신에 대해 들려주세요, 함장님.",
+        "DEMO_AI": "엘라라 보스 함장, 심우주에서 보낸 15년. 내 곁에 바짝 붙어 있으면 무사히 집에 돌아갈 거야.",
         "DLG": {
-          "CHAR1": "이 오류 설명하기",
-          "CHAR2": "이 오류 설명하기",
-          "CHAR3": "이 오류 설명하기",
-          "PERSONA1": "주제 조사",
-          "PERSONA1_SUB": "주제 조사",
-          "PERSONA2": "주제 조사",
-          "PERSONA2_SUB": "주제 조사",
-          "LORE1": "주제 조사",
-          "LORE1_SUB": "주제 조사",
-          "LORE2": "주제 조사",
-          "LORE2_SUB": "주제 조사",
-          "PRESET1": "주제 조사",
-          "PRESET1_SUB": "주제 조사",
-          "PRESET2": "주제 조사",
-          "PRESET2_SUB": "주제 조사",
-          "CARD1": "Python 스크립트 작성",
-          "CARD1_SUB": "Python 스크립트 작성",
-          "CARD2": "Python 스크립트 작성",
-          "CARD2_SUB": "Python 스크립트 작성"
+          "CHAR1": "전장을 누빈 우주선 함장",
+          "CHAR2": "호기심 많은 물약 조제사",
+          "CHAR3": "아늑한 카페의 바리스타",
+          "PERSONA1": "신참 훈련병",
+          "PERSONA1_SUB": "열정적이고 질문이 많음",
+          "PERSONA2": "베테랑 조종사",
+          "PERSONA2_SUB": "압박 속에서도 침착함",
+          "LORE1": "외곽 변경",
+          "LORE1_SUB": "성도와 교역로",
+          "LORE2": "함선 적하 목록",
+          "LORE2_SUB": "승무원 명단과 화물",
+          "PRESET1": "시네마틱 스토리",
+          "PRESET1_SUB": "생생하고 묘사가 풍부한 문체",
+          "PRESET2": "톡톡 튀는 대사",
+          "PRESET2_SUB": "짧고 간결한 답변",
+          "CARD1": "엘라라 함장 (v2)",
+          "CARD1_SUB": "SillyTavern 카드",
+          "CARD2": "연금술사 라이라",
+          "CARD2_SUB": "불러온 캐릭터 카드"
         },
-        "DEMO_USER_2": "Python 스크립트 작성",
-        "DEMO_AI_2": "`python script.py`",
-        "DEMO_USER_3": "자연스러운 영어로 번역",
-        "DEMO_AI_3": "Hello!",
-        "NEW_CONV_TITLE": "코딩 모델 비교",
-        "NEW_DEMO_USER": "코딩 모델 비교",
-        "NEW_DEMO_AI": "Claude · GPT · Gemini"
+        "DEMO_USER_2": "오늘은 뭘 조합하고 있어요?",
+        "DEMO_AI_2": "맑음의 영약이에요. 세 방울이면 정신이 잘 깎은 유리처럼 또렷해지죠. 한 모금 맛볼래요?",
+        "DEMO_USER_3": "음료 하나 알아서 골라 주세요.",
+        "DEMO_AI_3": "라벤더 허니 라테 한 잔 나갑니다. 시럽은 오늘 아침에 제가 직접 만들었어요.",
+        "NEW_CONV_TITLE": "항법사 카이",
+        "NEW_DEMO_USER": "가장 가까운 항구로 항로를 잡아줘.",
+        "NEW_DEMO_AI": "지금 계산 중이야. 세 번만 점프하면 도착, 연료도 넉넉해. 단단히 잡아."
       }
     },
     "CODE": {
@@ -308,7 +306,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "채팅",
+      "CTA": "온라인 체험",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -629,8 +627,7 @@
       "MOD_TEXT": "텍스트",
       "MOD_IMAGE": "이미지",
       "MOD_VIDEO": "영상",
-      "MOD_AUDIO": "오디오",
-      "TRY": "사용해 보기"
+      "MOD_AUDIO": "오디오"
     },
     "CLEAR_FILTERS": "필터 지우기"
   },
@@ -1849,7 +1846,7 @@
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
       "CREDIT_SENTENCE": "{period}마다 {refill}, 월 합계 {credit} 크레딧{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "이월 없음",
-      "RULE_OVERFLOW": "크레딧 소진 시 일시 중지",
+      "RULE_OVERFLOW": "초과분은 잔액에서 차감",
       "RULE_FAILED_FREE": "실패한 호출은 $0"
     },
     "META": {
@@ -1863,7 +1860,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "크레딧이 소진되면 요금제를 업그레이드하세요. 잔액 충전은 곧 제공됩니다.",
+      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1907,23 +1904,23 @@
     "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
-        "NAME": "입문",
+        "NAME": "Starter",
         "OUTCOME": "Daily driver for one developer",
         "L1": "Claude Code, Codex and Cursor on one key",
         "L2": "Credit refills every week",
-        "L3": "크레딧이 소진되면 요금제를 업그레이드하세요. 잔액 충전은 곧 제공됩니다.",
+        "L3": "Overflow to balance, never cut off",
         "L4": "Multi-upstream failover on every call"
       },
       "PRO": {
-        "NAME": "프로",
+        "NAME": "Pro",
         "OUTCOME": "Uninterrupted agent sessions, all week",
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
         "L3": "Per-key discount & spend caps",
-        "L4": "크레딧이 소진되면 요금제를 업그레이드하세요. 잔액 충전은 곧 제공됩니다."
+        "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "팀",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",
@@ -1937,9 +1934,9 @@
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
-      "N2_DESC": "종량제 충전은 곧 열립니다(현재는 충전 금액 미리보기)",
-      "N3_TITLE": "크레딧 소진 시 일시 중지",
-      "N3_DESC": "크레딧이 소진되면 요금제를 업그레이드하세요. 잔액 충전은 곧 제공됩니다.",
+      "N2_DESC": "Top-ups never expire",
+      "N3_TITLE": "Never cut off",
+      "N3_DESC": "Overflow is automatic",
       "ARROW": "used up",
       "PREFERENCE": "Billing preference",
       "TITLE": "과금 방식"
@@ -3515,9 +3512,7 @@
     "TOGGLE_THEME": "테마 전환",
     "SWITCH_LANGUAGE": "언어 전환",
     "DRAG_TO_REORDER": "드래그하여 순서 변경",
-    "COPY": "Copy",
-    "CLOSE": "닫기",
-    "TOGGLE_SIDEBAR": "사이드바 전환"
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4613,10 +4608,7 @@
       "LOGIN_REQUIRED": "로그인 필요",
       "CUSTOM_PROVIDERS": "사용자 지정 공급자",
       "UNAVAILABLE_TOOLTIP": "{model} (일시적으로 사용 불가)",
-      "UPTIME_TITLE": "가동 시간 {pct}% (24시간), {up}/{total} 제공자 가동 중",
-      "LOGIN_ALL": "로그인하여 모든 모델 이용",
-      "RECENT": "최근 사용",
-      "RECOMMENDED": "추천"
+      "UPTIME_TITLE": "가동 시간 {pct}% (24시간), {up}/{total} 제공자 가동 중"
     },
     "GROUP": {
       "SELECT": "프로바이더",
@@ -4746,7 +4738,7 @@
     "DELETE_SELECTED": "삭제 ({count})",
     "DELETE_SELECTED_TITLE": "선택한 채팅을 삭제할까요?",
     "DELETE_SELECTED_DESC": "선택한 채팅과 모든 메시지가 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
-    "EMPTY_TITLE": "오늘 무엇을 할까요?",
+    "EMPTY_TITLE": "대화 시작",
     "EMPTY_DESCRIPTION": "모델을 선택하고 채팅을 시작하여 AI 모델을 테스트하세요.",
     "LOADOUT": {
       "TITLE": "장비",
@@ -5055,7 +5047,7 @@
     },
     "DISCORD_CTA": "프리셋이 필요하거나 막히셨나요? Discord에서 물어보세요",
     "TRUNCATED_BEFORE_TEXT": "모델이 아직 추론하는 중에 출력 한도에 도달하여 답변이 작성되지 않았습니다. 최대 토큰 수를 늘리거나 이 모델의 추론을 끄세요.",
-    "LOCAL_ONLY_NOTICE": "대화는 이 기기에 저장됩니다 · 자세히",
+    "LOCAL_ONLY_NOTICE": "대화는 이 기기에 남습니다. 저희는 볼 수도 없고 사본도 보관하지 않으니 백업은 직접 해 주세요.",
     "DB_HELD": "다른 탭이나 방금 닫힌 페이지가 아직 로컬 데이터베이스를 붙잡고 있어 채팅을 불러올 수 없습니다. 다른 Wanmo 탭을 닫거나 브라우저를 종료했다가 다시 연 뒤 다시 시도하세요.",
     "DB_HELD_DOWNLOAD": "데이터베이스 원본 파일 다운로드",
     "DB_EMPTIED": "채팅을 불러오지 못했습니다. 이 기기에는 채팅이 있었지만 로컬 데이터베이스가 빈 상태로 열렸습니다. 계속한 다음 도구, 데이터베이스, SQLite 파일 가져오기 순서로 열어 최신 백업을 복원하세요. 모두 직접 삭제했다면 그대로 계속하세요.",
@@ -5139,8 +5131,7 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done",
-      "INPUT_PLACEHOLDER": "수행할 작업을 설명하세요…"
+      "PLAN_PROGRESS": "{done}/{total} done"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5162,19 +5153,7 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    },
-    "LOGIN_DRAFT": "로그인 후 전송할 수 있습니다. 초안은 저장되었습니다.",
-    "SHORTCUTS": {
-      "1": "이 오류 설명하기",
-      "2": "Python 스크립트 작성",
-      "3": "자연스러운 영어로 번역",
-      "4": "코딩 모델 비교",
-      "5": "주제 조사",
-      "6": "제품 포스터 프롬프트 작성"
-    },
-    "HISTORY_YESTERDAY": "어제",
-    "HISTORY_WEEK": "최근 7일",
-    "HISTORY_EARLIER": "이전"
+    }
   },
   "ROOM": {
     "HOST_TITLE": "멀티플레이 방",
@@ -8081,7 +8060,7 @@
       "WORDS": "{n}단어"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "사용해 보기",
+      "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
       "MODEL": "Model",
       "ASPECT": "Aspect ratio",
@@ -8105,8 +8084,7 @@
       "COVER_BADGE": "Model cover",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
-      "MODEL_PAGE": "Model page",
-      "VIDEO_ESTIMATE": "8초 약 {price}"
+      "MODEL_PAGE": "Model page"
     },
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
@@ -8136,10 +8114,10 @@
         "KEYWORDS": "ai image generator api, image generation api, text to image api, image to image api, {appName}"
       },
       "BREADCRUMB": "AI Image Generator API",
-      "H1": "이미지 생성 API",
+      "H1": "AI Image Generator API",
       "LEAD": "Text to image and image to image through one API key, at the price the live catalog shows.",
       "QUICK_PLACEHOLDER": "Describe the image you want",
-      "GALLERY_TITLE": "모델",
+      "GALLERY_TITLE": "Image presets by scene",
       "FAQ": {
         "Q1": "How is the image API priced?",
         "A1": "Each model has one public price in the live catalog. Some models charge a fixed price per image, others charge per million tokens. Every card on this page reads that price, with its unit, when the page loads.",
@@ -8160,13 +8138,13 @@
         "KEYWORDS": "ai video generator api, video generation api, text to video api, image to video api, {appName}"
       },
       "BREADCRUMB": "AI Video Generator API",
-      "H1": "동영상 생성 API",
+      "H1": "AI Video Generator API",
       "LEAD": "Text to video and image to video as async tasks through one API key, at the catalog price.",
       "QUICK_PLACEHOLDER": "Describe the clip you want",
-      "GALLERY_TITLE": "모델",
+      "GALLERY_TITLE": "Video presets by scene",
       "FAQ": {
         "Q1": "How is video generation priced?",
-        "A1": "청구 단위는 목록에 표시됩니다. 초당 가격에 길이를 곱하면 예상 비용이 나오며 실제 사용량으로 정산합니다.",
+        "A1": "Each video model has one public price in the live catalog, shown on its card with the unit. Studio shows that unit price as listed and settles the total at billing. It does not guess a total from the clip length.",
         "Q2": "How do I call the video API?",
         "A2": "Send a POST to {apiUrl}/v1/video/generations with your {appName} API key. The reply contains a task ID. Poll the same path with that ID until the task finishes, then download the file.",
         "Q3": "Why is video an async task?",
@@ -8174,7 +8152,7 @@
         "Q4": "Can I start from an image?",
         "A4": "Yes, on models whose catalog entry lists image input. If you switch to a model without it, Studio names the change instead of quietly turning the request into text to video.",
         "Q5": "Can I generate video inside Studio today?",
-        "A5": "가능합니다. 로그인 후 만들기에서 동영상 모델을 선택하고 제출하세요. 작업 진행 상황과 결과를 확인할 수 있습니다."
+        "A5": "Today Studio lets you prepare the request and see the catalog price. Submitting video from the browser is not enabled on the gateway yet, so Studio hands you the ready-to-run API request instead."
       }
     },
     "CREATE": {
@@ -8184,8 +8162,8 @@
         "DESCRIPTION": "{appName}에서 모델과 예상 비용을 확인한 후 텍스트, 이미지, 동영상을 생성하세요.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "만들기",
-      "LEAD": "모델을 고르고 프롬프트를 작성해 이미지나 동영상을 생성하세요.",
+      "H1": "Studio",
+      "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
       "PRESET_STALE": "This preset changed after the link was made. The current version is loaded.",
@@ -8227,7 +8205,7 @@
       "ERROR_HINT": "Check your balance or pick another model, then try again.",
       "BILLING_LINK": "Balance",
       "VIDEO_TITLE": "Video runs as an async task",
-      "VIDEO_NOT_ENABLED": "가능합니다. 로그인 후 만들기에서 동영상 모델을 선택하고 제출하세요. 작업 진행 상황과 결과를 확인할 수 있습니다.",
+      "VIDEO_NOT_ENABLED": "Submitting video from Studio is not enabled on the gateway yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "IMAGE_NOT_ENABLED": "This model cannot be run from Studio yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "API_CARD_TITLE": "Run it with the API",
       "REQUEST_NOTE": "Your prompt stays in this tab. It is never put in a link.",
@@ -8238,9 +8216,8 @@
       "STATUS_FAILED": "failed",
       "VIDEO_RETENTION": "Result links come from the upstream provider and can expire. Download the file once the task succeeds.",
       "VIDEO_FIELDS_NOTE": "Duration, aspect ratio and resolution fields differ per model. Check the model page before adding them.",
-      "GET_KEY": "API Key 받기",
-      "JSON_PREVIEW": "Request preview",
-      "MODE_ALTERNATIVE": "이 모드는 지원되지 않습니다. {model}을 사용해 보세요."
+      "GET_KEY": "Create an API key",
+      "JSON_PREVIEW": "Request preview"
     },
     "QUICK_PANEL": {
       "TITLE": "Quick Generate",
@@ -8256,17 +8233,6 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
-    },
-    "PURPOSE": {
-      "product": "상품 이미지",
-      "poster": "포스터·문자",
-      "portrait": "인물",
-      "illustration": "일러스트·콘셉트",
-      "edit": "이미지 편집",
-      "productVideo": "상품 소개",
-      "narrative": "인물·서사",
-      "interface": "인터페이스 시연",
-      "establishing": "배경·도입"
     }
   },
   "SKILLS": {

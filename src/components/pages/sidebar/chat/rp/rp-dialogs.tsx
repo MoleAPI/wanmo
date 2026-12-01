@@ -4,8 +4,10 @@ import type { RpTab } from "@/lib/validation/rp-forms";
 import { atom, useAtom } from "jotai";
 import dynamic from "next/dynamic";
 
-const RoleLibrary = dynamic(() =>
-  import("../role-library").then((m) => m.RoleLibrary),
+const CharacterList = dynamic(() =>
+  import("@/components/pages/sidebar/chat/rp/character/list").then(
+    (m) => m.CharacterList,
+  ),
 );
 const PersonaList = dynamic(() =>
   import("@/components/pages/sidebar/chat/rp/persona/list").then(
@@ -44,7 +46,10 @@ export function RpDialogs() {
     <>
       {roomOpen && <RoomHostPanel open onOpenChange={setRoomOpen} />}
       {openTab === "characters" && (
-        <RoleLibrary onClose={() => setOpenTab(null)} />
+        <CharacterList
+          open
+          onOpenChange={(o) => setOpenTab(o ? "characters" : null)}
+        />
       )}
       {openTab === "personas" && (
         <PersonaList

@@ -30,7 +30,7 @@ export async function FaqSection() {
       <div className="mx-auto max-w-4xl px-5 lg:px-10">
         <JsonLd id="home-faq" data={buildFAQPageSchema(entries)} />
 
-        <h2 className="font-display text-foreground mb-8 text-3xl font-semibold tracking-tight">
+        <h2 className="font-display text-foreground mb-8 text-2xl font-semibold tracking-tight md:text-3xl">
           {t("HOME.FAQ.TITLE", APP_VALUES)}
         </h2>
 

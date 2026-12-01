@@ -82,3 +82,27 @@ export const LANDING_KEYS = {
     keywords: "STUDIO.AI_VIDEO.META.KEYWORDS",
   },
 } as const satisfies Record<StudioMediaType, Record<string, TranslationKey>>;
+
+type UnitKey = { icon: IconName; title: TranslationKey; body: TranslationKey };
+
+const UNIT_IMAGE: UnitKey = {
+  icon: "image",
+  title: "STUDIO.LANDING.UNIT_IMAGE_TITLE",
+  body: "STUDIO.LANDING.UNIT_IMAGE_BODY",
+};
+const UNIT_CALL: UnitKey = {
+  icon: "tag",
+  title: "STUDIO.LANDING.UNIT_CALL_TITLE",
+  body: "STUDIO.LANDING.UNIT_CALL_BODY",
+};
+const UNIT_TOKENS: UnitKey = {
+  icon: "hash",
+  title: "STUDIO.LANDING.UNIT_TOKENS_TITLE",
+  body: "STUDIO.LANDING.UNIT_TOKENS_BODY",
+};
+
+/** The catalog's billing units that apply to each kind of model. */
+export const BILLING_UNITS: Record<StudioMediaType, readonly UnitKey[]> = {
+  image: [UNIT_IMAGE, UNIT_TOKENS, UNIT_CALL],
+  video: [UNIT_CALL, UNIT_TOKENS],
+};

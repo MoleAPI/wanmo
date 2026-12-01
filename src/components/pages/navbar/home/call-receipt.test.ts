@@ -542,7 +542,7 @@ describe("Sprint 2b receipt copy: 18 locales, short and symbolic", () => {
         expect(label).toContain("{count, plural,");
         expect(label).not.toMatch(/\{(saved|total|percent)\}/);
       }
-      expect(TITLE.trim().length).toBeGreaterThan(0);
+      expect(TITLE).not.toContain("·");
     }
   });
 });

@@ -12,16 +12,16 @@ export async function CtaSection() {
     <section className="matrix-rule relative z-10 py-16 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-5 text-center lg:px-10">
         <div className="border-border bg-card space-y-6 rounded-lg border px-5 py-12 sm:px-10 lg:py-16">
-          <h2 className="font-display text-foreground text-3xl font-medium tracking-tight">
+          <h2 className="font-display text-foreground text-3xl font-semibold tracking-tight md:text-4xl">
             {t("HOME.CTA.TITLE_1", APP_VALUES)}{" "}
             <span className="matrix-accent">
               {t("HOME.CTA.TITLE_2", APP_VALUES)}
             </span>
-            {t("HOME.CTA.TITLE_END")}{" "}
-            <span className="home-heading-detail text-(--wm-text-secondary)">
-              {t("HOME.CTA.SUBTITLE")}
-            </span>
+            {t("HOME.CTA.TITLE_END")}
           </h2>
+          <p className="mx-auto max-w-xl text-base text-(--wm-text-secondary) md:text-lg">
+            {t("HOME.CTA.SUBTITLE")}
+          </p>
           <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
             <GetStartedLink
               ctaLocation="footer"

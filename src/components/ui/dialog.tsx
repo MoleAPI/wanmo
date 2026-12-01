@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 
 import { cn } from "@/lib/utils";
@@ -48,7 +47,6 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
 }) {
-  const t = useTranslations();
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -73,7 +71,7 @@ function DialogContent({
             }
           >
             <XIcon />
-            <span className="sr-only">{t("COMMON.CLOSE")}</span>
+            <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -99,7 +97,6 @@ function DialogFooter({
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean;
 }) {
-  const t = useTranslations();
   return (
     <div
       data-slot="dialog-footer"
@@ -112,7 +109,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close render={<Button variant="outline" />}>
-          {t("COMMON.CLOSE")}
+          Close
         </DialogPrimitive.Close>
       )}
     </div>

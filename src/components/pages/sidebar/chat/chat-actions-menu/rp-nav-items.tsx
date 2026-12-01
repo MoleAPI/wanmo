@@ -20,6 +20,26 @@ export function RpNavItems() {
 
   return (
     <>
+      <DropdownMenuItem onClick={() => setOpenRpTab("characters")}>
+        <Icon name="users" className="size-4" />
+        {t("RP.SIDEBAR_TAB_CHARACTERS")}
+      </DropdownMenuItem>
+      <DropdownMenuItem onClick={() => setOpenRpTab("personas")}>
+        <Icon name="user" className="size-4" />
+        {t("RP.SIDEBAR_TAB_PERSONAS")}
+      </DropdownMenuItem>
+      <DropdownMenuItem onClick={() => setOpenRpTab("lorebooks")}>
+        <Icon name="book-text" className="size-4" />
+        {t("RP.SIDEBAR_TAB_LOREBOOKS")}
+      </DropdownMenuItem>
+      <DropdownMenuItem render={<Link href="/chat/presets" />}>
+        <Icon name="sliders-horizontal" className="size-4" />
+        {t("RP.SIDEBAR_TAB_PRESETS")}
+      </DropdownMenuItem>
+      <DropdownMenuItem render={<Link href="/chat/cards" />}>
+        <Icon name="layers" className="size-4" />
+        {t("RP.SIDEBAR_TAB_CARDS")}
+      </DropdownMenuItem>
       <DropdownMenuSub>
         <DropdownMenuSubTrigger>
           <Icon name="zap" className="size-4" />

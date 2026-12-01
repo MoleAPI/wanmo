@@ -201,7 +201,6 @@ export function resolveMultimodalCover(
 export const CAPABILITY_TAGS = t.Union([
   t.Literal("image-generation"),
   t.Literal("image-edit"),
-  t.Literal("image-inpaint"),
   t.Literal("video-generation"),
   t.Literal("image-to-video"),
   t.Literal("speech-to-text"),
@@ -214,7 +213,6 @@ type TaggedModel = {
   model_name: string;
   type: string;
   metadata?: ModelMetadata;
-  supported_endpoint_types?: readonly string[];
 };
 
 function canonicalId(name: string): string {
@@ -236,21 +234,16 @@ export function capabilityTags(model: TaggedModel): CapabilityTag[] {
   if (!modality) return [];
   const id = canonicalId(model.model_name);
   const inputs = model.metadata?.inputModalities ?? [];
-  const endpoints = (model.supported_endpoint_types ?? []).join(" ");
-  const imageInput = inputs.includes("image");
   const tags: CapabilityTag[] = [];
 
   if (modality === "image") {
     tags.push("image-generation");
-    if (
-      imageInput ||
-      /image2image|image-to-image|image[-_ /]?edit|inpaint/i.test(endpoints)
-    )
+    if (/(^|[-_.])edit([-_.]|$)/.test(id) || inputs.includes("image"))
       tags.push("image-edit");
   }
   if (modality === "video") {
     tags.push("video-generation");
-    if (imageInput || /image2video|image-to-video|i2v/i.test(endpoints))
+    if (/(^|[-_.])i2v([-_.]|$)/.test(id) || inputs.includes("image"))
       tags.push("image-to-video");
   }
   if (modality === "audio") {

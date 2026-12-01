@@ -87,7 +87,9 @@ describe("hero copy (charter 9, spec v2.4 §1)", () => {
       "生图视频。",
       "直达生产。",
     ]);
-    expect(zh.subtitle).toBe("一把 Key，接入 <product></product>");
+    expect(zh.subtitle).toBe(
+      "一把 Key，接入 <product></product> 和你的生产代码。",
+    );
   });
 
   test("the static second line, cold subtitle and home plans keys are gone everywhere", () => {
@@ -154,9 +156,9 @@ describe("v2 keys are valid ICU in every locale", () => {
 describe("v2.1 hero, Quick Connect and guide keys", () => {
   test("Open Workspace is Playground / 在线体验 / 線上體驗, hero and workspace alike", () => {
     const expected: Record<string, string> = {
-      en: "Chat",
-      "zh-CN": "对话",
-      "zh-TW": "對話",
+      en: "Playground",
+      "zh-CN": "在线体验",
+      "zh-TW": "線上體驗",
     };
     for (const [locale, label] of Object.entries(expected)) {
       const { map } = hero(locale);
@@ -350,9 +352,9 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
 
 describe("v2.5 item 2: the primary CTA is Get Started / 开始使用", () => {
   test("en and zh-CN are locked", () => {
-    expect(hero("en").map.get("HOME.HERO.CTA_PRIMARY")).toBe("Get API Key");
-    expect(hero("zh-CN").map.get("HOME.HERO.CTA_PRIMARY")).toBe("获取 API Key");
-    expect(hero("zh-TW").map.get("HOME.HERO.CTA_PRIMARY")).toBe("取得 API Key");
+    expect(hero("en").map.get("HOME.HERO.CTA_PRIMARY")).toBe("Get Started");
+    expect(hero("zh-CN").map.get("HOME.HERO.CTA_PRIMARY")).toBe("开始使用");
+    expect(hero("zh-TW").map.get("HOME.HERO.CTA_PRIMARY")).toBe("開始使用");
   });
 
   for (const locale of LOCALES)
@@ -360,9 +362,9 @@ describe("v2.5 item 2: the primary CTA is Get Started / 开始使用", () => {
       const label = hero(locale).map.get("HOME.HERO.CTA_PRIMARY") ?? "";
       expect(label.trim()).toBe(label);
       expect(label.length).toBeGreaterThan(0);
-      expect(label.length).toBeLessThanOrEqual(24);
+      expect(label.length).toBeLessThanOrEqual(16);
       expect(label.split(/\s+/).length).toBeLessThanOrEqual(4);
-      expect(label).toContain("API Key");
+      expect(label).not.toMatch(/API|Key|密钥/i);
       expect(() =>
         new IntlMessageFormat(label, locale).format({}),
       ).not.toThrow();

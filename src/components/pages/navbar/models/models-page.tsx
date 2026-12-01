@@ -1,7 +1,5 @@
 "use client";
 
-import { ModelCard } from "@/components/elements/model/model-card";
-
 import { DataTable } from "@/components/elements/table/data-table";
 import {
   SidebarInset,
@@ -9,7 +7,6 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { useModelsFilter } from "@/hooks/ui/use-models-hook";
-import { resolveModelPricing } from "@/lib/api/pricing";
 import { isMultimodalModality } from "@/lib/api/multimodal-cover";
 import { useRouter } from "@/i18n/navigation";
 import { DataTableId } from "@/lib/types/enums";
@@ -26,7 +23,9 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { buildModelColumns } from "./browse/model-columns";
+import { ModelListCard } from "./browse/model-list-card";
 import { ModelsEmpty } from "./browse/models-empty";
+import { MultimodalModelCard } from "./browse/multimodal-model-card";
 import {
   ModelsQuickFilterBar,
   ModelsToolbar,
@@ -71,49 +70,19 @@ export function ModelsPage() {
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
         badgeSlot: m.discountedCount > 0,
-      }).filter((column) => {
-        switch (column.id) {
-          case "topWeekly":
-            return m.filtered.some(
-              (model) =>
-                (m.rankMap.get(model.model_name)?.total_tokens ?? 0) > 0,
-            );
-          case "cacheRead":
-            return m.filtered.some(
-              (model) => (resolveModelPricing(model).cacheRead ?? 0) > 0,
-            );
-          case "context":
-            return m.filtered.some(
-              (model) =>
-                (model.metadata?.contextWindow ??
-                  model.metadata?.maxInputTokens ??
-                  0) > 0,
-            );
-          case "success":
-            return m.filtered.some((model) => model.success_rate != null);
-          case "latency":
-            return m.filtered.some((model) => model.avg_latency_ms != null);
-          case "released":
-            return m.filtered.some((model) => model.release_ts > 0);
-          case "uptime":
-            return (
-              new Set(
-                m.filtered
-                  .map((model) => model.uptime_24h)
-                  .filter((value) => value != null),
-              ).size > 1
-            );
-          default:
-            return true;
-        }
       }),
-    [m.rankMap, m.filtered, m.discountedCount, t],
+    [m.rankMap, m.discountedCount, t],
   );
 
   const renderCardList = () => (
     <div className="space-y-3">
       {m.filtered.map((model) => (
-        <ModelCard key={model.model_name} model={model} />
+        <ModelListCard
+          key={model.model_name}
+          model={model}
+          rank={m.rankMap.get(model.model_name)}
+          badgeSlot={m.discountedCount > 0}
+        />
       ))}
     </div>
   );
@@ -123,7 +92,7 @@ export function ModelsPage() {
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 @4xl:grid-cols-3 @6xl:grid-cols-4">
       {m.filtered.map((model) => (
         <li key={model.model_name}>
-          <ModelCard model={model} />
+          <MultimodalModelCard model={model} />
         </li>
       ))}
     </ul>

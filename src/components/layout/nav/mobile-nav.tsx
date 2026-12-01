@@ -1,6 +1,5 @@
 "use client";
 
-import { LoginLink } from "@/components/elements/brand/login-link";
 import { BrandLockup } from "@/components/elements/brand/brand";
 import { Icon } from "@/components/ui/icon";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
@@ -113,23 +112,6 @@ export function MobileNav() {
             <ThemeToggle />
           </div>
         </div>
-        {!authQuery.data && (
-          <div className="grid shrink-0 grid-cols-2 gap-2 border-t p-4">
-            <LoginLink
-              onClick={handleNavigate}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border text-sm"
-            >
-              {t("NAV.LOG_IN")}
-            </LoginLink>
-            <LoginLink
-              ctaLocation="navbar"
-              onClick={handleNavigate}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex min-h-11 items-center justify-center rounded-md px-2 text-sm"
-            >
-              {t("HOME.HERO.CTA_PRIMARY")}
-            </LoginLink>
-          </div>
-        )}
       </SheetContent>
     </Sheet>
   );

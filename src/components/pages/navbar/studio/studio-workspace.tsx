@@ -1,12 +1,6 @@
 "use client";
 
-import { ModelCard } from "@/components/elements/model/model-card";
-
-import {
-  ModelFilters,
-  useMediaModelFilters,
-} from "@/components/elements/model/model-filters";
-import { ModelPicker } from "@/components/elements/model/model-selector";
+import { ModelShowcaseCard } from "../home/model-showcase-card";
 
 import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
@@ -369,7 +363,6 @@ export function StudioWorkspace(props: {
   };
   const activeTab = tab ?? mediaType;
   const listed = selectStudioModels(catalog.models, mediaType);
-  const modelFilter = useMediaModelFilters(listed, mediaType);
   const model: StudioCatalogModel | null =
     requested && studioMediaType(requested) === mediaType
       ? requested
@@ -655,18 +648,6 @@ export function StudioWorkspace(props: {
               type="button"
               aria-pressed={option === value}
               disabled={!enabled(option)}
-              title={
-                !enabled(option)
-                  ? t("STUDIO.CREATE.MODE_ALTERNATIVE", {
-                      model:
-                        listed.find((candidate) =>
-                          studioCapabilities(candidate)?.modes.includes(
-                            option as StudioMode,
-                          ),
-                        )?.model_name ?? t("STUDIO.CREATE.MODEL_PLACEHOLDER"),
-                    })
-                  : undefined
-              }
               onClick={() => onPick(option)}
               className={cn(
                 "h-10 min-w-12 border px-3 font-mono text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
@@ -725,7 +706,7 @@ export function StudioWorkspace(props: {
       )}
     >
       {navigation && <ReturnToChat {...navigation} />}
-      {!props.embedded && sourceConvId && (
+      {!props.embedded && (
         <Link
           className="text-muted-foreground hover:text-foreground mb-2 inline-flex min-h-10 items-center gap-1.5 text-sm"
           href={
@@ -755,10 +736,7 @@ export function StudioWorkspace(props: {
           aria-label={t("STUDIO.CREATE.H1")}
           className="border-border flex max-w-full border"
         >
-          {(props.embedded
-            ? (["image", "video", "text"] as const)
-            : (["image", "video"] as const)
-          ).map((kind) => (
+          {(["image", "video", "text"] as const).map((kind) => (
             <button
               key={kind}
               type="button"
@@ -832,21 +810,34 @@ export function StudioWorkspace(props: {
             <label htmlFor={`${uid}-model`} className={LABEL}>
               {t("STUDIO.COMMON.MODEL")}
             </label>
-            <ModelFilters
-              models={listed}
-              kind={mediaType}
-              filter={modelFilter}
-            />
-            <ModelPicker
-              value={model?.model_name ?? form.modelId}
-              onChange={(modelId) => patch({ modelId })}
-              models={modelFilter.models}
-              group={null}
-              onGroupChange={() => {}}
-            />
+            <select
+              id={`${uid}-model`}
+              value={model?.model_name ?? form.modelId ?? ""}
+              onChange={(event) => patch({ modelId: event.target.value })}
+              aria-busy={catalog.status === "loading"}
+              className={cn(INPUT, FOCUS, "mt-2 h-11 w-full font-mono")}
+            >
+              {!model && (
+                <option value={form.modelId ?? ""} disabled={!!form.modelId}>
+                  {form.modelId ??
+                    t(
+                      catalog.status === "loading"
+                        ? "STUDIO.COMMON.PRICE_LOADING"
+                        : listed.length
+                          ? "STUDIO.CREATE.MODEL_PLACEHOLDER"
+                          : "STUDIO.CREATE.NO_MODELS",
+                    )}
+                </option>
+              )}
+              {listed.map((entry) => (
+                <option key={entry.model_name} value={entry.model_name}>
+                  {entry.model_name}
+                </option>
+              ))}
+            </select>
             {model && (
               <div className="mt-2">
-                <ModelCard model={model} picker />
+                <ModelShowcaseCard model={model} modality={mediaType} picker />
               </div>
             )}
             {missingModel && (

@@ -33,12 +33,14 @@ describe("/chat?model=<id> handoff (P1-5)", () => {
     const { readFileSync } = await import("node:fs");
     const { join } = await import("node:path");
     const cta = readFileSync(
-      join(import.meta.dir, "../../../elements/model/model-card.tsx"),
+      join(
+        import.meta.dir,
+        "../../navbar/models/detail/header/try-in-chat-button.tsx",
+      ),
       "utf8",
     );
-    expect(cta).toContain(
-      'pathname: "/chat", query: { model: model.model_name }',
-    );
+    expect(cta).toContain("chatHrefForModel(props.modelName)");
+    expect(cta).toContain("chatPathForModel(props.modelName)");
     const chat = readFileSync(join(import.meta.dir, "chat.tsx"), "utf8");
     expect(chat).toContain('useQueryState("model")');
     expect(chat).toContain("pickRequestedModel(requested, catalog)");

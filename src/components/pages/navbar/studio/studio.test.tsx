@@ -1,11 +1,11 @@
-import { NuqsTestingAdapter } from "nuqs/adapters/testing";
-import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
-import { barNavigation } from "@/components/layout/nav/navigation";
+import { ModelQuickGeneratePanel } from "@/components/pages/navbar/models/detail/model-quick-generate-panel";
+import { barNavigation, navigation } from "@/components/layout/nav/navigation";
 import { pathnames, privateRoutes } from "@/i18n/routing";
 import { env } from "@/lib/config/env";
 import { queryKeys } from "@/lib/react-query/keys";
 import { getSeoTimestamps } from "@/lib/seo/metadata";
 import {
+  demosFor,
   STUDIO_DEMOS,
   type StudioLocale,
   type StudioMediaType,
@@ -18,7 +18,13 @@ import {
   studioCreateMetadata,
   studioLandingMetadata,
 } from "@/lib/studio/seo";
-import { type StudioCatalogModel } from "@/lib/studio/studio-params";
+import {
+  defaultStudioParams,
+  estimateStudioCost,
+  studioCapabilities,
+  studioParamPills,
+  type StudioCatalogModel,
+} from "@/lib/studio/studio-params";
 import {
   dehydrate,
   HydrationBoundary,
@@ -154,21 +160,7 @@ function render(node: ReactNode, state: DehydratedState, locale: StudioLocale) {
       timeZone="UTC"
     >
       <QueryClientProvider client={new QueryClient()}>
-        <AppRouterContext.Provider
-          value={{
-            back() {},
-            forward() {},
-            refresh() {},
-            hmrRefresh() {},
-            push() {},
-            replace() {},
-            prefetch: async () => {},
-          }}
-        >
-          <NuqsTestingAdapter>
-            <HydrationBoundary state={state}>{node}</HydrationBoundary>
-          </NuqsTestingAdapter>
-        </AppRouterContext.Provider>
+        <HydrationBoundary state={state}>{node}</HydrationBoundary>
       </QueryClientProvider>
     </NextIntlClientProvider>,
   );
@@ -258,7 +250,6 @@ const ICU_VALUES = {
   total: "$0.04",
   n: 1,
   seconds: 3,
-  price: "$0.80",
 };
 
 describe("studio copy: 18 locales", () => {
@@ -281,11 +272,42 @@ describe("studio copy: 18 locales", () => {
       }
     });
 
-  test("headings are direct and the create subtitle describes the action", () => {
-    expect(zh.STUDIO.CREATE.H1).toBe("创作");
-    expect(zh.STUDIO.AI_IMAGE.H1).toBe("图像生成 API");
-    expect(zh.STUDIO.AI_VIDEO.H1).toBe("视频生成 API");
-    expect(en.STUDIO.AI_VIDEO.FAQ.A5).toStartWith("Yes.");
+  test("titles and H1s are built around the target phrases", () => {
+    const zhCN = scoped("zh-CN");
+    expect(reference.get("STUDIO.AI_IMAGE.H1")).toBe("AI Image Generator API");
+    expect(reference.get("STUDIO.AI_VIDEO.H1")).toBe("AI Video Generator API");
+    expect(reference.get("STUDIO.AI_IMAGE.META.TITLE")).toStartWith(
+      "AI Image Generator API",
+    );
+    expect(reference.get("STUDIO.AI_VIDEO.META.TITLE")).toStartWith(
+      "AI Video Generator API",
+    );
+    expect(zhCN.get("STUDIO.AI_IMAGE.H1")).toBe("AI 图像生成 API");
+    expect(zhCN.get("STUDIO.AI_VIDEO.H1")).toBe("AI 视频生成 API");
+    expect(zhCN.get("STUDIO.AI_IMAGE.META.TITLE")).toStartWith(
+      "AI 图像生成 API",
+    );
+    expect(zhCN.get("STUDIO.AI_VIDEO.META.TITLE")).toStartWith(
+      "AI 视频生成 API",
+    );
+    for (const key of [
+      "STUDIO.AI_IMAGE.META.TITLE",
+      "STUDIO.AI_VIDEO.META.TITLE",
+    ])
+      expect(
+        String(
+          new IntlMessageFormat(reference.get(key)!, "en").format(ICU_VALUES),
+        ).length,
+      ).toBeLessThanOrEqual(60);
+  });
+
+  test("the 16 untranslated locales carry the English page copy", () => {
+    for (const locale of LOCALES) {
+      if (locale === "en" || locale === "zh-CN") continue;
+      expect(scoped(locale).get("STUDIO.AI_IMAGE.LEAD")).toBe(
+        reference.get("STUDIO.AI_IMAGE.LEAD"),
+      );
+    }
   });
 
   test("the fixed banner and settlement lines are the spec's", () => {
@@ -322,31 +344,316 @@ describe("studio copy: 18 locales", () => {
   });
 });
 
-describe("model landing pages", () => {
-  test("image and video use model names, one trial entry, and no scene covers or fake composer", () => {
-    for (const { html, mediaType } of PAGES) {
-      expect(html.match(/<h1/g)).toHaveLength(1);
-      expect(html).toContain(
-        mediaType === "image" ? GPT_IMAGE.model_name : VEO_FAST.model_name,
+describe("/ai-image and /ai-video (server render, both languages)", () => {
+  test("one h1, the page's own, and the section order", () => {
+    const anchors = [
+      "overview",
+      "demos",
+      "billing",
+      "api",
+      "faq",
+      "models",
+    ].map((id) => `id="${id}"`);
+    for (const page of PAGES) {
+      const h1 = [...page.html.matchAll(/<h1[^>]*>(.*?)<\/h1>/g)];
+      expect(h1).toHaveLength(1);
+      const messages = MESSAGES[page.locale].STUDIO;
+      expect(plain(h1[0][1])).toBe(
+        page.mediaType === "image"
+          ? messages.AI_IMAGE.H1
+          : messages.AI_VIDEO.H1,
       );
-      expect(html).not.toContain("<textarea");
-      expect(html).not.toContain("<select");
-      expect(html).not.toContain("/images/models/");
-      expect(html).not.toContain('id="models"');
-      expect(html).toContain("/create?tab=" + mediaType);
+      const positions = anchors.map((anchor) => page.html.indexOf(anchor));
+      expect(positions.every((position) => position > 0)).toBe(true);
+      expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     }
   });
-  test("FAQ content matches structured-data input", () => {
-    for (const { html, mediaType, locale } of PAGES) {
-      const translator = createTranslator({
-        locale,
-        messages: MESSAGES[locale],
+
+  test("every demo's Recreate link is in the HTML: 12 image, 6 video", () => {
+    for (const page of PAGES) {
+      const demos = demosFor(page.mediaType);
+      expect(demos).toHaveLength(page.mediaType === "image" ? 12 : 6);
+      const hrefs = hrefsOf(page.html);
+      for (const entry of demos)
+        expect(hrefs).toContain(
+          `/${page.locale}/create?tab=${entry.mediaType}&template=${entry.id}&v=${entry.version}`,
+        );
+      expect(
+        page.html
+          .split('id="demos"')[1]
+          .split('id="billing"')[0]
+          .match(/<article/g),
+      ).toHaveLength(demos.length);
+      expect(plain(page.html)).toContain(
+        MESSAGES[page.locale].STUDIO.COMMON.RECREATE,
+      );
+    }
+  });
+
+  test("no link carries a prompt, and the page links to no other workspace", () => {
+    for (const page of PAGES) {
+      for (const href of hrefsOf(page.html)) {
+        expect(href).not.toMatch(/prompt|sk-|key=/i);
+        if (href.includes("/create"))
+          expect(href).toMatch(
+            /^\/(en|zh-CN)\/create(\?tab=(?:image|video|text)(?:&template=[a-z0-9-]+&v=\d+|&model=[A-Za-z0-9._:-]+)?)?$/,
+          );
+      }
+      expect(page.html).not.toMatch(/href="#"|href=""/);
+    }
+  });
+
+  test("zero broken images: every poster is a verified local AVIF + WebP pair", () => {
+    for (const page of PAGES) {
+      const demosHtml = page.html
+        .split('id="demos"')[1]
+        .split('id="billing"')[0];
+      const images = [...demosHtml.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+      const sources = [...demosHtml.matchAll(/<source\b[^>]*>/g)].map(
+        (m) => m[0],
+      );
+      const count = demosFor(page.mediaType).length;
+      expect(images).toHaveLength(count);
+      expect(sources).toHaveLength(count);
+      for (const tag of images) {
+        const src = /src="([^"]+)"/.exec(tag)?.[1] ?? "";
+        expect(src).toMatch(/^\/images\/models\/[a-z0-9.-]+\.webp$/);
+        expect(existsSync(join(ROOT, "public", src))).toBe(true);
+        expect(tag).toContain('width="480"');
+        expect(tag).toContain('height="270"');
+        expect(/alt="[^"]+"/.test(tag)).toBe(true);
+      }
+      for (const tag of sources) {
+        const src = /srcSet="([^"]+)"/.exec(tag)?.[1] ?? "";
+        expect(src).toMatch(/^\/images\/models\/[a-z0-9.-]+\.avif$/);
+        expect(existsSync(join(ROOT, "public", src))).toBe(true);
+        expect(tag).toContain('type="image/avif"');
+      }
+      // No external media host and no hotlink anywhere on the page.
+      expect(page.html).not.toMatch(/(src|srcSet|poster)="https?:/);
+    }
+  });
+
+  test("the first four posters load eagerly, the rest lazily", () => {
+    for (const page of PAGES) {
+      const loading = [
+        ...page.html.matchAll(/<img\b[^>]*loading="(\w+)"/g),
+      ].map((m) => m[1]);
+      expect(loading.slice(0, 4)).toEqual(["eager", "eager", "eager", "eager"]);
+      expect(new Set(loading.slice(4))).toEqual(new Set(["lazy"]));
+    }
+  });
+
+  test("a video card is a static poster: no <video>, no media request", () => {
+    for (const page of PAGES.filter((p) => p.mediaType === "video")) {
+      expect(page.html).not.toContain("<video");
+      expect(page.html).not.toMatch(/\.mp4|autoplay/i);
+      const text = plain(page.html);
+      expect(text).toContain("8s · 720p");
+      expect(text).toContain("6s · 1080p");
+    }
+  });
+
+  test("local cover art is labelled as a model cover, not as a result", () => {
+    for (const page of PAGES) {
+      const copy = MESSAGES[page.locale].STUDIO;
+      const text = plain(page.html);
+      expect(text).toContain(copy.COMMON.COVER_BADGE);
+      expect(text).toContain(copy.LANDING.GALLERY_NOTE_LOCAL);
+      expect(text).not.toContain(copy.LANDING.GALLERY_NOTE_CDN);
+      const alts = [...page.html.matchAll(/<img\b[^>]*alt="([^"]+)"/g)].map(
+        (m) => m[1],
+      );
+      for (const entry of demosFor(page.mediaType)) {
+        expect(alts).not.toContain(entry.alt[page.locale]);
+        expect(alts.some((alt) => alt.includes(entry.modelId))).toBe(true);
+      }
+    }
+  });
+
+  test("six scene filters plus All, as pressed-state buttons", () => {
+    for (const page of PAGES) {
+      const group = /<div role="group"[^>]*>(.*?)<\/div>/s.exec(
+        page.html.slice(page.html.indexOf('id="demos"')),
+      )?.[1];
+      const buttons = [...(group ?? "").matchAll(/<button\b[^>]*>/g)].map(
+        (m) => m[0],
+      );
+      expect(buttons).toHaveLength(7);
+      expect(buttons[0]).toContain('aria-pressed="true"');
+      for (const button of buttons.slice(1))
+        expect(button).toContain('aria-pressed="false"');
+      // A filter hides cards: all of them stay in the document.
+      expect(page.html.match(/data-scene="/g)).toHaveLength(
+        demosFor(page.mediaType).length,
+      );
+    }
+    expect(plain(PAGES[0].html)).toContain("E-commerce");
+    expect(plain(PAGES[1].html)).toContain("电商产品");
+    expect(plain(PAGES[1].html)).toContain("社媒短视频");
+  });
+
+  test("a card is three text lines: title, model, pills and price", () => {
+    const html = PAGES[0].html;
+    const card = /<article[^>]*>.*?<\/article>/s.exec(html)?.[0] ?? "";
+    expect(card.match(/<h3/g)).toHaveLength(1);
+    expect(card.match(/<p\b/g)).toHaveLength(1);
+    const text = plain(card);
+    expect(text).toContain("Sneaker on white");
+    expect(text).toContain("gpt-image-2");
+    expect(text).toContain("1:1");
+    expect(text).toContain("1024px");
+    expect(text).not.toContain(STUDIO_DEMOS[0].prompt.en.slice(0, 20));
+  });
+
+  test("prices are the live catalog's, with their unit", () => {
+    const image = plain(PAGES[0].html);
+    expect(image).toContain("$0.04 / image");
+    expect(image).toContain("$2.00 in / $12.00 out / 1M tokens");
+    const video = plain(PAGES[2].html);
+    // Listed as the model page prints it, never multiplied by the seconds.
+    expect(video).toContain("$0.40 / second");
+    expect(video).not.toMatch(/\$3\.20|\$2\.40/);
+    const zhImage = plain(PAGES[1].html);
+    expect(zhImage).toContain("$0.04 ／ 张");
+  });
+
+  test("an unlisted or unpriced model gets words, never $0", () => {
+    const text = plain(PAGES[0].html);
+    expect(text).toContain("Not in the catalog now");
+    expect(text).toContain("Calculated at billing");
+    for (const page of PAGES) {
+      expect(plain(page.html)).not.toMatch(/\$0(\.0+)?(\s|$|\/)/);
+      const prices = [
+        ...page.html.matchAll(/data-price="(\w+)"[^>]*>([^<]*)</g),
+      ];
+      expect(prices.length).toBeGreaterThanOrEqual(
+        demosFor(page.mediaType).length,
+      );
+      for (const [, state, label] of prices)
+        if (state === "pending") expect(label).not.toContain("$");
+    }
+  });
+
+  test("with no catalog the page still renders, with no price at all", () => {
+    for (const mediaType of ["image", "video"] as const) {
+      const html = landing(mediaType, "en", null);
+      const text = plain(html);
+      expect(text).toContain("Reading price");
+      // The only "$" left is the shell variable in the code samples.
+      expect(text).not.toMatch(/\$\d/);
+      for (const entry of demosFor(mediaType))
+        expect(hrefsOf(html)).toContain(
+          `/en/create?tab=${entry.mediaType}&template=${entry.id}&v=${entry.version}`,
+        );
+      // No model page is linked on a guess.
+      expect(hrefsOf(html).some((href) => /\/models\/[^/]+\//.test(href))).toBe(
+        false,
+      );
+      expect(html).toContain("disabled");
+      expect(hrefsOf(html)).toContain(`/en/create?tab=${mediaType}`);
+    }
+  });
+
+  test("the quick prompt bar selects a live model and only opens the workspace", () => {
+    const image = PAGES[0].html;
+    const options = [...image.matchAll(/<option[^>]*value="([^"]*)"/g)].map(
+      (m) => m[1],
+    );
+    expect(options).toEqual([
+      "gpt-image-2",
+      "gemini-3-pro-image",
+      "gpt-image-1.5",
+    ]);
+    expect(hrefsOf(image)).toContain(
+      "/en/create?tab=image&template=img-ecom-sneaker&v=1",
+    );
+    expect(plain(image)).toContain(
+      "Nothing is generated or charged here. You confirm in Studio.",
+    );
+    const video = PAGES[2].html;
+    expect(hrefsOf(video)).toContain(
+      "/en/create?tab=video&template=vid-social-unboxing&v=1",
+    );
+    // Duration pills only where the kind has a duration.
+    expect(plain(video)).toMatch(/4s 6s 8s/);
+    expect(plain(image)).not.toMatch(/4s 6s 8s/);
+    expect(image).not.toContain("<form");
+  });
+
+  test("three copyable samples on the request's own origin", () => {
+    for (const page of PAGES) {
+      const text = plain(page.html);
+      for (const label of ["cURL", "TypeScript", "Python"])
+        expect(text).toContain(label);
+      expect(page.html.match(/role="tabpanel"/g)).toHaveLength(3);
+      expect(text).toContain(`${SITE}/token`);
+      expect(text).toContain(
+        page.mediaType === "image"
+          ? `POST ${env.apiUrl}/v1/images/generations`
+          : `POST ${env.apiUrl}/v1/video/generations`,
+      );
+      expect(text).toContain("WANMO_API_KEY");
+      expect(text).not.toMatch(/sk-[A-Za-z0-9]{8}/);
+    }
+  });
+
+  test("the FAQ is rendered in full and is the array the JSON-LD uses", () => {
+    for (const page of PAGES) {
+      const t = createTranslator({
+        locale: page.locale,
+        messages: MESSAGES[page.locale],
       });
-      for (const item of studioFaqItems(translator, mediaType))
-        expect(plain(html)).toContain(item.question);
+      const faq = studioFaqItems(t as never, page.mediaType);
+      expect(faq).toHaveLength(STUDIO_FAQ_COUNT);
+      expect(page.html.match(/<details/g)).toHaveLength(STUDIO_FAQ_COUNT);
+      const text = plain(page.html);
+      for (const entry of faq) {
+        expect(entry.question).toMatch(/[?？]$/);
+        expect(entry.answer).not.toMatch(/\{[a-zA-Z]+\}/);
+        expect(text).toContain(entry.question);
+        expect(text).toContain(entry.answer);
+      }
+    }
+  });
+
+  test("model links go to live catalog models only", () => {
+    const image = hrefsOf(PAGES[0].html);
+    expect(image).toContain("/en/models/openai/gpt-image-2");
+    expect(image).toContain("/en/models/google/gemini-3-pro-image");
+    expect(image).toContain("/en/models");
+    // doubao-seedream is demoed but not in this catalog: no link to its page.
+    expect(image.some((href) => href.includes("seedream"))).toBe(false);
+    expect(hrefsOf(PAGES[2].html)).toContain(
+      "/en/models/google/veo-3.1-fast-generate-preview",
+    );
+  });
+
+  test("a configured CDN swaps the posters and still requests no video", () => {
+    const previous = process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN;
+    process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN = "https://media.wanmo.ai/";
+    try {
+      const html = landing("video", "en");
+      const first = demosFor("video")[0];
+      expect(html).toContain(
+        `src="https://media.wanmo.ai/studio/demos/${first.id}/v1/poster.webp"`,
+      );
+      expect(html).toContain(`alt="${first.alt.en}"`);
+      expect(html).not.toContain("<video");
+      expect(html).not.toContain(".mp4");
+      const text = plain(html);
+      expect(text).toContain(en.STUDIO.LANDING.GALLERY_NOTE_CDN);
+      expect(text).not.toContain(en.STUDIO.COMMON.COVER_BADGE);
+      expect(html).toContain('aria-label="Play preview: Unboxing clip"');
+    } finally {
+      if (previous === undefined)
+        delete process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN;
+      else process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN = previous;
     }
   });
 });
+
+// ---------------------------------------------------------------------------
 
 function workspace(
   preset: StudioPreset,
@@ -365,8 +672,9 @@ function workspace(
     locale,
   );
 }
+
 const selected = (html: string) =>
-  /data-testid="model-selector-trigger" data-model="([^"]*)"/.exec(html)?.[1];
+  /<option[^>]*value="([^"]*)"[^>]*selected/.exec(html)?.[1];
 
 describe("/create (server render)", () => {
   test("a blank workspace: both tabs, a live model, guest submit", () => {
@@ -487,7 +795,7 @@ describe("/create (server render)", () => {
     expect(video).toContain(
       "Listed unit price. The total is settled at billing.",
     );
-    expect(video).toContain("8 seconds ≈ $3.20");
+    expect(video).not.toContain("≈");
   });
 
   test("an unknown price is words, never $0", () => {
@@ -522,18 +830,88 @@ describe("/create (server render)", () => {
 
 // ---------------------------------------------------------------------------
 
-describe("model details", () => {
-  test("reuses the public card and removes duplicate forms and internal prices", () => {
+describe("model page Quick Generate panel", () => {
+  const panel = (source: StudioCatalogModel, locale: StudioLocale = "en") => {
+    const caps = studioCapabilities(source)!;
+    const defaults = defaultStudioParams(caps);
+    return render(
+      <ModelQuickGeneratePanel
+        modelName={source.model_name}
+        mediaType={caps.mediaType}
+        modes={caps.modes}
+        defaults={defaults}
+        pills={studioParamPills(defaults)}
+        price={estimateStudioCost(source)}
+      />,
+      stateOf(),
+      locale,
+    );
+  };
+
+  test("an image model: modes, defaults, live unit price, one link to /create", () => {
+    const html = panel(GPT_IMAGE);
+    const text = plain(html);
+    expect(text).toContain("Quick Generate");
+    expect(text).toContain("Text to image");
+    expect(text).toContain("Image to image");
+    expect(text).toContain("1:1");
+    expect(text).toContain("1024px");
+    expect(text).toContain("$0.04 / image");
+    expect(text).toContain(
+      "A ceramic mug on a wooden desk, soft morning light",
+    );
+    expect(hrefsOf(html)).toEqual([
+      "/en/create?tab=image&template=img-ecom-sneaker&v=1",
+    ]);
+    expect(text).toContain("Open in Studio");
+    expect(html).toContain('aria-pressed="true"');
+    expect(text).toContain("Form");
+    expect(text).toContain("JSON");
+  });
+
+  test("a video model: duration pill, listed price, no parallel /model route", () => {
+    const html = panel(VEO_TEXT_ONLY, "zh-CN");
+    const text = plain(html);
+    expect(text).toContain("快速试用");
+    expect(text).toContain("文生视频");
+    expect(text).not.toContain("图生视频");
+    expect(text).toContain("16:9");
+    expect(text).toContain("720p");
+    expect(text).toContain("4s");
+    expect(text).toContain("$0.15 ／ 秒");
+    expect(hrefsOf(html)).toEqual([
+      "/zh-CN/create?tab=video&template=vid-ecom-turntable&v=1",
+    ]);
+    expect(html).not.toMatch(/href="\/[^"]*\/model\//);
+  });
+
+  test("an unpriced model shows words", () => {
+    const text = plain(panel(UNPRICED_IMAGE));
+    expect(text).toContain("Calculated at billing");
+    expect(text).not.toContain("$");
+  });
+
+  test("text, audio and embedding models get no panel", () => {
+    expect(studioCapabilities(TEXT)).toBeNull();
+    expect(
+      studioCapabilities(model({ model_name: "gpt-audio", type: "audio" })),
+    ).toBeNull();
+  });
+
+  test("the model page embeds it for image and video models only", () => {
     const source = readFileSync(
       join(ROOT, "src/components/pages/navbar/models/detail/model-detail.tsx"),
       "utf8",
     );
-    expect(source).toContain('<ModelCard model={m} heading="h1" />');
-    expect(source).not.toContain("<GroupPricingSection");
-    expect(source).not.toContain("<ModelQuickGeneratePanel");
-    expect(source).not.toContain("<TryInChatButton");
+    expect(source).toContain("<ModelQuickGeneratePanel");
+    expect(source).toContain("props.offline ? null : studioCapabilities(m)");
+    expect(existsSync(join(ROOT, "src/app/[locale]/(navbar)/model"))).toBe(
+      false,
+    );
   });
 });
+
+// ---------------------------------------------------------------------------
 
 describe("SEO: metadata, JSON-LD, registry", () => {
   const text = (locale: StudioLocale, mediaType: StudioMediaType) => {
@@ -698,13 +1076,35 @@ describe("SEO: metadata, JSON-LD, registry", () => {
 });
 
 describe("navigation and footer", () => {
-  test("five primary destinations, with SEO pages in the footer", () => {
-    expect(barNavigation(false).map((item) => item.href)).toEqual([
-      "/models",
-      "/pricing",
-      "/create",
-      "/chat",
-      "/docs/platform",
+  test("Images, Video and Studio have direct links and the old image entry is retired", () => {
+    for (const authenticated of [false, true]) {
+      const bar = barNavigation(authenticated);
+      for (const [name, href] of [
+        ["NAV.AI_IMAGE", "/ai-image"],
+        ["NAV.AI_VIDEO", "/ai-video"],
+        ["NAV.STUDIO", "/create"],
+      ] as const) {
+        const item = bar.find((entry) => entry.name === name);
+        expect([name, item?.href, item?.submenu]).toEqual([
+          name,
+          href,
+          undefined,
+        ]);
+      }
+      expect(navigation(authenticated).some(item => item.href === "/image")).toBe(false);
+    }
+  });
+
+  test("the bar labels are one short word each", () => {
+    expect([en.NAV.AI_IMAGE, en.NAV.AI_VIDEO, en.NAV.STUDIO]).toEqual([
+      "Images",
+      "Video",
+      "Studio",
+    ]);
+    expect([zh.NAV.AI_IMAGE, zh.NAV.AI_VIDEO, zh.NAV.STUDIO]).toEqual([
+      "图片",
+      "视频",
+      "工作台",
     ]);
   });
 
@@ -743,6 +1143,10 @@ describe("design charter (source)", () => {
     ...readdirSync(HERE)
       .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
       .map((file) => join(HERE, file)),
+    join(
+      ROOT,
+      "src/components/pages/navbar/models/detail/model-quick-generate-panel.tsx",
+    ),
   ];
 
   test("no micro text, pseudo-HUD, wide tracking, uppercase labels or chat variables", () => {
@@ -756,6 +1160,7 @@ describe("design charter (source)", () => {
       expect(source).not.toMatch(/NODE \/\/ |\/\/ TELEMETRY|'\/\/ /);
       expect(source).not.toMatch(/tracking-\[0\.(0[6-9]|[1-9][0-9]*)em\]/);
       expect(source).not.toMatch(/(^|[ "])uppercase([ "]|$)/m);
+      expect(source).not.toMatch(/rounded-(md|lg|xl|2xl|full)/);
     }
   });
 

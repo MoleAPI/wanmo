@@ -223,11 +223,7 @@ describe("home gallery v2.4: video & image row", () => {
     );
     expect(
       mediaTag(
-        model({
-          model_name: "flux-kontext-edit",
-          type: "image",
-          metadata: { inputModalities: ["text", "image"] },
-        }),
+        model({ model_name: "flux-kontext-edit", type: "image" }),
         "image",
       ),
     ).toBe("HOME.GALLERY.TAG.IMAGE_EDIT");

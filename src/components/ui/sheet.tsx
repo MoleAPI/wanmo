@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 
 import { cn } from "@/lib/utils";
@@ -49,7 +48,6 @@ function SheetContent({
   showCloseButton?: boolean;
   showOverlay?: boolean;
 }) {
-  const t = useTranslations();
   return (
     <SheetPortal>
       {showOverlay && <SheetOverlay />}
@@ -75,7 +73,7 @@ function SheetContent({
             }
           >
             <Icon name="x" />
-            <span className="sr-only">{t("COMMON.CLOSE")}</span>
+            <span className="sr-only">Close</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>

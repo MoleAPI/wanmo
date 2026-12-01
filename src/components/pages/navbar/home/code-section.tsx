@@ -53,10 +53,11 @@ export async function CodeSection() {
     <section className="relative z-10 py-16 lg:py-24">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <div className="space-y-6 lg:col-span-5">
-          {/* Title and explanation share one typographic level in every locale. */}
-          <h2 className="font-display text-foreground text-3xl font-semibold tracking-tight">
-            <span>{t("HOME.HOW_IT_WORKS.TITLE")}</span>{" "}
-            <span className="home-heading-detail text-(--wm-text-secondary)">
+          {/* Spec v2.4 §8: addressed to developers. Two lines, so no
+              locale needs a space between the halves (CJK has none). */}
+          <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
+            <span className="block">{t("HOME.HOW_IT_WORKS.TITLE")}</span>
+            <span className="block text-(--wm-text-secondary)">
               {t("HOME.HOW_IT_WORKS.SUBTITLE")}
             </span>
           </h2>

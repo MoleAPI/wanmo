@@ -2,16 +2,49 @@ import { tintClass } from "@/components/elements/brand/tint";
 import { GuideIcon, guideTextMark } from "@/components/pages/docs/guide-icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { heroStripRows, type HeroStripClient } from "./featured-clients";
+import {
+  heroStripRows,
+  type HeroStripClient,
+  type HeroStripRow,
+} from "./featured-clients";
 
+/**
+ * The hero's floating client band (spec v2.4 §10): two rows of square brand
+ * cards drifting in opposite directions, coding agents and CLIs on top,
+ * desktop chat apps and the agent ecosystem below. Each card carries the
+ * client's colour mark and links to its real setup guide. Pure CSS
+ * (globals.css `.wm-client-marquee`): each list is rendered twice so the
+ * drift loops on the seam, both edges fade through a mask so no logo is ever
+ * cut in half, hover or focus pauses that row, and reduced motion shows both
+ * lists wrapped and static. The loop copy is aria-hidden and out of the tab
+ * order. Server-rendered, no state: nothing here can mismatch on hydration.
+ */
 export function HeroClientStrip() {
-  const clients = heroStripRows().flatMap((row) => row.clients);
-  if (clients.length === 0) return null;
+  const rows = heroStripRows();
+  if (rows.length === 0) return null;
+
   return (
-    <div dir="ltr" data-row="clients" className="wm-client-marquee -mx-2 py-2">
-      <div className="wm-client-track">
-        <ClientList clients={clients} />
-        <ClientList clients={clients} duplicate />
+    <div className="space-y-3">
+      {rows.map((row, i) => (
+        <MarqueeRow key={row.id} row={row} reverse={i % 2 === 1} />
+      ))}
+    </div>
+  );
+}
+
+function MarqueeRow(props: { row: HeroStripRow; reverse: boolean }) {
+  return (
+    <div
+      dir="ltr"
+      data-row={props.row.id}
+      className="wm-client-marquee -mx-2 py-2"
+    >
+      <div
+        className="wm-client-track"
+        data-reverse={props.reverse ? "" : undefined}
+      >
+        <ClientList clients={props.row.clients} />
+        <ClientList clients={props.row.clients} duplicate />
       </div>
     </div>
   );

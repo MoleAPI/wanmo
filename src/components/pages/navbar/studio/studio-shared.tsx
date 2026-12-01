@@ -4,7 +4,6 @@ import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import type { TranslationKey } from "@/lib/config/constants";
 import {
   estimateStudioCost,
-  studioMediaType,
   type StudioCatalogModel,
   type StudioCostEstimate,
 } from "@/lib/studio/studio-params";
@@ -112,44 +111,5 @@ export function ParamPills(props: { pills: readonly string[] }) {
         </span>
       ))}
     </>
-  );
-}
-
-export function CatalogBillingUnits({
-  mediaType,
-}: {
-  mediaType: "image" | "video";
-}) {
-  const t = useTranslations();
-  const catalog = useStudioCatalog();
-  const units = [
-    ...new Set(
-      catalog.models
-        .filter((model) => model.online && studioMediaType(model) === mediaType)
-        .flatMap((model) => {
-          const cost = estimateStudioCost(model);
-          return cost.kind === "tokens"
-            ? ["tokens" as const]
-            : cost.kind === "fixed"
-              ? [cost.unit]
-              : [];
-        }),
-    ),
-  ];
-  return (
-    <ul className="mt-6 flex flex-wrap gap-3">
-      {units.map((unit) => (
-        <li
-          key={unit}
-          className="bg-card rounded-lg border px-5 py-4 text-sm font-medium"
-        >
-          {t(
-            unit === "tokens"
-              ? "STUDIO.LANDING.UNIT_TOKENS_TITLE"
-              : FIXED_UNIT_LABEL[unit],
-          )}
-        </li>
-      ))}
-    </ul>
   );
 }

@@ -2,11 +2,7 @@
 
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useRankingsQuery } from "@/hooks/models/rankings-hook";
-import { modelPurposes } from "@/lib/studio/model-purposes";
-import {
-  deriveOutputModality,
-  matchesModality,
-} from "@/lib/api/model-modality";
+import { matchesModality } from "@/lib/api/model-modality";
 import { withResolvedVendor } from "@/lib/api/model-vendor";
 import { effectivePrice, sortModels } from "@/lib/api/model-sort";
 import {
@@ -165,13 +161,7 @@ export function useModelsFilter() {
           outputPriceMax >= PRICE_MAX || outputVal <= outputPriceMax;
         const ts = model.release_ts;
         const matchesAge = ageCutoff === 0 || (ts > 0 && ts >= ageCutoff);
-        const kind = deriveOutputModality(model);
-        const modelCats = [
-          ...(model.metadata?.categories ?? model.tags),
-          ...(kind === "image" || kind === "video"
-            ? modelPurposes(model, kind)
-            : []),
-        ];
+        const modelCats = model.metadata?.categories ?? model.tags;
         const matchesCategories =
           categories.length === 0 ||
           categories.some((c) => modelCats.includes(c));

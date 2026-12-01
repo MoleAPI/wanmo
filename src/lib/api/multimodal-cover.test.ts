@@ -214,16 +214,10 @@ describe("capabilityTags", () => {
 
   it("reads tags off the model id and catalog metadata only", () => {
     expect(tags("veo-3.0-generate-001")).toEqual(["video-generation"]);
-    expect(tags("wan-2.5-i2v", "video", ["text", "image"])).toEqual([
-      "video-generation",
-      "image-to-video",
-    ]);
+    expect(tags("wan-2.5-i2v")).toEqual(["video-generation", "image-to-video"]);
     expect(tags("gpt-image-1")).toEqual(["image-generation"]);
     expect(tags("seedream-4.0")).toEqual(["image-generation"]);
-    expect(tags("qwen-image-edit", "image", ["text", "image"])).toEqual([
-      "image-generation",
-      "image-edit",
-    ]);
+    expect(tags("qwen-image-edit")).toEqual(["image-generation", "image-edit"]);
     expect(tags("gemini-2.5-flash-image", "image", ["text", "image"])).toEqual([
       "image-generation",
       "image-edit",

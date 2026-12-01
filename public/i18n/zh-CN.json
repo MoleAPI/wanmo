@@ -30,8 +30,8 @@
     "LANGUAGE": "语言",
     "MODEL_TESTER": "检测器",
     "DISCORD": "Discord",
-    "ENTERPRISE": "企业",
-    "STUDIO": "创作",
+    "ENTERPRISE": "企业服务",
+    "STUDIO": "工作台",
     "AI_IMAGE": "图片",
     "AI_VIDEO": "视频",
     "ECOSYSTEM": "生态",
@@ -43,10 +43,10 @@
     "HERO": {
       "TITLE_LINE1": "万模归一，",
       "TITLE_ROTATE": "写代码。,跑 Agent。,生图视频。,直达生产。",
-      "SUBTITLE": "一把 Key，接入 <product></product>",
-      "CTA_PRIMARY": "获取 API Key",
+      "SUBTITLE": "一把 Key，接入 <product></product> 和你的生产代码。",
+      "CTA_PRIMARY": "开始使用",
       "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
-      "CTA_WORKSPACE": "对话",
+      "CTA_WORKSPACE": "在线体验",
       "CTA_MODELS": "查看模型",
       "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
       "TAGLINE_COLD": "主流前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾"
@@ -84,8 +84,7 @@
         "NATIVE_IMAGE": "原生多模态图像生成",
         "IMAGE_EDIT": "精准图像编辑",
         "IMAGE_GEN": "高质量文生图"
-      },
-      "CHAT": "开始对话"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "一键接入",
@@ -107,11 +106,10 @@
         "TOKENS_MIN": "Token / 分钟",
         "LIVE": "实时",
         "STATUS_LABEL": "查看服务状态"
-      },
-      "READY_SAVING": "官方基准最高省幅"
+      }
     },
     "RECEIPT": {
-      "TITLE": "示例调用小票",
+      "TITLE": "调用小票",
       "SUBTITLE": "按公开报价估算",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "官方原价",
@@ -161,48 +159,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "`items?.map(render)`",
+        "MSG_AI": "报到，新兵。收好装备，十秒后跃迁。",
         "INPUT": "输入消息...",
         "NEW_CHAT": "新建聊天",
-        "CONV1": "解释这段报错",
-        "CONV2": "写一个 Python 脚本",
-        "CONV3": "翻译成地道英文",
+        "CONV1": "埃拉拉·沃斯舰长",
+        "CONV2": "炼金术士莉拉",
+        "CONV3": "咖啡馆的麻糬",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "输入 {in} ／ 输出 {out}",
         "MENU_LABEL": "角色聊天",
-        "MSG_AI_2": "`python script.py`",
-        "MSG_AI_3": "Hello!",
+        "MSG_AI_2": "坩埚烧得正好。帮我把那个小瓶递过来，好吗？",
+        "MSG_AI_3": "欢迎回来。还是老样子，燕麦拿铁多加奶泡？",
         "NEW_CHAT_EMPTY": "开始新的对话……",
-        "DEMO_USER": "解释这段报错",
-        "DEMO_AI": "`items?.map(render)`",
+        "DEMO_USER": "舰长，说说你自己吧。",
+        "DEMO_AI": "埃拉拉·沃斯舰长，在深空闯荡了十五年。紧跟着我，你就能平安回家。",
         "DLG": {
-          "CHAR1": "解释这段报错",
-          "CHAR2": "解释这段报错",
-          "CHAR3": "解释这段报错",
-          "PERSONA1": "调研一个主题",
-          "PERSONA1_SUB": "调研一个主题",
-          "PERSONA2": "调研一个主题",
-          "PERSONA2_SUB": "调研一个主题",
-          "LORE1": "调研一个主题",
-          "LORE1_SUB": "调研一个主题",
-          "LORE2": "调研一个主题",
-          "LORE2_SUB": "调研一个主题",
-          "PRESET1": "调研一个主题",
-          "PRESET1_SUB": "调研一个主题",
-          "PRESET2": "调研一个主题",
-          "PRESET2_SUB": "调研一个主题",
-          "CARD1": "写一个 Python 脚本",
-          "CARD1_SUB": "写一个 Python 脚本",
-          "CARD2": "写一个 Python 脚本",
-          "CARD2_SUB": "写一个 Python 脚本"
+          "CHAR1": "身经百战的星舰舰长",
+          "CHAR2": "好奇的药剂调配师",
+          "CHAR3": "温馨咖啡馆的咖啡师",
+          "PERSONA1": "新兵蛋子",
+          "PERSONA1_SUB": "热情十足，问个不停",
+          "PERSONA2": "资深飞行员",
+          "PERSONA2_SUB": "临危不乱",
+          "LORE1": "外环星域",
+          "LORE1_SUB": "星图与贸易航线",
+          "LORE2": "舰船载货清单",
+          "LORE2_SUB": "船员名册与货物",
+          "PRESET1": "电影感故事",
+          "PRESET1_SUB": "鲜活而富有画面感的文字",
+          "PRESET2": "利落对白",
+          "PRESET2_SUB": "简短有力的回复",
+          "CARD1": "埃拉拉舰长（v2）",
+          "CARD1_SUB": "SillyTavern 角色卡",
+          "CARD2": "炼金术士莱拉",
+          "CARD2_SUB": "导入的角色卡"
         },
-        "DEMO_USER_2": "写一个 Python 脚本",
-        "DEMO_AI_2": "`python script.py`",
-        "DEMO_USER_3": "翻译成地道英文",
-        "DEMO_AI_3": "Hello!",
-        "NEW_CONV_TITLE": "对比模型写代码",
-        "NEW_DEMO_USER": "对比模型写代码",
-        "NEW_DEMO_AI": "Claude · GPT · Gemini"
+        "DEMO_USER_2": "你今天在熬制什么呀？",
+        "DEMO_AI_2": "一瓶清明灵药。三滴下肚，思绪便如琢磨过的玻璃般通透锋利。想尝一口吗？",
+        "DEMO_USER_3": "随便给我来杯惊喜吧。",
+        "DEMO_AI_3": "一杯薰衣草蜂蜜拿铁，马上就好。这糖浆是我今早亲手熬的哦。",
+        "NEW_CONV_TITLE": "领航员凯",
+        "NEW_DEMO_USER": "给我们规划一条通往最近港口的航线。",
+        "NEW_DEMO_AI": "正在计算。三次跃迁就到，燃料还绰绰有余。坐稳了。"
       }
     },
     "CODE": {
@@ -308,7 +306,7 @@
       "PILLAR_AGENT": "Agent 模式 · 规划、检索、执行、交付文件",
       "PILLAR_IMPORT": "预设与角色卡 · 拖入即导入",
       "PRIVACY": "对话仅保存在你的浏览器，服务器不留副本。",
-      "CTA": "对话",
+      "CTA": "在线体验",
       "CTA_IMPORT": "导入预设或角色卡",
       "MOCK_BADGE": "Agent"
     },
@@ -629,8 +627,7 @@
       "MOD_TEXT": "文本",
       "MOD_IMAGE": "图像",
       "MOD_VIDEO": "视频",
-      "MOD_AUDIO": "音频",
-      "TRY": "试用"
+      "MOD_AUDIO": "音频"
     },
     "CLEAR_FILTERS": "清除筛选"
   },
@@ -1849,7 +1846,7 @@
       "EQUIV_TOOLTIP": "实时计算：{credit} ÷ 每百万输入 Token {rate}。价格会变动，此为估算而非配额。",
       "CREDIT_SENTENCE": "每{period} {refill} 额度，每月共 {credit}{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "不结转",
-      "RULE_OVERFLOW": "额度用完后暂停",
+      "RULE_OVERFLOW": "超出扣余额",
       "RULE_FAILED_FREE": "失败不扣费"
     },
     "META": {
@@ -1863,7 +1860,7 @@
       "Q1": "{appName} 如何计费？",
       "A1": "可选择按月补充额度的订阅套餐，或购买永不过期的充值包。每次调用按模型页展示的公开单价按 Token 计费。",
       "Q2": "套餐额度用完会怎样？",
-      "A2": "额度用完后暂停，可升级套餐；余额充值即将开放。",
+      "A2": "自动改用账户余额继续调用，会话不中断。建议保留少量余额或开启余额提醒。",
       "Q3": "未用完的套餐额度会结转吗？",
       "A3": "不会。套餐额度按周期补充，每次补充时未用部分作废；按量充值的余额则永不过期。",
       "Q4": "套餐卡片上的额度如何计算？",
@@ -1907,23 +1904,23 @@
     "FOOTNOTE_FREE": "评估中？目录中的 :free 模型可用于测试",
     "PLAN": {
       "STARTER": {
-        "NAME": "入门",
+        "NAME": "入门版",
         "OUTCOME": "个人开发者的日常主力",
         "L1": "一把 Key 接入 Claude Code、Codex、Cursor",
         "L2": "额度每周自动补充",
-        "L3": "额度用完后暂停，可升级套餐；余额充值即将开放。",
+        "L3": "超出部分自动走余额，不中断",
         "L4": "每次调用都有多上游自动切换"
       },
       "PRO": {
-        "NAME": "专业",
+        "NAME": "专业版",
         "OUTCOME": "整周不断档的 Agent 编码会话",
         "L1": "约 {mult} 倍于支付金额的额度",
         "L2": "工作台 Agent 模式：检索、执行、交付",
         "L3": "单 Key 折扣与预算封顶",
-        "L4": "额度用完后暂停，可升级套餐；余额充值即将开放。"
+        "L4": "超出部分自动走余额，不中断"
       },
       "TEAM": {
-        "NAME": "团队",
+        "NAME": "Scale / 团队版",
         "OUTCOME": "全团队一张账单",
         "L1": "月度共享额度，每人一把封顶 Key",
         "L2": "自动多上游故障切换",
@@ -1931,15 +1928,15 @@
         "L4": "零训练承诺 · 上游合规授权控制",
         "TALK": "联系我们"
       },
-      "CTA": "开通 {name}"
+      "CTA": "开通{name}"
     },
     "BILLING_FLOW": {
       "N1_TITLE": "套餐额度",
       "N1_DESC": "优先扣除，按周期补充",
       "N2_TITLE": "账户余额",
-      "N2_DESC": "按量充值即将开放（当前展示起充档位）",
-      "N3_TITLE": "额度用完后暂停",
-      "N3_DESC": "额度用完后暂停，可升级套餐；余额充值即将开放。",
+      "N2_DESC": "充值永不过期",
+      "N3_TITLE": "调用不中断",
+      "N3_DESC": "自动溢出，无需操作",
       "ARROW": "用完后",
       "PREFERENCE": "计费偏好",
       "TITLE": "计费方式"
@@ -3515,9 +3512,7 @@
     "TOGGLE_THEME": "切换主题",
     "SWITCH_LANGUAGE": "切换语言",
     "DRAG_TO_REORDER": "拖动以重新排序",
-    "COPY": "复制",
-    "CLOSE": "关闭",
-    "TOGGLE_SIDEBAR": "切换侧栏"
+    "COPY": "复制"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3546,7 +3541,7 @@
       "BUTTON": "登录"
     },
     "REGISTER": {
-      "TITLE": "创建Wanmo 账户",
+      "TITLE": "创建账户",
       "DESCRIPTION": "开始使用 {appName}",
       "BUTTON": "创建账户"
     },
@@ -4610,13 +4605,10 @@
       "NO_RESULTS": "未找到模型",
       "FREE_BADGE": "免费",
       "OPEN_PAGE": "打开模型页面",
-      "LOGIN_REQUIRED": "登录后可用",
+      "LOGIN_REQUIRED": "需要登录",
       "CUSTOM_PROVIDERS": "自定义提供商",
       "UNAVAILABLE_TOOLTIP": "{model}（暂时不可用）",
-      "UPTIME_TITLE": "在线时长 {pct}%（24小时），{up}/{total} 个提供商在线",
-      "LOGIN_ALL": "登录后可使用全部模型",
-      "RECENT": "最近使用",
-      "RECOMMENDED": "推荐"
+      "UPTIME_TITLE": "在线时长 {pct}%（24小时），{up}/{total} 个提供商在线"
     },
     "GROUP": {
       "SELECT": "服务商",
@@ -4746,13 +4738,13 @@
     "DELETE_SELECTED": "删除 ({count})",
     "DELETE_SELECTED_TITLE": "删除选中的聊天？",
     "DELETE_SELECTED_DESC": "选中的聊天及其全部消息将被永久删除，且无法恢复。",
-    "EMPTY_TITLE": "今天想做什么？",
+    "EMPTY_TITLE": "开始一段对话",
     "EMPTY_DESCRIPTION": "选择一个模型并开始对话，测试任意 AI 模型。",
     "LOADOUT": {
       "TITLE": "配装",
       "HINT": "应用于此对话及今后所有新对话，直到你更改为止。"
     },
-    "INPUT_PLACEHOLDER": "输入消息…",
+    "INPUT_PLACEHOLDER": "输入您的消息...",
     "THINKING": "思考中",
     "HIDDEN_BLOCK": "{count, plural, other {{count} 个隐藏块}}",
     "MESSAGE_INPUT": "消息输入",
@@ -5055,7 +5047,7 @@
     },
     "DISCORD_CTA": "需要预设或遇到问题？在 Discord 上提问",
     "TRUNCATED_BEFORE_TEXT": "模型仍在思考时就达到了输出上限，因此没有写出回复。请提高最大令牌数，或关闭该模型的推理。",
-    "LOCAL_ONLY_NOTICE": "对话仅保存在本设备 · 了解更多",
+    "LOCAL_ONLY_NOTICE": "你的对话留在这台设备上。我们看不到，也不留副本，所以请自己做好备份。",
     "DB_HELD": "另一个标签页或刚关闭的页面仍在占用本地数据库，因此无法加载聊天。请关闭其他 Wanmo 标签页，或退出浏览器后重新打开，然后重试。",
     "DB_HELD_DOWNLOAD": "下载原始数据库文件",
     "DB_EMPTIED": "你的聊天没有加载：这台设备上原本有聊天，但本地数据库打开时是空的。继续后，请依次打开工具、数据库、导入 SQLite 文件，恢复你最新的备份。如果是你自己删除了所有内容，直接继续即可。",
@@ -5139,8 +5131,7 @@
       "NUDGE": "Agent 运行消耗套餐额度。查看套餐 →",
       "NUDGE_DISMISS": "关闭",
       "PLAN": "计划",
-      "PLAN_PROGRESS": "已完成 {done}/{total}",
-      "INPUT_PLACEHOLDER": "描述要完成的任务…"
+      "PLAN_PROGRESS": "已完成 {done}/{total}"
     },
     "WELCOME": {
       "AGENT": "开始 Agent 任务",
@@ -5162,19 +5153,7 @@
       "GUIDE": "完整接入指南",
       "MCP": "支持 MCP 的客户端可读取",
       "ERROR": "Key 已创建但读取失败，请前往 API Key 页面复制。"
-    },
-    "LOGIN_DRAFT": "登录后即可发送，草稿已保留",
-    "SHORTCUTS": {
-      "1": "解释这段报错",
-      "2": "写一个 Python 脚本",
-      "3": "翻译成地道英文",
-      "4": "对比模型写代码",
-      "5": "调研一个主题",
-      "6": "写一条产品海报提示词"
-    },
-    "HISTORY_YESTERDAY": "昨天",
-    "HISTORY_WEEK": "7 天内",
-    "HISTORY_EARLIER": "更早"
+    }
   },
   "ROOM": {
     "HOST_TITLE": "多人房间",
@@ -8081,7 +8060,7 @@
       "WORDS": "{n} 字词"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "试用",
+      "OPEN_IN_STUDIO": "在工作台打开",
       "RECREATE": "生成同款",
       "MODEL": "模型",
       "ASPECT": "比例",
@@ -8105,8 +8084,7 @@
       "COVER_BADGE": "模型封面",
       "ALL_SCENES": "全部",
       "SCENE_FILTER_LABEL": "按场景筛选",
-      "MODEL_PAGE": "模型详情",
-      "VIDEO_ESTIMATE": "8 秒约 {price}"
+      "MODEL_PAGE": "模型详情"
     },
     "LANDING": {
       "QUICK_LABEL": "快捷提示词",
@@ -8136,10 +8114,10 @@
         "KEYWORDS": "AI 图像生成 API, 文生图 API, 图生图 API, AI 绘图接口, {appName}"
       },
       "BREADCRUMB": "AI 图像生成 API",
-      "H1": "图像生成 API",
+      "H1": "AI 图像生成 API",
       "LEAD": "一个 API Key 完成文生图与图生图，价格以模型目录的实时公开价为准。",
       "QUICK_PLACEHOLDER": "描述你想要的画面",
-      "GALLERY_TITLE": "模型",
+      "GALLERY_TITLE": "按场景看图像示例",
       "FAQ": {
         "Q1": "图像 API 怎么计费？",
         "A1": "每个模型在目录里只有一个公开价。有的按张固定计费，有的按每百万 Token 计费。本页每张卡片的价格和单位都在页面加载时从目录读取。",
@@ -8160,13 +8138,13 @@
         "KEYWORDS": "AI 视频生成 API, 文生视频 API, 图生视频 API, AI 视频接口, {appName}"
       },
       "BREADCRUMB": "AI 视频生成 API",
-      "H1": "视频生成 API",
+      "H1": "AI 视频生成 API",
       "LEAD": "一个 API Key 提交文生视频与图生视频异步任务，按目录公开价计费。",
       "QUICK_PLACEHOLDER": "描述你想要的视频片段",
-      "GALLERY_TITLE": "模型",
+      "GALLERY_TITLE": "按场景看视频示例",
       "FAQ": {
         "Q1": "视频生成怎么计费？",
-        "A1": "按模型目录所列单位计费。按秒计价的模型可用单价乘以时长估算，最终以实际结算为准。",
+        "A1": "每个视频模型在目录里只有一个公开价，卡片上会连同单位一起显示。工作台按目录原样展示单价，总额以实际结算为准，不会按片段时长自行估算总价。",
         "Q2": "视频 API 怎么调用？",
         "A2": "向 {apiUrl}/v1/video/generations 发送 POST 请求并带上 {appName} API Key。返回里有任务 ID，用它轮询同一路径，任务完成后下载文件。",
         "Q3": "为什么视频是异步任务？",
@@ -8174,7 +8152,7 @@
         "Q4": "可以从一张图片开始生成吗？",
         "A4": "可以，前提是该模型在目录中标明支持图像输入。切换到不支持的模型时，工作台会明确告知变更，不会悄悄改成文生视频。",
         "Q5": "现在能在工作台里直接生成视频吗？",
-        "A5": "可以。登录后在创作页选择视频模型，提交后可查看任务进度并下载结果。"
+        "A5": "目前可以在工作台里准备请求并查看目录价格。网关尚未开放浏览器端的视频提交，所以工作台会给出可直接运行的 API 请求。"
       }
     },
     "CREATE": {
@@ -8184,8 +8162,8 @@
         "DESCRIPTION": "在 {appName} 选择模型、查看预估费用，批量撰写文本或生成图像与视频。",
         "KEYWORDS": "AI 创作工作台, 图像生成, 视频生成, {appName}"
       },
-      "H1": "创作",
-      "LEAD": "选模型，写提示词，生成图片或视频",
+      "H1": "创作工作台",
+      "LEAD": "选模型、调参数、看费用，确认后再生成。",
       "PRESET_BANNER": "已带入示例配置，确认后生成",
       "PRESET_MODEL_BANNER": "已带入模型 {model}，确认后生成",
       "PRESET_STALE": "该示例在链接生成后有更新，已带入当前版本。",
@@ -8238,9 +8216,8 @@
       "STATUS_FAILED": "失败",
       "VIDEO_RETENTION": "结果链接由上游提供，可能过期；任务成功后请及时下载。",
       "VIDEO_FIELDS_NOTE": "时长、比例、分辨率的字段名因模型而异，添加前请查看模型详情页。",
-      "GET_KEY": "获取 API Key",
-      "JSON_PREVIEW": "请求预览",
-      "MODE_ALTERNATIVE": "该模型不支持此方式，可换成 {model}。"
+      "GET_KEY": "创建 API Key",
+      "JSON_PREVIEW": "请求预览"
     },
     "QUICK_PANEL": {
       "TITLE": "快速试用",
@@ -8256,17 +8233,6 @@
       "EXAMPLE_VIDEO_1": "日出时缓慢掠过薄雾森林的航拍镜头",
       "EXAMPLE_VIDEO_2": "纸船顺着积水的街道漂流",
       "NOTE": "带着该模型进入工作台，确认前不会生成。"
-    },
-    "PURPOSE": {
-      "product": "商品图",
-      "poster": "海报·文字",
-      "portrait": "人像",
-      "illustration": "插画·概念",
-      "edit": "图片编辑",
-      "productVideo": "商品展示",
-      "narrative": "人像·叙事",
-      "interface": "界面演示",
-      "establishing": "空镜·定场"
     }
   },
   "SKILLS": {

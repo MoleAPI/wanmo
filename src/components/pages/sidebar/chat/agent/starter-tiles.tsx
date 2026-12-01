@@ -1,56 +1,68 @@
 "use client";
 
-import { useAui } from "@assistant-ui/react";
-import { useTranslations } from "next-intl";
-import { useSetAtom } from "jotai";
-import { chatModelPickerOpenAtom } from "@/store/chat-store";
-import { useRoleImport } from "../role-import";
-import { chatLoginRequiredAtom } from "../login-bar";
+import { Link } from "@/i18n/navigation";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
+import { AGENT_TOOL_NAMES } from "@/components/pages/sidebar/chat/runtime/tools/registry";
+import { chatModelPickerOpenAtom, setAgentModeAtom } from "@/store/chat-store";
+import { useSetAtom } from "jotai";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { useAgentModeSupported } from "./agent-toggle";
+import {
+  STARTER_TILE_CLASS,
+  STARTER_TILES,
+  StarterTileContent,
+} from "./starter-tile";
 
+function focusComposer() {
+  document.querySelector<HTMLTextAreaElement>(".aui-composer-input")?.focus();
+}
+
+// Empty-state starters for the AI Workspace.
 export function WorkspaceStarterTiles() {
   const t = useTranslations();
-  const aui = useAui();
-  const picker = useSetAtom(chatModelPickerOpenAtom);
-  const importer = useRoleImport();
-  const requireLogin = useSetAtom(chatLoginRequiredAtom);
-  const auth = useAuthQuery();
+  const signedIn = !!useAuthQuery().data;
+  const loginRedirect = useLoginRedirect();
+  const setAgentMode = useSetAtom(setAgentModeAtom);
+  const openModelPicker = useSetAtom(chatModelPickerOpenAtom);
+  const supported = useAgentModeSupported();
+
+  const startAgent = () => {
+    if (!signedIn) return loginRedirect("/chat");
+    if (!supported) {
+      toast.info(t("CHAT.AGENT.NEEDS_TOOLS"));
+      openModelPicker(true);
+      return;
+    }
+    setAgentMode({ on: true, agentTools: AGENT_TOOL_NAMES });
+    focusComposer();
+  };
+
   return (
-    <div className="w-full max-w-xl">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {(["1", "2", "3", "4", "5", "6"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            className="hover:bg-accent min-h-11 rounded-full border px-3 py-2 text-sm"
-            onClick={() => {
-              aui.composer().setText(t(`CHAT.SHORTCUTS.${key}`));
-              document
-                .querySelector<HTMLTextAreaElement>(".aui-composer-input")
-                ?.focus();
-              if (!auth.data) requireLogin(true);
-            }}
+    <div className="grid w-full max-w-[44rem] grid-cols-1 gap-2 @2xl:grid-cols-3">
+      {STARTER_TILES.map((tile) =>
+        tile.id === "import" ? (
+          <Link
+            key={tile.id}
+            href="/chat/presets"
+            className={STARTER_TILE_CLASS}
           >
-            {t(`CHAT.SHORTCUTS.${key}`)}
+            <StarterTileContent icon={tile.icon} label={t(tile.label)} />
+          </Link>
+        ) : (
+          <button
+            key={tile.id}
+            type="button"
+            className={STARTER_TILE_CLASS}
+            onClick={
+              tile.id === "agent" ? startAgent : () => openModelPicker(true)
+            }
+          >
+            <StarterTileContent icon={tile.icon} label={t(tile.label)} />
           </button>
-        ))}
-      </div>
-      <div className="text-muted-foreground mt-4 flex justify-center gap-4 text-xs">
-        <button
-          type="button"
-          className="hover:underline"
-          onClick={() => picker(true)}
-        >
-          {t("CHAT.WELCOME.COMPARE")}
-        </button>
-        <button
-          type="button"
-          className="hover:underline"
-          onClick={importer.pick}
-        >
-          {t("RP.CHARACTERS_IMPORT")}
-        </button>
-      </div>
+        ),
+      )}
     </div>
   );
 }

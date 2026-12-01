@@ -1,6 +1,5 @@
 "use client";
 
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { TooltipIconButton } from "@/components/ui/assistant-ui/tooltip-icon-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -230,9 +229,7 @@ export const ComposerAttachments: FC = () => {
   );
 };
 
-export const ComposerAddAttachment: FC<{ menuItem?: boolean }> = ({
-  menuItem,
-}) => {
+export const ComposerAddAttachment: FC = () => {
   const t = useTranslations();
   const aui = useAui();
 
@@ -268,13 +265,6 @@ export const ComposerAddAttachment: FC<{ menuItem?: boolean }> = ({
     input.click();
   };
 
-  if (menuItem)
-    return (
-      <DropdownMenuItem onClick={handleClick}>
-        <Icon name="paperclip" className="size-4" />
-        {t("CHAT.ACTION.ADD_ATTACHMENT")}
-      </DropdownMenuItem>
-    );
   return (
     <TooltipIconButton
       tooltip={t("CHAT.ACTION.ADD_ATTACHMENT")}

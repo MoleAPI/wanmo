@@ -1,10 +1,11 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
 import type { ChatUIMessage, CssVars } from "@/lib/types";
+import { Link } from "@/i18n/navigation";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
 import { ConversationStats } from "@/components/pages/sidebar/chat/chat-elements";
+import { ChatLoadout } from "@/components/pages/sidebar/chat/chat-loadout";
 import { GreetingPreview } from "@/components/pages/sidebar/chat/greeting-preview";
 import { RequestLogButton } from "@/components/pages/sidebar/chat/request-log/request-log-button";
 import {
@@ -28,7 +29,6 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
@@ -66,19 +66,6 @@ import {
 } from "@/lib/ai/chat/custom-provider-id";
 import { partsToItems, type MessagePart } from "@/lib/ai/chat/messages";
 import { ToolFallback } from "@/components/ui/assistant-ui/tool-fallback";
-import {
-  ActiveConfigBadge,
-  ChatControls,
-} from "@/components/pages/sidebar/chat/chat-elements";
-import {
-  CHAT_LOGIN_DRAFT,
-  restoreChatDraft,
-} from "@/components/pages/sidebar/chat/chat-draft";
-import { useRoleImport } from "@/components/pages/sidebar/chat/role-import";
-import {
-  ChatLoginBar,
-  chatLoginRequiredAtom,
-} from "@/components/pages/sidebar/chat/login-bar";
 import { ComposerAgentToggle } from "@/components/pages/sidebar/chat/agent/agent-toggle";
 import { AgentModeNudge } from "@/components/pages/sidebar/chat/agent/agent-nudge";
 import { AgentPlanHeader } from "@/components/pages/sidebar/chat/agent/plan-header";
@@ -94,7 +81,6 @@ import { cn } from "@/lib/utils";
 import { extractErrorDetail, handleError, copyText } from "@/lib/utils/client";
 import { formatPrice } from "@/lib/utils/format/number";
 import {
-  chatAgentModeAtom,
   chatLoadoutAtom,
   chatModelAtom,
   chatRunningAtom,
@@ -130,6 +116,8 @@ import { useChatSettingsQuery } from "@/hooks/ai/rp/conversations";
 import { updateLocalConversationSettings } from "@/lib/db/client/data/chat/chat";
 import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { RpAvatar } from "@/components/pages/sidebar/chat/rp/shared/rp-list-parts";
+import { ComposerPersonaSwitcher } from "@/components/pages/sidebar/chat/persona-switcher";
+import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -512,9 +500,26 @@ const ThreadWelcome: FC = () => {
             <h1 className="text-foreground text-lg font-semibold">
               {t("CHAT.EMPTY_TITLE")}
             </h1>
+            <p className="text-muted-foreground mt-1 text-sm">
+              {t("CHAT.EMPTY_DESCRIPTION")}
+            </p>
           </div>
+          {/* Users arriving from JanitorAI/SillyTavern assume a web app stores
+              chats server-side, then ask whether we read them. Say it up front,
+              next to where the backup that this implies is explained. */}
+          <Link
+            href={{
+              pathname: "/docs/chat/[slug]",
+              params: { slug: "backups" },
+            }}
+            className="border-border/60 bg-muted/40 text-muted-foreground hover:text-foreground hover:border-border flex max-w-md items-start gap-2 rounded-lg border px-3 py-2 text-xs transition-colors"
+          >
+            <Icon name="shield-check" className="mt-0.5 size-3.5 shrink-0" />
+            <span>{t("CHAT.LOCAL_ONLY_NOTICE")}</span>
+          </Link>
           <StorageBlockedNotice />
           <WorkspaceStarterTiles />
+          <ChatLoadout />
           <GreetingPreview />
           {env.discordUrl && (
             <a
@@ -642,58 +647,8 @@ const Composer: FC = () => {
   const isMobile = useIsMobile();
   const convId = useAuiState((s) => s.threadListItem?.remoteId);
   useComposerDraft(convId ?? null);
-  const aui = useAui();
-  const auth = useAuthQuery();
-  const requireLogin = useSetAtom(chatLoginRequiredAtom);
-  const agent = useAtomValue(chatAgentModeAtom);
-  const hydrated = useHydrated();
-  const threadLoading = useAuiState((state) => state.thread.isLoading);
-  useEffect(() => {
-    if (!hydrated || threadLoading) return;
-    // The runtime claims its composer in effects, before the next frame.
-    const frame = requestAnimationFrame(() => {
-      try {
-        restoreChatDraft(sessionStorage, aui.composer());
-      } catch {
-        /* Keep the stored draft when storage or the runtime is unavailable. */
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [aui, hydrated, threadLoading, convId]);
-  const blockGuest = (event: {
-    preventDefault(): void;
-    stopPropagation(): void;
-  }) => {
-    if (auth.data) return;
-    event.preventDefault();
-    event.stopPropagation();
-    try {
-      sessionStorage.setItem(CHAT_LOGIN_DRAFT, aui.composer().getState().text);
-    } catch {
-      /* Keep the current draft. */
-    }
-    requireLogin(true);
-  };
   return (
-    <ComposerPrimitive.Root
-      className="aui-composer-root relative flex w-full flex-col"
-      onSubmit={blockGuest}
-      onClickCapture={(event) => {
-        if ((event.target as Element).closest(".aui-composer-send"))
-          blockGuest(event);
-      }}
-      onKeyDownCapture={(event) => {
-        if (
-          event.key === "Enter" &&
-          !event.shiftKey &&
-          !event.nativeEvent.isComposing &&
-          !isMobile
-        )
-          blockGuest(event);
-      }}
-    >
-      <ChatLoginBar />
-      <ActiveConfigBadge />
+    <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col">
       <ConversationStats convId={convId ?? undefined} />
       <ComposerPrimitive.AttachmentDropzone asChild>
         <div
@@ -702,11 +657,7 @@ const Composer: FC = () => {
         >
           <ComposerAttachments />
           <ComposerPrimitive.Input
-            placeholder={t(
-              agent.on
-                ? "CHAT.AGENT.INPUT_PLACEHOLDER"
-                : "CHAT.INPUT_PLACEHOLDER",
-            )}
+            placeholder={t("CHAT.INPUT_PLACEHOLDER")}
             // maxRows bounds react-textarea-autosize's INLINE height. A CSS-only
             // max-height (max-h-32) left the lib believing the textarea was as
             // tall as the full content, which desynced iOS Safari caret
@@ -722,12 +673,6 @@ const Composer: FC = () => {
           <ComposerAction />
         </div>
       </ComposerPrimitive.AttachmentDropzone>
-      <Link
-        href={{ pathname: "/docs/chat/[slug]", params: { slug: "backups" } }}
-        className="text-muted-foreground mt-2 text-center text-xs hover:underline"
-      >
-        {t("CHAT.LOCAL_ONLY_NOTICE")}
-      </Link>
       <AgentModeNudge />
     </ComposerPrimitive.Root>
   );
@@ -897,8 +842,69 @@ const StorageBlockedNotice: FC = () => {
 
 const CONTINUE_PROMPT = "(OOC: Continue.)";
 
+// Writes into the composer, never history. A non-empty composer is rewritten,
+// not replaced, so a misfire cannot lose a half-written draft.
+const ComposerImpersonateButton: FC = () => {
+  const t = useTranslations();
+  const aui = useAui();
+  const convId = useAuiState((s) => s.threadListItem?.remoteId);
+  const draft = useAuiState((s) => s.composer.text);
+  const isRunning = useAuiState((s) => s.thread.isRunning);
+  const [busy, setBusy] = useState(false);
+  // Shown without a conversation too: a blank new chat is exactly when a blank
+  // page is hardest to start.
+  if (isRunning) return null;
+  const enhancing = draft.trim().length > 0;
+  return (
+    <TooltipIconButton
+      tooltip={t(
+        enhancing
+          ? "CHAT.ACTION.IMPERSONATE_ENHANCE"
+          : "CHAT.ACTION.IMPERSONATE",
+      )}
+      variant="ghost"
+      className={`aui-composer-impersonate h-8 rounded-full ${busy ? "w-auto px-2.5" : "w-8"}`}
+      disabled={busy}
+      onClick={async () => {
+        setBusy(true);
+        try {
+          const { runImpersonate } =
+            await import("@/components/pages/sidebar/chat/runtime/impersonate-run");
+          aui.composer().setText(await runImpersonate(convId ?? null, draft));
+        } catch (e) {
+          const { SpokeAsCharacterError } =
+            await import("@/components/pages/sidebar/chat/runtime/impersonate-run");
+          const detail = extractErrorDetail(e);
+          logChatDebug("impersonate.failed", {
+            convId: convId ?? null,
+            draftChars: draft.length,
+            status: detail.status ?? null,
+            error: detail.message.slice(0, 300),
+          });
+          toast.error(
+            e instanceof SpokeAsCharacterError
+              ? t("CHAT.ACTION.IMPERSONATE_AS_CHAR")
+              : detail.message || t("ERRORS.REQUEST_FAILED"),
+          );
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <Icon
+        name={busy ? "loader-circle" : "sparkles"}
+        className={`size-4 ${busy ? "animate-spin" : ""}`}
+      />
+      {busy && (
+        <span className="text-muted-foreground ml-1.5 text-xs">
+          {t("CHAT.ACTION.IMPERSONATE_WORKING")}
+        </span>
+      )}
+    </TooltipIconButton>
+  );
+};
+
 const ComposerAction: FC = () => {
-  const importer = useRoleImport();
   const t = useTranslations();
   const threadRuntime = useAui().thread;
   const composerEmpty = useAuiState((s) => s.composer.text.trim().length === 0);
@@ -925,61 +931,37 @@ const ComposerAction: FC = () => {
   return (
     <div className="aui-composer-action-wrapper relative flex items-center justify-between">
       <div className="text-primary flex items-center">
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="size-8 rounded-full"
-                aria-label={t("COMMON.OPEN_MENU")}
-              />
-            }
-          >
-            <Icon name="plus" className="size-4" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent side="top" align="start">
-            <ComposerAddAttachment menuItem />
-            <DropdownMenuItem onClick={importer.pick}>
-              <Icon name="upload" className="size-4" />
-              {t("CHAT.WELCOME.IMPORT")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <ComposerPersonaSwitcher />
+        <ComposerAddAttachment />
         <ComposerWebSearchToggle />
         <ComposerToolsMenu />
         <ComposerAgentToggle />
         <ComposerContinueButton />
+        <ComposerImpersonateButton />
       </div>
-      <div className="ml-auto flex min-w-0 items-center gap-2">
-        <ChatControls />
-        <AuiIf condition={(s) => !s.thread.isRunning}>
-          {emptySend ? (
-            sendButton
-          ) : (
-            <ComposerPrimitive.Send asChild>
-              {sendButton}
-            </ComposerPrimitive.Send>
-          )}
-        </AuiIf>
-        <AuiIf condition={(s) => s.thread.isRunning}>
-          <ComposerPrimitive.Cancel asChild>
-            <Button
-              type="button"
-              variant="default"
-              size="icon"
-              className="aui-composer-cancel size-8 rounded-full"
-              aria-label={t("CHAT.ACTION.STOP")}
-            >
-              <Icon
-                name="square"
-                className="aui-composer-cancel-icon size-3 fill-current"
-              />
-            </Button>
-          </ComposerPrimitive.Cancel>
-        </AuiIf>
-      </div>
+      <AuiIf condition={(s) => !s.thread.isRunning}>
+        {emptySend ? (
+          sendButton
+        ) : (
+          <ComposerPrimitive.Send asChild>{sendButton}</ComposerPrimitive.Send>
+        )}
+      </AuiIf>
+      <AuiIf condition={(s) => s.thread.isRunning}>
+        <ComposerPrimitive.Cancel asChild>
+          <Button
+            type="button"
+            variant="default"
+            size="icon"
+            className="aui-composer-cancel size-8 rounded-full"
+            aria-label={t("CHAT.ACTION.STOP")}
+          >
+            <Icon
+              name="square"
+              className="aui-composer-cancel-icon size-3 fill-current"
+            />
+          </Button>
+        </ComposerPrimitive.Cancel>
+      </AuiIf>
     </div>
   );
 };

@@ -62,7 +62,6 @@ function pageState(): DehydratedState {
   const server = new QueryClient();
   server.setQueryData(queryKeys.pricingCounts(), COUNTS);
   server.setQueryData(queryKeys.pricingBrowse(), BROWSE);
-  server.setQueryData(queryKeys.pricingCatalog(), BROWSE);
   return dehydrate(server);
 }
 
@@ -107,11 +106,11 @@ describe("SSR hydration safety (React #418)", () => {
   test("the client's first render shows the prefetched counts", () => {
     const html = clientFirstRender();
     expect(html).toContain("87+");
-    expect(html).toContain(">2<");
+    expect(html).toContain(">87<");
     expect(html).not.toContain("主流前沿模型");
     // The gallery renders on the server from the prefetched catalog.
     expect(html).toContain("claude-opus-5");
-    expect(html).not.toContain("/images/models/gpt-image-2.webp");
+    expect(html).toContain("/images/models/gpt-image-2.webp");
   });
 
   test("control: layout chrome reading the query first breaks the server HTML", () => {

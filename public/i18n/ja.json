@@ -31,7 +31,7 @@
     "MODEL_TESTER": "インスペクター",
     "DISCORD": "Discord",
     "ENTERPRISE": "法人向け",
-    "STUDIO": "作成",
+    "STUDIO": "Studio",
     "AI_IMAGE": "画像",
     "AI_VIDEO": "動画",
     "ECOSYSTEM": "エコシステム",
@@ -44,9 +44,9 @@
       "TITLE_LINE1": "万モデル統合、",
       "TITLE_ROTATE": "コードを書く。,Agentを動かす。,画像も動画も。,本番へ直行。",
       "SUBTITLE": "<product></product> にも本番コードにも、キーはひとつ。",
-      "CTA_PRIMARY": "API Key を取得",
+      "CTA_PRIMARY": "今すぐ始める",
       "SEO_HEADING": "すべてのAIモデルに使える1つのAPIキー、無料モデル付き",
-      "CTA_WORKSPACE": "チャット",
+      "CTA_WORKSPACE": "オンラインで試す",
       "CTA_MODELS": "モデルを見る",
       "TAGLINE": "{modelCount}+ 最先端モデル · ネイティブプロトコル · 公式モデルを混ぜものなしで · 自動フェイルオーバー",
       "TAGLINE_COLD": "最先端モデル · ネイティブプロトコル · 公式モデルを混ぜものなしで · 自動フェイルオーバー"
@@ -84,8 +84,7 @@
         "NATIVE_IMAGE": "ネイティブなマルチモーダル画像生成",
         "IMAGE_EDIT": "精密な画像編集",
         "IMAGE_GEN": "高品質なテキストから画像"
-      },
-      "CHAT": "チャットを開始"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "クイック接続",
@@ -107,11 +106,10 @@
         "TOKENS_MIN": "トークン / 分",
         "LIVE": "ライブ",
         "STATUS_LABEL": "サービスの稼働状況を見る"
-      },
-      "READY_SAVING": "公式価格からの最大割引"
+      }
     },
     "RECEIPT": {
-      "TITLE": "呼び出し料金の例",
+      "TITLE": "呼び出しレシート",
       "SUBTITLE": "公開料金で試算",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "公式定価",
@@ -161,48 +159,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "`items?.map(render)`",
+        "MSG_AI": "報告しろ、新兵。装備をしまえ、十秒でジャンプだ。",
         "INPUT": "メッセージを入力...",
         "NEW_CHAT": "新規チャット",
-        "CONV1": "このエラーを説明",
-        "CONV2": "Pythonスクリプトを書く",
-        "CONV3": "自然な英語に翻訳",
+        "CONV1": "エララ・ヴォス艦長",
+        "CONV2": "錬金術師リラ",
+        "CONV3": "カフェのモチ",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "入力 {in} ／ 出力 {out}",
         "MENU_LABEL": "キャラクターチャット",
-        "MSG_AI_2": "`python script.py`",
-        "MSG_AI_3": "Hello!",
+        "MSG_AI_2": "るつぼがちょうどいい具合に輝いてるわ。そこの小瓶を取ってくれる？",
+        "MSG_AI_3": "おかえりなさい！いつものオーツミルクラテ、泡多めでいいですか？",
         "NEW_CHAT_EMPTY": "新しい会話を始める……",
-        "DEMO_USER": "このエラーを説明",
-        "DEMO_AI": "`items?.map(render)`",
+        "DEMO_USER": "あなたのことを聞かせて、艦長。",
+        "DEMO_AI": "エララ・ヴォス艦長、深宇宙で十五年。私のそばを離れなければ、必ず無事に帰してやる。",
         "DLG": {
-          "CHAR1": "このエラーを説明",
-          "CHAR2": "このエラーを説明",
-          "CHAR3": "このエラーを説明",
-          "PERSONA1": "テーマを調査",
-          "PERSONA1_SUB": "テーマを調査",
-          "PERSONA2": "テーマを調査",
-          "PERSONA2_SUB": "テーマを調査",
-          "LORE1": "テーマを調査",
-          "LORE1_SUB": "テーマを調査",
-          "LORE2": "テーマを調査",
-          "LORE2_SUB": "テーマを調査",
-          "PRESET1": "テーマを調査",
-          "PRESET1_SUB": "テーマを調査",
-          "PRESET2": "テーマを調査",
-          "PRESET2_SUB": "テーマを調査",
-          "CARD1": "Pythonスクリプトを書く",
-          "CARD1_SUB": "Pythonスクリプトを書く",
-          "CARD2": "Pythonスクリプトを書く",
-          "CARD2_SUB": "Pythonスクリプトを書く"
+          "CHAR1": "歴戦の宇宙船艦長",
+          "CHAR2": "好奇心旺盛な調薬師",
+          "CHAR3": "居心地のいいカフェの店員",
+          "PERSONA1": "新人の訓練兵",
+          "PERSONA1_SUB": "意欲的で、質問が多い",
+          "PERSONA2": "ベテランパイロット",
+          "PERSONA2_SUB": "重圧の中でも冷静",
+          "LORE1": "外縁宙域",
+          "LORE1_SUB": "星図と交易路",
+          "LORE2": "船の積荷目録",
+          "LORE2_SUB": "乗組員名簿と貨物",
+          "PRESET1": "シネマティックな物語",
+          "PRESET1_SUB": "鮮やかで描写豊かな文章",
+          "PRESET2": "テンポのよい掛け合い",
+          "PRESET2_SUB": "短く歯切れのよい返答",
+          "CARD1": "エララ艦長（v2）",
+          "CARD1_SUB": "SillyTavernカード",
+          "CARD2": "錬金術師ライラ",
+          "CARD2_SUB": "取り込んだキャラクターカード"
         },
-        "DEMO_USER_2": "Pythonスクリプトを書く",
-        "DEMO_AI_2": "`python script.py`",
-        "DEMO_USER_3": "自然な英語に翻訳",
-        "DEMO_AI_3": "Hello!",
-        "NEW_CONV_TITLE": "コーディングモデルを比較",
-        "NEW_DEMO_USER": "コーディングモデルを比較",
-        "NEW_DEMO_AI": "Claude · GPT · Gemini"
+        "DEMO_USER_2": "今日は何を調合しているの？",
+        "DEMO_AI_2": "透明の霊薬よ。三滴で、頭が磨いたガラスみたいに冴えるの。ひと口味わってみる？",
+        "DEMO_USER_3": "おまかせで一杯ちょうだい。",
+        "DEMO_AI_3": "ラベンダーハニーラテ、ただいまお作りします。シロップは今朝、自分で仕込んだんですよ。",
+        "NEW_CONV_TITLE": "ナビゲーターのカイ",
+        "NEW_DEMO_USER": "一番近い港までの航路を引いてくれ。",
+        "NEW_DEMO_AI": "今、計算中だ。ジャンプ三回、燃料はたっぷりある。しっかり掴まれ。"
       }
     },
     "CODE": {
@@ -308,7 +306,7 @@
       "PILLAR_AGENT": "Agent Mode · plan, search, run, deliver files",
       "PILLAR_IMPORT": "Presets & character cards · import in one drop",
       "PRIVACY": "Conversations stay in your browser. No server copy.",
-      "CTA": "チャット",
+      "CTA": "オンラインで試す",
       "CTA_IMPORT": "Import a preset or character card",
       "MOCK_BADGE": "Agent"
     },
@@ -629,8 +627,7 @@
       "MOD_TEXT": "テキスト",
       "MOD_IMAGE": "画像",
       "MOD_VIDEO": "動画",
-      "MOD_AUDIO": "音声",
-      "TRY": "試す"
+      "MOD_AUDIO": "音声"
     },
     "CLEAR_FILTERS": "絞り込みをクリア"
   },
@@ -1849,7 +1846,7 @@
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
       "CREDIT_SENTENCE": "{period}ごとに {refill}、月合計 {credit} のクレジット{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "繰り越しなし",
-      "RULE_OVERFLOW": "クレジット消費後は一時停止",
+      "RULE_OVERFLOW": "超過分は残高から",
       "RULE_FAILED_FREE": "失敗時は $0"
     },
     "META": {
@@ -1863,7 +1860,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "クレジットを使い切った場合はプランを変更できます。残高チャージは近日公開です。",
+      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1907,23 +1904,23 @@
     "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
-        "NAME": "入門",
+        "NAME": "Starter",
         "OUTCOME": "Daily driver for one developer",
         "L1": "Claude Code, Codex and Cursor on one key",
         "L2": "Credit refills every week",
-        "L3": "クレジットを使い切った場合はプランを変更できます。残高チャージは近日公開です。",
+        "L3": "Overflow to balance, never cut off",
         "L4": "Multi-upstream failover on every call"
       },
       "PRO": {
-        "NAME": "プロ",
+        "NAME": "Pro",
         "OUTCOME": "Uninterrupted agent sessions, all week",
         "L1": "~{mult}× credit for what you pay",
         "L2": "Agent Mode in Workspace: search, run, deliver",
         "L3": "Per-key discount & spend caps",
-        "L4": "クレジットを使い切った場合はプランを変更できます。残高チャージは近日公開です。"
+        "L4": "Overflow to balance, never cut off"
       },
       "TEAM": {
-        "NAME": "チーム",
+        "NAME": "Scale / Team",
         "OUTCOME": "One bill for the whole team",
         "L1": "Pooled monthly credit, capped key per developer",
         "L2": "Automatic multi-upstream failover",
@@ -1937,9 +1934,9 @@
       "N1_TITLE": "Plan credit",
       "N1_DESC": "Used first, refills on schedule",
       "N2_TITLE": "Your balance",
-      "N2_DESC": "従量課金のチャージはまもなく開始予定です（現在は金額の目安を表示）",
-      "N3_TITLE": "クレジット消費後は一時停止",
-      "N3_DESC": "クレジットを使い切った場合はプランを変更できます。残高チャージは近日公開です。",
+      "N2_DESC": "Top-ups never expire",
+      "N3_TITLE": "Never cut off",
+      "N3_DESC": "Overflow is automatic",
       "ARROW": "used up",
       "PREFERENCE": "Billing preference",
       "TITLE": "課金の仕組み"
@@ -3515,9 +3512,7 @@
     "TOGGLE_THEME": "テーマを切り替え",
     "SWITCH_LANGUAGE": "言語を切り替え",
     "DRAG_TO_REORDER": "ドラッグして並べ替え",
-    "COPY": "Copy",
-    "CLOSE": "閉じる",
-    "TOGGLE_SIDEBAR": "サイドバーを切り替え"
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -4613,10 +4608,7 @@
       "LOGIN_REQUIRED": "ログインが必要です",
       "CUSTOM_PROVIDERS": "カスタムプロバイダー",
       "UNAVAILABLE_TOOLTIP": "{model}（一時的に利用できません）",
-      "UPTIME_TITLE": "稼働率{pct}%（24時間）、{up}/{total}プロバイダー稼働中",
-      "LOGIN_ALL": "ログインして全モデルを利用",
-      "RECENT": "最近使用",
-      "RECOMMENDED": "おすすめ"
+      "UPTIME_TITLE": "稼働率{pct}%（24時間）、{up}/{total}プロバイダー稼働中"
     },
     "GROUP": {
       "SELECT": "プロバイダー",
@@ -4746,7 +4738,7 @@
     "DELETE_SELECTED": "削除 ({count})",
     "DELETE_SELECTED_TITLE": "選択したチャットを削除しますか？",
     "DELETE_SELECTED_DESC": "選択したチャットとそのメッセージがすべて完全に削除されます。元に戻すことはできません。",
-    "EMPTY_TITLE": "今日は何をしますか？",
+    "EMPTY_TITLE": "会話を始めましょう",
     "EMPTY_DESCRIPTION": "モデルを選んでチャットを始め、どんな AI モデルでも試せます。",
     "LOADOUT": {
       "TITLE": "装備",
@@ -5055,7 +5047,7 @@
     },
     "DISCORD_CTA": "プリセットが必要、または困ったときは Discord で質問",
     "TRUNCATED_BEFORE_TEXT": "モデルが思考している間に出力上限に達したため、返答は書かれませんでした。最大トークン数を増やすか、このモデルの推論をオフにしてください。",
-    "LOCAL_ONLY_NOTICE": "会話はこの端末に保存 · 詳細",
+    "LOCAL_ONLY_NOTICE": "チャットはこの端末に留まります。当社が見ることはなく、控えも保持しないため、バックアップはご自身で行ってください。",
     "DB_HELD": "別のタブ、または閉じたばかりのページがまだローカルデータベースを保持しているため、チャットを読み込めません。他の Wanmo のタブを閉じるか、ブラウザを終了して開き直してから、もう一度お試しください。",
     "DB_HELD_DOWNLOAD": "データベースの生ファイルをダウンロード",
     "DB_EMPTIED": "チャットを読み込めませんでした。このデバイスにはチャットがありましたが、ローカルデータベースが空の状態で開きました。続行したあと、ツール、データベース、SQLiteファイルをインポートの順に開いて、最新のバックアップを復元してください。すべてご自身で削除した場合は、そのまま続行してください。",
@@ -5139,8 +5131,7 @@
       "NUDGE": "Agent runs use your plan credit. See plans →",
       "NUDGE_DISMISS": "Dismiss",
       "PLAN": "Plan",
-      "PLAN_PROGRESS": "{done}/{total} done",
-      "INPUT_PLACEHOLDER": "実行するタスクを説明…"
+      "PLAN_PROGRESS": "{done}/{total} done"
     },
     "WELCOME": {
       "AGENT": "Start an agent task",
@@ -5162,19 +5153,7 @@
       "GUIDE": "Full setup guide",
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
-    },
-    "LOGIN_DRAFT": "送信にはログインが必要です。下書きは保存済みです。",
-    "SHORTCUTS": {
-      "1": "このエラーを説明",
-      "2": "Pythonスクリプトを書く",
-      "3": "自然な英語に翻訳",
-      "4": "コーディングモデルを比較",
-      "5": "テーマを調査",
-      "6": "製品ポスターのプロンプトを書く"
-    },
-    "HISTORY_YESTERDAY": "昨日",
-    "HISTORY_WEEK": "過去7日間",
-    "HISTORY_EARLIER": "それ以前"
+    }
   },
   "ROOM": {
     "HOST_TITLE": "マルチプレイルーム",
@@ -8081,7 +8060,7 @@
       "WORDS": "{n}語"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "試す",
+      "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
       "MODEL": "Model",
       "ASPECT": "Aspect ratio",
@@ -8105,8 +8084,7 @@
       "COVER_BADGE": "Model cover",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
-      "MODEL_PAGE": "Model page",
-      "VIDEO_ESTIMATE": "8秒で約 {price}"
+      "MODEL_PAGE": "Model page"
     },
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
@@ -8136,10 +8114,10 @@
         "KEYWORDS": "ai image generator api, image generation api, text to image api, image to image api, {appName}"
       },
       "BREADCRUMB": "AI Image Generator API",
-      "H1": "画像生成API",
+      "H1": "AI Image Generator API",
       "LEAD": "Text to image and image to image through one API key, at the price the live catalog shows.",
       "QUICK_PLACEHOLDER": "Describe the image you want",
-      "GALLERY_TITLE": "モデル",
+      "GALLERY_TITLE": "Image presets by scene",
       "FAQ": {
         "Q1": "How is the image API priced?",
         "A1": "Each model has one public price in the live catalog. Some models charge a fixed price per image, others charge per million tokens. Every card on this page reads that price, with its unit, when the page loads.",
@@ -8160,13 +8138,13 @@
         "KEYWORDS": "ai video generator api, video generation api, text to video api, image to video api, {appName}"
       },
       "BREADCRUMB": "AI Video Generator API",
-      "H1": "動画生成API",
+      "H1": "AI Video Generator API",
       "LEAD": "Text to video and image to video as async tasks through one API key, at the catalog price.",
       "QUICK_PLACEHOLDER": "Describe the clip you want",
-      "GALLERY_TITLE": "モデル",
+      "GALLERY_TITLE": "Video presets by scene",
       "FAQ": {
         "Q1": "How is video generation priced?",
-        "A1": "課金単位はカタログに記載されています。秒単価は長さを掛けて概算できます。実際の利用量で精算します。",
+        "A1": "Each video model has one public price in the live catalog, shown on its card with the unit. Studio shows that unit price as listed and settles the total at billing. It does not guess a total from the clip length.",
         "Q2": "How do I call the video API?",
         "A2": "Send a POST to {apiUrl}/v1/video/generations with your {appName} API key. The reply contains a task ID. Poll the same path with that ID until the task finishes, then download the file.",
         "Q3": "Why is video an async task?",
@@ -8174,7 +8152,7 @@
         "Q4": "Can I start from an image?",
         "A4": "Yes, on models whose catalog entry lists image input. If you switch to a model without it, Studio names the change instead of quietly turning the request into text to video.",
         "Q5": "Can I generate video inside Studio today?",
-        "A5": "はい。ログイン後、作成で動画モデルを選んで送信できます。同じ画面で進捗を確認し、結果を保存できます。"
+        "A5": "Today Studio lets you prepare the request and see the catalog price. Submitting video from the browser is not enabled on the gateway yet, so Studio hands you the ready-to-run API request instead."
       }
     },
     "CREATE": {
@@ -8184,8 +8162,8 @@
         "DESCRIPTION": "{appName} でモデルを選び、概算費用を確認して、テキストや画像、動画を生成できます。",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "作成",
-      "LEAD": "モデルを選び、プロンプトを書き、画像や動画を生成。",
+      "H1": "Studio",
+      "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
       "PRESET_STALE": "This preset changed after the link was made. The current version is loaded.",
@@ -8227,7 +8205,7 @@
       "ERROR_HINT": "Check your balance or pick another model, then try again.",
       "BILLING_LINK": "Balance",
       "VIDEO_TITLE": "Video runs as an async task",
-      "VIDEO_NOT_ENABLED": "はい。ログイン後、作成で動画モデルを選んで送信できます。同じ画面で進捗を確認し、結果を保存できます。",
+      "VIDEO_NOT_ENABLED": "Submitting video from Studio is not enabled on the gateway yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "IMAGE_NOT_ENABLED": "This model cannot be run from Studio yet. Nothing was sent and nothing was charged. Run the same request with your API key:",
       "API_CARD_TITLE": "Run it with the API",
       "REQUEST_NOTE": "Your prompt stays in this tab. It is never put in a link.",
@@ -8238,9 +8216,8 @@
       "STATUS_FAILED": "failed",
       "VIDEO_RETENTION": "Result links come from the upstream provider and can expire. Download the file once the task succeeds.",
       "VIDEO_FIELDS_NOTE": "Duration, aspect ratio and resolution fields differ per model. Check the model page before adding them.",
-      "GET_KEY": "API Key を取得",
-      "JSON_PREVIEW": "Request preview",
-      "MODE_ALTERNATIVE": "このモードは使えません。{model} をお試しください。"
+      "GET_KEY": "Create an API key",
+      "JSON_PREVIEW": "Request preview"
     },
     "QUICK_PANEL": {
       "TITLE": "Quick Generate",
@@ -8256,17 +8233,6 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
-    },
-    "PURPOSE": {
-      "product": "商品画像",
-      "poster": "ポスター・文字",
-      "portrait": "ポートレート",
-      "illustration": "イラスト・コンセプト",
-      "edit": "画像編集",
-      "productVideo": "商品紹介",
-      "narrative": "人物・物語",
-      "interface": "UIデモ",
-      "establishing": "情景・導入"
     }
   },
   "SKILLS": {

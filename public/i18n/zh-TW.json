@@ -30,8 +30,8 @@
     "LANGUAGE": "語言",
     "MODEL_TESTER": "檢測器",
     "DISCORD": "Discord",
-    "ENTERPRISE": "企業",
-    "STUDIO": "創作",
+    "ENTERPRISE": "企業服務",
+    "STUDIO": "工作台",
     "AI_IMAGE": "圖片",
     "AI_VIDEO": "影片",
     "ECOSYSTEM": "生態",
@@ -43,10 +43,10 @@
     "HERO": {
       "TITLE_LINE1": "萬模歸一，",
       "TITLE_ROTATE": "寫程式。,跑 Agent。,生圖影片。,直達生產。",
-      "SUBTITLE": "一把 Key，接入 <product></product>",
-      "CTA_PRIMARY": "取得 API Key",
+      "SUBTITLE": "一把 Key，接入 <product></product> 和你的正式環境程式碼。",
+      "CTA_PRIMARY": "開始使用",
       "SEO_HEADING": "一組 API 金鑰通用所有 AI 模型，含免費模型",
-      "CTA_WORKSPACE": "對話",
+      "CTA_WORKSPACE": "線上體驗",
       "CTA_MODELS": "查看模型",
       "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生協定 · 官方原版不摻水 · 多上游自動容災",
       "TAGLINE_COLD": "主流前沿模型 · 三大原生協定 · 官方原版不摻水 · 多上游自動容災"
@@ -84,8 +84,7 @@
         "NATIVE_IMAGE": "原生多模態圖像生成",
         "IMAGE_EDIT": "精準圖像編輯",
         "IMAGE_GEN": "高品質文生圖"
-      },
-      "CHAT": "開始對話"
+      }
     },
     "QUICK_CONNECT": {
       "TITLE": "一鍵接入",
@@ -107,11 +106,10 @@
         "TOKENS_MIN": "Tokens／分鐘",
         "LIVE": "即時",
         "STATUS_LABEL": "查看服務狀態"
-      },
-      "READY_SAVING": "官方基準最高省幅"
+      }
     },
     "RECEIPT": {
-      "TITLE": "示例呼叫收據",
+      "TITLE": "呼叫小票",
       "SUBTITLE": "依公開報價估算",
       "TOKENS": "{input} → {output}",
       "OFFICIAL": "官方原價",
@@ -161,48 +159,48 @@
     },
     "CHAT": {
       "MOCK": {
-        "MSG_AI": "`items?.map(render)`",
+        "MSG_AI": "報到，新兵。收好裝備，十秒後躍遷。",
         "INPUT": "輸入訊息...",
         "NEW_CHAT": "新增聊天",
-        "CONV1": "解釋這段錯誤",
-        "CONV2": "寫一個 Python 腳本",
-        "CONV3": "翻譯成自然英文",
+        "CONV1": "埃拉拉·沃斯艦長",
+        "CONV2": "煉金術士莉拉",
+        "CONV3": "咖啡館的麻糬",
         "MODEL_NAME": "nemotron-3",
         "TOKENS": "輸入 {in} ／ 輸出 {out}",
         "MENU_LABEL": "角色聊天",
-        "MSG_AI_2": "`python script.py`",
-        "MSG_AI_3": "Hello!",
+        "MSG_AI_2": "坩堝燒得正好。幫我把那個小瓶遞過來，好嗎？",
+        "MSG_AI_3": "歡迎回來。還是老樣子，燕麥拿鐵多加奶泡？",
         "NEW_CHAT_EMPTY": "開始新的對話……",
-        "DEMO_USER": "解釋這段錯誤",
-        "DEMO_AI": "`items?.map(render)`",
+        "DEMO_USER": "艦長，說說你自己吧。",
+        "DEMO_AI": "埃拉拉·沃斯艦長，在深空闖蕩了十五年。緊跟著我，你就能平安回家。",
         "DLG": {
-          "CHAR1": "解釋這段錯誤",
-          "CHAR2": "解釋這段錯誤",
-          "CHAR3": "解釋這段錯誤",
-          "PERSONA1": "研究一個主題",
-          "PERSONA1_SUB": "研究一個主題",
-          "PERSONA2": "研究一個主題",
-          "PERSONA2_SUB": "研究一個主題",
-          "LORE1": "研究一個主題",
-          "LORE1_SUB": "研究一個主題",
-          "LORE2": "研究一個主題",
-          "LORE2_SUB": "研究一個主題",
-          "PRESET1": "研究一個主題",
-          "PRESET1_SUB": "研究一個主題",
-          "PRESET2": "研究一個主題",
-          "PRESET2_SUB": "研究一個主題",
-          "CARD1": "寫一個 Python 腳本",
-          "CARD1_SUB": "寫一個 Python 腳本",
-          "CARD2": "寫一個 Python 腳本",
-          "CARD2_SUB": "寫一個 Python 腳本"
+          "CHAR1": "身經百戰的星艦艦長",
+          "CHAR2": "好奇的藥劑調配師",
+          "CHAR3": "溫馨咖啡館的咖啡師",
+          "PERSONA1": "菜鳥新兵",
+          "PERSONA1_SUB": "熱情十足，問個不停",
+          "PERSONA2": "資深飛行員",
+          "PERSONA2_SUB": "臨危不亂",
+          "LORE1": "外環星域",
+          "LORE1_SUB": "星圖與貿易航線",
+          "LORE2": "艦船載貨清單",
+          "LORE2_SUB": "船員名冊與貨物",
+          "PRESET1": "電影感故事",
+          "PRESET1_SUB": "鮮活而富有畫面感的文字",
+          "PRESET2": "俐落對白",
+          "PRESET2_SUB": "簡短有力的回覆",
+          "CARD1": "埃拉拉艦長（v2）",
+          "CARD1_SUB": "SillyTavern 角色卡",
+          "CARD2": "煉金術士萊拉",
+          "CARD2_SUB": "匯入的角色卡"
         },
-        "DEMO_USER_2": "寫一個 Python 腳本",
-        "DEMO_AI_2": "`python script.py`",
-        "DEMO_USER_3": "翻譯成自然英文",
-        "DEMO_AI_3": "Hello!",
-        "NEW_CONV_TITLE": "比較模型寫程式",
-        "NEW_DEMO_USER": "比較模型寫程式",
-        "NEW_DEMO_AI": "Claude · GPT · Gemini"
+        "DEMO_USER_2": "你今天在熬製什麼呀？",
+        "DEMO_AI_2": "一瓶清明靈藥。三滴下肚，思緒便如琢磨過的玻璃般通透銳利。想嚐一口嗎？",
+        "DEMO_USER_3": "隨便給我來杯驚喜吧。",
+        "DEMO_AI_3": "一杯薰衣草蜂蜜拿鐵，馬上就好。這糖漿是我今早親手熬的喔。",
+        "NEW_CONV_TITLE": "領航員凱",
+        "NEW_DEMO_USER": "幫我們規劃一條通往最近港口的航線。",
+        "NEW_DEMO_AI": "正在計算。三次躍遷就到，燃料還綽綽有餘。坐穩了。"
       }
     },
     "CODE": {
@@ -308,7 +306,7 @@
       "PILLAR_AGENT": "Agent 模式 · 規劃、檢索、執行、交付檔案",
       "PILLAR_IMPORT": "預設與角色卡 · 拖入即匯入",
       "PRIVACY": "對話僅保存在你的瀏覽器，伺服器不留副本。",
-      "CTA": "對話",
+      "CTA": "線上體驗",
       "CTA_IMPORT": "匯入預設或角色卡",
       "MOCK_BADGE": "Agent"
     },
@@ -629,8 +627,7 @@
       "MOD_TEXT": "文字",
       "MOD_IMAGE": "圖像",
       "MOD_VIDEO": "影片",
-      "MOD_AUDIO": "音訊",
-      "TRY": "試用"
+      "MOD_AUDIO": "音訊"
     },
     "CLEAR_FILTERS": "清除篩選"
   },
@@ -1849,7 +1846,7 @@
       "EQUIV_TOOLTIP": "即時計算：{credit} ÷ 每百萬輸入 Token {rate}。價格會變動，此為估算而非配額。",
       "CREDIT_SENTENCE": "每{period} {refill} 額度，每月共 {credit}{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "不結轉",
-      "RULE_OVERFLOW": "額度用完後暫停",
+      "RULE_OVERFLOW": "超出扣餘額",
       "RULE_FAILED_FREE": "失敗不扣費"
     },
     "META": {
@@ -1863,7 +1860,7 @@
       "Q1": "{appName} 如何計費？",
       "A1": "可選擇按月補充額度的訂閱方案，或購買永不過期的儲值包。每次呼叫依模型頁顯示的公開單價按 Token 計費。",
       "Q2": "方案額度用完會怎樣？",
-      "A2": "額度用完後暫停，可升級套餐；餘額充值即將開放。",
+      "A2": "自動改用帳戶餘額繼續呼叫，對話不中斷。建議保留少量餘額或開啟餘額提醒。",
       "Q3": "未用完的方案額度會結轉嗎？",
       "A3": "不會。方案額度依週期補充，每次補充時未用部分作廢；按量儲值的餘額則永不過期。",
       "Q4": "方案卡片上的額度如何計算？",
@@ -1907,23 +1904,23 @@
     "FOOTNOTE_FREE": "評估中？目錄中的 :free 模型可用於測試",
     "PLAN": {
       "STARTER": {
-        "NAME": "入門",
+        "NAME": "入門版",
         "OUTCOME": "個人開發者的日常主力",
         "L1": "一把 Key 接入 Claude Code、Codex、Cursor",
         "L2": "額度每週自動補充",
-        "L3": "額度用完後暫停，可升級套餐；餘額充值即將開放。",
+        "L3": "超出部分自動走餘額，不中斷",
         "L4": "每次呼叫都有多上游自動切換"
       },
       "PRO": {
-        "NAME": "專業",
+        "NAME": "專業版",
         "OUTCOME": "整週不斷檔的 Agent 編碼對話",
         "L1": "約 {mult} 倍於支付金額的額度",
         "L2": "工作台 Agent 模式：檢索、執行、交付",
         "L3": "單一金鑰折扣與預算上限",
-        "L4": "額度用完後暫停，可升級套餐；餘額充值即將開放。"
+        "L4": "超出部分自動走餘額，不中斷"
       },
       "TEAM": {
-        "NAME": "團隊",
+        "NAME": "Scale / 團隊版",
         "OUTCOME": "全團隊一張帳單",
         "L1": "月度共享額度，每人一把上限 Key",
         "L2": "自動多上游故障切換",
@@ -1931,15 +1928,15 @@
         "L4": "零訓練承諾 · 上游合規授權控制",
         "TALK": "聯絡我們"
       },
-      "CTA": "開通 {name}"
+      "CTA": "開通{name}"
     },
     "BILLING_FLOW": {
       "N1_TITLE": "方案額度",
       "N1_DESC": "優先扣除，按週期補充",
       "N2_TITLE": "帳戶餘額",
-      "N2_DESC": "按量儲值即將開放（目前展示起充檔位）",
-      "N3_TITLE": "額度用完後暫停",
-      "N3_DESC": "額度用完後暫停，可升級套餐；餘額充值即將開放。",
+      "N2_DESC": "儲值永不過期",
+      "N3_TITLE": "呼叫不中斷",
+      "N3_DESC": "自動溢出，無需操作",
       "ARROW": "用完後",
       "PREFERENCE": "計費偏好",
       "TITLE": "計費方式"
@@ -3515,9 +3512,7 @@
     "TOGGLE_THEME": "切換主題",
     "SWITCH_LANGUAGE": "切換語言",
     "DRAG_TO_REORDER": "拖曳以重新排序",
-    "COPY": "Copy",
-    "CLOSE": "關閉",
-    "TOGGLE_SIDEBAR": "切換側欄"
+    "COPY": "Copy"
   },
   "LANGUAGE": {
     "EN": "English",
@@ -3546,7 +3541,7 @@
       "BUTTON": "登入"
     },
     "REGISTER": {
-      "TITLE": "建立Wanmo 帳戶",
+      "TITLE": "建立帳戶",
       "DESCRIPTION": "開始使用 {appName}",
       "BUTTON": "建立帳戶"
     },
@@ -4610,13 +4605,10 @@
       "NO_RESULTS": "找不到模型",
       "FREE_BADGE": "免費",
       "OPEN_PAGE": "開啟模型頁面",
-      "LOGIN_REQUIRED": "登入後可用",
+      "LOGIN_REQUIRED": "需先登入",
       "CUSTOM_PROVIDERS": "自訂提供商",
       "UNAVAILABLE_TOOLTIP": "{model}（暫時無法使用）",
-      "UPTIME_TITLE": "在線時長 {pct}%（24小時），{up}/{total} 個供應商在線",
-      "LOGIN_ALL": "登入後可使用全部模型",
-      "RECENT": "最近使用",
-      "RECOMMENDED": "推薦"
+      "UPTIME_TITLE": "在線時長 {pct}%（24小時），{up}/{total} 個供應商在線"
     },
     "GROUP": {
       "SELECT": "服務商",
@@ -4746,13 +4738,13 @@
     "DELETE_SELECTED": "刪除 ({count})",
     "DELETE_SELECTED_TITLE": "刪除選取的聊天？",
     "DELETE_SELECTED_DESC": "選取的聊天及其所有訊息將被永久刪除，且無法復原。",
-    "EMPTY_TITLE": "今天想做什麼？",
+    "EMPTY_TITLE": "開始一段對話",
     "EMPTY_DESCRIPTION": "選擇模型並開始聊天，就能測試任何 AI 模型。",
     "LOADOUT": {
       "TITLE": "配裝",
       "HINT": "套用於此對話及今後所有新對話，直到你變更為止。"
     },
-    "INPUT_PLACEHOLDER": "輸入訊息…",
+    "INPUT_PLACEHOLDER": "輸入您的訊息...",
     "THINKING": "思考中",
     "HIDDEN_BLOCK": "{count, plural, other {{count} 個隱藏區塊}}",
     "MESSAGE_INPUT": "訊息輸入",
@@ -5055,7 +5047,7 @@
     },
     "DISCORD_CTA": "需要預設或遇到問題？在 Discord 上提問",
     "TRUNCATED_BEFORE_TEXT": "模型仍在思考時就達到了輸出上限，因此沒有寫出回覆。請提高最大權杖數，或關閉該模型的推理。",
-    "LOCAL_ONLY_NOTICE": "對話僅儲存在本裝置 · 了解更多",
+    "LOCAL_ONLY_NOTICE": "你的對話留在這台裝置上。我們看不到，也不保留副本，所以請自己做好備份。",
     "DB_HELD": "另一個分頁或剛關閉的頁面仍佔用著本機資料庫，因此無法載入聊天。請關閉其他 Wanmo 分頁，或結束瀏覽器後重新開啟，然後再試一次。",
     "DB_HELD_DOWNLOAD": "下載原始資料庫檔案",
     "DB_EMPTIED": "你的聊天沒有載入：這台裝置上原本有聊天，但本機資料庫開啟時是空的。繼續後，請依序開啟工具、資料庫、匯入 SQLite 檔案，還原你最新的備份。如果是你自己刪除了所有內容，直接繼續即可。",
@@ -5139,8 +5131,7 @@
       "NUDGE": "Agent 執行消耗方案額度。查看方案 →",
       "NUDGE_DISMISS": "關閉",
       "PLAN": "計畫",
-      "PLAN_PROGRESS": "已完成 {done}/{total}",
-      "INPUT_PLACEHOLDER": "描述要完成的任務…"
+      "PLAN_PROGRESS": "已完成 {done}/{total}"
     },
     "WELCOME": {
       "AGENT": "開始 Agent 任務",
@@ -5162,19 +5153,7 @@
       "GUIDE": "完整接入指南",
       "MCP": "支援 MCP 的用戶端可讀取",
       "ERROR": "Key 已建立但讀取失敗，請前往 API Key 頁面複製。"
-    },
-    "LOGIN_DRAFT": "登入後即可傳送，草稿已保留",
-    "SHORTCUTS": {
-      "1": "解釋這段錯誤",
-      "2": "寫一個 Python 腳本",
-      "3": "翻譯成自然英文",
-      "4": "比較模型寫程式",
-      "5": "研究一個主題",
-      "6": "寫一條產品海報提示詞"
-    },
-    "HISTORY_YESTERDAY": "昨天",
-    "HISTORY_WEEK": "7 天內",
-    "HISTORY_EARLIER": "更早"
+    }
   },
   "ROOM": {
     "HOST_TITLE": "多人房間",
@@ -8081,7 +8060,7 @@
       "WORDS": "{n} 字詞"
     },
     "COMMON": {
-      "OPEN_IN_STUDIO": "試用",
+      "OPEN_IN_STUDIO": "Open in Studio",
       "RECREATE": "Recreate",
       "MODEL": "Model",
       "ASPECT": "Aspect ratio",
@@ -8105,8 +8084,7 @@
       "COVER_BADGE": "Model cover",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
-      "MODEL_PAGE": "Model page",
-      "VIDEO_ESTIMATE": "8 秒約 {price}"
+      "MODEL_PAGE": "Model page"
     },
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
@@ -8136,10 +8114,10 @@
         "KEYWORDS": "ai image generator api, image generation api, text to image api, image to image api, {appName}"
       },
       "BREADCRUMB": "AI Image Generator API",
-      "H1": "圖像生成 API",
+      "H1": "AI Image Generator API",
       "LEAD": "Text to image and image to image through one API key, at the price the live catalog shows.",
       "QUICK_PLACEHOLDER": "Describe the image you want",
-      "GALLERY_TITLE": "模型",
+      "GALLERY_TITLE": "Image presets by scene",
       "FAQ": {
         "Q1": "How is the image API priced?",
         "A1": "Each model has one public price in the live catalog. Some models charge a fixed price per image, others charge per million tokens. Every card on this page reads that price, with its unit, when the page loads.",
@@ -8160,13 +8138,13 @@
         "KEYWORDS": "ai video generator api, video generation api, text to video api, image to video api, {appName}"
       },
       "BREADCRUMB": "AI Video Generator API",
-      "H1": "影片生成 API",
+      "H1": "AI Video Generator API",
       "LEAD": "Text to video and image to video as async tasks through one API key, at the catalog price.",
       "QUICK_PLACEHOLDER": "Describe the clip you want",
-      "GALLERY_TITLE": "模型",
+      "GALLERY_TITLE": "Video presets by scene",
       "FAQ": {
         "Q1": "How is video generation priced?",
-        "A1": "按模型目錄所列單位計費。按秒計價的模型可用單價乘以時長估算，最終以實際結算為準。",
+        "A1": "Each video model has one public price in the live catalog, shown on its card with the unit. Studio shows that unit price as listed and settles the total at billing. It does not guess a total from the clip length.",
         "Q2": "How do I call the video API?",
         "A2": "Send a POST to {apiUrl}/v1/video/generations with your {appName} API key. The reply contains a task ID. Poll the same path with that ID until the task finishes, then download the file.",
         "Q3": "Why is video an async task?",
@@ -8174,7 +8152,7 @@
         "Q4": "Can I start from an image?",
         "A4": "Yes, on models whose catalog entry lists image input. If you switch to a model without it, Studio names the change instead of quietly turning the request into text to video.",
         "Q5": "Can I generate video inside Studio today?",
-        "A5": "可以。登入後在創作頁選擇影片模型，提交後可查看任務進度並下載結果。"
+        "A5": "Today Studio lets you prepare the request and see the catalog price. Submitting video from the browser is not enabled on the gateway yet, so Studio hands you the ready-to-run API request instead."
       }
     },
     "CREATE": {
@@ -8184,8 +8162,8 @@
         "DESCRIPTION": "在 {appName} 選擇模型、查看預估費用，批次撰寫文字或產生圖片與影片。",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "創作",
-      "LEAD": "選模型，寫提示詞，生成圖片或影片",
+      "H1": "Studio",
+      "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
       "PRESET_STALE": "This preset changed after the link was made. The current version is loaded.",
@@ -8238,9 +8216,8 @@
       "STATUS_FAILED": "failed",
       "VIDEO_RETENTION": "Result links come from the upstream provider and can expire. Download the file once the task succeeds.",
       "VIDEO_FIELDS_NOTE": "Duration, aspect ratio and resolution fields differ per model. Check the model page before adding them.",
-      "GET_KEY": "取得 API Key",
-      "JSON_PREVIEW": "Request preview",
-      "MODE_ALTERNATIVE": "該模型不支援此方式，可換成 {model}。"
+      "GET_KEY": "Create an API key",
+      "JSON_PREVIEW": "Request preview"
     },
     "QUICK_PANEL": {
       "TITLE": "Quick Generate",
@@ -8256,17 +8233,6 @@
       "EXAMPLE_VIDEO_1": "Slow aerial shot over a misty forest at sunrise",
       "EXAMPLE_VIDEO_2": "A paper boat drifting down a rain-filled street",
       "NOTE": "Opens Studio with this model selected. Nothing runs until you confirm."
-    },
-    "PURPOSE": {
-      "product": "商品圖",
-      "poster": "海報·文字",
-      "portrait": "人像",
-      "illustration": "插畫·概念",
-      "edit": "圖片編輯",
-      "productVideo": "商品展示",
-      "narrative": "人像·敘事",
-      "interface": "介面演示",
-      "establishing": "空鏡·定場"
     }
   },
   "SKILLS": {

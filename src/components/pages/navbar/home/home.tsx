@@ -1,3 +1,4 @@
+import { LightRibbonsCanvasLazy } from "@/components/elements/fx/light-ribbons-canvas-lazy";
 import { MatrixRainCanvasLazy } from "@/components/elements/fx/matrix-rain-canvas-lazy";
 import { shellUsesBackdrop } from "@/lib/theme/shell-themes";
 import React from "react";
@@ -12,11 +13,17 @@ import { WorkspaceSection } from "./workspace-section";
 export const Home: React.FC = () => {
   return (
     <div className="wanmo-matrix-home relative">
-      {/* Dark rain keeps its full-page treatment. Light folds belong to the hero. */}
+      {/* Server-rendered so the matrix backdrop is in the first paint; only
+          the canvases wait for their lazy chunks. Which layer a mode shows
+          comes from the shell registry (src/lib/theme/shell-themes.ts):
+          light draws the live vector silk ribbons (v2.6 item 3), dark the
+          rain. A layer whose mode is off is display:none and its canvas
+          never starts a loop. The veil stays on top of both. */}
       <div
         aria-hidden
-        className="matrix-backdrop pointer-events-none fixed inset-0 z-0 hidden overflow-hidden dark:block"
+        className="matrix-backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
+        {shellUsesBackdrop("ribbons") && <LightRibbonsCanvasLazy />}
         {shellUsesBackdrop("rain") && <MatrixRainCanvasLazy />}
         <div className="matrix-veil absolute inset-0" />
       </div>

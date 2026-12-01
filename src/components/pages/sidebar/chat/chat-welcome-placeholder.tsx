@@ -1,4 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import {
+  STARTER_TILE_CLASS,
+  STARTER_TILES,
+  StarterTileContent,
+} from "./agent/starter-tile";
 
 export async function ChatWelcomePlaceholder() {
   const t = await getTranslations();
@@ -26,14 +31,16 @@ export async function ChatWelcomePlaceholder() {
             <h1 className="text-foreground text-lg font-semibold">
               {t("CHAT.EMPTY_TITLE")}
             </h1>
+            <p className="text-muted-foreground mt-1 text-sm">
+              {t("CHAT.EMPTY_DESCRIPTION")}
+            </p>
           </div>
-          <div className="grid w-full max-w-xl grid-cols-2 gap-2 px-4 sm:grid-cols-3">
-            {(["1", "2", "3", "4", "5", "6"] as const).map((key) => (
-              <div
-                key={key}
-                className="min-h-11 rounded-full border px-3 py-2 text-center text-sm"
-              >
-                {t(`CHAT.SHORTCUTS.${key}`)}
+          {/* Static twin of the live starter tiles, so the reveal does not
+              shift the layout. The cover is pointer-events-none. */}
+          <div className="grid w-full max-w-xl grid-cols-1 gap-2 px-4 sm:grid-cols-3">
+            {STARTER_TILES.map((tile) => (
+              <div key={tile.id} className={STARTER_TILE_CLASS}>
+                <StarterTileContent icon={tile.icon} label={t(tile.label)} />
               </div>
             ))}
           </div>
