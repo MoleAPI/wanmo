@@ -1,10 +1,8 @@
 import { SilkBackdrop } from "@/components/elements/fx/silk-backdrop";
 import { GetStartedLink } from "@/components/elements/brand/get-started-link";
 import { rotateWords } from "@/components/elements/fx/rotate-words";
-import { ScrambleRotate } from "@/components/elements/fx/scramble-rotate";
 import { CallReceiptPrinter } from "@/components/pages/navbar/home/call-receipt-printer";
 import { HeroClientStrip } from "@/components/pages/navbar/home/hero-client-strip";
-import { HeroStatsGrid } from "@/components/pages/navbar/home/hero-stats-grid";
 import { HeroSubtitle } from "@/components/pages/navbar/home/hero-subtitle";
 import { HeroValueStrip } from "@/components/pages/navbar/home/hero-value-strip";
 import { StatsPanel } from "@/components/pages/navbar/home/stats-panel";
@@ -23,24 +21,15 @@ export async function HeroSection() {
   const rotate = rotateWords(t("HOME.HERO.TITLE_ROTATE"));
 
   return (
-    <section className="relative z-10 mx-auto max-w-[1200px] overflow-x-clip px-5 pt-24 pb-12 sm:pt-28 lg:px-10 lg:pt-32 lg:pb-16 xl:pt-36">
+    <section className="relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-12 sm:pt-28 lg:px-10 lg:pt-32 lg:pb-16 xl:pt-36">
       <SilkBackdrop />
       <div className="relative">
-        {/* Spec v2.4: left 7fr (the two-line display H1 with its rotating
-          second line, subtitle with the product slot, the one-line tagline,
-          three CTAs, three counts), right 5fr (the live card with the receipt
-          printer docked under it). v2.5 item 1: the right column is
-          top-aligned (lg:items-start), so the card's top edge sits level with
-          the top of the H1 instead of floating centred. The two-row client
-          band runs full width under both. One column on mobile, so the DOM
-          order is the 375px stack order. */}
         <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-16">
           <div className="hero-copy min-w-0 text-left">
-            <h1 className="font-display text-foreground text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
+            <h1 className="font-display text-foreground text-4xl leading-[1.08] font-semibold tracking-[-0.02em] sm:text-5xl md:text-6xl">
               <span className="block">{t("HOME.HERO.TITLE_LINE1")}</span>
-              {/* Fixed line box: a word switch never moves the subtitle. */}
               <span className="hero-accent block min-h-[1.15em]">
-                <ScrambleRotate words={rotate} />
+                {rotate[0]}
               </span>
             </h1>
 
@@ -71,8 +60,6 @@ export async function HeroSection() {
                 {t("HOME.HERO.CTA_WORKSPACE")}
               </Link>
             </div>
-
-            <HeroStatsGrid />
           </div>
 
           {/* The live card, then the receipt printer docked to its foot. */}

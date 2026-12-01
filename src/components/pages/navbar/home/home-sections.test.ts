@@ -75,20 +75,20 @@ describe("home section order", () => {
     expect(hero).not.toMatch(/className="grid items-center /);
     // The dark-only rain mask hangs off the left column (globals.css).
     expect(hero).toContain('className="hero-copy');
-    expect(hero).toContain("overflow-x-clip");
+    expect(home).toContain("wanmo-matrix-home");
+    expect(hero).not.toContain("overflow-x-clip");
   });
 
   test("hero DOM order is the mobile stack order (charter 4.5, spec v2.4)", () => {
     const hero = read("hero-section.tsx");
     const order = [
       'HOME.HERO.TITLE_LINE1")',
-      "<ScrambleRotate words={rotate} />",
+      "{rotate[0]}",
       "<HeroSubtitle />",
       "<HeroValueStrip />",
       "<GetStartedLink",
       'href="/models"',
       'href="/chat"',
-      "<HeroStatsGrid />",
       // Right column: the live card, the receipt printer docked under it.
       "<StatsPanel />",
       "<CallReceiptPrinter />",
@@ -102,13 +102,13 @@ describe("home section order", () => {
     expect(hero).not.toContain("QuickConnectCard");
   });
 
-  test("v2.4 §1: bold two-line display title, the second line rotates in a fixed line box", () => {
+  test("hero title uses a restrained static display", () => {
     const hero = read("hero-section.tsx");
     expect(hero).toContain('t("HOME.HERO.TITLE_LINE1")');
     expect(hero).toContain('rotateWords(t("HOME.HERO.TITLE_ROTATE"))');
     expect(hero).not.toContain("TITLE_END");
     expect(hero).toContain(
-      "font-display text-foreground text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl",
+      "font-display text-foreground text-4xl leading-[1.08] font-semibold tracking-[-0.02em] sm:text-5xl md:text-6xl",
     );
     // Reserved line height: a word switch never moves the subtitle.
     expect(hero).toContain('className="hero-accent block min-h-[1.15em]"');
@@ -142,7 +142,7 @@ describe("home section order", () => {
   test("subtitle carries the product slot inline, no Works with label", () => {
     const subtitle = read("hero-subtitle.tsx");
     expect(subtitle).toContain('t.rich("HOME.HERO.SUBTITLE"');
-    expect(subtitle).toContain("product: () => <HeroProductRotator />");
+    expect(subtitle).toContain("product: () => <span>Claude Code</span>");
     expect(subtitle).toContain("text-base");
     expect(subtitle).toContain("md:text-lg");
     expect(subtitle).not.toContain("SUBTITLE_COLD");
@@ -289,11 +289,10 @@ describe("home section order", () => {
     );
   });
 
-  test("v2.4 §10: two client rows drift in opposite directions, feathered, paused on hover, static under reduced motion", () => {
+  test("client strip combines clients into one row, feathered, paused on hover, static under reduced motion", () => {
     const strip = read("hero-client-strip.tsx");
     expect(strip).toContain("heroStripRows()");
-    expect(strip).toContain("reverse={i % 2 === 1}");
-    expect(strip).toContain('data-reverse={props.reverse ? "" : undefined}');
+    expect(strip).not.toContain("data-reverse");
     expect(strip).toContain("rounded-(--radius)");
     expect(strip).toContain("wm-phosphor");
     expect(strip).toContain("href={guide.href}");
@@ -363,7 +362,8 @@ describe("home section order", () => {
     const hero = read("hero-section.tsx");
     expect(hero).not.toContain("KICKER");
     expect(hero).not.toContain("matrix-kicker");
-    expect(hero.match(/font-bold/g) ?? []).toHaveLength(1);
+    expect(hero.match(/font-bold/g) ?? []).toHaveLength(0);
+    expect(hero).not.toContain("HeroStatsGrid");
     expect(existsSync(join(dir, "pricing-section.tsx"))).toBe(false);
   });
 
@@ -410,13 +410,11 @@ describe("home section order", () => {
     );
   });
 
-  test("v2.4 §8: the quickstart heading is two lines addressed to developers", () => {
+  test("quickstart title and explanation form one inline heading", () => {
     const code = read("code-section.tsx");
-    expect(code).toContain(
-      '<span className="block">{t("HOME.HOW_IT_WORKS.TITLE")}</span>',
-    );
+    expect(code).toContain('<span>{t("HOME.HOW_IT_WORKS.TITLE")}</span>');
     expect(code).toMatch(
-      /<span className="block text-\(--wm-text-secondary\)">\s*\{t\("HOME\.HOW_IT_WORKS\.SUBTITLE"\)\}/,
+      /<span className="home-heading-detail text-\(--wm-text-secondary\)">\s*\{t\("HOME\.HOW_IT_WORKS\.SUBTITLE"\)\}/,
     );
   });
 

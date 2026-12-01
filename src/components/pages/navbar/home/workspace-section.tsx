@@ -156,12 +156,12 @@ export async function WorkspaceSection() {
           {/* Spec v2.4 §7: say plainly that it is a router AND a ready web
               chat client, one heading and one sentence. */}
           <div className="space-y-3">
-            <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
-              {t("HOME.WORKSPACE.TITLE")}
+            <h2 className="font-display text-foreground text-3xl font-medium tracking-tight">
+              {t("HOME.WORKSPACE.TITLE")}{" "}
+              <span className="home-heading-detail text-(--wm-text-secondary)">
+                {t("HOME.WORKSPACE.SUBTITLE")}
+              </span>
             </h2>
-            <p className="text-base text-(--wm-text-secondary) md:text-lg">
-              {t("HOME.WORKSPACE.SUBTITLE")}
-            </p>
           </div>
 
           <ul className="space-y-3">

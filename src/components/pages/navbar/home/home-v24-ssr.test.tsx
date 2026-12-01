@@ -333,17 +333,17 @@ describe("shared home gallery", () => {
   });
 });
 
-describe("v2.4 §10 HeroClientStrip: two rows, eighteen real guides", () => {
+describe("HeroClientStrip: one row, eighteen real guides", () => {
   const html = renderToString(
     <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
       <HeroClientStrip />
     </NextIntlClientProvider>,
   );
 
-  test("two rows, the second drifting in reverse", () => {
-    expect(html).toContain('data-row="agents"');
-    expect(html).toContain('data-row="desktop"');
-    expect(html.match(/data-reverse=""/g) ?? []).toHaveLength(1);
+  test("one row drifting in one direction", () => {
+    expect(html).toContain('data-row="clients"');
+    expect(html).not.toContain('data-row="desktop"');
+    expect(html.match(/data-reverse=""/g) ?? []).toHaveLength(0);
   });
 
   test("every slug links to its own integration guide, once in the tab order", () => {

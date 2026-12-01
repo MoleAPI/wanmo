@@ -17,18 +17,8 @@ export function platformStats(
   return {
     models: online.length,
     vendors: new Set(online.map((model) => model.vendor).filter(Boolean)).size,
-    protocols: new Set(
-      online
-        .flatMap((model) => model.supported_endpoint_types)
-        .filter((protocol) =>
-          ["openai", "openai-response", "anthropic", "gemini"].includes(
-            protocol,
-          ),
-        )
-        .map((protocol) =>
-          protocol === "openai-response" ? "openai" : protocol,
-        ),
-    ).size,
+    // Gateway capabilities are independent of per-model catalog endpoints.
+    protocols: 3,
     saving: Math.max(0, ...savings.map((price) => price.discountPct)),
   };
 }

@@ -25,12 +25,12 @@ export async function IntegrationBanner() {
       <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
-              {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}
+            <h2 className="font-display text-foreground text-2xl font-medium tracking-tight md:text-3xl">
+              {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}{" "}
+              <span className="home-heading-detail text-(--wm-text-secondary)">
+                {t("HOME.INTEGRATION.PICK_DESC", APP_VALUES)}
+              </span>
             </h2>
-            <p className="text-base text-(--wm-text-secondary) md:text-lg">
-              {t("HOME.INTEGRATION.PICK_DESC", APP_VALUES)}
-            </p>
           </div>
           <Link
             href="/docs/integrations"

@@ -29,7 +29,7 @@ export default async function AuthLayout(props: Props) {
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <main className="bg-background relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-12">
-        <SilkBackdrop />
+        <SilkBackdrop palette="pearl" />
         <div className="relative z-10 flex w-full flex-col items-center">
           <div className="animate-slide-up mb-8 flex items-center gap-2">
             <Link href="/" className="flex items-center">

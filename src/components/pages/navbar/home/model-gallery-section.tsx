@@ -55,12 +55,12 @@ export function ModelGallerySection() {
       <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
-              {t("HOME.GALLERY.TITLE")}
+            <h2 className="font-display text-foreground text-3xl font-medium tracking-tight">
+              {t("HOME.GALLERY.TITLE")}{" "}
+              <span className="home-heading-detail text-(--wm-text-secondary)">
+                {t("HOME.GALLERY.SUBTITLE")}
+              </span>
             </h2>
-            <p className="text-base text-(--wm-text-secondary) md:text-lg">
-              {t("HOME.GALLERY.SUBTITLE")}
-            </p>
           </div>
           <Link
             href="/models"

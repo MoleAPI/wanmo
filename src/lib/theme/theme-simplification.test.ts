@@ -181,6 +181,7 @@ describe("v2.5 item 3: declarative shell registry", () => {
   test("globals.css reads the backdrop switches instead of hard-coding a mode", () => {
     expect(css).toContain("display: var(--mx-rain-display, none);");
     expect(css).toContain(".silk-backdrop {");
-    expect(css).toContain("transparent 0 38%");
+    expect(css).toContain("mask-composite: intersect");
+    expect(css).not.toContain("105deg");
   });
 });

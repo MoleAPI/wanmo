@@ -592,8 +592,8 @@ html.dark .wanmo-wordmark-mo {
   --wm-paper-edge: #cbd8ee;
   --wm-paper-rule: rgb(3 24 70 / 0.24);
   /* Receipt ink (Sprint 2b): the paid price and the saved total. */
-  --wm-receipt-paid: #c85a32;
-  --wm-receipt-saved: #2e7d52;
+  --wm-receipt-paid: #031846;
+  --wm-receipt-saved: #031846;
   --wm-printer: #0b1630;
   --wm-printer-lip: #2a3a5c;
 
@@ -665,7 +665,7 @@ html.dark .wanmo-wordmark-mo {
   --wm-paper: #07110b;
   --wm-paper-edge: rgb(0 255 136 / 0.3);
   --wm-paper-rule: rgb(0 255 136 / 0.26);
-  --wm-receipt-paid: #fb923c;
+  --wm-receipt-paid: #e6eeea;
   --wm-receipt-saved: #00ff88;
   --wm-printer: #000000;
   --wm-printer-lip: #14281c;
@@ -1391,48 +1391,78 @@ html.dark .wanmo-wordmark-mo {
   }
 }
 
-/* The hero leaves the copy column quiet; folds belong only to this surface. */
+/* Full-bleed cloth with independently feathered horizontal and vertical edges. */
 .silk-backdrop {
-  mask-image: linear-gradient(105deg, transparent 0 38%, #000 58%);
-}
-.silk-fallback {
-  background: repeating-linear-gradient(
-    66deg,
-    transparent 0 18%,
-    #005efa 20%,
-    #b9f6ff 24%,
-    #22d3ee 27%,
-    #303a9c 30%,
-    #8b5cf6 33%,
-    #ff7a59 35%,
-    transparent 38% 46%
-  );
+  left: calc(50% - 50vw);
+  top: 35%;
+  width: 100vw;
+  height: 55%;
+  min-height: 320px;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 10% 90%, transparent),
+    linear-gradient(180deg, transparent, #000 18% 82%, transparent);
+  mask-composite: intersect;
 }
 .wm-stats-panel {
   position: relative;
-  border-radius: 12px;
-  box-shadow:
-    0 5px 15px rgba(0, 0, 0, 0.12),
-    0 15px 35px rgba(48, 49, 61, 0.08);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+:root:not(.dark) .wm-stats-panel {
+  border-color: #cbd8ee;
+  background: #fff;
 }
 .wm-printer {
   max-width: 340px;
   margin: 28px auto 0;
 }
-
+:root:not(.dark) .hero-copy,
 :root:not(.dark) .hero-copy .hero-accent {
-  color: #004ac7;
-}
-:root:not(.dark) .hero-copy {
-  color: #07152d;
+  color: #031846;
 }
 :root:not(.dark) .hero-copy .matrix-cta {
-  background: #0045ba;
+  background: #005efa;
   color: #fff;
 }
+:root:not(.dark) .hero-copy .matrix-cta:hover {
+  background: #0045ba;
+}
+.wanmo-matrix-home {
+  overflow-x: clip;
+  font-variant-numeric: tabular-nums;
+}
+:root:not(.dark) .wanmo-matrix-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 20;
+  width: min(calc(100% - 40px), 1120px);
+  border-inline: 1px solid #e3eaf5;
+  pointer-events: none;
+}
+:root:not(.dark) .wanmo-matrix-home > section {
+  border-bottom: 1px solid #e3eaf5;
+}
+:root:not(.dark) .wanmo-matrix-home > section:first-of-type {
+  border-top: 1px solid #e3eaf5;
+}
+.wanmo-matrix-home h2 {
+  font-weight: 500;
+}
+:root:not(.dark) .wanmo-matrix-home h2 {
+  color: #031846;
+}
+:root:not(.dark) .wanmo-matrix-home h2 > .home-heading-detail {
+  color: #5b6b86;
+}
 
-@media (max-width: 639px) {
-  .silk-backdrop {
-    mask-image: linear-gradient(to bottom, transparent 0 440px, #000 620px);
-  }
+:root:not(.dark) .wm-receipt-off {
+  color: #267547;
+  border-color: #a9d9bc;
+  background: #edf8f1;
+}
+
+:root:not(.dark) .wanmo-matrix-home {
+  background: #fff;
 }
