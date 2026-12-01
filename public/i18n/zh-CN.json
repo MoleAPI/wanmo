@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "昨天",
     "HISTORY_WEEK": "7 天内",
-    "HISTORY_EARLIER": "更早"
+    "HISTORY_EARLIER": "更早",
+    "DATA": {
+      "TITLE": "本地数据管理",
+      "DESCRIPTION": "查看存储占用，导出备份或导入已有数据。",
+      "PRIVACY_TITLE": "对话保存在本设备",
+      "PRIVACY_BODY": "对话与角色保存在浏览器的本地 SQLite 数据库中，数据库文件由 OPFS 保存。部分偏好保存在 localStorage 中。发送消息时，所需内容仍会发送给模型服务。",
+      "PRIVACY_WARNING": "清理浏览器缓存或站点数据、关闭无痕窗口、更换设备或浏览器，都可能让本地对话与角色数据永久丢失。请定期导出备份。",
+      "OPEN": "打开本地数据管理（导出 / 导入）",
+      "UNDERSTOOD": "我知道了",
+      "BACKUP": "按类别导出备份",
+      "LIBRARY_INCLUDED": "角色与预设始终包含在备份中。关闭对话记录时，也会排除其关联附件与日志。",
+      "SITE_USAGE": "站点总占用",
+      "DATABASE": "数据库文件",
+      "CHATS": "对话记录",
+      "LIBRARY": "角色与预设",
+      "MEDIA": "媒体附件",
+      "LOGS": "请求日志",
+      "ESTIMATE_NOTE": "分类条数包含相关数据表中的记录。大小为数据库页面估算，不含所有站点数据；无法读取时显示 —。",
+      "SELECT_CHATS": "勾选对话导出",
+      "SELECT_ALL": "全选搜索结果",
+      "MESSAGE_COUNT": "{count} 条消息",
+      "EXPORT_JSON": "导出 JSON",
+      "EXPORT_MARKDOWN": "导出 Markdown",
+      "READ_FAILED": "无法读取本地数据，请稍后重试。"
+    }
   },
   "ROOM": {
     "HOST_TITLE": "多人房间",

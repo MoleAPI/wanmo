@@ -20,6 +20,10 @@ import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 
+const LocalDataDialogs = dynamic(
+  () => import("../local-data-dialogs").then((m) => m.LocalDataDialogs),
+  { ssr: false },
+);
 const Studio = dynamic(() =>
   import("@/components/pages/navbar/studio/studio-workspace").then(
     (m) => m.StudioWorkspace,
@@ -158,6 +162,7 @@ export function ChatStudioSplit({ children, ...studio }: Props) {
   const visible = isDesktop && split === "open";
   return (
     <div ref={container} className="flex min-h-0 min-w-0 flex-1">
+      <LocalDataDialogs />
       <div className="flex min-h-0 min-w-0 flex-1">{children}</div>
       {settingsOpen && (
         <ConversationOverridesDrawer

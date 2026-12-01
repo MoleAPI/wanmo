@@ -38,6 +38,12 @@ const TEXT_EXTENSIONS: Record<string, string> = {
   py: "text/plain",
   go: "text/plain",
   sql: "text/plain",
+  pdf: "application/pdf",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
   txt: "text/plain",
   md: "text/markdown",
   markdown: "text/markdown",
@@ -78,10 +84,9 @@ async function convertFile(file: File): Promise<File> {
   return file;
 }
 
-function resolveTextMime(file: File): string {
-  if (file.type) return file.type;
+export function resolveTextMime(file: File): string {
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  return TEXT_EXTENSIONS[ext] ?? "text/plain";
+  return TEXT_EXTENSIONS[ext] ?? (file.type || "text/plain");
 }
 
 export function createLocalAttachmentAdapter(): AttachmentAdapter {

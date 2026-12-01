@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "Dün",
     "HISTORY_WEEK": "Son 7 gün",
-    "HISTORY_EARLIER": "Daha önce"
+    "HISTORY_EARLIER": "Daha önce",
+    "DATA": {
+      "TITLE": "Yerel veri yönetimi",
+      "DESCRIPTION": "Depolamayı inceleyin, yedek dışa aktarın veya veri içe aktarın.",
+      "PRIVACY_TITLE": "Sohbetler bu cihazda kalır",
+      "PRIVACY_BODY": "Sohbetler ve karakterler tarayıcı OPFS dosyalarında yerel SQLite veritabanında tutulur. Bazı tercihler localStorage kullanır. Mesaj gönderirken gereken içerik model hizmetine iletilir.",
+      "PRIVACY_WARNING": "Önbelleği veya site verilerini temizlemek, özel pencereyi kapatmak, cihaz veya tarayıcı değiştirmek sohbetleri ve karakterleri kalıcı olarak silebilir. Düzenli yedek alın.",
+      "OPEN": "Yerel verileri aç (dışa / içe aktar)",
+      "UNDERSTOOD": "Anladım",
+      "BACKUP": "Kategoriye göre yedekle",
+      "LIBRARY_INCLUDED": "Karakterler ve önayarlar her zaman dahildir. Sohbetler çıkarılırsa ekleri ve günlükleri de çıkarılır.",
+      "SITE_USAGE": "Toplam site depolaması",
+      "DATABASE": "Veritabanı dosyası",
+      "CHATS": "Sohbet kayıtları",
+      "LIBRARY": "Karakterler ve önayarlar",
+      "MEDIA": "Medya ekleri",
+      "LOGS": "İstek günlükleri",
+      "ESTIMATE_NOTE": "Sayılar ilgili tabloların satırlarını içerir. Boyutlar tüm siteyi değil veritabanı sayfalarını tahmin eder. Alınamayan değerler: —.",
+      "SELECT_CHATS": "Dışa aktarılacak sohbetleri seç",
+      "SELECT_ALL": "Tüm arama sonuçlarını seç",
+      "MESSAGE_COUNT": "{count} mesaj",
+      "EXPORT_JSON": "JSON dışa aktar",
+      "EXPORT_MARKDOWN": "Markdown dışa aktar",
+      "READ_FAILED": "Yerel veriler okunamıyor. Yeniden deneyin."
+    }
   },
   "ROOM": {
     "HOST_TITLE": "Çok oyunculu oda",

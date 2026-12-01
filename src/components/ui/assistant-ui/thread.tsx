@@ -1,6 +1,5 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
 import type { ChatUIMessage, CssVars } from "@/lib/types";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
@@ -102,6 +101,7 @@ import {
   chatStore,
   chatToolsAtom,
   chatWebSearchAtom,
+  localPrivacyOpenAtom,
   convIdAtom,
   historyLoadedAtom,
   messageEditingAtom,
@@ -661,6 +661,7 @@ const Composer: FC = () => {
     });
     return () => cancelAnimationFrame(frame);
   }, [aui, hydrated, threadLoading, convId]);
+  const setPrivacyOpen = useSetAtom(localPrivacyOpenAtom);
   const blockGuest = (event: {
     preventDefault(): void;
     stopPropagation(): void;
@@ -723,12 +724,13 @@ const Composer: FC = () => {
           <ComposerAction />
         </div>
       </ComposerPrimitive.AttachmentDropzone>
-      <Link
-        href={{ pathname: "/docs/chat/[slug]", params: { slug: "backups" } }}
+      <button
+        type="button"
+        onClick={() => setPrivacyOpen(true)}
         className="text-muted-foreground mt-2 text-center text-xs hover:underline"
       >
         {t("CHAT.LOCAL_ONLY_NOTICE")}
-      </Link>
+      </button>
       <AgentModeNudge />
     </ComposerPrimitive.Root>
   );

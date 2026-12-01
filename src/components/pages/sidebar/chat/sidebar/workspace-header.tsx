@@ -26,7 +26,7 @@ export function WorkspaceSidebarHeader() {
           router.push("/chat");
         }}
       >
-        <Icon name="square-pen" className="size-4" />
+        <Icon name="plus" className="size-4" />
         {t("CHAT.NEW_CONVERSATION")}
       </button>
       <ConversationSearch />

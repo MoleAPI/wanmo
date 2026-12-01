@@ -81,10 +81,10 @@ export function AppSidebar(props: AppSidebarProps) {
         {navConfig === "chat" && (
           <SidebarMenuButton
             onClick={() => setDataOpen(true)}
-            tooltip={t("CHAT.MORE.LOCAL_DB")}
+            tooltip={t("CHAT.DATA.TITLE")}
           >
             <Icon name="database" className="size-4" />
-            <span>{t("CHAT.MORE.LOCAL_DB")}</span>
+            <span>{t("CHAT.DATA.TITLE")}</span>
           </SidebarMenuButton>
         )}
         {navConfig !== "chat" && (

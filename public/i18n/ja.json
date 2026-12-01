@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "昨日",
     "HISTORY_WEEK": "過去7日間",
-    "HISTORY_EARLIER": "それ以前"
+    "HISTORY_EARLIER": "それ以前",
+    "DATA": {
+      "TITLE": "ローカルデータ管理",
+      "DESCRIPTION": "使用量を確認し、バックアップの保存や読み込みを行います。",
+      "PRIVACY_TITLE": "会話はこの端末に保存されます",
+      "PRIVACY_BODY": "会話とキャラクターはブラウザーの OPFS 内の SQLite データベースに保存されます。一部の設定は localStorage を使います。送信時には必要な内容がモデルサービスに送られます。",
+      "PRIVACY_WARNING": "キャッシュやサイトデータの削除、プライベートウィンドウの終了、端末やブラウザーの変更で会話やキャラクターを永久に失う場合があります。定期的にバックアップしてください。",
+      "OPEN": "ローカルデータ管理を開く（保存 / 読み込み）",
+      "UNDERSTOOD": "確認しました",
+      "BACKUP": "種類別にバックアップ",
+      "LIBRARY_INCLUDED": "キャラクターとプリセットは常に含まれます。会話を除外すると、関連する添付とログも除外されます。",
+      "SITE_USAGE": "サイトの合計使用量",
+      "DATABASE": "データベースファイル",
+      "CHATS": "会話記録",
+      "LIBRARY": "キャラクターとプリセット",
+      "MEDIA": "メディア添付",
+      "LOGS": "リクエストログ",
+      "ESTIMATE_NOTE": "件数は関連テーブルの行数です。容量はデータベースページの推定で、サイト全体ではありません。取得できない値は — です。",
+      "SELECT_CHATS": "会話を選んで保存",
+      "SELECT_ALL": "検索結果をすべて選択",
+      "MESSAGE_COUNT": "{count} 件のメッセージ",
+      "EXPORT_JSON": "JSON を保存",
+      "EXPORT_MARKDOWN": "Markdown を保存",
+      "READ_FAILED": "ローカルデータを読めません。再試行してください。"
+    }
   },
   "ROOM": {
     "HOST_TITLE": "マルチプレイルーム",

@@ -165,6 +165,8 @@ export async function officeToText(file: File): Promise<File> {
             }
             return Array.from(cells, (c) => c ?? "").join("\t");
           });
+          if (!rows.some((row) => row.trim()))
+            throw new Error("Empty worksheet");
           return `--- ${name.split("/").pop()} ---\n${rows.join("\n")}`;
         })
         .join("\n\n");

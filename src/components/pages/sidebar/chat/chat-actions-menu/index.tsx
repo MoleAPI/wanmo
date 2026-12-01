@@ -21,6 +21,7 @@ import { Link } from "@/i18n/navigation";
 import {
   conversationSettingsOpenAtom,
   focusMemoryFieldAtom,
+  localDataOpenAtom,
 } from "@/store/chat-store";
 import { useAuiState } from "@assistant-ui/react";
 import { useAtom, useSetAtom } from "jotai";
@@ -55,6 +56,7 @@ export function ChatActionsMenu() {
   const [connectOpen, setConnectOpen] = useState(false);
   const [consentsOpen, setConsentsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useAtom(conversationSettingsOpenAtom);
+  const setDataOpen = useSetAtom(localDataOpenAtom);
   const setFocusMemory = useSetAtom(focusMemoryFieldAtom);
 
   return (
@@ -103,6 +105,10 @@ export function ChatActionsMenu() {
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => setDataOpen(true)}>
+            <Icon name="database" className="size-4" />
+            {t("CHAT.DATA.TITLE")}
+          </DropdownMenuItem>
           <RpNavItems />
           <DropdownMenuSeparator />
           <AppearanceSubmenu onOpenCustomizer={() => setThemeOpen(true)} />

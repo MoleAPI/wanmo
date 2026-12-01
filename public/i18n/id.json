@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "Kemarin",
     "HISTORY_WEEK": "7 hari terakhir",
-    "HISTORY_EARLIER": "Sebelumnya"
+    "HISTORY_EARLIER": "Sebelumnya",
+    "DATA": {
+      "TITLE": "Kelola data lokal",
+      "DESCRIPTION": "Periksa penyimpanan, ekspor cadangan atau impor data.",
+      "PRIVACY_TITLE": "Percakapan tetap di perangkat ini",
+      "PRIVACY_BODY": "Percakapan dan karakter tersimpan di SQLite lokal dalam OPFS peramban. Sebagian preferensi memakai localStorage. Saat mengirim pesan, konten yang diperlukan tetap dikirim ke layanan model.",
+      "PRIVACY_WARNING": "Menghapus cache atau data situs, menutup jendela privat, atau mengganti perangkat atau peramban dapat menghapus percakapan dan karakter secara permanen. Ekspor cadangan secara rutin.",
+      "OPEN": "Buka data lokal (ekspor / impor)",
+      "UNDERSTOOD": "Mengerti",
+      "BACKUP": "Ekspor menurut kategori",
+      "LIBRARY_INCLUDED": "Karakter dan prasetel selalu disertakan. Mengecualikan percakapan juga mengecualikan lampiran dan log terkait.",
+      "SITE_USAGE": "Total penyimpanan situs",
+      "DATABASE": "Berkas basis data",
+      "CHATS": "Catatan percakapan",
+      "LIBRARY": "Karakter dan prasetel",
+      "MEDIA": "Lampiran media",
+      "LOGS": "Log permintaan",
+      "ESTIMATE_NOTE": "Jumlah mencakup baris tabel terkait. Ukuran memperkirakan halaman basis data, bukan seluruh data situs. Nilai tidak tersedia: —.",
+      "SELECT_CHATS": "Pilih percakapan untuk diekspor",
+      "SELECT_ALL": "Pilih semua hasil pencarian",
+      "MESSAGE_COUNT": "{count} pesan",
+      "EXPORT_JSON": "Ekspor JSON",
+      "EXPORT_MARKDOWN": "Ekspor Markdown",
+      "READ_FAILED": "Data lokal tidak dapat dibaca. Coba lagi."
+    }
   },
   "ROOM": {
     "HOST_TITLE": "Ruang multipemain",

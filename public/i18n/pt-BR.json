@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "Ontem",
     "HISTORY_WEEK": "Últimos 7 dias",
-    "HISTORY_EARLIER": "Anterior"
+    "HISTORY_EARLIER": "Anterior",
+    "DATA": {
+      "TITLE": "Gerenciar dados locais",
+      "DESCRIPTION": "Veja o armazenamento, exporte backups ou importe dados.",
+      "PRIVACY_TITLE": "As conversas ficam neste dispositivo",
+      "PRIVACY_BODY": "Conversas e personagens ficam em um banco SQLite local no OPFS do navegador. Algumas preferências usam localStorage. Ao enviar mensagens, o conteúdo necessário vai ao serviço do modelo.",
+      "PRIVACY_WARNING": "Limpar cache ou dados do site, fechar janelas privadas ou mudar de dispositivo ou navegador pode apagar conversas e personagens para sempre. Exporte backups regularmente.",
+      "OPEN": "Abrir dados locais (exportar / importar)",
+      "UNDERSTOOD": "Entendi",
+      "BACKUP": "Exportar por categoria",
+      "LIBRARY_INCLUDED": "Personagens e predefinições sempre são incluídos. Excluir conversas também exclui seus anexos e registros.",
+      "SITE_USAGE": "Armazenamento total do site",
+      "DATABASE": "Arquivo do banco de dados",
+      "CHATS": "Registros de conversas",
+      "LIBRARY": "Personagens e predefinições",
+      "MEDIA": "Anexos de mídia",
+      "LOGS": "Registros de solicitações",
+      "ESTIMATE_NOTE": "As contagens incluem linhas das tabelas relacionadas. Os tamanhos estimam páginas do banco, não todos os dados do site. Valores indisponíveis: —.",
+      "SELECT_CHATS": "Selecionar conversas para exportar",
+      "SELECT_ALL": "Selecionar todos os resultados",
+      "MESSAGE_COUNT": "{count} mensagens",
+      "EXPORT_JSON": "Exportar JSON",
+      "EXPORT_MARKDOWN": "Exportar Markdown",
+      "READ_FAILED": "Não foi possível ler os dados locais. Tente novamente."
+    }
   },
   "ROOM": {
     "HOST_TITLE": "Sala multijogador",

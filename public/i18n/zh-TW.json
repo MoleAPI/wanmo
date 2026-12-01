@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "昨天",
     "HISTORY_WEEK": "7 天內",
-    "HISTORY_EARLIER": "更早"
+    "HISTORY_EARLIER": "更早",
+    "DATA": {
+      "TITLE": "本機資料管理",
+      "DESCRIPTION": "查看儲存用量，匯出備份或匯入現有資料。",
+      "PRIVACY_TITLE": "對話保存在本裝置",
+      "PRIVACY_BODY": "對話與角色保存在瀏覽器的本機 SQLite 資料庫中，資料庫檔案由 OPFS 保存。部分偏好保存在 localStorage 中。傳送訊息時，所需內容仍會傳送給模型服務。",
+      "PRIVACY_WARNING": "清除瀏覽器快取或網站資料、關閉無痕視窗、更換裝置或瀏覽器，都可能讓本機對話與角色資料永久遺失。請定期匯出備份。",
+      "OPEN": "開啟本機資料管理（匯出 / 匯入）",
+      "UNDERSTOOD": "我知道了",
+      "BACKUP": "依類別匯出備份",
+      "LIBRARY_INCLUDED": "角色與預設一律包含在備份中。排除對話時，也會排除相關附件與日誌。",
+      "SITE_USAGE": "網站總用量",
+      "DATABASE": "資料庫檔案",
+      "CHATS": "對話記錄",
+      "LIBRARY": "角色與預設",
+      "MEDIA": "媒體附件",
+      "LOGS": "請求日誌",
+      "ESTIMATE_NOTE": "分類筆數包含相關資料表中的記錄。大小由資料庫頁面估算，不含所有網站資料；無法讀取時顯示 —。",
+      "SELECT_CHATS": "勾選對話匯出",
+      "SELECT_ALL": "全選搜尋結果",
+      "MESSAGE_COUNT": "{count} 則訊息",
+      "EXPORT_JSON": "匯出 JSON",
+      "EXPORT_MARKDOWN": "匯出 Markdown",
+      "READ_FAILED": "無法讀取本機資料，請稍後再試。"
+    }
   },
   "ROOM": {
     "HOST_TITLE": "多人房間",

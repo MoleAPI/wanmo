@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "Gestern",
     "HISTORY_WEEK": "Letzte 7 Tage",
-    "HISTORY_EARLIER": "Früher"
+    "HISTORY_EARLIER": "Früher",
+    "DATA": {
+      "TITLE": "Lokale Daten verwalten",
+      "DESCRIPTION": "Speicher prüfen, Sicherungen exportieren oder Daten importieren.",
+      "PRIVACY_TITLE": "Gespräche bleiben auf diesem Gerät",
+      "PRIVACY_BODY": "Gespräche und Figuren liegen in einer lokalen SQLite-Datenbank in Browser-OPFS-Dateien. Einige Einstellungen nutzen localStorage. Beim Senden gehen benötigte Inhalte an den Modelldienst.",
+      "PRIVACY_WARNING": "Das Löschen von Cache oder Websitedaten, Schließen privater Fenster oder Wechseln von Gerät oder Browser kann lokale Gespräche und Figuren dauerhaft löschen. Regelmäßig sichern.",
+      "OPEN": "Datenverwaltung öffnen (Export / Import)",
+      "UNDERSTOOD": "Verstanden",
+      "BACKUP": "Sicherung nach Kategorie",
+      "LIBRARY_INCLUDED": "Figuren und Vorlagen sind immer enthalten. Ohne Gespräche entfallen auch deren Anhänge und Protokolle.",
+      "SITE_USAGE": "Gesamter Websitespeicher",
+      "DATABASE": "Datenbankdatei",
+      "CHATS": "Gesprächsdaten",
+      "LIBRARY": "Figuren und Vorlagen",
+      "MEDIA": "Medienanhänge",
+      "LOGS": "Anfrageprotokolle",
+      "ESTIMATE_NOTE": "Anzahlen umfassen Zeilen zugehöriger Tabellen. Größen schätzen Datenbankseiten, nicht alle Websitedaten. Unbekannte Werte: —.",
+      "SELECT_CHATS": "Gespräche zum Export wählen",
+      "SELECT_ALL": "Alle Suchergebnisse wählen",
+      "MESSAGE_COUNT": "{count} Nachrichten",
+      "EXPORT_JSON": "JSON exportieren",
+      "EXPORT_MARKDOWN": "Markdown exportieren",
+      "READ_FAILED": "Lokale Daten nicht lesbar. Erneut versuchen."
+    }
   },
   "ROOM": {
     "HOST_TITLE": "Mehrspieler-Raum",

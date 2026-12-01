@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "Wczoraj",
     "HISTORY_WEEK": "Ostatnie 7 dni",
-    "HISTORY_EARLIER": "Wcześniej"
+    "HISTORY_EARLIER": "Wcześniej",
+    "DATA": {
+      "TITLE": "Zarządzanie danymi lokalnymi",
+      "DESCRIPTION": "Sprawdź miejsce, eksportuj kopię lub importuj dane.",
+      "PRIVACY_TITLE": "Rozmowy pozostają na tym urządzeniu",
+      "PRIVACY_BODY": "Rozmowy i postacie są w lokalnej bazie SQLite w OPFS przeglądarki. Część ustawień używa localStorage. Wysyłanie wiadomości przekazuje potrzebne treści do usługi modelu.",
+      "PRIVACY_WARNING": "Czyszczenie pamięci lub danych witryny, zamknięcie okna prywatnego albo zmiana urządzenia lub przeglądarki może trwale usunąć rozmowy i postacie. Regularnie eksportuj kopie.",
+      "OPEN": "Otwórz dane lokalne (eksport / import)",
+      "UNDERSTOOD": "Rozumiem",
+      "BACKUP": "Eksport według kategorii",
+      "LIBRARY_INCLUDED": "Postacie i ustawienia są zawsze dołączone. Wykluczenie rozmów wyklucza też ich załączniki i dzienniki.",
+      "SITE_USAGE": "Łączne miejsce witryny",
+      "DATABASE": "Plik bazy danych",
+      "CHATS": "Zapisy rozmów",
+      "LIBRARY": "Postacie i ustawienia",
+      "MEDIA": "Załączniki multimedialne",
+      "LOGS": "Dzienniki żądań",
+      "ESTIMATE_NOTE": "Liczby obejmują wiersze powiązanych tabel. Rozmiary szacują strony bazy, nie wszystkie dane witryny. Brak danych: —.",
+      "SELECT_CHATS": "Wybierz rozmowy do eksportu",
+      "SELECT_ALL": "Zaznacz wszystkie wyniki",
+      "MESSAGE_COUNT": "Wiadomości: {count}",
+      "EXPORT_JSON": "Eksportuj JSON",
+      "EXPORT_MARKDOWN": "Eksportuj Markdown",
+      "READ_FAILED": "Nie można odczytać danych lokalnych. Spróbuj ponownie."
+    }
   },
   "ROOM": {
     "HOST_TITLE": "Pokój wieloosobowy",

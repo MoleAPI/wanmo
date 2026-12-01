@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "Yesterday",
     "HISTORY_WEEK": "Last 7 days",
-    "HISTORY_EARLIER": "Earlier"
+    "HISTORY_EARLIER": "Earlier",
+    "DATA": {
+      "TITLE": "Local data management",
+      "DESCRIPTION": "Review storage, export backups or import existing data.",
+      "PRIVACY_TITLE": "Conversations stay on this device",
+      "PRIVACY_BODY": "Conversations and characters live in a local SQLite database in browser OPFS files. Some preferences use localStorage. Sending a message still sends the required content to the model service.",
+      "PRIVACY_WARNING": "Clearing browser cache or site data, closing a private window, or changing devices or browsers may permanently lose local conversations and characters. Export backups regularly.",
+      "OPEN": "Open local data management (export / import)",
+      "UNDERSTOOD": "Got it",
+      "BACKUP": "Export by category",
+      "LIBRARY_INCLUDED": "Characters and presets are always included. Excluding conversations also excludes their attachments and logs.",
+      "SITE_USAGE": "Total site storage",
+      "DATABASE": "Database file",
+      "CHATS": "Conversation records",
+      "LIBRARY": "Characters and presets",
+      "MEDIA": "Media attachments",
+      "LOGS": "Request logs",
+      "ESTIMATE_NOTE": "Counts include rows in related tables. Sizes estimate database pages, not all site data. Unavailable values show —.",
+      "SELECT_CHATS": "Select conversations to export",
+      "SELECT_ALL": "Select all search results",
+      "MESSAGE_COUNT": "{count} messages",
+      "EXPORT_JSON": "Export JSON",
+      "EXPORT_MARKDOWN": "Export Markdown",
+      "READ_FAILED": "Cannot read local data. Please try again."
+    }
   },
   "ROOM": {
     "HOST_TITLE": "Multiplayer room",

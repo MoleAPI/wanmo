@@ -184,7 +184,7 @@ describe("desktop bar: one row at 1280px in all 18 locales", () => {
     expect(source.match(/<BarGap edge \/>/g)).toHaveLength(2);
     expect(source).toContain("{index > 0 && <BarGap />}");
     expect(source).toContain("{docsItem && <BarGap />}");
-    expect(source).toContain('"shrink-0 text-xs font-medium tracking-[0.12em]');
+    expect(source).toContain("-mx-1 shrink-0 rounded-none px-1 py-1");
     // The brand and the controls keep their width.
     expect(source).toContain('className="flex shrink-0 items-center gap-2"');
     expect(source).toContain(

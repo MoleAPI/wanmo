@@ -251,6 +251,7 @@ export const conversationSettingsOpenAtom = atom(
   },
 );
 export const localDataOpenAtom = atom(false);
+export const localPrivacyOpenAtom = atom(false);
 export const lastStreamErrorAtom = runtimeField("lastStreamError");
 export const speakingCharacterIdAtom = runtimeField("speakingCharacterId");
 export const rotatingGroupTurnAtom = runtimeField("rotatingGroupTurn");

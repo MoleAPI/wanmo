@@ -179,7 +179,7 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex min-h-0 flex-1 flex-col"
+          className="@container flex min-h-0 flex-1 flex-col"
         >
           <div className="flex flex-col gap-5 px-4">
             {!isDefaultsMode && (

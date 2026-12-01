@@ -5183,7 +5183,31 @@
     },
     "HISTORY_YESTERDAY": "Hôm qua",
     "HISTORY_WEEK": "7 ngày qua",
-    "HISTORY_EARLIER": "Trước đó"
+    "HISTORY_EARLIER": "Trước đó",
+    "DATA": {
+      "TITLE": "Quản lý dữ liệu cục bộ",
+      "DESCRIPTION": "Xem dung lượng, xuất bản sao lưu hoặc nhập dữ liệu.",
+      "PRIVACY_TITLE": "Cuộc trò chuyện lưu trên thiết bị này",
+      "PRIVACY_BODY": "Cuộc trò chuyện và nhân vật nằm trong SQLite cục bộ tại OPFS của trình duyệt. Một số tùy chọn dùng localStorage. Khi gửi tin, nội dung cần thiết vẫn được gửi đến dịch vụ mô hình.",
+      "PRIVACY_WARNING": "Xóa bộ nhớ đệm hoặc dữ liệu trang, đóng cửa sổ riêng tư, đổi thiết bị hay trình duyệt có thể làm mất vĩnh viễn cuộc trò chuyện và nhân vật. Hãy xuất bản sao lưu định kỳ.",
+      "OPEN": "Mở dữ liệu cục bộ (xuất / nhập)",
+      "UNDERSTOOD": "Đã hiểu",
+      "BACKUP": "Xuất theo danh mục",
+      "LIBRARY_INCLUDED": "Luôn gồm nhân vật và thiết lập sẵn. Bỏ cuộc trò chuyện cũng bỏ tệp đính kèm và nhật ký liên quan.",
+      "SITE_USAGE": "Tổng dung lượng trang",
+      "DATABASE": "Tệp cơ sở dữ liệu",
+      "CHATS": "Bản ghi trò chuyện",
+      "LIBRARY": "Nhân vật và thiết lập sẵn",
+      "MEDIA": "Tệp đa phương tiện",
+      "LOGS": "Nhật ký yêu cầu",
+      "ESTIMATE_NOTE": "Số lượng gồm các hàng trong bảng liên quan. Dung lượng ước tính theo trang cơ sở dữ liệu, không phải toàn bộ trang web. Không đọc được: —.",
+      "SELECT_CHATS": "Chọn cuộc trò chuyện để xuất",
+      "SELECT_ALL": "Chọn mọi kết quả tìm kiếm",
+      "MESSAGE_COUNT": "{count} tin nhắn",
+      "EXPORT_JSON": "Xuất JSON",
+      "EXPORT_MARKDOWN": "Xuất Markdown",
+      "READ_FAILED": "Không thể đọc dữ liệu cục bộ. Hãy thử lại."
+    }
   },
   "ROOM": {
     "HOST_TITLE": "Phòng nhiều người",

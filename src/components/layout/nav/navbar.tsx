@@ -49,7 +49,7 @@ function BarGap(props: { edge?: boolean }) {
  * no width. Reduced motion keeps the colour change and drops the movement.
  */
 const SUBMENU_TRIGGER =
-  "-mx-1 h-auto min-h-0 rounded-sm bg-transparent px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:translate-y-[1.5px] hover:bg-accent hover:text-primary active:translate-y-[1.5px] active:bg-accent active:text-primary focus-visible:bg-accent data-open:translate-y-[1.5px] data-open:bg-accent data-open:text-primary data-open:hover:bg-accent data-open:focus:bg-accent data-popup-open:translate-y-[1.5px] data-popup-open:bg-accent data-popup-open:text-primary data-popup-open:hover:bg-accent motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
+  "-mx-1 h-auto min-h-0 rounded-sm bg-transparent px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:translate-y-[1.5px] hover:bg-accent hover:text-primary active:translate-y-[1.5px] active:bg-accent active:text-primary focus-visible:bg-accent data-[active=true]:translate-y-[1.5px] data-[active=true]:bg-accent data-[active=true]:text-primary data-open:translate-y-[1.5px] data-open:bg-accent data-open:text-primary data-open:hover:bg-accent data-open:focus:bg-accent data-popup-open:translate-y-[1.5px] data-popup-open:bg-accent data-popup-open:text-primary data-popup-open:hover:bg-accent motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
 
 export function Navbar(props: { authSlot?: React.ReactNode }) {
   const t = useTranslations();
@@ -116,6 +116,11 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                       <NavigationMenuTrigger
                         nativeButton={false}
                         className={SUBMENU_TRIGGER}
+                        data-active={isActiveLink(
+                          pathname,
+                          item.href,
+                          item.exact,
+                        )}
                         render={<Link href={item.href}>{t(item.name)}</Link>}
                       />
                       <NavigationMenuContent>
@@ -151,9 +156,9 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <PrefetchLink
                   href={item.href}
                   className={cn(
-                    "shrink-0 text-xs font-medium tracking-[0.12em] whitespace-nowrap uppercase -mx-1 rounded-none px-1 py-1 transition-all duration-150 hover:translate-y-[1.5px] hover:bg-accent hover:text-primary active:translate-y-[1.5px] active:bg-accent active:text-primary motion-reduce:transform-none",
+                    "hover:bg-accent hover:text-primary active:bg-accent active:text-primary -mx-1 shrink-0 rounded-none px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap uppercase transition-all duration-150 hover:translate-y-[1.5px] active:translate-y-[1.5px] motion-reduce:transform-none",
                     isActiveLink(pathname, item.href, item.exact)
-                      ? "translate-y-[1.5px] bg-accent font-semibold text-primary"
+                      ? "bg-accent text-primary translate-y-[1.5px] font-semibold"
                       : "text-(--wm-text-secondary)",
                   )}
                 >
@@ -176,6 +181,11 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                   <NavigationMenuTrigger
                     nativeButton={false}
                     className={SUBMENU_TRIGGER}
+                    data-active={isActiveLink(
+                      pathname,
+                      docsItem.href,
+                      docsItem.exact,
+                    )}
                     render={
                       <Link href={docsItem.href}>{t(docsItem.name)}</Link>
                     }

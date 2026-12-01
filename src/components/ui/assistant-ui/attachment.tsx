@@ -233,10 +233,10 @@ export const ComposerAttachments: FC = () => {
 const CATEGORIES = {
   IMAGE: { icon: "image", accept: ".png,.jpg,.jpeg,.webp,.gif" },
   PDF: { icon: "file-text", accept: ".pdf" },
-  WORD: { icon: "file-type", accept: ".docx,.doc" },
-  TABLE: { icon: "table", accept: ".xlsx,.xls,.csv" },
+  WORD: { icon: "book-text", accept: ".docx,.doc" },
+  TABLE: { icon: "grid-3x3", accept: ".xlsx,.xls,.csv" },
   TEXT: {
-    icon: "file-code",
+    icon: "code",
     accept: ".txt,.md,.json,.xml,.yaml,.yml,.ts,.js,.py,.go,.sql,.log",
   },
 } as const;

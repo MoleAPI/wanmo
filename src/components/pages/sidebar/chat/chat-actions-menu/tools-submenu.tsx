@@ -17,7 +17,6 @@ import { copyToClipboardAsync } from "@/lib/utils/base";
 import { useAui } from "@assistant-ui/react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { DatabaseSubmenu } from "./database-submenu";
 import { ImportExportSubmenu } from "./import-export-submenu";
 import { readActiveBranchTranscript } from "@/lib/db/client/data/chat/chat";
 
@@ -102,7 +101,6 @@ export function ToolsSubmenu(props: Props) {
           {t("CHAT.REQUEST_LOG.LIST_TITLE")}
         </DropdownMenuItem>
         <ImportExportSubmenu convId={props.convId} />
-        <DatabaseSubmenu />
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"

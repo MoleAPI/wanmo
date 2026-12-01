@@ -31,6 +31,7 @@ type TableStorageStat = {
   size: string;
   // dbstat reports table totals only, never per-column.
   columnBytes?: Record<string, number>;
+  sizeKnown?: boolean;
 };
 
 const HEAVY_COLUMNS: Record<string, string[]> = {
@@ -54,7 +55,7 @@ function formatBytes(bytes: number): string {
   return `${Math.round(n * 10) / 10} ${units[i]}`;
 }
 
-async function getTableStorageStats(): Promise<
+export async function getTableStorageStats(): Promise<
   TableStorageStat[] | { error: string }
 > {
   const local = await getLocalDb();
@@ -163,7 +164,7 @@ async function getTableStorageStats(): Promise<
         );
         const rows = Number(res.rows[0]?.[0] ?? 0);
         const bytes = Number(res.rows[0]?.[1] ?? 0);
-        stats.push({ table, rows, bytes, size: formatBytes(bytes) });
+        stats.push({ table, rows, bytes, size: formatBytes(bytes), sizeKnown: table in heavyCol });
       }
       stats.sort((a, b) => b.bytes - a.bytes);
       return stats;
