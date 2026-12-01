@@ -20,6 +20,8 @@ export function studioApiSnippets(input: {
   model: string;
   prompt: string;
   aspectRatio?: string | null;
+  resolution?: string | null;
+  durationSeconds?: number | null;
   apiUrl: string;
   siteOrigin: string;
   /** Env var holding the caller's key, e.g. WANMO_API_KEY. */
