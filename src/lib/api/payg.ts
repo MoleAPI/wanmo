@@ -52,7 +52,7 @@ export function paygBonusRate(
   for (const [key, value] of Object.entries(tiers ?? {})) {
     const tier = Number(key);
     if (
-      !key.trim() ||
+      !/^\d+(?:\.\d+)?$/.test(key) ||
       !Number.isFinite(tier) ||
       tier < 0 ||
       tier > amount ||

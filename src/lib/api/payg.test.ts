@@ -86,6 +86,7 @@ describe("partner payment choices and estimates", () => {
       paygBonusRate(1000, {
         "": 1,
         invalid: 1,
+        "0x100": 1,
         "-1": 1,
         "100": -1,
         "200": Infinity,

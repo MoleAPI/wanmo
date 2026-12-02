@@ -269,7 +269,7 @@ export function Pricing() {
       )}
       <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
         <header className="mb-10 max-w-3xl">
-          <h1 className="text-foreground text-4xl font-semibold tracking-tight">
+          <h1 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">
             {t(hasPlans ? "PRICING.TITLE" : "PRICING.TITLE_PAYG")}
           </h1>
           <p className="mt-3 text-lg text-(--wm-text-secondary)">

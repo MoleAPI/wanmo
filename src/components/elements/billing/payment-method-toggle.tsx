@@ -7,6 +7,7 @@ import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
 import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { IconBrandAlipay, IconBrandWechat } from "@tabler/icons-react";
 
 const keys = {
   card: "BILLING.PAYMENT_METHOD.CARD",
@@ -69,16 +70,13 @@ export function PaymentMethodToggle(props: {
                     : "border-border hover:bg-accent",
               )}
             >
-              <Icon
-                name={
-                  method === "wechat"
-                    ? "message-circle"
-                    : method === "alipay"
-                      ? "wallet"
-                      : "credit-card"
-                }
-                className="size-4 shrink-0"
-              />
+              {method === "alipay" ? (
+                <IconBrandAlipay aria-hidden className="size-4 shrink-0" />
+              ) : method === "wechat" ? (
+                <IconBrandWechat aria-hidden className="size-4 shrink-0" />
+              ) : (
+                <Icon name="credit-card" className="size-4 shrink-0" />
+              )}
               {t(keys[method])}
             </button>
           );

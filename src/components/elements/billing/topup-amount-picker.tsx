@@ -73,7 +73,7 @@ export function TopUpAmountPicker({
       ? billing.enableAlipay
       : billing.enableWechat
     : stripe ||
-      creem ||
+      (creem && products.length > 0) ||
       crypto ||
       (method === "paypal" && billing.enablePayPal) ||
       (method === "digistore" && billing.enableDigistore);
@@ -170,6 +170,12 @@ export function TopUpAmountPicker({
           })}
           {" · "}
           {usd(amount)} + {usd(bonus)} = {usd(amount + bonus)}
+        </p>
+      )}
+      {creem && valid && (
+        <p className="text-muted-foreground text-sm">
+          {t("BILLING.TOPUP.ACTUAL_PAYMENT")}{" "}
+          {usd(billing.creemChargedAmount(amount))}
         </p>
       )}
       {partner && (
