@@ -14,6 +14,25 @@ const request: DraftRequest = {
   instructions: "write",
 };
 const jobs = Array.from({ length: 5 }, (_, index) => ({ index, request }));
+test("chat completion text supports strings and text parts, excluding empty content", () => {
+  const chat = (content: unknown) => ({ choices: [{ message: { content } }] });
+  expect(responseText(chat("draft"))).toBe("draft");
+  expect(
+    responseText(
+      chat([
+        { type: "text", text: "one" },
+        { type: "reasoning", text: "private" },
+        { type: "text", text: "two" },
+      ]),
+    ),
+  ).toBe("one\ntwo");
+  for (const content of ["", "  ", [], null]) {
+    expect(responseText(chat(content))).toBeNull();
+  }
+  expect(responseText({ choices: [] })).toBeNull();
+  expect(responseText({ output_text: "draft" })).toBe("draft");
+  expect(responseText({ output_text: "  ", output: [] })).toBeNull();
+});
 const ok = (requests?: number, tokens?: number) =>
   Response.json(
     { text: "a draft" },

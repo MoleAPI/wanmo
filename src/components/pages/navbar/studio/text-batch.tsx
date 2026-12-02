@@ -18,6 +18,7 @@ import {
 } from "@/lib/studio/studio-params";
 import {
   sendDraft,
+  supportsTextEndpoint,
   estimateDraftCost,
   runDraftQueue,
   type DraftRequest,
@@ -103,7 +104,7 @@ export function TextBatch({
     (model) =>
       model.online &&
       deriveOutputModality(model) === "text" &&
-      model.supported_endpoint_types?.includes("openai-response"),
+      supportsTextEndpoint(model),
   );
   const [draft, setDraft] = useState(() => parseTextDraft(null));
   const [cards, setCards] = useState<Card[]>([]);

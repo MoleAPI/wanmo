@@ -18,7 +18,7 @@ export const textRoute = new Elysia().post(
     if (!headers) return new Response(null, { status: 401 });
     const key = await resolveBestKey(headers);
     if (!key) return new Response(null, { status: 403 });
-    const upstream = await fetch(`${upstreamApiUrl}/v1/responses`, {
+    const upstream = await fetch(`${upstreamApiUrl}/v1/chat/completions`, {
       method: "POST",
       redirect: "error",
       headers: {
@@ -26,10 +26,13 @@ export const textRoute = new Elysia().post(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        ...body,
-        max_output_tokens: TEXT_OUTPUT_TOKENS,
+        model: body.model,
+        messages: [
+          { role: "system", content: body.instructions },
+          { role: "user", content: body.input },
+        ],
+        max_tokens: TEXT_OUTPUT_TOKENS,
         stream: false,
-        store: false,
       }),
       signal: request.signal,
     });

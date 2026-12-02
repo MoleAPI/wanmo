@@ -78,7 +78,7 @@ test("expansion prevents concurrent clicks and caps output", async () => {
   release(Response.json({ text: "x".repeat(5000) }));
   expect(await first).toEqual({ state: "done", text: "x".repeat(4000) });
 });
-test("model selection requires an online fast response model with a known price", () => {
+test("model selection accepts chat endpoints and chooses the cheapest online fast text model", () => {
   const model = (name: string, price: number, extra = {}) =>
     ({
       model_name: name,
@@ -86,7 +86,7 @@ test("model selection requires an online fast response model with a known price"
       type: "text",
       input_price: price,
       output_price: price,
-      supported_endpoint_types: ["openai-response"],
+      supported_endpoint_types: ["openai"],
       ...extra,
     }) as StudioCatalogModel;
   expect(
@@ -103,4 +103,15 @@ test("model selection requires an online fast response model with a known price"
       model("text-mini", 1, { supported_endpoint_types: [] }),
     ]),
   ).toBeNull();
+  expect(
+    selectExpansionModel([
+      model("image-mini", 0, { type: "image" }),
+      model("video-flash", 0, { type: "video" }),
+    ]),
+  ).toBeNull();
+  expect(
+    selectExpansionModel([
+      model("text-mini", 1, { supported_endpoint_types: ["openai-response"] }),
+    ])?.model_name,
+  ).toBe("text-mini");
 });

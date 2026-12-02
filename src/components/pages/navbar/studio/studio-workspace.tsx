@@ -1018,14 +1018,10 @@ export function StudioWorkspace(props: {
             {validation.changes.length > 0 && (
               <div
                 role="status"
-                className="border-destructive border px-4 py-3 text-sm"
+                className="border-border bg-muted/50 text-foreground border px-4 py-3 text-sm"
               >
                 <p className="text-foreground flex items-center gap-2 font-semibold">
-                  <Icon
-                    name="triangle-alert"
-                    className="text-destructive size-4 shrink-0"
-                    aria-hidden
-                  />
+                  <Icon name="info" className="size-4 shrink-0" aria-hidden />
                   {t("STUDIO.CREATE.CHANGES_TITLE", {
                     model: model?.model_name ?? "",
                   })}
@@ -1229,13 +1225,13 @@ export function StudioWorkspace(props: {
               </p>
             )}
           </div>
-          <div className="border-border bg-card sticky bottom-0 z-10 shrink-0 space-y-2 border-t p-3">
+          <div className="border-border bg-card sticky bottom-0 z-10 shrink-0 space-y-2 border-t p-3 max-[391px]:flex max-[391px]:items-center max-[391px]:justify-between max-[391px]:gap-2 max-[391px]:space-y-0 max-[391px]:p-2">
             <div className="min-w-0" data-cost={cost?.kind ?? "loading"}>
-              <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
+              <p className="text-muted-foreground flex items-center gap-1.5 text-sm max-[391px]:hidden">
                 <Icon name="dollar-sign" className="size-4" aria-hidden />
                 {t("STUDIO.CREATE.COST_LABEL")}
               </p>
-              <p className="text-foreground mt-1 text-sm font-semibold tabular-nums">
+              <p className="text-foreground mt-1 text-sm font-semibold tabular-nums max-[391px]:mt-0 max-[391px]:line-clamp-2">
                 {!cost
                   ? t(
                       catalog.status === "loading"
@@ -1248,7 +1244,7 @@ export function StudioWorkspace(props: {
                       })
                     : priceText(cost)}
               </p>
-              <p className="text-muted-foreground mt-1 text-sm">
+              <p className="text-muted-foreground mt-1 text-sm max-[391px]:hidden">
                 {cost?.kind === "fixed" && cost.total !== null
                   ? priceText(cost)
                   : cost?.kind === "fixed"
@@ -1257,7 +1253,7 @@ export function StudioWorkspace(props: {
                       ? t("STUDIO.CREATE.COST_TOKENS_NOTE")
                       : null}
               </p>
-              <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs">
+              <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs max-[391px]:hidden">
                 <Icon
                   name="shield-check"
                   className="text-primary size-4 shrink-0"
@@ -1266,7 +1262,7 @@ export function StudioWorkspace(props: {
                 {t("STUDIO.CREATE.SETTLE_NOTE")}
               </p>
             </div>
-            <div className="flex flex-col items-stretch gap-2">
+            <div className="flex flex-col items-stretch gap-2 max-[391px]:shrink-0">
               <button
                 type="submit"
                 disabled={busy}
@@ -1287,17 +1283,17 @@ export function StudioWorkspace(props: {
                           : "STUDIO.CREATE.SUBMIT_VIDEO",
                       )}
                 {!busy && cost?.kind === "fixed" && cost.total !== null && (
-                  <>
+                  <span className="max-[391px]:hidden">
                     {" "}
                     ·{" "}
                     {t("STUDIO.CREATE.COST_TOTAL", {
                       total: formatPrice(cost.total),
                     })}
-                  </>
+                  </span>
                 )}
               </button>
               {!signedIn && (
-                <p className="text-muted-foreground text-xs">
+                <p className="text-muted-foreground text-xs max-[391px]:hidden">
                   {t("STUDIO.CREATE.LOGIN_NOTE")}
                 </p>
               )}

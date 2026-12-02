@@ -4,7 +4,7 @@ import {
   STUDIO_PROMPT_MAX,
   type StudioCatalogModel,
 } from "./studio-params";
-import { runDraftQueue, sendDraft } from "./text-batch";
+import { runDraftQueue, sendDraft, supportsTextEndpoint } from "./text-batch";
 import type { StudioMediaType } from "./demo-manifest";
 
 export function appendPromptTerm(
@@ -27,7 +27,7 @@ export function selectExpansionModel(models: readonly StudioCatalogModel[]) {
         (model) =>
           model.online &&
           deriveOutputModality(model) === "text" &&
-          model.supported_endpoint_types?.includes("openai-response") &&
+          supportsTextEndpoint(model) &&
           /(?:fast|flash|mini|lite|nano|haiku)/i.test(model.model_name),
       )
       .map((model) => {

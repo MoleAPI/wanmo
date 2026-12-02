@@ -1,5 +1,13 @@
 import { isRecord } from "@/lib/utils/base";
-import type { StudioCostEstimate } from "./studio-params";
+import type { StudioCatalogModel, StudioCostEstimate } from "./studio-params";
+
+export function supportsTextEndpoint(model: StudioCatalogModel) {
+  return (
+    model.supported_endpoint_types?.some(
+      (endpoint) => endpoint === "openai" || endpoint === "openai-response",
+    ) ?? false
+  );
+}
 
 export const TEXT_OUTPUT_TOKENS = 1024;
 export const TEXT_RATE_HEADERS = [
@@ -47,6 +55,26 @@ export function responseText(value: unknown): string | null {
     (value.status && value.status !== "completed")
   )
     return null;
+  if (Array.isArray(value.choices)) {
+    const first: unknown = value.choices[0];
+    const content =
+      isRecord(first) && isRecord(first.message) ? first.message.content : null;
+    const text =
+      typeof content === "string"
+        ? content
+        : Array.isArray(content)
+          ? content
+              .flatMap((part: unknown) =>
+                isRecord(part) &&
+                part.type === "text" &&
+                typeof part.text === "string"
+                  ? [part.text]
+                  : [],
+              )
+              .join("\n")
+          : "";
+    return text.trim() ? text : null;
+  }
   if (typeof value.output_text === "string" && value.output_text.trim())
     return value.output_text;
   if (!Array.isArray(value.output)) return null;
