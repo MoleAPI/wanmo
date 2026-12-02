@@ -72,6 +72,26 @@ test("spotlight waits for hydration, follows targets and persists only dismissed
     await render("models"); await render("chat"); await wait(); assert.ok(scrolled > 0);
     const highlight = document.querySelector("[data-tour-highlight]"); assert.equal(highlight.style.top, "6px"); assert.equal(highlight.style.height, "888px");
     blocked = true; await key("Escape"); assert.equal(guide(), null);
+    blocked = false; raw = "[]";
+    a.getBoundingClientRect = () => ({left: 400, top: 30, right: 720, bottom: 70, width: 320, height: 40});
+    const split = target("workspace-split"); split.style.display = "none";
+    const form = target("studio-text-form"), canvas = target("studio-text-canvas");
+    await render("studio-text"); await wait(); assert.ok(guide().textContent.includes("1 / 3"));
+    await key("Enter"); assert.ok(guide().textContent.includes("2 / 3"));
+    await key("Enter"); assert.ok(guide().textContent.includes("3 / 3"));
+    assert.equal(document.querySelector("[data-tour-highlight]").style.left, "394px");
+    await act(async () => {const e = new window.Event("keydown", {bubbles: true}); e.key = "Enter"; button("FINISH").dispatchEvent(e);});
+    assert.ok(guide());
+    await click(button("FINISH")); assert.deepEqual(JSON.parse(raw), ["studio-text"]);
+    raw = "[]"; split.style.display = "";
+    await render("models"); await render("studio-text"); await wait();
+    await key("ArrowRight"); await key("ArrowRight");
+    assert.equal(document.querySelector("[data-tour-highlight]").style.left, "194px");
+    split.getBoundingClientRect = () => ({left: 900, top: 30, right: 1000, bottom: 70, width: 100, height: 40});
+    await flush(); assert.equal(document.querySelector("[data-tour-highlight]").style.left, "894px");
+    await key("Escape");
+    a.remove(); b.remove(); form.remove(); canvas.remove(); split.remove();
+    raw = "[]"; await render("chat"); await wait(); assert.equal(guide(), null); assert.deepEqual(JSON.parse(raw), []);
     await act(async () => root.unmount());
   `,
     ],

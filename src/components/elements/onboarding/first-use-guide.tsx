@@ -315,7 +315,7 @@ function HydratedGuide({ surfaceId }: { surfaceId: Surface }) {
         event.key === "ArrowRight" ||
         event.key === "ArrowLeft" ||
         (event.key === "Enter" &&
-          !(event.target as Element)?.closest("button, a"))
+          !(event.target as Element)?.closest?.("button, a"))
       ) {
         event.preventDefault();
         advance.current(event.key === "ArrowLeft" ? -1 : 1);
