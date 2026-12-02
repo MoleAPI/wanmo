@@ -2025,6 +2025,9 @@ export type TopUpInfoDataDiscount = TopUpInfoDataDiscountAnyOf | null;
 export type TopUpInfoDataPayMethodsItem = { [key: string]: string };
 
 export interface TopUpInfoData {
+  amount_bonus?: Record<string, number> | null;
+  partner_invoice_fee_percent?: number;
+  partner_invoice_waive_min_usd?: number;
   /** @nullable */
   amount_options: number[] | null;
   creem_fee_fixed: number;
@@ -2094,6 +2097,7 @@ export interface ResponseDtoTwoFAStatusData {
 }
 
 export interface UserSelfData {
+  enterprise_verified?: boolean;
   access_expires_at?: number;
   access_token?: string;
   aff_code: string;
@@ -8279,7 +8283,7 @@ function postPayment<T>(path: string, body: object, options?: PaymentOptions) {
 }
 
 export const requestLanTuAmount = (
-  body: { amount: number },
+  body: { amount: number; need_invoice?: boolean },
   options?: PaymentOptions,
 ) =>
   postPayment<PaymentApiResponse<string>>(
@@ -8289,7 +8293,7 @@ export const requestLanTuAmount = (
   );
 
 export const requestLanTuPay = (
-  body: { amount: number; client: LantuCheckout["client"] },
+  body: { amount: number; need_invoice?: boolean; client: LantuCheckout["client"] },
   options?: PaymentOptions,
 ) =>
   postPayment<LantuResult<LantuCheckout>>("/api/user/lantu/pay", body, options);
@@ -8304,12 +8308,12 @@ export const getLanTuOrderStatus = (
   );
 
 export const requestAmount = (
-  body: { amount: number },
+  body: { amount: number; need_invoice?: boolean },
   options?: PaymentOptions,
 ) => postPayment<PaymentApiResponse<string>>("/api/user/amount", body, options);
 
 export const requestEpay = (
-  body: { amount: number; payment_method: string },
+  body: { amount: number; need_invoice?: boolean; payment_method: string },
   options?: PaymentOptions,
 ) =>
   postPayment<PaymentApiResponse<EpayCheckout>>("/api/user/pay", body, options);

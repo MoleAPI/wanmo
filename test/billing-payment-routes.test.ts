@@ -124,6 +124,30 @@ test("payment proxies preserve the session, return origin and order ownership", 
       { path: "/api/user/pay", body: topup },
       { path: "/api/subscription/epay/pay", body: sub },
     ]);
+    for (const need_invoice of [false, true]) {
+      for (const provider of ["epay", "lantu"]) {
+        await call(`${provider}-amount`, owner, { amount: 1000, need_invoice });
+        expect(calls.at(-1)?.body).toEqual({ amount: 1000, need_invoice });
+        const body =
+          provider === "epay"
+            ? { amount: 1000, payment_method: "alipay", need_invoice }
+            : { amount: 1000, client: "native", need_invoice };
+        await call(`${provider}-pay`, owner, body);
+        expect(calls.at(-1)?.body).toEqual(body);
+      }
+    }
+    expect((await call("epay-amount", owner, { amount: 10001 })).status).toBe(
+      422,
+    );
+    expect(
+      (
+        await call("lantu-pay", owner, {
+          amount: 1000,
+          client: "native",
+          need_invoice: "yes",
+        })
+      ).status,
+    ).toBe(422);
   } finally {
     globalThis.fetch = fetchBefore;
   }

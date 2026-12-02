@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} رصيد كل {period}، و{credit} شهريًا{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "بلا ترحيل",
       "RULE_OVERFLOW": "الزيادة تُخصم من الرصيد",
-      "RULE_FAILED_FREE": "0 $ للطلبات الفاشلة"
+      "RULE_FAILED_FREE": "0 $ للطلبات الفاشلة",
+      "BEST_VALUE": "أفضل قيمة",
+      "MULTIPLIER": "رصيد API يعادل {mult} أضعاف مبلغ الدفع",
+      "ALL_MODELS": "رصيد صالح لجميع النماذج"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {يُجدَّد يوميًا} weekly {يُجدَّد أسبوعيًا} monthly {يُجدَّد شهريًا} other {يُجدَّد دوريًا}} · بلا ترحيل",
       "SUB_CTA": "قارن الخطط",
       "PAYG_PREVIEW_CTA": "عرض المبالغ"
+    },
+    "BRIDGE": {
+      "TITLE": "تستخدم الخدمة كثيرًا؟ الاشتراك يمنح رصيدًا أكبر كل شهر.",
+      "DESCRIPTION": "ابدأ بالدفع حسب الاستخدام، ثم اشترك للحصول على رصيد شهري أكبر عندما يستقر استخدامك."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "حفظ",
       "CUSTOM_AMOUNT": "مبلغ مخصص",
       "PAY": "ادفع",
-      "DIGISTORE_VAT": "تضيف Digistore24 ضريبة القيمة المضافة عند الدفع حيثما تنطبق."
+      "DIGISTORE_VAT": "تضيف Digistore24 ضريبة القيمة المضافة عند الدفع حيثما تنطبق.",
+      "BONUS_SUMMARY": "رصيد API إضافي بنسبة {percent}%"
     },
     "PORTAL": {
       "MANAGE": "إدارة الفوترة",
@@ -4341,10 +4349,14 @@
     "USED_OF": "مُستخدم من",
     "PAYMENT_METHOD": {
       "LABEL": "طريقة الدفع",
-      "CARD": "بطاقة / Google & Apple Pay / Alipay",
+      "CARD": "بطاقات / Google & Apple Pay",
       "CRYPTO": "عملات مشفّرة",
       "PAYPAL": "PayPal / بطاقات أخرى",
-      "DIGISTORE": "Digistore24 (بطاقة وPayPal والمزيد)"
+      "DIGISTORE": "Digistore24 (بطاقة وPayPal والمزيد)",
+      "ALIPAY": "علي باي",
+      "WECHAT": "وي تشات باي",
+      "PARTNER_NOTICE": "يتطلب الدفع عبر شركاء علي باي ووي تشات تحويل لغة الواجهة إلى الصينية.",
+      "SWITCH_ZH": "التبديل إلى الصينية المبسطة"
     },
     "TRANSACTIONS": {
       "DATE": "التاريخ",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "أدخل بطاقة الهدية أو رمز الشحن",
       "SUBMIT": "استخدام",
       "SUCCESS": "تمت إضافة {amount} إلى رصيدك"
+    },
+    "PARTNER": {
+      "SELECT": "اختر الفاتورة الآن؛ لا يمكن إضافتها بعد الطلب",
+      "WITHOUT": "بدون فاتورة (لا يمكن إضافتها بعد الطلب)",
+      "WITH": "مع فاتورة (رسوم افتراضية {percent}%)",
+      "RULE": "تضاف رسوم فاتورة {percent}%؛ تُعفى الشركات الموثقة عند شحن {threshold} أو أكثر في عملية واحدة",
+      "WAIVED": "شركة موثقة: إعفاء من رسوم {percent}% بدءًا من {threshold}",
+      "FEE": "يشمل رسوم خدمة الفاتورة {percent}%",
+      "TOTAL": "الدفع المتوقع {amount}",
+      "CONFIGURING": "قناة دفع الشريك قيد الإعداد. استخدم بطاقة أو تواصل معنا للتحويل المصرفي للشركات."
     }
   },
   "FORM": {

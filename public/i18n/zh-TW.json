@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "每{period} {refill} 額度，每月共 {credit}{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "不結轉",
       "RULE_OVERFLOW": "超出扣餘額",
-      "RULE_FAILED_FREE": "失敗不扣費"
+      "RULE_FAILED_FREE": "失敗不扣費",
+      "BEST_VALUE": "最超值",
+      "MULTIPLIER": "支付金額 {mult} 倍的 API 額度",
+      "ALL_MODELS": "額度適用於任意模型"
     },
     "META": {
       "TITLE": "{appName} 定價：訂閱方案、儲值包與計費說明",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {每天補充} weekly {每週補充} monthly {每月補充} other {依週期補充}} · 不結轉",
       "SUB_CTA": "比較方案",
       "PAYG_PREVIEW_CTA": "查看起充檔位"
+    },
+    "BRIDGE": {
+      "TITLE": "經常使用？訂閱可每月獲得更多額度。",
+      "DESCRIPTION": "按量彈性起步，用量穩定後訂閱可獲更多月度額度。"
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "儲存",
       "CUSTOM_AMOUNT": "自訂金額",
       "PAY": "支付",
-      "DIGISTORE_VAT": "如適用，Digistore24 會在結帳時加收加值稅。"
+      "DIGISTORE_VAT": "如適用，Digistore24 會在結帳時加收加值稅。",
+      "BONUS_SUMMARY": "贈送 {percent}% API 額度"
     },
     "PORTAL": {
       "MANAGE": "管理帳務",
@@ -4341,10 +4349,14 @@
     "USED_OF": "已用",
     "PAYMENT_METHOD": {
       "LABEL": "支付方式",
-      "CARD": "信用卡 / Google & Apple Pay / 支付寶",
+      "CARD": "銀行卡 / Google & Apple Pay",
       "CRYPTO": "加密貨幣",
       "PAYPAL": "PayPal / 其他信用卡",
-      "DIGISTORE": "Digistore24（信用卡、PayPal 等）"
+      "DIGISTORE": "Digistore24（信用卡、PayPal 等）",
+      "ALIPAY": "支付寶",
+      "WECHAT": "微信支付",
+      "PARTNER_NOTICE": "合作方支付寶、微信收款需將介面語言切換為中文。",
+      "SWITCH_ZH": "切換為簡體中文"
     },
     "TRANSACTIONS": {
       "DATE": "日期",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "輸入禮品卡或兌換碼",
       "SUBMIT": "兌換",
       "SUCCESS": "已為你的餘額儲值 {amount}"
+    },
+    "PARTNER": {
+      "SELECT": "請在此選擇是否需要開票，未選擇則之後無法開票",
+      "WITHOUT": "不需要開票（下單後無法補開）",
+      "WITH": "需要開票（預設加收 {percent}%）",
+      "RULE": "開票預設加收 {percent}%，企業認證用戶單筆儲值滿 {threshold} 免收",
+      "WAIVED": "企業認證滿 {threshold} 免收 {percent}%",
+      "FEE": "含 {percent}% 開票服務費",
+      "TOTAL": "預計支付 {amount}",
+      "CONFIGURING": "此合作方收款通道設定中，可先用銀行卡支付或聯絡企業對公儲值"
     }
   },
   "FORM": {

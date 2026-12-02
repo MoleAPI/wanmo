@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} קרדיט בכל {period}, {credit} בחודש{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "ללא העברה",
       "RULE_OVERFLOW": "חריגה מהיתרה",
-      "RULE_FAILED_FREE": "$0 על קריאות שנכשלו"
+      "RULE_FAILED_FREE": "$0 על קריאות שנכשלו",
+      "BEST_VALUE": "התמורה הטובה ביותר",
+      "MULTIPLIER": "זיכוי API בשווי פי {mult} מהתשלום",
+      "ALL_MODELS": "זיכוי לכל המודלים"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {מתחדש כל יום} weekly {מתחדש כל שבוע} monthly {מתחדש כל חודש} other {מתחדש מחזורית}} · ללא העברה",
       "SUB_CTA": "השוואת תוכניות",
       "PAYG_PREVIEW_CTA": "הצגת הסכומים"
+    },
+    "BRIDGE": {
+      "TITLE": "משתמשים הרבה? מנוי מעניק יותר זיכוי מדי חודש.",
+      "DESCRIPTION": "התחילו בתשלום לפי שימוש, ובהמשך עברו למנוי עם יותר זיכוי חודשי כשהשימוש מתייצב."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "שמור",
       "CUSTOM_AMOUNT": "סכום מותאם אישית",
       "PAY": "שלם",
-      "DIGISTORE_VAT": "Digistore24 מוסיפה מע״מ בעת התשלום כאשר הוא חל."
+      "DIGISTORE_VAT": "Digistore24 מוסיפה מע״מ בעת התשלום כאשר הוא חל.",
+      "BONUS_SUMMARY": "תוספת של {percent}% לזיכוי API"
     },
     "PORTAL": {
       "MANAGE": "ניהול חיובים",
@@ -4341,10 +4349,14 @@
     "USED_OF": "נוצל מתוך",
     "PAYMENT_METHOD": {
       "LABEL": "אמצעי תשלום",
-      "CARD": "כרטיס / Google & Apple Pay / Alipay",
+      "CARD": "כרטיסים / Google & Apple Pay",
       "CRYPTO": "קריפטו",
       "PAYPAL": "PayPal / כרטיסים אחרים",
-      "DIGISTORE": "Digistore24 (כרטיס, PayPal ועוד)"
+      "DIGISTORE": "Digistore24 (כרטיס, PayPal ועוד)",
+      "ALIPAY": "אליפיי",
+      "WECHAT": "ויצ׳אט פיי",
+      "PARTNER_NOTICE": "תשלומי שותפים דרך אליפיי וויצ׳אט מחייבים ממשק בסינית.",
+      "SWITCH_ZH": "מעבר לסינית מפושטת"
     },
     "TRANSACTIONS": {
       "DATE": "תאריך",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "הזן כרטיס מתנה או קוד טעינה",
       "SUBMIT": "מימוש",
       "SUCCESS": "{amount} נוספו ליתרה שלך"
+    },
+    "PARTNER": {
+      "SELECT": "יש לבחור חשבונית עכשיו; אי אפשר להוסיף לאחר ההזמנה",
+      "WITHOUT": "ללא חשבונית (אין אפשרות להוסיף לאחר ההזמנה)",
+      "WITH": "נדרשת חשבונית (תוספת רגילה של {percent}%)",
+      "RULE": "חשבונית מוסיפה {percent}%; עסקים מאומתים פטורים בטעינה בודדת של {threshold} ומעלה",
+      "WAIVED": "עסק מאומת: פטור מעמלת {percent}% החל מ־{threshold}",
+      "FEE": "כולל עמלת חשבונית של {percent}%",
+      "TOTAL": "תשלום משוער {amount}",
+      "CONFIGURING": "ערוץ התשלום של השותף בהגדרה. אפשר לשלם בכרטיס או לפנות להעברה עסקית."
     }
   },
   "FORM": {

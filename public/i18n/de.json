@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} Guthaben pro {period}, {credit} pro Monat{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Kein Übertrag",
       "RULE_OVERFLOW": "Überschuss vom Guthaben",
-      "RULE_FAILED_FREE": "$0 bei Fehlern"
+      "RULE_FAILED_FREE": "$0 bei Fehlern",
+      "BEST_VALUE": "Bestes Preis-Leistungs-Verhältnis",
+      "MULTIPLIER": "API-Guthaben im Wert des {mult}-Fachen Ihrer Zahlung",
+      "ALL_MODELS": "Guthaben für jedes Modell"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Täglich aufgefüllt} weekly {Wöchentlich aufgefüllt} monthly {Monatlich aufgefüllt} other {Regelmäßig aufgefüllt}} · Kein Übertrag",
       "SUB_CTA": "Pläne vergleichen",
       "PAYG_PREVIEW_CTA": "Beträge ansehen"
+    },
+    "BRIDGE": {
+      "TITLE": "Häufige Nutzung? Ein Abo bietet jeden Monat mehr Guthaben.",
+      "DESCRIPTION": "Flexibel nach Verbrauch starten und bei regelmäßigem Bedarf für mehr Monatsguthaben abonnieren."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Sparen",
       "CUSTOM_AMOUNT": "Eigener Betrag",
       "PAY": "Bezahlen",
-      "DIGISTORE_VAT": "Digistore24 schlägt beim Bezahlen die Mehrwertsteuer auf, wo sie anfällt."
+      "DIGISTORE_VAT": "Digistore24 schlägt beim Bezahlen die Mehrwertsteuer auf, wo sie anfällt.",
+      "BONUS_SUMMARY": "{percent}% zusätzliches API-Guthaben"
     },
     "PORTAL": {
       "MANAGE": "Abrechnung verwalten",
@@ -4341,10 +4349,14 @@
     "USED_OF": "verbraucht von",
     "PAYMENT_METHOD": {
       "LABEL": "Zahlungsmethode",
-      "CARD": "Karte / Google & Apple Pay / Alipay",
+      "CARD": "Karten / Google & Apple Pay",
       "CRYPTO": "Krypto",
       "PAYPAL": "PayPal / andere Karten",
-      "DIGISTORE": "Digistore24 (Karte, PayPal und mehr)"
+      "DIGISTORE": "Digistore24 (Karte, PayPal und mehr)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Partnerzahlungen mit Alipay und WeChat erfordern Chinesisch als Oberflächensprache.",
+      "SWITCH_ZH": "Zu vereinfachtem Chinesisch wechseln"
     },
     "TRANSACTIONS": {
       "DATE": "Datum",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Geschenkkarte oder Gutscheincode eingeben",
       "SUBMIT": "Einlösen",
       "SUCCESS": "{amount} deinem Guthaben gutgeschrieben"
+    },
+    "PARTNER": {
+      "SELECT": "Rechnung jetzt wählen; nachträglich ist keine Ausstellung möglich",
+      "WITHOUT": "Keine Rechnung (nach Bestellung nicht ergänzbar)",
+      "WITH": "Rechnung gewünscht (standardmäßig +{percent}%)",
+      "RULE": "Rechnungen kosten {percent}% extra; für verifizierte Unternehmen entfällt die Gebühr ab {threshold} je Aufladung",
+      "WAIVED": "Verifiziertes Unternehmen: {percent}% Gebühr ab {threshold} erlassen",
+      "FEE": "Enthält {percent}% Rechnungsgebühr",
+      "TOTAL": "Voraussichtliche Zahlung {amount}",
+      "CONFIGURING": "Dieser Partner-Zahlungsweg wird eingerichtet. Nutzen Sie eine Karte oder kontaktieren Sie uns für eine Firmenüberweisung."
     }
   },
   "FORM": {

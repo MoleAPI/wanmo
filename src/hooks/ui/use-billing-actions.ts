@@ -21,6 +21,8 @@ import { handleElysia } from "@/lib/utils/base";
 import type { LantuCheckout, SubscriptionPlanDTO } from "@/openapi";
 import { paymentMethodAtom, type PaymentMethod } from "@/store/client-store";
 import { useAtom } from "jotai";
+import { useLocale } from "next-intl";
+import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
 import { useEffect, useState } from "react";
 
 type SubscribeOptions = {
@@ -56,6 +58,7 @@ function useCheckoutMutation() {
 }
 
 export function useBillingActions() {
+  const locale = useLocale();
   const topUpInfoQuery = useTopUpInfoQuery();
   const subMutation = useCheckoutMutation();
   const epaySubMutation = useEpaySubscriptionMutation();
@@ -108,16 +111,33 @@ export function useBillingActions() {
   const creemFeePercent = topUpInfo?.creem_fee_percent ?? 0;
   const creemFeeThreshold = topUpInfo?.creem_fee_threshold ?? 0;
 
+  const enableAlipay = localMethods.some((method) => method.type === "alipay");
+  const enableWechat = enableLantu;
+  const alipayMin = topUpMinimum(
+    topUpInfo?.min_topup,
+    localMethods.find((method) => method.type === "alipay")?.min_topup,
+  );
+  const wechatMin = lantuMin;
+  const amountBonus = topUpInfo?.amount_bonus;
+  const partnerInvoiceFeePercent =
+    topUpInfo?.partner_invoice_fee_percent ?? 0.05;
+  const partnerInvoiceWaiveMinUsd =
+    topUpInfo?.partner_invoice_waive_min_usd ?? 1000;
   const availableMethods: PaymentMethod[] = [];
   if (enableCard) availableMethods.push("card");
   if (enablePayPal) availableMethods.push("paypal");
   if (enableCrypto) availableMethods.push("crypto");
   if (enableDigistore) availableMethods.push("digistore");
 
+  availableMethods.push("alipay", "wechat");
+
   // The stored choice can outlive its provider being switched off upstream, so
   // fall back to the first one still offered.
-  const firstAvailable = availableMethods[0];
-  const methodOffered = availableMethods.includes(paymentMethod);
+  const firstAvailable =
+    availableMethods.find((method) => !isPartnerMethod(method)) ?? "card";
+  const methodOffered =
+    availableMethods.includes(paymentMethod) &&
+    (!isPartnerMethod(paymentMethod) || supportsPartnerPayments(locale));
   useEffect(() => {
     if (!topUpInfo || methodOffered || !firstAvailable) return;
     setPaymentMethod(firstAvailable);
@@ -218,6 +238,7 @@ export function useBillingActions() {
             await core["epay-pay"].post({
               amount,
               payment_method: topUpQuote.paymentMethod,
+              need_invoice: topUpQuote.needInvoice,
             }),
           ),
         );
@@ -225,7 +246,13 @@ export function useBillingActions() {
       }
       const client = lantuClient(navigator.userAgent, navigator.maxTouchPoints);
       const checkout = validateLantuCheckout(
-        handleElysia(await core["lantu-pay"].post({ amount, client })),
+        handleElysia(
+          await core["lantu-pay"].post({
+            amount,
+            client,
+            need_invoice: topUpQuote.needInvoice,
+          }),
+        ),
         client,
       );
       if (client === "h5") {
@@ -286,6 +313,13 @@ export function useBillingActions() {
     payPalAmounts,
     enableDigistore,
     enableLantu,
+    enableAlipay,
+    enableWechat,
+    alipayMin,
+    wechatMin,
+    amountBonus,
+    partnerInvoiceFeePercent,
+    partnerInvoiceWaiveMinUsd,
     lantuMin,
     stripeMin,
     nowPaymentsMin,
@@ -316,12 +350,23 @@ export function useBillingActions() {
         provider: "nowpayments",
         currency: nowPaymentsMethod?.price_currency || "USD",
       }),
-    payLantu: (amount: number) =>
-      setTopUpQuote({ amount, provider: "lantu", currency: "CNY" }),
-    payEpay: (amount: number, method: string, currency: string) =>
+    payLantu: (amount: number, needInvoice?: boolean) =>
+      setTopUpQuote({
+        amount,
+        needInvoice,
+        provider: "lantu",
+        currency: "CNY",
+      }),
+    payEpay: (
+      amount: number,
+      method: string,
+      currency: string,
+      needInvoice?: boolean,
+    ) =>
       setTopUpQuote({
         amount,
         provider: "epay",
+        needInvoice,
         paymentMethod: method,
         currency,
       }),

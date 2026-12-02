@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{period}ごとに {refill}、月合計 {credit} のクレジット{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "繰り越しなし",
       "RULE_OVERFLOW": "超過分は残高から",
-      "RULE_FAILED_FREE": "失敗時は $0"
+      "RULE_FAILED_FREE": "失敗時は $0",
+      "BEST_VALUE": "最もお得",
+      "MULTIPLIER": "支払額の {mult} 倍のAPIクレジット",
+      "ALL_MODELS": "すべてのモデルで利用可能"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {毎日補充} weekly {毎週補充} monthly {毎月補充} other {定期的に補充}} · 繰り越しなし",
       "SUB_CTA": "プランを比較",
       "PAYG_PREVIEW_CTA": "チャージ金額を見る"
+    },
+    "BRIDGE": {
+      "TITLE": "よく使う方へ。サブスクリプションで毎月のクレジットを増やせます。",
+      "DESCRIPTION": "まずは従量課金で始め、利用量が安定したら月間クレジットが多いサブスクリプションへ。"
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "保存",
       "CUSTOM_AMOUNT": "カスタム金額",
       "PAY": "支払う",
-      "DIGISTORE_VAT": "Digistore24 では、該当する場合はお支払い時に付加価値税（VAT）が加算されます。"
+      "DIGISTORE_VAT": "Digistore24 では、該当する場合はお支払い時に付加価値税（VAT）が加算されます。",
+      "BONUS_SUMMARY": "APIクレジット {percent}% 追加"
     },
     "PORTAL": {
       "MANAGE": "請求を管理",
@@ -4341,10 +4349,14 @@
     "USED_OF": "使用済み（合計のうち）",
     "PAYMENT_METHOD": {
       "LABEL": "支払い方法",
-      "CARD": "カード / Google & Apple Pay / Alipay",
+      "CARD": "カード / Google & Apple Pay",
       "CRYPTO": "暗号通貨",
       "PAYPAL": "PayPal / その他のカード",
-      "DIGISTORE": "Digistore24（カード、PayPal など）"
+      "DIGISTORE": "Digistore24（カード、PayPal など）",
+      "ALIPAY": "Alipay（支付宝）",
+      "WECHAT": "WeChat Pay（微信支付）",
+      "PARTNER_NOTICE": "提携先のAlipay・WeChat決済は、画面言語を中国語に切り替える必要があります。",
+      "SWITCH_ZH": "簡体字中国語に切り替え"
     },
     "TRANSACTIONS": {
       "DATE": "日付",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "ギフトカードまたは引き換えコードを入力",
       "SUBMIT": "利用する",
       "SUCCESS": "残高に{amount}を追加しました"
+    },
+    "PARTNER": {
+      "SELECT": "請求書の要否を選択してください。注文後の追加発行はできません",
+      "WITHOUT": "請求書不要（注文後は追加発行不可）",
+      "WITH": "請求書が必要（通常 {percent}% 加算）",
+      "RULE": "請求書は通常 {percent}% 加算。企業認証済みの場合、1回のチャージが {threshold} 以上で免除",
+      "WAIVED": "企業認証済み：{threshold} 以上で {percent}% の手数料免除",
+      "FEE": "請求書発行手数料 {percent}% を含む",
+      "TOTAL": "支払見込額 {amount}",
+      "CONFIGURING": "この提携先決済は設定中です。カード払い、または法人振込についてお問い合わせください。"
     }
   },
   "FORM": {

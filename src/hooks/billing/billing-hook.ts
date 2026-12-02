@@ -27,6 +27,7 @@ const topUpQuotes = {
 export type TopUpQuote = {
   amount: number;
   currency: string;
+  needInvoice?: boolean;
 } & (
   | { provider: "stripe" | "nowpayments" | "lantu" }
   | { provider: "epay"; paymentMethod: string }
@@ -34,7 +35,7 @@ export type TopUpQuote = {
 
 export function useTopUpQuote(quote: TopUpQuote | null) {
   return useQuery({
-    queryKey: ["topup-quote", quote?.provider, quote?.amount],
+    queryKey: ["topup-quote", quote],
     enabled: !!quote,
     gcTime: 0,
     retry: false,
@@ -42,7 +43,12 @@ export function useTopUpQuote(quote: TopUpQuote | null) {
     queryFn: async () => {
       if (!quote) throw new Error("ERRORS.UNEXPECTED_RESPONSE");
       const data = handleElysia(
-        await topUpQuotes[quote.provider].post({ amount: quote.amount }),
+        await topUpQuotes[quote.provider].post({
+          amount: quote.amount,
+          ...(quote.provider === "epay" || quote.provider === "lantu"
+            ? { need_invoice: quote.needInvoice }
+            : {}),
+        }),
       );
       if (!isPaymentAmount(data)) throw new Error("ERRORS.UNEXPECTED_RESPONSE");
       return data;

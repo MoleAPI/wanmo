@@ -11,18 +11,24 @@ export const redeemBody = t.Object({
 });
 
 export const stripePayBody = t.Object({
-  amount: t.Number(),
+  amount: t.Integer({ minimum: 1, maximum: 10000 }),
   payment_method: t.String(),
   success_url: t.Optional(t.String()),
   cancel_url: t.Optional(t.String()),
 });
 
-const topUpAmount = t.Integer({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER });
+const topUpAmount = t.Integer({ minimum: 1, maximum: 10000 });
 const paymentMethod = t.String({ minLength: 1 });
 
 export const topUpQuoteBody = t.Object({ amount: topUpAmount });
 
+export const partnerQuoteBody = t.Object({
+  amount: topUpAmount,
+  need_invoice: t.Optional(t.Boolean()),
+});
+
 export const lantuPayBody = t.Object({
+  need_invoice: t.Optional(t.Boolean()),
   amount: topUpAmount,
   client: t.Union([t.Literal("native"), t.Literal("h5")]),
 });
@@ -32,6 +38,7 @@ export const lantuStatusQuery = t.Object({
 });
 
 export const epayPayBody = t.Object({
+  need_invoice: t.Optional(t.Boolean()),
   amount: topUpAmount,
   payment_method: paymentMethod,
 });

@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "每{period} {refill} 额度，每月共 {credit}{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "不结转",
       "RULE_OVERFLOW": "超出扣余额",
-      "RULE_FAILED_FREE": "失败不扣费"
+      "RULE_FAILED_FREE": "失败不扣费",
+      "BEST_VALUE": "最超值",
+      "MULTIPLIER": "支付金额 {mult} 倍的 API 额度",
+      "ALL_MODELS": "额度适用于任意模型"
     },
     "META": {
       "TITLE": "{appName} 定价：订阅套餐、充值包与计费说明",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {每天补充} weekly {每周补充} monthly {每月补充} other {按周期补充}} · 不结转",
       "SUB_CTA": "比较套餐",
       "PAYG_PREVIEW_CTA": "查看起充档位"
+    },
+    "BRIDGE": {
+      "TITLE": "经常使用？订阅可每月获得更多额度。",
+      "DESCRIPTION": "按量灵活起步，用量稳定后订阅可获更多月度额度。"
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "保存",
       "CUSTOM_AMOUNT": "自定义金额",
       "PAY": "支付",
-      "DIGISTORE_VAT": "如适用，Digistore24 会在结账时加收增值税。"
+      "DIGISTORE_VAT": "如适用，Digistore24 会在结账时加收增值税。",
+      "BONUS_SUMMARY": "赠送 {percent}% API 额度"
     },
     "PORTAL": {
       "MANAGE": "管理账单",
@@ -4341,10 +4349,14 @@
     "USED_OF": "已用",
     "PAYMENT_METHOD": {
       "LABEL": "支付方式",
-      "CARD": "银行卡 / Google & Apple Pay / 支付宝",
+      "CARD": "银行卡 / Google & Apple Pay",
       "CRYPTO": "加密货币",
       "PAYPAL": "PayPal / 其他银行卡",
-      "DIGISTORE": "Digistore24（银行卡、PayPal 等）"
+      "DIGISTORE": "Digistore24（银行卡、PayPal 等）",
+      "ALIPAY": "支付宝",
+      "WECHAT": "微信支付",
+      "PARTNER_NOTICE": "合作方支付宝、微信收款需将界面语言切换为中文。",
+      "SWITCH_ZH": "切换为简体中文"
     },
     "TRANSACTIONS": {
       "DATE": "日期",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "输入礼品卡或兑换码",
       "SUBMIT": "兑换",
       "SUCCESS": "已向你的余额充值 {amount}"
+    },
+    "PARTNER": {
+      "SELECT": "请在此选择是否需要开票，不选则后续无法开票",
+      "WITHOUT": "不需要开票（下单后无法补开）",
+      "WITH": "需要开票（默认加收 {percent}%）",
+      "RULE": "开票默认加收 {percent}%，企业认证用户单笔充值满 {threshold} 免收",
+      "WAIVED": "企业认证满 {threshold} 免收 {percent}%",
+      "FEE": "含 {percent}% 开票服务费",
+      "TOTAL": "预计支付 {amount}",
+      "CONFIGURING": "该合作方收款通道配置中，可先用银行卡支付或联系企业对公充值"
     }
   },
   "FORM": {

@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} kredit setiap {period}, total {credit} per bulan{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Tidak diakumulasi",
       "RULE_OVERFLOW": "Kelebihan dari saldo",
-      "RULE_FAILED_FREE": "$0 untuk panggilan gagal"
+      "RULE_FAILED_FREE": "$0 untuk panggilan gagal",
+      "BEST_VALUE": "Nilai terbaik",
+      "MULTIPLIER": "Kredit API senilai {mult} kali pembayaran",
+      "ALL_MODELS": "Kredit berlaku untuk semua model"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Diisi ulang setiap hari} weekly {Diisi ulang setiap minggu} monthly {Diisi ulang setiap bulan} other {Diisi ulang berkala}} · Tidak diakumulasi",
       "SUB_CTA": "Bandingkan paket",
       "PAYG_PREVIEW_CTA": "Lihat nominal"
+    },
+    "BRIDGE": {
+      "TITLE": "Sering memakai? Langganan memberi lebih banyak kredit setiap bulan.",
+      "DESCRIPTION": "Mulai dengan bayar sesuai pemakaian, lalu berlangganan untuk kredit bulanan lebih banyak saat penggunaan stabil."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Simpan",
       "CUSTOM_AMOUNT": "Jumlah khusus",
       "PAY": "Bayar",
-      "DIGISTORE_VAT": "Digistore24 menambahkan PPN saat pembayaran jika berlaku."
+      "DIGISTORE_VAT": "Digistore24 menambahkan PPN saat pembayaran jika berlaku.",
+      "BONUS_SUMMARY": "Bonus kredit API {percent}%"
     },
     "PORTAL": {
       "MANAGE": "Kelola penagihan",
@@ -4341,10 +4349,14 @@
     "USED_OF": "terpakai dari",
     "PAYMENT_METHOD": {
       "LABEL": "Metode pembayaran",
-      "CARD": "Kartu / Google & Apple Pay / Alipay",
+      "CARD": "Kartu / Google & Apple Pay",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / kartu lain",
-      "DIGISTORE": "Digistore24 (kartu, PayPal, dan lainnya)"
+      "DIGISTORE": "Digistore24 (kartu, PayPal, dan lainnya)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Pembayaran mitra Alipay dan WeChat memerlukan bahasa antarmuka Tionghoa.",
+      "SWITCH_ZH": "Ganti ke Tionghoa Sederhana"
     },
     "TRANSACTIONS": {
       "DATE": "Tanggal",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Masukkan kartu hadiah atau kode penukaran Anda",
       "SUBMIT": "Tukarkan",
       "SUCCESS": "{amount} ditambahkan ke saldo Anda"
+    },
+    "PARTNER": {
+      "SELECT": "Pilih kebutuhan faktur sekarang; tidak dapat ditambahkan setelah pesanan",
+      "WITHOUT": "Tanpa faktur (tidak dapat ditambahkan setelah pesanan)",
+      "WITH": "Perlu faktur (tambahan bawaan {percent}%)",
+      "RULE": "Faktur dikenai {percent}%; gratis untuk bisnis terverifikasi dengan satu isi ulang minimal {threshold}",
+      "WAIVED": "Bisnis terverifikasi: biaya {percent}% dibebaskan mulai {threshold}",
+      "FEE": "Termasuk biaya layanan faktur {percent}%",
+      "TOTAL": "Perkiraan pembayaran {amount}",
+      "CONFIGURING": "Saluran pembayaran mitra ini sedang disiapkan. Gunakan kartu atau hubungi kami untuk transfer bisnis."
     }
   },
   "FORM": {

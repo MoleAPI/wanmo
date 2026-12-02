@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} di credito ogni {period}, {credit} al mese{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Nessun riporto",
       "RULE_OVERFLOW": "L'eccedenza va sul saldo",
-      "RULE_FAILED_FREE": "$0 sulle chiamate fallite"
+      "RULE_FAILED_FREE": "$0 sulle chiamate fallite",
+      "BEST_VALUE": "Miglior rapporto qualità-prezzo",
+      "MULTIPLIER": "Credito API pari a {mult} volte il pagamento",
+      "ALL_MODELS": "Credito valido per tutti i modelli"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Ricarica ogni giorno} weekly {Ricarica ogni settimana} monthly {Ricarica ogni mese} other {Ricarica periodica}} · Nessun riporto",
       "SUB_CTA": "Confronta i piani",
       "PAYG_PREVIEW_CTA": "Vedi gli importi"
+    },
+    "BRIDGE": {
+      "TITLE": "Uso frequente? Un abbonamento offre più credito ogni mese.",
+      "DESCRIPTION": "Inizia a consumo e passa all’abbonamento per più credito mensile quando l’uso diventa regolare."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Salva",
       "CUSTOM_AMOUNT": "Importo personalizzato",
       "PAY": "Paga",
-      "DIGISTORE_VAT": "Digistore24 aggiunge l'IVA al pagamento quando è dovuta."
+      "DIGISTORE_VAT": "Digistore24 aggiunge l'IVA al pagamento quando è dovuta.",
+      "BONUS_SUMMARY": "{percent}% di credito API aggiuntivo"
     },
     "PORTAL": {
       "MANAGE": "Gestisci fatturazione",
@@ -4341,10 +4349,14 @@
     "USED_OF": "usato di",
     "PAYMENT_METHOD": {
       "LABEL": "Metodo di pagamento",
-      "CARD": "Carta / Google & Apple Pay / Alipay",
+      "CARD": "Carte / Google & Apple Pay",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / altre carte",
-      "DIGISTORE": "Digistore24 (carta, PayPal e altro)"
+      "DIGISTORE": "Digistore24 (carta, PayPal e altro)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "I pagamenti dei partner Alipay e WeChat richiedono la lingua cinese per l’interfaccia.",
+      "SWITCH_ZH": "Passa al cinese semplificato"
     },
     "TRANSACTIONS": {
       "DATE": "Data",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Inserisci la tua carta regalo o codice di ricarica",
       "SUBMIT": "Riscatta",
       "SUCCESS": "{amount} aggiunti al tuo credito"
+    },
+    "PARTNER": {
+      "SELECT": "Scegli ora se vuoi la fattura; non potrai aggiungerla dopo",
+      "WITHOUT": "Senza fattura (non aggiungibile dopo l’ordine)",
+      "WITH": "Con fattura (+{percent}% predefinito)",
+      "RULE": "La fattura costa il {percent}% in più; gratis per aziende verificate da {threshold} per singola ricarica",
+      "WAIVED": "Azienda verificata: commissione del {percent}% azzerata da {threshold}",
+      "FEE": "Include il {percent}% di servizio fattura",
+      "TOTAL": "Pagamento stimato {amount}",
+      "CONFIGURING": "Questo canale del partner è in configurazione. Usa una carta o contattaci per un bonifico aziendale."
     }
   },
   "FORM": {

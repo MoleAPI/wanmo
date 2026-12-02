@@ -14,6 +14,7 @@ import {
   subscriptionPayBody,
   subscriptionPreferenceBody,
   topUpQuoteBody,
+  partnerQuoteBody,
   transactionsQuery,
 } from "@/lib/api/typebox/billing";
 import { unwrap } from "@/lib/utils/base";
@@ -132,7 +133,7 @@ export const billingRoute = new Elysia({ prefix: "/core" })
     "/lantu-amount",
     async ({ body, upstream }) =>
       unwrap(await requestLanTuAmount(body, upstream)),
-    { body: topUpQuoteBody },
+    { body: partnerQuoteBody },
   )
   .post(
     "/lantu-pay",
@@ -151,7 +152,7 @@ export const billingRoute = new Elysia({ prefix: "/core" })
   .post(
     "/epay-amount",
     async ({ body, upstream }) => unwrap(await requestAmount(body, upstream)),
-    { body: topUpQuoteBody },
+    { body: partnerQuoteBody },
   )
   .post(
     "/epay-pay",

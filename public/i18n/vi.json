@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} tín dụng mỗi {period}, tổng {credit} mỗi tháng{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Không cộng dồn",
       "RULE_OVERFLOW": "Phần vượt trừ vào số dư",
-      "RULE_FAILED_FREE": "Lệnh gọi lỗi $0"
+      "RULE_FAILED_FREE": "Lệnh gọi lỗi $0",
+      "BEST_VALUE": "Đáng tiền nhất",
+      "MULTIPLIER": "Tín dụng API bằng {mult} lần số tiền thanh toán",
+      "ALL_MODELS": "Tín dụng dùng cho mọi mô hình"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Nạp lại mỗi ngày} weekly {Nạp lại mỗi tuần} monthly {Nạp lại mỗi tháng} other {Nạp lại định kỳ}} · Không cộng dồn",
       "SUB_CTA": "So sánh gói",
       "PAYG_PREVIEW_CTA": "Xem các mức nạp"
+    },
+    "BRIDGE": {
+      "TITLE": "Dùng thường xuyên? Gói đăng ký mang lại nhiều tín dụng hơn mỗi tháng.",
+      "DESCRIPTION": "Bắt đầu trả theo mức dùng, rồi đăng ký để có thêm tín dụng hằng tháng khi nhu cầu ổn định."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Lưu",
       "CUSTOM_AMOUNT": "Số tiền tùy chỉnh",
       "PAY": "Thanh toán",
-      "DIGISTORE_VAT": "Digistore24 cộng thêm thuế VAT khi thanh toán nếu áp dụng."
+      "DIGISTORE_VAT": "Digistore24 cộng thêm thuế VAT khi thanh toán nếu áp dụng.",
+      "BONUS_SUMMARY": "Tặng thêm {percent}% tín dụng API"
     },
     "PORTAL": {
       "MANAGE": "Quản lý thanh toán",
@@ -4341,10 +4349,14 @@
     "USED_OF": "đã dùng trên",
     "PAYMENT_METHOD": {
       "LABEL": "Phương thức thanh toán",
-      "CARD": "Thẻ / Google & Apple Pay / Alipay",
+      "CARD": "Thẻ / Google & Apple Pay",
       "CRYPTO": "Tiền mã hoá",
       "PAYPAL": "PayPal / thẻ khác",
-      "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)"
+      "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Thanh toán đối tác qua Alipay và WeChat yêu cầu giao diện bằng tiếng Trung.",
+      "SWITCH_ZH": "Chuyển sang tiếng Trung giản thể"
     },
     "TRANSACTIONS": {
       "DATE": "Ngày",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Nhập thẻ quà tặng hoặc mã nạp của bạn",
       "SUBMIT": "Sử dụng",
       "SUCCESS": "Đã cộng {amount} vào số dư của bạn"
+    },
+    "PARTNER": {
+      "SELECT": "Chọn yêu cầu hóa đơn ngay; không thể bổ sung sau khi đặt hàng",
+      "WITHOUT": "Không cần hóa đơn (không thể bổ sung sau khi đặt hàng)",
+      "WITH": "Cần hóa đơn (mặc định thêm {percent}%)",
+      "RULE": "Hóa đơn thêm {percent}%; doanh nghiệp đã xác minh được miễn khi nạp một lần từ {threshold}",
+      "WAIVED": "Doanh nghiệp đã xác minh: miễn phí {percent}% từ {threshold}",
+      "FEE": "Đã gồm phí dịch vụ hóa đơn {percent}%",
+      "TOTAL": "Thanh toán dự kiến {amount}",
+      "CONFIGURING": "Kênh thanh toán đối tác đang được cấu hình. Hãy dùng thẻ hoặc liên hệ để chuyển khoản doanh nghiệp."
     }
   },
   "FORM": {

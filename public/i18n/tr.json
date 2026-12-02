@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "Her {period} {refill} kredi, ayda toplam {credit}{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Devretmez",
       "RULE_OVERFLOW": "Aşım bakiyeden düşülür",
-      "RULE_FAILED_FREE": "Başarısız çağrı $0"
+      "RULE_FAILED_FREE": "Başarısız çağrı $0",
+      "BEST_VALUE": "En iyi değer",
+      "MULTIPLIER": "Ödemenizin {mult} katı API kredisi",
+      "ALL_MODELS": "Tüm modellerde geçerli kredi"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Her gün yenilenir} weekly {Her hafta yenilenir} monthly {Her ay yenilenir} other {Düzenli yenilenir}} · Devretmez",
       "SUB_CTA": "Planları karşılaştır",
       "PAYG_PREVIEW_CTA": "Tutarları gör"
+    },
+    "BRIDGE": {
+      "TITLE": "Sık mı kullanıyorsunuz? Abonelik her ay daha fazla kredi sağlar.",
+      "DESCRIPTION": "Kullanıma göre ödemeyle başlayın, kullanım düzenli hale gelince daha fazla aylık kredi için abone olun."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Kaydet",
       "CUSTOM_AMOUNT": "Özel tutar",
       "PAY": "Öde",
-      "DIGISTORE_VAT": "Digistore24, geçerli olduğu durumlarda ödeme sırasında KDV ekler."
+      "DIGISTORE_VAT": "Digistore24, geçerli olduğu durumlarda ödeme sırasında KDV ekler.",
+      "BONUS_SUMMARY": "%{percent} ek API kredisi"
     },
     "PORTAL": {
       "MANAGE": "Faturalandırmayı yönet",
@@ -4341,10 +4349,14 @@
     "USED_OF": "kullanılan",
     "PAYMENT_METHOD": {
       "LABEL": "Ödeme yöntemi",
-      "CARD": "Kart / Google & Apple Pay / Alipay",
+      "CARD": "Kartlar / Google & Apple Pay",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / diğer kartlar",
-      "DIGISTORE": "Digistore24 (kart, PayPal ve daha fazlası)"
+      "DIGISTORE": "Digistore24 (kart, PayPal ve daha fazlası)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "İş ortağı Alipay ve WeChat ödemeleri için arayüz dili Çince olmalıdır.",
+      "SWITCH_ZH": "Basitleştirilmiş Çinceye geç"
     },
     "TRANSACTIONS": {
       "DATE": "Tarih",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Hediye kartınızı veya kullanım kodunuzu girin",
       "SUBMIT": "Kullan",
       "SUCCESS": "Bakiyenize {amount} eklendi"
+    },
+    "PARTNER": {
+      "SELECT": "Fatura seçimini şimdi yapın; siparişten sonra eklenemez",
+      "WITHOUT": "Fatura istemiyorum (siparişten sonra eklenemez)",
+      "WITH": "Fatura istiyorum (varsayılan ek ücret %{percent})",
+      "RULE": "Fatura için %{percent} eklenir; doğrulanmış işletmelerde tek seferde {threshold} ve üzeri yüklemelerde alınmaz",
+      "WAIVED": "Doğrulanmış işletme: {threshold} ve üzeri için %{percent} ücret alınmaz",
+      "FEE": "%{percent} fatura hizmet ücreti dahil",
+      "TOTAL": "Tahmini ödeme {amount}",
+      "CONFIGURING": "Bu iş ortağının ödeme kanalı yapılandırılıyor. Kart kullanın veya kurumsal banka havalesi için bize ulaşın."
     }
   },
   "FORM": {

@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{period}마다 {refill}, 월 합계 {credit} 크레딧{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "이월 없음",
       "RULE_OVERFLOW": "초과분은 잔액에서 차감",
-      "RULE_FAILED_FREE": "실패한 호출은 $0"
+      "RULE_FAILED_FREE": "실패한 호출은 $0",
+      "BEST_VALUE": "최고의 가성비",
+      "MULTIPLIER": "결제액의 {mult}배 API 크레딧",
+      "ALL_MODELS": "모든 모델에 사용 가능"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {매일 충전} weekly {매주 충전} monthly {매월 충전} other {주기적으로 충전}} · 이월 없음",
       "SUB_CTA": "플랜 비교",
       "PAYG_PREVIEW_CTA": "충전 금액 보기"
+    },
+    "BRIDGE": {
+      "TITLE": "자주 쓰시나요? 구독하면 매월 더 많은 크레딧을 받습니다.",
+      "DESCRIPTION": "사용량만큼 결제로 시작하고, 사용량이 안정되면 구독으로 월 크레딧을 늘리세요."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "저장",
       "CUSTOM_AMOUNT": "직접 입력 금액",
       "PAY": "결제",
-      "DIGISTORE_VAT": "Digistore24는 해당되는 경우 결제 시 부가가치세(VAT)를 추가합니다."
+      "DIGISTORE_VAT": "Digistore24는 해당되는 경우 결제 시 부가가치세(VAT)를 추가합니다.",
+      "BONUS_SUMMARY": "API 크레딧 {percent}% 추가"
     },
     "PORTAL": {
       "MANAGE": "결제 관리",
@@ -4341,10 +4349,14 @@
     "USED_OF": "사용 / 총",
     "PAYMENT_METHOD": {
       "LABEL": "결제 수단",
-      "CARD": "카드 / Google & Apple Pay / Alipay",
+      "CARD": "카드 / Google & Apple Pay",
       "CRYPTO": "암호화폐",
       "PAYPAL": "PayPal / 기타 카드",
-      "DIGISTORE": "Digistore24 (카드, PayPal 등)"
+      "DIGISTORE": "Digistore24 (카드, PayPal 등)",
+      "ALIPAY": "알리페이",
+      "WECHAT": "위챗페이",
+      "PARTNER_NOTICE": "제휴사 알리페이·위챗 결제는 화면 언어를 중국어로 바꿔야 이용할 수 있습니다.",
+      "SWITCH_ZH": "중국어 간체로 전환"
     },
     "TRANSACTIONS": {
       "DATE": "날짜",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "기프트 카드 또는 교환 코드를 입력하세요",
       "SUBMIT": "사용하기",
       "SUCCESS": "잔액에 {amount}이(가) 추가되었습니다"
+    },
+    "PARTNER": {
+      "SELECT": "지금 청구서 발행 여부를 선택하세요. 주문 후에는 추가할 수 없습니다",
+      "WITHOUT": "청구서 불필요 (주문 후 추가 불가)",
+      "WITH": "청구서 필요 (기본 {percent}% 추가)",
+      "RULE": "청구서 발행 시 {percent}% 추가. 기업 인증 후 건당 {threshold} 이상 충전하면 면제",
+      "WAIVED": "인증 기업: {threshold} 이상이면 {percent}% 수수료 면제",
+      "FEE": "청구서 서비스 수수료 {percent}% 포함",
+      "TOTAL": "예상 결제액 {amount}",
+      "CONFIGURING": "제휴 결제 채널을 설정 중입니다. 카드로 결제하거나 기업 계좌이체를 문의하세요."
     }
   },
   "FORM": {

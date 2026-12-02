@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} kredytu co {period}, {credit} miesięcznie{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Bez przenoszenia",
       "RULE_OVERFLOW": "Nadwyżka z salda",
-      "RULE_FAILED_FREE": "$0 za nieudane wywołania"
+      "RULE_FAILED_FREE": "$0 za nieudane wywołania",
+      "BEST_VALUE": "Najlepsza wartość",
+      "MULTIPLIER": "Środki API o wartości {mult}-krotności płatności",
+      "ALL_MODELS": "Środki na wszystkie modele"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Odnawiane codziennie} weekly {Odnawiane co tydzień} monthly {Odnawiane co miesiąc} other {Odnawiane cyklicznie}} · Bez przenoszenia",
       "SUB_CTA": "Porównaj plany",
       "PAYG_PREVIEW_CTA": "Zobacz kwoty"
+    },
+    "BRIDGE": {
+      "TITLE": "Korzystasz często? Subskrypcja daje więcej środków co miesiąc.",
+      "DESCRIPTION": "Zacznij od płatności za użycie, a przy stałym zużyciu wybierz subskrypcję z większą pulą miesięczną."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Zapisz",
       "CUSTOM_AMOUNT": "Własna kwota",
       "PAY": "Zapłać",
-      "DIGISTORE_VAT": "Digistore24 dolicza VAT przy płatności, jeśli ma on zastosowanie."
+      "DIGISTORE_VAT": "Digistore24 dolicza VAT przy płatności, jeśli ma on zastosowanie.",
+      "BONUS_SUMMARY": "{percent}% dodatkowych środków API"
     },
     "PORTAL": {
       "MANAGE": "Zarządzaj rozliczeniami",
@@ -4341,10 +4349,14 @@
     "USED_OF": "użyte z",
     "PAYMENT_METHOD": {
       "LABEL": "Metoda płatności",
-      "CARD": "Karta / Google & Apple Pay / Alipay",
+      "CARD": "Karty / Google & Apple Pay",
       "CRYPTO": "Krypto",
       "PAYPAL": "PayPal / inne karty",
-      "DIGISTORE": "Digistore24 (karta, PayPal i inne)"
+      "DIGISTORE": "Digistore24 (karta, PayPal i inne)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Płatności partnerskie Alipay i WeChat wymagają chińskiego języka interfejsu.",
+      "SWITCH_ZH": "Przełącz na chiński uproszczony"
     },
     "TRANSACTIONS": {
       "DATE": "Data",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Wpisz kartę podarunkową lub kod doładowania",
       "SUBMIT": "Zrealizuj",
       "SUCCESS": "Dodano {amount} do Twojego salda"
+    },
+    "PARTNER": {
+      "SELECT": "Wybierz fakturę teraz; po zamówieniu nie można jej dodać",
+      "WITHOUT": "Bez faktury (nie można dodać po zamówieniu)",
+      "WITH": "Z fakturą (domyślnie +{percent}%)",
+      "RULE": "Faktura kosztuje dodatkowo {percent}%; zweryfikowane firmy bez opłaty od {threshold} za jedno doładowanie",
+      "WAIVED": "Zweryfikowana firma: opłata {percent}% zniesiona od {threshold}",
+      "FEE": "Zawiera {percent}% opłaty za fakturę",
+      "TOTAL": "Szacowana płatność {amount}",
+      "CONFIGURING": "Ten kanał partnera jest konfigurowany. Użyj karty lub skontaktuj się w sprawie przelewu firmowego."
     }
   },
   "FORM": {

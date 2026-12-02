@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} credit every {period}, {credit} a month{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "No rollover",
       "RULE_OVERFLOW": "Overflows to balance",
-      "RULE_FAILED_FREE": "$0 on failed calls"
+      "RULE_FAILED_FREE": "$0 on failed calls",
+      "BEST_VALUE": "Best value",
+      "MULTIPLIER": "API credit worth {mult} times your payment",
+      "ALL_MODELS": "Credit works with every model"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Refills every day} weekly {Refills every week} monthly {Refills every month} other {Refills on a schedule}} · No rollover",
       "SUB_CTA": "Compare plans",
       "PAYG_PREVIEW_CTA": "See top-up tiers"
+    },
+    "BRIDGE": {
+      "TITLE": "Use it often? Get more credit each month with a subscription.",
+      "DESCRIPTION": "Start with flexible pay-as-you-go, then subscribe for more monthly credit when usage settles."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Save",
       "CUSTOM_AMOUNT": "Custom amount",
       "PAY": "Pay",
-      "DIGISTORE_VAT": "Digistore24 adds VAT at checkout where it applies."
+      "DIGISTORE_VAT": "Digistore24 adds VAT at checkout where it applies.",
+      "BONUS_SUMMARY": "{percent}% bonus API credit"
     },
     "PORTAL": {
       "MANAGE": "Manage billing",
@@ -4339,10 +4347,14 @@
     "USED_OF": "used of",
     "PAYMENT_METHOD": {
       "LABEL": "Payment method",
-      "CARD": "Card / Google & Apple Pay / Alipay",
+      "CARD": "Cards / Google & Apple Pay",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / other cards",
-      "DIGISTORE": "Digistore24 (card, PayPal and more)"
+      "DIGISTORE": "Digistore24 (card, PayPal and more)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Partner Alipay and WeChat payments require the interface language to be Chinese.",
+      "SWITCH_ZH": "Switch to Simplified Chinese"
     },
     "SUPPORT_TITLE": "Need help?",
     "SUPPORT_TEXT": "Questions about billing or your account? Email us at {supportEmail} and we will respond within one business day.",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Enter your gift card or redemption code",
       "SUBMIT": "Redeem",
       "SUCCESS": "{amount} added to your balance"
+    },
+    "PARTNER": {
+      "SELECT": "Choose whether you need an invoice now; it cannot be added later",
+      "WITHOUT": "No invoice (cannot be added after ordering)",
+      "WITH": "Invoice required (+{percent}% by default)",
+      "RULE": "Invoices add {percent}%; verified businesses pay no fee for a single top-up of {threshold} or more",
+      "WAIVED": "Verified business: {percent}% fee waived from {threshold}",
+      "FEE": "Includes {percent}% invoice service fee",
+      "TOTAL": "Estimated payment {amount}",
+      "CONFIGURING": "This partner payment channel is being configured. Use a card or contact us for a business bank transfer."
     }
   },
   "FORM": {

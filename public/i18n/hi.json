@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "हर {period} {refill} क्रेडिट, महीने में कुल {credit}{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "कोई रोलओवर नहीं",
       "RULE_OVERFLOW": "अधिक उपयोग बैलेंस से",
-      "RULE_FAILED_FREE": "विफल कॉल पर $0"
+      "RULE_FAILED_FREE": "विफल कॉल पर $0",
+      "BEST_VALUE": "सबसे किफ़ायती",
+      "MULTIPLIER": "भुगतान राशि का {mult} गुना API क्रेडिट",
+      "ALL_MODELS": "सभी मॉडलों के लिए क्रेडिट"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {हर दिन रिफ़िल} weekly {हर हफ़्ते रिफ़िल} monthly {हर महीने रिफ़िल} other {नियमित रिफ़िल}} · कोई रोलओवर नहीं",
       "SUB_CTA": "प्लान की तुलना करें",
       "PAYG_PREVIEW_CTA": "राशियाँ देखें"
+    },
+    "BRIDGE": {
+      "TITLE": "अक्सर उपयोग करते हैं? सदस्यता से हर महीने अधिक क्रेडिट पाएँ।",
+      "DESCRIPTION": "उपयोग के अनुसार भुगतान से शुरू करें और उपयोग स्थिर होने पर अधिक मासिक क्रेडिट के लिए सदस्यता लें।"
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "सहेजें",
       "CUSTOM_AMOUNT": "कस्टम राशि",
       "PAY": "भुगतान करें",
-      "DIGISTORE_VAT": "जहाँ लागू हो, Digistore24 भुगतान के समय VAT जोड़ता है।"
+      "DIGISTORE_VAT": "जहाँ लागू हो, Digistore24 भुगतान के समय VAT जोड़ता है।",
+      "BONUS_SUMMARY": "{percent}% अतिरिक्त API क्रेडिट"
     },
     "PORTAL": {
       "MANAGE": "Billing प्रबंधित करें",
@@ -4341,10 +4349,14 @@
     "USED_OF": "में से उपयोग किया गया",
     "PAYMENT_METHOD": {
       "LABEL": "भुगतान विधि",
-      "CARD": "कार्ड / Google & Apple Pay / Alipay",
+      "CARD": "कार्ड / Google & Apple Pay",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / अन्य कार्ड",
-      "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)"
+      "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)",
+      "ALIPAY": "अलीपे",
+      "WECHAT": "वीचैट पे",
+      "PARTNER_NOTICE": "साझेदार अलीपे और वीचैट भुगतान के लिए इंटरफ़ेस की भाषा चीनी होनी चाहिए।",
+      "SWITCH_ZH": "सरलीकृत चीनी में बदलें"
     },
     "TRANSACTIONS": {
       "DATE": "तारीख",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "अपना गिफ्ट कार्ड या रिडेम्पशन कोड दर्ज करें",
       "SUBMIT": "रिडीम करें",
       "SUCCESS": "आपके बैलेंस में {amount} जोड़े गए"
+    },
+    "PARTNER": {
+      "SELECT": "चालान अभी चुनें; ऑर्डर के बाद जोड़ा नहीं जा सकता",
+      "WITHOUT": "चालान नहीं चाहिए (ऑर्डर के बाद नहीं जोड़ सकते)",
+      "WITH": "चालान चाहिए (सामान्यतः {percent}% अतिरिक्त)",
+      "RULE": "चालान पर {percent}% अतिरिक्त; सत्यापित व्यवसाय के एक बार में {threshold} या अधिक रिचार्ज पर छूट",
+      "WAIVED": "सत्यापित व्यवसाय: {threshold} से {percent}% शुल्क माफ़",
+      "FEE": "{percent}% चालान सेवा शुल्क शामिल",
+      "TOTAL": "अनुमानित भुगतान {amount}",
+      "CONFIGURING": "यह साझेदार भुगतान माध्यम तैयार हो रहा है। कार्ड का उपयोग करें या व्यावसायिक बैंक हस्तांतरण के लिए संपर्क करें।"
     }
   },
   "FORM": {

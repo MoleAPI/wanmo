@@ -1847,7 +1847,10 @@
       "CREDIT_SENTENCE": "{refill} de crédito cada {period}, {credit} al mes{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Sin acumulación",
       "RULE_OVERFLOW": "El exceso va al saldo",
-      "RULE_FAILED_FREE": "$0 en llamadas fallidas"
+      "RULE_FAILED_FREE": "$0 en llamadas fallidas",
+      "BEST_VALUE": "Mejor relación calidad-precio",
+      "MULTIPLIER": "Crédito API por {mult} veces tu pago",
+      "ALL_MODELS": "Crédito válido para todos los modelos"
     },
     "META": {
       "TITLE": "{appName} Pricing: Plans, Credit Packs & Billing",
@@ -1951,6 +1954,10 @@
       "SUB_RULE": "{period, select, daily {Se recarga cada día} weekly {Se recarga cada semana} monthly {Se recarga cada mes} other {Se recarga periódicamente}} · Sin acumulación",
       "SUB_CTA": "Comparar planes",
       "PAYG_PREVIEW_CTA": "Ver importes"
+    },
+    "BRIDGE": {
+      "TITLE": "¿Lo usas a menudo? Obtén más crédito mensual con una suscripción.",
+      "DESCRIPTION": "Empieza con pago por uso y suscríbete para obtener más crédito mensual cuando tu consumo se estabilice."
     }
   },
   "DOCS_INDEX": {
@@ -4324,7 +4331,8 @@
       "SAVE": "Guardar",
       "CUSTOM_AMOUNT": "Importe personalizado",
       "PAY": "Pagar",
-      "DIGISTORE_VAT": "Digistore24 añade el IVA al pagar cuando corresponde."
+      "DIGISTORE_VAT": "Digistore24 añade el IVA al pagar cuando corresponde.",
+      "BONUS_SUMMARY": "{percent}% de crédito API adicional"
     },
     "PORTAL": {
       "MANAGE": "Gestionar facturación",
@@ -4341,10 +4349,14 @@
     "USED_OF": "usado de",
     "PAYMENT_METHOD": {
       "LABEL": "Método de pago",
-      "CARD": "Tarjeta / Google & Apple Pay / Alipay",
+      "CARD": "Tarjetas / Google & Apple Pay",
       "CRYPTO": "Cripto",
       "PAYPAL": "PayPal / otras tarjetas",
-      "DIGISTORE": "Digistore24 (tarjeta, PayPal y más)"
+      "DIGISTORE": "Digistore24 (tarjeta, PayPal y más)",
+      "ALIPAY": "Alipay",
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Los pagos de socios con Alipay y WeChat requieren la interfaz en chino.",
+      "SWITCH_ZH": "Cambiar a chino simplificado"
     },
     "TRANSACTIONS": {
       "DATE": "Fecha",
@@ -4385,6 +4397,16 @@
       "PLACEHOLDER": "Introduce tu tarjeta de regalo o código de canje",
       "SUBMIT": "Canjear",
       "SUCCESS": "Se añadieron {amount} a tu saldo"
+    },
+    "PARTNER": {
+      "SELECT": "Elige ahora si necesitas factura; no se puede añadir después",
+      "WITHOUT": "Sin factura (no se puede añadir tras el pedido)",
+      "WITH": "Con factura (+{percent}% por defecto)",
+      "RULE": "La factura añade un {percent}%; sin recargo para empresas verificadas desde {threshold} por recarga",
+      "WAIVED": "Empresa verificada: exención del {percent}% desde {threshold}",
+      "FEE": "Incluye un {percent}% de servicio de facturación",
+      "TOTAL": "Pago estimado {amount}",
+      "CONFIGURING": "Este canal de pago del socio se está configurando. Usa una tarjeta o contáctanos para una transferencia empresarial."
     }
   },
   "FORM": {
