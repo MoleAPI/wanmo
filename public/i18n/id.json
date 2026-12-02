@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Gambar",
-        "COPY_PROMPT": "Salin perintah",
-        "SIMILAR": "Ide lain untuk adegan ini",
-        "REFERENCE_NOTE": "Gambar referensi ini dibuat oleh model gambar, bukan keluaran video."
-      },
       "SPLIT": "Bagi",
       "SEND": "Kirim ke ruang kerja",
       "RESIZE": "Ubah ukuran ruang kerja",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "Tidak ada model teks cepat dengan harga yang tercantum.",
       "FAILED": "Gagal memperluas. Coba lagi.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Gambar",
+      "COPY_PROMPT": "Salin perintah",
+      "SIMILAR": "Ide lain untuk adegan ini",
+      "REFERENCE_NOTE": "Gambar referensi ini dibuat oleh model gambar, bukan keluaran video."
     }
   },
   "SKILLS": {

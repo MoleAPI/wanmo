@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Hình ảnh",
-        "COPY_PROMPT": "Sao chép câu lệnh",
-        "SIMILAR": "Ý tưởng khác cùng bối cảnh",
-        "REFERENCE_NOTE": "Ảnh tĩnh tham khảo này do mô hình hình ảnh tạo ra, không phải kết quả video."
-      },
       "SPLIT": "Chia đôi",
       "SEND": "Gửi đến không gian làm việc",
       "RESIZE": "Đổi kích thước không gian làm việc",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "Không có mô hình văn bản nhanh với giá niêm yết.",
       "FAILED": "Không thể mở rộng. Vui lòng thử lại.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Hình ảnh",
+      "COPY_PROMPT": "Sao chép câu lệnh",
+      "SIMILAR": "Ý tưởng khác cùng bối cảnh",
+      "REFERENCE_NOTE": "Ảnh tĩnh tham khảo này do mô hình hình ảnh tạo ra, không phải kết quả video."
     }
   },
   "SKILLS": {

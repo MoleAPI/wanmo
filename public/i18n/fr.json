@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Images",
-        "COPY_PROMPT": "Copier le prompt",
-        "SIMILAR": "Autres idées pour cette scène",
-        "REFERENCE_NOTE": "Cette image de référence générée par un modèle d’image n’est pas une sortie vidéo."
-      },
       "SPLIT": "Partager",
       "SEND": "Envoyer vers l’espace de travail",
       "RESIZE": "Redimensionner l’espace de travail",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "Aucun modèle de texte rapide avec un tarif connu n’est disponible.",
       "FAILED": "Échec du développement. Réessayez.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Images",
+      "COPY_PROMPT": "Copier le prompt",
+      "SIMILAR": "Autres idées pour cette scène",
+      "REFERENCE_NOTE": "Cette image de référence générée par un modèle d’image n’est pas une sortie vidéo."
     }
   },
   "SKILLS": {

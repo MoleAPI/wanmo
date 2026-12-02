@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Görseller",
-        "COPY_PROMPT": "İstemi kopyala",
-        "SIMILAR": "Bu sahneden başka fikirler",
-        "REFERENCE_NOTE": "Bu referans görsel bir görsel modeliyle oluşturulmuştur; video çıktısı değildir."
-      },
       "SPLIT": "Böl",
       "SEND": "Çalışma alanına gönder",
       "RESIZE": "Çalışma alanını yeniden boyutlandır",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "Fiyatı belli olan hızlı bir metin modeli yok.",
       "FAILED": "Genişletilemedi. Yeniden deneyin.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Görseller",
+      "COPY_PROMPT": "İstemi kopyala",
+      "SIMILAR": "Bu sahneden başka fikirler",
+      "REFERENCE_NOTE": "Bu referans görsel bir görsel modeliyle oluşturulmuştur; video çıktısı değildir."
     }
   },
   "SKILLS": {

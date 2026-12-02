@@ -43,6 +43,7 @@ import en from "../../../../../public/i18n/en.json";
 import zh from "../../../../../public/i18n/zh-CN.json";
 import { studioFaqItems } from "./landing-copy";
 import { DemoGallery } from "./demo-gallery";
+import { LivePrice } from "./studio-shared";
 import { StudioLanding } from "./studio-landing";
 import { StudioWorkspace, type StudioPreset } from "./studio-workspace";
 
@@ -370,10 +371,10 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     }
   });
 
-  test("every demo's Recreate link is in the HTML: 12 image, 6 video", () => {
+  test("every demo's Recreate link is in the HTML: 20 image, 6 video", () => {
     for (const page of PAGES) {
       const demos = demosFor(page.mediaType);
-      expect(demos).toHaveLength(page.mediaType === "image" ? 12 : 6);
+      expect(demos).toHaveLength(page.mediaType === "image" ? 20 : 6);
       const hrefs = hrefsOf(page.html);
       for (const entry of demos)
         expect(hrefs).toContain(
@@ -418,15 +419,22 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
       expect(sources).toHaveLength(count);
       for (const tag of images) {
         const src = /src="([^"]+)"/.exec(tag)?.[1] ?? "";
-        expect(src).toMatch(/^\/images\/models\/[a-z0-9.-]+\.webp$/);
+        expect(src).toMatch(
+          /^\/images\/studio-demos\/[a-z0-9-]+\/poster\.webp$/,
+        );
         expect(existsSync(join(ROOT, "public", src))).toBe(true);
-        expect(tag).toContain('width="480"');
-        expect(tag).toContain('height="270"');
+        const entry = demosFor(page.mediaType).find((demo) =>
+          src.includes(demo.id),
+        )!;
+        expect(tag).toContain(`width="${entry.width}"`);
+        expect(tag).toContain(`height="${entry.height}"`);
         expect(/alt="[^"]+"/.test(tag)).toBe(true);
       }
       for (const tag of sources) {
         const src = /srcSet="([^"]+)"/.exec(tag)?.[1] ?? "";
-        expect(src).toMatch(/^\/images\/models\/[a-z0-9.-]+\.avif$/);
+        expect(src).toMatch(
+          /^\/images\/studio-demos\/[a-z0-9-]+\/poster\.avif$/,
+        );
         expect(existsSync(join(ROOT, "public", src))).toBe(true);
         expect(tag).toContain('type="image/avif"');
       }
@@ -455,19 +463,21 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     }
   });
 
-  test("local cover art is labelled as a model cover, not as a result", () => {
+  test("local images describe the samples and only videos carry a reference badge", () => {
     for (const page of PAGES) {
       const copy = MESSAGES[page.locale].STUDIO;
       const text = plain(page.html);
-      expect(text).toContain(copy.COMMON.COVER_BADGE);
+      if (page.mediaType === "video")
+        expect(text).toContain(copy.COMMON.COVER_BADGE);
+      else
+        expect(page.html).not.toContain(`>${copy.COMMON.COVER_BADGE}</span>`);
       expect(text).toContain(copy.LANDING.GALLERY_NOTE_LOCAL);
       expect(text).not.toContain(copy.LANDING.GALLERY_NOTE_CDN);
       const alts = [...page.html.matchAll(/<img\b[^>]*alt="([^"]+)"/g)].map(
         (m) => m[1],
       );
       for (const entry of demosFor(page.mediaType)) {
-        expect(alts).not.toContain(entry.alt[page.locale]);
-        expect(alts.some((alt) => alt.includes(entry.modelId))).toBe(true);
+        expect(alts).toContain(entry.alt[page.locale]);
       }
     }
   });
@@ -494,16 +504,16 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     expect(plain(PAGES[1].html)).toContain("社媒短视频");
   });
 
-  test("a card is three text lines: title, model, pills and price", () => {
+  test("image cards keep titles and links in the hover layer without prompt paragraphs", () => {
     const html = PAGES[0].html;
     const card = /<article[^>]*>.*?<\/article>/s.exec(html)?.[0] ?? "";
     expect(card.match(/<h3/g)).toHaveLength(1);
-    expect(card.match(/<p\b/g)).toHaveLength(1);
+    expect(card.match(/<p\b/g)).toBeNull();
     const text = plain(card);
     expect(text).toContain("Sneaker on white");
     expect(text).toContain("gpt-image-2");
-    expect(text).toContain("1:1");
-    expect(text).toContain("1024px");
+    expect(card).toContain("group-hover:opacity-100");
+    expect(card).toContain("group-focus-within:opacity-100");
     expect(text).not.toContain(STUDIO_DEMOS[0].prompt.en.slice(0, 20));
   });
 
@@ -522,7 +532,15 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
   test("an unlisted or unpriced model gets words, never $0", () => {
     const text = plain(PAGES[0].html);
     expect(text).toContain("Not in the catalog now");
-    expect(text).toContain("Calculated at billing");
+    expect(
+      plain(
+        render(
+          <LivePrice modelId={UNPRICED_IMAGE.model_name} />,
+          stateOf(CATALOG),
+          "en",
+        ),
+      ),
+    ).toContain("Calculated at billing");
     for (const page of PAGES) {
       expect(plain(page.html)).not.toMatch(/\$0(\.0+)?(\s|$|\/)/);
       const prices = [
@@ -632,12 +650,12 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
 
   test("a configured CDN swaps the posters and still requests no video", () => {
     const previous = process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN;
-    process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN = "https://media.wanmo.ai/";
+    process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN = "https://media.example.com/";
     try {
       const html = landing("video", "en");
       const first = demosFor("video")[0];
       expect(html).toContain(
-        `src="https://media.wanmo.ai/studio/demos/${first.id}/v1/poster.webp"`,
+        `src="https://media.example.com/studio/demos/${first.id}/v1/poster.webp"`,
       );
       expect(html).toContain(`alt="${first.alt.en}"`);
       expect(html).not.toContain("<video");
@@ -645,7 +663,7 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
       const text = plain(html);
       expect(text).toContain(en.STUDIO.LANDING.GALLERY_NOTE_CDN);
       expect(text).not.toContain(en.STUDIO.COMMON.COVER_BADGE);
-      expect(html).toContain('aria-label="Play preview: Unboxing clip"');
+      expect(html).toContain('aria-label="Unboxing clip"');
     } finally {
       if (previous === undefined)
         delete process.env.NEXT_PUBLIC_DEMO_CDN_ORIGIN;
@@ -737,7 +755,7 @@ describe("/create (server render)", () => {
     expect(text).toContain("Inspiration");
     expect(html).not.toContain("<select");
     expect(html).not.toContain("/images/models/");
-    expect(text).toContain("Use prompt only");
+    expect(html).toContain("/images/studio-demos/");
     expect(text).toContain("My favorites");
     const zhHtml = workspace(
       { kind: "template", templateId: entry.id, stale: false },
@@ -1104,7 +1122,7 @@ describe("SEO: metadata, JSON-LD, registry", () => {
 });
 
 describe("workspace template safety", () => {
-  test("local workspaces use prompt cards and disable unlisted settings", () => {
+  test("local workspaces display generated posters and disable unlisted settings", () => {
     const html = render(
       <DemoGallery
         mediaType="image"
@@ -1117,14 +1135,13 @@ describe("workspace template safety", () => {
       "en",
     );
     expect(html).not.toContain("/images/models/");
-    expect(plain(html)).toContain("Use prompt only");
+    expect(html).toContain("/images/studio-demos/");
     const unavailable = html
       .split("<article")
-      .find((part) => part.includes("doubao-seedream"))!;
+      .find((part) => part.includes("gemini-3.1-flash-lite-image"))!;
     expect(unavailable).toMatch(/<button[^>]*disabled/);
-    expect(unavailable).toMatch(
-      /<button(?![^>]*disabled)[^>]*>Use prompt only/,
-    );
+    expect(unavailable).toContain("Copy prompt");
+    expect(unavailable).toContain('aria-haspopup="dialog"');
     expect(html).not.toContain("veo-");
   });
   test("video templates only and no duplicate shell controls in a split", () => {

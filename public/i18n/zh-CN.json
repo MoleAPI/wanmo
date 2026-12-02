@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "图片",
-        "COPY_PROMPT": "复制提示词",
-        "SIMILAR": "同场景相似灵感",
-        "REFERENCE_NOTE": "此图由图像模型生成，仅作参考静帧，不是视频输出。"
-      },
       "SPLIT": "分屏",
       "SEND": "发送到工作台",
       "RESIZE": "调整工作台大小",
@@ -8210,7 +8204,7 @@
       "PRICE_LOADING": "读取价格中",
       "PRICE_FREE": "免费",
       "PRICE_TOKENS": "输入 {input} / 输出 {output}",
-      "NOT_LISTED": "目录暂未上架",
+      "NOT_LISTED": "模型暂未上架",
       "CATALOG_UNAVAILABLE": "模型目录暂时读取不到，请稍后再试。",
       "COVER_BADGE": "参考静帧",
       "ALL_SCENES": "全部",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "暂无可用且价格明确的快速文本模型。",
       "FAILED": "扩写失败，请重试。",
       "SEPARATOR": "，"
+    },
+    "GALLERY": {
+      "IMAGES": "图片",
+      "COPY_PROMPT": "复制提示词",
+      "SIMILAR": "同场景相似灵感",
+      "REFERENCE_NOTE": "此图由图像模型生成，仅作参考静帧，不是视频输出。"
     }
   },
   "SKILLS": {

@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Images",
-        "COPY_PROMPT": "Copy prompt",
-        "SIMILAR": "More from this scene",
-        "REFERENCE_NOTE": "This image-generated reference still is not video output."
-      },
       "SPLIT": "Split",
       "SEND": "Send to workspace",
       "RESIZE": "Resize workspace",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "No fast text model is available with a listed price.",
       "FAILED": "Could not expand. Please try again.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Images",
+      "COPY_PROMPT": "Copy prompt",
+      "SIMILAR": "More from this scene",
+      "REFERENCE_NOTE": "This image-generated reference still is not video output."
     }
   },
   "SKILLS": {

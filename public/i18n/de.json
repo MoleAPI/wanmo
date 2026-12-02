@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Bilder",
-        "COPY_PROMPT": "Prompt kopieren",
-        "SIMILAR": "Weitere Ideen für diese Szene",
-        "REFERENCE_NOTE": "Dieses mit einem Bildmodell erzeugte Referenzbild ist keine Videoausgabe."
-      },
       "SPLIT": "Teilen",
       "SEND": "An Arbeitsbereich senden",
       "RESIZE": "Größe des Arbeitsbereichs ändern",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "Kein schnelles Textmodell mit bekanntem Preis verfügbar.",
       "FAILED": "Erweiterung fehlgeschlagen. Bitte erneut versuchen.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Bilder",
+      "COPY_PROMPT": "Prompt kopieren",
+      "SIMILAR": "Weitere Ideen für diese Szene",
+      "REFERENCE_NOTE": "Dieses mit einem Bildmodell erzeugte Referenzbild ist keine Videoausgabe."
     }
   },
   "SKILLS": {

@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "圖片",
-        "COPY_PROMPT": "複製提示詞",
-        "SIMILAR": "同場景相似靈感",
-        "REFERENCE_NOTE": "此圖由圖像模型生成，僅作參考靜幀，並非影片輸出。"
-      },
       "SPLIT": "分割",
       "SEND": "傳送至工作台",
       "RESIZE": "調整工作台大小",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "暫無可用且價格明確的快速文字模型。",
       "FAILED": "擴寫失敗，請重試。",
       "SEPARATOR": "，"
+    },
+    "GALLERY": {
+      "IMAGES": "圖片",
+      "COPY_PROMPT": "複製提示詞",
+      "SIMILAR": "同場景相似靈感",
+      "REFERENCE_NOTE": "此圖由圖像模型生成，僅作參考靜幀，並非影片輸出。"
     }
   },
   "SKILLS": {

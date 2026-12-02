@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "이미지",
-        "COPY_PROMPT": "프롬프트 복사",
-        "SIMILAR": "같은 장면의 다른 영감",
-        "REFERENCE_NOTE": "이미지 모델로 생성한 참고 정지 이미지이며 동영상 출력이 아닙니다."
-      },
       "SPLIT": "분할",
       "SEND": "작업 공간으로 보내기",
       "RESIZE": "작업 공간 크기 조절",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "가격이 명시된 빠른 텍스트 모델이 없습니다.",
       "FAILED": "확장하지 못했습니다. 다시 시도하세요.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "이미지",
+      "COPY_PROMPT": "프롬프트 복사",
+      "SIMILAR": "같은 장면의 다른 영감",
+      "REFERENCE_NOTE": "이미지 모델로 생성한 참고 정지 이미지이며 동영상 출력이 아닙니다."
     }
   },
   "SKILLS": {

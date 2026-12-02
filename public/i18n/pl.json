@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Obrazy",
-        "COPY_PROMPT": "Kopiuj polecenie",
-        "SIMILAR": "Więcej pomysłów z tej sceny",
-        "REFERENCE_NOTE": "Ten obraz referencyjny wygenerowano modelem obrazów. Nie jest wynikiem generowania filmu."
-      },
       "SPLIT": "Podziel",
       "SEND": "Wyślij do obszaru roboczego",
       "RESIZE": "Zmień rozmiar obszaru roboczego",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "Brak szybkiego modelu tekstowego z podaną ceną.",
       "FAILED": "Nie udało się rozwinąć. Spróbuj ponownie.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Obrazy",
+      "COPY_PROMPT": "Kopiuj polecenie",
+      "SIMILAR": "Więcej pomysłów z tej sceny",
+      "REFERENCE_NOTE": "Ten obraz referencyjny wygenerowano modelem obrazów. Nie jest wynikiem generowania filmu."
     }
   },
   "SKILLS": {

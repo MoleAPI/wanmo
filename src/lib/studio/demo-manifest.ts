@@ -134,33 +134,6 @@ function demo(input: DemoInput): StudioDemo {
 
 const IMAGE_DEMOS: readonly StudioDemo[] = [
   demo({
-    id: "img-portrait-film-street",
-    version: 1,
-    mediaType: "image",
-    scene: "portrait",
-    title: {
-      en: "Rainy neon street portrait",
-      "zh-CN": "雨夜霓虹街头写真",
-    },
-    alt: {
-      en: "A woman holding a transparent umbrella outside a neon-lit shop at night",
-      "zh-CN": "夜晚霓虹店铺前，一位女子撑着透明雨伞",
-    },
-    prompt: {
-      en: "Film portrait of a woman in a beige coat holding a transparent umbrella outside a neon-lit convenience shop at night, wet pavement, green and pink reflections, natural grain",
-      "zh-CN":
-        "米色风衣女子撑透明雨伞站在夜间霓虹便利店前，湿润路面，绿色与粉色倒影，自然胶片颗粒",
-    },
-    mode: "text-to-image",
-    params: {
-      aspectRatio: "3:4",
-      resolution: "1024px",
-    },
-    modelId: "gemini-3-pro-image",
-    width: 600,
-    height: 800,
-  }),
-  demo({
     id: "img-ecom-sneaker",
     version: 1,
     mediaType: "image",
@@ -186,6 +159,33 @@ const IMAGE_DEMOS: readonly StudioDemo[] = [
     },
     width: 640,
     height: 640,
+  }),
+  demo({
+    id: "img-portrait-film-street",
+    version: 1,
+    mediaType: "image",
+    scene: "portrait",
+    title: {
+      en: "Rainy neon street portrait",
+      "zh-CN": "雨夜霓虹街头写真",
+    },
+    alt: {
+      en: "A woman holding a transparent umbrella outside a neon-lit shop at night",
+      "zh-CN": "夜晚霓虹店铺前，一位女子撑着透明雨伞",
+    },
+    prompt: {
+      en: "Film portrait of a woman in a beige coat holding a transparent umbrella outside a neon-lit convenience shop at night, wet pavement, green and pink reflections, natural grain",
+      "zh-CN":
+        "米色风衣女子撑透明雨伞站在夜间霓虹便利店前，湿润路面，绿色与粉色倒影，自然胶片颗粒",
+    },
+    mode: "text-to-image",
+    params: {
+      aspectRatio: "3:4",
+      resolution: "1024px",
+    },
+    modelId: "gemini-3-pro-image",
+    width: 600,
+    height: 800,
   }),
   demo({
     id: "img-poster-type",
@@ -377,33 +377,6 @@ const IMAGE_DEMOS: readonly StudioDemo[] = [
     height: 450,
   }),
   demo({
-    id: "img-poster-collage-zine",
-    version: 1,
-    mediaType: "image",
-    scene: "poster",
-    title: {
-      en: "Weekend archive collage",
-      "zh-CN": "周末档案拼贴",
-    },
-    alt: {
-      en: "A paper collage of iced coffee, headphones, a record and botanical scraps beneath WEEKEND ARCHIVE",
-      "zh-CN": "WEEKEND ARCHIVE 标题下，冰咖啡、耳机、唱片与植物纸片组成的拼贴",
-    },
-    prompt: {
-      en: 'Vintage paper zine collage, headline "WEEKEND ARCHIVE", instant photos of iced coffee and headphones, a vinyl record, fern cutouts, handwritten scraps, cream and forest green palette',
-      "zh-CN":
-        "复古纸质手账拼贴，标题“WEEKEND ARCHIVE”，冰咖啡与耳机的拍立得照片、黑胶唱片、蕨叶剪纸和手写纸片，奶油白与森林绿配色",
-    },
-    mode: "text-to-image",
-    params: {
-      aspectRatio: "3:4",
-      resolution: "1024px",
-    },
-    modelId: "gemini-nano-banana-2.1",
-    width: 600,
-    height: 800,
-  }),
-  demo({
     id: "img-ecom-scene-swap",
     version: 1,
     mediaType: "image",
@@ -429,6 +402,33 @@ const IMAGE_DEMOS: readonly StudioDemo[] = [
     },
     width: 640,
     height: 640,
+  }),
+  demo({
+    id: "img-poster-collage-zine",
+    version: 1,
+    mediaType: "image",
+    scene: "poster",
+    title: {
+      en: "Weekend archive collage",
+      "zh-CN": "周末档案拼贴",
+    },
+    alt: {
+      en: "A paper collage of iced coffee, headphones, a record and botanical scraps beneath WEEKEND ARCHIVE",
+      "zh-CN": "WEEKEND ARCHIVE 标题下，冰咖啡、耳机、唱片与植物纸片组成的拼贴",
+    },
+    prompt: {
+      en: 'Vintage paper zine collage, headline "WEEKEND ARCHIVE", instant photos of iced coffee and headphones, a vinyl record, fern cutouts, handwritten scraps, cream and forest green palette',
+      "zh-CN":
+        "复古纸质手账拼贴，标题“WEEKEND ARCHIVE”，冰咖啡与耳机的拍立得照片、黑胶唱片、蕨叶剪纸和手写纸片，奶油白与森林绿配色",
+    },
+    mode: "text-to-image",
+    params: {
+      aspectRatio: "3:4",
+      resolution: "1024px",
+    },
+    modelId: "gemini-nano-banana-2.1",
+    width: 600,
+    height: 800,
   }),
   demo({
     id: "img-ui-mobile",

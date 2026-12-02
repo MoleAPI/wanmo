@@ -4596,12 +4596,6 @@
   },
   "CHAT": {
     "STUDIO": {
-      "GALLERY": {
-        "IMAGES": "Immagini",
-        "COPY_PROMPT": "Copia istruzione",
-        "SIMILAR": "Altre idee per questa scena",
-        "REFERENCE_NOTE": "Questa immagine di riferimento generata da un modello di immagini non è un risultato video."
-      },
       "SPLIT": "Dividi",
       "SEND": "Invia all’area di lavoro",
       "RESIZE": "Ridimensiona area di lavoro",
@@ -8416,6 +8410,12 @@
       "NO_MODEL": "Nessun modello di testo rapido con prezzo noto disponibile.",
       "FAILED": "Espansione non riuscita. Riprova.",
       "SEPARATOR": ", "
+    },
+    "GALLERY": {
+      "IMAGES": "Immagini",
+      "COPY_PROMPT": "Copia istruzione",
+      "SIMILAR": "Altre idee per questa scena",
+      "REFERENCE_NOTE": "Questa immagine di riferimento generata da un modello di immagini non è un risultato video."
     }
   },
   "SKILLS": {
