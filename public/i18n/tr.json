@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Metin stüdyosu",
       "P_TEXT_STUDIO": "Varsayılan istem şablonunu düzenleyin, model seçin ve çalıştırın. Tamamlanan sonuçlar bu tarayıcının yerel geçmişine kaydedilir; kopyalanabilir veya yeniden kullanılabilir.",
       "H_FIRST_USE": "İlk kullanım kılavuzları",
-      "P_FIRST_USE": "Sohbet, Görsel, Video, Metin, Modeller ve Fiyatlar kısa bir kılavuz ve belge bağlantısı içerir. Anladım veya kapatma düğmesi ilgili kılavuzu gizler. Bu seçim her görünüm için bu tarayıcıda ayrı kaydedilir."
+      "P_FIRST_USE": "Her görünümde adım adım tur bulunur. Koyu bir katman geçerli denetimi vurgular. Geri ve İleri ile geçiş yapın, sonunda Bitir seçeneğine basın. Atla, kapatma düğmesi, kılavuz bağlantısı veya Esc turu kapatır. Tercihiniz bu tarayıcıda her görünüm için ayrı kaydedilir."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Ad, açıklama, kişilik, senaryo ve ilk mesaj alanlarına sahip karakter düzenleyici",

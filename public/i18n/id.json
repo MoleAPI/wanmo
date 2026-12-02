@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Studio teks",
       "P_TEXT_STUDIO": "Edit templat instruksi bawaan, pilih model, lalu jalankan. Hasil yang selesai disimpan dalam riwayat lokal browser ini dan dapat disalin atau digunakan kembali.",
       "H_FIRST_USE": "Panduan penggunaan pertama",
-      "P_FIRST_USE": "Obrolan, Gambar, Video, Teks, Model, dan Harga memiliki panduan singkat dengan tautan dokumentasi. Mengerti atau tombol tutup menyembunyikan panduan itu. Pilihan disimpan terpisah untuk setiap tampilan di browser ini."
+      "P_FIRST_USE": "Setiap tampilan memiliki tur bertahap. Lapisan gelap menyorot kontrol saat ini. Gunakan Kembali dan Lanjut, lalu Selesai pada akhir tur. Lewati, tombol tutup, tautan panduan, atau Esc juga menutup tur. Pilihan disimpan terpisah untuk setiap tampilan di browser ini."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Editor karakter dengan kolom nama, deskripsi, kepribadian, skenario, dan pesan pertama",

@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Text studio",
       "P_TEXT_STUDIO": "The Text view starts with prompt templates. Edit a template, select a model and run it. Completed results are saved in local history on this browser and can be copied or reused.",
       "H_FIRST_USE": "First-use guides",
-      "P_FIRST_USE": "Chat, Image, Video, Text, Models and Pricing each show a short guide with a documentation link. Got it and the close button dismiss that guide. Dismissal is saved separately for each view in this browser."
+      "P_FIRST_USE": "Chat, Image, Video, Text, Models and Pricing each offer a step-by-step spotlight tour. A dim overlay highlights the current control. Use Back and Next, then Finish at the end. Skip, the close button, the guide link or Esc closes the tour and saves that choice separately for each view in this browser."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Character editor with fields for name, description, personality, scenario, and first message",

@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Textstudio",
       "P_TEXT_STUDIO": "Bearbeiten Sie eine der vorgegebenen Promptvorlagen, wählen Sie ein Modell und starten Sie den Lauf. Fertige Ergebnisse werden im lokalen Verlauf dieses Browsers gespeichert und lassen sich kopieren oder wiederverwenden.",
       "H_FIRST_USE": "Hinweise beim ersten Besuch",
-      "P_FIRST_USE": "Chat, Bild, Video, Text, Modelle und Preise bieten kurze Hinweise mit einem Link zur Dokumentation. Verstanden oder die Schließen-Schaltfläche blendet den jeweiligen Hinweis aus. Dies wird pro Ansicht in diesem Browser gespeichert."
+      "P_FIRST_USE": "Jede Ansicht bietet eine schrittweise Einführung mit hervorgehobenen Bedienelementen vor dunklem Hintergrund. Mit Zurück und Weiter wechselst du die Schritte, mit Fertig beendest du die Einführung. Überspringen, Schließen, der Anleitungslink oder Esc schließen sie ebenfalls. Diese Wahl wird je Ansicht in diesem Browser gespeichert."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Charakter-Editor mit Feldern für Name, Beschreibung, Persönlichkeit, Szenario und erste Nachricht",

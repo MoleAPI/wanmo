@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Studio de texte",
       "P_TEXT_STUDIO": "Modifiez un modèle de consigne, choisissez un modèle et lancez-le. Les résultats terminés sont enregistrés dans l’historique local de ce navigateur et peuvent être copiés ou réutilisés.",
       "H_FIRST_USE": "Guides de première utilisation",
-      "P_FIRST_USE": "Discussion, Image, Vidéo, Texte, Modèles et Tarifs disposent chacun d’un guide court avec un lien vers la documentation. Compris ou le bouton de fermeture masque ce guide. Ce choix est enregistré séparément pour chaque vue dans ce navigateur."
+      "P_FIRST_USE": "Chaque vue propose une visite guidée par étapes. Un voile sombre met en lumière la commande actuelle. Utilisez Précédent et Suivant, puis Terminer à la fin. Passer, le bouton de fermeture, le lien du guide ou Esc ferment aussi la visite. Ce choix est mémorisé séparément pour chaque vue dans ce navigateur."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Éditeur de personnage avec les champs nom, description, personnalité, scénario et premier message",

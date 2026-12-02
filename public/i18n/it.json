@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Studio di testo",
       "P_TEXT_STUDIO": "Modifica un modello di prompt predefinito, scegli un modello e avvia l’esecuzione. I risultati completati vengono salvati nella cronologia locale del browser e possono essere copiati o riutilizzati.",
       "H_FIRST_USE": "Guide al primo utilizzo",
-      "P_FIRST_USE": "Chat, Immagine, Video, Testo, Modelli e Prezzi mostrano una guida breve con un collegamento alla documentazione. Ho capito o il pulsante di chiusura nasconde la guida. La scelta viene salvata separatamente per ogni vista in questo browser."
+      "P_FIRST_USE": "Ogni vista offre una guida a passaggi. Uno sfondo scuro evidenzia il controllo attuale. Usa Indietro e Avanti, poi Fine all’ultimo passaggio. Salta, il pulsante di chiusura, il collegamento alla guida o Esc chiudono la guida. La scelta viene salvata separatamente per ogni vista in questo browser."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Editor dei personaggi con i campi nome, descrizione, personalità, scenario e primo messaggio",

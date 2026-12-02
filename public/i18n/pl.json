@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Studio tekstowe",
       "P_TEXT_STUDIO": "Edytuj domyślny szablon polecenia, wybierz model i uruchom. Gotowe wyniki są zapisywane w lokalnej historii tej przeglądarki i można je kopiować lub wykorzystywać ponownie.",
       "H_FIRST_USE": "Wskazówki na początek",
-      "P_FIRST_USE": "Czat, Obraz, Wideo, Tekst, Modele i Cennik mają krótkie wskazówki z odnośnikiem do dokumentacji. Rozumiem lub przycisk zamknięcia ukrywa daną wskazówkę. Wybór jest zapisywany osobno dla każdej sekcji w tej przeglądarce."
+      "P_FIRST_USE": "Każdy widok ma przewodnik krok po kroku. Ciemna nakładka wyróżnia bieżący element. Użyj Wstecz i Dalej, a na końcu Zakończ. Pomiń, przycisk zamknięcia, link do poradnika lub Esc również zamykają przewodnik. Wybór jest zapisywany osobno dla każdego widoku w tej przeglądarce."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Edytor postaci z polami nazwy, opisu, osobowości, scenariusza i pierwszej wiadomości",

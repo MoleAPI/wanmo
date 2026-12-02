@@ -126,9 +126,11 @@ test("all 18 locales have exactly the live tour keys, translated text and valid 
   expect(Object.keys(en).sort()).toEqual(keys.sort());
   for (const file of files) {
     const locale = file.replace(".json", "");
-    const messages = flatten(
-      JSON.parse(readFileSync(`public/i18n/${file}`, "utf8")).ONBOARDING,
-    );
+    const all = JSON.parse(readFileSync(`public/i18n/${file}`, "utf8"));
+    const messages = flatten(all.ONBOARDING);
+    const paragraph = all.DOCS_CHAT.GETTING_STARTED.P_FIRST_USE;
+    expect(paragraph).toContain("Esc");
+    expect(() => new IntlMessageFormat(paragraph, locale)).not.toThrow();
     expect(Object.keys(messages).sort()).toEqual(Object.keys(en).sort());
     for (const [key, value] of Object.entries(messages)) {
       expect(value.trim()).not.toBe("");

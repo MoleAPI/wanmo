@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Estúdio de texto",
       "P_TEXT_STUDIO": "Edite um modelo de instrução inicial, escolha um modelo e execute. Os resultados concluídos ficam no histórico local deste navegador e podem ser copiados ou reutilizados.",
       "H_FIRST_USE": "Guias de primeiro uso",
-      "P_FIRST_USE": "Chat, Imagem, Vídeo, Texto, Modelos e Preços têm guias curtos com links para a documentação. Entendi ou o botão de fechar oculta o guia. A escolha é salva separadamente para cada tela neste navegador."
+      "P_FIRST_USE": "Cada tela tem um guia por etapas. Uma camada escura destaca o controle atual. Use Voltar e Avançar, e Concluir no final. Pular, o botão de fechar, o link do guia ou Esc também fecham o guia. A escolha é salva separadamente para cada tela neste navegador."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Editor de personagens com campos de nome, descrição, personalidade, cenário e primeira mensagem",

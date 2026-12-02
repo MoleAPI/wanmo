@@ -6332,7 +6332,7 @@
       "H_TEXT_STUDIO": "Xưởng văn bản",
       "P_TEXT_STUDIO": "Sửa mẫu lời nhắc mặc định, chọn mô hình rồi chạy. Kết quả hoàn tất được lưu trong lịch sử cục bộ của trình duyệt này để sao chép hoặc dùng lại.",
       "H_FIRST_USE": "Hướng dẫn lần đầu",
-      "P_FIRST_USE": "Trò chuyện, Ảnh, Video, Văn bản, Mô hình và Giá đều có hướng dẫn ngắn cùng liên kết tài liệu. Đã hiểu hoặc nút đóng sẽ ẩn hướng dẫn đó. Lựa chọn được lưu riêng cho từng giao diện trong trình duyệt này."
+      "P_FIRST_USE": "Mỗi trang đều có hướng dẫn từng bước. Lớp phủ tối làm nổi bật vùng thao tác hiện tại. Dùng Quay lại và Tiếp theo, rồi Hoàn tất ở bước cuối. Bỏ qua, nút đóng, liên kết hướng dẫn hoặc Esc cũng đóng hướng dẫn. Lựa chọn được lưu riêng cho từng trang trong trình duyệt này."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Trình soạn nhân vật với các trường tên, mô tả, tính cách, bối cảnh và tin nhắn đầu tiên",
