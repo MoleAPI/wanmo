@@ -1,9 +1,21 @@
 "use client";
 
+import {
+  filterTextPresets,
+  readTextHistory,
+  saveTextHistory,
+  deleteTextHistory,
+  clearTextHistory,
+  type TextHistoryEntry,
+} from "@/lib/studio/text-presets";
+import { toast } from "sonner";
+import { useSetAtom } from "jotai";
+import { studioSplitAtom } from "@/store/chat-store";
+import { sendStudioHandoff } from "@/lib/studio/handoff";
 import { ModelSelector } from "@/components/elements/model/model-selector";
 import { SnippetTabs } from "./snippet-tabs";
 import { studioApiSnippets } from "@/lib/studio/snippets";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
@@ -31,6 +43,7 @@ import {
   LENGTHS,
   DRAFT_STORAGE_KEY,
   parseTextDraft,
+  type TextDraft,
 } from "@/lib/studio/text-draft";
 import { safeJsonParse, webStorage } from "@/lib/utils/base";
 import { copyText, downloadBlob } from "@/lib/utils/client";
@@ -41,6 +54,7 @@ import { useStudioCatalog } from "./studio-shared";
 
 interface Card {
   index: number;
+  draft: TextDraft;
   request: DraftRequest;
   result: DraftResult;
   sourceConvId?: string;
@@ -83,12 +97,14 @@ function Choice<T extends string | number>({
 
 export function TextBatch({
   handoff,
+  active = false,
   onReturnToChat,
   apiUrl,
   siteOrigin,
   keyVar,
 }: {
   handoff: StudioHandoff | null;
+  active?: boolean;
   apiUrl: string;
   siteOrigin: string;
   keyVar: string;
@@ -110,6 +126,21 @@ export function TextBatch({
   const [cards, setCards] = useState<Card[]>([]);
   const [busy, setBusy] = useState(false);
   const [api, setApi] = useState(false);
+  const [canvas, setCanvas] = useState<"presets" | "results" | "history">(
+    "presets",
+  );
+  const [hasGenerated, setHasGenerated] = useState(false);
+  const [sceneFilter, setSceneFilter] = useState<TextDraft["scene"] | "all">(
+    "all",
+  );
+  const [history, setHistory] = useState<TextHistoryEntry[]>([]);
+  const router = useRouter();
+  const setSplit = useSetAtom(studioSplitAtom);
+  const storageError = () => toast.error(t("STUDIO.LIBRARY.STORAGE_ERROR"));
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- local history is available after hydration.
+    setHistory(readTextHistory());
+  }, []);
   const [retryAt, setRetryAt] = useState(0);
   const [now, setNow] = useState(0);
   const controller = useRef<AbortController | null>(null);
@@ -168,6 +199,40 @@ export function TextBatch({
     input: draft.prompt.trim(),
     instructions: `Write draft ${index + 1} of ${draft.count} with a distinct angle. Use the language of the brief, defaulting to ${locale}. Format: ${{ SPEECH: "speech", ARTICLE: "WeChat Official Account article", SOCIAL: "short social post", EMAIL: "marketing email", CUSTOM: "as specified in the brief" }[draft.scene]}. Style: ${draft.style}. Length: ${draft.length}. Return only the finished draft.`,
   });
+  useEffect(() => {
+    if (!active) return;
+    const split = () => {
+      setSplit("open");
+      const id = sendStudioHandoff(
+        "studio",
+        {
+          kind: "text",
+          prompt: draft.prompt,
+          model: model?.model_name,
+          sourceConvId: draft.sourceConvId,
+        },
+        true,
+      );
+      router.push(
+        draft.sourceConvId
+          ? {
+              pathname: "/chat/[convId]",
+              params: { convId: draft.sourceConvId },
+              query: { handoff: id },
+            }
+          : { pathname: "/chat", query: { handoff: id } },
+      );
+    };
+    window.addEventListener("wanmo:studio:split", split);
+    return () => window.removeEventListener("wanmo:studio:split", split);
+  }, [
+    active,
+    draft.prompt,
+    draft.sourceConvId,
+    model?.model_name,
+    router,
+    setSplit,
+  ]);
   const cost = estimateDraftCost(estimateStudioCost(model), requestFor(0));
   const canGenerate =
     !!model && cost !== null && !!draft.prompt.trim() && retryAt <= now;
@@ -178,6 +243,9 @@ export function TextBatch({
     const active = new AbortController();
     controller.current = active;
     setBusy(true);
+    setHasGenerated(true);
+    setCanvas("results");
+    const completed = new Map<number, string>();
     try {
       await runDraftQueue(
         items.map((item) => {
@@ -188,6 +256,7 @@ export function TextBatch({
         active.signal,
         (index, result) => {
           if (controller.current !== active) return;
+          if (result.state === "done") completed.set(index, result.text);
           setRetryAt(cooldown.current);
           setNow(Date.now());
           setCards((prev) =>
@@ -200,6 +269,18 @@ export function TextBatch({
         cooldown,
       );
     } finally {
+      if (completed.size) {
+        const saved = saveTextHistory({
+          id: crypto.randomUUID(),
+          createdAt: Date.now(),
+          draft: items[0].draft,
+          outputs: [...completed.entries()]
+            .sort((a, b) => a[0] - b[0])
+            .map(([, text]) => text),
+        });
+        if (saved) setHistory(saved);
+        else storageError();
+      }
       if (controller.current === active) {
         controller.current = null;
         draftControllers.current.clear();
@@ -245,6 +326,7 @@ export function TextBatch({
     if (!canGenerate) return;
     const next = Array.from({ length: draft.count }, (_, index): Card => ({
       index,
+      draft: { ...draft, model: model?.model_name ?? "" },
       request: requestFor(index),
       result: { state: "queued" },
       sourceConvId: draft.sourceConvId,
@@ -368,9 +450,37 @@ export function TextBatch({
         aria-live="polite"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-          <h2 className="text-sm font-semibold">
-            {t("STUDIO.CREATE.RESULT_TITLE")}
-          </h2>
+          <div
+            role="tablist"
+            aria-label={t("STUDIO.CREATE.RESULT_TITLE")}
+            className="flex flex-wrap gap-1"
+          >
+            {(hasGenerated
+              ? (["results", "presets", "history"] as const)
+              : (["presets", "results", "history"] as const)
+            ).map((tab) => (
+              <Button
+                key={tab}
+                type="button"
+                size="sm"
+                role="tab"
+                aria-selected={canvas === tab}
+                variant={canvas === tab ? "secondary" : "ghost"}
+                onClick={() => {
+                  setCanvas(tab);
+                  setApi(false);
+                }}
+              >
+                {t(
+                  tab === "presets"
+                    ? "STUDIO.TEXT_PRESETS.TITLE"
+                    : tab === "results"
+                      ? "STUDIO.TEXT_PRESETS.RESULTS"
+                      : "STUDIO.WORKSPACE.HISTORY",
+                )}
+              </Button>
+            ))}
+          </div>
           <div
             role="group"
             aria-label={t("STUDIO.WORKSPACE.API")}
@@ -420,7 +530,187 @@ export function TextBatch({
             </Link>
           </div>
         )}
-        <div hidden={api} className="grid gap-3">
+        {!api && canvas === "presets" && (
+          <div className="space-y-3">
+            <div
+              role="group"
+              aria-label={t("STUDIO.BATCH.SCENE")}
+              className="flex flex-wrap gap-1"
+            >
+              {(["all", ...SCENES] as const).map((scene) => (
+                <Button
+                  key={scene}
+                  type="button"
+                  size="sm"
+                  variant={sceneFilter === scene ? "secondary" : "ghost"}
+                  aria-pressed={sceneFilter === scene}
+                  onClick={() => setSceneFilter(scene)}
+                >
+                  {t(
+                    scene === "all"
+                      ? "STUDIO.TEXT_PRESETS.ALL"
+                      : `STUDIO.BATCH.${scene}`,
+                  )}
+                </Button>
+              ))}
+            </div>
+            <div className="grid gap-3 @4xl:grid-cols-2">
+              {filterTextPresets(sceneFilter).map((preset) => (
+                <article
+                  key={preset.id}
+                  className="bg-card min-w-0 space-y-2 rounded-(--radius) border p-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <h3 className="text-sm font-semibold">
+                      {t(`STUDIO.TEXT_PRESETS.${preset.id}.TITLE`)}
+                    </h3>
+                    <span className="text-muted-foreground text-xs">
+                      {t(`STUDIO.BATCH.${preset.scene}`)}
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground line-clamp-2 text-sm leading-6">
+                    {t(`STUDIO.TEXT_PRESETS.${preset.id}.PROMPT`)}
+                  </p>
+                  <p className="text-muted-foreground text-xs">
+                    {t(`STUDIO.BATCH.${preset.style}`)} ·{" "}
+                    {t(`STUDIO.BATCH.${preset.length}`)}
+                  </p>
+                  <div className="flex flex-wrap gap-1">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        setDraft((old) => ({
+                          ...old,
+                          prompt: t(`STUDIO.TEXT_PRESETS.${preset.id}.PROMPT`),
+                          scene: preset.scene,
+                          style: preset.style,
+                          length: preset.length,
+                        }))
+                      }
+                    >
+                      {t("STUDIO.WORKSPACE.SAME")}
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() =>
+                        setDraft((old) => ({
+                          ...old,
+                          prompt: t(`STUDIO.TEXT_PRESETS.${preset.id}.PROMPT`),
+                        }))
+                      }
+                    >
+                      {t("STUDIO.LIBRARY.PROMPT_ONLY")}
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+        {!api && canvas === "history" && (
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-muted-foreground text-xs">
+                {t("STUDIO.TEXT_PRESETS.NOTE")}
+              </p>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                disabled={!history.length}
+                onClick={() => {
+                  if (window.confirm(t("STUDIO.WORKSPACE.CLEAR_CONFIRM"))) {
+                    if (clearTextHistory()) setHistory([]);
+                    else storageError();
+                  }
+                }}
+              >
+                {t("STUDIO.WORKSPACE.CLEAR")}
+              </Button>
+            </div>
+            {!history.length && (
+              <p className="text-muted-foreground py-12 text-center text-sm">
+                {t("STUDIO.WORKSPACE.HISTORY_EMPTY")}
+              </p>
+            )}
+            {history.map((entry) => (
+              <article
+                key={entry.id}
+                className="bg-card min-w-0 space-y-2 rounded-(--radius) border p-3"
+              >
+                <div className="text-muted-foreground flex flex-wrap justify-between gap-2 text-xs">
+                  <time dateTime={new Date(entry.createdAt).toISOString()}>
+                    {new Intl.DateTimeFormat(locale, {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    }).format(entry.createdAt)}
+                  </time>
+                  <span className="break-all">{entry.draft.model}</span>
+                </div>
+                <details>
+                  <summary className="cursor-pointer text-sm font-medium wrap-anywhere">
+                    {entry.draft.prompt}
+                  </summary>
+                  <div className="mt-3 grid gap-3">
+                    {entry.outputs.map((text, index) => (
+                      <div key={index} className="min-w-0 border-t pt-3">
+                        <p className="text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap">
+                          {text}
+                        </p>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() =>
+                            void copyText(t, text, t("COMMON.COPIED"))
+                          }
+                        >
+                          <Icon name="copy" className="size-4" />
+                          {t("COMMON.COPY")}
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+                <p className="text-muted-foreground text-xs">
+                  {t(`STUDIO.BATCH.${entry.draft.scene}`)} ·{" "}
+                  {t(`STUDIO.BATCH.${entry.draft.style}`)} ·{" "}
+                  {t(`STUDIO.BATCH.${entry.draft.length}`)}
+                </p>
+                <div className="flex gap-1">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setDraft(parseTextDraft(entry.draft));
+                      toast.success(t("STUDIO.WORKSPACE.APPLIED"));
+                    }}
+                  >
+                    {t("STUDIO.WORKSPACE.REUSE")}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      const next = deleteTextHistory(entry.id);
+                      if (next) setHistory(next);
+                      else storageError();
+                    }}
+                  >
+                    {t("STUDIO.LIBRARY.DELETE")}
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
+        <div hidden={api || canvas !== "results"} className="grid gap-3">
           {!cards.length && (
             <p className="text-muted-foreground py-16 text-center text-sm">
               {t("STUDIO.CREATE.RESULT_EMPTY")}

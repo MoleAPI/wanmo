@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "All",
+      "RESULTS": "Generated results",
       "TITLE": "Example templates",
       "NOTE": "Up to 20 text generations, stored only in this browser.",
       "LAUNCH": {

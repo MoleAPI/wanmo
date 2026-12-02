@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "全部",
+      "RESULTS": "生成结果",
       "TITLE": "示例模板",
       "NOTE": "最多保存 20 条文本生成记录，仅存于当前浏览器。",
       "LAUNCH": {

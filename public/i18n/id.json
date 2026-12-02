@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "Semua",
+      "RESULTS": "Hasil pembuatan",
       "TITLE": "Contoh templat",
       "NOTE": "Hingga 20 hasil teks, disimpan hanya di peramban ini.",
       "LAUNCH": {

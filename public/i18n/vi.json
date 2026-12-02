@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "Tất cả",
+      "RESULTS": "Kết quả tạo",
       "TITLE": "Mẫu gợi ý",
       "NOTE": "Tối đa 20 lần tạo văn bản, chỉ lưu trong trình duyệt này.",
       "LAUNCH": {

@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "Alle",
+      "RESULTS": "Generierte Ergebnisse",
       "TITLE": "Beispielvorlagen",
       "NOTE": "Bis zu 20 Texterstellungen, nur in diesem Browser gespeichert.",
       "LAUNCH": {

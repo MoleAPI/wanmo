@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "Todos",
+      "RESULTS": "Resultados generados",
       "TITLE": "Plantillas de ejemplo",
       "NOTE": "Hasta 20 generaciones de texto, guardadas solo en este navegador.",
       "LAUNCH": {

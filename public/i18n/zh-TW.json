@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "全部",
+      "RESULTS": "生成結果",
       "TITLE": "範例模板",
       "NOTE": "最多儲存 20 筆文字生成紀錄，僅存於目前瀏覽器。",
       "LAUNCH": {

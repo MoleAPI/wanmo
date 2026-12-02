@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "Wszystkie",
+      "RESULTS": "Wygenerowane wyniki",
       "TITLE": "Przykładowe szablony",
       "NOTE": "Do 20 wygenerowanych tekstów, zapisanych tylko w tej przeglądarce.",
       "LAUNCH": {

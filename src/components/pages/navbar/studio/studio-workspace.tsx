@@ -1129,6 +1129,7 @@ export function StudioWorkspace(props: {
           className="min-h-0 flex-1 overflow-y-auto py-3"
         >
           <TextBatch
+            active={!props.embedded && activeTab === "text"}
             handoff={handoff?.kind === "text" ? handoff : textPreset}
             onReturnToChat={returnToChat}
             apiUrl={props.apiUrl}

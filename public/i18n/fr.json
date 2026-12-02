@@ -8184,6 +8184,8 @@
   },
   "STUDIO": {
     "TEXT_PRESETS": {
+      "ALL": "Tous",
+      "RESULTS": "Résultats générés",
       "TITLE": "Modèles d’exemple",
       "NOTE": "Jusqu’à 20 générations de texte, conservées uniquement dans ce navigateur.",
       "LAUNCH": {

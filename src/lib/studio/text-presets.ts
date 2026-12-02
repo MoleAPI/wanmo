@@ -43,7 +43,8 @@ function parseEntry(value: unknown): TextHistoryEntry | null {
     !row.id ||
     row.id.length > 100 ||
     typeof row.createdAt !== "number" ||
-    !Number.isFinite(row.createdAt) ||
+    !Number.isSafeInteger(row.createdAt) ||
+    row.createdAt > 8_640_000_000_000_000 ||
     row.createdAt <= 0 ||
     !Array.isArray(row.outputs)
   )
@@ -124,4 +125,3 @@ export function clearTextHistory(
     return false;
   }
 }
-

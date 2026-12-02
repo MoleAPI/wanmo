@@ -743,11 +743,94 @@ describe("/create (server render)", () => {
       expect(html).toContain("<select");
       expect(html).toContain('data-testid="model-selector-trigger"');
       expect(plain(html)).toContain("API code");
+      const text = plain(html);
+      expect(text.indexOf("Example templates")).toBeLessThan(
+        text.indexOf("Generated results"),
+      );
+      for (const label of [
+        "Product launch",
+        "PRD outline",
+        "Code review",
+        "Weekly review",
+        "Comparison analysis",
+        "Natural language polish",
+        "Professional reply",
+        "Social post rewrite",
+        "Use prompt only",
+        "History",
+      ])
+        expect(text).toContain(label);
+      expect([...html.matchAll(/role="tab"/g)]).toHaveLength(3);
+
       expect(html).not.toContain(
         "data-studio-page" + (embedded ? '="true"' : '="false"'),
       );
       expect(html).toContain("@4xl:grid-cols-[400px_minmax(0,1fr)]");
     }
+  });
+
+  test("text templates fill without submitting and completed runs enter reusable history", () => {
+    const result = Bun.spawnSync(
+      [
+        process.execPath,
+        "--eval",
+        `
+      import { mock } from "bun:test";
+      import { strict as assert } from "node:assert";
+      import React, { act } from "react";
+      import { createRoot } from "react-dom/client";
+      import { parseHTML } from "linkedom";
+      const { window } = parseHTML("<html><body><div id='root'></div></body></html>");
+      const values = new Map();
+      const storage = { getItem: key => values.get(key) ?? null, setItem: (key,value) => values.set(key,value), removeItem: key => values.delete(key) };
+      Object.assign(window, { localStorage: storage, sessionStorage: storage, confirm: () => true });
+      Object.assign(globalThis, { window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true });
+      let runs = 0;
+      const copied = [];
+      mock.module("next-intl", () => ({ useTranslations: () => key => key, useLocale: () => "en" }));
+      mock.module("@/i18n/navigation", () => ({ Link: ({children, ...props}) => React.createElement("a", props, children), useRouter: () => ({push(){}}), getPathname: () => "/login" }));
+      mock.module("@/hooks/auth/auth-hook", () => ({ useAuthQuery: () => ({data: {id: 1}, isFetching: false}) }));
+      mock.module("@/hooks/ui/use-hydrated", () => ({ useHydrated: () => true }));
+      mock.module("@/components/ui/button", () => ({ Button: ({variant,size,children,...props}) => React.createElement("button",props,children) }));
+      mock.module("@/components/ui/icon", () => ({ Icon: () => null }));
+      mock.module("@/components/elements/model/model-selector", () => ({ ModelSelector: () => null }));
+      mock.module("sonner", () => ({ toast: {success(){},error(){}} }));
+      mock.module("@/lib/utils/client", () => ({ copyText: async (_,text) => copied.push(text), downloadBlob(){} }));
+      mock.module("./src/components/pages/navbar/studio/studio-shared", () => ({ useStudioCatalog: () => ({models: [{model_name: "text-model", type: "text", online:true, is_free:true}]}) }));
+      mock.module("@/lib/studio/text-batch", () => ({ supportsTextEndpoint: () => true, estimateDraftCost: () => 0, sendDraft(){}, runDraftQueue: async (items,signal,onResult) => { runs++; for(const item of items) onResult(item.index,{state:"done",text:"Synthetic completed draft"}); } }));
+      const { TextBatch } = await import("./src/components/pages/navbar/studio/text-batch");
+      const root = createRoot(document.getElementById("root"));
+      const button = label => [...document.querySelectorAll("button")].find(el => el.textContent.trim() === label);
+      await act(async () => root.render(React.createElement(TextBatch,{handoff:null,onReturnToChat(){},apiUrl:"",siteOrigin:"",keyVar:"API_KEY"})));
+      await act(async () => button("STUDIO.WORKSPACE.SAME").click());
+      assert.equal(document.querySelector("textarea").value,"STUDIO.TEXT_PRESETS.LAUNCH.PROMPT");
+      assert.equal(runs,0);
+      const custom = [...document.querySelectorAll("form button")].find(el => el.textContent === "STUDIO.BATCH.CUSTOM");
+      await act(async () => custom.click());
+      await act(async () => button("STUDIO.LIBRARY.PROMPT_ONLY").click());
+      assert.equal(custom.getAttribute("aria-pressed"),"true");
+      assert.equal(runs,0);
+      await act(async () => document.querySelector("form").dispatchEvent(new window.Event("submit",{bubbles:true,cancelable:true})));
+      assert.equal(runs,1);
+      assert.equal(document.querySelector('[role="tab"]').textContent,"STUDIO.TEXT_PRESETS.RESULTS");
+      assert.equal(document.querySelector('[role="tab"]').getAttribute("aria-selected"),"true");
+      const rows = JSON.parse(storage.getItem("wanmo.studio.text.history.v1"));
+      assert.equal(rows[0].outputs[0],"Synthetic completed draft");
+      assert.equal(rows[0].draft.scene,"CUSTOM");
+      await act(async () => button("STUDIO.WORKSPACE.HISTORY").click());
+      await act(async () => button("COMMON.COPY").click());
+      assert.deepEqual(copied,["Synthetic completed draft"]);
+      await act(async () => button("STUDIO.WORKSPACE.REUSE").click());
+      assert.equal(document.querySelector("textarea").value,rows[0].draft.prompt);
+      await act(async () => button("STUDIO.WORKSPACE.CLEAR").click());
+      assert.equal(storage.getItem("wanmo.studio.text.history.v1"),null);
+      await act(async () => root.unmount());
+    `,
+      ],
+      { cwd: process.cwd(), env: process.env },
+    );
+    expect(result.stderr.toString()).toBe("");
+    expect(result.exitCode).toBe(0);
   });
 
   test("a blank workspace: both tabs, a live model, guest submit", () => {
