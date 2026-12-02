@@ -29,6 +29,7 @@ export type StudioMediaType = Static<typeof STUDIO_MEDIA_TYPES>;
 export const STUDIO_MODES = t.Union([
   t.Literal("text-to-image"),
   t.Literal("image-to-image"),
+  t.Literal("image-edit"),
   t.Literal("text-to-video"),
   t.Literal("image-to-video"),
 ]);

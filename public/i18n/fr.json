@@ -8425,7 +8425,7 @@
       "TAKE": "Plan-séquence",
       "SLOW": "Ralenti",
       "DEPTH": "Faible profondeur de champ",
-      "EXPAND": "Développer avec l’IA",
+      "EXPAND": "Optimiser avec l’IA",
       "EXPANDING": "Développement…",
       "UNDO": "Annuler",
       "BILLING": "Appelle une fois un modèle de texte, facturé selon l’utilisation.",
@@ -8438,6 +8438,25 @@
       "COPY_PROMPT": "Copier le prompt",
       "SIMILAR": "Autres idées pour cette scène",
       "REFERENCE_NOTE": "Cette image de référence générée par un modèle d’image n’est pas une sortie vidéo."
+    },
+    "V2": {
+      "EDIT": "Modifier l’image",
+      "AUTO": "Automatique",
+      "CUSTOM": "Pixels personnalisés",
+      "PIXEL_NOTE": "Les limites du modèle peuvent modifier les pixels de sortie. Le rapport choisi sera conservé autant que possible.",
+      "COUNT": "Quantité",
+      "DIRECTION": "Direction d’amélioration",
+      "IDEA": "Générer des idées",
+      "WITH_REFS": "Utiliser les images de référence",
+      "TEXT_ONLY": "Ce modèle optimise uniquement le texte. Choisissez un modèle visuel pour utiliser des images.",
+      "MASK": "Masque local",
+      "BRUSH": "Taille du pinceau",
+      "OPTIMIZE": "Optimiser avec l’IA",
+      "GENERATE": "Optimiser la consigne",
+      "PREVIOUS": "Précédent",
+      "NEXT": "Suivant",
+      "ADVANCED": "Options avancées",
+      "TYPE": "Style ou type personnalisé"
     }
   },
   "SKILLS": {

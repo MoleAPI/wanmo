@@ -8425,7 +8425,7 @@
       "TAKE": "Satu pengambilan utuh",
       "SLOW": "Gerak lambat",
       "DEPTH": "Kedalaman bidang dangkal",
-      "EXPAND": "Perluas dengan AI",
+      "EXPAND": "Optimalkan dengan AI",
       "EXPANDING": "Memperluas…",
       "UNDO": "Urungkan",
       "BILLING": "Memanggil model teks sekali dan menagih sesuai penggunaan.",
@@ -8438,6 +8438,25 @@
       "COPY_PROMPT": "Salin perintah",
       "SIMILAR": "Ide lain untuk adegan ini",
       "REFERENCE_NOTE": "Gambar referensi ini dibuat oleh model gambar, bukan keluaran video."
+    },
+    "V2": {
+      "EDIT": "Edit gambar",
+      "AUTO": "Otomatis",
+      "CUSTOM": "Piksel khusus",
+      "PIXEL_NOTE": "Batas model dapat mengubah piksel keluaran. Rasio aspek yang dipilih akan dipertahankan semaksimal mungkin.",
+      "COUNT": "Jumlah",
+      "DIRECTION": "Arah perbaikan",
+      "IDEA": "Buat inspirasi",
+      "WITH_REFS": "Gunakan gambar referensi",
+      "TEXT_ONLY": "Model ini hanya mengoptimalkan teks. Pilih model yang memahami gambar untuk menggunakan gambar.",
+      "MASK": "Masker lokal",
+      "BRUSH": "Ukuran kuas",
+      "OPTIMIZE": "Optimalkan dengan AI",
+      "GENERATE": "Optimalkan perintah",
+      "PREVIOUS": "Sebelumnya",
+      "NEXT": "Berikutnya",
+      "ADVANCED": "Opsi lanjutan",
+      "TYPE": "Gaya atau jenis khusus"
     }
   },
   "SKILLS": {

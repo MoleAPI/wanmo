@@ -1,4 +1,4 @@
-import { imageParams } from "@/lib/ai/image/models";
+import { providerImageParams as imageParams } from "@/lib/studio/provider-capabilities";
 import type { ImageModelDescriptor } from "@/lib/ai/image/models";
 import type { ImageParams, LoraEntry } from "@/lib/validation/image";
 
@@ -35,8 +35,8 @@ export function filterParamsToCapabilities(
   if (!caps.supportsStrength) {
     drop("strength");
     drop("initImageUrl");
-    drop("maskUrl");
   }
+  if (!caps.supportsMaskImage) drop("maskUrl");
   if (!caps.supportsAdetailer) drop("adetailer");
   drop("watermark");
   drop("guidance");

@@ -8425,7 +8425,7 @@
       "TAKE": "Một cú máy liền",
       "SLOW": "Chuyển động chậm",
       "DEPTH": "Độ sâu trường ảnh nông",
-      "EXPAND": "Mở rộng bằng AI",
+      "EXPAND": "Tối ưu bằng AI",
       "EXPANDING": "Đang mở rộng…",
       "UNDO": "Hoàn tác",
       "BILLING": "Gọi mô hình văn bản một lần và tính phí theo mức sử dụng.",
@@ -8438,6 +8438,25 @@
       "COPY_PROMPT": "Sao chép câu lệnh",
       "SIMILAR": "Ý tưởng khác cùng bối cảnh",
       "REFERENCE_NOTE": "Ảnh tĩnh tham khảo này do mô hình hình ảnh tạo ra, không phải kết quả video."
+    },
+    "V2": {
+      "EDIT": "Chỉnh sửa ảnh",
+      "AUTO": "Tự động",
+      "CUSTOM": "Điểm ảnh tùy chỉnh",
+      "PIXEL_NOTE": "Giới hạn của mô hình có thể làm thay đổi kích thước đầu ra. Hệ thống sẽ cố gắng giữ tỷ lệ khung hình đã chọn.",
+      "COUNT": "Số lượng",
+      "DIRECTION": "Hướng cải thiện",
+      "IDEA": "Tạo ý tưởng",
+      "WITH_REFS": "Kết hợp ảnh tham chiếu",
+      "TEXT_ONLY": "Mô hình này chỉ tối ưu văn bản. Hãy chọn mô hình hiểu hình ảnh để dùng ảnh.",
+      "MASK": "Mặt nạ cục bộ",
+      "BRUSH": "Độ dày cọ",
+      "OPTIMIZE": "Tối ưu bằng AI",
+      "GENERATE": "Tối ưu câu lệnh",
+      "PREVIOUS": "Trước",
+      "NEXT": "Tiếp",
+      "ADVANCED": "Tùy chọn nâng cao",
+      "TYPE": "Phong cách hoặc loại tùy chỉnh"
     }
   },
   "SKILLS": {

@@ -8425,7 +8425,7 @@
       "TAKE": "One continuous take",
       "SLOW": "Slow motion",
       "DEPTH": "Shallow depth of field",
-      "EXPAND": "AI expand",
+      "EXPAND": "AI optimize",
       "EXPANDING": "Expanding…",
       "UNDO": "Undo",
       "BILLING": "Calls one text model and bills by usage.",
@@ -8438,6 +8438,25 @@
       "COPY_PROMPT": "Copy prompt",
       "SIMILAR": "More from this scene",
       "REFERENCE_NOTE": "This image-generated reference still is not video output."
+    },
+    "V2": {
+      "EDIT": "Edit image",
+      "AUTO": "Auto",
+      "CUSTOM": "Custom pixels",
+      "PIXEL_NOTE": "Model limits may change the actual output pixels. The system will preserve the selected aspect ratio as closely as possible.",
+      "COUNT": "Quantity",
+      "DIRECTION": "Optimization direction",
+      "IDEA": "Generate inspiration",
+      "WITH_REFS": "Use reference images",
+      "TEXT_ONLY": "This model supports text optimization only. Choose a vision model to use images.",
+      "MASK": "Local mask",
+      "BRUSH": "Brush size",
+      "OPTIMIZE": "AI optimize",
+      "GENERATE": "Optimize prompt",
+      "PREVIOUS": "Previous",
+      "NEXT": "Next",
+      "ADVANCED": "Advanced options",
+      "TYPE": "Custom style or type"
     }
   },
   "SKILLS": {

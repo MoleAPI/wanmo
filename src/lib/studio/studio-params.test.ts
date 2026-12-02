@@ -54,7 +54,7 @@ const IMAGE_FIXED = model({
   metadata: { releaseTs: 1, inputModalities: ["text", "image"] },
 });
 const IMAGE_TEXT_ONLY = model({
-  model_name: "doubao-seedream-5-5-261028",
+  model_name: "imagen-4",
   type: "image",
   is_fixed_price: true,
   fixed_price: 0.03,
@@ -73,7 +73,7 @@ const VIDEO_T2V = model({
   type: "video",
   is_fixed_price: true,
   fixed_price: 0.4,
-  public_price: price("usd_per_call", { fixed: 0.4 }),
+  public_price: price("usd_per_second", { fixed: 0.4 }),
   metadata: { releaseTs: 1, inputModalities: ["text"] },
 });
 const VIDEO_I2V = model({
@@ -104,6 +104,7 @@ describe("studioCapabilities", () => {
     expect(caps(IMAGE_FIXED).modes).toEqual([
       "text-to-image",
       "image-to-image",
+      "image-edit",
     ]);
     expect(caps(IMAGE_TEXT_ONLY).modes).toEqual(["text-to-image"]);
     expect(caps(IMAGE_TEXT_ONLY).referenceImages).toBe(0);
@@ -191,7 +192,7 @@ describe("validateStudioParamsForModel", () => {
         ...I2V,
         mode: "image-to-image",
         durationSeconds: null,
-        resolution: "1024px",
+        resolution: "1K",
       },
       caps(IMAGE_TEXT_ONLY),
     );
@@ -203,20 +204,20 @@ describe("validateStudioParamsForModel", () => {
     const result = validateStudioParamsForModel(
       {
         mode: "text-to-video",
-        aspectRatio: "1:1",
+        aspectRatio: "2:1",
         resolution: "4k",
-        durationSeconds: 5,
+        durationSeconds: 7,
         hasReference: false,
       },
       caps(VIDEO_T2V),
     );
     expect(result.params.aspectRatio).toBe("16:9");
     expect(result.params.resolution).toBe("720p");
-    expect(result.params.durationSeconds).toBe(4);
+    expect(result.params.durationSeconds).toBe(6);
     expect(result.changes).toEqual([
-      { field: "aspectRatio", action: "adjusted", from: "1:1", to: "16:9" },
+      { field: "aspectRatio", action: "adjusted", from: "2:1", to: "16:9" },
       { field: "resolution", action: "adjusted", from: "4k", to: "720p" },
-      { field: "durationSeconds", action: "adjusted", from: "5s", to: "4s" },
+      { field: "durationSeconds", action: "adjusted", from: "7s", to: "6s" },
     ]);
   });
 
@@ -532,4 +533,23 @@ describe("parseStudioDraft", () => {
     });
     expect(JSON.stringify(parsed)).not.toMatch(/sk-|data:image/);
   });
+});
+
+test("batch estimates multiply both per-call and per-second prices", () => {
+  expect(estimateStudioCost(IMAGE_FIXED, { count: 4 }).kind).toBe("fixed");
+  expect(estimateStudioCost(IMAGE_FIXED, { count: 4 })).toMatchObject({
+    total: 0.16,
+    quantity: 4,
+  });
+  expect(estimateStudioCost(VIDEO_I2V, { count: 2 })).toMatchObject({
+    total: 0.8,
+  });
+  const seconds = model({
+    ...VIDEO_I2V,
+    fixed_price: 0.1,
+    public_price: price("usd_per_second", { fixed: 0.1 }),
+  });
+  expect(
+    estimateStudioCost(seconds, { count: 2, durationSeconds: 4 }),
+  ).toMatchObject({ total: 0.8, quantity: 8 });
 });

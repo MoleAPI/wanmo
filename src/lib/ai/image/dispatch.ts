@@ -53,6 +53,7 @@ type SubmitArgs = {
   prompt: string;
   size?: string;
   refs: RefBytes[];
+  mask?: RefBytes;
   n?: number;
   quality?: string;
   outputFormat?: string;
@@ -82,6 +83,14 @@ function buildImageGenerationsBody(args: SubmitArgs): Built {
   for (const [k, v] of Object.entries(args.diffusion ?? {})) {
     if (v !== undefined && v !== null && v !== "") fields.push([k, v]);
   }
+  if (/seedream/i.test(args.model) && args.refs.length) {
+    fields.push(["image", args.refs.map((ref) => ref.dataUri)]);
+    return {
+      kind: "json",
+      path: API_ENDPOINTS.imagesGenerations,
+      body: JSON.stringify(Object.fromEntries(fields)),
+    };
+  }
   if (args.refs.length === 0) {
     return {
       kind: "json",
@@ -101,6 +110,12 @@ function buildImageGenerationsBody(args: SubmitArgs): Built {
       `ref-${form.getAll("image[]").length}.${mimeExt(r.mime)}`,
     );
   }
+  if (args.mask)
+    form.append(
+      "mask",
+      new Blob([new Uint8Array(args.mask.buf)], { type: args.mask.mime }),
+      "mask.png",
+    );
   return { kind: "multipart", path: API_ENDPOINTS.imagesEdits, form };
 }
 
@@ -118,6 +133,10 @@ function buildChatCompletionsBody(args: SubmitArgs): Built {
     modalities: ["image", "text"],
     n: 1,
   };
+  if (args.size) body.size = args.size;
+  if (args.outputFormat) body.output_format = args.outputFormat;
+  if (args.quality) body.quality = args.quality;
+  if (args.background) body.background = args.background;
   if (args.seed !== undefined) body.seed = args.seed;
   if (args.strength !== undefined) body.strength = args.strength;
   return {
@@ -137,7 +156,20 @@ function buildGeminiGenerateBody(args: SubmitArgs): Built {
   const generationConfig: Record<string, unknown> = {
     responseModalities: ["IMAGE"],
   };
-  if (args.quality) generationConfig.imageSize = args.quality;
+  if (args.size) {
+    const [width, height] = args.size.split("x").map(Number);
+    const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+    const divisor = gcd(width, height);
+    generationConfig.imageConfig = {
+      aspectRatio: `${width / divisor}:${height / divisor}`,
+      imageSize:
+        Math.max(width, height) > 2048
+          ? "4K"
+          : Math.max(width, height) > 1024
+            ? "2K"
+            : "1K",
+    };
+  }
   if (args.seed !== undefined) generationConfig.seed = args.seed;
   const body: Record<string, unknown> = {
     contents: [{ parts }],

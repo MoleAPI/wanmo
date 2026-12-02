@@ -23,6 +23,7 @@ export const FOCUS =
 
 export const MODE_LABEL: Record<StudioMode, TranslationKey> = {
   "text-to-image": "STUDIO.COMMON.MODE_TEXT_TO_IMAGE",
+  "image-edit": "STUDIO.V2.EDIT",
   "image-to-image": "STUDIO.COMMON.MODE_IMAGE_TO_IMAGE",
   "text-to-video": "STUDIO.COMMON.MODE_TEXT_TO_VIDEO",
   "image-to-video": "STUDIO.COMMON.MODE_IMAGE_TO_VIDEO",

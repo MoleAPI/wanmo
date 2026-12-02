@@ -1,9 +1,6 @@
+import { providerCapabilities } from "./provider-capabilities";
 import { deriveOutputModality } from "@/lib/api/model-modality";
-import {
-  capabilityTags,
-  cardPrice,
-  type FixedPriceUnitKey,
-} from "@/lib/api/multimodal-cover";
+import { cardPrice, type FixedPriceUnitKey } from "@/lib/api/multimodal-cover";
 import {
   resolveModelPricing,
   type ModelWithPublicPricing,
@@ -88,39 +85,25 @@ export function studioCapabilities(
 ): StudioCapabilities | null {
   const mediaType = studioMediaType(model);
   if (!mediaType) return null;
-  const tags = capabilityTags(model);
-  const imageParams = model.metadata?.imageParams;
-
-  if (mediaType === "image") {
-    const references = imageParams?.supportsReferences
-      ? Math.max(1, imageParams.maxReferenceImages || 1)
-      : imageParams?.supportsSeedImage || tags.includes("image-edit")
-        ? 1
-        : 0;
-    return {
-      mediaType,
-      modes:
-        references > 0
-          ? ["text-to-image", "image-to-image"]
-          : ["text-to-image"],
-      aspectRatios:
-        imageParams && imageParams.supportsSize === false
-          ? null
-          : IMAGE_ASPECT_RATIOS,
-      resolutions: IMAGE_RESOLUTIONS,
-      durations: [],
-      referenceImages: references,
-    };
-  }
-
-  const takesImage = tags.includes("image-to-video");
+  const defaults = providerCapabilities(model, mediaType === "video");
+  const references = defaults.referenceImages;
   return {
     mediaType,
-    modes: takesImage ? ["text-to-video", "image-to-video"] : ["text-to-video"],
-    aspectRatios: VIDEO_ASPECT_RATIOS,
-    resolutions: VIDEO_RESOLUTIONS,
-    durations: VIDEO_DURATIONS,
-    referenceImages: takesImage ? 1 : 0,
+    modes:
+      mediaType === "image"
+        ? references
+          ? ["text-to-image", "image-to-image", "image-edit"]
+          : ["text-to-image"]
+        : references
+          ? ["text-to-video", "image-to-video"]
+          : ["text-to-video"],
+    aspectRatios:
+      mediaType === "image" && defaults.image.supportsSize === false
+        ? null
+        : defaults.aspectRatios,
+    resolutions: defaults.resolutions,
+    durations: defaults.durations,
+    referenceImages: references,
   };
 }
 
@@ -178,7 +161,8 @@ export type StudioValidation = {
   changes: StudioParamChange[];
 };
 
-const usesImageInput = (mode: StudioMode) => mode.startsWith("image-to-");
+const usesImageInput = (mode: StudioMode) =>
+  mode.startsWith("image-to-") || mode === "image-edit";
 
 function textMode(mediaType: StudioMediaType): StudioMode {
   return mediaType === "image" ? "text-to-image" : "text-to-video";
@@ -220,9 +204,12 @@ export function validateStudioParamsForModel(
   const changes: StudioParamChange[] = [];
 
   const wantsImage = usesImageInput(params.mode);
-  const preferred = wantsImage
-    ? imageMode(caps.mediaType)
-    : textMode(caps.mediaType);
+  const preferred =
+    params.mode === "image-edit" && caps.modes.includes("image-edit")
+      ? "image-edit"
+      : wantsImage
+        ? imageMode(caps.mediaType)
+        : textMode(caps.mediaType);
   const mode = caps.modes.includes(preferred)
     ? preferred
     : textMode(caps.mediaType);
@@ -364,7 +351,12 @@ const positive = (value: number) => Number.isFinite(value) && value > 0;
  */
 export function estimateStudioCost(
   model: StudioCatalogModel | null | undefined,
-  options: { images?: number; durationSeconds?: number | null } = {},
+  options: {
+    images?: number;
+    count?: number;
+    durationSeconds?: number | null;
+    resolution?: string | null;
+  } = {},
 ): StudioCostEstimate {
   if (!model) return { kind: "unknown" };
   const resolved = resolveModelPricing(model);
@@ -376,19 +368,29 @@ export function estimateStudioCost(
     return { kind: "tokens", input: price.input, output: price.output };
   }
   if (!positive(price.value)) return { kind: "unknown" };
+  const publicUnit = String(model.public_price?.unit ?? "");
+  const unit =
+    publicUnit === "usd_per_call"
+      ? "request"
+      : publicUnit === "usd_per_second"
+        ? "second"
+        : price.unit;
+  const count = Math.max(
+    1,
+    Math.floor(options.count ?? options.images ?? 1) || 1,
+  );
   const quantity =
-    price.unit === "image"
-      ? Math.max(1, Math.floor(options.images ?? 1) || 1)
-      : price.unit === "second" && positive(options.durationSeconds ?? 0)
-        ? options.durationSeconds!
-        : 1;
+    count *
+    (unit === "second" && positive(options.durationSeconds ?? 0)
+      ? options.durationSeconds!
+      : 1);
   return {
     kind: "fixed",
-    unit: price.unit,
+    unit,
     unitPrice: price.value,
     quantity,
     total:
-      price.unit === "second" && !positive(options.durationSeconds ?? 0)
+      unit === "second" && !positive(options.durationSeconds ?? 0)
         ? null
         : roundUsd(price.value * quantity),
   };
@@ -526,6 +528,7 @@ export type StudioDraft = {
 const MODES: readonly StudioMode[] = [
   "text-to-image",
   "image-to-image",
+  "image-edit",
   "text-to-video",
   "image-to-video",
 ];

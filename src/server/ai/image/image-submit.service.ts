@@ -1,3 +1,4 @@
+import { providerImageParams } from "@/lib/studio/provider-capabilities";
 import { buildBody, extractResults, loadRefs } from "@/lib/ai/image/dispatch";
 import { getModelByName } from "@/server/models/pricing/pricing.service";
 import {
@@ -168,7 +169,7 @@ async function resolveModel(model: string): Promise<ResolvedModel> {
     });
     throw status(404, msg("ERRORS.NOT_FOUND"));
   }
-  const endpoint = toSyncImageEndpoint(info.metadata?.imageParams?.endpoint);
+  const endpoint = toSyncImageEndpoint(providerImageParams(info).endpoint);
   if (!endpoint) {
     logger.warn("image model has no usable endpoint", {
       context: "image.submit",
@@ -239,6 +240,9 @@ export async function submitGeneration(
 
   // A model served only by a non-default group 403s without naming that group.
   const routingGroup = resolveRoutingGroup(resolved.info.enable_groups);
+  const mask = params.maskUrl
+    ? (await loadRefs([params.maskUrl]))[0]
+    : undefined;
   const plan = batchPlan(endpoint === "image-generation", imageCountFor(body));
   const sizeLabel = formatSize(size);
 
@@ -250,6 +254,7 @@ export async function submitGeneration(
       prompt: body.prompt,
       size: sizeLabel,
       refs,
+      mask,
       n: plan.perCallN,
       quality: params.quality,
       outputFormat: params.outputFormat,
