@@ -1,4 +1,7 @@
-import { providerImageParams as imageParams } from "@/lib/studio/provider-capabilities";
+import {
+  providerCapabilities,
+  providerImageParams as imageParams,
+} from "@/lib/studio/provider-capabilities";
 import type { ImageModelDescriptor } from "@/lib/ai/image/models";
 import type { ImageParams, LoraEntry } from "@/lib/validation/image";
 
@@ -48,6 +51,11 @@ export function filterParamsToCapabilities(
   if (!caps.qualityChoices?.length) drop("quality");
   if (!caps.outputFormatChoices?.length) drop("outputFormat");
 
+  if (
+    typeof source.background === "string" &&
+    !caps.backgroundChoices?.includes(source.background)
+  )
+    drop("background");
   const quality = caps.qualityChoices;
   if (quality && typeof source.quality === "string") {
     if (!quality.includes(source.quality)) drop("quality");
@@ -74,7 +82,8 @@ export function capReferences<T>(
   descriptor: ImageModelDescriptor,
   references: T[] | undefined,
 ): T[] {
-  const caps = imageParams(descriptor);
-  if (!caps.supportsReferences) return [];
-  return (references ?? []).slice(0, Math.max(0, caps.maxReferenceImages ?? 0));
+  return (references ?? []).slice(
+    0,
+    providerCapabilities(descriptor).referenceImages,
+  );
 }

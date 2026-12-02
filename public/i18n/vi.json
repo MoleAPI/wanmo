@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "Cụm từ nhanh",
-      "PHOTO": "Ảnh chân thực",
-      "COMMERCE": "Thương mại tối giản",
-      "CINEMA": "Ánh sáng điện ảnh",
-      "NEON": "Neon tương lai",
+      "PHOTO": "Ảnh chân dung",
+      "COMMERCE": "Ảnh sản phẩm",
+      "CINEMA": "Áp phích thương hiệu",
+      "NEON": "Kịch bản hoạt hình",
       "RENDER": "Kết xuất 3D",
-      "FILM": "Chất liệu phim",
+      "FILM": "Thiết kế giao diện",
       "PUSH": "Máy quay tiến chậm",
       "AERIAL": "Bổ nhào từ trên cao",
       "TAKE": "Một cú máy liền",
       "SLOW": "Chuyển động chậm",
-      "DEPTH": "Độ sâu trường ảnh nông",
+      "DEPTH": "Trưng bày sản phẩm",
       "EXPAND": "Tối ưu bằng AI",
-      "EXPANDING": "Đang mở rộng…",
+      "EXPANDING": "Đang tối ưu…",
       "UNDO": "Hoàn tác",
       "BILLING": "Gọi mô hình văn bản một lần và tính phí theo mức sử dụng.",
       "NO_MODEL": "Không có mô hình văn bản nhanh với giá niêm yết.",
-      "FAILED": "Không thể mở rộng. Vui lòng thử lại.",
+      "FAILED": "Không thể tối ưu. Hãy thử lại.",
       "SEPARATOR": ", "
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "Trước",
       "NEXT": "Tiếp",
       "ADVANCED": "Tùy chọn nâng cao",
-      "TYPE": "Phong cách hoặc loại tùy chỉnh"
+      "TYPE": "Phong cách hoặc loại tùy chỉnh",
+      "ZOOM": "Phóng to",
+      "QUALITY": "Chất lượng",
+      "FORMAT": "Định dạng đầu ra",
+      "LOW": "Thấp",
+      "MEDIUM": "Trung bình",
+      "HIGH": "Cao",
+      "TRANSPARENT": "Trong suốt",
+      "OPAQUE": "Đục"
     }
   },
   "SKILLS": {

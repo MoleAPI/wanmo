@@ -101,3 +101,20 @@ test("dispatch carries multiple images, masks and provider sizes", async () => {
     expect(JSON.parse(seedream.body).image).toHaveLength(2);
   else throw new Error("expected JSON references");
 });
+
+test("rounded image pixels retain a supported native aspect ratio", () => {
+  const built = buildBody("gemini", {
+    model: "gemini-3-pro-image",
+    prompt: "portrait",
+    refs: [],
+    size: "1024x688",
+  });
+  if (built.kind !== "json") throw new Error("expected native JSON");
+  expect(JSON.parse(built.body).generationConfig.imageConfig).toEqual({
+    aspectRatio: "3:2",
+    imageSize: "1K",
+  });
+  expect(providerCapabilities(model("gemini-3-pro-image")).customPixels).toBe(
+    false,
+  );
+});

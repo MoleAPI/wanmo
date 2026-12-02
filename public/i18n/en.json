@@ -8309,7 +8309,7 @@
         "DESCRIPTION": "Choose a model, check the estimated cost and create text, images or video with {appName}.",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "Studio",
+      "H1": "Workspace",
       "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "Quick terms",
-      "PHOTO": "Photorealistic",
-      "COMMERCE": "Minimal commerce",
-      "CINEMA": "Cinematic lighting",
-      "NEON": "Cyber neon",
+      "PHOTO": "Portrait photography",
+      "COMMERCE": "Product photography",
+      "CINEMA": "Brand poster",
+      "NEON": "Anime storyboard",
       "RENDER": "3D render",
-      "FILM": "Film grain",
+      "FILM": "UI design",
       "PUSH": "Slow push-in",
       "AERIAL": "Aerial dive",
       "TAKE": "One continuous take",
       "SLOW": "Slow motion",
-      "DEPTH": "Shallow depth of field",
+      "DEPTH": "Product showcase",
       "EXPAND": "AI optimize",
-      "EXPANDING": "Expanding…",
+      "EXPANDING": "Optimizing…",
       "UNDO": "Undo",
       "BILLING": "Calls one text model and bills by usage.",
       "NO_MODEL": "No fast text model is available with a listed price.",
-      "FAILED": "Could not expand. Please try again.",
+      "FAILED": "Optimization failed. Please try again.",
       "SEPARATOR": ", "
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "Previous",
       "NEXT": "Next",
       "ADVANCED": "Advanced options",
-      "TYPE": "Custom style or type"
+      "TYPE": "Custom style or type",
+      "ZOOM": "Enlarge",
+      "QUALITY": "Quality",
+      "FORMAT": "Output format",
+      "LOW": "Low",
+      "MEDIUM": "Medium",
+      "HIGH": "High",
+      "TRANSPARENT": "Transparent",
+      "OPAQUE": "Opaque"
     }
   },
   "SKILLS": {

@@ -113,20 +113,23 @@ export function StudioSize({
           </div>
         )}
         {video && (
-          <select
-            className={input}
-            aria-label={t("STUDIO.COMMON.DURATION")}
-            value={duration ?? ""}
-            onChange={(e) =>
-              onParams({ durationSeconds: Number(e.target.value) })
-            }
-          >
-            {caps.durations.map((d) => (
-              <option key={d} value={d}>
-                {d}s
-              </option>
-            ))}
-          </select>
+          <label className="flex items-center gap-2 text-xs">
+            {t("STUDIO.COMMON.DURATION")}
+            <select
+              className={input}
+              aria-label={t("STUDIO.COMMON.DURATION")}
+              value={duration ?? ""}
+              onChange={(e) =>
+                onParams({ durationSeconds: Number(e.target.value) })
+              }
+            >
+              {caps.durations.map((d) => (
+                <option key={d} value={d}>
+                  {d}s
+                </option>
+              ))}
+            </select>
+          </label>
         )}
         {value.mode !== "auto" && (
           <output className="self-center text-xs tabular-nums">

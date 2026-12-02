@@ -15,6 +15,7 @@ import { MediaPreview } from "./media-preview";
 
 export type StudioMediaRun = {
   input: StudioHandoff;
+  parameters?: Record<string, unknown>;
   snapshotId?: string;
   taskId?: string;
   regenerate?: () => void;
@@ -30,6 +31,8 @@ export function MediaResult({
   onOutputs,
   onReuse,
   onAnimate,
+  onPreview,
+  onEdit,
 }: {
   run: StudioMediaRun;
   disabled: boolean;
@@ -39,6 +42,15 @@ export function MediaResult({
   onOutputs?: (assets: { url: string; mime: string }[]) => void;
   onReuse?: () => void;
   onAnimate?: (url: string) => void;
+  onPreview?: (
+    asset: { url: string; mime: string },
+    details: {
+      prompt: string;
+      model?: string;
+      parameters?: Record<string, unknown>;
+    },
+  ) => void;
+  onEdit?: (url: string) => void;
 }) {
   const t = useTranslations();
   const snapshot = useSnapshotQuery(run.snapshotId ?? null);
@@ -81,6 +93,12 @@ export function MediaResult({
     recorded.current = outputKey;
     onOutputs?.(assets);
   }, [assets, outputKey, onOutputs]);
+  const previewAsset = (asset: { url: string; mime: string }) =>
+    onPreview?.(asset, {
+      prompt: snapshot.data?.prompt ?? run.input.prompt,
+      model: snapshot.data?.model ?? run.input.model,
+      parameters: snapshot.data?.params ?? run.parameters,
+    });
   const action =
     "inline-flex min-h-10 items-center gap-1.5 px-2 text-sm font-medium hover:bg-muted focus-visible:outline-ring";
   const running = task.data?.status === "IN_PROGRESS";
@@ -110,14 +128,49 @@ export function MediaResult({
       )}
       {assets.map((asset, index) => (
         <div className="space-y-2" key={index}>
-          <MediaPreview
-            key={asset.url}
-            {...asset}
-            alt={t("STUDIO.CREATE.RESULT_ALT", { n: index + 1 })}
-          />
+          <div className="relative">
+            <MediaPreview
+              key={asset.url}
+              {...asset}
+              alt={t("STUDIO.CREATE.RESULT_ALT", { n: index + 1 })}
+            />
+            {onPreview && (
+              <button
+                type="button"
+                className="focus-visible:outline-ring absolute inset-0 cursor-zoom-in"
+                aria-label={t("STUDIO.V2.ZOOM")}
+                onClick={() => previewAsset(asset)}
+              />
+            )}
+          </div>
           <div className="flex flex-wrap items-center gap-1">
+            {onPreview && (
+              <button
+                type="button"
+                className={action}
+                onClick={() => previewAsset(asset)}
+              >
+                <Icon name="maximize" className="size-4" aria-hidden />
+                {t("STUDIO.V2.ZOOM")}
+              </button>
+            )}
+            {onEdit && asset.mime.startsWith("image/") && (
+              <button
+                type="button"
+                className={action}
+                onClick={() => onEdit(asset.url)}
+              >
+                <Icon name="pencil" className="size-4" aria-hidden />
+                {t("STUDIO.V2.EDIT")}
+              </button>
+            )}
             {onReuse && (
               <button type="button" className={action} onClick={onReuse}>
+                <Icon
+                  name="sliders-horizontal"
+                  className="size-4"
+                  aria-hidden
+                />
                 {t("STUDIO.WORKSPACE.REUSE")}
               </button>
             )}
@@ -127,6 +180,7 @@ export function MediaResult({
                 className={action}
                 onClick={() => onAnimate(asset.url)}
               >
+                <Icon name="video" className="size-4" aria-hidden />
                 {t("STUDIO.WORKSPACE.TO_VIDEO")}
               </button>
             )}

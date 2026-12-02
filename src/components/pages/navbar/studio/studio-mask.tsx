@@ -54,7 +54,6 @@ export function StudioMask({
               ctx = layer.getContext("2d");
             if (!ctx || !layer.width || !layer.height) return;
             history.current = [
-              ...history.current.slice(-19),
               ctx.getImageData(0, 0, layer.width, layer.height),
             ];
             setCanUndo(true);
@@ -121,7 +120,13 @@ export function StudioMask({
             if (previous)
               canvas.current?.getContext("2d")?.putImageData(previous, 0, 0);
             setCanUndo(history.current.length > 0);
-            sync();
+            if (
+              previous?.data.some(
+                (value, index) => index % 4 === 3 && value > 0,
+              )
+            )
+              sync();
+            else onChange(undefined);
           }}
         >
           {t("STUDIO.PROMPT_TOOLS.UNDO")}

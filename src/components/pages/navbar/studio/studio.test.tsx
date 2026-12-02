@@ -1,3 +1,5 @@
+import { MediaResult } from "./media-result";
+import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { ModelQuickGeneratePanel } from "@/components/pages/navbar/models/detail/model-quick-generate-panel";
 import { barNavigation, navigation } from "@/components/layout/nav/navigation";
 import { pathnames, privateRoutes } from "@/i18n/routing";
@@ -156,15 +158,27 @@ function stateOf(catalog?: unknown): DehydratedState {
 
 function render(node: ReactNode, state: DehydratedState, locale: StudioLocale) {
   return renderToString(
-    <NextIntlClientProvider
-      locale={locale}
-      messages={MESSAGES[locale]}
-      timeZone="UTC"
+    <AppRouterContext.Provider
+      value={{
+        back() {},
+        forward() {},
+        refresh() {},
+        hmrRefresh() {},
+        push() {},
+        replace() {},
+        prefetch() {},
+      }}
     >
-      <QueryClientProvider client={new QueryClient()}>
-        <HydrationBoundary state={state}>{node}</HydrationBoundary>
-      </QueryClientProvider>
-    </NextIntlClientProvider>,
+      <NextIntlClientProvider
+        locale={locale}
+        messages={MESSAGES[locale]}
+        timeZone="UTC"
+      >
+        <QueryClientProvider client={new QueryClient()}>
+          <HydrationBoundary state={state}>{node}</HydrationBoundary>
+        </QueryClientProvider>
+      </NextIntlClientProvider>
+    </AppRouterContext.Provider>,
   );
 }
 
@@ -515,7 +529,8 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     expect(card).toContain("line-clamp-2");
     expect(card).not.toContain("group-hover:opacity-100");
     expect(text).toContain(STUDIO_DEMOS[0].prompt.en.slice(0, 20));
-    expect(card).toContain("max-h-52");
+    expect(card).toContain("h-auto");
+    expect(card).not.toContain("object-cover");
     expect(card).not.toContain("data-price");
   });
 
@@ -537,7 +552,7 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     expect(image).toContain("$2.00 in / $12.00 out / 1M tokens");
     const video = prices("en");
     // Listed as the model page prints it, never multiplied by the seconds.
-    expect(video).toContain("$0.40 / second");
+    expect(video).toContain("$0.40 / request");
     expect(video).not.toMatch(/\$3\.20|\$2\.40/);
     const zhImage = prices("zh-CN");
     expect(zhImage).toContain("$0.04 ／ 张");
@@ -609,8 +624,8 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
       "/en/create?tab=video&template=vid-social-unboxing&v=1",
     );
     // Duration pills only where the kind has a duration.
-    expect(plain(video)).toMatch(/4s 6s 8s/);
-    expect(plain(image)).not.toMatch(/4s 6s 8s/);
+    expect(plain(video)).toMatch(/4s 5s 6s 8s 10s/);
+    expect(plain(image)).not.toMatch(/4s 5s 6s 8s 10s/);
     expect(image).not.toContain("<form");
   });
 
@@ -725,7 +740,7 @@ describe("/create (server render)", () => {
         stateOf(CATALOG),
         "en",
       );
-      expect(html).not.toContain("<select");
+      expect(html).toContain("<select");
       expect(html).toContain('data-testid="model-selector-trigger"');
       expect(plain(html)).toContain("API code");
       expect(html).not.toContain(
@@ -746,7 +761,7 @@ describe("/create (server render)", () => {
     expect(text).toContain("Your draft stays in this tab");
     expect(html).not.toContain('role="status"');
     expect(text).toContain("Inspiration");
-    expect(html).not.toContain("<select");
+    expect(html).toContain("<select");
   });
 
   test("a template preset fills the form and waits for a confirmation", () => {
@@ -767,7 +782,7 @@ describe("/create (server render)", () => {
     expect(text).not.toContain("Generating");
     expect(html).toContain('aria-busy="false"');
     expect(text).toContain("Inspiration");
-    expect(html).not.toContain("<select");
+    expect(html).toContain("<select");
     expect(html).not.toContain("/images/models/");
     expect(html).toContain("/images/studio-demos/");
     expect(text).toContain("My favorites");
@@ -853,8 +868,8 @@ describe("/create (server render)", () => {
     const video = plain(
       workspace({ kind: "model", modelId: "veo-3.1-fast-generate-preview" }),
     );
-    expect(video).toContain("$0.40 / second");
-    expect(video).toContain("≈ $1.60");
+    expect(video).toContain("$0.40 / request");
+    expect(video).toContain("≈ $0.40");
   });
 
   test("an unknown price is words, never $0", () => {
@@ -884,7 +899,7 @@ describe("/create (server render)", () => {
       );
     expect(plain(html)).toContain("API code");
     expect(html).not.toContain("<pre");
-    expect(html).not.toContain("<select");
+    expect(html).toContain("<select");
   });
 });
 
@@ -938,7 +953,7 @@ describe("model page Quick Generate panel", () => {
     expect(text).toContain("16:9");
     expect(text).toContain("720p");
     expect(text).toContain("4s");
-    expect(text).toContain("$0.15 ／ 秒");
+    expect(text).toContain("$0.15 ／ 次请求");
     expect(hrefsOf(html)).toEqual([
       "/zh-CN/create?tab=video&template=vid-ecom-turntable&v=1",
     ]);
@@ -1158,10 +1173,10 @@ describe("workspace template safety", () => {
         workspace ? "@lg/canvas:columns-3" : "sm:columns-3",
       );
       expect(grid(video)).toContain(
-        workspace ? "@2xl/canvas:columns-4" : "lg:columns-4",
+        workspace ? "@3xl/canvas:columns-4" : "lg:columns-4",
       );
       expect(grid(video)).toContain(
-        workspace ? "@6xl/canvas:columns-5" : "xl:columns-5",
+        workspace ? "@5xl/canvas:columns-5" : "xl:columns-5",
       );
       expect(video).toContain("[scrollbar-width:none]");
       expect(video).toContain("[&amp;::-webkit-scrollbar]:hidden");
@@ -1380,4 +1395,39 @@ describe("design charter (source)", () => {
       expect(source).not.toMatch(/pages\/sidebar\/chat|lib\/ai\/chat/);
     }
   });
+});
+
+test("completed results expose preview, edit, reuse and download for each image", () => {
+  const server = new QueryClient();
+  server.setQueryData(queryKeys.imageSnapshot("batch"), {
+    prompt: "product photograph",
+    model: "gpt-image-1",
+    params: { width: 1536, height: 1024 },
+    images: [1, 2].map((index) => ({
+      src: `data:image/png;base64,AAAA${index}`,
+      mimeType: "image/png",
+    })),
+  });
+  const html = render(
+    <MediaResult
+      run={{
+        input: { kind: "image", prompt: "product photograph" },
+        snapshotId: "batch",
+      }}
+      disabled={false}
+      onReturnToChat={() => {}}
+      onReplaySnapshot={() => {}}
+      onReviewPrompt={() => {}}
+      onReuse={() => {}}
+      onEdit={() => {}}
+      onPreview={() => {}}
+    />,
+    dehydrate(server),
+    "en",
+  );
+  const text = plain(html);
+  expect(text.match(/Enlarge/g)?.length).toBe(2);
+  expect(text.match(/Edit image/g)?.length).toBe(2);
+  expect(html.match(/download=/g)?.length).toBe(2);
+  expect(html).toContain("cursor-zoom-in");
 });

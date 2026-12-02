@@ -8309,7 +8309,7 @@
         "DESCRIPTION": "在 {appName} 选择模型、查看预估费用，批量撰写文本或生成图像与视频。",
         "KEYWORDS": "AI 创作工作台, 图像生成, 视频生成, {appName}"
       },
-      "H1": "创作工作台",
+      "H1": "工作台",
       "LEAD": "选模型、调参数、看费用，确认后再生成。",
       "PRESET_BANNER": "已带入示例配置，确认后生成",
       "PRESET_MODEL_BANNER": "已带入模型 {model}，确认后生成",
@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "快捷词条",
-      "PHOTO": "写实摄影",
-      "COMMERCE": "极简电商",
-      "CINEMA": "电影光影",
-      "NEON": "赛博霓虹",
+      "PHOTO": "人像写真",
+      "COMMERCE": "电商产品",
+      "CINEMA": "品牌海报",
+      "NEON": "动漫分镜",
       "RENDER": "3D 渲染",
-      "FILM": "胶片质感",
+      "FILM": "UI 设计",
       "PUSH": "缓慢推镜",
       "AERIAL": "航拍俯冲",
       "TAKE": "一镜到底",
       "SLOW": "慢动作",
-      "DEPTH": "浅景深",
+      "DEPTH": "产品展示",
       "EXPAND": "AI 优化",
-      "EXPANDING": "扩写中…",
+      "EXPANDING": "优化中…",
       "UNDO": "撤销",
       "BILLING": "会调用一次文本模型并按用量计费。",
       "NO_MODEL": "暂无可用且价格明确的快速文本模型。",
-      "FAILED": "扩写失败，请重试。",
+      "FAILED": "优化失败，请重试。",
       "SEPARATOR": "，"
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "上一张",
       "NEXT": "下一张",
       "ADVANCED": "高级参数",
-      "TYPE": "自定义风格或类型"
+      "TYPE": "自定义风格或类型",
+      "ZOOM": "放大",
+      "QUALITY": "画质",
+      "FORMAT": "输出格式",
+      "LOW": "低",
+      "MEDIUM": "中",
+      "HIGH": "高",
+      "TRANSPARENT": "透明",
+      "OPAQUE": "不透明"
     }
   },
   "SKILLS": {

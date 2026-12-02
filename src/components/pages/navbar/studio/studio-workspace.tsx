@@ -1,4 +1,5 @@
 "use client";
+import { StudioLightbox, type StudioPreview } from "./studio-lightbox";
 import { StudioSize } from "./studio-size";
 import { StudioMask } from "./studio-mask";
 import {
@@ -58,6 +59,7 @@ import {
 import {
   buildSafeStudioHref,
   resolveStudioTemplate,
+  resolveDemoMediaUrl,
   demosFor,
   type StudioDemo,
   type StudioLocale,
@@ -270,6 +272,14 @@ export function StudioWorkspace(props: {
   const [banner, setBanner] = useState<Banner | null>(() =>
     initialBanner(props.preset),
   );
+  const [selectedSample, setSelectedSample] = useState<string | null>(() =>
+    props.preset.kind === "template"
+      ? (() => {
+          const demo = resolveStudioTemplate(props.preset.templateId)?.demo;
+          return demo ? resolveDemoMediaUrl(demo).posterWebp : null;
+        })()
+      : null,
+  );
   const [references, setReferences] = useState<Reference[]>([]);
   const reference = references[0] ?? null;
   const [maskUrl, setMaskUrl] = useState<string | undefined>();
@@ -289,6 +299,10 @@ export function StudioWorkspace(props: {
     outputFormat?: string;
   }>({});
   type BatchSlot = { run?: StudioMediaRun; error?: string };
+  const [preview, setPreview] = useState<StudioPreview | null>(null);
+  const [outputGroups, setOutputGroups] = useState<
+    Record<string, { url: string; mime: string }[]>
+  >({});
   const [batchState, setBatchState] = useState<{
     scope: string | null;
     kind: StudioMediaType;
@@ -414,6 +428,10 @@ export function StudioWorkspace(props: {
     (requested && studioMediaType(requested)) ??
     "image";
   const run = runs[mediaType];
+  if (run && !hasGenerated) {
+    setHasGenerated(true);
+    setCanvas("results");
+  }
   const setRun = (value: StudioMediaRun | null) => {
     const id = value?.snapshotId ?? value?.taskId;
     if (scope && id)
@@ -679,6 +697,7 @@ export function StudioWorkspace(props: {
       setBusy(true);
       setHasGenerated(true);
       setRun(null);
+      setOutputGroups({});
       setFailure(null);
       setBatchState({
         scope,
@@ -737,6 +756,11 @@ export function StudioWorkspace(props: {
                 );
                 completed = {
                   input,
+                  parameters: {
+                    aspectRatio: params.aspectRatio,
+                    resolution: params.resolution,
+                    durationSeconds: params.durationSeconds,
+                  },
                   taskId: task.taskId,
                   regenerate: generate,
                   history: { ...historyInput, createdAt: Date.now() },
@@ -774,6 +798,12 @@ export function StudioWorkspace(props: {
                 });
                 completed = {
                   input,
+                  parameters: {
+                    ...imageSize,
+                    aspectRatio: params.aspectRatio,
+                    resolution: params.resolution,
+                    ...advanced,
+                  },
                   snapshotId: result.snapshotId,
                   regenerate: generate,
                   history: { ...historyInput, createdAt: Date.now() },
@@ -860,8 +890,42 @@ export function StudioWorkspace(props: {
         toast.success(t("STUDIO.WORKSPACE.APPLIED"));
       }
     : undefined;
+  const editModel =
+    (caps.referenceImages
+      ? model
+      : selectStudioModels(catalog.models, "image").find(
+          (entry) => (studioCapabilities(entry)?.referenceImages ?? 0) > 0,
+        )) ?? null;
+  const editOutput = editModel
+    ? (url: string) => {
+        const nextCaps = studioCapabilities(editModel)!;
+        if (
+          !references.some((ref) => ref.dataUrl === url) &&
+          references.length >= nextCaps.referenceImages
+        ) {
+          setProblem("STUDIO.CREATE.REFERENCE_INVALID");
+          return;
+        }
+        setReferences((current) =>
+          current.some((ref) => ref.dataUrl === url)
+            ? current
+            : [
+                ...current,
+                { name: t("STUDIO.COMMON.REFERENCE"), dataUrl: url },
+              ],
+        );
+        setMaskUrl(undefined);
+        patch({
+          modelId: editModel.model_name,
+          mode: nextCaps.modes.includes("image-edit")
+            ? "image-edit"
+            : "image-to-image",
+        });
+      }
+    : undefined;
   const applyDemo = (demo: StudioDemo) => {
     setReference(null);
+    setSelectedSample(resolveDemoMediaUrl(demo).posterWebp);
     patch(
       initialForm(
         { kind: "template", templateId: demo.id, stale: false },
@@ -958,6 +1022,10 @@ export function StudioWorkspace(props: {
       )}
     >
       {navigation && <ReturnToChat {...navigation} />}
+      <StudioLightbox
+        preview={preview?.scope === scope ? preview : null}
+        onChange={setPreview}
+      />
       <header className="flex h-13 shrink-0 items-center justify-between gap-2 border-b">
         {!props.embedded && (
           <div className="flex shrink-0 items-center gap-3">
@@ -967,7 +1035,7 @@ export function StudioWorkspace(props: {
                 wordmarkClassName="hidden sm:inline-flex"
               />
             </Link>
-            <Heading className="text-foreground text-lg font-semibold">
+            <Heading className="text-foreground text-base font-semibold sm:text-lg">
               {t("STUDIO.CREATE.H1")}
             </Heading>
           </div>
@@ -978,22 +1046,24 @@ export function StudioWorkspace(props: {
             aria-label={t("STUDIO.CREATE.H1")}
             className="border-border flex max-w-full border"
           >
-            <Link
-              href={
-                sourceConvId
-                  ? {
-                      pathname: "/chat/[convId]",
-                      params: { convId: sourceConvId },
-                    }
-                  : "/chat"
-              }
-              className={cn(
-                "inline-flex min-h-9 items-center px-2 text-sm font-semibold @md:px-4",
-                FOCUS,
-              )}
-            >
-              {t("NAV.CHAT")}
-            </Link>
+            {!props.embedded && (
+              <Link
+                href={
+                  sourceConvId
+                    ? {
+                        pathname: "/chat/[convId]",
+                        params: { convId: sourceConvId },
+                      }
+                    : "/chat"
+                }
+                className={cn(
+                  "inline-flex min-h-9 shrink-0 items-center px-2 text-sm font-semibold whitespace-nowrap @md:px-4",
+                  FOCUS,
+                )}
+              >
+                {t("NAV.CHAT")}
+              </Link>
+            )}
             {(["image", "video", "text"] as const).map((kind) => (
               <button
                 key={kind}
@@ -1025,7 +1095,7 @@ export function StudioWorkspace(props: {
           </div>
         </div>
         {!props.embedded && (
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex shrink-0 items-center gap-1 [&_a]:text-xs! max-lg:[&_a]:hidden">
             <button
               type="button"
               className={cn(
@@ -1034,7 +1104,7 @@ export function StudioWorkspace(props: {
               )}
               onClick={() => {
                 setSplit("open");
-                const id = sendStudioHandoff(
+                sendStudioHandoff(
                   "studio",
                   {
                     kind: activeTab,
@@ -1042,16 +1112,15 @@ export function StudioWorkspace(props: {
                     model: model?.model_name,
                     sourceConvId,
                   },
-                  true,
+                  false,
                 );
                 router.push(
                   sourceConvId
                     ? {
                         pathname: "/chat/[convId]",
                         params: { convId: sourceConvId },
-                        query: { handoff: id },
                       }
-                    : { pathname: "/chat", query: { handoff: id } },
+                    : "/chat",
                 );
               }}
             >
@@ -1118,7 +1187,7 @@ export function StudioWorkspace(props: {
           noValidate
           className="border-border bg-card flex max-h-[calc(100svh-12rem)] min-h-96 min-w-0 flex-col border @4xl:h-full @4xl:max-h-none"
         >
-          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
             <div>
               <span id={`${uid}-model-label`} className={LABEL}>
                 {t("STUDIO.COMMON.MODEL")}
@@ -1250,7 +1319,7 @@ export function StudioWorkspace(props: {
                 id={`${uid}-prompt`}
                 value={form.prompt}
                 maxLength={STUDIO_PROMPT_MAX}
-                rows={5}
+                rows={2}
                 onChange={(event) => patch({ prompt: event.target.value })}
                 placeholder={t(
                   mediaType === "image"
@@ -1268,7 +1337,13 @@ export function StudioWorkspace(props: {
                 prompt={form.prompt}
                 mediaType={mediaType}
                 signedIn={signedIn}
-                references={references.map((ref) => ref.dataUrl)}
+                references={
+                  references.length
+                    ? references.map((ref) => ref.dataUrl)
+                    : selectedSample
+                      ? [selectedSample]
+                      : []
+                }
                 models={catalog.models}
                 onPrompt={(prompt) => patch({ prompt })}
                 onLogin={goToLogin}
@@ -1297,14 +1372,19 @@ export function StudioWorkspace(props: {
               <div>
                 <span className={LABEL}>{t("STUDIO.COMMON.REFERENCE")}</span>
                 <div
-                  className="border-border mt-2 flex flex-wrap items-center gap-3 border border-dashed p-3"
+                  className="border-border mt-2 flex flex-wrap items-center gap-2 border border-dashed p-2"
                   onDragOver={(event) => event.preventDefault()}
                   onDrop={(event) => {
                     event.preventDefault();
                     void onFiles(Array.from(event.dataTransfer.files));
                   }}
                 >
-                  <div className="grid w-full grid-cols-4 gap-2">
+                  <div
+                    className={cn(
+                      "grid grid-cols-[repeat(2,3rem)] gap-2",
+                      !references.length && "hidden",
+                    )}
+                  >
                     {references.map((ref, index) => (
                       <div className="relative" key={`${index}-${ref.name}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element -- browser-local reference preview. */}
@@ -1334,7 +1414,7 @@ export function StudioWorkspace(props: {
                   <label
                     className={cn(
                       CTA_GHOST,
-                      "focus-within:outline-ring cursor-pointer focus-within:outline-2 focus-within:outline-offset-2",
+                      "focus-within:outline-ring min-h-8 cursor-pointer px-2 text-xs focus-within:outline-2 focus-within:outline-offset-2",
                     )}
                   >
                     <Icon name="upload" className="size-4" aria-hidden />
@@ -1371,7 +1451,7 @@ export function StudioWorkspace(props: {
                     </button>
                   )}
                 </div>
-                <p className="text-muted-foreground mt-2 text-sm">
+                <p className="text-muted-foreground mt-2 text-xs">
                   {t("STUDIO.CREATE.REFERENCE_HINT")} · {references.length}/
                   {caps.referenceImages}
                 </p>
@@ -1426,7 +1506,13 @@ export function StudioWorkspace(props: {
                               : provider.image.outputFormatChoices;
                         return options?.length ? (
                           <label className="grid gap-1 text-xs" key={key}>
-                            {key}
+                            {t(
+                              key === "quality"
+                                ? "STUDIO.V2.QUALITY"
+                                : key === "background"
+                                  ? "THEME.TOKEN.BACKGROUND"
+                                  : "STUDIO.V2.FORMAT",
+                            )}
                             <select
                               className={cn(INPUT, "h-9")}
                               value={advanced[key] ?? ""}
@@ -1439,7 +1525,21 @@ export function StudioWorkspace(props: {
                             >
                               <option value="">{t("STUDIO.V2.AUTO")}</option>
                               {options.map((option) => (
-                                <option key={option}>{option}</option>
+                                <option key={option} value={option}>
+                                  {option === "auto"
+                                    ? t("STUDIO.V2.AUTO")
+                                    : option === "low"
+                                      ? t("STUDIO.V2.LOW")
+                                      : option === "medium"
+                                        ? t("STUDIO.V2.MEDIUM")
+                                        : option === "high"
+                                          ? t("STUDIO.V2.HIGH")
+                                          : option === "transparent"
+                                            ? t("STUDIO.V2.TRANSPARENT")
+                                            : option === "opaque"
+                                              ? t("STUDIO.V2.OPAQUE")
+                                              : option}
+                                </option>
                               ))}
                             </select>
                           </label>
@@ -1458,24 +1558,39 @@ export function StudioWorkspace(props: {
           </div>
           <div className="border-border bg-card sticky bottom-0 z-10 shrink-0 space-y-2 border-t p-3 max-[391px]:flex max-[391px]:items-center max-[391px]:justify-between max-[391px]:gap-2 max-[391px]:space-y-0 max-[391px]:p-2">
             <div className="min-w-0" data-cost={cost?.kind ?? "loading"}>
-              <p className="text-muted-foreground flex items-center gap-1.5 text-sm max-[391px]:hidden">
+              <p className="text-muted-foreground hidden items-center gap-1.5 text-xs">
                 <Icon name="dollar-sign" className="size-4" aria-hidden />
                 {t("STUDIO.CREATE.COST_LABEL")}
               </p>
               <p className="text-foreground mt-1 text-sm font-semibold tabular-nums max-[391px]:mt-0 max-[391px]:whitespace-nowrap">
-                {!cost
-                  ? t(
-                      catalog.status === "loading"
-                        ? "STUDIO.COMMON.PRICE_LOADING"
-                        : "STUDIO.COMMON.PRICE_UNKNOWN",
-                    )
-                  : cost.kind === "fixed" && cost.total !== null
-                    ? t("STUDIO.CREATE.COST_TOTAL", {
-                        total: formatPrice(cost.total),
-                      })
-                    : priceText(cost)}
+                {!cost ? (
+                  t(
+                    catalog.status === "loading"
+                      ? "STUDIO.COMMON.PRICE_LOADING"
+                      : "STUDIO.COMMON.PRICE_UNKNOWN",
+                  )
+                ) : cost.kind === "fixed" && cost.total !== null ? (
+                  t("STUDIO.CREATE.COST_TOTAL", {
+                    total: formatPrice(cost.total),
+                  })
+                ) : cost.kind === "tokens" ? (
+                  <>
+                    <span className="max-[391px]:hidden">
+                      {priceText(cost)}
+                    </span>
+                    <span
+                      className="hidden max-[391px]:inline"
+                      title={priceText(cost)}
+                    >
+                      {formatPrice(cost.input)}/{formatPrice(cost.output)} · 1M
+                      × {generationCount}
+                    </span>
+                  </>
+                ) : (
+                  priceText(cost)
+                )}
               </p>
-              <p className="text-muted-foreground mt-1 text-sm max-[391px]:hidden">
+              <p className="text-muted-foreground mt-1 text-xs max-[391px]:hidden">
                 {cost?.kind === "fixed" && cost.total !== null
                   ? `${priceText(cost)} × ${generationCount}${cost.unit === "second" ? ` × ${params.durationSeconds}s` : ""}`
                   : cost?.kind === "fixed"
@@ -1484,7 +1599,7 @@ export function StudioWorkspace(props: {
                       ? `${t("STUDIO.CREATE.COST_TOKENS_NOTE")} × ${generationCount}`
                       : null}
               </p>
-              <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs max-[391px]:hidden">
+              <p className="text-muted-foreground mt-1 flex items-center gap-1.5 text-xs max-[391px]:hidden">
                 <Icon
                   name="shield-check"
                   className="text-primary size-4 shrink-0"
@@ -1524,7 +1639,7 @@ export function StudioWorkspace(props: {
                 )}
               </button>
               {!signedIn && (
-                <p className="text-muted-foreground text-xs max-[391px]:hidden">
+                <p className="text-muted-foreground hidden text-xs">
                   {t("STUDIO.CREATE.LOGIN_NOTE")}
                 </p>
               )}
@@ -1728,6 +1843,32 @@ export function StudioWorkspace(props: {
                       onReturnToChat={returnToChat}
                       onReplaySnapshot={replaySnapshot}
                       onReuse={() => {
+                        const saved = slot.run?.parameters;
+                        if (
+                          saved &&
+                          typeof saved.width === "number" &&
+                          typeof saved.height === "number"
+                        )
+                          setSizeConfig({
+                            mode: "custom",
+                            width: saved.width,
+                            height: saved.height,
+                          });
+                        if (saved)
+                          setAdvanced({
+                            quality:
+                              typeof saved.quality === "string"
+                                ? saved.quality
+                                : undefined,
+                            background:
+                              typeof saved.background === "string"
+                                ? saved.background
+                                : undefined,
+                            outputFormat:
+                              typeof saved.outputFormat === "string"
+                                ? saved.outputFormat
+                                : undefined,
+                          });
                         if (slot.run?.history)
                           reuse({
                             id: "current",
@@ -1736,10 +1877,32 @@ export function StudioWorkspace(props: {
                           });
                       }}
                       onAnimate={animate}
+                      onEdit={editOutput ?? undefined}
+                      onPreview={(asset, details) => {
+                        const assets = batchSlots.flatMap(
+                          (item) =>
+                            outputGroups[
+                              item.run?.snapshotId ?? item.run?.taskId ?? ""
+                            ] ?? [],
+                        );
+                        const index = assets.findIndex(
+                          (item) => item.url === asset.url,
+                        );
+                        setPreview({
+                          scope,
+                          assets: index >= 0 ? assets : [asset],
+                          index: Math.max(0, index),
+                          ...details,
+                        });
+                      }}
                       onOutputs={(outputs) => {
-                        if (!slot.run?.history) return;
-                        const id = slot.run.snapshotId ?? slot.run.taskId;
-                        if (id) {
+                        const id = slot.run?.snapshotId ?? slot.run?.taskId;
+                        if (id)
+                          setOutputGroups((current) => ({
+                            ...current,
+                            [id]: outputs,
+                          }));
+                        if (id && slot.run?.history) {
                           setCanvas("results");
                           setHistory(
                             saveStudioHistory({

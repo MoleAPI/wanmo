@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "Istilah cepat",
-      "PHOTO": "Fotografi realistis",
-      "COMMERCE": "Niaga minimalis",
-      "CINEMA": "Pencahayaan sinematik",
-      "NEON": "Neon siber",
+      "PHOTO": "Foto potret",
+      "COMMERCE": "Foto produk",
+      "CINEMA": "Poster merek",
+      "NEON": "Papan cerita anime",
       "RENDER": "Render 3D",
-      "FILM": "Tekstur film",
+      "FILM": "Desain antarmuka",
       "PUSH": "Kamera maju perlahan",
       "AERIAL": "Menukik dari udara",
       "TAKE": "Satu pengambilan utuh",
       "SLOW": "Gerak lambat",
-      "DEPTH": "Kedalaman bidang dangkal",
+      "DEPTH": "Tampilan produk",
       "EXPAND": "Optimalkan dengan AI",
-      "EXPANDING": "Memperluas…",
+      "EXPANDING": "Mengoptimalkan…",
       "UNDO": "Urungkan",
       "BILLING": "Memanggil model teks sekali dan menagih sesuai penggunaan.",
       "NO_MODEL": "Tidak ada model teks cepat dengan harga yang tercantum.",
-      "FAILED": "Gagal memperluas. Coba lagi.",
+      "FAILED": "Gagal mengoptimalkan. Coba lagi.",
       "SEPARATOR": ", "
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "Sebelumnya",
       "NEXT": "Berikutnya",
       "ADVANCED": "Opsi lanjutan",
-      "TYPE": "Gaya atau jenis khusus"
+      "TYPE": "Gaya atau jenis khusus",
+      "ZOOM": "Perbesar",
+      "QUALITY": "Kualitas",
+      "FORMAT": "Format keluaran",
+      "LOW": "Rendah",
+      "MEDIUM": "Sedang",
+      "HIGH": "Tinggi",
+      "TRANSPARENT": "Transparan",
+      "OPAQUE": "Tidak transparan"
     }
   },
   "SKILLS": {

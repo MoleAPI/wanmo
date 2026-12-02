@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "Szybkie frazy",
-      "PHOTO": "Realistyczna fotografia",
-      "COMMERCE": "Minimalistyczny handel",
-      "CINEMA": "Filmowe oświetlenie",
-      "NEON": "Cybernetyczny neon",
+      "PHOTO": "Fotografia portretowa",
+      "COMMERCE": "Zdjęcie produktu",
+      "CINEMA": "Plakat marki",
+      "NEON": "Scenorys anime",
       "RENDER": "Rendering 3D",
-      "FILM": "Ziarnistość filmu",
+      "FILM": "Projekt interfejsu",
       "PUSH": "Powolny najazd",
       "AERIAL": "Lot nurkowy",
       "TAKE": "Jedno ciągłe ujęcie",
       "SLOW": "Zwolnione tempo",
-      "DEPTH": "Mała głębia ostrości",
+      "DEPTH": "Prezentacja produktu",
       "EXPAND": "Ulepsz z AI",
-      "EXPANDING": "Rozwijanie…",
+      "EXPANDING": "Ulepszanie…",
       "UNDO": "Cofnij",
       "BILLING": "Wywołuje model tekstowy raz i nalicza opłatę według użycia.",
       "NO_MODEL": "Brak szybkiego modelu tekstowego z podaną ceną.",
-      "FAILED": "Nie udało się rozwinąć. Spróbuj ponownie.",
+      "FAILED": "Nie udało się ulepszyć. Spróbuj ponownie.",
       "SEPARATOR": ", "
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "Poprzedni",
       "NEXT": "Następny",
       "ADVANCED": "Opcje zaawansowane",
-      "TYPE": "Własny styl lub typ"
+      "TYPE": "Własny styl lub typ",
+      "ZOOM": "Powiększ",
+      "QUALITY": "Jakość",
+      "FORMAT": "Format wyjściowy",
+      "LOW": "Niska",
+      "MEDIUM": "Średnia",
+      "HIGH": "Wysoka",
+      "TRANSPARENT": "Przezroczysty",
+      "OPAQUE": "Nieprzezroczysty"
     }
   },
   "SKILLS": {

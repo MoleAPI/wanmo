@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "Hızlı ifadeler",
-      "PHOTO": "Gerçekçi fotoğraf",
-      "COMMERCE": "Minimalist ticaret",
-      "CINEMA": "Sinematik ışık",
-      "NEON": "Siber neon",
+      "PHOTO": "Portre fotoğrafı",
+      "COMMERCE": "Ürün fotoğrafı",
+      "CINEMA": "Marka afişi",
+      "NEON": "Anime sahne taslağı",
       "RENDER": "3B işleme",
-      "FILM": "Film dokusu",
+      "FILM": "Arayüz tasarımı",
       "PUSH": "Yavaş kamera yaklaşımı",
       "AERIAL": "Havadan dalış",
       "TAKE": "Kesintisiz tek çekim",
       "SLOW": "Ağır çekim",
-      "DEPTH": "Sığ alan derinliği",
+      "DEPTH": "Ürün tanıtımı",
       "EXPAND": "YZ ile iyileştir",
-      "EXPANDING": "Genişletiliyor…",
+      "EXPANDING": "İyileştiriliyor…",
       "UNDO": "Geri al",
       "BILLING": "Bir metin modeli çağrılır ve kullanıma göre ücretlendirilir.",
       "NO_MODEL": "Fiyatı belli olan hızlı bir metin modeli yok.",
-      "FAILED": "Genişletilemedi. Yeniden deneyin.",
+      "FAILED": "İyileştirme başarısız. Tekrar deneyin.",
       "SEPARATOR": ", "
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "Önceki",
       "NEXT": "Sonraki",
       "ADVANCED": "Gelişmiş seçenekler",
-      "TYPE": "Özel stil veya tür"
+      "TYPE": "Özel stil veya tür",
+      "ZOOM": "Büyüt",
+      "QUALITY": "Kalite",
+      "FORMAT": "Çıktı biçimi",
+      "LOW": "Düşük",
+      "MEDIUM": "Orta",
+      "HIGH": "Yüksek",
+      "TRANSPARENT": "Şeffaf",
+      "OPAQUE": "Opak"
     }
   },
   "SKILLS": {

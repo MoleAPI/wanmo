@@ -8309,7 +8309,7 @@
         "DESCRIPTION": "在 {appName} 選擇模型、查看預估費用，批次撰寫文字或產生圖片與影片。",
         "KEYWORDS": "ai studio, image generation, video generation, {appName}"
       },
-      "H1": "Studio",
+      "H1": "工作台",
       "LEAD": "Pick a model, set the parameters, check the cost, then generate.",
       "PRESET_BANNER": "Loaded demo preset — review and confirm to generate",
       "PRESET_MODEL_BANNER": "Loaded {model} — review and confirm to generate",
@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "快捷詞條",
-      "PHOTO": "寫實攝影",
-      "COMMERCE": "極簡電商",
-      "CINEMA": "電影光影",
-      "NEON": "賽博霓虹",
+      "PHOTO": "人像寫真",
+      "COMMERCE": "電商產品",
+      "CINEMA": "品牌海報",
+      "NEON": "動漫分鏡",
       "RENDER": "3D 渲染",
-      "FILM": "膠片質感",
+      "FILM": "介面設計",
       "PUSH": "緩慢推鏡",
       "AERIAL": "空拍俯衝",
       "TAKE": "一鏡到底",
       "SLOW": "慢動作",
-      "DEPTH": "淺景深",
+      "DEPTH": "產品展示",
       "EXPAND": "AI 最佳化",
-      "EXPANDING": "擴寫中…",
+      "EXPANDING": "最佳化中…",
       "UNDO": "復原",
       "BILLING": "會呼叫一次文字模型並按用量計費。",
       "NO_MODEL": "暫無可用且價格明確的快速文字模型。",
-      "FAILED": "擴寫失敗，請重試。",
+      "FAILED": "最佳化失敗，請重試。",
       "SEPARATOR": "，"
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "上一張",
       "NEXT": "下一張",
       "ADVANCED": "進階參數",
-      "TYPE": "自訂風格或類型"
+      "TYPE": "自訂風格或類型",
+      "ZOOM": "放大",
+      "QUALITY": "畫質",
+      "FORMAT": "輸出格式",
+      "LOW": "低",
+      "MEDIUM": "中",
+      "HIGH": "高",
+      "TRANSPARENT": "透明",
+      "OPAQUE": "不透明"
     }
   },
   "SKILLS": {

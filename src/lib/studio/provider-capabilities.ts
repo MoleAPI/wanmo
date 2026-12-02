@@ -78,10 +78,10 @@ export function providerCapabilities(model: ProviderModel, video = false) {
         : image.supportsSeedImage
           ? 1
           : 0,
-    customPixels: !video && !!image.supportsSize,
+    customPixels: !video && !!image.supportsSize && !/gemini|imagen/.test(name),
     pixelStep: 16,
     minEdge: 256,
-    maxEdge: /seedream/.test(name) ? 4096 : 4096,
+    maxEdge: 4096,
   };
 }
 

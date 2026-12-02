@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "クイックフレーズ",
-      "PHOTO": "写実的な写真",
-      "COMMERCE": "ミニマルな商品写真",
-      "CINEMA": "映画のような照明",
-      "NEON": "サイバーネオン",
+      "PHOTO": "ポートレート写真",
+      "COMMERCE": "商品写真",
+      "CINEMA": "ブランドポスター",
+      "NEON": "アニメ絵コンテ",
       "RENDER": "3Dレンダリング",
-      "FILM": "フィルム調",
+      "FILM": "画面デザイン",
       "PUSH": "ゆっくり寄るカメラ",
       "AERIAL": "空撮の急降下",
       "TAKE": "ワンカット",
       "SLOW": "スローモーション",
-      "DEPTH": "浅い被写界深度",
+      "DEPTH": "商品紹介",
       "EXPAND": "AI で改善",
-      "EXPANDING": "拡張中…",
+      "EXPANDING": "改善中…",
       "UNDO": "元に戻す",
       "BILLING": "テキストモデルを1回呼び出し、使用量に応じて課金されます。",
       "NO_MODEL": "料金が明確な高速テキストモデルがありません。",
-      "FAILED": "拡張に失敗しました。もう一度お試しください。",
+      "FAILED": "改善できませんでした。再試行してください。",
       "SEPARATOR": "、"
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "前へ",
       "NEXT": "次へ",
       "ADVANCED": "詳細設定",
-      "TYPE": "独自のスタイルや種類"
+      "TYPE": "独自のスタイルや種類",
+      "ZOOM": "拡大",
+      "QUALITY": "画質",
+      "FORMAT": "出力形式",
+      "LOW": "低",
+      "MEDIUM": "中",
+      "HIGH": "高",
+      "TRANSPARENT": "透明",
+      "OPAQUE": "不透明"
     }
   },
   "SKILLS": {

@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "빠른 문구",
-      "PHOTO": "사실적인 사진",
-      "COMMERCE": "미니멀 상품 사진",
-      "CINEMA": "영화 같은 조명",
-      "NEON": "사이버 네온",
+      "PHOTO": "인물 사진",
+      "COMMERCE": "상품 사진",
+      "CINEMA": "브랜드 포스터",
+      "NEON": "애니메이션 스토리보드",
       "RENDER": "3D 렌더링",
-      "FILM": "필름 질감",
+      "FILM": "화면 디자인",
       "PUSH": "느린 전진 촬영",
       "AERIAL": "공중 하강 촬영",
       "TAKE": "원테이크",
       "SLOW": "슬로 모션",
-      "DEPTH": "얕은 피사계 심도",
+      "DEPTH": "제품 전시",
       "EXPAND": "AI 최적화",
-      "EXPANDING": "확장 중…",
+      "EXPANDING": "개선 중…",
       "UNDO": "실행 취소",
       "BILLING": "텍스트 모델을 한 번 호출하며 사용량에 따라 요금이 부과됩니다.",
       "NO_MODEL": "가격이 명시된 빠른 텍스트 모델이 없습니다.",
-      "FAILED": "확장하지 못했습니다. 다시 시도하세요.",
+      "FAILED": "개선하지 못했습니다. 다시 시도하세요.",
       "SEPARATOR": ", "
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "이전",
       "NEXT": "다음",
       "ADVANCED": "고급 설정",
-      "TYPE": "사용자 지정 스타일 또는 유형"
+      "TYPE": "사용자 지정 스타일 또는 유형",
+      "ZOOM": "확대",
+      "QUALITY": "화질",
+      "FORMAT": "출력 형식",
+      "LOW": "낮음",
+      "MEDIUM": "중간",
+      "HIGH": "높음",
+      "TRANSPARENT": "투명",
+      "OPAQUE": "불투명"
     }
   },
   "SKILLS": {

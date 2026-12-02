@@ -8414,23 +8414,23 @@
     },
     "PROMPT_TOOLS": {
       "TERMS": "Termos rápidos",
-      "PHOTO": "Fotografia realista",
-      "COMMERCE": "Comércio minimalista",
-      "CINEMA": "Iluminação de cinema",
-      "NEON": "Neon futurista",
+      "PHOTO": "Retrato fotográfico",
+      "COMMERCE": "Foto de produto",
+      "CINEMA": "Pôster de marca",
+      "NEON": "Storyboard de anime",
       "RENDER": "Renderização 3D",
-      "FILM": "Textura de filme",
+      "FILM": "Design de interface",
       "PUSH": "Aproximação lenta",
       "AERIAL": "Mergulho aéreo",
       "TAKE": "Plano-sequência",
       "SLOW": "Câmera lenta",
-      "DEPTH": "Pouca profundidade de campo",
+      "DEPTH": "Apresentação de produto",
       "EXPAND": "Otimizar com IA",
-      "EXPANDING": "Expandindo…",
+      "EXPANDING": "Otimizando…",
       "UNDO": "Desfazer",
       "BILLING": "Chama um modelo de texto uma vez e cobra conforme o uso.",
       "NO_MODEL": "Não há modelo de texto rápido com preço conhecido.",
-      "FAILED": "Não foi possível expandir. Tente novamente.",
+      "FAILED": "Não foi possível otimizar. Tente novamente.",
       "SEPARATOR": ", "
     },
     "GALLERY": {
@@ -8456,7 +8456,15 @@
       "PREVIOUS": "Anterior",
       "NEXT": "Próximo",
       "ADVANCED": "Opções avançadas",
-      "TYPE": "Estilo ou tipo personalizado"
+      "TYPE": "Estilo ou tipo personalizado",
+      "ZOOM": "Ampliar",
+      "QUALITY": "Qualidade",
+      "FORMAT": "Formato de saída",
+      "LOW": "Baixa",
+      "MEDIUM": "Média",
+      "HIGH": "Alta",
+      "TRANSPARENT": "Transparente",
+      "OPAQUE": "Opaco"
     }
   },
   "SKILLS": {
