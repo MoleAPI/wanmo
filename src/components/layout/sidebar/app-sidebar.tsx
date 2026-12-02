@@ -68,7 +68,7 @@ export function AppSidebar(props: AppSidebarProps) {
                   />
                   <CompanyName
                     glyphHeight={markSize * LOGO_INK_RATIO}
-                    className="group-data-[collapsible=icon]:hidden"
+                    className="overflow-visible! group-data-[collapsible=icon]:hidden"
                   />
                 </Link>
               }

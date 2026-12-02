@@ -90,7 +90,13 @@ export function SidebarHeader(props: SidebarHeaderProps) {
             <ThemeToggle />
           </div>
           {account}
-          {!studio && <ChatActionsMenu />}
+          <div
+            className={`flex shrink-0 items-center gap-1 [&>button>span:not(.sr-only)]:hidden ${studio ? "invisible" : ""}`}
+            aria-hidden={studio || undefined}
+            inert={studio || undefined}
+          >
+            <ChatActionsMenu />
+          </div>
         </div>
       </header>
     );

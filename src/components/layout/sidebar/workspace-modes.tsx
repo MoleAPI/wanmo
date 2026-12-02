@@ -5,7 +5,8 @@ import { Icon } from "@/components/ui/icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { isStudioTab } from "@/lib/studio/handoff";
 import { flushSync } from "react-dom";
 
 export function WorkspaceModes() {
@@ -13,9 +14,19 @@ export function WorkspaceModes() {
   const pathname = usePathname();
   const query = useSearchParams();
   const router = useRouter();
+  const requested = query?.get("tab");
   const selected =
-    pathname === "/create" ? (query?.get("tab") ?? "image") : "chat";
+    pathname === "/create"
+      ? isStudioTab(requested)
+        ? requested
+        : "image"
+      : "chat";
   const modes = ["chat", "image", "video", "text"] as const;
+  const finishTransition = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    finishTransition.current?.();
+    finishTransition.current = null;
+  }, [pathname, selected]);
   const index = Math.max(0, modes.indexOf(selected as (typeof modes)[number]));
   useEffect(() => {
     router.prefetch("/chat");
@@ -73,7 +84,18 @@ export function WorkspaceModes() {
               if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
                 navigate();
               else if (document.startViewTransition)
-                document.startViewTransition(() => flushSync(navigate));
+                document.startViewTransition(
+                  () =>
+                    new Promise<void>((resolve) => {
+                      finishTransition.current?.();
+                      const timeout = window.setTimeout(resolve, 1500);
+                      finishTransition.current = () => {
+                        window.clearTimeout(timeout);
+                        resolve();
+                      };
+                      flushSync(navigate);
+                    }),
+                );
               else {
                 navigate();
                 const content = document.querySelector(
@@ -108,7 +130,7 @@ export function WorkspaceModes() {
           </Link>
         ))}
       </nav>
-      <style>{`@keyframes workspace-enter{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}.workspace-enter{animation:workspace-enter 160ms ease-out}::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}@media(prefers-reduced-motion:reduce){.workspace-enter{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}`}</style>
+      <style>{`@keyframes workspace-enter{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}.workspace-enter{animation:workspace-enter 160ms ease-out}[data-workspace-content]{view-transition-name:workspace-content}::view-transition-old(root),::view-transition-new(root){animation:none}::view-transition-old(workspace-content),::view-transition-new(workspace-content){animation-duration:160ms}@media(prefers-reduced-motion:reduce){.workspace-enter{animation:none}::view-transition-old(workspace-content),::view-transition-new(workspace-content){animation:none}}`}</style>
     </>
   );
 }

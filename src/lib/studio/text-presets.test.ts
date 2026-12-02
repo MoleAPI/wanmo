@@ -97,6 +97,24 @@ describe("local text history", () => {
     saveTextHistory({ ...entry(1), outputs: ["a".repeat(30_000)] }, storage);
     expect(readTextHistory(storage)[0].outputs[0]).toHaveLength(20_000);
   });
+  test("bounds multibyte history size and rejects invalid timestamps", () => {
+    const storage = memory();
+    for (let id = 0; id < 20; id++)
+      saveTextHistory(
+        {
+          ...entry(id),
+          outputs: Array.from({ length: 5 }, () => "字".repeat(20_000)),
+        },
+        storage,
+      );
+    expect(
+      new TextEncoder().encode(storage.getItem(TEXT_HISTORY_KEY)!).length,
+    ).toBeLessThanOrEqual(1_000_000);
+    expect(readTextHistory(storage).length).toBeGreaterThan(0);
+    expect(
+      saveTextHistory({ ...entry(1), createdAt: Number.MAX_VALUE }, storage),
+    ).toBeNull();
+  });
   test("deletes one record and clears history", () => {
     const storage = memory();
     saveTextHistory(entry(1), storage);
