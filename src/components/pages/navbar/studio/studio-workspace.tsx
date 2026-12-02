@@ -1,5 +1,7 @@
 "use client";
 
+import { useSetAtom } from "jotai";
+import { studioSplitAtom } from "@/store/chat-store";
 import { BrandLockup } from "@/components/elements/brand/brand";
 import { ModelSelector } from "@/components/elements/model/model-selector";
 import {
@@ -212,6 +214,8 @@ export function StudioWorkspace(props: {
   keyVar: string;
 }) {
   const t = useTranslations();
+  const router = useRouter();
+  const setSplit = useSetAtom(studioSplitAtom);
   const uid = useId();
   const promptInput = useRef<HTMLTextAreaElement>(null);
   const routeLocale = useLocale();
@@ -265,7 +269,7 @@ export function StudioWorkspace(props: {
   const [canvas, setCanvas] = useState<"inspiration" | "results" | "history">(
     "inspiration",
   );
-  const [columns, setColumns] = useState<1 | 2 | 4>(4);
+  const [hasGenerated, setHasGenerated] = useState(false);
   const [favorites, setFavorites] = useState<StudioFavorite[]>([]);
   const [history, setHistory] = useState<StudioHistoryEntry[]>([]);
   useEffect(() => {
@@ -606,6 +610,7 @@ export function StudioWorkspace(props: {
     };
     const generate = async (previousSession?: string) => {
       setBusy(true);
+      setHasGenerated(true);
       setRun(null);
       setFailure(null);
       try {
@@ -852,8 +857,18 @@ export function StudioWorkspace(props: {
                 wordmarkClassName="hidden sm:inline-flex"
               />
             </Link>
+            <Heading className="text-foreground text-lg font-semibold">
+              {t("STUDIO.CREATE.H1")}
+            </Heading>
+          </div>
+        )}
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
+          <div
+            role="group"
+            aria-label={t("STUDIO.CREATE.H1")}
+            className="border-border flex max-w-full border"
+          >
             <Link
-              className="text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 text-sm"
               href={
                 sourceConvId
                   ? {
@@ -862,23 +877,13 @@ export function StudioWorkspace(props: {
                     }
                   : "/chat"
               }
+              className={cn(
+                "inline-flex min-h-9 items-center px-2 text-sm font-semibold @md:px-4",
+                FOCUS,
+              )}
             >
-              <Icon name="arrow-left" className="size-4" aria-hidden />
-              <span className="hidden lg:inline">{t("RP.BACK_TO_CHAT")}</span>
+              {t("NAV.CHAT")}
             </Link>
-          </div>
-        )}
-        <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-          <div className="sr-only">
-            <Heading className="font-display text-foreground text-lg font-semibold tracking-tight">
-              {t("STUDIO.CREATE.H1")}
-            </Heading>
-          </div>
-          <div
-            role="group"
-            aria-label={t("STUDIO.CREATE.H1")}
-            className="border-border flex max-w-full border"
-          >
             {(["image", "video", "text"] as const).map((kind) => (
               <button
                 key={kind}
@@ -911,6 +916,38 @@ export function StudioWorkspace(props: {
         </div>
         {!props.embedded && (
           <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              className={cn(
+                "hidden min-h-9 items-center gap-1.5 px-3 text-sm xl:inline-flex",
+                FOCUS,
+              )}
+              onClick={() => {
+                setSplit("open");
+                const id = sendStudioHandoff(
+                  "studio",
+                  {
+                    kind: activeTab,
+                    prompt: form.prompt,
+                    model: model?.model_name,
+                    sourceConvId,
+                  },
+                  true,
+                );
+                router.push(
+                  sourceConvId
+                    ? {
+                        pathname: "/chat/[convId]",
+                        params: { convId: sourceConvId },
+                        query: { handoff: id },
+                      }
+                    : { pathname: "/chat", query: { handoff: id } },
+                );
+              }}
+            >
+              <Icon name="columns-2" className="size-4" aria-hidden />
+              {t("CHAT.STUDIO.SPLIT")}
+            </button>
             {props.authSlot}
           </div>
         )}
@@ -1313,7 +1350,13 @@ export function StudioWorkspace(props: {
               aria-label={t("STUDIO.CREATE.RESULT_TITLE")}
               id={`${uid}-result`}
             >
-              {(["inspiration", "results", "history"] as const).map((value) => (
+              {(
+                (hasGenerated || run
+                  ? ["results", "inspiration", "history"]
+                  : ["inspiration", "results", "history"]) as (
+                  "results" | "inspiration" | "history"
+                )[]
+              ).map((value) => (
                 <button
                   key={value}
                   type="button"
@@ -1370,29 +1413,6 @@ export function StudioWorkspace(props: {
                 {t("STUDIO.WORKSPACE.API")}
               </button>
             </div>
-            {!apiCard && canvas !== "results" && (
-              <div
-                className="hidden gap-1 @2xl/canvas:flex"
-                role="group"
-                aria-label={t("STUDIO.WORKSPACE.DENSITY")}
-              >
-                {([1, 2, 4] as const).map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    aria-pressed={columns === n}
-                    onClick={() => setColumns(n)}
-                    className={cn(
-                      "size-8 text-xs",
-                      FOCUS,
-                      columns === n && "bg-muted",
-                    )}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
           {apiCard && model ? (
@@ -1440,7 +1460,6 @@ export function StudioWorkspace(props: {
             <DemoGallery
               mediaType={mediaType}
               locale={props.locale}
-              columns={columns}
               workspace
               favorites={favorites}
               onFavorite={(demo) =>
@@ -1462,7 +1481,6 @@ export function StudioWorkspace(props: {
           ) : canvas === "history" ? (
             <StudioHistory
               entries={history}
-              columns={columns}
               onReuse={reuse}
               onClear={() => setHistory(clearStudioHistory())}
               onAnimate={animate}

@@ -34,7 +34,6 @@ import { CTA_GHOST, FOCUS } from "./studio-style";
 type GalleryProps = {
   mediaType: StudioMediaType;
   locale: StudioLocale;
-  columns?: 1 | 2 | 4;
   workspace?: boolean;
   favorites?: StudioFavorite[];
   onFavorite?: (demo: StudioDemo) => void;
@@ -132,12 +131,8 @@ export function DemoGallery(props: GalleryProps) {
           view === "prompts" || scene === "favorites"
             ? "space-y-3"
             : props.workspace
-              ? props.columns === 1
-                ? "columns-1"
-                : props.columns === 2
-                  ? "columns-2"
-                  : "columns-2 @lg/canvas:columns-3 @2xl/canvas:columns-4 @6xl/canvas:columns-5"
-              : "columns-2 sm:columns-3 lg:columns-4 xl:columns-5",
+              ? "columns-2 @lg/canvas:columns-3 @3xl/canvas:columns-4 @5xl/canvas:columns-5 @7xl/canvas:columns-6"
+              : "columns-2 sm:columns-3 lg:columns-4 xl:columns-5 2xl:columns-6",
         )}
       >
         {scene === "favorites" &&
@@ -206,14 +201,12 @@ function DemoPoster({
   locale,
   eager = false,
   contain = false,
-  bounded = false,
   onError,
 }: {
   demo: StudioDemo;
   locale: StudioLocale;
   eager?: boolean;
   contain?: boolean;
-  bounded?: boolean;
   onError?: () => void;
 }) {
   const media = resolveDemoMediaUrl(demo);
@@ -235,13 +228,8 @@ function DemoPoster({
         alt={demo.alt[locale]}
         onError={onError}
         className={cn(
-          "w-full",
-          contain
-            ? "max-h-[70vh] object-contain"
-            : bounded
-              ? "h-auto max-h-52 object-cover sm:max-h-56"
-              : "h-auto",
-          bounded && demo.scene === "portrait" && "object-[50%_20%]",
+          "block h-auto w-full",
+          contain ? "max-h-[70vh] object-contain" : "h-auto",
         )}
       />
     </picture>
@@ -468,7 +456,6 @@ function DemoCard(
               demo={entry}
               locale={props.locale}
               eager={props.eager}
-              bounded={!props.promptView}
               onError={() => setFailed(true)}
             />
             <DialogTrigger

@@ -8,13 +8,11 @@ import { MediaPreview } from "./media-preview";
 
 export function StudioHistory({
   entries,
-  columns,
   onReuse,
   onClear,
   onAnimate,
 }: {
   entries: StudioHistoryEntry[];
-  columns: 1 | 2 | 4;
   onReuse: (entry: StudioHistoryEntry) => void;
   onClear: () => void;
   onAnimate?: (url: string) => void;
@@ -50,13 +48,7 @@ export function StudioHistory({
           {t("STUDIO.WORKSPACE.HISTORY_EMPTY")}
         </p>
       )}
-      <ul
-        className={cn(
-          "grid grid-cols-1 gap-4",
-          columns === 2 && "@2xl:grid-cols-2",
-          columns === 4 && "@2xl:grid-cols-2 @4xl:grid-cols-4",
-        )}
-      >
+      <ul className="grid grid-cols-2 gap-2.5 @lg/canvas:grid-cols-3 @3xl/canvas:grid-cols-4 @5xl/canvas:grid-cols-5">
         {entries.map((entry) => (
           <li
             key={entry.id}
