@@ -4596,6 +4596,12 @@
   },
   "CHAT": {
     "STUDIO": {
+      "GALLERY": {
+        "IMAGES": "Hình ảnh",
+        "COPY_PROMPT": "Sao chép câu lệnh",
+        "SIMILAR": "Ý tưởng khác cùng bối cảnh",
+        "REFERENCE_NOTE": "Ảnh tĩnh tham khảo này do mô hình hình ảnh tạo ra, không phải kết quả video."
+      },
       "SPLIT": "Chia đôi",
       "SEND": "Gửi đến không gian làm việc",
       "RESIZE": "Đổi kích thước không gian làm việc",
@@ -8206,7 +8212,7 @@
       "PRICE_TOKENS": "{input} in / {output} out",
       "NOT_LISTED": "Not in the catalog now",
       "CATALOG_UNAVAILABLE": "The model catalog cannot be read right now. Try again shortly.",
-      "COVER_BADGE": "Model cover",
+      "COVER_BADGE": "Ảnh tĩnh tham khảo",
       "ALL_SCENES": "All",
       "SCENE_FILTER_LABEL": "Filter by scene",
       "MODEL_PAGE": "Model page"
@@ -8214,7 +8220,7 @@
     "LANDING": {
       "QUICK_LABEL": "Quick prompt",
       "QUICK_NOTE": "Nothing is generated or charged here. You confirm in Studio.",
-      "GALLERY_NOTE_LOCAL": "Each picture is the model's cover art, not a generated result. Recreate loads the preset's prompt and settings.",
+      "GALLERY_NOTE_LOCAL": "Ví dụ hình ảnh là kết quả thực tế của các mô hình được ghi tên. Ví dụ video hiển thị ảnh tĩnh tham khảo do mô hình hình ảnh tạo ra, không phải kết quả video.",
       "GALLERY_NOTE_CDN": "Each demo was generated with the model and settings on its card.",
       "COVER_ALT": "{model} model cover art",
       "PLAY": "Play preview: {title}",

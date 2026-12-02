@@ -4596,6 +4596,12 @@
   },
   "CHAT": {
     "STUDIO": {
+      "GALLERY": {
+        "IMAGES": "图片",
+        "COPY_PROMPT": "复制提示词",
+        "SIMILAR": "同场景相似灵感",
+        "REFERENCE_NOTE": "此图由图像模型生成，仅作参考静帧，不是视频输出。"
+      },
       "SPLIT": "分屏",
       "SEND": "发送到工作台",
       "RESIZE": "调整工作台大小",
@@ -8206,7 +8212,7 @@
       "PRICE_TOKENS": "输入 {input} / 输出 {output}",
       "NOT_LISTED": "目录暂未上架",
       "CATALOG_UNAVAILABLE": "模型目录暂时读取不到，请稍后再试。",
-      "COVER_BADGE": "模型封面",
+      "COVER_BADGE": "参考静帧",
       "ALL_SCENES": "全部",
       "SCENE_FILTER_LABEL": "按场景筛选",
       "MODEL_PAGE": "模型详情"
@@ -8214,7 +8220,7 @@
     "LANDING": {
       "QUICK_LABEL": "快捷提示词",
       "QUICK_NOTE": "这里不会生成，也不会扣费；到工作台确认后才提交。",
-      "GALLERY_NOTE_LOCAL": "图片为各模型的封面，不是生成结果；「生成同款」会带入该示例的提示词与参数。",
+      "GALLERY_NOTE_LOCAL": "图像案例是所署名模型的真实生成结果。视频案例展示由图像模型生成的参考静帧，不是视频输出。",
       "GALLERY_NOTE_CDN": "每个示例均由卡片上的模型与参数生成。",
       "COVER_ALT": "{model} 模型封面",
       "PLAY": "播放预览：{title}",
