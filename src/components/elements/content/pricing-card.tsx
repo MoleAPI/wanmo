@@ -23,6 +23,7 @@ type Props = {
   /** Rate-limit perk read from the plan row. */
   perk?: PricingFigure;
   popular?: boolean;
+  bestValue?: boolean;
   cta: string;
   onSubscribe?: () => void;
   disabled?: boolean;
@@ -49,9 +50,11 @@ export function PricingCard(props: Props) {
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-foreground text-lg font-semibold">{props.name}</h3>
-        {props.popular && (
+        {(props.popular || props.bestValue) && (
           <span className="rounded-sm bg-(--mx-soft) px-2 py-0.5 text-xs font-medium text-(--mx-ink)">
-            {t("PRICING.CARD.POPULAR")}
+            {props.popular
+              ? t("PRICING.CARD.POPULAR")
+              : t("PRICING.CARD.BEST_VALUE")}
           </span>
         )}
       </div>

@@ -12,41 +12,39 @@ const card = readFileSync(
 );
 
 describe("/pricing dual track (P0-3)", () => {
-  it("both tracks render above the plan cards", () => {
-    const tracks = page.indexOf("{tracks}");
-    expect(tracks).toBeGreaterThan(-1);
-    expect(tracks).toBeLessThan(page.indexOf("{planRow}"));
-    expect(page).toContain('href="#payg"');
-    expect(page).toContain('href="#plans"');
+  it("PAYG leads, followed by the subscription bridge and plans", () => {
+    const payg = page.indexOf("{topUpBlock}");
+    expect(payg).toBeGreaterThan(-1);
+    expect(payg).toBeLessThan(page.indexOf("PRICING.BRIDGE.TITLE"));
+    expect(page.indexOf("PRICING.BRIDGE.DESCRIPTION")).toBeLessThan(
+      page.indexOf("{planRow}"),
+    );
+    expect(page).not.toContain("const tracks");
     expect(page).toContain('id="plans"');
     expect(page).toContain('id="payg"');
   });
 
-  it("the pay-as-you-go track is never gated on plans or payment rails", () => {
-    const start = page.indexOf("const tracks = (");
-    const payg = page.indexOf('href="#payg"', start);
-    const gate = page.indexOf("{hasPlans && anchors.length > 0 && (", start);
-    expect(payg).toBeGreaterThan(start);
-    expect(gate).toBeGreaterThan(payg);
-  });
-
-  it("subscription anchors and the period come from the DTOs", () => {
-    expect(page).toContain("planCreditAnchors(plans)");
-    expect(page).toContain("sharedResetPeriod(plans)");
+  it("both pages share amount, bonus and invoice choices", () => {
+    expect(page).toContain("<TopUpAmountPicker");
+    expect(page).toContain("<LantuPaymentDialog");
+    const billing = readFileSync(
+      join(import.meta.dir, "../../sidebar/billing/topup-section.tsx"),
+      "utf8",
+    );
+    expect(billing).toContain("<TopUpAmountPicker");
   });
 
   it("the H1 clears the fixed h-14 navbar on its own (critic v2 P1-1)", () => {
     // The (navbar) layout adds no top padding: ContentBoundary's className
     // only reaches its error fallback.
     const boundary = readFileSync(
-      join(
-        import.meta.dir,
-        "../../../elements/feedback/content-boundary.tsx",
-      ),
+      join(import.meta.dir, "../../../elements/feedback/content-boundary.tsx"),
       "utf8",
     );
     expect(boundary).toContain("className={props.className}");
-    expect(boundary).toMatch(/<ErrorFallback[\s\S]*className=\{props\.className\}/);
+    expect(boundary).toMatch(
+      /<ErrorFallback[\s\S]*className=\{props\.className\}/,
+    );
     const root = page.match(
       /<section className="relative z-10 ([^"]*)">\s*<TopUpQuoteDialog/,
     );
@@ -59,23 +57,10 @@ describe("/pricing dual track (P0-3)", () => {
     expect(pt("sm:")).toBeGreaterThanOrEqual(pt(""));
   });
 
-  it("PAYG: live checkout when a rail can charge, an honest preview when none can", () => {
-    expect(page).toContain("const paygLive =");
-    expect(page).toContain("{paygLive ? (");
-    expect(page).toContain('"BILLING.TOPUP.PAY"');
-    expect(page).toContain('"PRICING.TOPUP.PREVIEW_NOTICE"');
-    expect(page).toContain('"PRICING.TOPUP.OPENING_SOON"');
-    expect(page).toContain('"PRICING.TRACKS.PAYG_PREVIEW_CTA"');
-    expect(page).not.toContain('"PRICING.TOPUP.SIGN_IN"');
-    const t = createTranslator({ locale: "zh-CN", messages: zh });
-    expect(t("PRICING.TOPUP.PREVIEW_NOTICE")).toBe(
-      "按量充值即将开放（当前展示起充档位）",
-    );
-    expect(t("PRICING.TOPUP.OPENING_SOON")).toBe("即将开放");
-    const e = createTranslator({ locale: "en", messages: en });
-    expect(e("PRICING.TOPUP.PREVIEW_NOTICE")).toBe(
-      "Pay-as-you-go top-up opening soon (preview tiers)",
-    );
+  it("free-model wait perks depend on the plan, including an empty catalog", () => {
+    expect(page).not.toContain("hasFreeModels");
+    expect(page).toMatch(/perk:\s*pct > 0/);
+    expect(page).toContain('"PRICING.FEATURE.FREE_WAIT_NOTE"');
   });
 
   it("one footnote line in text-sm, no micro mono footnotes", () => {

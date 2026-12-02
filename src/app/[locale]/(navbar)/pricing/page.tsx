@@ -81,9 +81,6 @@ export default async function PricingPage(props: {
       <section className="matrix-rule matrix-surface relative z-10 py-16 lg:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 space-y-2">
-            <span className="matrix-kicker font-mono text-[11px] font-medium tracking-[0.18em] uppercase">
-              PRICING FAQ
-            </span>
             <h2 className="font-display text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
               {t("PRICING.FAQ.TITLE", APP_VALUES)}
             </h2>
@@ -92,11 +89,11 @@ export default async function PricingPage(props: {
           <div className="divide-border/70 border-border/70 divide-y border-y">
             {faqEntries.map((entry, idx) => (
               <details key={entry.question} open={idx < 2} className="group">
-                <summary className="text-foreground flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-left font-sans text-sm font-semibold transition-colors hover:text-(--mx-ink) focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent) sm:py-4.5 sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                <summary className="text-foreground flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-left font-sans text-sm font-semibold transition-colors hover:text-(--mx-ink) focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent) sm:py-4.5 sm:text-base [&::-webkit-details-marker]:hidden">
                   <span className="flex items-baseline gap-3">
                     <span
                       aria-hidden
-                      className="text-muted-foreground w-5 shrink-0 font-mono text-[11px] font-normal tabular-nums transition-colors group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
+                      className="text-muted-foreground w-5 shrink-0 font-mono text-xs font-normal tabular-nums transition-colors group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
@@ -123,7 +120,7 @@ export default async function PricingPage(props: {
           </Link>
           {/* The page's only :free mention, and only while free models exist. */}
           {hasFreeModels && (
-            <p className="text-muted-foreground mt-10 font-mono text-[11px]">
+            <p className="text-muted-foreground mt-10 font-mono text-xs">
               <Link
                 href={{ pathname: "/models", query: { free: "true" } }}
                 className="hover:text-foreground transition-colors"
