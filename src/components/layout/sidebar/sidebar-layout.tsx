@@ -9,6 +9,8 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { sidebarOpenAtom } from "@/store/client-store";
 import { useAtom } from "jotai";
+import { usePathname } from "@/i18n/navigation";
+import { useEffect, useRef } from "react";
 
 export function PageContent(props: {
   className?: string;
@@ -36,6 +38,25 @@ interface SidebarLayoutProps {
 
 export function SidebarLayout(props: SidebarLayoutProps) {
   const [open, setOpen] = useAtom(sidebarOpenAtom);
+  const pathname = usePathname();
+  const surface =
+    pathname === "/create" || pathname.startsWith("/create/")
+      ? "studio"
+      : pathname === "/chat" || pathname.startsWith("/chat/")
+        ? "chat"
+        : null;
+  const previous = useRef<typeof surface>(null);
+  useEffect(() => {
+    if (
+      props.navConfig !== "chat" ||
+      !surface ||
+      !window.matchMedia("(min-width: 768px)").matches ||
+      previous.current === surface
+    )
+      return;
+    previous.current = surface;
+    setOpen(surface === "chat");
+  }, [props.navConfig, surface, setOpen]);
   const isChat = props.navConfig === "chat" || props.navConfig === "generate";
 
   return (

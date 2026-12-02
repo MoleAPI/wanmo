@@ -1,6 +1,7 @@
 "use client";
 
 import { ToolApprovalCards } from "@/components/pages/sidebar/chat/agent/tool-approval-cards";
+import { AgentToolsUnsupportedBanner } from "@/components/pages/sidebar/chat/agent/agent-toggle";
 import type { ChatUIMessage, CssVars } from "@/lib/types";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
@@ -699,6 +700,7 @@ const Composer: FC = () => {
       <ChatLoginBar />
       <ActiveConfigBadge />
       <ConversationStats convId={convId ?? undefined} />
+      <AgentToolsUnsupportedBanner />
       <ComposerPrimitive.AttachmentDropzone asChild>
         <div
           data-slot="composer-shell"
@@ -716,9 +718,10 @@ const Composer: FC = () => {
             // tall as the full content, which desynced iOS Safari caret
             // hit-testing (tap mid-text, caret shown there but typing inserted
             // at the end). overflow-y-auto scrolls within the bound.
-            className="aui-composer-input placeholder:text-muted-foreground/80 min-h-10 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
-            rows={1}
-            maxRows={6}
+            className="aui-composer-input placeholder:text-muted-foreground/80 min-h-14 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
+            rows={2}
+            minRows={2}
+            maxRows={8}
             autoFocus
             aria-label={t("CHAT.MESSAGE_INPUT")}
             submitMode={isMobile ? "none" : "enter"}

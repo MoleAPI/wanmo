@@ -38,18 +38,6 @@ export function WorkspaceSidebarHeader() {
     <nav className="flex flex-col gap-2 px-3 pt-3 group-data-[collapsible=icon]:px-1">
       <ComposerAgentToggle />
       <div className="flex flex-col gap-2 group-data-[collapsible=icon]:hidden">
-        <button
-          type="button"
-          className="border-primary/25 bg-primary/5 text-primary hover:bg-accent flex min-h-10 items-center gap-2 rounded-none border px-2 text-sm font-medium"
-          onClick={() => {
-            requireLogin(false);
-            aui.threads().switchToNewThread();
-            router.push("/chat");
-          }}
-        >
-          <Icon name="plus" className="size-4" />
-          {t(agent ? "CHAT.LIBRARY.NEW_TASK" : "CHAT.NEW_CONVERSATION")}
-        </button>
         {agent && (
           <button
             type="button"
@@ -95,6 +83,18 @@ export function WorkspaceSidebarHeader() {
             })}
           </div>
         )}
+        <button
+          type="button"
+          className="border-primary/25 bg-primary/5 text-primary hover:bg-accent flex min-h-10 items-center gap-2 rounded-none border px-2 text-sm font-medium"
+          onClick={() => {
+            requireLogin(false);
+            aui.threads().switchToNewThread();
+            router.push("/chat");
+          }}
+        >
+          <Icon name="plus" className="size-4" />
+          {t(agent ? "CHAT.LIBRARY.NEW_TASK" : "CHAT.NEW_CONVERSATION")}
+        </button>
         <ConversationSearch />
       </div>
     </nav>

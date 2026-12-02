@@ -20,6 +20,7 @@ import {
 } from "@/store/chat-store";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 /** Whether the active chat model can run Agent Mode's tool loop. */
 export function useAgentModeSupported(): boolean {
@@ -42,11 +43,6 @@ export function ComposerAgentToggle() {
   const agentMode = useAtomValue(chatAgentModeAtom);
   const setAgentMode = useSetAtom(setAgentModeAtom);
   const supported = useAgentModeSupported();
-  const chooseModel = useSetAtom(chooseChatModelAtom);
-  const candidates = usePricingBrowseQuery(agentMode.on && !supported);
-  const fallback = candidates.data?.models?.find(
-    (model) => model.chat && modelSupportsTools(model),
-  );
   if (!hydrated) return null;
 
   const blocked = !agentMode.on && !supported;
@@ -95,20 +91,53 @@ export function ComposerAgentToggle() {
           </span>
         </button>
       </div>
-      {agentMode.on && !supported && (
-        <p className="text-muted-foreground text-xs group-data-[collapsible=icon]:hidden">
-          {t("CHAT.AGENT.NEEDS_TOOLS")}
-          {fallback && (
-            <button
-              type="button"
-              className="mt-2 block underline"
-              onClick={() => chooseModel(fallback.model_name)}
-            >
-              {t("CHAT.EXTENSIONS.SELECT_MODEL")} · {fallback.model_name}
-            </button>
-          )}
-        </p>
+    </div>
+  );
+}
+
+export function AgentToolsUnsupportedBanner() {
+  const hydrated = useHydrated();
+  const on = useAtomValue(chatAgentModeAtom).on;
+  const model = useAtomValue(chatModelAtom);
+  const supported = useAgentModeSupported();
+  if (!hydrated || !on || supported) return null;
+  // Remount on model changes; leaving Agent mode also clears dismissal.
+  return <UnsupportedBanner key={model} />;
+}
+
+function UnsupportedBanner() {
+  const t = useTranslations();
+  const [dismissed, setDismissed] = useState(false);
+  const chooseModel = useSetAtom(chooseChatModelAtom);
+  const candidates = usePricingBrowseQuery(true);
+  const fallback = candidates.data?.models?.find(
+    (model) => model.chat && modelSupportsTools(model),
+  );
+  if (dismissed) return null;
+  return (
+    <div
+      role="status"
+      className="border-border bg-muted/40 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 mb-2 flex flex-wrap items-center gap-2 rounded-none border px-3 py-2 text-xs motion-safe:duration-200"
+    >
+      <Icon name="info" className="size-4 shrink-0" aria-hidden />
+      <span className="min-w-0 flex-1">{t("CHAT.AGENT.NEEDS_TOOLS")}</span>
+      {fallback && (
+        <button
+          type="button"
+          className="min-h-8 max-w-full text-left break-all underline"
+          onClick={() => chooseModel(fallback.model_name)}
+        >
+          {t("CHAT.EXTENSIONS.SELECT_MODEL")} · {fallback.model_name}
+        </button>
       )}
+      <button
+        type="button"
+        className="hover:bg-accent flex size-8 shrink-0 items-center justify-center"
+        aria-label={t("COMMON.CLOSE")}
+        onClick={() => setDismissed(true)}
+      >
+        <Icon name="x" className="size-4" aria-hidden />
+      </button>
     </div>
   );
 }
