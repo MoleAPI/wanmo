@@ -1268,6 +1268,7 @@ export function StudioWorkspace(props: {
                 prompt={form.prompt}
                 mediaType={mediaType}
                 signedIn={signedIn}
+                references={references.map((ref) => ref.dataUrl)}
                 models={catalog.models}
                 onPrompt={(prompt) => patch({ prompt })}
                 onLogin={goToLogin}

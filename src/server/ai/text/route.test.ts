@@ -9,7 +9,7 @@ test("text drafts preserve validation, authentication and upstream boundaries", 
       `
     import { mock } from "bun:test";
     import { strict as assert } from "node:assert";
-    let signedIn = false, key = "test-key", calls = 0, cancelled = false;
+    let signedIn = false, key = "test-key", calls = 0, cancelled = false, images;
     let upstream = () => Response.json({ choices: [{ message: { content: "draft" } }] });
     mock.module("@/server/billing/token/best-key.service", () => ({
       authedUpstreamHeaders: async () => signedIn ? {} : null,
@@ -23,7 +23,7 @@ test("text drafts preserve validation, authentication and upstream boundaries", 
       assert.ok(options.signal instanceof AbortSignal);
       assert.deepEqual(JSON.parse(options.body), {
         model: "text-mini",
-        messages: [{ role: "system", content: "write" }, { role: "user", content: "brief" }],
+        messages: [{ role: "system", content: "write" }, { role: "user", content: images ? [{ type: "text", text: "brief" }, ...images.map(url => ({ type: "image_url", image_url: { url } }))] : "brief" }],
         max_tokens: 1024, stream: false,
       });
       return upstream();
@@ -43,6 +43,12 @@ test("text drafts preserve validation, authentication and upstream boundaries", 
       assert.equal((await send(extra)).status, 422);
     }
     assert.equal(calls, 0);
+    for (const image of ["https://example.invalid/a.png", "http://example.invalid/a.png", "file:///image.png", "data:image/svg+xml;base64,AAAA", "data:image/png;base64,!!!!", "data:image/png;base64,"]) {
+      assert.equal((await send({ images: [image] })).status, 400);
+    }
+    images = ["data:image/png;base64,AAAA", "data:image/webp;base64,AAAA"];
+    assert.equal((await send({ images })).status, 200);
+    images = undefined;
     const success = await send();
     assert.equal(success.status, 200);
     assert.deepEqual(await success.json(), { text: "draft" });

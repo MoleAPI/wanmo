@@ -101,8 +101,8 @@ test("model selection accepts chat endpoints and chooses the cheapest online fas
     selectExpansionModel([
       model("text-pro", 1),
       model("text-mini", 1, { supported_endpoint_types: [] }),
-    ]),
-  ).toBeNull();
+    ])?.model_name,
+  ).toBe("text-pro");
   expect(
     selectExpansionModel([
       model("image-mini", 0, { type: "image" }),
@@ -114,4 +114,50 @@ test("model selection accepts chat endpoints and chooses the cheapest online fas
       model("text-mini", 1, { supported_endpoint_types: ["openai-response"] }),
     ])?.model_name,
   ).toBe("text-mini");
+});
+
+test("preferred flash model and vision selection follow reference input", () => {
+  const models = [
+    {
+      model_name: "vendor/deepseek-v4.1-flash",
+      online: true,
+      type: "text",
+      input_price: 2,
+      output_price: 2,
+      supported_endpoint_types: ["openai"],
+    },
+    {
+      model_name: "gemini-flash",
+      online: true,
+      type: "text",
+      input_price: 1,
+      output_price: 1,
+      metadata: { inputModalities: ["text", "image"] },
+      supported_endpoint_types: ["openai"],
+    },
+  ] as StudioCatalogModel[];
+  expect(selectExpansionModel(models)?.model_name).toBe(
+    "vendor/deepseek-v4.1-flash",
+  );
+  expect(selectExpansionModel(models, true)?.model_name).toBe("gemini-flash");
+});
+
+test("direction and references reach optimization without changing undo", async () => {
+  const expansion = new PromptExpansion();
+  const image = "data:image/png;base64,AAAA";
+  let request: unknown;
+  const result = await expansion.expand(
+    { ...input, direction: "backlight", images: [image] },
+    signal(),
+    async (body) => {
+      request = body;
+      return done();
+    },
+  );
+  expect(result.state).toBe("done");
+  expect(request).toMatchObject({
+    images: [image],
+    input: "A red shoe\nbacklight",
+  });
+  expect(expansion.undo()).toBe("A red shoe");
 });

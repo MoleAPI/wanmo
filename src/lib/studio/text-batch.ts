@@ -20,6 +20,7 @@ export interface DraftRequest {
   model: string;
   input: string;
   instructions: string;
+  images?: string[];
 }
 
 export type DraftResult =
