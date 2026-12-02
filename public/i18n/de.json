@@ -8377,6 +8377,18 @@
       "EXPIRED": "Vorschau nicht verfügbar. Einstellungen bleiben verwendbar.",
       "REFERENCE_SAVED": "Referenzbild wurde verwendet",
       "SAME": "Vorlage übernehmen"
+    },
+    "LIBRARY": {
+      "SAVE": "Speichern",
+      "FAVORITES": "Meine Favoriten",
+      "SAVED": "Prompt auf diesem Gerät gespeichert.",
+      "LIMIT": "Gespeichert. Der älteste Favorit wurde entfernt (maximal 50).",
+      "STORAGE_ERROR": "Speichern auf diesem Gerät nicht möglich.",
+      "PROMPT_ONLY": "Nur Prompt verwenden",
+      "DELETE": "Löschen",
+      "DELETE_CONFIRM": "Diesen Favoriten löschen?",
+      "EMPTY": "Noch keine Favoriten für diesen Modus.",
+      "TOO_LONG": "Favoriten dürfen höchstens 4.000 Zeichen enthalten."
     }
   },
   "SKILLS": {

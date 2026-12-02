@@ -8377,6 +8377,18 @@
       "EXPIRED": "Pratinjau tidak tersedia. Pengaturan masih dapat digunakan ulang.",
       "REFERENCE_SAVED": "Gambar referensi digunakan",
       "SAME": "Gunakan contoh"
+    },
+    "LIBRARY": {
+      "SAVE": "Simpan",
+      "FAVORITES": "Favorit saya",
+      "SAVED": "Prompt disimpan di perangkat ini.",
+      "LIMIT": "Disimpan. Favorit terlama dihapus (maksimal 50).",
+      "STORAGE_ERROR": "Tidak dapat menyimpan di perangkat ini.",
+      "PROMPT_ONLY": "Gunakan prompt saja",
+      "DELETE": "Hapus",
+      "DELETE_CONFIRM": "Hapus favorit ini?",
+      "EMPTY": "Belum ada favorit untuk mode ini.",
+      "TOO_LONG": "Prompt favorit maksimal 4.000 karakter."
     }
   },
   "SKILLS": {

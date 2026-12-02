@@ -8377,6 +8377,18 @@
       "EXPIRED": "Preview unavailable. Settings can still be reused.",
       "REFERENCE_SAVED": "Reference image was used",
       "SAME": "Use settings"
+    },
+    "LIBRARY": {
+      "SAVE": "Save",
+      "FAVORITES": "My favorites",
+      "SAVED": "Prompt saved on this device.",
+      "LIMIT": "Saved. The oldest favorite was removed (50 maximum).",
+      "STORAGE_ERROR": "Could not save on this device.",
+      "PROMPT_ONLY": "Use prompt only",
+      "DELETE": "Delete",
+      "DELETE_CONFIRM": "Delete this favorite?",
+      "EMPTY": "No favorites for this mode yet.",
+      "TOO_LONG": "Keep favorites within 4,000 characters."
     }
   },
   "SKILLS": {

@@ -8377,6 +8377,18 @@
       "EXPIRED": "Prévia indisponível. Os ajustes ainda podem ser reutilizados.",
       "REFERENCE_SAVED": "Imagem de referência utilizada",
       "SAME": "Usar exemplo"
+    },
+    "LIBRARY": {
+      "SAVE": "Salvar",
+      "FAVORITES": "Meus favoritos",
+      "SAVED": "Descrição salva neste dispositivo.",
+      "LIMIT": "Salvo. O favorito mais antigo foi removido (máximo 50).",
+      "STORAGE_ERROR": "Não foi possível salvar neste dispositivo.",
+      "PROMPT_ONLY": "Usar apenas a descrição",
+      "DELETE": "Excluir",
+      "DELETE_CONFIRM": "Excluir este favorito?",
+      "EMPTY": "Ainda não há favoritos para este modo.",
+      "TOO_LONG": "Os favoritos aceitam até 4.000 caracteres."
     }
   },
   "SKILLS": {

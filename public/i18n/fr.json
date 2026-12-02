@@ -8377,6 +8377,18 @@
       "EXPIRED": "Aperçu indisponible. Les réglages restent réutilisables.",
       "REFERENCE_SAVED": "Image de référence utilisée",
       "SAME": "Utiliser cet exemple"
+    },
+    "LIBRARY": {
+      "SAVE": "Enregistrer",
+      "FAVORITES": "Mes favoris",
+      "SAVED": "Description enregistrée sur cet appareil.",
+      "LIMIT": "Enregistré. Le favori le plus ancien a été supprimé (50 maximum).",
+      "STORAGE_ERROR": "Impossible d’enregistrer sur cet appareil.",
+      "PROMPT_ONLY": "Utiliser uniquement la description",
+      "DELETE": "Supprimer",
+      "DELETE_CONFIRM": "Supprimer ce favori ?",
+      "EMPTY": "Aucun favori pour ce mode.",
+      "TOO_LONG": "Les favoris sont limités à 4 000 caractères."
     }
   },
   "SKILLS": {

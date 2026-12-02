@@ -8377,6 +8377,18 @@
       "EXPIRED": "Podgląd niedostępny. Ustawienia nadal można wykorzystać.",
       "REFERENCE_SAVED": "Użyto obrazu referencyjnego",
       "SAME": "Użyj przykładu"
+    },
+    "LIBRARY": {
+      "SAVE": "Zapisz",
+      "FAVORITES": "Moje ulubione",
+      "SAVED": "Prompt zapisano na tym urządzeniu.",
+      "LIMIT": "Zapisano. Usunięto najstarszą pozycję (maksymalnie 50).",
+      "STORAGE_ERROR": "Nie można zapisać na tym urządzeniu.",
+      "PROMPT_ONLY": "Użyj tylko promptu",
+      "DELETE": "Usuń",
+      "DELETE_CONFIRM": "Usunąć tę pozycję?",
+      "EMPTY": "Brak ulubionych dla tego trybu.",
+      "TOO_LONG": "Ulubione mogą mieć do 4000 znaków."
     }
   },
   "SKILLS": {

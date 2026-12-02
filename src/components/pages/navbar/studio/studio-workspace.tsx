@@ -2,6 +2,14 @@
 
 import { BrandLockup } from "@/components/elements/brand/brand";
 import { ModelSelector } from "@/components/elements/model/model-selector";
+import {
+  addFavorite,
+  readFavorites,
+  removeFavorite,
+  writeFavorites,
+  FAVORITE_PROMPT_MAX,
+  type StudioFavorite,
+} from "@/lib/studio/favorites";
 import { toast } from "sonner";
 import { DemoGallery } from "./demo-gallery";
 import { StudioHistory } from "./studio-history";
@@ -257,10 +265,13 @@ export function StudioWorkspace(props: {
     "inspiration",
   );
   const [columns, setColumns] = useState<1 | 2 | 4>(2);
+  const [favorites, setFavorites] = useState<StudioFavorite[]>([]);
   const [history, setHistory] = useState<StudioHistoryEntry[]>([]);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only local history after hydration.
     setHistory(readStudioHistory());
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- local prompts are read only after hydration.
+    setFavorites(readFavorites());
   }, []);
   const [failure, setFailure] = useState<string | null>(null);
   type Runs = Partial<Record<StudioMediaType, StudioMediaRun | null>>;
@@ -419,6 +430,38 @@ export function StudioWorkspace(props: {
   const patch = (next: Partial<Form>) => {
     setForm((current) => ({ ...current, ...next }));
     setProblem(null);
+  };
+
+  const saveFavorite = (
+    text: string,
+    title = text.slice(0, 80),
+    kind = mediaType,
+    id = crypto.randomUUID(),
+  ) => {
+    if (!text.trim()) return;
+    if (text.length > FAVORITE_PROMPT_MAX)
+      return toast.error(t("STUDIO.LIBRARY.TOO_LONG"));
+    const next = addFavorite(favorites, {
+      id,
+      title,
+      prompt: text,
+      mediaType: kind,
+      // eslint-disable-next-line react-hooks/purity -- Only called by explicit save button handlers.
+      createdAt: Date.now(),
+    });
+    if (!writeFavorites(next.entries))
+      return toast.error(t("STUDIO.LIBRARY.STORAGE_ERROR"));
+    setFavorites(next.entries);
+    toast.success(
+      t(next.evicted ? "STUDIO.LIBRARY.LIMIT" : "STUDIO.LIBRARY.SAVED"),
+    );
+  };
+  const deleteFavorite = (id: string) => {
+    if (!window.confirm(t("STUDIO.LIBRARY.DELETE_CONFIRM"))) return;
+    const next = removeFavorite(favorites, id);
+    if (!writeFavorites(next))
+      return toast.error(t("STUDIO.LIBRARY.STORAGE_ERROR"));
+    setFavorites(next);
   };
 
   const switchKind = (next: StudioHandoff["kind"]) => {
@@ -799,21 +842,23 @@ export function StudioWorkspace(props: {
       <header className="flex h-13 shrink-0 items-center justify-between gap-2 border-b">
         {!props.embedded && (
           <div className="flex shrink-0 items-center gap-3">
-          <Link href="/" aria-label="Wanmo"><BrandLockup size={22} /></Link>
-          <Link
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 text-sm"
-            href={
-              sourceConvId
-                ? {
-                    pathname: "/chat/[convId]",
-                    params: { convId: sourceConvId },
-                  }
-                : "/chat"
-            }
-          >
-            <Icon name="arrow-left" className="size-4" aria-hidden />
-            <span className="hidden lg:inline">{t("RP.BACK_TO_CHAT")}</span>
-          </Link>
+            <Link href="/" aria-label="Wanmo">
+              <BrandLockup size={22} />
+            </Link>
+            <Link
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 text-sm"
+              href={
+                sourceConvId
+                  ? {
+                      pathname: "/chat/[convId]",
+                      params: { convId: sourceConvId },
+                    }
+                  : "/chat"
+              }
+            >
+              <Icon name="arrow-left" className="size-4" aria-hidden />
+              <span className="hidden lg:inline">{t("RP.BACK_TO_CHAT")}</span>
+            </Link>
           </div>
         )}
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
@@ -857,7 +902,11 @@ export function StudioWorkspace(props: {
             ))}
           </div>
         </div>
-        {!props.embedded && <div className="flex shrink-0 items-center gap-1">{props.authSlot}</div>}
+        {!props.embedded && (
+          <div className="flex shrink-0 items-center gap-1">
+            {props.authSlot}
+          </div>
+        )}
       </header>
       {activeTab !== "text" && bannerText && (
         <div
@@ -997,7 +1046,15 @@ export function StudioWorkspace(props: {
                 <label htmlFor={`${uid}-prompt`} className={LABEL}>
                   {t("STUDIO.COMMON.PROMPT")}
                 </label>
-                <div className="flex gap-3 text-xs">
+                <div className="flex flex-wrap gap-3 text-xs">
+                  <button
+                    type="button"
+                    className={cn("min-h-8 hover:underline", FOCUS)}
+                    disabled={!prompt}
+                    onClick={() => saveFavorite(prompt)}
+                  >
+                    {t("STUDIO.LIBRARY.SAVE")}
+                  </button>
                   <button
                     type="button"
                     className={cn("min-h-8 hover:underline", FOCUS)}
@@ -1372,6 +1429,21 @@ export function StudioWorkspace(props: {
               mediaType={mediaType}
               locale={props.locale}
               columns={columns}
+              workspace
+              favorites={favorites}
+              onFavorite={(demo) =>
+                saveFavorite(
+                  demo.prompt[props.locale],
+                  demo.title[props.locale],
+                  demo.mediaType,
+                  demo.id,
+                )
+              }
+              onDeleteFavorite={deleteFavorite}
+              onPrompt={(text) => {
+                patch({ prompt: text });
+                promptInput.current?.focus();
+              }}
               onRecreate={applyDemo}
               onAnimate={animate}
             />

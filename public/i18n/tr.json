@@ -8377,6 +8377,18 @@
       "EXPIRED": "Önizleme kullanılamıyor. Ayarlar yeniden kullanılabilir.",
       "REFERENCE_SAVED": "Referans görsel kullanıldı",
       "SAME": "Örneği kullan"
+    },
+    "LIBRARY": {
+      "SAVE": "Kaydet",
+      "FAVORITES": "Favorilerim",
+      "SAVED": "İstem bu cihaza kaydedildi.",
+      "LIMIT": "Kaydedildi. En eski favori kaldırıldı (en fazla 50).",
+      "STORAGE_ERROR": "Bu cihaza kaydedilemedi.",
+      "PROMPT_ONLY": "Yalnızca istemi kullan",
+      "DELETE": "Sil",
+      "DELETE_CONFIRM": "Bu favori silinsin mi?",
+      "EMPTY": "Bu mod için henüz favori yok.",
+      "TOO_LONG": "Favori istemler en fazla 4.000 karakter olabilir."
     }
   },
   "SKILLS": {

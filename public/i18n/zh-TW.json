@@ -8377,6 +8377,18 @@
       "EXPIRED": "預覽已失效，仍可重用參數。",
       "REFERENCE_SAVED": "曾使用參考圖",
       "SAME": "用同款"
+    },
+    "LIBRARY": {
+      "SAVE": "收藏",
+      "FAVORITES": "我的收藏",
+      "SAVED": "提示詞已儲存在本機。",
+      "LIMIT": "已收藏，已移除最舊的一筆（上限 50 筆）。",
+      "STORAGE_ERROR": "無法在本機儲存。",
+      "PROMPT_ONLY": "僅用提示詞",
+      "DELETE": "刪除",
+      "DELETE_CONFIRM": "刪除這筆收藏？",
+      "EMPTY": "此模式暫無收藏。",
+      "TOO_LONG": "收藏的提示詞不能超過 4000 字元。"
     }
   },
   "SKILLS": {

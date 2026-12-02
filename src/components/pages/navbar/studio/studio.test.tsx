@@ -735,7 +735,9 @@ describe("/create (server render)", () => {
     expect(html).toContain('aria-busy="false"');
     expect(text).toContain("Inspiration");
     expect(html).not.toContain("<select");
-    expect(html).toContain("/images/models/");
+    expect(html).not.toContain("/images/models/");
+    expect(text).toContain("Use prompt only");
+    expect(text).toContain("My favorites");
     const zhHtml = workspace(
       { kind: "template", templateId: entry.id, stale: false },
       "zh-CN",

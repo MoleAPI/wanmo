@@ -16,6 +16,7 @@ import {
   type StudioLocale,
   type StudioMediaType,
 } from "@/lib/studio/demo-manifest";
+import type { StudioFavorite } from "@/lib/studio/favorites";
 import { studioParamPills } from "@/lib/studio/studio-params";
 import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
@@ -39,17 +40,26 @@ export function DemoGallery(props: {
   mediaType: StudioMediaType;
   locale: StudioLocale;
   columns?: 1 | 2 | 4;
+  workspace?: boolean;
+  favorites?: StudioFavorite[];
+  onFavorite?: (demo: StudioDemo) => void;
+  onDeleteFavorite?: (id: string) => void;
+  onPrompt?: (prompt: string) => void;
   onRecreate?: (demo: StudioDemo) => void;
   onAnimate?: (url: string) => void;
 }) {
   const t = useTranslations();
-  const [scene, setScene] = useState<DemoSceneId | "all">("all");
+  const [scene, setScene] = useState<DemoSceneId | "all" | "favorites">("all");
   const demos = demosFor(props.mediaType);
   const local = demos.every(
     (entry) => resolveDemoMediaUrl(entry).source === "local",
   );
 
-  const filter = (id: DemoSceneId | "all", label: string, icon?: IconName) => (
+  const filter = (
+    id: DemoSceneId | "all" | "favorites",
+    label: string,
+    icon?: IconName,
+  ) => (
     <button
       key={id}
       type="button"
@@ -76,6 +86,7 @@ export function DemoGallery(props: {
         className="flex gap-2 overflow-x-auto pb-1"
       >
         {filter("all", t("STUDIO.COMMON.ALL_SCENES"))}
+        {props.workspace && filter("favorites", t("STUDIO.LIBRARY.FAVORITES"))}
         {DEMO_SCENES.map((entry) =>
           filter(entry.id, entry.label[props.locale], entry.icon),
         )}
@@ -93,6 +104,43 @@ export function DemoGallery(props: {
             : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
         )}
       >
+        {scene === "favorites" &&
+          props.favorites
+            ?.filter((entry) => entry.mediaType === props.mediaType)
+            .map((entry) => (
+              <li key={entry.id}>
+                <article className="border-border bg-card space-y-3 border p-4">
+                  <h3 className="text-base font-semibold">{entry.title}</h3>
+                  <p className="text-muted-foreground line-clamp-5 text-sm whitespace-pre-wrap">
+                    {entry.prompt}
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      className={cn(CTA_GHOST, FOCUS)}
+                      onClick={() => props.onPrompt?.(entry.prompt)}
+                    >
+                      {t("STUDIO.LIBRARY.PROMPT_ONLY")}
+                    </button>
+                    <button
+                      type="button"
+                      className={cn("min-h-10 text-sm hover:underline", FOCUS)}
+                      onClick={() => props.onDeleteFavorite?.(entry.id)}
+                    >
+                      {t("STUDIO.LIBRARY.DELETE")}
+                    </button>
+                  </div>
+                </article>
+              </li>
+            ))}
+        {scene === "favorites" &&
+          !props.favorites?.some(
+            (entry) => entry.mediaType === props.mediaType,
+          ) && (
+            <li className="text-muted-foreground py-6 text-sm">
+              {t("STUDIO.LIBRARY.EMPTY")}
+            </li>
+          )}
         {demos.map((entry, index) => (
           <li
             key={entry.id}
@@ -103,6 +151,14 @@ export function DemoGallery(props: {
               demo={entry}
               locale={props.locale}
               eager={index < EAGER_CARDS}
+              workspace={props.workspace}
+              onPrompt={props.onPrompt}
+              onFavorite={props.onFavorite}
+              favorited={props.favorites?.some(
+                (favorite) =>
+                  favorite.prompt === entry.prompt[props.locale] &&
+                  favorite.mediaType === entry.mediaType,
+              )}
               onRecreate={props.onRecreate}
               onAnimate={props.onAnimate}
             />
@@ -110,14 +166,16 @@ export function DemoGallery(props: {
         ))}
       </ul>
 
-      <p className="text-muted-foreground mt-5 flex items-start gap-2 text-sm">
-        <Icon name="info" className="mt-0.5 size-4 shrink-0" aria-hidden />
-        {t(
-          local
-            ? "STUDIO.LANDING.GALLERY_NOTE_LOCAL"
-            : "STUDIO.LANDING.GALLERY_NOTE_CDN",
-        )}
-      </p>
+      {(!props.workspace || !local) && (
+        <p className="text-muted-foreground mt-5 flex items-start gap-2 text-sm">
+          <Icon name="info" className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {t(
+            local
+              ? "STUDIO.LANDING.GALLERY_NOTE_LOCAL"
+              : "STUDIO.LANDING.GALLERY_NOTE_CDN",
+          )}
+        </p>
+      )}
     </div>
   );
 }
@@ -126,6 +184,10 @@ function DemoCard(props: {
   demo: StudioDemo;
   locale: StudioLocale;
   eager: boolean;
+  workspace?: boolean;
+  onPrompt?: (prompt: string) => void;
+  onFavorite?: (demo: StudioDemo) => void;
+  favorited?: boolean;
   onRecreate?: (demo: StudioDemo) => void;
   onAnimate?: (url: string) => void;
 }) {
@@ -177,74 +239,94 @@ function DemoCard(props: {
 
   return (
     <article className="border-border bg-card flex flex-col border">
-      <div
-        className="border-border relative overflow-hidden border-b"
-        style={{ aspectRatio: `${media.width} / ${media.height}` }}
-      >
-        {isVideo && playing && media.previewVideoUrl ? (
-          // Mounted, and so requested, only after the click on the poster.
-          <video
-            src={media.previewVideoUrl}
-            poster={media.posterWebp}
-            controls
-            autoPlay={autoPlay === true}
-            muted
-            playsInline
-            preload="metadata"
-            aria-label={entry.alt[props.locale]}
-            className="h-full w-full object-cover"
-          />
-        ) : isVideo && media.previewVideoUrl ? (
-          <button
-            type="button"
-            onClick={() =>
-              setAutoPlay(
-                !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-              )
-            }
-            aria-label={t("STUDIO.LANDING.PLAY", { title })}
-            className={cn("block h-full w-full", FOCUS)}
-          >
-            {poster}
-          </button>
-        ) : isVideo ? (
-          <Link
-            href={href}
-            prefetch={false}
-            aria-label={`${t("STUDIO.COMMON.RECREATE")}: ${title}`}
-            className={cn("block h-full w-full", FOCUS)}
-          >
-            {poster}
-          </Link>
-        ) : (
-          poster
-        )}
-        {!playing && (
-          <>
-            <span className={cn(MEDIA_PILL, "top-2 left-2")}>
-              <Icon
-                name={isVideo ? "video" : "image"}
-                className="size-3.5"
-                aria-hidden
-              />
-              {t(MODE_LABEL[entry.mode])}
-            </span>
-            {media.source === "local" && (
-              <span
-                className={cn(
-                  MEDIA_PILL,
-                  "text-muted-foreground bottom-2 left-2",
-                )}
-              >
-                {t("STUDIO.COMMON.COVER_BADGE")}
+      {(!props.workspace || media.source === "cdn") && (
+        <div
+          className="border-border relative overflow-hidden border-b"
+          style={{ aspectRatio: `${media.width} / ${media.height}` }}
+        >
+          {isVideo && playing && media.previewVideoUrl ? (
+            // Mounted, and so requested, only after the click on the poster.
+            <video
+              src={media.previewVideoUrl}
+              poster={media.posterWebp}
+              controls
+              autoPlay={autoPlay === true}
+              muted
+              playsInline
+              preload="metadata"
+              aria-label={entry.alt[props.locale]}
+              className="h-full w-full object-cover"
+            />
+          ) : isVideo && media.previewVideoUrl ? (
+            <button
+              type="button"
+              onClick={() =>
+                setAutoPlay(
+                  !window.matchMedia("(prefers-reduced-motion: reduce)")
+                    .matches,
+                )
+              }
+              aria-label={t("STUDIO.LANDING.PLAY", { title })}
+              className={cn("block h-full w-full", FOCUS)}
+            >
+              {poster}
+            </button>
+          ) : isVideo ? (
+            <Link
+              href={href}
+              prefetch={false}
+              aria-label={`${t("STUDIO.COMMON.RECREATE")}: ${title}`}
+              className={cn("block h-full w-full", FOCUS)}
+            >
+              {poster}
+            </Link>
+          ) : (
+            poster
+          )}
+          {!playing && (
+            <>
+              <span className={cn(MEDIA_PILL, "top-2 left-2")}>
+                <Icon
+                  name={isVideo ? "video" : "image"}
+                  className="size-3.5"
+                  aria-hidden
+                />
+                {t(MODE_LABEL[entry.mode])}
               </span>
-            )}
-            {videoBadge}
-          </>
-        )}
-      </div>
+              {media.source === "local" && (
+                <span
+                  className={cn(
+                    MEDIA_PILL,
+                    "text-muted-foreground bottom-2 left-2",
+                  )}
+                >
+                  {t("STUDIO.COMMON.COVER_BADGE")}
+                </span>
+              )}
+              {videoBadge}
+            </>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col gap-2 p-4">
+        {props.workspace && (
+          <span className="text-muted-foreground flex items-center gap-2 text-xs">
+            <Icon
+              name={
+                DEMO_SCENES.find((scene) => scene.id === entry.scene)?.icon ??
+                "image"
+              }
+              className="size-4"
+              aria-hidden
+            />
+            {
+              DEMO_SCENES.find((scene) => scene.id === entry.scene)?.label[
+                props.locale
+              ]
+            }
+          </span>
+        )}
         <h3 className="text-foreground truncate text-base font-semibold">
           {title}
         </h3>
@@ -262,11 +344,23 @@ function DemoCard(props: {
             <span className="truncate font-mono">{entry.modelId}</span>
           )}
         </p>
+        {props.workspace && (
+          <p className="text-muted-foreground line-clamp-4 text-sm leading-relaxed whitespace-pre-wrap">
+            {entry.prompt[props.locale]}
+          </p>
+        )}
         <div className="flex min-h-6 flex-wrap items-center gap-1.5">
           <ParamPills
             pills={studioParamPills({
               aspectRatio: entry.params.aspectRatio,
-              resolution: isVideo ? null : entry.params.resolution,
+              resolution: props.workspace
+                ? entry.params.resolution
+                : isVideo
+                  ? null
+                  : entry.params.resolution,
+              durationSeconds: props.workspace
+                ? entry.params.durationSeconds
+                : null,
             })}
           />
           <LivePrice modelId={entry.modelId} className="ms-auto" />
@@ -274,8 +368,13 @@ function DemoCard(props: {
         {props.onRecreate ? (
           <button
             type="button"
+            disabled={props.workspace && !listed}
             onClick={() => props.onRecreate?.(entry)}
-            className={cn(CTA_GHOST, "mt-1 w-full")}
+            className={cn(
+              CTA_GHOST,
+              "mt-1 w-full disabled:cursor-not-allowed disabled:opacity-50",
+              FOCUS,
+            )}
           >
             {t("STUDIO.WORKSPACE.SAME")}
             <Icon name="arrow-right" className="size-4" aria-hidden />
@@ -290,15 +389,47 @@ function DemoCard(props: {
             <Icon name="arrow-right" className="size-4" aria-hidden />
           </Link>
         )}
-        {props.onAnimate && !isVideo && (
-          <button
-            type="button"
-            className={cn("min-h-10 text-sm hover:underline", FOCUS)}
-            onClick={() => props.onAnimate?.(media.posterWebp)}
-          >
-            {t("STUDIO.WORKSPACE.TO_VIDEO")}
-          </button>
+        {props.workspace && (
+          <>
+            {!listed && (
+              <p className="text-muted-foreground text-xs">
+                {t("STUDIO.COMMON.NOT_LISTED")}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                className={cn("min-h-10 text-sm hover:underline", FOCUS)}
+                onClick={() => props.onPrompt?.(entry.prompt[props.locale])}
+              >
+                {t("STUDIO.LIBRARY.PROMPT_ONLY")}
+              </button>
+              <button
+                type="button"
+                disabled={props.favorited}
+                aria-pressed={props.favorited ?? false}
+                className={cn(
+                  "ms-auto min-h-10 text-sm disabled:opacity-50",
+                  FOCUS,
+                )}
+                onClick={() => props.onFavorite?.(entry)}
+              >
+                {props.favorited ? "★" : "☆"} {t("STUDIO.LIBRARY.SAVE")}
+              </button>
+            </div>
+          </>
         )}
+        {props.onAnimate &&
+          !isVideo &&
+          (!props.workspace || media.source === "cdn") && (
+            <button
+              type="button"
+              className={cn("min-h-10 text-sm hover:underline", FOCUS)}
+              onClick={() => props.onAnimate?.(media.posterWebp)}
+            >
+              {t("STUDIO.WORKSPACE.TO_VIDEO")}
+            </button>
+          )}
       </div>
     </article>
   );

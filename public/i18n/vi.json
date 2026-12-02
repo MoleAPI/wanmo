@@ -8377,6 +8377,18 @@
       "EXPIRED": "Không thể xem trước. Vẫn có thể dùng lại cài đặt.",
       "REFERENCE_SAVED": "Đã dùng ảnh tham chiếu",
       "SAME": "Dùng mẫu này"
+    },
+    "LIBRARY": {
+      "SAVE": "Lưu",
+      "FAVORITES": "Mục yêu thích",
+      "SAVED": "Đã lưu câu lệnh trên thiết bị này.",
+      "LIMIT": "Đã lưu và xóa mục cũ nhất (tối đa 50 mục).",
+      "STORAGE_ERROR": "Không thể lưu trên thiết bị này.",
+      "PROMPT_ONLY": "Chỉ dùng câu lệnh",
+      "DELETE": "Xóa",
+      "DELETE_CONFIRM": "Xóa mục yêu thích này?",
+      "EMPTY": "Chưa có mục yêu thích cho chế độ này.",
+      "TOO_LONG": "Câu lệnh yêu thích không được quá 4.000 ký tự."
     }
   },
   "SKILLS": {
