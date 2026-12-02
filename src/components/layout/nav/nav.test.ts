@@ -30,12 +30,12 @@ describe("desktop bar: order", () => {
   test("nine items for a visitor, Dashboard first once signed in", () => {
     const guest = [
       "NAV.MODELS",
+      "NAV.PRICING",
       "NAV.CHAT",
       "NAV.AI_IMAGE",
       "NAV.AI_VIDEO",
       "NAV.STUDIO",
       "NAV.ECOSYSTEM",
-      "NAV.PRICING",
       "NAV.ENTERPRISE",
       "NAV.DOCS",
     ];
@@ -122,23 +122,15 @@ describe("desktop bar: order", () => {
 });
 
 describe("desktop bar: one row at 1280px in all 18 locales", () => {
-  // A width model, not a browser measurement. The bar is 12px mono,
-  // upper-cased, 0.12em tracking: a Latin glyph advances 8.64px, a CJK one
-  // 13.45px. A submenu trigger adds its chevron (4px margin + 12px icon); its
-  // hover surface is drawn in negative margin and adds nothing. The row is
-  // 1216px wide (1280 minus two 32px gutters); the brand plus the right-hand
-  // controls take SIDES.guest of it for a visitor and SIDES.signedIn once
-  // "Log in" and the call to action give way to the account icon (both
-  // measured in Chrome on the production build, 2026-11-30).
+  // 12px mono labels, 0.02em tracking, 24px button padding at xl.
   const ROW = 1216;
-  const SIDES = { guest: 462, signedIn: 318 };
+  const SIDES = { guest: 430, signedIn: 286 };
   const CHEVRON = 16;
-  // BarGap shrinks from 28px to 4px. The bar must fit with every gap still
-  // at 12px or more, so a long locale tightens and never touches.
-  const GAP_FLOOR = 12;
+  const GAP_FLOOR = 2;
+  const BUTTON_PADDING = 24;
   const advance = (text: string) =>
     [...text].reduce(
-      (sum, char) => sum + (/[⺀-￿]/.test(char) ? 13.45 : 8.64),
+      (sum, char) => sum + (/[⺀-￿]/.test(char) ? 12.25 : 7.44),
       0,
     );
 
@@ -148,7 +140,7 @@ describe("desktop bar: one row at 1280px in all 18 locales", () => {
 
   for (const locale of LOCALES)
     for (const state of ["guest", "signedIn"] as const)
-      test(`${locale} ${state}: the labels fit with gaps of 12px or more`, () => {
+      test(`${locale} ${state}: the labels fit with separate full-height buttons`, () => {
         const tree = messages(locale);
         const items = barNavigation(state === "signedIn");
         const labels = items.reduce(
@@ -159,7 +151,10 @@ describe("desktop bar: one row at 1280px in all 18 locales", () => {
           0,
         );
         // items - 1 gaps between items plus one at each end.
-        const needed = labels + (items.length + 1) * GAP_FLOOR;
+        const needed =
+          labels +
+          items.length * BUTTON_PADDING +
+          (items.length + 1) * GAP_FLOOR;
         const room = ROW - SIDES[state];
         expect([Math.round(needed), needed <= room]).toEqual([
           Math.round(needed),
@@ -171,24 +166,26 @@ describe("desktop bar: one row at 1280px in all 18 locales", () => {
     const source = read("src/components/layout/nav/navbar.tsx");
     // The submenu trigger class, the plain links and the fallback login link.
     expect(
-      source.match(/tracking-\[0\.12em\] whitespace-nowrap/g),
+      source.match(/tracking-\[0\.02em\] whitespace-nowrap/g),
     ).toHaveLength(3);
     expect(source.match(/className=\{SUBMENU_TRIGGER\}/g)).toHaveLength(2);
     // The bar may shrink; what shrinks is the spacers, never a label.
     expect(source).toContain(
-      '<div data-nav-bar className="hidden min-w-0 items-center lg:flex">',
+      '<div data-nav-bar className="hidden h-14 min-w-0 items-stretch lg:flex">',
     );
     expect(source).toContain(
-      'className={cn("min-w-1 shrink", props.edge ? "w-4" : "w-7")}',
+      'className={cn("min-w-0.5 shrink", props.edge ? "w-2" : "w-1")}',
     );
     expect(source.match(/<BarGap edge \/>/g)).toHaveLength(2);
     expect(source).toContain("{index > 0 && <BarGap />}");
     expect(source).toContain("{docsItem && <BarGap />}");
-    expect(source).toContain("-mx-1 shrink-0 rounded-none px-1 py-1");
+    expect(source).toContain(
+      "flex h-full shrink-0 items-center rounded-none px-2.5",
+    );
     // The brand and the controls keep their width.
     expect(source).toContain('className="flex shrink-0 items-center gap-2"');
     expect(source).toContain(
-      'className="flex shrink-0 items-center gap-2 sm:gap-4"',
+      'className="flex shrink-0 items-center gap-2 sm:gap-2"',
     );
     expect(source).not.toContain("flex-wrap");
     expect(
@@ -221,15 +218,13 @@ describe("submenu trigger: hover and open feedback", () => {
     expect(source).not.toContain("data-open:bg-transparent");
   });
 
-  test("a 1.5px sink, 150ms, off under reduced motion", () => {
-    for (const token of [
-      "transition-all",
-      "duration-150",
-      "hover:translate-y-[1.5px]",
-      "data-open:translate-y-[1.5px]",
-      "motion-reduce:transform-none",
-    ])
-      expect(trigger).toContain(token);
+  test("full-height feedback has no vertical displacement", () => {
+    expect(source).not.toContain("translate-y-");
+    expect(trigger).toContain("h-full flex items-center rounded-none");
+    expect(trigger).toContain("data-[active=true]:font-semibold");
+    expect(
+      source.match(/NavigationMenuList className="h-full items-stretch"/g),
+    ).toHaveLength(2);
   });
 
   test("the chevron turns 180deg while open", () => {
@@ -247,9 +242,9 @@ describe("submenu trigger: hover and open feedback", () => {
     );
   });
 
-  test("the surface costs the row no width", () => {
-    expect(trigger).toContain("-mx-1 ");
-    expect(trigger).toContain(" px-1 ");
+  test("the surface has explicit button padding", () => {
+    expect(trigger).not.toContain("-mx-");
+    expect(trigger).toContain(" px-2.5 xl:px-3 ");
   });
 });
 

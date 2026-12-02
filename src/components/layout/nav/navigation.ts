@@ -149,6 +149,7 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
       },
     ],
   },
+  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
   { name: "NAV.CHAT", href: "/chat", iconName: "message-circle", exact: true },
   { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
   { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
@@ -165,7 +166,6 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
       { name: "NAV.SKILLS", href: "/skills", iconName: "book-open" },
     ],
   },
-  { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
   { name: "NAV.ENTERPRISE", href: "/enterprise", iconName: "users" },
   {
     name: "NAV.DOCS",

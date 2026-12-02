@@ -27,30 +27,20 @@ import { MobileNav } from "./mobile-nav";
 import { PrefetchLink } from "./prefetch-link";
 import { barNavigation, isActiveLink, type NavigationItem } from "./navigation";
 
-/**
- * The space between two bar items: 28px, shrinking to 4px under pressure.
- * `edge` is the 16px one at each end of the bar, which keeps the first and
- * last label off the brand and the controls and shrinks with the others.
- */
+// Button padding separates labels; gaps keep adjacent surfaces apart.
 function BarGap(props: { edge?: boolean }) {
   return (
     <span
       aria-hidden
       data-nav-gap={props.edge ? "edge" : "item"}
-      className={cn("min-w-1 shrink", props.edge ? "w-4" : "w-7")}
+      className={cn("min-w-0.5 shrink", props.edge ? "w-2" : "w-1")}
     />
   );
 }
 
-/**
- * A bar item that opens a submenu. It has to read as one before it is
- * clicked: on hover and while open the label darkens, a faint surface
- * appears behind it and it sinks 1.5px; the chevron turns 180deg while open.
- * The surface is drawn in negative margin (-mx-1 px-1), so it costs the row
- * no width. Reduced motion keeps the colour change and drops the movement.
- */
+// Full-height feedback stays aligned with the fixed header.
 const SUBMENU_TRIGGER =
-  "-mx-1 h-auto min-h-0 rounded-sm bg-transparent px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:translate-y-[1.5px] hover:bg-accent hover:text-primary active:translate-y-[1.5px] active:bg-accent active:text-primary focus-visible:bg-accent data-[active=true]:translate-y-[1.5px] data-[active=true]:bg-accent data-[active=true]:text-primary data-open:translate-y-[1.5px] data-open:bg-accent data-open:text-primary data-open:hover:bg-accent data-open:focus:bg-accent data-popup-open:translate-y-[1.5px] data-popup-open:bg-accent data-popup-open:text-primary data-popup-open:hover:bg-accent motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
+  "h-full flex items-center rounded-none bg-transparent px-2.5 xl:px-3 py-0 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:bg-accent hover:text-primary active:bg-accent active:text-primary focus-visible:bg-accent data-[active=true]:bg-accent data-[active=true]:text-primary data-[active=true]:font-semibold data-open:bg-accent data-open:text-primary data-open:font-semibold data-open:hover:bg-accent data-open:focus:bg-accent data-popup-open:bg-accent data-popup-open:text-primary data-popup-open:font-semibold data-popup-open:hover:bg-accent motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
 
 export function Navbar(props: { authSlot?: React.ReactNode }) {
   const t = useTranslations();
@@ -98,22 +88,15 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
           </Link>
         </div>
 
-        {/* One row, always. Every label is nowrap and keeps its width; the
-            space BETWEEN items is a shrinkable spacer (BarGap), 28px when
-            there is room and down to 4px when a locale's labels are long,
-            with a 16px one at each end.
-            The brand and the controls are shrink-0, so a full bar tightens
-            its own gaps instead of pushing into them or wrapping. Ten
-            items (signed in) fit the 1280px row in all 18 locales. */}
-        <div data-nav-bar className="hidden min-w-0 items-center lg:flex">
+        <div data-nav-bar className="hidden h-14 min-w-0 items-stretch lg:flex">
           <BarGap edge />
           {barItems.map((item, index) => (
             <Fragment key={item.name}>
               {index > 0 && <BarGap />}
               {item.submenu ? (
-                <NavigationMenu className="flex-none">
-                  <NavigationMenuList>
-                    <NavigationMenuItem className="flex items-center">
+                <NavigationMenu className="h-full flex-none items-stretch">
+                  <NavigationMenuList className="h-full items-stretch">
+                    <NavigationMenuItem className="flex h-full items-center">
                       <NavigationMenuTrigger
                         nativeButton={false}
                         className={SUBMENU_TRIGGER}
@@ -157,9 +140,9 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <PrefetchLink
                   href={item.href}
                   className={cn(
-                    "hover:bg-accent hover:text-primary active:bg-accent active:text-primary -mx-1 shrink-0 rounded-none px-1 py-1 text-xs font-medium tracking-[0.12em] whitespace-nowrap uppercase transition-all duration-150 hover:translate-y-[1.5px] active:translate-y-[1.5px] motion-reduce:transform-none",
+                    "hover:bg-accent hover:text-primary active:bg-accent active:text-primary flex h-full shrink-0 items-center rounded-none px-2.5 text-xs font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-all duration-150 motion-reduce:transform-none xl:px-3",
                     isActiveLink(pathname, item.href, item.exact)
-                      ? "bg-accent text-primary translate-y-[1.5px] font-semibold"
+                      ? "bg-accent text-primary font-semibold"
                       : "text-(--wm-text-secondary)",
                   )}
                 >
@@ -172,13 +155,13 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
           {docsItem && <BarGap />}
           {docsItem && (
             <NavigationMenu
-              className="flex-none"
+              className="h-full flex-none items-stretch"
               anchor={navRowRef}
               align="center"
               collisionAvoidance={{ side: "none", align: "shift" }}
             >
-              <NavigationMenuList>
-                <NavigationMenuItem className="flex items-center">
+              <NavigationMenuList className="h-full items-stretch">
+                <NavigationMenuItem className="flex h-full items-center">
                   <NavigationMenuTrigger
                     nativeButton={false}
                     className={SUBMENU_TRIGGER}
@@ -196,7 +179,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                       {docsSubmenuGroups.map((grp) => (
                         <Fragment key={grp.group}>
                           <span
-                            className="text-muted-foreground col-span-full px-1 pt-2 pb-1 font-mono text-[10px] tracking-[0.15em] uppercase first:pt-0"
+                            className="text-muted-foreground col-span-full px-1 pt-2 pb-1 font-mono text-xs tracking-[0.15em] uppercase first:pt-0"
                             aria-hidden="true"
                           >
                             {t(grp.group)}
@@ -221,7 +204,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                                     {t(link.name, APP_VALUES)}
                                   </span>
                                   {link.subtitle && (
-                                    <span className="text-muted-foreground col-start-2 truncate text-[11px] leading-snug">
+                                    <span className="text-muted-foreground col-start-2 truncate text-xs leading-snug">
                                       {t(link.subtitle, APP_VALUES)}
                                     </span>
                                   )}
@@ -240,7 +223,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
           <BarGap edge />
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2">
           {env.discordUrl && (
             <a
               href={env.discordUrl}
@@ -259,7 +242,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
           {props.authSlot ?? (
             <LoginLink
               aria-label={t("NAV.LOG_IN")}
-              className="hover:text-foreground text-xs font-bold tracking-[0.12em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-colors"
+              className="hover:text-foreground text-xs font-bold tracking-[0.02em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-colors"
             >
               <Icon name="log-in" className="h-5 w-5 sm:hidden" />
               <span className="hidden sm:inline">{t("NAV.LOG_IN")}</span>
