@@ -91,7 +91,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
           </div>
           {account}
           <div
-            className={`flex shrink-0 items-center gap-1 [&>button>span:not(.sr-only)]:hidden ${studio ? "invisible" : ""}`}
+            className={`flex shrink-0 items-center gap-1 [&>button>span:not(.sr-only)]:hidden ${studio ? "invisible max-md:hidden" : ""}`}
             aria-hidden={studio || undefined}
             inert={studio || undefined}
           >
