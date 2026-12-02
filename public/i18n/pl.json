@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Przykładowe szablony",
+      "NOTE": "Do 20 wygenerowanych tekstów, zapisanych tylko w tej przeglądarce.",
+      "LAUNCH": {
+        "TITLE": "Premiera produktu",
+        "PROMPT": "Napisz wiadomość o premierze produktu. Opisz odbiorców, problem, trzy korzyści i kolejny krok. Korzystaj tylko z podanych faktów."
+      },
+      "PRD": {
+        "TITLE": "Zarys wymagań",
+        "PROMPT": "Uporządkuj wymagania produktu: cel, użytkownicy, zakres, przebieg, kryteria odbioru, ryzyka i otwarte pytania."
+      },
+      "REVIEW": {
+        "TITLE": "Przegląd kodu",
+        "PROMPT": "Sprawdź poprawność, bezpieczeństwo i czytelność kodu. Uporządkuj problemy i zaproponuj najmniejszą bezpieczną zmianę struktury."
+      },
+      "WEEKLY": {
+        "TITLE": "Podsumowanie tygodnia",
+        "PROMPT": "Zamień notatki w podsumowanie: wyniki, dowody, przeszkody, wnioski i dalsze kroki. Zachowaj fakty."
+      },
+      "COMPARE": {
+        "TITLE": "Analiza porównawcza",
+        "PROMPT": "Porównaj produkty według odbiorców, funkcji, cen i ograniczeń. Oddziel dowody od założeń i wskaż brakujące dane."
+      },
+      "POLISH": {
+        "TITLE": "Naturalny język",
+        "PROMPT": "Wygładź chiński lub angielski tekst. Zachowaj znaczenie, terminologię i ton. Krótko wyjaśnij najważniejsze zmiany."
+      },
+      "REPLY": {
+        "TITLE": "Profesjonalna odpowiedź",
+        "PROMPT": "Napisz profesjonalną odpowiedź klientowi. Odnieś się do problemu, wyjaśnij znane fakty i wskaż kolejny krok."
+      },
+      "SOCIAL": {
+        "TITLE": "Przeredaguj wpisy",
+        "PROMPT": "Przekształć materiał w trzy krótkie wpisy z różnych perspektyw. Zachowaj fakty i unikaj przesadzonych twierdzeń."
+      }
+    },
     "BATCH": {
       "SCENE": "Rodzaj tekstu",
       "SPEECH": "Przemówienie",

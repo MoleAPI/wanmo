@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Contoh templat",
+      "NOTE": "Hingga 20 hasil teks, disimpan hanya di peramban ini.",
+      "LAUNCH": {
+        "TITLE": "Peluncuran produk",
+        "PROMPT": "Tulis surel peluncuran produk. Jelaskan audiens, masalah, tiga manfaat dan langkah berikutnya. Gunakan hanya fakta yang diberikan."
+      },
+      "PRD": {
+        "TITLE": "Kerangka kebutuhan",
+        "PROMPT": "Susun kebutuhan produk: tujuan, pengguna, cakupan, alur, kriteria penerimaan, risiko dan pertanyaan terbuka."
+      },
+      "REVIEW": {
+        "TITLE": "Tinjauan kode",
+        "PROMPT": "Periksa ketepatan, keamanan dan kejelasan kode. Urutkan masalah dan usulkan perombakan aman yang paling kecil."
+      },
+      "WEEKLY": {
+        "TITLE": "Ringkasan mingguan",
+        "PROMPT": "Ubah catatan saya menjadi ringkasan: hasil, bukti, hambatan, pelajaran dan langkah berikutnya. Pertahankan fakta."
+      },
+      "COMPARE": {
+        "TITLE": "Analisis perbandingan",
+        "PROMPT": "Bandingkan produk berdasarkan audiens, fitur, harga dan batasan. Pisahkan bukti dari asumsi dan tandai informasi yang belum tersedia."
+      },
+      "POLISH": {
+        "TITLE": "Penyuntingan alami",
+        "PROMPT": "Perhalus teks bahasa Mandarin atau Inggris agar alami. Pertahankan makna, istilah dan nada. Jelaskan perubahan utama secara singkat."
+      },
+      "REPLY": {
+        "TITLE": "Balasan profesional",
+        "PROMPT": "Tulis balasan profesional untuk pelanggan. Tanggapi masalah, jelaskan fakta yang diketahui dan berikan langkah berikutnya yang jelas."
+      },
+      "SOCIAL": {
+        "TITLE": "Tulis ulang unggahan",
+        "PROMPT": "Ubah materi menjadi tiga unggahan singkat dengan sudut berbeda. Pertahankan fakta dan hindari klaim berlebihan."
+      }
+    },
     "BATCH": {
       "SCENE": "Jenis tulisan",
       "SPEECH": "Pidato",

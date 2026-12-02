@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Example templates",
+      "NOTE": "Up to 20 text generations, stored only in this browser.",
+      "LAUNCH": {
+        "TITLE": "Product launch",
+        "PROMPT": "Write a product launch email. Explain the audience, problem, three benefits and next step. Use only supplied facts."
+      },
+      "PRD": {
+        "TITLE": "PRD outline",
+        "PROMPT": "Outline a product requirements document: goal, users, scope, user flow, acceptance criteria, risks and open questions."
+      },
+      "REVIEW": {
+        "TITLE": "Code review",
+        "PROMPT": "Review the supplied code for correctness, security and clarity. Rank issues and propose the smallest safe refactor."
+      },
+      "WEEKLY": {
+        "TITLE": "Weekly review",
+        "PROMPT": "Turn my notes into a weekly review: completed work, evidence, blockers, lessons and next steps. Keep facts intact."
+      },
+      "COMPARE": {
+        "TITLE": "Comparison analysis",
+        "PROMPT": "Compare the supplied products by audience, features, pricing and limits. Separate evidence from assumptions and identify missing information."
+      },
+      "POLISH": {
+        "TITLE": "Natural language polish",
+        "PROMPT": "Polish the supplied Chinese or English text into natural prose. Preserve meaning, terminology and tone. Explain key changes briefly."
+      },
+      "REPLY": {
+        "TITLE": "Professional reply",
+        "PROMPT": "Draft a professional reply to the supplied customer message. Acknowledge the issue, explain known facts and give a clear next step."
+      },
+      "SOCIAL": {
+        "TITLE": "Social post rewrite",
+        "PROMPT": "Rewrite the supplied material as three short social posts with different angles. Keep facts accurate and avoid exaggerated claims."
+      }
+    },
     "BATCH": {
       "SCENE": "Format",
       "SPEECH": "Speech",

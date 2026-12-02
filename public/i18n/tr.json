@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Örnek şablonlar",
+      "NOTE": "En fazla 20 metin üretimi, yalnızca bu tarayıcıda saklanır.",
+      "LAUNCH": {
+        "TITLE": "Ürün duyurusu",
+        "PROMPT": "Bir ürün duyuru e-postası yaz. Hedef kitleyi, sorunu, üç faydayı ve sonraki adımı açıkla. Yalnızca verilen bilgileri kullan."
+      },
+      "PRD": {
+        "TITLE": "Gereksinim taslağı",
+        "PROMPT": "Ürün gereksinimlerini düzenle: amaç, kullanıcılar, kapsam, akış, kabul ölçütleri, riskler ve açık sorular."
+      },
+      "REVIEW": {
+        "TITLE": "Kod incelemesi",
+        "PROMPT": "Kodun doğruluğunu, güvenliğini ve açıklığını incele. Sorunları önem sırasına koy ve en küçük güvenli yeniden düzenlemeyi öner."
+      },
+      "WEEKLY": {
+        "TITLE": "Haftalık değerlendirme",
+        "PROMPT": "Notlarımı haftalık değerlendirmeye dönüştür: sonuçlar, kanıtlar, engeller, dersler ve sonraki adımlar. Bilgileri koru."
+      },
+      "COMPARE": {
+        "TITLE": "Karşılaştırmalı analiz",
+        "PROMPT": "Ürünleri kitle, özellik, fiyat ve sınırlar açısından karşılaştır. Kanıtlarla varsayımları ayır ve eksik bilgileri belirt."
+      },
+      "POLISH": {
+        "TITLE": "Doğal anlatım",
+        "PROMPT": "Çince veya İngilizce metni doğal bir anlatımla düzenle. Anlamı, terimleri ve tonu koru. Önemli değişiklikleri kısaca açıkla."
+      },
+      "REPLY": {
+        "TITLE": "Profesyonel yanıt",
+        "PROMPT": "Müşterinin mesajına profesyonel bir yanıt yaz. Sorunu ele al, bilinenleri açıkla ve net bir sonraki adım sun."
+      },
+      "SOCIAL": {
+        "TITLE": "Kısa gönderi düzenleme",
+        "PROMPT": "Malzemeyi farklı açılardan üç kısa sosyal medya gönderisine dönüştür. Bilgileri koru ve abartılı iddialardan kaçın."
+      }
+    },
     "BATCH": {
       "SCENE": "Metin türü",
       "SPEECH": "Konuşma metni",

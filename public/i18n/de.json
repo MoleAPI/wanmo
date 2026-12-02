@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Beispielvorlagen",
+      "NOTE": "Bis zu 20 Texterstellungen, nur in diesem Browser gespeichert.",
+      "LAUNCH": {
+        "TITLE": "Produkteinführung",
+        "PROMPT": "Verfasse eine E-Mail zur Produkteinführung. Beschreibe Zielgruppe, Problem, drei Vorteile und nächsten Schritt. Nutze nur vorliegende Fakten."
+      },
+      "PRD": {
+        "TITLE": "Anforderungsübersicht",
+        "PROMPT": "Gliedere Produktanforderungen: Ziel, Nutzer, Umfang, Ablauf, Abnahmekriterien, Risiken und offene Fragen."
+      },
+      "REVIEW": {
+        "TITLE": "Codeprüfung",
+        "PROMPT": "Prüfe den bereitgestellten Code auf Korrektheit, Sicherheit und Verständlichkeit. Ordne Probleme nach Schwere und schlage eine minimale sichere Überarbeitung vor."
+      },
+      "WEEKLY": {
+        "TITLE": "Wochenrückblick",
+        "PROMPT": "Fasse meine Notizen als Wochenrückblick zusammen: Ergebnisse, Belege, Hindernisse, Erkenntnisse und nächste Schritte. Bewahre die Fakten."
+      },
+      "COMPARE": {
+        "TITLE": "Produktvergleich",
+        "PROMPT": "Vergleiche die Produkte nach Zielgruppe, Funktionen, Preisen und Grenzen. Trenne Belege von Annahmen und benenne fehlende Informationen."
+      },
+      "POLISH": {
+        "TITLE": "Natürlich formulieren",
+        "PROMPT": "Überarbeite den chinesischen oder englischen Text zu natürlicher Sprache. Bewahre Bedeutung, Begriffe und Ton. Erläutere wichtige Änderungen kurz."
+      },
+      "REPLY": {
+        "TITLE": "Professionelle Antwort",
+        "PROMPT": "Verfasse eine professionelle Antwort auf die Kundennachricht. Gehe auf das Problem ein, nenne bekannte Fakten und einen klaren nächsten Schritt."
+      },
+      "SOCIAL": {
+        "TITLE": "Kurzbeiträge umschreiben",
+        "PROMPT": "Formuliere das Material als drei kurze Beiträge mit unterschiedlichen Blickwinkeln. Bewahre Fakten und vermeide übertriebene Behauptungen."
+      }
+    },
     "BATCH": {
       "SCENE": "Textart",
       "SPEECH": "Rede",

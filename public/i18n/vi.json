@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Mẫu gợi ý",
+      "NOTE": "Tối đa 20 lần tạo văn bản, chỉ lưu trong trình duyệt này.",
+      "LAUNCH": {
+        "TITLE": "Ra mắt sản phẩm",
+        "PROMPT": "Viết thư ra mắt sản phẩm. Nêu đối tượng, vấn đề, ba lợi ích và bước tiếp theo. Chỉ dùng thông tin được cung cấp."
+      },
+      "PRD": {
+        "TITLE": "Dàn ý yêu cầu",
+        "PROMPT": "Lập dàn ý yêu cầu sản phẩm: mục tiêu, người dùng, phạm vi, luồng sử dụng, tiêu chí nghiệm thu, rủi ro và câu hỏi còn mở."
+      },
+      "REVIEW": {
+        "TITLE": "Đánh giá mã nguồn",
+        "PROMPT": "Kiểm tra tính đúng đắn, bảo mật và độ rõ ràng của mã. Xếp hạng vấn đề và đề xuất cách cải tổ an toàn ít thay đổi nhất."
+      },
+      "WEEKLY": {
+        "TITLE": "Tổng kết tuần",
+        "PROMPT": "Chuyển ghi chú thành tổng kết tuần: kết quả, bằng chứng, trở ngại, bài học và bước tiếp theo. Giữ nguyên sự thật."
+      },
+      "COMPARE": {
+        "TITLE": "Phân tích so sánh",
+        "PROMPT": "So sánh sản phẩm theo đối tượng, tính năng, giá và giới hạn. Tách bằng chứng khỏi giả định và chỉ rõ thông tin còn thiếu."
+      },
+      "POLISH": {
+        "TITLE": "Trau chuốt tự nhiên",
+        "PROMPT": "Trau chuốt văn bản tiếng Trung hoặc tiếng Anh cho tự nhiên. Giữ ý nghĩa, thuật ngữ và giọng điệu. Giải thích ngắn các thay đổi chính."
+      },
+      "REPLY": {
+        "TITLE": "Phản hồi chuyên nghiệp",
+        "PROMPT": "Soạn phản hồi chuyên nghiệp cho khách hàng. Ghi nhận vấn đề, nêu thông tin đã biết và đưa ra bước tiếp theo rõ ràng."
+      },
+      "SOCIAL": {
+        "TITLE": "Viết lại bài ngắn",
+        "PROMPT": "Viết lại nội dung thành ba bài đăng ngắn từ các góc nhìn khác nhau. Giữ sự thật và tránh tuyên bố phóng đại."
+      }
+    },
     "BATCH": {
       "SCENE": "Loại văn bản",
       "SPEECH": "Bài phát biểu",

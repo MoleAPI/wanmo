@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Modelos de exemplo",
+      "NOTE": "Até 20 gerações de texto, salvas apenas neste navegador.",
+      "LAUNCH": {
+        "TITLE": "Lançamento de produto",
+        "PROMPT": "Escreva um e-mail de lançamento. Explique o público, o problema, três benefícios e o próximo passo. Use apenas os fatos fornecidos."
+      },
+      "PRD": {
+        "TITLE": "Esboço de requisitos",
+        "PROMPT": "Organize os requisitos do produto: objetivo, usuários, escopo, fluxo, critérios de aceitação, riscos e questões abertas."
+      },
+      "REVIEW": {
+        "TITLE": "Revisão de código",
+        "PROMPT": "Revise a correção, a segurança e a clareza do código. Priorize os problemas e proponha a menor refatoração segura."
+      },
+      "WEEKLY": {
+        "TITLE": "Resumo semanal",
+        "PROMPT": "Transforme minhas notas em um resumo semanal: entregas, evidências, bloqueios, aprendizados e próximos passos. Preserve os fatos."
+      },
+      "COMPARE": {
+        "TITLE": "Análise comparativa",
+        "PROMPT": "Compare os produtos por público, recursos, preços e limites. Separe evidências de suposições e indique informações ausentes."
+      },
+      "POLISH": {
+        "TITLE": "Refinar o texto",
+        "PROMPT": "Torne o texto em chinês ou inglês mais natural. Preserve significado, termos e tom. Explique brevemente as principais alterações."
+      },
+      "REPLY": {
+        "TITLE": "Resposta profissional",
+        "PROMPT": "Escreva uma resposta profissional ao cliente. Reconheça o problema, explique os fatos conhecidos e indique um próximo passo claro."
+      },
+      "SOCIAL": {
+        "TITLE": "Reescrever publicações",
+        "PROMPT": "Reescreva o material em três publicações curtas com abordagens diferentes. Preserve os fatos e evite afirmações exageradas."
+      }
+    },
     "BATCH": {
       "SCENE": "Tipo de texto",
       "SPEECH": "Discurso",

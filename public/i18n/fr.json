@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Modèles d’exemple",
+      "NOTE": "Jusqu’à 20 générations de texte, conservées uniquement dans ce navigateur.",
+      "LAUNCH": {
+        "TITLE": "Lancement de produit",
+        "PROMPT": "Rédige un courriel de lancement. Présente le public, le problème, trois avantages et la prochaine étape. Utilise uniquement les faits fournis."
+      },
+      "PRD": {
+        "TITLE": "Plan des exigences",
+        "PROMPT": "Structure les exigences du produit : objectif, utilisateurs, périmètre, parcours, critères de validation, risques et questions ouvertes."
+      },
+      "REVIEW": {
+        "TITLE": "Revue de code",
+        "PROMPT": "Examine la justesse, la sécurité et la clarté du code. Classe les problèmes et propose la plus petite refonte sûre."
+      },
+      "WEEKLY": {
+        "TITLE": "Bilan hebdomadaire",
+        "PROMPT": "Transforme mes notes en bilan : réalisations, preuves, obstacles, enseignements et prochaines étapes. Préserve les faits."
+      },
+      "COMPARE": {
+        "TITLE": "Analyse comparative",
+        "PROMPT": "Compare les produits selon le public, les fonctions, les prix et les limites. Distingue preuves et hypothèses, puis indique les informations manquantes."
+      },
+      "POLISH": {
+        "TITLE": "Améliorer le style",
+        "PROMPT": "Rends le texte chinois ou anglais plus naturel. Préserve le sens, les termes et le ton. Explique brièvement les changements essentiels."
+      },
+      "REPLY": {
+        "TITLE": "Réponse professionnelle",
+        "PROMPT": "Rédige une réponse professionnelle au message du client. Reconnais le problème, explique les faits connus et propose une prochaine étape claire."
+      },
+      "SOCIAL": {
+        "TITLE": "Réécrire des publications",
+        "PROMPT": "Réécris le contenu en trois publications courtes aux angles différents. Respecte les faits et évite les promesses exagérées."
+      }
+    },
     "BATCH": {
       "SCENE": "Type de texte",
       "SPEECH": "Discours",

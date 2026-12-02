@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Modelli di esempio",
+      "NOTE": "Fino a 20 generazioni di testo, salvate solo in questo browser.",
+      "LAUNCH": {
+        "TITLE": "Lancio del prodotto",
+        "PROMPT": "Scrivi un messaggio di lancio. Descrivi pubblico, problema, tre vantaggi e passo successivo. Usa solo i fatti forniti."
+      },
+      "PRD": {
+        "TITLE": "Schema dei requisiti",
+        "PROMPT": "Organizza i requisiti del prodotto: obiettivo, utenti, ambito, percorso, criteri di accettazione, rischi e domande aperte."
+      },
+      "REVIEW": {
+        "TITLE": "Revisione del codice",
+        "PROMPT": "Controlla correttezza, sicurezza e chiarezza del codice. Ordina i problemi e proponi la minima ristrutturazione sicura."
+      },
+      "WEEKLY": {
+        "TITLE": "Riepilogo settimanale",
+        "PROMPT": "Trasforma i miei appunti in un riepilogo: risultati, prove, ostacoli, lezioni e prossimi passi. Conserva i fatti."
+      },
+      "COMPARE": {
+        "TITLE": "Analisi comparativa",
+        "PROMPT": "Confronta i prodotti per pubblico, funzioni, prezzi e limiti. Separa prove e ipotesi e indica le informazioni mancanti."
+      },
+      "POLISH": {
+        "TITLE": "Migliorare il testo",
+        "PROMPT": "Rendi naturale il testo cinese o inglese. Mantieni significato, terminologia e tono. Spiega brevemente le modifiche principali."
+      },
+      "REPLY": {
+        "TITLE": "Risposta professionale",
+        "PROMPT": "Scrivi una risposta professionale al cliente. Riconosci il problema, spiega i fatti noti e indica un passo successivo chiaro."
+      },
+      "SOCIAL": {
+        "TITLE": "Riscrivere post brevi",
+        "PROMPT": "Riscrivi il materiale in tre post brevi con prospettive diverse. Mantieni i fatti ed evita affermazioni esagerate."
+      }
+    },
     "BATCH": {
       "SCENE": "Tipo di testo",
       "SPEECH": "Discorso",

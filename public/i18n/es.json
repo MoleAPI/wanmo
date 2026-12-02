@@ -8183,6 +8183,42 @@
     }
   },
   "STUDIO": {
+    "TEXT_PRESETS": {
+      "TITLE": "Plantillas de ejemplo",
+      "NOTE": "Hasta 20 generaciones de texto, guardadas solo en este navegador.",
+      "LAUNCH": {
+        "TITLE": "Lanzamiento de producto",
+        "PROMPT": "Redacta un correo de lanzamiento. Explica el público, el problema, tres ventajas y el siguiente paso. Usa solo los datos aportados."
+      },
+      "PRD": {
+        "TITLE": "Esquema de requisitos",
+        "PROMPT": "Estructura los requisitos del producto: objetivo, usuarios, alcance, recorrido, criterios de aceptación, riesgos y dudas pendientes."
+      },
+      "REVIEW": {
+        "TITLE": "Revisión de código",
+        "PROMPT": "Revisa la corrección, seguridad y claridad del código. Prioriza los problemas y propone la refactorización segura más pequeña."
+      },
+      "WEEKLY": {
+        "TITLE": "Resumen semanal",
+        "PROMPT": "Convierte mis notas en un resumen semanal: avances, pruebas, bloqueos, lecciones y próximos pasos. Conserva los hechos."
+      },
+      "COMPARE": {
+        "TITLE": "Análisis comparativo",
+        "PROMPT": "Compara los productos por público, funciones, precios y límites. Separa pruebas de suposiciones e indica la información que falta."
+      },
+      "POLISH": {
+        "TITLE": "Pulir el lenguaje",
+        "PROMPT": "Mejora la naturalidad del texto chino o inglés. Conserva significado, terminología y tono. Explica brevemente los cambios principales."
+      },
+      "REPLY": {
+        "TITLE": "Respuesta profesional",
+        "PROMPT": "Redacta una respuesta profesional al mensaje del cliente. Reconoce el problema, explica los hechos conocidos e indica el siguiente paso."
+      },
+      "SOCIAL": {
+        "TITLE": "Reescribir publicaciones",
+        "PROMPT": "Transforma el material en tres publicaciones breves con enfoques distintos. Respeta los hechos y evita afirmaciones exageradas."
+      }
+    },
     "BATCH": {
       "SCENE": "Tipo de texto",
       "SPEECH": "Discurso",

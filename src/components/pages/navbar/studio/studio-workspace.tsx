@@ -580,11 +580,11 @@ export function StudioWorkspace(props: {
 
   const queryTab = useSearchParams()?.get("tab");
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize the external URL without remounting the form.
     if (
       !props.embedded &&
       (queryTab === "text" || queryTab === "video" || queryTab === "image")
     )
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize the external URL without remounting the form.
       switchKind(queryTab);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- URL changes apply once; form edits do not reset the tab.
   }, [queryTab, props.embedded]);
