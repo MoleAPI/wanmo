@@ -411,7 +411,12 @@ export function studioVideoOptions(
   return {
     ...(aspect &&
       resolution && {
-        size: aspect === "9:16" ? `${height}x${width}` : `${width}x${height}`,
+        size:
+          aspect === "1:1"
+            ? `${height}x${height}`
+            : aspect === "9:16"
+              ? `${height}x${width}`
+              : `${width}x${height}`,
       }),
     ...(duration && { duration }),
   };

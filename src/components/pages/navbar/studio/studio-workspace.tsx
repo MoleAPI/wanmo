@@ -1,4 +1,12 @@
 "use client";
+import { StudioSize } from "./studio-size";
+import { StudioMask } from "./studio-mask";
+import {
+  normalizePixels,
+  ratioPixels,
+  providerCapabilities,
+  type SizeConfig,
+} from "@/lib/studio/provider-capabilities";
 
 import { useSetAtom } from "jotai";
 import { studioSplitAtom } from "@/store/chat-store";
@@ -61,7 +69,6 @@ import {
   baseCapabilities,
   clearStudioDraft,
   estimateStudioCost,
-  IMAGE_SIZES,
   readStudioDraft,
   sanitizeStudioReturnPath,
   STUDIO_PROMPT_MAX,
@@ -263,7 +270,30 @@ export function StudioWorkspace(props: {
   const [banner, setBanner] = useState<Banner | null>(() =>
     initialBanner(props.preset),
   );
-  const [reference, setReference] = useState<Reference | null>(null);
+  const [references, setReferences] = useState<Reference[]>([]);
+  const reference = references[0] ?? null;
+  const [maskUrl, setMaskUrl] = useState<string | undefined>();
+  const setReference = (value: Reference | null) => {
+    setReferences(value ? [value] : []);
+    setMaskUrl(undefined);
+  };
+  const [sizeConfig, setSizeConfig] = useState<SizeConfig>({
+    mode: "ratio",
+    width: 1024,
+    height: 1024,
+  });
+  const [count, setCount] = useState(1);
+  const [advanced, setAdvanced] = useState<{
+    quality?: string;
+    background?: string;
+    outputFormat?: string;
+  }>({});
+  type BatchSlot = { run?: StudioMediaRun; error?: string };
+  const [batchState, setBatchState] = useState<{
+    scope: string | null;
+    kind: StudioMediaType;
+    slots: BatchSlot[];
+  } | null>(null);
   const [problem, setProblem] = useState<TranslationKey | null>(null);
   const [apiCard, setApiCard] = useState(false);
   const [canvas, setCanvas] = useState<"inspiration" | "results" | "history">(
@@ -422,10 +452,31 @@ export function StudioWorkspace(props: {
     caps,
   );
   const params = validation.params;
-  const needsReference = params.mode.startsWith("image-to-");
+  const needsReference =
+    params.mode.startsWith("image-to-") || params.mode === "image-edit";
+  const generationCount = Math.min(count, mediaType === "video" ? 2 : 4);
+  const provider = model
+    ? providerCapabilities(model, mediaType === "video")
+    : null;
+  const imageSize =
+    sizeConfig.mode === "auto"
+      ? undefined
+      : sizeConfig.mode === "custom" && model
+        ? normalizePixels(sizeConfig.width, sizeConfig.height, model)
+        : ratioPixels(params.aspectRatio, params.resolution);
+  const batchSlots =
+    batchState?.scope === scope && batchState.kind === mediaType
+      ? batchState.slots
+      : run
+        ? [{ run }]
+        : [];
   const cost =
     catalog.status === "ready"
-      ? estimateStudioCost(model, { durationSeconds: params.durationSeconds })
+      ? estimateStudioCost(model, {
+          count: generationCount,
+          durationSeconds: params.durationSeconds,
+          resolution: params.resolution,
+        })
       : null;
   const prompt = form.prompt.trim();
   // The in-browser image form can only run what /image itself can run.
@@ -513,25 +564,41 @@ export function StudioWorkspace(props: {
     if (!params.hasReference) setReference(null);
   };
 
-  const onFile = (file: File | undefined) => {
-    if (!file) return;
+  const onFiles = async (files: File[]) => {
+    if (!files.length) return;
+    const limit = caps.referenceImages;
     if (
-      !REFERENCE_TYPES.includes(file.type) ||
-      file.size > REFERENCE_MAX_BYTES
+      !limit ||
+      files.length + references.length > limit ||
+      files.some(
+        (file) =>
+          !REFERENCE_TYPES.includes(file.type) ||
+          file.size > REFERENCE_MAX_BYTES,
+      )
     ) {
       setProblem("STUDIO.CREATE.REFERENCE_INVALID");
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== "string") return;
-      setReference({ name: file.name, dataUrl: reader.result });
+    try {
+      const added = await Promise.all(
+        files.map(async (file) => ({
+          name: file.name,
+          dataUrl: `data:${file.type};base64,${await fileToBase64(file)}`,
+        })),
+      );
+      setReferences((current) => [...current, ...added].slice(0, limit));
+      setMaskUrl(undefined);
       patch({
-        mode: mediaType === "image" ? "image-to-image" : "image-to-video",
+        mode:
+          params.mode === "image-edit"
+            ? "image-edit"
+            : mediaType === "image"
+              ? "image-to-image"
+              : "image-to-video",
       });
-      setProblem(null);
-    };
-    reader.readAsDataURL(file);
+    } catch {
+      setProblem("STUDIO.CREATE.REFERENCE_INVALID");
+    }
   };
 
   const draft = (): StudioDraft => ({
@@ -608,74 +675,117 @@ export function StudioWorkspace(props: {
       // eslint-disable-next-line react-hooks/purity -- explicit submit handler, never called during render.
       createdAt: Date.now(),
     };
-    const generate = async (previousSession?: string) => {
+    const generate = async () => {
       setBusy(true);
       setHasGenerated(true);
       setRun(null);
       setFailure(null);
+      setBatchState({
+        scope,
+        kind: mediaType,
+        slots: Array.from({ length: generationCount }, () => ({})),
+      });
+      const update = (index: number, slot: BatchSlot) =>
+        setBatchState((current) =>
+          current?.scope === scope && current.kind === mediaType
+            ? {
+                ...current,
+                slots: current.slots.map((item, i) =>
+                  i === index ? slot : item,
+                ),
+              }
+            : current,
+        );
       try {
-        let image = needsReference ? reference?.dataUrl : undefined;
-        // Browser-local attachment URLs cannot be dereferenced by the gateway.
-        if (image && !image.startsWith("data:")) {
-          const response = await fetch(image);
-          if (!response.ok)
-            throw new Error(t("STUDIO.CREATE.REFERENCE_INVALID"));
-          const blob = await response.blob();
-          if (
-            !REFERENCE_TYPES.includes(blob.type) ||
-            blob.size > REFERENCE_MAX_BYTES
-          )
-            throw new Error(t("STUDIO.CREATE.REFERENCE_INVALID"));
-          image = `data:${blob.type};base64,${await fileToBase64(new File([blob], "reference"))}`;
-        }
-        if (mediaType === "video") {
-          const task = handleElysia(
-            await rpc.api.ai.chat["trigger-op"].imgtask.post({
-              model: model.model_name,
-              prompt,
-              image,
-              ...studioVideoOptions(
-                params.aspectRatio,
-                params.resolution,
-                params.durationSeconds,
-              ),
-            }),
-          );
-          setRun({
-            input,
-            taskId: task.taskId,
-            regenerate: generate,
-            history: { ...historyInput, createdAt: Date.now() },
-          });
-        } else {
-          const size =
-            params.aspectRatio && params.aspectRatio in IMAGE_SIZES
-              ? IMAGE_SIZES[params.aspectRatio as keyof typeof IMAGE_SIZES]
-              : undefined;
-          const result = await submit.mutateAsync({
-            sessionId: previousSession,
-            regenerate: !!previousSession,
-            model: model.model_name,
-            mode: needsReference ? "edit" : "txt2img",
-            prompt,
-            params: { ...size, n: 1 },
-            visibility: "private",
-            references: image
-              ? [
-                  {
-                    url: image,
-                    name: reference?.name.slice(0, 200) ?? "reference",
+        const images = needsReference
+          ? await Promise.all(
+              references.slice(0, caps.referenceImages).map(async (ref) => {
+                if (ref.dataUrl.startsWith("data:"))
+                  return { url: ref.dataUrl, name: ref.name.slice(0, 200) };
+                const response = await fetch(ref.dataUrl);
+                if (!response.ok)
+                  throw new Error(t("STUDIO.CREATE.REFERENCE_INVALID"));
+                const blob = await response.blob();
+                if (
+                  !REFERENCE_TYPES.includes(blob.type) ||
+                  blob.size > REFERENCE_MAX_BYTES
+                )
+                  throw new Error(t("STUDIO.CREATE.REFERENCE_INVALID"));
+                return {
+                  url: `data:${blob.type};base64,${await fileToBase64(new File([blob], "reference"))}`,
+                  name: ref.name.slice(0, 200),
+                };
+              }),
+            )
+          : [];
+        await Promise.all(
+          Array.from({ length: generationCount }, async (_, index) => {
+            try {
+              let completed: StudioMediaRun;
+              if (mediaType === "video") {
+                const task = handleElysia(
+                  await rpc.api.ai.image["video-submit"].post({
+                    model: model.model_name,
+                    prompt,
+                    references: images.map((ref) => ref.url),
+                    ...studioVideoOptions(
+                      sizeConfig.mode === "auto" ? null : params.aspectRatio,
+                      sizeConfig.mode === "auto" ? null : params.resolution,
+                      params.durationSeconds,
+                    ),
+                  }),
+                );
+                completed = {
+                  input,
+                  taskId: task.taskId,
+                  regenerate: generate,
+                  history: { ...historyInput, createdAt: Date.now() },
+                };
+              } else {
+                const result = await submit.mutateAsync({
+                  model: model.model_name,
+                  mode: needsReference ? "edit" : "txt2img",
+                  prompt,
+                  params: {
+                    ...imageSize,
+                    n: 1,
+                    ...(params.mode === "image-edit" &&
+                    provider?.image.supportsMaskImage
+                      ? { maskUrl }
+                      : {}),
+                    ...(provider?.image.qualityChoices?.includes(
+                      advanced.quality ?? "",
+                    )
+                      ? { quality: advanced.quality }
+                      : {}),
+                    ...(provider?.image.backgroundChoices?.includes(
+                      advanced.background ?? "",
+                    )
+                      ? { background: advanced.background }
+                      : {}),
+                    ...(provider?.image.outputFormatChoices?.includes(
+                      advanced.outputFormat ?? "",
+                    )
+                      ? { outputFormat: advanced.outputFormat }
+                      : {}),
                   },
-                ]
-              : undefined,
-          });
-          setRun({
-            input,
-            history: { ...historyInput, createdAt: Date.now() },
-            snapshotId: result.snapshotId,
-            regenerate: () => generate(result.sessionId),
-          });
-        }
+                  visibility: "private",
+                  references: images,
+                });
+                completed = {
+                  input,
+                  snapshotId: result.snapshotId,
+                  regenerate: generate,
+                  history: { ...historyInput, createdAt: Date.now() },
+                };
+              }
+              update(index, { run: completed });
+              if (index === 0) setRun(completed);
+            } catch (error) {
+              update(index, { error: extractErrorDetail(error).message });
+            }
+          }),
+        );
       } catch (error) {
         setFailure(extractErrorDetail(error).message);
       } finally {
@@ -996,6 +1106,15 @@ export function StudioWorkspace(props: {
       >
         <form
           onSubmit={onSubmit}
+          onPaste={(event) => {
+            const files = Array.from(event.clipboardData.files).filter((file) =>
+              file.type.startsWith("image/"),
+            );
+            if (files.length) {
+              event.preventDefault();
+              void onFiles(files);
+            }
+          }}
           noValidate
           className="border-border bg-card flex max-h-[calc(100svh-12rem)] min-h-96 min-w-0 flex-col border @4xl:h-full @4xl:max-h-none"
         >
@@ -1052,6 +1171,13 @@ export function StudioWorkspace(props: {
               )}
             </div>
 
+            {choice(
+              t("STUDIO.COMMON.MODE"),
+              caps.modes,
+              params.mode,
+              (mode) => patch({ mode }),
+              (option) => t(MODE_LABEL[option]),
+            )}
             {validation.changes.length > 0 && (
               <div
                 role="status"
@@ -1174,19 +1300,36 @@ export function StudioWorkspace(props: {
                   onDragOver={(event) => event.preventDefault()}
                   onDrop={(event) => {
                     event.preventDefault();
-                    onFile(event.dataTransfer.files[0]);
+                    void onFiles(Array.from(event.dataTransfer.files));
                   }}
                 >
-                  {reference && (
-                    // eslint-disable-next-line @next/next/no-img-element -- local data-URL preview, next/image cannot optimize it
-                    <img
-                      src={reference.dataUrl}
-                      alt={reference.name}
-                      width={64}
-                      height={64}
-                      className="border-border size-16 border object-cover"
-                    />
-                  )}
+                  <div className="grid w-full grid-cols-4 gap-2">
+                    {references.map((ref, index) => (
+                      <div className="relative" key={`${index}-${ref.name}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- browser-local reference preview. */}
+                        <img
+                          src={ref.dataUrl}
+                          alt={ref.name}
+                          width={64}
+                          height={64}
+                          className="aspect-square w-full border object-cover"
+                        />
+                        <button
+                          type="button"
+                          aria-label={t("STUDIO.CREATE.REFERENCE_REMOVE")}
+                          className="bg-background absolute top-0 right-0 flex size-7 items-center justify-center text-sm"
+                          onClick={() => {
+                            setReferences((current) =>
+                              current.filter((_, i) => i !== index),
+                            );
+                            setMaskUrl(undefined);
+                          }}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                   <label
                     className={cn(
                       CTA_GHOST,
@@ -1197,10 +1340,11 @@ export function StudioWorkspace(props: {
                     {t("STUDIO.CREATE.REFERENCE_ADD")}
                     <input
                       type="file"
+                      multiple
                       accept={REFERENCE_TYPES.join(",")}
                       className="sr-only"
                       onChange={(event) => {
-                        onFile(event.target.files?.[0]);
+                        void onFiles(Array.from(event.target.files ?? []));
                         event.target.value = "";
                       }}
                     />
@@ -1227,34 +1371,83 @@ export function StudioWorkspace(props: {
                   )}
                 </div>
                 <p className="text-muted-foreground mt-2 text-sm">
-                  {t("STUDIO.CREATE.REFERENCE_HINT")}
+                  {t("STUDIO.CREATE.REFERENCE_HINT")} · {references.length}/
+                  {caps.referenceImages}
                 </p>
               </div>
             )}
 
-            <div className="grid gap-4">
-              {choice(
-                t("STUDIO.COMMON.ASPECT"),
-                caps.aspectRatios ?? [],
-                params.aspectRatio,
-                (aspectRatio) => patch({ aspectRatio }),
-                (option) => option,
+            {params.mode === "image-edit" &&
+              reference &&
+              provider?.image.supportsMaskImage && (
+                <StudioMask
+                  key={reference.dataUrl}
+                  url={reference.dataUrl}
+                  onChange={setMaskUrl}
+                />
               )}
-              {choice(
-                t("STUDIO.COMMON.RESOLUTION"),
-                caps.resolutions,
-                params.resolution,
-                (resolution) => patch({ resolution }),
-                (option) => option,
+            <StudioSize
+              model={model}
+              caps={caps}
+              value={sizeConfig}
+              onChange={setSizeConfig}
+              aspect={params.aspectRatio}
+              resolution={params.resolution}
+              duration={params.durationSeconds}
+              onParams={patch}
+            />
+            {choice(
+              t("STUDIO.V2.COUNT"),
+              mediaType === "image" ? [1, 2, 4] : [1, 2],
+              generationCount,
+              setCount,
+              String,
+            )}
+            {mediaType === "image" &&
+              provider &&
+              [
+                provider.image.qualityChoices,
+                provider.image.backgroundChoices,
+                provider.image.outputFormatChoices,
+              ].some((options) => options?.length) && (
+                <details className="text-sm">
+                  <summary className="cursor-pointer py-2">
+                    {t("STUDIO.V2.ADVANCED")}
+                  </summary>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {(["quality", "background", "outputFormat"] as const).map(
+                      (key) => {
+                        const options =
+                          key === "quality"
+                            ? provider.image.qualityChoices
+                            : key === "background"
+                              ? provider.image.backgroundChoices
+                              : provider.image.outputFormatChoices;
+                        return options?.length ? (
+                          <label className="grid gap-1 text-xs" key={key}>
+                            {key}
+                            <select
+                              className={cn(INPUT, "h-9")}
+                              value={advanced[key] ?? ""}
+                              onChange={(event) =>
+                                setAdvanced((current) => ({
+                                  ...current,
+                                  [key]: event.target.value || undefined,
+                                }))
+                              }
+                            >
+                              <option value="">{t("STUDIO.V2.AUTO")}</option>
+                              {options.map((option) => (
+                                <option key={option}>{option}</option>
+                              ))}
+                            </select>
+                          </label>
+                        ) : null;
+                      },
+                    )}
+                  </div>
+                </details>
               )}
-              {choice(
-                t("STUDIO.COMMON.DURATION"),
-                caps.durations,
-                params.durationSeconds,
-                (durationSeconds) => patch({ durationSeconds }),
-                (option) => `${option}s`,
-              )}
-            </div>
 
             {problem && (
               <p role="alert" className="text-destructive text-sm">
@@ -1268,7 +1461,7 @@ export function StudioWorkspace(props: {
                 <Icon name="dollar-sign" className="size-4" aria-hidden />
                 {t("STUDIO.CREATE.COST_LABEL")}
               </p>
-              <p className="text-foreground mt-1 text-sm font-semibold tabular-nums max-[391px]:mt-0 max-[391px]:line-clamp-2">
+              <p className="text-foreground mt-1 text-sm font-semibold tabular-nums max-[391px]:mt-0 max-[391px]:whitespace-nowrap">
                 {!cost
                   ? t(
                       catalog.status === "loading"
@@ -1283,11 +1476,11 @@ export function StudioWorkspace(props: {
               </p>
               <p className="text-muted-foreground mt-1 text-sm max-[391px]:hidden">
                 {cost?.kind === "fixed" && cost.total !== null
-                  ? priceText(cost)
+                  ? `${priceText(cost)} × ${generationCount}${cost.unit === "second" ? ` × ${params.durationSeconds}s` : ""}`
                   : cost?.kind === "fixed"
                     ? t("STUDIO.CREATE.COST_NOT_MULTIPLIED")
                     : cost?.kind === "tokens"
-                      ? t("STUDIO.CREATE.COST_TOKENS_NOTE")
+                      ? `${t("STUDIO.CREATE.COST_TOKENS_NOTE")} × ${generationCount}`
                       : null}
               </p>
               <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs max-[391px]:hidden">
@@ -1506,7 +1699,7 @@ export function StudioWorkspace(props: {
                 {t("STUDIO.CREATE.BILLING_LINK")}
               </Link>
             </div>
-          ) : run ? null : (
+          ) : batchSlots.length ? null : (
             <div className="border-border text-muted-foreground mt-4 flex aspect-video flex-col items-center justify-center gap-3 border border-dashed text-sm">
               <Icon
                 name={busy ? "loader" : mediaType}
@@ -1520,33 +1713,63 @@ export function StudioWorkspace(props: {
               )}
             </div>
           )}
-          {run && (
-            <div hidden={apiCard || canvas !== "results" || !!failure}>
-              <MediaResult
-                run={run}
-                disabled={busy}
-                onReturnToChat={returnToChat}
-                onReplaySnapshot={replaySnapshot}
-                onReuse={() => {
-                  if (run.history)
-                    reuse({ id: "current", ...run.history, outputs: [] });
-                }}
-                onAnimate={animate}
-                onOutputs={(outputs) => {
-                  if (!run.history) return;
-                  const id = run.snapshotId ?? run.taskId;
-                  if (id) {
-                    setCanvas("results");
-                    setHistory(
-                      saveStudioHistory({ id, ...run.history, outputs }),
-                    );
-                  }
-                }}
-                onReviewPrompt={() => {
-                  if (!prompt) setProblem("STUDIO.CREATE.NEEDS_PROMPT");
-                  promptInput.current?.focus();
-                }}
-              />
+          {!!batchSlots.length && (
+            <div
+              hidden={apiCard || canvas !== "results" || !!failure}
+              className="grid grid-cols-1 gap-3 @lg/canvas:grid-cols-2 @5xl/canvas:grid-cols-3"
+            >
+              {batchSlots.map((slot, index) =>
+                slot.run ? (
+                  <div key={slot.run.snapshotId ?? slot.run.taskId}>
+                    <MediaResult
+                      run={slot.run}
+                      disabled={busy}
+                      onReturnToChat={returnToChat}
+                      onReplaySnapshot={replaySnapshot}
+                      onReuse={() => {
+                        if (slot.run?.history)
+                          reuse({
+                            id: "current",
+                            ...slot.run.history,
+                            outputs: [],
+                          });
+                      }}
+                      onAnimate={animate}
+                      onOutputs={(outputs) => {
+                        if (!slot.run?.history) return;
+                        const id = slot.run.snapshotId ?? slot.run.taskId;
+                        if (id) {
+                          setCanvas("results");
+                          setHistory(
+                            saveStudioHistory({
+                              id,
+                              ...slot.run.history,
+                              outputs,
+                            }),
+                          );
+                        }
+                      }}
+                      onReviewPrompt={() => {
+                        if (!prompt) setProblem("STUDIO.CREATE.NEEDS_PROMPT");
+                        promptInput.current?.focus();
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div
+                    key={index}
+                    role={slot.error ? "alert" : "status"}
+                    className={cn(
+                      "flex aspect-square items-center justify-center border p-4 text-sm",
+                      slot.error
+                        ? "text-destructive"
+                        : "bg-muted animate-pulse",
+                    )}
+                  >
+                    {slot.error ?? t("STUDIO.CREATE.SUBMITTING")}
+                  </div>
+                ),
+              )}
             </div>
           )}
         </section>
