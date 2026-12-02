@@ -419,7 +419,10 @@ export function StudioWorkspace(props: {
   );
   const params = validation.params;
   const needsReference = params.mode.startsWith("image-to-");
-  const cost = catalog.status === "ready" ? estimateStudioCost(model) : null;
+  const cost =
+    catalog.status === "ready"
+      ? estimateStudioCost(model, { durationSeconds: params.durationSeconds })
+      : null;
   const prompt = form.prompt.trim();
   // The in-browser image form can only run what /image itself can run.
   const runsHere =
@@ -844,7 +847,10 @@ export function StudioWorkspace(props: {
         {!props.embedded && (
           <div className="flex shrink-0 items-center gap-3">
             <Link href="/" aria-label="Wanmo">
-              <BrandLockup size={22} />
+              <BrandLockup
+                size={22}
+                wordmarkClassName="hidden sm:inline-flex"
+              />
             </Link>
             <Link
               className="text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 text-sm"
@@ -880,7 +886,7 @@ export function StudioWorkspace(props: {
                 aria-pressed={kind === activeTab}
                 onClick={() => switchKind(kind)}
                 className={cn(
-                  "inline-flex min-h-9 min-w-0 items-center gap-1.5 px-2 text-sm font-semibold transition-colors @md:px-4",
+                  "inline-flex min-h-9 shrink-0 items-center gap-1.5 px-2 text-sm font-semibold whitespace-nowrap transition-colors @md:px-4",
                   FOCUS,
                   kind === activeTab
                     ? "bg-primary text-primary-foreground"
@@ -889,7 +895,7 @@ export function StudioWorkspace(props: {
               >
                 <Icon
                   name={kind === "text" ? "file-text" : kind}
-                  className="size-4 shrink-0"
+                  className="hidden size-4 shrink-0 sm:block"
                   aria-hidden
                 />
                 {t(

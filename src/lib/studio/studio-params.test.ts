@@ -320,13 +320,41 @@ describe("estimateStudioCost", () => {
     });
   });
 
-  test("a fixed video price is listed, never multiplied by the duration", () => {
+  test("a per-second video price needs a duration for its total", () => {
     expect(estimateStudioCost(VIDEO_T2V)).toEqual({
       kind: "fixed",
       unit: "second",
       unitPrice: 0.4,
       quantity: 1,
       total: null,
+    });
+  });
+
+  test("video totals follow the selected seconds and reject invalid durations", () => {
+    expect(estimateStudioCost(VIDEO_T2V, { durationSeconds: 4 })).toMatchObject(
+      { quantity: 4, total: 1.6 },
+    );
+    expect(estimateStudioCost(VIDEO_T2V, { durationSeconds: 8 })).toMatchObject(
+      { quantity: 8, total: 3.2 },
+    );
+    for (const durationSeconds of [0, -1, NaN, Infinity])
+      expect(estimateStudioCost(VIDEO_T2V, { durationSeconds })).toMatchObject({
+        total: null,
+      });
+    const perCall = {
+      ...VIDEO_T2V,
+      model_name: "text-fixed",
+      type: "text",
+      public_price: {
+        tier: "default",
+        ratio: 1,
+        unit: "usd_per_call",
+        rates: { fixed: 0.4 },
+      },
+    } as StudioCatalogModel;
+    expect(estimateStudioCost(perCall, { durationSeconds: 8 })).toMatchObject({
+      quantity: 1,
+      total: 0.4,
     });
   });
 

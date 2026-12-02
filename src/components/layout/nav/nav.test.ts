@@ -302,11 +302,6 @@ describe("fixed navbar: no page starts underneath it", () => {
   const NAVBAR_PX = 56;
   const FIRST_BLOCK: [route: string, file: string, marker: string][] = [
     [
-      "/create",
-      "src/components/pages/navbar/studio/studio-workspace.tsx",
-      "flex h-svh flex-col overflow-hidden px-3 pt-14 sm:px-5",
-    ],
-    [
       "/ai-image, /ai-video",
       "src/components/pages/navbar/studio/studio-landing.tsx",
       'cn(WRAP, "scroll-mt-20 pt-24 pb-12 sm:pt-28 lg:pb-16")',
@@ -364,11 +359,9 @@ describe("fixed navbar: no page starts underneath it", () => {
       const source = read(file);
       expect(source).toContain(marker);
       const top = Number(marker.match(/(?<![:\w])pt-(\d+)/)?.[1]) * 4;
-      expect(top).toBe(route === "/create" ? NAVBAR_PX : 96);
-      if (route !== "/create") {
-        expect(top - NAVBAR_PX).toBe(40);
-        expect(marker).toContain("sm:pt-28");
-      }
+      expect(top).toBe(96);
+      expect(top - NAVBAR_PX).toBe(40);
+      expect(marker).toContain("sm:pt-28");
     });
 
   test("the home hero keeps its own padding and the layout adds none", () => {

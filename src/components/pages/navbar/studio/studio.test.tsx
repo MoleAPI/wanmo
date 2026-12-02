@@ -42,6 +42,7 @@ import { renderToString } from "react-dom/server";
 import en from "../../../../../public/i18n/en.json";
 import zh from "../../../../../public/i18n/zh-CN.json";
 import { studioFaqItems } from "./landing-copy";
+import { DemoGallery } from "./demo-gallery";
 import { StudioLanding } from "./studio-landing";
 import { StudioWorkspace, type StudioPreset } from "./studio-workspace";
 
@@ -821,10 +822,7 @@ describe("/create (server render)", () => {
       workspace({ kind: "model", modelId: "veo-3.1-fast-generate-preview" }),
     );
     expect(video).toContain("$0.40 / second");
-    expect(video).toContain(
-      "Listed unit price. The total is settled at billing.",
-    );
-    expect(video).not.toContain("≈");
+    expect(video).toContain("≈ $1.60");
   });
 
   test("an unknown price is words, never $0", () => {
@@ -1102,6 +1100,68 @@ describe("SEO: metadata, JSON-LD, registry", () => {
           /Offer|"price"|Rating|Review|VideoObject|\$\d/,
         );
       }
+  });
+});
+
+describe("workspace template safety", () => {
+  test("local workspaces use prompt cards and disable unlisted settings", () => {
+    const html = render(
+      <DemoGallery
+        mediaType="image"
+        locale="en"
+        workspace
+        onRecreate={() => {}}
+        onPrompt={() => {}}
+      />,
+      stateOf(CATALOG),
+      "en",
+    );
+    expect(html).not.toContain("/images/models/");
+    expect(plain(html)).toContain("Use prompt only");
+    const unavailable = html
+      .split("<article")
+      .find((part) => part.includes("doubao-seedream"))!;
+    expect(unavailable).toMatch(/<button[^>]*disabled/);
+    expect(unavailable).toMatch(
+      /<button(?![^>]*disabled)[^>]*>Use prompt only/,
+    );
+    expect(html).not.toContain("veo-");
+  });
+  test("video templates only and no duplicate shell controls in a split", () => {
+    const html = render(
+      <DemoGallery mediaType="video" locale="en" workspace />,
+      stateOf(CATALOG),
+      "en",
+    );
+    expect(html).not.toContain("gpt-image-");
+    expect(plain(html)).toContain("veo-");
+    const embedded = render(
+      <StudioWorkspace
+        locale="en"
+        preset={{ kind: "none" }}
+        embedded
+        apiUrl="https://example.com"
+        siteOrigin="https://example.com"
+        keyVar="API_KEY"
+      />,
+      stateOf(CATALOG),
+      "en",
+    );
+    expect(embedded).not.toContain("data-brand-lockup");
+    expect(embedded).not.toContain("Switch language");
+  });
+  test("create has one route, an auth shell, and no public navigation", () => {
+    expect(
+      existsSync(join(ROOT, "src/app/[locale]/(navbar)/create/page.tsx")),
+    ).toBe(false);
+    const shell = readFileSync(
+      join(ROOT, "src/app/[locale]/(studio)/layout.tsx"),
+      "utf8",
+    );
+    expect(shell).toContain("AuthHydration");
+    expect(shell).toContain("AuthRedirectCleanup");
+    expect(shell).not.toContain("<Navbar");
+    expect(shell).not.toContain("<Footer");
   });
 });
 

@@ -344,7 +344,7 @@ export type StudioCostEstimate =
       unit: FixedPriceUnitKey;
       unitPrice: number;
       quantity: number;
-      /** null: the unit is not multiplied here (a fixed video price). */
+      /** null: a per-second price without a chosen duration. */
       total: number | null;
     }
   | { kind: "tokens"; input: number; output: number }
@@ -357,15 +357,14 @@ const positive = (value: number) => Number.isFinite(value) && value > 0;
  * The expected cost of one run from the model's current public price.
  * - per image: unit price times the image count;
  * - per request: the one listed price;
- * - a fixed video price: shown as listed and NOT multiplied by the duration
- *   (the public unit and the per-second label are unresolved upstream);
+ * - per second: multiply by the chosen duration when it is known;
  * - per million tokens: both rates, no total, since usage is only known
  *   after the run;
  * - a paid model with no positive rate, or no model at all: unknown.
  */
 export function estimateStudioCost(
   model: StudioCatalogModel | null | undefined,
-  options: { images?: number } = {},
+  options: { images?: number; durationSeconds?: number | null } = {},
 ): StudioCostEstimate {
   if (!model) return { kind: "unknown" };
   const resolved = resolveModelPricing(model);
@@ -380,13 +379,18 @@ export function estimateStudioCost(
   const quantity =
     price.unit === "image"
       ? Math.max(1, Math.floor(options.images ?? 1) || 1)
-      : 1;
+      : price.unit === "second" && positive(options.durationSeconds ?? 0)
+        ? options.durationSeconds!
+        : 1;
   return {
     kind: "fixed",
     unit: price.unit,
     unitPrice: price.value,
     quantity,
-    total: price.unit === "second" ? null : roundUsd(price.value * quantity),
+    total:
+      price.unit === "second" && !positive(options.durationSeconds ?? 0)
+        ? null
+        : roundUsd(price.value * quantity),
   };
 }
 
