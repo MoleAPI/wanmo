@@ -1,5 +1,8 @@
 "use client";
 
+import { WorkspaceModes, StudioSplitButton } from "./workspace-modes";
+import { Button } from "@/components/ui/button";
+import { Link, usePathname } from "@/i18n/navigation";
 import { AgentRunningBadge } from "../nav/agent-running-badge";
 import { useAtomValue } from "jotai";
 import { chatAgentModeAtom } from "@/store/chat-store";
@@ -30,6 +33,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
   const t = useTranslations();
   const agent = useAtomValue(chatAgentModeAtom).on;
   const userDisplay = useUserDisplay();
+  const studio = usePathname() === "/create";
   const account = userDisplay.user ? (
     <UserDropdown>
       <button
@@ -49,20 +53,45 @@ export function SidebarHeader(props: SidebarHeaderProps) {
   );
   if (props.navConfig === "chat") {
     return (
-      <header className="bg-header z-20 flex h-12 shrink-0 items-center gap-2 border-b px-2">
-        <SidebarTrigger />
-        <span className="min-w-0 flex-1 truncate text-sm font-medium">
-          {t(agent ? "CHAT.AGENT.TOGGLE" : "NAV.CHAT")}
-        </span>
-        <AgentRunningBadge />
-        <ChatStudioControls />
-        <div className="hidden items-center gap-2 border-x px-2 md:flex">
-          <NotifyBell />
-          <LanguageToggle />
-          <ThemeToggle />
+      <header
+        data-workspace-header
+        className="bg-header z-20 grid h-12 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b px-2 xl:grid-cols-[1fr_minmax(0,20rem)_1fr]"
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <SidebarTrigger />
+          <h1 className="hidden truncate text-sm font-medium lg:block">
+            {t(
+              studio
+                ? "STUDIO.CREATE.H1"
+                : agent
+                  ? "CHAT.AGENT.TOGGLE"
+                  : "NAV.CHAT",
+            )}
+          </h1>
         </div>
-        {account}
-        <ChatActionsMenu />
+        <div className="flex min-w-0 justify-center">
+          <WorkspaceModes />
+        </div>
+        <div className="flex min-w-0 items-center justify-end gap-1">
+          {!studio && <AgentRunningBadge />}
+          {studio ? <StudioSplitButton /> : <ChatStudioControls />}
+          <Button
+            variant="ghost"
+            size="sm"
+            className="hidden md:inline-flex"
+            render={<Link href="/docs/platform" />}
+          >
+            <Icon name="book-open" className="size-4" />
+            {t("NAV.DOCS")}
+          </Button>
+          <div className="hidden items-center gap-1 border-x px-1 md:flex">
+            <NotifyBell />
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
+          {account}
+          {!studio && <ChatActionsMenu />}
+        </div>
       </header>
     );
   }

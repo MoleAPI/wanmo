@@ -97,7 +97,7 @@ export function CompanyName(props: {
           viewBox={WANMO_WORDMARK_VIEWBOX}
           aria-hidden="true"
           className={cn(
-            "block w-auto shrink-0",
+            "block w-auto shrink-0 origin-left translate-y-[1px] scale-[1.12]",
             props.glyphHeight === undefined && "h-[0.72em]",
           )}
           style={

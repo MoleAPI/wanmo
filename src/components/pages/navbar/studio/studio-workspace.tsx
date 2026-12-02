@@ -11,7 +11,7 @@ import {
 
 import { useSetAtom } from "jotai";
 import { studioSplitAtom } from "@/store/chat-store";
-import { BrandLockup } from "@/components/elements/brand/brand";
+
 import { ModelSelector } from "@/components/elements/model/model-selector";
 import {
   addFavorite,
@@ -92,6 +92,7 @@ import { extractErrorDetail } from "@/lib/utils/client";
 import { formatPrice } from "@/lib/utils/format/number";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { SnippetTabs } from "./snippet-tabs";
 import { useStudioCatalog, useStudioPriceText } from "./studio-shared";
 import { MODE_LABEL } from "./studio-style";
@@ -257,7 +258,6 @@ export function StudioWorkspace(props: {
         : null,
     [props.initialTab, props.preset],
   );
-  const Heading = props.embedded ? "h2" : "h1";
 
   const returnToChat = (output: StudioHandoff) => {
     const data = {
@@ -551,7 +551,7 @@ export function StudioWorkspace(props: {
     if (next === activeTab) return;
     setTab(next);
     const url = new URL(window.location.href);
-    url.searchParams.set("tab", next);
+    if (!props.embedded) url.searchParams.set("tab", next);
     url.searchParams.delete("template");
     url.searchParams.delete("model");
     url.searchParams.delete("v");
@@ -577,6 +577,52 @@ export function StudioWorkspace(props: {
     setApiCard(false);
     setFailure(null);
   };
+
+  const queryTab = useSearchParams()?.get("tab");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize the external URL without remounting the form.
+    if (
+      !props.embedded &&
+      (queryTab === "text" || queryTab === "video" || queryTab === "image")
+    )
+      switchKind(queryTab);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- URL changes apply once; form edits do not reset the tab.
+  }, [queryTab, props.embedded]);
+  useEffect(() => {
+    if (props.embedded || activeTab === "text") return;
+    const split = () => {
+      setSplit("open");
+      const id = sendStudioHandoff(
+        "studio",
+        {
+          kind: activeTab,
+          prompt: form.prompt,
+          model: model?.model_name,
+          sourceConvId,
+        },
+        true,
+      );
+      router.push(
+        sourceConvId
+          ? {
+              pathname: "/chat/[convId]",
+              params: { convId: sourceConvId },
+              query: { handoff: id },
+            }
+          : { pathname: "/chat", query: { handoff: id } },
+      );
+    };
+    window.addEventListener("wanmo:studio:split", split);
+    return () => window.removeEventListener("wanmo:studio:split", split);
+  }, [
+    props.embedded,
+    activeTab,
+    form.prompt,
+    model?.model_name,
+    sourceConvId,
+    setSplit,
+    router,
+  ]);
 
   const acceptChanges = () => {
     patch({
@@ -1024,7 +1070,7 @@ export function StudioWorkspace(props: {
         "@container min-w-0",
         props.embedded
           ? "flex min-h-0 flex-col p-3"
-          : "flex h-svh flex-col overflow-hidden px-3 sm:px-5",
+          : "flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden px-3 sm:px-5",
       )}
     >
       {navigation && <ReturnToChat {...navigation} />}
@@ -1032,112 +1078,30 @@ export function StudioWorkspace(props: {
         preview={preview?.scope === scope ? preview : null}
         onChange={setPreview}
       />
-      <header className="flex h-13 shrink-0 items-center justify-between gap-2 border-b">
-        {!props.embedded && (
-          <div className="flex shrink-0 items-center gap-3">
-            <Link href="/" aria-label="Wanmo">
-              <BrandLockup
-                size={22}
-                wordmarkClassName="hidden sm:inline-flex"
-              />
-            </Link>
-            <Heading className="text-foreground text-base font-semibold sm:text-lg">
-              {t("STUDIO.CREATE.H1")}
-            </Heading>
-          </div>
-        )}
-        <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-          <div
-            role="group"
-            aria-label={t("STUDIO.CREATE.H1")}
-            className="border-border flex max-w-full border"
-          >
-            {!props.embedded && (
-              <Link
-                href={
-                  sourceConvId
-                    ? {
-                        pathname: "/chat/[convId]",
-                        params: { convId: sourceConvId },
-                      }
-                    : "/chat"
-                }
-                className={cn(
-                  "inline-flex min-h-9 shrink-0 items-center px-2 text-sm font-semibold whitespace-nowrap @md:px-4",
-                  FOCUS,
-                )}
-              >
-                {t("NAV.CHAT")}
-              </Link>
-            )}
-            {(["image", "video", "text"] as const).map((kind) => (
-              <button
-                key={kind}
-                type="button"
-                aria-pressed={kind === activeTab}
-                onClick={() => switchKind(kind)}
-                className={cn(
-                  "inline-flex min-h-9 shrink-0 items-center gap-1.5 px-2 text-sm font-semibold whitespace-nowrap transition-colors @md:px-4",
-                  FOCUS,
-                  kind === activeTab
-                    ? "bg-primary text-primary-foreground"
-                    : "hover:text-foreground text-muted-foreground",
-                )}
-              >
-                <Icon
-                  name={kind === "text" ? "file-text" : kind}
-                  className="hidden size-4 shrink-0 sm:block"
-                  aria-hidden
-                />
-                {t(
-                  kind === "image"
-                    ? "STUDIO.COMMON.TAB_IMAGE"
-                    : kind === "video"
-                      ? "STUDIO.COMMON.TAB_VIDEO"
-                      : "MODELS.MODALITY.TEXT",
-                )}
-              </button>
-            ))}
-          </div>
-        </div>
-        {!props.embedded && (
-          <div className="flex shrink-0 items-center gap-1 [&_a]:text-xs! max-lg:[&_a]:hidden">
+      {props.embedded && (
+        <div className="flex h-12 shrink-0 items-center gap-1 border-b">
+          {(["image", "video", "text"] as const).map((kind) => (
             <button
+              key={kind}
               type="button"
+              aria-pressed={kind === activeTab}
+              onClick={() => switchKind(kind)}
               className={cn(
-                "hidden min-h-9 items-center gap-1.5 px-3 text-sm xl:inline-flex",
-                FOCUS,
+                "min-h-9 px-3 text-sm font-medium",
+                kind === activeTab && "bg-primary/10 text-primary",
               )}
-              onClick={() => {
-                setSplit("open");
-                const id = sendStudioHandoff(
-                  "studio",
-                  {
-                    kind: activeTab,
-                    prompt: form.prompt,
-                    model: model?.model_name,
-                    sourceConvId,
-                  },
-                  true,
-                );
-                router.push(
-                  sourceConvId
-                    ? {
-                        pathname: "/chat/[convId]",
-                        params: { convId: sourceConvId },
-                        query: { handoff: id },
-                      }
-                    : { pathname: "/chat", query: { handoff: id } },
-                );
-              }}
             >
-              <Icon name="columns-2" className="size-4" aria-hidden />
-              {t("CHAT.STUDIO.SPLIT")}
+              {t(
+                kind === "image"
+                  ? "STUDIO.COMMON.TAB_IMAGE"
+                  : kind === "video"
+                    ? "STUDIO.COMMON.TAB_VIDEO"
+                    : "MODELS.MODALITY.TEXT",
+              )}
             </button>
-            {props.authSlot}
-          </div>
-        )}
-      </header>
+          ))}
+        </div>
+      )}
       {activeTab !== "text" && bannerText && (
         <div
           role="status"

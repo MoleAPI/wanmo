@@ -64,6 +64,7 @@ export function SidebarLayout(props: SidebarLayoutProps) {
             cannot outlive its parent's box, so clamping it to one screen made
             the docs tab bar scroll away at the first viewport boundary. */}
         <div
+          data-workspace-content={isChat ? "" : undefined}
           className={cn(
             "flex min-w-0",
             isChat ? "min-h-0 flex-1" : "min-h-0 flex-1 md:min-h-fit",

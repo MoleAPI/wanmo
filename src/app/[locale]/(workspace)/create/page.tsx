@@ -1,6 +1,3 @@
-import { LanguageToggle } from "@/components/toggle/language-toggle";
-import { ThemeToggle } from "@/components/toggle/theme-toggle";
-import { NavAuth } from "@/components/layout/nav/nav-auth";
 import {
   StudioWorkspace,
   type StudioPreset,
@@ -83,7 +80,6 @@ export default async function CreatePage(props: Props) {
           query.template,
           query.handoff,
         ])}
-        authSlot={<><LanguageToggle /><ThemeToggle /><NavAuth /></>}
         locale={studioLocale(locale)}
         preset={preset}
         initialTab={

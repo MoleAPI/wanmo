@@ -84,6 +84,7 @@ export function ChatStudioControls() {
         <Button
           variant="outline"
           size="sm"
+          className="hidden xl:inline-flex"
           aria-label={t("SPLIT")}
           title={t("SPLIT")}
           aria-pressed={isDesktop ? split === "open" : undefined}
@@ -93,16 +94,6 @@ export function ChatStudioControls() {
           <span>{t("SPLIT")}</span>
         </Button>
       )}
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-label={t("WORKSPACE")}
-        title={t("WORKSPACE")}
-        onClick={() => open(true)}
-      >
-        <Icon name="external-link" className="size-4" />
-        <span>{t("WORKSPACE")}</span>
-      </Button>
     </div>
   );
 }
@@ -115,7 +106,13 @@ type Props = {
   keyVar: string;
 };
 
-export function ChatStudioSplit({ children, ...studio }: Props) {
+export function ChatStudioSplit(props: Props) {
+  const pathname = usePathname();
+  if (pathname === "/create") return props.children;
+  return <ChatSplit {...props} />;
+}
+
+function ChatSplit({ children, ...studio }: Props) {
   const t = useTranslations("CHAT.STUDIO");
   const split = useAtomValue(studioSplitAtom);
   const isDesktop = useMediaQuery(desktop);

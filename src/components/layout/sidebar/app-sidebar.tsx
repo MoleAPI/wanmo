@@ -19,6 +19,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { usePathname } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
 import { env } from "@/lib/config/env";
 import { useTranslations } from "next-intl";
@@ -26,7 +27,8 @@ import NextLink from "next/link";
 import * as React from "react";
 import { SidebarNavigation } from "./sidebar-navigation";
 
-export type SidebarNavConfig = "default" | "docs" | "chat" | "generate";
+export type SidebarNavConfig =
+  "default" | "docs" | "chat" | "generate" | "workspace";
 
 interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   navConfig?: SidebarNavConfig;
@@ -38,14 +40,21 @@ export function AppSidebar(props: AppSidebarProps) {
   const t = useTranslations();
   const setDataOpen = useSetAtom(localDataOpenAtom);
   const markSize = navConfig === "default" ? 28 : 34;
+  const pathname = usePathname();
+  const studio = navConfig === "chat" && pathname === "/create";
 
   return (
     <Sidebar collapsible="icon" {...sidebarProps}>
-      <SidebarHeader>
+      <SidebarHeader
+        className={
+          navConfig === "chat" ? "h-12 justify-center border-b py-0" : undefined
+        }
+      >
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
+              style={navConfig === "chat" ? { height: 47 } : undefined}
               className="py-0 [&_.wanmo-brand-wordmark_svg]:w-auto"
               render={
                 <Link
@@ -69,7 +78,7 @@ export function AppSidebar(props: AppSidebarProps) {
       </SidebarHeader>
       {navConfig === "chat" || navConfig === "generate" ? (
         <>
-          <SidebarNavigation navConfig={navConfig} />
+          <SidebarNavigation navConfig={studio ? "workspace" : navConfig} />
           {chatContent}
         </>
       ) : (

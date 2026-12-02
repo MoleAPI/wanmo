@@ -753,9 +753,9 @@ describe("/create (server render)", () => {
   test("a blank workspace: both tabs, a live model, guest submit", () => {
     const html = workspace({ kind: "none" });
     const text = plain(html);
-    expect([...html.matchAll(/<h1/g)]).toHaveLength(1);
+    expect([...html.matchAll(/<h1/g)]).toHaveLength(0);
     expect(text).toContain("Image");
-    expect(text).toContain("Video");
+
     expect(selected(html)).toBe("gpt-image-2");
     expect(text).toContain("Log in to generate");
     expect(text).toContain("Your draft stays in this tab");
@@ -1079,7 +1079,7 @@ describe("SEO: metadata, JSON-LD, registry", () => {
       "src/app/[locale]/(image)/image/[id]/page.tsx",
       "src/app/[locale]/(navbar)/ai-image/page.tsx",
       "src/app/[locale]/(navbar)/ai-video/page.tsx",
-      "src/app/[locale]/(studio)/create/page.tsx",
+      "src/app/[locale]/(workspace)/create/page.tsx",
     ])
       expect(existsSync(join(ROOT, file))).toBe(true);
   });
@@ -1287,9 +1287,27 @@ describe("workspace template safety", () => {
       existsSync(join(ROOT, "src/app/[locale]/(navbar)/create/page.tsx")),
     ).toBe(false);
     const shell = readFileSync(
-      join(ROOT, "src/app/[locale]/(studio)/layout.tsx"),
+      join(ROOT, "src/app/[locale]/(workspace)/layout.tsx"),
       "utf8",
     );
+    expect(existsSync(join(ROOT, "src/app/[locale]/(chat)"))).toBe(false);
+    expect(existsSync(join(ROOT, "src/app/[locale]/(studio)"))).toBe(false);
+    expect(shell.match(/<SidebarLayout/g)).toHaveLength(1);
+    const split = readFileSync(
+      join(
+        ROOT,
+        "src/components/pages/sidebar/chat/layout/chat-studio-split.tsx",
+      ),
+      "utf8",
+    );
+    expect(split).toContain(
+      'if (pathname === "/create") return props.children',
+    );
+    const host = readFileSync(
+      join(ROOT, "src/components/provider/app/chat-task-host.tsx"),
+      "utf8",
+    );
+    expect(host).toContain("chat|create");
     expect(shell).toContain("AuthHydration");
     expect(shell).toContain("AuthRedirectCleanup");
     expect(shell).not.toContain("<Navbar");

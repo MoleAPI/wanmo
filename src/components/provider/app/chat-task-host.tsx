@@ -23,7 +23,7 @@ export function ChatTaskHost({
   const running = Object.values(tasks);
   const agentRunning = running.some((task) => task.agent);
   useEffect(() => watchAgentUnload(window, agentRunning), [agentRunning]);
-  return /\/(chat)(\/|$)/.test(pathname) || running.length > 0 ? (
+  return /\/(chat|create)(\/|$)/.test(pathname) || running.length > 0 ? (
     <Runtime data={data}>{children}</Runtime>
   ) : (
     children

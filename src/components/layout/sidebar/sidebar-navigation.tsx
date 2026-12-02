@@ -98,6 +98,25 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   const isPartner = (user?.topup_bonus_percent ?? 0) > 0;
 
   if (props.navConfig === "chat") return <WorkspaceSidebarHeader />;
+  if (props.navConfig === "workspace")
+    return (
+      <NavGroup
+        label={t("SIDEBAR.NAVIGATE")}
+        items={[
+          { name: "NAV.HOME", href: "/", iconName: "house" },
+          { name: "NAV.MODELS", href: "/models", iconName: "layers" },
+          { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
+          { name: "SIDEBAR.BILLING", href: "/billing", iconName: "wallet" },
+          { name: "SIDEBAR.TOKENS", href: "/token", iconName: "key" },
+          {
+            name: "CHAT.NEW_CONVERSATION",
+            href: "/chat",
+            iconName: "plus",
+            exact: true,
+          },
+        ]}
+      />
+    );
 
   if (props.navConfig === "generate") {
     return <GenerateSidebarNav authenticated={authenticated} />;
