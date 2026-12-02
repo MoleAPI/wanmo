@@ -14,6 +14,9 @@ import { modelSupportsTools } from "./model-tools";
 const settings = { permissions: {}, servers: [], skills: [] };
 describe("Agent extensions", () => {
   test("allows missing tool capabilities only for conversation models", () => {
+    expect(
+      modelSupportsTools({ metadata: { supportedParametersAll: [] } }),
+    ).toBe(false);
     expect(modelSupportsTools({ metadata: { mode: "chat" } })).toBe(true);
     expect(modelSupportsTools({ metadata: { supportedParameters: [] } })).toBe(
       true,

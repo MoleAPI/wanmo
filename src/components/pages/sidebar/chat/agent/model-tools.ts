@@ -20,6 +20,8 @@ export function modelSupportsTools(
   if (!info) return true;
   const metadata = info.metadata;
   if (metadata?.supportsTools === false) return false;
+  // A complete parameter list is authoritative, even when empty.
+  if (metadata?.supportedParametersAll?.length === 0) return false;
   for (const parameters of [
     metadata?.supportedParameters,
     metadata?.supportedParametersAll,

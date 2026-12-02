@@ -20,10 +20,11 @@ test("unsupported banner closes, resets and selects a tool-capable model", () =>
     mock.module("@/store/chat-store", () => ({chatAgentModeAtom: mode, chatModelAtom: model, chooseChatModelAtom: choose, setAgentModeAtom: mode}));
     mock.module("@/hooks/ui/use-hydrated", () => ({useHydrated: () => true}));
     mock.module("@/hooks/models/pricing-hook", () => ({
-      useModelDetailQuery: name => ({data: {tools: name === "tool-model"}}),
-      usePricingBrowseQuery: () => ({data: {models: [{chat: true, tools: false, model_name: "plain"}, {chat: true, tools: true, model_name: "tool-model"}]}})
+      useModelDetailQuery: name => ({data: {metadata: {supportedParametersAll: name === "tool-model" ? ["tools"] : []}}}),
+      usePricingBrowseQuery: () => ({data: {models: [{chat: true, metadata: {supportedParametersAll: []}, model_name: "plain"}, {chat: true, metadata: {supportedParametersAll: ["tools"]}, model_name: "tool-model"}]}})
     }));
-    mock.module("@/components/pages/sidebar/chat/runtime/tools/registry", () => ({AGENT_TOOL_NAMES: [], modelSupportsTools: model => !!model?.tools}));
+    const {modelSupportsTools} = await import("./src/components/pages/sidebar/chat/agent/model-tools");
+    mock.module("@/components/pages/sidebar/chat/runtime/tools/registry", () => ({AGENT_TOOL_NAMES: [], modelSupportsTools}));
     mock.module("next-intl", () => ({useTranslations: () => key => key}));
     mock.module("@/components/ui/icon", () => ({Icon: () => null}));
     const { AgentToolsUnsupportedBanner, ComposerAgentToggle } = await import("./src/components/pages/sidebar/chat/agent/agent-toggle");
