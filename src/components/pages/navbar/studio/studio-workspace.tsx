@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { ModelSelector } from "@/components/elements/model/model-selector";
 import { toast } from "sonner";
 import { DemoGallery } from "./demo-gallery";
@@ -193,6 +194,7 @@ export function StudioWorkspace(props: {
   initialTab?: StudioHandoff["kind"];
   handoffId?: string | null;
   embedded?: boolean;
+  authSlot?: React.ReactNode;
   sourceConvId?: string;
   onReturnToChat?: (output: StudioHandoff) => void;
   /** Server-resolved, so the samples match the host being served (#418). */
@@ -790,12 +792,14 @@ export function StudioWorkspace(props: {
         "@container min-w-0",
         props.embedded
           ? "flex min-h-0 flex-col p-3"
-          : "flex h-svh flex-col overflow-hidden px-3 pt-14 sm:px-5",
+          : "flex h-svh flex-col overflow-hidden px-3 sm:px-5",
       )}
     >
       {navigation && <ReturnToChat {...navigation} />}
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b py-2">
+      <header className="flex h-13 shrink-0 items-center justify-between gap-2 border-b">
         {!props.embedded && (
+          <div className="flex shrink-0 items-center gap-3">
+          <Link href="/" aria-label="Wanmo"><BrandLockup size={22} /></Link>
           <Link
             className="text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 text-sm"
             href={
@@ -808,11 +812,12 @@ export function StudioWorkspace(props: {
             }
           >
             <Icon name="arrow-left" className="size-4" aria-hidden />
-            {t("RP.BACK_TO_CHAT")}
+            <span className="hidden lg:inline">{t("RP.BACK_TO_CHAT")}</span>
           </Link>
+          </div>
         )}
-        <div className="flex flex-1 flex-wrap items-center justify-between gap-2">
-          <div>
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
+          <div className="sr-only">
             <Heading className="font-display text-foreground text-lg font-semibold tracking-tight">
               {t("STUDIO.CREATE.H1")}
             </Heading>
@@ -829,7 +834,7 @@ export function StudioWorkspace(props: {
                 aria-pressed={kind === activeTab}
                 onClick={() => switchKind(kind)}
                 className={cn(
-                  "inline-flex min-h-11 min-w-0 items-center gap-1.5 px-2.5 text-sm font-semibold transition-colors @md:px-4",
+                  "inline-flex min-h-9 min-w-0 items-center gap-1.5 px-2 text-sm font-semibold transition-colors @md:px-4",
                   FOCUS,
                   kind === activeTab
                     ? "bg-primary text-primary-foreground"
@@ -852,6 +857,7 @@ export function StudioWorkspace(props: {
             ))}
           </div>
         </div>
+        {!props.embedded && <div className="flex shrink-0 items-center gap-1">{props.authSlot}</div>}
       </header>
       {activeTab !== "text" && bannerText && (
         <div

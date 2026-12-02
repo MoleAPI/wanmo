@@ -1,3 +1,6 @@
+import { LanguageToggle } from "@/components/toggle/language-toggle";
+import { ThemeToggle } from "@/components/toggle/theme-toggle";
+import { NavAuth } from "@/components/layout/nav/nav-auth";
 import {
   StudioWorkspace,
   type StudioPreset,
@@ -73,7 +76,6 @@ export default async function CreatePage(props: Props) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <style>{`.wanmo-shell:has([data-studio-page]) > div.bg-background { display: none; }`}</style>
       <StudioWorkspace
         key={JSON.stringify([
           query.tab,
@@ -81,6 +83,7 @@ export default async function CreatePage(props: Props) {
           query.template,
           query.handoff,
         ])}
+        authSlot={<><LanguageToggle /><ThemeToggle /><NavAuth /></>}
         locale={studioLocale(locale)}
         preset={preset}
         initialTab={

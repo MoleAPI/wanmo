@@ -1032,7 +1032,7 @@ describe("SEO: metadata, JSON-LD, registry", () => {
       "src/app/[locale]/(image)/image/[id]/page.tsx",
       "src/app/[locale]/(navbar)/ai-image/page.tsx",
       "src/app/[locale]/(navbar)/ai-video/page.tsx",
-      "src/app/[locale]/(navbar)/create/page.tsx",
+      "src/app/[locale]/(studio)/create/page.tsx",
     ])
       expect(existsSync(join(ROOT, file))).toBe(true);
   });
