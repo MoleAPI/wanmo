@@ -55,7 +55,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
     return (
       <header
         data-workspace-header
-        className="bg-header z-20 grid h-12 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b px-2 xl:grid-cols-[1fr_minmax(0,20rem)_1fr]"
+        className="bg-header z-20 grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b px-2 xl:grid-cols-[1fr_minmax(0,20rem)_1fr]"
       >
         <div className="flex min-w-0 items-center gap-2">
           <SidebarTrigger />
@@ -102,7 +102,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
     );
   }
   return (
-    <header className="bg-header sticky top-0 z-20 flex h-12 shrink-0 items-center border-b">
+    <header className="bg-header sticky top-0 z-20 flex h-14 shrink-0 items-center border-b">
       <div className="flex h-full w-full items-center gap-1.5 px-2 sm:gap-2 sm:px-4">
         <SidebarTrigger className="-ml-1" />
         <Separator

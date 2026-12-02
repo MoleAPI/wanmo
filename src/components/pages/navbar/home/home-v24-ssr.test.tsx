@@ -11,11 +11,7 @@ import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import en from "../../../../../public/i18n/en.json";
 import zh from "../../../../../public/i18n/zh-CN.json";
-import {
-  BrandLockup,
-  CompanyName,
-  LOGO_INK_RATIO,
-} from "@/components/elements/brand/brand";
+import { BrandLockup, CompanyName } from "@/components/elements/brand/brand";
 import { ScrambleRotate } from "@/components/elements/fx/scramble-rotate";
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { queryKeys } from "@/lib/react-query/keys";
@@ -417,12 +413,15 @@ describe("v2.4 §9 two-tone wordmark and the matched lockup", () => {
     expect(html).toContain('<span class="sr-only">');
   });
 
-  test("the lockup sizes the wordmark to the mark's ink height", () => {
+  test("the lockup centres a smaller wordmark beside the mark", () => {
     const html = renderToString(<BrandLockup size={28} />);
     expect(html).toContain("width:28px;height:28px");
-    expect(html).toContain(`height:calc(28px * ${LOGO_INK_RATIO})`);
+    expect(html).toContain("gap-3");
+    expect(html).not.toContain("translate-y-");
+    expect(html).not.toContain("scale-[1.12]");
+    expect(html).toContain("height:calc(28px * 0.60)");
     const css = renderToString(<BrandLockup size="var(--wanmo-mark)" />);
-    expect(css).toContain(`height:calc(var(--wanmo-mark) * ${LOGO_INK_RATIO})`);
+    expect(css).toContain("height:calc(var(--wanmo-mark) * 0.60)");
   });
 });
 

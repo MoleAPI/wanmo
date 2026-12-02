@@ -46,8 +46,8 @@ export function MobileNav() {
         <span className="sr-only">{t("NAV.MENU")}</span>
       </SheetTrigger>
       <SheetContent side="left" className="flex w-80 flex-col font-mono">
-        <SheetHeader>
-          <SheetTitle>
+        <SheetHeader className="h-14 shrink-0 justify-center py-0">
+          <SheetTitle className="flex items-center">
             <Link
               href="/"
               prefetch={false}

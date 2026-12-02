@@ -97,7 +97,7 @@ export function CompanyName(props: {
           viewBox={WANMO_WORDMARK_VIEWBOX}
           aria-hidden="true"
           className={cn(
-            "block w-auto shrink-0 origin-left translate-y-[1px] scale-[1.12]",
+            "block w-auto shrink-0",
             props.glyphHeight === undefined && "h-[0.72em]",
           )}
           style={
@@ -137,13 +137,7 @@ export function CompanyName(props: {
   );
 }
 
-/**
- * The logo mark and the wordmark side by side at the SAME visual height on
- * the same centre line (spec v2.4 §9): the mark box is `size` px and the
- * wordmark glyphs are exactly the mark's ink height (LOGO_INK_RATIO of it).
- * `size` is a number of px or any CSS length, e.g. a custom property set by
- * breakpoint.
- */
+/** Shared lockup: centre both shapes and let the mark carry more visual weight. */
 export function BrandLockup(props: {
   size: number | string;
   className?: string;
@@ -156,7 +150,7 @@ export function BrandLockup(props: {
     <span
       data-brand-lockup=""
       className={cn(
-        "inline-flex items-center gap-2.5 leading-none",
+        "inline-flex items-center gap-3 leading-none",
         props.className,
       )}
     >
@@ -167,7 +161,7 @@ export function BrandLockup(props: {
       />
       <CompanyName
         className={props.wordmarkClassName}
-        glyphHeight={`calc(${box} * ${LOGO_INK_RATIO})`}
+        glyphHeight={`calc(${box} * 0.60)`}
       />
     </span>
   );

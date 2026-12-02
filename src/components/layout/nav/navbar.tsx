@@ -70,25 +70,22 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
   }
 
   return (
-    <nav className="navbar-scroll border-border/70 bg-header/75 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md">
+    <nav className="navbar-scroll border-border/70 bg-header/75 fixed top-0 right-0 left-0 z-50 h-14 border-b backdrop-blur-md">
       <div
         ref={navRowRef}
-        className="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-4 font-mono sm:px-6 lg:px-8"
+        className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-4 font-mono sm:px-6 lg:px-8"
       >
         <div className="flex shrink-0 items-center gap-2">
           <MobileNav />
           <Link href="/" prefetch={false} className="flex items-center">
-            {/* Spec v2.4 §9: mark and WAN/MO wordmark at one visual height on
-                one centre line; an 18px box on phones keeps the old footprint (the
-                bar is full there), 28px from sm. */}
-            <BrandLockup
-              size="var(--wanmo-mark)"
-              className="[--wanmo-mark:18px] sm:[--wanmo-mark:28px]"
-            />
+            <BrandLockup size={28} />
           </Link>
         </div>
 
-        <div data-nav-bar className="hidden h-14 min-w-0 items-stretch lg:flex">
+        <div
+          data-nav-bar
+          className="hidden h-full min-w-0 items-stretch lg:flex"
+        >
           <BarGap edge />
           {barItems.map((item, index) => (
             <Fragment key={item.name}>

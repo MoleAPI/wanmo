@@ -14,7 +14,7 @@ export function DocsTabs() {
 
   const tabClass = (active: boolean) =>
     cn(
-      "flex h-12 shrink-0 items-center border-b-2 px-1 text-xs font-medium transition-colors",
+      "flex h-14 shrink-0 items-center border-b-2 px-1 text-xs font-medium transition-colors",
       active
         ? "border-primary text-primary"
         : "text-muted-foreground hover:text-foreground border-transparent",
@@ -23,7 +23,7 @@ export function DocsTabs() {
   return (
     <nav
       aria-label={t("DOCS_PLATFORM.INDEX.TITLE")}
-      className="no-scrollbar flex h-12 min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap"
+      className="no-scrollbar flex h-14 min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap"
     >
       <PrefetchLink href="/docs/platform" className={tabClass(platformActive)}>
         {t("DOCS_PLATFORM.COMMON.TAB_PLATFORM")}

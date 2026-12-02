@@ -170,8 +170,8 @@ describe("desktop bar: one row at 1280px in all 18 locales", () => {
     ).toHaveLength(3);
     expect(source.match(/className=\{SUBMENU_TRIGGER\}/g)).toHaveLength(2);
     // The bar may shrink; what shrinks is the spacers, never a label.
-    expect(source).toContain(
-      '<div data-nav-bar className="hidden h-14 min-w-0 items-stretch lg:flex">',
+    expect(source.replace(/\s+/g, " ")).toContain(
+      'data-nav-bar className="hidden h-full min-w-0 items-stretch lg:flex"',
     );
     expect(source).toContain(
       'className={cn("min-w-0.5 shrink", props.edge ? "w-2" : "w-1")}',
@@ -346,7 +346,8 @@ describe("fixed navbar: no page starts underneath it", () => {
   test("the navbar is fixed and 56px tall", () => {
     const source = read("src/components/layout/nav/navbar.tsx");
     expect(source).toContain("fixed top-0 right-0 left-0 z-50");
-    expect(source).toContain("flex h-14 max-w-[1280px]");
+    expect(source).toMatch(/<nav className="navbar-scroll[^"\n]* h-14 /);
+    expect(source).toContain("flex h-full max-w-[1280px]");
   });
 
   for (const [route, file, marker] of FIRST_BLOCK)
@@ -369,4 +370,18 @@ describe("fixed navbar: no page starts underneath it", () => {
     expect(layout).toContain('<main className="bg-background flex-1">');
     expect(layout).toContain('<ContentBoundary className="pt-24 pb-24">');
   });
+});
+
+test("workspace, docs and mobile branding share a 56px header", () => {
+  for (const file of [
+    "sidebar/sidebar-header.tsx",
+    "sidebar/app-sidebar.tsx",
+    "docs/docs-tabs.tsx",
+    "nav/mobile-nav.tsx",
+  ]) {
+    const source = read(`src/components/layout/${file}`);
+    expect(source).toContain("h-14");
+    expect(source).not.toContain("h-12");
+    expect(source).not.toContain("height: 47");
+  }
 });

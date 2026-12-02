@@ -108,16 +108,17 @@ describe("v2.4 §9 WAN / MO wordmark split", () => {
       join(root, "components/layout/nav/navbar.tsx"),
       "utf8",
     );
-    expect(navbar).toContain('size="var(--wanmo-mark)"');
-    expect(navbar).toContain("[--wanmo-mark:18px] sm:[--wanmo-mark:28px]");
+    expect(navbar).toContain("<BrandLockup size={28}");
+    expect(navbar).not.toContain("--wanmo-mark:18px");
     for (const [file, size] of [
       ["components/layout/nav/mobile-nav.tsx", "28"],
+      ["components/layout/sidebar/app-sidebar.tsx", "28"],
       ["components/layout/nav/footer.tsx", "32"],
       ["app/[locale]/(auth)/layout.tsx", "36"],
       ["app/[locale]/consent/page.tsx", "36"],
     ] as const) {
       const src = readFileSync(join(root, file), "utf8");
-      expect(src).toContain(`<BrandLockup size={${size}}`);
+      expect(src).toMatch(new RegExp(`<BrandLockup\\s+size=\\{${size}\\}`));
       expect(src).not.toContain("<CompanyName");
     }
   });

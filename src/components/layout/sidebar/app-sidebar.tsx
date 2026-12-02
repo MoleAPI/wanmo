@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  CompanyName,
-  LOGO_INK_RATIO,
-  LogoImage,
-} from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { Icon } from "@/components/ui/icon";
 import { localDataOpenAtom } from "@/store/chat-store";
 import { useSetAtom } from "jotai";
@@ -39,36 +35,25 @@ export function AppSidebar(props: AppSidebarProps) {
   const { navConfig = "default", chatContent, ...sidebarProps } = props;
   const t = useTranslations();
   const setDataOpen = useSetAtom(localDataOpenAtom);
-  const markSize = navConfig === "default" ? 28 : 34;
   const pathname = usePathname();
   const studio = navConfig === "chat" && pathname === "/create";
 
   return (
     <Sidebar collapsible="icon" {...sidebarProps}>
-      <SidebarHeader
-        className={
-          navConfig === "chat" ? "h-12 justify-center border-b py-0" : undefined
-        }
-      >
+      <SidebarHeader className="h-14 justify-center border-b py-0">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              style={navConfig === "chat" ? { height: 47 } : undefined}
               className="py-0 [&_.wanmo-brand-wordmark_svg]:w-auto"
               render={
                 <Link
                   href="/"
                   className="flex w-full items-center gap-2 group-data-[collapsible=icon]:justify-center"
                 >
-                  <LogoImage
-                    className="shrink-0"
-                    width={markSize}
-                    height={markSize}
-                  />
-                  <CompanyName
-                    glyphHeight={markSize * LOGO_INK_RATIO}
-                    className="overflow-visible! group-data-[collapsible=icon]:hidden"
+                  <BrandLockup
+                    size={28}
+                    wordmarkClassName="group-data-[collapsible=icon]:hidden"
                   />
                 </Link>
               }
