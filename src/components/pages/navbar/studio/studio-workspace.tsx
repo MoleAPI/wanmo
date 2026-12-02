@@ -236,7 +236,13 @@ export function StudioWorkspace(props: {
   const imageModels = useImageModelsQuery();
   const submit = useSubmitGenerationMutation();
   const priceText = useStudioPriceText();
-  const handoff = useStudioHandoff("studio", props.handoffId ?? null);
+  const handoff = useStudioHandoff(
+    "studio",
+    props.handoffId ??
+      (props.embedded && hydrated
+        ? new URLSearchParams(window.location.search).get("handoff")
+        : null),
+  );
   const [navigation, setNavigation] = useState<{
     convId?: string;
     id: string;
@@ -1104,7 +1110,7 @@ export function StudioWorkspace(props: {
               )}
               onClick={() => {
                 setSplit("open");
-                sendStudioHandoff(
+                const id = sendStudioHandoff(
                   "studio",
                   {
                     kind: activeTab,
@@ -1112,15 +1118,16 @@ export function StudioWorkspace(props: {
                     model: model?.model_name,
                     sourceConvId,
                   },
-                  false,
+                  true,
                 );
                 router.push(
                   sourceConvId
                     ? {
                         pathname: "/chat/[convId]",
                         params: { convId: sourceConvId },
+                        query: { handoff: id },
                       }
-                    : "/chat",
+                    : { pathname: "/chat", query: { handoff: id } },
                 );
               }}
             >

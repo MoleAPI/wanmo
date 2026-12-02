@@ -69,3 +69,19 @@ test("a new document reads the session copy and removes it after delivery", () =
     else Reflect.deleteProperty(globalThis, "sessionStorage");
   }
 });
+
+test("navigation keeps a studio transfer for the matching receiving pane", () => {
+  const id = sendStudioHandoff(
+    "studio",
+    { ...note, kind: "image", model: "gpt-image-1" },
+    true,
+  );
+  expect(takeStudioHandoff("studio", null)).toBeNull();
+  expect(takeStudioHandoff("studio", "previous")).toBeNull();
+  expect(takeStudioHandoff("studio", id)).toEqual({
+    ...note,
+    kind: "image",
+    model: "gpt-image-1",
+  });
+  expect(takeStudioHandoff("studio", id)).toBeNull();
+});
