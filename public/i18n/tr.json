@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Bu favori silinsin mi?",
       "EMPTY": "Bu mod için henüz favori yok.",
       "TOO_LONG": "Favori istemler en fazla 4.000 karakter olabilir."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Hızlı ifadeler",
+      "PHOTO": "Gerçekçi fotoğraf",
+      "COMMERCE": "Minimalist ticaret",
+      "CINEMA": "Sinematik ışık",
+      "NEON": "Siber neon",
+      "RENDER": "3B işleme",
+      "FILM": "Film dokusu",
+      "PUSH": "Yavaş kamera yaklaşımı",
+      "AERIAL": "Havadan dalış",
+      "TAKE": "Kesintisiz tek çekim",
+      "SLOW": "Ağır çekim",
+      "DEPTH": "Sığ alan derinliği",
+      "EXPAND": "Yapay zekâyla genişlet",
+      "EXPANDING": "Genişletiliyor…",
+      "UNDO": "Geri al",
+      "BILLING": "Bir metin modeli çağrılır ve kullanıma göre ücretlendirilir.",
+      "NO_MODEL": "Fiyatı belli olan hızlı bir metin modeli yok.",
+      "FAILED": "Genişletilemedi. Yeniden deneyin.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {

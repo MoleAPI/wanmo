@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Xóa mục yêu thích này?",
       "EMPTY": "Chưa có mục yêu thích cho chế độ này.",
       "TOO_LONG": "Câu lệnh yêu thích không được quá 4.000 ký tự."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Cụm từ nhanh",
+      "PHOTO": "Ảnh chân thực",
+      "COMMERCE": "Thương mại tối giản",
+      "CINEMA": "Ánh sáng điện ảnh",
+      "NEON": "Neon tương lai",
+      "RENDER": "Kết xuất 3D",
+      "FILM": "Chất liệu phim",
+      "PUSH": "Máy quay tiến chậm",
+      "AERIAL": "Bổ nhào từ trên cao",
+      "TAKE": "Một cú máy liền",
+      "SLOW": "Chuyển động chậm",
+      "DEPTH": "Độ sâu trường ảnh nông",
+      "EXPAND": "Mở rộng bằng AI",
+      "EXPANDING": "Đang mở rộng…",
+      "UNDO": "Hoàn tác",
+      "BILLING": "Gọi mô hình văn bản một lần và tính phí theo mức sử dụng.",
+      "NO_MODEL": "Không có mô hình văn bản nhanh với giá niêm yết.",
+      "FAILED": "Không thể mở rộng. Vui lòng thử lại.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {

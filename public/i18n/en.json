@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Delete this favorite?",
       "EMPTY": "No favorites for this mode yet.",
       "TOO_LONG": "Keep favorites within 4,000 characters."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Quick terms",
+      "PHOTO": "Photorealistic",
+      "COMMERCE": "Minimal commerce",
+      "CINEMA": "Cinematic lighting",
+      "NEON": "Cyber neon",
+      "RENDER": "3D render",
+      "FILM": "Film grain",
+      "PUSH": "Slow push-in",
+      "AERIAL": "Aerial dive",
+      "TAKE": "One continuous take",
+      "SLOW": "Slow motion",
+      "DEPTH": "Shallow depth of field",
+      "EXPAND": "AI expand",
+      "EXPANDING": "Expanding…",
+      "UNDO": "Undo",
+      "BILLING": "Calls one text model and bills by usage.",
+      "NO_MODEL": "No fast text model is available with a listed price.",
+      "FAILED": "Could not expand. Please try again.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {

@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Diesen Favoriten löschen?",
       "EMPTY": "Noch keine Favoriten für diesen Modus.",
       "TOO_LONG": "Favoriten dürfen höchstens 4.000 Zeichen enthalten."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Schnellbegriffe",
+      "PHOTO": "Fotorealistisch",
+      "COMMERCE": "Minimalistischer Handel",
+      "CINEMA": "Filmische Beleuchtung",
+      "NEON": "Cyber-Neon",
+      "RENDER": "3D-Rendering",
+      "FILM": "Filmkörnung",
+      "PUSH": "Langsame Kamerafahrt",
+      "AERIAL": "Sturzflugaufnahme",
+      "TAKE": "Durchgehende Aufnahme",
+      "SLOW": "Zeitlupe",
+      "DEPTH": "Geringe Schärfentiefe",
+      "EXPAND": "Mit KI erweitern",
+      "EXPANDING": "Wird erweitert…",
+      "UNDO": "Rückgängig",
+      "BILLING": "Ruft einmal ein Textmodell auf und rechnet nach Nutzung ab.",
+      "NO_MODEL": "Kein schnelles Textmodell mit bekanntem Preis verfügbar.",
+      "FAILED": "Erweiterung fehlgeschlagen. Bitte erneut versuchen.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {

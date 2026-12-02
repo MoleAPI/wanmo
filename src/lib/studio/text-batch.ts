@@ -163,3 +163,12 @@ export async function runDraftQueue(
     width = Math.max(1, Math.min(...capacities));
   }
 }
+
+export function sendDraft(body: DraftRequest, signal: AbortSignal) {
+  return fetch("/api/ai/text/draft", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+}

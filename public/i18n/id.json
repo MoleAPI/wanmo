@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Hapus favorit ini?",
       "EMPTY": "Belum ada favorit untuk mode ini.",
       "TOO_LONG": "Prompt favorit maksimal 4.000 karakter."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Istilah cepat",
+      "PHOTO": "Fotografi realistis",
+      "COMMERCE": "Niaga minimalis",
+      "CINEMA": "Pencahayaan sinematik",
+      "NEON": "Neon siber",
+      "RENDER": "Render 3D",
+      "FILM": "Tekstur film",
+      "PUSH": "Kamera maju perlahan",
+      "AERIAL": "Menukik dari udara",
+      "TAKE": "Satu pengambilan utuh",
+      "SLOW": "Gerak lambat",
+      "DEPTH": "Kedalaman bidang dangkal",
+      "EXPAND": "Perluas dengan AI",
+      "EXPANDING": "Memperluas…",
+      "UNDO": "Urungkan",
+      "BILLING": "Memanggil model teks sekali dan menagih sesuai penggunaan.",
+      "NO_MODEL": "Tidak ada model teks cepat dengan harga yang tercantum.",
+      "FAILED": "Gagal memperluas. Coba lagi.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {

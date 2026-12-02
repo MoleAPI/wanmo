@@ -17,6 +17,7 @@ import {
   estimateStudioCost,
 } from "@/lib/studio/studio-params";
 import {
+  sendDraft,
   estimateDraftCost,
   runDraftQueue,
   type DraftRequest,
@@ -77,15 +78,6 @@ function Choice<T extends string | number>({
       </div>
     </fieldset>
   );
-}
-
-function sendDraft(body: DraftRequest, signal: AbortSignal) {
-  return fetch("/api/ai/text/draft", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    signal,
-  });
 }
 
 export function TextBatch({

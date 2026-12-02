@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "删除这条收藏？",
       "EMPTY": "此模式暂无收藏。",
       "TOO_LONG": "收藏的提示词不能超过 4000 字符。"
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "快捷词条",
+      "PHOTO": "写实摄影",
+      "COMMERCE": "极简电商",
+      "CINEMA": "电影光影",
+      "NEON": "赛博霓虹",
+      "RENDER": "3D 渲染",
+      "FILM": "胶片质感",
+      "PUSH": "缓慢推镜",
+      "AERIAL": "航拍俯冲",
+      "TAKE": "一镜到底",
+      "SLOW": "慢动作",
+      "DEPTH": "浅景深",
+      "EXPAND": "AI 扩写",
+      "EXPANDING": "扩写中…",
+      "UNDO": "撤销",
+      "BILLING": "会调用一次文本模型并按用量计费。",
+      "NO_MODEL": "暂无可用且价格明确的快速文本模型。",
+      "FAILED": "扩写失败，请重试。",
+      "SEPARATOR": "，"
     }
   },
   "SKILLS": {

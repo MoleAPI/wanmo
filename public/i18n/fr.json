@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Supprimer ce favori ?",
       "EMPTY": "Aucun favori pour ce mode.",
       "TOO_LONG": "Les favoris sont limités à 4 000 caractères."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Termes rapides",
+      "PHOTO": "Photo réaliste",
+      "COMMERCE": "Commerce minimaliste",
+      "CINEMA": "Éclairage cinéma",
+      "NEON": "Néon futuriste",
+      "RENDER": "Rendu 3D",
+      "FILM": "Grain argentique",
+      "PUSH": "Travelling avant lent",
+      "AERIAL": "Plongée aérienne",
+      "TAKE": "Plan-séquence",
+      "SLOW": "Ralenti",
+      "DEPTH": "Faible profondeur de champ",
+      "EXPAND": "Développer avec l’IA",
+      "EXPANDING": "Développement…",
+      "UNDO": "Annuler",
+      "BILLING": "Appelle une fois un modèle de texte, facturé selon l’utilisation.",
+      "NO_MODEL": "Aucun modèle de texte rapide avec un tarif connu n’est disponible.",
+      "FAILED": "Échec du développement. Réessayez.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {

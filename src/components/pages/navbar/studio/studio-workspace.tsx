@@ -11,6 +11,7 @@ import {
   type StudioFavorite,
 } from "@/lib/studio/favorites";
 import { toast } from "sonner";
+import { PromptTools } from "./prompt-tools";
 import { DemoGallery } from "./demo-gallery";
 import { StudioHistory } from "./studio-history";
 
@@ -1096,6 +1097,15 @@ export function StudioWorkspace(props: {
                   FOCUS,
                   "mt-2 w-full py-2.5 leading-relaxed",
                 )}
+              />
+              <PromptTools
+                key={mediaType}
+                prompt={form.prompt}
+                mediaType={mediaType}
+                signedIn={signedIn}
+                models={catalog.models}
+                onPrompt={(prompt) => patch({ prompt })}
+                onLogin={goToLogin}
               />
             </div>
 

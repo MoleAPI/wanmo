@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "刪除這筆收藏？",
       "EMPTY": "此模式暫無收藏。",
       "TOO_LONG": "收藏的提示詞不能超過 4000 字元。"
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "快捷詞條",
+      "PHOTO": "寫實攝影",
+      "COMMERCE": "極簡電商",
+      "CINEMA": "電影光影",
+      "NEON": "賽博霓虹",
+      "RENDER": "3D 渲染",
+      "FILM": "膠片質感",
+      "PUSH": "緩慢推鏡",
+      "AERIAL": "空拍俯衝",
+      "TAKE": "一鏡到底",
+      "SLOW": "慢動作",
+      "DEPTH": "淺景深",
+      "EXPAND": "AI 擴寫",
+      "EXPANDING": "擴寫中…",
+      "UNDO": "復原",
+      "BILLING": "會呼叫一次文字模型並按用量計費。",
+      "NO_MODEL": "暫無可用且價格明確的快速文字模型。",
+      "FAILED": "擴寫失敗，請重試。",
+      "SEPARATOR": "，"
     }
   },
   "SKILLS": {

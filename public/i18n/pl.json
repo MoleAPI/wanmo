@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Usunąć tę pozycję?",
       "EMPTY": "Brak ulubionych dla tego trybu.",
       "TOO_LONG": "Ulubione mogą mieć do 4000 znaków."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Szybkie frazy",
+      "PHOTO": "Realistyczna fotografia",
+      "COMMERCE": "Minimalistyczny handel",
+      "CINEMA": "Filmowe oświetlenie",
+      "NEON": "Cybernetyczny neon",
+      "RENDER": "Rendering 3D",
+      "FILM": "Ziarnistość filmu",
+      "PUSH": "Powolny najazd",
+      "AERIAL": "Lot nurkowy",
+      "TAKE": "Jedno ciągłe ujęcie",
+      "SLOW": "Zwolnione tempo",
+      "DEPTH": "Mała głębia ostrości",
+      "EXPAND": "Rozwiń z AI",
+      "EXPANDING": "Rozwijanie…",
+      "UNDO": "Cofnij",
+      "BILLING": "Wywołuje model tekstowy raz i nalicza opłatę według użycia.",
+      "NO_MODEL": "Brak szybkiego modelu tekstowego z podaną ceną.",
+      "FAILED": "Nie udało się rozwinąć. Spróbuj ponownie.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {

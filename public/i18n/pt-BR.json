@@ -8389,6 +8389,27 @@
       "DELETE_CONFIRM": "Excluir este favorito?",
       "EMPTY": "Ainda não há favoritos para este modo.",
       "TOO_LONG": "Os favoritos aceitam até 4.000 caracteres."
+    },
+    "PROMPT_TOOLS": {
+      "TERMS": "Termos rápidos",
+      "PHOTO": "Fotografia realista",
+      "COMMERCE": "Comércio minimalista",
+      "CINEMA": "Iluminação de cinema",
+      "NEON": "Neon futurista",
+      "RENDER": "Renderização 3D",
+      "FILM": "Textura de filme",
+      "PUSH": "Aproximação lenta",
+      "AERIAL": "Mergulho aéreo",
+      "TAKE": "Plano-sequência",
+      "SLOW": "Câmera lenta",
+      "DEPTH": "Pouca profundidade de campo",
+      "EXPAND": "Expandir com IA",
+      "EXPANDING": "Expandindo…",
+      "UNDO": "Desfazer",
+      "BILLING": "Chama um modelo de texto uma vez e cobra conforme o uso.",
+      "NO_MODEL": "Não há modelo de texto rápido com preço conhecido.",
+      "FAILED": "Não foi possível expandir. Tente novamente.",
+      "SEPARATOR": ", "
     }
   },
   "SKILLS": {
