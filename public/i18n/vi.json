@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Chọn mô hình",
-    "PROMPT": "Viết lời nhắc",
-    "SEND": "Gửi tin nhắn",
-    "REFERENCE": "Thêm ảnh tham khảo",
-    "PREVIEW": "Xem kết quả",
-    "FILTER": "Lọc mô hình",
-    "COMPARE": "So sánh giá",
-    "TOPUP": "Chọn số tiền",
-    "PLAN": "Xem gói dịch vụ",
+    "BACK": "Quay lại",
+    "NEXT": "Tiếp theo",
+    "FINISH": "Hoàn tất",
+    "SKIP": "Bỏ qua",
     "DOCS": "Đọc hướng dẫn",
-    "GOT_IT": "Đã hiểu"
+    "chat": {
+      "1": {
+        "TITLE": "Chuyển chế độ làm việc",
+        "BODY": "Chuyển trò chuyện, hình ảnh, video và văn bản ở trên. Trên máy tính, studio thu thanh bên và trò chuyện mở lại thanh bên."
+      },
+      "2": {
+        "TITLE": "Chuẩn bị cuộc trò chuyện",
+        "BODY": "Bật Agent để dùng công cụ, chọn vai trò hoặc trợ lý, rồi tạo cuộc trò chuyện mới."
+      },
+      "3": {
+        "TITLE": "Gửi tin nhắn đầu tiên",
+        "BODY": "Nhập tin nhắn và chọn mô hình. Bật tìm kiếm web hoặc công cụ khi cần rồi gửi."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Chọn mô hình và chế độ ảnh",
+        "BODY": "Chọn mô hình ảnh, rồi chọn tạo từ văn bản, từ ảnh hoặc chỉnh sửa ảnh."
+      },
+      "2": {
+        "TITLE": "Mô tả hình ảnh",
+        "BODY": "Nhập lời nhắc, dùng tối ưu bằng AI và tải ảnh tham chiếu lên khi cần."
+      },
+      "3": {
+        "TITLE": "Khám phá vùng ảnh",
+        "BODY": "Dùng lại ví dụ, xem kết quả hoặc lịch sử và chuyển sang mã API."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Chọn mô hình và chế độ video",
+        "BODY": "Chọn mô hình video, rồi chọn tạo từ văn bản hoặc từ ảnh."
+      },
+      "2": {
+        "TITLE": "Mô tả video",
+        "BODY": "Nhập lời nhắc và thử tối ưu bằng AI. Đặt thời lượng và tỷ lệ trước khi tạo."
+      },
+      "3": {
+        "TITLE": "Xem kết quả video",
+        "BODY": "Dùng lại ví dụ trên vùng làm việc, rồi xem video đã tạo hoặc lịch sử."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Chuẩn bị văn bản",
+        "BODY": "Chọn loại bài viết, lời nhắc và mô hình trong biểu mẫu bên trái."
+      },
+      "2": {
+        "TITLE": "Khám phá mẫu văn bản",
+        "BODY": "Bắt đầu từ mẫu, rồi xem văn bản đã tạo và lịch sử cục bộ trên vùng làm việc."
+      },
+      "3": {
+        "TITLE": "Làm việc giữa các chế độ",
+        "BODY": "Chuyển chế độ tại đây. Trên máy tính, chia màn hình để dùng trò chuyện và studio cạnh nhau."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Tìm mô hình",
+        "BODY": "Tìm theo tên rồi lọc theo phương thức, nhà cung cấp hoặc giá."
+      },
+      "2": {
+        "TITLE": "So sánh mô hình",
+        "BODY": "So sánh giá thực trả và nhãn khả năng trong danh sách mô hình."
+      },
+      "3": {
+        "TITLE": "Thử mô hình",
+        "BODY": "Mở chi tiết để xem khả năng hoặc thử trong không gian làm việc."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Nạp tiền theo nhu cầu",
+        "BODY": "Chọn số tiền. Nhận thêm 3% từ $1,000 và 5% từ $10,000."
+      },
+      "2": {
+        "TITLE": "Chọn cách thanh toán",
+        "BODY": "Xem các cách thanh toán. Đối tác tiếng Trung cũng có tùy chọn xuất hóa đơn."
+      },
+      "3": {
+        "TITLE": "So sánh gói đăng ký",
+        "BODY": "So sánh Starter, Pro và Scale để chọn gói phù hợp với mức sử dụng."
+      }
+    }
   }
 }

@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Pilih model",
-    "PROMPT": "Tulis instruksi",
-    "SEND": "Kirim pesan",
-    "REFERENCE": "Tambahkan referensi",
-    "PREVIEW": "Lihat hasil",
-    "FILTER": "Filter model",
-    "COMPARE": "Bandingkan harga",
-    "TOPUP": "Pilih jumlah",
-    "PLAN": "Lihat paket",
+    "BACK": "Kembali",
+    "NEXT": "Lanjut",
+    "FINISH": "Selesai",
+    "SKIP": "Lewati",
     "DOCS": "Baca panduan",
-    "GOT_IT": "Mengerti"
+    "chat": {
+      "1": {
+        "TITLE": "Ganti mode kerja",
+        "BODY": "Beralih antara obrolan, gambar, video, dan teks di atas. Di desktop, studio melipat bilah samping dan obrolan membukanya kembali."
+      },
+      "2": {
+        "TITLE": "Siapkan percakapan",
+        "BODY": "Aktifkan Agent untuk alat, pilih peran atau asisten, lalu mulai percakapan baru di sini."
+      },
+      "3": {
+        "TITLE": "Kirim pesan pertama",
+        "BODY": "Tulis pesan dan pilih model. Aktifkan pencarian web atau alat bila perlu, lalu kirim."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Pilih model dan mode gambar",
+        "BODY": "Pilih model gambar, lalu teks ke gambar, gambar ke gambar, atau penyuntingan gambar."
+      },
+      "2": {
+        "TITLE": "Jelaskan gambar Anda",
+        "BODY": "Tulis perintah, gunakan optimasi AI, dan unggah gambar referensi bila perlu."
+      },
+      "3": {
+        "TITLE": "Jelajahi kanvas gambar",
+        "BODY": "Gunakan kembali contoh, lihat hasil atau riwayat, dan beralih ke kode API."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Pilih model dan mode video",
+        "BODY": "Pilih model video, lalu teks ke video atau gambar ke video."
+      },
+      "2": {
+        "TITLE": "Jelaskan video Anda",
+        "BODY": "Tulis perintah dan coba optimasi AI. Atur durasi dan rasio sebelum membuat video."
+      },
+      "3": {
+        "TITLE": "Lihat hasil video",
+        "BODY": "Gunakan kembali contoh di kanvas, lalu lihat video yang dihasilkan atau riwayat."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Siapkan teks",
+        "BODY": "Pilih jenis tulisan, perintah, dan model di formulir kiri."
+      },
+      "2": {
+        "TITLE": "Jelajahi templat teks",
+        "BODY": "Mulai dari templat, lalu lihat teks yang dihasilkan dan riwayat lokal di kanvas."
+      },
+      "3": {
+        "TITLE": "Bekerja lintas mode",
+        "BODY": "Ganti mode di sini. Di desktop, tampilan terbagi menempatkan obrolan dan studio berdampingan."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Temukan model",
+        "BODY": "Cari nama dan saring menurut modalitas, penyedia, atau harga."
+      },
+      "2": {
+        "TITLE": "Bandingkan model",
+        "BODY": "Bandingkan harga yang dibayar dan label kemampuan di daftar model."
+      },
+      "3": {
+        "TITLE": "Coba model",
+        "BODY": "Buka detail untuk melihat kemampuannya atau mencoba di ruang kerja."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Isi saldo sesuai kebutuhan",
+        "BODY": "Pilih nominal. Dapatkan saldo tambahan 3% mulai $1,000 dan 5% mulai $10,000."
+      },
+      "2": {
+        "TITLE": "Pilih pembayaran",
+        "BODY": "Lihat metode pembayaran. Pembayaran mitra berbahasa Mandarin juga menyediakan opsi faktur."
+      },
+      "3": {
+        "TITLE": "Bandingkan langganan",
+        "BODY": "Bandingkan Starter, Pro, dan Scale untuk memilih sesuai penggunaan."
+      }
+    }
   }
 }

@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Escolha um modelo",
-    "PROMPT": "Escreva uma instrução",
-    "SEND": "Envie uma mensagem",
-    "REFERENCE": "Adicione referências",
-    "PREVIEW": "Veja os resultados",
-    "FILTER": "Filtre modelos",
-    "COMPARE": "Compare preços",
-    "TOPUP": "Escolha um valor",
-    "PLAN": "Confira os planos",
-    "DOCS": "Leia o guia",
-    "GOT_IT": "Entendi"
+    "BACK": "Voltar",
+    "NEXT": "Avançar",
+    "FINISH": "Concluir",
+    "SKIP": "Pular",
+    "DOCS": "Ler o guia",
+    "chat": {
+      "1": {
+        "TITLE": "Alternar o modo",
+        "BODY": "Alterne entre conversa, imagem, vídeo e texto no topo. No computador, o estúdio recolhe a barra lateral e a conversa a expande."
+      },
+      "2": {
+        "TITLE": "Preparar uma conversa",
+        "BODY": "Ative Agent para usar ferramentas, escolha um papel ou assistente e inicie uma conversa."
+      },
+      "3": {
+        "TITLE": "Enviar a primeira mensagem",
+        "BODY": "Escreva uma mensagem e escolha um modelo. Ative a busca na web ou ferramentas se precisar e envie."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Escolher modelo e modo de imagem",
+        "BODY": "Selecione um modelo e depois texto para imagem, imagem para imagem ou edição de imagens."
+      },
+      "2": {
+        "TITLE": "Descrever a imagem",
+        "BODY": "Escreva uma instrução, use a otimização por IA e envie imagens de referência se precisar."
+      },
+      "3": {
+        "TITLE": "Explorar a tela de imagens",
+        "BODY": "Reutilize um exemplo, veja resultados ou histórico e alterne para o código API."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Escolher modelo e modo de vídeo",
+        "BODY": "Selecione um modelo de vídeo e depois texto para vídeo ou imagem para vídeo."
+      },
+      "2": {
+        "TITLE": "Descrever o vídeo",
+        "BODY": "Escreva uma instrução e experimente a otimização por IA. Ajuste a duração e a proporção antes de gerar."
+      },
+      "3": {
+        "TITLE": "Ver os vídeos",
+        "BODY": "Reutilize um exemplo na tela e veja os vídeos gerados ou o histórico."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Preparar o texto",
+        "BODY": "Escolha à esquerda o tipo de texto, a instrução e o modelo."
+      },
+      "2": {
+        "TITLE": "Explorar modelos de texto",
+        "BODY": "Comece com um exemplo e veja os textos gerados e o histórico local na tela."
+      },
+      "3": {
+        "TITLE": "Trabalhar entre modos",
+        "BODY": "Alterne o modo aqui. No computador, a tela dividida permite usar conversa e estúdio lado a lado."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Encontrar um modelo",
+        "BODY": "Pesquise pelo nome e filtre por modalidade, fornecedor ou preço."
+      },
+      "2": {
+        "TITLE": "Comparar modelos",
+        "BODY": "Compare os preços reais e as etiquetas de capacidades na lista."
+      },
+      "3": {
+        "TITLE": "Experimentar um modelo",
+        "BODY": "Abra os detalhes para conferir as capacidades ou testar no espaço de trabalho."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Recarregar conforme o uso",
+        "BODY": "Escolha um valor. Receba 3% de crédito extra a partir de $1,000 e 5% a partir de $10,000."
+      },
+      "2": {
+        "TITLE": "Escolher o pagamento",
+        "BODY": "Confira os métodos de pagamento. O parceiro chinês também oferece opções de emissão de fatura."
+      },
+      "3": {
+        "TITLE": "Comparar assinaturas",
+        "BODY": "Compare Starter, Pro e Scale para escolher conforme seu uso."
+      }
+    }
   }
 }

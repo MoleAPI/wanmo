@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Wybierz model",
-    "PROMPT": "Napisz polecenie",
-    "SEND": "Wyślij wiadomość",
-    "REFERENCE": "Dodaj obrazy wzorcowe",
-    "PREVIEW": "Sprawdź wyniki",
-    "FILTER": "Filtruj modele",
-    "COMPARE": "Porównaj ceny",
-    "TOPUP": "Wybierz kwotę",
-    "PLAN": "Sprawdź plany",
-    "DOCS": "Przeczytaj poradnik",
-    "GOT_IT": "Rozumiem"
+    "BACK": "Wstecz",
+    "NEXT": "Dalej",
+    "FINISH": "Zakończ",
+    "SKIP": "Pomiń",
+    "DOCS": "Czytaj poradnik",
+    "chat": {
+      "1": {
+        "TITLE": "Zmień tryb pracy",
+        "BODY": "Przełączaj czat, obraz, wideo i tekst u góry. Na komputerze studio zwija panel boczny, a czat go rozwija."
+      },
+      "2": {
+        "TITLE": "Przygotuj rozmowę",
+        "BODY": "Włącz Agent, aby używać narzędzi, wybierz rolę lub asystenta i rozpocznij rozmowę."
+      },
+      "3": {
+        "TITLE": "Wyślij pierwszą wiadomość",
+        "BODY": "Wpisz wiadomość i wybierz model. W razie potrzeby włącz wyszukiwanie w sieci lub narzędzia i wyślij."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Wybierz model i tryb obrazu",
+        "BODY": "Wybierz model, a następnie tworzenie z tekstu, z obrazu lub edycję obrazu."
+      },
+      "2": {
+        "TITLE": "Opisz obraz",
+        "BODY": "Wpisz polecenie, użyj optymalizacji AI i w razie potrzeby prześlij obrazy referencyjne."
+      },
+      "3": {
+        "TITLE": "Poznaj obszar obrazów",
+        "BODY": "Wykorzystaj przykład, zobacz wyniki lub historię i przełącz na kod API."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Wybierz model i tryb wideo",
+        "BODY": "Wybierz model wideo, a następnie tworzenie z tekstu lub z obrazu."
+      },
+      "2": {
+        "TITLE": "Opisz wideo",
+        "BODY": "Wpisz polecenie i wypróbuj optymalizację AI. Ustaw czas i proporcje przed generowaniem."
+      },
+      "3": {
+        "TITLE": "Zobacz wyniki wideo",
+        "BODY": "Wykorzystaj przykład w obszarze pracy i zobacz wygenerowane filmy lub historię."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Przygotuj tekst",
+        "BODY": "Po lewej wybierz rodzaj tekstu, polecenie i model."
+      },
+      "2": {
+        "TITLE": "Poznaj szablony tekstu",
+        "BODY": "Zacznij od szablonu, a następnie zobacz wygenerowane teksty i lokalną historię."
+      },
+      "3": {
+        "TITLE": "Pracuj w różnych trybach",
+        "BODY": "Tutaj zmienisz tryb. Na komputerze podzielony widok pozwala używać czatu i studia obok siebie."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Znajdź model",
+        "BODY": "Szukaj po nazwie i filtruj według modalności, dostawcy lub ceny."
+      },
+      "2": {
+        "TITLE": "Porównaj modele",
+        "BODY": "Porównaj rzeczywiste ceny i etykiety możliwości na liście modeli."
+      },
+      "3": {
+        "TITLE": "Wypróbuj model",
+        "BODY": "Otwórz szczegóły, sprawdź możliwości lub wypróbuj model w obszarze pracy."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Doładuj według potrzeb",
+        "BODY": "Wybierz kwotę. Od $1,000 otrzymasz 3% dodatkowych środków, a od $10,000 — 5%."
+      },
+      "2": {
+        "TITLE": "Wybierz płatność",
+        "BODY": "Sprawdź metody płatności. Chiński partner oferuje również opcje faktury."
+      },
+      "3": {
+        "TITLE": "Porównaj subskrypcje",
+        "BODY": "Porównaj Starter, Pro i Scale, aby wybrać plan odpowiedni do wykorzystania."
+      }
+    }
   }
 }

@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Scegli un modello",
-    "PROMPT": "Scrivi un prompt",
-    "SEND": "Invia un messaggio",
-    "REFERENCE": "Aggiungi riferimenti",
-    "PREVIEW": "Controlla i risultati",
-    "FILTER": "Filtra i modelli",
-    "COMPARE": "Confronta i prezzi",
-    "TOPUP": "Scegli un importo",
-    "PLAN": "Consulta i piani",
+    "BACK": "Indietro",
+    "NEXT": "Avanti",
+    "FINISH": "Fine",
+    "SKIP": "Salta",
     "DOCS": "Leggi la guida",
-    "GOT_IT": "Ho capito"
+    "chat": {
+      "1": {
+        "TITLE": "Cambiare modalità",
+        "BODY": "Passa tra chat, immagine, video e testo in alto. Sul desktop lo studio chiude la barra laterale e la chat la riapre."
+      },
+      "2": {
+        "TITLE": "Preparare una conversazione",
+        "BODY": "Attiva Agent per gli strumenti, scegli un ruolo o assistente e avvia una conversazione."
+      },
+      "3": {
+        "TITLE": "Inviare il primo messaggio",
+        "BODY": "Scrivi un messaggio e scegli un modello. Attiva ricerca web o strumenti se servono, poi invia."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Scegliere modello e modalità immagine",
+        "BODY": "Seleziona un modello, poi testo in immagine, immagine in immagine o modifica immagini."
+      },
+      "2": {
+        "TITLE": "Descrivere l’immagine",
+        "BODY": "Scrivi un prompt, usa l’ottimizzazione IA e carica immagini di riferimento se servono."
+      },
+      "3": {
+        "TITLE": "Esplorare l’area immagini",
+        "BODY": "Riutilizza un esempio, consulta risultati o cronologia e passa al codice API."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Scegliere modello e modalità video",
+        "BODY": "Seleziona un modello video, poi testo in video o immagine in video."
+      },
+      "2": {
+        "TITLE": "Descrivere il video",
+        "BODY": "Scrivi un prompt e prova l’ottimizzazione IA. Imposta durata e proporzioni prima di generare."
+      },
+      "3": {
+        "TITLE": "Consultare i video",
+        "BODY": "Riutilizza un esempio nell’area di lavoro e consulta i video generati o la cronologia."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Preparare il testo",
+        "BODY": "Scegli a sinistra tipo di testo, prompt e modello."
+      },
+      "2": {
+        "TITLE": "Esplorare i modelli di testo",
+        "BODY": "Parti da un esempio e consulta i testi generati e la cronologia locale nell’area di lavoro."
+      },
+      "3": {
+        "TITLE": "Lavorare tra modalità",
+        "BODY": "Cambia modalità qui. Sul desktop la vista divisa affianca chat e studio."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Trovare un modello",
+        "BODY": "Cerca per nome e filtra per modalità, fornitore o prezzo."
+      },
+      "2": {
+        "TITLE": "Confrontare i modelli",
+        "BODY": "Confronta i prezzi effettivi e le etichette delle capacità nell’elenco."
+      },
+      "3": {
+        "TITLE": "Provare un modello",
+        "BODY": "Apri i dettagli per consultarne le capacità o provarlo nell’area di lavoro."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Ricaricare secondo necessità",
+        "BODY": "Scegli un importo. Ricevi il 3% di credito extra da $1,000 e il 5% da $10,000."
+      },
+      "2": {
+        "TITLE": "Scegliere il pagamento",
+        "BODY": "Consulta i metodi di pagamento. Il partner cinese offre anche opzioni di fatturazione."
+      },
+      "3": {
+        "TITLE": "Confrontare gli abbonamenti",
+        "BODY": "Confronta Starter, Pro e Scale per scegliere in base al tuo utilizzo."
+      }
+    }
   }
 }

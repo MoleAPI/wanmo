@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Modell wählen",
-    "PROMPT": "Prompt schreiben",
-    "SEND": "Nachricht senden",
-    "REFERENCE": "Referenzbilder hinzufügen",
-    "PREVIEW": "Ergebnisse ansehen",
-    "FILTER": "Modelle filtern",
-    "COMPARE": "Preise vergleichen",
-    "TOPUP": "Betrag wählen",
-    "PLAN": "Tarife ansehen",
+    "BACK": "Zurück",
+    "NEXT": "Weiter",
+    "FINISH": "Fertig",
+    "SKIP": "Überspringen",
     "DOCS": "Anleitung lesen",
-    "GOT_IT": "Verstanden"
+    "chat": {
+      "1": {
+        "TITLE": "Arbeitsmodus wechseln",
+        "BODY": "Wechsle oben zwischen Chat, Bild, Video und Text. Am Desktop klappt die Seitenleiste im Studio ein und im Chat aus."
+      },
+      "2": {
+        "TITLE": "Gespräch vorbereiten",
+        "BODY": "Aktiviere Agent für Werkzeuge, wähle eine Rolle oder Assistenz und starte ein Gespräch."
+      },
+      "3": {
+        "TITLE": "Erste Nachricht senden",
+        "BODY": "Schreibe eine Nachricht und wähle ein Modell. Aktiviere bei Bedarf Websuche oder Werkzeuge und sende sie."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Bildmodell und Modus wählen",
+        "BODY": "Wähle ein Bildmodell und danach Text zu Bild, Bild zu Bild oder Bildbearbeitung."
+      },
+      "2": {
+        "TITLE": "Bild beschreiben",
+        "BODY": "Schreibe einen Prompt, nutze die KI-Optimierung und lade bei Bedarf Referenzbilder hoch."
+      },
+      "3": {
+        "TITLE": "Bildfläche erkunden",
+        "BODY": "Übernimm ein Beispiel, sieh Ergebnisse oder den Verlauf an und wechsle zum API-Code."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Videomodell und Modus wählen",
+        "BODY": "Wähle ein Videomodell und danach Text zu Video oder Bild zu Video."
+      },
+      "2": {
+        "TITLE": "Video beschreiben",
+        "BODY": "Schreibe einen Prompt und probiere die KI-Optimierung. Lege Dauer und Seitenverhältnis fest."
+      },
+      "3": {
+        "TITLE": "Videoergebnisse ansehen",
+        "BODY": "Übernimm ein Beispiel und sieh erstellte Videos oder den Verlauf an."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Textaufgabe vorbereiten",
+        "BODY": "Wähle links Textart, Prompt und Modell aus."
+      },
+      "2": {
+        "TITLE": "Textvorlagen erkunden",
+        "BODY": "Beginne mit einer Vorlage und sieh erstellte Texte und den lokalen Verlauf an."
+      },
+      "3": {
+        "TITLE": "Modi gemeinsam nutzen",
+        "BODY": "Wechsle hier den Arbeitsmodus. Am Desktop kannst du Chat und Studio in der geteilten Ansicht nutzen."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Modell finden",
+        "BODY": "Suche nach Namen und filtere nach Modalität, Anbieter oder Preis."
+      },
+      "2": {
+        "TITLE": "Modelle vergleichen",
+        "BODY": "Vergleiche tatsächliche Preise und Funktionsmerkmale in der Modellliste."
+      },
+      "3": {
+        "TITLE": "Modell ausprobieren",
+        "BODY": "Öffne die Modelldetails, prüfe die Funktionen oder teste das Modell im Arbeitsbereich."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Nach Bedarf aufladen",
+        "BODY": "Wähle einen Betrag. Ab $1,000 gibt es 3% und ab $10,000 5% zusätzliches Guthaben."
+      },
+      "2": {
+        "TITLE": "Zahlungsart wählen",
+        "BODY": "Prüfe die Zahlungsarten. Der chinesische Partner bietet auch Rechnungsoptionen an."
+      },
+      "3": {
+        "TITLE": "Abonnements vergleichen",
+        "BODY": "Vergleiche Starter, Pro und Scale und wähle einen Tarif passend zu deiner Nutzung."
+      }
+    }
   }
 }

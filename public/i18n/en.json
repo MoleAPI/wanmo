@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Choose a model",
-    "PROMPT": "Write a prompt",
-    "SEND": "Send a message",
-    "REFERENCE": "Add references",
-    "PREVIEW": "Preview results",
-    "FILTER": "Filter models",
-    "COMPARE": "Compare prices",
-    "TOPUP": "Choose an amount",
-    "PLAN": "Review plans",
+    "BACK": "Back",
+    "NEXT": "Next",
+    "FINISH": "Finish",
+    "SKIP": "Skip",
     "DOCS": "Read the guide",
-    "GOT_IT": "Got it"
+    "chat": {
+      "1": {
+        "TITLE": "Switch workspace",
+        "BODY": "Use Chat, Image, Video or Text in the top bar. The desktop sidebar collapses in the studio and expands in Chat."
+      },
+      "2": {
+        "TITLE": "Set up a conversation",
+        "BODY": "Turn on Agent for tools, choose a role or assistant, then start a new conversation here."
+      },
+      "3": {
+        "TITLE": "Send your first message",
+        "BODY": "Write a message and select a model. Enable web search or tools when needed, then send."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Choose image settings",
+        "BODY": "Select an image model, then choose text to image, image to image or image editing."
+      },
+      "2": {
+        "TITLE": "Describe your image",
+        "BODY": "Write a prompt, use AI optimization and upload reference images when needed."
+      },
+      "3": {
+        "TITLE": "Explore the canvas",
+        "BODY": "Reuse an inspiration example, view results or history, and switch to API code."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Choose video settings",
+        "BODY": "Select a video model, then choose text to video or image to video."
+      },
+      "2": {
+        "TITLE": "Describe your video",
+        "BODY": "Write a prompt and try AI optimization. Set duration and aspect ratio before generating."
+      },
+      "3": {
+        "TITLE": "Review video results",
+        "BODY": "Reuse an example on the canvas, then view generated videos or history."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Prepare your text",
+        "BODY": "Choose a writing task, enter a prompt and select a model in this form."
+      },
+      "2": {
+        "TITLE": "Explore text templates",
+        "BODY": "Start from a template, then view generated text and local history on the canvas."
+      },
+      "3": {
+        "TITLE": "Work across modes",
+        "BODY": "Switch workspace modes here. On desktop, use split view for Chat and the studio side by side."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Find a model",
+        "BODY": "Search by name and narrow the list by modality, provider or price."
+      },
+      "2": {
+        "TITLE": "Compare models",
+        "BODY": "Compare actual prices and capability labels in the model list."
+      },
+      "3": {
+        "TITLE": "Try a model",
+        "BODY": "Open a model's details to review its capabilities or try it in the workspace."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Top up as you go",
+        "BODY": "Choose a top-up amount. Receive 3% extra credit from $1,000 and 5% from $10,000."
+      },
+      "2": {
+        "TITLE": "Choose payment options",
+        "BODY": "Review payment methods. Chinese partner checkout also offers invoice options."
+      },
+      "3": {
+        "TITLE": "Compare subscriptions",
+        "BODY": "Compare Starter, Pro and Scale to choose the plan that fits your usage."
+      }
+    }
   }
 }

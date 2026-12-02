@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Choisir un modèle",
-    "PROMPT": "Rédiger une consigne",
-    "SEND": "Envoyer un message",
-    "REFERENCE": "Ajouter des références",
-    "PREVIEW": "Voir les résultats",
-    "FILTER": "Filtrer les modèles",
-    "COMPARE": "Comparer les prix",
-    "TOPUP": "Choisir un montant",
-    "PLAN": "Voir les offres",
+    "BACK": "Précédent",
+    "NEXT": "Suivant",
+    "FINISH": "Terminer",
+    "SKIP": "Passer",
     "DOCS": "Lire le guide",
-    "GOT_IT": "Compris"
+    "chat": {
+      "1": {
+        "TITLE": "Changer de mode",
+        "BODY": "Passez entre discussion, image, vidéo et texte en haut. Sur ordinateur, le studio replie la barre latérale et la discussion la déplie."
+      },
+      "2": {
+        "TITLE": "Préparer une discussion",
+        "BODY": "Activez Agent pour les outils, choisissez un rôle ou un assistant, puis créez une discussion."
+      },
+      "3": {
+        "TITLE": "Envoyer un premier message",
+        "BODY": "Rédigez un message et choisissez un modèle. Activez la recherche web ou les outils si nécessaire, puis envoyez."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Choisir le modèle et le mode image",
+        "BODY": "Sélectionnez un modèle, puis la génération depuis un texte, une image ou la retouche."
+      },
+      "2": {
+        "TITLE": "Décrire votre image",
+        "BODY": "Rédigez une consigne, utilisez l’optimisation IA et ajoutez des images de référence si nécessaire."
+      },
+      "3": {
+        "TITLE": "Explorer le canevas image",
+        "BODY": "Réutilisez un exemple, consultez les résultats ou l’historique et affichez le code API."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Choisir le modèle et le mode vidéo",
+        "BODY": "Sélectionnez un modèle vidéo, puis la génération depuis un texte ou une image."
+      },
+      "2": {
+        "TITLE": "Décrire votre vidéo",
+        "BODY": "Rédigez une consigne et essayez l’optimisation IA. Réglez la durée et le format avant de générer."
+      },
+      "3": {
+        "TITLE": "Consulter les vidéos",
+        "BODY": "Réutilisez un exemple du canevas, puis consultez les vidéos produites ou l’historique."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Préparer votre texte",
+        "BODY": "Choisissez à gauche le type de texte, la consigne et le modèle."
+      },
+      "2": {
+        "TITLE": "Explorer les modèles de texte",
+        "BODY": "Partez d’un exemple, puis consultez les textes produits et l’historique local sur le canevas."
+      },
+      "3": {
+        "TITLE": "Travailler entre les modes",
+        "BODY": "Changez de mode ici. Sur ordinateur, la vue partagée place la discussion et le studio côte à côte."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Trouver un modèle",
+        "BODY": "Recherchez un nom et filtrez par modalité, fournisseur ou prix."
+      },
+      "2": {
+        "TITLE": "Comparer les modèles",
+        "BODY": "Comparez les prix réellement payés et les étiquettes de capacités dans la liste."
+      },
+      "3": {
+        "TITLE": "Essayer un modèle",
+        "BODY": "Ouvrez les détails pour consulter ses capacités ou l’essayer dans l’espace de travail."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Recharger selon vos besoins",
+        "BODY": "Choisissez un montant. Recevez 3% de crédit en plus dès $1,000 et 5% dès $10,000."
+      },
+      "2": {
+        "TITLE": "Choisir le paiement",
+        "BODY": "Consultez les moyens de paiement. Le partenaire chinois propose aussi des options de facture."
+      },
+      "3": {
+        "TITLE": "Comparer les abonnements",
+        "BODY": "Comparez Starter, Pro et Scale pour choisir selon votre utilisation."
+      }
+    }
   }
 }

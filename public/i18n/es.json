@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Elige un modelo",
-    "PROMPT": "Escribe una instrucción",
-    "SEND": "Envía un mensaje",
-    "REFERENCE": "Añade referencias",
-    "PREVIEW": "Revisa los resultados",
-    "FILTER": "Filtra modelos",
-    "COMPARE": "Compara precios",
-    "TOPUP": "Elige un importe",
-    "PLAN": "Consulta los planes",
-    "DOCS": "Lee la guía",
-    "GOT_IT": "Entendido"
+    "BACK": "Anterior",
+    "NEXT": "Siguiente",
+    "FINISH": "Finalizar",
+    "SKIP": "Omitir",
+    "DOCS": "Leer la guía",
+    "chat": {
+      "1": {
+        "TITLE": "Cambiar de modo",
+        "BODY": "Alterna entre chat, imagen, vídeo y texto arriba. En escritorio, el estudio contrae la barra lateral y el chat la expande."
+      },
+      "2": {
+        "TITLE": "Preparar una conversación",
+        "BODY": "Activa Agent para usar herramientas, elige un rol o asistente e inicia una conversación."
+      },
+      "3": {
+        "TITLE": "Enviar el primer mensaje",
+        "BODY": "Escribe un mensaje y elige un modelo. Activa la búsqueda web o las herramientas si las necesitas y envíalo."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Elegir modelo y modo de imagen",
+        "BODY": "Selecciona un modelo y luego texto a imagen, imagen a imagen o edición de imágenes."
+      },
+      "2": {
+        "TITLE": "Describir tu imagen",
+        "BODY": "Escribe una instrucción, usa la optimización con IA y sube imágenes de referencia si las necesitas."
+      },
+      "3": {
+        "TITLE": "Explorar el lienzo de imágenes",
+        "BODY": "Reutiliza un ejemplo, consulta resultados o historial y cambia al código API."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Elegir modelo y modo de vídeo",
+        "BODY": "Selecciona un modelo de vídeo y luego texto a vídeo o imagen a vídeo."
+      },
+      "2": {
+        "TITLE": "Describir tu vídeo",
+        "BODY": "Escribe una instrucción y prueba la optimización con IA. Ajusta duración y proporción antes de generar."
+      },
+      "3": {
+        "TITLE": "Consultar los vídeos",
+        "BODY": "Reutiliza un ejemplo del lienzo y consulta los vídeos generados o el historial."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Preparar tu texto",
+        "BODY": "Elige a la izquierda el tipo de escrito, la instrucción y el modelo."
+      },
+      "2": {
+        "TITLE": "Explorar plantillas de texto",
+        "BODY": "Empieza con una plantilla y consulta los textos generados y el historial local en el lienzo."
+      },
+      "3": {
+        "TITLE": "Trabajar entre modos",
+        "BODY": "Cambia de modo aquí. En escritorio, la vista dividida permite usar chat y estudio en paralelo."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Encontrar un modelo",
+        "BODY": "Busca por nombre y filtra por modalidad, proveedor o precio."
+      },
+      "2": {
+        "TITLE": "Comparar modelos",
+        "BODY": "Compara los precios reales y las etiquetas de capacidades en la lista."
+      },
+      "3": {
+        "TITLE": "Probar un modelo",
+        "BODY": "Abre los detalles para revisar sus capacidades o probarlo en el espacio de trabajo."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "Recargar según el uso",
+        "BODY": "Elige un importe. Recibe un 3% extra desde $1,000 y un 5% desde $10,000."
+      },
+      "2": {
+        "TITLE": "Elegir el pago",
+        "BODY": "Consulta los métodos de pago. El socio chino también ofrece opciones de factura."
+      },
+      "3": {
+        "TITLE": "Comparar suscripciones",
+        "BODY": "Compara Starter, Pro y Scale para elegir según tu uso."
+      }
+    }
   }
 }

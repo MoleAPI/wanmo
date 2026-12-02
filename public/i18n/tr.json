@@ -8754,16 +8754,94 @@
     }
   },
   "ONBOARDING": {
-    "MODEL": "Model seçin",
-    "PROMPT": "İstem yazın",
-    "SEND": "Mesaj gönderin",
-    "REFERENCE": "Referans görsel ekleyin",
-    "PREVIEW": "Sonuçları inceleyin",
-    "FILTER": "Modelleri filtreleyin",
-    "COMPARE": "Fiyatları karşılaştırın",
-    "TOPUP": "Tutar seçin",
-    "PLAN": "Planları inceleyin",
-    "DOCS": "Kılavuzu okuyun",
-    "GOT_IT": "Anladım"
+    "BACK": "Geri",
+    "NEXT": "İleri",
+    "FINISH": "Bitir",
+    "SKIP": "Atla",
+    "DOCS": "Kılavuzu oku",
+    "chat": {
+      "1": {
+        "TITLE": "Çalışma modunu değiştirin",
+        "BODY": "Üstte sohbet, görsel, video ve metin arasında geçiş yapın. Masaüstünde stüdyo kenar çubuğunu daraltır, sohbet tekrar açar."
+      },
+      "2": {
+        "TITLE": "Sohbeti hazırlayın",
+        "BODY": "Araçlar için Agent modunu açın, bir rol veya asistan seçin ve yeni sohbet başlatın."
+      },
+      "3": {
+        "TITLE": "İlk mesajı gönderin",
+        "BODY": "Mesajınızı yazıp model seçin. Gerektiğinde web aramasını veya araçları açıp gönderin."
+      }
+    },
+    "studio-image": {
+      "1": {
+        "TITLE": "Görsel modeli ve modu seçin",
+        "BODY": "Bir model seçin, ardından metinden görsel, görselden görsel veya görsel düzenleme modunu belirleyin."
+      },
+      "2": {
+        "TITLE": "Görselinizi tarif edin",
+        "BODY": "İstem yazın, yapay zekâ iyileştirmesini kullanın ve gerekirse referans görseller yükleyin."
+      },
+      "3": {
+        "TITLE": "Görsel alanını keşfedin",
+        "BODY": "Bir örneği yeniden kullanın, sonuçları veya geçmişi görüntüleyin ve API koduna geçin."
+      }
+    },
+    "studio-video": {
+      "1": {
+        "TITLE": "Video modeli ve modu seçin",
+        "BODY": "Bir video modeli seçin, ardından metinden video veya görselden video modunu belirleyin."
+      },
+      "2": {
+        "TITLE": "Videonuzu tarif edin",
+        "BODY": "İstem yazıp yapay zekâ iyileştirmesini deneyin. Üretmeden önce süreyi ve en boy oranını ayarlayın."
+      },
+      "3": {
+        "TITLE": "Video sonuçlarını inceleyin",
+        "BODY": "Çalışma alanındaki bir örneği kullanın, ardından üretilen videoları veya geçmişi görüntüleyin."
+      }
+    },
+    "studio-text": {
+      "1": {
+        "TITLE": "Metninizi hazırlayın",
+        "BODY": "Solda metin türünü, istemi ve modeli seçin."
+      },
+      "2": {
+        "TITLE": "Metin şablonlarını keşfedin",
+        "BODY": "Bir şablonla başlayın, ardından üretilen metinleri ve yerel geçmişi inceleyin."
+      },
+      "3": {
+        "TITLE": "Modlar arasında çalışın",
+        "BODY": "Buradan mod değiştirin. Masaüstünde bölünmüş görünüm sohbet ve stüdyoyu yan yana açar."
+      }
+    },
+    "models": {
+      "1": {
+        "TITLE": "Model bulun",
+        "BODY": "Ada göre arayın; tür, sağlayıcı veya fiyata göre daraltın."
+      },
+      "2": {
+        "TITLE": "Modelleri karşılaştırın",
+        "BODY": "Model listesinde gerçek fiyatları ve yetenek etiketlerini karşılaştırın."
+      },
+      "3": {
+        "TITLE": "Modeli deneyin",
+        "BODY": "Yeteneklerini incelemek veya çalışma alanında denemek için model ayrıntılarını açın."
+      }
+    },
+    "pricing": {
+      "1": {
+        "TITLE": "İhtiyaca göre bakiye yükleyin",
+        "BODY": "Tutarı seçin. $1,000 ve üzeri için %3, $10,000 ve üzeri için %5 ek bakiye alın."
+      },
+      "2": {
+        "TITLE": "Ödeme yöntemini seçin",
+        "BODY": "Ödeme yöntemlerini inceleyin. Çince iş ortağı ödemesinde fatura seçenekleri de sunulur."
+      },
+      "3": {
+        "TITLE": "Abonelikleri karşılaştırın",
+        "BODY": "Kullanımınıza uygun plan için Starter, Pro ve Scale seçeneklerini karşılaştırın."
+      }
+    }
   }
 }
