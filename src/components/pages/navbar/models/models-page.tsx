@@ -125,37 +125,39 @@ export function ModelsPage() {
 
         <SidebarInset className="@container max-h-none! min-w-0 overflow-visible bg-transparent px-4 md:px-6">
           <FirstUseGuide surfaceId="models" />
-          <ModelsToolbar
-            showReset={showReset}
-            activeFilterCount={activeFilterCount}
-            onReset={resetAll}
-          />
-
-          {/* Tabs + table header stick together as one unit under the navbar
-              so the column labels stay flush below the tab row. h pinned to avoid CLS. */}
-          <div className="scroll-surface sticky top-14 z-20 flex h-9.75 items-center gap-2 overflow-hidden">
-            <SidebarTrigger
-              aria-label={t("MODELS.FILTER.TITLE")}
-              className="size-8 shrink-0 rounded-md border"
+          <div data-tour="models-filters">
+            <ModelsToolbar
+              showReset={showReset}
+              activeFilterCount={activeFilterCount}
+              onReset={resetAll}
             />
-            <ModalityTabs
-              models={m.tabModels}
-              value={m.outputModality}
-              onChange={selectModality}
-            >
-              <CapabilityShortcuts />
-            </ModalityTabs>
+
+            {/* Tabs + table header stick together as one unit under the navbar
+              so the column labels stay flush below the tab row. h pinned to avoid CLS. */}
+            <div className="scroll-surface sticky top-14 z-20 flex h-9.75 items-center gap-2 overflow-hidden">
+              <SidebarTrigger
+                aria-label={t("MODELS.FILTER.TITLE")}
+                className="size-8 shrink-0 rounded-md border"
+              />
+              <ModalityTabs
+                models={m.tabModels}
+                value={m.outputModality}
+                onChange={selectModality}
+              >
+                <CapabilityShortcuts />
+              </ModalityTabs>
+            </div>
+
+            <SearchBox className="relative mt-3 w-full lg:hidden" />
+
+            {/* Free only (:free) and Discounted chips, each hidden when it would match nothing */}
+            <ModelsQuickFilterBar />
           </div>
-
-          <SearchBox className="relative mt-3 w-full lg:hidden" />
-
-          {/* Free only (:free) and Discounted chips, each hidden when it would match nothing */}
-          <ModelsQuickFilterBar />
 
           {/* min-h reserves space pre-hydration. In "auto" mode we use pure CSS
               breakpoints (md:hidden cards + hidden md:block table) so SSR and
               client hydration match identically with zero React #418 jump. */}
-          <div className="mt-4 min-h-svh">
+          <div data-tour="models-list" className="mt-4 min-h-svh">
             {m.filtered.length === 0 ? (
               <ModelsEmpty filtered={showReset} onReset={resetAll} />
             ) : isMultimodalModality(m.outputModality) ? (

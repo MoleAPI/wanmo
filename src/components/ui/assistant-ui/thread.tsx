@@ -684,6 +684,7 @@ const Composer: FC = () => {
   };
   return (
     <ComposerPrimitive.Root
+      data-tour="chat-composer"
       className="aui-composer-root relative flex w-full flex-col"
       onSubmit={blockGuest}
       onClickCapture={(event) => {

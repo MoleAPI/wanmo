@@ -1163,65 +1163,70 @@ export function StudioWorkspace(props: {
           className="border-border bg-card flex max-h-[calc(100svh-12rem)] min-h-96 min-w-0 flex-col border @4xl:h-full @4xl:max-h-none"
         >
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
-            <div>
-              <span id={`${uid}-model-label`} className={LABEL}>
-                {t("STUDIO.COMMON.MODEL")}
-              </span>
-              <div
-                className="mt-2"
-                role="group"
-                aria-labelledby={`${uid}-model-label`}
-                data-studio-model={model?.model_name ?? form.modelId ?? ""}
-              >
-                <ModelSelector
-                  models={listed}
-                  value={model?.model_name ?? form.modelId}
-                  onChange={(modelId) => patch({ modelId })}
-                  group={null}
-                  onGroupChange={() => {}}
-                />
-              </div>
-              {model && (
-                <p className="text-muted-foreground mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span>{t(MODE_LABEL[params.mode])}</span>
-                  <Link
-                    href={modelHref(model.model_name, model.vendor)}
-                    prefetch={false}
-                    className="hover:text-foreground underline-offset-4 hover:underline"
-                  >
-                    {t("STUDIO.COMMON.MODEL_PAGE")}
-                  </Link>
-                </p>
-              )}
-              {missingModel && (
-                <p
-                  role="alert"
-                  className="text-destructive mt-2 flex items-start gap-2 text-sm"
+            <div
+              data-tour={`studio-${mediaType}-controls`}
+              className="space-y-3"
+            >
+              <div>
+                <span id={`${uid}-model-label`} className={LABEL}>
+                  {t("STUDIO.COMMON.MODEL")}
+                </span>
+                <div
+                  className="mt-2"
+                  role="group"
+                  aria-labelledby={`${uid}-model-label`}
+                  data-studio-model={model?.model_name ?? form.modelId ?? ""}
                 >
-                  <Icon
-                    name="triangle-alert"
-                    className="mt-0.5 size-4 shrink-0"
-                    aria-hidden
+                  <ModelSelector
+                    models={listed}
+                    value={model?.model_name ?? form.modelId}
+                    onChange={(modelId) => patch({ modelId })}
+                    group={null}
+                    onGroupChange={() => {}}
                   />
-                  {t("STUDIO.CREATE.MODEL_MISSING", {
-                    model: form.modelId ?? "",
-                  })}
-                </p>
-              )}
-              {catalog.status === "error" && (
-                <p role="alert" className="text-destructive mt-2 text-sm">
-                  {t("STUDIO.COMMON.CATALOG_UNAVAILABLE")}
-                </p>
+                </div>
+                {model && (
+                  <p className="text-muted-foreground mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span>{t(MODE_LABEL[params.mode])}</span>
+                    <Link
+                      href={modelHref(model.model_name, model.vendor)}
+                      prefetch={false}
+                      className="hover:text-foreground underline-offset-4 hover:underline"
+                    >
+                      {t("STUDIO.COMMON.MODEL_PAGE")}
+                    </Link>
+                  </p>
+                )}
+                {missingModel && (
+                  <p
+                    role="alert"
+                    className="text-destructive mt-2 flex items-start gap-2 text-sm"
+                  >
+                    <Icon
+                      name="triangle-alert"
+                      className="mt-0.5 size-4 shrink-0"
+                      aria-hidden
+                    />
+                    {t("STUDIO.CREATE.MODEL_MISSING", {
+                      model: form.modelId ?? "",
+                    })}
+                  </p>
+                )}
+                {catalog.status === "error" && (
+                  <p role="alert" className="text-destructive mt-2 text-sm">
+                    {t("STUDIO.COMMON.CATALOG_UNAVAILABLE")}
+                  </p>
+                )}
+              </div>
+
+              {choice(
+                t("STUDIO.COMMON.MODE"),
+                caps.modes,
+                params.mode,
+                (mode) => patch({ mode }),
+                (option) => t(MODE_LABEL[option]),
               )}
             </div>
-
-            {choice(
-              t("STUDIO.COMMON.MODE"),
-              caps.modes,
-              params.mode,
-              (mode) => patch({ mode }),
-              (option) => t(MODE_LABEL[option]),
-            )}
             {validation.changes.length > 0 && (
               <div
                 role="status"
@@ -1251,207 +1256,209 @@ export function StudioWorkspace(props: {
               </div>
             )}
 
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <label htmlFor={`${uid}-prompt`} className={LABEL}>
-                  {t("STUDIO.COMMON.PROMPT")}
-                </label>
-                <div className="flex flex-wrap gap-3 text-xs">
-                  <button
-                    type="button"
-                    className={cn("min-h-8 hover:underline", FOCUS)}
-                    disabled={!prompt}
-                    onClick={() => saveFavorite(prompt)}
-                  >
-                    {t("STUDIO.LIBRARY.SAVE")}
-                  </button>
-                  <button
-                    type="button"
-                    className={cn("min-h-8 hover:underline", FOCUS)}
-                    onClick={() => {
-                      const examples = demosFor(mediaType);
-                      const example =
-                        examples[Math.floor(Math.random() * examples.length)];
-                      if (example) {
-                        patch({ prompt: example.prompt[props.locale] });
-                        toast.success(t("STUDIO.WORKSPACE.APPLIED"));
-                      }
-                    }}
-                  >
-                    {t("STUDIO.WORKSPACE.RANDOM")}
-                  </button>
-                  <button
-                    type="button"
-                    className={cn("min-h-8 hover:underline", FOCUS)}
-                    onClick={() => patch({ prompt: "" })}
-                  >
-                    {t("STUDIO.WORKSPACE.CLEAR")}
-                  </button>
-                </div>
-              </div>
-              <textarea
-                ref={promptInput}
-                id={`${uid}-prompt`}
-                value={form.prompt}
-                maxLength={STUDIO_PROMPT_MAX}
-                rows={2}
-                onChange={(event) => patch({ prompt: event.target.value })}
-                placeholder={t(
-                  mediaType === "image"
-                    ? "STUDIO.CREATE.PROMPT_PLACEHOLDER_IMAGE"
-                    : "STUDIO.CREATE.PROMPT_PLACEHOLDER_VIDEO",
-                )}
-                className={cn(
-                  INPUT,
-                  FOCUS,
-                  "mt-2 w-full py-2.5 leading-relaxed",
-                )}
-              />
-              <PromptTools
-                key={mediaType}
-                prompt={form.prompt}
-                mediaType={mediaType}
-                signedIn={signedIn}
-                references={
-                  references.length
-                    ? references.map((ref) => ref.dataUrl)
-                    : selectedSample
-                      ? [selectedSample]
-                      : []
-                }
-                models={catalog.models}
-                onPrompt={(prompt) => patch({ prompt })}
-                onLogin={goToLogin}
-              />
-            </div>
-
-            {activeTab === "video" &&
-              handoff?.kind === "video" &&
-              handoff.assets
-                ?.filter((asset) => asset.mime.startsWith("video/"))
-                .map((asset, index) => (
-                  <figure key={index}>
-                    <figcaption className={LABEL}>
-                      {t("STUDIO.COMMON.REFERENCE")}
-                    </figcaption>
-                    <video
-                      src={asset.url}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="mt-2 max-h-48 max-w-full"
-                    />
-                  </figure>
-                ))}
-            {caps.modes.some((mode) => mode.startsWith("image-to-")) && (
+            <div data-tour={`studio-${mediaType}-prompt`} className="space-y-3">
               <div>
-                <span className={LABEL}>{t("STUDIO.COMMON.REFERENCE")}</span>
-                <div
-                  className="border-border mt-2 flex flex-wrap items-center gap-2 border border-dashed p-2"
-                  onDragOver={(event) => event.preventDefault()}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    void onFiles(Array.from(event.dataTransfer.files));
-                  }}
-                >
-                  <div
-                    className={cn(
-                      "grid grid-cols-[repeat(2,3rem)] gap-2",
-                      !references.length && "hidden",
-                    )}
-                  >
-                    {references.map((ref, index) => (
-                      <div className="relative" key={`${index}-${ref.name}`}>
-                        {/* eslint-disable-next-line @next/next/no-img-element -- browser-local reference preview. */}
-                        <img
-                          src={ref.dataUrl}
-                          alt={ref.name}
-                          width={64}
-                          height={64}
-                          className="aspect-square w-full border object-cover"
-                        />
-                        <button
-                          type="button"
-                          aria-label={t("STUDIO.CREATE.REFERENCE_REMOVE")}
-                          className="bg-background absolute top-0 right-0 flex size-7 items-center justify-center text-sm"
-                          onClick={() => {
-                            setReferences((current) =>
-                              current.filter((_, i) => i !== index),
-                            );
-                            setMaskUrl(undefined);
-                          }}
-                        >
-                          ×
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                  <label
-                    className={cn(
-                      CTA_GHOST,
-                      "focus-within:outline-ring min-h-8 cursor-pointer px-2 text-xs focus-within:outline-2 focus-within:outline-offset-2",
-                    )}
-                  >
-                    <Icon name="upload" className="size-4" aria-hidden />
-                    {t("STUDIO.CREATE.REFERENCE_ADD")}
-                    <input
-                      type="file"
-                      multiple
-                      accept={REFERENCE_TYPES.join(",")}
-                      className="sr-only"
-                      onChange={(event) => {
-                        void onFiles(Array.from(event.target.files ?? []));
-                        event.target.value = "";
-                      }}
-                    />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor={`${uid}-prompt`} className={LABEL}>
+                    {t("STUDIO.COMMON.PROMPT")}
                   </label>
-                  {reference && (
+                  <div className="flex flex-wrap gap-3 text-xs">
                     <button
                       type="button"
+                      className={cn("min-h-8 hover:underline", FOCUS)}
+                      disabled={!prompt}
+                      onClick={() => saveFavorite(prompt)}
+                    >
+                      {t("STUDIO.LIBRARY.SAVE")}
+                    </button>
+                    <button
+                      type="button"
+                      className={cn("min-h-8 hover:underline", FOCUS)}
                       onClick={() => {
-                        setReference(null);
-                        patch({
-                          mode:
-                            mediaType === "image"
-                              ? "text-to-image"
-                              : "text-to-video",
-                        });
+                        const examples = demosFor(mediaType);
+                        const example =
+                          examples[Math.floor(Math.random() * examples.length)];
+                        if (example) {
+                          patch({ prompt: example.prompt[props.locale] });
+                          toast.success(t("STUDIO.WORKSPACE.APPLIED"));
+                        }
                       }}
+                    >
+                      {t("STUDIO.WORKSPACE.RANDOM")}
+                    </button>
+                    <button
+                      type="button"
+                      className={cn("min-h-8 hover:underline", FOCUS)}
+                      onClick={() => patch({ prompt: "" })}
+                    >
+                      {t("STUDIO.WORKSPACE.CLEAR")}
+                    </button>
+                  </div>
+                </div>
+                <textarea
+                  ref={promptInput}
+                  id={`${uid}-prompt`}
+                  value={form.prompt}
+                  maxLength={STUDIO_PROMPT_MAX}
+                  rows={2}
+                  onChange={(event) => patch({ prompt: event.target.value })}
+                  placeholder={t(
+                    mediaType === "image"
+                      ? "STUDIO.CREATE.PROMPT_PLACEHOLDER_IMAGE"
+                      : "STUDIO.CREATE.PROMPT_PLACEHOLDER_VIDEO",
+                  )}
+                  className={cn(
+                    INPUT,
+                    FOCUS,
+                    "mt-2 w-full py-2.5 leading-relaxed",
+                  )}
+                />
+                <PromptTools
+                  key={mediaType}
+                  prompt={form.prompt}
+                  mediaType={mediaType}
+                  signedIn={signedIn}
+                  references={
+                    references.length
+                      ? references.map((ref) => ref.dataUrl)
+                      : selectedSample
+                        ? [selectedSample]
+                        : []
+                  }
+                  models={catalog.models}
+                  onPrompt={(prompt) => patch({ prompt })}
+                  onLogin={goToLogin}
+                />
+              </div>
+
+              {activeTab === "video" &&
+                handoff?.kind === "video" &&
+                handoff.assets
+                  ?.filter((asset) => asset.mime.startsWith("video/"))
+                  .map((asset, index) => (
+                    <figure key={index}>
+                      <figcaption className={LABEL}>
+                        {t("STUDIO.COMMON.REFERENCE")}
+                      </figcaption>
+                      <video
+                        src={asset.url}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="mt-2 max-h-48 max-w-full"
+                      />
+                    </figure>
+                  ))}
+              {caps.modes.some((mode) => mode.startsWith("image-to-")) && (
+                <div>
+                  <span className={LABEL}>{t("STUDIO.COMMON.REFERENCE")}</span>
+                  <div
+                    className="border-border mt-2 flex flex-wrap items-center gap-2 border border-dashed p-2"
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      void onFiles(Array.from(event.dataTransfer.files));
+                    }}
+                  >
+                    <div
                       className={cn(
-                        "text-sm underline-offset-4 hover:underline",
-                        FOCUS,
+                        "grid grid-cols-[repeat(2,3rem)] gap-2",
+                        !references.length && "hidden",
                       )}
                     >
-                      {t("STUDIO.CREATE.REFERENCE_REMOVE")}
-                    </button>
-                  )}
+                      {references.map((ref, index) => (
+                        <div className="relative" key={`${index}-${ref.name}`}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- browser-local reference preview. */}
+                          <img
+                            src={ref.dataUrl}
+                            alt={ref.name}
+                            width={64}
+                            height={64}
+                            className="aspect-square w-full border object-cover"
+                          />
+                          <button
+                            type="button"
+                            aria-label={t("STUDIO.CREATE.REFERENCE_REMOVE")}
+                            className="bg-background absolute top-0 right-0 flex size-7 items-center justify-center text-sm"
+                            onClick={() => {
+                              setReferences((current) =>
+                                current.filter((_, i) => i !== index),
+                              );
+                              setMaskUrl(undefined);
+                            }}
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                    <label
+                      className={cn(
+                        CTA_GHOST,
+                        "focus-within:outline-ring min-h-8 cursor-pointer px-2 text-xs focus-within:outline-2 focus-within:outline-offset-2",
+                      )}
+                    >
+                      <Icon name="upload" className="size-4" aria-hidden />
+                      {t("STUDIO.CREATE.REFERENCE_ADD")}
+                      <input
+                        type="file"
+                        multiple
+                        accept={REFERENCE_TYPES.join(",")}
+                        className="sr-only"
+                        onChange={(event) => {
+                          void onFiles(Array.from(event.target.files ?? []));
+                          event.target.value = "";
+                        }}
+                      />
+                    </label>
+                    {reference && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReference(null);
+                          patch({
+                            mode:
+                              mediaType === "image"
+                                ? "text-to-image"
+                                : "text-to-video",
+                          });
+                        }}
+                        className={cn(
+                          "text-sm underline-offset-4 hover:underline",
+                          FOCUS,
+                        )}
+                      >
+                        {t("STUDIO.CREATE.REFERENCE_REMOVE")}
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-muted-foreground mt-2 text-xs">
+                    {t("STUDIO.CREATE.REFERENCE_HINT")} · {references.length}/
+                    {caps.referenceImages}
+                  </p>
                 </div>
-                <p className="text-muted-foreground mt-2 text-xs">
-                  {t("STUDIO.CREATE.REFERENCE_HINT")} · {references.length}/
-                  {caps.referenceImages}
-                </p>
-              </div>
-            )}
-
-            {params.mode === "image-edit" &&
-              reference &&
-              provider?.image.supportsMaskImage && (
-                <StudioMask
-                  key={reference.dataUrl}
-                  url={reference.dataUrl}
-                  onChange={setMaskUrl}
-                />
               )}
-            <StudioSize
-              model={model}
-              caps={caps}
-              value={sizeConfig}
-              onChange={setSizeConfig}
-              aspect={params.aspectRatio}
-              resolution={params.resolution}
-              duration={params.durationSeconds}
-              onParams={patch}
-            />
+
+              {params.mode === "image-edit" &&
+                reference &&
+                provider?.image.supportsMaskImage && (
+                  <StudioMask
+                    key={reference.dataUrl}
+                    url={reference.dataUrl}
+                    onChange={setMaskUrl}
+                  />
+                )}
+              <StudioSize
+                model={model}
+                caps={caps}
+                value={sizeConfig}
+                onChange={setSizeConfig}
+                aspect={params.aspectRatio}
+                resolution={params.resolution}
+                duration={params.durationSeconds}
+                onParams={patch}
+              />
+            </div>
             {choice(
               t("STUDIO.V2.COUNT"),
               mediaType === "image" ? [1, 2, 4] : [1, 2],
@@ -1623,6 +1630,7 @@ export function StudioWorkspace(props: {
         </form>
 
         <section
+          data-tour="studio-canvas"
           aria-labelledby={`${uid}-result`}
           aria-busy={busy}
           className="border-border bg-card @container/canvas min-h-0 min-w-0 border p-3 @4xl:overflow-y-auto"

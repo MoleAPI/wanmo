@@ -339,6 +339,7 @@ export function TextBatch({
   return (
     <div className="grid min-h-0 min-w-0 gap-3 @4xl:h-full @4xl:grid-cols-[400px_minmax(0,1fr)]">
       <form
+        data-tour="studio-text-form"
         className="bg-card text-card-foreground flex max-h-[calc(100svh-12rem)] min-h-96 min-w-0 flex-col border @4xl:h-full @4xl:max-h-none"
         onSubmit={(event) => {
           event.preventDefault();
@@ -446,6 +447,7 @@ export function TextBatch({
         </div>
       </form>
       <div
+        data-tour="studio-text-canvas"
         className="min-h-0 min-w-0 space-y-3 border p-3 @4xl:overflow-y-auto"
         aria-live="polite"
       >

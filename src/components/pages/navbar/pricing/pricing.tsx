@@ -188,7 +188,11 @@ export function Pricing() {
   }
 
   const planRow = hasPlans && (
-    <section id="plans" className="mb-16 scroll-mt-24">
+    <section
+      data-tour="pricing-subscriptions"
+      id="plans"
+      className="mb-16 scroll-mt-24"
+    >
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="text-foreground text-2xl font-semibold sm:text-3xl">
           {t("PRICING.TRACKS.SUB_TITLE")}
@@ -242,13 +246,16 @@ export function Pricing() {
   const topUpBlock = (
     <section
       id="payg"
+      data-tour="pricing-payg"
       className="border-border bg-card mx-auto mb-10 max-w-4xl scroll-mt-24 space-y-5 rounded-lg border p-5 sm:p-8"
     >
       <h2 className="text-foreground text-center text-2xl font-semibold">
         {t("PRICING.TRACKS.PAYG_TITLE")}
       </h2>
-      <PaymentMethodToggle />
-      <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
+      <div data-tour="pricing-payment-methods" className="space-y-5">
+        <PaymentMethodToggle />
+        <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
+      </div>
       <p className="text-muted-foreground text-center text-sm">
         {t("PRICING.TOPUP.POINT_NEVER_EXPIRE")} ·{" "}
         {t("PRICING.TOPUP.POINT_USAGE")} · {t("PRICING.TOPUP.POINT_NO_FEE")}

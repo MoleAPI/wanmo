@@ -37,6 +37,7 @@ export function WorkspaceModes() {
   return (
     <>
       <nav
+        data-tour="workspace-modes"
         aria-label={t("STUDIO.CREATE.H1")}
         className="relative isolate grid w-full max-w-80 grid-cols-4 rounded-md border p-0.5"
       >
@@ -116,6 +117,7 @@ export function StudioSplitButton() {
   const t = useTranslations();
   return (
     <Button
+      data-tour="workspace-split"
       variant="outline"
       size="sm"
       className="hidden xl:inline-flex"

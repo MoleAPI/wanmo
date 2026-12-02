@@ -35,7 +35,10 @@ export function WorkspaceSidebarHeader() {
   const settings = useChatSettingsQuery(convId ?? undefined).data;
   const loadout = useAtomValue(chatLoadoutAtom);
   return (
-    <nav className="flex flex-col gap-2 px-3 pt-3 group-data-[collapsible=icon]:px-1">
+    <nav
+      data-tour="chat-sidebar-controls"
+      className="flex flex-col gap-2 px-3 pt-3 group-data-[collapsible=icon]:px-1"
+    >
       <ComposerAgentToggle />
       <div className="flex flex-col gap-2 group-data-[collapsible=icon]:hidden">
         {agent && (
