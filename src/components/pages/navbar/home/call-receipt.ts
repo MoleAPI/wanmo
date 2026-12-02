@@ -102,6 +102,14 @@ export type ReceiptRow = {
 
 const PER_MILLION = 1_000_000;
 
+type ReceiptRates = {
+  input: number;
+  output: number;
+  officialInput?: number;
+  officialOutput?: number;
+};
+const receiptRates = new WeakMap<ReceiptRow, ReceiptRates>();
+
 // Float noise off (0.30000000000000004 -> 0.3) before anything is summed.
 const usd = (n: number) => Number(n.toFixed(8));
 
@@ -149,7 +157,7 @@ export function priceReceiptRow(
     if (list > paid) official = list;
   }
 
-  return {
+  const row: ReceiptRow = {
     id: `${client.name}:${model.model_name}`,
     client: client.name,
     modelName: model.model_name,
@@ -159,6 +167,17 @@ export function priceReceiptRow(
     paid,
     official,
   };
+  receiptRates.set(row, {
+    input: price.input,
+    output: price.output,
+    ...(official !== null && cmp
+      ? {
+          officialInput: cmp.rates.input,
+          officialOutput: cmp.rates.output,
+        }
+      : {}),
+  });
+  return row;
 }
 
 /** Whether `client`'s call on `model` prints a struck official price: a
@@ -234,10 +253,39 @@ export function receiptWindow(
   const n = pool.length;
   if (n === 0) return [];
   const from = ((start % n) + n) % n;
-  return Array.from(
-    { length: Math.min(size, n) },
-    (_, i) => pool[(from + i) % n] as ReceiptRow,
-  );
+  return Array.from({ length: Math.min(size, n) }, (_, i) => {
+    const baseRow = pool[(from + i) % n] as ReceiptRow;
+    const slot = start + i;
+    if (slot >= 0) return baseRow;
+
+    let hash = slot | 0;
+    for (let j = 0; j < baseRow.id.length; j++) {
+      hash = Math.imul(hash ^ baseRow.id.charCodeAt(j), 16777619);
+    }
+    hash = Math.imul(hash ^ (hash >>> 16), 2246822507);
+    hash ^= hash >>> 13;
+    const scale = 0.85 + ((hash >>> 0) / 0xffffffff) * 0.3;
+    const input = Math.max(1, Math.round(baseRow.input * scale));
+    const output = Math.max(1, Math.round(baseRow.output * scale));
+    const rates = receiptRates.get(baseRow);
+    const ratio = (input + output) / (baseRow.input + baseRow.output);
+    const paid = usd(
+      rates
+        ? (input * rates.input + output * rates.output) / PER_MILLION
+        : baseRow.paid * ratio,
+    );
+    const official =
+      baseRow.official === null
+        ? null
+        : usd(
+            rates?.officialInput !== undefined &&
+              rates.officialOutput !== undefined
+              ? (input * rates.officialInput + output * rates.officialOutput) /
+                  PER_MILLION
+              : baseRow.official * ratio,
+          );
+    return { ...baseRow, input, output, paid, official };
+  });
 }
 
 export type ReceiptSummary = {

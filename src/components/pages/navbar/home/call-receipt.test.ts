@@ -546,3 +546,73 @@ describe("Sprint 2b receipt copy: 18 locales, short and symbolic", () => {
     }
   });
 });
+
+describe("receipt numeric print positions", () => {
+  const pool = buildReceiptPool(CATALOG);
+  const roundUsd = (n: number) => Number(n.toFixed(8));
+
+  test("the initial window retains the exact original rows", () => {
+    const initial = receiptWindow(pool, 0);
+    expect(initial).toEqual(pool.slice(0, RECEIPT_VISIBLE));
+    initial.forEach((row, i) => expect(row).toBe(pool[i]!));
+  });
+
+  test("negative positions vary deterministically and retain real rates", () => {
+    for (let slot = -1; slot >= -pool.length * 3; slot--) {
+      const row = receiptWindow(pool, slot)[0]!;
+      const base = pool[((slot % pool.length) + pool.length) % pool.length]!;
+      const previous = receiptWindow(pool, slot - pool.length)[0]!;
+      expect(receiptWindow(pool, slot)[0]).toEqual(row);
+      expect(row.id).toBe(base.id);
+      expect([row.input, row.output]).not.toEqual([base.input, base.output]);
+      expect([row.input, row.output]).not.toEqual([
+        previous.input,
+        previous.output,
+      ]);
+      for (const key of ["input", "output"] as const) {
+        expect(row[key]).toBeGreaterThanOrEqual(Math.round(base[key] * 0.85));
+        expect(row[key]).toBeLessThanOrEqual(Math.round(base[key] * 1.15));
+      }
+      const source = CATALOG.find((m) => m.model_name === row.modelName)!;
+      const rates = source.public_price!.rates;
+      expect(row.paid).toBe(
+        roundUsd(
+          (row.input * rates.input! + row.output * rates.output!) / 1_000_000,
+        ),
+      );
+      if (base.official !== null) {
+        const official = source.public_price!.comparison!.rates;
+        expect(row.official).toBe(
+          roundUsd(
+            (row.input * official.input! + row.output * official.output!) /
+              1_000_000,
+          ),
+        );
+        expect(row.official!).toBeGreaterThan(row.paid);
+      } else {
+        expect(row.official).toBeNull();
+      }
+    }
+  });
+
+  test("moving paper preserves every existing row including the outgoing row", () => {
+    for (let start = -1; start >= -pool.length * 2; start--) {
+      const previous = receiptWindow(pool, start + 1);
+      const next = receiptWindow(pool, start);
+      expect(next.slice(1)).toEqual(previous.slice(0, 3));
+      expect(
+        receiptWindow(pool, start, RECEIPT_VISIBLE + 1)[RECEIPT_VISIBLE],
+      ).toEqual(previous[RECEIPT_VISIBLE - 1]);
+    }
+  });
+
+  test("rows without stored rates scale their known prices proportionally", () => {
+    const base = { ...pool[0]! };
+    const row = receiptWindow([base], -1)[0]!;
+    const ratio = (row.input + row.output) / (base.input + base.output);
+    expect(row.paid).toBe(roundUsd(base.paid * ratio));
+    expect(row.official).toBe(
+      base.official === null ? null : roundUsd(base.official * ratio),
+    );
+  });
+});
