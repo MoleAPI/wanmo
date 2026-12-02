@@ -504,33 +504,49 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     expect(plain(PAGES[1].html)).toContain("社媒短视频");
   });
 
-  test("image cards keep titles and links in the hover layer without prompt paragraphs", () => {
+  test("image cards keep prompt summaries and primary links visible", () => {
     const html = PAGES[0].html;
     const card = /<article[^>]*>.*?<\/article>/s.exec(html)?.[0] ?? "";
-    expect(card.match(/<h3/g)).toHaveLength(1);
+    expect(card.match(/<h3/g)).toBeNull();
     expect(card.match(/<p\b/g)).toBeNull();
     const text = plain(card);
-    expect(text).toContain("Sneaker on white");
+    expect(card).toContain('aria-label="Sneaker on white"');
     expect(text).toContain("gpt-image-2");
-    expect(card).toContain("group-hover:opacity-100");
-    expect(card).toContain("group-focus-within:opacity-100");
-    expect(text).not.toContain(STUDIO_DEMOS[0].prompt.en.slice(0, 20));
+    expect(card).toContain("line-clamp-2");
+    expect(card).not.toContain("group-hover:opacity-100");
+    expect(text).toContain(STUDIO_DEMOS[0].prompt.en.slice(0, 20));
+    expect(card).toContain("max-h-52");
+    expect(card).not.toContain("data-price");
   });
 
   test("prices are the live catalog's, with their unit", () => {
-    const image = plain(PAGES[0].html);
+    const prices = (locale: StudioLocale) =>
+      plain(
+        render(
+          <>
+            {[GPT_IMAGE, GEMINI_TOKENS, VEO_FAST].map((entry) => (
+              <LivePrice key={entry.model_name} modelId={entry.model_name} />
+            ))}
+          </>,
+          stateOf(CATALOG),
+          locale,
+        ),
+      );
+    const image = prices("en");
     expect(image).toContain("$0.04 / image");
     expect(image).toContain("$2.00 in / $12.00 out / 1M tokens");
-    const video = plain(PAGES[2].html);
+    const video = prices("en");
     // Listed as the model page prints it, never multiplied by the seconds.
     expect(video).toContain("$0.40 / second");
     expect(video).not.toMatch(/\$3\.20|\$2\.40/);
-    const zhImage = plain(PAGES[1].html);
+    const zhImage = prices("zh-CN");
     expect(zhImage).toContain("$0.04 ／ 张");
   });
 
   test("an unlisted or unpriced model gets words, never $0", () => {
-    const text = plain(PAGES[0].html);
+    const text = plain(
+      render(<LivePrice modelId="unlisted-image" />, stateOf(CATALOG), "en"),
+    );
     expect(text).toContain("Not in the catalog now");
     expect(
       plain(
@@ -546,9 +562,7 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
       const prices = [
         ...page.html.matchAll(/data-price="(\w+)"[^>]*>([^<]*)</g),
       ];
-      expect(prices.length).toBeGreaterThanOrEqual(
-        demosFor(page.mediaType).length,
-      );
+      expect(prices.length).toBeGreaterThan(0);
       for (const [, state, label] of prices)
         if (state === "pending") expect(label).not.toContain("$");
     }
@@ -1122,7 +1136,7 @@ describe("SEO: metadata, JSON-LD, registry", () => {
 });
 
 describe("workspace template safety", () => {
-  test("small galleries cap at three columns while twenty images keep four", () => {
+  test("gallery density stays consistent for image and video templates", () => {
     for (const workspace of [false, true]) {
       const gallery = (mediaType: StudioMediaType) =>
         render(
@@ -1139,9 +1153,16 @@ describe("workspace template safety", () => {
       const image = gallery("image");
       const grid = (html: string) =>
         /<ul class="([^"]+)"/.exec(html)?.[1] ?? "";
-      expect(grid(video)).toContain("columns-3");
-      expect(grid(video)).not.toContain("columns-4");
-      expect(grid(image)).toContain("columns-4");
+      expect(grid(video)).toBe(grid(image));
+      expect(grid(video)).toContain(
+        workspace ? "@lg/canvas:columns-3" : "sm:columns-3",
+      );
+      expect(grid(video)).toContain(
+        workspace ? "@2xl/canvas:columns-4" : "lg:columns-4",
+      );
+      expect(grid(video)).toContain(
+        workspace ? "@6xl/canvas:columns-5" : "xl:columns-5",
+      );
       expect(video).toContain("[scrollbar-width:none]");
       expect(video).toContain("[&amp;::-webkit-scrollbar]:hidden");
     }
@@ -1166,9 +1187,62 @@ describe("workspace template safety", () => {
       .find((part) => part.includes("gemini-3.1-flash-lite-image"))!;
     expect(unavailable).toMatch(/<button[^>]*disabled/);
     expect(unavailable).toContain('title="Not in the catalog now"');
-    expect(unavailable).toContain("Copy prompt");
+    expect(unavailable).not.toContain("Copy prompt");
+    expect(unavailable).toContain("line-clamp-2");
+    expect(unavailable).not.toContain("group-hover:visible");
     expect(unavailable).toContain('aria-haspopup="dialog"');
     expect(html).not.toContain("veo-");
+  });
+  test("failed posters remove their entire list item in both gallery views", () => {
+    const result = Bun.spawnSync(
+      [
+        process.execPath,
+        "--eval",
+        `
+      import { mock } from "bun:test";
+      import { strict as assert } from "node:assert";
+      import React, { act } from "react";
+      import { createRoot } from "react-dom/client";
+      import { parseHTML } from "linkedom";
+      const { window } = parseHTML("<html><body><div id='root'></div></body></html>");
+      Object.assign(globalThis, { window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true });
+      mock.module("next-intl", () => ({ useTranslations: () => key => key }));
+      mock.module("@/i18n/navigation", () => ({ Link: ({prefetch, ...props}) => React.createElement("a", props) }));
+      mock.module("@/components/elements/brand/vendor-icon", () => ({ VendorIcon: () => null }));
+      mock.module("./src/components/pages/navbar/studio/studio-shared", () => ({
+        useStudioCatalog: () => ({models: []}), LivePrice: () => null, ParamPills: () => null,
+      }));
+      mock.module("@/components/ui/dialog", () => ({
+        Dialog: ({children}) => children,
+        DialogTrigger: props => React.createElement("button", props),
+        DialogContent: () => null, DialogTitle: () => null,
+      }));
+      const { DemoGallery } = await import("./src/components/pages/navbar/studio/demo-gallery");
+      for (const promptView of [false, true]) {
+        const root = createRoot(document.getElementById("root"));
+        await act(async () => root.render(React.createElement(DemoGallery, {mediaType: "image", locale: "en", workspace: true})));
+        if (promptView) {
+          const toggle = [...document.querySelectorAll("button")].find(button => button.textContent === "STUDIO.COMMON.PROMPT");
+          await act(async () => toggle.click());
+          assert.ok(document.querySelector("article").className.includes("flex items-start"));
+        }
+        const poster = document.querySelector("article img");
+        const item = poster.closest("li");
+        const id = item.querySelector("article").getAttribute("data-demo-id");
+        const count = document.querySelectorAll("ul > li").length;
+        assert.ok(count > 1);
+        await act(async () => poster.dispatchEvent(new window.Event("error")));
+        assert.equal(item.isConnected, false);
+        assert.equal(document.querySelector('[data-demo-id="' + id + '"]'), null);
+        assert.equal(document.querySelectorAll("ul > li").length, count - 1);
+        await act(async () => root.unmount());
+      }
+      `,
+      ],
+      { cwd: process.cwd(), env: process.env },
+    );
+    expect(result.stderr.toString()).toBe("");
+    expect(result.exitCode).toBe(0);
   });
   test("video templates only and no duplicate shell controls in a split", () => {
     const html = render(

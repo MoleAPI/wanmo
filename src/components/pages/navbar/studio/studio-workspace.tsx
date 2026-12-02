@@ -265,7 +265,7 @@ export function StudioWorkspace(props: {
   const [canvas, setCanvas] = useState<"inspiration" | "results" | "history">(
     "inspiration",
   );
-  const [columns, setColumns] = useState<1 | 2 | 4>(2);
+  const [columns, setColumns] = useState<1 | 2 | 4>(4);
   const [favorites, setFavorites] = useState<StudioFavorite[]>([]);
   const [history, setHistory] = useState<StudioHistoryEntry[]>([]);
   useEffect(() => {
