@@ -1,4 +1,6 @@
 "use client";
+
+import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
 import { StudioLightbox, type StudioPreview } from "./studio-lightbox";
 import { StudioSize } from "./studio-size";
 import { StudioMask } from "./studio-mask";
@@ -1073,6 +1075,7 @@ export function StudioWorkspace(props: {
           : "flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden px-3 sm:px-5",
       )}
     >
+      <FirstUseGuide surfaceId={`studio-${activeTab}`} />
       {navigation && <ReturnToChat {...navigation} />}
       <StudioLightbox
         preview={preview?.scope === scope ? preview : null}

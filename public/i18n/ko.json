@@ -8729,5 +8729,18 @@
         "KEYWORDS": "MCP, Wanmo"
       }
     }
+  },
+  "ONBOARDING": {
+    "MODEL": "모델 선택",
+    "PROMPT": "프롬프트 작성",
+    "SEND": "메시지 전송",
+    "REFERENCE": "참고 이미지 추가",
+    "PREVIEW": "결과 확인",
+    "FILTER": "모델 필터링",
+    "COMPARE": "요금 비교",
+    "TOPUP": "금액 선택",
+    "PLAN": "요금제 확인",
+    "DOCS": "가이드 읽기",
+    "GOT_IT": "확인"
   }
 }

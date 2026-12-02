@@ -8729,5 +8729,18 @@
         "KEYWORDS": "MCP, Wanmo"
       }
     }
+  },
+  "ONBOARDING": {
+    "MODEL": "Chọn mô hình",
+    "PROMPT": "Viết lời nhắc",
+    "SEND": "Gửi tin nhắn",
+    "REFERENCE": "Thêm ảnh tham khảo",
+    "PREVIEW": "Xem kết quả",
+    "FILTER": "Lọc mô hình",
+    "COMPARE": "So sánh giá",
+    "TOPUP": "Chọn số tiền",
+    "PLAN": "Xem gói dịch vụ",
+    "DOCS": "Đọc hướng dẫn",
+    "GOT_IT": "Đã hiểu"
   }
 }

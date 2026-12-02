@@ -8729,5 +8729,18 @@
         "KEYWORDS": "MCP, Wanmo"
       }
     }
+  },
+  "ONBOARDING": {
+    "MODEL": "Model seçin",
+    "PROMPT": "İstem yazın",
+    "SEND": "Mesaj gönderin",
+    "REFERENCE": "Referans görsel ekleyin",
+    "PREVIEW": "Sonuçları inceleyin",
+    "FILTER": "Modelleri filtreleyin",
+    "COMPARE": "Fiyatları karşılaştırın",
+    "TOPUP": "Tutar seçin",
+    "PLAN": "Planları inceleyin",
+    "DOCS": "Kılavuzu okuyun",
+    "GOT_IT": "Anladım"
   }
 }

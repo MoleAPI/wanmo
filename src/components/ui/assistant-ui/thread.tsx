@@ -1,5 +1,7 @@
 "use client";
 
+import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
+
 import { ToolApprovalCards } from "@/components/pages/sidebar/chat/agent/tool-approval-cards";
 import { AgentToolsUnsupportedBanner } from "@/components/pages/sidebar/chat/agent/agent-toggle";
 import type { ChatUIMessage, CssVars } from "@/lib/types";
@@ -288,6 +290,7 @@ export const Thread: FC = () => {
         scrollToBottomOnRunStart={autoScrollStream}
         className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-hidden overflow-y-auto scroll-smooth px-4"
       >
+        <FirstUseGuide surfaceId="chat" />
         <AuiIf condition={(s) => s.thread.isEmpty}>
           <ThreadWelcomeGate />
         </AuiIf>

@@ -8729,5 +8729,18 @@
         "KEYWORDS": "MCP, Wanmo"
       }
     }
+  },
+  "ONBOARDING": {
+    "MODEL": "Wybierz model",
+    "PROMPT": "Napisz polecenie",
+    "SEND": "Wyślij wiadomość",
+    "REFERENCE": "Dodaj obrazy wzorcowe",
+    "PREVIEW": "Sprawdź wyniki",
+    "FILTER": "Filtruj modele",
+    "COMPARE": "Porównaj ceny",
+    "TOPUP": "Wybierz kwotę",
+    "PLAN": "Sprawdź plany",
+    "DOCS": "Przeczytaj poradnik",
+    "GOT_IT": "Rozumiem"
   }
 }

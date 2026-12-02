@@ -8729,5 +8729,18 @@
         "KEYWORDS": "MCP, Wanmo"
       }
     }
+  },
+  "ONBOARDING": {
+    "MODEL": "選擇模型",
+    "PROMPT": "填寫提示詞",
+    "SEND": "傳送訊息",
+    "REFERENCE": "加入參考圖",
+    "PREVIEW": "查看結果",
+    "FILTER": "篩選模型",
+    "COMPARE": "比較費用",
+    "TOPUP": "選擇金額",
+    "PLAN": "查看方案",
+    "DOCS": "閱讀指南",
+    "GOT_IT": "知道了"
   }
 }

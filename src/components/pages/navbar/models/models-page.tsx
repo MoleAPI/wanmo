@@ -1,5 +1,7 @@
 "use client";
 
+import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
+
 import { DataTable } from "@/components/elements/table/data-table";
 import {
   SidebarInset,
@@ -122,6 +124,7 @@ export function ModelsPage() {
         <ModelsFilterSidebar models={m.models} />
 
         <SidebarInset className="@container max-h-none! min-w-0 overflow-visible bg-transparent px-4 md:px-6">
+          <FirstUseGuide surfaceId="models" />
           <ModelsToolbar
             showReset={showReset}
             activeFilterCount={activeFilterCount}

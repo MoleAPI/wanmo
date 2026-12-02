@@ -8729,5 +8729,18 @@
         "KEYWORDS": "MCP, Wanmo"
       }
     }
+  },
+  "ONBOARDING": {
+    "MODEL": "Pilih model",
+    "PROMPT": "Tulis instruksi",
+    "SEND": "Kirim pesan",
+    "REFERENCE": "Tambahkan referensi",
+    "PREVIEW": "Lihat hasil",
+    "FILTER": "Filter model",
+    "COMPARE": "Bandingkan harga",
+    "TOPUP": "Pilih jumlah",
+    "PLAN": "Lihat paket",
+    "DOCS": "Baca panduan",
+    "GOT_IT": "Mengerti"
   }
 }

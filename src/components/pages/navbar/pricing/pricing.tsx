@@ -1,5 +1,7 @@
 "use client";
 
+import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
+
 import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
 import { TopUpAmountPicker } from "@/components/elements/billing/topup-amount-picker";
 import { LantuPaymentDialog } from "@/components/pages/sidebar/billing/lantu-payment-dialog";
@@ -277,6 +279,7 @@ export function Pricing() {
           </p>
         </header>
 
+        <FirstUseGuide surfaceId="pricing" />
         {topUpBlock}
         {hasPlans && (
           <>
