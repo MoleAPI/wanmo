@@ -38,6 +38,10 @@ export async function AccountAndBillingContent() {
         />
         <p>{k("P_TOPUP_2")}</p>
       </DocSection>
+      <DocSection id="partner-payments" title={k("H_PARTNER_PAYMENTS")}>
+        <p>{k("P_PARTNER_PAYMENTS")}</p>
+        <p>{k("P_PARTNER_INVOICE")}</p>
+      </DocSection>
       <DocSection id="earn" title={k("H_EARN")}>
         {env.discordRewardsEnabled && (
           <p>

@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Elles ne touchent jamais au modèle que vous avez choisi et ne débitent jamais votre solde. Les trois s'exécutent en parallèle, donc un modèle gratuit lent ne peut pas retarder votre réponse.",
       "H_NEXT": "Et ensuite",
       "P_NEXT_1": "Importez une carte de personnage, créez un persona, puis lisez Préréglages pour voir comment le prompt est assemblé. Lorebooks et Macros couvrent les systèmes plus profonds.",
-      "P_NEXT_2": "ouvre la recherche dans toutes les pages de documentation."
+      "P_NEXT_2": "ouvre la recherche dans toutes les pages de documentation.",
+      "H_WORKSPACE": "Espace de travail unifié",
+      "P_WORKSPACE": "Passez entre Discussion, Image, Vidéo et Texte dans la barre supérieure. Sur ordinateur, le studio replie la barre latérale et le retour à la discussion la déplie. Votre choix manuel reste valable dans la même vue. La vue partagée affiche la discussion et le studio côte à côte.",
+      "H_AGENT": "Mode agent et barre latérale",
+      "P_AGENT": "Le mode agent utilise des outils. Si le modèle ne les prend pas en charge, un avis refermable au-dessus du champ de saisie propose un modèle recommandé. Il réapparaît si nécessaire après un changement de modèle ou une réactivation du mode. Rôles et Assistants, ou Outils et extensions, précèdent Nouvelle discussion ou Nouvelle tâche, puis la recherche.",
+      "H_TEXT_STUDIO": "Studio de texte",
+      "P_TEXT_STUDIO": "Modifiez un modèle de consigne, choisissez un modèle et lancez-le. Les résultats terminés sont enregistrés dans l’historique local de ce navigateur et peuvent être copiés ou réutilisés.",
+      "H_FIRST_USE": "Guides de première utilisation",
+      "P_FIRST_USE": "Discussion, Image, Vidéo, Texte, Modèles et Tarifs disposent chacun d’un guide court avec un lien vers la documentation. Compris ou le bouton de fermeture masque ce guide. Ce choix est enregistré séparément pour chaque vue dans ce navigateur."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Éditeur de personnage avec les champs nom, description, personnalité, scénario et premier message",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "Génération d'images dans le chat de {appName}",
-        "DESCRIPTION": "Illustrez chaque scène dans le chat {appName} après la réponse : modèle d'image au choix ou gratuit, images de référence, modèles de style et aperçu des prompts.",
+        "TITLE": "Création d’images et de vidéos",
+        "DESCRIPTION": "Choisissez Image ou Vidéo dans l’espace unifié, puis un modèle. Selon le modèle, vous pouvez créer une image depuis du texte ou une image, retoucher une zone avec un masque, ou créer une vidéo depuis du texte ou une image.",
         "KEYWORDS": "génération d'images, illustration de scène, images de référence, gabarit de style, images inlay"
       },
-      "TITLE": "Images",
-      "SUBTITLE": "Des illustrations générées à partir de la scène, dans le chat.",
+      "TITLE": "Création d’images et de vidéos",
+      "SUBTITLE": "Créez avec les modèles de plusieurs fournisseurs.",
       "H_ENABLE": "Activation",
       "P_ENABLE_1": "Activez la génération d'images par conversation dans le tiroir de paramètres, ou comme valeur par défaut d'un préréglage. Les réponses peuvent alors produire automatiquement une illustration de la scène.",
       "H_FLOW": "Fonctionnement",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "Un espace réservé marque l'emplacement pendant la génération. Si la génération échoue, le chat continue sans l'image.",
       "H_MODELS": "Choix du modèle",
       "P_MODELS_1": "Choisissez n'importe quel modèle d'image du catalogue, ou laissez le moteur en choisir un gratuit. Le rédacteur de prompt utilise votre modèle utilitaire. Les modèles d'image de fournisseurs personnalisés vont directement à votre point de terminaison.",
-      "H_REFS": "Images de référence",
+      "H_REFS": "Références multiples et retouche locale",
       "P_REFS_1": "Téléversez des images de référence dans le tiroir de paramètres pour garder des visages, des tenues ou des styles cohérents. L'avatar du personnage principal peut être inclus automatiquement.",
       "P_REFS_2": "Jusqu'à six références accompagnent chaque requête, dans la limite de ce que le modèle d'image accepte.",
       "H_STYLES": "Gabarits de style",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Toute image générée peut être regénérée depuis son menu superposé. Le nouveau rendu remplace l'ancien au même endroit.",
       "H_INLAYS": "Médias en ligne",
       "P_INLAYS_1": "Les images vivent dans les messages sous forme de jetons",
-      "P_INLAYS_2": "rendus depuis le stockage local. Les conversations exportées embarquent les octets : les images survivent au voyage."
+      "P_INLAYS_2": "rendus depuis le stockage local. Les conversations exportées embarquent les octets : les images survivent au voyage.",
+      "H_WORKSPACE": "Studio d’images et de vidéos",
+      "P_WORKSPACE": "Choisissez Image ou Vidéo dans l’espace unifié, puis un modèle. Selon le modèle, vous pouvez créer une image depuis du texte ou une image, retoucher une zone avec un masque, ou créer une vidéo depuis du texte ou une image.",
+      "P_REFERENCES": "Ajoutez plusieurs images de référence pour la composition, le sujet ou le style. Le modèle définit le nombre et les types acceptés. Pour une retouche locale, peignez un masque sur la zone à modifier.",
+      "H_SIZE": "Résolution, proportions et pixels",
+      "P_SIZE": "Choisissez la résolution, les proportions ou des dimensions personnalisées si le modèle le permet. Certains modèles exigent des pas fixes. Vérifiez l’indication d’ajustement des pixels avant l’envoi : les dimensions ajustées seront utilisées.",
+      "H_OPTIMIZE": "Optimisation des consignes par IA",
+      "P_OPTIMIZE": "Affinez une direction choisie ou générez de nouvelles idées. Si le modèle d’analyse accepte les images, l’analyse multimodale des références peut guider la consigne. Vérifiez et modifiez le résultat avant la génération.",
+      "H_RESULTS": "Génération parallèle et grand aperçu",
+      "P_RESULTS": "Générez plusieurs images en parallèle pour comparer les résultats. Ouvrez une image dans le grand aperçu, puis réutilisez sa consigne et ses références pour l’optimiser ou la générer à nouveau.",
+      "P_COST": "Le studio estime le coût selon le modèle et les paramètres, avec des prix par image ou par seconde si disponibles. Cette estimation est indicative. La facturation réelle suit l’unité du modèle et l’usage terminé."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Formulaire de fournisseur personnalisé avec nom, URL du point de terminaison, clé API, format et la liste des modèles",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Un modèle :free n'est routé que vers des fournisseurs gratuits et n'utilise jamais votre solde. Le même nom sans le suffixe est la version payante : sans plafond, facturée au jeton. Basculer revient à changer une chaîne.",
       "P_FREE_VS_PAID_3": "Les modèles gratuits ont deux limites : le plafond propre au fournisseur et notre plafond par utilisateur et par modèle. Attendez-vous à des 429 aux heures de pointe. Utilisez un modèle payant quand vous avez besoin de fiabilité.",
       "H_PRICING": "Comment fonctionne la tarification",
-      "P_PRICING_1": "La plupart des modèles facturent au jeton, entrée et sortie tarifées séparément. Image et vidéo facturent en général un forfait par appel. Le prix de la page du modèle est celui que vous payez.",
+      "P_PRICING_1": "Les modèles de texte facturent séparément les jetons d’entrée et de sortie. Les modèles d’image et de vidéo utilisent l’unité indiquée, par image, seconde ou requête. La fiche du modèle affiche le tarif applicable ; les estimations du studio sont indicatives.",
       "P_PRICING_2": "<a>La page Tarifs</a> liste les options de rechargement. Les pages de modèle affichent les prix par jeton en direct.",
       "H_PROMPT_CACHE": "Mise en cache des prompts",
       "P_PROMPT_CACHE_1": "Sur les modèles qui le prennent en charge, les préfixes de prompt répétés sont facturés à un tarif de cache réduit. Écrire une entrée de cache coûte environ 1,25x un jeton d'entrée normal.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Pour être prévenu dès son retour, surveillez-le dans",
       "P_FREE_LIMITS_LINK": "Les plafonds exacts, les en-têtes et les conseils de retry sont documentés dans",
       "ALT_CATALOG": "Catalogue de modèles avec prix et badges de remise",
-      "P_AVAILABILITY_PIN": "Les clés qui épinglent des groupes de fournisseurs ne basculent qu'au sein de leurs groupes épinglés, voir"
+      "P_AVAILABILITY_PIN": "Les clés qui épinglent des groupes de fournisseurs ne basculent qu'au sein de leurs groupes épinglés, voir",
+      "H_PLANS": "Abonnements et attente des modèles gratuits",
+      "P_PLANS": "Les abonnements peuvent réduire l’attente des modèles gratuits. La réduction dépend de l’offre ; à 100%, cette attente est supprimée. Les limites de capacité des fournisseurs et les autres limites de débit restent applicables. Consultez les conditions actuelles sur la page Tarifs."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Votre compte détient un solde prépayé en USD. Les requêtes payantes le débitent. Les modèles :free, non.",
       "P_BALANCE_2": "Le tableau de bord affiche le solde et l'usage. La page de facturation gère les rechargements.",
       "H_TOPUP": "Recharger",
-      "P_TOPUP_1": "Payez par carte (Stripe ou Creem) ou en crypto. Les rechargements sont ponctuels, pas des abonnements. Le solde n'expire pas.",
-      "P_TOPUP_2": "Un minimum s'applique par moyen de paiement, affiché au paiement.",
+      "P_TOPUP_1": "La page Tarifs présente d’abord les recharges à l’usage, puis les abonnements. Choisissez un montant prédéfini jusqu’à $10,000 ou un montant personnalisé dans les limites affichées si le moyen de paiement le permet. Une recharge est un achat unique, sans abonnement. Le solde payé n’expire pas.",
+      "P_TOPUP_2": "Bonus par paliers : 3% pour un achat de $1,000 à moins de $10,000, et 5% pour $10,000. Vérifiez le crédit reçu et le devis final avant de payer.",
       "H_EARN": "Gagner du solde gratuit",
       "P_EARN_1": "Lier Discord, booster, voter, inviter, rester actif et signaler des bugs créditent tous votre solde. Montants et règles figurent dans",
       "P_EARN_2": "Les récompenses créditent le compte lié à votre Discord. Liez-le d'abord.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>La page Journaux</a> liste chaque requête avec le modèle, les comptes de jetons, le coût et l'identifiant de requête. Citez cet identifiant si un montant semble erroné.",
       "P_KEYS_PIN": "Une clé peut aussi épingler des modèles sur des groupes de fournisseurs précis et leurs tarifs, voir",
       "P_EARN_AFFILIATE": "Le programme d'affiliation crédite les commissions sur les recharges des filleuls sur votre solde de compte, jusqu'à 44 $ tous niveaux confondus. Il n'y a jamais de versement en argent.",
-      "ALT_TOPUP": "Options de recharge sur la page Billing"
+      "ALT_TOPUP": "Options de recharge sur la page Billing",
+      "H_PARTNER_PAYMENTS": "Paiements partenaires chinois et factures",
+      "P_PARTNER_PAYMENTS": "Le paiement en chinois propose Alipay via Epay et WeChat Pay via Lantu, selon leur disponibilité. Vous devez choisir lors de la commande si vous souhaitez une facture.",
+      "P_PARTNER_INVOICE": "Une facture entraîne par défaut un supplément de 5%. Il est supprimé pour un compte dont l’entreprise est vérifiée si une commande atteint $1,000. Sans sélection de facture lors de la commande, aucune facture ne peut être émise ensuite."
     },
     "DISCORD_REWARDS": {
       "META": {

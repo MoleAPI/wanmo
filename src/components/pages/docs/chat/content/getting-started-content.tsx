@@ -26,6 +26,18 @@ export async function GettingStartedContent() {
           height={1280}
         />
       </DocSection>
+      <DocSection id="workspace" title={k("H_WORKSPACE")}>
+        <p>{k("P_WORKSPACE")}</p>
+      </DocSection>
+      <DocSection id="agent" title={k("H_AGENT")}>
+        <p>{k("P_AGENT")}</p>
+      </DocSection>
+      <DocSection id="text-studio" title={k("H_TEXT_STUDIO")}>
+        <p>{k("P_TEXT_STUDIO")}</p>
+      </DocSection>
+      <DocSection id="first-use" title={k("H_FIRST_USE")}>
+        <p>{k("P_FIRST_USE")}</p>
+      </DocSection>
       <DocSection id="loadout" title={k("H_LOADOUT")}>
         <p>{k("P_LOADOUT_1")}</p>
         <p>{k("P_LOADOUT_2")}</p>

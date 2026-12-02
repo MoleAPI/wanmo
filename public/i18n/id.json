@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Tugas itu tidak pernah menyentuh model pilihan Anda dan tidak pernah membebani saldo Anda. Ketiganya berjalan bersamaan, jadi model gratis yang lambat tidak bisa menunda balasan Anda.",
       "H_NEXT": "Ke mana selanjutnya",
       "P_NEXT_1": "Impor kartu karakter, buat persona, lalu baca Preset untuk melihat cara prompt dirakit. Lorebook dan Makro membahas sistem yang lebih dalam.",
-      "P_NEXT_2": "membuka pencarian di semua halaman dokumentasi."
+      "P_NEXT_2": "membuka pencarian di semua halaman dokumentasi.",
+      "H_WORKSPACE": "Ruang kerja terpadu",
+      "P_WORKSPACE": "Beralih antara Obrolan, Gambar, Video, dan Teks melalui bilah atas. Di desktop, studio menutup bilah samping dan kembali ke obrolan membukanya. Pilihan manual tetap berlaku dalam tampilan yang sama. Tampilan terbagi memungkinkan obrolan dan studio digunakan berdampingan.",
+      "H_AGENT": "Mode agen dan bilah samping",
+      "P_AGENT": "Mode agen menggunakan alat. Jika model tidak mendukung alat, pemberitahuan yang dapat ditutup muncul di atas kolom pesan dengan tombol beralih ke model yang disarankan. Pemberitahuan muncul lagi bila perlu setelah mengganti model atau mengaktifkan ulang mode. Peran dan Asisten, atau Alat dan ekstensi, diikuti Obrolan baru atau Tugas baru, lalu pencarian obrolan.",
+      "H_TEXT_STUDIO": "Studio teks",
+      "P_TEXT_STUDIO": "Edit templat instruksi bawaan, pilih model, lalu jalankan. Hasil yang selesai disimpan dalam riwayat lokal browser ini dan dapat disalin atau digunakan kembali.",
+      "H_FIRST_USE": "Panduan penggunaan pertama",
+      "P_FIRST_USE": "Obrolan, Gambar, Video, Teks, Model, dan Harga memiliki panduan singkat dengan tautan dokumentasi. Mengerti atau tombol tutup menyembunyikan panduan itu. Pilihan disimpan terpisah untuk setiap tampilan di browser ini."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Editor karakter dengan kolom nama, deskripsi, kepribadian, skenario, dan pesan pertama",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "Pembuatan Gambar dalam Chat {appName}",
-        "DESCRIPTION": "Buat ilustrasi adegan di chat {appName} setelah tiap balasan: pilih model gambar atau yang gratis, tambahkan gambar referensi dan template gaya, pratinjau prompt.",
+        "TITLE": "Pembuatan gambar dan video",
+        "DESCRIPTION": "Pilih tab Gambar atau Video di ruang terpadu, lalu pilih model. Mode yang didukung mencakup teks ke gambar, gambar ke gambar, penyuntingan dengan masker lokal, teks ke video, dan gambar ke video. Fitur bergantung pada model.",
         "KEYWORDS": "pembuatan gambar, ilustrasi adegan, gambar rujukan, templat gaya, gambar inlay"
       },
-      "TITLE": "Gambar",
-      "SUBTITLE": "Ilustrasi yang dihasilkan dari adegan, langsung di obrolan.",
+      "TITLE": "Pembuatan gambar dan video",
+      "SUBTITLE": "Berkreasi dengan model dari berbagai penyedia.",
       "H_ENABLE": "Mengaktifkan",
       "P_ENABLE_1": "Aktifkan pembuatan gambar per percakapan di laci pengaturan, atau sebagai bawaan preset. Balasan kemudian dapat menghasilkan ilustrasi adegan secara otomatis.",
       "H_FLOW": "Cara kerjanya",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "Placeholder menandai tempatnya selama proses pembuatan. Jika gagal, obrolan berlanjut tanpa gambar.",
       "H_MODELS": "Pemilihan model",
       "P_MODELS_1": "Pilih model gambar mana pun dari katalog, atau biarkan mesin memilih yang gratis. Penulis prompt memakai model utilitas Anda. Model gambar dari penyedia kustom langsung menuju endpoint Anda.",
-      "H_REFS": "Gambar rujukan",
+      "H_REFS": "Banyak referensi dan penyuntingan lokal",
       "P_REFS_1": "Unggah gambar rujukan di laci pengaturan agar wajah, busana, atau gaya tetap konsisten. Avatar karakter utama dapat disertakan otomatis.",
       "P_REFS_2": "Hingga enam rujukan ikut tiap permintaan, dibatasi oleh yang diterima model gambar.",
       "H_STYLES": "Templat gaya",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Gambar hasil apa pun dapat dibuat ulang dari menu overlay-nya. Render baru menggantikan yang lama di tempat yang sama.",
       "H_INLAYS": "Media sebaris",
       "P_INLAYS_1": "Gambar hidup di dalam pesan sebagai token",
-      "P_INLAYS_2": "yang dirender dari penyimpanan lokal. Percakapan yang diekspor membawa bita, jadi gambar bertahan dalam perjalanan."
+      "P_INLAYS_2": "yang dirender dari penyimpanan lokal. Percakapan yang diekspor membawa bita, jadi gambar bertahan dalam perjalanan.",
+      "H_WORKSPACE": "Studio gambar dan video",
+      "P_WORKSPACE": "Pilih tab Gambar atau Video di ruang terpadu, lalu pilih model. Mode yang didukung mencakup teks ke gambar, gambar ke gambar, penyuntingan dengan masker lokal, teks ke video, dan gambar ke video. Fitur bergantung pada model.",
+      "P_REFERENCES": "Tambahkan beberapa gambar referensi untuk komposisi, subjek, atau gaya. Model menentukan jumlah dan jenis yang diterima. Untuk menyunting sebagian gambar, lukis masker pada area yang ingin diubah.",
+      "H_SIZE": "Resolusi, rasio, dan piksel",
+      "P_SIZE": "Pilih resolusi, rasio, atau dimensi piksel khusus jika didukung. Sebagian model memerlukan kelipatan ukuran tertentu. Periksa petunjuk penyesuaian piksel sebelum mengirim; permintaan memakai ukuran yang telah disesuaikan.",
+      "H_OPTIMIZE": "Optimasi instruksi dengan AI",
+      "P_OPTIMIZE": "Perbaiki arah yang dipilih atau buat ide baru. Jika model analisis menerima gambar, analisis multimodal referensi dapat membantu instruksi. Tinjau dan edit hasilnya sebelum membuat gambar atau video.",
+      "H_RESULTS": "Pembuatan paralel dan tampilan besar",
+      "P_RESULTS": "Buat beberapa gambar secara paralel untuk membandingkan alternatif. Buka hasil di penampil besar, lalu gunakan kembali instruksi dan referensinya untuk optimasi atau pembuatan berikutnya.",
+      "P_COST": "Studio memperkirakan biaya dari model dan pengaturan, dengan harga per gambar atau detik jika tersedia. Perkiraan hanya sebagai acuan. Biaya sebenarnya mengikuti satuan tagihan model dan penggunaan yang selesai."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Formulir penyedia kustom dengan nama, URL endpoint, kunci API, format, dan daftar model",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Model :free hanya dirutekan ke penyedia gratis dan tidak pernah memakai saldo Anda. Nama yang sama tanpa akhiran itu adalah versi berbayar: tanpa batas, ditagih per token. Berpindah cukup dengan mengubah satu string.",
       "P_FREE_VS_PAID_3": "Model gratis punya dua batas: batas milik penyedianya sendiri, dan batas per pengguna per model dari kami. Harap siap menerima 429 saat jam sibuk. Pakai model berbayar bila Anda butuh keandalan.",
       "H_PRICING": "Cara kerja harga",
-      "P_PRICING_1": "Sebagian besar model ditagih per token, dengan harga masukan dan keluaran terpisah. Gambar dan video biasanya ditagih tetap per panggilan. Harga di halaman model adalah yang Anda bayar.",
+      "P_PRICING_1": "Model teks menagih token masukan dan keluaran secara terpisah. Model gambar dan video memakai unit yang tercantum, misalnya per gambar, detik, atau permintaan. Halaman model menunjukkan harga yang berlaku; perkiraan studio hanya acuan.",
       "P_PRICING_2": "<a>Halaman Pricing</a> mencantumkan pilihan isi ulang. Halaman model menampilkan harga per token secara langsung.",
       "H_PROMPT_CACHE": "Caching prompt",
       "P_PROMPT_CACHE_1": "Pada model yang mendukungnya, awalan prompt yang berulang ditagih dengan tarif cache yang lebih murah. Menulis entri cache berbiaya sekitar 1,25x token masukan biasa.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Agar diberi tahu begitu ia kembali, pantau di",
       "P_FREE_LIMITS_LINK": "Batas pasti, header, dan panduan coba ulang terdokumentasi di",
       "ALT_CATALOG": "Katalog model dengan harga dan lencana diskon",
-      "P_AVAILABILITY_PIN": "Kunci yang menyematkan grup penyedia hanya failover di dalam grup sematannya, lihat"
+      "P_AVAILABILITY_PIN": "Kunci yang menyematkan grup penyedia hanya failover di dalam grup sematannya, lihat",
+      "H_PLANS": "Langganan dan waktu tunggu model gratis",
+      "P_PLANS": "Langganan dapat mengurangi waktu tunggu model gratis. Pengurangan bergantung pada paket; 100% menghapus waktu tunggu tersebut. Batas kapasitas penyedia dan batas laju lainnya tetap berlaku. Periksa ketentuan terbaru di halaman Harga."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Akun Anda menyimpan saldo prabayar dalam USD. Permintaan berbayar memotong saldo itu. Model :free tidak.",
       "P_BALANCE_2": "Dashboard menampilkan saldo dan penggunaan. Halaman Billing menangani isi ulang.",
       "H_TOPUP": "Isi ulang",
-      "P_TOPUP_1": "Bayar dengan kartu (Stripe atau Creem) atau kripto. Isi ulang bersifat sekali bayar, bukan langganan. Saldo tidak kedaluwarsa.",
-      "P_TOPUP_2": "Ada nilai minimum per metode pembayaran, ditampilkan saat checkout.",
+      "P_TOPUP_1": "Halaman Harga menampilkan isi ulang sesuai pemakaian terlebih dahulu, lalu langganan. Pilih nominal hingga $10,000 atau masukkan nominal khusus dalam batas yang ditampilkan jika didukung. Isi ulang adalah pembelian sekali, bukan langganan. Saldo berbayar tidak kedaluwarsa.",
+      "P_TOPUP_2": "Bonus bertingkat: dari $1,000 hingga kurang dari $10,000 mendapat 3%; $10,000 mendapat 5%. Periksa kredit yang diterima dan penawaran akhir sebelum membayar.",
       "H_EARN": "Mendapatkan saldo gratis",
       "P_EARN_1": "Menautkan Discord, boosting, voting, mengundang, tetap aktif, dan melaporkan bug semuanya menambah saldo Anda. Jumlah dan aturannya ada di",
       "P_EARN_2": "Hadiah masuk ke akun yang tertaut dengan Discord Anda. Tautkan terlebih dahulu.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>Halaman Logs</a> mencantumkan setiap permintaan beserta model, jumlah token, biaya, dan id permintaan. Sebutkan id permintaan jika ada tagihan yang tampak keliru.",
       "P_KEYS_PIN": "Kunci juga bisa menyematkan model ke grup penyedia tertentu beserta tarifnya, lihat",
       "P_EARN_AFFILIATE": "Program afiliasi memberikan komisi dari top-up pengguna yang kamu ajak ke saldo akunmu, hingga $44 di semua level. Komisi ini tidak pernah dibayarkan tunai.",
-      "ALT_TOPUP": "Opsi isi ulang di halaman Billing"
+      "ALT_TOPUP": "Opsi isi ulang di halaman Billing",
+      "H_PARTNER_PAYMENTS": "Pembayaran mitra Tiongkok dan faktur",
+      "P_PARTNER_PAYMENTS": "Pembayaran berbahasa Mandarin mendukung Alipay melalui Epay dan WeChat Pay melalui Lantu, sesuai ketersediaan. Tentukan saat memesan apakah Anda memerlukan faktur.",
+      "P_PARTNER_INVOICE": "Faktur dikenai tambahan 5% secara bawaan. Akun dengan perusahaan terverifikasi dibebaskan jika satu pesanan mencapai $1,000. Jika faktur tidak dipilih saat memesan, faktur tidak dapat diterbitkan kemudian."
     },
     "DISCORD_REWARDS": {
       "META": {

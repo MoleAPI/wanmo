@@ -44,6 +44,7 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
         ["free-vs-paid", "H_FREE_VS_PAID"],
         ["discounts", "H_DISCOUNTS"],
         ["pricing", "H_PRICING"],
+        ["plans", "H_PLANS"],
         ["prompt-cache", "H_PROMPT_CACHE"],
         ["availability", "H_AVAILABILITY"],
       ],
@@ -130,6 +131,7 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
       headings: [
         ["balance", "H_BALANCE"],
         ["topup", "H_TOPUP"],
+        ["partner-payments", "H_PARTNER_PAYMENTS"],
         ["earn", "H_EARN"],
         ["keys", "H_KEYS"],
         ["charges", "H_CHARGES"],

@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Chúng không bao giờ đụng tới mô hình bạn đã chọn và không trừ số dư của bạn. Cả ba chạy cùng lúc, nên một mô hình miễn phí chậm cũng không làm trễ câu trả lời của bạn.",
       "H_NEXT": "Đi đâu tiếp theo",
       "P_NEXT_1": "Hãy nhập một thẻ nhân vật, tạo một hồ sơ nhân vật, rồi đọc phần cấu hình dựng sẵn để xem câu lệnh được ghép ra sao. Sổ tri thức và macro nói về những cơ chế sâu hơn.",
-      "P_NEXT_2": "mở tìm kiếm trên mọi trang tài liệu."
+      "P_NEXT_2": "mở tìm kiếm trên mọi trang tài liệu.",
+      "H_WORKSPACE": "Không gian làm việc hợp nhất",
+      "P_WORKSPACE": "Chuyển giữa Trò chuyện, Ảnh, Video và Văn bản trên thanh trên cùng. Trên máy tính, vào xưởng sẽ thu gọn thanh bên và trở lại trò chuyện sẽ mở rộng. Lựa chọn thủ công được giữ trong cùng một giao diện. Chế độ chia màn hình cho phép dùng trò chuyện và xưởng cạnh nhau.",
+      "H_AGENT": "Chế độ tác nhân và thanh bên",
+      "P_AGENT": "Chế độ tác nhân dùng công cụ. Nếu mô hình không hỗ trợ, phía trên ô nhập sẽ có thông báo có thể đóng và nút chuyển sang mô hình được đề xuất. Thông báo xuất hiện lại khi cần sau khi đổi mô hình hoặc bật lại chế độ. Vai trò và Trợ lý, hoặc Công cụ và tiện ích, nằm trên Cuộc trò chuyện mới hoặc Tác vụ mới, rồi đến tìm kiếm.",
+      "H_TEXT_STUDIO": "Xưởng văn bản",
+      "P_TEXT_STUDIO": "Sửa mẫu lời nhắc mặc định, chọn mô hình rồi chạy. Kết quả hoàn tất được lưu trong lịch sử cục bộ của trình duyệt này để sao chép hoặc dùng lại.",
+      "H_FIRST_USE": "Hướng dẫn lần đầu",
+      "P_FIRST_USE": "Trò chuyện, Ảnh, Video, Văn bản, Mô hình và Giá đều có hướng dẫn ngắn cùng liên kết tài liệu. Đã hiểu hoặc nút đóng sẽ ẩn hướng dẫn đó. Lựa chọn được lưu riêng cho từng giao diện trong trình duyệt này."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Trình soạn nhân vật với các trường tên, mô tả, tính cách, bối cảnh và tin nhắn đầu tiên",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "Tạo ảnh trong Chat {appName}",
-        "DESCRIPTION": "Tạo hình minh họa cảnh trong chat {appName} sau mỗi câu trả lời: chọn mô hình ảnh hoặc mô hình miễn phí, thêm ảnh tham chiếu và mẫu phong cách, xem trước prompt.",
+        "TITLE": "Tạo ảnh và video",
+        "DESCRIPTION": "Chọn thẻ Ảnh hoặc Video trong không gian hợp nhất rồi chọn mô hình. Các chế độ hỗ trợ gồm văn bản thành ảnh, ảnh thành ảnh, sửa ảnh bằng mặt nạ cục bộ, văn bản thành video và ảnh thành video. Tính năng tùy thuộc mô hình.",
         "KEYWORDS": "tạo ảnh, minh họa cảnh, ảnh tham chiếu, mẫu phong cách, ảnh inlay"
       },
-      "TITLE": "Ảnh",
-      "SUBTITLE": "Tranh minh họa được tạo từ khung cảnh, ngay trong cuộc trò chuyện.",
+      "TITLE": "Tạo ảnh và video",
+      "SUBTITLE": "Sáng tạo bằng mô hình từ nhiều nhà cung cấp.",
       "H_ENABLE": "Bật",
       "P_ENABLE_1": "Bật tạo ảnh theo từng cuộc trò chuyện trong ngăn cài đặt, hoặc làm giá trị mặc định của cấu hình dựng sẵn. Sau đó các câu trả lời có thể tự tạo tranh minh họa cho cảnh.",
       "H_FLOW": "Cách hoạt động",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "Một chỗ giữ sẽ đánh dấu vị trí trong lúc tạo. Nếu việc tạo thất bại, cuộc trò chuyện vẫn tiếp tục mà không có ảnh.",
       "H_MODELS": "Chọn mô hình",
       "P_MODELS_1": "Chọn bất kỳ mô hình ảnh nào trong danh mục, hoặc để cỗ máy tự chọn một mô hình miễn phí. Phần soạn câu lệnh dùng mô hình tiện ích của bạn. Mô hình ảnh của nhà cung cấp tùy chỉnh đi thẳng tới điểm cuối của bạn.",
-      "H_REFS": "Ảnh tham chiếu",
+      "H_REFS": "Nhiều ảnh tham khảo và sửa cục bộ",
       "P_REFS_1": "Tải ảnh tham chiếu lên trong ngăn cài đặt để giữ khuôn mặt, trang phục hoặc phong cách nhất quán. Ảnh đại diện của nhân vật chính có thể được đưa vào tự động.",
       "P_REFS_2": "Tối đa sáu tham chiếu đi kèm mỗi yêu cầu, giới hạn theo mức mô hình ảnh chấp nhận.",
       "H_STYLES": "Mẫu phong cách",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Bất kỳ ảnh nào đã tạo đều có thể tạo lại từ menu phủ lên nó. Bản kết xuất mới thay thế bản cũ ngay tại chỗ.",
       "H_INLAYS": "Phương tiện nội tuyến",
       "P_INLAYS_1": "Ảnh sống trong tin nhắn dưới dạng token",
-      "P_INLAYS_2": "được kết xuất từ kho lưu cục bộ. Cuộc trò chuyện đã xuất mang theo các byte, nên ảnh sống sót qua chuyến đi."
+      "P_INLAYS_2": "được kết xuất từ kho lưu cục bộ. Cuộc trò chuyện đã xuất mang theo các byte, nên ảnh sống sót qua chuyến đi.",
+      "H_WORKSPACE": "Xưởng ảnh và video",
+      "P_WORKSPACE": "Chọn thẻ Ảnh hoặc Video trong không gian hợp nhất rồi chọn mô hình. Các chế độ hỗ trợ gồm văn bản thành ảnh, ảnh thành ảnh, sửa ảnh bằng mặt nạ cục bộ, văn bản thành video và ảnh thành video. Tính năng tùy thuộc mô hình.",
+      "P_REFERENCES": "Thêm nhiều ảnh tham khảo cho bố cục, chủ thể hoặc phong cách. Mô hình quyết định số lượng và loại ảnh được nhận. Để sửa cục bộ, tô mặt nạ lên vùng muốn thay đổi.",
+      "H_SIZE": "Độ phân giải, tỷ lệ và điểm ảnh",
+      "P_SIZE": "Chọn độ phân giải, tỷ lệ hoặc kích thước điểm ảnh tùy chỉnh nếu được hỗ trợ. Một số mô hình yêu cầu kích thước theo bước cố định. Kiểm tra gợi ý điều chỉnh trước khi gửi; yêu cầu sẽ dùng kích thước đã điều chỉnh.",
+      "H_OPTIMIZE": "Tối ưu lời nhắc bằng AI",
+      "P_OPTIMIZE": "Tối ưu theo hướng đã chọn hoặc tạo ý tưởng mới. Nếu mô hình phân tích nhận ảnh, phân tích đa phương thức của ảnh tham khảo có thể hỗ trợ lời nhắc. Xem và sửa kết quả trước khi tạo.",
+      "H_RESULTS": "Tạo song song và xem ảnh lớn",
+      "P_RESULTS": "Tạo nhiều ảnh song song để so sánh. Mở kết quả trong trình xem ảnh lớn, rồi dùng lại lời nhắc và ảnh tham khảo để tối ưu hoặc tạo tiếp.",
+      "P_COST": "Xưởng ước tính chi phí theo mô hình và thiết lập, hiển thị giá mỗi ảnh hoặc mỗi giây khi có. Ước tính chỉ để tham khảo. Phí thực tế theo đơn vị tính của mô hình và lượng sử dụng đã hoàn tất."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Biểu mẫu nhà cung cấp tùy chỉnh với tên, URL endpoint, khóa API, định dạng và danh sách mô hình",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Một mô hình :free chỉ định tuyến tới các nhà cung cấp miễn phí và không bao giờ dùng số dư của bạn. Cùng tên đó mà không có hậu tố là bản trả phí: không giới hạn, tính tiền theo token. Chuyển đổi chỉ là đổi một chuỗi.",
       "P_FREE_VS_PAID_3": "Các mô hình miễn phí có hai giới hạn: giới hạn của chính nhà cung cấp, và giới hạn theo từng người dùng và từng mô hình của chúng tôi. Hãy chuẩn bị gặp 429 vào giờ cao điểm. Dùng mô hình trả phí khi bạn cần độ tin cậy.",
       "H_PRICING": "Giá hoạt động như thế nào",
-      "P_PRICING_1": "Hầu hết mô hình tính tiền theo token, đầu vào và đầu ra có giá riêng. Hình ảnh và video thường tính phí cố định mỗi lượt gọi. Giá trên trang mô hình là số tiền bạn trả.",
+      "P_PRICING_1": "Mô hình văn bản tính riêng token đầu vào và đầu ra. Ảnh và video dùng đơn vị niêm yết như mỗi ảnh, mỗi giây hoặc mỗi yêu cầu. Trang mô hình hiển thị giá áp dụng; ước tính của xưởng chỉ để tham khảo.",
       "P_PRICING_2": "<a>Trang giá</a> liệt kê các lựa chọn nạp tiền. Trang mô hình hiển thị giá theo token theo thời gian thực.",
       "H_PROMPT_CACHE": "Bộ nhớ đệm prompt",
       "P_PROMPT_CACHE_1": "Trên các mô hình có hỗ trợ, phần đầu câu lệnh lặp lại được tính theo mức giá bộ đệm thấp hơn. Việc ghi một mục vào bộ đệm tốn khoảng 1,25 lần một token đầu vào thông thường.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Để được báo ngay khi nó quay lại, hãy theo dõi nó trong",
       "P_FREE_LIMITS_LINK": "Các mức trần chính xác, header và hướng dẫn thử lại được ghi trong",
       "ALT_CATALOG": "Danh mục mô hình với giá và huy hiệu giảm giá",
-      "P_AVAILABILITY_PIN": "Khóa ghim nhóm nhà cung cấp chỉ chuyển dự phòng trong các nhóm đã ghim, xem"
+      "P_AVAILABILITY_PIN": "Khóa ghim nhóm nhà cung cấp chỉ chuyển dự phòng trong các nhóm đã ghim, xem",
+      "H_PLANS": "Đăng ký và thời gian chờ mô hình miễn phí",
+      "P_PLANS": "Gói đăng ký có thể giảm thời gian chờ của mô hình miễn phí. Mức giảm tùy gói; giảm 100% sẽ bỏ thời gian chờ đó. Giới hạn năng lực của nhà cung cấp và các giới hạn khác vẫn áp dụng. Xem điều khoản hiện hành ở trang giá."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Tài khoản của bạn giữ một số dư USD trả trước. Các yêu cầu trả phí trừ vào đó. Mô hình :free thì không.",
       "P_BALANCE_2": "Bảng điều khiển hiển thị số dư và mức sử dụng. Trang thanh toán lo phần nạp tiền.",
       "H_TOPUP": "Nạp tiền",
-      "P_TOPUP_1": "Thanh toán bằng thẻ (Stripe hoặc Creem) hoặc tiền mã hóa. Việc nạp tiền là một lần, không phải thuê bao. Số dư không hết hạn.",
-      "P_TOPUP_2": "Mỗi phương thức thanh toán có mức tối thiểu riêng, được hiển thị lúc thanh toán.",
+      "P_TOPUP_1": "Trang giá hiển thị nạp tiền theo mức dùng trước, rồi đến gói đăng ký. Chọn mức có sẵn tối đa $10,000 hoặc nhập số tiền tùy chỉnh trong giới hạn nếu phương thức hỗ trợ. Nạp tiền là mua một lần, không phải đăng ký. Số dư đã trả không hết hạn.",
+      "P_TOPUP_2": "Tặng thêm theo bậc: từ $1,000 đến dưới $10,000 được 3%; $10,000 được 5%. Kiểm tra số dư nhận được và báo giá cuối trước khi trả tiền.",
       "H_EARN": "Kiếm số dư miễn phí",
       "P_EARN_1": "Liên kết Discord, boost, bình chọn, mời bạn bè, giữ hoạt động và báo lỗi đều cộng vào số dư của bạn. Mức tiền và quy tắc nằm ở",
       "P_EARN_2": "Phần thưởng được cộng vào tài khoản đã liên kết với Discord của bạn. Hãy liên kết trước.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>Trang nhật ký</a> liệt kê mọi yêu cầu kèm mô hình, số token, chi phí và request id. Hãy nêu request id nếu một khoản trừ có vẻ sai.",
       "P_KEYS_PIN": "Khóa cũng có thể ghim mô hình vào các nhóm nhà cung cấp cụ thể và mức giá của chúng, xem",
       "P_EARN_AFFILIATE": "Chương trình đối tác cộng hoa hồng từ các lần nạp của người được giới thiệu vào số dư tài khoản của bạn, tối đa $44 cho tất cả các cấp. Không bao giờ trả bằng tiền mặt.",
-      "ALT_TOPUP": "Tùy chọn nạp tiền trên trang Billing"
+      "ALT_TOPUP": "Tùy chọn nạp tiền trên trang Billing",
+      "H_PARTNER_PAYMENTS": "Thanh toán đối tác Trung Quốc và hóa đơn",
+      "P_PARTNER_PAYMENTS": "Giao diện thanh toán tiếng Trung hỗ trợ Alipay qua Epay và WeChat Pay qua Lantu tùy tình trạng khả dụng. Phải quyết định có cần hóa đơn ngay khi đặt đơn.",
+      "P_PARTNER_INVOICE": "Yêu cầu hóa đơn mặc định thêm phí 5%. Tài khoản đã xác minh doanh nghiệp được miễn nếu một đơn đạt $1,000. Nếu không chọn hóa đơn khi đặt đơn thì không thể xuất bổ sung sau đó."
     },
     "DISCORD_REWARDS": {
       "META": {

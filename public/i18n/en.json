@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "They never touch your picked model and never bill your balance. All three run at once, so a slow free model cannot delay your reply.",
       "H_NEXT": "Where to go next",
       "P_NEXT_1": "Import a character card, create a persona, then read Presets to see how the prompt is assembled. Lorebooks and Macros cover the deeper systems.",
-      "P_NEXT_2": "opens search across all docs pages."
+      "P_NEXT_2": "opens search across all docs pages.",
+      "H_WORKSPACE": "Unified workspace",
+      "P_WORKSPACE": "Use Chat, Image, Video and Text in the top bar to switch views. On desktop, entering the studio collapses the sidebar; returning to Chat expands it. Your manual sidebar choice stays in effect within the same view. Split view lets you work on a conversation and the studio side by side on desktop.",
+      "H_AGENT": "Agent mode and sidebar",
+      "P_AGENT": "Agent mode enables tool use. If the selected model does not support tools, a dismissible notice above the message input offers a switch to a recommended compatible model. Changing models or turning Agent mode off and on shows the notice again when needed. The sidebar places Roles and Assistants, or Tools and extensions in Agent mode, above New conversation or New task, followed by conversation search.",
+      "H_TEXT_STUDIO": "Text studio",
+      "P_TEXT_STUDIO": "The Text view starts with prompt templates. Edit a template, select a model and run it. Completed results are saved in local history on this browser and can be copied or reused.",
+      "H_FIRST_USE": "First-use guides",
+      "P_FIRST_USE": "Chat, Image, Video, Text, Models and Pricing each show a short guide with a documentation link. Got it and the close button dismiss that guide. Dismissal is saved separately for each view in this browser."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Character editor with fields for name, description, personality, scenario, and first message",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "In-Chat Image Generation in {appName}",
-        "DESCRIPTION": "Generate scene illustrations in {appName} chat after each reply: pick an image model or a free one, add reference images and style templates, preview prompts.",
+        "TITLE": "Image and video creation",
+        "DESCRIPTION": "Use the Image or Video tab in the unified workspace and choose a provider model. Supported modes include text-to-image, image-to-image, image editing with a local mask, text-to-video and image-to-video. Available controls depend on the selected model.",
         "KEYWORDS": "image generation, scene illustration, reference images, style template, inlay images"
       },
-      "TITLE": "Images",
-      "SUBTITLE": "Illustrations generated from the scene, in the chat.",
+      "TITLE": "Image and video creation",
+      "SUBTITLE": "Create with models from multiple providers.",
       "H_ENABLE": "Enabling",
       "P_ENABLE_1": "Turn on image generation per conversation in the settings drawer, or as a preset default. Replies can then produce a scene illustration automatically.",
       "H_FLOW": "How it works",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Any generated image can be regenerated from its overlay menu. The new render replaces the old one in the same spot.",
       "H_INLAYS": "Inline media",
       "P_INLAYS_1": "Images live in messages as",
-      "P_INLAYS_2": "tokens rendering from local storage. Exported conversations carry the bytes, so images survive the trip."
+      "P_INLAYS_2": "tokens rendering from local storage. Exported conversations carry the bytes, so images survive the trip.",
+      "H_WORKSPACE": "Image and video studio",
+      "P_WORKSPACE": "Use the Image or Video tab in the unified workspace and choose a provider model. Supported modes include text-to-image, image-to-image, image editing with a local mask, text-to-video and image-to-video. Available controls depend on the selected model.",
+      "P_REFERENCES": "Add multiple reference images for composition, subject or style. The model determines the number and type of references it accepts. For local edits, paint a mask over the area you want to change.",
+      "H_SIZE": "Resolution and aspect ratio",
+      "P_SIZE": "Choose a resolution, aspect ratio or custom pixel dimensions where supported. Some models require dimensions in fixed increments. Review the pixel adjustment hint before submitting; the request uses the adjusted dimensions.",
+      "H_OPTIMIZE": "AI prompt optimization",
+      "P_OPTIMIZE": "Optimize a chosen direction or generate fresh ideas. Multimodal analysis of reference images can inform the prompt when the analysis model supports image input. Review and edit the optimized prompt before generating.",
+      "H_RESULTS": "Parallel generation and preview",
+      "P_RESULTS": "Generate several images in parallel to compare alternatives. Open a result in the large-image viewer, then reuse its prompt and references for another optimization or generation.",
+      "P_COST": "The workspace estimates costs using the selected model and settings, with per-image or per-second prices where available. Estimates are for reference; actual charges follow the model’s billing unit and completed usage."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Custom provider form with name, endpoint URL, API key, format, and the model list",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "A :free model routes only to free providers and never uses your balance. The same name without the suffix is the paid version: uncapped, billed per token. Switching is a one-string change.",
       "P_FREE_VS_PAID_3": "Free models have two limits: the provider's own cap, and our per-user per-model cap. Expect 429 at peak times. Use a paid model when you need reliability.",
       "H_PRICING": "How pricing works",
-      "P_PRICING_1": "Most models bill per token, input and output priced separately. Image and video usually bill flat per call. The model page price is what you pay.",
+      "P_PRICING_1": "Text models bill input and output tokens separately. Image and video models use their listed units, such as per image, per second or per request. The model page shows the applicable price; workspace cost estimates are for reference.",
       "P_PRICING_2": "<a>The Pricing page</a> lists top-up options. Model pages show live per-token prices.",
       "H_PROMPT_CACHE": "Prompt caching",
       "P_PROMPT_CACHE_1": "On models that support it, repeated prompt prefixes bill at a lower cached rate. Writing a cache entry costs about 1.25x a normal input token.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "To get pinged the moment it comes back, watch it in",
       "P_FREE_LIMITS_LINK": "The exact caps, headers and retry guidance are documented in",
       "ALT_CATALOG": "Model catalog with prices and discount badges",
-      "P_AVAILABILITY_PIN": "Keys that pin provider groups fail over only within their pinned groups, see"
+      "P_AVAILABILITY_PIN": "Keys that pin provider groups fail over only within their pinned groups, see",
+      "H_PLANS": "Subscriptions and free-model waits",
+      "P_PLANS": "Subscription plans may reduce the waiting time for free models. The reduction depends on the plan; a plan with a 100% reduction removes that waiting time. This does not remove provider capacity limits or other rate limits. Check each plan’s current terms on the Pricing page."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Your account holds a prepaid USD balance. Paid requests deduct from it. :free models do not.",
       "P_BALANCE_2": "The Dashboard shows balance and usage. The Billing page handles top-ups.",
       "H_TOPUP": "Topping up",
-      "P_TOPUP_1": "Pay by card (Stripe or Creem) or crypto. Top-ups are one-time, not subscriptions. Balance does not expire.",
-      "P_TOPUP_2": "A minimum applies per payment method, shown at checkout.",
+      "P_TOPUP_1": "The Pricing page shows pay-as-you-go top-ups first, followed by subscription plans. Choose a preset amount up to $10,000 or enter a custom amount within the displayed limits where supported. A top-up is a one-time purchase, not a subscription, and paid balance does not expire.",
+      "P_TOPUP_2": "Tiered bonus credit: amounts from $1,000 up to less than $10,000 receive 3%; $10,000 receives 5%. Review the credited amount and final quote before paying.",
       "H_EARN": "Earning free balance",
       "P_EARN_1": "Linking Discord, boosting, voting, inviting, staying active and reporting bugs all credit your balance. Amounts and rules are in",
       "P_EARN_2": "Rewards credit the account linked to your Discord. Link it first.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>The Logs page</a> lists every request with model, token counts, cost and request id. Quote the request id if a charge looks wrong.",
       "P_KEYS_PIN": "A key can also pin models to specific provider groups and their rates, see",
       "P_EARN_AFFILIATE": "The affiliate program credits commission on referral top-ups to your account balance, up to $44 across all levels. It is never paid out in cash.",
-      "ALT_TOPUP": "Top-up options on the Billing page"
+      "ALT_TOPUP": "Top-up options on the Billing page",
+      "H_PARTNER_PAYMENTS": "Chinese partner payments and invoices",
+      "P_PARTNER_PAYMENTS": "Chinese-language checkout supports partner collection through Alipay (Epay) and WeChat Pay (Lantu), subject to availability. Decide at order time whether you need an invoice.",
+      "P_PARTNER_INVOICE": "Invoices carry a 5% surcharge by default. A business-verified account is exempt when a single order reaches $1,000. If you do not select an invoice when ordering, one cannot be issued later for that order."
     },
     "DISCORD_REWARDS": {
       "META": {

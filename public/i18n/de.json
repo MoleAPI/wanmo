@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Sie rühren das gewählte Modell nie an und belasten nie das Guthaben. Alle drei laufen gleichzeitig, ein langsames kostenloses Modell kann die Antwort also nicht verzögern.",
       "H_NEXT": "Wie es weitergeht",
       "P_NEXT_1": "Eine Charakterkarte importieren, eine Persona anlegen, dann Presets lesen, um den Aufbau des Prompts zu verstehen. Lorebooks und Makros behandeln die tieferen Systeme.",
-      "P_NEXT_2": "öffnet die Suche über alle Doku-Seiten."
+      "P_NEXT_2": "öffnet die Suche über alle Doku-Seiten.",
+      "H_WORKSPACE": "Gemeinsamer Arbeitsbereich",
+      "P_WORKSPACE": "Wechseln Sie oben zwischen Chat, Bild, Video und Text. Am Desktop klappt die Seitenleiste beim Öffnen des Studios ein und bei der Rückkehr zum Chat auf. Manuelle Änderungen bleiben innerhalb derselben Ansicht erhalten. Die geteilte Ansicht zeigt Chat und Studio nebeneinander.",
+      "H_AGENT": "Agentenmodus und Seitenleiste",
+      "P_AGENT": "Der Agentenmodus nutzt Werkzeuge. Unterstützt das Modell diese nicht, erscheint über dem Eingabefeld ein schließbarer Hinweis mit Wechsel zu einem empfohlenen Modell. Nach Modellwechsel oder erneutem Einschalten erscheint er bei Bedarf wieder. Auf Rollen und Assistenten beziehungsweise Werkzeuge und Erweiterungen folgen Neues Gespräch oder Neue Aufgabe und die Gesprächssuche.",
+      "H_TEXT_STUDIO": "Textstudio",
+      "P_TEXT_STUDIO": "Bearbeiten Sie eine der vorgegebenen Promptvorlagen, wählen Sie ein Modell und starten Sie den Lauf. Fertige Ergebnisse werden im lokalen Verlauf dieses Browsers gespeichert und lassen sich kopieren oder wiederverwenden.",
+      "H_FIRST_USE": "Hinweise beim ersten Besuch",
+      "P_FIRST_USE": "Chat, Bild, Video, Text, Modelle und Preise bieten kurze Hinweise mit einem Link zur Dokumentation. Verstanden oder die Schließen-Schaltfläche blendet den jeweiligen Hinweis aus. Dies wird pro Ansicht in diesem Browser gespeichert."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Charakter-Editor mit Feldern für Name, Beschreibung, Persönlichkeit, Szenario und erste Nachricht",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "Bildgenerierung im Chat von {appName}",
-        "DESCRIPTION": "Szenenbilder im {appName}-Chat nach jeder Antwort: Bildmodell oder ein kostenloses wählen, Referenzbilder und Stilvorlagen hinzufügen, Prompts vorab ansehen.",
+        "TITLE": "Bilder und Videos erstellen",
+        "DESCRIPTION": "Wählen Sie im gemeinsamen Arbeitsbereich Bild oder Video und ein Anbietermodell. Je nach Modell stehen Text zu Bild, Bild zu Bild, Bildbearbeitung mit einer lokalen Maske, Text zu Video und Bild zu Video zur Verfügung.",
         "KEYWORDS": "Bildgenerierung, Szenenillustration, Referenzbilder, Stilvorlage, Inlay-Bilder"
       },
-      "TITLE": "Bilder",
-      "SUBTITLE": "Illustrationen, im Chat aus der Szene erzeugt.",
+      "TITLE": "Bilder und Videos erstellen",
+      "SUBTITLE": "Erstellen Sie Inhalte mit Modellen mehrerer Anbieter.",
       "H_ENABLE": "Aktivieren",
       "P_ENABLE_1": "Die Bildgenerierung je Unterhaltung in der Einstellungsleiste oder als Preset-Standard einschalten. Antworten können dann automatisch eine Szenenillustration erzeugen.",
       "H_FLOW": "So funktioniert es",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "Ein Platzhalter markiert die Stelle während der Erzeugung. Schlägt die Erzeugung fehl, läuft der Chat ohne das Bild weiter.",
       "H_MODELS": "Modellwahl",
       "P_MODELS_1": "Ein beliebiges Bildmodell aus dem Katalog wählen oder die Engine ein kostenloses aussuchen lassen. Der Prompt-Schreiber nutzt das Hilfsmodell. Bildmodelle eigener Provider gehen direkt an den eigenen Endpunkt.",
-      "H_REFS": "Referenzbilder",
+      "H_REFS": "Mehrere Referenzbilder und lokale Bearbeitung",
       "P_REFS_1": "Referenzbilder in der Einstellungsleiste hochladen, um Gesichter, Kleidung oder Stile konsistent zu halten. Der Avatar des Hauptcharakters kann automatisch einbezogen werden.",
       "P_REFS_2": "Bis zu sechs Referenzen reisen pro Anfrage mit, begrenzt durch das, was das Bildmodell akzeptiert.",
       "H_STYLES": "Stilvorlagen",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Jedes erzeugte Bild lässt sich über sein Overlay-Menü neu erzeugen. Das neue Ergebnis ersetzt das alte an derselben Stelle.",
       "H_INLAYS": "Inline-Medien",
       "P_INLAYS_1": "Bilder leben in Nachrichten als",
-      "P_INLAYS_2": "Tokens, die aus dem lokalen Speicher rendern. Exportierte Gespräche tragen die Bytes, Bilder überstehen die Reise also."
+      "P_INLAYS_2": "Tokens, die aus dem lokalen Speicher rendern. Exportierte Gespräche tragen die Bytes, Bilder überstehen die Reise also.",
+      "H_WORKSPACE": "Bild- und Videostudio",
+      "P_WORKSPACE": "Wählen Sie im gemeinsamen Arbeitsbereich Bild oder Video und ein Anbietermodell. Je nach Modell stehen Text zu Bild, Bild zu Bild, Bildbearbeitung mit einer lokalen Maske, Text zu Video und Bild zu Video zur Verfügung.",
+      "P_REFERENCES": "Fügen Sie mehrere Referenzbilder für Bildaufbau, Motiv oder Stil hinzu. Anzahl und Art richten sich nach dem Modell. Für lokale Änderungen markieren Sie den gewünschten Bereich mit einer Maske.",
+      "H_SIZE": "Auflösung, Seitenverhältnis und Pixel",
+      "P_SIZE": "Wählen Sie je nach Modell Auflösung, Seitenverhältnis oder eigene Pixelmaße. Manche Modelle verlangen feste Schrittweiten. Prüfen Sie den Hinweis zur Pixelanpassung vor dem Absenden; verwendet werden die angepassten Maße.",
+      "H_OPTIMIZE": "Prompts mit KI optimieren",
+      "P_OPTIMIZE": "Verbessern Sie eine gewählte Richtung oder erzeugen Sie neue Ideen. Unterstützt das Analysemodell Bildeingaben, kann die multimodale Analyse der Referenzen in den Prompt einfließen. Prüfen und bearbeiten Sie das Ergebnis vor der Generierung.",
+      "H_RESULTS": "Parallele Generierung und Großansicht",
+      "P_RESULTS": "Erzeugen Sie mehrere Bilder parallel und vergleichen Sie die Ergebnisse. Öffnen Sie ein Ergebnis in der Großansicht und verwenden Sie Prompt und Referenzen für eine weitere Optimierung oder Generierung.",
+      "P_COST": "Das Studio schätzt die Kosten anhand von Modell und Einstellungen und zeigt nach Möglichkeit Preise pro Bild oder Sekunde. Die Schätzung dient als Orientierung. Abgerechnet werden die Einheit des Modells und die abgeschlossene Nutzung."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Formular für einen eigenen Provider mit Name, Endpoint-URL, API-Schlüssel, Format und Modellliste",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Ein :free-Modell wird nur an kostenlose Anbieter geleitet und nutzt nie das Guthaben. Derselbe Name ohne das Suffix ist die kostenpflichtige Variante: ohne Deckel, je Token abgerechnet. Der Wechsel ist eine Zeichenkette.",
       "P_FREE_VS_PAID_3": "Kostenlose Modelle haben zwei Grenzen: den Deckel des Anbieters selbst und unseren Deckel je Nutzer und Modell. Zu Spitzenzeiten ist mit 429 zu rechnen. Wo Verlässlichkeit zählt, ein kostenpflichtiges Modell nutzen.",
       "H_PRICING": "So funktioniert die Preisgestaltung",
-      "P_PRICING_1": "Die meisten Modelle rechnen je Token ab, Eingabe und Ausgabe getrennt bepreist. Bild und Video rechnen meist pauschal je Aufruf ab. Der Preis auf der Modellseite ist der zu zahlende Preis.",
+      "P_PRICING_1": "Textmodelle berechnen Eingabe- und Ausgabetokens getrennt. Bild- und Videomodelle nutzen ihre angegebene Einheit, etwa pro Bild, Sekunde oder Anfrage. Der Modellseite entnehmen Sie den gültigen Preis; Schätzungen im Studio dienen als Orientierung.",
       "P_PRICING_2": "<a>Die Preisseite</a> listet die Aufladeoptionen. Modellseiten zeigen aktuelle Preise je Token.",
       "H_PROMPT_CACHE": "Prompt-Caching",
       "P_PROMPT_CACHE_1": "Bei Modellen, die das unterstützen, werden wiederholte Prompt-Anfänge zum günstigeren Cache-Tarif abgerechnet. Das Schreiben eines Cache-Eintrags kostet etwa das 1,25-fache eines normalen Eingabe-Tokens.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Um sofort benachrichtigt zu werden, wenn es zurück ist, beobachte es unter",
       "P_FREE_LIMITS_LINK": "Die genauen Limits, Header und Retry-Hinweise dokumentiert",
       "ALT_CATALOG": "Modellkatalog mit Preisen und Rabatt-Badges",
-      "P_AVAILABILITY_PIN": "Schlüssel mit gepinnten Anbietergruppen weichen nur innerhalb ihrer gepinnten Gruppen aus, siehe"
+      "P_AVAILABILITY_PIN": "Schlüssel mit gepinnten Anbietergruppen weichen nur innerhalb ihrer gepinnten Gruppen aus, siehe",
+      "H_PLANS": "Abonnements und Wartezeiten kostenloser Modelle",
+      "P_PLANS": "Abonnements können die Wartezeit kostenloser Modelle reduzieren. Der Umfang hängt vom Tarif ab; 100% Reduktion hebt diese Wartezeit auf. Kapazitätsgrenzen der Anbieter und andere Ratenlimits bleiben bestehen. Prüfen Sie die aktuellen Bedingungen auf der Preisseite."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Das Konto hält ein vorab bezahltes Guthaben in USD. Kostenpflichtige Anfragen buchen davon ab. :free-Modelle nicht.",
       "P_BALANCE_2": "Das Dashboard zeigt Guthaben und Verbrauch. Die Abrechnungsseite regelt das Aufladen.",
       "H_TOPUP": "Aufladen",
-      "P_TOPUP_1": "Zahlung per Karte (Stripe oder Creem) oder Krypto. Aufladungen sind einmalig, keine Abos. Guthaben verfällt nicht.",
-      "P_TOPUP_2": "Je Zahlungsart gilt ein Mindestbetrag, angezeigt an der Kasse.",
+      "P_TOPUP_1": "Die Preisseite zeigt zuerst nutzungsabhängige Aufladungen, danach Abonnements. Wählen Sie einen Betrag bis $10,000 oder bei unterstützten Zahlungsarten einen eigenen Betrag innerhalb der angezeigten Grenzen. Eine Aufladung ist ein einmaliger Kauf, kein Abonnement. Bezahltes Guthaben verfällt nicht.",
+      "P_TOPUP_2": "Gestaffeltes Bonusguthaben: ab $1,000 bis unter $10,000 gibt es 3%, bei $10,000 gibt es 5%. Prüfen Sie Guthaben und Endpreis vor der Zahlung.",
       "H_EARN": "Kostenloses Guthaben verdienen",
       "P_EARN_1": "Discord verknüpfen, boosten, abstimmen, einladen, aktiv bleiben und Fehler melden schreiben alle dem Guthaben gut. Beträge und Regeln stehen in",
       "P_EARN_2": "Belohnungen gehen an das mit Discord verknüpfte Konto. Zuerst verknüpfen.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>Die Protokollseite</a> listet jede Anfrage mit Modell, Token-Zahlen, Kosten und Anfrage-ID. Bei einer falsch wirkenden Buchung die Anfrage-ID angeben.",
       "P_KEYS_PIN": "Ein Schlüssel kann Modelle auch auf bestimmte Anbietergruppen und deren Tarife pinnen, siehe",
       "P_EARN_AFFILIATE": "Das Partnerprogramm schreibt dir Provisionen auf Aufladungen geworbener Nutzer als Kontoguthaben gut, insgesamt bis zu 44 $ über alle Stufen. Eine Auszahlung in Geld gibt es nie.",
-      "ALT_TOPUP": "Auflade-Optionen auf der Billing-Seite"
+      "ALT_TOPUP": "Auflade-Optionen auf der Billing-Seite",
+      "H_PARTNER_PAYMENTS": "Chinesische Partnerzahlungen und Rechnungen",
+      "P_PARTNER_PAYMENTS": "Die chinesischsprachige Kasse unterstützt je nach Verfügbarkeit Alipay über Epay und WeChat Pay über Lantu. Legen Sie bei der Bestellung fest, ob Sie eine Rechnung benötigen.",
+      "P_PARTNER_INVOICE": "Für eine Rechnung fallen standardmäßig 5% Aufschlag an. Bei geschäftlich verifizierten Konten entfällt er ab $1,000 pro Bestellung. Wurde bei der Bestellung keine Rechnung gewählt, kann sie später nicht nachgereicht werden."
     },
     "DISCORD_REWARDS": {
       "META": {

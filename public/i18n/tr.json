@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Seçtiğiniz modele hiç dokunmaz ve bakiyenizden hiç düşmez. Üçü aynı anda çalışır, bu yüzden yavaş bir ücretsiz model yanıtınızı geciktiremez.",
       "H_NEXT": "Sırada ne var",
       "P_NEXT_1": "Bir karakter kartı içe aktarın, bir persona oluşturun, ardından promptun nasıl kurulduğunu görmek için Presetler bölümünü okuyun. Lorebooklar ve Makrolar daha derin sistemleri anlatır.",
-      "P_NEXT_2": "tüm dokümantasyon sayfalarında aramayı açar."
+      "P_NEXT_2": "tüm dokümantasyon sayfalarında aramayı açar.",
+      "H_WORKSPACE": "Birleşik çalışma alanı",
+      "P_WORKSPACE": "Üst çubukta Sohbet, Görsel, Video ve Metin arasında geçiş yapın. Masaüstünde stüdyoya girince kenar çubuğu kapanır, sohbete dönünce açılır. Aynı görünümdeki elle yaptığınız seçim korunur. Bölünmüş görünüm, sohbet ile stüdyoyu yan yana kullanmanızı sağlar.",
+      "H_AGENT": "Ajan modu ve kenar çubuğu",
+      "P_AGENT": "Ajan modu araçları kullanır. Model araçları desteklemiyorsa mesaj alanının üzerinde kapatılabilir bir bildirim ve önerilen modele geçiş düğmesi görünür. Model değişince veya mod yeniden açılınca gerektiğinde tekrar gösterilir. Roller ve Asistanlar ya da Araçlar ve uzantılardan sonra Yeni sohbet veya Yeni görev, ardından sohbet araması gelir.",
+      "H_TEXT_STUDIO": "Metin stüdyosu",
+      "P_TEXT_STUDIO": "Varsayılan istem şablonunu düzenleyin, model seçin ve çalıştırın. Tamamlanan sonuçlar bu tarayıcının yerel geçmişine kaydedilir; kopyalanabilir veya yeniden kullanılabilir.",
+      "H_FIRST_USE": "İlk kullanım kılavuzları",
+      "P_FIRST_USE": "Sohbet, Görsel, Video, Metin, Modeller ve Fiyatlar kısa bir kılavuz ve belge bağlantısı içerir. Anladım veya kapatma düğmesi ilgili kılavuzu gizler. Bu seçim her görünüm için bu tarayıcıda ayrı kaydedilir."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Ad, açıklama, kişilik, senaryo ve ilk mesaj alanlarına sahip karakter düzenleyici",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "{appName} Sohbetinde Görsel Üretimi",
-        "DESCRIPTION": "{appName} sohbetinde her yanıttan sonra sahne görselleri üret: görsel modeli ya da ücretsiz model seç, referans görseller ve stil şablonları ekle, promptları önizle.",
+        "TITLE": "Görsel ve video oluşturma",
+        "DESCRIPTION": "Birleşik çalışma alanında Görsel veya Video sekmesini ve bir model seçin. Desteklenen modlar metinden görsel, görselden görsel, yerel maskeyle düzenleme, metinden video ve görselden videodur. Özellikler modele bağlıdır.",
         "KEYWORDS": "görsel üretimi, sahne çizimi, referans görseller, stil şablonu, inlay görseller"
       },
-      "TITLE": "Görseller",
-      "SUBTITLE": "Sahneden üretilen illüstrasyonlar, sohbetin içinde.",
+      "TITLE": "Görsel ve video oluşturma",
+      "SUBTITLE": "Farklı sağlayıcıların modelleriyle içerik oluşturun.",
       "H_ENABLE": "Etkinleştirme",
       "P_ENABLE_1": "Görsel üretimini ayarlar çekmecesinde konuşma başına veya preset varsayılanı olarak açın. Yanıtlar bundan sonra otomatik olarak bir sahne illüstrasyonu üretebilir.",
       "H_FLOW": "Nasıl çalışır",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "Üretim sürerken yerini bir yer tutucu işaretler. Üretim başarısız olursa sohbet görsel olmadan devam eder.",
       "H_MODELS": "Model seçimi",
       "P_MODELS_1": "Kataloğdan herhangi bir görsel modeli seçin ya da motorun ücretsiz birini seçmesine izin verin. Prompt yazan model yardımcı modelinizi kullanır. Özel sağlayıcı görsel modelleri doğrudan sizin endpointinize gider.",
-      "H_REFS": "Referans görseller",
+      "H_REFS": "Çoklu referans ve yerel düzenleme",
       "P_REFS_1": "Yüzleri, kıyafetleri veya stilleri tutarlı tutmak için ayarlar çekmecesinden referans görselleri yükleyin. Birincil karakterin avatarı otomatik olarak dahil edilebilir.",
       "P_REFS_2": "Her istekle en çok altı referans gider; görsel modelinin kabul ettiğiyle sınırlıdır.",
       "H_STYLES": "Stil şablonları",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Üretilen her görsel kendi katman menüsünden yeniden üretilebilir. Yeni işleme eskisinin yerini aynı noktada alır.",
       "H_INLAYS": "Satır içi medya",
       "P_INLAYS_1": "Görseller mesajlarda",
-      "P_INLAYS_2": "belirteçleri olarak yaşar ve yerel depodan işlenir. Dışa aktarılan konuşmalar baytları taşır; görseller yolculuktan sağ çıkar."
+      "P_INLAYS_2": "belirteçleri olarak yaşar ve yerel depodan işlenir. Dışa aktarılan konuşmalar baytları taşır; görseller yolculuktan sağ çıkar.",
+      "H_WORKSPACE": "Görsel ve video stüdyosu",
+      "P_WORKSPACE": "Birleşik çalışma alanında Görsel veya Video sekmesini ve bir model seçin. Desteklenen modlar metinden görsel, görselden görsel, yerel maskeyle düzenleme, metinden video ve görselden videodur. Özellikler modele bağlıdır.",
+      "P_REFERENCES": "Kompozisyon, konu veya stil için birden çok referans görsel ekleyin. Sayı ve tür sınırlarını model belirler. Yerel düzenleme için değiştirmek istediğiniz alanı maskeyle boyayın.",
+      "H_SIZE": "Çözünürlük, oran ve piksel",
+      "P_SIZE": "Model destekliyorsa çözünürlük, en boy oranı veya özel piksel boyutları seçin. Bazı modeller sabit adımlar gerektirir. Göndermeden önce piksel düzeltme uyarısını inceleyin; istekte düzeltilmiş boyutlar kullanılır.",
+      "H_OPTIMIZE": "Yapay zekâyla istem iyileştirme",
+      "P_OPTIMIZE": "Seçtiğiniz yönü iyileştirin veya yeni fikirler oluşturun. Analiz modeli görsel kabul ediyorsa referansların çok modlu analizi isteme katkıda bulunabilir. Üretmeden önce sonucu inceleyip düzenleyin.",
+      "H_RESULTS": "Paralel üretim ve büyük önizleme",
+      "P_RESULTS": "Alternatifleri karşılaştırmak için birden çok görseli paralel üretin. Sonucu büyük görüntüleyicide açın; istemi ve referansları yeniden iyileştirme veya üretim için kullanın.",
+      "P_COST": "Stüdyo, model ve ayarlara göre maliyeti tahmin eder; varsa görsel veya saniye başına fiyatı gösterir. Tahmin yol göstericidir. Gerçek ücret modelin faturalama birimine ve tamamlanan kullanıma bağlıdır."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Ad, uç nokta URL'si, API anahtarı, biçim ve model listesine sahip özel sağlayıcı formu",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Bir :free model yalnızca ücretsiz sağlayıcılara yönlenir ve bakiyenizi hiç kullanmaz. Eksiz aynı ad ücretli sürümdür: sınırsız, token başına faturalanır. Geçiş tek dizelik bir değişikliktir.",
       "P_FREE_VS_PAID_3": "Ücretsiz modellerin iki sınırı vardır: sağlayıcının kendi üst sınırı ve bizim kullanıcı ve model başına üst sınırımız. Yoğun saatlerde 429 bekleyin. Güvenilirlik gerektiğinde ücretli bir model kullanın.",
       "H_PRICING": "Fiyatlandırma nasıl çalışır",
-      "P_PRICING_1": "Çoğu model token başına faturalanır, girdi ve çıktı ayrı fiyatlandırılır. Görsel ve video genellikle çağrı başına sabit faturalanır. Model sayfasındaki fiyat ödediğiniz fiyattır.",
+      "P_PRICING_1": "Metin modellerinde giriş ve çıkış tokenları ayrı ücretlendirilir. Görsel ve video modellerinde görsel, saniye veya istek gibi belirtilen birimler geçerlidir. Model sayfası geçerli fiyatı gösterir; stüdyo tahminleri yol göstericidir.",
       "P_PRICING_2": "<a>Fiyatlandırma sayfası</a> bakiye yükleme seçeneklerini listeler. Model sayfaları token başına canlı fiyatları gösterir.",
       "H_PROMPT_CACHE": "Prompt önbelleği",
       "P_PROMPT_CACHE_1": "Destekleyen modellerde tekrarlanan prompt önekleri daha düşük önbellek oranıyla faturalanır. Bir önbellek girdisi yazmak normal bir girdi tokenının yaklaşık 1,25 katına mal olur.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Geri döndüğü anda haber almak için onu şurada izleyin:",
       "P_FREE_LIMITS_LINK": "Kesin sınırlar, başlıklar ve yeniden deneme rehberi şurada belgeli:",
       "ALT_CATALOG": "Fiyatlar ve indirim rozetleriyle model kataloğu",
-      "P_AVAILABILITY_PIN": "Sağlayıcı gruplarını sabitleyen anahtarlar yalnızca sabitlenmiş grupları içinde yedeğe geçer, bkz."
+      "P_AVAILABILITY_PIN": "Sağlayıcı gruplarını sabitleyen anahtarlar yalnızca sabitlenmiş grupları içinde yedeğe geçer, bkz.",
+      "H_PLANS": "Abonelikler ve ücretsiz model beklemesi",
+      "P_PLANS": "Abonelikler ücretsiz modellerin bekleme süresini azaltabilir. Oran plana bağlıdır; %100 indirim bu beklemeyi kaldırır. Sağlayıcı kapasite sınırları ve diğer hız sınırları devam eder. Güncel koşulları Fiyatlar sayfasında inceleyin."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Hesabınızda ön ödemeli bir USD bakiyesi bulunur. Ücretli istekler buradan düşer. :free modeller düşmez.",
       "P_BALANCE_2": "Panel bakiyeyi ve kullanımı gösterir. Faturalandırma sayfası bakiye yüklemeyi yönetir.",
       "H_TOPUP": "Bakiye yükleme",
-      "P_TOPUP_1": "Kartla (Stripe veya Creem) ya da kripto ile ödeyin. Yüklemeler tek seferliktir, abonelik değildir. Bakiyenin süresi dolmaz.",
-      "P_TOPUP_2": "Her ödeme yöntemi için ödeme sırasında gösterilen bir alt sınır geçerlidir.",
+      "P_TOPUP_1": "Fiyatlar sayfasında önce kullandıkça öde yüklemeleri, sonra abonelikler yer alır. $10,000 tutarına kadar hazır seçeneklerden veya desteklenen ödeme yöntemlerinde sınırlar içinde özel bir tutar seçin. Yükleme tek seferlik alımdır, abonelik değildir. Ücretli bakiyenin süresi dolmaz.",
+      "P_TOPUP_2": "Kademeli bonus: $1,000 ile $10,000 altı tutarlara %3, $10,000 tutarına %5 eklenir. Ödemeden önce yüklenecek bakiyeyi ve son fiyatı kontrol edin.",
       "H_EARN": "Ücretsiz bakiye kazanma",
       "P_EARN_1": "Discord bağlamak, boost vermek, oy vermek, davet etmek, aktif kalmak ve hata bildirmek bakiyenize kredi kazandırır. Tutarlar ve kurallar şurada:",
       "P_EARN_2": "Ödüller Discord'unuza bağlı hesaba yatar. Önce hesabınızı bağlayın.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>Loglar sayfası</a> her isteği model, token sayıları, maliyet ve istek id'siyle listeler. Bir ücret yanlış görünüyorsa istek id'sini belirtin.",
       "P_KEYS_PIN": "Bir anahtar, modelleri belirli sağlayıcı gruplarına ve tarifelerine de sabitleyebilir, bkz.",
       "P_EARN_AFFILIATE": "Ortaklık programı, davet ettiğiniz kişilerin yüklemelerinden gelen komisyonu hesap bakiyenize ekler, tüm seviyelerde toplam 44 $'a kadar. Asla nakit olarak ödenmez.",
-      "ALT_TOPUP": "Billing sayfasındaki yükleme seçenekleri"
+      "ALT_TOPUP": "Billing sayfasındaki yükleme seçenekleri",
+      "H_PARTNER_PAYMENTS": "Çince iş ortağı ödemeleri ve faturalar",
+      "P_PARTNER_PAYMENTS": "Çince ödeme ekranında kullanılabilirliğe bağlı olarak Epay üzerinden Alipay ve Lantu üzerinden WeChat Pay desteklenir. Sipariş sırasında fatura isteyip istemediğinizi seçmelisiniz.",
+      "P_PARTNER_INVOICE": "Fatura için varsayılan olarak %5 ek ücret alınır. İşletmesi doğrulanmış hesaplarda tek sipariş $1,000 tutarına ulaşırsa ücret kaldırılır. Siparişte fatura seçilmezse sonradan düzenlenemez."
     },
     "DISCORD_REWARDS": {
       "META": {

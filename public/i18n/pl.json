@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Nigdy nie ruszają wybranego przez ciebie modelu i nigdy nie obciążają twoich środków. Wszystkie trzy biegną naraz, więc wolny darmowy model nie opóźni twojej odpowiedzi.",
       "H_NEXT": "Co dalej",
       "P_NEXT_1": "Zaimportuj kartę postaci, utwórz personę, potem przeczytaj o presetach, aby zobaczyć, jak składany jest prompt. Lorebooki i makra opisują głębsze systemy.",
-      "P_NEXT_2": "otwiera wyszukiwanie po wszystkich stronach dokumentacji."
+      "P_NEXT_2": "otwiera wyszukiwanie po wszystkich stronach dokumentacji.",
+      "H_WORKSPACE": "Wspólny obszar pracy",
+      "P_WORKSPACE": "Przełączaj Czat, Obraz, Wideo i Tekst na górnym pasku. Na komputerze wejście do studia zwija panel boczny, a powrót do czatu go rozwija. Ręczny wybór pozostaje w tej samej sekcji. Podzielony widok pozwala pracować z czatem i studiem obok siebie.",
+      "H_AGENT": "Tryb agenta i panel boczny",
+      "P_AGENT": "Tryb agenta korzysta z narzędzi. Jeśli model ich nie obsługuje, nad polem wiadomości pojawia się zamykany komunikat z przyciskiem wyboru zalecanego modelu. Zmiana modelu lub ponowne włączenie trybu przywraca go w razie potrzeby. Role i Asystenci lub Narzędzia i rozszerzenia są nad Nową rozmową lub Nowym zadaniem, a następnie wyszukiwaniem rozmów.",
+      "H_TEXT_STUDIO": "Studio tekstowe",
+      "P_TEXT_STUDIO": "Edytuj domyślny szablon polecenia, wybierz model i uruchom. Gotowe wyniki są zapisywane w lokalnej historii tej przeglądarki i można je kopiować lub wykorzystywać ponownie.",
+      "H_FIRST_USE": "Wskazówki na początek",
+      "P_FIRST_USE": "Czat, Obraz, Wideo, Tekst, Modele i Cennik mają krótkie wskazówki z odnośnikiem do dokumentacji. Rozumiem lub przycisk zamknięcia ukrywa daną wskazówkę. Wybór jest zapisywany osobno dla każdej sekcji w tej przeglądarce."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Edytor postaci z polami nazwy, opisu, osobowości, scenariusza i pierwszej wiadomości",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "Generowanie obrazów w czacie {appName}",
-        "DESCRIPTION": "Generuj ilustracje scen w czacie {appName} po każdej odpowiedzi: wybierz model obrazów lub darmowy, dodaj obrazy referencyjne i szablony stylu, podglądaj prompty.",
+        "TITLE": "Tworzenie obrazów i wideo",
+        "DESCRIPTION": "Wybierz Obraz lub Wideo we wspólnym obszarze pracy, a następnie model. Dostępne tryby to tekst na obraz, obraz na obraz, edycja z maską lokalną, tekst na wideo i obraz na wideo. Funkcje zależą od modelu.",
         "KEYWORDS": "generowanie obrazów, ilustracja sceny, obrazy referencyjne, szablon stylu, obrazy inlay"
       },
-      "TITLE": "Obrazy",
-      "SUBTITLE": "Ilustracje generowane ze sceny, w czacie.",
+      "TITLE": "Tworzenie obrazów i wideo",
+      "SUBTITLE": "Twórz przy użyciu modeli różnych dostawców.",
       "H_ENABLE": "Włączanie",
       "P_ENABLE_1": "Włącz generowanie obrazów osobno dla każdej rozmowy w szufladzie ustawień albo jako wartość domyślną presetu. Odpowiedzi mogą wtedy tworzyć ilustrację sceny automatycznie.",
       "H_FLOW": "Jak to działa",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "W trakcie generowania miejsce zajmuje symbol zastępczy. Jeśli generowanie zawiedzie, czat toczy się dalej bez obrazu.",
       "H_MODELS": "Wybór modelu",
       "P_MODELS_1": "Wybierz dowolny model graficzny z katalogu albo pozwól silnikowi wybrać darmowy. Prompt pisze twój model pomocniczy. Modele graficzne z własnego dostawcy trafiają prosto do twojego punktu końcowego.",
-      "H_REFS": "Obrazy referencyjne",
+      "H_REFS": "Wiele obrazów wzorcowych i edycja lokalna",
       "P_REFS_1": "Wgraj obrazy referencyjne w szufladzie ustawień, aby zachować spójność twarzy, strojów albo stylów. Awatar głównej postaci może być dołączany automatycznie.",
       "P_REFS_2": "Do sześciu referencji jedzie z każdym żądaniem, w granicach tego, co przyjmuje model obrazu.",
       "H_STYLES": "Szablony stylu",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Każdy wygenerowany obraz można wygenerować ponownie z menu na nim. Nowy render zastępuje stary w tym samym miejscu.",
       "H_INLAYS": "Media w tekście",
       "P_INLAYS_1": "Obrazy żyją w wiadomościach jako tokeny",
-      "P_INLAYS_2": "renderowane z lokalnego magazynu. Wyeksportowane rozmowy niosą bajty, więc obrazy przeżywają podróż."
+      "P_INLAYS_2": "renderowane z lokalnego magazynu. Wyeksportowane rozmowy niosą bajty, więc obrazy przeżywają podróż.",
+      "H_WORKSPACE": "Studio obrazów i wideo",
+      "P_WORKSPACE": "Wybierz Obraz lub Wideo we wspólnym obszarze pracy, a następnie model. Dostępne tryby to tekst na obraz, obraz na obraz, edycja z maską lokalną, tekst na wideo i obraz na wideo. Funkcje zależą od modelu.",
+      "P_REFERENCES": "Dodaj obrazy wzorcowe dla kompozycji, tematu lub stylu. Model określa ich liczbę i dozwolone typy. Przy edycji lokalnej zamaluj maską obszar do zmiany.",
+      "H_SIZE": "Rozdzielczość, proporcje i piksele",
+      "P_SIZE": "Wybierz rozdzielczość, proporcje lub własne wymiary, jeśli model je obsługuje. Niektóre modele wymagają stałego kroku wymiarów. Przed wysłaniem sprawdź informację o korekcie pikseli; żądanie użyje poprawionych wymiarów.",
+      "H_OPTIMIZE": "Optymalizacja poleceń przez AI",
+      "P_OPTIMIZE": "Ulepsz wybrany kierunek lub wygeneruj nowe pomysły. Jeśli model analizy przyjmuje obrazy, analiza multimodalna wzorców może pomóc w tworzeniu polecenia. Przed generowaniem sprawdź i edytuj wynik.",
+      "H_RESULTS": "Generowanie równoległe i duży podgląd",
+      "P_RESULTS": "Generuj wiele obrazów równolegle, aby je porównać. Otwórz wynik w dużym podglądzie i użyj jego polecenia oraz wzorców do ponownej optymalizacji lub generowania.",
+      "P_COST": "Studio szacuje koszt na podstawie modelu i ustawień, podając cenę za obraz lub sekundę, jeśli jest dostępna. To wartość orientacyjna. Opłata wynika z jednostki rozliczeniowej modelu i zakończonego użycia."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Formularz własnego dostawcy z nazwą, adresem URL endpointu, kluczem API, formatem i listą modeli",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Model z :free trafia wyłącznie do darmowych dostawców i nigdy nie zużywa twoich środków. Ta sama nazwa bez sufiksu to wersja płatna: bez limitu, rozliczana za token. Przełączenie to zmiana jednego ciągu znaków.",
       "P_FREE_VS_PAID_3": "Darmowe modele mają dwa limity: własny limit dostawcy oraz nasz limit na użytkownika i model. W szczycie spodziewaj się 429. Gdy potrzebujesz niezawodności, użyj modelu płatnego.",
       "H_PRICING": "Jak działa wycena",
-      "P_PRICING_1": "Większość modeli rozlicza się za token, osobno za wejście i wyjście. Obraz i wideo zwykle rozliczają się ryczałtem za wywołanie. Płacisz cenę ze strony modelu.",
+      "P_PRICING_1": "Modele tekstowe rozliczają tokeny wejściowe i wyjściowe osobno. Modele obrazów i wideo używają podanej jednostki, np. obrazu, sekundy lub żądania. Strona modelu pokazuje obowiązującą cenę; szacunki studia są orientacyjne.",
       "P_PRICING_2": "<a>Strona cennika</a> podaje opcje doładowania. Strony modeli pokazują aktualne ceny za token.",
       "H_PROMPT_CACHE": "Buforowanie promptów",
       "P_PROMPT_CACHE_1": "W modelach, które to obsługują, powtarzające się początki promptu rozliczają się po niższej stawce z pamięci podręcznej. Zapis wpisu do pamięci podręcznej kosztuje około 1,25x zwykłego tokenu wejściowego.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Aby dostać powiadomienie w chwili powrotu, obserwuj go w",
       "P_FREE_LIMITS_LINK": "Dokładne limity, nagłówki i wskazówki dotyczące ponowień dokumentuje",
       "ALT_CATALOG": "Katalog modeli z cenami i znaczkami rabatów",
-      "P_AVAILABILITY_PIN": "Klucze z przypiętymi grupami dostawców przełączają się tylko w obrębie przypiętych grup, zobacz"
+      "P_AVAILABILITY_PIN": "Klucze z przypiętymi grupami dostawców przełączają się tylko w obrębie przypiętych grup, zobacz",
+      "H_PLANS": "Subskrypcje i oczekiwanie na darmowe modele",
+      "P_PLANS": "Subskrypcje mogą skracać oczekiwanie na darmowe modele. Redukcja zależy od planu; 100% usuwa ten czas oczekiwania. Limity wydajności dostawców i pozostałe limity nadal obowiązują. Aktualne zasady znajdziesz w Cenniku."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Na twoim koncie leży przedpłacone saldo w USD. Płatne żądania odliczają się od niego. Modele :free nie.",
       "P_BALANCE_2": "Panel pokazuje saldo i zużycie. Strona płatności obsługuje doładowania.",
       "H_TOPUP": "Doładowanie",
-      "P_TOPUP_1": "Płać kartą (Stripe albo Creem) lub kryptowalutą. Doładowania są jednorazowe, to nie subskrypcje. Saldo nie wygasa.",
-      "P_TOPUP_2": "Każda metoda płatności ma własną kwotę minimalną, pokazywaną przy płatności.",
+      "P_TOPUP_1": "Cennik pokazuje najpierw doładowania według użycia, potem subskrypcje. Wybierz gotową kwotę do $10,000 lub własną w pokazanych granicach, jeśli metoda płatności na to pozwala. Doładowanie to zakup jednorazowy, nie subskrypcja. Opłacone saldo nie wygasa.",
+      "P_TOPUP_2": "Bonus progowy: od $1,000 do kwoty poniżej $10,000 otrzymasz 3%, a przy $10,000 — 5%. Przed zapłatą sprawdź kwotę zasilenia i ostateczną wycenę.",
       "H_EARN": "Zdobywanie darmowego salda",
       "P_EARN_1": "Powiązanie Discorda, boostowanie, głosowanie, zapraszanie, aktywność i zgłaszanie błędów zasilają twoje saldo. Kwoty i zasady znajdziesz w",
       "P_EARN_2": "Nagrody trafiają na konto powiązane z twoim Discordem. Najpierw je powiąż.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>Strona logów</a> wymienia każde żądanie z modelem, liczbą tokenów, kosztem i identyfikatorem żądania. Podaj ten identyfikator, jeśli obciążenie wygląda źle.",
       "P_KEYS_PIN": "Klucz może też przypiąć modele do konkretnych grup dostawców i ich stawek, zobacz",
       "P_EARN_AFFILIATE": "Program partnerski dopisuje prowizję od doładowań poleconych osób do salda twojego konta, łącznie do 44 $ na wszystkich poziomach. Nigdy nie jest wypłacana w gotówce.",
-      "ALT_TOPUP": "Opcje doładowania na stronie Billing"
+      "ALT_TOPUP": "Opcje doładowania na stronie Billing",
+      "H_PARTNER_PAYMENTS": "Chińskie płatności partnerskie i faktury",
+      "P_PARTNER_PAYMENTS": "Chińska wersja płatności obsługuje Alipay przez Epay i WeChat Pay przez Lantu, zależnie od dostępności. Przy zamówieniu trzeba wybrać, czy potrzebna jest faktura.",
+      "P_PARTNER_INVOICE": "Faktura domyślnie wiąże się z dopłatą 5%. Konto ze zweryfikowaną firmą jest zwolnione, gdy jedno zamówienie osiąga $1,000. Jeśli nie wybierzesz faktury przy zamówieniu, nie można wystawić jej później."
     },
     "DISCORD_REWARDS": {
       "META": {

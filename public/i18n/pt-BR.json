@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Elas nunca tocam no modelo que você escolheu e nunca consomem seu saldo. As três rodam ao mesmo tempo, então um modelo gratuito lento não atrasa sua resposta.",
       "H_NEXT": "Próximos passos",
       "P_NEXT_1": "Importe um card de personagem, crie uma persona e leia Presets para ver como o prompt é montado. Lorebooks e Macros cobrem os sistemas mais profundos.",
-      "P_NEXT_2": "abre a busca em todas as páginas da documentação."
+      "P_NEXT_2": "abre a busca em todas as páginas da documentação.",
+      "H_WORKSPACE": "Espaço de trabalho unificado",
+      "P_WORKSPACE": "Alterne entre Chat, Imagem, Vídeo e Texto na barra superior. No computador, entrar no estúdio recolhe a barra lateral e voltar ao chat a expande. A escolha manual permanece na mesma tela. A tela dividida permite usar chat e estúdio lado a lado.",
+      "H_AGENT": "Modo agente e barra lateral",
+      "P_AGENT": "O modo agente usa ferramentas. Se o modelo não as aceitar, um aviso acima do campo de mensagem pode ser fechado e oferece a troca para um modelo recomendado. Ele reaparece quando necessário ao trocar de modelo ou reativar o modo. Papéis e Assistentes, ou Ferramentas e extensões, vêm antes de Nova conversa ou Nova tarefa e da busca.",
+      "H_TEXT_STUDIO": "Estúdio de texto",
+      "P_TEXT_STUDIO": "Edite um modelo de instrução inicial, escolha um modelo e execute. Os resultados concluídos ficam no histórico local deste navegador e podem ser copiados ou reutilizados.",
+      "H_FIRST_USE": "Guias de primeiro uso",
+      "P_FIRST_USE": "Chat, Imagem, Vídeo, Texto, Modelos e Preços têm guias curtos com links para a documentação. Entendi ou o botão de fechar oculta o guia. A escolha é salva separadamente para cada tela neste navegador."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Editor de personagens com campos de nome, descrição, personalidade, cenário e primeira mensagem",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "Geração de imagens no chat do {appName}",
-        "DESCRIPTION": "Ilustre cada cena no chat do {appName} após a resposta: escolha um modelo de imagem ou um grátis, adicione referências e templates de estilo e veja os prompts antes.",
+        "TITLE": "Criação de imagens e vídeos",
+        "DESCRIPTION": "Escolha Imagem ou Vídeo no espaço unificado e selecione um modelo. Os modos compatíveis incluem texto para imagem, imagem para imagem, edição com máscara local, texto para vídeo e imagem para vídeo. Os recursos dependem do modelo.",
         "KEYWORDS": "geração de imagens, ilustração de cena, imagens de referência, modelo de estilo, imagens inlay"
       },
-      "TITLE": "Imagens",
-      "SUBTITLE": "Ilustrações geradas a partir da cena, dentro do chat.",
+      "TITLE": "Criação de imagens e vídeos",
+      "SUBTITLE": "Crie com modelos de vários fornecedores.",
       "H_ENABLE": "Ativação",
       "P_ENABLE_1": "Ative a geração de imagens por conversa na gaveta de configurações ou como padrão de um preset. As respostas passam a produzir uma ilustração da cena automaticamente.",
       "H_FLOW": "Como funciona",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "Um espaço reservado marca o lugar durante a geração. Se a geração falhar, o chat continua sem a imagem.",
       "H_MODELS": "Escolha do modelo",
       "P_MODELS_1": "Escolha qualquer modelo de imagem do catálogo ou deixe o motor escolher um gratuito. O redator do prompt usa seu modelo utilitário. Modelos de imagem de provedores personalizados vão direto para o seu endpoint.",
-      "H_REFS": "Imagens de referência",
+      "H_REFS": "Várias referências e edição local",
       "P_REFS_1": "Envie imagens de referência na gaveta de configurações para manter rostos, roupas ou estilos consistentes. O avatar do personagem principal pode ser incluído automaticamente.",
       "P_REFS_2": "Até seis referências acompanham cada requisição, limitadas pelo que o modelo de imagem aceita.",
       "H_STYLES": "Modelos de estilo",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Qualquer imagem gerada pode ser gerada de novo pelo menu sobreposto dela. A nova versão substitui a antiga no mesmo lugar.",
       "H_INLAYS": "Mídia embutida",
       "P_INLAYS_1": "Imagens vivem nas mensagens como tokens",
-      "P_INLAYS_2": "renderizados do armazenamento local. Conversas exportadas carregam os bytes, então as imagens sobrevivem à viagem."
+      "P_INLAYS_2": "renderizados do armazenamento local. Conversas exportadas carregam os bytes, então as imagens sobrevivem à viagem.",
+      "H_WORKSPACE": "Estúdio de imagem e vídeo",
+      "P_WORKSPACE": "Escolha Imagem ou Vídeo no espaço unificado e selecione um modelo. Os modos compatíveis incluem texto para imagem, imagem para imagem, edição com máscara local, texto para vídeo e imagem para vídeo. Os recursos dependem do modelo.",
+      "P_REFERENCES": "Adicione imagens de referência para composição, tema ou estilo. O modelo define a quantidade e os tipos aceitos. Para editar uma região, pinte uma máscara sobre a área que deseja alterar.",
+      "H_SIZE": "Resolução, proporção e pixels",
+      "P_SIZE": "Escolha resolução, proporção ou dimensões personalizadas quando o modelo permitir. Alguns modelos exigem intervalos fixos. Confira o aviso de ajuste de pixels antes de enviar; a solicitação usa as dimensões ajustadas.",
+      "H_OPTIMIZE": "Otimização de instruções com IA",
+      "P_OPTIMIZE": "Melhore uma direção escolhida ou gere novas ideias. Se o modelo de análise aceitar imagens, a análise multimodal das referências pode orientar a instrução. Revise e edite o resultado antes de gerar.",
+      "H_RESULTS": "Geração paralela e visualização ampliada",
+      "P_RESULTS": "Gere várias imagens em paralelo para comparar alternativas. Abra um resultado no visualizador ampliado e reutilize a instrução e as referências para otimizar ou gerar novamente.",
+      "P_COST": "O estúdio estima o custo conforme o modelo e os ajustes, com preços por imagem ou segundo quando disponíveis. A estimativa é uma referência. A cobrança real segue a unidade do modelo e o uso concluído."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Formulário de provedor personalizado com nome, URL do endpoint, chave de API, formato e a lista de modelos",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Um modelo :free é roteado apenas para provedores gratuitos e nunca usa seu saldo. O mesmo nome sem o sufixo é a versão paga: sem limite, cobrada por token. Trocar é mudar uma string.",
       "P_FREE_VS_PAID_3": "Modelos gratuitos têm dois limites: o do próprio provedor e o nosso, por usuário e por modelo. Espere 429 nos horários de pico. Use um modelo pago quando precisar de confiabilidade.",
       "H_PRICING": "Como os preços funcionam",
-      "P_PRICING_1": "A maioria dos modelos cobra por token, com entrada e saída precificadas separadamente. Imagem e vídeo costumam cobrar um valor fixo por chamada. O preço na página do modelo é o que você paga.",
+      "P_PRICING_1": "Modelos de texto cobram tokens de entrada e saída separadamente. Imagem e vídeo usam a unidade indicada, como imagem, segundo ou solicitação. A página do modelo mostra o preço aplicável; as estimativas do estúdio são referências.",
       "P_PRICING_2": "<a>A página de preços</a> lista as opções de recarga. As páginas de modelo mostram os preços por token ao vivo.",
       "H_PROMPT_CACHE": "Cache de prompt",
       "P_PROMPT_CACHE_1": "Nos modelos com suporte, prefixos de prompt repetidos são cobrados a uma tarifa de cache mais baixa. Gravar uma entrada de cache custa cerca de 1,25x um token normal de entrada.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Para ser avisado assim que voltar, acompanhe-o em",
       "P_FREE_LIMITS_LINK": "Os tetos exatos, cabeçalhos e orientações de retry estão documentados em",
       "ALT_CATALOG": "Catálogo de modelos com preços e selos de desconto",
-      "P_AVAILABILITY_PIN": "Chaves que fixam grupos de provedores só fazem failover dentro dos grupos fixados, veja"
+      "P_AVAILABILITY_PIN": "Chaves que fixam grupos de provedores só fazem failover dentro dos grupos fixados, veja",
+      "H_PLANS": "Assinaturas e espera de modelos gratuitos",
+      "P_PLANS": "As assinaturas podem reduzir a espera dos modelos gratuitos. A redução depende do plano; com 100%, essa espera é eliminada. Isso não remove limites de capacidade do fornecedor nem outros limites de uso. Confira as regras atuais na página de preços."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Sua conta tem um saldo pré-pago em USD. Requisições pagas descontam dele. Modelos :free não.",
       "P_BALANCE_2": "O Dashboard mostra saldo e uso. A página de cobrança cuida das recargas.",
       "H_TOPUP": "Recarregar",
-      "P_TOPUP_1": "Pague com cartão (Stripe ou Creem) ou cripto. As recargas são avulsas, não assinaturas. O saldo não expira.",
-      "P_TOPUP_2": "Há um valor mínimo por forma de pagamento, exibido no checkout.",
+      "P_TOPUP_1": "A página de preços mostra primeiro recargas por uso e depois assinaturas. Escolha um valor predefinido de até $10,000 ou informe um valor personalizado dentro dos limites quando o pagamento permitir. A recarga é uma compra única, não uma assinatura. O saldo pago não expira.",
+      "P_TOPUP_2": "Bônus por faixa: de $1,000 a menos de $10,000 recebe 3%; $10,000 recebe 5%. Confira o crédito recebido e a cotação final antes de pagar.",
       "H_EARN": "Ganhar saldo gratuito",
       "P_EARN_1": "Vincular o Discord, dar boost, votar, convidar, manter-se ativo e reportar bugs creditam seu saldo. Os valores e as regras estão em",
       "P_EARN_2": "As recompensas vão para a conta vinculada ao seu Discord. Vincule primeiro.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>A página de logs</a> lista cada requisição com modelo, contagem de tokens, custo e id da requisição. Cite o id da requisição se uma cobrança parecer errada.",
       "P_KEYS_PIN": "Uma chave também pode fixar modelos em grupos de provedores específicos e suas tarifas, veja",
       "P_EARN_AFFILIATE": "O programa de afiliados credita a comissão das recargas dos indicados no saldo da sua conta, até $44 somando todos os níveis. Nunca é pago em dinheiro.",
-      "ALT_TOPUP": "Opções de recarga na página Billing"
+      "ALT_TOPUP": "Opções de recarga na página Billing",
+      "H_PARTNER_PAYMENTS": "Pagamentos de parceiros chineses e notas fiscais",
+      "P_PARTNER_PAYMENTS": "O pagamento em chinês aceita Alipay via Epay e WeChat Pay via Lantu, conforme disponibilidade. É necessário decidir no pedido se deseja documento fiscal.",
+      "P_PARTNER_INVOICE": "O documento fiscal tem acréscimo padrão de 5%. Contas com empresa verificada ficam isentas quando um único pedido atinge $1,000. Se não for selecionado no pedido, não poderá ser emitido depois."
     },
     "DISCORD_REWARDS": {
       "META": {

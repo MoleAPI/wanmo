@@ -6324,7 +6324,15 @@
       "P_BACKGROUND_MODELS_3": "Non toccano mai il modello che hai scelto e non addebitano nulla sul tuo credito. Girano tutti e tre insieme, quindi un modello gratuito lento non può ritardare la tua risposta.",
       "H_NEXT": "Dove andare adesso",
       "P_NEXT_1": "Importa una card di personaggio, crea una persona, poi leggi Preset per capire come viene assemblato il prompt. Lorebook e Macro coprono i sistemi più profondi.",
-      "P_NEXT_2": "apre la ricerca in tutte le pagine della documentazione."
+      "P_NEXT_2": "apre la ricerca in tutte le pagine della documentazione.",
+      "H_WORKSPACE": "Spazio di lavoro unificato",
+      "P_WORKSPACE": "Passa tra Chat, Immagine, Video e Testo nella barra superiore. Su desktop, entrando nello studio la barra laterale si chiude e tornando alla chat si apre. Le modifiche manuali restano nella stessa vista. La vista divisa affianca chat e studio.",
+      "H_AGENT": "Modalità agente e barra laterale",
+      "P_AGENT": "La modalità agente usa gli strumenti. Se il modello non li supporta, sopra il campo del messaggio appare un avviso richiudibile con un pulsante per scegliere un modello consigliato. Ricompare quando serve dopo un cambio di modello o la riattivazione della modalità. Ruoli e Assistenti, oppure Strumenti ed estensioni, precedono Nuova conversazione o Nuova attività e la ricerca.",
+      "H_TEXT_STUDIO": "Studio di testo",
+      "P_TEXT_STUDIO": "Modifica un modello di prompt predefinito, scegli un modello e avvia l’esecuzione. I risultati completati vengono salvati nella cronologia locale del browser e possono essere copiati o riutilizzati.",
+      "H_FIRST_USE": "Guide al primo utilizzo",
+      "P_FIRST_USE": "Chat, Immagine, Video, Testo, Modelli e Prezzi mostrano una guida breve con un collegamento alla documentazione. Ho capito o il pulsante di chiusura nasconde la guida. La scelta viene salvata separatamente per ogni vista in questo browser."
     },
     "CHARACTERS": {
       "ALT_EDITOR": "Editor dei personaggi con i campi nome, descrizione, personalità, scenario e primo messaggio",
@@ -6681,12 +6689,12 @@
     },
     "IMAGES": {
       "META": {
-        "TITLE": "Generazione di immagini nella chat di {appName}",
-        "DESCRIPTION": "Illustra ogni scena nella chat {appName} dopo la risposta: scegli un modello di immagini o uno gratuito, aggiungi riferimenti e template di stile, vedi i prompt.",
+        "TITLE": "Creazione di immagini e video",
+        "DESCRIPTION": "Scegli Immagine o Video nello spazio unificato, poi un modello. Le modalità supportate includono testo in immagine, immagine in immagine, modifica con maschera locale, testo in video e immagine in video. Le funzioni dipendono dal modello.",
         "KEYWORDS": "generazione immagini, illustrazione di scena, immagini di riferimento, modello di stile, immagini inlay"
       },
-      "TITLE": "Immagini",
-      "SUBTITLE": "Illustrazioni generate dalla scena, dentro la chat.",
+      "TITLE": "Creazione di immagini e video",
+      "SUBTITLE": "Crea con modelli di più fornitori.",
       "H_ENABLE": "Attivazione",
       "P_ENABLE_1": "Attiva la generazione di immagini per singola conversazione nel pannello impostazioni, oppure come valore predefinito di un preset. Le risposte possono poi produrre automaticamente un'illustrazione della scena.",
       "H_FLOW": "Come funziona",
@@ -6694,7 +6702,7 @@
       "P_FLOW_2": "Un segnaposto indica il punto durante la generazione. Se la generazione fallisce, la chat prosegue senza l'immagine.",
       "H_MODELS": "Scelta del modello",
       "P_MODELS_1": "Scegli un modello di immagini dal catalogo, oppure lascia che il motore ne scelga uno gratuito. Lo scrittore di prompt usa il tuo modello di utilità. I modelli di immagini di provider personalizzati vanno direttamente al tuo endpoint.",
-      "H_REFS": "Immagini di riferimento",
+      "H_REFS": "Più immagini di riferimento e modifiche locali",
       "P_REFS_1": "Carica immagini di riferimento nel pannello impostazioni per mantenere coerenti volti, abiti o stili. L'avatar del personaggio principale può essere incluso automaticamente.",
       "P_REFS_2": "Fino a sei riferimenti accompagnano ogni richiesta, nel limite di ciò che il modello d'immagine accetta.",
       "H_STYLES": "Modelli di stile",
@@ -6704,7 +6712,17 @@
       "P_PREVIEW_2": "Qualsiasi immagine generata può essere rigenerata dal suo menu sovrapposto. Il nuovo risultato sostituisce il vecchio nello stesso punto.",
       "H_INLAYS": "Media in linea",
       "P_INLAYS_1": "Le immagini vivono nei messaggi come token",
-      "P_INLAYS_2": "renderizzati dall'archivio locale. Le conversazioni esportate portano i byte, così le immagini sopravvivono al viaggio."
+      "P_INLAYS_2": "renderizzati dall'archivio locale. Le conversazioni esportate portano i byte, così le immagini sopravvivono al viaggio.",
+      "H_WORKSPACE": "Studio di immagini e video",
+      "P_WORKSPACE": "Scegli Immagine o Video nello spazio unificato, poi un modello. Le modalità supportate includono testo in immagine, immagine in immagine, modifica con maschera locale, testo in video e immagine in video. Le funzioni dipendono dal modello.",
+      "P_REFERENCES": "Aggiungi più riferimenti per composizione, soggetto o stile. Il modello stabilisce numero e tipi accettati. Per una modifica locale, dipingi una maschera sull’area da cambiare.",
+      "H_SIZE": "Risoluzione, proporzioni e pixel",
+      "P_SIZE": "Scegli risoluzione, proporzioni o dimensioni personalizzate se supportate. Alcuni modelli richiedono incrementi fissi. Controlla l’avviso di adattamento dei pixel prima dell’invio: saranno usate le dimensioni adattate.",
+      "H_OPTIMIZE": "Ottimizzazione dei prompt con IA",
+      "P_OPTIMIZE": "Migliora una direzione scelta o genera nuove idee. Se il modello di analisi accetta immagini, l’analisi multimodale dei riferimenti può guidare il prompt. Controlla e modifica il risultato prima di generare.",
+      "H_RESULTS": "Generazione parallela e vista ingrandita",
+      "P_RESULTS": "Genera più immagini in parallelo per confrontarle. Apri un risultato nel visualizzatore ingrandito e riusa prompt e riferimenti per un’altra ottimizzazione o generazione.",
+      "P_COST": "Lo studio stima i costi in base al modello e alle impostazioni, mostrando prezzi per immagine o secondo quando disponibili. La stima è indicativa. Il costo reale segue l’unità del modello e l’utilizzo completato."
     },
     "CUSTOM_PROVIDERS": {
       "ALT_EDITOR": "Modulo del provider personalizzato con nome, URL dell'endpoint, chiave API, formato e l'elenco dei modelli",
@@ -6981,7 +6999,7 @@
       "P_FREE_VS_PAID_2": "Un modello :free viene instradato solo verso provider gratuiti e non consuma mai il tuo credito. Lo stesso nome senza suffisso è la versione a pagamento: senza tetto, addebitata per token. Passare dall'una all'altra è una modifica di una stringa.",
       "P_FREE_VS_PAID_3": "I modelli gratuiti hanno due limiti: il tetto del provider stesso e il nostro tetto per utente e per modello. Aspettati un 429 nelle ore di punta. Usa un modello a pagamento quando ti serve affidabilità.",
       "H_PRICING": "Come funzionano i prezzi",
-      "P_PRICING_1": "La maggior parte dei modelli addebita per token, con input e output a prezzi separati. Immagini e video di solito hanno una tariffa fissa per chiamata. Il prezzo sulla pagina del modello è quello che paghi.",
+      "P_PRICING_1": "I modelli di testo addebitano separatamente i token in ingresso e in uscita. Immagini e video usano l’unità indicata, ad esempio immagine, secondo o richiesta. La scheda del modello mostra il prezzo applicabile; le stime dello studio sono indicative.",
       "P_PRICING_2": "<a>La pagina Prezzi</a> elenca le opzioni di ricarica. Le pagine dei modelli mostrano i prezzi per token in tempo reale.",
       "H_PROMPT_CACHE": "Cache dei prompt",
       "P_PROMPT_CACHE_1": "Sui modelli che lo supportano, i prefissi di prompt ripetuti vengono addebitati a una tariffa cache più bassa. Scrivere una voce di cache costa circa 1,25 volte un normale token di input.",
@@ -6993,7 +7011,9 @@
       "P_AVAILABILITY_WATCH": "Per essere avvisato appena torna, osservalo in",
       "P_FREE_LIMITS_LINK": "I limiti esatti, gli header e le linee guida sui retry sono documentati in",
       "ALT_CATALOG": "Catalogo modelli con prezzi e badge di sconto",
-      "P_AVAILABILITY_PIN": "Le chiavi che bloccano gruppi di provider fanno failover solo entro i gruppi bloccati, vedi"
+      "P_AVAILABILITY_PIN": "Le chiavi che bloccano gruppi di provider fanno failover solo entro i gruppi bloccati, vedi",
+      "H_PLANS": "Abbonamenti e attesa dei modelli gratuiti",
+      "P_PLANS": "Gli abbonamenti possono ridurre l’attesa dei modelli gratuiti. La riduzione dipende dal piano; il 100% elimina quell’attesa. Restano i limiti di capacità dei fornitori e gli altri limiti di frequenza. Consulta le condizioni correnti nella pagina Prezzi."
     },
     "NOTIFICATIONS": {
       "META": {
@@ -7213,8 +7233,8 @@
       "P_BALANCE_1": "Il tuo account ha un credito prepagato in USD. Le richieste a pagamento lo riducono. I modelli :free no.",
       "P_BALANCE_2": "La Dashboard mostra credito e utilizzo. La pagina Billing gestisce le ricariche.",
       "H_TOPUP": "Ricaricare",
-      "P_TOPUP_1": "Paga con carta (Stripe o Creem) o in criptovaluta. Le ricariche sono una tantum, non abbonamenti. Il credito non scade.",
-      "P_TOPUP_2": "Per ogni metodo di pagamento vale un minimo, mostrato al momento del pagamento.",
+      "P_TOPUP_1": "La pagina Prezzi mostra prima le ricariche a consumo e poi gli abbonamenti. Scegli un importo predefinito fino a $10,000 oppure uno personalizzato nei limiti mostrati, se supportato dal pagamento. La ricarica è un acquisto singolo, non un abbonamento. Il saldo pagato non scade.",
+      "P_TOPUP_2": "Bonus a scaglioni: 3% da $1,000 a meno di $10,000; 5% con $10,000. Controlla il credito ricevuto e il preventivo finale prima di pagare.",
       "H_EARN": "Guadagnare saldo gratuito",
       "P_EARN_1": "Collegare Discord, potenziare il server, votare, invitare, restare attivo e segnalare bug accreditano tutti il tuo saldo. Importi e regole sono in",
       "P_EARN_2": "I premi vengono accreditati sull'account collegato al tuo Discord. Collegalo prima.",
@@ -7231,7 +7251,10 @@
       "P_LOGS_1": "<a>La pagina Log</a> elenca ogni richiesta con modello, conteggio dei token, costo e id di richiesta. Cita l'id di richiesta se un addebito sembra sbagliato.",
       "P_KEYS_PIN": "Una chiave può anche bloccare i modelli su gruppi di provider specifici e le loro tariffe, vedi",
       "P_EARN_AFFILIATE": "Il programma di affiliazione accredita le commissioni sulle ricariche dei referral sul saldo del tuo account, fino a 44 $ su tutti i livelli. Non viene mai pagato in denaro.",
-      "ALT_TOPUP": "Opzioni di ricarica nella pagina Billing"
+      "ALT_TOPUP": "Opzioni di ricarica nella pagina Billing",
+      "H_PARTNER_PAYMENTS": "Pagamenti dei partner cinesi e fatture",
+      "P_PARTNER_PAYMENTS": "Il pagamento in cinese supporta Alipay tramite Epay e WeChat Pay tramite Lantu, secondo disponibilità. Devi decidere al momento dell’ordine se richiedere una fattura.",
+      "P_PARTNER_INVOICE": "La fattura comporta di norma un supplemento del 5%. È esente un account con azienda verificata se un singolo ordine raggiunge $1,000. Se non scegli la fattura all’ordine, non potrà essere emessa in seguito."
     },
     "DISCORD_REWARDS": {
       "META": {
