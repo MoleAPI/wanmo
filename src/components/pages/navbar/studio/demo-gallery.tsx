@@ -26,7 +26,7 @@ import { studioParamPills } from "@/lib/studio/studio-params";
 import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { toast } from "sonner";
 import { LivePrice, ParamPills, useStudioCatalog } from "./studio-shared";
 import { CTA_GHOST, FOCUS } from "./studio-style";
@@ -50,6 +50,9 @@ export function DemoGallery(props: GalleryProps) {
   const [scene, setScene] = useState<DemoSceneId | "all" | "favorites">("all");
   const [view, setView] = useState<"images" | "prompts">("images");
   const demos = demosFor(props.mediaType);
+  const fewDemos =
+    demos.filter((entry) => scene === "all" || entry.scene === scene).length <=
+    8;
   const local = demos.every(
     (entry) => resolveDemoMediaUrl(entry).source === "local",
   );
@@ -74,12 +77,12 @@ export function DemoGallery(props: GalleryProps) {
     </button>
   );
   return (
-    <div className="min-w-0" data-demo-gallery>
+    <div className="min-w-0 scroll-mt-16" data-demo-gallery>
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <div
           role="group"
           aria-label={t("STUDIO.COMMON.SCENE_FILTER_LABEL")}
-          className="flex max-w-full min-w-0 gap-2 overflow-x-auto pb-1"
+          className="flex max-w-full min-w-0 [scrollbar-width:none] gap-2 overflow-x-auto p-1 [&::-webkit-scrollbar]:hidden"
         >
           {filter("all", t("STUDIO.COMMON.ALL_SCENES"), demos.length)}
           {props.workspace &&
@@ -136,8 +139,12 @@ export function DemoGallery(props: GalleryProps) {
                 ? "columns-1"
                 : props.columns === 2
                   ? "columns-2"
-                  : "columns-2 @2xl/canvas:columns-3 @4xl/canvas:columns-4"
-              : "columns-2 lg:columns-3 xl:columns-4",
+                  : fewDemos
+                    ? "columns-2 @2xl/canvas:columns-3"
+                    : "columns-2 @2xl/canvas:columns-3 @4xl/canvas:columns-4"
+              : fewDemos
+                ? "columns-2 lg:columns-3"
+                : "columns-2 lg:columns-3 xl:columns-4",
         )}
       >
         {scene === "favorites" &&
@@ -270,6 +277,7 @@ function DemoActions(
     demo: StudioDemo;
     compact?: boolean;
     close?: () => void;
+    availabilityId?: string;
   },
 ) {
   const t = useTranslations();
@@ -307,6 +315,8 @@ function DemoActions(
         <button
           type="button"
           disabled={!listed}
+          title={!listed ? t("STUDIO.COMMON.NOT_LISTED") : undefined}
+          aria-describedby={!listed ? props.availabilityId : undefined}
           className={action}
           onClick={() => apply(() => props.onRecreate?.(entry))}
         >
@@ -367,11 +377,6 @@ function DemoActions(
           {t("STUDIO.WORKSPACE.TO_VIDEO")}
         </button>
       )}
-      {props.workspace && !listed && !props.compact && (
-        <p className="text-muted-foreground basis-full text-xs">
-          {t("STUDIO.COMMON.NOT_LISTED")}
-        </p>
-      )}
     </div>
   );
 }
@@ -381,17 +386,20 @@ function DemoText(
 ) {
   const t = useTranslations();
   const entry = props.demo;
+  const availabilityId = useId();
   return (
     <>
       <DemoModel demo={entry} />
-      <LivePrice modelId={entry.modelId} />
+      <div id={availabilityId}>
+        <LivePrice modelId={entry.modelId} />
+      </div>
       {entry.mediaType === "video" &&
         !resolveDemoMediaUrl(entry).previewVideoUrl && (
           <p className="text-muted-foreground text-xs">
             {t("STUDIO.GALLERY.REFERENCE_NOTE")}
           </p>
         )}
-      <DemoActions {...props} />
+      <DemoActions {...props} availabilityId={availabilityId} />
       <p
         className="border-border bg-muted/40 max-h-52 overflow-y-auto border p-3 text-sm leading-relaxed whitespace-pre-wrap"
         tabIndex={0}
@@ -489,61 +497,72 @@ function DemoCard(
         )}
       </article>
       <DialogContent
-        className="max-h-[90dvh] gap-0 overflow-y-auto p-0 sm:max-w-5xl"
+        className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-5xl"
         aria-describedby={undefined}
       >
-        <div className="grid min-w-0 sm:grid-cols-2">
-          <div className="bg-muted flex min-w-0 items-center justify-center p-4">
-            {selectedMedia.previewVideoUrl ? (
-              <video
-                key={selected.id}
-                controls
-                playsInline
-                preload="none"
-                src={selectedMedia.previewVideoUrl}
-                poster={selectedMedia.posterWebp}
-                aria-label={selected.alt[props.locale]}
-                className="max-h-[70vh] w-full object-contain"
+        <div className="h-14 shrink-0 border-b sm:hidden" aria-hidden />
+        <div className="min-h-0 overflow-y-auto" data-demo-detail-scroll>
+          <div className="grid min-w-0 sm:grid-cols-2">
+            <div className="bg-muted flex min-w-0 items-center justify-center p-4">
+              {selectedMedia.previewVideoUrl ? (
+                <video
+                  key={selected.id}
+                  controls
+                  playsInline
+                  preload="none"
+                  src={selectedMedia.previewVideoUrl}
+                  poster={selectedMedia.posterWebp}
+                  aria-label={selected.alt[props.locale]}
+                  className="max-h-[70vh] w-full object-contain"
+                />
+              ) : (
+                <DemoPoster
+                  demo={selected}
+                  locale={props.locale}
+                  contain
+                  eager
+                />
+              )}
+            </div>
+            <div className="grid min-w-0 content-start gap-4 p-5 pt-12 sm:p-6 sm:pt-12">
+              <span className="text-muted-foreground text-xs">
+                {
+                  DEMO_SCENES.find((scene) => scene.id === selected.scene)
+                    ?.label[props.locale]
+                }
+              </span>
+              <DialogTitle className="text-xl leading-snug">
+                {selected.title[props.locale]}
+              </DialogTitle>
+              <DemoText
+                {...props}
+                demo={selected}
+                close={() => setOpen(false)}
               />
-            ) : (
-              <DemoPoster demo={selected} locale={props.locale} contain eager />
-            )}
-          </div>
-          <div className="grid min-w-0 content-start gap-4 p-5 pt-12 sm:p-6 sm:pt-12">
-            <span className="text-muted-foreground text-xs">
-              {
-                DEMO_SCENES.find((scene) => scene.id === selected.scene)?.label[
-                  props.locale
-                ]
-              }
-            </span>
-            <DialogTitle className="text-xl leading-snug">
-              {selected.title[props.locale]}
-            </DialogTitle>
-            <DemoText {...props} demo={selected} close={() => setOpen(false)} />
-            {related.length > 0 && (
-              <div className="space-y-3 border-t pt-4">
-                <h3 className="text-sm font-medium">
-                  {t("STUDIO.GALLERY.SIMILAR")}
-                </h3>
-                <div className="flex gap-2">
-                  {related.map((demo) => (
-                    <button
-                      type="button"
-                      key={demo.id}
-                      onClick={() => setSelected(demo)}
-                      aria-label={demo.title[props.locale]}
-                      className={cn(
-                        "bg-muted h-20 w-20 overflow-hidden",
-                        FOCUS,
-                      )}
-                    >
-                      <DemoPoster demo={demo} locale={props.locale} contain />
-                    </button>
-                  ))}
+              {related.length > 0 && (
+                <div className="space-y-3 border-t pt-4">
+                  <h3 className="text-sm font-medium">
+                    {t("STUDIO.GALLERY.SIMILAR")}
+                  </h3>
+                  <div className="flex gap-2">
+                    {related.map((demo) => (
+                      <button
+                        type="button"
+                        key={demo.id}
+                        onClick={() => setSelected(demo)}
+                        aria-label={demo.title[props.locale]}
+                        className={cn(
+                          "bg-muted h-20 w-20 overflow-hidden",
+                          FOCUS,
+                        )}
+                      >
+                        <DemoPoster demo={demo} locale={props.locale} contain />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </DialogContent>

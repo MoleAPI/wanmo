@@ -705,34 +705,6 @@ const VIDEO_DEMOS: readonly StudioDemo[] = [
     height: 800,
   }),
   demo({
-    id: "vid-ecom-turntable",
-    version: 1,
-    mediaType: "video",
-    scene: "ecommerce",
-    title: {
-      en: "Product turntable",
-      "zh-CN": "产品旋转展示",
-    },
-    alt: {
-      en: "Reference still of a silver wristwatch on a black turntable",
-      "zh-CN": "参考静帧：黑色转台上的银色腕表",
-    },
-    modelId: "veo-3.0-fast-generate-001",
-    mode: "image-to-video",
-    prompt: {
-      en: "Animate this product photo into a slow full turntable rotation, camera locked, dark backdrop, a single soft highlight sweeping across the product",
-      "zh-CN":
-        "把这张产品图做成缓慢的转台整圈旋转，机位固定，深色背景，一道柔和高光扫过产品表面",
-    },
-    params: {
-      aspectRatio: "16:9",
-      resolution: "720p",
-      durationSeconds: 6,
-    },
-    width: 800,
-    height: 450,
-  }),
-  demo({
     id: "vid-poster-motion",
     version: 1,
     mediaType: "video",
@@ -759,6 +731,34 @@ const VIDEO_DEMOS: readonly StudioDemo[] = [
     },
     width: 450,
     height: 800,
+  }),
+  demo({
+    id: "vid-ecom-turntable",
+    version: 1,
+    mediaType: "video",
+    scene: "ecommerce",
+    title: {
+      en: "Product turntable",
+      "zh-CN": "产品旋转展示",
+    },
+    alt: {
+      en: "Reference still of a silver wristwatch on a black turntable",
+      "zh-CN": "参考静帧：黑色转台上的银色腕表",
+    },
+    modelId: "veo-3.0-fast-generate-001",
+    mode: "image-to-video",
+    prompt: {
+      en: "Animate this product photo into a slow full turntable rotation, camera locked, dark backdrop, a single soft highlight sweeping across the product",
+      "zh-CN":
+        "把这张产品图做成缓慢的转台整圈旋转，机位固定，深色背景，一道柔和高光扫过产品表面",
+    },
+    params: {
+      aspectRatio: "16:9",
+      resolution: "720p",
+      durationSeconds: 6,
+    },
+    width: 800,
+    height: 450,
   }),
   demo({
     id: "vid-portrait-cinematic",

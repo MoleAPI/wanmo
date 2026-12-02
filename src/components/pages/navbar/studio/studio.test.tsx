@@ -1122,6 +1122,31 @@ describe("SEO: metadata, JSON-LD, registry", () => {
 });
 
 describe("workspace template safety", () => {
+  test("small galleries cap at three columns while twenty images keep four", () => {
+    for (const workspace of [false, true]) {
+      const gallery = (mediaType: StudioMediaType) =>
+        render(
+          <DemoGallery
+            mediaType={mediaType}
+            locale="en"
+            workspace={workspace}
+            columns={4}
+          />,
+          stateOf(CATALOG),
+          "en",
+        );
+      const video = gallery("video");
+      const image = gallery("image");
+      const grid = (html: string) =>
+        /<ul class="([^"]+)"/.exec(html)?.[1] ?? "";
+      expect(grid(video)).toContain("columns-3");
+      expect(grid(video)).not.toContain("columns-4");
+      expect(grid(image)).toContain("columns-4");
+      expect(video).toContain("[scrollbar-width:none]");
+      expect(video).toContain("[&amp;::-webkit-scrollbar]:hidden");
+    }
+  });
+
   test("local workspaces display generated posters and disable unlisted settings", () => {
     const html = render(
       <DemoGallery
@@ -1140,6 +1165,7 @@ describe("workspace template safety", () => {
       .split("<article")
       .find((part) => part.includes("gemini-3.1-flash-lite-image"))!;
     expect(unavailable).toMatch(/<button[^>]*disabled/);
+    expect(unavailable).toContain('title="Not in the catalog now"');
     expect(unavailable).toContain("Copy prompt");
     expect(unavailable).toContain('aria-haspopup="dialog"');
     expect(html).not.toContain("veo-");
