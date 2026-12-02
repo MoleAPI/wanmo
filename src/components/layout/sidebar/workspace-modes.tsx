@@ -5,9 +5,8 @@ import { Icon } from "@/components/ui/icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { isStudioTab } from "@/lib/studio/handoff";
-import { flushSync } from "react-dom";
 
 export function WorkspaceModes() {
   const t = useTranslations();
@@ -22,10 +21,13 @@ export function WorkspaceModes() {
         : "image"
       : "chat";
   const modes = ["chat", "image", "video", "text"] as const;
-  const finishTransition = useRef<(() => void) | null>(null);
   useEffect(() => {
-    finishTransition.current?.();
-    finishTransition.current = null;
+    const content = document.querySelector("[data-workspace-content]");
+    content?.classList.remove("workspace-enter");
+    const frame = requestAnimationFrame(() =>
+      content?.classList.add("workspace-enter"),
+    );
+    return () => cancelAnimationFrame(frame);
   }, [pathname, selected]);
   const index = Math.max(0, modes.indexOf(selected as (typeof modes)[number]));
   useEffect(() => {
@@ -40,7 +42,7 @@ export function WorkspaceModes() {
       >
         <span
           aria-hidden
-          className="bg-primary/10 absolute inset-y-0.5 left-0.5 -z-10 rounded-sm transition-transform duration-200 motion-reduce:transition-none"
+          className="bg-primary/10 absolute inset-y-0.5 left-0.5 -z-10 rounded-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{
             width: "calc((100% - 4px) / 4)",
             transform: `translateX(${index * 100}%)`,
@@ -81,31 +83,7 @@ export function WorkspaceModes() {
                       : { pathname: "/create", query: { tab: mode } },
                   );
               };
-              if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-                navigate();
-              else if (document.startViewTransition)
-                document.startViewTransition(
-                  () =>
-                    new Promise<void>((resolve) => {
-                      finishTransition.current?.();
-                      const timeout = window.setTimeout(resolve, 1500);
-                      finishTransition.current = () => {
-                        window.clearTimeout(timeout);
-                        resolve();
-                      };
-                      flushSync(navigate);
-                    }),
-                );
-              else {
-                navigate();
-                const content = document.querySelector(
-                  "[data-workspace-content]",
-                );
-                content?.classList.remove("workspace-enter");
-                requestAnimationFrame(() =>
-                  content?.classList.add("workspace-enter"),
-                );
-              }
+              navigate();
             }}
           >
             <Icon
@@ -130,7 +108,6 @@ export function WorkspaceModes() {
           </Link>
         ))}
       </nav>
-      <style>{`@keyframes workspace-enter{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}.workspace-enter{animation:workspace-enter 160ms ease-out}[data-workspace-content]{view-transition-name:workspace-content}::view-transition-old(root),::view-transition-new(root){animation:none}::view-transition-old(workspace-content),::view-transition-new(workspace-content){animation-duration:160ms}@media(prefers-reduced-motion:reduce){.workspace-enter{animation:none}::view-transition-old(workspace-content),::view-transition-new(workspace-content){animation:none}}`}</style>
     </>
   );
 }

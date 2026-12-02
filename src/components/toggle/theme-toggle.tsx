@@ -10,14 +10,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
-import {
-  createAnimation,
-  getRandomAnimation,
-} from "@/components/ui/theme-animations";
+import { applyThemeWithTransition } from "@/components/ui/theme-animations";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const THEME_OPTIONS = [
   { theme: "light", icon: "sun", label: "THEME.LIGHT" },
@@ -31,19 +28,7 @@ export function ThemeToggle() {
   const { theme: activeMode, setTheme } = useTheme();
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  const handleThemeChange = (theme: string) => {
-    const anim = getRandomAnimation();
-    let style = document.getElementById("theme-transition-styles");
-    if (!style) {
-      style = document.createElement("style");
-      style.id = "theme-transition-styles";
-      document.head.appendChild(style);
-    }
-    style.textContent = createAnimation(anim.variant, anim.start).css;
-    if (document.startViewTransition)
-      document.startViewTransition(() => setTheme(theme));
-    else setTheme(theme);
-  };
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   return (
     <>
@@ -51,6 +36,7 @@ export function ThemeToggle() {
         <DropdownMenuTrigger
           render={
             <Button
+              ref={triggerRef}
               variant="ghost"
               size="icon-sm"
               aria-label={t("COMMON.TOGGLE_THEME")}
@@ -59,11 +45,11 @@ export function ThemeToggle() {
         >
           <Icon
             name="sun"
-            className="h-4 w-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
+            className="h-4 w-4 scale-100 rotate-0 transition-transform dark:scale-0 dark:-rotate-90"
           />
           <Icon
             name="moon"
-            className="absolute h-4 w-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
+            className="absolute h-4 w-4 scale-0 rotate-90 transition-transform dark:scale-100 dark:rotate-0"
           />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-44">
@@ -72,7 +58,13 @@ export function ThemeToggle() {
             return (
               <DropdownMenuItem
                 key={option.theme}
-                onClick={() => handleThemeChange(option.theme)}
+                onClick={() =>
+                  applyThemeWithTransition(
+                    option.theme,
+                    setTheme,
+                    triggerRef.current,
+                  )
+                }
                 className="cursor-pointer justify-between"
               >
                 <span className="flex items-center gap-2">

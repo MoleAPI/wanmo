@@ -40,7 +40,7 @@ function BarGap(props: { edge?: boolean }) {
 
 // Full-height feedback stays aligned with the fixed header.
 const SUBMENU_TRIGGER =
-  "h-full flex items-center rounded-none bg-transparent px-2.5 xl:px-3 py-0 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-all duration-150 hover:bg-accent hover:text-primary active:bg-accent active:text-primary focus-visible:bg-accent data-[active=true]:bg-accent data-[active=true]:text-primary data-[active=true]:font-semibold data-open:bg-accent data-open:text-primary data-open:font-semibold data-open:hover:bg-accent data-open:focus:bg-accent data-popup-open:bg-accent data-popup-open:text-primary data-popup-open:font-semibold data-popup-open:hover:bg-accent motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
+  "h-full flex items-center rounded-none bg-transparent px-2.5 xl:px-3 py-0 text-xs font-medium tracking-[0.02em] whitespace-nowrap text-(--wm-text-secondary) uppercase transition-colors duration-150 hover:bg-accent hover:text-primary active:bg-accent active:text-primary focus-visible:bg-accent data-[active=true]:bg-accent data-[active=true]:text-primary data-[active=true]:font-semibold data-open:bg-accent data-open:text-primary data-open:font-semibold data-open:hover:bg-accent data-open:focus:bg-accent data-popup-open:bg-accent data-popup-open:text-primary data-popup-open:font-semibold data-popup-open:hover:bg-accent motion-reduce:transform-none motion-reduce:transition-colors [&>svg]:transition-transform [&>svg]:duration-150 data-open:[&>svg]:rotate-180 data-popup-open:[&>svg]:rotate-180 motion-reduce:[&>svg]:transition-none";
 
 export function Navbar(props: { authSlot?: React.ReactNode }) {
   const t = useTranslations();
@@ -140,7 +140,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
                 <PrefetchLink
                   href={item.href}
                   className={cn(
-                    "hover:bg-accent hover:text-primary active:bg-accent active:text-primary flex h-full shrink-0 items-center rounded-none px-2.5 text-xs font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-all duration-150 motion-reduce:transform-none xl:px-3",
+                    "hover:bg-accent hover:text-primary active:bg-accent active:text-primary flex h-full shrink-0 items-center rounded-none px-2.5 text-xs font-medium tracking-[0.02em] whitespace-nowrap uppercase transition-colors duration-150 motion-reduce:transform-none xl:px-3",
                     isActiveLink(pathname, item.href, item.exact)
                       ? "bg-accent text-primary font-semibold"
                       : "text-(--wm-text-secondary)",

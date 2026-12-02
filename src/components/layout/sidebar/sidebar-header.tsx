@@ -102,7 +102,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
     );
   }
   return (
-    <header className="bg-header sticky top-0 z-20 flex h-12 shrink-0 items-center border-b transition-[width,height] ease-linear">
+    <header className="bg-header sticky top-0 z-20 flex h-12 shrink-0 items-center border-b">
       <div className="flex h-full w-full items-center gap-1.5 px-2 sm:gap-2 sm:px-4">
         <SidebarTrigger className="-ml-1" />
         <Separator

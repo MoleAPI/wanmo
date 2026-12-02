@@ -1,212 +1,64 @@
-import { pick } from "@/lib/utils/base";
-export type AnimationVariant = "circle" | "circle-blur" | "polygon";
-export type AnimationStart =
-  "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center";
+import { flushSync } from "react-dom";
 
-interface Animation {
-  name: string;
-  css: string;
+export function createThemeTransitionCss(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): string {
+  const radius = Math.ceil(
+    Math.hypot(Math.max(x, width - x), Math.max(y, height - y)),
+  );
+  return `
+    ::view-transition-group(root) { animation: none; }
+    ::view-transition-image-pair(root) { isolation: auto; }
+    ::view-transition-old(root) { animation: none; mix-blend-mode: normal; z-index: 0; }
+    ::view-transition-new(root) {
+      mix-blend-mode: normal;
+      z-index: 1;
+      animation: theme-reveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes theme-reveal {
+      from { clip-path: circle(0px at ${x}px ${y}px); }
+      to { clip-path: circle(${radius}px at ${x}px ${y}px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    }
+  `;
 }
 
-const ANIMATION_OPTIONS = {
-  variants: ["circle", "circle-blur", "polygon"] as const,
-  starts: [
-    "top-left",
-    "top-right",
-    "bottom-left",
-    "bottom-right",
-    "center",
-  ] as const,
-} as const;
-
-const getPositionCoords = (position: AnimationStart) => {
-  switch (position) {
-    case "top-left":
-      return { cx: "0", cy: "0" };
-    case "top-right":
-      return { cx: "40", cy: "0" };
-    case "bottom-left":
-      return { cx: "0", cy: "40" };
-    case "bottom-right":
-      return { cx: "40", cy: "40" };
+export function applyThemeWithTransition(
+  theme: string,
+  setTheme: (theme: string) => void,
+  trigger?: HTMLElement | { currentTarget: EventTarget | null } | null,
+) {
+  if (
+    !document.startViewTransition ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    setTheme(theme);
+    return;
   }
-};
-
-const generateSVG = (variant: AnimationVariant, start: AnimationStart) => {
-  if (start === "center") return;
-
-  const positionCoords = getPositionCoords(start);
-  if (!positionCoords) {
-    throw new Error(`Invalid start position: ${start}`);
+  const element =
+    trigger && "currentTarget" in trigger ? trigger.currentTarget : trigger;
+  const rect =
+    element instanceof HTMLElement ? element.getBoundingClientRect() : null;
+  const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
+  const y = rect ? rect.top + rect.height / 2 : 28;
+  let style = document.getElementById("theme-transition-styles");
+  if (!style) {
+    style = document.createElement("style");
+    style.id = "theme-transition-styles";
+    document.head.appendChild(style);
   }
-  const { cx, cy } = positionCoords;
-
-  if (variant === "circle") {
-    return `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="${cx}" cy="${cy}" r="20" fill="white"/></svg>`;
-  }
-
-  if (variant === "circle-blur") {
-    return `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="${cx}" cy="${cy}" r="18" fill="white" filter="url(%23blur)"/></svg>`;
-  }
-
-  return "";
-};
-
-const getTransformOrigin = (start: AnimationStart) => {
-  switch (start) {
-    case "top-left":
-      return "top left";
-    case "top-right":
-      return "top right";
-    case "bottom-left":
-      return "bottom left";
-    case "bottom-right":
-      return "bottom right";
-  }
-};
-
-export const getRandomAnimation = () => {
-  const randomVariant =
-    ANIMATION_OPTIONS.variants[
-      Math.floor(Math.random() * ANIMATION_OPTIONS.variants.length)
-    ];
-
-  let validStarts: readonly AnimationStart[];
-
-  if (randomVariant === "polygon") {
-    validStarts = ["center"] as const;
-  } else if (randomVariant === "circle-blur") {
-    validStarts = [
-      "top-left",
-      "top-right",
-      "bottom-left",
-      "bottom-right",
-    ] as const;
-  } else {
-    validStarts = ANIMATION_OPTIONS.starts;
-  }
-
-  const randomStart = pick(validStarts);
-
-  return { variant: randomVariant, start: randomStart };
-};
-
-export const createAnimation = (
-  variant: AnimationVariant,
-  start: AnimationStart,
-): Animation => {
-  const svg = generateSVG(variant, start);
-  const transformOrigin = getTransformOrigin(start);
-
-  if (variant === "polygon") {
-    return {
-      name: `${variant}-${start}`,
-      css: `
-      ::view-transition-group(root) {
-       animation-duration: 0.7s;
-       animation-timing-function: var(--expo-out);
-     }
-
-     ::view-transition-new(root) {
-       animation-name: reveal-light;
-     }
-
-     ::view-transition-old(root),
-     .dark::view-transition-old(root) {
-       animation: none;
-       z-index: -1;
-     }
-     .dark::view-transition-new(root) {
-       animation-name: reveal-dark;
-     }
-
-     @keyframes reveal-dark {
-       from {
-         clip-path: polygon(50% -71%, -50% 71%, -50% 71%, 50% -71%);
-       }
-       to {
-         clip-path: polygon(50% -71%, -50% 71%, 50% 171%, 171% 50%);
-       }
-     }
-
-     @keyframes reveal-light {
-       from {
-         clip-path: polygon(171% 50%, 50% 171%, 50% 171%, 171% 50%);
-       }
-       to {
-         clip-path: polygon(171% 50%, 50% 171%, -50% 71%, 50% -71%);
-       }
-     }
-     `,
-    };
-  }
-
-  if (variant === "circle" && start === "center") {
-    return {
-      name: `${variant}-${start}`,
-      css: `
-      ::view-transition-group(root) {
-       animation-duration: 0.7s;
-       animation-timing-function: var(--expo-out);
-     }
-
-     ::view-transition-new(root) {
-       animation-name: reveal-light;
-     }
-
-     ::view-transition-old(root),
-     .dark::view-transition-old(root) {
-       animation: none;
-       z-index: -1;
-     }
-     .dark::view-transition-new(root) {
-       animation-name: reveal-dark;
-     }
-
-     @keyframes reveal-dark {
-       from {
-         clip-path: circle(0% at 50% 50%);
-       }
-       to {
-         clip-path: circle(100.0% at 50% 50%);
-       }
-     }
-
-     @keyframes reveal-light {
-       from {
-          clip-path: circle(0% at 50% 50%);
-       }
-       to {
-         clip-path: circle(100.0% at 50% 50%);
-       }
-     }
-     `,
-    };
-  }
-
-  return {
-    name: `${variant}-${start}`,
-    css: `
-     ::view-transition-group(root) {
-       animation-timing-function: var(--expo-out);
-     }
-     ::view-transition-new(root) {
-       mask: url('${svg}') ${start.replace("-", " ")} / 0 no-repeat;
-       mask-origin: content-box;
-       animation: scale-${start} 1s;
-       transform-origin: ${transformOrigin};
-     }
-     ::view-transition-old(root),
-     .dark::view-transition-old(root) {
-       animation: scale-${start} 1s;
-       transform-origin: ${transformOrigin};
-       z-index: -1;
-     }
-     @keyframes scale-${start} {
-       to {
-         mask-size: 350vmax;
-       }
-     }
-   `,
-  };
-};
+  style.textContent = createThemeTransitionCss(
+    x,
+    y,
+    window.innerWidth,
+    window.innerHeight,
+  );
+  document.startViewTransition(() => {
+    flushSync(() => setTheme(theme));
+  });
+}
