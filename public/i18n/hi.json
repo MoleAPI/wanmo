@@ -4349,6 +4349,7 @@
     "PAYMENT_METHOD": {
       "LABEL": "भुगतान विधि",
       "CARD": "कार्ड / Google & Apple Pay",
+      "CARD_SHORT": "कार्ड",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / अन्य कार्ड",
       "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)",

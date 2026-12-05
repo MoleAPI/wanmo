@@ -4349,6 +4349,7 @@
     "PAYMENT_METHOD": {
       "LABEL": "אמצעי תשלום",
       "CARD": "כרטיסים / Google & Apple Pay",
+      "CARD_SHORT": "כרטיס",
       "CRYPTO": "קריפטו",
       "PAYPAL": "PayPal / כרטיסים אחרים",
       "DIGISTORE": "Digistore24 (כרטיס, PayPal ועוד)",

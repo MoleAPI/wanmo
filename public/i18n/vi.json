@@ -4349,6 +4349,7 @@
     "PAYMENT_METHOD": {
       "LABEL": "Phương thức thanh toán",
       "CARD": "Thẻ / Google & Apple Pay",
+      "CARD_SHORT": "Thẻ",
       "CRYPTO": "Tiền mã hoá",
       "PAYPAL": "PayPal / thẻ khác",
       "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)",

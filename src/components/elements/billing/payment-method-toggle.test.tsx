@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseHTML } from "linkedom";
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
@@ -8,7 +11,11 @@ import { queryKeys } from "@/lib/react-query/keys";
 import { PaymentMethodToggle } from "./payment-method-toggle";
 import messages from "../../../../public/i18n/zh-CN.json";
 
-function render(info: Record<string, unknown>, locale = "zh-CN") {
+function render(
+  info: Record<string, unknown>,
+  locale = "zh-CN",
+  copy = messages,
+) {
   const client = new QueryClient();
   client.setQueryData(queryKeys.topUpInfo(), info);
   let methods: string[] = [];
@@ -18,11 +25,7 @@ function render(info: Record<string, unknown>, locale = "zh-CN") {
   }
   const html = renderToStaticMarkup(
     <Provider store={createStore()}>
-      <NextIntlClientProvider
-        locale={locale}
-        messages={messages}
-        timeZone="UTC"
-      >
+      <NextIntlClientProvider locale={locale} messages={copy} timeZone="UTC">
         <QueryClientProvider client={client}>
           <Probe />
         </QueryClientProvider>
@@ -140,3 +143,34 @@ it.each([true, false])(
     expect(result.exitCode).toBe(0);
   },
 );
+
+it("localizes compact card labels while retaining the full accessible name and all marks", () => {
+  const dir = join(import.meta.dir, "../../../../public/i18n");
+  const locales = readdirSync(dir).filter((name) => name.endsWith(".json"));
+  expect(locales).toHaveLength(18);
+  for (const file of locales) {
+    const copy = JSON.parse(readFileSync(join(dir, file), "utf8"));
+    const labels = copy.BILLING.PAYMENT_METHOD;
+    const { document } = parseHTML(
+      render({ enable_stripe_topup: true }, file.replace(".json", ""), copy)
+        .html,
+    );
+    const card = document.querySelector("button")!;
+    expect(card.getAttribute("aria-label")).toBe(labels.CARD);
+    expect(card.querySelector(".sm\\:hidden")?.textContent).toBe(
+      labels.CARD_SHORT,
+    );
+    expect(card.querySelector(".hidden")?.textContent).toBe(labels.CARD);
+    expect(card.querySelectorAll("svg")).toHaveLength(3);
+    for (const token of ["min-h-9", "h-auto", "min-w-0", "sm:h-9"])
+      expect(card.classList.contains(token)).toBe(true);
+    expect(
+      card.querySelector(".break-words")?.classList.contains("min-w-0"),
+    ).toBe(true);
+    expect(
+      document
+        .querySelector('[role="group"]')
+        ?.classList.contains("grid-cols-2"),
+    ).toBe(true);
+  }
+});

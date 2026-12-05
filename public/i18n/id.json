@@ -4349,6 +4349,7 @@
     "PAYMENT_METHOD": {
       "LABEL": "Metode pembayaran",
       "CARD": "Kartu / Google & Apple Pay",
+      "CARD_SHORT": "Kartu",
       "CRYPTO": "Crypto",
       "PAYPAL": "PayPal / kartu lain",
       "DIGISTORE": "Digistore24 (kartu, PayPal, dan lainnya)",

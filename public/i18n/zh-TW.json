@@ -4349,6 +4349,7 @@
     "PAYMENT_METHOD": {
       "LABEL": "支付方式",
       "CARD": "銀行卡 / Google & Apple Pay",
+      "CARD_SHORT": "銀行卡",
       "CRYPTO": "加密貨幣",
       "PAYPAL": "PayPal / 其他信用卡",
       "DIGISTORE": "Digistore24（信用卡、PayPal 等）",

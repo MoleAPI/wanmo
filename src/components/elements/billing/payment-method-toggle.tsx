@@ -66,6 +66,7 @@ export function PaymentMethodToggle(props: {
             <button
               key={method}
               type="button"
+              aria-label={method === "card" ? t(keys.card) : undefined}
               aria-pressed={!restricted && billing.paymentMethod === method}
               disabled={unconfigured}
               onClick={() => {
@@ -77,7 +78,7 @@ export function PaymentMethodToggle(props: {
                 billing.setPaymentMethod(method);
               }}
               className={cn(
-                "relative flex h-9 max-w-full cursor-pointer items-center justify-center gap-1.5 border px-2 text-sm transition-colors disabled:cursor-not-allowed",
+                "relative flex h-auto min-h-9 max-w-full min-w-0 cursor-pointer items-center justify-center gap-1.5 border px-2 py-1.5 text-sm transition-colors disabled:cursor-not-allowed sm:h-9 sm:py-0",
                 restricted
                   ? "border-border bg-muted text-muted-foreground [&_svg]:grayscale"
                   : billing.paymentMethod === method
@@ -86,7 +87,18 @@ export function PaymentMethodToggle(props: {
               )}
             >
               <PaymentBrand method={method} />
-              {t(keys[method])}
+              <span className="min-w-0 break-words">
+                {method === "card" ? (
+                  <>
+                    <span className="sm:hidden">
+                      {t("BILLING.PAYMENT_METHOD.CARD_SHORT")}
+                    </span>
+                    <span className="hidden sm:inline">{t(keys.card)}</span>
+                  </>
+                ) : (
+                  t(keys[method])
+                )}
+              </span>
               {unconfigured && (
                 <span className="border-border bg-card absolute -top-2 right-0 border px-1 text-xs leading-4 text-(--wm-text-secondary)">
                   {t("PRICING.TOPUP.OPENING_SOON")}

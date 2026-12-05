@@ -4349,6 +4349,7 @@
     "PAYMENT_METHOD": {
       "LABEL": "Способ оплаты",
       "CARD": "Карты / Google & Apple Pay",
+      "CARD_SHORT": "Карта",
       "CRYPTO": "Криптовалюта",
       "PAYPAL": "PayPal / другие карты",
       "DIGISTORE": "Digistore24 (карта, PayPal и другие)",
