@@ -7,23 +7,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
-import {
-  findContextTag,
-  findSimilarModels,
-  modelDisplayName,
-} from "@/lib/api/pricing";
+import { findSimilarModels, modelDisplayName } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
 import type { ModelDetailData } from "@/lib/validation/data-policy";
 import { APP_VALUES } from "@/lib/config/constants";
 import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { modelHref } from "@/lib/utils/base";
 import { discountPercent, formatPrice } from "@/lib/utils/format/number";
-import { formatMsDate, formatYearMonth } from "@/lib/utils/format/date";
+import { formatYearMonth } from "@/lib/utils/format/date";
 import { cn } from "@/lib/utils";
 import { getDocsApiKey } from "@/lib/api/page-data";
 import { usesInputsForOwnPurposes } from "@/lib/api/own-purpose";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatModelReleaseDate } from "./header/release-date";
 import { AtCapacityBanner } from "./header/at-capacity-banner";
 import { OwnPurposeNotice } from "./header/own-purpose-notice";
 import { ModelDescription } from "./header/model-description";
@@ -60,7 +57,6 @@ export async function ModelDetail(props: ModelDetailProps) {
   const m = props.model;
   const t = await getTranslations();
   const docs = await getDocsApiKey();
-  const contextTag = findContextTag(m);
   const similar = findSimilarModels(props.models, {
     model_name: m.model_name,
     vendor_id: m.vendor_id,
@@ -155,16 +151,15 @@ print(res.choices[0].message.content)`;
   const theme = getVendorTheme(m.vendor);
   const endpointsDisplay = (m.supported_endpoint_types ?? []).join(", ") || "-";
 
-  const released = m.release_ts;
-  const releaseDateLabel = released ? formatMsDate(released) : "";
-  const lastUpdatedMs = m.created_time ? m.created_time * 1000 : released;
-  const lastUpdatedLabel = lastUpdatedMs ? formatMsDate(lastUpdatedMs) : "";
+  const releaseDateLabel = formatModelReleaseDate(
+    m.release_ts,
+    await getLocale(),
+  );
   const knowledgeCutoff = formatYearMonth(m.metadata?.knowledgeCutoff) ?? "";
   const releaseRow = (
     [
       ["calendar", t("MODEL_PAGE.RELEASE_DATE"), releaseDateLabel],
       ["clock", t("MODEL_PAGE.KNOWLEDGE_CUTOFF"), knowledgeCutoff],
-      ["refresh-cw", t("MODEL_PAGE.LAST_UPDATED"), lastUpdatedLabel],
     ] as const
   )
     .filter((row) => row[2])
@@ -212,7 +207,7 @@ print(res.choices[0].message.content)`;
           <div className="flex min-w-0 items-start gap-3">
             <div
               className={cn(
-                "flex size-12 shrink-0 items-center justify-center rounded-xl border",
+                "mt-0.5 flex size-12 shrink-0 items-center justify-center rounded-xl border",
                 theme.bg,
                 theme.border,
               )}
@@ -220,7 +215,7 @@ print(res.choices[0].message.content)`;
               <VendorIcon vendor={m.icon ?? m.vendor} size={28} />
             </div>
             <div className="min-w-0">
-              <h1 className="text-2xl font-semibold tracking-tight wrap-break-word sm:text-3xl">
+              <h1 className="text-2xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-3xl">
                 <span className={cn("font-normal", theme.text)}>
                   {m.vendor}
                 </span>
@@ -244,14 +239,20 @@ print(res.choices[0].message.content)`;
         </div>
 
         <div className="mt-4">
-          <ModelHeaderChips metadata={m.metadata ?? EMPTY_METADATA} />
+          <ModelHeaderChips
+            metadata={m.metadata ?? EMPTY_METADATA}
+            tags={m.tags}
+          />
         </div>
 
         {releaseRow.length > 0 && (
-          <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs">
+          <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             {releaseRow.map((row) => (
-              <span key={row.icon} className="inline-flex items-center gap-1.5">
-                <Icon name={row.icon} className="h-3 w-3" />
+              <span
+                key={row.icon}
+                className="inline-flex max-w-full items-center gap-1.5 wrap-anywhere"
+              >
+                <Icon name={row.icon} className="size-3 shrink-0" />
                 {row.label} {row.value}
               </span>
             ))}
@@ -284,7 +285,10 @@ print(res.choices[0].message.content)`;
             />
 
             <section className="mt-12">
-              <SectionHeading theme={theme}>
+              <SectionHeading
+                theme={theme}
+                icon={<Icon name="dollar-sign" className="size-4 shrink-0" />}
+              >
                 {t("MODEL_PAGE.PRICING_TITLE")}
               </SectionHeading>
               <div className="flex flex-wrap items-stretch gap-2">
@@ -315,15 +319,7 @@ print(res.choices[0].message.content)`;
                   </>
                 )}
               </div>
-              <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
-                {contextTag && (
-                  <span>
-                    {t("MODEL_PAGE.CONTEXT_WINDOW")}{" "}
-                    <span className="text-foreground/80">
-                      {t("MODEL_PAGE.CONTEXT_TOKENS", { count: contextTag })}
-                    </span>
-                  </span>
-                )}
+              <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] wrap-anywhere">
                 <span>
                   {t("MODEL_PAGE.ENDPOINTS")}{" "}
                   <span className="text-foreground/80">{endpointsDisplay}</span>
@@ -372,7 +368,15 @@ print(res.choices[0].message.content)`;
 
             {hasAnyParameter(m.metadata ?? EMPTY_METADATA) && (
               <section className="mt-12">
-                <SectionHeading theme={theme}>
+                <SectionHeading
+                  theme={theme}
+                  icon={
+                    <Icon
+                      name="sliders-horizontal"
+                      className="size-4 shrink-0"
+                    />
+                  }
+                >
                   {t("MODELS.DETAIL.SUPPORTED_PARAMETERS")}
                 </SectionHeading>
                 <div
@@ -406,7 +410,10 @@ print(res.choices[0].message.content)`;
 
             {(similar.sameVendor.length > 0 || similar.sameTag.length > 0) && (
               <section className="mt-12">
-                <SectionHeading theme={theme}>
+                <SectionHeading
+                  theme={theme}
+                  icon={<Icon name="layers" className="size-4 shrink-0" />}
+                >
                   {t("MODEL_PAGE.SIMILAR_TITLE")}
                 </SectionHeading>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -459,7 +466,10 @@ print(res.choices[0].message.content)`;
         api={
           <>
             <section className="mt-12">
-              <SectionHeading theme={theme}>
+              <SectionHeading
+                theme={theme}
+                icon={<Icon name="link" className="size-4 shrink-0" />}
+              >
                 {t("MODEL_PAGE.BASE_URL")}
               </SectionHeading>
               <div
@@ -478,7 +488,11 @@ print(res.choices[0].message.content)`;
             </section>
 
             <section className="mt-12">
-              <SectionHeading theme={theme} className="mb-1">
+              <SectionHeading
+                theme={theme}
+                className="mb-1"
+                icon={<Icon name="code" className="size-4 shrink-0" />}
+              >
                 {t("MODEL_PAGE.CODE_TITLE", { name: m.model_name })}
               </SectionHeading>
               <p className="text-muted-foreground mb-3 text-sm">
@@ -513,7 +527,10 @@ print(res.choices[0].message.content)`;
             </section>
 
             <section className="mt-12">
-              <SectionHeading theme={theme}>
+              <SectionHeading
+                theme={theme}
+                icon={<Icon name="server" className="size-4 shrink-0" />}
+              >
                 {t("MODEL_PAGE.AVAILABLE_ENDPOINTS")}
               </SectionHeading>
               {endpointPills.length > 0 ? (

@@ -1,4 +1,5 @@
-import { findContextTag, modelDisplayName } from "@/lib/api/pricing";
+import { modelDisplayName } from "@/lib/api/pricing";
+import { modelContextTokens, positiveTokenLimit } from "./capability-helpers";
 import { EMPTY_METADATA } from "@/lib/api/model-modality";
 import { APP_VALUES } from "@/lib/config/constants";
 import {
@@ -54,15 +55,18 @@ export function modelFaqItems(
     });
   }
 
-  const contextTag = findContextTag(m);
+  const contextTag = modelContextTokens(meta, m.tags);
   if (contextTag) {
     items.push({
       q: t("MODEL_PAGE.FAQ_CONTEXT_Q", { name: displayName }),
-      a: t("MODEL_PAGE.FAQ_CONTEXT_A", { name, context: contextTag }),
+      a: t("MODEL_PAGE.FAQ_CONTEXT_A", {
+        name,
+        context: formatTokenCount(contextTag, locale),
+      }),
     });
   }
 
-  if (meta.maxOutputTokens) {
+  if (positiveTokenLimit(meta.maxOutputTokens)) {
     items.push({
       q: t("MODEL_PAGE.FAQ_OUTPUT_Q", { name: displayName }),
       a: t("MODEL_PAGE.FAQ_OUTPUT_A", {
@@ -79,7 +83,10 @@ export function modelFaqItems(
     });
   }
 
-  if (meta.isReasoning || (meta.reasoningEfforts?.length ?? 0) > 0) {
+  if (
+    meta.isReasoning === true ||
+    (meta.isReasoning !== false && (meta.reasoningEfforts?.length ?? 0) > 0)
+  ) {
     items.push({
       q: t("MODEL_PAGE.FAQ_REASONING_Q", { name: displayName }),
       a: t("MODEL_PAGE.FAQ_REASONING_A", { name }),

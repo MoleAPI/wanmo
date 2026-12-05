@@ -8,54 +8,67 @@ import { cn } from "@/lib/utils";
 import { formatTokenCount } from "@/lib/utils/format/number";
 import { formatYearMonth } from "@/lib/utils/format/date";
 import { useLocale, useTranslations } from "next-intl";
-import { deriveCapabilityChips } from "./capability-helpers";
+import {
+  deriveCapabilityChips,
+  modelContextTokens,
+  positiveTokenLimit,
+  normalizedModalities,
+} from "./capability-helpers";
 import { ModelModalityChip } from "./model-modality-chip";
 
-export function ModelHeaderChips(props: { metadata: ModelMetadata }) {
+export function ModelHeaderChips(props: {
+  metadata: ModelMetadata;
+  tags?: readonly string[];
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const meta = props.metadata;
-  const ctx = meta.contextWindow ?? meta.maxInputTokens;
-  const out = meta.maxOutputTokens;
-  const caps = deriveCapabilityChips(meta);
+  const ctx = modelContextTokens(meta, props.tags);
+  const out = positiveTokenLimit(meta.maxOutputTokens);
+  const caps = deriveCapabilityChips(meta, props.tags, true);
 
   const chip =
-    "border-border/50 bg-muted/30 text-foreground/90 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px]";
+    "border-border/50 bg-muted/30 text-foreground/90 inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs wrap-anywhere";
 
   const hasModality =
-    (meta.inputModalities ?? []).length > 0 ||
-    (meta.outputModalities ?? []).length > 0;
+    normalizedModalities(meta, "input").length > 0 ||
+    normalizedModalities(meta, "output").length > 0;
   if (!ctx && !out && caps.length === 0 && !hasModality) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {ctx ? (
-        <span className={chip}>
-          <Icon name="clock" className="h-3 w-3 opacity-70" />
-          {formatTokenCount(ctx, locale)}{" "}
-          <span className="text-muted-foreground">
-            {t("MODEL_PAGE.CHIP_CONTEXT")}
+    <div className="space-y-2">
+      <p className="text-muted-foreground text-xs">
+        {t("MODEL_PAGE.CAPABILITY_SCOPE")}
+      </p>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {ctx ? (
+          <span className={chip}>
+            <Icon name="clock" className="size-3 shrink-0 opacity-70" />
+            {formatTokenCount(ctx, locale)}{" "}
+            <span className="text-muted-foreground">
+              {t("MODEL_PAGE.CHIP_CONTEXT")}
+            </span>
           </span>
-        </span>
-      ) : null}
-      {out ? (
-        <span className={chip}>
-          <Icon name="zap" className="h-3 w-3 opacity-70" />
-          {formatTokenCount(out, locale)}{" "}
-          <span className="text-muted-foreground">
-            {t("MODEL_PAGE.CHIP_OUT")}
+        ) : null}
+        {out ? (
+          <span className={chip}>
+            <Icon name="zap" className="size-3 shrink-0 opacity-70" />
+            {formatTokenCount(out, locale)}{" "}
+            <span className="text-muted-foreground">
+              {t("MODEL_PAGE.CHIP_OUT")}
+            </span>
           </span>
-        </span>
-      ) : null}
-      {caps.map((cap) => (
-        <span key={cap.labelKey} className={chip}>
-          <Icon name={cap.icon} className="h-3 w-3 opacity-70" />
-          {cap.count != null
-            ? t(cap.labelKey, { count: cap.count })
-            : t(cap.labelKey)}
-        </span>
-      ))}
-      <ModelModalityChip metadata={meta} />
+        ) : null}
+        {caps.map((cap) => (
+          <span key={cap.labelKey} className={chip}>
+            <Icon name={cap.icon} className="size-3 shrink-0 opacity-70" />
+            {cap.count != null
+              ? t(cap.labelKey, { count: cap.count })
+              : t(cap.labelKey)}
+          </span>
+        ))}
+        <ModelModalityChip metadata={meta} />
+      </div>
     </div>
   );
 }
