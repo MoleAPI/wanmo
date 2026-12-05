@@ -279,6 +279,38 @@ describe("how to call", () => {
   });
 });
 
+test("SEO capabilities share trusted tags, false priority, direction deduplication and endpoint evidence", () => {
+  expect(
+    seoCapabilities(
+      model({
+        supported_endpoint_types: [],
+        tags: ["Vision", "Tools", "Streaming"],
+        metadata: { releaseTs: 0, supportsVision: false },
+      }),
+    ),
+  ).toEqual(["streaming", "tools"]);
+  expect(
+    seoCapabilities(
+      model({
+        supported_endpoint_types: [],
+        model_name: "synthetic-vision-tools",
+        tags: ["unknown"],
+      }),
+    ),
+  ).toEqual([]);
+  expect(
+    seoCapabilities(
+      model({
+        metadata: {
+          releaseTs: 0,
+          supportsVision: true,
+          inputModalities: ["image"],
+        },
+      }),
+    ),
+  ).toEqual(["openai_sdk"]);
+});
+
 describe("TDK (model-meta)", () => {
   const detail = (over: Partial<PricingCatalogModel> = {}) =>
     ({
@@ -295,7 +327,7 @@ describe("TDK (model-meta)", () => {
       atCapacity: false,
       models: [model({ model_name: "gpt-x", vendor: "OpenAI" })],
     });
-    expect(meta.title).toStartWith("gpt-x API Pricing: $3.00/M input");
+    expect(meta.title).toStartWith("gpt-x Pricing: $3.00/M input");
     expect(meta.title.length).toBeLessThanOrEqual(70);
     for (const text of [meta.title, meta.description, meta.keywords])
       expect(text.toLowerCase()).not.toContain("free");

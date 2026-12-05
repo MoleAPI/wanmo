@@ -485,7 +485,9 @@
       "STREAMING": "Streaming",
       "NATIVE_JSON": "JSON nativo",
       "SYSTEM_MSG": "Msg sistema",
-      "IMAGE_INPUTS": "{count} img in"
+      "IMAGE_INPUTS": "{count} img in",
+      "VIDEO_IN": "Ingresso video",
+      "VIDEO_OUT": "Uscita video"
     },
     "PERF": {
       "LATENCY": "Lat.",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "Modelli di tendenza questa settimana"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API: {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}, compatibile OpenAI | {appName}",
+    "META_TITLE": "{name}: {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}, compatibile OpenAI | {appName}",
     "META_DESC": "API {name} di {vendor}: {input} per 1M token di input, {output} per 1M token di output, nessun piano gratuito. Funziona con qualsiasi SDK OpenAI tramite un'unica chiave {appName}.",
     "META_KEYWORDS": "API {name}, prezzi {name}, finestra di contesto {name}, API {vendor}, {appName}",
     "INPUT_PRICE": "Prezzo di input",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "Richiedi questo modello su Discord",
     "AVAILABLE_ENDPOINTS": "Endpoint disponibili",
     "VIEW_DOCS": "Vedi documentazione",
-    "RELEASE_DATE": "Rilasciato",
+    "RELEASE_DATE": "Rilascio del modello",
     "KNOWLEDGE_CUTOFF": "Limite delle conoscenze",
     "LAST_UPDATED": "Aggiornato",
     "SHOW_MORE": "Mostra altro",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "Offline",
     "PRICE_LOW_SEEN": "Più economico il {day}",
     "PRICE_LOW_CHART": "Prezzo di input più basso",
-    "META_TITLE_FREE": "{name} API: piano gratuito, {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}, compatibile OpenAI | {appName}",
+    "META_TITLE_FREE": "{name}: piano gratuito, {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}, compatibile OpenAI | {appName}",
     "META_DESC_FREE": "API {name} di {vendor} con piano gratuito; l'uso a pagamento costa {input} per 1M token di input e {output} per 1M token di output. Funziona con qualsiasi SDK OpenAI tramite un'unica chiave {appName}.",
     "META_KEYWORDS_FREE": "API {name} gratuita, {name} gratis, API {vendor} gratuita, API {name}, API IA gratuita, {appName}",
     "COMPARE_WITH_TITLE": "Confronta {model}",
     "USE_IN_TITLE": "Usa {model} in",
-    "META_TITLE_SHORT": "{name} API: {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}",
-    "META_TITLE_FREE_SHORT": "{name} API: piano gratuito, {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}",
-    "META_TITLE_FREE_ONLY": "{name} API: piano gratuito, compatibile OpenAI | {appName}",
+    "META_TITLE_SHORT": "{name}: {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}",
+    "META_TITLE_FREE_SHORT": "{name}: piano gratuito, {fixed, select, yes {prezzo per richiesta} other {prezzo per token}}",
+    "META_TITLE_FREE_ONLY": "{name}: piano gratuito, compatibile OpenAI | {appName}",
     "META_DESC_FREE_ONLY": "API {name} di {vendor} con piano gratuito: $0 per token, senza carta di credito. Funziona con qualsiasi SDK OpenAI tramite un'unica chiave {appName}.",
     "META_DESC_FIXED": "API {name} di {vendor}: {price} per richiesta, {free, select, yes {piano gratuito disponibile} other {nessun piano gratuito}}. Funziona con qualsiasi SDK OpenAI tramite un'unica chiave {appName}.",
     "META_DESC_TIERED": "API {name} di {vendor}: prezzo per token a scaglioni in base alla lunghezza del contesto, {free, select, yes {piano gratuito disponibile} other {nessun piano gratuito}}. Funziona con qualsiasi SDK OpenAI tramite un'unica chiave {appName}.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "Fatturazione",
     "BILLING_METHOD": "{method, select, image {Prezzo fisso per immagine generata} second {Prezzo fisso per secondo di video generato} request {Prezzo fisso per richiesta} tokens_image {A token: le immagini generate contano come token di output, prezzo per 1 M di token} tokens_video {A token: il video generato conta come token di output, prezzo per 1 M di token} tokens_audio {A token: l'audio conta come token, prezzo per 1 M di token} other {A token di input e output, prezzo per 1 M di token}}",
     "OWN_PURPOSE_EXPAND": "Mostra dettagli del rischio",
-    "OWN_PURPOSE_COLLAPSE": "Nascondi dettagli del rischio"
+    "OWN_PURPOSE_COLLAPSE": "Nascondi dettagli del rischio",
+    "CAPABILITY_SCOPE": "Capacità del modello; il supporto varia in base al protocollo e al fornitore."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Stai confrontando i provider?",
@@ -7785,7 +7788,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",

@@ -485,7 +485,9 @@
       "STREAMING": "Streaming",
       "NATIVE_JSON": "Natives JSON",
       "SYSTEM_MSG": "System-Msg",
-      "IMAGE_INPUTS": "{count} Bild-Eing."
+      "IMAGE_INPUTS": "{count} Bild-Eing.",
+      "VIDEO_IN": "Videoeingabe",
+      "VIDEO_OUT": "Videoausgabe"
     },
     "PERF": {
       "LATENCY": "Lat.",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "Beliebte Modelle diese Woche"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API: {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}, OpenAI-kompatibel | {appName}",
+    "META_TITLE": "{name}: {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}, OpenAI-kompatibel | {appName}",
     "META_DESC": "{name} API von {vendor}: {input} pro 1M Input-Tokens, {output} pro 1M Output-Tokens, keine kostenlose Variante. Funktioniert mit jedem OpenAI SDK über einen {appName} Key.",
     "META_KEYWORDS": "{name} API, {name} Preise, {name} Kontextfenster, {vendor} API, {appName}",
     "INPUT_PRICE": "Input-Preis",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "Dieses Modell auf Discord anfragen",
     "AVAILABLE_ENDPOINTS": "Verfügbare Endpunkte",
     "VIEW_DOCS": "Doku ansehen",
-    "RELEASE_DATE": "Veröffentlicht",
+    "RELEASE_DATE": "Modellveröffentlichung",
     "KNOWLEDGE_CUTOFF": "Wissensstand",
     "LAST_UPDATED": "Aktualisiert",
     "SHOW_MORE": "Mehr anzeigen",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "Offline",
     "PRICE_LOW_SEEN": "Am günstigsten am {day}",
     "PRICE_LOW_CHART": "Niedrigster Eingabepreis",
-    "META_TITLE_FREE": "{name} API: kostenlos nutzbar, {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}, OpenAI-kompatibel | {appName}",
+    "META_TITLE_FREE": "{name}: kostenlos nutzbar, {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}, OpenAI-kompatibel | {appName}",
     "META_DESC_FREE": "{name} API von {vendor} mit kostenloser Variante; bezahlt kostet sie {input} pro 1M Input-Tokens und {output} pro 1M Output-Tokens. Funktioniert mit jedem OpenAI SDK über einen {appName} Key.",
     "META_KEYWORDS_FREE": "kostenlose {name} API, {name} kostenlos, kostenlose {vendor} API, {name} API, kostenlose KI-API, {appName}",
     "COMPARE_WITH_TITLE": "{model} vergleichen",
     "USE_IN_TITLE": "{model} nutzen in",
-    "META_TITLE_SHORT": "{name} API: {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}",
-    "META_TITLE_FREE_SHORT": "{name} API: kostenlos nutzbar, {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}",
-    "META_TITLE_FREE_ONLY": "{name} API: kostenlos nutzbar, OpenAI-kompatibel | {appName}",
+    "META_TITLE_SHORT": "{name}: {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}",
+    "META_TITLE_FREE_SHORT": "{name}: kostenlos nutzbar, {fixed, select, yes {Preis pro Anfrage} other {Preis pro Token}}",
+    "META_TITLE_FREE_ONLY": "{name}: kostenlos nutzbar, OpenAI-kompatibel | {appName}",
     "META_DESC_FREE_ONLY": "{name} API von {vendor} kostenlos: $0 pro Token, ohne Kreditkarte. Funktioniert mit jedem OpenAI SDK über einen {appName} Key.",
     "META_DESC_FIXED": "{name} API von {vendor}: {price} pro Anfrage, {free, select, yes {kostenlose Variante verfügbar} other {keine kostenlose Variante}}. Funktioniert mit jedem OpenAI SDK über einen {appName} Key.",
     "META_DESC_TIERED": "{name} API von {vendor}: gestaffelter Preis pro Token je nach Kontextlänge, {free, select, yes {kostenlose Variante verfügbar} other {keine kostenlose Variante}}. Funktioniert mit jedem OpenAI SDK über einen {appName} Key.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "Abrechnung",
     "BILLING_METHOD": "{method, select, image {Festpreis pro erzeugtem Bild} second {Festpreis pro Sekunde erzeugtem Video} request {Festpreis pro Anfrage} tokens_image {Abrechnung nach Token: erzeugte Bilder zählen als Ausgabe-Token, Preis pro 1 Mio. Token} tokens_video {Abrechnung nach Token: erzeugtes Video zählt als Ausgabe-Token, Preis pro 1 Mio. Token} tokens_audio {Abrechnung nach Token: Audio zählt als Token, Preis pro 1 Mio. Token} other {Abrechnung nach Ein- und Ausgabe-Token, Preis pro 1 Mio. Token}}",
     "OWN_PURPOSE_EXPAND": "Risikodetails anzeigen",
-    "OWN_PURPOSE_COLLAPSE": "Risikodetails ausblenden"
+    "OWN_PURPOSE_COLLAPSE": "Risikodetails ausblenden",
+    "CAPABILITY_SCOPE": "Modellfähigkeiten; die Unterstützung hängt von Protokoll und Anbieter ab."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Anbieter vergleichen?",
@@ -7785,7 +7788,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",

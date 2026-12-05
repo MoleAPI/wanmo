@@ -485,7 +485,9 @@
       "STREAMING": "流式",
       "NATIVE_JSON": "原生JSON",
       "SYSTEM_MSG": "系统消息",
-      "IMAGE_INPUTS": "{count}张图输入"
+      "IMAGE_INPUTS": "{count}张图输入",
+      "VIDEO_IN": "视频输入",
+      "VIDEO_OUT": "视频输出"
     },
     "PERF": {
       "LATENCY": "延迟",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "本周热门模型"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API 价格：{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}} | {appName}",
+    "META_TITLE": "{name} 价格：{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}} | {appName}",
     "META_DESC": "{vendor} 的 {name} API：输入 {input} / 百万 Token，输出 {output} / 百万 Token。一个 {appName} 密钥即可配合任意 OpenAI SDK 使用。",
     "META_KEYWORDS": "{name} API, {name} 价格, {name} 上下文窗口, {vendor} API, {appName}",
     "INPUT_PRICE": "输入价格",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "在 Discord 上申请此模型",
     "AVAILABLE_ENDPOINTS": "可用端点",
     "VIEW_DOCS": "查看文档",
-    "RELEASE_DATE": "发布日期",
+    "RELEASE_DATE": "模型发布",
     "KNOWLEDGE_CUTOFF": "知识截止",
     "LAST_UPDATED": "更新时间",
     "SHOW_MORE": "展开",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "离线",
     "PRICE_LOW_SEEN": "{day} 最低",
     "PRICE_LOW_CHART": "最低输入价格",
-    "META_TITLE_FREE": "{name} API 价格：免费额度，{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}} | {appName}",
+    "META_TITLE_FREE": "{name} 价格：免费额度，{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}} | {appName}",
     "META_DESC_FREE": "{vendor} 的 {name} API 提供免费额度；付费使用时输入 {input} / 百万 Token，输出 {output} / 百万 Token。一个 {appName} 密钥即可配合任意 OpenAI SDK 使用。",
     "META_KEYWORDS_FREE": "{name} 免费 API, {name} 免费, {vendor} 免费 API, {name} API, 免费 AI API, {appName}",
     "COMPARE_WITH_TITLE": "对比 {model}",
     "USE_IN_TITLE": "在这些工具中使用 {model}",
-    "META_TITLE_SHORT": "{name} API 价格：{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}}",
-    "META_TITLE_FREE_SHORT": "{name} API 价格：免费额度，{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}}",
-    "META_TITLE_FREE_ONLY": "{name} API：免费额度，兼容 OpenAI | {appName}",
+    "META_TITLE_SHORT": "{name} 价格：{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}}",
+    "META_TITLE_FREE_SHORT": "{name} 价格：免费额度，{kind, select, fixed {每次 {price}} tokens {输入 {input}/百万} other {实时价格}}",
+    "META_TITLE_FREE_ONLY": "{name}：免费额度，兼容 OpenAI | {appName}",
     "META_DESC_FREE_ONLY": "{vendor} 的 {name} API 免费额度：每 Token $0，无需信用卡。一个 {appName} 密钥即可配合任意 OpenAI SDK 使用。",
     "META_DESC_FIXED": "{vendor} 的 {name} API：每次请求 {price}{free, select, yes {，提供免费额度} other {}}。一个 {appName} 密钥即可配合任意 OpenAI SDK 使用。",
     "META_DESC_TIERED": "{vendor} 的 {name} API：按上下文长度分档的每 Token 价格{free, select, yes {，提供免费额度} other {}}。一个 {appName} 密钥即可配合任意 OpenAI SDK 使用。",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "计费方式",
     "BILLING_METHOD": "{method, select, image {按张固定计费，每生成一张图计一次} second {按秒固定计费，按生成视频的时长计} request {按次固定计费，每次请求一个价} tokens_image {按 Token 计费：生成的图片计入输出 Token，按每 100 万 Token 计价} tokens_video {按 Token 计费：生成的视频计入输出 Token，按每 100 万 Token 计价} tokens_audio {按 Token 计费：音频计入 Token，按每 100 万 Token 计价} other {按输入与输出 Token 计费，按每 100 万 Token 计价}}",
     "OWN_PURPOSE_EXPAND": "展开风险详情",
-    "OWN_PURPOSE_COLLAPSE": "收起风险详情"
+    "OWN_PURPOSE_COLLAPSE": "收起风险详情",
+    "CAPABILITY_SCOPE": "模型能力；实际支持取决于协议与渠道。"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "在比较服务商？",
@@ -7785,7 +7788,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "厂商",
     "SPEC_MODEL_ID": "模型 ID",
     "SPEC_MODALITY": "模态",

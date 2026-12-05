@@ -485,7 +485,9 @@
       "STREAMING": "串流",
       "NATIVE_JSON": "原生JSON",
       "SYSTEM_MSG": "系統訊息",
-      "IMAGE_INPUTS": "{count}張圖輸入"
+      "IMAGE_INPUTS": "{count}張圖輸入",
+      "VIDEO_IN": "影片輸入",
+      "VIDEO_OUT": "影片輸出"
     },
     "PERF": {
       "LATENCY": "延遲",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "本週熱門模型"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API 價格：{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}｜{appName}",
+    "META_TITLE": "{name} 價格：{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}｜{appName}",
     "META_DESC": "{vendor} 的 {name} API：輸入每百萬 tokens {input}，輸出每百萬 tokens {output}。一組 {appName} 金鑰即可搭配任何 OpenAI SDK 使用。",
     "META_KEYWORDS": "{name} API、{name} 價格、{name} 上下文視窗、{vendor} API、{appName}",
     "INPUT_PRICE": "輸入價格",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "在 Discord 上申請此模型",
     "AVAILABLE_ENDPOINTS": "可用端點",
     "VIEW_DOCS": "查看文件",
-    "RELEASE_DATE": "發布日期",
+    "RELEASE_DATE": "模型發布",
     "KNOWLEDGE_CUTOFF": "知識截止",
     "LAST_UPDATED": "更新時間",
     "SHOW_MORE": "展開",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "離線",
     "PRICE_LOW_SEEN": "{day} 最低",
     "PRICE_LOW_CHART": "最低輸入價格",
-    "META_TITLE_FREE": "{name} API 價格：免費額度，{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}｜{appName}",
+    "META_TITLE_FREE": "{name} 價格：免費額度，{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}｜{appName}",
     "META_DESC_FREE": "{vendor} 的 {name} API 提供免費額度；付費使用時輸入每百萬 tokens {input}，輸出每百萬 tokens {output}。一組 {appName} 金鑰即可搭配任何 OpenAI SDK 使用。",
     "META_KEYWORDS_FREE": "{name} 免費 API, {name} 免費, {vendor} 免費 API, {name} API, 免費 AI API, {appName}",
     "COMPARE_WITH_TITLE": "比較 {model}",
     "USE_IN_TITLE": "在這些工具中使用 {model}",
-    "META_TITLE_SHORT": "{name} API 價格：{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}",
-    "META_TITLE_FREE_SHORT": "{name} API 價格：免費額度，{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}",
-    "META_TITLE_FREE_ONLY": "{name} API：免費額度，相容 OpenAI｜{appName}",
+    "META_TITLE_SHORT": "{name} 價格：{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}",
+    "META_TITLE_FREE_SHORT": "{name} 價格：免費額度，{kind, select, fixed {每次 {price}} tokens {輸入 {input}/百萬} other {即時價格}}",
+    "META_TITLE_FREE_ONLY": "{name}：免費額度，相容 OpenAI｜{appName}",
     "META_DESC_FREE_ONLY": "{vendor} 的 {name} API 免費額度：每 token $0，無需信用卡。一組 {appName} 金鑰即可搭配任何 OpenAI SDK 使用。",
     "META_DESC_FIXED": "{vendor} 的 {name} API：每次請求 {price}{free, select, yes {，提供免費額度} other {}}。一組 {appName} 金鑰即可搭配任何 OpenAI SDK 使用。",
     "META_DESC_TIERED": "{vendor} 的 {name} API：依上下文長度分級的每 token 價格{free, select, yes {，提供免費額度} other {}}。一組 {appName} 金鑰即可搭配任何 OpenAI SDK 使用。",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "計費方式",
     "BILLING_METHOD": "{method, select, image {按張固定計費，每生成一張圖計一次} second {按秒固定計費，依生成影片的時長計} request {按次固定計費，每次請求一個價} tokens_image {按 Token 計費：生成的圖片計入輸出 Token，以每 100 萬 Token 計價} tokens_video {按 Token 計費：生成的影片計入輸出 Token，以每 100 萬 Token 計價} tokens_audio {按 Token 計費：音訊計入 Token，以每 100 萬 Token 計價} other {按輸入與輸出 Token 計費，以每 100 萬 Token 計價}}",
     "OWN_PURPOSE_EXPAND": "展開風險詳情",
-    "OWN_PURPOSE_COLLAPSE": "收合風險詳情"
+    "OWN_PURPOSE_COLLAPSE": "收合風險詳情",
+    "CAPABILITY_SCOPE": "模型能力；實際支援取決於協定與渠道。"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "正在比較服務商？",
@@ -7785,7 +7788,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "廠商",
     "SPEC_MODEL_ID": "模型 ID",
     "SPEC_MODALITY": "模態",

@@ -8,7 +8,6 @@ import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
-  findContextTag,
   findSimilarModels,
   modelDisplayName,
   resolveModelPricing,
@@ -26,7 +25,7 @@ import {
   formatPrice,
   formatTokenCount,
 } from "@/lib/utils/format/number";
-import { formatMsDate, formatYearMonth } from "@/lib/utils/format/date";
+import { formatYearMonth } from "@/lib/utils/format/date";
 import { cn } from "@/lib/utils";
 import { getDocsApiKey } from "@/lib/api/page-data";
 import {
@@ -38,6 +37,7 @@ import {
 import { usesInputsForOwnPurposes } from "@/lib/api/own-purpose";
 import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { formatModelReleaseDate } from "./header/release-date";
 import { AtCapacityBanner } from "./header/at-capacity-banner";
 import { OwnPurposeNotice } from "./header/own-purpose-notice";
 import { ModelDescription } from "./header/model-description";
@@ -47,7 +47,11 @@ import { ModelLiveStats } from "./header/model-live-stats";
 import { GridPricingTable } from "./pricing/grid-pricing-table";
 import { GroupPricingSection } from "./pricing/group-pricing-section";
 import { PriceHistory } from "./pricing/price-history";
-import { hasAnyParameter } from "./header/capability-helpers";
+import {
+  hasAnyParameter,
+  modelContextTokens,
+  positiveTokenLimit,
+} from "./header/capability-helpers";
 import { ModelBreadcrumb } from "./header/model-breadcrumb";
 import { BenchmarksSection } from "./tabs/benchmarks-section";
 import { ModelConsentSection } from "./model-consent-section";
@@ -114,7 +118,6 @@ export async function ModelDetail(props: ModelDetailProps) {
   const docs = await getDocsApiKey();
   const meta = m.metadata ?? EMPTY_METADATA;
   const name = modelDisplayName(m);
-  const contextTag = findContextTag(m);
   // Strikethrough reads a verified official list price only, never original_*.
   const official = resolveModelPricing(m);
   const siblings = pickSiblingModels(m, props.models);
@@ -133,22 +136,18 @@ export async function ModelDetail(props: ModelDetailProps) {
   const theme = getVendorTheme(m.vendor);
   const endpointsDisplay = (m.supported_endpoint_types ?? []).join(", ") || "-";
 
-  const released = m.release_ts;
-  const releaseDateLabel = released ? formatMsDate(released) : "";
-  const lastUpdatedMs = m.created_time ? m.created_time * 1000 : released;
-  const lastUpdatedLabel = lastUpdatedMs ? formatMsDate(lastUpdatedMs) : "";
+  const releaseDateLabel = formatModelReleaseDate(m.release_ts, locale);
   const knowledgeCutoff = formatYearMonth(meta.knowledgeCutoff) ?? "";
   const releaseRow = (
     [
       ["calendar", t("MODEL_PAGE.RELEASE_DATE"), releaseDateLabel],
       ["clock", t("MODEL_PAGE.KNOWLEDGE_CUTOFF"), knowledgeCutoff],
-      ["refresh-cw", t("MODEL_PAGE.LAST_UPDATED"), lastUpdatedLabel],
     ] as const
   )
     .filter((row) => row[2])
     .map((row) => ({ icon: row[0], label: row[1], value: row[2] }));
 
-  const ctx = meta.contextWindow ?? meta.maxInputTokens;
+  const ctx = modelContextTokens(meta, m.tags);
   // Missing fields are left out, never estimated.
   const specs = [
     { label: t("MODEL_SEO.SPEC_VENDOR"), value: vendorDisplayName(m.vendor) },
@@ -162,7 +161,7 @@ export async function ModelDetail(props: ModelDetailProps) {
           value: formatTokenCount(ctx, locale),
         }
       : null,
-    meta.maxOutputTokens
+    positiveTokenLimit(meta.maxOutputTokens)
       ? {
           label: t("MODEL_SEO.SPEC_MAX_OUTPUT"),
           value: formatTokenCount(meta.maxOutputTokens, locale),
@@ -243,7 +242,7 @@ export async function ModelDetail(props: ModelDetailProps) {
         <div className="flex min-w-0 items-start gap-3">
           <div
             className={cn(
-              "flex size-12 shrink-0 items-center justify-center rounded-lg border",
+              "mt-0.5 flex size-12 shrink-0 items-center justify-center rounded-lg border",
               theme.bg,
               theme.border,
             )}
@@ -254,7 +253,7 @@ export async function ModelDetail(props: ModelDetailProps) {
             <p className={cn("text-sm font-medium", theme.text)}>
               {vendorDisplayName(m.vendor)}
             </p>
-            <h1 className="text-2xl font-semibold tracking-tight wrap-break-word sm:text-3xl">
+            <h1 className="text-2xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-3xl">
               {t("MODEL_SEO.H1", { name })}
             </h1>
           </div>
@@ -293,6 +292,7 @@ export async function ModelDetail(props: ModelDetailProps) {
         <div className="mt-2">
           <ModelHeaderChips
             metadata={meta}
+            tags={m.tags}
             hideLimits
             omit={SEO_COVERED_CAPS}
           />
@@ -323,8 +323,11 @@ export async function ModelDetail(props: ModelDetailProps) {
         {releaseRow.length > 0 && (
           <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
             {releaseRow.map((row) => (
-              <span key={row.icon} className="inline-flex items-center gap-1.5">
-                <Icon name={row.icon} className="size-4" />
+              <span
+                key={row.icon}
+                className="inline-flex max-w-full items-center gap-1.5 wrap-anywhere"
+              >
+                <Icon name={row.icon} className="size-3 shrink-0" />
                 {row.label} {row.value}
               </span>
             ))}
@@ -399,14 +402,6 @@ export async function ModelDetail(props: ModelDetailProps) {
         </div>
         <OfficialReference model={m} />
         <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          {contextTag && (
-            <span>
-              {t("MODEL_PAGE.CONTEXT_WINDOW")}{" "}
-              <span className="text-foreground/80">
-                {t("MODEL_PAGE.CONTEXT_TOKENS", { count: contextTag })}
-              </span>
-            </span>
-          )}
           <span>
             {t("MODEL_PAGE.ENDPOINTS")}{" "}
             <span className="text-foreground/80">{endpointsDisplay}</span>
@@ -486,7 +481,10 @@ export async function ModelDetail(props: ModelDetailProps) {
 
       {similar.sameTag.length > 0 && (
         <section className="mt-12">
-          <SectionHeading theme={theme}>
+          <SectionHeading
+            theme={theme}
+            icon={<Icon name="layers" className="size-4 shrink-0" />}
+          >
             {t("MODEL_PAGE.SIMILAR_TITLE")}
           </SectionHeading>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

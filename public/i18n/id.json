@@ -485,7 +485,9 @@
       "STREAMING": "Streaming",
       "NATIVE_JSON": "JSON native",
       "SYSTEM_MSG": "Pesan system",
-      "IMAGE_INPUTS": "{count} gbr masuk"
+      "IMAGE_INPUTS": "{count} gbr masuk",
+      "VIDEO_IN": "Input video",
+      "VIDEO_OUT": "Output video"
     },
     "PERF": {
       "LATENCY": "Lat.",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "Model populer minggu ini"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API: {fixed, select, yes {harga per permintaan} other {harga per token}}, kompatibel OpenAI | {appName}",
+    "META_TITLE": "{name}: {fixed, select, yes {harga per permintaan} other {harga per token}}, kompatibel OpenAI | {appName}",
     "META_DESC": "API {name} dari {vendor}: {input} per 1M token input, {output} per 1M token output, tanpa tier gratis. Bekerja dengan SDK OpenAI mana pun lewat satu key {appName}.",
     "META_KEYWORDS": "{name} API, harga {name}, jendela konteks {name}, {vendor} API, {appName}",
     "INPUT_PRICE": "Harga input",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "Minta model ini di Discord",
     "AVAILABLE_ENDPOINTS": "Endpoint yang tersedia",
     "VIEW_DOCS": "Lihat dokumentasi",
-    "RELEASE_DATE": "Dirilis",
+    "RELEASE_DATE": "Model dirilis",
     "KNOWLEDGE_CUTOFF": "Batas pengetahuan",
     "LAST_UPDATED": "Diperbarui",
     "SHOW_MORE": "Tampilkan lebih",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "Offline",
     "PRICE_LOW_SEEN": "Termurah pada {day}",
     "PRICE_LOW_CHART": "Harga input terendah",
-    "META_TITLE_FREE": "{name} API: tier gratis, {fixed, select, yes {harga per permintaan} other {harga per token}}, kompatibel OpenAI | {appName}",
+    "META_TITLE_FREE": "{name}: tier gratis, {fixed, select, yes {harga per permintaan} other {harga per token}}, kompatibel OpenAI | {appName}",
     "META_DESC_FREE": "API {name} dari {vendor} dengan tier gratis; pemakaian berbayar {input} per 1M token input dan {output} per 1M token output. Bekerja dengan SDK OpenAI mana pun lewat satu key {appName}.",
     "META_KEYWORDS_FREE": "API {name} gratis, {name} gratis, API {vendor} gratis, API {name}, API AI gratis, {appName}",
     "COMPARE_WITH_TITLE": "Bandingkan {model}",
     "USE_IN_TITLE": "Gunakan {model} di",
-    "META_TITLE_SHORT": "{name} API: {fixed, select, yes {harga per permintaan} other {harga per token}}",
-    "META_TITLE_FREE_SHORT": "{name} API: tier gratis, {fixed, select, yes {harga per permintaan} other {harga per token}}",
-    "META_TITLE_FREE_ONLY": "{name} API: tier gratis, kompatibel OpenAI | {appName}",
+    "META_TITLE_SHORT": "{name}: {fixed, select, yes {harga per permintaan} other {harga per token}}",
+    "META_TITLE_FREE_SHORT": "{name}: tier gratis, {fixed, select, yes {harga per permintaan} other {harga per token}}",
+    "META_TITLE_FREE_ONLY": "{name}: tier gratis, kompatibel OpenAI | {appName}",
     "META_DESC_FREE_ONLY": "API {name} dari {vendor} di tier gratis: $0 per token, tanpa kartu kredit. Bekerja dengan SDK OpenAI mana pun lewat satu key {appName}.",
     "META_DESC_FIXED": "API {name} dari {vendor}: {price} per permintaan, {free, select, yes {tier gratis tersedia} other {tanpa tier gratis}}. Bekerja dengan SDK OpenAI mana pun lewat satu key {appName}.",
     "META_DESC_TIERED": "API {name} dari {vendor}: harga per token berjenjang sesuai panjang konteks, {free, select, yes {tier gratis tersedia} other {tanpa tier gratis}}. Bekerja dengan SDK OpenAI mana pun lewat satu key {appName}.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "Penagihan",
     "BILLING_METHOD": "{method, select, image {Harga tetap per gambar yang dihasilkan} second {Harga tetap per detik video yang dihasilkan} request {Harga tetap per permintaan} tokens_image {Ditagih per token: gambar yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_video {Ditagih per token: video yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_audio {Ditagih per token: audio dihitung sebagai token, harga per 1 jt token} other {Ditagih per token masukan dan keluaran, harga per 1 jt token}}",
     "OWN_PURPOSE_EXPAND": "Lihat detail risiko",
-    "OWN_PURPOSE_COLLAPSE": "Sembunyikan detail risiko"
+    "OWN_PURPOSE_COLLAPSE": "Sembunyikan detail risiko",
+    "CAPABILITY_SCOPE": "Kemampuan model; dukungan berbeda menurut protokol dan penyedia."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Sedang membandingkan penyedia?",
@@ -7785,7 +7788,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",

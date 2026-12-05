@@ -485,7 +485,9 @@
       "STREAMING": "Streaming",
       "NATIVE_JSON": "JSON gốc",
       "SYSTEM_MSG": "Tin nhắn HT",
-      "IMAGE_INPUTS": "{count} ảnh vào"
+      "IMAGE_INPUTS": "{count} ảnh vào",
+      "VIDEO_IN": "Video đầu vào",
+      "VIDEO_OUT": "Video đầu ra"
     },
     "PERF": {
       "LATENCY": "Lat.",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "Mô hình thịnh hành tuần này"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API: {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}, tương thích OpenAI | {appName}",
+    "META_TITLE": "{name}: {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}, tương thích OpenAI | {appName}",
     "META_DESC": "API {name} của {vendor}: {input} cho mỗi 1 triệu token đầu vào, {output} cho mỗi 1 triệu token đầu ra, không có gói miễn phí. Dùng được với mọi SDK OpenAI qua một key {appName}.",
     "META_KEYWORDS": "API {name}, giá {name}, cửa sổ ngữ cảnh {name}, API {vendor}, {appName}",
     "INPUT_PRICE": "Giá đầu vào",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "Yêu cầu mô hình này trên Discord",
     "AVAILABLE_ENDPOINTS": "Các endpoint khả dụng",
     "VIEW_DOCS": "Xem tài liệu",
-    "RELEASE_DATE": "Phát hành",
+    "RELEASE_DATE": "Phát hành mô hình",
     "KNOWLEDGE_CUTOFF": "Giới hạn kiến thức",
     "LAST_UPDATED": "Đã cập nhật",
     "SHOW_MORE": "Xem thêm",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "Ngoại tuyến",
     "PRICE_LOW_SEEN": "Rẻ nhất vào {day}",
     "PRICE_LOW_CHART": "Giá đầu vào thấp nhất",
-    "META_TITLE_FREE": "{name} API: gói miễn phí, {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}, tương thích OpenAI | {appName}",
+    "META_TITLE_FREE": "{name}: gói miễn phí, {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}, tương thích OpenAI | {appName}",
     "META_DESC_FREE": "API {name} của {vendor} có gói miễn phí; dùng trả phí là {input} cho mỗi 1 triệu token đầu vào và {output} cho mỗi 1 triệu token đầu ra. Dùng được với mọi SDK OpenAI qua một key {appName}.",
     "META_KEYWORDS_FREE": "API {name} miễn phí, {name} miễn phí, API {vendor} miễn phí, API {name}, API AI miễn phí, {appName}",
     "COMPARE_WITH_TITLE": "So sánh {model}",
     "USE_IN_TITLE": "Dùng {model} trong",
-    "META_TITLE_SHORT": "{name} API: {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}",
-    "META_TITLE_FREE_SHORT": "{name} API: gói miễn phí, {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}",
-    "META_TITLE_FREE_ONLY": "{name} API: gói miễn phí, tương thích OpenAI | {appName}",
+    "META_TITLE_SHORT": "{name}: {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}",
+    "META_TITLE_FREE_SHORT": "{name}: gói miễn phí, {fixed, select, yes {giá mỗi yêu cầu} other {giá mỗi token}}",
+    "META_TITLE_FREE_ONLY": "{name}: gói miễn phí, tương thích OpenAI | {appName}",
     "META_DESC_FREE_ONLY": "API {name} của {vendor} ở gói miễn phí: $0 mỗi token, không cần thẻ tín dụng. Dùng được với mọi SDK OpenAI qua một key {appName}.",
     "META_DESC_FIXED": "API {name} của {vendor}: {price} mỗi yêu cầu, {free, select, yes {có gói miễn phí} other {không có gói miễn phí}}. Dùng được với mọi SDK OpenAI qua một key {appName}.",
     "META_DESC_TIERED": "API {name} của {vendor}: giá mỗi token theo bậc tùy độ dài ngữ cảnh, {free, select, yes {có gói miễn phí} other {không có gói miễn phí}}. Dùng được với mọi SDK OpenAI qua một key {appName}.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "Cách tính phí",
     "BILLING_METHOD": "{method, select, image {Giá cố định cho mỗi ảnh được tạo} second {Giá cố định cho mỗi giây video được tạo} request {Giá cố định cho mỗi yêu cầu} tokens_image {Tính theo token: ảnh được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_video {Tính theo token: video được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_audio {Tính theo token: âm thanh tính là token, giá theo 1 triệu token} other {Tính theo token đầu vào và đầu ra, giá theo 1 triệu token}}",
     "OWN_PURPOSE_EXPAND": "Xem chi tiết rủi ro",
-    "OWN_PURPOSE_COLLAPSE": "Ẩn chi tiết rủi ro"
+    "OWN_PURPOSE_COLLAPSE": "Ẩn chi tiết rủi ro",
+    "CAPABILITY_SCOPE": "Khả năng của mô hình; hỗ trợ tùy thuộc giao thức và nhà cung cấp."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Đang so sánh các nhà cung cấp?",
@@ -7785,7 +7788,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",

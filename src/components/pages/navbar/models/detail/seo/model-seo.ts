@@ -1,3 +1,8 @@
+import {
+  deriveCapabilityChips,
+  modelContextTokens,
+  positiveTokenLimit,
+} from "../header/capability-helpers";
 import { API_ENDPOINTS } from "@/lib/ai/endpoints";
 import {
   deriveOutputModality,
@@ -55,9 +60,7 @@ export const metaOf = (m: { metadata?: ModelMetadata }): ModelMetadata =>
   m.metadata ?? EMPTY_METADATA;
 
 export function contextTokens(m: SeoModel): number | undefined {
-  const meta = metaOf(m);
-  const ctx = meta.contextWindow ?? meta.maxInputTokens;
-  return ctx && ctx > 0 ? ctx : undefined;
+  return modelContextTokens(metaOf(m), m.tags);
 }
 
 export function isAnthropicModel(m: Pick<SeoModel, "vendor" | "model_name">) {
@@ -90,16 +93,17 @@ export const SEO_CAPABILITY_LABEL: Record<SeoCapability, TranslationKey> = {
   openai_sdk: "MODEL_SEO.CAP_OPENAI_SDK",
 };
 
-/** Only flags the catalog sets. Every catalog model is served on an
- *  OpenAI-style endpoint, so the SDK chip holds for all of them. */
+/** Model capabilities are catalog evidence; SDK compatibility needs a listed endpoint. */
 export function seoCapabilities(m: SeoModel): SeoCapability[] {
-  const meta = metaOf(m);
+  const labels = new Set(
+    deriveCapabilityChips(metaOf(m), m.tags, true).map((chip) => chip.labelKey),
+  );
   const caps: SeoCapability[] = [];
-  if (meta.supportsVision) caps.push("vision");
-  if (meta.supportsNativeStreaming) caps.push("streaming");
-  if (meta.supportsCache) caps.push("caching");
-  if (meta.supportsTools) caps.push("tools");
-  caps.push("openai_sdk");
+  if (labels.has("MODELS.CAPABILITY.VISION")) caps.push("vision");
+  if (labels.has("MODELS.CAPABILITY.STREAMING")) caps.push("streaming");
+  if (labels.has("MODELS.CAPABILITY.CACHE")) caps.push("caching");
+  if (labels.has("MODELS.CAPABILITY.TOOLS")) caps.push("tools");
+  if (m.supported_endpoint_types?.includes("openai")) caps.push("openai_sdk");
   return caps;
 }
 
@@ -182,7 +186,9 @@ function textUseCaseIds(m: SeoModel): UseCaseId[] {
   const ctx = contextTokens(m) ?? 0;
   const ids: (UseCaseId | false)[] = [
     CODE_NAME_RE.test(m.model_name) && "CODING",
-    (meta.isReasoning === true || (meta.reasoningEfforts?.length ?? 0) > 0) &&
+    (meta.isReasoning === true ||
+      (meta.isReasoning !== false &&
+        (meta.reasoningEfforts?.length ?? 0) > 0)) &&
       "REASONING",
     meta.supportsVision === true && "VISION",
     meta.supportsTools === true && "AGENT",
@@ -370,7 +376,7 @@ export function modelSeoFaqItems(t: Translate, input: FaqInput): FaqItem[] {
         context: formatTokenCount(ctx, input.locale),
       }),
     );
-  if (meta.maxOutputTokens)
+  if (positiveTokenLimit(meta.maxOutputTokens))
     limits.push(
       t("MODEL_PAGE.FAQ_OUTPUT_A", {
         name,

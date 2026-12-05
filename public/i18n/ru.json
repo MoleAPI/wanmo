@@ -485,7 +485,9 @@
       "STREAMING": "Стриминг",
       "NATIVE_JSON": "Нативный JSON",
       "SYSTEM_MSG": "Сист. сообщ.",
-      "IMAGE_INPUTS": "{count} изобр. на вх."
+      "IMAGE_INPUTS": "{count} изобр. на вх.",
+      "VIDEO_IN": "Видеовход",
+      "VIDEO_OUT": "Видеовыход"
     },
     "PERF": {
       "LATENCY": "Lat.",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "Популярные модели недели"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API: {fixed, select, yes {цена за запрос} other {цена за токен}}, совместим с OpenAI | {appName}",
+    "META_TITLE": "{name}: {fixed, select, yes {цена за запрос} other {цена за токен}}, совместим с OpenAI | {appName}",
     "META_DESC": "API {name} от {vendor}: {input} за 1M входных токенов, {output} за 1M выходных токенов, бесплатного тарифа нет. Работает с любым OpenAI SDK через один ключ {appName}.",
     "META_KEYWORDS": "API {name}, цены {name}, окно контекста {name}, API {vendor}, {appName}",
     "INPUT_PRICE": "Цена за вход",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "Запросить эту модель в Discord",
     "AVAILABLE_ENDPOINTS": "Доступные эндпоинты",
     "VIEW_DOCS": "Смотреть документацию",
-    "RELEASE_DATE": "Выпущено",
+    "RELEASE_DATE": "Выпуск модели",
     "KNOWLEDGE_CUTOFF": "Граница знаний",
     "LAST_UPDATED": "Обновлено",
     "SHOW_MORE": "Показать больше",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "Офлайн",
     "PRICE_LOW_SEEN": "Дешевле всего {day}",
     "PRICE_LOW_CHART": "Самая низкая цена входа",
-    "META_TITLE_FREE": "{name} API: бесплатный тариф, {fixed, select, yes {цена за запрос} other {цена за токен}}, совместим с OpenAI | {appName}",
+    "META_TITLE_FREE": "{name}: бесплатный тариф, {fixed, select, yes {цена за запрос} other {цена за токен}}, совместим с OpenAI | {appName}",
     "META_DESC_FREE": "API {name} от {vendor} с бесплатным тарифом; платное использование стоит {input} за 1M входных токенов и {output} за 1M выходных токенов. Работает с любым OpenAI SDK через один ключ {appName}.",
     "META_KEYWORDS_FREE": "бесплатный API {name}, {name} бесплатно, бесплатный API {vendor}, API {name}, бесплатный ИИ API, {appName}",
     "COMPARE_WITH_TITLE": "Сравнить {model}",
     "USE_IN_TITLE": "Использовать {model} в",
-    "META_TITLE_SHORT": "{name} API: {fixed, select, yes {цена за запрос} other {цена за токен}}",
-    "META_TITLE_FREE_SHORT": "{name} API: бесплатный тариф, {fixed, select, yes {цена за запрос} other {цена за токен}}",
-    "META_TITLE_FREE_ONLY": "{name} API: бесплатный тариф, совместим с OpenAI | {appName}",
+    "META_TITLE_SHORT": "{name}: {fixed, select, yes {цена за запрос} other {цена за токен}}",
+    "META_TITLE_FREE_SHORT": "{name}: бесплатный тариф, {fixed, select, yes {цена за запрос} other {цена за токен}}",
+    "META_TITLE_FREE_ONLY": "{name}: бесплатный тариф, совместим с OpenAI | {appName}",
     "META_DESC_FREE_ONLY": "API {name} от {vendor} на бесплатном тарифе: $0 за токен, без банковской карты. Работает с любым OpenAI SDK через один ключ {appName}.",
     "META_DESC_FIXED": "API {name} от {vendor}: {price} за запрос, {free, select, yes {есть бесплатный тариф} other {бесплатного тарифа нет}}. Работает с любым OpenAI SDK через один ключ {appName}.",
     "META_DESC_TIERED": "API {name} от {vendor}: ступенчатая цена за токен в зависимости от длины контекста, {free, select, yes {есть бесплатный тариф} other {бесплатного тарифа нет}}. Работает с любым OpenAI SDK через один ключ {appName}.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "Тарификация",
     "BILLING_METHOD": "{method, select, image {Фиксированная цена за сгенерированное изображение} second {Фиксированная цена за секунду сгенерированного видео} request {Фиксированная цена за запрос} tokens_image {Оплата по токенам: сгенерированные изображения считаются выходными токенами, цена за 1 млн токенов} tokens_video {Оплата по токенам: сгенерированное видео считается выходными токенами, цена за 1 млн токенов} tokens_audio {Оплата по токенам: аудио считается токенами, цена за 1 млн токенов} other {Оплата по входным и выходным токенам, цена за 1 млн токенов}}",
     "OWN_PURPOSE_EXPAND": "Подробнее о рисках",
-    "OWN_PURPOSE_COLLAPSE": "Скрыть подробности"
+    "OWN_PURPOSE_COLLAPSE": "Скрыть подробности",
+    "CAPABILITY_SCOPE": "Возможности модели; поддержка зависит от протокола и провайдера."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Сравниваете провайдеров?",
@@ -7785,7 +7788,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",

@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 
 type Theme = ReturnType<typeof getVendorTheme>;
 
-const HEADING = "text-foreground text-lg font-semibold";
+const HEADING =
+  "text-foreground flex min-w-0 items-center gap-2 text-lg font-semibold wrap-anywhere";
 
-// Shared section heading used across every model-detail section (Charter:
-// sentence case, no mono, no tracking; the vendor theme no longer tints it).
+// Shared section label used across model-detail sections.
 // `action` renders a right-aligned slot (period tabs); `icon` a leading glyph.
 export function SectionHeading(props: {
   theme: Theme;
@@ -16,7 +16,16 @@ export function SectionHeading(props: {
   icon?: ReactNode;
   action?: ReactNode;
 }) {
-  const heading = <h2 className={HEADING}>{props.children}</h2>;
+  const heading = (
+    <h2 className={HEADING}>
+      {props.icon && (
+        <span className="flex size-4 shrink-0 items-center justify-center">
+          {props.icon}
+        </span>
+      )}
+      {props.children}
+    </h2>
+  );
 
   if (props.action) {
     return (
@@ -32,16 +41,14 @@ export function SectionHeading(props: {
     );
   }
 
-  if (props.icon) {
-    return (
-      <div className={cn("flex items-center gap-2", props.className ?? "mb-3")}>
-        {props.icon}
-        {heading}
-      </div>
-    );
-  }
-
   return (
-    <h2 className={cn(HEADING, props.className ?? "mb-3")}>{props.children}</h2>
+    <h2 className={cn(HEADING, props.className ?? "mb-3")}>
+      {props.icon && (
+        <span className="flex size-4 shrink-0 items-center justify-center">
+          {props.icon}
+        </span>
+      )}
+      {props.children}
+    </h2>
   );
 }
