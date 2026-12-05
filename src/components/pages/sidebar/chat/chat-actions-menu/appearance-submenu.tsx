@@ -8,6 +8,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
+import { applyThemeWithTransition } from "@/components/ui/theme-animations";
 import { Icon } from "@/components/ui/icon";
 import { matchPathname, useRouter } from "@/i18n/navigation";
 import { LANGUAGES } from "@/lib/config/constants";
@@ -56,15 +57,27 @@ export function AppearanceSubmenu(props: { onOpenCustomizer: () => void }) {
               {t("THEME.TITLE")}
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
-              <DropdownMenuItem onClick={() => theme.setTheme("light")}>
+              <DropdownMenuItem
+                onClick={(event) =>
+                  applyThemeWithTransition("light", theme.setTheme, event)
+                }
+              >
                 <Icon name="sun" className="size-4" />
                 {t("THEME.LIGHT")}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => theme.setTheme("dark")}>
+              <DropdownMenuItem
+                onClick={(event) =>
+                  applyThemeWithTransition("dark", theme.setTheme, event)
+                }
+              >
                 <Icon name="moon" className="size-4" />
                 {t("THEME.DARK")}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => theme.setTheme("system")}>
+              <DropdownMenuItem
+                onClick={(event) =>
+                  applyThemeWithTransition("system", theme.setTheme, event)
+                }
+              >
                 <Icon name="monitor" className="size-4" />
                 {t("THEME.SYSTEM")}
               </DropdownMenuItem>
@@ -86,7 +99,7 @@ export function AppearanceSubmenu(props: { onOpenCustomizer: () => void }) {
                   key={lang.locale}
                   onClick={() => switchLocale(lang.locale)}
                 >
-                  <lang.Flag className="h-3.5 w-5 rounded-sm" />
+                  <lang.Flag className="h-3.5 w-5 rounded-none" />
                   {t(`LANGUAGE.${lang.code}`)}
                 </DropdownMenuItem>
               ))}

@@ -1,0 +1,217 @@
+"use client";
+
+import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import type { useBillingActions } from "@/hooks/ui/use-billing-actions";
+import {
+  isPartnerMethod,
+  paygBonusRate,
+  paygReferenceAmounts,
+  supportsPartnerPayments,
+} from "@/lib/api/payg";
+import { cn } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { PartnerInvoiceOptions } from "./partner-invoice-options";
+
+type Billing = ReturnType<typeof useBillingActions>;
+const usd = (amount: number) =>
+  `$${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+
+/** Shared amount, bonus and invoice choices for both checkout entry points. */
+export function TopUpAmountPicker({
+  billing,
+  onPay = (pay) => pay(),
+}: {
+  billing: Billing;
+  onPay?: (pay: () => void) => void;
+}) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const auth = useAuthQuery();
+  const [selected, setSelected] = useState<number | null>(null);
+  const [custom, setCustom] = useState("");
+  const [needInvoice, setNeedInvoice] = useState(false);
+  const method = billing.paymentMethod;
+  const partner = isPartnerMethod(method) && supportsPartnerPayments(locale);
+  const stripe = method === "card" && billing.enableStripe;
+  const creem = method === "card" && !stripe && billing.enableCreem;
+  const crypto = method === "crypto" && billing.enableNowPayments;
+  const products = billing.topUpInfo?.creemProducts ?? [];
+  const min =
+    method === "alipay"
+      ? billing.alipayMin
+      : method === "wechat"
+        ? billing.wechatMin
+        : stripe
+          ? billing.stripeMin
+          : crypto
+            ? billing.nowPaymentsMin
+            : 1;
+  const amounts = creem
+    ? products.map((p) => p.price)
+    : method === "paypal"
+      ? billing.payPalAmounts
+      : method === "digistore"
+        ? billing.digistoreAmounts
+        : paygReferenceAmounts(billing.topUpInfo?.amount_options, min);
+  const options = amounts.filter(
+    (amount) => Number.isFinite(amount) && amount >= min && amount <= 10000,
+  );
+  const customAllowed = partner || stripe || creem || crypto;
+  const useCustom = customAllowed && custom.trim() !== "";
+  const amount = useCustom
+    ? Number(custom)
+    : selected !== null && options.includes(selected)
+      ? selected
+      : (options[0] ?? min);
+  const valid =
+    (creem ? Number.isFinite(amount) : Number.isSafeInteger(amount)) &&
+    amount >= min &&
+    amount <= 10000;
+  const configured = partner
+    ? method === "alipay"
+      ? billing.enableAlipay
+      : billing.enableWechat
+    : stripe ||
+      (creem && products.length > 0) ||
+      crypto ||
+      (method === "paypal" && billing.enablePayPal) ||
+      (method === "digistore" && billing.enableDigistore);
+  const rate = paygBonusRate(amount, billing.amountBonus);
+  const bonus = Math.round(amount * rate * 100) / 100;
+  const pay = () => {
+    if (!valid || !configured || billing.isTopUpMutating) return;
+    onPay(() => {
+      if (partner && method === "wechat") billing.payLantu(amount, needInvoice);
+      else if (partner && method === "alipay")
+        billing.payEpay(
+          amount,
+          "alipay",
+          billing.epayMethods.find((m) => m.type === "alipay")
+            ?.price_currency || "CNY",
+          needInvoice,
+        );
+      else if (stripe) billing.payStripe(amount);
+      else if (crypto) billing.payNowPayments(amount);
+      else if (method === "paypal") billing.payPayPal(amount);
+      else if (method === "digistore") billing.payDigistore(amount);
+      else if (creem) {
+        const product = useCustom
+          ? [...products].sort((a, b) => a.price - b.price)[0]
+          : products.find((p) => p.price === amount);
+        if (product) billing.payCreem(product.productId, amount, useCustom);
+      }
+    });
+  };
+
+  return (
+    <div className="space-y-3">
+      <div
+        role="radiogroup"
+        aria-label={t("PRICING.TOPUP.LABEL")}
+        className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:grid-cols-6"
+      >
+        {options.map((value) => {
+          const tierRate = paygBonusRate(value, billing.amountBonus);
+          return (
+            <button
+              key={value}
+              type="button"
+              role="radio"
+              aria-checked={!useCustom && amount === value}
+              onClick={() => {
+                setSelected(value);
+                setCustom("");
+              }}
+              className={cn(
+                "relative flex h-10 cursor-pointer flex-col items-center justify-center gap-0 rounded-md border px-1 text-sm font-semibold tabular-nums transition-colors sm:flex-row sm:gap-1",
+                !useCustom && amount === value
+                  ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-ink)"
+                  : "border-border hover:bg-accent",
+              )}
+            >
+              {usd(value)}
+              {tierRate > 0 && (
+                <span className="bg-primary text-primary-foreground rounded px-1.5 py-0.5 text-xs font-semibold">
+                  +{Math.round(tierRate * 10000) / 100}%
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {valid && rate > 0 && (
+        <p role="status" className="text-primary text-sm font-semibold">
+          {t("BILLING.TOPUP.BONUS_SUMMARY", {
+            percent: Math.round(rate * 10000) / 100,
+          })}
+          {" · "}
+          {usd(amount)} + {usd(bonus)} = {usd(amount + bonus)}
+        </p>
+      )}
+      {creem && valid && (
+        <p className="text-muted-foreground text-sm">
+          {t("BILLING.TOPUP.ACTUAL_PAYMENT")}{" "}
+          {usd(billing.creemChargedAmount(amount))}
+        </p>
+      )}
+      {partner && (
+        <PartnerInvoiceOptions
+          amount={valid ? amount : 0}
+          needInvoice={needInvoice}
+          onChange={setNeedInvoice}
+          verified={auth.data?.enterprise_verified === true}
+          fee={billing.partnerInvoiceFeePercent}
+          waiveMin={billing.partnerInvoiceWaiveMinUsd}
+        />
+      )}
+      {!configured && (
+        <p role="status" className="bg-muted rounded-md p-3 text-sm">
+          {t(
+            partner
+              ? "BILLING.PARTNER.CONFIGURING"
+              : "PRICING.TOPUP.PREVIEW_NOTICE",
+          )}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-3 sm:justify-between">
+        {customAllowed && (
+          <label className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
+            <span>{t("BILLING.TOPUP.CUSTOM_AMOUNT")}</span>
+            <span className="border-border flex h-10 items-center rounded-md border px-3 font-mono text-base">
+              $
+              <input
+                type="number"
+                inputMode={creem ? "decimal" : "numeric"}
+                min={min}
+                max={10000}
+                step={creem ? "0.01" : "1"}
+                value={custom}
+                onChange={(e) => setCustom(e.target.value)}
+                placeholder={String(min)}
+                aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
+                className="w-20 bg-transparent pl-1 outline-none"
+              />
+            </span>
+            <span className="text-muted-foreground text-xs">
+              {usd(min)}–$10,000
+            </span>
+          </label>
+        )}
+        <button
+          type="button"
+          disabled={!valid || !configured || billing.isTopUpMutating}
+          onClick={pay}
+          className="matrix-cta flex h-10 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        >
+          {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
+        </button>
+      </div>
+      {method === "digistore" && (
+        <p className="text-muted-foreground text-sm">
+          {t("BILLING.TOPUP.DIGISTORE_VAT")}
+        </p>
+      )}
+    </div>
+  );
+}

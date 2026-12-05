@@ -12,7 +12,7 @@ import { docKey } from "../../doc-template";
 
 const P = "DOCS_PLATFORM.PLATFORM_API";
 
-const API = `https://api.${APP_VALUES.appDomain}`;
+const API = APP_VALUES.apiUrl;
 
 const CATALOG_CURL = `curl ${API}/api/pricing/catalog`;
 
@@ -67,10 +67,10 @@ glm-5.3 on a7-bbgt-2846: 0.63 * 2 * 0.0405 = $0.05103 / 1M in
                           0.05103 * 3.1429  = $0.16038 / 1M out`;
 
 const MODELS_CURL = `curl ${API}/v1/models \\
-  -H "Authorization: Bearer $UNOROUTER_API_KEY"`;
+  -H "Authorization: Bearer $WANMO_API_KEY"`;
 
 const SELF_CURL = `curl ${API}/api/user/self \\
-  -H "Authorization: Bearer $UNOROUTER_ACCESS_TOKEN"`;
+  -H "Authorization: Bearer $WANMO_ACCESS_TOKEN"`;
 
 const SELF_JSON = `{
   "success": true,
@@ -87,13 +87,13 @@ const SELF_JSON = `{
 }`;
 
 const KEYS_CURL = `curl "${API}/api/token/?p=1&page_size=20" \\
-  -H "Authorization: Bearer $UNOROUTER_ACCESS_TOKEN"
+  -H "Authorization: Bearer $WANMO_ACCESS_TOKEN"
 
 curl -X POST ${API}/api/token/42/key \\
-  -H "Authorization: Bearer $UNOROUTER_ACCESS_TOKEN"`;
+  -H "Authorization: Bearer $WANMO_ACCESS_TOKEN"`;
 
 const LOGS_CURL = `curl -G ${API}/api/log/self \\
-  -H "Authorization: Bearer $UNOROUTER_ACCESS_TOKEN" \\
+  -H "Authorization: Bearer $WANMO_ACCESS_TOKEN" \\
   -d p=1 \\
   -d page_size=100 \\
   -d type=2 \\
@@ -101,7 +101,7 @@ const LOGS_CURL = `curl -G ${API}/api/log/self \\
   -d model_name=glm-5.3`;
 
 const USAGE_CURL = `curl ${API}/api/usage/token/ \\
-  -H "Authorization: Bearer $UNOROUTER_API_KEY"`;
+  -H "Authorization: Bearer $WANMO_API_KEY"`;
 
 const USAGE_JSON = `{
   "object": "token_usage",

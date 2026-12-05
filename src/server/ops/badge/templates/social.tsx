@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import type { SocialSize, Theme } from "@/lib/validation/badge";
 import { FONT_SANS } from "../elements/typography";
-import { brandTld, Logo } from "../elements/primitives";
+import { brandParts, brandTld, Logo } from "../elements/primitives";
 import { bgSvg, RAINBOW } from "../lib/glow";
 import {
   getVendorColorIcon,
@@ -142,8 +142,12 @@ function Wordmark(props: {
             letterSpacing: 0.5,
           }}
         >
-          <span style={{ color: "#ffffff" }}>UNO</span>
-          <span style={{ color: props.muted }}>ROUTER</span>
+          <span style={{ color: "#ffffff" }}>
+            {brandParts[0].toUpperCase()}
+          </span>
+          <span style={{ color: props.muted }}>
+            {brandParts.slice(1).join("").toUpperCase()}
+          </span>
           <span style={{ color: props.muted }}>{brandTld.toUpperCase()}</span>
         </div>
       </div>

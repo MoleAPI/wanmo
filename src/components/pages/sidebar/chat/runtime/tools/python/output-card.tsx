@@ -12,7 +12,7 @@ function ImagePreview(props: { fileId: string; alt: string }) {
     <img
       src={src}
       alt={props.alt}
-      className="mt-2 max-h-96 max-w-full rounded-lg border bg-white object-contain"
+      className="mt-2 max-h-96 max-w-full rounded-none border bg-white object-contain"
     />
   );
 }

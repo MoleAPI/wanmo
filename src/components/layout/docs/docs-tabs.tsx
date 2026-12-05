@@ -14,32 +14,41 @@ export function DocsTabs() {
 
   const tabClass = (active: boolean) =>
     cn(
-      "border-b-2 px-1 pb-1.5 pt-2 text-xs font-medium transition-colors",
+      "flex h-14 shrink-0 items-center border-b-2 px-1 text-xs font-medium transition-colors",
       active
-        ? "border-primary text-foreground"
+        ? "border-primary text-primary"
         : "text-muted-foreground hover:text-foreground border-transparent",
     );
 
-  // Must stay opaque and above the sidebar's z-10, else its links ghost through.
   return (
-    <div className="border-border bg-background sticky top-12 z-20 border-b">
-      <nav className="flex gap-4 px-4 md:px-6">
+    <nav
+      aria-label={t("DOCS_PLATFORM.INDEX.TITLE")}
+      className="no-scrollbar flex h-14 min-w-0 items-center gap-3 overflow-x-auto whitespace-nowrap"
+    >
+      <PrefetchLink href="/docs/platform" className={tabClass(platformActive)}>
+        {t("DOCS_PLATFORM.COMMON.TAB_PLATFORM")}
+      </PrefetchLink>
+      <PrefetchLink
+        href="/docs/integrations"
+        className={tabClass(integrationsActive)}
+      >
+        {t("DOCS_CHAT.COMMON.TAB_INTEGRATIONS")}
+      </PrefetchLink>
+      <PrefetchLink href="/docs/chat" className={tabClass(chatActive)}>
+        {t("DOCS_CHAT.COMMON.TAB_CHAT")}
+      </PrefetchLink>
+      {(["skills", "mcp"] as const).map((section) => (
         <PrefetchLink
-          href="/docs/platform"
-          className={tabClass(platformActive)}
+          key={section}
+          href={`/docs/${section}`}
+          className={tabClass(pathname.startsWith(`/docs/${section}`))}
         >
-          {t("DOCS_PLATFORM.COMMON.TAB_PLATFORM")}
+          {section === "skills" ? "Skills" : "MCP"}
         </PrefetchLink>
-        <PrefetchLink
-          href="/docs/integrations"
-          className={tabClass(integrationsActive)}
-        >
-          {t("DOCS_CHAT.COMMON.TAB_INTEGRATIONS")}
-        </PrefetchLink>
-        <PrefetchLink href="/docs/chat" className={tabClass(chatActive)}>
-          {t("DOCS_CHAT.COMMON.TAB_CHAT")}
-        </PrefetchLink>
-      </nav>
-    </div>
+      ))}
+      <PrefetchLink href="/enterprise" className={tabClass(false)}>
+        {t("NAV.ENTERPRISE")}
+      </PrefetchLink>
+    </nav>
   );
 }

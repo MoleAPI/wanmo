@@ -32,7 +32,7 @@ export function PopularPairs(props: { models: PricingCatalogModel[] }) {
             href={compareHref([pair.a.model_name, pair.b.model_name])}
             className="border-border hover:border-primary/50 flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors"
           >
-            <span className="bg-muted flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
+            <span className="bg-muted flex h-6 w-6 shrink-0 items-center justify-center rounded-sm">
               <VendorIcon vendor={pair.a.vendor} size={14} />
             </span>
             <span className="truncate font-mono text-xs">
@@ -42,7 +42,7 @@ export function PopularPairs(props: { models: PricingCatalogModel[] }) {
             <span className="truncate font-mono text-xs">
               {pair.b.model_name}
             </span>
-            <span className="bg-muted flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
+            <span className="bg-muted flex h-6 w-6 shrink-0 items-center justify-center rounded-sm">
               <VendorIcon vendor={pair.b.vendor} size={14} />
             </span>
           </Link>

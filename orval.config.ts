@@ -8,6 +8,8 @@ import {
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 if (!apiUrl) throw new Error("Missing required env: NEXT_PUBLIC_API_URL");
+const cardsUrl = process.env.NEXT_PUBLIC_CARDS_URL;
+if (!cardsUrl) throw new Error("Missing required env: NEXT_PUBLIC_CARDS_URL");
 
 export default defineConfig({
   api: {
@@ -29,7 +31,7 @@ export default defineConfig({
   // allow this origin, so there is no BFF route in front of them.
   unoImport: {
     input: {
-      target: "https://cards.unorouter.com/openapi/json",
+      target: `${cardsUrl}/openapi/json`,
       override: { transformer: pruneSpec(UNO_IMPORT_OPERATIONS) },
     },
     output: {

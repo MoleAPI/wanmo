@@ -1,0 +1,20 @@
+import { SITEMAP_NAMES } from "@/i18n/registry";
+import { env } from "@/lib/config/env";
+
+export const dynamic = "force-dynamic";
+
+export function GET() {
+  const locations = SITEMAP_NAMES.map(
+    (name) =>
+      `<sitemap><loc>${env.siteOrigin}/sitemaps/${name}.xml</loc></sitemap>`,
+  );
+  return new Response(
+    [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...locations,
+      "</sitemapindex>",
+    ].join("\n"),
+    { headers: { "Content-Type": "application/xml; charset=utf-8" } },
+  );
+}

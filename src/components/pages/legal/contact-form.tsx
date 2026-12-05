@@ -109,6 +109,7 @@ export function ContactForm() {
               <Turnstile
                 ref={turnstileRef}
                 siteKey={statusQuery.data.turnstile_site_key}
+                options={{ action: "contact" }}
                 onSuccess={setTurnstileToken}
               />
             )}

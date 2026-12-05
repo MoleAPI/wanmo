@@ -3,54 +3,51 @@
 import { ModelSelector } from "@/components/elements/model/model-selector";
 import { Icon } from "@/components/ui/icon";
 import { useConversationQuery } from "@/hooks/ai/chat-hook";
-import { useCharacterQuery } from "@/hooks/ai/rp/characters";
+import {
+  useCharactersQuery,
+  useCharacterQuery,
+} from "@/hooks/ai/rp/characters";
 import {
   useChatBindingsQuery,
   useChatSettingsQuery,
+  useUpdateChatBindingsMutation,
+  useUpdateChatSettingsMutation,
 } from "@/hooks/ai/rp/conversations";
-import { usePersonasQuery } from "@/hooks/ai/rp/personas";
 import { usePresetsQuery } from "@/hooks/ai/rp/presets";
 import { useMediaFocal, useMediaSrc } from "@/hooks/ai/use-media-src";
 import { useApiKey } from "@/hooks/ui/use-api-key";
-import { usePathname, useRouter } from "@/i18n/navigation";
 import { NONE_VALUE } from "@/lib/config/constants";
 import { formatPrice } from "@/lib/utils/format/number";
 import { BestDealDialog } from "@/components/pages/sidebar/chat/best-deal-dialog";
 import {
   bestDealAtom,
+  builtinLoadoutsAtom,
+  chatAgentModeAtom,
   bestDealDialogOpenAtom,
   chatGroupAtom,
   chatModelAtom,
+  chatModelPickerOpenAtom,
   chooseChatModelAtom,
-  conversationSettingsOpenAtom,
+  chatLoadoutAtom,
   showStatsCostAtom,
   showStatsMessagesAtom,
   showStatsTokensAtom,
 } from "@/store/chat-store";
-import { useAui, useAuiState } from "@assistant-ui/react";
+import { useAuiState } from "@assistant-ui/react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { Button } from "../../../ui/button";
 
 export function ChatControls() {
-  const t = useTranslations();
   const chatModel = useAtomValue(chatModelAtom);
   const chooseChatModel = useSetAtom(chooseChatModelAtom);
   const bestDeal = useAtomValue(bestDealAtom);
   const [dealOpen, setDealOpen] = useAtom(bestDealDialogOpenAtom);
   const [chatGroup, setChatGroup] = useAtom(chatGroupAtom);
-  const aui = useAui();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const handleNewChat = () => {
-    aui.threads().switchToNewThread();
-    if (pathname !== "/chat") router.push("/chat");
-  };
-
+  const [pickerOpen, setPickerOpen] = useAtom(chatModelPickerOpenAtom);
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-      <div className="min-w-0 flex-1 sm:w-48 sm:flex-none lg:w-52">
+    <div className="flex min-w-0 flex-1 items-center gap-1.5">
+      <div className="w-full min-w-0 sm:w-72">
         <ModelSelector
           value={chatModel}
           onChange={chooseChatModel}
@@ -60,75 +57,120 @@ export function ChatControls() {
             active: bestDeal.enabled,
             onOpen: () => setDealOpen(true),
           }}
+          open={pickerOpen}
+          onOpenChange={setPickerOpen}
         />
       </div>
       {dealOpen && (
         <BestDealDialog open={dealOpen} onOpenChange={setDealOpen} />
       )}
-      <Button
-        size="sm"
-        className="h-8 shrink-0 lg:px-3"
-        onClick={handleNewChat}
-        aria-label={t("CHAT.NEW_CONVERSATION")}
-      >
-        <Icon name="plus" className="h-3.5 w-3.5 lg:mr-1.5" />
-        <span className="hidden lg:inline">{t("CHAT.NEW_CONVERSATION")}</span>
-      </Button>
     </div>
   );
 }
 
 export function ActiveConfigBadge() {
   const t = useTranslations();
+  const agent = useAtomValue(chatAgentModeAtom).on;
+  const [builtins, setBuiltins] = useAtom(builtinLoadoutsAtom);
   const threadId = useAuiState((s) => s.threadListItem?.remoteId);
-  const openSettings = useSetAtom(conversationSettingsOpenAtom);
+  const builtinKey = threadId ?? "draft";
+  const selection = builtins[builtinKey] ?? {};
+  const [loadout, setLoadout] = useAtom(chatLoadoutAtom);
   const settings = useChatSettingsQuery(threadId ?? undefined).data;
   const bindings = useChatBindingsQuery(threadId ?? undefined).data;
   const presets = usePresetsQuery().data;
-  const personas = usePersonasQuery().data;
-
-  if (!threadId || !settings) return null;
-
-  const boundId = (id: string | null | undefined) =>
-    id && id !== NONE_VALUE ? id : null;
-  const presetName = presets?.find(
-    (p) => p.id === boundId(settings.presetId),
-  )?.name;
-  const persona = personas?.find((p) => p.id === boundId(settings.personaId));
-  const personaName = persona ? persona.title || persona.name : undefined;
-  const characterCount = bindings?.characters?.length ?? 0;
-  const lorebookCount = bindings?.lorebooks?.length ?? 0;
-
-  type Chip = {
-    icon: "sliders-horizontal" | "user" | "users" | "book-open";
-    label: string;
-  };
+  const characters = useCharactersQuery().data;
+  const updateBindings = useUpdateChatBindingsMutation();
+  const updateSettings = useUpdateChatSettingsMutation();
+  const ids = selection.role
+    ? []
+    : threadId
+      ? (bindings?.characters
+          .filter((role) => role.isActive)
+          .map((role) => role.characterId) ?? [])
+      : loadout.characterIds;
+  const preset = selection.preset
+    ? null
+    : threadId
+      ? settings?.presetId
+      : loadout.presetId;
   const chips = [
-    presetName && { icon: "sliders-horizontal", label: presetName },
-    personaName && { icon: "user", label: personaName },
-    characterCount > 0 && {
-      icon: "users",
-      label: t("CHAT.ACTIVE_CONFIG.CHARACTERS", { count: characterCount }),
-    },
-    lorebookCount > 0 && {
-      icon: "book-open",
-      label: t("CHAT.ACTIVE_CONFIG.LOREBOOKS", { count: lorebookCount }),
-    },
-  ].filter((c): c is Chip => Boolean(c));
-
-  if (chips.length === 0) return null;
-
+    ...(["role", "preset"] as const).flatMap((field) =>
+      selection[field]
+        ? [
+            {
+              id: selection[field]!,
+              label: t(
+                ("CHAT.LIBRARY." +
+                  selection[
+                    field
+                  ]!.toUpperCase()) as import("@/lib/config/constants").TranslationKey,
+              ),
+              preset: field === "preset",
+              builtin: field,
+            },
+          ]
+        : [],
+    ),
+    ...ids.map((id) => ({
+      id,
+      label: characters?.find((role) => role.id === id)?.name,
+      preset: false,
+      builtin: undefined,
+    })),
+    ...(preset && preset !== NONE_VALUE
+      ? [
+          {
+            id: preset,
+            label: presets?.find((item) => item.id === preset)?.name,
+            preset: true,
+            builtin: undefined,
+          },
+        ]
+      : []),
+  ].filter((chip) => chip.label);
+  if (agent || !chips.length) return null;
   return (
-    <div className="thin-scrollbar flex min-w-0 shrink-0 items-center gap-1 overflow-x-auto border-b px-2 py-1">
+    <div className="mb-2 flex flex-wrap gap-2">
       {chips.map((chip) => (
         <button
-          key={`${chip.icon}:${chip.label}`}
+          key={chip.id}
           type="button"
-          onClick={() => openSettings(true)}
-          className="bg-accent/60 text-muted-foreground hover:text-foreground hover:bg-accent inline-flex max-w-40 shrink-0 items-center gap-1 truncate rounded-full px-1.5 py-0.5 text-[11px] transition"
+          className="bg-muted inline-flex items-center gap-2 rounded-none border px-3 py-1.5 text-xs"
+          aria-label={`${t("COMMON.DELETE")}: ${chip.label}`}
+          onClick={() => {
+            if (chip.builtin) {
+              setBuiltins({
+                ...builtins,
+                [builtinKey]: { ...selection, [chip.builtin]: undefined },
+              });
+            } else if (chip.preset) {
+              if (threadId)
+                updateSettings.mutate({
+                  convId: threadId,
+                  body: { presetId: NONE_VALUE },
+                });
+              else setLoadout({ ...loadout, presetId: null });
+            } else if (threadId)
+              updateBindings.mutate({
+                convId: threadId,
+                body: {
+                  characters: (bindings?.characters ?? []).filter(
+                    (role) => role.characterId !== chip.id,
+                  ),
+                  lorebookIds:
+                    bindings?.lorebooks.map((book) => book.lorebookId) ?? [],
+                },
+              });
+            else
+              setLoadout({
+                ...loadout,
+                characterIds: ids.filter((id) => id !== chip.id),
+              });
+          }}
         >
-          <Icon name={chip.icon} className="size-2.5 shrink-0" />
-          <span className="truncate">{chip.label}</span>
+          {chip.label}
+          <Icon name="x" className="size-3" />
         </button>
       ))}
     </div>

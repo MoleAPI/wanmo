@@ -50,7 +50,7 @@ function checkUrl(url: string): URL {
       : 80;
   if (!ALLOWED_PORTS.has(port))
     throw new FetchRefusedError(msg("ERRORS.BLOCKED_URL"));
-  // DNS and Cloudflare read "api.unorouter.com." as "api.unorouter.com".
+  // DNS and Cloudflare read "api.wanmo.ai." as "api.wanmo.ai".
   const host = parsed.hostname.toLowerCase().replace(/\.$/, "");
   if (OWN_DOMAINS.some((d) => host === d || host.endsWith("." + d))) {
     throw new FetchRefusedError(msg("ERRORS.BLOCKED_URL"));
@@ -171,13 +171,15 @@ async function readBefore(
   }
 }
 
-async function readBodyWithLimit(
+export async function readBodyWithLimit(
   res: Response,
   maxBytes: number,
   deadline: number,
+  stopWhen?: (buffer: Buffer) => boolean,
 ): Promise<Buffer> {
   const declared = Number(res.headers.get("content-length") ?? "0");
   if (declared && declared > maxBytes) {
+    void res.body?.cancel();
     throw new FetchRefusedError(msg("ERRORS.RESPONSE_TOO_LARGE"));
   }
   const reader = res.body?.getReader();
@@ -193,6 +195,10 @@ async function readBodyWithLimit(
       throw new FetchRefusedError(msg("ERRORS.RESPONSE_TOO_LARGE"));
     }
     chunks.push(next.value);
+    if (stopWhen?.(Buffer.concat(chunks, total))) {
+      void reader.cancel().catch(() => {});
+      break;
+    }
   }
   return Buffer.concat(chunks);
 }
@@ -317,16 +323,26 @@ export async function safeFetchRaw(
     headers?: Record<string, string>;
     body?: string;
     maxBytes?: number;
+    stopWhen?: (buffer: Buffer) => boolean;
   } = {},
-): Promise<{ buffer: Buffer; contentType: string | null; status: number }> {
+): Promise<{
+  buffer: Buffer;
+  contentType: string | null;
+  status: number;
+  sessionId: string | null;
+}> {
   const { res, deadline } = await safeFetch(url, opts);
   return {
     buffer: await readBodyWithLimit(
       res,
       opts.maxBytes ?? MAX_DOWNLOAD_BYTES,
       deadline,
+      res.headers.get("content-type")?.startsWith("text/event-stream")
+        ? opts.stopWhen
+        : undefined,
     ),
     contentType: res.headers.get("content-type"),
     status: res.status,
+    sessionId: res.headers.get("mcp-session-id"),
   };
 }

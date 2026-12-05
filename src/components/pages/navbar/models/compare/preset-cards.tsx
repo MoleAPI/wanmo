@@ -91,7 +91,7 @@ export function PresetCards(props: {
               {cards.map((m) => (
                 <span
                   key={m.model_name}
-                  className="border-background bg-muted flex h-7 w-7 items-center justify-center rounded-full border-2"
+                  className="border-background bg-muted flex h-7 w-7 items-center justify-center rounded-sm border-2"
                 >
                   <VendorIcon vendor={m.vendor} size={16} />
                 </span>

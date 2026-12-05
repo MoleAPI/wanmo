@@ -152,11 +152,7 @@ export function ProviderView(props: {
         {search("relative mb-3 w-full lg:hidden")}
         <div className="min-h-svh">
           {!providersQuery.isLoading && filters.filtered.length === 0 ? (
-            <ModelsEmpty
-              filtered={showReset}
-              count={filters.activeFilterCount}
-              onReset={resetAll}
-            />
+            <ModelsEmpty filtered={showReset} onReset={resetAll} />
           ) : (
             <ProviderList
               id={DataTableId.PROVIDER_CONSENTS}

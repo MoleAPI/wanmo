@@ -2025,6 +2025,9 @@ export type TopUpInfoDataDiscount = TopUpInfoDataDiscountAnyOf | null;
 export type TopUpInfoDataPayMethodsItem = { [key: string]: string };
 
 export interface TopUpInfoData {
+  amount_bonus?: Record<string, number> | null;
+  partner_invoice_fee_percent?: number;
+  partner_invoice_waive_min_usd?: number;
   /** @nullable */
   amount_options: number[] | null;
   creem_fee_fixed: number;
@@ -2042,6 +2045,7 @@ export interface TopUpInfoData {
   /** @nullable */
   discount: TopUpInfoDataDiscount;
   enable_creem_topup: boolean;
+  enable_lantu_topup?: boolean;
   enable_delopay_topup: boolean;
   enable_digistore_topup: boolean;
   enable_freemius_topup: boolean;
@@ -2061,6 +2065,7 @@ export interface TopUpInfoData {
   payment_compliance_confirmed: boolean;
   payment_compliance_terms_version: string;
   stripe_min_topup: number;
+  lantu_min_topup?: number;
   topup_link: string;
   waffo_min_topup: number;
   waffo_pancake_min_topup: number;
@@ -2092,6 +2097,7 @@ export interface ResponseDtoTwoFAStatusData {
 }
 
 export interface UserSelfData {
+  enterprise_verified?: boolean;
   access_expires_at?: number;
   access_token?: string;
   aff_code: string;
@@ -8239,3 +8245,105 @@ export const getV1VideoGenerationsTaskId = async (
     },
   );
 };
+
+// Payment operations from the Wanmo payment gateway branch. The Lantu Gin
+// routes expose a generic response in the spec, so their payloads are typed here.
+type PaymentOptions = Parameters<typeof customFetch>[1];
+type PaymentApiResponse<T> = { success: boolean; message: string; data: T };
+type PaymentFetchResponse<T> = { status: number; headers: Headers; data: T };
+
+export type LantuCheckout = {
+  pay_link: string;
+  pay_link_kind: "url" | "qr_image" | "qr_text";
+  pay_money: string;
+  trade_no: string;
+  client: "native" | "h5";
+};
+
+export type LantuOrderStatus = {
+  trade_no: string;
+  status: string;
+};
+
+export type LantuResult<T> = {
+  message: string;
+  success?: boolean;
+  data?: T;
+};
+
+export type EpayCheckout = { url: string; params: Record<string, string> };
+
+function postPayment<T>(path: string, body: object, options?: PaymentOptions) {
+  return customFetch<PaymentFetchResponse<T>>(path, {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(body),
+  });
+}
+
+export const requestLanTuAmount = (
+  body: { amount: number; need_invoice?: boolean },
+  options?: PaymentOptions,
+) =>
+  postPayment<PaymentApiResponse<string>>(
+    "/api/user/lantu/amount",
+    body,
+    options,
+  );
+
+export const requestLanTuPay = (
+  body: { amount: number; need_invoice?: boolean; client: LantuCheckout["client"] },
+  options?: PaymentOptions,
+) =>
+  postPayment<LantuResult<LantuCheckout>>("/api/user/lantu/pay", body, options);
+
+export const getLanTuOrderStatus = (
+  query: { trade_no: string },
+  options?: PaymentOptions,
+) =>
+  customFetch<PaymentFetchResponse<LantuResult<LantuOrderStatus>>>(
+    `/api/user/lantu/status?${new URLSearchParams(query)}`,
+    { ...options, method: "GET", cache: "no-store" },
+  );
+
+export const requestAmount = (
+  body: { amount: number; need_invoice?: boolean },
+  options?: PaymentOptions,
+) => postPayment<PaymentApiResponse<string>>("/api/user/amount", body, options);
+
+export const requestEpay = (
+  body: { amount: number; need_invoice?: boolean; payment_method: string },
+  options?: PaymentOptions,
+) =>
+  postPayment<PaymentApiResponse<EpayCheckout>>("/api/user/pay", body, options);
+
+export const subscriptionRequestEpay = (
+  body: { plan_id: number; payment_method: string },
+  options?: PaymentOptions,
+) =>
+  postPayment<PaymentApiResponse<EpayCheckout>>(
+    "/api/subscription/epay/pay",
+    body,
+    options,
+  );
+
+export const requestStripeAmount = (
+  body: StripePayRequest,
+  options?: PaymentOptions,
+) =>
+  postPayment<PaymentApiResponse<string>>(
+    "/api/user/stripe/amount",
+    body,
+    options,
+  );
+
+export const requestNowPaymentsAmount = (
+  body: NowPaymentsPayRequest,
+  options?: PaymentOptions,
+) =>
+  postPayment<PaymentApiResponse<string>>(
+    "/api/user/nowpayments/amount",
+    body,
+    options,
+  );

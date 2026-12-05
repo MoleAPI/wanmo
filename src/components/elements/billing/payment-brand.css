@@ -1,0 +1,17 @@
+.payment-brands {
+  --payment-card-label: #fff;
+  --payment-card: #1a1f71;
+  --payment-red: #eb001b;
+  --payment-blue: #4285f4;
+  --payment-yellow: #fbbc05;
+  --payment-green: #34a853;
+  --payment-alipay: #1677ff;
+  --payment-wechat: #07c160;
+  --payment-crypto: #f7931a;
+  --payment-google-red: #ea4335;
+}
+.dark .payment-brands {
+  --payment-card-label: #142b4d;
+  --payment-card: #a6b2ff;
+  --payment-red: #ff6879;
+}

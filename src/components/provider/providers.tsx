@@ -1,3 +1,5 @@
+import type { ChatState } from "@/store/chat-store";
+import { ChatTaskHost } from "./app/chat-task-host";
 import { ConfirmProvider } from "@/components/ui/confirm";
 import { TriggerAlertProvider } from "@/components/ui/trigger-alert";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +17,7 @@ import { DbTransferDialogLoader } from "@/components/pages/sidebar/chat/chat-act
 export function Providers(props: {
   children: ReactNode;
   userTheme?: UserTheme;
+  chatState?: ChatState;
 }) {
   return (
     <QueryProvider>
@@ -27,7 +30,11 @@ export function Providers(props: {
                 <ConfirmProvider />
                 <DbTransferDialogLoader />
                 <TriggerAlertProvider />
-                <TooltipProvider>{props.children}</TooltipProvider>
+                <TooltipProvider>
+                  <ChatTaskHost data={props.chatState}>
+                    {props.children}
+                  </ChatTaskHost>
+                </TooltipProvider>
               </UserThemeProvider>
             </ThemeProvider>
           </LanguageProvider>

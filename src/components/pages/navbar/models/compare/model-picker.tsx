@@ -95,7 +95,7 @@ export function ModelPicker(props: {
             <div className="flex gap-1 overflow-x-auto border-b px-2 py-1.5">
               <Badge
                 variant={typeFilter === null ? "default" : "outline"}
-                className="cursor-pointer text-[10px]"
+                className="cursor-pointer text-xs"
                 onClick={() => setTypeFilter(null)}
               >
                 {t("CHAT.FILTER_ALL")}
@@ -104,7 +104,7 @@ export function ModelPicker(props: {
                 <Badge
                   key={entry.tag}
                   variant={typeFilter === entry.tag ? "default" : "outline"}
-                  className="cursor-pointer text-[10px]"
+                  className="cursor-pointer text-xs"
                   onClick={() =>
                     setTypeFilter(typeFilter === entry.tag ? null : entry.tag)
                   }
@@ -137,7 +137,7 @@ export function ModelPicker(props: {
                       {model.model_name}
                     </span>
                     {model.is_free && (
-                      <span className="shrink-0 rounded bg-emerald-500/15 px-1 py-0.5 text-[10px] leading-none font-medium text-emerald-700 dark:text-emerald-300">
+                      <span className="shrink-0 rounded bg-(--wm-ok-bg) px-1 py-0.5 text-xs leading-none font-medium text-(--wm-ok)">
                         {t("CHAT.MODEL.FREE_BADGE")}
                       </span>
                     )}

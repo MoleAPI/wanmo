@@ -23,6 +23,7 @@ import type { ChatUIMessage } from "@/lib/types";
 import type { PricingCatalogData } from "@/openapi";
 import { invalidateAndBroadcast } from "@/lib/react-query/cross-tab-invalidate";
 import { queryKeys } from "@/lib/react-query/keys";
+import { pickDefaultChatModel } from "@/lib/ai/chat/default-model";
 import { pickBestDeal } from "@/lib/ai/chat/best-deal";
 import {
   CHAT_STORE_KEY,
@@ -30,6 +31,9 @@ import {
   chatDefaultsAtom,
   chatGroupAtom,
   chatLoadoutAtom,
+  builtinLoadoutsAtom,
+  chatAgentModeAtom,
+  agentModeByConversationAtom,
   bestDealAtom,
   chatModelAtom,
   chatStore,
@@ -72,7 +76,10 @@ async function seed(args: SeedArgs): Promise<void> {
     : null;
   if (dealPick) chatStore.set(chatModelAtom, dealPick.model_name);
   let model = chatStore.get(chatModelAtom);
-  if (!model) model = pricing?.first_free_model ?? null;
+  if (!model)
+    model =
+      pickDefaultChatModel(pricing?.models, pricing?.first_free_model)
+        ?.model_name ?? null;
   if (!model) throw new Error(args.noModelsError);
 
   const now = dayjs().toDate();
@@ -87,7 +94,19 @@ async function seed(args: SeedArgs): Promise<void> {
     ...(cookieState.defaults ?? {}),
     ...chatStore.get(chatDefaultsAtom),
   };
-  const loadout = chatStore.get(chatLoadoutAtom);
+  const agent = chatStore.get(chatAgentModeAtom).on;
+  const loadout = agent
+    ? INITIAL_CHAT_STATE.loadout
+    : chatStore.get(chatLoadoutAtom);
+  chatStore.set(agentModeByConversationAtom, {
+    ...chatStore.get(agentModeByConversationAtom),
+    [id]: agent,
+  });
+  const builtins = chatStore.get(builtinLoadoutsAtom);
+  if (!agent && builtins.draft) {
+    const { draft, ...sessions } = builtins;
+    chatStore.set(builtinLoadoutsAtom, { ...sessions, [id]: draft });
+  }
   const hasPreset = !!loadout.presetId;
   const seedField = <K extends keyof typeof defaults>(key: K) =>
     hasPreset ? null : (defaults[key] ?? null);

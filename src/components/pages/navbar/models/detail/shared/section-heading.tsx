@@ -4,9 +4,10 @@ import type { ReactNode } from "react";
 
 type Theme = ReturnType<typeof getVendorTheme>;
 
-const HEADING = "font-mono text-[10px] tracking-widest uppercase";
+const HEADING = "text-foreground text-lg font-semibold";
 
-// Shared uppercase mono section label used across every model-detail section.
+// Shared section heading used across every model-detail section (Charter:
+// sentence case, no mono, no tracking; the vendor theme no longer tints it).
 // `action` renders a right-aligned slot (period tabs); `icon` a leading glyph.
 export function SectionHeading(props: {
   theme: Theme;
@@ -15,9 +16,7 @@ export function SectionHeading(props: {
   icon?: ReactNode;
   action?: ReactNode;
 }) {
-  const heading = (
-    <h2 className={cn(HEADING, props.theme.text)}>{props.children}</h2>
-  );
+  const heading = <h2 className={HEADING}>{props.children}</h2>;
 
   if (props.action) {
     return (
@@ -43,8 +42,6 @@ export function SectionHeading(props: {
   }
 
   return (
-    <h2 className={cn(HEADING, props.className ?? "mb-3", props.theme.text)}>
-      {props.children}
-    </h2>
+    <h2 className={cn(HEADING, props.className ?? "mb-3")}>{props.children}</h2>
   );
 }

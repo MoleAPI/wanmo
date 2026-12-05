@@ -329,7 +329,7 @@ export function PresetForm(props: Props) {
           </TabsContent>
 
           <TabsContent value="advanced" className="mt-4 flex flex-col gap-4">
-            <div className="border-warning/40 bg-warning/5 rounded-lg border p-3">
+            <div className="border-warning/40 bg-warning/5 rounded-none border p-3">
               <p className="text-muted-foreground text-xs">
                 {t("RP.PRESET_ADVANCED_WARNING")}
               </p>
@@ -384,7 +384,7 @@ export function PresetForm(props: Props) {
               />
               <TokenEstimate control={form.control} name="postHistory" />
             </div>
-            <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+            <div className="border-border/40 flex flex-col gap-3 rounded-none border p-3">
               <div className="text-foreground text-xs font-medium tracking-wide uppercase">
                 {t("RP.PRESET_PROVIDERS_TITLE")}
               </div>
@@ -404,7 +404,7 @@ export function PresetForm(props: Props) {
               />
             </div>
 
-            <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+            <div className="border-border/40 flex flex-col gap-3 rounded-none border p-3">
               <PromptTemplateEditor
                 value={form.watch("promptTemplate") ?? ""}
                 onChange={(json) =>
@@ -413,7 +413,7 @@ export function PresetForm(props: Props) {
               />
             </div>
 
-            <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+            <div className="border-border/40 flex flex-col gap-3 rounded-none border p-3">
               <div className="text-foreground text-xs font-medium tracking-wide uppercase">
                 {t("RP.PRESET_FLAGS_TITLE")}
               </div>

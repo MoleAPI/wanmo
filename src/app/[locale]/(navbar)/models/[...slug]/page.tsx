@@ -156,6 +156,7 @@ export default async function ModelDetailPage(props: PageProps) {
     <>
       <ModelSchema
         model={hit.model}
+        models={hit.models}
         canonical={paidSibling ?? hit.model}
         hasFreeTwin={hit.models.some(
           (m) => m.model_name === `${hit.model.model_name}:free`,

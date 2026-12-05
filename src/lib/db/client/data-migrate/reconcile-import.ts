@@ -1,6 +1,5 @@
 "use client";
 
-import { env } from "@/lib/config/env";
 import { LOCAL_ONLY_TABLES } from "@/lib/db/schema/client";
 import { newSql, terminateSql } from "@/lib/db/client/new-sql";
 import { singleDbPath } from "@/lib/db/client/data-migrate/adopt-single-db";
@@ -303,8 +302,8 @@ export async function reconcileImport(
   buffer: ArrayBuffer,
   mode: ImportMode = "replace",
 ): Promise<ReconcileImportResult> {
-  const appName = env.appName.toLowerCase();
-  const livePath = singleDbPath();
+  const livePath = await singleDbPath();
+  const appName = livePath.slice(0, -".sqlite".length);
   const workPath = `${appName}-import.sqlite3`;
   const finalPath = `${appName}-final.sqlite3`;
   const backupPath = backupImportPath(appName);
@@ -562,11 +561,8 @@ function backupImportPath(appName: string): string {
 }
 
 // MUST run BEFORE openMigratedSql.
-export async function recoverPendingImport(
-  livePath: string,
-  appName: string,
-): Promise<void> {
-  const backupPath = backupImportPath(appName);
+export async function recoverPendingImport(livePath: string): Promise<void> {
+  const backupPath = backupImportPath(livePath.slice(0, -".sqlite".length));
   let exists = false;
   try {
     const root = await navigator.storage.getDirectory();

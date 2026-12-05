@@ -14,7 +14,7 @@ import {
   PL,
   RU,
   TR,
-  TW,
+  HK,
   US,
   VN,
 } from "country-flag-icons/react/3x2";
@@ -37,7 +37,7 @@ export const THIRTY_DAY_CACHE = {
 } as const;
 
 // providerOptions under any other key are silently discarded.
-export const CHAT_PROVIDER_NAME = "unorouter";
+export const CHAT_PROVIDER_NAME = "wanmo";
 
 export const NEW_API_USER = "New-Api-User";
 export const SECURITY_PROOF_HEADER = "X-Security-Proof";
@@ -75,6 +75,12 @@ export const AFF_CODE_KEY = "aff" as const;
 export function affLink(code?: string) {
   return code ? `${env.appUrl}/?${AFF_CODE_KEY}=${code}` : env.appUrl;
 }
+
+// First/last-touch marketing attribution (spec "wanmo_attr" v1). The name is a
+// cross-repo contract with the gateway's user_attributions, not brand-derived.
+// Independent of the aff cookie above; never merge the two.
+export const ATTRIBUTION_COOKIE = "wanmo_attr" as const;
+export const ATTRIBUTION_MAX_AGE = 60 * 60 * 24 * 90; // 90d
 
 export const SERVER_URL_KEY = "x-url" as const;
 
@@ -114,7 +120,9 @@ export const LOCALES = [
 ] as const;
 
 export const NATIVE_VERSION = `${env.appName.toLowerCase()}.1.0` as const;
+export const LEGACY_NATIVE_VERSION = "unorouter.1.0";
 export const ORPG_EXTENSION_KEY = `_${env.appName.toLowerCase()}_extension`;
+export const LEGACY_ORPG_EXTENSION_KEY = "_unorouter_extension";
 export const ORPG_VERSION = "orpg.3.0";
 
 type LocaleCode = Uppercase<DashToUnderscore<(typeof LOCALES)[number]>>;
@@ -142,7 +150,7 @@ export const LANGUAGES: {
   { code: "PL", locale: "pl", Flag: PL, ogLocale: "pl-PL" },
   { code: "VI", locale: "vi", Flag: VN, ogLocale: "vi-VN" },
   { code: "ZH_CN", locale: "zh-CN", Flag: CN, ogLocale: "zh-CN" },
-  { code: "ZH_TW", locale: "zh-TW", Flag: TW, ogLocale: "zh-TW" },
+  { code: "ZH_TW", locale: "zh-TW", Flag: HK, ogLocale: "zh-TW" },
 ];
 
 export const msg = <T extends TranslationKey>(key: T): T => key;
@@ -155,10 +163,15 @@ export const isTranslationKey = (value: string): value is TranslationKey =>
 export const APP_VALUES = {
   appName: env.appName,
   appDomain: new URL(env.appUrl).hostname.replace(/^www\./, ""),
+  apiUrl: env.apiUrl,
   supportEmail: env.supportEmail,
 };
 
+/** Env var name for the user's key in code samples, e.g. WANMO_API_KEY. */
+export const API_KEY_ENV_VAR = `${env.appName.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_API_KEY`;
+
 export const NONE_VALUE = "__none__";
+export const SOURCE_CODE_URL = "https://github.com/MoleAPI/wanmo";
 // Must match what groupHeader() drops in server/constants.ts.
 export const AUTO_GROUP = "auto";
 

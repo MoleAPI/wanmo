@@ -3,6 +3,7 @@
 import {
   chatDocsNavGroups,
   chatDocsNavItemsOverview,
+  ecosystemDocsNavItems,
   docsNavGroups,
   docsNavItemsOverview,
   platformDocsNavGroups,
@@ -14,6 +15,7 @@ import {
   navigation,
   sidebarNavigation,
 } from "@/components/layout/nav/navigation";
+import { WorkspaceSidebarHeader } from "@/components/pages/sidebar/chat/sidebar/workspace-header";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -29,7 +31,6 @@ import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { usePathname } from "@/i18n/navigation";
 import { PrefetchLink } from "@/components/layout/nav/prefetch-link";
 import { cn } from "@/lib/utils";
-import { useAui } from "@assistant-ui/react";
 import { useTranslations } from "next-intl";
 import type { SidebarNavConfig } from "./app-sidebar";
 
@@ -96,32 +97,49 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   // A negotiated top-up bonus is what marks an enterprise partner account.
   const isPartner = (user?.topup_bonus_percent ?? 0) > 0;
 
-  if (props.navConfig === "chat") {
+  if (props.navConfig === "chat") return <WorkspaceSidebarHeader />;
+  if (props.navConfig === "workspace")
     return (
-      <ChatSidebarNav authenticated={authenticated} isPartner={isPartner} />
+      <NavGroup
+        label={t("SIDEBAR.NAVIGATE")}
+        items={[
+          { name: "NAV.HOME", href: "/", iconName: "house" },
+          { name: "NAV.MODELS", href: "/models", iconName: "layers" },
+          { name: "NAV.PRICING", href: "/pricing", iconName: "dollar-sign" },
+          { name: "SIDEBAR.BILLING", href: "/billing", iconName: "wallet" },
+          { name: "SIDEBAR.TOKENS", href: "/token", iconName: "key" },
+          {
+            name: "CHAT.NEW_CONVERSATION",
+            href: "/chat",
+            iconName: "plus",
+            exact: true,
+          },
+        ]}
+      />
     );
-  }
 
   if (props.navConfig === "generate") {
     return <GenerateSidebarNav authenticated={authenticated} />;
   }
 
   if (props.navConfig === "docs") {
-    const mainNavItems = navigation(authenticated).filter(
-      (item) => !item.hidden && item.href !== "/docs/platform",
-    );
     const platformDocs = pathname.startsWith("/docs/platform");
     const chatDocs = !platformDocs && pathname.startsWith("/docs/chat");
-    const overview = platformDocs
-      ? platformDocsNavItemsOverview
-      : chatDocs
-        ? chatDocsNavItemsOverview
-        : docsNavItemsOverview;
-    const groups = platformDocs
-      ? platformDocsNavGroups
-      : chatDocs
-        ? chatDocsNavGroups
-        : docsNavGroups;
+    const ecosystemDocs = /^\/docs\/(skills|mcp)/.test(pathname);
+    const overview = ecosystemDocs
+      ? ecosystemDocsNavItems
+      : platformDocs
+        ? platformDocsNavItemsOverview
+        : chatDocs
+          ? chatDocsNavItemsOverview
+          : docsNavItemsOverview;
+    const groups = ecosystemDocs
+      ? []
+      : platformDocs
+        ? platformDocsNavGroups
+        : chatDocs
+          ? chatDocsNavGroups
+          : docsNavGroups;
     return (
       <>
         <NavGroup label={t("DOCS_SIDEBAR.TITLE")} items={overview} />
@@ -132,7 +150,6 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
             items={group.items}
           />
         ))}
-        <NavGroup label={t("SIDEBAR.NAVIGATE")} items={mainNavItems} />
       </>
     );
   }
@@ -149,32 +166,6 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
       <NavGroup label={t("SIDEBAR.NAVIGATE")} items={mainNavItems} />
     </>
   );
-}
-
-function ChatSidebarNav(props: { authenticated: boolean; isPartner: boolean }) {
-  const t = useTranslations();
-  const aui = useAui();
-
-  const newThread = () => aui.threads().switchToNewThread();
-
-  if (props.authenticated) {
-    const accountItems = sidebarNavigation(props.isPartner);
-    const entries = navigation(true)
-      .filter((item) => item.href === "/chat" || item.href === "/image")
-      .map((item) =>
-        item.href === "/chat" ? { ...item, onClick: newThread } : item,
-      );
-    const items = accountItems.toSpliced(1, 0, ...entries);
-    return <NavGroup label={t("SIDEBAR.MENU")} items={items} />;
-  }
-
-  const items = navigation(false)
-    .filter((item) => !item.hidden)
-    .map((item) =>
-      item.href === "/chat" ? { ...item, onClick: newThread } : item,
-    );
-
-  return <NavGroup label={t("SIDEBAR.NAVIGATE")} items={items} />;
 }
 
 function GenerateSidebarNav(props: { authenticated: boolean }) {

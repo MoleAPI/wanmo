@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { log } from "console";
-import { readdirSync, readFileSync, writeFileSync } from "fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
 
 // Bundles `drizzle/client/*.sql` into one JSON shipped to the browser. SQLocal
@@ -40,10 +40,19 @@ const entries = journal.entries
         `bundle-migrations: no SQL file for journal entry ${entry.tag}`,
       );
     }
-    const sql = readFileSync(resolve(clientDir, file), "utf8");
+    const sql = readFileSync(resolve(clientDir, file), "utf8").replace(
+      /\r\n/g,
+      "\n",
+    );
     return { tag: entry.tag, sql };
   });
 
-writeFileSync(outFile, JSON.stringify({ migrations: entries }, null, 2));
+const bundle = JSON.stringify({ migrations: entries }, null, 2);
+if (
+  !existsSync(outFile) ||
+  readFileSync(outFile, "utf8").replace(/\r\n/g, "\n") !== bundle
+) {
+  writeFileSync(outFile, bundle);
+}
 
 log(`bundle-migrations: emitted ${entries.length} migration(s) to ${outFile}`);

@@ -3,14 +3,104 @@
 import { useApiMutation, useElysiaQuery } from "@/lib/react-query/hooks";
 
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { isPaymentAmount } from "@/lib/api/payment-checkout";
+import { invalidateAndBroadcast } from "@/lib/react-query/cross-tab-invalidate";
 import { queryKeys } from "@/lib/react-query/keys";
 import { rpc } from "@/lib/rpc";
 import type { EdenArgs, EdenQuery } from "@/lib/types/eden";
-import { handleElysia, safeJsonParse } from "@/lib/utils/base";
+import { handleElysia, isRecord, safeJsonParse } from "@/lib/utils/base";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import { toast } from "sonner";
 
 type Billing = typeof rpc.api.billing.core;
+const core = rpc.api.billing.core;
+
+const topUpQuotes = {
+  stripe: core["stripe-amount"],
+  nowpayments: core["nowpayments-amount"],
+  lantu: core["lantu-amount"],
+  epay: core["epay-amount"],
+};
+
+export type TopUpQuote = {
+  amount: number;
+  currency: string;
+  needInvoice?: boolean;
+} & (
+  | { provider: "stripe" | "nowpayments" | "lantu" }
+  | { provider: "epay"; paymentMethod: string }
+);
+
+export function useTopUpQuote(quote: TopUpQuote | null) {
+  return useQuery({
+    queryKey: ["topup-quote", quote],
+    enabled: !!quote,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    queryFn: async () => {
+      if (!quote) throw new Error("ERRORS.UNEXPECTED_RESPONSE");
+      const data = handleElysia(
+        await topUpQuotes[quote.provider].post({
+          amount: quote.amount,
+          ...(quote.provider === "epay" || quote.provider === "lantu"
+            ? { need_invoice: quote.needInvoice }
+            : {}),
+        }),
+      );
+      if (!isPaymentAmount(data)) throw new Error("ERRORS.UNEXPECTED_RESPONSE");
+      return data;
+    },
+  });
+}
+
+class LantuStatusError extends Error {}
+
+export function useLantuOrderStatus(tradeNo: string) {
+  const { refetch: refreshBalance } = useAuthQuery();
+  const qc = useQueryClient();
+  const result = useQuery({
+    queryKey: ["lantu-status", tradeNo],
+    queryFn: async () => {
+      const response = await core["lantu-status"].get({
+        query: { trade_no: tradeNo },
+      });
+      if (response.status === 200 && !response.data?.success)
+        throw new LantuStatusError(
+          response.data?.message || "ERRORS.UNEXPECTED_RESPONSE",
+        );
+      const order = handleElysia(response);
+      if (order?.trade_no !== tradeNo || typeof order.status !== "string")
+        throw new LantuStatusError("ERRORS.UNEXPECTED_RESPONSE");
+      return order.status;
+    },
+    refetchInterval: ({ state: { data, error } }) => {
+      if (data !== undefined && data !== "pending") return false;
+      const status = isRecord(error) ? error.status : undefined;
+      const rejected =
+        typeof status === "number" &&
+        status >= 400 &&
+        status < 500 &&
+        status !== 429;
+      return error instanceof LantuStatusError || rejected ? false : 5000;
+    },
+    staleTime: Infinity,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
+
+  useEffect(() => {
+    if (result.data !== "success") return;
+    void refreshBalance();
+    invalidateAndBroadcast(qc, [[queryKeys.topUpHistory()[0]]]);
+  }, [qc, refreshBalance, result.data]);
+
+  return result;
+}
 
 export function useTopUpInfoQuery() {
   return useElysiaQuery(
