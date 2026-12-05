@@ -110,7 +110,7 @@ export function modelContextTokens(
       : 0;
     return value > 0 && value <= 10_000_000 ? [value] : [];
   });
-  return limits.length ? Math.max(...limits) : undefined;
+  return new Set(limits).size === 1 ? limits[0] : undefined;
 }
 
 export function deriveCapabilityChips(
