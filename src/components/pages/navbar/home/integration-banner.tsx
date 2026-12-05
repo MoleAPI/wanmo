@@ -14,14 +14,21 @@ import { QuickConnectCard } from "./quick-connect-card";
  * and Quick Connect (the one prompt you paste into your agent) directly under
  * them. The per-client icons live in the hero band, so no icon wall here.
  */
-export async function IntegrationBanner() {
+export async function IntegrationBanner({
+  pricing = false,
+}: { pricing?: boolean } = {}) {
   const t = await getTranslations();
   const paths = categoryPaths();
   // The prompt's llms.txt link follows the host being served (v2.5 item 4).
   const siteOrigin = await getRequestSiteOrigin();
 
   return (
-    <section className="relative z-10 py-16 lg:py-24">
+    <section
+      className={cn(
+        "relative z-10 py-16",
+        pricing ? "pricing-scope pricing-integrations" : "lg:py-24",
+      )}
+    >
       <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-3">

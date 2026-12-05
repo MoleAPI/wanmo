@@ -12,16 +12,16 @@ import {
 describe("paygReferenceAmounts", () => {
   it("falls back to $5 / $10 / $20 / $50 / $100 with no configured amounts", () => {
     expect(PAYG_PRESET_AMOUNTS).toEqual([
-      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000,
+      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000, 5000, 10000,
     ]);
     expect(paygReferenceAmounts(null)).toEqual([
-      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000,
+      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000, 5000, 10000,
     ]);
     expect(paygReferenceAmounts(undefined)).toEqual([
-      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000,
+      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000, 5000, 10000,
     ]);
     expect(paygReferenceAmounts([])).toEqual([
-      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000,
+      5, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000, 5000, 10000,
     ]);
     expect(paygReferenceAmounts([0, -5, Number.NaN])).toEqual([
       ...PAYG_PRESET_AMOUNTS,
@@ -78,8 +78,8 @@ describe("partner payment choices and estimates", () => {
   it("uses the highest eligible positive bonus tier and tolerates older gateways", () => {
     const tiers = { "1000": 0.03, "10000": 0.05 };
     expect(
-      [5, 999, 1000, 2000, 5000, 10000].map((a) => paygBonusRate(a, tiers)),
-    ).toEqual([0, 0, 0.03, 0.03, 0.03, 0.05]);
+      [5, 999, 1000, 2000, 3000, 5000, 10000].map((a) => paygBonusRate(a, tiers)),
+    ).toEqual([0, 0, 0.03, 0.03, 0.03, 0.03, 0.05]);
     expect(paygBonusRate(1000)).toBe(0);
     expect(paygBonusRate(1000, null)).toBe(0);
     expect(

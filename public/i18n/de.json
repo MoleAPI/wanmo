@@ -1835,21 +1835,20 @@
     },
     "CARD": {
       "POPULAR": "Beliebt",
+      "CREDIT_MONTH": "API-Guthaben / Monat",
+      "REFILL": "{amount} Aufladung pro {period}",
       "PER_MONTH": "/Monat",
       "PERIOD_DAY": "Tag",
       "PERIOD_WEEK": "Woche",
       "PERIOD_MONTH": "Monat",
       "PER_YEAR": "/Jahr",
-      "CREDIT_LINE": "{credit} Guthaben pro Monat{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "CREDIT_SENTENCE": "{refill} Guthaben pro {period}, {credit} pro Monat{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Kein Übertrag",
       "RULE_OVERFLOW": "Überschuss vom Guthaben",
       "RULE_FAILED_FREE": "$0 bei Fehlern",
-      "BEST_VALUE": "Bestes Preis-Leistungs-Verhältnis",
-      "MULTIPLIER": "API-Guthaben im Wert des {mult}-Fachen Ihrer Zahlung",
+      "MULTIPLIER": "{paid} zahlen, {credit} Guthaben erhalten ({mult}×)",
       "ALL_MODELS": "Guthaben für jedes Modell"
     },
     "META": {
@@ -4354,9 +4353,7 @@
       "PAYPAL": "PayPal / andere Karten",
       "DIGISTORE": "Digistore24 (Karte, PayPal und mehr)",
       "ALIPAY": "Alipay",
-      "WECHAT": "WeChat Pay",
-      "PARTNER_NOTICE": "Partnerzahlungen mit Alipay und WeChat erfordern Chinesisch als Oberflächensprache.",
-      "SWITCH_ZH": "Zu vereinfachtem Chinesisch wechseln"
+      "WECHAT": "WeChat Pay"
     },
     "TRANSACTIONS": {
       "DATE": "Datum",

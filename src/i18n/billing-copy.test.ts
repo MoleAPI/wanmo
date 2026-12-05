@@ -22,7 +22,8 @@ const keys = [...en.keys()].filter(
     key.startsWith("PRICING.BRIDGE.") ||
     [
       "BILLING.TOPUP.BONUS_SUMMARY",
-      "PRICING.CARD.BEST_VALUE",
+      "PRICING.CARD.CREDIT_MONTH",
+      "PRICING.CARD.REFILL",
       "PRICING.CARD.MULTIPLIER",
       "PRICING.CARD.ALL_MODELS",
     ].includes(key),
@@ -41,6 +42,9 @@ test("billing copy covers all 18 locales with valid ICU and localized prose", ()
           threshold: "$1,000",
           amount: "$1,050",
           mult: 2,
+          paid: "$20",
+          credit: "$40",
+          period: "week",
         }),
       ).not.toThrow();
       if (

@@ -1835,21 +1835,20 @@
     },
     "CARD": {
       "POPULAR": "Phổ biến",
+      "CREDIT_MONTH": "Hạn mức API / tháng",
+      "REFILL": "Bổ sung {amount} mỗi {period}",
       "PER_MONTH": "/tháng",
       "PERIOD_DAY": "ngày",
       "PERIOD_WEEK": "tuần",
       "PERIOD_MONTH": "tháng",
       "PER_YEAR": "/năm",
-      "CREDIT_LINE": "{credit} tín dụng mỗi tháng{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "CREDIT_SENTENCE": "{refill} tín dụng mỗi {period}, tổng {credit} mỗi tháng{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Không cộng dồn",
       "RULE_OVERFLOW": "Phần vượt trừ vào số dư",
       "RULE_FAILED_FREE": "Lệnh gọi lỗi $0",
-      "BEST_VALUE": "Đáng tiền nhất",
-      "MULTIPLIER": "Tín dụng API bằng {mult} lần số tiền thanh toán",
+      "MULTIPLIER": "Trả {paid}, nhận hạn mức {credit} ({mult}×)",
       "ALL_MODELS": "Tín dụng dùng cho mọi mô hình"
     },
     "META": {
@@ -4354,9 +4353,7 @@
       "PAYPAL": "PayPal / thẻ khác",
       "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)",
       "ALIPAY": "Alipay",
-      "WECHAT": "WeChat Pay",
-      "PARTNER_NOTICE": "Thanh toán đối tác qua Alipay và WeChat yêu cầu giao diện bằng tiếng Trung.",
-      "SWITCH_ZH": "Chuyển sang tiếng Trung giản thể"
+      "WECHAT": "WeChat Pay"
     },
     "TRANSACTIONS": {
       "DATE": "Ngày",

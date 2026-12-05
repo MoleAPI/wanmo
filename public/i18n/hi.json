@@ -1835,21 +1835,20 @@
     },
     "CARD": {
       "POPULAR": "लोकप्रिय",
+      "CREDIT_MONTH": "API क्रेडिट / माह",
+      "REFILL": "हर {period} में {amount} की भरपाई",
       "PER_MONTH": "/माह",
       "PERIOD_DAY": "दिन",
       "PERIOD_WEEK": "सप्ताह",
       "PERIOD_MONTH": "महीने",
       "PER_YEAR": "/वर्ष",
-      "CREDIT_LINE": "{credit} क्रेडिट प्रति माह{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "CREDIT_SENTENCE": "हर {period} {refill} क्रेडिट, महीने में कुल {credit}{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "कोई रोलओवर नहीं",
       "RULE_OVERFLOW": "अधिक उपयोग बैलेंस से",
       "RULE_FAILED_FREE": "विफल कॉल पर $0",
-      "BEST_VALUE": "सबसे किफ़ायती",
-      "MULTIPLIER": "भुगतान राशि का {mult} गुना API क्रेडिट",
+      "MULTIPLIER": "{paid} का भुगतान करें, {credit} क्रेडिट पाएँ ({mult} गुना)",
       "ALL_MODELS": "सभी मॉडलों के लिए क्रेडिट"
     },
     "META": {
@@ -4354,9 +4353,7 @@
       "PAYPAL": "PayPal / अन्य कार्ड",
       "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)",
       "ALIPAY": "अलीपे",
-      "WECHAT": "वीचैट पे",
-      "PARTNER_NOTICE": "साझेदार अलीपे और वीचैट भुगतान के लिए इंटरफ़ेस की भाषा चीनी होनी चाहिए।",
-      "SWITCH_ZH": "सरलीकृत चीनी में बदलें"
+      "WECHAT": "वीचैट पे"
     },
     "TRANSACTIONS": {
       "DATE": "तारीख",

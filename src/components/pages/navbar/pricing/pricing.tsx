@@ -20,12 +20,12 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { useLoginRedirect } from "@/hooks/auth/use-login-redirect";
 import {
   formatMultiplier,
+  planCreditMultiplier,
   isAnnualPlan,
   PERIOD_WORD_KEYS,
   planDisplayName,
   PLAN_TIER_COPY,
   POPULAR_PLAN_TIER,
-  planCreditMultiplier,
   planMonthlyCredit,
   resolvePlanTierKey,
   sortPlansByMonthlyPrice,
@@ -35,7 +35,7 @@ import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
 import type { SubscriptionPlanDTO } from "@/openapi";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { BillingFlow } from "./billing-flow";
 
 type PlanEntry = { plan: SubscriptionPlanDTO; tier: PlanTierKey | null };
@@ -46,6 +46,7 @@ function formatUsd(amount: number): string {
 
 export function Pricing() {
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
   const loginRedirect = useLoginRedirect();
   const redirectToLogin = () => {
@@ -105,15 +106,8 @@ export function Pricing() {
     const { plan, tier } = entry;
     const copy = tier ? PLAN_TIER_COPY[tier] : null;
     const name = planDisplayName(plan, tier, copy ? t(copy.name) : null);
-    const overflowAllowed = plan.plan.allow_wallet_overflow !== false;
     const mult = planCreditMultiplier(plan);
-    const lines = [
-      ...(mult !== null && mult > 1
-        ? [t("PRICING.CARD.MULTIPLIER", { mult: formatMultiplier(mult) })]
-        : []),
-      t("PRICING.CARD.ALL_MODELS"),
-      t("PRICING.PLAN.TEAM.L2"),
-    ];
+    const lines = [t("PRICING.CARD.ALL_MODELS"), t("PRICING.PLAN.TEAM.L2")];
 
     const periodKey = PERIOD_WORD_KEYS[plan.plan.quota_reset_period];
     const period = periodKey ? t(periodKey) : null;
@@ -136,18 +130,22 @@ export function Pricing() {
       credit:
         monthlyCredit !== null
           ? {
-              label:
-                period && refills && refills > 1
-                  ? t("PRICING.CARD.CREDIT_SENTENCE", {
-                      refill: formatUsd(refill),
-                      period,
-                      credit: formatUsd(monthlyCredit),
-                      mult: "none",
+              amount: formatUsd(monthlyCredit),
+              summary:
+                mult !== null && mult > 1
+                  ? t("PRICING.CARD.MULTIPLIER", {
+                      paid: formatUsd(plan.plan.price_amount),
+                      credit: formatUsd(plan.estimated_total_usd),
+                      mult: formatMultiplier(mult),
                     })
-                  : t("PRICING.CARD.CREDIT_LINE", {
-                      credit: formatUsd(monthlyCredit),
-                      mult: "none",
-                    }),
+                  : undefined,
+              label: t("PRICING.CARD.CREDIT_MONTH"),
+              refill: period
+                ? t("PRICING.CARD.REFILL", {
+                    amount: formatUsd(refill),
+                    period,
+                  })
+                : undefined,
               tooltip:
                 period && refills
                   ? t("PRICING.CARD.CREDIT_TOOLTIP", {
@@ -158,11 +156,7 @@ export function Pricing() {
                   : undefined,
             }
           : undefined,
-      rules: [
-        t("PRICING.CARD.RULE_NO_ROLLOVER"),
-        overflowAllowed ? t("PRICING.CARD.RULE_OVERFLOW") : null,
-        t("PRICING.CARD.RULE_FAILED_FREE"),
-      ].filter((rule) => rule !== null),
+      rules: [t("PRICING.CARD.RULE_NO_ROLLOVER")],
       lines,
       perk:
         pct > 0
@@ -175,8 +169,10 @@ export function Pricing() {
             }
           : undefined,
       popular: tier === POPULAR_PLAN_TIER,
-      bestValue: tier === "starter",
-      cta: t("PRICING.PLAN.CTA", { name }),
+      cta: t("PRICING.PLAN.CTA", {
+        name:
+          locale.startsWith("zh") && /^[A-Za-z]/.test(name) ? ` ${name}` : name,
+      }),
       talk:
         tier === "team" && env.supportEmail
           ? {
@@ -193,7 +189,7 @@ export function Pricing() {
       id="plans"
       className="mb-16 scroll-mt-24"
     >
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-col items-center gap-4 text-center">
         <h2 className="text-foreground text-2xl font-semibold sm:text-3xl">
           {t("PRICING.TRACKS.SUB_TITLE")}
         </h2>
@@ -227,6 +223,14 @@ export function Pricing() {
           </div>
         )}
       </div>
+      <div className="border-border mx-auto mb-5 max-w-4xl border-y py-3 text-center">
+        <h2 className="text-foreground text-lg font-semibold">
+          {t("PRICING.BRIDGE.TITLE")}
+        </h2>
+        <p className="text-muted-foreground mt-2 text-sm">
+          {t("PRICING.BRIDGE.DESCRIPTION")}
+        </p>
+      </div>
       <div className="grid gap-6 md:grid-cols-3">
         {entries.map((entry) => (
           <PricingCard
@@ -247,19 +251,15 @@ export function Pricing() {
     <section
       id="payg"
       data-tour="pricing-payg"
-      className="border-border bg-card mx-auto mb-10 max-w-4xl scroll-mt-24 space-y-5 rounded-lg border p-5 sm:p-8"
+      className="border-border bg-card mx-auto mb-4 max-w-4xl scroll-mt-24 space-y-3 border p-4 sm:mb-6 sm:p-6"
     >
       <h2 className="text-foreground text-center text-2xl font-semibold">
         {t("PRICING.TRACKS.PAYG_TITLE")}
       </h2>
-      <div data-tour="pricing-payment-methods" className="space-y-5">
+      <div data-tour="pricing-payment-methods">
         <PaymentMethodToggle />
-        <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
       </div>
-      <p className="text-muted-foreground text-center text-sm">
-        {t("PRICING.TOPUP.POINT_NEVER_EXPIRE")} ·{" "}
-        {t("PRICING.TOPUP.POINT_USAGE")} · {t("PRICING.TOPUP.POINT_NO_FEE")}
-      </p>
+      <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
     </section>
   );
 
@@ -276,33 +276,21 @@ export function Pricing() {
           onClose={billing.closeLantuCheckout}
         />
       )}
-      <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
-        <header className="mb-10 max-w-3xl">
-          <h1 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">
+      <div className="pricing-scope mx-auto max-w-[1200px] px-5 lg:px-10">
+        <header className="mx-auto mb-5 max-w-2xl text-center">
+          <h1 className="text-foreground text-2xl font-semibold tracking-tight sm:text-3xl">
             {t(hasPlans ? "PRICING.TITLE" : "PRICING.TITLE_PAYG")}
           </h1>
-          <p className="mt-3 text-lg text-(--wm-text-secondary)">
+          <p className="mt-2 text-base text-(--wm-text-secondary)">
             {t(hasPlans ? "PRICING.SUBTITLE" : "PRICING.SUBTITLE_PAYG")}
           </p>
         </header>
 
         <FirstUseGuide surfaceId="pricing" />
         {topUpBlock}
-        {hasPlans && (
-          <>
-            <div className="border-border mx-auto mb-10 max-w-4xl border-y py-6 text-center">
-              <h2 className="text-foreground text-lg font-semibold">
-                {t("PRICING.BRIDGE.TITLE")}
-              </h2>
-              <p className="text-muted-foreground mt-2 text-sm">
-                {t("PRICING.BRIDGE.DESCRIPTION")}
-              </p>
-            </div>
-            {planRow}
-          </>
-        )}
+        {planRow}
 
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-center text-sm">
           {t("PRICING.TOPUP.FOOTNOTE")}{" "}
           <Link href="/refund" className="matrix-link">
             {t("FOOTER.REFUND")}
@@ -310,7 +298,7 @@ export function Pricing() {
         </p>
         {/* Comparison pages link here for current rates; this is the way
             back. Provider names are brand names, so they are not translated. */}
-        <p className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <p className="text-muted-foreground mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
           <span>{t("PRICING.COMPARE_PROVIDERS")}</span>
           {ALTERNATIVE_SLUGS.map((slug) => (
             <Link

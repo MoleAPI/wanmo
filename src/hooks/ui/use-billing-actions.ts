@@ -73,7 +73,8 @@ export function useBillingActions() {
   const enableStripe = topUpInfo?.enable_stripe_topup ?? false;
   const enableCreem = topUpInfo?.enable_creem_topup ?? false;
   const enableNowPayments = topUpInfo?.enable_nowpayments_topup ?? false;
-  const enableCard = enableStripe || enableCreem;
+  const enableCard =
+    enableStripe || (enableCreem && !!topUpInfo?.creemProducts?.length);
   const enableCrypto = enableNowPayments;
   // PayPal runs through Freemius, which sells fixed priced amounts only.
   const enablePayPal = topUpInfo?.enable_freemius_topup ?? false;
@@ -129,12 +130,14 @@ export function useBillingActions() {
   if (enableCrypto) availableMethods.push("crypto");
   if (enableDigistore) availableMethods.push("digistore");
 
-  availableMethods.push("alipay", "wechat");
+  if (supportsPartnerPayments(locale)) {
+    if (enableAlipay) availableMethods.push("alipay");
+    if (enableWechat) availableMethods.push("wechat");
+  }
 
   // The stored choice can outlive its provider being switched off upstream, so
   // fall back to the first one still offered.
-  const firstAvailable =
-    availableMethods.find((method) => !isPartnerMethod(method)) ?? "card";
+  const firstAvailable = availableMethods[0] ?? "card";
   const methodOffered =
     availableMethods.includes(paymentMethod) &&
     (!isPartnerMethod(paymentMethod) || supportsPartnerPayments(locale));

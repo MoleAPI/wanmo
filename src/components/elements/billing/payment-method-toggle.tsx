@@ -1,13 +1,10 @@
 "use client";
 
-import { Icon } from "@/components/ui/icon";
+import { PaymentBrand } from "./payment-brand";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
-import { Link, usePathname } from "@/i18n/navigation";
 import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
 import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
-import { IconBrandAlipay, IconBrandWechat } from "@tabler/icons-react";
 
 const keys = {
   card: "BILLING.PAYMENT_METHOD.CARD",
@@ -24,10 +21,16 @@ export function PaymentMethodToggle(props: {
 }) {
   const t = useTranslations();
   const locale = useLocale();
-  const pathname = usePathname();
   const billing = useBillingActions();
-  const [notice, setNotice] = useState(false);
-  if (billing.availableMethods.length < 2) return null;
+  const methods = [
+    ...new Set([
+      "card",
+      "crypto",
+      ...billing.availableMethods,
+      "alipay",
+      "wechat",
+    ] as const),
+  ];
   return (
     <div
       className={cn(
@@ -43,60 +46,39 @@ export function PaymentMethodToggle(props: {
       <div
         role="group"
         aria-label={t("BILLING.PAYMENT_METHOD.LABEL")}
-        className="flex max-w-full flex-wrap gap-2"
+        className="grid w-full grid-cols-2 gap-x-1.5 gap-y-2.5 sm:flex sm:flex-wrap sm:gap-1.5"
       >
-        {billing.availableMethods.map((method) => {
+        {methods.map((method) => {
           const restricted =
-            isPartnerMethod(method) && !supportsPartnerPayments(locale);
+            !billing.availableMethods.includes(method) ||
+            (isPartnerMethod(method) && !supportsPartnerPayments(locale));
           return (
             <button
               key={method}
               type="button"
               aria-pressed={!restricted && billing.paymentMethod === method}
-              onClick={() => {
-                if (restricted) {
-                  setNotice(true);
-                  return;
-                }
-                setNotice(false);
-                billing.setPaymentMethod(method);
-              }}
+              disabled={restricted}
+              onClick={() => billing.setPaymentMethod(method)}
               className={cn(
-                "flex min-h-10 max-w-full cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors",
+                "relative flex h-9 max-w-full cursor-pointer items-center justify-center gap-1.5 border px-2 text-sm transition-colors disabled:cursor-not-allowed",
                 restricted
-                  ? "border-border bg-muted text-muted-foreground hover:border-primary/40"
+                  ? "border-border bg-muted text-muted-foreground [&_svg]:grayscale"
                   : billing.paymentMethod === method
-                    ? "border-primary bg-accent text-primary font-semibold"
+                    ? "border-(--mx-accent) bg-(--mx-soft) font-semibold text-(--mx-ink)"
                     : "border-border hover:bg-accent",
               )}
             >
-              {method === "alipay" ? (
-                <IconBrandAlipay aria-hidden className="size-4 shrink-0" />
-              ) : method === "wechat" ? (
-                <IconBrandWechat aria-hidden className="size-4 shrink-0" />
-              ) : (
-                <Icon name="credit-card" className="size-4 shrink-0" />
-              )}
+              <PaymentBrand method={method} />
               {t(keys[method])}
+              {restricted && (
+                <span className="border-border bg-card absolute -top-2 right-0 border px-1 text-xs leading-4 text-(--wm-text-secondary)">
+                  {t("PRICING.TOPUP.OPENING_SOON")}
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-      {notice && (
-        <div
-          role="status"
-          className="border-border bg-muted space-y-2 rounded-md border p-3 text-sm"
-        >
-          <p>{t("BILLING.PAYMENT_METHOD.PARTNER_NOTICE")}</p>
-          <Link
-            href={pathname === "/billing" ? "/billing" : "/pricing"}
-            locale="zh-CN"
-            className="matrix-link inline-flex min-h-9 items-center font-medium"
-          >
-            {t("BILLING.PAYMENT_METHOD.SWITCH_ZH")}
-          </Link>
-        </div>
-      )}
     </div>
   );
 }

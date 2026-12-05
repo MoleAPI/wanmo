@@ -14,26 +14,29 @@ type Props = {
   name: string;
   price: number;
   perLabel: string;
-  /** ONE credit sentence ("$25 credit every week, $100 a month (2×)"). */
-  credit?: PricingFigure;
+  /** Monthly credit with its refill rule and computed purchase summary. */
+  credit?: PricingFigure & {
+    amount: string;
+    refill?: string;
+    summary?: string;
+  };
   /** Billing rules shown as one readable line (no rollover, overflow, $0 failed). */
   rules: string[];
-  /** Outcomes, not parameters. At most five bullets including the perk. */
+  /** Outcomes, not parameters. At most three bullets including the perk. */
   lines: string[];
   /** Rate-limit perk read from the plan row. */
   perk?: PricingFigure;
   popular?: boolean;
-  bestValue?: boolean;
   cta: string;
   onSubscribe?: () => void;
   disabled?: boolean;
   talk?: { href: string; label: string };
 };
 
-const MAX_BULLETS = 5;
+const MAX_BULLETS = 3;
 
 /** Subscription card, Design Charter §5.4: name, one price, one credit line,
- *  the billing rules, at most five outcome bullets and a full-width button. */
+ *  the billing rules, at most three outcome bullets and a full-width button. */
 export function PricingCard(props: Props) {
   const t = useTranslations();
   const lines = props.lines.slice(0, MAX_BULLETS - (props.perk ? 1 : 0));
@@ -42,7 +45,7 @@ export function PricingCard(props: Props) {
     <div
       id={props.anchorId}
       className={cn(
-        "bg-card relative flex scroll-mt-24 flex-col rounded-lg p-6 sm:p-8",
+        "bg-card relative flex scroll-mt-24 flex-col rounded-none p-6 sm:p-8",
         props.popular
           ? "border-2 border-(--mx-accent)"
           : "border-border border",
@@ -50,11 +53,9 @@ export function PricingCard(props: Props) {
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-foreground text-lg font-semibold">{props.name}</h3>
-        {(props.popular || props.bestValue) && (
-          <span className="rounded-sm bg-(--mx-soft) px-2 py-0.5 text-xs font-medium text-(--mx-ink)">
-            {props.popular
-              ? t("PRICING.CARD.POPULAR")
-              : t("PRICING.CARD.BEST_VALUE")}
+        {props.popular && (
+          <span className="rounded-none bg-(--mx-soft) px-2 py-0.5 text-xs font-medium text-(--mx-ink)">
+            {t("PRICING.CARD.POPULAR")}
           </span>
         )}
       </div>
@@ -69,17 +70,29 @@ export function PricingCard(props: Props) {
       </div>
 
       {props.credit && (
-        <p className="text-foreground mt-3 flex items-center gap-1 text-base">
-          <span>{props.credit.label}</span>
-          {props.credit.tooltip ? (
-            <InfoPopover text={props.credit.tooltip} />
-          ) : null}
-        </p>
-      )}
-      {props.rules.length > 0 && (
-        <p className="mt-1 text-sm text-(--wm-text-secondary)">
-          {props.rules.join(" · ")}
-        </p>
+        <>
+          {props.credit.summary && (
+            <p className="mt-2 text-xs text-(--wm-text-secondary)">
+              {props.credit.summary}
+            </p>
+          )}
+          <div className="mt-3 flex flex-wrap items-baseline gap-2 bg-(--mx-soft) px-4 py-3 text-(--mx-ink)">
+            <span className="text-2xl font-semibold tabular-nums sm:text-3xl">
+              {props.credit.amount}
+            </span>
+            <span className="text-sm">{props.credit.label}</span>
+          </div>
+          <p className="mt-2 flex flex-wrap items-center gap-1 text-sm text-(--wm-text-secondary)">
+            <span>
+              {[props.credit.refill, ...props.rules]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+            {props.credit.tooltip && (
+              <InfoPopover text={props.credit.tooltip} />
+            )}
+          </p>
+        </>
       )}
 
       <ul className="border-border mt-6 space-y-3 border-t pt-6">
@@ -106,13 +119,13 @@ export function PricingCard(props: Props) {
         )}
       </ul>
 
-      <div className="mt-auto space-y-3 pt-8">
+      <div className="mt-auto space-y-3 pt-6">
         <button
           type="button"
           onClick={props.onSubscribe}
           disabled={props.disabled}
           className={cn(
-            "flex h-11 w-full cursor-pointer items-center justify-center rounded-md text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-11 w-full cursor-pointer items-center justify-center rounded-none text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
             props.popular ? "matrix-cta" : "matrix-cta-ghost",
           )}
         >

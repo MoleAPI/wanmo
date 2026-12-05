@@ -105,11 +105,11 @@ export function TopUpAmountPicker({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div
         role="radiogroup"
         aria-label={t("PRICING.TOPUP.LABEL")}
-        className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6"
+        className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:grid-cols-6"
       >
         {options.map((value) => {
           const tierRate = paygBonusRate(value, billing.amountBonus);
@@ -124,9 +124,9 @@ export function TopUpAmountPicker({
                 setCustom("");
               }}
               className={cn(
-                "relative flex min-h-14 cursor-pointer flex-wrap items-center justify-center gap-1.5 rounded-md border px-2 py-3 font-mono text-base font-semibold tabular-nums transition-colors",
+                "relative flex h-10 cursor-pointer flex-col items-center justify-center gap-0 rounded-md border px-1 text-sm font-semibold tabular-nums transition-colors sm:flex-row sm:gap-1",
                 !useCustom && amount === value
-                  ? "border-primary bg-accent text-primary"
+                  ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-ink)"
                   : "border-border hover:bg-accent",
               )}
             >
@@ -140,29 +140,6 @@ export function TopUpAmountPicker({
           );
         })}
       </div>
-      {customAllowed && (
-        <label className="flex flex-wrap items-center gap-3 text-sm">
-          <span>{t("BILLING.TOPUP.CUSTOM_AMOUNT")}</span>
-          <span className="border-border flex h-11 items-center rounded-md border px-3 font-mono text-base">
-            $
-            <input
-              type="number"
-              inputMode={creem ? "decimal" : "numeric"}
-              min={min}
-              max={10000}
-              step={creem ? "0.01" : "1"}
-              value={custom}
-              onChange={(e) => setCustom(e.target.value)}
-              placeholder={String(min)}
-              aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
-              className="w-28 bg-transparent pl-1 outline-none"
-            />
-          </span>
-          <span className="text-muted-foreground text-xs">
-            {usd(min)}–$10,000
-          </span>
-        </label>
-      )}
       {valid && rate > 0 && (
         <p role="status" className="text-primary text-sm font-semibold">
           {t("BILLING.TOPUP.BONUS_SUMMARY", {
@@ -197,14 +174,39 @@ export function TopUpAmountPicker({
           )}
         </p>
       )}
-      <button
-        type="button"
-        disabled={!valid || !configured || billing.isTopUpMutating}
-        onClick={pay}
-        className="matrix-cta flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-      >
-        {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
-      </button>
+      <div className="flex flex-wrap items-center gap-3 sm:justify-between">
+        {customAllowed && (
+          <label className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
+            <span>{t("BILLING.TOPUP.CUSTOM_AMOUNT")}</span>
+            <span className="border-border flex h-10 items-center rounded-md border px-3 font-mono text-base">
+              $
+              <input
+                type="number"
+                inputMode={creem ? "decimal" : "numeric"}
+                min={min}
+                max={10000}
+                step={creem ? "0.01" : "1"}
+                value={custom}
+                onChange={(e) => setCustom(e.target.value)}
+                placeholder={String(min)}
+                aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
+                className="w-20 bg-transparent pl-1 outline-none"
+              />
+            </span>
+            <span className="text-muted-foreground text-xs">
+              {usd(min)}–$10,000
+            </span>
+          </label>
+        )}
+        <button
+          type="button"
+          disabled={!valid || !configured || billing.isTopUpMutating}
+          onClick={pay}
+          className="matrix-cta flex h-10 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        >
+          {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
+        </button>
+      </div>
       {method === "digistore" && (
         <p className="text-muted-foreground text-sm">
           {t("BILLING.TOPUP.DIGISTORE_VAT")}

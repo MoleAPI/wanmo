@@ -1835,21 +1835,20 @@
     },
     "CARD": {
       "POPULAR": "おすすめ",
+      "CREDIT_MONTH": "API クレジット / 月",
+      "REFILL": "{period}ごとに {amount} 補充",
       "PER_MONTH": "/月",
       "PERIOD_DAY": "日",
       "PERIOD_WEEK": "週",
       "PERIOD_MONTH": "月",
       "PER_YEAR": "/年",
-      "CREDIT_LINE": "月 {credit} のクレジット{mult, select, none {} other {（{mult}×）}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "CREDIT_SENTENCE": "{period}ごとに {refill}、月合計 {credit} のクレジット{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "繰り越しなし",
       "RULE_OVERFLOW": "超過分は残高から",
       "RULE_FAILED_FREE": "失敗時は $0",
-      "BEST_VALUE": "最もお得",
-      "MULTIPLIER": "支払額の {mult} 倍のAPIクレジット",
+      "MULTIPLIER": "{paid} の支払いで {credit} 分のクレジット（{mult} 倍）",
       "ALL_MODELS": "すべてのモデルで利用可能"
     },
     "META": {
@@ -4354,9 +4353,7 @@
       "PAYPAL": "PayPal / その他のカード",
       "DIGISTORE": "Digistore24（カード、PayPal など）",
       "ALIPAY": "Alipay（支付宝）",
-      "WECHAT": "WeChat Pay（微信支付）",
-      "PARTNER_NOTICE": "提携先のAlipay・WeChat決済は、画面言語を中国語に切り替える必要があります。",
-      "SWITCH_ZH": "簡体字中国語に切り替え"
+      "WECHAT": "WeChat Pay（微信支付）"
     },
     "TRANSACTIONS": {
       "DATE": "日付",

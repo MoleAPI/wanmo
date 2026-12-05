@@ -1,6 +1,6 @@
 /** The recommended credit-pack ladder when the gateway configures none. */
 export const PAYG_PRESET_AMOUNTS: readonly number[] = [
-  5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000,
+  5, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000, 5000, 10000,
 ];
 
 /**

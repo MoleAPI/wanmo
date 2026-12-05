@@ -1835,21 +1835,20 @@
     },
     "CARD": {
       "POPULAR": "추천",
+      "CREDIT_MONTH": "API 크레딧 / 월",
+      "REFILL": "{period}마다 {amount} 충전",
       "PER_MONTH": "/월",
       "PERIOD_DAY": "일",
       "PERIOD_WEEK": "주",
       "PERIOD_MONTH": "월",
       "PER_YEAR": "/년",
-      "CREDIT_LINE": "월 {credit} 크레딧{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "CREDIT_SENTENCE": "{period}마다 {refill}, 월 합계 {credit} 크레딧{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "이월 없음",
       "RULE_OVERFLOW": "초과분은 잔액에서 차감",
       "RULE_FAILED_FREE": "실패한 호출은 $0",
-      "BEST_VALUE": "최고의 가성비",
-      "MULTIPLIER": "결제액의 {mult}배 API 크레딧",
+      "MULTIPLIER": "{paid} 결제 시 {credit} 크레딧 제공 ({mult}배)",
       "ALL_MODELS": "모든 모델에 사용 가능"
     },
     "META": {
@@ -4354,9 +4353,7 @@
       "PAYPAL": "PayPal / 기타 카드",
       "DIGISTORE": "Digistore24 (카드, PayPal 등)",
       "ALIPAY": "알리페이",
-      "WECHAT": "위챗페이",
-      "PARTNER_NOTICE": "제휴사 알리페이·위챗 결제는 화면 언어를 중국어로 바꿔야 이용할 수 있습니다.",
-      "SWITCH_ZH": "중국어 간체로 전환"
+      "WECHAT": "위챗페이"
     },
     "TRANSACTIONS": {
       "DATE": "날짜",

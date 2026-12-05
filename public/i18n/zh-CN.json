@@ -1835,21 +1835,20 @@
     },
     "CARD": {
       "POPULAR": "推荐",
+      "CREDIT_MONTH": "API 额度 / 月",
+      "REFILL": "每{period}补充 {amount}",
       "PER_MONTH": "/月",
       "PERIOD_DAY": "天",
       "PERIOD_WEEK": "周",
       "PERIOD_MONTH": "月",
       "PER_YEAR": "/年",
-      "CREDIT_LINE": "每月 {credit} 额度{mult, select, none {} other {（{mult}×）}}",
       "CREDIT_TOOLTIP": "每{period}补充 {amount}，按每月 {count} 次计。",
       "EQUIV": "≈ {model} {tokens} 输入 Token",
       "EQUIV_TOOLTIP": "实时计算：{credit} ÷ 每百万输入 Token {rate}。价格会变动，此为估算而非配额。",
-      "CREDIT_SENTENCE": "每{period} {refill} 额度，每月共 {credit}{mult, select, none {} other {（{mult}×）}}",
       "RULE_NO_ROLLOVER": "不结转",
       "RULE_OVERFLOW": "超出扣余额",
       "RULE_FAILED_FREE": "失败不扣费",
-      "BEST_VALUE": "最超值",
-      "MULTIPLIER": "支付金额 {mult} 倍的 API 额度",
+      "MULTIPLIER": "支付 {paid} 得 {credit} 额度（{mult} 倍）",
       "ALL_MODELS": "额度适用于任意模型"
     },
     "META": {
@@ -4354,9 +4353,7 @@
       "PAYPAL": "PayPal / 其他银行卡",
       "DIGISTORE": "Digistore24（银行卡、PayPal 等）",
       "ALIPAY": "支付宝",
-      "WECHAT": "微信支付",
-      "PARTNER_NOTICE": "合作方支付宝、微信收款需将界面语言切换为中文。",
-      "SWITCH_ZH": "切换为简体中文"
+      "WECHAT": "微信支付"
     },
     "TRANSACTIONS": {
       "DATE": "日期",

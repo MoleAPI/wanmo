@@ -1835,21 +1835,20 @@
     },
     "CARD": {
       "POPULAR": "Popularny",
+      "CREDIT_MONTH": "Kredyt API / miesiąc",
+      "REFILL": "Doładowanie {amount} co {period}",
       "PER_MONTH": "/mies.",
       "PERIOD_DAY": "dzień",
       "PERIOD_WEEK": "tydzień",
       "PERIOD_MONTH": "miesiąc",
       "PER_YEAR": "/rok",
-      "CREDIT_LINE": "{credit} kredytu miesięcznie{mult, select, none {} other { ({mult}×)}}",
       "CREDIT_TOOLTIP": "{amount} refilled every {period}, counted as {count} refills a month.",
       "EQUIV": "≈ {tokens} input tokens of {model}",
       "EQUIV_TOOLTIP": "Computed live: {credit} ÷ {rate} per 1M input tokens. Rates change, so this is an estimate, not a quota.",
-      "CREDIT_SENTENCE": "{refill} kredytu co {period}, {credit} miesięcznie{mult, select, none {} other { ({mult}×)}}",
       "RULE_NO_ROLLOVER": "Bez przenoszenia",
       "RULE_OVERFLOW": "Nadwyżka z salda",
       "RULE_FAILED_FREE": "$0 za nieudane wywołania",
-      "BEST_VALUE": "Najlepsza wartość",
-      "MULTIPLIER": "Środki API o wartości {mult}-krotności płatności",
+      "MULTIPLIER": "Zapłać {paid}, otrzymaj {credit} kredytu ({mult}×)",
       "ALL_MODELS": "Środki na wszystkie modele"
     },
     "META": {
@@ -4354,9 +4353,7 @@
       "PAYPAL": "PayPal / inne karty",
       "DIGISTORE": "Digistore24 (karta, PayPal i inne)",
       "ALIPAY": "Alipay",
-      "WECHAT": "WeChat Pay",
-      "PARTNER_NOTICE": "Płatności partnerskie Alipay i WeChat wymagają chińskiego języka interfejsu.",
-      "SWITCH_ZH": "Przełącz na chiński uproszczony"
+      "WECHAT": "WeChat Pay"
     },
     "TRANSACTIONS": {
       "DATE": "Data",

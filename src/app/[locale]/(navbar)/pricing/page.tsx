@@ -1,3 +1,5 @@
+import { IntegrationBanner } from "@/components/pages/navbar/home/integration-banner";
+import "./pricing.css";
 import { Pricing } from "@/components/pages/navbar/pricing/pricing";
 import { Icon } from "@/components/ui/icon";
 import { Link, localeUrl } from "@/i18n/navigation";
@@ -77,10 +79,12 @@ export default async function PricingPage(props: {
         <Pricing />
       </HydrationBoundary>
 
+      <IntegrationBanner pricing />
+
       {/* Visible Pricing FAQ synchronized 1:1 with FAQPage JSON-LD */}
-      <section className="matrix-rule matrix-surface relative z-10 py-16 lg:py-20">
+      <section className="matrix-rule matrix-surface border-border relative z-10 border-t py-16 lg:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 space-y-2">
+          <div className="mb-8 space-y-2 text-center">
             <h2 className="font-display text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
               {t("PRICING.FAQ.TITLE", APP_VALUES)}
             </h2>

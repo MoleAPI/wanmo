@@ -22,21 +22,19 @@ export function PartnerInvoiceOptions(props: {
     props.waiveMin,
   );
   return (
-    <fieldset className="border-border space-y-3 rounded-md border p-4 text-sm">
-      <legend className="px-1 font-semibold">
-        {t("BILLING.PARTNER.SELECT")}
-      </legend>
-      <div className="flex flex-wrap gap-x-6 gap-y-3">
+    <fieldset className="space-y-1 text-sm">
+      <legend className="sr-only">{t("BILLING.PARTNER.SELECT")}</legend>
+      <div className="flex flex-wrap gap-1.5">
         {[false, true].map((value) => (
           <label
             key={String(value)}
-            className="flex cursor-pointer items-start gap-2"
+            className={`flex cursor-pointer items-center gap-2 border px-3 py-1.5 focus-within:outline-2 focus-within:outline-(--mx-accent) ${props.needInvoice === value ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-ink)" : "border-border text-foreground"}`}
           >
             <input
               type="radio"
               checked={props.needInvoice === value}
               onChange={() => props.onChange(value)}
-              className="accent-primary mt-1 size-4 shrink-0"
+              className="sr-only"
             />
             {t(value ? "BILLING.PARTNER.WITH" : "BILLING.PARTNER.WITHOUT", {
               percent,
@@ -44,7 +42,7 @@ export function PartnerInvoiceOptions(props: {
           </label>
         ))}
       </div>
-      <p className="text-primary font-medium">
+      <p className="text-xs text-(--wm-text-secondary)">
         {t("BILLING.PARTNER.RULE", { percent, threshold })}
       </p>
       {props.needInvoice && (
