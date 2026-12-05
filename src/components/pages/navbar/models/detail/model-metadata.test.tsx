@@ -276,6 +276,34 @@ describe("trusted model capabilities", () => {
       expect(errors).toEqual([]);
     }
   });
+  test("conflicting context tags stay hidden while equivalent values and typed limits remain stable", () => {
+    const conflicting = ["128K", "1M", "128K"];
+    expect(modelContextTokens(EMPTY_METADATA, conflicting)).toBeUndefined();
+    expect(
+      modelContextTokens(EMPTY_METADATA, [...conflicting].reverse()),
+    ).toBeUndefined();
+    expect(modelContextTokens(EMPTY_METADATA, ["128K", "128K", "128.0K"])).toBe(
+      128000,
+    );
+    expect(modelContextTokens(EMPTY_METADATA, ["1M", "1000K", "1.0M"])).toBe(
+      1000000,
+    );
+    expect(
+      modelContextTokens({ releaseTs: 0, contextWindow: 64000 }, conflicting),
+    ).toBe(64000);
+    expect(
+      modelContextTokens({ releaseTs: 0, maxInputTokens: 32000 }, conflicting),
+    ).toBe(32000);
+    expect(renderChips(EMPTY_METADATA, conflicting)).toBe("");
+    expect(
+      modelSeoFaqItems(t, {
+        model: { ...fixture, tags: conflicting },
+        siblings: [],
+        apiUrl: "https://synthetic.invalid",
+        locale: "en",
+      }).some((item) => /context window/i.test(item.q)),
+    ).toBe(false);
+  });
   test("context tags use the agreed positive K/M format and limits", () => {
     for (const tag of [
       "0K",
@@ -296,7 +324,7 @@ describe("trusted model capabilities", () => {
       ["10M", 10000000],
     ] as const)
       expect(modelContextTokens(EMPTY_METADATA, [tag])).toBe(value);
-    expect(modelContextTokens(EMPTY_METADATA, ["1M", "128K"])).toBe(1000000);
+    expect(modelContextTokens(EMPTY_METADATA, ["1M", "128K"])).toBeUndefined();
     expect(
       modelContextTokens({ releaseTs: 0, contextWindow: 64000 }, ["1M"]),
     ).toBe(64000);
