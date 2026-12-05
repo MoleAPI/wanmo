@@ -249,8 +249,8 @@ describe.skipIf(!chrome)(
       });
     }, 30_000);
     afterAll(async () => {
-    if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
-    else browser?.kill();
+      if (socket?.readyState === WebSocket.OPEN) await send("Browser.close");
+      else browser?.kill();
       socket?.close();
       server?.stop(true);
       if (browser) await browser.exited;
@@ -278,6 +278,48 @@ describe.skipIf(!chrome)(
         await evaluate(a.session, "makeDevice()");
         await evaluate(b.session, "makeDevice()");
         expect(calls).toHaveLength(0);
+        const beforeInvalid = calls.length;
+        for (const url of [
+          "https://user:synthetic@dav.example.test/",
+          "https://dav.example.test/?",
+          "https://dav.example.test/#",
+          "https://dav.example.test/?token=synthetic",
+          "http://dav.example.test/",
+        ]) {
+          expect(
+            await evaluate(a.session, `checkForm(${JSON.stringify(url)})`),
+          ).toMatchObject({
+            destination: { url: "", directory: "wanmo", username: "" },
+            fields: {
+              url: "",
+              directory: "",
+              username: "",
+              password: "",
+              passphrase: "",
+            },
+          });
+          await evaluate(
+            a.session,
+            `sync.connect({...config,url:${JSON.stringify(url)}})`,
+          );
+          expect(await evaluate(a.session, "sync.state.error")).toBe("url");
+        }
+        expect(
+          await evaluate(a.session, `checkForm(config.url, "invalid:account")`),
+        ).toMatchObject({
+          destination: { url: "", username: "" },
+          fields: { url: "", username: "", password: "", passphrase: "" },
+        });
+        expect(
+          await evaluate(a.session, "checkForm(config.url)"),
+        ).toMatchObject({
+          destination: {
+            url: "https://dav.example.test/",
+            username: "synthetic-account",
+          },
+          fields: { password: "", passphrase: "" },
+        });
+        expect(calls.length).toBe(beforeInvalid);
         await evaluate(a.session, "sync.connect(config)");
         expect(await evaluate(a.session, "sync.state.status")).toBe(
           "initial-empty",

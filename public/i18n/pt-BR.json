@@ -5339,8 +5339,8 @@
       "ERROR_NETWORK": "Rede, CORS ou redirecionamento bloqueado. Verifique o servidor.",
       "PRIVACY": "As senhas e a frase de sincronização separada ficam na memória da página. Digite novamente após fechar. Contas, registros, chaves e configurações de plugins são excluídos. Informações pessoais escritas nas conversas são incluídas.",
       "AUTO_HELP": "Desativada por padrão. Funciona apenas com a página em primeiro plano e desbloqueada. Fechar a página, congelamento em segundo plano ou credenciais bloqueadas impedem a sincronização. Desconectar não exclui dados.",
-      "INITIAL_HELP": "A primeira conexão não sobrescreve automaticamente. O download mantém os dados locais. Se houver diferenças, todo o conteúdo remoto é mantido como cópia separada; podem surgir duplicatas. Revise antes de enviar.",
-      "SETUP_HELP": "Crie uma pasta dedicada e use-a em todos os dispositivos. Prefira credenciais de aplicativo e uma frase de sincronização separada. Permita os métodos e cabeçalhos CORS abaixo, exponha ETags fortes e suporte gravações condicionais confiáveis. Os testes deixam arquivos aleatórios de32 bytes. O exemplo não contém credenciais reais."
+      "INITIAL_HELP": "A primeira conexão não sobrescreve automaticamente. A mesclagem mantém dados locais, copia conflitos e relações necessárias e reutiliza dados iguais. Revise antes de enviar.",
+      "SETUP_HELP": "Crie uma pasta dedicada e use-a em todos os dispositivos. Prefira credenciais de aplicativo e uma frase de sincronização separada. Permita os métodos e cabeçalhos CORS abaixo, exponha ETags fortes e suporte gravações condicionais confiáveis. O exemplo não contém credenciais reais. Antes do primeiro envio, os testes de gravação condicional deixam arquivos aleatórios de 32 bytes wanmo-check-*.bin na pasta dedicada. Não contêm conversas e não são excluídos automaticamente, mesmo se o teste falhar."
     },
     "DATA_WARNING": "Por padrão, as conversas ficam apenas no navegador atual deste dispositivo. Outros navegadores ou dispositivos não têm acesso direto. Use importação/exportação para migrar ou WebDAV para sincronizar."
   },

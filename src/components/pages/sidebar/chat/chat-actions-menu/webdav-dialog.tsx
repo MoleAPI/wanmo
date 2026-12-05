@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { DavSync, type DavState } from "@/lib/db/client/webdav/client";
+import { readDavForm } from "@/lib/db/client/webdav/form";
 import { browserSnapshotStore } from "@/lib/db/client/webdav/store";
 import {
   chatStore,
@@ -111,25 +112,8 @@ export function WebDavDialog() {
           className="grid gap-3"
           onSubmit={async (event) => {
             event.preventDefault();
-            const values = new FormData(event.currentTarget);
-            const config = {
-              url: String(values.get("url") ?? ""),
-              directory: String(values.get("directory") ?? ""),
-              username: String(values.get("username") ?? ""),
-              password: String(values.get("password") ?? ""),
-              passphrase: String(values.get("passphrase") ?? ""),
-              media: values.get("media") === "on",
-            };
-            setDestination({
-              url: config.url,
-              directory: config.directory,
-              username: config.username,
-            });
-            // Clear secret inputs before any asynchronous work; never render them back.
-            for (const name of ["password", "passphrase"]) {
-              const input = form.current?.elements.namedItem(name);
-              if (input instanceof HTMLInputElement) input.value = "";
-            }
+            const { config, destination } = readDavForm(event.currentTarget);
+            setDestination(destination);
             await sync.connect(config);
           }}
         >

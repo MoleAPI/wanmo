@@ -5339,8 +5339,8 @@
       "ERROR_NETWORK": "Mạng, CORS hoặc chuyển hướng bị chặn. Kiểm tra máy chủ.",
       "PRIVACY": "Mật khẩu và cụm mật khẩu đồng bộ riêng chỉ ở trong bộ nhớ trang. Nhập lại sau khi đóng trang. Không bao gồm tài khoản, nhật ký, khóa và cấu hình tiện ích. Thông tin cá nhân trong nội dung hội thoại vẫn được đồng bộ.",
       "AUTO_HELP": "Mặc định tắt. Chỉ chạy khi trang ở tiền cảnh và đã mở khóa. Đóng trang, đóng băng nền hoặc khóa thông tin đăng nhập sẽ ngăn đồng bộ. Ngắt kết nối không xóa dữ liệu.",
-      "INITIAL_HELP": "Kết nối đầu tiên không tự ghi đè. Tải xuống giữ dữ liệu cục bộ. Nếu khác nhau, toàn bộ dữ liệu từ xa được giữ thành bản riêng; có thể trùng lặp. Xem lại trước khi tải lên.",
-      "SETUP_HELP": "Tạo thư mục riêng trước và dùng chung trên mọi thiết bị. Nên dùng thông tin đăng nhập ứng dụng và cụm mật khẩu đồng bộ riêng. Cho phép các phương thức và tiêu đề CORS dưới đây, cung cấp ETag mạnh và ghi có điều kiện đáng tin cậy. Kiểm tra để lại tệp ngẫu nhiên32 byte. Ví dụ không chứa thông tin đăng nhập thật."
+      "INITIAL_HELP": "Kết nối đầu tiên không tự ghi đè. Hợp nhất giữ dữ liệu cục bộ, sao chép xung đột và liên kết cần thiết, đồng thời dùng lại dữ liệu trùng khớp. Kiểm tra trước khi tải lên.",
+      "SETUP_HELP": "Tạo thư mục riêng trước và dùng chung trên mọi thiết bị. Nên dùng thông tin đăng nhập ứng dụng và cụm mật khẩu đồng bộ riêng. Cho phép các phương thức và tiêu đề CORS dưới đây, cung cấp ETag mạnh và ghi có điều kiện đáng tin cậy. Ví dụ không chứa thông tin đăng nhập thật. Trước lần tải lên đầu tiên, kiểm tra ghi có điều kiện để lại tệp ngẫu nhiên 32 byte wanmo-check-*.bin trong thư mục riêng. Tệp không chứa hội thoại và không tự xóa kể cả khi kiểm tra thất bại."
     },
     "DATA_WARNING": "Mặc định, hội thoại chỉ được lưu trong trình duyệt hiện tại trên thiết bị này. Trình duyệt hoặc thiết bị khác không thể truy cập trực tiếp. Dùng nhập/xuất để chuyển dữ liệu hoặc WebDAV để đồng bộ."
   },
