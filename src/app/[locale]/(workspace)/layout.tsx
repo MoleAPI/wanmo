@@ -1,6 +1,5 @@
 import { AuthRedirectCleanup } from "@/components/provider/app/auth-redirect-cleanup";
 import { PullToRefresh } from "@/components/pages/sidebar/chat/layout/pull-to-refresh";
-import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
 import { PriceWatch } from "@/components/pages/sidebar/chat/layout/price-watch";
 import { SidebarLayout } from "@/components/layout/sidebar/sidebar-layout";
 import { RpDialogs } from "@/components/pages/sidebar/chat/rp/rp-dialogs";
@@ -43,7 +42,6 @@ export default async function ChatLayout(props: Props) {
   return (
     <AuthHydration withBestKey>
       <ViewportFixes />
-      <BackupReminder />
       <PriceWatch />
       <PullToRefresh />
       <SidebarLayout

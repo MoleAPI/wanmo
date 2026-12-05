@@ -10,6 +10,7 @@ import type {
 import { uid } from "@/lib/utils/base";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { decryptTransfer, encryptTransfer } from "./crypto";
+import { SyncError } from "../webdav/policy";
 import {
   TRANSFER_HOSTS,
   transferHostByLetter,
@@ -105,10 +106,13 @@ export async function importDatabaseBuffer(
       await import("@/lib/db/client/data-migrate/reconcile-import");
     return await reconcileImport(buffer, mode).finally(resumeLocalDb);
   } catch (err) {
-    logChatDebug("opfs.import.error", { error: String(err).slice(0, 200) });
+    if (mode !== "sync")
+      logChatDebug("opfs.import.error", { error: String(err).slice(0, 200) });
     resumeLocalDb();
     resetLocalDbCache();
-    throw err;
+    throw mode === "sync" && !(err instanceof SyncError)
+      ? new SyncError("storage")
+      : err;
   }
 }
 

@@ -27,7 +27,8 @@ import {
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { pickFile } from "@/lib/utils/client";
 import { logger } from "@/lib/utils/logger";
-import { dbTransferAtom } from "@/store/chat-store";
+import { DataWarning } from "./data-warning";
+import { dbTransferAtom, webDavOpenAtom } from "@/store/chat-store";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
@@ -88,6 +89,7 @@ const EXPORT_OPTIONS = [
 export function DatabaseSubmenu({ panel = false }: { panel?: boolean }) {
   const t = useTranslations();
   const setTransfer = useSetAtom(dbTransferAtom);
+  const setWebDavOpen = useSetAtom(webDavOpenAtom);
   const qc = useQueryClient();
   const [reminderDays, setReminderDays] = useState(
     () => readBackupState().intervalDays,
@@ -245,7 +247,13 @@ export function DatabaseSubmenu({ panel = false }: { panel?: boolean }) {
         <Icon name="database" className="size-4" />
         {t("CHAT.MORE.LOCAL_DB")}
       </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent>
+      <DropdownMenuSubContent className="max-w-[calc(100vw-2rem)] sm:w-80">
+        <DataWarning />
+        <DropdownMenuItem onClick={() => setWebDavOpen(true)}>
+          <Icon name="refresh-cw" className="size-4" />
+          WebDAV
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         {EXPORT_OPTIONS.map(([key, label]) => (
           <DropdownMenuCheckboxItem
             key={key}

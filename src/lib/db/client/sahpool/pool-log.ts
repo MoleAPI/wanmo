@@ -7,6 +7,14 @@ export type SahPoolLogMessage = {
 };
 
 export function poolLog(event: string, data: Record<string, unknown> = {}) {
+  if (self.name === "private-sync") {
+    data = Object.fromEntries(
+      Object.entries(data).map(([key, value]) => [
+        key,
+        key === "error" || key === "message" ? "storage" : value,
+      ]),
+    );
+  }
   const message: SahPoolLogMessage = { type: "sahpool-log", event, data };
   self.postMessage(message);
 }
