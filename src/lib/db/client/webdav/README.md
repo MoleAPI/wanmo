@@ -14,7 +14,9 @@ Allow this site's exact origin through CORS, with GET, PUT, HEAD and OPTIONS;
 allow Authorization, If-Match, If-None-Match and Content-Type; expose ETag.
 Strong ETags and reliable conditional writes are required. Before the first
 snapshot write, a random 32-byte probe checks creation and stale-write rejection
-in a separate `wanmo-check-*.bin` file. Probes are not deleted automatically.
+in a separate `wanmo-check-*.bin` file in the selected dedicated directory.
+Probes contain no conversation data and are not deleted automatically, including
+when a check fails; users may remove these files themselves.
 
 ## Snapshot content
 
@@ -45,11 +47,12 @@ cryptographic format requires a new protocol version.
 
 First association requires an explicit upload when empty, or download/merge when
 a snapshot already exists. Downloads retain the local database and settings. If
-any incoming row differs, the entire incoming graph is kept as a separate copy,
-with content-derived IDs and remapped references. Reimporting identical content
-is idempotent. Divergent snapshots can create duplicates; the user must review
-the result before uploading it. No timestamps choose a winner and deletions are
-not propagated. Conflicts pause automatic sync.
+records differ, conflicts and their necessary owned history are preserved as
+separate copies with remapped references. Matching history and independent
+libraries are reused, including matching versions imported by another device.
+Legacy sync IDs retain their identity family. Reimporting the same content adds
+no rows. Existing duplicates are not purged. Users review before uploading.
+No timestamps choose a winner and deletions are not propagated. Conflicts pause automatic sync.
 
 The existing import recovery point and detached replacement are reused. A failed
 swap restores the original database; an interrupted import retains its recovery

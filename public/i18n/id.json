@@ -4697,8 +4697,8 @@
       "ERROR_NETWORK": "Jaringan, CORS, atau pengalihan diblokir. Periksa server.",
       "PRIVACY": "Kata sandi dan frasa sandi sinkronisasi terpisah hanya ada di memori halaman. Masukkan ulang setelah halaman ditutup. Akun, log, kunci dan pengaturan plugin tidak disertakan. Informasi pribadi dalam percakapan tetap disertakan.",
       "AUTO_HELP": "Nonaktif secara bawaan. Hanya berjalan saat halaman di depan dan terbuka kuncinya. Menutup halaman, pembekuan latar belakang atau kredensial terkunci mencegah sinkronisasi. Memutus koneksi tidak menghapus data.",
-      "INITIAL_HELP": "Koneksi pertama tidak menimpa otomatis. Unduhan mempertahankan data lokal. Jika berbeda, seluruh data jarak jauh disimpan sebagai salinan terpisah; duplikat dapat muncul. Tinjau sebelum unggah.",
-      "SETUP_HELP": "Buat direktori khusus dahulu dan gunakan pada semua perangkat. Gunakan kredensial aplikasi dan frasa sandi sinkronisasi terpisah. Izinkan metode dan header CORS berikut, tampilkan ETag kuat dan dukung penulisan bersyarat yang andal. Pengujian menyisakan berkas acak32 byte. Contoh tidak berisi kredensial asli."
+      "INITIAL_HELP": "Koneksi pertama tidak menimpa otomatis. Penggabungan mempertahankan data lokal, menyalin konflik dan relasi yang diperlukan, serta memakai ulang data yang sama. Tinjau sebelum mengunggah.",
+      "SETUP_HELP": "Buat direktori khusus dahulu dan gunakan pada semua perangkat. Gunakan kredensial aplikasi dan frasa sandi sinkronisasi terpisah. Izinkan metode dan header CORS berikut, tampilkan ETag kuat dan dukung penulisan bersyarat yang andal. Contoh tidak berisi kredensial asli. Sebelum unggahan pertama, uji penulisan bersyarat meninggalkan berkas acak 32 byte wanmo-check-*.bin di folder khusus. Berkas tidak berisi percakapan dan tidak dihapus otomatis meski uji gagal."
     },
     "DATA_WARNING": "Data percakapan secara bawaan hanya tersimpan di browser saat ini pada perangkat ini. Browser atau perangkat lain tidak dapat mengakses langsung. Gunakan impor/ekspor untuk memindahkan, atau WebDAV untuk sinkronisasi."
   },

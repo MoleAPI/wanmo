@@ -4697,8 +4697,8 @@
       "ERROR_NETWORK": "Network, CORS or redirect blocked. Check server setup.",
       "PRIVACY": "Passwords and the separate sync passphrase stay in page memory. Re-enter them after closing the page. Accounts, logs, keys and plugin settings are excluded. Personal information written in conversations is included.",
       "AUTO_HELP": "Off by default. Runs only while this page is in the foreground and unlocked. Closing the page, background freezing or locked credentials prevents sync. Disconnecting deletes no data.",
-      "INITIAL_HELP": "First connection never overwrites automatically. Download keeps local data. When data differs, the entire remote dataset is kept as a separate copy; duplicates may appear. Review the result before uploading.",
-      "SETUP_HELP": "Create a dedicated directory first and use it on every device. Use app-specific credentials and a separate sync passphrase. Allow the CORS methods and headers below, expose strong ETags and support reliable conditional writes. Connection checks leave small random 32-byte test files. The example contains no real credentials."
+      "INITIAL_HELP": "First connection never overwrites automatically. Merge keeps local data, copies conflicts and required relationships, and reuses matching data. Review before uploading.",
+      "SETUP_HELP": "Create a dedicated directory first and use it on every device. Use app-specific credentials and a separate sync passphrase. Allow the CORS methods and headers below, expose strong ETags and support reliable conditional writes. The example contains no real credentials. Before the first upload, conditional-write checks leave random 32-byte wanmo-check-*.bin files in the dedicated directory. They contain no conversation data and are not deleted automatically, even if the check fails."
     },
     "DATA_WARNING": "Conversation data is stored only in this device’s current browser by default. Other browsers or devices cannot access it directly. Use import/export to move it, or configure WebDAV to sync between devices."
   },

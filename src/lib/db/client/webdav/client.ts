@@ -42,6 +42,8 @@ export function snapshotUrl(config: Pick<DavConfig, "url" | "directory">) {
       url.password ||
       url.search ||
       url.hash ||
+      url.href.includes("?") ||
+      url.href.includes("#") ||
       !parts.length ||
       parts.some((p) => !/^[a-zA-Z0-9_-][a-zA-Z0-9._-]*$/.test(p)) ||
       (typeof location !== "undefined" && url.origin === location.origin)
@@ -56,6 +58,22 @@ export function snapshotUrl(config: Pick<DavConfig, "url" | "directory">) {
   } catch {
     throw new SyncError("url");
   }
+}
+
+export function validateDavConfig(config: DavConfig) {
+  snapshotUrl(config);
+  if (
+    config.passphrase.length < 12 ||
+    !config.username ||
+    !config.password ||
+    /[:\x00-\x1f\x7f]/.test(config.username)
+  )
+    throw new SyncError("auth");
+  return {
+    url: new URL(config.url).href,
+    directory: config.directory,
+    username: config.username,
+  };
 }
 
 function strongEtag(response: Response) {
@@ -207,14 +225,8 @@ export class DavSync {
     if (this.running) return;
     this.disconnect();
     await this.exclusive(async () => {
-      this.url = snapshotUrl(config);
-      if (
-        config.passphrase.length < 12 ||
-        !config.username ||
-        !config.password ||
-        config.username.includes(":")
-      )
-        throw new SyncError("auth");
+      const destination = validateDavConfig(config);
+      this.url = snapshotUrl(destination);
       this.config = { ...config };
       const encoded = new TextEncoder().encode(
         `${config.username}:${config.password}`,
@@ -233,10 +245,11 @@ export class DavSync {
   // server may ignore conditions; discovering that must not overwrite data.
   private async verifyWrites() {
     if (this.verifiedWrites) return;
-    const probe = this.url.replace(
-      "wanmo-snapshot-v1.bin",
-      `wanmo-check-${crypto.randomUUID()}.bin`,
-    );
+    const probeUrl = new URL(this.url);
+    probeUrl.pathname =
+      probeUrl.pathname.slice(0, probeUrl.pathname.lastIndexOf("/") + 1) +
+      `wanmo-check-${crypto.randomUUID()}.bin`;
+    const probe = probeUrl.href;
     const bytes = crypto.getRandomValues(new Uint8Array(32));
     const headers = { "Content-Type": "application/octet-stream" };
     const created = await this.fetchAt(

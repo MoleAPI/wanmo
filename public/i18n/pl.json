@@ -4697,8 +4697,8 @@
       "ERROR_NETWORK": "Sieć, CORS lub przekierowanie zablokowane. Sprawdź serwer.",
       "PRIVACY": "Hasła i osobne hasło synchronizacji pozostają w pamięci strony. Wpisz je ponownie po zamknięciu. Konta, dzienniki, klucze i ustawienia wtyczek są wykluczone. Dane osobowe wpisane w rozmowach są uwzględnione.",
       "AUTO_HELP": "Domyślnie wyłączona. Działa tylko na aktywnej, odblokowanej stronie. Zamknięcie, zamrożenie w tle lub zablokowane dane logowania uniemożliwiają synchronizację. Rozłączenie nie usuwa danych.",
-      "INITIAL_HELP": "Pierwsze połączenie nie nadpisuje automatycznie. Pobieranie zachowuje lokalne dane. Przy różnicach cały zdalny zbiór zostaje osobną kopią; mogą pojawić się duplikaty. Sprawdź przed wysłaniem.",
-      "SETUP_HELP": "Utwórz osobny katalog i używaj go na wszystkich urządzeniach. Zalecane hasło aplikacji i osobne hasło synchronizacji. Zezwól na metody i nagłówki CORS poniżej, udostępnij silne ETag i niezawodny zapis warunkowy. Testy pozostawiają losowe pliki po32 bajty. Przykład nie zawiera prawdziwych danych logowania."
+      "INITIAL_HELP": "Pierwsze połączenie nie nadpisuje automatycznie. Scalanie zachowuje dane lokalne, kopiuje konflikty i potrzebne powiązania oraz wykorzystuje zgodne dane ponownie. Sprawdź przed wysłaniem.",
+      "SETUP_HELP": "Utwórz osobny katalog i używaj go na wszystkich urządzeniach. Zalecane hasło aplikacji i osobne hasło synchronizacji. Zezwól na metody i nagłówki CORS poniżej, udostępnij silne ETag i niezawodny zapis warunkowy. Przykład nie zawiera prawdziwych danych logowania. Przed pierwszym wysłaniem testy zapisu warunkowego pozostawiają losowe pliki wanmo-check-*.bin o rozmiarze 32 bajtów w osobnym katalogu. Nie zawierają rozmów i nie są usuwane automatycznie, nawet po nieudanym teście."
     },
     "DATA_WARNING": "Domyślnie rozmowy są zapisane tylko w bieżącej przeglądarce tego urządzenia. Inne przeglądarki i urządzenia nie mają bezpośredniego dostępu. Użyj importu/eksportu do przenoszenia lub WebDAV do synchronizacji."
   },

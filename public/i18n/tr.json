@@ -4697,8 +4697,8 @@
       "ERROR_NETWORK": "Ağ, CORS veya yönlendirme engellendi. Sunucuyu kontrol edin.",
       "PRIVACY": "Parolalar ve ayrı eşitleme parolası sayfa belleğinde kalır. Sayfayı kapattıktan sonra yeniden girin. Hesaplar, günlükler, anahtarlar ve eklenti ayarları dışlanır. Konuşmalarda yazılan kişisel bilgiler dahildir.",
       "AUTO_HELP": "Varsayılan olarak kapalıdır. Yalnızca sayfa ön planda ve kilidi açıkken çalışır. Sayfayı kapatmak, arka planda donma veya kilitli kimlik bilgileri eşitlemeyi engeller. Bağlantıyı kesmek verileri silmez.",
-      "INITIAL_HELP": "İlk bağlantı otomatik olarak üzerine yazmaz. İndirme yerel verileri korur. Fark varsa uzak verilerin tamamı ayrı kopya olarak tutulur; tekrarlar oluşabilir. Yüklemeden önce inceleyin.",
-      "SETUP_HELP": "Önce özel klasör oluşturup tüm cihazlarda kullanın. Uygulamaya özel kimlik bilgileri ve ayrı eşitleme parolası önerilir. Aşağıdaki CORS yöntem ve başlıklarına izin verin, güçlü ETag gösterin ve güvenilir koşullu yazmayı destekleyin. Bağlantı testleri32 baytlık rastgele dosyalar bırakır. Örnek gerçek kimlik bilgisi içermez."
+      "INITIAL_HELP": "İlk bağlantı otomatik olarak üzerine yazmaz. Birleştirme yerel verileri korur, çakışmaları ve gerekli ilişkileri kopyalar, eşleşen verileri yeniden kullanır. Yüklemeden önce inceleyin.",
+      "SETUP_HELP": "Önce özel klasör oluşturup tüm cihazlarda kullanın. Uygulamaya özel kimlik bilgileri ve ayrı eşitleme parolası önerilir. Aşağıdaki CORS yöntem ve başlıklarına izin verin, güçlü ETag gösterin ve güvenilir koşullu yazmayı destekleyin. Örnek gerçek kimlik bilgisi içermez. İlk yüklemeden önce koşullu yazma testleri özel dizinde rastgele 32 baytlık wanmo-check-*.bin dosyaları bırakır. Konuşma içermezler ve test başarısız olsa bile otomatik silinmezler."
     },
     "DATA_WARNING": "Konuşmalar varsayılan olarak yalnızca bu cihazın mevcut tarayıcısında saklanır. Diğer tarayıcı veya cihazlar doğrudan erişemez. Taşımak için içe/dışa aktarmayı, eşitlemek için WebDAV kullanın."
   },

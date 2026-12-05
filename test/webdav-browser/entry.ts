@@ -1,7 +1,9 @@
+import { readDavForm } from "../../src/lib/db/client/webdav/form";
 import { DavSync } from "../../src/lib/db/client/webdav/client";
 
 declare global {
   interface Window {
+    checkForm: (url: string, username?: string) => unknown;
     makeDevice: () => Promise<void>;
     sync: DavSync;
     config: {
@@ -33,4 +35,28 @@ window.makeDevice = async () => {
     },
     () => {},
   );
+};
+
+window.checkForm = (url, username = "synthetic-account") => {
+  const form = document.createElement("form");
+  for (const [name, value] of Object.entries({
+    ...window.config,
+    url,
+    username,
+  })) {
+    const input = document.createElement("input");
+    input.name = name;
+    input.value = String(value);
+    form.append(input);
+  }
+  const { destination } = readDavForm(form);
+  return {
+    destination,
+    fields: Object.fromEntries(
+      Array.from(form.elements, (element) => [
+        (element as HTMLInputElement).name,
+        (element as HTMLInputElement).value,
+      ]),
+    ),
+  };
 };

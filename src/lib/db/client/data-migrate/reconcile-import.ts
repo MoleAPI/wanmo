@@ -1,5 +1,6 @@
 "use client";
 
+import { appendSyncRows } from "../webdav/merge";
 import { env } from "@/lib/config/env";
 import { LOCAL_ONLY_TABLES } from "@/lib/db/schema/client";
 import { newSql, terminateSql } from "@/lib/db/client/new-sql";
@@ -8,12 +9,7 @@ import { sahPoolDirName } from "@/lib/db/client/sahpool/pool-name";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { logger } from "@/lib/utils/logger";
 import type { SQLocalDrizzle } from "sqlocal/drizzle";
-import {
-  appendSyncRows,
-  SyncError,
-  validateSyncDb,
-  type SyncRow,
-} from "../webdav/policy";
+import { SyncError, validateSyncDb, type SyncRow } from "../webdav/policy";
 
 export type ImportMode = "merge" | "replace" | "sync";
 

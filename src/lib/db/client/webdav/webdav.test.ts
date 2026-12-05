@@ -1,3 +1,4 @@
+import { appendSyncRows } from "./merge";
 import { describe, expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
 import {
@@ -7,7 +8,6 @@ import {
   type SnapshotStore,
 } from "./client";
 import {
-  appendSyncRows,
   digest,
   quote,
   projectSyncSnapshot,
@@ -18,6 +18,8 @@ import {
 } from "./policy";
 import { openSnapshot, sealSnapshot } from "./snapshot";
 import { poolLog } from "../sahpool/pool-log";
+import { runMigrations } from "../schema-migrate/migrations";
+import type { SQLocalDrizzle } from "sqlocal/drizzle";
 
 // Only synthetic SQLite databases and an in-process server are used here.
 const config: DavConfig = {
@@ -346,7 +348,7 @@ describe("WebDAV encrypted snapshots", () => {
       .get()!;
     expect(
       local.db
-        .query("SELECT data FROM message_items WHERE id LIKE '%-media-item'")
+        .query("SELECT data FROM message_items WHERE id = 'media-item'")
         .get(),
     ).toEqual({ data: JSON.stringify({ text: `{{inlay::${media.id}}}` }) });
     local.db.close();
@@ -578,4 +580,255 @@ describe("two synthetic devices and conditional mock server", () => {
     expect(server.calls).toHaveLength(0);
     a.local.db.close();
   });
+});
+
+async function realSchemaDevice(
+  server: ReturnType<typeof mockServer>,
+  body: string,
+) {
+  const db = new Database(":memory:");
+  const query: SyncQuery = async (sql, params = []) =>
+    db.query(sql).all(...(params as (string | number | null)[])) as Awaited<
+      ReturnType<SyncQuery>
+    >;
+  await runMigrations({
+    sql: (sql: string | TemplateStringsArray, ...params: unknown[]) =>
+      query(typeof sql === "string" ? sql : sql.join("?"), params),
+  } as SQLocalDrizzle);
+  db.exec(
+    "INSERT INTO characters(id,name,created_at,updated_at) VALUES ('character','Synthetic character',1,1); INSERT INTO sampling_presets(id,name,created_at,updated_at) VALUES ('preset','Synthetic preset',1,1)",
+  );
+  for (const id of ["conflict", "steady"]) {
+    db.query(
+      "INSERT INTO conversations(id,title,default_model,preset_id,created_at,updated_at) VALUES (?,?,?,?,1,1)",
+    ).run(id, id, "synthetic-model", "preset");
+    db.query(
+      "INSERT INTO messages(id,conv_id,role,created_at,updated_at) VALUES (?,?,?,1,1)",
+    ).run(id + "-message", id, "user");
+    db.query(
+      "INSERT INTO message_items(id,message_id,sequence_index,type,data,created_at) VALUES (?,?,0,'text',?,1)",
+    ).run(
+      id + "-item",
+      id + "-message",
+      JSON.stringify({ text: id === "conflict" ? body : "Unchanged history" }),
+    );
+    db.query(
+      "INSERT INTO conversation_characters(conv_id,character_id,created_at) VALUES (?,'character',1)",
+    ).run(id);
+  }
+  const snapshot = async (media = false) => {
+    db.exec(
+      "ATTACH DATABASE ':memory:' AS exp; ATTACH DATABASE ':memory:' AS davsafe",
+    );
+    try {
+      for (const table of Object.keys(SYNC_COLUMNS))
+        db.exec(
+          `CREATE TABLE exp.${quote(table)} AS SELECT * FROM main.${quote(table)}`,
+        );
+      await projectSyncSnapshot(query, media);
+      return new Uint8Array(db.serialize("davsafe")).buffer;
+    } finally {
+      db.exec("DETACH DATABASE davsafe; DETACH DATABASE exp");
+    }
+  };
+  let imported = 0;
+  const store: SnapshotStore = {
+    export: snapshot,
+    merge: async (bytes) => {
+      const incoming = Database.deserialize(new Uint8Array(bytes));
+      try {
+        const rows = await validateSyncDb(
+          async (sql, params = []) =>
+            incoming
+              .query(sql)
+              .all(...(params as (string | number | null)[])) as Awaited<
+              ReturnType<SyncQuery>
+            >,
+        );
+        db.exec("PRAGMA foreign_keys=OFF; BEGIN");
+        try {
+          imported = await appendSyncRows(rows, query);
+          if (db.query("PRAGMA foreign_key_check").all().length)
+            throw new Error("synthetic merge foreign keys");
+          db.exec("COMMIT");
+        } catch (error) {
+          db.exec("ROLLBACK");
+          throw error;
+        } finally {
+          db.exec("PRAGMA foreign_keys=ON");
+        }
+      } finally {
+        incoming.close();
+      }
+    },
+  };
+  return {
+    db,
+    query,
+    snapshot,
+    imported: () => imported,
+    store,
+    sync: new DavSync(store, () => {}, server.request),
+  };
+}
+
+test("real schema: alternating devices converge without copying unchanged history", async () => {
+  const server = mockServer(),
+    a = await realSchemaDevice(server, "Device A edit"),
+    b = await realSchemaDevice(server, "Device B edit");
+  try {
+    b.db.exec(
+      "UPDATE conversations SET updated_at=100000; UPDATE messages SET updated_at=100000; UPDATE characters SET updated_at=100000; UPDATE sampling_presets SET updated_at=100000",
+    );
+    await a.sync.connect(config);
+    await a.sync.sync(true);
+    expect(a.sync.state.status).toBe("ready");
+    for (let round = 0; round < 6; round++) {
+      const device = round % 2 === 0 ? b : a;
+      device.sync.disconnect();
+      await device.sync.connect(config);
+      await device.sync.merge();
+      expect(device.sync.state.status).toBe("review");
+      expect(
+        device.db
+          .query("SELECT count(*) AS n FROM conversations WHERE title='steady'")
+          .get(),
+      ).toEqual({ n: 1 });
+      expect(
+        device.db.query("SELECT count(*) AS n FROM sampling_presets").get(),
+      ).toEqual({ n: 1 });
+      expect(
+        device.db.query("SELECT count(*) AS n FROM conversations").get(),
+      ).toEqual({ n: 3 });
+      expect(
+        device.db.query("SELECT count(*) AS n FROM messages").get(),
+      ).toEqual({ n: 3 });
+      expect(
+        device.db.query("SELECT count(*) AS n FROM characters").get(),
+      ).toEqual({ n: 1 });
+      expect(
+        device.db
+          .query(
+            "SELECT data FROM message_items WHERE data LIKE '%Device %' ORDER BY data",
+          )
+          .all(),
+      ).toEqual([
+        { data: JSON.stringify({ text: "Device A edit" }) },
+        { data: JSON.stringify({ text: "Device B edit" }) },
+      ]);
+      await device.store.merge(await device.snapshot());
+      expect(device.imported()).toBe(0);
+      await device.sync.uploadReviewed();
+      expect(device.sync.state.status).toBe("ready");
+    }
+  } finally {
+    a.db.close();
+    b.db.close();
+  }
+}, 30000);
+
+test("probe stays in the selected directory when ancestors contain the snapshot filename", async () => {
+  const server = mockServer(),
+    local = fixture("synthetic");
+  const device = new DavSync(
+    { export: async () => local.bytes(), merge: async () => {} },
+    () => {},
+    server.request,
+  );
+  const nested = {
+    ...config,
+    url: "https://dav.example.test/wanmo-snapshot-v1.bin/parent/",
+  };
+  try {
+    await device.connect(nested);
+    await device.sync(true);
+    expect(device.state.status).toBe("ready");
+    const parent = new URL(snapshotUrl(nested)).pathname.replace(/[^/]+$/, "");
+    const probes = server.calls.filter((call) =>
+      new URL(call.url).pathname.split("/").at(-1)!.startsWith("wanmo-check-"),
+    );
+    expect(probes.length).toBe(4);
+    for (const call of probes)
+      expect(new URL(call.url).pathname.replace(/[^/]+$/, "")).toBe(parent);
+  } finally {
+    local.db.close();
+  }
+});
+
+test("real schema: default media exclusion preserves local avatars and permits missing media references", async () => {
+  const server = mockServer(),
+    source = await realSchemaDevice(server, "same"),
+    target = await realSchemaDevice(server, "same");
+  try {
+    source.db.exec(
+      "INSERT INTO media(id,mime_type,size_bytes) VALUES ('avatar','image/png',1); UPDATE characters SET avatar_media_id='avatar',background_media_id='avatar'",
+    );
+    source.db
+      .query("UPDATE characters SET assets=?")
+      .run(JSON.stringify([{ mediaId: "avatar" }]));
+    // Add stricter avatar FKs to the real migrated schema, beyond its current constraints.
+    target.db.exec("PRAGMA foreign_keys=OFF");
+    const create = (
+      target.db
+        .query(
+          "SELECT sql FROM sqlite_master WHERE type='table' AND name='characters'",
+        )
+        .get() as { sql: string }
+    ).sql;
+    const indexes = target.db
+      .query(
+        "SELECT sql FROM sqlite_master WHERE type='index' AND tbl_name='characters' AND sql IS NOT NULL",
+      )
+      .all() as { sql: string }[];
+    target.db.exec(
+      "CREATE TEMP TABLE saved_characters AS SELECT * FROM characters; DROP TABLE characters",
+    );
+    target.db.exec(
+      create.replace(
+        /\)\s*$/,
+        ", FOREIGN KEY(avatar_media_id) REFERENCES media(id), FOREIGN KEY(background_media_id) REFERENCES media(id))",
+      ),
+    );
+    target.db.exec(
+      "INSERT INTO characters SELECT * FROM saved_characters; DROP TABLE saved_characters",
+    );
+    for (const index of indexes) target.db.exec(index.sql);
+    target.db.exec("PRAGMA foreign_keys=ON");
+    const bytes = await source.snapshot();
+    const copy = Database.deserialize(new Uint8Array(bytes));
+    expect(copy.query("SELECT count(*) AS n FROM media").get()).toEqual({
+      n: 0,
+    });
+    copy.close();
+    target.db.exec(
+      "DELETE FROM conversation_characters; DELETE FROM characters",
+    );
+    await target.store.merge(bytes);
+    expect(
+      target.db
+        .query(
+          "SELECT avatar_media_id,background_media_id,assets FROM characters",
+        )
+        .get(),
+    ).toEqual({
+      avatar_media_id: null,
+      background_media_id: null,
+      assets: null,
+    });
+    target.db.exec(
+      "INSERT INTO media(id,mime_type,size_bytes) VALUES ('local-avatar','image/png',1); UPDATE characters SET avatar_media_id='local-avatar',background_media_id='local-avatar'",
+    );
+    await target.store.merge(bytes);
+    expect(target.imported()).toBe(0);
+    expect(
+      target.db.query("SELECT avatar_media_id FROM characters").get(),
+    ).toEqual({ avatar_media_id: "local-avatar" });
+    expect(target.db.query("PRAGMA foreign_key_check").all()).toEqual([]);
+    expect(target.db.query("PRAGMA integrity_check").get()).toEqual({
+      integrity_check: "ok",
+    });
+  } finally {
+    source.db.close();
+    target.db.close();
+  }
 });
