@@ -4351,7 +4351,9 @@
       "PAYPAL": "PayPal / other cards",
       "DIGISTORE": "Digistore24 (card, PayPal and more)",
       "ALIPAY": "Alipay",
-      "WECHAT": "WeChat Pay"
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Partner Alipay and WeChat payments require the interface language to be Chinese.",
+      "SWITCH_ZH": "Switch to Simplified Chinese"
     },
     "SUPPORT_TITLE": "Need help?",
     "SUPPORT_TEXT": "Questions about billing or your account? Email us at {supportEmail} and we will respond within one business day.",

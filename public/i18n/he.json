@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / כרטיסים אחרים",
       "DIGISTORE": "Digistore24 (כרטיס, PayPal ועוד)",
       "ALIPAY": "אליפיי",
-      "WECHAT": "ויצ׳אט פיי"
+      "WECHAT": "ויצ׳אט פיי",
+      "PARTNER_NOTICE": "תשלומי שותפים דרך אליפיי וויצ׳אט מחייבים ממשק בסינית.",
+      "SWITCH_ZH": "מעבר לסינית מפושטת"
     },
     "TRANSACTIONS": {
       "DATE": "תאריך",

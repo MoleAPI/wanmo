@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / अन्य कार्ड",
       "DIGISTORE": "Digistore24 (कार्ड, PayPal और अन्य)",
       "ALIPAY": "अलीपे",
-      "WECHAT": "वीचैट पे"
+      "WECHAT": "वीचैट पे",
+      "PARTNER_NOTICE": "साझेदार अलीपे और वीचैट भुगतान के लिए इंटरफ़ेस की भाषा चीनी होनी चाहिए।",
+      "SWITCH_ZH": "सरलीकृत चीनी में बदलें"
     },
     "TRANSACTIONS": {
       "DATE": "तारीख",

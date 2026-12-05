@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / 其他银行卡",
       "DIGISTORE": "Digistore24（银行卡、PayPal 等）",
       "ALIPAY": "支付宝",
-      "WECHAT": "微信支付"
+      "WECHAT": "微信支付",
+      "PARTNER_NOTICE": "合作方支付宝、微信收款需将界面语言切换为中文。",
+      "SWITCH_ZH": "切换为简体中文"
     },
     "TRANSACTIONS": {
       "DATE": "日期",

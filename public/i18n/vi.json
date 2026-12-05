@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / thẻ khác",
       "DIGISTORE": "Digistore24 (thẻ, PayPal và các phương thức khác)",
       "ALIPAY": "Alipay",
-      "WECHAT": "WeChat Pay"
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "Thanh toán đối tác qua Alipay và WeChat yêu cầu giao diện bằng tiếng Trung.",
+      "SWITCH_ZH": "Chuyển sang tiếng Trung giản thể"
     },
     "TRANSACTIONS": {
       "DATE": "Ngày",

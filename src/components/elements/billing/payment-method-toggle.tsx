@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { Link, usePathname } from "@/i18n/navigation";
 import { PaymentBrand } from "./payment-brand";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
@@ -22,6 +24,8 @@ export function PaymentMethodToggle(props: {
   const t = useTranslations();
   const locale = useLocale();
   const billing = useBillingActions();
+  const pathname = usePathname();
+  const [notice, setNotice] = useState(false);
   const methods = [
     ...new Set([
       "card",
@@ -49,16 +53,29 @@ export function PaymentMethodToggle(props: {
         className="grid w-full grid-cols-2 gap-x-1.5 gap-y-2.5 sm:flex sm:flex-wrap sm:gap-1.5"
       >
         {methods.map((method) => {
-          const restricted =
-            !billing.availableMethods.includes(method) ||
-            (isPartnerMethod(method) && !supportsPartnerPayments(locale));
+          const unconfigured =
+            method === "alipay"
+              ? !billing.enableAlipay
+              : method === "wechat"
+                ? !billing.enableWechat
+                : !billing.availableMethods.includes(method);
+          const localeRestricted =
+            isPartnerMethod(method) && !supportsPartnerPayments(locale);
+          const restricted = unconfigured || localeRestricted;
           return (
             <button
               key={method}
               type="button"
               aria-pressed={!restricted && billing.paymentMethod === method}
-              disabled={restricted}
-              onClick={() => billing.setPaymentMethod(method)}
+              disabled={unconfigured}
+              onClick={() => {
+                if (localeRestricted) {
+                  setNotice(true);
+                  return;
+                }
+                setNotice(false);
+                billing.setPaymentMethod(method);
+              }}
               className={cn(
                 "relative flex h-9 max-w-full cursor-pointer items-center justify-center gap-1.5 border px-2 text-sm transition-colors disabled:cursor-not-allowed",
                 restricted
@@ -70,7 +87,7 @@ export function PaymentMethodToggle(props: {
             >
               <PaymentBrand method={method} />
               {t(keys[method])}
-              {restricted && (
+              {unconfigured && (
                 <span className="border-border bg-card absolute -top-2 right-0 border px-1 text-xs leading-4 text-(--wm-text-secondary)">
                   {t("PRICING.TOPUP.OPENING_SOON")}
                 </span>
@@ -79,6 +96,21 @@ export function PaymentMethodToggle(props: {
           );
         })}
       </div>
+      {notice && (
+        <div
+          role="status"
+          className="border-border bg-muted space-y-2 border p-3 text-sm"
+        >
+          <p>{t("BILLING.PAYMENT_METHOD.PARTNER_NOTICE")}</p>
+          <Link
+            href={pathname === "/billing" ? "/billing" : "/pricing"}
+            locale="zh-CN"
+            className="matrix-link inline-flex min-h-9 items-center font-medium"
+          >
+            {t("BILLING.PAYMENT_METHOD.SWITCH_ZH")}
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

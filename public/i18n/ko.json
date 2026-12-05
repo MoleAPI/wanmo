@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / 기타 카드",
       "DIGISTORE": "Digistore24 (카드, PayPal 등)",
       "ALIPAY": "알리페이",
-      "WECHAT": "위챗페이"
+      "WECHAT": "위챗페이",
+      "PARTNER_NOTICE": "제휴사 알리페이·위챗 결제는 화면 언어를 중국어로 바꿔야 이용할 수 있습니다.",
+      "SWITCH_ZH": "중국어 간체로 전환"
     },
     "TRANSACTIONS": {
       "DATE": "날짜",

@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / altre carte",
       "DIGISTORE": "Digistore24 (carta, PayPal e altro)",
       "ALIPAY": "Alipay",
-      "WECHAT": "WeChat Pay"
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "I pagamenti dei partner Alipay e WeChat richiedono la lingua cinese per l’interfaccia.",
+      "SWITCH_ZH": "Passa al cinese semplificato"
     },
     "TRANSACTIONS": {
       "DATE": "Data",

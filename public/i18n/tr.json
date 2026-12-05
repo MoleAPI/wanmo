@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / diğer kartlar",
       "DIGISTORE": "Digistore24 (kart, PayPal ve daha fazlası)",
       "ALIPAY": "Alipay",
-      "WECHAT": "WeChat Pay"
+      "WECHAT": "WeChat Pay",
+      "PARTNER_NOTICE": "İş ortağı Alipay ve WeChat ödemeleri için arayüz dili Çince olmalıdır.",
+      "SWITCH_ZH": "Basitleştirilmiş Çinceye geç"
     },
     "TRANSACTIONS": {
       "DATE": "Tarih",

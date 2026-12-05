@@ -75,3 +75,68 @@ describe("shared payment capabilities", () => {
     expect(html.match(/disabled=""/g)).toHaveLength(3);
   });
 });
+
+it.each([true, false])(
+  "partner clicks distinguish configured=%s from language restrictions",
+  (configured) => {
+    const result = Bun.spawnSync(
+      [
+        process.execPath,
+        "--eval",
+        `
+    import {mock} from "bun:test";
+    import {strict as assert} from "node:assert";
+    import React, {act} from "react";
+    import {createRoot} from "react-dom/client";
+    import {parseHTML} from "linkedom";
+    const {window} = parseHTML("<html><body><div id='root'></div></body></html>");
+    Object.assign(globalThis, {window, document:window.document, IS_REACT_ACT_ENVIRONMENT:true});
+    let locale = "en", pathname = "/pricing", chosen = "card", calls = 0;
+    const billing = {enableAlipay:${configured}, enableWechat:${configured}, availableMethods:["card"],
+      get paymentMethod(){return chosen}, setPaymentMethod(method){chosen = method; calls++}};
+    mock.module("@/hooks/ui/use-billing-actions", () => ({useBillingActions:()=>billing}));
+    mock.module("next-intl", () => ({useLocale:()=>locale, useTranslations:()=>key=>key}));
+    mock.module("@/i18n/navigation", () => ({usePathname:()=>pathname, Link:({href,locale,...props})=>React.createElement("a",{...props,href:"/"+locale+href})}));
+    const {PaymentMethodToggle} = await import("./src/components/elements/billing/payment-method-toggle");
+    const root = createRoot(document.getElementById("root"));
+    const render = (key) => act(async()=>root.render(React.createElement(PaymentMethodToggle,{key})));
+    const partner = method => [...document.querySelectorAll("button")].find(b=>b.textContent.includes("BILLING.PAYMENT_METHOD."+method));
+    const notice = () => document.querySelector('[role="status"]');
+    for (const path of ["/pricing","/billing"]) {
+      pathname = path;
+      for (const language of ["en","zh-CN","zh-TW"]) {
+        locale = language;
+        for (const method of ["ALIPAY","WECHAT"]) {
+          chosen = "card"; calls = 0;
+          await render(path+language+method);
+          const button = partner(method);
+          assert.equal(button.disabled, !${configured});
+          assert.equal(button.getAttribute("aria-pressed"),"false");
+          assert.equal(button.textContent.includes("PRICING.TOPUP.OPENING_SOON"), !${configured});
+          assert.equal(notice(),null);
+          await act(async()=>button.click());
+          if (${configured} && language === "en") {
+            assert.equal(chosen,"card"); assert.equal(calls,0);
+            assert.equal(button.getAttribute("aria-pressed"),"false");
+            assert.ok(notice().textContent.includes("BILLING.PAYMENT_METHOD.PARTNER_NOTICE"));
+            assert.equal(notice().querySelector("a").getAttribute("href"),"/zh-CN"+path);
+            assert.ok(notice().querySelector("a").textContent.includes("BILLING.PAYMENT_METHOD.SWITCH_ZH"));
+            await act(async()=>[...document.querySelectorAll("button")].find(b=>b.textContent.includes("BILLING.PAYMENT_METHOD.CARD")).click());
+            assert.equal(notice(),null);
+          } else if (${configured}) {
+            assert.equal(chosen,method.toLowerCase()); assert.equal(calls,1); assert.equal(notice(),null);
+          } else {
+            assert.equal(chosen,"card"); assert.equal(calls,0); assert.equal(notice(),null);
+          }
+        }
+      }
+    }
+    await act(async()=>root.unmount());
+  `,
+      ],
+      { cwd: process.cwd(), env: process.env },
+    );
+    expect(result.stderr.toString()).toBe("");
+    expect(result.exitCode).toBe(0);
+  },
+);

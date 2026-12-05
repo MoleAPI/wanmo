@@ -4353,7 +4353,9 @@
       "PAYPAL": "PayPal / その他のカード",
       "DIGISTORE": "Digistore24（カード、PayPal など）",
       "ALIPAY": "Alipay（支付宝）",
-      "WECHAT": "WeChat Pay（微信支付）"
+      "WECHAT": "WeChat Pay（微信支付）",
+      "PARTNER_NOTICE": "提携先のAlipay・WeChat決済は、画面言語を中国語に切り替える必要があります。",
+      "SWITCH_ZH": "簡体字中国語に切り替え"
     },
     "TRANSACTIONS": {
       "DATE": "日付",
