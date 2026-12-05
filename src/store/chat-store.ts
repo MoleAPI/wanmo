@@ -145,6 +145,7 @@ export const activeConvOverridesAtom = atom<StreamOverrides | null>(null);
 type DbTransferRequest =
   | { mode: "send"; opts: Required<DbExportOptions> }
   | { mode: "receive"; code?: string };
+export const webDavOpenAtom = atom(false);
 export const dbTransferAtom = atom<DbTransferRequest | null>(null);
 
 export const globalVarsAtom = atomWithStorage<string>(

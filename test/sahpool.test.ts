@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve, sep } from "node:path";
 import type { Subprocess } from "bun";
 
 // Sync access handles exist only in a browser worker, so this drives headless
@@ -170,11 +170,23 @@ describe.skipIf(!chrome && !process.env.CI)("sahpool data loss", () => {
     await new Promise((resolve) => (cdp.onopen = resolve));
   }, 30_000);
 
-  afterAll(() => {
+  afterAll(async () => {
+    if (cdp?.readyState === WebSocket.OPEN) await send("Browser.close");
+    else browser?.kill();
     cdp?.close();
-    browser?.kill();
     server?.stop(true);
-    if (profile) rmSync(profile, { recursive: true, force: true });
+    if (browser) await browser.exited;
+    if (profile) {
+      const target = resolve(profile);
+      if (!target.startsWith(resolve(tmpdir()) + sep))
+        throw new Error("invalid test cleanup path");
+      rmSync(target, {
+        recursive: true,
+        force: true,
+        maxRetries: 10,
+        retryDelay: 100,
+      });
+    }
   });
 
   test("a torn header (flags zeroed) keeps the database", async () => {
