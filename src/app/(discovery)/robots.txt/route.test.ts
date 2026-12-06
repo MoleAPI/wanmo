@@ -39,6 +39,15 @@ test("training defaults on; all allowed agents share the private route rules", a
       else process.env.SEO_ALLOW_AI_TRAINING = mode;
       const body = await GET(new Request(origin)).text();
       const groups = body.split(/\n\n/).map((group) => group + "\n");
+      const allowedGroups = groups.filter((group) =>
+        group.includes("\nAllow: /\n"),
+      );
+      expect(allowedGroups).toHaveLength(1);
+      for (const group of allowedGroups) {
+        expect(group).toContain("Disallow: /api$\n");
+        expect(group).toContain("Disallow: /api/\n");
+        expect(group).toContain("Allow: /api/ops/badge/\n");
+      }
       for (const bot of search)
         expect(groups[0]).toContain(`User-Agent: ${bot}\n`);
       expect(groups[0]).toContain(

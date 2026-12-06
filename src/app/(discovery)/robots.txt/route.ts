@@ -21,7 +21,13 @@ function buildDisallowList(): string[] {
   // Console, starving HTML discovery, and the pages are server-rendered anyway.
   // /*[ and /*%5B: the client bundles carry route templates like "/blog/[slug]"
   // as strings, Googlebot crawls them, and they were 404s in Search Console.
-  const disallow = new Set<string>(["/api/", "/*_rsc=", "/*[", "/*%5B"]);
+  const disallow = new Set<string>([
+    "/api$",
+    "/api/",
+    "/*_rsc=",
+    "/*[",
+    "/*%5B",
+  ]);
   for (const route of privateRoutes.static) {
     for (const locale of routing.locales) {
       const path = localizedPath(route, locale, false);
