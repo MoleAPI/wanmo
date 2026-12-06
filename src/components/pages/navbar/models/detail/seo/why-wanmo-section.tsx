@@ -46,11 +46,11 @@ export async function WhyWanmoSection(props: { model: SeoModel }) {
               name={p.icon}
               className="text-muted-foreground mt-0.5 size-4 shrink-0"
             />
-            <div>
+            <div className="min-w-0">
               <h3 className="text-foreground text-sm font-semibold">
                 {t(p.title, APP_VALUES)}
               </h3>
-              <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+              <p className="text-muted-foreground mt-1 text-sm leading-relaxed wrap-anywhere">
                 {t(p.desc, { ...APP_VALUES, name })}
               </p>
             </div>

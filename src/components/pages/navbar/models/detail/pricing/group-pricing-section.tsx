@@ -57,7 +57,7 @@ export function GroupPricingSection(props: {
   if (entries.length === 0) return null;
 
   return (
-    <div className="mt-6 overflow-hidden rounded-md border">
+    <div className="mt-6 max-w-full min-w-0 overflow-hidden rounded-md border">
       {props.autoGroups && (
         <AutoGroupChain
           enableGroups={model.enable_groups}
@@ -161,16 +161,16 @@ function HealthCells(props: { health: GroupHealth | undefined }) {
   const h = props.health;
   return (
     <>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
         {h && h.ttftMs > 0 ? formatLatency(h.ttftMs) : "-"}
       </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
         {h ? formatPct(h.successRate) : "-"}
       </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
         {h?.uptimePct != null ? formatPct(h.uptimePct) : "-"}
       </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right">
+      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
         {h?.cacheHitPct != null ? formatPct(h.cacheHitPct) : "-"}
       </td>
     </>
@@ -199,16 +199,16 @@ function HealthHeaders() {
   const t = useTranslations();
   return (
     <>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
         {t("MODELS.DETAIL.PERF_TTFT")}
       </th>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
         {t("MODELS.DETAIL.PERF_SUCCESS")}
       </th>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
         {t("MODELS.DETAIL.UPTIME")}
       </th>
-      <th className="py-1.5 pl-4 text-right font-normal">
+      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
         {t("MODELS.DETAIL.CACHE_HIT")}
       </th>
     </>
@@ -219,7 +219,7 @@ function HealthHeaders() {
 function GroupNameCell(props: { group: string; providers: GroupProviders }) {
   return (
     <span className="group/gn inline-flex items-center gap-1.5">
-      {props.group}
+      <span className="max-w-48 min-w-0 truncate">{props.group}</span>
       <GroupDataPolicyBadges policy={props.providers[props.group]} />
       <span className="opacity-0 transition-opacity group-hover/gn:opacity-100">
         <CopyButton text={props.group} iconSize="h-3 w-3" />
@@ -238,15 +238,18 @@ function GroupTable(props: {
 }) {
   const t = useTranslations();
   return (
-    <div className="overflow-x-auto">
-      <table className={MINI_TABLE}>
-        <thead>
+    <div className="max-w-full min-w-0 overflow-x-auto">
+      <table className={cn(MINI_TABLE, "min-w-max")}>
+        <thead className="whitespace-nowrap">
           <tr className={MINI_TABLE_HEAD_ROW}>
-            <th className="w-full py-1.5 text-left font-normal">
+            <th className="py-1.5 text-left font-normal whitespace-nowrap">
               {t("MODELS.DETAIL.GROUP_HEADER_GROUP")}
             </th>
             {props.heads.map((head) => (
-              <th key={head} className="py-1.5 pl-4 text-right font-normal">
+              <th
+                key={head}
+                className="py-1.5 pl-4 text-right font-normal whitespace-nowrap"
+              >
                 {head}
               </th>
             ))}
@@ -262,7 +265,10 @@ function GroupTable(props: {
               {props.prices(ge.ratio).map((price, i) => (
                 <td
                   key={i}
-                  className={cn("py-1.5 pl-4 text-right", props.theme.text)}
+                  className={cn(
+                    "py-1.5 pl-4 text-right whitespace-nowrap",
+                    props.theme.text,
+                  )}
                 >
                   {price}
                 </td>

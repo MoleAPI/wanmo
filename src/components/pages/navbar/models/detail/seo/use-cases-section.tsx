@@ -22,7 +22,7 @@ export async function UseCasesSection(props: { model: SeoModel }) {
           return (
             <article
               key={c.id}
-              className="border-border bg-card flex flex-col gap-3 rounded-md border p-4"
+              className="border-border bg-card flex min-w-0 flex-col gap-3 rounded-md border p-4"
             >
               <div className="flex items-center gap-2">
                 <Icon name={c.icon} className="text-muted-foreground size-4" />
@@ -30,7 +30,7 @@ export async function UseCasesSection(props: { model: SeoModel }) {
                   {t(c.titleKey)}
                 </h3>
               </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-muted-foreground text-sm leading-relaxed wrap-anywhere">
                 {t(c.descKey, { name })}
               </p>
               <div className="border-border bg-muted/30 mt-auto rounded-md border">
@@ -40,7 +40,7 @@ export async function UseCasesSection(props: { model: SeoModel }) {
                   </span>
                   <CopyButton text={prompt} label={t("COMMON.COPY")} />
                 </div>
-                <p className="text-foreground/90 px-3 py-2 font-mono text-xs leading-relaxed whitespace-pre-line">
+                <p className="text-foreground/90 px-3 py-2 font-mono text-xs leading-relaxed wrap-anywhere whitespace-pre-line">
                   {prompt}
                 </p>
               </div>

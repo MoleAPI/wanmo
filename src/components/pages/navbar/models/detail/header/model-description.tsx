@@ -11,7 +11,7 @@ export function ModelDescription(props: { text: string }) {
     <div>
       <p
         className={cn(
-          "text-muted-foreground max-w-3xl text-sm leading-relaxed",
+          "text-muted-foreground max-w-3xl text-sm leading-relaxed wrap-anywhere",
           open ? "" : "line-clamp-2",
         )}
       >

@@ -101,7 +101,7 @@ export async function HowToCallSection(props: {
 
       <div className="mt-8">
         <SeoSubheading>{t("MODEL_SEO.PARAMS_H3")}</SeoSubheading>
-        <div className="border-border overflow-x-auto rounded-md border">
+        <div className="border-border max-w-full min-w-0 overflow-x-auto rounded-md border">
           <table className="w-full min-w-[520px] text-sm">
             <thead className="bg-muted/30 text-muted-foreground text-xs">
               <tr>
@@ -129,7 +129,7 @@ export async function HowToCallSection(props: {
                       ? t("MODEL_SEO.REQUIRED_YES")
                       : t("MODEL_SEO.REQUIRED_NO")}
                   </td>
-                  <td className={`${TD} text-muted-foreground`}>
+                  <td className={`${TD} text-muted-foreground wrap-anywhere`}>
                     {t(p.descKey, { model: m.model_name })}
                   </td>
                 </tr>
@@ -163,7 +163,7 @@ export async function HowToCallSection(props: {
             </code>
           ))}
         </div>
-        <div className="border-border overflow-x-auto rounded-md border">
+        <div className="border-border max-w-full min-w-0 overflow-x-auto rounded-md border">
           <table className="w-full min-w-[520px] text-sm">
             <thead className="bg-muted/30 text-muted-foreground text-xs">
               <tr>
