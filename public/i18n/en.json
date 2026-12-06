@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {Fixed price per generated image} second {Fixed price per second of generated video} request {Fixed price per request} tokens_image {Billed by tokens: generated images count as output tokens, priced per 1M tokens} tokens_video {Billed by tokens: generated video counts as output tokens, priced per 1M tokens} tokens_audio {Billed by tokens: audio counts as tokens, priced per 1M tokens} other {Billed by input and output tokens, priced per 1M tokens}}",
     "OWN_PURPOSE_EXPAND": "View risk details",
     "OWN_PURPOSE_COLLAPSE": "Hide risk details",
-    "CAPABILITY_SCOPE": "Model capabilities; support varies by protocol and provider."
+    "CAPABILITY_SCOPE": "Catalog model capabilities. SDK labels reflect listed protocol compatibility; support varies by protocol and provider.",
+    "DESCRIPTION_TITLE": "Model introduction"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Comparing providers?",

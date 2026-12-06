@@ -19,7 +19,7 @@ test("JSON-LD preserves text without emitting raw HTML delimiters", () => {
   const data = buildModelSchema({
     ...model,
     description: "Input < output",
-    pricing: getPublicModelPricing({ is_free: true, is_fixed_price: false }),
+    pricing: { kind: "tokens", input: 2, output: 5, updated: undefined },
   });
   const html = renderToStaticMarkup(createElement(JsonLd, { data }));
   const json = html.slice(html.indexOf(">") + 1, -"</script>".length);
@@ -61,7 +61,11 @@ test("Organization uses public legal details only when configured", () => {
         "@type": "ImageObject",
         url: `${env.siteOrigin}/images/logo/logo.png`,
       },
-      contactPoint: { "@type": "ContactPoint", email: env.supportEmail },
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: env.supportEmail,
+        contactType: "customer support",
+      },
     });
     for (const field of [
       "legalName",
@@ -110,10 +114,9 @@ const model = {
   image: "/badge",
   url: "/en/models/example/model",
   vendorName: "Example",
-  hasFreeTwin: false,
 };
 
-test("model schema prefers public amounts and retains a free twin", () => {
+test("model schema publishes only this model’s public unit rates", () => {
   const source = {
     is_free: false,
     is_fixed_price: false,
@@ -135,16 +138,16 @@ test("model schema prefers public amounts and retains a free twin", () => {
     output: 5,
     updated: "2025-01-02T00:00:00.000Z",
   });
-  const schema = buildModelSchema({ ...model, pricing, hasFreeTwin: true });
-  expect(schema.offers).toMatchObject([
-    { price: 0 },
-    { price: 2 },
-    { price: 5 },
+  const schema = buildModelSchema({ ...model, pricing });
+  expect(schema?.offers).toMatchObject([
+    { name: "Input tokens", priceSpecification: { price: 2 } },
+    { name: "Output tokens", priceSpecification: { price: 5 } },
   ]);
+  expect(JSON.stringify(schema)).not.toContain('"price":0');
   expect(JSON.stringify(schema)).not.toContain("private");
 });
 
-test("tiered and grid models retain schema without an invented flat price", () => {
+test("tiered and grid models omit an unqualified product", () => {
   for (const variable of [
     { is_tiered: true },
     { grid_pricing: [{ Pricing: 1 }] },
@@ -157,21 +160,11 @@ test("tiered and grid models retain schema without an invented flat price", () =
       output_price: 98,
     });
     const schema = buildModelSchema({ ...model, pricing });
-    expect(schema["@type"]).toBe("SoftwareApplication");
-    expect(schema.offers).toMatchObject([
-      {
-        "@type": "Offer",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "USD",
-        },
-      },
-    ]);
-    expect(JSON.stringify(schema)).not.toContain('"price":');
+    expect(schema).toBeNull();
   }
 });
 
-test("fixed models use the lowest-ratio public offer and its billing unit", () => {
+test("fixed public prices remain correct without assuming a token unit", () => {
   const source = {
     is_free: false,
     is_fixed_price: true,
@@ -195,9 +188,87 @@ test("fixed models use the lowest-ratio public offer and its billing unit", () =
     ...model,
     pricing: getPublicModelPricing(source),
   });
-  expect(schema.offers).toMatchObject([
+  expect(getPublicModelPricing(source)).toMatchObject({
+    kind: "fixed",
+    price: 0.42,
+    unit: "image",
+  });
+  expect(schema).toBeNull();
+});
+
+test("model products use typed public USD token rates without invented merchant fields", () => {
+  const schema = buildModelSchema({
+    ...model,
+    pricing: { kind: "tokens", input: 0.15, output: 0.6, updated: undefined },
+  });
+  expect(schema).toMatchObject({
+    "@type": "Product",
+    brand: { "@type": "Brand", name: model.vendorName },
+  });
+  expect(schema?.offers).toMatchObject([
     {
-      priceSpecification: { price: 0.42, name: "Per image" },
+      name: "Input tokens",
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: 0.15,
+        priceCurrency: "USD",
+        referenceQuantity: { value: 1000000, unitText: "tokens" },
+      },
+    },
+    {
+      name: "Output tokens",
+      priceCurrency: "USD",
+      priceSpecification: {
+        price: 0.6,
+        referenceQuantity: { value: 1000000, unitText: "tokens" },
+      },
     },
   ]);
+  const text = JSON.stringify(schema);
+  for (const key of [
+    "SoftwareApplication",
+    "aggregateRating",
+    "review",
+    "availability",
+    "shippingDetails",
+    "hasMerchantReturnPolicy",
+  ])
+    expect(text).not.toContain(key);
+  for (const offer of schema?.offers as { price?: number }[])
+    expect(offer).not.toHaveProperty("price");
+  expect(
+    buildModelSchema({
+      ...model,
+      pricing: { kind: "free", updated: undefined },
+    }),
+  ).toBeNull();
+  expect(
+    buildModelSchema({
+      ...model,
+      pricing: {
+        kind: "tokens",
+        input: undefined,
+        output: undefined,
+        updated: undefined,
+      },
+    }),
+  ).toBeNull();
+  expect(
+    buildModelSchema({
+      ...model,
+      pricing: { kind: "tokens", input: -1, output: NaN, updated: undefined },
+    }),
+  ).toBeNull();
+  expect(
+    buildModelSchema({
+      ...model,
+      pricing: {
+        kind: "tokens",
+        input: 0,
+        output: undefined,
+        updated: undefined,
+      },
+    })?.offers,
+  ).toMatchObject([{ name: "Input tokens", priceSpecification: { price: 0 } }]);
 });

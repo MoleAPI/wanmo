@@ -69,8 +69,6 @@ import {
   modelApiTarget,
   modelSeoFaqItems,
   pickSiblingModels,
-  SEO_CAPABILITY_LABEL,
-  seoCapabilities,
 } from "./seo/model-seo";
 import { OfficialReference } from "./seo/official-reference";
 import { SeoHeading } from "./seo/seo-heading";
@@ -97,14 +95,6 @@ const MODALITY_LABEL: Record<
   embeddings: "MODELS.MODALITY.EMBEDDINGS",
   decisions: "MODELS.MODALITY.DECISIONS",
 };
-
-// Capability chips the SEO row already shows; the full chip list skips them.
-const SEO_COVERED_CAPS: readonly TranslationKey[] = [
-  "MODELS.CAPABILITY.VISION",
-  "MODELS.CAPABILITY.STREAMING",
-  "MODELS.CAPABILITY.CACHE",
-  "MODELS.CAPABILITY.TOOLS",
-];
 
 const CTA =
   "matrix-cta-ghost inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors";
@@ -246,6 +236,7 @@ export async function ModelDetail(props: ModelDetailProps) {
               theme.bg,
               theme.border,
             )}
+            aria-hidden="true"
           >
             <VendorIcon vendor={m.icon ?? m.vendor} size={28} />
           </div>
@@ -286,22 +277,12 @@ export async function ModelDetail(props: ModelDetailProps) {
           </div>
         </dl>
 
-        <ul className="mt-3 flex flex-wrap items-center gap-1.5">
-          {seoCapabilities(m).map((cap) => (
-            <li
-              key={cap}
-              className="border-border text-foreground inline-flex items-center rounded-sm border px-2 py-0.5 text-sm"
-            >
-              {t(SEO_CAPABILITY_LABEL[cap])}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-2">
+        <div className="mt-3">
           <ModelHeaderChips
             metadata={meta}
             tags={m.tags}
+            endpoints={m.supported_endpoint_types}
             hideLimits
-            omit={SEO_COVERED_CAPS}
           />
         </div>
 
@@ -341,7 +322,7 @@ export async function ModelDetail(props: ModelDetailProps) {
           </div>
         )}
 
-        {m.description && (
+        {m.description?.trim() && (
           <div className="mt-4">
             <ModelDescription text={m.description} />
           </div>
@@ -514,6 +495,7 @@ export async function ModelDetail(props: ModelDetailProps) {
                       simTheme.tagBg,
                       simTheme.tagBorder,
                     )}
+                    aria-hidden="true"
                   >
                     <VendorIcon vendor={sim.icon ?? sim.vendor} size={24} />
                   </div>

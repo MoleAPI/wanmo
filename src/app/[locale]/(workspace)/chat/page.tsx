@@ -9,6 +9,7 @@ export function generateMetadata(props: {
     props,
     namespace: "CHAT",
     href: "/chat",
+    robots: false,
     badge: "chat",
   });
 }

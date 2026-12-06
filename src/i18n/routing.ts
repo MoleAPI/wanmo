@@ -1231,6 +1231,8 @@ export const routing = defineRouting({
 
 export const privateRoutes = {
   static: [
+    "/chat",
+    "/create",
     "/dashboard",
     "/billing",
     "/token",
@@ -1252,7 +1254,7 @@ export const privateRoutes = {
     "/login",
     "/register",
     "/recover",
-    // The creation workspace: per-visitor form state, nothing to index.
+    // The creation workspace also disallows crawling: per-visitor state.
     "/create",
   ],
   dynamicParents: ["/chat/[convId]", "/image/[id]", "/room/[roomId]"],

@@ -1151,10 +1151,10 @@ describe("SEO: metadata, JSON-LD, registry", () => {
     expect(noindex).toContain("/create");
     expect(noindex).not.toContain("/ai-image");
     expect(noindex).not.toContain("/ai-video");
-    // Crawlable, so the noindex can be read: never a robots Disallow.
+    // Per-user workspaces keep noindex and also disallow crawling.
     expect(
       (privateRoutes.static as readonly string[]).includes("/create"),
-    ).toBe(false);
+    ).toBe(true);
     expect(pathnames["/image"]["zh-CN"]).toBe("/image");
     expect(pathnames["/image/[id]"]["zh-CN"]).toBe("/image/[id]");
     for (const file of [

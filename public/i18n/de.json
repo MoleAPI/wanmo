@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {Festpreis pro erzeugtem Bild} second {Festpreis pro Sekunde erzeugtem Video} request {Festpreis pro Anfrage} tokens_image {Abrechnung nach Token: erzeugte Bilder zählen als Ausgabe-Token, Preis pro 1 Mio. Token} tokens_video {Abrechnung nach Token: erzeugtes Video zählt als Ausgabe-Token, Preis pro 1 Mio. Token} tokens_audio {Abrechnung nach Token: Audio zählt als Token, Preis pro 1 Mio. Token} other {Abrechnung nach Ein- und Ausgabe-Token, Preis pro 1 Mio. Token}}",
     "OWN_PURPOSE_EXPAND": "Risikodetails anzeigen",
     "OWN_PURPOSE_COLLAPSE": "Risikodetails ausblenden",
-    "CAPABILITY_SCOPE": "Modellfähigkeiten; die Unterstützung hängt von Protokoll und Anbieter ab."
+    "CAPABILITY_SCOPE": "Modellfähigkeiten laut Katalog. SDK-Labels beziehen sich auf aufgeführte Protokolle; die Unterstützung variiert je nach Protokoll und Anbieter.",
+    "DESCRIPTION_TITLE": "Modellbeschreibung"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Anbieter vergleichen?",

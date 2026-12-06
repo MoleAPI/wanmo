@@ -65,6 +65,7 @@ export function LogoImage(props: LogoImageProps) {
           key={v.cls}
           src={v.src}
           alt=""
+          aria-hidden="true"
           width={w}
           height={h}
           decoding="async"

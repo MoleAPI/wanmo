@@ -277,15 +277,17 @@ export function Footer() {
           </div>
 
           <div className="col-span-1 text-center md:text-left">
-            <h2 className="mb-4 font-semibold">{t("FOOTER.CONTACT_TITLE")}</h2>
-            <div className="text-foreground/70 space-y-2 text-sm">
-              <p>{t("FOOTER.CONTACT_SUBTITLE")}</p>
+            <h2 className="mb-4 font-semibold">
               <NextLink
                 href={`mailto:${env.supportEmail}`}
-                className="text-primary hover:underline"
+                className="hover:underline"
               >
-                {env.supportEmail}
+                {t("FOOTER.CONTACT_TITLE")}
               </NextLink>
+            </h2>
+            <div className="text-foreground/70 space-y-2 text-sm">
+              <p>{t("FOOTER.CONTACT_SUBTITLE")}</p>
+              <p>{env.supportEmail}</p>
             </div>
           </div>
         </div>

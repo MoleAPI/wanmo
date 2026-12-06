@@ -21,7 +21,13 @@ function buildDisallowList(): string[] {
   // Console, starving HTML discovery, and the pages are server-rendered anyway.
   // /*[ and /*%5B: the client bundles carry route templates like "/blog/[slug]"
   // as strings, Googlebot crawls them, and they were 404s in Search Console.
-  const disallow = new Set<string>(["/api/", "/*_rsc=", "/*[", "/*%5B"]);
+  const disallow = new Set<string>([
+    "/api$",
+    "/api/",
+    "/*_rsc=",
+    "/*[",
+    "/*%5B",
+  ]);
   for (const route of privateRoutes.static) {
     for (const locale of routing.locales) {
       const path = localizedPath(route, locale, false);
@@ -48,10 +54,12 @@ function buildAllowList(): string[] {
   return Array.from(allow).sort();
 }
 
-// Named explicitly so GEO visibility never depends on a CDN default flipping to
-// block-AI. They share the generic group: a crawler obeys only its most specific
-// group, so a separate "Allow: /" group would drop every Disallow for them.
+// Specific agents share private disallows: only their most specific group applies.
+// Robots and Content-Signal express preferences, not enforced access controls.
 const AI_CRAWLERS = [
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
   "Claude-SearchBot",
   "Claude-User",
   "Perplexity-User",
@@ -61,9 +69,13 @@ const AI_CRAWLERS = [
   "PerplexityBot",
 ];
 
-const TRAINING_CRAWLERS = [
+const TRAINING_TOKENS = [
   "GPTBot",
+  "CCBot",
+  "Bytespider",
+  "meta-externalagent",
   "ClaudeBot",
+  // Controls training and non-Search grounding, not an independent crawler.
   "Google-Extended",
   "Applebot-Extended",
 ];
@@ -86,19 +98,27 @@ export function GET(request: Request) {
     });
   }
 
+  const allowTraining =
+    process.env.SEO_ALLOW_AI_TRAINING?.trim().toLowerCase() !== "false";
   const disallow = buildDisallowList();
   const allow = buildAllowList();
   const lines: string[] = [
-    ...AI_CRAWLERS.map((bot) => `User-Agent: ${bot}`),
+    ...[...AI_CRAWLERS, ...(allowTraining ? TRAINING_TOKENS : [])].map(
+      (bot) => `User-Agent: ${bot}`,
+    ),
     "User-Agent: *",
-    "Content-Signal: search=yes, ai-input=yes, ai-train=no",
+    `Content-Signal: search=yes, ai-input=yes, ai-train=${allowTraining ? "yes" : "no"}`,
     "Allow: /",
     ...allow.map((path) => `Allow: ${path}`),
     ...disallow.map((path) => `Disallow: ${path}`),
     "",
-    ...TRAINING_CRAWLERS.map((bot) => `User-Agent: ${bot}`),
-    "Disallow: /",
-    "",
+    ...(!allowTraining
+      ? [
+          ...TRAINING_TOKENS.map((bot) => `User-Agent: ${bot}`),
+          "Disallow: /",
+          "",
+        ]
+      : []),
     `Sitemap: ${env.siteOrigin}/sitemap.xml`,
     "",
   ];

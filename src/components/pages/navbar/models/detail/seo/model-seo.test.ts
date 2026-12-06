@@ -365,7 +365,7 @@ describe("TDK (model-meta)", () => {
 });
 
 describe("JSON-LD", () => {
-  test("breadcrumb, software offer and FAQPage stay in sync", () => {
+  test("breadcrumb, product unit rates and FAQPage stay in sync", () => {
     const m = model();
     const faq = modelSeoFaqItems(t, {
       model: m,
@@ -383,21 +383,20 @@ describe("JSON-LD", () => {
           url: "/en/models/anthropic/claude-sonnet-5-5",
         },
       },
-      software: {
+      product: {
         name: m.model_name,
         url: "/en/models/anthropic/claude-sonnet-5-5",
         image: "/badge",
         vendorName: "Anthropic",
         description: "desc",
         pricing: getPublicModelPricing(m),
-        hasFreeTwin: false,
       },
       faq,
     });
     expect(ld.breadcrumb["@type"]).toBe("BreadcrumbList");
     expect(ld.breadcrumb.itemListElement).toHaveLength(4);
-    expect(ld.software["@type"]).toBe("SoftwareApplication");
-    const offers = JSON.stringify(ld.software.offers);
+    expect(ld.product!["@type"]).toBe("Product");
+    const offers = JSON.stringify(ld.product!.offers);
     expect(offers).toContain('"price":3');
     expect(offers).toContain('"price":15');
     expect(offers).not.toContain("Free tier");

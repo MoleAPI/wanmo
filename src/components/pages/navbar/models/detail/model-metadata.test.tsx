@@ -455,10 +455,10 @@ describe("localized model titles", () => {
           vendorName: model.vendor,
           image: "/images/synthetic.svg",
           pricing: getPublicModelPricing(model),
-          hasFreeTwin: free,
           description: text.description,
         });
-        expect(schema.name).toBe(name);
+        if (free) expect(schema).toBeNull();
+        else expect(schema?.name).toBe(name);
       }
       for (const key of Object.keys(messages.MODEL_PAGE).filter((key) =>
         key.startsWith("META_TITLE"),
