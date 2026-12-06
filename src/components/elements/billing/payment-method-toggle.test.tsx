@@ -117,6 +117,8 @@ it.each([true, false])(
           assert.equal(button.disabled, !${configured});
           assert.equal(button.getAttribute("aria-pressed"),"false");
           assert.equal(button.textContent.includes("PRICING.TOPUP.OPENING_SOON"), !${configured});
+          assert.equal(!!button.querySelector(".grayscale"), !${configured});
+          assert.equal(!!button.querySelector(".absolute"), !${configured});
           assert.equal(notice(),null);
           await act(async()=>button.click());
           if (${configured} && language === "en") {
@@ -145,38 +147,73 @@ it.each([true, false])(
   },
 );
 
-it("localizes compact card labels while retaining the full accessible name and all marks", () => {
+it("uses compact single-line names with full accessible names in all 18 locales", () => {
   const dir = join(import.meta.dir, "../../../../public/i18n");
   const locales = readdirSync(dir).filter((name) => name.endsWith(".json"));
   expect(locales).toHaveLength(18);
   for (const file of locales) {
     const copy = JSON.parse(readFileSync(join(dir, file), "utf8"));
-    const labels = copy.BILLING.PAYMENT_METHOD;
-    const { document } = parseHTML(
-      render({ enable_stripe_topup: true }, file.replace(".json", ""), copy)
-        .html,
-    );
-    const card = document.querySelector("button")!;
-    expect(card.getAttribute("aria-label")).toBe(labels.CARD);
-    expect(card.querySelector(".sm\\:hidden")?.textContent).toBe(
-      labels.CARD_SHORT,
-    );
-    expect(card.querySelector(".hidden")?.textContent).toBe(labels.CARD);
-    expect(card.querySelectorAll("svg")).toHaveLength(3);
-    for (const token of ["min-h-9", "h-auto", "min-w-0", "flex-col"])
-      expect(card.classList.contains(token)).toBe(true);
-    expect(
-      card.querySelector(".wrap-anywhere")?.classList.contains("min-w-0"),
-    ).toBe(true);
-    expect(
-      document
-        .querySelector('[role="group"]')
-        ?.classList.contains("grid-cols-2"),
-    ).toBe(true);
+    for (const compact of [false, true]) {
+      const { document } = parseHTML(
+        render({ enable_stripe_topup: true }, file.replace(".json", ""), copy, {
+          compact,
+        }).html,
+      );
+      const buttons = [...document.querySelectorAll("button")];
+      expect(buttons).toHaveLength(4);
+      for (const [index, method] of [
+        "CARD",
+        "CRYPTO",
+        "ALIPAY",
+        "WECHAT",
+      ].entries()) {
+        const button = buttons[index];
+        expect(button.getAttribute("aria-label")).toBe(
+          copy.BILLING.PAYMENT_METHOD[method],
+        );
+        expect(
+          [
+            ...new Intl.Segmenter(file.replace(".json", ""), {
+              granularity: "grapheme",
+            }).segment(copy.BILLING.PAYMENT_METHOD[method + "_SHORT"]),
+          ].length,
+        ).toBeLessThanOrEqual(10);
+        expect(button.firstElementChild?.lastElementChild?.textContent).toBe(
+          copy.BILLING.PAYMENT_METHOD[method + "_SHORT"],
+        );
+        expect(
+          button.firstElementChild?.classList.contains("whitespace-nowrap"),
+        ).toBe(true);
+        expect(button.firstElementChild?.querySelector("svg")).not.toBeNull();
+        expect(
+          button.querySelector(
+            ".truncate, .wrap-anywhere, [role=tooltip], [title]",
+          ),
+        ).toBeNull();
+        expect(button.classList.contains("flex-col")).toBe(false);
+        expect(button.parentElement?.classList.contains("pt-2")).toBe(true);
+        for (const cls of [
+          "relative",
+          "min-h-11",
+          "pt-3",
+          "pb-1",
+          "leading-5",
+          "min-w-0",
+          "w-full",
+        ])
+          expect(button.classList.contains(cls)).toBe(true);
+      }
+      expect(buttons[0].querySelectorAll("svg")).toHaveLength(3);
+      expect(
+        document
+          .querySelector('[role="group"]')
+          ?.classList.contains("grid-cols-2"),
+      ).toBe(true);
+    }
   }
 });
 
-describe("payment method status flow (§12)", () => {
+describe("compact payment status", () => {
   it.each([
     { info: {}, unavailable: ["card", "crypto", "alipay", "wechat"] },
     {
@@ -202,46 +239,64 @@ describe("payment method status flow (§12)", () => {
       unavailable: [],
     },
   ])(
-    "keeps only unconfigured methods disabled with a separate status row: $unavailable",
+    "only disables and desaturates unconfigured methods: $unavailable",
     ({ info, unavailable }) => {
       const { document } = parseHTML(render(info).html);
       const names = messages.BILLING.PAYMENT_METHOD;
       for (const method of ["card", "crypto", "alipay", "wechat"] as const) {
         const button = [...document.querySelectorAll("button")].find(
-          (button) =>
-            method === "card"
-              ? button.getAttribute("aria-label") === names.CARD
-              : button.firstElementChild?.textContent.includes(
-                  names[method.toUpperCase() as "CRYPTO" | "ALIPAY" | "WECHAT"],
-                ),
+          (b) =>
+            b.getAttribute("aria-label") ===
+            names[
+              method.toUpperCase() as "CARD" | "CRYPTO" | "ALIPAY" | "WECHAT"
+            ],
         )!;
-        expect(button).toBeDefined();
         const unconfigured = unavailable.includes(method);
         expect(button.hasAttribute("disabled")).toBe(unconfigured);
-        expect(button.children.length).toBe(unconfigured ? 2 : 1);
-        expect(button.firstElementChild?.querySelector("svg")).not.toBeNull();
-        expect(button.className).not.toContain("grayscale");
+        expect(!!button.querySelector(".grayscale")).toBe(unconfigured);
+        expect(!!button.querySelector(".opacity-45")).toBe(unconfigured);
+        expect(button.children.length).toBe(unconfigured ? 3 : 1);
         if (unconfigured) {
-          const status = button.lastElementChild!;
-          expect(status.textContent).toBe(messages.PRICING.TOPUP.OPENING_SOON);
-          expect(status.classList.contains("text-[11px]")).toBe(true);
-          expect(status.classList.contains("wrap-anywhere")).toBe(true);
-          expect(status.className).not.toMatch(
-            /absolute|truncate|whitespace-nowrap/,
+          const badge = button.querySelector('[aria-hidden="true"].absolute')!;
+          expect(badge.textContent).toBe(names.SOON);
+          for (const cls of [
+            "-top-2",
+            "right-2",
+            "h-4",
+            "max-w-[calc(100%-1rem)]",
+            "whitespace-nowrap",
+          ])
+            expect(badge.classList.contains(cls)).toBe(true);
+          expect(badge.classList.contains("right-0")).toBe(false);
+          const status = document.getElementById(
+            button.getAttribute("aria-describedby")!,
           );
+          expect(status?.textContent).toBe(messages.PRICING.TOPUP.OPENING_SOON);
+          expect(status?.classList.contains("sr-only")).toBe(true);
+        } else {
+          expect(button.hasAttribute("aria-describedby")).toBe(false);
+          expect(button.querySelector(".absolute")).toBeNull();
         }
       }
     },
   );
 
-  it("wraps full long status copy in normal flow for all locales and compact modes", () => {
+  it("keeps long full status copy off the visible line, with a bounded short pill", () => {
     const dir = join(import.meta.dir, "../../../../public/i18n");
-    const locales = readdirSync(dir).filter((name) => name.endsWith(".json"));
-    expect(locales).toHaveLength(18);
-    for (const file of locales) {
+    for (const file of readdirSync(dir).filter((name) =>
+      name.endsWith(".json"),
+    )) {
       const copy = JSON.parse(readFileSync(join(dir, file), "utf8"));
-      const longStatus = copy.PRICING.TOPUP.OPENING_SOON.repeat(12);
-      copy.PRICING.TOPUP.OPENING_SOON = longStatus;
+      const short = copy.BILLING.PAYMENT_METHOD.SOON;
+      expect(
+        [
+          ...new Intl.Segmenter(file.replace(".json", ""), {
+            granularity: "grapheme",
+          }).segment(short),
+        ].length,
+      ).toBeLessThanOrEqual(7);
+      const full = copy.PRICING.TOPUP.OPENING_SOON.repeat(12);
+      copy.PRICING.TOPUP.OPENING_SOON = full;
       for (const compact of [false, true]) {
         const { document } = parseHTML(
           render(
@@ -251,30 +306,12 @@ describe("payment method status flow (§12)", () => {
             { compact },
           ).html,
         );
-        const group = document.querySelector('[role="group"]')!;
-        expect(group.classList.contains("grid-cols-2")).toBe(true);
-        expect(group.classList.contains("sm:items-stretch")).toBe(true);
-        const buttons = [...group.querySelectorAll("button")];
-        expect(
-          buttons.filter((button) => button.hasAttribute("disabled")),
-        ).toHaveLength(3);
-        expect(buttons[0].getAttribute("aria-label")).toBe(
-          copy.BILLING.PAYMENT_METHOD.CARD,
-        );
-        for (const button of buttons) {
-          for (const token of ["h-auto", "min-w-0", "max-w-full", "flex-col"])
-            expect(button.classList.contains(token)).toBe(true);
-          expect(button.className).not.toMatch(/sm:h-9|absolute|truncate/);
-          expect(button.querySelector('[role="tooltip"], [title]')).toBeNull();
-          if (button.hasAttribute("disabled")) {
-            expect(button.lastElementChild?.textContent).toBe(longStatus);
-            expect(
-              button.lastElementChild?.classList.contains("max-w-full"),
-            ).toBe(true);
-            expect(
-              button.lastElementChild?.classList.contains("wrap-anywhere"),
-            ).toBe(true);
-          }
+        for (const button of document.querySelectorAll("button[disabled]")) {
+          expect(button.querySelector(".absolute")?.textContent).toBe(short);
+          expect(
+            document.getElementById(button.getAttribute("aria-describedby")!)
+              ?.textContent,
+          ).toBe(full);
         }
       }
     }

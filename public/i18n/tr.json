@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "Aylık {list} kredi",
       "SUB_RULE": "{period, select, daily {Her gün yenilenir} weekly {Her hafta yenilenir} monthly {Her ay yenilenir} other {Düzenli yenilenir}} · Devretmez",
       "SUB_CTA": "Planları karşılaştır",
-      "PAYG_PREVIEW_CTA": "Tutarları gör"
+      "PAYG_PREVIEW_CTA": "Tutarları gör",
+      "SUB_INTRO": "Abonelik süresince kredi düzenli olarak yenilenir ve desteklenen tüm modellerde kullanılabilir."
     },
     "BRIDGE": {
       "TITLE": "Sık mı kullanıyorsunuz? Abonelik her ay daha fazla kredi sağlar.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "İş ortağı Alipay ve WeChat ödemeleri için arayüz dili Çince olmalıdır.",
-      "SWITCH_ZH": "Basitleştirilmiş Çinceye geç"
+      "SWITCH_ZH": "Basitleştirilmiş Çinceye geç",
+      "SOON": "Yakında",
+      "CRYPTO_SHORT": "Crypto",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Tarih",

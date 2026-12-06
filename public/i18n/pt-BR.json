@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} de crédito por mês",
       "SUB_RULE": "{period, select, daily {Recarrega todo dia} weekly {Recarrega toda semana} monthly {Recarrega todo mês} other {Recarrega periodicamente}} · Sem acúmulo",
       "SUB_CTA": "Comparar planos",
-      "PAYG_PREVIEW_CTA": "Ver valores"
+      "PAYG_PREVIEW_CTA": "Ver valores",
+      "SUB_INTRO": "Os créditos são repostos periodicamente durante a assinatura e podem ser usados em todos os modelos compatíveis."
     },
     "BRIDGE": {
       "TITLE": "Usa com frequência? A assinatura oferece mais crédito todo mês.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Pagamentos de parceiros via Alipay e WeChat exigem a interface em chinês.",
-      "SWITCH_ZH": "Mudar para chinês simplificado"
+      "SWITCH_ZH": "Mudar para chinês simplificado",
+      "SOON": "Breve",
+      "CRYPTO_SHORT": "Cripto",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Data",

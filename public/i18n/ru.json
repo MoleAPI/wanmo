@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} кредитов в месяц",
       "SUB_RULE": "{period, select, daily {Пополняется каждый день} weekly {Пополняется каждую неделю} monthly {Пополняется каждый месяц} other {Пополняется по расписанию}} · Без переноса",
       "SUB_CTA": "Сравнить планы",
-      "PAYG_PREVIEW_CTA": "Посмотреть суммы"
+      "PAYG_PREVIEW_CTA": "Посмотреть суммы",
+      "SUB_INTRO": "В течение подписки баланс регулярно пополняется и доступен для всех поддерживаемых моделей."
     },
     "BRIDGE": {
       "TITLE": "Пользуетесь часто? Подписка даёт больше кредитов каждый месяц.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Для оплаты через партнёров Alipay и WeChat нужен китайский язык интерфейса.",
-      "SWITCH_ZH": "Переключить на упрощённый китайский"
+      "SWITCH_ZH": "Переключить на упрощённый китайский",
+      "SOON": "Скоро",
+      "CRYPTO_SHORT": "Крипто",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Дата",

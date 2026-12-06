@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { PaymentBrand } from "./payment-brand";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
@@ -17,11 +17,21 @@ const keys = {
   digistore: "BILLING.PAYMENT_METHOD.DIGISTORE",
 } as const;
 
+const shortKeys = {
+  card: "BILLING.PAYMENT_METHOD.CARD_SHORT",
+  alipay: "BILLING.PAYMENT_METHOD.ALIPAY_SHORT",
+  wechat: "BILLING.PAYMENT_METHOD.WECHAT_SHORT",
+  crypto: "BILLING.PAYMENT_METHOD.CRYPTO_SHORT",
+  paypal: "BILLING.PAYMENT_METHOD.PAYPAL_SHORT",
+  digistore: "BILLING.PAYMENT_METHOD.DIGISTORE_SHORT",
+} as const;
+
 export function PaymentMethodToggle(props: {
   centered?: boolean;
   compact?: boolean;
 }) {
   const t = useTranslations();
+  const statusId = useId();
   const locale = useLocale();
   const billing = useBillingActions();
   const pathname = usePathname();
@@ -62,51 +72,60 @@ export function PaymentMethodToggle(props: {
           const localeRestricted =
             isPartnerMethod(method) && !supportsPartnerPayments(locale);
           const restricted = unconfigured || localeRestricted;
+          // Reserve space above and inside the border for the half-height pill.
           return (
-            <button
-              key={method}
-              type="button"
-              aria-label={method === "card" ? t(keys.card) : undefined}
-              aria-pressed={!restricted && billing.paymentMethod === method}
-              disabled={unconfigured}
-              onClick={() => {
-                if (localeRestricted) {
-                  setNotice(true);
-                  return;
+            <div key={method} className="min-w-0 pt-2">
+              <button
+                type="button"
+                aria-label={t(keys[method])}
+                aria-describedby={
+                  unconfigured ? `${statusId}-${method}` : undefined
                 }
-                setNotice(false);
-                billing.setPaymentMethod(method);
-              }}
-              className={cn(
-                "flex h-auto min-h-9 max-w-full min-w-0 cursor-pointer flex-col items-center justify-start gap-0.5 border px-2 py-1.5 text-sm transition-colors disabled:cursor-not-allowed",
-                restricted
-                  ? "border-border bg-muted text-muted-foreground"
-                  : billing.paymentMethod === method
-                    ? "border-(--mx-accent) bg-(--mx-soft) font-semibold text-(--mx-ink)"
-                    : "border-border hover:bg-accent",
-              )}
-            >
-              <span className="flex max-w-full min-w-0 items-center justify-center gap-1.5">
-                <PaymentBrand method={method} />
-                <span className="min-w-0 text-center wrap-anywhere">
-                  {method === "card" ? (
-                    <>
-                      <span className="sm:hidden">
-                        {t("BILLING.PAYMENT_METHOD.CARD_SHORT")}
-                      </span>
-                      <span className="hidden sm:inline">{t(keys.card)}</span>
-                    </>
-                  ) : (
-                    t(keys[method])
-                  )}
+                aria-pressed={!restricted && billing.paymentMethod === method}
+                disabled={unconfigured}
+                onClick={() => {
+                  if (localeRestricted) {
+                    setNotice(true);
+                    return;
+                  }
+                  setNotice(false);
+                  billing.setPaymentMethod(method);
+                }}
+                className={cn(
+                  "relative flex min-h-11 w-full min-w-0 cursor-pointer items-center justify-center border px-2 pt-3 pb-1 text-xs leading-5 transition-colors disabled:cursor-not-allowed sm:w-auto sm:px-3 sm:text-sm",
+                  restricted
+                    ? "border-border bg-muted text-muted-foreground"
+                    : billing.paymentMethod === method
+                      ? "border-(--mx-accent) bg-(--mx-soft) font-semibold text-(--mx-ink)"
+                      : "border-border hover:bg-accent",
+                )}
+              >
+                <span className="flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap">
+                  <span
+                    className={cn(
+                      "inline-flex shrink-0",
+                      unconfigured && "opacity-45 grayscale",
+                    )}
+                  >
+                    <PaymentBrand method={method} />
+                  </span>
+                  <span>{t(shortKeys[method])}</span>
                 </span>
-              </span>
-              {unconfigured && (
-                <span className="text-muted-foreground max-w-full text-center text-[11px] leading-snug font-normal wrap-anywhere">
-                  {t("PRICING.TOPUP.OPENING_SOON")}
-                </span>
-              )}
-            </button>
+                {unconfigured && (
+                  <>
+                    <span
+                      aria-hidden
+                      className="border-border bg-muted text-muted-foreground absolute -top-2 right-2 flex h-4 max-w-[calc(100%-1rem)] items-center justify-center rounded-full border px-1.5 text-[10px] leading-none font-normal whitespace-nowrap"
+                    >
+                      {t("BILLING.PAYMENT_METHOD.SOON")}
+                    </span>
+                    <span id={`${statusId}-${method}`} className="sr-only">
+                      {t("PRICING.TOPUP.OPENING_SOON")}
+                    </span>
+                  </>
+                )}
+              </button>
+            </div>
           );
         })}
       </div>

@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} tín dụng mỗi tháng",
       "SUB_RULE": "{period, select, daily {Nạp lại mỗi ngày} weekly {Nạp lại mỗi tuần} monthly {Nạp lại mỗi tháng} other {Nạp lại định kỳ}} · Không cộng dồn",
       "SUB_CTA": "So sánh gói",
-      "PAYG_PREVIEW_CTA": "Xem các mức nạp"
+      "PAYG_PREVIEW_CTA": "Xem các mức nạp",
+      "SUB_INTRO": "Tín dụng được bổ sung định kỳ trong thời gian đăng ký và dùng được với mọi mô hình được hỗ trợ."
     },
     "BRIDGE": {
       "TITLE": "Dùng thường xuyên? Gói đăng ký mang lại nhiều tín dụng hơn mỗi tháng.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Thanh toán đối tác qua Alipay và WeChat yêu cầu giao diện bằng tiếng Trung.",
-      "SWITCH_ZH": "Chuyển sang tiếng Trung giản thể"
+      "SWITCH_ZH": "Chuyển sang tiếng Trung giản thể",
+      "SOON": "Sắp có",
+      "CRYPTO_SHORT": "Tiền số",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Ngày",

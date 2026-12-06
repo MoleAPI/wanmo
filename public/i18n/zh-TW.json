@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} 每月額度",
       "SUB_RULE": "{period, select, daily {每天補充} weekly {每週補充} monthly {每月補充} other {依週期補充}} · 不結轉",
       "SUB_CTA": "比較方案",
-      "PAYG_PREVIEW_CTA": "查看起充檔位"
+      "PAYG_PREVIEW_CTA": "查看起充檔位",
+      "SUB_INTRO": "訂閱期間定期補充額度，適用於所有支援的模型。"
     },
     "BRIDGE": {
       "TITLE": "經常使用？訂閱可每月獲得更多額度。",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "支付寶",
       "WECHAT": "微信支付",
       "PARTNER_NOTICE": "合作方支付寶、微信收款需將介面語言切換為中文。",
-      "SWITCH_ZH": "切換為簡體中文"
+      "SWITCH_ZH": "切換為簡體中文",
+      "SOON": "即將開放",
+      "CRYPTO_SHORT": "加密貨幣",
+      "ALIPAY_SHORT": "支付寶",
+      "WECHAT_SHORT": "微信支付",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "日期",

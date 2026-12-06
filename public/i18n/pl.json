@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} kredytu miesięcznie",
       "SUB_RULE": "{period, select, daily {Odnawiane codziennie} weekly {Odnawiane co tydzień} monthly {Odnawiane co miesiąc} other {Odnawiane cyklicznie}} · Bez przenoszenia",
       "SUB_CTA": "Porównaj plany",
-      "PAYG_PREVIEW_CTA": "Zobacz kwoty"
+      "PAYG_PREVIEW_CTA": "Zobacz kwoty",
+      "SUB_INTRO": "Kredyty są regularnie odnawiane w okresie subskrypcji i można ich używać we wszystkich obsługiwanych modelach."
     },
     "BRIDGE": {
       "TITLE": "Korzystasz często? Subskrypcja daje więcej środków co miesiąc.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Płatności partnerskie Alipay i WeChat wymagają chińskiego języka interfejsu.",
-      "SWITCH_ZH": "Przełącz na chiński uproszczony"
+      "SWITCH_ZH": "Przełącz na chiński uproszczony",
+      "SOON": "Wkrótce",
+      "CRYPTO_SHORT": "Krypto",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Data",

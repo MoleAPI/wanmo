@@ -13,11 +13,19 @@ const card = readFileSync(
 );
 
 describe("/pricing dual track (P0-3)", () => {
-  it("PAYG leads; subscriptions keep their accessible name without a marketing bridge", () => {
+  it("PAYG leads; subscriptions have one visible heading and a short intro", () => {
     expect(page.indexOf("{topUpBlock}")).toBeLessThan(
       page.indexOf("{planRow}"),
     );
-    expect(page).toContain('aria-label={t("PRICING.TRACKS.SUB_TITLE")}');
+    expect(page).toContain('aria-labelledby="subscription-plans-heading"');
+    expect(page).toMatch(
+      /<h2\s+id="subscription-plans-heading"[^>]*>\s*\{t\("PRICING\.TRACKS\.SUB_TITLE"\)\}/,
+    );
+    expect(page.match(/PRICING\.TRACKS\.SUB_INTRO/g)).toHaveLength(1);
+    expect(page.indexOf('id="subscription-plans-heading"')).toBeLessThan(
+      page.indexOf("{hasAnnual &&"),
+    );
+    expect(page).toMatch(/const planRow = hasPlans && \(/);
     expect(page.match(/PRICING\.TRACKS\.SUB_TITLE/g)).toHaveLength(1);
     expect(page).not.toContain("PRICING.BRIDGE.TITLE");
     expect(page).not.toContain("PRICING.BRIDGE.DESCRIPTION");

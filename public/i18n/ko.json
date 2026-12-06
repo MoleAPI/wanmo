@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} 월 크레딧",
       "SUB_RULE": "{period, select, daily {매일 충전} weekly {매주 충전} monthly {매월 충전} other {주기적으로 충전}} · 이월 없음",
       "SUB_CTA": "플랜 비교",
-      "PAYG_PREVIEW_CTA": "충전 금액 보기"
+      "PAYG_PREVIEW_CTA": "충전 금액 보기",
+      "SUB_INTRO": "구독 기간에 크레딧이 정기적으로 충전되며, 지원되는 모든 모델에 사용할 수 있습니다."
     },
     "BRIDGE": {
       "TITLE": "자주 쓰시나요? 구독하면 매월 더 많은 크레딧을 받습니다.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "알리페이",
       "WECHAT": "위챗페이",
       "PARTNER_NOTICE": "제휴사 알리페이·위챗 결제는 화면 언어를 중국어로 바꿔야 이용할 수 있습니다.",
-      "SWITCH_ZH": "중국어 간체로 전환"
+      "SWITCH_ZH": "중국어 간체로 전환",
+      "SOON": "곧 출시",
+      "CRYPTO_SHORT": "암호화폐",
+      "ALIPAY_SHORT": "알리페이",
+      "WECHAT_SHORT": "위챗페이",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "날짜",

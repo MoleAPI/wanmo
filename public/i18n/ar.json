@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} رصيد شهريًا",
       "SUB_RULE": "{period, select, daily {يُجدَّد يوميًا} weekly {يُجدَّد أسبوعيًا} monthly {يُجدَّد شهريًا} other {يُجدَّد دوريًا}} · بلا ترحيل",
       "SUB_CTA": "قارن الخطط",
-      "PAYG_PREVIEW_CTA": "عرض المبالغ"
+      "PAYG_PREVIEW_CTA": "عرض المبالغ",
+      "SUB_INTRO": "يتجدد الرصيد دوريًا خلال الاشتراك، ويُستخدم مع جميع النماذج المدعومة."
     },
     "BRIDGE": {
       "TITLE": "تستخدم الخدمة كثيرًا؟ الاشتراك يمنح رصيدًا أكبر كل شهر.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "علي باي",
       "WECHAT": "وي تشات باي",
       "PARTNER_NOTICE": "يتطلب الدفع عبر شركاء علي باي ووي تشات تحويل لغة الواجهة إلى الصينية.",
-      "SWITCH_ZH": "التبديل إلى الصينية المبسطة"
+      "SWITCH_ZH": "التبديل إلى الصينية المبسطة",
+      "SOON": "قريبًا",
+      "CRYPTO_SHORT": "رقمية",
+      "ALIPAY_SHORT": "علي باي",
+      "WECHAT_SHORT": "وي تشات",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "التاريخ",
