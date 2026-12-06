@@ -28,7 +28,11 @@ import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { pickFile } from "@/lib/utils/client";
 import { logger } from "@/lib/utils/logger";
 import { DataWarning } from "./data-warning";
-import { dbTransferAtom, webDavOpenAtom } from "@/store/chat-store";
+import {
+  dbTransferAtom,
+  localDataOpenAtom,
+  webDavOpenAtom,
+} from "@/store/chat-store";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
@@ -90,6 +94,7 @@ export function DatabaseSubmenu({ panel = false }: { panel?: boolean }) {
   const t = useTranslations();
   const setTransfer = useSetAtom(dbTransferAtom);
   const setWebDavOpen = useSetAtom(webDavOpenAtom);
+  const setDataOpen = useSetAtom(localDataOpenAtom);
   const qc = useQueryClient();
   const [reminderDays, setReminderDays] = useState(
     () => readBackupState().intervalDays,
@@ -180,6 +185,17 @@ export function DatabaseSubmenu({ panel = false }: { panel?: boolean }) {
           {t("CHAT.DATA.LIBRARY_INCLUDED")}
         </p>
         <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setDataOpen(false);
+              setWebDavOpen(true);
+            }}
+          >
+            <Icon name="refresh-cw" className="size-4" />
+            WebDAV
+          </Button>
           <Button size="sm" onClick={() => void download(opts)}>
             <Icon name="download" className="size-4" />
             {t("CHAT.MORE.LOCAL_DB_DOWNLOAD")}

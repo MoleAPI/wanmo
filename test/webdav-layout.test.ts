@@ -25,4 +25,11 @@ test("WebDAV reminders stay in active chat while the shared workspace keeps its 
   const thread = read("src/components/ui/assistant-ui/thread.tsx");
   expect(thread.match(/<BackupReminder \/>/g)).toHaveLength(1);
   expect(thread).toContain("<FirstUseGuide");
+  const database = read(
+    "src/components/pages/sidebar/chat/chat-actions-menu/database-submenu.tsx",
+  );
+  const panel = database.split("if (panel)")[1].split("\n  return (")[0];
+  expect(panel).toContain("WebDAV");
+  expect(panel).toContain("setDataOpen(false)");
+  expect(panel).toContain("setWebDavOpen(true)");
 });
