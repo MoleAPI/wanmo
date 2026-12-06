@@ -15,6 +15,7 @@ declare global {
 const forward =
   (event: string, write: Sqlite3Logger): Sqlite3Logger =>
   (...args) => {
+    if (self.name === "private-sync") args = ["storage"];
     write(...args);
     poolLog(event, {
       message: args
@@ -112,7 +113,7 @@ async function handleControl(message: SahPoolControlMessage): Promise<void> {
       driver.unlinkPoolFile(message.name);
     else await driver.resume();
   } catch (err) {
-    reply.error = String(err);
+    reply.error = self.name === "private-sync" ? "storage" : String(err);
   }
   if (reply.data) self.postMessage(reply, [reply.data]);
   else self.postMessage(reply);

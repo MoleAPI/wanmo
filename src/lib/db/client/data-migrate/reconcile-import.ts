@@ -1,5 +1,6 @@
 "use client";
 
+import { appendSyncRows } from "../webdav/merge";
 import { LOCAL_ONLY_TABLES } from "@/lib/db/schema/client";
 import { newSql, terminateSql } from "@/lib/db/client/new-sql";
 import { singleDbPath } from "@/lib/db/client/data-migrate/adopt-single-db";
@@ -7,8 +8,9 @@ import { sahPoolDirName } from "@/lib/db/client/sahpool/pool-name";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { logger } from "@/lib/utils/logger";
 import type { SQLocalDrizzle } from "sqlocal/drizzle";
+import { SyncError, validateSyncDb, type SyncRow } from "../webdav/policy";
 
-export type ImportMode = "merge" | "replace";
+export type ImportMode = "merge" | "replace" | "sync";
 
 export type ReconcileImportResult = {
   imported: number;
@@ -274,20 +276,21 @@ async function cleanup(
   handle: SQLocalDrizzle | null,
   label: string,
   removePath: string | null,
+  privateErrors = false,
 ): Promise<void> {
   if (!handle) return;
   if (removePath) {
     await handle.deleteDatabaseFile().catch((err) =>
       logChatDebug("import.reconcile.cleanup_failed", {
         handle: `${label}.delete`,
-        error: String(err).slice(0, 200),
+        error: privateErrors ? "storage" : String(err).slice(0, 200),
       }),
     );
   }
   await handle.destroy().catch((err) =>
     logChatDebug("import.reconcile.cleanup_failed", {
       handle: `${label}.destroy`,
-      error: String(err).slice(0, 200),
+      error: privateErrors ? "storage" : String(err).slice(0, 200),
     }),
   );
   // destroy() leaves the worker (and the pool's sync access handles) alive, so
@@ -321,6 +324,7 @@ export async function reconcileImport(
   let final: SQLocalDrizzle | null = null;
   let live: SQLocalDrizzle | null = null;
   let liveSrc: SQLocalDrizzle | null = null;
+  let syncSeed: ArrayBuffer | undefined;
   let swapped = false;
   let rolledBack = false;
 
@@ -329,11 +333,11 @@ export async function reconcileImport(
     // A previous attempt that never reached cleanup (iOS freezes a hidden tab
     // mid-import) leaves these pools full; INSERT OR IGNORE into them counts
     // nothing and the user reads "0 records" over a complete import.
-    await purgeScratch(workPath);
-    await purgeScratch(finalPath);
+    await purgeScratch(workPath, mode === "sync");
+    await purgeScratch(finalPath, mode === "sync");
     // Phase 0: snapshot live to backup.
     {
-      const src = newSql(livePath);
+      const src = newSql(livePath, mode === "sync");
       let liveBytes: ArrayBuffer;
       try {
         liveBytes = await readBytes(src);
@@ -341,8 +345,9 @@ export async function reconcileImport(
         await src.destroy().catch(() => {});
         terminateSql(src);
       }
-      const backup = newSql(backupPath);
+      const backup = newSql(backupPath, mode === "sync");
       try {
+        if (mode === "sync") syncSeed = liveBytes.slice(0);
         await backup.overwriteDatabaseFile(liveBytes);
       } finally {
         await backup.destroy().catch(() => {});
@@ -354,19 +359,28 @@ export async function reconcileImport(
     }
 
     // Phase 1: forward-migrate the dump.
-    work = newSql(workPath);
+    work = newSql(workPath, mode === "sync");
     await work.overwriteDatabaseFile(buffer);
-    await runMigrations(work);
+    let syncRows: Record<string, SyncRow[]> | undefined;
+    if (mode === "sync") {
+      syncRows = await validateSyncDb((query, params = []) =>
+        work!.sql<SyncRow>(query, ...params),
+      );
+    } else {
+      await runMigrations(work);
+    }
 
     // Phase 2: build the replacement detached.
-    final = newSql(finalPath);
+    final = newSql(finalPath, mode === "sync");
+    // Keep every local table and column, including future non-sync settings.
+    if (syncSeed) await final.overwriteDatabaseFile(syncSeed);
     await runMigrations(final);
     await final.sql`PRAGMA foreign_keys = OFF`;
-    liveSrc = newSql(livePath);
+    if (mode !== "sync") liveSrc = newSql(livePath);
     // Merge seeds the replacement with what this device already holds, so the
     // import pass below lands on top of it rather than in place of it. The
     // counts only ever describe the imported file, so they are taken after.
-    if (mode === "merge") {
+    if (mode === "merge" && liveSrc) {
       const seeded: ReconcileImportResult = {
         imported: 0,
         updated: 0,
@@ -380,28 +394,43 @@ export async function reconcileImport(
         tables: seeded.tables,
       });
     }
-    await copySharedTables(work, final, result, mode);
-    const finalTables = new Set(await tableNames(final));
-    const liveTables = new Set(await tableNames(liveSrc));
-    for (const table of GRAFT_FROM_LIVE) {
-      if (!finalTables.has(table) || !liveTables.has(table)) continue;
-      const targetCols = await columnNames(final, table);
-      const srcCols = new Set(await columnNames(liveSrc, table));
-      const shared = targetCols.filter((c) => srcCols.has(c));
-      if (shared.length === 0) continue;
-      await copyTable(liveSrc, final, table, shared);
+    if (syncRows) {
+      result.imported = await appendSyncRows(syncRows, (query, params = []) =>
+        final!.sql<SyncRow>(query, ...params),
+      );
+      result.tables = Object.keys(syncRows).length;
+    } else {
+      await copySharedTables(work, final, result, mode);
+    }
+    if (liveSrc) {
+      const finalTables = new Set(await tableNames(final));
+      const liveTables = new Set(await tableNames(liveSrc));
+      for (const table of GRAFT_FROM_LIVE) {
+        if (!finalTables.has(table) || !liveTables.has(table)) continue;
+        const targetCols = await columnNames(final, table);
+        const srcCols = new Set(await columnNames(liveSrc, table));
+        const shared = targetCols.filter((c) => srcCols.has(c));
+        if (shared.length === 0) continue;
+        await copyTable(liveSrc, final, table, shared);
+      }
+      await liveSrc.destroy().catch(() => {});
+      terminateSql(liveSrc);
+      liveSrc = null;
     }
     await final.sql`PRAGMA foreign_keys = ON`;
-    await liveSrc.destroy().catch(() => {});
-    terminateSql(liveSrc);
-    liveSrc = null;
 
     // Phase 3: the single write to live.
     if (!(await integrityOk(final))) {
       throw new Error("built import db failed integrity_check");
     }
+    if (
+      mode === "sync" &&
+      (await final.sql("PRAGMA foreign_key_check")).length
+    ) {
+      throw new SyncError("format");
+    }
     const finalBytes = await readBytes(final);
-    live = newSql(livePath);
+    live = newSql(livePath, mode === "sync");
     // Set BEFORE the write: a throw mid-overwrite leaves live torn, and the flag
     // is what keeps the backup on disk for rollback and recoverPendingImport.
     swapped = true;
@@ -420,27 +449,36 @@ export async function reconcileImport(
     });
     return result;
   } catch (err) {
-    logChatDebug("import.reconcile.error", {
-      error: String(err).slice(0, 200),
-      swapped,
-    });
-    logger.error("reconcileImport failed", {
-      context: "local-db.reconcile-import",
-      error: String(err),
-    });
+    if (mode !== "sync") {
+      logChatDebug("import.reconcile.error", {
+        error: String(err).slice(0, 200),
+        swapped,
+      });
+      logger.error("reconcileImport failed", {
+        context: "local-db.reconcile-import",
+        error: String(err),
+      });
+    }
     // Phase 5: rollback.
     if (swapped) {
-      rolledBack = await restoreLiveFromBackup(livePath, backupPath, live);
+      rolledBack = await restoreLiveFromBackup(
+        livePath,
+        backupPath,
+        live,
+        mode === "sync",
+      );
     }
-    throw err;
+    throw mode === "sync" && !(err instanceof SyncError)
+      ? new SyncError("storage")
+      : err;
   } finally {
-    await cleanup(work, "work", workPath);
-    await cleanup(final, "final", finalPath);
-    await cleanup(liveSrc, "liveSrc", null);
-    await cleanup(live, "live", null);
+    await cleanup(work, "work", workPath, mode === "sync");
+    await cleanup(final, "final", finalPath, mode === "sync");
+    await cleanup(liveSrc, "liveSrc", null, mode === "sync");
+    await cleanup(live, "live", null, mode === "sync");
     // A failed rollback leaves this copy the only intact one; its presence is
     // what recoverPendingImport keys on.
-    if (!swapped || rolledBack) await deleteBackup(backupPath);
+    if (!swapped || rolledBack) await deleteBackup(backupPath, mode === "sync");
   }
 }
 
@@ -448,9 +486,10 @@ async function restoreLiveFromBackup(
   livePath: string,
   backupPath: string,
   liveHandle: SQLocalDrizzle | null,
+  privateErrors = false,
 ): Promise<boolean> {
   try {
-    const backup = newSql(backupPath);
+    const backup = newSql(backupPath, privateErrors);
     let backupBytes: ArrayBuffer;
     try {
       backupBytes = await readBytes(backup);
@@ -458,7 +497,7 @@ async function restoreLiveFromBackup(
       await backup.destroy().catch(() => {});
       terminateSql(backup);
     }
-    const live = liveHandle ?? newSql(livePath);
+    const live = liveHandle ?? newSql(livePath, privateErrors);
     await live.overwriteDatabaseFile(backupBytes);
     if (live !== liveHandle) {
       await live.destroy().catch(() => {});
@@ -469,29 +508,35 @@ async function restoreLiveFromBackup(
   } catch (err) {
     logChatDebug("import.reconcile.rollback", {
       restored: false,
-      error: String(err).slice(0, 200),
+      error: privateErrors ? "storage" : String(err).slice(0, 200),
     });
     logger.error("reconcileImport rollback failed", {
       context: "local-db.reconcile-import",
-      error: String(err),
+      error: privateErrors ? "storage" : String(err),
     });
     return false;
   }
 }
 
-async function purgeScratch(path: string): Promise<void> {
+async function purgeScratch(
+  path: string,
+  privateErrors = false,
+): Promise<void> {
   if (!(await sahPoolDirExists(path))) return;
-  const stale = newSql(path);
+  const stale = newSql(path, privateErrors);
   await stale.deleteDatabaseFile().catch(() => {});
   await stale.destroy().catch(() => {});
   terminateSql(stale);
   logChatDebug("import.reconcile.purged_scratch", { path });
 }
 
-async function deleteBackup(backupPath: string): Promise<void> {
+async function deleteBackup(
+  backupPath: string,
+  privateErrors = false,
+): Promise<void> {
   await removeOpfsFile(backupPath);
   if (await sahPoolDirExists(backupPath)) {
-    const backup = newSql(backupPath);
+    const backup = newSql(backupPath, privateErrors);
     await backup.deleteDatabaseFile().catch(() => {});
     await backup.destroy().catch(() => {});
     terminateSql(backup);

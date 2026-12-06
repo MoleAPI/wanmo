@@ -1,6 +1,7 @@
 "use client";
 
-import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { useCustomProvidersQuery } from "@/hooks/ai/custom-providers-hook";
 import { useJsPluginsQuery } from "@/hooks/ai/js-plugins-hook";
 import { useCardsQuery } from "@/hooks/ai/rp/cards";
@@ -16,12 +17,10 @@ import {
   snoozeBackupReminder,
 } from "@/lib/utils/backup-reminder";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
-const TOAST_ID = "backup-reminder";
 const RECHECK_MS = 30 * 60_000;
 
 // Everything lives only in this browser, and a cleaner app or the browser itself
@@ -30,9 +29,7 @@ const RECHECK_MS = 30 * 60_000;
 export function BackupReminder() {
   const t = useTranslations();
   const qc = useQueryClient();
-  const router = useRouter();
-  // Settings is login only; guests change the interval from the Database menu.
-  const loggedIn = !!useAuthQuery().data;
+  const [busy, setBusy] = useState(false);
   const customCount = [
     useCharactersQuery().data,
     useLorebooksQuery().data,
@@ -42,11 +39,6 @@ export function BackupReminder() {
     useCustomProvidersQuery().data,
     useJsPluginsQuery().data,
   ].reduce((n, rows) => n + (rows?.length ?? 0), 0);
-  const persistedQuery = useQuery({
-    queryKey: queryKeys.storagePersisted(),
-    queryFn: async () => (await navigator.storage?.persisted?.()) ?? null,
-    staleTime: Infinity,
-  });
   const stateQuery = useQuery({
     queryKey: queryKeys.backupReminder(),
     queryFn: () => ({ ...readBackupState(), now: Date.now() }),
@@ -56,75 +48,69 @@ export function BackupReminder() {
   const state = stateQuery.data;
   const due = !!state && customCount > 0 && backupIsDue(state, state.now);
   const ageDays = state ? backupAgeDays(state, state.now) : null;
-  const notPersisted = persistedQuery.data === false;
-
-  useEffect(() => {
-    if (!due) {
-      toast.dismiss(TOAST_ID);
-      return;
+  if (!due) return null;
+  const refresh = () =>
+    void qc.invalidateQueries({ queryKey: queryKeys.backupReminder() });
+  const backUp = async () => {
+    try {
+      const { backupNow } =
+        await import("@/lib/db/client/data/diagnostics/db-export");
+      await backupNow();
+    } catch (e) {
+      toast.error(String(e));
+    } finally {
+      refresh();
     }
-    const refresh = () =>
-      void qc.invalidateQueries({ queryKey: queryKeys.backupReminder() });
-    const backUp = async () => {
-      try {
-        const { backupNow } =
-          await import("@/lib/db/client/data/diagnostics/db-export");
-        await backupNow();
-      } catch (e) {
-        toast.error(String(e));
-      } finally {
-        refresh();
-      }
-    };
-    toast.warning(
-      ageDays === null
-        ? t("CHAT.BACKUP_NOTICE_NEVER")
-        : t("CHAT.BACKUP_NOTICE_LAST", { days: ageDays }),
-      {
-        id: TOAST_ID,
-        duration: Infinity,
-        // At the bottom it sat on the composer until dismissed.
-        position: "top-center",
-        classNames: {
-          toast: "flex-wrap",
-          content: "basis-[calc(100%-2rem)]",
-          cancelButton: "ml-auto",
-        },
-        description: (
-          <span className="flex flex-col items-start gap-1">
-            {t(
-              notPersisted
-                ? "CHAT.BACKUP_NOTICE_NOT_PERSISTED"
-                : "CHAT.BACKUP_NOTICE_LOCAL_ONLY",
-            )}
-            {loggedIn && (
-              <button
-                type="button"
-                className="underline underline-offset-2"
-                onClick={() => {
-                  toast.dismiss(TOAST_ID);
-                  router.push({
-                    pathname: "/settings",
-                    query: { section: "backup" },
-                  });
-                }}
-              >
-                {t("CHAT.BACKUP_SETTINGS")}
-              </button>
-            )}
-          </span>
-        ),
-        action: { label: t("CHAT.BACKUP_NOW"), onClick: () => void backUp() },
-        cancel: {
-          label: t("CHAT.BACKUP_LATER"),
-          onClick: () => {
+  };
+  return (
+    <section
+      role="status"
+      aria-label={t("CHAT.MORE.BACKUP_REMINDER")}
+      className="bg-muted/60 mx-auto my-3 max-h-[35dvh] w-[calc(100%-2rem)] max-w-[600px] shrink-0 overflow-y-auto rounded-xl border p-4 text-sm"
+    >
+      <div className="flex items-start gap-3">
+        <Icon
+          name="database"
+          className="text-muted-foreground mt-0.5 size-5 shrink-0"
+        />
+        <div className="min-w-0">
+          <p className="font-medium">
+            {ageDays === null
+              ? t("CHAT.BACKUP_NOTICE_NEVER")
+              : t("CHAT.BACKUP_NOTICE_LAST", { days: ageDays })}
+          </p>
+          <p className="text-muted-foreground mt-1 leading-relaxed">
+            {t("CHAT.BACKUP_NOTICE_LOCAL_ONLY")}
+          </p>
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2 sm:pl-8">
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              await backUp();
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          {t("CHAT.BACKUP_NOW")}
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
             snoozeBackupReminder();
             refresh();
-          },
-        },
-      },
-    );
-  }, [due, ageDays, notPersisted, qc, t, router, loggedIn]);
-
-  return null;
+          }}
+        >
+          {t("CHAT.BACKUP_LATER")}
+        </Button>
+      </div>
+    </section>
+  );
 }

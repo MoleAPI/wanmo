@@ -5,7 +5,11 @@ const PBKDF2_ITERATIONS = 100_000;
 const SALT = "wanmo-transfer";
 const LEGACY_SALT = "unorouter-transfer";
 
-async function deriveKey(secret: string, salt: string): Promise<CryptoKey> {
+async function deriveKey(
+  secret: string,
+  salt: string,
+  iterations: number,
+): Promise<CryptoKey> {
   const enc = new TextEncoder();
   const material = await crypto.subtle.importKey(
     "raw",
@@ -19,7 +23,7 @@ async function deriveKey(secret: string, salt: string): Promise<CryptoKey> {
       name: "PBKDF2",
       hash: "SHA-256",
       salt: enc.encode(salt),
-      iterations: PBKDF2_ITERATIONS,
+      iterations,
     },
     material,
     { name: "AES-GCM", length: 256 },
@@ -32,8 +36,9 @@ export async function encryptTransfer(
   bytes: ArrayBuffer,
   secret: string,
   salt = SALT,
+  iterations = PBKDF2_ITERATIONS,
 ): Promise<Uint8Array<ArrayBuffer>> {
-  const key = await deriveKey(secret, salt);
+  const key = await deriveKey(secret, salt, iterations);
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
   const cipher = await crypto.subtle.encrypt(
     { name: "AES-GCM", iv },
@@ -49,13 +54,16 @@ export async function encryptTransfer(
 export async function decryptTransfer(
   payload: ArrayBuffer,
   secret: string,
+  salt?: string,
+  iterations = PBKDF2_ITERATIONS,
 ): Promise<ArrayBuffer> {
   if (payload.byteLength <= IV_BYTES)
     throw new Error(msg("ERRORS.TRANSFER_BAD_CODE"));
   const iv = payload.slice(0, IV_BYTES);
   const ciphertext = payload.slice(IV_BYTES);
-  for (const salt of [SALT, LEGACY_SALT]) {
-    const key = await deriveKey(secret, salt);
+  // Only legacy transfers may retry a salt; explicit WebDAV parameters are exact.
+  for (const candidate of salt === undefined ? [SALT, LEGACY_SALT] : [salt]) {
+    const key = await deriveKey(secret, candidate, iterations);
     try {
       return await crypto.subtle.decrypt(
         { name: "AES-GCM", iv },
