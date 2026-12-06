@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} kredit per bulan",
       "SUB_RULE": "{period, select, daily {Diisi ulang setiap hari} weekly {Diisi ulang setiap minggu} monthly {Diisi ulang setiap bulan} other {Diisi ulang berkala}} · Tidak diakumulasi",
       "SUB_CTA": "Bandingkan paket",
-      "PAYG_PREVIEW_CTA": "Lihat nominal"
+      "PAYG_PREVIEW_CTA": "Lihat nominal",
+      "SUB_INTRO": "Kredit diisi ulang secara berkala selama langganan dan dapat digunakan untuk semua model yang didukung."
     },
     "BRIDGE": {
       "TITLE": "Sering memakai? Langganan memberi lebih banyak kredit setiap bulan.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Pembayaran mitra Alipay dan WeChat memerlukan bahasa antarmuka Tionghoa.",
-      "SWITCH_ZH": "Ganti ke Tionghoa Sederhana"
+      "SWITCH_ZH": "Ganti ke Tionghoa Sederhana",
+      "SOON": "Segera",
+      "CRYPTO_SHORT": "Crypto",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Tanggal",

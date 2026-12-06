@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} de crédit par mois",
       "SUB_RULE": "{period, select, daily {Rechargé chaque jour} weekly {Rechargé chaque semaine} monthly {Rechargé chaque mois} other {Rechargé périodiquement}} · Pas de report",
       "SUB_CTA": "Comparer les offres",
-      "PAYG_PREVIEW_CTA": "Voir les montants"
+      "PAYG_PREVIEW_CTA": "Voir les montants",
+      "SUB_INTRO": "Le crédit est renouvelé périodiquement pendant l’abonnement et utilisable avec tous les modèles pris en charge."
     },
     "BRIDGE": {
       "TITLE": "Usage fréquent ? Un abonnement apporte plus de crédit chaque mois.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Les paiements partenaires Alipay et WeChat nécessitent une interface en chinois.",
-      "SWITCH_ZH": "Passer au chinois simplifié"
+      "SWITCH_ZH": "Passer au chinois simplifié",
+      "SOON": "Bientôt",
+      "CRYPTO_SHORT": "Crypto",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Date",

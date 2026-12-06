@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} Guthaben pro Monat",
       "SUB_RULE": "{period, select, daily {Täglich aufgefüllt} weekly {Wöchentlich aufgefüllt} monthly {Monatlich aufgefüllt} other {Regelmäßig aufgefüllt}} · Kein Übertrag",
       "SUB_CTA": "Pläne vergleichen",
-      "PAYG_PREVIEW_CTA": "Beträge ansehen"
+      "PAYG_PREVIEW_CTA": "Beträge ansehen",
+      "SUB_INTRO": "Während des Abos wird Guthaben regelmäßig aufgefüllt und gilt für alle unterstützten Modelle."
     },
     "BRIDGE": {
       "TITLE": "Häufige Nutzung? Ein Abo bietet jeden Monat mehr Guthaben.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Partnerzahlungen mit Alipay und WeChat erfordern Chinesisch als Oberflächensprache.",
-      "SWITCH_ZH": "Zu vereinfachtem Chinesisch wechseln"
+      "SWITCH_ZH": "Zu vereinfachtem Chinesisch wechseln",
+      "SOON": "Bald",
+      "CRYPTO_SHORT": "Krypto",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "Datum",

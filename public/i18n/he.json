@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} קרדיט בחודש",
       "SUB_RULE": "{period, select, daily {מתחדש כל יום} weekly {מתחדש כל שבוע} monthly {מתחדש כל חודש} other {מתחדש מחזורית}} · ללא העברה",
       "SUB_CTA": "השוואת תוכניות",
-      "PAYG_PREVIEW_CTA": "הצגת הסכומים"
+      "PAYG_PREVIEW_CTA": "הצגת הסכומים",
+      "SUB_INTRO": "במהלך המינוי מתווספת מכסה באופן קבוע, לשימוש בכל המודלים הנתמכים."
     },
     "BRIDGE": {
       "TITLE": "משתמשים הרבה? מנוי מעניק יותר זיכוי מדי חודש.",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "אליפיי",
       "WECHAT": "ויצ׳אט פיי",
       "PARTNER_NOTICE": "תשלומי שותפים דרך אליפיי וויצ׳אט מחייבים ממשק בסינית.",
-      "SWITCH_ZH": "מעבר לסינית מפושטת"
+      "SWITCH_ZH": "מעבר לסינית מפושטת",
+      "SOON": "בקרוב",
+      "CRYPTO_SHORT": "קריפטו",
+      "ALIPAY_SHORT": "אליפיי",
+      "WECHAT_SHORT": "ויצ׳אט",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "תאריך",

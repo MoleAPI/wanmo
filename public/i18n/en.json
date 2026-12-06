@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list} credit a month",
       "SUB_RULE": "{period, select, daily {Refills every day} weekly {Refills every week} monthly {Refills every month} other {Refills on a schedule}} · No rollover",
       "SUB_CTA": "Compare plans",
-      "PAYG_PREVIEW_CTA": "See top-up tiers"
+      "PAYG_PREVIEW_CTA": "See top-up tiers",
+      "SUB_INTRO": "Credit refills on a schedule during your subscription, for use with all supported models."
     },
     "BRIDGE": {
       "TITLE": "Use it often? Get more credit each month with a subscription.",
@@ -4357,7 +4358,13 @@
       "ALIPAY": "Alipay",
       "WECHAT": "WeChat Pay",
       "PARTNER_NOTICE": "Partner Alipay and WeChat payments require the interface language to be Chinese.",
-      "SWITCH_ZH": "Switch to Simplified Chinese"
+      "SWITCH_ZH": "Switch to Simplified Chinese",
+      "SOON": "Soon",
+      "CRYPTO_SHORT": "Crypto",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "SUPPORT_TITLE": "Need help?",
     "SUPPORT_TEXT": "Questions about billing or your account? Email us at {supportEmail} and we will respond within one business day.",

@@ -188,9 +188,20 @@ export function Pricing() {
     <section
       data-tour="pricing-subscriptions"
       id="plans"
-      aria-label={t("PRICING.TRACKS.SUB_TITLE")}
+      aria-labelledby="subscription-plans-heading"
       className="mb-16 scroll-mt-24"
     >
+      <header className="mb-6 text-center">
+        <h2
+          id="subscription-plans-heading"
+          className="text-foreground text-center text-2xl font-semibold"
+        >
+          {t("PRICING.TRACKS.SUB_TITLE")}
+        </h2>
+        <p className="text-muted-foreground mt-2 text-sm">
+          {t("PRICING.TRACKS.SUB_INTRO")}
+        </p>
+      </header>
       {hasAnnual && (
         <div className="mb-6 flex justify-center">
           <div

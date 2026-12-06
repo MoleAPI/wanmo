@@ -49,7 +49,7 @@ test("billing copy covers all 18 locales with valid ICU and localized prose", ()
       ).not.toThrow();
       if (
         locale !== "en.json" &&
-        !/\.(ALIPAY|WECHAT|PAYPAL|DIGISTORE|CRYPTO)$/.test(key)
+        !/\.(ALIPAY|WECHAT|PAYPAL|DIGISTORE|CRYPTO)(?:_SHORT)?$/.test(key)
       ) {
         expect(message).not.toBe(en.get(key));
       }

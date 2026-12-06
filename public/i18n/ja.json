@@ -1955,7 +1955,8 @@
       "SUB_ANCHORS": "{list}（月間クレジット）",
       "SUB_RULE": "{period, select, daily {毎日補充} weekly {毎週補充} monthly {毎月補充} other {定期的に補充}} · 繰り越しなし",
       "SUB_CTA": "プランを比較",
-      "PAYG_PREVIEW_CTA": "チャージ金額を見る"
+      "PAYG_PREVIEW_CTA": "チャージ金額を見る",
+      "SUB_INTRO": "契約期間中は定期的にクレジットが補充され、対応するすべてのモデルで利用できます。"
     },
     "BRIDGE": {
       "TITLE": "よく使う方へ。サブスクリプションで毎月のクレジットを増やせます。",
@@ -4359,7 +4360,13 @@
       "ALIPAY": "Alipay（支付宝）",
       "WECHAT": "WeChat Pay（微信支付）",
       "PARTNER_NOTICE": "提携先のAlipay・WeChat決済は、画面言語を中国語に切り替える必要があります。",
-      "SWITCH_ZH": "簡体字中国語に切り替え"
+      "SWITCH_ZH": "簡体字中国語に切り替え",
+      "SOON": "近日公開",
+      "CRYPTO_SHORT": "暗号通貨",
+      "ALIPAY_SHORT": "Alipay",
+      "WECHAT_SHORT": "WeChat Pay",
+      "PAYPAL_SHORT": "PayPal",
+      "DIGISTORE_SHORT": "Digistore24"
     },
     "TRANSACTIONS": {
       "DATE": "日付",
