@@ -1,4 +1,5 @@
 "use client";
+import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
 
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
 
@@ -278,6 +279,7 @@ export const Thread: FC = () => {
       className="aui-root aui-thread-root bg-background @container flex min-h-0 flex-1 flex-col"
       style={THREAD_VARS}
     >
+      <BackupReminder />
       {/* autoScroll alone only gates the content-resize branch; the run-start
           jump is a separate default that still fired with the setting off, so
           the toggle looked broken. Both follow the preference now. */}

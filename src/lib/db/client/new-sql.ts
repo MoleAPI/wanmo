@@ -12,11 +12,12 @@ const workers = new WeakMap<SQLocalDrizzle, Worker>();
 // pool's sync access handles open, which is what makes a later wipe fail.
 const liveWorkers = new Set<Worker>();
 
-export function newSql(dbPath: string): SQLocalDrizzle {
+export function newSql(dbPath: string, privateErrors = false): SQLocalDrizzle {
   const worker = new Worker(
     new URL("./sahpool/sahpool-worker", import.meta.url),
     {
       type: "module",
+      name: privateErrors ? "private-sync" : undefined,
     },
   );
   const sql = new SQLocalDrizzle({
