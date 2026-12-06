@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/ui/icon";
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
 
 import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
@@ -221,14 +222,6 @@ export function Pricing() {
           </div>
         </div>
       )}
-      <div className="border-border mx-auto mb-5 max-w-4xl border-y py-3 text-center">
-        <h2 className="text-foreground text-lg font-semibold">
-          {t("PRICING.BRIDGE.TITLE")}
-        </h2>
-        <p className="text-muted-foreground mt-2 text-sm">
-          {t("PRICING.BRIDGE.DESCRIPTION")}
-        </p>
-      </div>
       <div className="grid gap-6 md:grid-cols-3">
         {entries.map((entry) => (
           <PricingCard
@@ -286,6 +279,17 @@ export function Pricing() {
 
         <FirstUseGuide surfaceId="pricing" />
         {topUpBlock}
+        {hasPlans && (
+          <div className="mb-6 flex justify-center">
+            <a
+              href="#plans"
+              aria-label={t("PRICING.TRACKS.SUB_CTA")}
+              className="pricing-plan-jump inline-flex size-11 items-center justify-center text-(--mx-ink) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--mx-ink)"
+            >
+              <Icon name="chevron-down" className="size-5" aria-hidden />
+            </a>
+          </div>
+        )}
         {planRow}
 
         <p className="text-muted-foreground text-center text-sm">

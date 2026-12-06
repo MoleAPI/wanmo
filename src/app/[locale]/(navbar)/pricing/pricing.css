@@ -11,3 +11,18 @@
 .pricing-integrations .wm-glow::after {
   display: none;
 }
+
+html:has(.pricing-plan-jump) {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.pricing-plan-jump) {
+    scroll-behavior: smooth;
+  }
+  .pricing-plan-jump svg {
+    transition: transform 150ms ease;
+  }
+  .pricing-plan-jump:is(:hover, :focus-visible) svg {
+    transform: translateY(2px);
+  }
+}

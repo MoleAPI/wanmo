@@ -15,13 +15,14 @@ function render(
   info: Record<string, unknown>,
   locale = "zh-CN",
   copy = messages,
+  props: { compact?: boolean } = {},
 ) {
   const client = new QueryClient();
   client.setQueryData(queryKeys.topUpInfo(), info);
   let methods: string[] = [];
   function Probe() {
     methods = useBillingActions().availableMethods;
-    return <PaymentMethodToggle />;
+    return <PaymentMethodToggle {...props} />;
   }
   const html = renderToStaticMarkup(
     <Provider store={createStore()}>
@@ -162,10 +163,10 @@ it("localizes compact card labels while retaining the full accessible name and a
     );
     expect(card.querySelector(".hidden")?.textContent).toBe(labels.CARD);
     expect(card.querySelectorAll("svg")).toHaveLength(3);
-    for (const token of ["min-h-9", "h-auto", "min-w-0", "sm:h-9"])
+    for (const token of ["min-h-9", "h-auto", "min-w-0", "flex-col"])
       expect(card.classList.contains(token)).toBe(true);
     expect(
-      card.querySelector(".break-words")?.classList.contains("min-w-0"),
+      card.querySelector(".wrap-anywhere")?.classList.contains("min-w-0"),
     ).toBe(true);
     expect(
       document
@@ -173,4 +174,109 @@ it("localizes compact card labels while retaining the full accessible name and a
         ?.classList.contains("grid-cols-2"),
     ).toBe(true);
   }
+});
+
+describe("payment method status flow (§12)", () => {
+  it.each([
+    { info: {}, unavailable: ["card", "crypto", "alipay", "wechat"] },
+    {
+      info: { enable_stripe_topup: true },
+      unavailable: ["crypto", "alipay", "wechat"],
+    },
+    {
+      info: {
+        enable_nowpayments_topup: true,
+        enable_online_topup: true,
+        pay_methods: [{ type: "alipay" }],
+      },
+      unavailable: ["card", "wechat"],
+    },
+    {
+      info: {
+        enable_stripe_topup: true,
+        enable_nowpayments_topup: true,
+        enable_online_topup: true,
+        pay_methods: [{ type: "alipay" }],
+        enable_lantu_topup: true,
+      },
+      unavailable: [],
+    },
+  ])(
+    "keeps only unconfigured methods disabled with a separate status row: $unavailable",
+    ({ info, unavailable }) => {
+      const { document } = parseHTML(render(info).html);
+      const names = messages.BILLING.PAYMENT_METHOD;
+      for (const method of ["card", "crypto", "alipay", "wechat"] as const) {
+        const button = [...document.querySelectorAll("button")].find(
+          (button) =>
+            method === "card"
+              ? button.getAttribute("aria-label") === names.CARD
+              : button.firstElementChild?.textContent.includes(
+                  names[method.toUpperCase() as "CRYPTO" | "ALIPAY" | "WECHAT"],
+                ),
+        )!;
+        expect(button).toBeDefined();
+        const unconfigured = unavailable.includes(method);
+        expect(button.hasAttribute("disabled")).toBe(unconfigured);
+        expect(button.children.length).toBe(unconfigured ? 2 : 1);
+        expect(button.firstElementChild?.querySelector("svg")).not.toBeNull();
+        expect(button.className).not.toContain("grayscale");
+        if (unconfigured) {
+          const status = button.lastElementChild!;
+          expect(status.textContent).toBe(messages.PRICING.TOPUP.OPENING_SOON);
+          expect(status.classList.contains("text-[11px]")).toBe(true);
+          expect(status.classList.contains("wrap-anywhere")).toBe(true);
+          expect(status.className).not.toMatch(
+            /absolute|truncate|whitespace-nowrap/,
+          );
+        }
+      }
+    },
+  );
+
+  it("wraps full long status copy in normal flow for all locales and compact modes", () => {
+    const dir = join(import.meta.dir, "../../../../public/i18n");
+    const locales = readdirSync(dir).filter((name) => name.endsWith(".json"));
+    expect(locales).toHaveLength(18);
+    for (const file of locales) {
+      const copy = JSON.parse(readFileSync(join(dir, file), "utf8"));
+      const longStatus = copy.PRICING.TOPUP.OPENING_SOON.repeat(12);
+      copy.PRICING.TOPUP.OPENING_SOON = longStatus;
+      for (const compact of [false, true]) {
+        const { document } = parseHTML(
+          render(
+            { enable_stripe_topup: true },
+            file.replace(".json", ""),
+            copy,
+            { compact },
+          ).html,
+        );
+        const group = document.querySelector('[role="group"]')!;
+        expect(group.classList.contains("grid-cols-2")).toBe(true);
+        expect(group.classList.contains("sm:items-stretch")).toBe(true);
+        const buttons = [...group.querySelectorAll("button")];
+        expect(
+          buttons.filter((button) => button.hasAttribute("disabled")),
+        ).toHaveLength(3);
+        expect(buttons[0].getAttribute("aria-label")).toBe(
+          copy.BILLING.PAYMENT_METHOD.CARD,
+        );
+        for (const button of buttons) {
+          for (const token of ["h-auto", "min-w-0", "max-w-full", "flex-col"])
+            expect(button.classList.contains(token)).toBe(true);
+          expect(button.className).not.toMatch(/sm:h-9|absolute|truncate/);
+          expect(button.querySelector('[role="tooltip"], [title]')).toBeNull();
+          if (button.hasAttribute("disabled")) {
+            expect(button.lastElementChild?.textContent).toBe(longStatus);
+            expect(
+              button.lastElementChild?.classList.contains("max-w-full"),
+            ).toBe(true);
+            expect(
+              button.lastElementChild?.classList.contains("wrap-anywhere"),
+            ).toBe(true);
+          }
+        }
+      }
+    }
+  });
 });

@@ -13,15 +13,14 @@ const card = readFileSync(
 );
 
 describe("/pricing dual track (P0-3)", () => {
-  it("PAYG leads; subscriptions keep their accessible name and bridge before cards", () => {
+  it("PAYG leads; subscriptions keep their accessible name without a marketing bridge", () => {
     expect(page.indexOf("{topUpBlock}")).toBeLessThan(
       page.indexOf("{planRow}"),
     );
     expect(page).toContain('aria-label={t("PRICING.TRACKS.SUB_TITLE")}');
     expect(page.match(/PRICING\.TRACKS\.SUB_TITLE/g)).toHaveLength(1);
-    expect(page.indexOf("PRICING.BRIDGE.DESCRIPTION")).toBeLessThan(
-      page.indexOf("<PricingCard"),
-    );
+    expect(page).not.toContain("PRICING.BRIDGE.TITLE");
+    expect(page).not.toContain("PRICING.BRIDGE.DESCRIPTION");
     expect(page).toContain('id="plans"');
     expect(page).toContain('id="payg"');
     expect(page).toContain('data-tour="pricing-subscriptions"');
@@ -77,6 +76,67 @@ describe("/pricing dual track (P0-3)", () => {
   it("one footnote line in text-sm, no micro mono footnotes", () => {
     expect(page).not.toMatch(/text-\[\d+px\]/);
     expect(page).not.toContain("matrix-kicker");
+  });
+});
+
+describe("pricing plan jump (§11)", () => {
+  const css = readFileSync(
+    join(
+      import.meta.dir,
+      "../../../../app/[locale]/(navbar)/pricing/pricing.css",
+    ),
+    "utf8",
+  );
+  const jump = page.match(
+    /\{hasPlans && \(\s*<div[^>]*>\s*(<a[\s\S]*?<\/a>)\s*<\/div>\s*\)\}/,
+  );
+
+  it("only offers a native, labelled plan anchor when plans exist, after PAYG", () => {
+    expect(jump).not.toBeNull();
+    const anchor = jump?.[1] ?? "";
+    expect(anchor).toContain('href="#plans"');
+    expect(anchor).toContain('aria-label={t("PRICING.TRACKS.SUB_CTA")}');
+    expect(anchor).toContain('<Icon name="chevron-down"');
+    expect(anchor).toContain("aria-hidden");
+    expect(page.match(/href="#plans"/g)).toHaveLength(1);
+    expect(page.indexOf("{topUpBlock}")).toBeLessThan(jump?.index ?? 0);
+    expect(jump?.index ?? 0).toBeLessThan(page.indexOf("{planRow}"));
+    expect(page).toMatch(/id="plans"[\s\S]*?className="mb-16 scroll-mt-24"/);
+    expect(jump?.[0]).not.toMatch(
+      /onClick|onKeyDown|tabIndex|disabled|fixed|sticky|h-screen|min-h|[sd]vh/,
+    );
+  });
+
+  it("has a keyboard focus outline and only short user-triggered motion", () => {
+    const anchor = jump?.[1] ?? "";
+    expect(anchor).toContain("inline-flex size-11");
+    expect(anchor).toContain("text-(--mx-ink)");
+    expect(anchor).toContain("focus-visible:outline-2");
+    expect(anchor).toContain("focus-visible:outline-offset-4");
+    expect(anchor).toContain("focus-visible:outline-(--mx-ink)");
+    const motion = css.match(
+      /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/,
+    );
+    expect(motion).not.toBeNull();
+    expect(motion?.[1]).toContain("transition: transform 150ms ease;");
+    expect(motion?.[1]).toContain(
+      ".pricing-plan-jump:is(:hover, :focus-visible) svg",
+    );
+    expect(motion?.[1]).toContain("transform: translateY(2px);");
+    const withoutMotion = css.replace(motion?.[0] ?? "", "");
+    expect(withoutMotion).toMatch(
+      /html:has\(\.pricing-plan-jump\) \{\s*scroll-behavior: auto;/,
+    );
+    expect(motion?.[1]).toMatch(
+      /html:has\(\.pricing-plan-jump\) \{\s*scroll-behavior: smooth;/,
+    );
+    expect(withoutMotion).not.toMatch(
+      /transition:|transform:|animation:|scroll-behavior: smooth/,
+    );
+    expect(css).not.toMatch(/@keyframes|animation:/);
+    expect(page).not.toMatch(
+      /scrollIntoView|scrollTo\(|scrollBy\(|requestAnimationFrame|useEffect|setTimeout|setInterval|scroll-smooth/,
+    );
   });
 });
 

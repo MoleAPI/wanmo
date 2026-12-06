@@ -50,7 +50,7 @@ export function PaymentMethodToggle(props: {
       <div
         role="group"
         aria-label={t("BILLING.PAYMENT_METHOD.LABEL")}
-        className="grid w-full grid-cols-2 gap-x-1.5 gap-y-2.5 sm:flex sm:flex-wrap sm:gap-1.5"
+        className="grid w-full grid-cols-2 gap-x-1.5 gap-y-2.5 sm:flex sm:flex-wrap sm:items-stretch sm:gap-1.5"
       >
         {methods.map((method) => {
           const unconfigured =
@@ -78,29 +78,31 @@ export function PaymentMethodToggle(props: {
                 billing.setPaymentMethod(method);
               }}
               className={cn(
-                "relative flex h-auto min-h-9 max-w-full min-w-0 cursor-pointer items-center justify-center gap-1.5 border px-2 py-1.5 text-sm transition-colors disabled:cursor-not-allowed sm:h-9 sm:py-0",
+                "flex h-auto min-h-9 max-w-full min-w-0 cursor-pointer flex-col items-center justify-start gap-0.5 border px-2 py-1.5 text-sm transition-colors disabled:cursor-not-allowed",
                 restricted
-                  ? "border-border bg-muted text-muted-foreground [&_svg]:grayscale"
+                  ? "border-border bg-muted text-muted-foreground"
                   : billing.paymentMethod === method
                     ? "border-(--mx-accent) bg-(--mx-soft) font-semibold text-(--mx-ink)"
                     : "border-border hover:bg-accent",
               )}
             >
-              <PaymentBrand method={method} />
-              <span className="min-w-0 break-words">
-                {method === "card" ? (
-                  <>
-                    <span className="sm:hidden">
-                      {t("BILLING.PAYMENT_METHOD.CARD_SHORT")}
-                    </span>
-                    <span className="hidden sm:inline">{t(keys.card)}</span>
-                  </>
-                ) : (
-                  t(keys[method])
-                )}
+              <span className="flex max-w-full min-w-0 items-center justify-center gap-1.5">
+                <PaymentBrand method={method} />
+                <span className="min-w-0 text-center wrap-anywhere">
+                  {method === "card" ? (
+                    <>
+                      <span className="sm:hidden">
+                        {t("BILLING.PAYMENT_METHOD.CARD_SHORT")}
+                      </span>
+                      <span className="hidden sm:inline">{t(keys.card)}</span>
+                    </>
+                  ) : (
+                    t(keys[method])
+                  )}
+                </span>
               </span>
               {unconfigured && (
-                <span className="border-border bg-card absolute -top-2 right-0 border px-1 text-xs leading-4 text-(--wm-text-secondary)">
+                <span className="text-muted-foreground max-w-full text-center text-[11px] leading-snug font-normal wrap-anywhere">
                   {t("PRICING.TOPUP.OPENING_SOON")}
                 </span>
               )}
