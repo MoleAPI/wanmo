@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {Harga tetap per gambar yang dihasilkan} second {Harga tetap per detik video yang dihasilkan} request {Harga tetap per permintaan} tokens_image {Ditagih per token: gambar yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_video {Ditagih per token: video yang dihasilkan dihitung sebagai token keluaran, harga per 1 jt token} tokens_audio {Ditagih per token: audio dihitung sebagai token, harga per 1 jt token} other {Ditagih per token masukan dan keluaran, harga per 1 jt token}}",
     "OWN_PURPOSE_EXPAND": "Lihat detail risiko",
     "OWN_PURPOSE_COLLAPSE": "Sembunyikan detail risiko",
-    "CAPABILITY_SCOPE": "Kemampuan model; dukungan berbeda menurut protokol dan penyedia."
+    "CAPABILITY_SCOPE": "Kemampuan model menurut katalog. Label SDK menunjukkan kompatibilitas protokol yang tercantum; dukungan berbeda menurut protokol dan penyedia.",
+    "DESCRIPTION_TITLE": "Tentang model"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Sedang membandingkan penyedia?",

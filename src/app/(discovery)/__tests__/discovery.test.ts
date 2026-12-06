@@ -113,7 +113,7 @@ test("production robots permits discovery agents and protects private pages", as
     expect(body).toContain(`User-Agent: ${bot}\n`);
   }
   expect(body).toContain(
-    "Content-Signal: search=yes, ai-input=yes, ai-train=no",
+    "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
   );
   expect(body).toContain("Disallow: /zh-CN/dashboard$");
   expect(body).not.toContain("Disallow: /en/contact");
@@ -672,8 +672,12 @@ test("v2.5 item 4: llms.txt and llms-full.txt follow the request host", async ()
   expect(body).not.toMatch(/https:\/\/wanmo\.ai[/\s)`]/);
   expect(body).toContain(`${env.apiUrl}/v1`);
 
-  expect(full).toContain("> Quick reference: https://staging.example.com/llms.txt");
-  expect(full).toContain("https://staging.example.com/en/models/openai/gpt-6.1-sol");
+  expect(full).toContain(
+    "> Quick reference: https://staging.example.com/llms.txt",
+  );
+  expect(full).toContain(
+    "https://staging.example.com/en/models/openai/gpt-6.1-sol",
+  );
   expect(full).not.toMatch(/https:\/\/wanmo\.ai[/\s)`]/);
 
   // Production Host keeps production links.

@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {按张固定计费，每生成一张图计一次} second {按秒固定计费，按生成视频的时长计} request {按次固定计费，每次请求一个价} tokens_image {按 Token 计费：生成的图片计入输出 Token，按每 100 万 Token 计价} tokens_video {按 Token 计费：生成的视频计入输出 Token，按每 100 万 Token 计价} tokens_audio {按 Token 计费：音频计入 Token，按每 100 万 Token 计价} other {按输入与输出 Token 计费，按每 100 万 Token 计价}}",
     "OWN_PURPOSE_EXPAND": "展开风险详情",
     "OWN_PURPOSE_COLLAPSE": "收起风险详情",
-    "CAPABILITY_SCOPE": "模型能力；实际支持取决于协议与渠道。"
+    "CAPABILITY_SCOPE": "目录所载模型能力；SDK 标签仅表示已列协议兼容性，实际支持因协议和渠道而异。",
+    "DESCRIPTION_TITLE": "模型介绍"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "在比较服务商？",

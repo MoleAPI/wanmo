@@ -18,7 +18,6 @@ import { modelSeoFaqItems, pickSiblingModels } from "./seo/model-seo";
 export async function ModelSchema(props: {
   model: ModelWithPublicPricing<PricingCatalogDetail>;
   models: PricingCatalogModel[];
-  hasFreeTwin: boolean;
   // The page canonical: a :free page points at its paid sibling.
   canonical: { model_name: string; vendor: string };
   locale: Locale;
@@ -40,14 +39,15 @@ export async function ModelSchema(props: {
       vendor: { name: vendorDisplayName(model.vendor), url: vendorUrl },
       model: { name: modelDisplayName(model), url },
     },
-    software: {
+    product: {
       name: model.model_name,
       url,
       image: ogBadge("model", props.locale, { model: model.model_name }),
       vendorName: vendorDisplayName(model.vendor),
       pricing: getPublicModelPricing(model),
-      hasFreeTwin: props.hasFreeTwin,
-      description: model.description ?? props.fallbackDescription,
+      description: model.description?.trim()
+        ? model.description
+        : props.fallbackDescription,
     },
     faq: modelSeoFaqItems(t, {
       model,
@@ -60,7 +60,9 @@ export async function ModelSchema(props: {
   return (
     <>
       <JsonLd id={`${props.idSlug}-breadcrumb`} data={ld.breadcrumb} />
-      <JsonLd id={`${props.idSlug}-software`} data={ld.software} />
+      {ld.product && (
+        <JsonLd id={`${props.idSlug}-product`} data={ld.product} />
+      )}
       <JsonLd id={`${props.idSlug}-faq`} data={ld.faq} />
     </>
   );

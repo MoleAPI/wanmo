@@ -19,6 +19,7 @@ import type {
   HowTo,
   Offer,
   Organization,
+  Product,
   SoftwareApplication,
   WebPage,
   WebSite,
@@ -421,19 +422,18 @@ type ModelSchemaInput = {
   image: string;
   vendorName: string;
   pricing: ReturnType<typeof getPublicModelPricing>;
-  hasFreeTwin: boolean;
 };
 
-function perMillionTokens(price: number, name: string): Offer {
+function perMillionTokens(price: number, name: string, url: string): Offer {
   return {
     "@type": "Offer",
     name,
-    price,
+    url: abs(url),
     priceCurrency: "USD",
-    availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: env.appName },
+    seller: { "@id": abs("/#organization") },
     priceSpecification: {
       "@type": "UnitPriceSpecification",
+      name,
       price,
       priceCurrency: "USD",
       referenceQuantity: {
@@ -445,56 +445,28 @@ function perMillionTokens(price: number, name: string): Offer {
   };
 }
 
-// A model is software made by its vendor and sold through us per million tokens.
-// Product markup made Google validate model pages as merchant listings
-// (shipping, returns), which an API can never satisfy.
+// Unit rates describe usage, not a purchase total or merchant eligibility.
+// Other billing modes have no reliable token unit here, so omit their object.
 export function buildModelSchema(
   input: ModelSchemaInput,
-): WithContext<SoftwareApplication> {
+): WithContext<Product> | null {
   const pricing = input.pricing;
+  if (pricing.kind !== "tokens") return null;
   const offers: Offer[] = [];
-  if (pricing.kind === "free" || input.hasFreeTwin) {
-    offers.push(perMillionTokens(0, "Free tier (:free)"));
-  }
-  if (pricing.kind === "tokens") {
-    if (pricing.input != null)
-      offers.push(perMillionTokens(pricing.input, "Input tokens"));
-    if (pricing.output != null)
-      offers.push(perMillionTokens(pricing.output, "Output tokens"));
-  }
-
-  if (pricing.kind === "fixed" || pricing.kind === "variable") {
-    const price = pricing.kind === "fixed" ? pricing.price : undefined;
-    const unit = pricing.kind === "fixed" ? pricing.unit : undefined;
-    offers.push({
-      "@type": "Offer",
-      name: "Pay-As-You-Go",
-      url: abs(input.url),
-      seller: { "@id": abs("/#organization") },
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        priceCurrency: "USD",
-        ...(price != null
-          ? { price, name: unit === "image" ? "Per image" : "Per request" }
-          : {
-              description:
-                "Rates vary with the request. See the model page for pricing.",
-            }),
-      },
-    });
-  }
-
+  if (validPrice(pricing.input))
+    offers.push(perMillionTokens(pricing.input, "Input tokens", input.url));
+  if (validPrice(pricing.output))
+    offers.push(perMillionTokens(pricing.output, "Output tokens", input.url));
+  if (!offers.length) return null;
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "Product",
     name: input.name,
     description: input.description,
     url: abs(input.url),
     image: abs(input.image),
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Any (HTTP API)",
-    author: { "@type": "Organization", name: input.vendorName },
-    ...(offers.length && { offers }),
+    brand: { "@type": "Brand", name: input.vendorName },
+    offers,
   };
 }
 

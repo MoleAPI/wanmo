@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {Stała cena za wygenerowany obraz} second {Stała cena za sekundę wygenerowanego wideo} request {Stała cena za żądanie} tokens_image {Rozliczenie za tokeny: wygenerowane obrazy liczą się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_video {Rozliczenie za tokeny: wygenerowane wideo liczy się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_audio {Rozliczenie za tokeny: dźwięk liczy się jako tokeny, cena za 1 mln tokenów} other {Rozliczenie za tokeny wejściowe i wyjściowe, cena za 1 mln tokenów}}",
     "OWN_PURPOSE_EXPAND": "Pokaż szczegóły ryzyka",
     "OWN_PURPOSE_COLLAPSE": "Ukryj szczegóły ryzyka",
-    "CAPABILITY_SCOPE": "Możliwości modelu; obsługa zależy od protokołu i dostawcy."
+    "CAPABILITY_SCOPE": "Możliwości modelu według katalogu. Etykiety SDK oznaczają zgodność z wymienionymi protokołami; obsługa zależy od protokołu i dostawcy.",
+    "DESCRIPTION_TITLE": "Opis modelu"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Porównujesz dostawców?",

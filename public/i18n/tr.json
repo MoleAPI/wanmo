@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {Üretilen görsel başına sabit fiyat} second {Üretilen videonun saniyesi başına sabit fiyat} request {İstek başına sabit fiyat} tokens_image {Token bazlı: üretilen görseller çıkış token'ı sayılır, 1 M token başına fiyatlanır} tokens_video {Token bazlı: üretilen video çıkış token'ı sayılır, 1 M token başına fiyatlanır} tokens_audio {Token bazlı: ses token olarak sayılır, 1 M token başına fiyatlanır} other {Giriş ve çıkış token'larına göre, 1 M token başına fiyatlanır}}",
     "OWN_PURPOSE_EXPAND": "Risk ayrıntılarını göster",
     "OWN_PURPOSE_COLLAPSE": "Risk ayrıntılarını gizle",
-    "CAPABILITY_SCOPE": "Model yetenekleri; destek protokole ve sağlayıcıya göre değişir."
+    "CAPABILITY_SCOPE": "Katalogdaki model yetenekleri. SDK etiketleri listelenen protokollerle uyumluluğu belirtir; destek protokole ve sağlayıcıya göre değişir.",
+    "DESCRIPTION_TITLE": "Model tanıtımı"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Sağlayıcıları mı karşılaştırıyorsunuz?",

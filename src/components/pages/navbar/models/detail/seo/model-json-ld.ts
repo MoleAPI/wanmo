@@ -13,20 +13,19 @@ export type ModelPageJsonLdInput = {
     vendor: { name: string; url: string };
     model: { name: string; url: string };
   };
-  software: {
+  product: {
     name: string;
     url: string;
     image: string;
     vendorName: string;
     description: string;
     pricing: ReturnType<typeof getPublicModelPricing>;
-    hasFreeTwin: boolean;
   };
   /** The same five items the visible FAQ renders. */
   faq: readonly FaqItem[];
 };
 
-/** BreadcrumbList + SoftwareApplication (real Offer prices) + FAQPage. */
+/** BreadcrumbList + optional Product with public unit rates + FAQPage. */
 export function buildModelPageJsonLd(input: ModelPageJsonLdInput) {
   const c = input.crumbs;
   return {
@@ -36,7 +35,7 @@ export function buildModelPageJsonLd(input: ModelPageJsonLdInput) {
       c.vendor,
       c.model,
     ]),
-    software: buildModelSchema(input.software),
+    product: buildModelSchema(input.product),
     faq: buildFAQPageSchema(
       input.faq.map((item) => ({ question: item.q, answer: item.a })),
     ),

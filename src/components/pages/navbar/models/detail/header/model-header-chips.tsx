@@ -20,6 +20,7 @@ export function ModelHeaderChips(props: {
   metadata: ModelMetadata;
   tags?: readonly string[];
   hideLimits?: boolean;
+  endpoints?: readonly string[];
   omit?: readonly TranslationKey[];
 }) {
   const t = useTranslations();
@@ -34,6 +35,10 @@ export function ModelHeaderChips(props: {
   const caps = deriveCapabilityChips(meta, props.tags, true).filter(
     (cap) => !props.omit?.includes(cap.labelKey),
   );
+
+  if (props.endpoints?.includes("openai")) {
+    caps.push({ labelKey: "MODEL_SEO.CAP_OPENAI_SDK", icon: "code" });
+  }
 
   const chip =
     "border-border/50 bg-muted/30 text-foreground/90 inline-flex max-w-full items-center gap-1.5 rounded-sm border px-2.5 py-1 text-sm wrap-anywhere";

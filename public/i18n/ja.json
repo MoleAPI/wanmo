@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {生成画像1枚ごとの固定価格} second {生成動画1秒ごとの固定価格} request {リクエストごとの固定価格} tokens_image {トークン課金：生成画像は出力トークンとして数え、100万トークン単位で計算} tokens_video {トークン課金：生成動画は出力トークンとして数え、100万トークン単位で計算} tokens_audio {トークン課金：音声はトークンとして数え、100万トークン単位で計算} other {入力・出力トークン課金、100万トークン単位で計算}}",
     "OWN_PURPOSE_EXPAND": "リスクの詳細を表示",
     "OWN_PURPOSE_COLLAPSE": "リスクの詳細を閉じる",
-    "CAPABILITY_SCOPE": "モデルの機能です。対応状況はプロトコルやプロバイダーにより異なります。"
+    "CAPABILITY_SCOPE": "カタログに記載されたモデルの機能です。SDK ラベルは記載されたプロトコルとの互換性を示し、実際の対応はプロトコルと提供元によって異なります。",
+    "DESCRIPTION_TITLE": "モデル紹介"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "プロバイダーを比較中ですか？",

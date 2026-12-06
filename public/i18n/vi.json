@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {Giá cố định cho mỗi ảnh được tạo} second {Giá cố định cho mỗi giây video được tạo} request {Giá cố định cho mỗi yêu cầu} tokens_image {Tính theo token: ảnh được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_video {Tính theo token: video được tạo tính là token đầu ra, giá theo 1 triệu token} tokens_audio {Tính theo token: âm thanh tính là token, giá theo 1 triệu token} other {Tính theo token đầu vào và đầu ra, giá theo 1 triệu token}}",
     "OWN_PURPOSE_EXPAND": "Xem chi tiết rủi ro",
     "OWN_PURPOSE_COLLAPSE": "Ẩn chi tiết rủi ro",
-    "CAPABILITY_SCOPE": "Khả năng của mô hình; hỗ trợ tùy thuộc giao thức và nhà cung cấp."
+    "CAPABILITY_SCOPE": "Khả năng của mô hình theo danh mục. Nhãn SDK cho biết tính tương thích với giao thức được liệt kê; mức hỗ trợ tùy thuộc giao thức và nhà cung cấp.",
+    "DESCRIPTION_TITLE": "Giới thiệu mô hình"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Đang so sánh các nhà cung cấp?",

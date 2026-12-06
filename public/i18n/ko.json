@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {생성 이미지 1장당 고정 가격} second {생성 동영상 1초당 고정 가격} request {요청당 고정 가격} tokens_image {토큰 과금: 생성 이미지는 출력 토큰으로 계산되며 100만 토큰 단위로 책정} tokens_video {토큰 과금: 생성 동영상은 출력 토큰으로 계산되며 100만 토큰 단위로 책정} tokens_audio {토큰 과금: 오디오는 토큰으로 계산되며 100만 토큰 단위로 책정} other {입력·출력 토큰 과금, 100만 토큰 단위로 책정}}",
     "OWN_PURPOSE_EXPAND": "위험 세부 정보 보기",
     "OWN_PURPOSE_COLLAPSE": "위험 세부 정보 숨기기",
-    "CAPABILITY_SCOPE": "모델의 기능이며, 지원 여부는 프로토콜과 공급자에 따라 다릅니다."
+    "CAPABILITY_SCOPE": "카탈로그에 기재된 모델 기능입니다. SDK 표시는 기재된 프로토콜과의 호환성을 뜻하며, 실제 지원은 프로토콜과 제공업체에 따라 다릅니다.",
+    "DESCRIPTION_TITLE": "모델 소개"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "제공업체를 비교 중이신가요?",

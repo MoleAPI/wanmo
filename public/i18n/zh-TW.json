@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {按張固定計費，每生成一張圖計一次} second {按秒固定計費，依生成影片的時長計} request {按次固定計費，每次請求一個價} tokens_image {按 Token 計費：生成的圖片計入輸出 Token，以每 100 萬 Token 計價} tokens_video {按 Token 計費：生成的影片計入輸出 Token，以每 100 萬 Token 計價} tokens_audio {按 Token 計費：音訊計入 Token，以每 100 萬 Token 計價} other {按輸入與輸出 Token 計費，以每 100 萬 Token 計價}}",
     "OWN_PURPOSE_EXPAND": "展開風險詳情",
     "OWN_PURPOSE_COLLAPSE": "收合風險詳情",
-    "CAPABILITY_SCOPE": "模型能力；實際支援取決於協定與渠道。"
+    "CAPABILITY_SCOPE": "目錄所載模型能力；SDK 標籤僅表示已列協定相容性，實際支援依協定和渠道而異。",
+    "DESCRIPTION_TITLE": "模型介紹"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "正在比較服務商？",

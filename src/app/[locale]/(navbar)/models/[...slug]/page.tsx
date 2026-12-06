@@ -158,9 +158,6 @@ export default async function ModelDetailPage(props: PageProps) {
         model={hit.model}
         models={hit.models}
         canonical={paidSibling ?? hit.model}
-        hasFreeTwin={hit.models.some(
-          (m) => m.model_name === `${hit.model.model_name}:free`,
-        )}
         locale={locale}
         fallbackDescription={modelMetaText(t, hit).description}
         idSlug={params.slug.join("-")}

@@ -1827,7 +1827,8 @@
     "BILLING_METHOD": "{method, select, image {Preço fixo por imagem gerada} second {Preço fixo por segundo de vídeo gerado} request {Preço fixo por requisição} tokens_image {Cobrado por tokens: imagens geradas contam como tokens de saída, preço por 1 M de tokens} tokens_video {Cobrado por tokens: o vídeo gerado conta como tokens de saída, preço por 1 M de tokens} tokens_audio {Cobrado por tokens: o áudio conta como tokens, preço por 1 M de tokens} other {Cobrado por tokens de entrada e saída, preço por 1 M de tokens}}",
     "OWN_PURPOSE_EXPAND": "Ver detalhes do risco",
     "OWN_PURPOSE_COLLAPSE": "Ocultar detalhes do risco",
-    "CAPABILITY_SCOPE": "Recursos do modelo; o suporte varia conforme o protocolo e o provedor."
+    "CAPABILITY_SCOPE": "Recursos do modelo conforme o catálogo. Os rótulos SDK indicam compatibilidade com os protocolos listados; o suporte varia por protocolo e provedor.",
+    "DESCRIPTION_TITLE": "Sobre o modelo"
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Comparando provedores?",
