@@ -10,11 +10,11 @@ export function SeoHeading(props: {
 }) {
   return (
     <div className={cn("mb-4", props.className)}>
-      <h2 className="text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
+      <h2 className="text-foreground text-xl font-semibold tracking-tight wrap-anywhere sm:text-2xl">
         {props.children}
       </h2>
       {props.description && (
-        <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+        <p className="text-muted-foreground mt-1 text-sm leading-relaxed wrap-anywhere">
           {props.description}
         </p>
       )}

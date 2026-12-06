@@ -218,7 +218,7 @@ export async function ModelDetail(props: ModelDetailProps) {
   );
 
   return (
-    <div className="relative mx-auto max-w-5xl px-6 pt-20 pb-16 wrap-anywhere">
+    <div className="relative mx-auto max-w-5xl px-6 pt-20 pb-16">
       <div
         aria-hidden
         className="pointer-events-none absolute top-0 left-1/2 -z-10 h-150 w-screen -translate-x-1/2 opacity-25 dark:opacity-[0.12]"
@@ -250,7 +250,7 @@ export async function ModelDetail(props: ModelDetailProps) {
             <VendorIcon vendor={m.icon ?? m.vendor} size={28} />
           </div>
           <div className="min-w-0">
-            <p className={cn("text-sm font-medium", theme.text)}>
+            <p className={cn("text-sm font-medium wrap-anywhere", theme.text)}>
               {vendorDisplayName(m.vendor)}
             </p>
             <h1 className="text-2xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-3xl">
@@ -261,15 +261,22 @@ export async function ModelDetail(props: ModelDetailProps) {
 
         <dl className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
           {specs.map((spec) => (
-            <div key={spec.label} className="inline-flex items-center gap-1.5">
-              <dt>{spec.label}</dt>
-              <dd className="text-foreground/90">{spec.value}</dd>
+            <div
+              key={spec.label}
+              className="inline-flex max-w-full min-w-0 items-center gap-1.5"
+            >
+              <dt className="shrink-0">{spec.label}</dt>
+              <dd className="text-foreground/90 min-w-0 wrap-anywhere">
+                {spec.value}
+              </dd>
             </div>
           ))}
-          <div className="inline-flex items-center gap-1">
-            <dt>{t("MODEL_SEO.SPEC_MODEL_ID")}</dt>
-            <dd className="text-foreground/90 flex items-center gap-1">
-              <code className="font-mono break-all">{m.model_name}</code>
+          <div className="inline-flex max-w-full min-w-0 items-center gap-1">
+            <dt className="shrink-0">{t("MODEL_SEO.SPEC_MODEL_ID")}</dt>
+            <dd className="text-foreground/90 flex min-w-0 items-center gap-1">
+              <code className="min-w-0 font-mono break-all">
+                {m.model_name}
+              </code>
               <CopyButton
                 text={m.model_name}
                 className="text-muted-foreground hover:text-foreground flex size-5 shrink-0 items-center justify-center transition-colors"

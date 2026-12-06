@@ -158,7 +158,7 @@ export function ModelQuickGeneratePanel(props: {
           <p className="text-muted-foreground font-mono text-sm">
             POST {studioApiPath(props.mediaType)}
           </p>
-          <pre className="border-border bg-background mt-2 overflow-x-auto border p-3 font-mono text-sm leading-relaxed">
+          <pre className="border-border bg-background mt-2 max-w-full min-w-0 overflow-x-auto border p-3 font-mono text-sm leading-relaxed">
             <code>{JSON.stringify(body, null, 2)}</code>
           </pre>
         </div>

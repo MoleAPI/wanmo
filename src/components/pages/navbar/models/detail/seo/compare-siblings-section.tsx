@@ -57,7 +57,7 @@ export async function CompareSiblingsSection(props: {
           vendor: vendorDisplayName(current.vendor),
         })}
       </SeoHeading>
-      <div className="border-border overflow-x-auto rounded-md border">
+      <div className="border-border max-w-full min-w-0 overflow-x-auto rounded-md border">
         <table className="w-full min-w-[680px] text-sm">
           <thead className="bg-muted/30 text-muted-foreground text-xs">
             <tr>
@@ -93,14 +93,14 @@ export async function CompareSiblingsSection(props: {
                 >
                   <td className={TD}>
                     {isCurrent ? (
-                      <span className="text-foreground font-mono text-xs font-semibold">
+                      <span className="text-foreground font-mono text-xs font-semibold wrap-anywhere">
                         {m.model_name}
                       </span>
                     ) : (
                       <Link
                         href={modelHref(m.model_name, m.vendor)}
                         prefetch={false}
-                        className="text-foreground font-mono text-xs font-medium underline-offset-4 hover:underline"
+                        className="text-foreground font-mono text-xs font-medium wrap-anywhere underline-offset-4 hover:underline"
                       >
                         {m.model_name}
                       </Link>
@@ -112,12 +112,12 @@ export async function CompareSiblingsSection(props: {
                     {ctx ? formatTokenCount(ctx, locale) : "-"}
                   </td>
                   <td
-                    className={`${TD} text-right font-mono text-xs tabular-nums`}
+                    className={`${TD} text-right font-mono text-xs whitespace-nowrap tabular-nums`}
                   >
                     {input}
                   </td>
                   <td
-                    className={`${TD} text-right font-mono text-xs tabular-nums`}
+                    className={`${TD} text-right font-mono text-xs whitespace-nowrap tabular-nums`}
                   >
                     {output}
                   </td>
