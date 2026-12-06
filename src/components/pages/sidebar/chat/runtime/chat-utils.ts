@@ -7,6 +7,7 @@ import { authUserId } from "@/hooks/auth/auth-hook";
 import { GUEST_REQUEST_MAX_MB } from "@/lib/validation/chat";
 import {
   mhtmlToHtml,
+  officeToText,
   zipToText,
 } from "@/components/pages/sidebar/chat/runtime/attachment-convert";
 
@@ -32,6 +33,17 @@ export function extractFirstUserText(
 
 // The OS leaves file.type empty for extensions it has no entry for (.md, .log).
 const TEXT_EXTENSIONS: Record<string, string> = {
+  ts: "text/plain",
+  js: "text/plain",
+  py: "text/plain",
+  go: "text/plain",
+  sql: "text/plain",
+  pdf: "application/pdf",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
   txt: "text/plain",
   md: "text/markdown",
   markdown: "text/markdown",
@@ -59,6 +71,9 @@ async function convertFile(file: File): Promise<File> {
   )
     throw new Error(msg("ERRORS.LARGE_UPLOAD_LOGIN"));
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  if (ext === "doc" || ext === "xls")
+    throw new Error(msg("CHAT.ATTACHMENT.LEGACY_OFFICE"));
+  if (ext === "docx" || ext === "xlsx") return officeToText(file);
   if (ext === "zip" || file.type.includes("zip")) return zipToText(file);
   if (ext === "mhtml" || ext === "mht" || file.type === "multipart/related")
     return mhtmlToHtml(file);
@@ -69,10 +84,9 @@ async function convertFile(file: File): Promise<File> {
   return file;
 }
 
-function resolveTextMime(file: File): string {
-  if (file.type) return file.type;
+export function resolveTextMime(file: File): string {
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  return TEXT_EXTENSIONS[ext] ?? "text/plain";
+  return TEXT_EXTENSIONS[ext] ?? (file.type || "text/plain");
 }
 
 export function createLocalAttachmentAdapter(): AttachmentAdapter {
@@ -82,7 +96,7 @@ export function createLocalAttachmentAdapter(): AttachmentAdapter {
       "image/png,image/jpeg,image/webp,image/gif,application/pdf," +
       "text/plain,text/markdown,text/csv,application/json,text/xml,application/xml," +
       "text/html,multipart/related,application/zip,video/mp4,video/webm,video/quicktime," +
-      ".txt,.md,.markdown,.csv,.json,.xml,.yaml,.yml,.log,.html,.htm,.mhtml,.mht,.zip,.mp4,.webm,.mov",
+      ".docx,.doc,.xlsx,.xls,.ts,.js,.py,.go,.sql,.txt,.md,.markdown,.csv,.json,.xml,.yaml,.yml,.log,.html,.htm,.mhtml,.mht,.zip,.mp4,.webm,.mov",
 
     async add({ file: picked }) {
       const file = await convertFile(picked);

@@ -72,8 +72,7 @@ function makeLog<T extends { tab?: string; ts: number }>(
   };
 
   const save = (): void => {
-    if (timer !== null || disabled || !webStorage("localStorage"))
-      return;
+    if (timer !== null || disabled || !webStorage("localStorage")) return;
     timer = setTimeout(() => {
       timer = null;
       write();
@@ -109,20 +108,20 @@ function makeLog<T extends { tab?: string; ts: number }>(
 }
 
 const debugLog = makeLog<ChatDebugEntry>(
-  "unorouter-chat-debug-log",
+  "wanmo-chat-debug-log",
   MAX_ENTRIES,
   MAX_PERSISTED_ENTRIES,
 );
 // The chat log's 200 persisted entries are minutes of viewport noise, and a
 // pool can be wiped by a tab other than the one that exports.
 const dbLog = makeLog<ChatDebugEntry>(
-  "unorouter-db-debug-log",
+  "wanmo-db-debug-log",
   MAX_DB_ENTRIES,
   MAX_DB_ENTRIES,
   true,
 );
 const timingLog = makeLog<ChatDebugEntry>(
-  "unorouter-stream-timing-log",
+  "wanmo-stream-timing-log",
   MAX_TIMING_ENTRIES,
   MAX_TIMING_ENTRIES,
   true,
@@ -178,11 +177,11 @@ function readShared(log: typeof dbLog, key: string): ChatDebugEntry[] {
 }
 
 export function getDbDebugLog(): ChatDebugEntry[] {
-  return readShared(dbLog, "unorouter-db-debug-log");
+  return readShared(dbLog, "wanmo-db-debug-log");
 }
 
 export function getStreamTimingLog(): ChatDebugEntry[] {
-  return readShared(timingLog, "unorouter-stream-timing-log");
+  return readShared(timingLog, "wanmo-stream-timing-log");
 }
 
 export function getChatDebugLog(): ChatDebugEntry[] {
@@ -265,7 +264,7 @@ export function fingerprintText(text: string): TextFingerprint {
 
 const MAX_FAILED_CAPTURES = 3;
 const failedLog = makeLog<FailedRequestCapture>(
-  "unorouter-failed-requests",
+  "wanmo-failed-requests",
   MAX_FAILED_CAPTURES,
 );
 
@@ -323,7 +322,7 @@ export type CrashLoadout = {
 
 const MAX_CAUGHT_ERRORS = 25;
 const caughtLog = makeLog<CaughtErrorEntry>(
-  "unorouter-caught-errors",
+  "wanmo-caught-errors",
   MAX_CAUGHT_ERRORS,
 );
 

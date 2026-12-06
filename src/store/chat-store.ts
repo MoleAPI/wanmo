@@ -7,6 +7,7 @@ import { atom, createStore } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import type { AssistantRuntime } from "@assistant-ui/react";
 import type { ChatUIMessage } from "@/lib/types";
+import { applyAgentMode, type AgentModeState } from "@/lib/ai/chat/agent-mode";
 
 export const CHAT_STORE_KEY = "chat-store";
 
@@ -56,6 +57,7 @@ export type ChatState = {
   pullToRefresh: boolean;
   bestDeal: BestDeal;
   priceSeen: Record<string, number>;
+  agentMode: AgentModeState;
 };
 
 export const INITIAL_CHAT_STATE: ChatState = {
@@ -73,6 +75,7 @@ export const INITIAL_CHAT_STATE: ChatState = {
   pullToRefresh: false,
   bestDeal: { enabled: false, pool: [] },
   priceSeen: {},
+  agentMode: { on: false },
 };
 
 export const chatStoreStorage = splitCookieStorage<ChatState>([
@@ -98,6 +101,13 @@ export const chatWebSearchAtom = storeField("webSearch");
 export const chatToolsAtom = storeField("tools");
 export const chatDefaultsAtom = storeField("defaults");
 export const chatLoadoutAtom = storeField("loadout");
+// Selections belong to a draft or conversation, never to the entity tables.
+export const builtinLoadoutsAtom = atomWithStorage<
+  Record<
+    string,
+    import("@/components/pages/sidebar/chat/builtin-loadout").BuiltinLoadout
+  >
+>("chat-builtin-loadouts", {}, undefined, { getOnInit: true });
 export const samplerMemoryByModelAtom = storeField("samplerMemoryByModel");
 export const showStatsTokensAtom = storeField("showStatsTokens");
 export const showStatsCostAtom = storeField("showStatsCost");
@@ -106,6 +116,39 @@ export const pullToRefreshAtom = storeField("pullToRefresh");
 export const showThinkingTokensAtom = storeField("showThinkingTokens");
 export const bestDealAtom = storeField("bestDeal");
 export const priceSeenAtom = storeField("priceSeen");
+export const chatAgentModeAtom = storeField("agentMode");
+export const agentModeByConversationAtom = atomWithStorage<
+  Record<string, boolean>
+>("chat-agent-modes", {}, undefined, { getOnInit: true });
+// One write for the toggle: webSearch, tools and the snapshot land together, so
+// a reload between them can never keep Agent tools with no way back.
+export const setAgentModeAtom = atom(
+  null,
+  (get, set, next: { on: boolean; agentTools: readonly string[] }) => {
+    const state = get(chatStoreAtom);
+    const thread = get(convIdAtom);
+    if (thread)
+      set(agentModeByConversationAtom, {
+        ...get(agentModeByConversationAtom),
+        [thread]: next.on,
+      });
+    set(chatStoreAtom, {
+      ...state,
+      ...applyAgentMode(
+        {
+          webSearch: state.webSearch,
+          tools: state.tools,
+          agentMode: state.agentMode ?? INITIAL_CHAT_STATE.agentMode,
+        },
+        next.on,
+        next.agentTools,
+      ),
+    });
+  },
+);
+// Lets the empty-state "Compare two models" tile open the header model picker.
+export const chatModelPickerOpenAtom = atom(false);
+export const chatHistorySearchAtom = atom("");
 export const bestDealDialogOpenAtom = atom(false);
 // Models the gateway answered consent_required for, so the chat asks for
 // consent even while the cached catalog or consent list says otherwise.
@@ -198,7 +241,24 @@ function runtimeField<K extends keyof ChatRuntimeState>(key: K) {
 
 export const convIdAtom = runtimeField("convId");
 export const historyLoadedAtom = runtimeField("historyLoaded");
-export const conversationSettingsOpenAtom = runtimeField("settingsOpen");
+const settingsOpenAtom = runtimeField("settingsOpen");
+const studioSplitStateAtom = atom<"new" | "open" | "closed">("new");
+export const studioSplitAtom = atom(
+  (get) => get(studioSplitStateAtom),
+  (_get, set, value: "new" | "open" | "closed") => {
+    if (value === "open") set(settingsOpenAtom, false);
+    set(studioSplitStateAtom, value);
+  },
+);
+export const conversationSettingsOpenAtom = atom(
+  (get) => get(settingsOpenAtom),
+  (_get, set, value: boolean) => {
+    if (value) set(studioSplitStateAtom, "closed");
+    set(settingsOpenAtom, value);
+  },
+);
+export const localDataOpenAtom = atom(false);
+export const localPrivacyOpenAtom = atom(false);
 export const lastStreamErrorAtom = runtimeField("lastStreamError");
 export const speakingCharacterIdAtom = runtimeField("speakingCharacterId");
 export const rotatingGroupTurnAtom = runtimeField("rotatingGroupTurn");

@@ -31,7 +31,7 @@ function ModalityIcons(props: { modalities: string[] }) {
         return icon ? (
           <Icon key={mod} name={icon} className="h-4 w-4" aria-label={mod} />
         ) : (
-          <span key={mod} className="font-mono text-[10px] uppercase">
+          <span key={mod} className="text-xs">
             {mod}
           </span>
         );
@@ -42,7 +42,7 @@ function ModalityIcons(props: { modalities: string[] }) {
 
 function Bool(props: { on: boolean }) {
   return props.on ? (
-    <Icon name="circle-check" className="h-4 w-4 text-emerald-500" />
+    <Icon name="circle-check" className="h-4 w-4 text-(--wm-ok)" />
   ) : (
     <span className="text-muted-foreground/50">-</span>
   );
@@ -262,7 +262,7 @@ export function ComparisonTable(props: {
 
           {sections.map((section) => (
             <div key={section.title}>
-              <div className="text-muted-foreground px-1 pt-5 pb-2 font-mono text-xs font-medium uppercase">
+              <div className="text-muted-foreground px-1 pt-5 pb-2 text-xs font-medium">
                 {section.title}
               </div>
               {section.rows.map((row) => {
@@ -282,7 +282,7 @@ export function ComparisonTable(props: {
                         className={cn(
                           "font-mono text-sm",
                           best === m.model_name &&
-                            "rounded bg-emerald-500/10 px-1.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-400",
+                            "rounded bg-(--wm-ok-bg) px-1.5 py-0.5 font-medium text-(--wm-ok)",
                         )}
                       >
                         {row.render(m)}

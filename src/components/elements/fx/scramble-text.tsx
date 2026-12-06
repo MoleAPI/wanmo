@@ -1,10 +1,23 @@
 "use client";
 
+import { useAnimationActive } from "@/hooks/ui/use-animation-active";
 import { pick } from "@/lib/utils/base";
 
 import { useEffect, useRef, useState } from "react";
 
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const LATIN_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const CJK_CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノ01";
+
+function isWideChar(ch: string | undefined): boolean {
+  if (!ch) return false;
+  const code = ch.codePointAt(0) ?? 0;
+  return code >= 0x2e80;
+}
+
+function randomGlyph(target: string | undefined): string {
+  if (target === " ") return " ";
+  return pick(isWideChar(target) ? CJK_CHARS : LATIN_CHARS) ?? "";
+}
 
 interface ScrambleTextProps {
   text: string;
@@ -12,6 +25,8 @@ interface ScrambleTextProps {
 }
 
 export function ScrambleText(props: ScrambleTextProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const active = useAnimationActive(ref);
   const [displayed, setDisplayed] = useState<string[]>(() =>
     props.text.split(""),
   );
@@ -26,10 +41,14 @@ export function ScrambleText(props: ScrambleTextProps) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- size buffer to current word length, dropping stale tail chars
     setDisplayed(() =>
       Array.from({ length: totalLetters }, (_, i) =>
-        props.text[i] === " " ? " " : (pick(CHARS) ?? ""),
+        randomGlyph(props.text[i]),
       ),
     );
+  }, [props.text]);
 
+  useEffect(() => {
+    if (!active) return;
+    const totalLetters = props.text.length;
     const scrambleInterval = setInterval(() => {
       const s = settledRef.current;
       if (s >= totalLetters) return;
@@ -37,11 +56,7 @@ export function ScrambleText(props: ScrambleTextProps) {
         const next = prev.slice(0, totalLetters);
         while (next.length < totalLetters) next.push("");
         for (let i = s; i < totalLetters; i++) {
-          if (props.text[i] === " ") {
-            next[i] = " ";
-          } else {
-            next[i] = pick(CHARS) ?? "";
-          }
+          next[i] = randomGlyph(props.text[i]);
         }
         return next;
       });
@@ -68,22 +83,35 @@ export function ScrambleText(props: ScrambleTextProps) {
       clearInterval(scrambleInterval);
       clearInterval(settleInterval);
     };
-  }, [props.text]);
+  }, [props.text, active]);
+
+  if (settled >= props.text.length) {
+    return (
+      <span ref={ref} className={props.className}>
+        {props.text}
+      </span>
+    );
+  }
 
   return (
-    <span className={props.className} aria-label={props.text}>
-      {displayed.map((char, i) => (
-        <span
-          key={i}
-          className={
-            i < settled
-              ? "inline-block transition-opacity duration-150"
-              : "inline-block opacity-60"
-          }
-        >
-          {char || "\u00A0"}
-        </span>
-      ))}
+    <span ref={ref} className={props.className} aria-label={props.text}>
+      {displayed.map((char, i) => {
+        const wide = isWideChar(props.text[i]);
+        return (
+          <span
+            key={i}
+            className={[
+              "inline-block",
+              wide ? "w-[1em] text-center" : "",
+              i < settled ? "transition-opacity duration-150" : "opacity-60",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            {char || "\u00A0"}
+          </span>
+        );
+      })}
     </span>
   );
 }

@@ -1,4 +1,6 @@
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { LightRibbonsCanvasLazy } from "@/components/elements/fx/light-ribbons-canvas-lazy";
+import { MatrixRainCanvasLazy } from "@/components/elements/fx/matrix-rain-canvas-lazy";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { Link } from "@/i18n/navigation";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
@@ -27,31 +29,40 @@ export default async function AuthLayout(props: Props) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <main className="from-background via-muted to-background flex min-h-dvh flex-col items-center justify-center bg-linear-to-br px-4 py-12">
-        <div className="animate-slide-up mb-8 flex items-center gap-2">
-          <Link href="/" className="flex items-center gap-2">
-            <LogoImage width={36} height={36} priority />
-            <CompanyName className="text-foreground font-mono text-xl" />
-          </Link>
+      <main className="wanmo-matrix-home bg-background relative flex min-h-dvh flex-col items-center justify-center px-4 py-12">
+        <div
+          aria-hidden
+          className="matrix-backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        >
+          <LightRibbonsCanvasLazy />
+          <MatrixRainCanvasLazy />
+          <div className="matrix-veil absolute inset-0" />
         </div>
+        <div className="relative z-10 flex w-full flex-col items-center">
+          <div className="animate-slide-up mb-8 flex items-center gap-2">
+            <Link href="/" className="flex items-center">
+              <BrandLockup size={36} priority />
+            </Link>
+          </div>
 
-        {props.children}
+          {props.children}
 
-        <p className="text-muted-foreground animate-fade-in mt-8 text-center text-xs">
-          <Link
-            href="/terms"
-            className="hover:text-foreground transition-colors"
-          >
-            {t("FOOTER.LEGAL_TERMS")}
-          </Link>
-          {" / "}
-          <Link
-            href="/privacy"
-            className="hover:text-foreground transition-colors"
-          >
-            {t("FOOTER.LEGAL_PRIVACY")}
-          </Link>
-        </p>
+          <p className="text-muted-foreground animate-fade-in mt-8 text-center text-xs">
+            <Link
+              href="/terms"
+              className="hover:text-foreground transition-colors"
+            >
+              {t("FOOTER.LEGAL_TERMS")}
+            </Link>
+            {" / "}
+            <Link
+              href="/privacy"
+              className="hover:text-foreground transition-colors"
+            >
+              {t("FOOTER.LEGAL_PRIVACY")}
+            </Link>
+          </p>
+        </div>
       </main>
     </HydrationBoundary>
   );

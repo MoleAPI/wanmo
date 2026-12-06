@@ -39,7 +39,7 @@ export function GreetingPreview() {
   const assets = source.characterId ? (char?.assets ?? []) : [];
 
   return (
-    <div className="bg-muted/40 w-full max-w-(--thread-max-width) rounded-2xl border px-4 py-3">
+    <div className="bg-muted/40 w-full max-w-(--thread-max-width) rounded-none border px-4 py-3">
       <p className="text-sm whitespace-pre-wrap">
         <GreetingBody text={text} assets={assets} />
       </p>
@@ -103,7 +103,7 @@ function GreetingImg(props: { mediaId: string; name: string }) {
       src={src}
       alt={props.name}
       style={{ maxWidth: "min(100%, var(--asset-img-max-width, 100%))" }}
-      className="my-1 block rounded-lg"
+      className="my-1 block rounded-none"
     />
   );
 }

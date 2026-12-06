@@ -1,0 +1,59 @@
+import { expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import zh from "../../../../public/i18n/zh-CN.json";
+import type { useBillingActions } from "@/hooks/ui/use-billing-actions";
+import { PartnerInvoiceOptions } from "./partner-invoice-options";
+import { TopUpAmountPicker } from "./topup-amount-picker";
+
+const invoice = (verified: boolean, amount: number) =>
+  renderToStaticMarkup(
+    <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+      <PartnerInvoiceOptions
+        amount={amount}
+        needInvoice
+        verified={verified}
+        fee={0.05}
+        waiveMin={1000}
+        onChange={() => {}}
+      />
+    </NextIntlClientProvider>,
+  );
+
+test("invoice choices render both the fee and verified-business waiver honestly", () => {
+  expect(invoice(false, 1000)).toContain("含 5% 开票服务费");
+  expect(invoice(false, 1000)).toContain("预计支付 $1,050");
+  expect(invoice(true, 1000)).toContain("企业认证满 $1,000 免收 5%");
+  expect(invoice(true, 1000)).toContain("预计支付 $1,000");
+  expect(invoice(true, 999)).toContain("含 5% 开票服务费");
+});
+
+test("an unconfigured partner still has bonus and invoice previews with payment disabled", () => {
+  const billing = {
+    paymentMethod: "alipay",
+    alipayMin: 5,
+    enableAlipay: false,
+    amountBonus: { "1000": 0.03, "10000": 0.05 },
+    partnerInvoiceFeePercent: 0.05,
+    partnerInvoiceWaiveMinUsd: 1000,
+    topUpInfo: { amount_options: [5, 1000, 10000, 10001], creemProducts: [] },
+  } as ReturnType<typeof useBillingActions>;
+  const client = new QueryClient();
+  const html = renderToStaticMarkup(
+    <QueryClientProvider client={client}>
+      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+        <TopUpAmountPicker billing={billing} />
+      </NextIntlClientProvider>
+    </QueryClientProvider>,
+  );
+  expect(html).toContain("+3%");
+  expect(html).toContain("+5%");
+  expect(html).toContain("下单后无法补开");
+  expect(html).toContain("该合作方收款通道配置中");
+  expect(html).toMatch(/<button[^>]+disabled=""/);
+  expect(html).not.toContain("$10,001");
+  expect(html).toContain('max="10000"');
+  expect(html).toContain('step="1"');
+  client.clear();
+});

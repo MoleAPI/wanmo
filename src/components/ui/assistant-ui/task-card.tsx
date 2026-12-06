@@ -52,7 +52,7 @@ function buildTaskPart(source: unknown): TaskPart | null {
 function ImagePlaceholder() {
   const t = useTranslations();
   return (
-    <div className="bg-muted/40 text-muted-foreground flex aspect-square w-full items-center justify-center gap-2 rounded-lg border text-sm">
+    <div className="bg-muted/40 text-muted-foreground flex aspect-square w-full items-center justify-center gap-2 rounded-none border text-sm">
       <Icon name="loader" className="size-4 animate-spin" />
       <span>{t("CHAT.TASK.GENERATING_IMAGE")}</span>
     </div>
@@ -214,7 +214,7 @@ function TaskCard(props: Props) {
   const kind = taskMediaKind(props.part);
 
   return (
-    <div className="bg-muted/40 flex items-center gap-3 rounded-lg border px-4 py-3 text-sm">
+    <div className="bg-muted/40 flex items-center gap-3 rounded-none border px-4 py-3 text-sm">
       <Icon
         name={KIND_ICON[kind]}
         className="text-muted-foreground size-4 shrink-0"

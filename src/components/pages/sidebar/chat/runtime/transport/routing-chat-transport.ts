@@ -44,6 +44,8 @@ import {
 } from "@/lib/utils/chat-debug-log";
 import {
   activeConvOverridesAtom,
+  builtinLoadoutsAtom,
+  chatAgentModeAtom,
   chatDefaultsAtom,
   chatGroupAtom,
   chatModelAtom,
@@ -69,7 +71,14 @@ import { GUEST_USER_ID } from "@/lib/config/constants";
 import {
   buildToolSet,
   MAX_TOOL_STEPS,
+  modelSupportsTools,
 } from "@/components/pages/sidebar/chat/runtime/tools/registry";
+
+import {
+  extensionsAtom,
+  skillSystemPrompt,
+} from "../../agent/extensions-store";
+import { applyBuiltinLoadout } from "../../builtin-loadout";
 
 type SendOptions = Parameters<ChatTransport<ChatUIMessage>["sendMessages"]>[0];
 
@@ -164,16 +173,33 @@ async function buildChatRequestBody(
   const chatContext = convId
     ? await buildChatContextFromLocalDb(convId, db?.tipVars ?? null)
     : undefined;
+  const applied = applyBuiltinLoadout(
+    chatContext,
+    chatStore.get(activeConvOverridesAtom) ?? chatStore.get(chatDefaultsAtom),
+    chatStore.get(builtinLoadoutsAtom)[convId ?? "draft"] ?? {},
+    chatStore.get(chatAgentModeAtom).on,
+  );
   return {
     model: chatStore.get(chatModelAtom),
     convId,
     webSearch: chatStore.get(chatWebSearchAtom),
     group: chatStore.get(chatGroupAtom),
-    overrides:
-      chatStore.get(activeConvOverridesAtom) ?? chatStore.get(chatDefaultsAtom),
-    chatContext,
+    ...applied,
+    ...(chatStore.get(chatAgentModeAtom).on
+      ? {
+          overrides: {
+            ...applied.overrides,
+            systemPromptOverride: skillSystemPrompt(
+              true,
+              chatStore.get(extensionsAtom).skills,
+            ),
+          },
+        }
+      : {}),
     globalVars: chatStore.get(globalVarsAtom),
-    speakingCharacterId: chatStore.get(speakingCharacterIdAtom),
+    speakingCharacterId: chatStore.get(chatAgentModeAtom).on
+      ? null
+      : chatStore.get(speakingCharacterIdAtom),
     messageTimes: db?.times,
     clientEnv: {
       viewportW: window.innerWidth,
@@ -233,13 +259,9 @@ async function runClientStream(args: {
   const enabledTools = chatStore.get(chatToolsAtom);
   const toolAlerts: { kind: string; text: string }[] = [];
   let tools: ReturnType<typeof buildToolSet>;
-  if (enabledTools.length > 0) {
+  if (enabledTools.length > 0 || chatStore.get(chatAgentModeAtom).on) {
     const info = await args.deps.getModelInfo(args.model);
-    const supportsTools =
-      !info ||
-      info.metadata?.supportsTools === true ||
-      (info.metadata?.supportedParameters ?? []).includes("tools");
-    if (supportsTools)
+    if (modelSupportsTools(info))
       tools = buildToolSet(
         enabledTools,
         authUserId() !== GUEST_USER_ID,
@@ -531,7 +553,13 @@ export function makeRoutingTransport(
         apiKey: target.apiKey,
         baseURL: target.baseURL,
         model: target.model,
-        deps: target.deps,
+        deps: {
+          ...target.deps,
+          // Agent tools need a session, so a signed-out send gets no planner.
+          agentMode:
+            chatStore.get(chatAgentModeAtom).on &&
+            authUserId() !== GUEST_USER_ID,
+        },
         options,
         getConvId,
         ...(target.tokenizer ? { tokenizer: target.tokenizer } : {}),

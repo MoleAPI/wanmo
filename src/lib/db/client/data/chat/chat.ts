@@ -53,10 +53,16 @@ import type {
   LocalRowInput,
 } from "@/lib/types";
 
-export const conversationStore = makeTableStore(
-  conversations,
-  conversations.id,
-);
+const conversationRows = makeTableStore(conversations, conversations.id);
+export const conversationStore = {
+  ...conversationRows,
+  async drop(id: string) {
+    const { deletePythonWorkspace } =
+      await import("@/components/pages/sidebar/chat/runtime/tools/python/runtime");
+    await deletePythonWorkspace(id);
+    await conversationRows.drop(id);
+  },
+};
 export const messageStore = makeTableStore(messages, messages.id);
 const messageItemStore = makeTableStore(messageItems, messageItems.id);
 

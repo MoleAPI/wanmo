@@ -47,9 +47,9 @@ const ReasoningStreamingOpenContext = createContext(false);
 const reasoningVariants = cva("aui-reasoning-root mb-4 w-full", {
   variants: {
     variant: {
-      outline: "rounded-lg border px-3 py-2",
+      outline: "rounded-none border px-3 py-2",
       ghost: "",
-      muted: "bg-muted/50 rounded-lg px-3 py-2",
+      muted: "bg-muted/50 rounded-none px-3 py-2",
     },
   },
   defaultVariants: {

@@ -8,6 +8,7 @@ import {
   type ProviderRow,
 } from "@/components/pages/navbar/consents/provider-rows";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import {
   useModelProviderConsentsQuery,
   useRevokeProviderConsentMutation,
@@ -17,7 +18,6 @@ import type { getVendorTheme } from "@/lib/config/vendor-registry";
 import { DataTableId } from "@/lib/types/enums";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { SectionHeading } from "./shared/section-heading";
 
 export function ModelConsentSection(props: {
   model: string;
@@ -44,41 +44,60 @@ export function ModelConsentSection(props: {
     revoking: revokeMutation.isPending,
   };
 
+  const status =
+    providers.length === 0
+      ? t("PROVIDER_CONSENT.FOCUS.NONE_NEEDED", { model: props.model })
+      : missing.length > 0
+        ? t("PROVIDER_CONSENT.FOCUS.TITLE", { model: props.model })
+        : t("PROVIDER_CONSENT.FOCUS.COVERED", { model: props.model });
+
+  // A single expandable row (critic P1-4): the status sentence is the label,
+  // the provider table and the grant action open on demand.
   return (
     <section className="mt-12">
-      <SectionHeading
-        theme={props.theme}
-        action={
-          missing.length > 0 && (
-            <Button size="xs" onClick={() => setGranting([])}>
+      <details className="group border-border bg-card rounded-lg border">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
+          <Icon
+            name="shield-check"
+            className="text-muted-foreground size-4 shrink-0"
+          />
+          <span className="text-foreground font-medium">
+            {t("SIDEBAR.CONSENTS")}
+          </span>
+          <span className="text-muted-foreground min-w-0 flex-1 truncate">
+            {status}
+          </span>
+          <Icon
+            name="chevron-down"
+            className="text-muted-foreground size-4 shrink-0 transition-transform group-open:rotate-180"
+          />
+        </summary>
+        <div className="border-border space-y-3 border-t p-4">
+          {missing.length > 0 && (
+            <Button
+              size="sm"
+              className="rounded-md"
+              onClick={() => setGranting([])}
+            >
               {t("PROVIDER_CONSENT.FOCUS.GRANT_ALL", { count: missing.length })}
             </Button>
-          )
-        }
-      >
-        {t("SIDEBAR.CONSENTS")}
-      </SectionHeading>
-      <p className="text-muted-foreground mb-2 text-sm">
-        {providers.length === 0
-          ? t("PROVIDER_CONSENT.FOCUS.NONE_NEEDED", { model: props.model })
-          : missing.length > 0
-            ? t("PROVIDER_CONSENT.FOCUS.TITLE", { model: props.model })
-            : t("PROVIDER_CONSENT.FOCUS.COVERED", { model: props.model })}
-      </p>
-      {rows.length > 0 && (
-        <ProviderList
-          id={DataTableId.PROVIDER_CONSENTS_MODEL}
-          providers={rows}
-          view="table"
-          handlers={handlers}
-        />
-      )}
-      <Link
-        href={{ pathname: "/consents", query: { model: props.model } }}
-        className="text-primary mt-2 inline-block text-xs underline-offset-4 hover:underline"
-      >
-        {t("MODELS.VIEW_DETAILS")}
-      </Link>
+          )}
+          {rows.length > 0 && (
+            <ProviderList
+              id={DataTableId.PROVIDER_CONSENTS_MODEL}
+              providers={rows}
+              view="table"
+              handlers={handlers}
+            />
+          )}
+          <Link
+            href={{ pathname: "/consents", query: { model: props.model } }}
+            className="matrix-link inline-block text-sm"
+          >
+            {t("MODELS.VIEW_DETAILS")}
+          </Link>
+        </div>
+      </details>
       <ProviderConsentDialog
         open={granting !== undefined}
         model={granting?.length === 0 ? props.model : undefined}

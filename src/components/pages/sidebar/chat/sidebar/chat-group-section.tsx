@@ -84,7 +84,7 @@ export function ChatGroupSection(props: Props) {
 
   return (
     <div className="flex flex-col gap-0.5">
-      <div className="text-muted-foreground hover:bg-accent/50 group flex h-7 items-center gap-1 rounded-md px-1 text-xs font-medium">
+      <div className="text-muted-foreground hover:bg-accent/50 group flex h-7 items-center gap-1 rounded-none px-1 text-xs font-medium">
         {renaming ? (
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {chevron}

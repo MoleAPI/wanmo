@@ -1,73 +1,34 @@
-"use client";
-
-import type { PricingCatalogDetail } from "@/openapi";
-
 import { Icon } from "@/components/ui/icon";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
-import { SectionHeading } from "../shared/section-heading";
-import { cn } from "@/lib/utils";
-import { useLocale, useTranslations } from "next-intl";
-import { modelFaqItems } from "./model-faq-items";
-import { useState } from "react";
+import type { FaqItem } from "../seo/model-seo";
+import { SeoHeading } from "../seo/seo-heading";
 
-export function ModelFaq(props: {
-  model: PricingCatalogDetail;
-  hasFreeTwin: boolean;
-}) {
-  const t = useTranslations();
-  const locale = useLocale();
-  const m = props.model;
-  const theme = getVendorTheme(m.vendor);
-  const [open, setOpen] = useState<number[]>([]);
-  const toggle = (i: number) =>
-    setOpen((cur) =>
-      cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i],
-    );
-  const items = modelFaqItems(t, m, props.hasFreeTwin, locale);
-
+/** Native <details>, so every answer is in the server HTML (and matches the
+ *  FAQPage JSON-LD built from the same items). */
+export function ModelFaq(props: { title: string; items: readonly FaqItem[] }) {
   return (
-    <div>
-      <SectionHeading
-        theme={theme}
-        icon={
-          <Icon name="message-square" className={cn("size-4", theme.text)} />
-        }
-      >
-        {t("MODEL_PAGE.FAQ_TITLE")}
-      </SectionHeading>
+    <section id="faq" className="mt-14 scroll-mt-24">
+      <SeoHeading>{props.title}</SeoHeading>
       <div className="flex flex-col gap-2">
-        {items.map((item, i) => {
-          const isOpen = open.includes(i);
-          return (
-            <div
-              key={item.q}
-              className="border-border/60 overflow-hidden rounded-lg border"
-            >
-              <button
-                type="button"
-                onClick={() => toggle(i)}
-                className="hover:bg-muted/30 flex w-full items-center gap-2 px-4 py-3 text-left transition-colors"
-              >
-                <span className="text-foreground flex-1 text-sm font-medium">
-                  {item.q}
-                </span>
-                <Icon
-                  name="chevron-down"
-                  className="text-muted-foreground size-4 shrink-0 transition-transform duration-200"
-                  style={{
-                    transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                  }}
-                />
-              </button>
-              {isOpen ? (
-                <p className="text-muted-foreground px-4 pb-3 text-sm leading-relaxed">
-                  {item.a}
-                </p>
-              ) : null}
-            </div>
-          );
-        })}
+        {props.items.map((item) => (
+          <details
+            key={item.q}
+            className="group border-border/60 overflow-hidden rounded-lg border"
+          >
+            <summary className="hover:bg-muted/30 flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-left transition-colors [&::-webkit-details-marker]:hidden">
+              <h3 className="text-foreground flex-1 text-sm font-medium">
+                {item.q}
+              </h3>
+              <Icon
+                name="chevron-down"
+                className="text-muted-foreground size-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+              />
+            </summary>
+            <p className="text-muted-foreground px-4 pb-3 text-sm leading-relaxed">
+              {item.a}
+            </p>
+          </details>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }

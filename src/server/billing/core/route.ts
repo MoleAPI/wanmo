@@ -3,36 +3,51 @@ import {
   creemPayBody,
   deloPayPayBody,
   digistorePayBody,
+  epayPayBody,
   freemiusPayBody,
+  lantuPayBody,
+  lantuStatusQuery,
   nowPaymentsPayBody,
   redeemBody,
   stripePayBody,
+  subscriptionEpayPayBody,
   subscriptionPayBody,
   subscriptionPreferenceBody,
+  topUpQuoteBody,
+  partnerQuoteBody,
   transactionsQuery,
 } from "@/lib/api/typebox/billing";
 import { unwrap } from "@/lib/utils/base";
 import {
   getBillingPortal,
+  getLanTuOrderStatus,
   getSubscriptionPlans,
   getSubscriptionSelf,
   getTopUpInfo,
   getUserSubscriptionOrders,
   getUserTopUps,
+  requestAmount,
   requestCreemPay,
   requestDeloPayPay,
   requestDigistorePay,
+  requestEpay,
   requestFreemiusPay,
+  requestLanTuAmount,
+  requestLanTuPay,
+  requestNowPaymentsAmount,
   requestNowPaymentsPay,
+  requestStripeAmount,
   requestStripePay,
   subscriptionRequestCreemPay,
   subscriptionRequestDeloPayPay,
   subscriptionRequestDigistorePay,
+  subscriptionRequestEpay,
   subscriptionRequestFreemiusPay,
   subscriptionRequestNowPaymentsPay,
   subscriptionRequestStripePay,
   topUp,
   updateSubscriptionPreference,
+  type LantuResult,
 } from "@/openapi";
 import { Elysia } from "elysia";
 import { deriveUpstream } from "@/server/constants";
@@ -45,6 +60,14 @@ const CHECKOUT = {
   freemius: "Freemius PayPal checkout",
   digistore: "Digistore24 checkout",
 };
+
+function lantuResponse<T>(result: LantuResult<T>) {
+  const success =
+    result.success !== false &&
+    result.message === "success" &&
+    result.data != null;
+  return { success, message: result.message, data: result.data };
+}
 
 const payDetail = (
   method: keyof typeof CHECKOUT,
@@ -105,6 +128,64 @@ export const billingRoute = new Elysia({ prefix: "/core" })
     "/redeem",
     async ({ body, upstream }) => unwrap(await topUp(body, upstream)),
     { body: redeemBody },
+  )
+  .post(
+    "/lantu-amount",
+    async ({ body, upstream }) =>
+      unwrap(await requestLanTuAmount(body, upstream)),
+    { body: partnerQuoteBody },
+  )
+  .post(
+    "/lantu-pay",
+    async ({ body, upstream }) =>
+      lantuResponse(unwrap(await requestLanTuPay(body, upstream))),
+    { body: lantuPayBody },
+  )
+  .get(
+    "/lantu-status",
+    async ({ query, upstream, set }) => {
+      set.headers["cache-control"] = "no-store";
+      return lantuResponse(unwrap(await getLanTuOrderStatus(query, upstream)));
+    },
+    { query: lantuStatusQuery },
+  )
+  .post(
+    "/epay-amount",
+    async ({ body, upstream }) => unwrap(await requestAmount(body, upstream)),
+    { body: partnerQuoteBody },
+  )
+  .post(
+    "/epay-pay",
+    async ({ body, upstream }) => unwrap(await requestEpay(body, upstream)),
+    { body: epayPayBody },
+  )
+  .post(
+    "/subscription/epay-pay",
+    async ({ body, upstream }) =>
+      unwrap(await subscriptionRequestEpay(body, upstream)),
+    { body: subscriptionEpayPayBody },
+  )
+  .post(
+    "/stripe-amount",
+    async ({ body, upstream }) =>
+      unwrap(
+        await requestStripeAmount(
+          { ...body, payment_method: "stripe" },
+          upstream,
+        ),
+      ),
+    { body: topUpQuoteBody },
+  )
+  .post(
+    "/nowpayments-amount",
+    async ({ body, upstream }) =>
+      unwrap(
+        await requestNowPaymentsAmount(
+          { ...body, payment_method: "nowpayments" },
+          upstream,
+        ),
+      ),
+    { body: topUpQuoteBody },
   )
   .post(
     "/stripe-pay",

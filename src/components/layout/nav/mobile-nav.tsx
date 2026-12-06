@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { Icon } from "@/components/ui/icon";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
@@ -46,16 +46,15 @@ export function MobileNav() {
         <span className="sr-only">{t("NAV.MENU")}</span>
       </SheetTrigger>
       <SheetContent side="left" className="flex w-80 flex-col font-mono">
-        <SheetHeader>
-          <SheetTitle>
+        <SheetHeader className="h-14 shrink-0 justify-center py-0">
+          <SheetTitle className="flex items-center">
             <Link
               href="/"
               prefetch={false}
               onClick={handleNavigate}
-              className="flex items-center gap-2"
+              className="flex items-center"
             >
-              <LogoImage alt="" />
-              <CompanyName className="text-lg" />
+              <BrandLockup size={28} />
             </Link>
           </SheetTitle>
         </SheetHeader>

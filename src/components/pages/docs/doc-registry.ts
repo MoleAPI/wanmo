@@ -51,3 +51,18 @@ export function docSections<S extends string>(
     }))
     .filter((group) => group.docs.length > 0);
 }
+
+export const ECOSYSTEM_DOCS = [
+  {
+    slug: "skills",
+    href: "/docs/skills",
+    i18nPrefix: "DOCS_ECOSYSTEM.SKILLS",
+    iconName: "book-open",
+  },
+  {
+    slug: "mcp",
+    href: "/docs/mcp",
+    i18nPrefix: "DOCS_ECOSYSTEM.MCP",
+    iconName: "server",
+  },
+] as const;

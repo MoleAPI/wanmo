@@ -1,7 +1,6 @@
 "use client";
 import { sleep } from "@/lib/utils/base";
 
-import { env } from "@/lib/config/env";
 import * as client from "@/lib/db/schema/client";
 import * as shared from "@/lib/db/schema/shared";
 import {
@@ -146,7 +145,7 @@ export function retryLocalDbOpen(): void {
 // The user saw the emptied notice and chose to go on with an empty database.
 export function acceptEmptiedLocalDb(): void {
   try {
-    localStorage.removeItem(LAST_ROWS_KEY);
+    clearLastRows();
   } catch {}
   retryLocalDbOpen();
 }
@@ -173,7 +172,7 @@ export function resetLocalDbCache() {
 
 async function removeOpfsEntries(): Promise<void> {
   try {
-    localStorage.removeItem(LAST_ROWS_KEY);
+    clearLastRows();
   } catch {}
   const root = await navigator.storage.getDirectory();
   // Collect first: removing while async-iterating a directory skips entries.
@@ -318,6 +317,7 @@ async function openMigratedSql(dbPath: string): Promise<SQLocalDrizzle> {
         );
       }
       await runMigrations(sql);
+      await migrateLegacySqliteFile(sql, dbPath);
       await assertNotSilentlyEmptied(sql, dbPath);
       logChatDebug("db.open.done", {
         storageType: "opfs",
@@ -415,14 +415,29 @@ async function assertNotSilentlyEmptied(
 // A database the storage layer truncated opens as a normal empty one and the
 // orphan check above finds nothing, since the bytes are gone: the loss left no
 // trace anywhere. What this device held at its last open is the only witness.
-const LAST_ROWS_KEY = "unorouter-db-last-rows";
+const LAST_ROWS_KEY = "wanmo-db-last-rows";
+const LEGACY_LAST_ROWS_KEY = "unorouter-db-last-rows";
+
+function readLastRows(): number {
+  return Number(
+    localStorage.getItem(LAST_ROWS_KEY) ??
+      localStorage.getItem(LEGACY_LAST_ROWS_KEY) ??
+      0,
+  );
+}
+
+function clearLastRows(): void {
+  localStorage.removeItem(LAST_ROWS_KEY);
+  localStorage.removeItem(LEGACY_LAST_ROWS_KEY);
+}
+
 function noteRowCount(
   rowCount: number,
   liveBytes: number,
   diagnosis: SahPoolDiagnosis | undefined,
 ): boolean {
   try {
-    const before = Number(localStorage.getItem(LAST_ROWS_KEY) ?? 0);
+    const before = readLastRows();
     if (before > 0 && rowCount === 0) {
       logChatDebug("db.open.emptied", {
         rowsBefore: before,
@@ -439,6 +454,7 @@ function noteRowCount(
       return true;
     }
     localStorage.setItem(LAST_ROWS_KEY, String(rowCount));
+    localStorage.removeItem(LEGACY_LAST_ROWS_KEY);
   } catch {
     // Storage blocked: nothing to compare against.
   }
@@ -500,8 +516,7 @@ async function migrateLegacySqliteFile(
 }
 
 async function openClient(): Promise<LocalClient> {
-  const appName = env.appName.toLowerCase();
-  const dbPath = singleDbPath();
+  const dbPath = await singleDbPath();
   logChatDebug("db.open.start");
   // Take the Web Lock BEFORE any pool access: a second tab's failed install can
   // tear a pool header, after which the FIRST tab opens empty and looks wiped.
@@ -526,7 +541,7 @@ async function openClient(): Promise<LocalClient> {
   try {
     const { recoverPendingImport } =
       await import("@/lib/db/client/data-migrate/reconcile-import");
-    await recoverPendingImport(dbPath, appName);
+    await recoverPendingImport(dbPath);
   } catch (err) {
     logChatDebug("db.open.recover_error", {
       error: String(err).slice(0, 200),
@@ -538,17 +553,6 @@ async function openClient(): Promise<LocalClient> {
   try {
     sql = await openMigratedSql(dbPath);
   } catch (err) {
-    releaseLock(lockKey);
-    throw err;
-  }
-  try {
-    await migrateLegacySqliteFile(sql, dbPath);
-  } catch (err) {
-    logChatDebug("db.migrate.sahpool.failed", {
-      error: String(err).slice(0, 200),
-    });
-    await sql.destroy(true).catch(() => {});
-    terminateSql(sql);
     releaseLock(lockKey);
     throw err;
   }

@@ -61,7 +61,10 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
             {displayKey}
           </span>
           <div className="flex items-center gap-1">
-            <ApiKeyActions copyText={token.apiKey} />
+            <ApiKeyActions
+              copyText={token.apiKey}
+              analyticsSurface="onboarding"
+            />
           </div>
         </div>
       )}

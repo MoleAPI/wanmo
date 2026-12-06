@@ -1,128 +1,95 @@
+import { tintClass } from "@/components/elements/brand/tint";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
-import {
-  CATEGORY_ORDER,
-  type SetupCategory,
-} from "@/components/pages/docs/setup-guides";
-import { APP_VALUES, type TranslationKey } from "@/lib/config/constants";
+import { APP_VALUES } from "@/lib/config/constants";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
+import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
+import { categoryPaths } from "./featured-clients";
+import { QuickConnectCard } from "./quick-connect-card";
 
-type CategoryCard = {
-  category: SetupCategory;
-  titleKey: TranslationKey;
-  descKey: TranslationKey;
-  accent: string;
-  glow: string;
-  border: string;
-  ring: string;
-};
-
-const CATEGORY_CARDS: Record<SetupCategory, Omit<CategoryCard, "category">> = {
-  coding: {
-    titleKey: "DOCS_INDEX.PATH_CODING_TITLE",
-    descKey: "DOCS_INDEX.PATH_CODING_DESC",
-    accent: "text-emerald-700 dark:text-emerald-400",
-    glow: "bg-emerald-600/20",
-    border: "border-emerald-600/20 hover:border-emerald-600/50",
-    ring: "border-emerald-600/30 group-hover:bg-emerald-600 group-hover:border-emerald-600",
-  },
-  roleplay: {
-    titleKey: "DOCS_INDEX.PATH_ROLEPLAY_TITLE",
-    descKey: "DOCS_INDEX.PATH_ROLEPLAY_DESC",
-    accent: "text-rose-700 dark:text-rose-400",
-    glow: "bg-rose-600/20",
-    border: "border-rose-600/20 hover:border-rose-600/50",
-    ring: "border-rose-600/30 group-hover:bg-rose-600 group-hover:border-rose-600",
-  },
-  general: {
-    titleKey: "DOCS_INDEX.PATH_GENERAL_TITLE",
-    descKey: "DOCS_INDEX.PATH_GENERAL_DESC",
-    accent: "text-blue-700 dark:text-blue-400",
-    glow: "bg-blue-600/20",
-    border: "border-blue-600/20 hover:border-blue-600/50",
-    ring: "border-blue-600/30 group-hover:bg-blue-600 group-hover:border-blue-600",
-  },
-  cli: {
-    titleKey: "DOCS_INDEX.PATH_CLI_TITLE",
-    descKey: "DOCS_INDEX.PATH_CLI_DESC",
-    accent: "text-orange-700 dark:text-orange-400",
-    glow: "bg-orange-600/20",
-    border: "border-orange-600/20 hover:border-orange-600/50",
-    ring: "border-orange-600/30 group-hover:bg-orange-600 group-hover:border-orange-600",
-  },
-};
-
-const CATEGORY_ICON: Record<SetupCategory, string> = {
-  coding: "code",
-  roleplay: "drama",
-  general: "message-circle",
-  cli: "terminal",
-};
-
-export async function IntegrationBanner() {
+/**
+ * Spec v2.4 §6: a short heading, the four client category paths, each in its
+ * own colour (icon tile, hairline and top bar from the `--wm-cat-*` tokens),
+ * and Quick Connect (the one prompt you paste into your agent) directly under
+ * them. The per-client icons live in the hero band, so no icon wall here.
+ */
+export async function IntegrationBanner({
+  pricing = false,
+}: { pricing?: boolean } = {}) {
   const t = await getTranslations();
+  const paths = categoryPaths();
+  // The prompt's llms.txt link follows the host being served (v2.5 item 4).
+  const siteOrigin = await getRequestSiteOrigin();
 
   return (
-    <section className="border-border/50 relative border-t border-b py-12">
-      <div className="mx-auto max-w-360 px-6">
-        <div className="mb-8 text-center">
-          <span className="text-muted-foreground font-mono text-[10px] tracking-[0.3em] uppercase">
-            {t("DOCS_INDEX.PATHS_TITLE")}
-          </span>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
-            {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}
-          </h2>
-          <p className="text-muted-foreground mx-auto mt-2 max-w-2xl text-sm">
-            {t("HOME.INTEGRATION.PICK_DESC", APP_VALUES)}
-          </p>
+    <section
+      className={cn(
+        "relative z-10 py-16",
+        pricing ? "pricing-scope pricing-integrations" : "lg:py-24",
+      )}
+    >
+      <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
+              {t("HOME.INTEGRATION.PICK_TITLE", APP_VALUES)}
+            </h2>
+            <p className="text-base text-(--wm-text-secondary) md:text-lg">
+              {t("HOME.INTEGRATION.PICK_DESC", APP_VALUES)}
+            </p>
+          </div>
+          <Link
+            href="/docs/integrations"
+            className="matrix-link inline-flex shrink-0 items-center gap-1.5 text-sm font-medium"
+          >
+            <span>{t("HOME.CLIENTS.VIEW_ALL")}</span>
+            <Icon name="arrow-right" className="h-3.5 w-3.5 rtl:rotate-180" />
+          </Link>
         </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {CATEGORY_ORDER.map((category) => {
-            const card = CATEGORY_CARDS[category];
-            return (
-              <Link
-                key={category}
-                href={{
-                  pathname: "/docs/integrations",
-                  hash: `category-${category}`,
-                }}
-                className={`group flex flex-col gap-3 rounded-lg border px-6 py-5 ${card.border} bg-card/40 backdrop-blur-sm transition-all duration-300`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="relative shrink-0">
-                    <div
-                      className={`absolute inset-0 ${card.glow} rounded-full blur-xl`}
-                    />
-                    <Icon
-                      name={CATEGORY_ICON[category]}
-                      className={`relative h-7 w-7 ${card.accent}`}
-                    />
-                  </div>
-                  <h3
-                    className={`text-base leading-tight font-bold tracking-tight md:text-lg ${card.accent}`}
-                  >
-                    {t(card.titleKey, APP_VALUES)}
-                  </h3>
-                </div>
-                <p className="text-muted-foreground font-mono text-sm leading-relaxed">
-                  {t(card.descKey, APP_VALUES)}
-                </p>
-                <div className="mt-auto flex items-center gap-2 pt-2">
-                  <span className="text-foreground/70 group-hover:text-foreground font-mono text-sm transition-colors">
-                    {t("HOME.INTEGRATION.VIEW_GUIDE")}
-                  </span>
-                  <div
-                    className={`flex h-7 w-7 items-center justify-center rounded-full border ${card.ring} transition-all`}
-                  >
-                    <Icon
-                      name="arrow-right"
-                      className={`h-3.5 w-3.5 ${card.accent} transition-colors group-hover:text-white`}
-                    />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+          {paths.map((path) => (
+            <Link
+              key={path.category}
+              href={{
+                pathname: "/docs/integrations",
+                hash: `category-${path.category}`,
+              }}
+              data-category={path.category}
+              className={cn(
+                tintClass(path.tint),
+                "wm-glow wm-bar wm-cat-card bg-card group flex flex-col gap-3 rounded-(--radius) border p-5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent) motion-reduce:hover:translate-y-0",
+              )}
+            >
+              <div className="flex items-center gap-3">
+                <span className="wm-pill flex size-10 shrink-0 items-center justify-center rounded-(--radius)">
+                  <Icon name={path.icon} className="size-5 text-(--wm-tint)" />
+                </span>
+                <h3 className="font-display text-foreground text-base leading-tight font-semibold">
+                  {t(path.titleKey, APP_VALUES)}
+                </h3>
+              </div>
+              <p className="text-sm text-(--wm-text-secondary)">
+                {t(path.descKey, APP_VALUES)}
+              </p>
+              <div className="mt-auto flex items-center gap-1.5 pt-1 text-sm">
+                <span className="font-medium text-(--wm-tint)">
+                  {t("HOME.INTEGRATION.VIEW_GUIDE")}
+                </span>
+                <Icon
+                  name="arrow-right"
+                  className="h-3.5 w-3.5 text-(--wm-tint) transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                />
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Quick Connect sits right under the paths (spec v2.4 §6), which
+            leaves the hero's right column to the live card and receipt. */}
+        <div className="mt-6">
+          <QuickConnectCard siteOrigin={siteOrigin} />
         </div>
       </div>
     </section>

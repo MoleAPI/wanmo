@@ -127,15 +127,17 @@ export function TesterShell(props: { children: ReactNode }) {
               <Icon name="brand-github" className="size-4" />
               {t("MODEL_TESTER.TRUST.GITHUB")}
             </a>
-            <a
-              href={TESTER_LINKS.discord}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground hover:text-muted-foreground inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
-            >
-              <Icon name="brand-discord" className="size-4" />
-              {t("MODEL_TESTER.TRUST.DISCORD")}
-            </a>
+            {TESTER_LINKS.discord && (
+              <a
+                href={TESTER_LINKS.discord}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-muted-foreground inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+              >
+                <Icon name="brand-discord" className="size-4" />
+                {t("MODEL_TESTER.TRUST.DISCORD")}
+              </a>
+            )}
           </div>
         </div>
       </div>

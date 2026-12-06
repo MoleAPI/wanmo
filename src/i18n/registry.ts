@@ -1,3 +1,4 @@
+import { ECOSYSTEM_DOCS } from "@/components/pages/docs/doc-registry";
 import { CHAT_DOCS } from "@/components/pages/docs/chat/chat-docs";
 import { PLATFORM_DOCS } from "@/components/pages/docs/platform/platform-docs";
 import { SETUP_GUIDES } from "@/components/pages/docs/setup-guides";
@@ -20,9 +21,7 @@ const GUIDE_DATES: Record<string, string> = {
   "janitor-ai": "2026-04-23",
   risuai: "2026-04-23",
   chub: "2026-04-23",
-  nevika: "2026-08-01",
   hermes: "2026-05-29",
-  mcp: "2026-07-10",
   librechat: "2026-07-05",
   "open-webui": "2026-07-05",
   lobechat: "2026-07-05",
@@ -43,11 +42,16 @@ const GUIDE_DATES: Record<string, string> = {
   cursor: "2026-11-13",
   "github-copilot": "2026-11-13",
   n8n: "2026-11-13",
-  dify: "2026-11-13",
   jan: "2026-11-13",
   msty: "2026-11-13",
   "obsidian-copilot": "2026-11-13",
   agnai: "2026-11-13",
+  dsh: "2026-11-29",
+  "dsh-desktop": "2026-11-29",
+  workbuddy: "2026-11-29",
+  amp: "2026-11-29",
+  goose: "2026-11-29",
+  pi: "2026-11-29",
 };
 
 function guideDate(slug: string): string {
@@ -57,8 +61,23 @@ function guideDate(slug: string): string {
 }
 
 const GUIDE_UPDATED: Record<string, string> = {
-  "janitor-ai": "2026-11-07",
+  "janitor-ai": "2026-11-29",
+  "claude-code": "2026-11-29",
+  codex: "2026-11-29",
+  "gemini-cli": "2026-11-29",
+  sillytavern: "2026-11-29",
+  chatbox: "2026-11-29",
+  opencode: "2026-11-29",
+  "roo-code": "2026-11-29",
 };
+
+const PRIORITY_GUIDES = new Set([
+  "claude-code",
+  "codex",
+  "cursor",
+  "cline",
+  "opencode",
+]);
 
 const GUIDE_ENTRIES = SETUP_GUIDES.map((guide): DocEntry => ({
   slug: `docs/integrations/${guide.slug}`,
@@ -66,8 +85,12 @@ const GUIDE_ENTRIES = SETUP_GUIDES.map((guide): DocEntry => ({
   i18nPrefix: guide.i18nPrefix,
   date: guideDate(guide.slug),
   updated: GUIDE_UPDATED[guide.slug],
-  // The Janitor guide is the page that ranks outside brand searches.
-  priority: guide.slug === "janitor-ai" ? 0.9 : 0.7,
+  priority:
+    guide.slug === "janitor-ai"
+      ? 0.6
+      : PRIORITY_GUIDES.has(guide.slug)
+        ? 0.9
+        : 0.7,
   changeFrequency: "weekly",
 }));
 
@@ -136,6 +159,14 @@ export const DOCS_REGISTRY: readonly DocEntry[] = [
     priority: 0.8,
     changeFrequency: "weekly",
   },
+  ...ECOSYSTEM_DOCS.map((doc): DocEntry => ({
+    slug: `docs/${doc.slug}`,
+    path: doc.href,
+    i18nPrefix: doc.i18nPrefix,
+    date: "2026-12-01",
+    priority: 0.7,
+    changeFrequency: "weekly",
+  })),
   ...GUIDE_ENTRIES,
   ...CHAT_DOC_ENTRIES,
   ...PLATFORM_DOC_ENTRIES,
@@ -153,7 +184,65 @@ export const LEGAL_REGISTRY = [
   updated?: string;
 }[];
 
+// Search guides ship in English and Simplified Chinese first. Add a locale
+// here only once its translation is real (it is then indexed and hreflang'd).
+const GUIDE_LOCALES = ["en", "zh-CN"] as const;
+
 export const BLOG_REGISTRY = [
+  {
+    slug: "codex-key-alternatives",
+    date: "2026-11-29",
+    tags: ["guide", "product"],
+    i18nKey: "BLOG.POSTS.CODEX_KEY_ALTERNATIVES",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    category: "product",
+    wordCount: 640,
+    locales: GUIDE_LOCALES,
+    schema: "TechArticle",
+    headings: [
+      { id: "choose", i18nLeaf: "H_CHOOSE", level: 2 },
+      { id: "verify", i18nLeaf: "H_VERIFY", level: 2 },
+      { id: "bill", i18nLeaf: "H_BILL", level: 2 },
+      { id: "safety", i18nLeaf: "H_SAFETY", level: 2 },
+    ],
+  },
+  {
+    slug: "dsh-api-cost",
+    date: "2026-11-29",
+    tags: ["guide", "product"],
+    i18nKey: "BLOG.POSTS.DSH_API_COST",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    category: "product",
+    wordCount: 620,
+    locales: GUIDE_LOCALES,
+    schema: "TechArticle",
+    headings: [
+      { id: "need", i18nLeaf: "H_NEED", level: 2 },
+      { id: "free", i18nLeaf: "H_FREE", level: 2 },
+      { id: "paid", i18nLeaf: "H_PAID", level: 2 },
+      { id: "verify", i18nLeaf: "H_VERIFY", level: 2 },
+    ],
+  },
+  {
+    slug: "claude-native-gateway",
+    date: "2026-11-29",
+    tags: ["guide", "engineering"],
+    i18nKey: "BLOG.POSTS.CLAUDE_NATIVE_GATEWAY",
+    priority: 0.8,
+    changeFrequency: "monthly",
+    category: "engineering",
+    wordCount: 550,
+    locales: GUIDE_LOCALES,
+    schema: "TechArticle",
+    headings: [
+      { id: "what", i18nLeaf: "H_WHAT", level: 2 },
+      { id: "how", i18nLeaf: "H_HOW", level: 2 },
+      { id: "read", i18nLeaf: "H_READ", level: 2 },
+      { id: "pay", i18nLeaf: "H_PAY", level: 2 },
+    ],
+  },
   {
     slug: "custom-provider-images-videos",
     date: "2026-11-24",
@@ -220,21 +309,6 @@ export const BLOG_REGISTRY = [
       { id: "call", i18nLeaf: "H_CALL", level: 2 },
       { id: "limits", i18nLeaf: "H_LIMITS", level: 2 },
       { id: "use", i18nLeaf: "H_USE", level: 2 },
-    ],
-  },
-  {
-    slug: "qronos-joins-partners",
-    date: "2026-10-23",
-    tags: ["announcement", "community"],
-    i18nKey: "BLOG.POSTS.QRONOS_JOINS_PARTNERS",
-    priority: 0.7,
-    changeFrequency: "monthly",
-    category: "update",
-    wordCount: 260,
-    headings: [
-      { id: "who-qronos-is", i18nLeaf: "H_WHO", level: 2 },
-      { id: "our-partner-program", i18nLeaf: "H_PARTNERS", level: 2 },
-      { id: "how-to-apply", i18nLeaf: "H_APPLY", level: 2 },
     ],
   },
   {
@@ -441,21 +515,6 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "how-to-connect-unorouter-to-nevika",
-    date: "2026-08-01",
-    tags: ["product"],
-    i18nKey: "BLOG.POSTS.HOW_TO_CONNECT_UNOROUTER_TO_NEVIKA",
-    priority: 0.7,
-    changeFrequency: "monthly",
-    category: "product",
-    wordCount: 230,
-    headings: [
-      { id: "steps", i18nLeaf: "H_STEPS", level: 2 },
-      { id: "picking-a-model", i18nLeaf: "H_PICKING_A_MODEL", level: 2 },
-      { id: "troubleshooting", i18nLeaf: "H_TROUBLESHOOTING", level: 2 },
-    ],
-  },
-  {
     slug: "how-to-connect-any-llm-to-sillytavern",
     date: "2026-07-01",
     tags: ["product"],
@@ -490,10 +549,10 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-nano-gpt",
+    slug: "wanmo-vs-nano-gpt",
     date: "2026-06-23",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_NANO_GPT",
+    i18nKey: "BLOG.POSTS.WANMO_VS_NANO_GPT",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -507,11 +566,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-portkey",
+    slug: "wanmo-vs-portkey",
     date: "2026-06-21",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_PORTKEY",
+    i18nKey: "BLOG.POSTS.WANMO_VS_PORTKEY",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -525,10 +584,10 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-megallm",
+    slug: "wanmo-vs-megallm",
     date: "2026-06-20",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_MEGALLM",
+    i18nKey: "BLOG.POSTS.WANMO_VS_MEGALLM",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -542,11 +601,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-risuai",
+    slug: "wanmo-vs-risuai",
     date: "2026-06-19",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_RISUAI",
+    i18nKey: "BLOG.POSTS.WANMO_VS_RISUAI",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -560,10 +619,10 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-litellm",
+    slug: "wanmo-vs-litellm",
     date: "2026-06-17",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_LITELLM",
+    i18nKey: "BLOG.POSTS.WANMO_VS_LITELLM",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -577,28 +636,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "featured-on",
-    date: "2026-06-12",
-    updated: "2026-07-09",
-    tags: ["announcement", "product"],
-    i18nKey: "BLOG.POSTS.FEATURED_ON",
-    priority: 0.7,
-    changeFrequency: "monthly",
-    category: "product",
-    wordCount: 320,
-    headings: [
-      { id: "directories", i18nLeaf: "H_DIRECTORIES", level: 2 },
-      { id: "why", i18nLeaf: "H_WHY", level: 2 },
-      { id: "verify", i18nLeaf: "H_VERIFY", level: 2 },
-      { id: "try", i18nLeaf: "H_TRY", level: 2 },
-    ],
-  },
-  {
-    slug: "unorouter-vs-openrouter",
+    slug: "wanmo-vs-openrouter",
     date: "2026-06-10",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_OPENROUTER",
+    i18nKey: "BLOG.POSTS.WANMO_VS_OPENROUTER",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -646,24 +688,6 @@ export const BLOG_REGISTRY = [
       { id: "authentic", i18nLeaf: "H_AUTHENTIC", level: 2 },
       { id: "harness", i18nLeaf: "H_HARNESS", level: 2 },
       { id: "next", i18nLeaf: "H_NEXT", level: 2 },
-    ],
-  },
-  {
-    slug: "agent-ready",
-    date: "2026-04-25",
-    tags: ["engineering", "announcement"],
-    i18nKey: "BLOG.POSTS.AGENT_READY",
-    priority: 0.7,
-    changeFrequency: "monthly",
-    category: "engineering",
-    wordCount: 490,
-    heroImage: "/images/agent-ready-score.png",
-    headings: [
-      { id: "score", i18nLeaf: "H_SCORE", level: 2 },
-      { id: "what", i18nLeaf: "H_WHAT", level: 2 },
-      { id: "categories", i18nLeaf: "H_CATEGORIES", level: 2 },
-      { id: "stubs", i18nLeaf: "H_STUBS", level: 2 },
-      { id: "try", i18nLeaf: "H_TRY", level: 2 },
     ],
   },
   {
@@ -724,11 +748,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-janitorai",
+    slug: "wanmo-vs-janitorai",
     date: "2026-07-07",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_JANITORAI",
+    i18nKey: "BLOG.POSTS.WANMO_VS_JANITORAI",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -742,11 +766,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-character-ai",
+    slug: "wanmo-vs-character-ai",
     date: "2026-07-09",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_CHARACTER_AI",
+    i18nKey: "BLOG.POSTS.WANMO_VS_CHARACTER_AI",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -760,11 +784,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-sillytavern",
+    slug: "wanmo-vs-sillytavern",
     date: "2026-07-11",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_SILLYTAVERN",
+    i18nKey: "BLOG.POSTS.WANMO_VS_SILLYTAVERN",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -778,11 +802,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-chub",
+    slug: "wanmo-vs-chub",
     date: "2026-07-14",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_CHUB",
+    i18nKey: "BLOG.POSTS.WANMO_VS_CHUB",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -796,11 +820,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-marinara",
+    slug: "wanmo-vs-marinara",
     date: "2026-07-16",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_MARINARA",
+    i18nKey: "BLOG.POSTS.WANMO_VS_MARINARA",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -814,11 +838,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-lumiverse",
+    slug: "wanmo-vs-lumiverse",
     date: "2026-07-18",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_LUMIVERSE",
+    i18nKey: "BLOG.POSTS.WANMO_VS_LUMIVERSE",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -832,11 +856,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-librechat",
+    slug: "wanmo-vs-librechat",
     date: "2026-07-21",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_LIBRECHAT",
+    i18nKey: "BLOG.POSTS.WANMO_VS_LIBRECHAT",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -850,11 +874,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-open-webui",
+    slug: "wanmo-vs-open-webui",
     date: "2026-07-23",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_OPEN_WEBUI",
+    i18nKey: "BLOG.POSTS.WANMO_VS_OPEN_WEBUI",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -868,11 +892,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-agnai",
+    slug: "wanmo-vs-agnai",
     date: "2026-07-25",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_AGNAI",
+    i18nKey: "BLOG.POSTS.WANMO_VS_AGNAI",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -886,11 +910,11 @@ export const BLOG_REGISTRY = [
     ],
   },
   {
-    slug: "unorouter-vs-spicychat",
+    slug: "wanmo-vs-spicychat",
     date: "2026-07-28",
     updated: "2026-07-15",
     tags: ["comparison", "product"],
-    i18nKey: "BLOG.POSTS.UNOROUTER_VS_SPICYCHAT",
+    i18nKey: "BLOG.POSTS.WANMO_VS_SPICYCHAT",
     priority: 0.7,
     changeFrequency: "monthly",
     category: "product",
@@ -907,15 +931,48 @@ export const BLOG_REGISTRY = [
 
 export type BlogSlug = (typeof BLOG_REGISTRY)[number]["slug"];
 
+// Marketing pages outside docs, blog and legal that still publish a date
+// (sitemap lastmod, WebPage JSON-LD). Bump `updated` on real copy edits only.
+export const PAGE_REGISTRY = [
+  { slug: "page/enterprise", date: "2026-11-30" },
+  // Alternative pages: `updated` moves with real copy or evidence edits,
+  // never with a price refresh.
+  { slug: "page/alternatives/openrouter-alternative", date: "2026-11-30" },
+  { slug: "page/alternatives/fal-ai-alternative", date: "2026-11-30" },
+  { slug: "page/alternatives/replicate-alternative", date: "2026-11-30" },
+  // Multimodal landing pages. `updated` moves with copy or demo manifest
+  // edits, never with a catalog price change.
+  { slug: "page/ai-image", date: "2026-11-30" },
+  { slug: "page/ai-video", date: "2026-11-30" },
+  // Skill Hub. One date for the list and every detail page: `updated` moves
+  // when the registry (src/lib/ecosystem/skills-registry.ts) is re-verified.
+  { slug: "page/skills", date: "2026-11-30" },
+  // MCP hub, the official server page and every third-party detail page.
+  // `updated` moves when src/lib/ecosystem/mcp-registry.ts is re-verified
+  // or the official server changes stage (Preview to live).
+  { slug: "page/mcp", date: "2026-11-30" },
+] as const satisfies readonly {
+  slug: `page/${string}`;
+  date: string;
+  updated?: string;
+}[];
+
 export type SeoTimestampSlug =
   | (typeof DOCS_REGISTRY)[number]["slug"]
   | `blog/${BlogSlug}`
-  | (typeof LEGAL_REGISTRY)[number]["slug"];
+  | (typeof LEGAL_REGISTRY)[number]["slug"]
+  | (typeof PAGE_REGISTRY)[number]["slug"];
 
 export const SECTION_PRIORITIES = {
   "/": { priority: 1.0, changeFrequency: "daily" },
   "/models": { priority: 0.8, changeFrequency: "daily" },
   "/pricing": { priority: 0.8, changeFrequency: "daily" },
+  "/enterprise": { priority: 0.8, changeFrequency: "weekly" },
+  "/ai-image": { priority: 0.8, changeFrequency: "weekly" },
+  "/ai-video": { priority: 0.8, changeFrequency: "weekly" },
+  "/skills": { priority: 0.8, changeFrequency: "weekly" },
+  "/mcp": { priority: 0.8, changeFrequency: "weekly" },
+  "/mcp/wanmo": { priority: 0.8, changeFrequency: "weekly" },
   "/blog": { priority: 0.8, changeFrequency: "weekly" },
 } as const satisfies SectionPriorities;
 
@@ -923,3 +980,12 @@ export const DEFAULT_PRIORITY: PriorityEntry = {
   priority: 0.5,
   changeFrequency: "weekly",
 };
+
+export const SITEMAP_NAMES = [
+  "static",
+  "models",
+  "compare",
+  "docs",
+  "blog",
+  "coming-soon",
+] as const;

@@ -28,14 +28,14 @@ export function ConversationItemEditor(props: {
       />
       <button
         type="button"
-        className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-md"
+        className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-none"
         onClick={() => props.onSave(editValue.trim())}
       >
         <Icon name="check" className="size-3.5" />
       </button>
       <button
         type="button"
-        className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-md"
+        className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-none"
         onClick={props.onCancel}
       >
         <Icon name="x" className="size-3.5" />

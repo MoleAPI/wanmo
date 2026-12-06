@@ -72,6 +72,9 @@ export async function ModelsAndPricingContent() {
         <p>{k("P_PRICING_1")}</p>
         <p>{kLink("P_PRICING_2", "/pricing")}</p>
       </DocSection>
+      <DocSection id="plans" title={k("H_PLANS")}>
+        <p>{k("P_PLANS")}</p>
+      </DocSection>
       <DocSection id="prompt-cache" title={k("H_PROMPT_CACHE")}>
         <p>{k("P_PROMPT_CACHE_1")}</p>
         <p>{k("P_PROMPT_CACHE_2")}</p>

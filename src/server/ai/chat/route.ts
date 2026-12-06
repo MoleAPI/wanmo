@@ -44,6 +44,13 @@ import { abortStream, tailStream } from "./stream-buffer";
 import { mirrorTail, publishAbort } from "./stream-mirror";
 import { resolveWebSearch } from "./web-search.service";
 import { fetchPage } from "./tools/fetch-page.service";
+import {
+  mcpProxy,
+  mcpProxyBody,
+  mcpRequestError,
+} from "./tools/mcp-proxy.service";
+
+const mcpLimit = rateLimit("chat-mcp-user", 30);
 
 const customForwardLimit = rateLimit("chat-custom-forward", 120);
 
@@ -71,6 +78,10 @@ async function capRequestBody(request: Request) {
 }
 
 export const chatRoute = new Elysia({ prefix: "/chat" })
+  .onError(
+    ({ code, request }): undefined =>
+      mcpRequestError(code, new URL(request.url).pathname) as never,
+  )
   .onRequest(({ request }) => capRequestBody(request))
 
   // Open to guests by design; the caller's own Authorization is what stops this
@@ -268,6 +279,16 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
   )
 
   .post(
+    "/tools/mcp-proxy",
+    async ({ body, userId, request }) => {
+      requireMember(userId);
+      const limited = await mcpLimit({ request, key: String(userId) });
+      return limited ?? mcpProxy(userId, body);
+    },
+    { body: mcpProxyBody },
+  )
+
+  .post(
     "/trigger-op/llm",
     async ({ body, cookie, apiKey, userId }) => {
       requireMember(userId);
@@ -315,6 +336,8 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
         body.model,
         body.prompt,
         body.group,
+        body.image,
+        { size: body.size, duration: body.duration },
       );
       return { success: true, data };
     },

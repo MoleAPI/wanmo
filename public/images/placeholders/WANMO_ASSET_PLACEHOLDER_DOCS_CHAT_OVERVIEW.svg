@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2550 1280" width="2550" height="1280" role="img" aria-label="WANMO_ASSET_PLACEHOLDER_DOCS_CHAT_OVERVIEW">
+  <!-- product screenshot: stand-in until the Wanmo artwork exists. Replacement steps are in BRAND-ASSET-CHECKLIST.md. -->
+  <defs>
+    <pattern id="hatch" width="102.4" height="102.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="51.2" height="102.4" fill="#273449"/>
+    </pattern>
+  </defs>
+  <rect width="2550" height="1280" fill="#1f2937"/>
+  <rect width="2550" height="1280" fill="url(#hatch)"/>
+  <rect x="25.6" y="25.6" width="2498.8" height="1228.8" fill="none" stroke="#f59e0b" stroke-width="10.2" stroke-dasharray="51.2 32.0"/>
+  <rect x="102.0" y="425.7" width="2346.0" height="428.6" rx="44.6" fill="#111827"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="1275.0" y="617.7" font-size="89.3" font-weight="700" fill="#fbbf24">WANMO_ASSET_PLACEHOLDER_DOCS_CHAT_OVERVIEW</text>
+    <text x="1275.0" y="756.1" font-size="64.3" fill="#e5e7eb">product screenshot · 2550 × 1280</text>
+  </g>
+</svg>

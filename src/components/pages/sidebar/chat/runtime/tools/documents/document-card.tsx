@@ -43,7 +43,7 @@ export function DocumentFileCard(props: { result: unknown }) {
   };
 
   return (
-    <div className="mt-2 flex items-center gap-3 rounded-lg border px-3 py-2">
+    <div className="mt-2 flex items-center gap-3 rounded-none border px-3 py-2">
       <Icon
         name="file-text"
         className="text-muted-foreground size-5 shrink-0"

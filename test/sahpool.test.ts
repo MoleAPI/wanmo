@@ -170,11 +170,12 @@ describe.skipIf(!chrome && !process.env.CI)("sahpool data loss", () => {
     await new Promise((resolve) => (cdp.onopen = resolve));
   }, 30_000);
 
-  afterAll(() => {
+  afterAll(async () => {
     cdp?.close();
     browser?.kill();
     server?.stop(true);
-    if (profile) rmSync(profile, { recursive: true, force: true });
+    await browser?.exited;
+    if (profile) rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
   });
 
   test("a torn header (flags zeroed) keeps the database", async () => {

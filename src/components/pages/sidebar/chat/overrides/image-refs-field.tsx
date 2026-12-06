@@ -113,7 +113,7 @@ function RefThumb(props: { mediaId: string; onRemove: () => void }) {
       <img
         src={src}
         alt=""
-        className="size-14 rounded-md border object-cover"
+        className="size-14 rounded-none border object-cover"
       />
       <Button
         type="button"

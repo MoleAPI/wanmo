@@ -1,3 +1,4 @@
+import { studioVideoRoute } from "./studio-video";
 import { GUEST_USER_ID } from "@/lib/config/constants";
 import { catalogSearchQuery, imageSubmitBody } from "@/lib/validation/image";
 import { assertGuestOwnPurposeAccess } from "@/server/auth/guest-consent.service";
@@ -52,6 +53,7 @@ export const imageRoute = new Elysia({ prefix: "/image" })
     },
     { body: imageSubmitBody },
   )
+  .use(studioVideoRoute)
   .get(
     "/catalog/loras",
     async ({ query }) => ({

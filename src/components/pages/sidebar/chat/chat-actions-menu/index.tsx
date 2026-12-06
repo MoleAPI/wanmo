@@ -21,6 +21,7 @@ import { Link } from "@/i18n/navigation";
 import {
   conversationSettingsOpenAtom,
   focusMemoryFieldAtom,
+  localDataOpenAtom,
 } from "@/store/chat-store";
 import { useAuiState } from "@assistant-ui/react";
 import { useAtom, useSetAtom } from "jotai";
@@ -32,10 +33,10 @@ import { RpNavItems } from "./rp-nav-items";
 import { RequestLogListSheet } from "../request-log/request-log-list-sheet";
 import { ToolsSubmenu } from "./tools-submenu";
 
-const ConversationOverridesDrawer = dynamic(
+const ConnectAgentSheet = dynamic(
   () =>
-    import("@/components/pages/sidebar/chat/overrides").then(
-      (m) => m.ConversationOverridesDrawer,
+    import("@/components/pages/sidebar/chat/agent/connect-agent-sheet").then(
+      (m) => m.ConnectAgentSheet,
     ),
   { ssr: false },
 );
@@ -52,24 +53,37 @@ export function ChatActionsMenu() {
   const convId = useAuiState((s) => s.threadListItem?.remoteId) ?? null;
   const [themeOpen, setThemeOpen] = useState(false);
   const [logsOpen, setLogsOpen] = useState(false);
+  const [connectOpen, setConnectOpen] = useState(false);
   const [consentsOpen, setConsentsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useAtom(conversationSettingsOpenAtom);
+  const setDataOpen = useSetAtom(localDataOpenAtom);
   const setFocusMemory = useSetAtom(focusMemoryFieldAtom);
 
   return (
     <>
+      <Button
+        variant={settingsOpen ? "secondary" : "ghost"}
+        size="sm"
+        aria-label={t("CHAT.STUDIO.SETTINGS")}
+        aria-pressed={settingsOpen}
+        onClick={() => setSettingsOpen(!settingsOpen)}
+      >
+        <Icon name="settings-2" className="size-4" />
+        <span className="hidden lg:inline">{t("CHAT.STUDIO.SETTINGS")}</span>
+      </Button>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
             <Button
               variant="ghost"
-              size="icon-sm"
-              aria-label={t("CHAT.MORE.OPEN")}
-              title={t("CHAT.MORE.OPEN")}
+              size="sm"
+              className="max-w-40 gap-1.5 px-2"
+              title={t("COMMON.OPEN_MENU")}
             />
           }
         >
-          <Icon name="ellipsis-vertical" className="size-4" />
+          <Icon name="ellipsis" className="size-5 shrink-0" />
+          <span className="sr-only">{t("COMMON.OPEN_MENU")}</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
@@ -77,7 +91,7 @@ export function ChatActionsMenu() {
         >
           <DropdownMenuItem onClick={() => setSettingsOpen(true)}>
             <Icon name="settings-2" className="size-4" />
-            {t("CHAT.OVERRIDES.OPEN")}
+            {t("CHAT.STUDIO.DEFAULT_SETTINGS")}
           </DropdownMenuItem>
           {convId && (
             <DropdownMenuItem
@@ -91,12 +105,17 @@ export function ChatActionsMenu() {
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => setDataOpen(true)}>
+            <Icon name="database" className="size-4" />
+            {t("CHAT.DATA.TITLE")}
+          </DropdownMenuItem>
           <RpNavItems />
           <DropdownMenuSeparator />
           <AppearanceSubmenu onOpenCustomizer={() => setThemeOpen(true)} />
           <ToolsSubmenu
             convId={convId}
             onOpenRequestLogs={() => setLogsOpen(true)}
+            onOpenConnectAgent={() => setConnectOpen(true)}
           />
           <DropdownMenuSeparator />
           {/* Guests have no settings page, so revoking lives here too. */}
@@ -106,15 +125,11 @@ export function ChatActionsMenu() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      {settingsOpen && (
-        <ConversationOverridesDrawer
-          convId={convId}
-          open={settingsOpen}
-          onOpenChange={setSettingsOpen}
-        />
-      )}
       {themeOpen && (
         <ThemeCustomizerSheet open={themeOpen} onOpenChange={setThemeOpen} />
+      )}
+      {connectOpen && (
+        <ConnectAgentSheet open={connectOpen} onOpenChange={setConnectOpen} />
       )}
       <Dialog open={consentsOpen} onOpenChange={setConsentsOpen}>
         <DialogContent>

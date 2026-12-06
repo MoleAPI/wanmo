@@ -17,13 +17,13 @@ import { copyToClipboardAsync } from "@/lib/utils/base";
 import { useAui } from "@assistant-ui/react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { DatabaseSubmenu } from "./database-submenu";
 import { ImportExportSubmenu } from "./import-export-submenu";
 import { readActiveBranchTranscript } from "@/lib/db/client/data/chat/chat";
 
 type Props = {
   convId: string | null;
   onOpenRequestLogs: () => void;
+  onOpenConnectAgent: () => void;
 };
 
 export function ToolsSubmenu(props: Props) {
@@ -80,6 +80,11 @@ export function ToolsSubmenu(props: Props) {
         {t("CHAT.MORE.TOOLS")}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
+        <DropdownMenuItem onClick={props.onOpenConnectAgent}>
+          <Icon name="bot" className="size-4" />
+          {t("CHAT.CONNECT.TITLE")}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={!hasConv || duplicateMut.isPending}
           onClick={handleDuplicate}
@@ -96,7 +101,6 @@ export function ToolsSubmenu(props: Props) {
           {t("CHAT.REQUEST_LOG.LIST_TITLE")}
         </DropdownMenuItem>
         <ImportExportSubmenu convId={props.convId} />
-        <DatabaseSubmenu />
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"
