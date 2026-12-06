@@ -485,7 +485,9 @@
       "STREAMING": "Streaming",
       "NATIVE_JSON": "Natywny JSON",
       "SYSTEM_MSG": "Wiad. systemowa",
-      "IMAGE_INPUTS": "{count} obr. we"
+      "IMAGE_INPUTS": "{count} obr. we",
+      "VIDEO_IN": "Wejście wideo",
+      "VIDEO_OUT": "Wyjście wideo"
     },
     "PERF": {
       "LATENCY": "Opóźn.",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "Popularne modele w tym tygodniu"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API: {fixed, select, yes {cena za zapytanie} other {cena za token}}, zgodne z OpenAI | {appName}",
+    "META_TITLE": "{name}: {fixed, select, yes {cena za zapytanie} other {cena za token}}, zgodne z OpenAI | {appName}",
     "META_DESC": "API {name} od {vendor}: {input} za 1M tokenów wejścia, {output} za 1M tokenów wyjścia, bez darmowego planu. Działa z każdym SDK OpenAI przez jeden klucz {appName}.",
     "META_KEYWORDS": "API {name}, cennik {name}, okno kontekstu {name}, API {vendor}, {appName}",
     "INPUT_PRICE": "Cena wejścia",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "Poproś o ten model na Discordzie",
     "AVAILABLE_ENDPOINTS": "Dostępne punkty końcowe",
     "VIEW_DOCS": "Zobacz dokumentację",
-    "RELEASE_DATE": "Wydano",
+    "RELEASE_DATE": "Wydanie modelu",
     "KNOWLEDGE_CUTOFF": "Granica wiedzy",
     "LAST_UPDATED": "Zaktualizowano",
     "SHOW_MORE": "Pokaż więcej",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "Offline",
     "PRICE_LOW_SEEN": "Najtaniej {day}",
     "PRICE_LOW_CHART": "Najniższa cena wejścia",
-    "META_TITLE_FREE": "{name} API: darmowy plan, {fixed, select, yes {cena za zapytanie} other {cena za token}}, zgodne z OpenAI | {appName}",
+    "META_TITLE_FREE": "{name}: darmowy plan, {fixed, select, yes {cena za zapytanie} other {cena za token}}, zgodne z OpenAI | {appName}",
     "META_DESC_FREE": "API {name} od {vendor} z darmowym planem; płatne użycie kosztuje {input} za 1M tokenów wejścia i {output} za 1M tokenów wyjścia. Działa z każdym SDK OpenAI przez jeden klucz {appName}.",
     "META_KEYWORDS_FREE": "darmowe API {name}, {name} za darmo, darmowe API {vendor}, API {name}, darmowe API AI, {appName}",
     "COMPARE_WITH_TITLE": "Porównaj {model}",
     "USE_IN_TITLE": "Używaj {model} w",
-    "META_TITLE_SHORT": "{name} API: {fixed, select, yes {cena za zapytanie} other {cena za token}}",
-    "META_TITLE_FREE_SHORT": "{name} API: darmowy plan, {fixed, select, yes {cena za zapytanie} other {cena za token}}",
-    "META_TITLE_FREE_ONLY": "{name} API: darmowy plan, zgodne z OpenAI | {appName}",
+    "META_TITLE_SHORT": "{name}: {fixed, select, yes {cena za zapytanie} other {cena za token}}",
+    "META_TITLE_FREE_SHORT": "{name}: darmowy plan, {fixed, select, yes {cena za zapytanie} other {cena za token}}",
+    "META_TITLE_FREE_ONLY": "{name}: darmowy plan, zgodne z OpenAI | {appName}",
     "META_DESC_FREE_ONLY": "API {name} od {vendor} w darmowym planie: $0 za token, bez karty kredytowej. Działa z każdym SDK OpenAI przez jeden klucz {appName}.",
     "META_DESC_FIXED": "API {name} od {vendor}: {price} za zapytanie, {free, select, yes {darmowy plan dostępny} other {bez darmowego planu}}. Działa z każdym SDK OpenAI przez jeden klucz {appName}.",
     "META_DESC_TIERED": "API {name} od {vendor}: progowa cena za token zależna od długości kontekstu, {free, select, yes {darmowy plan dostępny} other {bez darmowego planu}}. Działa z każdym SDK OpenAI przez jeden klucz {appName}.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "Rozliczenie",
     "BILLING_METHOD": "{method, select, image {Stała cena za wygenerowany obraz} second {Stała cena za sekundę wygenerowanego wideo} request {Stała cena za żądanie} tokens_image {Rozliczenie za tokeny: wygenerowane obrazy liczą się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_video {Rozliczenie za tokeny: wygenerowane wideo liczy się jako tokeny wyjściowe, cena za 1 mln tokenów} tokens_audio {Rozliczenie za tokeny: dźwięk liczy się jako tokeny, cena za 1 mln tokenów} other {Rozliczenie za tokeny wejściowe i wyjściowe, cena za 1 mln tokenów}}",
     "OWN_PURPOSE_EXPAND": "Pokaż szczegóły ryzyka",
-    "OWN_PURPOSE_COLLAPSE": "Ukryj szczegóły ryzyka"
+    "OWN_PURPOSE_COLLAPSE": "Ukryj szczegóły ryzyka",
+    "CAPABILITY_SCOPE": "Możliwości modelu; obsługa zależy od protokołu i dostawcy."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Porównujesz dostawców?",
@@ -7827,7 +7830,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",

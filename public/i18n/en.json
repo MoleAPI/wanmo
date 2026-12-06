@@ -485,7 +485,9 @@
       "STREAMING": "Streaming",
       "NATIVE_JSON": "Native JSON",
       "SYSTEM_MSG": "System msg",
-      "IMAGE_INPUTS": "{count} img in"
+      "IMAGE_INPUTS": "{count} img in",
+      "VIDEO_IN": "Video in",
+      "VIDEO_OUT": "Video out"
     },
     "PERF": {
       "LATENCY": "Lat.",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "Trending models this week"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API Pricing: {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}} | {appName}",
+    "META_TITLE": "{name} Pricing: {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}} | {appName}",
     "META_DESC": "{name} API by {vendor}: {input} per 1M input tokens, {output} per 1M output tokens. Works with any OpenAI SDK through one {appName} key.",
     "META_KEYWORDS": "{name} API, {name} pricing, {name} context window, {vendor} API, {appName}",
     "INPUT_PRICE": "Input price",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "Request this model on Discord",
     "AVAILABLE_ENDPOINTS": "Available endpoints",
     "VIEW_DOCS": "View docs",
-    "RELEASE_DATE": "Released",
+    "RELEASE_DATE": "Model released",
     "KNOWLEDGE_CUTOFF": "Knowledge cutoff",
     "LAST_UPDATED": "Updated",
     "SHOW_MORE": "Show more",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "Offline",
     "PRICE_LOW_SEEN": "Cheapest on {day}",
     "PRICE_LOW_CHART": "Lowest input price",
-    "META_TITLE_FREE": "{name} API Pricing: free tier, {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}} | {appName}",
+    "META_TITLE_FREE": "{name} Pricing: free tier, {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}} | {appName}",
     "META_DESC_FREE": "{name} API by {vendor} with a free tier; paid use costs {input} per 1M input tokens and {output} per 1M output tokens. Works with any OpenAI SDK through one {appName} key.",
     "META_KEYWORDS_FREE": "free {name} API, {name} free, free {vendor} API, {name} API, free AI API, {appName}",
     "COMPARE_WITH_TITLE": "Compare {model}",
     "USE_IN_TITLE": "Use {model} in",
-    "META_TITLE_SHORT": "{name} API Pricing: {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}}",
-    "META_TITLE_FREE_SHORT": "{name} API Pricing: free tier, {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}}",
-    "META_TITLE_FREE_ONLY": "{name} API: free tier, OpenAI compatible | {appName}",
+    "META_TITLE_SHORT": "{name} Pricing: {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}}",
+    "META_TITLE_FREE_SHORT": "{name} Pricing: free tier, {kind, select, fixed {{price} per request} tokens {{input}/M input} other {live rates}}",
+    "META_TITLE_FREE_ONLY": "{name}: free tier, OpenAI compatible | {appName}",
     "META_DESC_FREE_ONLY": "{name} API by {vendor} on a free tier: $0 per token, no credit card. Works with any OpenAI SDK through one {appName} key.",
     "META_DESC_FIXED": "{name} API by {vendor}: {price} per request{free, select, yes {, free tier available} other {}}. Works with any OpenAI SDK through one {appName} key.",
     "META_DESC_TIERED": "{name} API by {vendor}: tiered price per token by context length{free, select, yes {, free tier available} other {}}. Works with any OpenAI SDK through one {appName} key.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "Billing",
     "BILLING_METHOD": "{method, select, image {Fixed price per generated image} second {Fixed price per second of generated video} request {Fixed price per request} tokens_image {Billed by tokens: generated images count as output tokens, priced per 1M tokens} tokens_video {Billed by tokens: generated video counts as output tokens, priced per 1M tokens} tokens_audio {Billed by tokens: audio counts as tokens, priced per 1M tokens} other {Billed by input and output tokens, priced per 1M tokens}}",
     "OWN_PURPOSE_EXPAND": "View risk details",
-    "OWN_PURPOSE_COLLAPSE": "Hide risk details"
+    "OWN_PURPOSE_COLLAPSE": "Hide risk details",
+    "CAPABILITY_SCOPE": "Model capabilities; support varies by protocol and provider."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Comparing providers?",
@@ -7827,7 +7830,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",

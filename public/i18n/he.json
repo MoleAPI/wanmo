@@ -485,7 +485,9 @@
       "STREAMING": "הזרמה",
       "NATIVE_JSON": "JSON מובנה",
       "SYSTEM_MSG": "הודעת מערכת",
-      "IMAGE_INPUTS": "{count} תמונות קלט"
+      "IMAGE_INPUTS": "{count} תמונות קלט",
+      "VIDEO_IN": "קלט וידאו",
+      "VIDEO_OUT": "פלט וידאו"
     },
     "PERF": {
       "LATENCY": "השהיה",
@@ -1727,7 +1729,7 @@
     "TRENDING_MODELS": "המודלים הפופולריים השבוע"
   },
   "MODEL_PAGE": {
-    "META_TITLE": "{name} API: {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}, תואם OpenAI | {appName}",
+    "META_TITLE": "{name}: {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}, תואם OpenAI | {appName}",
     "META_DESC": "API של {name} מבית {vendor}: {input} למיליון טוקני קלט, {output} למיליון טוקני פלט, ללא שכבה חינמית. עובד עם כל SDK של OpenAI דרך מפתח {appName} אחד.",
     "META_KEYWORDS": "{name} API, תמחור {name}, חלון הקשר {name}, {vendor} API, {appName}",
     "INPUT_PRICE": "מחיר קלט",
@@ -1752,7 +1754,7 @@
     "OFFLINE_REQUEST_CTA": "בקש את המודל הזה בדיסקורד",
     "AVAILABLE_ENDPOINTS": "נקודות קצה זמינות",
     "VIEW_DOCS": "צפייה בתיעוד",
-    "RELEASE_DATE": "שוחרר",
+    "RELEASE_DATE": "פרסום המודל",
     "KNOWLEDGE_CUTOFF": "מועד עדכון הידע",
     "LAST_UPDATED": "עודכן",
     "SHOW_MORE": "הצג עוד",
@@ -1800,14 +1802,14 @@
     "PRICE_LOW_OFFLINE": "לא מקוון",
     "PRICE_LOW_SEEN": "הזול ביותר ב-{day}",
     "PRICE_LOW_CHART": "מחיר הקלט הנמוך ביותר",
-    "META_TITLE_FREE": "{name} API: שכבה חינמית, {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}, תואם OpenAI | {appName}",
+    "META_TITLE_FREE": "{name}: שכבה חינמית, {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}, תואם OpenAI | {appName}",
     "META_DESC_FREE": "API של {name} מבית {vendor} עם שכבה חינמית; שימוש בתשלום עולה {input} למיליון טוקני קלט ו{output} למיליון טוקני פלט. עובד עם כל SDK של OpenAI דרך מפתח {appName} אחד.",
     "META_KEYWORDS_FREE": "API חינמי {name}, {name} בחינם, API חינמי {vendor}, {name} API, API AI חינמי, {appName}",
     "COMPARE_WITH_TITLE": "השוואת {model}",
     "USE_IN_TITLE": "שימוש ב־{model} ב",
-    "META_TITLE_SHORT": "{name} API: {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}",
-    "META_TITLE_FREE_SHORT": "{name} API: שכבה חינמית, {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}",
-    "META_TITLE_FREE_ONLY": "{name} API: שכבה חינמית, תואם OpenAI | {appName}",
+    "META_TITLE_SHORT": "{name}: {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}",
+    "META_TITLE_FREE_SHORT": "{name}: שכבה חינמית, {fixed, select, yes {מחיר לבקשה} other {מחיר לטוקן}}",
+    "META_TITLE_FREE_ONLY": "{name}: שכבה חינמית, תואם OpenAI | {appName}",
     "META_DESC_FREE_ONLY": "API של {name} מבית {vendor} בשכבה חינמית: $0 לטוקן, בלי כרטיס אשראי. עובד עם כל SDK של OpenAI דרך מפתח {appName} אחד.",
     "META_DESC_FIXED": "API של {name} מבית {vendor}: {price} לבקשה, {free, select, yes {יש שכבה חינמית} other {ללא שכבה חינמית}}. עובד עם כל SDK של OpenAI דרך מפתח {appName} אחד.",
     "META_DESC_TIERED": "API של {name} מבית {vendor}: מחיר מדורג לטוקן לפי אורך ההקשר, {free, select, yes {יש שכבה חינמית} other {ללא שכבה חינמית}}. עובד עם כל SDK של OpenAI דרך מפתח {appName} אחד.",
@@ -1824,7 +1826,8 @@
     "BILLING_LABEL": "חיוב",
     "BILLING_METHOD": "{method, select, image {מחיר קבוע לכל תמונה שנוצרה} second {מחיר קבוע לכל שנייה של וידאו שנוצר} request {מחיר קבוע לכל בקשה} tokens_image {חיוב לפי טוקנים: תמונות שנוצרו נספרות כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_video {חיוב לפי טוקנים: וידאו שנוצר נספר כטוקני פלט, המחיר לכל מיליון טוקנים} tokens_audio {חיוב לפי טוקנים: שמע נספר כטוקנים, המחיר לכל מיליון טוקנים} other {חיוב לפי טוקני קלט ופלט, המחיר לכל מיליון טוקנים}}",
     "OWN_PURPOSE_EXPAND": "הצגת פרטי הסיכון",
-    "OWN_PURPOSE_COLLAPSE": "הסתרת פרטי הסיכון"
+    "OWN_PURPOSE_COLLAPSE": "הסתרת פרטי הסיכון",
+    "CAPABILITY_SCOPE": "יכולות המודל; התמיכה משתנה לפי הפרוטוקול והספק."
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "משווים בין ספקים?",
@@ -7827,7 +7830,7 @@
     }
   },
   "MODEL_SEO": {
-    "H1": "{name} API",
+    "H1": "{name}",
     "SPEC_VENDOR": "Vendor",
     "SPEC_MODEL_ID": "Model ID",
     "SPEC_MODALITY": "Modality",
