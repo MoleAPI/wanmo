@@ -218,7 +218,7 @@ export async function ModelDetail(props: ModelDetailProps) {
   );
 
   return (
-    <div className="relative mx-auto max-w-5xl px-6 pt-20 pb-16">
+    <div className="relative mx-auto max-w-5xl px-6 pt-20 pb-16 wrap-anywhere">
       <div
         aria-hidden
         className="pointer-events-none absolute top-0 left-1/2 -z-10 h-150 w-screen -translate-x-1/2 opacity-25 dark:opacity-[0.12]"
