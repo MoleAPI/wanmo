@@ -187,13 +187,11 @@ export function Pricing() {
     <section
       data-tour="pricing-subscriptions"
       id="plans"
+      aria-label={t("PRICING.TRACKS.SUB_TITLE")}
       className="mb-16 scroll-mt-24"
     >
-      <div className="mb-6 flex flex-col items-center gap-4 text-center">
-        <h2 className="text-foreground text-2xl font-semibold sm:text-3xl">
-          {t("PRICING.TRACKS.SUB_TITLE")}
-        </h2>
-        {hasAnnual && (
+      {hasAnnual && (
+        <div className="mb-6 flex justify-center">
           <div
             role="radiogroup"
             aria-label={t("PRICING.INTERVAL.LABEL")}
@@ -221,8 +219,8 @@ export function Pricing() {
               </button>
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
       <div className="border-border mx-auto mb-5 max-w-4xl border-y py-3 text-center">
         <h2 className="text-foreground text-lg font-semibold">
           {t("PRICING.BRIDGE.TITLE")}

@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createTranslator } from "next-intl";
+import { buildShellCss, SHELL_THEMES } from "@/lib/theme/shell-themes";
 import en from "../../../../../public/i18n/en.json";
 import zh from "../../../../../public/i18n/zh-CN.json";
 
@@ -12,18 +13,26 @@ const card = readFileSync(
 );
 
 describe("/pricing dual track (P0-3)", () => {
-  it("PAYG leads; the subscription heading precedes its bridge and cards", () => {
+  it("PAYG leads; subscriptions keep their accessible name and bridge before cards", () => {
     expect(page.indexOf("{topUpBlock}")).toBeLessThan(
       page.indexOf("{planRow}"),
     );
-    expect(page.indexOf("PRICING.TRACKS.SUB_TITLE")).toBeLessThan(
-      page.indexOf("PRICING.BRIDGE.TITLE"),
-    );
+    expect(page).toContain('aria-label={t("PRICING.TRACKS.SUB_TITLE")}');
+    expect(page.match(/PRICING\.TRACKS\.SUB_TITLE/g)).toHaveLength(1);
     expect(page.indexOf("PRICING.BRIDGE.DESCRIPTION")).toBeLessThan(
       page.indexOf("<PricingCard"),
     );
     expect(page).toContain('id="plans"');
     expect(page).toContain('id="payg"');
+    expect(page).toContain('data-tour="pricing-subscriptions"');
+  });
+
+  it("annual controls and their spacing only exist when annual plans exist", () => {
+    expect(page).toMatch(/\{hasAnnual && \(\s*<div className="mb-6/);
+    expect(page).toContain('role="radiogroup"');
+    expect(page).toContain('aria-label={t("PRICING.INTERVAL.LABEL")}');
+    expect(page).toContain('(["month", "year"] as const).map');
+    expect(page).toContain("aria-checked={billingInterval === value}");
   });
 
   it("both pages share amount, bonus and invoice choices", () => {
@@ -123,23 +132,119 @@ describe("monthly credit contrast", () => {
       "../../../../app/[locale]/(navbar)/pricing/pricing.css",
     ),
     "utf8",
-  );
-  function luminance(hex: string) {
-    const rgb = hex.match(/\w\w/g)!.map((channel) => {
-      const value = parseInt(channel, 16) / 255;
+  ).replaceAll("\r\n", "\n");
+  const globalCss = readFileSync(
+    join(import.meta.dir, "../../../../app/globals.css"),
+    "utf8",
+  ).replaceAll("\r\n", "\n");
+
+  function block(source: string, selector: string) {
+    const start = source.indexOf(`${selector} {`);
+    if (start === -1) return "";
+    const open = source.indexOf("{", start);
+    return source.slice(open + 1, source.indexOf("}", open));
+  }
+  function variables(source: string): Record<string, string> {
+    return Object.fromEntries(
+      [...source.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((match) => [
+        match[1],
+        match[2].trim(),
+      ]),
+    );
+  }
+  function resolve(
+    tokens: Record<string, string>,
+    name: string,
+    seen: string[] = [],
+  ): string {
+    if (seen.includes(name)) throw new Error(`Circular theme token: ${name}`);
+    const value = tokens[name];
+    if (!value) throw new Error(`Missing theme token: ${name}`);
+    const reference = value.match(/^var\((--[\w-]+)\)$/);
+    return reference ? resolve(tokens, reference[1], [...seen, name]) : value;
+  }
+  function rgba(value: string): number[] {
+    if (/^#[a-f0-9]{6}$/i.test(value))
+      return [
+        ...value
+          .slice(1)
+          .match(/../g)!
+          .map((channel) => parseInt(channel, 16)),
+        1,
+      ];
+    const match = value.match(
+      /^rgb\(([\d.]+) ([\d.]+) ([\d.]+) \/ ([\d.]+)\)$/,
+    );
+    if (!match) throw new Error(`Unsupported theme color: ${value}`);
+    return match.slice(1).map(Number);
+  }
+  function over(foreground: number[], background: number[]): number[] {
+    return foreground
+      .slice(0, 3)
+      .map(
+        (channel, index) =>
+          channel * foreground[3] + background[index] * (1 - foreground[3]),
+      );
+  }
+  function luminance(rgb: number[]) {
+    const linear = rgb.map((channel) => {
+      const value = channel / 255;
       return value <= 0.04045
         ? value / 12.92
         : ((value + 0.055) / 1.055) ** 2.4;
     });
-    return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+    return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
   }
-  it("uses opaque tokens with at least 4.5:1 contrast in both themes", () => {
-    for (const theme of css.split("}").slice(0, 2)) {
-      const ink = luminance(theme.match(/--mx-ink: #([a-f0-9]{6})/)![1]);
-      const soft = luminance(theme.match(/--mx-soft: #([a-f0-9]{6})/)![1]);
-      expect(
-        (Math.max(ink, soft) + 0.05) / (Math.min(ink, soft) + 0.05),
-      ).toBeGreaterThanOrEqual(4.5);
-    }
+
+  it("inherits the central palette and keeps local no-glow behavior", () => {
+    expect(variables(block(css, ".pricing-scope"))).toEqual({
+      "--mx-accent": "var(--primary)",
+      "--mx-phosphor-glow": "transparent",
+    });
+    expect(css).not.toContain(".dark .pricing-scope");
+    expect(css).toContain("--wm-tint: var(--mx-ink)");
+    expect(css).toContain("box-shadow: none");
+    expect(css).toContain("display: none");
+    expect(card).toContain('"bg-card relative');
+    expect(card).toContain("bg-(--mx-soft) px-4 py-3 text-(--mx-ink)");
   });
+
+  for (const mode of ["light", "dark"] as const) {
+    it(`${mode}: credit ink contrasts at least 4.5:1 with soft fill over the actual card`, () => {
+      const [lightRegistry, darkRegistry] = buildShellCss().split("}");
+      const registry = variables(
+        mode === "dark" ? darkRegistry : lightRegistry,
+      );
+      expect(registry["--primary"]).toBe(SHELL_THEMES[mode].accent);
+      expect(registry["--primary"]).not.toContain("--mx-accent");
+      const tokens = {
+        ...variables(block(globalCss, ".wanmo-shell,\n.wanmo-matrix-home")),
+        ...(mode === "dark"
+          ? variables(
+              block(globalCss, ".dark .wanmo-shell,\n.dark .wanmo-matrix-home"),
+            )
+          : {}),
+        ...registry,
+        ...variables(block(css, ".pricing-scope")),
+        ...(mode === "dark"
+          ? variables(block(css, ".dark .pricing-scope"))
+          : {}),
+      };
+      expect(resolve(tokens, "--mx-accent")).toBe(SHELL_THEMES[mode].accent);
+      const cardColor = rgba(resolve(tokens, "--card"));
+      const soft = rgba(resolve(tokens, "--mx-soft"));
+      const ink = rgba(resolve(tokens, "--mx-ink"));
+      expect(cardColor[3]).toBe(1);
+      expect(soft[3]).toBeGreaterThan(0);
+      expect(soft[3]).toBeLessThan(1);
+      // The band is translucent over bg-card, not an opaque local blue swatch.
+      const background = over(soft, cardColor);
+      const foreground = over(ink, background);
+      const a = luminance(foreground),
+        b = luminance(background);
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      console.info(`Credit band ${mode}: ${ratio.toFixed(6)}:1`);
+      expect(ratio).toBeGreaterThanOrEqual(4.5);
+    });
+  }
 });

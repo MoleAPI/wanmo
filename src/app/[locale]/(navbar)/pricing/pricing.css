@@ -1,19 +1,6 @@
 .pricing-scope {
-  --mx-accent: #005efa;
-  --mx-cta-hover: #004cd1;
-  --mx-line-strong: #78acff;
+  --mx-accent: var(--primary);
   --mx-phosphor-glow: transparent;
-  --primary: var(--mx-accent);
-  --primary-foreground: #fff;
-  --mx-ink: #004ac7;
-  --mx-soft: #ebf2ff;
-}
-.dark .pricing-scope {
-  --mx-accent: #78acff;
-  --mx-cta-hover: #a6c8ff;
-  --primary-foreground: #142b4d;
-  --mx-ink: #a6c8ff;
-  --mx-soft: #142b4d;
 }
 .wanmo-shell .pricing-integrations [data-category],
 .wanmo-shell .pricing-integrations [data-category]:is(:hover, :focus-visible) {
