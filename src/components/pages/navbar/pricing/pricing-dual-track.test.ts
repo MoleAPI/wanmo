@@ -107,7 +107,7 @@ describe("pricing plan jump (§11)", () => {
     );
   });
 
-  it("has a keyboard focus outline and only short user-triggered motion", () => {
+  it("keeps keyboard focus and preference-gated scrolling and hover motion", () => {
     const anchor = jump?.[1] ?? "";
     expect(anchor).toContain("inline-flex size-11");
     expect(anchor).toContain("text-(--mx-ink)");
@@ -133,10 +133,33 @@ describe("pricing plan jump (§11)", () => {
     expect(withoutMotion).not.toMatch(
       /transition:|transform:|animation:|scroll-behavior: smooth/,
     );
-    expect(css).not.toMatch(/@keyframes|animation:/);
+    expect(withoutMotion).not.toMatch(/@keyframes|animation:|translate:/);
     expect(page).not.toMatch(
       /scrollIntoView|scrollTo\(|scrollBy\(|requestAnimationFrame|useEffect|setTimeout|setInterval|scroll-smooth/,
     );
+  });
+
+  it("runs a small two-cycle intro only without reduced motion, then rests", () => {
+    const motion =
+      css.match(
+        /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/,
+      )?.[1] ?? "";
+    const icon = motion.match(/\.pricing-plan-jump svg \{([^}]+)\}/)?.[1] ?? "";
+    const intro = icon.match(/animation: ([\w-]+) (\d+)ms ease-in-out (\d+);/);
+    expect(intro).not.toBeNull();
+    expect(Number(intro?.[2])).toBeGreaterThanOrEqual(700);
+    expect(Number(intro?.[2])).toBeLessThanOrEqual(900);
+    expect(Number(intro?.[3])).toBe(2);
+    expect(icon).not.toMatch(
+      /infinite|forwards|backwards|both|animation-fill-mode/,
+    );
+    const frames = motion.match(/@keyframes ([\w-]+) \{([\s\S]+)\n  \}/);
+    expect(frames?.[1]).toBe(intro?.[1]);
+    expect(frames?.[2]).toMatch(/0%,\s*100% \{\s*translate: 0 0;/);
+    const movement = frames?.[2].match(/50% \{\s*translate: 0 (\d+)px;/);
+    expect(Number(movement?.[1])).toBeGreaterThanOrEqual(2);
+    expect(Number(movement?.[1])).toBeLessThanOrEqual(3);
+    expect(frames?.[2]).not.toContain("transform:");
   });
 });
 
