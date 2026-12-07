@@ -71,11 +71,19 @@ test("description precedence, distilled surfaces and real-data disclosure", () =
       assert.equal(label, new Intl.DateTimeFormat("en", {dateStyle: "medium", timeStyle: "short"}).format(new Date(uptime[0].day)));
       assert(!label.includes("Day 1"));
       assert.equal(doc.querySelectorAll("#performance h3").length, 1);
-      assert(doc.querySelector("#performance").textContent.includes("100.00%"));
+      const percentage = [...doc.querySelectorAll("#performance span")].find(el => el.textContent === "100.00%");
+      assert(percentage);
+      assert(!percentage.hasAttribute("aria-label"));
+      assert.equal(percentage.parentElement.getAttribute("title"), t("MODELS.DETAIL.STAT_UPTIME_HINT"));
       assert.equal(doc.querySelectorAll('[role="group"]').length, 1);
       assert(!doc.toString().includes(t("MODELS.DETAIL.STAT_WINDOW_HINT")));
       assert.equal(doc.querySelectorAll("#performance p").length, 0);
     }
+    uptime = [{day: "2026-01-02T03:15:00Z", bar: [{status: "error", height: 100}], card: [], events: []}];
+    doc = render(React.createElement(UptimeSection, {model: original.model_name}));
+    const zeroPercentage = doc.querySelector("span.tabular-nums");
+    assert.equal(zeroPercentage.textContent, "0.00%");
+    assert(!zeroPercentage.hasAttribute("aria-label"));
     uptime = [];
     const {GroupPricingSection} = await import(base + "pricing/group-pricing-section");
     const model = {...original, vendor: "Anthropic", vendor_id: 1, type: "text", tags: ["Text"], metadata: {}, enable_groups: ["lane"], input_price: 3, output_price: 6, fixed_price: 0.26, model_ratio: 1.5, completion_ratio: 2, is_free: false, is_fixed_price: false, is_tiered: false};
@@ -99,6 +107,8 @@ test("description precedence, distilled surfaces and real-data disclosure", () =
     const {ModelDetail} = await import(base + "model-detail");
     const {TryInChatButton} = await import(base + "header/try-in-chat-button");
     const {StudioEntryLink} = await import("./src/components/pages/navbar/studio/studio-entry-link");
+    const {ModelQuickGeneratePanel} = await import(base + "model-quick-generate-panel");
+    assert.equal(render(React.createElement(StudioEntryLink, {data: {kind: "image", model: "synthetic-image"}, className: ""}, "Studio")).querySelector("a").getAttribute("title"), null);
     const walk = node => Array.isArray(node) ? node.flatMap(walk) : React.isValidElement(node) ? [node, ...walk(node.props.children)] : [];
     for (const type of ["text", "image", "video"]) {
       for (const offline of [false, true]) {
@@ -108,6 +118,13 @@ test("description precedence, distilled surfaces and real-data disclosure", () =
         assert.equal(nodes.filter(n => n.type === "h1")[0].props.children, model.model_name);
         assert.equal(nodes.filter(n => n.type === TryInChatButton).length, type === "text" ? 1 : 0);
         assert.equal(nodes.filter(n => n.type === StudioEntryLink).length, type !== "text" && !offline ? 1 : 0);
+        if (type !== "text" && !offline) {
+          const quick = render(nodes.find(n => n.type === ModelQuickGeneratePanel));
+          const cta = quick.querySelector("#quick-generate a");
+          assert.equal(cta.getAttribute("title"), t("STUDIO.QUICK_PANEL.NOTE"));
+          assert(cta.textContent.includes(t("STUDIO.COMMON.OPEN_IN_STUDIO")));
+          assert(![...quick.querySelectorAll("p")].some(p => p.textContent === t("STUDIO.QUICK_PANEL.NOTE")));
+        }
         assert.equal(nodes.find(n => n.type === ModelDescription).props.lang, undefined);
         assert(nodes.find(n => n.type === ModelDescription).props.text.startsWith("Claude Opus 4.6"));
         const pricing = nodes.find(n => n.type === GroupPricingSection);

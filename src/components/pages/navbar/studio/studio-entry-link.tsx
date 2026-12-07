@@ -15,11 +15,13 @@ export function StudioEntryLink({
   saveDraft,
   children,
   className,
+  title,
 }: {
   data: Pick<StudioHandoff, "kind" | "model"> & { prompt?: string };
   saveDraft?: () => void;
   children: ReactNode;
   className: string;
+  title?: string;
 }) {
   const locale = studioLocale(useLocale());
   const demo = STUDIO_DEMOS.find(
@@ -35,6 +37,7 @@ export function StudioEntryLink({
       href={href}
       prefetch={false}
       className={className}
+      title={title}
       onClick={(event) => {
         if (
           event.defaultPrevented ||

@@ -183,6 +183,7 @@ export function ModelQuickGeneratePanel(props: {
               templateId: null,
             })
           }
+          title={t("STUDIO.QUICK_PANEL.NOTE")}
           className={CTA}
         >
           {t("STUDIO.COMMON.OPEN_IN_STUDIO")}

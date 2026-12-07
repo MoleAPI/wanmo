@@ -70,7 +70,6 @@ export function UptimeSection(props: Props) {
             {t("MODELS.DETAIL.STAT_UPTIME")}
           </h3>
           <span
-            aria-label={t("MODELS.DETAIL.STAT_UPTIME_HINT")}
             className={cn(
               "font-mono font-semibold tabular-nums",
               intent === "success"
