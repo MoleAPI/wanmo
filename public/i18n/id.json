@@ -8896,5 +8896,34 @@
         "BODY": "Bandingkan Starter, Pro, dan Scale untuk memilih sesuai penggunaan."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "Uji API",
+    "PAID": "Menggunakan kunci saat ini. Permintaan nyata dikenai biaya.",
+    "VIDEO_NOTE": "Video asinkron: ditagih per detik atau permintaan. Tanpa pemeriksaan status otomatis.",
+    "STUDIO": "Buka Studio",
+    "IMAGE_NOTE": "Ditagih per gambar atau permintaan.",
+    "FILE": "Audio (maksimal 8 MB)",
+    "INPUT": "Masukan",
+    "CANCEL": "Batal",
+    "RUN": "Jalankan uji",
+    "RUNNING": "Mengirim…",
+    "NETWORK": "Gagal. Periksa koneksi.",
+    "CANCELLED": "Dibatalkan.",
+    "TIMEOUT": "Waktu habis. Coba lagi.",
+    "INVALID": "Periksa masukan atau pilih audio yang didukung di bawah 8 MB.",
+    "UNAUTHORIZED": "Periksa kunci API dan izin.",
+    "PAYMENT": "Saldo tidak cukup.",
+    "RATE_LIMIT": "Terlalu banyak permintaan. Coba nanti.",
+    "UNAVAILABLE": "Layanan tidak tersedia. Coba nanti.",
+    "HTTP_ERROR": "Permintaan gagal.",
+    "COPY": "Salin respons",
+    "VECTORS": "{count} vektor · {dimensions} dimensi",
+    "TOKENS": "Masukan: {input} token · Keluaran: {output} token",
+    "BYTES": "{count} byte",
+    "AUDIO": "Audio yang dihasilkan",
+    "IMAGE": "Gambar yang dihasilkan",
+    "RAW": "Respons mentah (dibatasi)",
+    "OFFLINE": "Model offline. Pengujian tidak tersedia."
   }
 }

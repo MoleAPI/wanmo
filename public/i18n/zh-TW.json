@@ -8896,5 +8896,34 @@
         "BODY": "比較 Starter、Pro 和 Scale，選擇符合用量的方案。"
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "測試呼叫",
+    "PAID": "使用目前金鑰傳送真實請求，將產生費用。",
+    "VIDEO_NOTE": "影片生成是非同步任務，按秒或按請求計費。不會自動查詢進度。",
+    "STUDIO": "開啟工作區",
+    "IMAGE_NOTE": "圖片生成按張或按請求計費。",
+    "FILE": "音訊檔案（不超過 8 MB）",
+    "INPUT": "輸入內容",
+    "CANCEL": "取消",
+    "RUN": "傳送測試",
+    "RUNNING": "正在傳送…",
+    "NETWORK": "請求失敗，請檢查網路。",
+    "CANCELLED": "已取消請求。",
+    "TIMEOUT": "請求逾時，請重試。",
+    "INVALID": "請檢查輸入或選擇不超過 8 MB 的支援音訊。",
+    "UNAUTHORIZED": "請檢查 API 金鑰及權限。",
+    "PAYMENT": "餘額不足。",
+    "RATE_LIMIT": "請求過多，請稍後重試。",
+    "UNAVAILABLE": "服務無法使用，請稍後重試。",
+    "HTTP_ERROR": "請求未能完成。",
+    "COPY": "複製回應",
+    "VECTORS": "{count} 個向量 · {dimensions} 維",
+    "TOKENS": "輸入：{input} 個權杖 · 輸出：{output} 個權杖",
+    "BYTES": "{count} 位元組",
+    "AUDIO": "生成的音訊",
+    "IMAGE": "生成的圖片",
+    "RAW": "原始回應（已限制長度）",
+    "OFFLINE": "模型已離線，暫時無法測試。"
   }
 }

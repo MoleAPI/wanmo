@@ -8896,5 +8896,34 @@
         "BODY": "Comparez Starter, Pro et Scale pour choisir selon votre utilisation."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "Tester l’API",
+    "PAID": "Clé actuelle utilisée. Les requêtes réelles sont facturées.",
+    "VIDEO_NOTE": "Vidéo asynchrone : facturation par seconde ou requête. Aucun suivi automatique.",
+    "STUDIO": "Ouvrir Studio",
+    "IMAGE_NOTE": "Facturation par image ou requête.",
+    "FILE": "Audio (8 Mo maximum)",
+    "INPUT": "Saisie",
+    "CANCEL": "Annuler",
+    "RUN": "Lancer le test",
+    "RUNNING": "Envoi…",
+    "NETWORK": "Échec. Vérifiez la connexion.",
+    "CANCELLED": "Requête annulée.",
+    "TIMEOUT": "Délai dépassé. Réessayez.",
+    "INVALID": "Vérifiez la saisie ou choisissez un audio compatible de moins de 8 Mo.",
+    "UNAUTHORIZED": "Vérifiez la clé API et ses autorisations.",
+    "PAYMENT": "Crédit insuffisant.",
+    "RATE_LIMIT": "Trop de requêtes. Réessayez plus tard.",
+    "UNAVAILABLE": "Service indisponible. Réessayez plus tard.",
+    "HTTP_ERROR": "Échec de la requête.",
+    "COPY": "Copier la réponse",
+    "VECTORS": "{count} vecteurs · {dimensions} dimensions",
+    "TOKENS": "Entrée : {input} tokens · Sortie : {output} tokens",
+    "BYTES": "{count} octets",
+    "AUDIO": "Audio généré",
+    "IMAGE": "Image générée",
+    "RAW": "Réponse brute (limitée)",
+    "OFFLINE": "Modèle hors ligne. Test indisponible."
   }
 }

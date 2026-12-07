@@ -8896,5 +8896,34 @@
         "BODY": "比较 Starter、Pro 和 Scale，选择符合用量的套餐。"
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "测试调用",
+    "PAID": "使用当前密钥发送真实请求，将产生费用。",
+    "VIDEO_NOTE": "视频生成是异步任务，按秒或按请求计费。不会自动查询进度。",
+    "STUDIO": "打开工作区",
+    "IMAGE_NOTE": "图片生成按张或按请求计费。",
+    "FILE": "音频文件（不超过 8 MB）",
+    "INPUT": "输入内容",
+    "CANCEL": "取消",
+    "RUN": "发送测试",
+    "RUNNING": "正在发送…",
+    "NETWORK": "请求失败，请检查网络。",
+    "CANCELLED": "已取消请求。",
+    "TIMEOUT": "请求超时，请重试。",
+    "INVALID": "请检查输入或选择不超过 8 MB 的受支持音频。",
+    "UNAUTHORIZED": "请检查 API 密钥及权限。",
+    "PAYMENT": "余额不足。",
+    "RATE_LIMIT": "请求过多，请稍后重试。",
+    "UNAVAILABLE": "服务不可用，请稍后重试。",
+    "HTTP_ERROR": "请求未能完成。",
+    "COPY": "复制响应",
+    "VECTORS": "{count} 个向量 · {dimensions} 维",
+    "TOKENS": "输入：{input} 个令牌 · 输出：{output} 个令牌",
+    "BYTES": "{count} 字节",
+    "AUDIO": "生成的音频",
+    "IMAGE": "生成的图片",
+    "RAW": "原始响应（已限制长度）",
+    "OFFLINE": "模型已离线，暂时无法测试。"
   }
 }

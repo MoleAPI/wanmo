@@ -8896,5 +8896,34 @@
         "BODY": "So sánh Starter, Pro và Scale để chọn gói phù hợp với mức sử dụng."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "Thử API",
+    "PAID": "Dùng khóa hiện tại. Yêu cầu thực tế sẽ bị tính phí.",
+    "VIDEO_NOTE": "Video bất đồng bộ: tính phí theo giây hoặc yêu cầu. Không tự động kiểm tra trạng thái.",
+    "STUDIO": "Mở Studio",
+    "IMAGE_NOTE": "Tính phí theo ảnh hoặc yêu cầu.",
+    "FILE": "Âm thanh (tối đa 8 MB)",
+    "INPUT": "Nội dung nhập",
+    "CANCEL": "Hủy",
+    "RUN": "Chạy thử",
+    "RUNNING": "Đang gửi…",
+    "NETWORK": "Thất bại. Kiểm tra kết nối.",
+    "CANCELLED": "Đã hủy.",
+    "TIMEOUT": "Hết thời gian chờ. Hãy thử lại.",
+    "INVALID": "Kiểm tra nội dung hoặc chọn âm thanh được hỗ trợ dưới 8 MB.",
+    "UNAUTHORIZED": "Kiểm tra khóa API và quyền.",
+    "PAYMENT": "Không đủ số dư.",
+    "RATE_LIMIT": "Quá nhiều yêu cầu. Hãy thử lại sau.",
+    "UNAVAILABLE": "Dịch vụ không khả dụng. Hãy thử lại sau.",
+    "HTTP_ERROR": "Yêu cầu thất bại.",
+    "COPY": "Sao chép phản hồi",
+    "VECTORS": "{count} vectơ · {dimensions} chiều",
+    "TOKENS": "Đầu vào: {input} token · Đầu ra: {output} token",
+    "BYTES": "{count} byte",
+    "AUDIO": "Âm thanh đã tạo",
+    "IMAGE": "Ảnh đã tạo",
+    "RAW": "Phản hồi gốc (có giới hạn)",
+    "OFFLINE": "Mô hình ngoại tuyến. Không thể thử."
   }
 }

@@ -380,6 +380,7 @@ export async function ModelDetail(props: ModelDetailProps) {
 
       <HowToCallSection
         model={m}
+        offline={props.offline}
         apiUrl={docs.apiUrl}
         placeholder={docs.placeholder}
         supportedParameters={

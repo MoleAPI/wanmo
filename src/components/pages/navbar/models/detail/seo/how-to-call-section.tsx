@@ -13,6 +13,7 @@ export async function HowToCallSection(props: {
   model: SeoModel;
   apiUrl: string;
   placeholder: string;
+  offline?: boolean;
   /** Catalog "supported parameters" panel, when the model lists any. */
   supportedParameters?: ReactNode;
 }) {
@@ -90,7 +91,7 @@ export async function HowToCallSection(props: {
         </Link>
       </div>
 
-      <CodeExamplesTabs tabs={tabs} />
+      <CodeExamplesTabs tabs={tabs} model={m} offline={props.offline} />
 
       {props.supportedParameters && (
         <details className="border-border/60 mt-4 border-t pt-3">

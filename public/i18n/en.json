@@ -8896,5 +8896,34 @@
         "BODY": "Compare Starter, Pro and Scale to choose the plan that fits your usage."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "Test API",
+    "PAID": "Uses your current key. Real requests are billed.",
+    "VIDEO_NOTE": "Asynchronous video: billed per second or request. No automatic polling.",
+    "STUDIO": "Open Studio",
+    "IMAGE_NOTE": "Images are billed per image or request.",
+    "FILE": "Audio file (up to 8 MB)",
+    "INPUT": "Input",
+    "CANCEL": "Cancel",
+    "RUN": "Run test",
+    "RUNNING": "Sending…",
+    "NETWORK": "Request failed. Check your connection.",
+    "CANCELLED": "Cancelled.",
+    "TIMEOUT": "Timed out. Retry.",
+    "INVALID": "Check input or choose supported audio under 8 MB.",
+    "UNAUTHORIZED": "Check API key and permissions.",
+    "PAYMENT": "Insufficient credit.",
+    "RATE_LIMIT": "Too many requests. Retry later.",
+    "UNAVAILABLE": "Service unavailable. Retry later.",
+    "HTTP_ERROR": "Request failed.",
+    "COPY": "Copy response",
+    "VECTORS": "{count} vectors · {dimensions} dimensions",
+    "TOKENS": "Input: {input} tokens · Output: {output} tokens",
+    "BYTES": "{count} bytes",
+    "AUDIO": "Generated audio",
+    "IMAGE": "Generated image",
+    "RAW": "Raw response (limited)",
+    "OFFLINE": "Model offline. Testing unavailable."
   }
 }

@@ -85,7 +85,7 @@ export function UptimeSection(props: Props) {
         {props.action}
       </div>
 
-      <div className="border-border rounded-md border p-3">
+      <div className="border-border rounded-none border p-2.5">
         <StatusBlocksI18n>
           <StatusBar
             data={series}

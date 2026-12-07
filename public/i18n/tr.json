@@ -8896,5 +8896,34 @@
         "BODY": "Kullanımınıza uygun plan için Starter, Pro ve Scale seçeneklerini karşılaştırın."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "API’yi test et",
+    "PAID": "Geçerli anahtar kullanılır. Gerçek istekler ücretlidir.",
+    "VIDEO_NOTE": "Eşzamansız video: saniye veya istek başına ücret. Otomatik durum sorgusu yoktur.",
+    "STUDIO": "Studio’yu aç",
+    "IMAGE_NOTE": "Görsel veya istek başına ücret.",
+    "FILE": "Ses (en fazla 8 MB)",
+    "INPUT": "Girdi",
+    "CANCEL": "İptal",
+    "RUN": "Testi başlat",
+    "RUNNING": "Gönderiliyor…",
+    "NETWORK": "İstek başarısız. Bağlantıyı kontrol edin.",
+    "CANCELLED": "İptal edildi.",
+    "TIMEOUT": "Zaman aşımı. Yeniden deneyin.",
+    "INVALID": "Girdiyi kontrol edin veya 8 MB altında desteklenen ses seçin.",
+    "UNAUTHORIZED": "API anahtarını ve izinleri kontrol edin.",
+    "PAYMENT": "Bakiye yetersiz.",
+    "RATE_LIMIT": "Çok fazla istek. Daha sonra deneyin.",
+    "UNAVAILABLE": "Hizmet kullanılamıyor. Daha sonra deneyin.",
+    "HTTP_ERROR": "İstek başarısız.",
+    "COPY": "Yanıtı kopyala",
+    "VECTORS": "{count} vektör · {dimensions} boyut",
+    "TOKENS": "Girdi: {input} token · Çıktı: {output} token",
+    "BYTES": "{count} bayt",
+    "AUDIO": "Oluşturulan ses",
+    "IMAGE": "Oluşturulan görsel",
+    "RAW": "Ham yanıt (sınırlı)",
+    "OFFLINE": "Model çevrimdışı. Test kullanılamıyor."
   }
 }
