@@ -27,6 +27,7 @@ const WINDOWS: Record<(typeof WINDOW_KEYS)[number], Window> = {
 // uptime sections against it. Client-side so the toggle re-queries both.
 export function PerfUptimePanel(props: {
   modelName: string;
+  displayName?: string;
   liveStats?: ReactNode;
 }) {
   const t = useTranslations();
@@ -100,16 +101,16 @@ export function PerfUptimePanel(props: {
       {liveStats}
       <section id="performance" className="mt-10 scroll-mt-24 space-y-6">
         <SeoHeading>
-          {t("MODEL_SEO.PERFORMANCE_H2", { name: props.modelName })}
+          {t("MODEL_SEO.PERFORMANCE_H2", {
+            name: props.displayName ?? props.modelName,
+          })}
         </SeoHeading>
         {hasWindowData && !hasUptime && !hasPerf && toggle}
         {hasUptime && (
           <section>
-            <SectionHeading as="h3" action={toggle}>
-              {t("MODELS.DETAIL.UPTIME")}
-            </SectionHeading>
             <UptimeSection
               model={props.modelName}
+              action={toggle}
               bucket={win.bucket}
               hours={win.hours}
             />

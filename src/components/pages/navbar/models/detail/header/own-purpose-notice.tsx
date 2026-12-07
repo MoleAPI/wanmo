@@ -45,14 +45,14 @@ export function OwnPurposeNoticeView(props: {
   const t = useTranslations();
   const panelId = useId();
   return (
-    <div className="border-border bg-card mt-6 max-w-2xl rounded-lg border text-sm">
-      <div className="flex min-h-11 items-center gap-2 px-4 py-1.5">
+    <div className="border-border/60 bg-muted/20 mt-4 w-full rounded-lg border text-xs">
+      <div className="flex flex-wrap items-center gap-2 px-3 py-2">
         <Icon
           name="brain"
           className="size-4 shrink-0 text-(--wm-warn)"
           aria-hidden
         />
-        <span className="text-foreground min-w-0 flex-1 truncate font-medium">
+        <span className="text-foreground min-w-0 flex-1 font-medium">
           {t("MODEL_PAGE.OWN_PURPOSE_TITLE")}
         </span>
         <button
@@ -60,7 +60,7 @@ export function OwnPurposeNoticeView(props: {
           aria-expanded={props.open}
           aria-controls={panelId}
           onClick={props.onToggle}
-          className="text-muted-foreground hover:text-foreground inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent)"
+          className="text-muted-foreground hover:text-foreground inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mx-accent)"
         >
           {props.open
             ? t("MODEL_PAGE.OWN_PURPOSE_COLLAPSE")

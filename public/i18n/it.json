@@ -1780,7 +1780,7 @@
     "BENCH_PERCENTILE": "Percentile",
     "BENCH_SOURCE_BENCHLM": "Dati da BenchLM.ai",
     "BENCH_SOURCE_ARENA": "Dati da LMArena",
-    "BENCH_SOURCE_DESIGN": "Dati da Design Arena (tramite OpenRouter)",
+    "BENCH_SOURCE_DESIGN": "Design Arena · OpenRouter",
     "BENCH_CAT_CODING": "Programmazione",
     "BENCH_CAT_REASONING": "Ragionamento",
     "BENCH_CAT_MATH": "Matematica",

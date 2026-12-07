@@ -1780,7 +1780,7 @@
     "BENCH_PERCENTILE": "प्रतिशतक",
     "BENCH_SOURCE_BENCHLM": "डेटा BenchLM.ai से",
     "BENCH_SOURCE_ARENA": "डेटा LMArena से",
-    "BENCH_SOURCE_DESIGN": "डेटा Design Arena से (OpenRouter के माध्यम से)",
+    "BENCH_SOURCE_DESIGN": "Design Arena · OpenRouter",
     "BENCH_CAT_CODING": "कोडिंग",
     "BENCH_CAT_REASONING": "तर्क",
     "BENCH_CAT_MATH": "गणित",

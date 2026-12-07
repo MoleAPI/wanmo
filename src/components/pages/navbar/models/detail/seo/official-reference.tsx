@@ -28,23 +28,26 @@ export async function OfficialReference(props: {
           .join(" / ");
   if (!price) return null;
   return (
-    <p className="text-muted-foreground mt-2 font-mono text-sm">
-      {t("PRICING.COMPARE.OFFICIAL_LIST")}:{" "}
-      <span className="text-foreground/80">{price}</span>
-      {p.comparisonCheckedAt && (
-        <>
-          {" · "}
-          {t("MODEL_SEO.OFFICIAL_CHECKED", {
-            date: p.comparisonCheckedAt.slice(0, 10),
-          })}
-        </>
-      )}
-      {" · "}
+    <p className="text-muted-foreground flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-1 text-xs">
+      <span>{t("PRICING.COMPARE.OFFICIAL_LIST")}</span>
+      <span
+        dir="ltr"
+        className="text-foreground/80 font-mono whitespace-nowrap tabular-nums"
+      >
+        {price}
+      </span>
       <a
         href={p.comparisonSourceUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="underline decoration-dotted underline-offset-2"
+        title={
+          p.comparisonCheckedAt
+            ? t("MODEL_SEO.OFFICIAL_CHECKED", {
+                date: p.comparisonCheckedAt.slice(0, 10),
+              })
+            : undefined
+        }
+        className="focus-visible:ring-ring rounded-sm underline decoration-dotted underline-offset-2 focus-visible:ring-2"
       >
         {t("PRICING.COMPARE.VS_OFFICIAL")}
       </a>

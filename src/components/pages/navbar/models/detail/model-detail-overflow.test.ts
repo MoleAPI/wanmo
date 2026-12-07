@@ -54,8 +54,8 @@ test("long model text wraps locally without shrinking group prices", () => {
       const h1 = nodes.find(node => node.type === "h1");
       assert(has(h1, "wrap-anywhere"));
       const id = nodes.find(node => node.type === "code" && node.props.children === name);
-      assert(id && has(id, "min-w-0") && has(id, "break-all"));
-      const idRow = nodes.find(node => node.type === "div" && node.props.children?.some?.(child => child?.type === "dd" && child.props.children?.includes?.(id)));
+      assert(id && has(id, "min-w-0") && has(id, "wrap-anywhere"));
+      const idRow = nodes.find(node => node.type === "div" && node.props.children?.some?.(child => child?.type === "dd" && child.props.children?.some?.(n => n?.props?.children === id)));
       assert(has(idRow, "max-w-full") && has(idRow, "min-w-0"));
       const dd = idRow.props.children.find(child => child.type === "dd");
       assert(has(dd, "min-w-0"));
@@ -112,7 +112,7 @@ test("long model text wraps locally without shrinking group prices", () => {
       const pre = source.match(/<pre[^>]+>/)[0];
       for (const cls of ["min-w-0", "max-w-full", "overflow-x-auto"]) assert(pre.includes(cls));
       const reference = readFileSync(base + "seo/how-to-call-section.tsx", "utf8");
-      assert(reference.includes('min-w-0 font-mono text-sm break-all'));
+      assert(reference.includes('min-w-0 font-mono text-sm wrap-anywhere'));
       assert(reference.includes('text={row.value}'));
       process.exit(0);
     `,

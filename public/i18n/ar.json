@@ -1780,7 +1780,7 @@
     "BENCH_PERCENTILE": "المئين",
     "BENCH_SOURCE_BENCHLM": "البيانات من BenchLM.ai",
     "BENCH_SOURCE_ARENA": "البيانات من LMArena",
-    "BENCH_SOURCE_DESIGN": "البيانات من Design Arena (عبر OpenRouter)",
+    "BENCH_SOURCE_DESIGN": "Design Arena · OpenRouter",
     "BENCH_CAT_CODING": "البرمجة",
     "BENCH_CAT_REASONING": "الاستدلال",
     "BENCH_CAT_MATH": "الرياضيات",
