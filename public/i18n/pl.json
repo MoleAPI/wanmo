@@ -8896,5 +8896,34 @@
         "BODY": "Porównaj Starter, Pro i Scale, aby wybrać plan odpowiedni do wykorzystania."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "Testuj API",
+    "PAID": "Używa bieżącego klucza. Rzeczywiste żądania są płatne.",
+    "VIDEO_NOTE": "Film asynchroniczny: opłata za sekundę lub żądanie. Bez automatycznego sprawdzania stanu.",
+    "STUDIO": "Otwórz Studio",
+    "IMAGE_NOTE": "Opłata za obraz lub żądanie.",
+    "FILE": "Audio (do 8 MB)",
+    "INPUT": "Treść",
+    "CANCEL": "Anuluj",
+    "RUN": "Uruchom test",
+    "RUNNING": "Wysyłanie…",
+    "NETWORK": "Błąd. Sprawdź połączenie.",
+    "CANCELLED": "Żądanie anulowane.",
+    "TIMEOUT": "Przekroczono czas. Spróbuj ponownie.",
+    "INVALID": "Sprawdź treść lub wybierz obsługiwane audio do 8 MB.",
+    "UNAUTHORIZED": "Sprawdź klucz API i uprawnienia.",
+    "PAYMENT": "Za mało środków.",
+    "RATE_LIMIT": "Za dużo żądań. Spróbuj później.",
+    "UNAVAILABLE": "Usługa niedostępna. Spróbuj później.",
+    "HTTP_ERROR": "Błąd żądania.",
+    "COPY": "Kopiuj odpowiedź",
+    "VECTORS": "{count} wektorów · {dimensions} wymiarów",
+    "TOKENS": "Wejście: {input} tokenów · Wyjście: {output} tokenów",
+    "BYTES": "{count} bajtów",
+    "AUDIO": "Wygenerowane audio",
+    "IMAGE": "Wygenerowany obraz",
+    "RAW": "Surowa odpowiedź (ograniczona)",
+    "OFFLINE": "Model offline. Test niedostępny."
   }
 }

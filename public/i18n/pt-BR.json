@@ -8896,5 +8896,34 @@
         "BODY": "Compare Starter, Pro e Scale para escolher conforme seu uso."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "Testar API",
+    "PAID": "Usa sua chave atual. Solicitações reais são cobradas.",
+    "VIDEO_NOTE": "Vídeo assíncrono: cobrado por segundo ou solicitação. Sem consulta automática de status.",
+    "STUDIO": "Abrir Studio",
+    "IMAGE_NOTE": "Cobrança por imagem ou solicitação.",
+    "FILE": "Áudio (até 8 MB)",
+    "INPUT": "Entrada",
+    "CANCEL": "Cancelar",
+    "RUN": "Executar teste",
+    "RUNNING": "Enviando…",
+    "NETWORK": "Falha. Verifique a conexão.",
+    "CANCELLED": "Solicitação cancelada.",
+    "TIMEOUT": "Tempo esgotado. Tente novamente.",
+    "INVALID": "Verifique a entrada ou selecione áudio compatível com menos de 8 MB.",
+    "UNAUTHORIZED": "Verifique chave API e permissões.",
+    "PAYMENT": "Crédito insuficiente.",
+    "RATE_LIMIT": "Muitas solicitações. Tente mais tarde.",
+    "UNAVAILABLE": "Serviço indisponível. Tente mais tarde.",
+    "HTTP_ERROR": "Falha na solicitação.",
+    "COPY": "Copiar resposta",
+    "VECTORS": "{count} vetores · {dimensions} dimensões",
+    "TOKENS": "Entrada: {input} tokens · Saída: {output} tokens",
+    "BYTES": "{count} bytes",
+    "AUDIO": "Áudio gerado",
+    "IMAGE": "Imagem gerada",
+    "RAW": "Resposta bruta (limitada)",
+    "OFFLINE": "Modelo offline. Teste indisponível."
   }
 }

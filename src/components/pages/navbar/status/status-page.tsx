@@ -266,7 +266,7 @@ export function StatusPage() {
                           <StatusComponentStatus />
                         </StatusComponentHeaderRight>
                       </StatusComponentHeader>
-                      <StatusComponentBody>
+                      <StatusComponentBody className="p-2.5">
                         <StatusBar data={s.bars[item.component.name] ?? []} />
                       </StatusComponentBody>
                     </StatusComponent>

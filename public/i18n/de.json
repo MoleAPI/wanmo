@@ -8896,5 +8896,34 @@
         "BODY": "Vergleiche Starter, Pro und Scale und wähle einen Tarif passend zu deiner Nutzung."
       }
     }
+  },
+  "MODEL_API_TEST": {
+    "TITLE": "API testen",
+    "PAID": "Aktueller Schlüssel. Echte Anfragen sind kostenpflichtig.",
+    "VIDEO_NOTE": "Asynchrones Video: Abrechnung pro Sekunde oder Anfrage. Keine automatische Statusabfrage.",
+    "STUDIO": "Studio öffnen",
+    "IMAGE_NOTE": "Abrechnung pro Bild oder Anfrage.",
+    "FILE": "Audiodatei (bis 8 MB)",
+    "INPUT": "Eingabe",
+    "CANCEL": "Abbrechen",
+    "RUN": "Test starten",
+    "RUNNING": "Wird gesendet…",
+    "NETWORK": "Anfrage fehlgeschlagen. Verbindung prüfen.",
+    "CANCELLED": "Abgebrochen.",
+    "TIMEOUT": "Zeitüberschreitung. Erneut versuchen.",
+    "INVALID": "Eingabe prüfen oder unterstütztes Audio unter 8 MB wählen.",
+    "UNAUTHORIZED": "API-Schlüssel und Rechte prüfen.",
+    "PAYMENT": "Guthaben reicht nicht aus.",
+    "RATE_LIMIT": "Zu viele Anfragen. Später versuchen.",
+    "UNAVAILABLE": "Dienst nicht verfügbar. Später versuchen.",
+    "HTTP_ERROR": "Anfrage fehlgeschlagen.",
+    "COPY": "Antwort kopieren",
+    "VECTORS": "{count} Vektoren · {dimensions} Dimensionen",
+    "TOKENS": "Eingabe: {input} Tokens · Ausgabe: {output} Tokens",
+    "BYTES": "{count} Bytes",
+    "AUDIO": "Erzeugtes Audio",
+    "IMAGE": "Erzeugtes Bild",
+    "RAW": "Rohantwort (begrenzt)",
+    "OFFLINE": "Modell offline. Test nicht verfügbar."
   }
 }
