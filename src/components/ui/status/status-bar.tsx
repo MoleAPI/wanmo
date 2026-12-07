@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from "react";
 
 interface StatusBarProps {
   data: StatusBarData[];
+  ariaLabel?: (item: StatusBarData, index: number) => string;
   renderCard?: (
     data: StatusBarData["card"][number],
     index: number,
@@ -222,6 +223,7 @@ function useStatusBar({ dataLength, isTouch }: UseStatusBarProps) {
 
 export function StatusBar({
   data,
+  ariaLabel,
   renderCard,
   renderBar,
   renderEvent,
@@ -273,7 +275,9 @@ export function StatusBar({
                 handlers={handlers}
                 setButtonRef={setButtonRef}
                 renderBar={renderBar}
-                ariaLabel={labels.ariaDayStatus(index + 1)}
+                ariaLabel={
+                  ariaLabel?.(item, index) ?? labels.ariaDayStatus(index + 1)
+                }
               />
             );
           }
@@ -287,7 +291,9 @@ export function StatusBar({
               isPinned={isActive && isPinned}
               handlers={handlers}
               setButtonRef={setButtonRef}
-              ariaLabel={labels.ariaDayStatus(index + 1)}
+              ariaLabel={
+                ariaLabel?.(item, index) ?? labels.ariaDayStatus(index + 1)
+              }
             />
           );
         })}

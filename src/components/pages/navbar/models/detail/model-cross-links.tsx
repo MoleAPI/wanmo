@@ -4,7 +4,6 @@ import {
   compareHref,
 } from "@/components/pages/navbar/models/compare/compare-pairs";
 import { Link } from "@/i18n/navigation";
-import type { getVendorTheme } from "@/lib/config/vendor-registry";
 import { APP_VALUES } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
@@ -14,14 +13,13 @@ const FALLBACK_GUIDES = ["janitor-ai", "sillytavern", "claude-code", "cline"];
 const MAX_GUIDES = 6;
 
 const CHIP =
-  "hover:bg-muted/50 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors";
+  "hover:bg-muted/50 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 
 // Links from a model page into the curated compare pages and the setup guides,
 // which otherwise only the /compare and /docs indexes reach.
 export async function ModelCrossLinks(props: {
   modelName: string;
   available: Set<string>;
-  theme: ReturnType<typeof getVendorTheme>;
 }) {
   const t = await getTranslations();
   const base = props.modelName.replace(/:free$/, "");
@@ -42,10 +40,10 @@ export async function ModelCrossLinks(props: {
   ].slice(0, MAX_GUIDES);
 
   return (
-    <>
+    <div className="mt-10 space-y-3">
       {pairs.length > 0 && (
-        <section className="mt-12">
-          <SectionHeading theme={props.theme}>
+        <section className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <SectionHeading className="mb-0 text-sm">
             {t("MODEL_PAGE.COMPARE_WITH_TITLE", { model: base })}
           </SectionHeading>
           <div className="flex flex-wrap gap-2">
@@ -65,8 +63,8 @@ export async function ModelCrossLinks(props: {
           </div>
         </section>
       )}
-      <section className="mt-12">
-        <SectionHeading theme={props.theme}>
+      <section className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <SectionHeading className="mb-0 text-sm">
           {t("MODEL_PAGE.USE_IN_TITLE", { model: base })}
         </SectionHeading>
         <div className="flex flex-wrap gap-2">
@@ -96,6 +94,6 @@ export async function ModelCrossLinks(props: {
           </p>
         )}
       </section>
-    </>
+    </div>
   );
 }

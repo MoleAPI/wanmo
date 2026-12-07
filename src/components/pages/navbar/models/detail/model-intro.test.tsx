@@ -26,15 +26,9 @@ test("model introduction is absent for blank input and preserves escaped English
   ]) {
     const html = render(<ModelDescription text={text} />);
     const { document } = parseHTML(html);
-    expect(document.querySelectorAll("h2")).toHaveLength(1);
-    expect(document.querySelector("h2")?.textContent).toBe(
-      en.MODEL_PAGE.DESCRIPTION_TITLE,
-    );
-    expect(
-      document.querySelector("section")?.getAttribute("aria-labelledby"),
-    ).toBe(document.querySelector("h2")?.id);
+    expect(document.querySelectorAll("h2")).toHaveLength(0);
     expect(document.querySelector("p")?.textContent).toBe(text);
-    expect(document.querySelector("p")?.getAttribute("lang")).toBe("en");
+    expect(document.querySelector("p")?.getAttribute("lang")).toBeNull();
     expect(document.querySelector("p")?.className).not.toContain("line-clamp");
     expect(document.querySelector("button, script")).toBeNull();
   }
@@ -65,7 +59,10 @@ test("one capability group merges real flags/tags and requires an endpoint for S
       ),
     );
     const text = document.querySelector("div")!.textContent;
-    expect(text.split(en.MODEL_PAGE.CAPABILITY_SCOPE)).toHaveLength(2);
+    expect(document.querySelector("[title]")?.getAttribute("aria-label")).toBe(
+      en.MODEL_PAGE.CAPABILITY_SCOPE,
+    );
+    expect(document.querySelector("p")).toBeNull();
     const chips = [...document.querySelectorAll("span")].filter((el) =>
       el.classList.contains("border"),
     );

@@ -20,8 +20,6 @@ import {
   vendorDisplayName,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
-import { cn } from "@/lib/utils";
 import { hasRealVendor } from "@/lib/utils/base";
 import { formatMsDate } from "@/lib/utils/format/date";
 import {
@@ -219,7 +217,6 @@ export function ModelCardTitle(props: {
 }) {
   const t = useTranslations();
   const model = props.model;
-  const theme = getVendorTheme(model.vendor);
   return (
     <div className="flex min-w-0 items-center gap-2">
       <VendorIcon vendor={model.vendor} size={22} color />
@@ -230,13 +227,7 @@ export function ModelCardTitle(props: {
       >
         {model.model_name}
       </ModelPageLink>
-      <span
-        className={cn(
-          "shrink-0 rounded-sm px-1 py-0.5 text-xs",
-          theme.tagBg,
-          theme.text,
-        )}
-      >
+      <span className="bg-muted/40 text-muted-foreground shrink-0 rounded-sm px-1 py-0.5 text-xs">
         {model.type.charAt(0)}
       </span>
       {model.is_free && (

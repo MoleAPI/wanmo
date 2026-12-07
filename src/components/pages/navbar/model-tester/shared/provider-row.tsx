@@ -46,7 +46,7 @@ export function StatCell(props: { label: string; value: string }) {
       <span className="font-mono text-xl font-semibold tabular-nums">
         {props.value}
       </span>
-      <span className="text-muted-foreground/80 text-[10px] font-medium tracking-widest uppercase">
+      <span className="text-muted-foreground text-[10px] font-medium tracking-widest uppercase">
         {props.label}
       </span>
     </div>

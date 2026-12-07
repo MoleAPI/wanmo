@@ -22,7 +22,6 @@ import {
 } from "@/lib/studio/seo";
 import {
   defaultStudioParams,
-  estimateStudioCost,
   studioCapabilities,
   studioParamPills,
   type StudioCatalogModel,
@@ -999,14 +998,13 @@ describe("model page Quick Generate panel", () => {
         modes={caps.modes}
         defaults={defaults}
         pills={studioParamPills(defaults)}
-        price={estimateStudioCost(source)}
       />,
       stateOf(),
       locale,
     );
   };
 
-  test("an image model: modes, defaults, live unit price, one link to /create", () => {
+  test("an image model: modes, defaults and one link to /create", () => {
     const html = panel(GPT_IMAGE);
     const text = plain(html);
     expect(text).toContain("Quick Generate");
@@ -1014,7 +1012,7 @@ describe("model page Quick Generate panel", () => {
     expect(text).toContain("Image to image");
     expect(text).toContain("1:1");
     expect(text).toContain("1024px");
-    expect(text).toContain("$0.04 / image");
+    expect(text).not.toContain("$");
     expect(text).toContain(
       "A ceramic mug on a wooden desk, soft morning light",
     );
@@ -1027,7 +1025,7 @@ describe("model page Quick Generate panel", () => {
     expect(text).toContain("JSON");
   });
 
-  test("a video model: duration pill, listed price, no parallel /model route", () => {
+  test("a video model: duration pill, no duplicate price or parallel /model route", () => {
     const html = panel(VEO_TEXT_ONLY, "zh-CN");
     const text = plain(html);
     expect(text).toContain("快速试用");
@@ -1036,16 +1034,16 @@ describe("model page Quick Generate panel", () => {
     expect(text).toContain("16:9");
     expect(text).toContain("720p");
     expect(text).toContain("4s");
-    expect(text).toContain("$0.15 ／ 次请求");
+    expect(text).not.toContain("$");
     expect(hrefsOf(html)).toEqual([
       "/zh-CN/create?tab=video&template=vid-ecom-turntable&v=1",
     ]);
     expect(html).not.toMatch(/href="\/[^"]*\/model\//);
   });
 
-  test("an unpriced model shows words", () => {
+  test("an unpriced model also leaves billing to the pricing card", () => {
     const text = plain(panel(UNPRICED_IMAGE));
-    expect(text).toContain("Calculated at billing");
+    expect(text).not.toContain("Calculated at billing");
     expect(text).not.toContain("$");
   });
 
@@ -1062,7 +1060,8 @@ describe("model page Quick Generate panel", () => {
       "utf8",
     );
     expect(source).toContain("<ModelQuickGeneratePanel");
-    expect(source).toContain("props.offline ? null : studioCapabilities(m)");
+    expect(source).toContain("const studio = studioCapabilities(m)");
+    expect(source).toContain("!props.offline && studio && studioDefaults");
     expect(existsSync(join(ROOT, "src/app/[locale]/(navbar)/model"))).toBe(
       false,
     );

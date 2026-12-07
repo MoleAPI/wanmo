@@ -17,7 +17,6 @@ import type {
   DesignArenaRow,
   LmArenaRow,
 } from "@/lib/api/typebox/benchmarks";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { cn } from "@/lib/utils";
 import type { TranslationKey } from "@/lib/types";
 import { SectionHeading } from "../shared/section-heading";
@@ -26,7 +25,6 @@ import { useLocale, useTranslations } from "next-intl";
 
 type Props = {
   modelName: string;
-  vendorName: string;
 };
 
 const CATEGORY_LABEL: Partial<Record<string, TranslationKey>> = {
@@ -40,13 +38,10 @@ const CATEGORY_LABEL: Partial<Record<string, TranslationKey>> = {
   multimodalGrounded: "MODEL_PAGE.BENCH_CAT_MULTIMODAL",
 };
 
-type Theme = ReturnType<typeof getVendorTheme>;
-
 export function BenchmarksSection(props: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const query = useBenchmarksQuery(props.modelName);
-  const theme = getVendorTheme(props.vendorName);
   const data = query.data;
 
   if (query.isLoading) {
@@ -60,29 +55,29 @@ export function BenchmarksSection(props: Props) {
       (data.designArena?.length ?? 0) > 0);
 
   if (!hasAny) {
-    return <StatusBox>{t("MODEL_PAGE.BENCH_EMPTY")}</StatusBox>;
+    return null;
   }
 
   return (
     <div className="flex flex-col gap-10">
       {data?.benchlm && data.benchlm.categories.length > 0 && (
-        <BenchLmBlock result={data.benchlm} theme={theme} />
+        <BenchLmBlock result={data.benchlm} />
       )}
       {data?.lmarena && data.lmarena.length > 0 && (
-        <LmArenaBlock rows={data.lmarena} theme={theme} locale={locale} />
+        <LmArenaBlock rows={data.lmarena} locale={locale} />
       )}
       {data?.designArena && data.designArena.length > 0 && (
-        <DesignArenaBlock rows={data.designArena} theme={theme} />
+        <DesignArenaBlock rows={data.designArena} />
       )}
     </div>
   );
 }
 
-function BenchLmBlock(props: { result: BenchLmResult; theme: Theme }) {
+function BenchLmBlock(props: { result: BenchLmResult }) {
   const t = useTranslations();
   return (
     <section>
-      <SectionHeading theme={props.theme}>
+      <SectionHeading as="h3">
         {t("MODEL_PAGE.BENCH_CATEGORIES")}
       </SectionHeading>
       <div className="flex flex-col gap-2.5">
@@ -139,16 +134,14 @@ function ScoreBar(props: { label: string; score: number; accent?: boolean }) {
 
 function LmArenaBlock(props: {
   rows: LmArenaRow[];
-  theme: Theme;
+
   locale: string;
 }) {
   const t = useTranslations();
   const sorted = [...props.rows].sort((a, b) => a.rank - b.rank);
   return (
     <section>
-      <SectionHeading theme={props.theme}>
-        {t("MODEL_PAGE.BENCH_ARENA")}
-      </SectionHeading>
+      <SectionHeading as="h3">{t("MODEL_PAGE.BENCH_ARENA")}</SectionHeading>
       <div className="overflow-x-auto rounded-md border">
         <Table className="text-sm">
           <TableHeader>
@@ -172,12 +165,7 @@ function LmArenaBlock(props: {
                 <TableCell className="py-2 text-right font-mono text-xs">
                   #{row.rank}
                 </TableCell>
-                <TableCell
-                  className={cn(
-                    "py-2 text-right font-mono text-xs font-medium",
-                    props.theme.text,
-                  )}
-                >
+                <TableCell className="text-foreground py-2 text-right font-mono text-xs font-medium">
                   {row.score}
                 </TableCell>
                 <TableCell className="text-muted-foreground py-2 text-right font-mono text-xs">
@@ -193,7 +181,7 @@ function LmArenaBlock(props: {
   );
 }
 
-function DesignArenaBlock(props: { rows: DesignArenaRow[]; theme: Theme }) {
+function DesignArenaBlock(props: { rows: DesignArenaRow[] }) {
   const t = useTranslations();
   const byCategory = new Map<string, DesignArenaRow>();
   for (const row of props.rows) {
@@ -205,7 +193,7 @@ function DesignArenaBlock(props: { rows: DesignArenaRow[]; theme: Theme }) {
     .slice(0, 8);
   return (
     <section>
-      <SectionHeading theme={props.theme}>
+      <SectionHeading as="h3">
         {t("MODEL_PAGE.BENCH_DESIGN_ARENA")}
       </SectionHeading>
       <div className="overflow-x-auto rounded-md border">
@@ -228,12 +216,7 @@ function DesignArenaBlock(props: { rows: DesignArenaRow[]; theme: Theme }) {
                 <TableCell className="py-2 font-mono text-xs capitalize">
                   {row.category}
                 </TableCell>
-                <TableCell
-                  className={cn(
-                    "py-2 text-right font-mono text-xs font-medium",
-                    props.theme.text,
-                  )}
-                >
+                <TableCell className="text-foreground py-2 text-right font-mono text-xs font-medium">
                   {row.elo}
                 </TableCell>
                 <TableCell className="py-2 text-right font-mono text-xs">
@@ -266,7 +249,7 @@ function BenchHeads(props: { keys: TranslationKey[] }) {
 
 function SourceFooter(props: { children: React.ReactNode }) {
   return (
-    <p className="text-muted-foreground/60 mt-2 flex items-center gap-1.5 font-mono text-xs">
+    <p className="text-muted-foreground mt-2 flex items-center gap-1.5 font-mono text-xs">
       <Icon name="info" className="h-3 w-3" />
       {props.children}
     </p>

@@ -1,8 +1,5 @@
-import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
-
-type Theme = ReturnType<typeof getVendorTheme>;
 
 const HEADING =
   "text-foreground flex min-w-0 items-center gap-2 text-lg font-semibold wrap-anywhere";
@@ -10,21 +7,22 @@ const HEADING =
 // Shared section label used across model-detail sections.
 // `action` renders a right-aligned slot (period tabs); `icon` a leading glyph.
 export function SectionHeading(props: {
-  theme: Theme;
+  as?: "h2" | "h3";
   children: ReactNode;
   className?: string;
   icon?: ReactNode;
   action?: ReactNode;
 }) {
+  const Heading = props.as ?? "h2";
   const heading = (
-    <h2 className={HEADING}>
+    <Heading className={HEADING}>
       {props.icon && (
         <span className="flex size-4 shrink-0 items-center justify-center">
           {props.icon}
         </span>
       )}
       {props.children}
-    </h2>
+    </Heading>
   );
 
   if (props.action) {
@@ -42,13 +40,13 @@ export function SectionHeading(props: {
   }
 
   return (
-    <h2 className={cn(HEADING, props.className ?? "mb-3")}>
+    <Heading className={cn(HEADING, props.className ?? "mb-3")}>
       {props.icon && (
         <span className="flex size-4 shrink-0 items-center justify-center">
           {props.icon}
         </span>
       )}
       {props.children}
-    </h2>
+    </Heading>
   );
 }

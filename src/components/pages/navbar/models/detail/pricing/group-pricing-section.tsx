@@ -11,7 +11,6 @@ import {
   type GridPricingRow,
 } from "@/lib/api/pricing";
 import { usePerfMetricsQuery } from "@/hooks/models/perf-metrics-hook";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
 import type { GroupProviders } from "@/lib/validation/data-policy";
 import { cn } from "@/lib/utils";
 import {
@@ -26,19 +25,18 @@ import {
   MINI_TABLE_HEAD_ROW,
 } from "../shared/mini-table";
 import { useTranslations } from "next-intl";
+import type { TranslationKey } from "@/lib/config/constants";
 import { useState, type ReactNode } from "react";
 import { FixedPriceUnit } from "../shared/fixed-price-unit";
 import { AutoGroupChain } from "./auto-group-chain";
 import { GridPricingTable } from "./grid-pricing-table";
-
-type Theme = ReturnType<typeof getVendorTheme>;
 
 export function GroupPricingSection(props: {
   model: PricingCatalogDetail;
   groupRatioMap: Record<string, number>;
   groupProviders: GroupProviders;
   autoGroups?: string[];
-  theme: Theme;
+
   defaultOpen?: boolean;
 }) {
   const t = useTranslations();
@@ -68,10 +66,11 @@ export function GroupPricingSection(props: {
       )}
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="hover:bg-muted/30 flex w-full items-center gap-2 px-4 py-2.5 transition-colors"
+        className="hover:bg-muted/30 focus-visible:ring-ring flex w-full items-center gap-2 px-4 py-2.5 transition-colors focus-visible:ring-2"
       >
-        <Icon name="layers" className={cn("h-3.5 w-3.5", props.theme.text)} />
+        <Icon name="layers" className="text-foreground h-3.5 w-3.5" />
         <span className="text-muted-foreground text-sm">
           {hasGrid
             ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
@@ -93,14 +92,13 @@ export function GroupPricingSection(props: {
               gridPricing={model.grid_pricing!}
               health={health}
               providers={props.groupProviders}
-              theme={props.theme}
             />
           ) : (
             <GroupTable
               entries={entries}
               health={health}
               providers={props.groupProviders}
-              theme={props.theme}
+
               heads={
                 model.is_fixed_price
                   ? [t("MODELS.DETAIL.PRICING")]
@@ -155,26 +153,41 @@ function buildHealthMap(
   return map;
 }
 
-// A group only appears here once it has served traffic in the window, so a
-// missing entry means "no data", never zero.
-function HealthCells(props: { health: GroupHealth | undefined }) {
-  const h = props.health;
+const HEALTH_COLUMNS: { key: keyof GroupHealth; label: TranslationKey }[] = [
+  { key: "ttftMs", label: "MODELS.DETAIL.PERF_TTFT" },
+  { key: "successRate", label: "MODELS.DETAIL.PERF_SUCCESS" },
+  { key: "uptimePct", label: "MODELS.DETAIL.UPTIME" },
+  { key: "cacheHitPct", label: "MODELS.DETAIL.CACHE_HIT" },
+];
+
+function hasHealthValue(
+  key: keyof GroupHealth,
+  value: number | null | undefined,
+) {
   return (
-    <>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
-        {h && h.ttftMs > 0 ? formatLatency(h.ttftMs) : "-"}
-      </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
-        {h ? formatPct(h.successRate) : "-"}
-      </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
-        {h?.uptimePct != null ? formatPct(h.uptimePct) : "-"}
-      </td>
-      <td className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap">
-        {h?.cacheHitPct != null ? formatPct(h.cacheHitPct) : "-"}
-      </td>
-    </>
+    value != null && Number.isFinite(value) && (key !== "ttftMs" || value > 0)
   );
+}
+
+function HealthCells(props: {
+  health: GroupHealth | undefined;
+  columns: typeof HEALTH_COLUMNS;
+}) {
+  return props.columns.map(({ key }) => {
+    const value = props.health?.[key];
+    return (
+      <td
+        key={key}
+        className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap"
+      >
+        {hasHealthValue(key, value)
+          ? key === "ttftMs"
+            ? formatLatency(value!)
+            : formatPct(value!)
+          : "-"}
+      </td>
+    );
+  });
 }
 
 // The grid branch renders a sub-table per group, so its stats sit on the group
@@ -195,24 +208,16 @@ function GroupHealthInline(props: { health: GroupHealth | undefined }) {
   );
 }
 
-function HealthHeaders() {
+function HealthHeaders(props: { columns: typeof HEALTH_COLUMNS }) {
   const t = useTranslations();
-  return (
-    <>
-      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
-        {t("MODELS.DETAIL.PERF_TTFT")}
-      </th>
-      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
-        {t("MODELS.DETAIL.PERF_SUCCESS")}
-      </th>
-      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
-        {t("MODELS.DETAIL.UPTIME")}
-      </th>
-      <th className="py-1.5 pl-4 text-right font-normal whitespace-nowrap">
-        {t("MODELS.DETAIL.CACHE_HIT")}
-      </th>
-    </>
-  );
+  return props.columns.map(({ key, label }) => (
+    <th
+      key={key}
+      className="py-1.5 pl-4 text-right font-normal whitespace-nowrap"
+    >
+      {t(label)}
+    </th>
+  ));
 }
 
 // The group name IS the X-Group header value for pinning a request to it.
@@ -232,11 +237,16 @@ function GroupTable(props: {
   entries: GroupEntry[];
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
-  theme: Theme;
+
   heads: string[];
   prices: (ratio: number) => ReactNode[];
 }) {
   const t = useTranslations();
+  const columns = HEALTH_COLUMNS.filter(({ key }) =>
+    props.entries.some((entry) =>
+      hasHealthValue(key, props.health.get(entry.group)?.[key]),
+    ),
+  );
   return (
     <div className="max-w-full min-w-0 overflow-x-auto">
       <table className={cn(MINI_TABLE, "min-w-max")}>
@@ -253,7 +263,7 @@ function GroupTable(props: {
                 {head}
               </th>
             ))}
-            <HealthHeaders />
+            <HealthHeaders columns={columns} />
           </tr>
         </thead>
         <tbody>
@@ -265,15 +275,15 @@ function GroupTable(props: {
               {props.prices(ge.ratio).map((price, i) => (
                 <td
                   key={i}
-                  className={cn(
-                    "py-1.5 pl-4 text-right whitespace-nowrap",
-                    props.theme.text,
-                  )}
+                  className="text-foreground py-1.5 pl-4 text-right whitespace-nowrap"
                 >
                   {price}
                 </td>
               ))}
-              <HealthCells health={props.health.get(ge.group)} />
+              <HealthCells
+                health={props.health.get(ge.group)}
+                columns={columns}
+              />
             </tr>
           ))}
         </tbody>
@@ -287,7 +297,6 @@ function GroupGrid(props: {
   gridPricing: GridPricingRow[];
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
-  theme: Theme;
 }) {
   const t = useTranslations();
   return (
@@ -295,7 +304,7 @@ function GroupGrid(props: {
       {props.entries.map((ge) => (
         <div key={ge.group}>
           <div className="mb-2 flex items-center gap-2">
-            <span className={cn("font-mono text-sm", props.theme.text)}>
+            <span className="text-foreground font-mono text-sm">
               {ge.group}
             </span>
             <GroupDataPolicyBadges policy={props.providers[ge.group]} />
