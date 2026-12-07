@@ -8,7 +8,8 @@ import { StatusBlocksI18n } from "@/components/pages/navbar/status/status-blocks
 import type { StatusBarData } from "@/components/ui/status/status.types";
 import { useModelStatusBucketsQuery } from "@/hooks/models/model-status-hook";
 import type { StatusBucket } from "@/lib/types";
-import { StatCard } from "./stat-card";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { formatPct } from "@/lib/utils/format/number";
 import { successIntent } from "@/lib/utils/format/math";
 import { useLocale, useTranslations } from "next-intl";
@@ -17,6 +18,7 @@ type Props = {
   model: string;
   bucket?: StatusBucket;
   hours?: number;
+  action?: ReactNode;
 };
 
 // A bucket dominated by "success" counts as up; "degraded" as half-up; "error"
@@ -58,23 +60,29 @@ export function UptimeSection(props: Props) {
   const intent = uptime === null ? "default" : successIntent(uptime);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <StatCard
-          label={t("MODELS.DETAIL.STAT_UPTIME")}
-          value={uptime === null ? "-" : formatPct(uptime)}
-          hint={t("MODELS.DETAIL.STAT_UPTIME_HINT")}
-          intent={intent}
-        />
-        <StatCard
-          label={t("MODELS.DETAIL.STAT_WINDOW")}
-          value={
-            (props.hours ?? 24) >= 168
-              ? t("MODELS.DETAIL.WINDOW_7D")
-              : t("MODELS.DETAIL.WINDOW_24H")
-          }
-          hint={t("MODELS.DETAIL.STAT_WINDOW_HINT")}
-        />
+    <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div
+          className="flex flex-wrap items-baseline gap-2"
+          title={t("MODELS.DETAIL.STAT_UPTIME_HINT")}
+        >
+          <h3 className="text-sm font-semibold">
+            {t("MODELS.DETAIL.STAT_UPTIME")}
+          </h3>
+          <span
+            className={cn(
+              "font-mono font-semibold tabular-nums",
+              intent === "success"
+                ? "text-(--wm-ok)"
+                : intent === "warning"
+                  ? "text-(--wm-warn)"
+                  : "text-foreground",
+            )}
+          >
+            {uptime === null ? "-" : formatPct(uptime)}
+          </span>
+        </div>
+        {props.action}
       </div>
 
       <div className="border-border rounded-md border p-3">

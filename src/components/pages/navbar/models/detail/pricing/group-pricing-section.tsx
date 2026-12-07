@@ -26,7 +26,7 @@ import {
 } from "../shared/mini-table";
 import { useTranslations } from "next-intl";
 import type { TranslationKey } from "@/lib/config/constants";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { FixedPriceUnit } from "../shared/fixed-price-unit";
 import { AutoGroupChain } from "./auto-group-chain";
 import { GridPricingTable } from "./grid-pricing-table";
@@ -38,9 +38,12 @@ export function GroupPricingSection(props: {
   autoGroups?: string[];
 
   defaultOpen?: boolean;
+  summary?: ReactNode;
+  reference?: ReactNode;
 }) {
   const t = useTranslations();
   const [open, setOpen] = useState(props.defaultOpen ?? false);
+  const panelId = useId();
   const model = props.model;
   const hasGrid = !!model.grid_pricing?.length;
   const entries = buildGroupEntries(model.enable_groups, props.groupRatioMap);
@@ -52,10 +55,17 @@ export function GroupPricingSection(props: {
   const fixedPrice = model.original_fixed_price ?? model.fixed_price;
   const tokenPrice = model.model_ratio * QUOTA_TO_USD;
 
-  if (entries.length === 0) return null;
+  const hasGroups = entries.length > 0 && !model.is_tiered;
 
   return (
-    <div className="mt-6 max-w-full min-w-0 overflow-hidden rounded-md border">
+    <section
+      id="pricing"
+      aria-labelledby="pricing-title"
+      className="border-border bg-card max-w-full min-w-0 scroll-mt-24 rounded-lg border"
+    >
+      <h2 id="pricing-title" className="sr-only">
+        {t("MODELS.DETAIL.PRICING")}
+      </h2>
       {props.autoGroups && (
         <AutoGroupChain
           enableGroups={model.enable_groups}
@@ -64,69 +74,81 @@ export function GroupPricingSection(props: {
           className="border-border/60 border-b px-4 py-2"
         />
       )}
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className="hover:bg-muted/30 focus-visible:ring-ring flex w-full items-center gap-2 px-4 py-2.5 transition-colors focus-visible:ring-2"
-      >
-        <Icon name="layers" className="text-foreground h-3.5 w-3.5" />
-        <span className="text-muted-foreground text-sm">
-          {hasGrid
-            ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
-            : t("MODELS.DETAIL.GROUP_PRICING")}
-        </span>
-        <Icon
-          name="chevron-down"
-          className={cn(
-            "text-muted-foreground ml-auto h-3.5 w-3.5 transition-transform",
-            open && "rotate-180",
-          )}
-        />
-      </button>
-      {open && (
-        <div className="border-border/60 space-y-4 border-t p-4">
-          {hasGrid ? (
-            <GroupGrid
-              entries={entries}
-              gridPricing={model.grid_pricing!}
-              health={health}
-              providers={props.groupProviders}
-            />
-          ) : (
-            <GroupTable
-              entries={entries}
-              health={health}
-              providers={props.groupProviders}
-
-              heads={
-                model.is_fixed_price
-                  ? [t("MODELS.DETAIL.PRICING")]
-                  : [
-                      t("MODELS.DETAIL.GROUP_HEADER_INPUT"),
-                      t("MODELS.DETAIL.GROUP_HEADER_OUTPUT"),
-                    ]
-              }
-              prices={(ratio) =>
-                model.is_fixed_price
-                  ? [
-                      <>
-                        {formatPrice(fixedPrice * ratio)}
-                        <span className="text-muted-foreground ml-1 text-xs font-normal">
-                          <FixedPriceUnit model={model} />
-                        </span>
-                      </>,
-                    ]
-                  : [
-                      formatPrice(tokenPrice * ratio),
-                      formatPrice(tokenPrice * ratio * model.completion_ratio),
-                    ]
-              }
-            />
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-4 py-3">
+        {props.summary}
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
+          {props.reference}
+          {hasGroups && (
+            <button
+              type="button"
+              aria-controls={panelId}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+              className="hover:bg-muted/30 focus-visible:ring-ring inline-flex shrink-0 items-center gap-2 rounded-sm py-1 transition-colors focus-visible:ring-2"
+            >
+              <Icon name="layers" className="text-foreground h-3.5 w-3.5" />
+              <span className="text-muted-foreground text-sm">
+                {hasGrid
+                  ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
+                  : t("MODELS.DETAIL.GROUP_PRICING")}
+              </span>
+              <Icon
+                name="chevron-down"
+                className={cn(
+                  "text-muted-foreground h-3.5 w-3.5 transition-transform",
+                  open && "rotate-180",
+                )}
+              />
+            </button>
           )}
         </div>
-      )}
-    </div>
+      </div>
+      <div id={panelId} hidden={!open || !hasGroups}>
+        {open && hasGroups && (
+          <div className="border-border/60 min-w-0 space-y-4 border-t p-4">
+            {hasGrid ? (
+              <GroupGrid
+                entries={entries}
+                gridPricing={model.grid_pricing!}
+                health={health}
+                providers={props.groupProviders}
+              />
+            ) : (
+              <GroupTable
+                entries={entries}
+                health={health}
+                providers={props.groupProviders}
+                heads={
+                  model.is_fixed_price
+                    ? [t("MODELS.DETAIL.PRICING")]
+                    : [
+                        t("MODELS.DETAIL.GROUP_HEADER_INPUT"),
+                        t("MODELS.DETAIL.GROUP_HEADER_OUTPUT"),
+                      ]
+                }
+                prices={(ratio) =>
+                  model.is_fixed_price
+                    ? [
+                        <>
+                          {formatPrice(fixedPrice * ratio)}
+                          <span className="text-muted-foreground ml-1 text-xs font-normal">
+                            <FixedPriceUnit model={model} />
+                          </span>
+                        </>,
+                      ]
+                    : [
+                        formatPrice(tokenPrice * ratio),
+                        formatPrice(
+                          tokenPrice * ratio * model.completion_ratio,
+                        ),
+                      ]
+                }
+              />
+            )}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -178,7 +200,8 @@ function HealthCells(props: {
     return (
       <td
         key={key}
-        className="text-muted-foreground py-1.5 pl-4 text-right whitespace-nowrap"
+        dir="ltr"
+        className="text-muted-foreground py-1.5 ps-4 text-right whitespace-nowrap"
       >
         {hasHealthValue(key, value)
           ? key === "ttftMs"
@@ -213,7 +236,7 @@ function HealthHeaders(props: { columns: typeof HEALTH_COLUMNS }) {
   return props.columns.map(({ key, label }) => (
     <th
       key={key}
-      className="py-1.5 pl-4 text-right font-normal whitespace-nowrap"
+      className="py-1.5 ps-4 text-right font-normal whitespace-nowrap"
     >
       {t(label)}
     </th>
@@ -223,10 +246,10 @@ function HealthHeaders(props: { columns: typeof HEALTH_COLUMNS }) {
 // The group name IS the X-Group header value for pinning a request to it.
 function GroupNameCell(props: { group: string; providers: GroupProviders }) {
   return (
-    <span className="group/gn inline-flex items-center gap-1.5">
+    <span className="group/gn inline-flex max-w-full min-w-0 items-center gap-1.5">
       <span className="max-w-48 min-w-0 truncate">{props.group}</span>
       <GroupDataPolicyBadges policy={props.providers[props.group]} />
-      <span className="opacity-0 transition-opacity group-hover/gn:opacity-100">
+      <span className="opacity-0 transition-opacity group-hover/gn:opacity-100 focus-within:opacity-100">
         <CopyButton text={props.group} iconSize="h-3 w-3" />
       </span>
     </span>
@@ -252,13 +275,13 @@ function GroupTable(props: {
       <table className={cn(MINI_TABLE, "min-w-max")}>
         <thead className="whitespace-nowrap">
           <tr className={MINI_TABLE_HEAD_ROW}>
-            <th className="py-1.5 text-left font-normal whitespace-nowrap">
+            <th className="py-1.5 text-start font-normal whitespace-nowrap">
               {t("MODELS.DETAIL.GROUP_HEADER_GROUP")}
             </th>
             {props.heads.map((head) => (
               <th
                 key={head}
-                className="py-1.5 pl-4 text-right font-normal whitespace-nowrap"
+                className="py-1.5 ps-4 text-right font-normal whitespace-nowrap"
               >
                 {head}
               </th>
@@ -275,7 +298,8 @@ function GroupTable(props: {
               {props.prices(ge.ratio).map((price, i) => (
                 <td
                   key={i}
-                  className="text-foreground py-1.5 pl-4 text-right whitespace-nowrap"
+                  dir="ltr"
+                  className="text-foreground py-1.5 ps-4 text-right whitespace-nowrap"
                 >
                   {price}
                 </td>
@@ -303,8 +327,8 @@ function GroupGrid(props: {
     <>
       {props.entries.map((ge) => (
         <div key={ge.group}>
-          <div className="mb-2 flex items-center gap-2">
-            <span className="text-foreground font-mono text-sm">
+          <div className="mb-2 flex min-w-0 flex-wrap items-center gap-2">
+            <span className="text-foreground min-w-0 font-mono text-sm wrap-anywhere">
               {ge.group}
             </span>
             <GroupDataPolicyBadges policy={props.providers[ge.group]} />

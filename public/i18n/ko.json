@@ -1780,7 +1780,7 @@
     "BENCH_PERCENTILE": "백분위",
     "BENCH_SOURCE_BENCHLM": "데이터 출처: BenchLM.ai",
     "BENCH_SOURCE_ARENA": "데이터 출처: LMArena",
-    "BENCH_SOURCE_DESIGN": "데이터 출처: Design Arena (OpenRouter 경유)",
+    "BENCH_SOURCE_DESIGN": "Design Arena · OpenRouter",
     "BENCH_CAT_CODING": "코딩",
     "BENCH_CAT_REASONING": "추론",
     "BENCH_CAT_MATH": "수학",

@@ -1780,7 +1780,7 @@
     "BENCH_PERCENTILE": "百分位",
     "BENCH_SOURCE_BENCHLM": "資料來自 BenchLM.ai",
     "BENCH_SOURCE_ARENA": "資料來自 LMArena",
-    "BENCH_SOURCE_DESIGN": "資料來自 Design Arena（透過 OpenRouter）",
+    "BENCH_SOURCE_DESIGN": "Design Arena · OpenRouter",
     "BENCH_CAT_CODING": "程式設計",
     "BENCH_CAT_REASONING": "推理",
     "BENCH_CAT_MATH": "數學",

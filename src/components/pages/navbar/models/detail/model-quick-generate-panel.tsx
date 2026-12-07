@@ -90,7 +90,7 @@ export function ModelQuickGeneratePanel(props: {
     <section
       id="quick-generate"
       aria-labelledby="quick-generate-title"
-      className="border-border bg-card mt-8 scroll-mt-24 border p-5"
+      className="border-border bg-card mt-4 scroll-mt-24 border p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
@@ -183,14 +183,12 @@ export function ModelQuickGeneratePanel(props: {
               templateId: null,
             })
           }
+          title={t("STUDIO.QUICK_PANEL.NOTE")}
           className={CTA}
         >
           {t("STUDIO.COMMON.OPEN_IN_STUDIO")}
           <Icon name="arrow-right" className="size-4" aria-hidden />
         </StudioEntryLink>
-        <p className="text-muted-foreground text-sm">
-          {t("STUDIO.QUICK_PANEL.NOTE")}
-        </p>
       </div>
     </section>
   );

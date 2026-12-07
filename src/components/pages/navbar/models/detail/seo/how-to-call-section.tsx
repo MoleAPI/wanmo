@@ -3,7 +3,6 @@ import { highlightCode } from "@/components/elements/code/code-block";
 import { CopyButton } from "@/components/elements/code/copy-button";
 import { Link } from "@/i18n/navigation";
 import { modelDisplayName } from "@/lib/api/pricing";
-import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { CodeExamplesTabs } from "../tabs/code-examples-tabs";
@@ -49,32 +48,47 @@ export async function HowToCallSection(props: {
 
   return (
     <section id="how-to-call" className="mt-10 scroll-mt-24">
-      <SeoHeading description={t("MODEL_PAGE.CODE_DESC", APP_VALUES)}>
-        {t("MODEL_SEO.HOW_H2", { name })}
-      </SeoHeading>
+      <SeoHeading>{t("MODEL_SEO.HOW_H2", { name })}</SeoHeading>
 
-      <dl className="border-border/60 mb-4 flex min-w-0 flex-wrap gap-x-6 gap-y-2 border-y py-2">
-        {connection.map((row) => (
-          <div
-            key={row.label}
-            className="flex flex-wrap items-center gap-x-4 gap-y-1"
-          >
-            <dt className="text-muted-foreground shrink-0 text-sm">
-              {row.label}
-            </dt>
-            <dd className="flex min-w-0 flex-1 items-center gap-2">
-              <code className="text-foreground min-w-0 font-mono text-sm break-all">
-                {row.value}
-              </code>
-              <CopyButton
-                text={row.value}
-                className="text-muted-foreground hover:text-foreground flex size-6 shrink-0 items-center justify-center"
-                iconSize="h-3.5 w-3.5"
-              />
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div className="border-border/60 mb-4 flex min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y py-2">
+        <dl className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
+          {connection.map((row) => (
+            <div
+              key={row.label}
+              className="flex max-w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1"
+            >
+              <dt
+                className={
+                  row.value.startsWith("POST")
+                    ? "sr-only"
+                    : "text-muted-foreground shrink-0 text-sm"
+                }
+              >
+                {row.label}
+              </dt>
+              <dd className="flex min-w-0 items-center gap-2">
+                <code
+                  dir="ltr"
+                  className="text-foreground min-w-0 font-mono text-sm wrap-anywhere"
+                >
+                  {row.value}
+                </code>
+                <CopyButton
+                  text={row.value}
+                  className="text-muted-foreground hover:text-foreground flex size-6 shrink-0 items-center justify-center"
+                  iconSize="h-3.5 w-3.5"
+                />
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          href="/docs"
+          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring shrink-0 rounded-sm text-sm focus-visible:ring-2"
+        >
+          {t("MODEL_PAGE.VIEW_DOCS")} →
+        </Link>
+      </div>
 
       <CodeExamplesTabs tabs={tabs} />
 
@@ -86,14 +100,6 @@ export async function HowToCallSection(props: {
           <div className="mt-3">{props.supportedParameters}</div>
         </details>
       )}
-      <div className="mt-4 text-end">
-        <Link
-          href="/docs"
-          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm text-sm focus-visible:ring-2"
-        >
-          {t("MODEL_PAGE.VIEW_DOCS")} →
-        </Link>
-      </div>
     </section>
   );
 }

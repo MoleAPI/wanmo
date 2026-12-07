@@ -1780,7 +1780,7 @@
     "BENCH_PERCENTILE": "Phân vị",
     "BENCH_SOURCE_BENCHLM": "Dữ liệu từ BenchLM.ai",
     "BENCH_SOURCE_ARENA": "Dữ liệu từ LMArena",
-    "BENCH_SOURCE_DESIGN": "Dữ liệu từ Design Arena (qua OpenRouter)",
+    "BENCH_SOURCE_DESIGN": "Design Arena · OpenRouter",
     "BENCH_CAT_CODING": "Lập trình",
     "BENCH_CAT_REASONING": "Suy luận",
     "BENCH_CAT_MATH": "Toán học",

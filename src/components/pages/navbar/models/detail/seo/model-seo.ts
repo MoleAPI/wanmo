@@ -280,14 +280,30 @@ export function siblingTags(
 ): SiblingTag[] {
   const tags: SiblingTag[] = [];
   if (model.model_name === currentName) tags.push("CURRENT");
-  const priced = set.filter((m) => !m.is_free && headlinePrice(m) > 0);
+  const priced = set.filter(
+    (m) =>
+      !m.is_free &&
+      !m.is_tiered &&
+      !m.grid_pricing &&
+      !model.is_tiered &&
+      !model.grid_pricing &&
+      m.is_fixed_price === model.is_fixed_price &&
+      (!m.is_fixed_price ||
+        fixedPriceUnitLabel(m) === fixedPriceUnitLabel(model)) &&
+      headlinePrice(m) > 0,
+  );
   if (priced.length > 1 && headlinePrice(model) > 0) {
     const min = Math.min(...priced.map(headlinePrice));
     if (headlinePrice(model) === min) tags.push("CHEAPEST");
   }
   const ctxs = set.map((m) => contextTokens(m) ?? 0).filter((c) => c > 0);
   const ctx = contextTokens(model) ?? 0;
-  if (ctxs.length > 1 && ctx > 0 && ctx === Math.max(...ctxs))
+  if (
+    ctxs.length > 1 &&
+    ctx > 0 &&
+    ctx === Math.max(...ctxs) &&
+    ctxs.filter((value) => value === ctx).length === 1
+  )
     tags.push("LARGEST_CONTEXT");
   const rel = (m: SeoModel) => metaOf(m).releaseTs || m.release_ts || 0;
   const rels = set.map(rel).filter((r) => r > 0);

@@ -1780,7 +1780,7 @@
     "BENCH_PERCENTILE": "Persentil",
     "BENCH_SOURCE_BENCHLM": "Data dari BenchLM.ai",
     "BENCH_SOURCE_ARENA": "Data dari LMArena",
-    "BENCH_SOURCE_DESIGN": "Data dari Design Arena (via OpenRouter)",
+    "BENCH_SOURCE_DESIGN": "Design Arena · OpenRouter",
     "BENCH_CAT_CODING": "Pemrograman",
     "BENCH_CAT_REASONING": "Penalaran",
     "BENCH_CAT_MATH": "Matematika",

@@ -1,5 +1,5 @@
 import {
-  billingMethod,
+  deriveOutputModality,
   EMPTY_METADATA,
   fixedPriceUnitLabel,
 } from "@/lib/api/model-modality";
@@ -13,7 +13,6 @@ import {
   resolveModelPricing,
   vendorDisplayName,
 } from "@/lib/api/pricing";
-import { deriveOutputModality } from "@/lib/api/model-modality";
 import type { PricingCatalogModel } from "@/openapi";
 import type { ModelDetailData } from "@/lib/validation/data-policy";
 import { env } from "@/lib/config/env";
@@ -45,6 +44,8 @@ import { GridPricingTable } from "./pricing/grid-pricing-table";
 import { GroupPricingSection } from "./pricing/group-pricing-section";
 import { PriceHistory } from "./pricing/price-history";
 import {
+  deriveCapabilityChips,
+  normalizedModalities,
   hasAnyParameter,
   modelContextTokens,
   positiveTokenLimit,
@@ -125,20 +126,41 @@ export async function ModelDetail(props: ModelDetailProps) {
     .map((row) => ({ icon: row[0], label: row[1], value: row[2] }));
 
   const ctx = modelContextTokens(meta, m.tags);
+  const modality = deriveOutputModality(m);
+  const modalityInChips =
+    [
+      ...normalizedModalities(meta, "input"),
+      ...normalizedModalities(meta, "output"),
+    ].includes(modality) ||
+    deriveCapabilityChips(meta, m.tags, true).some(
+      ({ labelKey }) =>
+        labelKey === MODALITY_LABEL[modality] ||
+        (modality === "audio" &&
+          (labelKey === "MODELS.CAPABILITY.AUDIO_IN" ||
+            labelKey === "MODELS.CAPABILITY.AUDIO_OUT")) ||
+        (modality === "video" &&
+          (labelKey === "MODELS.CAPABILITY.VIDEO_IN" ||
+            labelKey === "MODELS.CAPABILITY.VIDEO_OUT")),
+    );
   // Missing fields are left out, never estimated.
   const specs = [
-    {
-      label: t("MODEL_SEO.SPEC_MODALITY"),
-      value: t(MODALITY_LABEL[deriveOutputModality(m)]),
-    },
+    !modalityInChips
+      ? {
+          icon: "layers" as const,
+          label: t("MODEL_SEO.SPEC_MODALITY"),
+          value: t(MODALITY_LABEL[modality]),
+        }
+      : null,
     ctx
       ? {
+          icon: "layers" as const,
           label: t("MODEL_SEO.SPEC_CONTEXT"),
           value: formatTokenCount(ctx, locale),
         }
       : null,
     positiveTokenLimit(meta.maxOutputTokens)
       ? {
+          icon: "zap" as const,
           label: t("MODEL_SEO.SPEC_MAX_OUTPUT"),
           value: formatTokenCount(meta.maxOutputTokens, locale),
         }
@@ -194,7 +216,7 @@ export async function ModelDetail(props: ModelDetailProps) {
         vendorHref={props.vendorHref}
         modelName={name}
       />
-      <section className="flex min-w-0 flex-col gap-6 pt-6 pb-4 lg:flex-row lg:items-start">
+      <section className="min-w-0 pt-6 pb-4">
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-start gap-3">
             <div
@@ -219,30 +241,38 @@ export async function ModelDetail(props: ModelDetailProps) {
           </div>
 
           <dl className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
-            {specs.map((spec) => (
-              <div
-                key={spec.label}
-                className="inline-flex max-w-full min-w-0 items-center gap-1.5"
-              >
-                <dt className="shrink-0">{spec.label}</dt>
-                <dd className="text-foreground/90 min-w-0 wrap-anywhere">
-                  {spec.value}
-                </dd>
-              </div>
-            ))}
             <div className="inline-flex max-w-full min-w-0 items-center gap-1">
-              <dt className="shrink-0">{t("MODEL_SEO.SPEC_MODEL_ID")}</dt>
+              <dt className="sr-only">{t("MODEL_SEO.SPEC_MODEL_ID")}</dt>
               <dd className="text-foreground/90 flex min-w-0 items-center gap-1">
-                <code className="min-w-0 font-mono break-all">
-                  {m.model_name}
-                </code>
+                <a
+                  href="#how-to-call"
+                  aria-label={`${t("MODEL_SEO.SPEC_MODEL_ID")}: ${m.model_name}`}
+                  className="bg-muted/30 focus-visible:ring-ring min-w-0 rounded-md px-2 py-1 focus-visible:ring-2"
+                >
+                  <code dir="ltr" className="min-w-0 font-mono wrap-anywhere">
+                    {m.model_name}
+                  </code>
+                </a>
                 <CopyButton
                   text={m.model_name}
-                  className="text-muted-foreground hover:text-foreground flex size-5 shrink-0 items-center justify-center transition-colors"
+                  className="text-muted-foreground hover:text-foreground flex size-6 shrink-0 items-center justify-center transition-colors"
                   iconSize="h-3 w-3"
                 />
               </dd>
             </div>
+            {specs.map((spec) => (
+              <div
+                key={spec.label}
+                title={spec.label}
+                className="inline-flex max-w-full min-w-0 items-center gap-1.5"
+              >
+                <dt className="shrink-0">
+                  <span className="sr-only">{spec.label}</span>
+                  <Icon name={spec.icon} className="size-3.5" aria-hidden />
+                </dt>
+                <dd className="text-foreground/90 min-w-0">{spec.value}</dd>
+              </div>
+            ))}
           </dl>
 
           {description.text && (
@@ -277,52 +307,51 @@ export async function ModelDetail(props: ModelDetailProps) {
             />
           )}
         </div>
-        <aside
-          id="pricing"
-          aria-label={t("MODELS.DETAIL.PRICING")}
-          className="border-border/60 bg-card w-full min-w-0 scroll-mt-24 rounded-lg border p-4 lg:w-88 lg:shrink-0"
-        >
-          <h2 className="mb-3 text-sm font-semibold">
-            {t("MODELS.DETAIL.PRICING")}
-          </h2>
-          {m.grid_pricing || m.is_tiered ? (
-            <p className="text-muted-foreground text-sm">
-              {t(
-                m.grid_pricing
-                  ? "MODEL_PAGE.GRID_PRICING_TITLE"
-                  : "MODEL_PAGE.FAQ_COST_TIERED_A",
-                { name },
-              )}
-            </p>
-          ) : m.is_fixed_price ? (
-            <PriceCell
-              label={t("MODEL_PAGE.FIXED_PRICE")}
-              value={m.is_free ? 0 : m.fixed_price}
-              original={official.comparisonFixed}
-              unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
-            />
-          ) : (
-            <div className="space-y-3">
-              <PriceCell
-                label={t("MODEL_PAGE.INPUT_PRICE")}
-                value={m.is_free ? 0 : m.input_price}
-                original={official.comparisonInput}
-                unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-              />
-              <PriceCell
-                label={t("MODEL_PAGE.OUTPUT_PRICE")}
-                value={m.is_free ? 0 : m.output_price}
-                original={official.comparisonOutput}
-                unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-              />
-            </div>
-          )}
-          <OfficialReference model={m} />
-          <p className="text-muted-foreground mt-3 text-sm">
-            {t("MODEL_PAGE.BILLING_METHOD", { method: billingMethod(m) })}
-          </p>
-        </aside>
       </section>
+
+      <GroupPricingSection
+        model={m}
+        groupRatioMap={props.groupRatioMap}
+        groupProviders={m.group_providers ?? {}}
+        defaultOpen={false}
+        summary={
+          <>
+            {m.grid_pricing || m.is_tiered ? (
+              <p className="text-muted-foreground text-sm">
+                {t(
+                  m.grid_pricing
+                    ? "MODEL_PAGE.GRID_PRICING_TITLE"
+                    : "MODEL_PAGE.FAQ_COST_TIERED_A",
+                  { name },
+                )}
+              </p>
+            ) : m.is_fixed_price ? (
+              <PriceCell
+                label={t("MODEL_PAGE.FIXED_PRICE")}
+                value={m.is_free ? 0 : m.fixed_price}
+                original={official.comparisonFixed}
+                unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
+              />
+            ) : (
+              <div className="sm:[&>div+div]:border-border flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 sm:[&>div+div]:border-s sm:[&>div+div]:ps-5">
+                <PriceCell
+                  label={t("MODELS.TABLE.INPUT")}
+                  value={m.is_free ? 0 : m.input_price}
+                  original={official.comparisonInput}
+                  unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+                />
+                <PriceCell
+                  label={t("MODELS.TABLE.OUTPUT")}
+                  value={m.is_free ? 0 : m.output_price}
+                  original={official.comparisonOutput}
+                  unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+                />
+              </div>
+            )}
+          </>
+        }
+        reference={<OfficialReference model={m} />}
+      />
 
       {!props.offline && studio && studioDefaults && (
         <ModelQuickGeneratePanel
@@ -347,15 +376,6 @@ export async function ModelDetail(props: ModelDetailProps) {
         </div>
       )}
       {!m.is_fixed_price && <PriceHistory model={m} />}
-      {m.enable_groups.length > 0 && !m.is_tiered && (
-        <GroupPricingSection
-          model={m}
-          groupRatioMap={props.groupRatioMap}
-          groupProviders={m.group_providers ?? {}}
-          defaultOpen={false}
-        />
-      )}
-
       <ModelConsentSection model={m.model_name} />
 
       <HowToCallSection
@@ -369,9 +389,20 @@ export async function ModelDetail(props: ModelDetailProps) {
         }
       />
 
-      <CompareSiblingsSection model={m} siblings={siblings} />
+      <CompareSiblingsSection
+        model={m}
+        siblings={siblings}
+        comparisonSet={[
+          m,
+          ...pickSiblingModels(m, props.models, props.models.length),
+        ]}
+      />
 
-      <PerfUptimePanel modelName={m.model_name} liveStats={liveStats} />
+      <PerfUptimePanel
+        modelName={m.model_name}
+        displayName={name}
+        liveStats={liveStats}
+      />
 
       <ModelFaq title={t("MODEL_SEO.FAQ_H2", { name })} items={faqItems} />
 
@@ -381,7 +412,7 @@ export async function ModelDetail(props: ModelDetailProps) {
       />
 
       {similar.sameTag.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-8">
           <SectionHeading
             icon={<Icon name="layers" className="size-4 shrink-0" />}
           >
@@ -433,19 +464,22 @@ function PriceCell(props: {
   const t = useTranslations();
   const pct = discountPercent(props.value, props.original);
   return (
-    <div className="min-w-0">
-      <div className="text-muted-foreground text-sm">{props.label}</div>
-      <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+      <span className="text-muted-foreground text-sm">{props.label}</span>
+      <span
+        dir="ltr"
+        className="inline-flex items-baseline gap-1.5 whitespace-nowrap"
+      >
         <span className="text-foreground font-mono text-lg font-semibold tabular-nums">
           {formatPrice(props.value)}
         </span>
         <span className="text-muted-foreground text-sm">{props.unit}</span>
-        {pct > 0 && props.original !== null && (
-          <span className="rounded-sm bg-(--wm-discount-bg) px-1.5 text-xs text-(--wm-discount-text)">
-            {t("MODELS.TABLE.OFF", { pct })}
-          </span>
-        )}
-      </div>
+      </span>
+      {pct > 0 && props.original !== null && (
+        <span className="rounded-sm bg-(--wm-discount-bg) px-1.5 text-xs whitespace-nowrap text-(--wm-discount-text)">
+          {t("MODELS.TABLE.OFF", { pct })}
+        </span>
+      )}
     </div>
   );
 }
