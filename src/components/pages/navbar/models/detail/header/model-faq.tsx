@@ -6,7 +6,7 @@ import { SeoHeading } from "../seo/seo-heading";
  *  FAQPage JSON-LD built from the same items). */
 export function ModelFaq(props: { title: string; items: readonly FaqItem[] }) {
   return (
-    <section id="faq" className="mt-14 scroll-mt-24">
+    <section id="faq" className="mt-10 scroll-mt-24">
       <SeoHeading>{props.title}</SeoHeading>
       <div className="flex flex-col gap-2">
         {props.items.map((item) => (

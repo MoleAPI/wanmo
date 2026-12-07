@@ -168,13 +168,13 @@ describe("sibling selector", () => {
   });
 });
 
-describe("FAQ (at most five items)", () => {
+describe("FAQ (three or four items)", () => {
   const base = {
     apiUrl: "https://api.wanmo.ai",
     locale: "en",
   };
 
-  test("exactly five questions, sibling comparison first", () => {
+  test("four questions, sibling comparison first", () => {
     const items = modelSeoFaqItems(t, {
       ...base,
       model: model({
@@ -189,14 +189,14 @@ describe("FAQ (at most five items)", () => {
       }),
       siblings: [model({ model_name: "claude-opus-5.5", input_price: 15 })],
     });
-    expect(items).toHaveLength(5);
+    expect(items).toHaveLength(4);
     expect(items[0]!.q).toContain("claude-opus-5.5");
     expect(items[1]!.a).toContain("200K");
     expect(items[2]!.a).toContain("$3");
     expect(items[2]!.a.toLowerCase()).toContain("caching is supported");
     expect(items[3]!.a.toLowerCase()).toContain("streaming is supported");
-    expect(items[4]!.a).toContain("https://api.wanmo.ai/v1");
-    expect(items[4]!.a).toContain("Anthropic SDK");
+    expect(items[3]!.a).toContain("https://api.wanmo.ai/v1");
+    expect(items[3]!.a).toContain("Anthropic SDK");
   });
 
   test("missing fields are omitted, never printed as not listed", () => {

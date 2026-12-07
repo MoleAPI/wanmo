@@ -51,7 +51,7 @@ export async function CompareSiblingsSection(props: {
   };
 
   return (
-    <section id="compare-siblings" className="mt-14 scroll-mt-24">
+    <section id="compare-siblings" className="mt-10 scroll-mt-24">
       <SeoHeading description={t("MODEL_SEO.COMPARE_DESC")}>
         {t("MODEL_SEO.COMPARE_H2", {
           vendor: vendorDisplayName(current.vendor),

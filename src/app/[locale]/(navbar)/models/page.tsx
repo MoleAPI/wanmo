@@ -1,3 +1,7 @@
+import {
+  loadModelDescriptions,
+  resolveModelDescription,
+} from "@/data/model-descriptions";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { DirectoryVisibility } from "@/components/pages/navbar/models/directory/directory-visibility";
 import { ModelDirectorySection } from "@/components/pages/navbar/models/directory/model-directory-section";
@@ -34,6 +38,7 @@ export default async function Page(props: {
   const t = await getTranslations({ locale });
   const data = await getModelsPageData().catch(() => emptyPageData());
   const topModels = data.topModels;
+  const descriptions = await loadModelDescriptions(locale);
 
   return (
     <>
@@ -60,7 +65,14 @@ export default async function Page(props: {
                   slug: [vendorSlug(m.vendorName), modelSlug(m.name)],
                 },
               }),
-              description: m.description ?? m.vendorName,
+              description:
+                resolveModelDescription(
+                  data.catalogModels.find(
+                    (model) => model.model_name === m.name,
+                  ) ?? { model_name: m.name, description: m.description },
+                  locale,
+                  descriptions,
+                ).text || m.vendorName,
             })),
         })}
       />

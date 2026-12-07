@@ -7,19 +7,21 @@ import { Link } from "@/i18n/navigation";
 import { NEW_MODEL_MS } from "@/hooks/ui/use-models-hook";
 import { useState } from "react";
 import type { PricingCatalogModel } from "@/openapi";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
-import { cn } from "@/lib/utils";
 import { modelHref } from "@/lib/utils/base";
 import { formatTokenCount } from "@/lib/utils/format/number";
 import { CapabilityChips } from "../detail/header/capability-chips";
 import { ModelPriceMetas } from "../model-price-meta";
 import { useLocale, useTranslations } from "next-intl";
 
-export function VendorModelCard(props: { model: PricingCatalogModel }) {
+import type { ResolvedDescription } from "@/data/model-descriptions";
+
+export function VendorModelCard(props: {
+  model: PricingCatalogModel;
+  description: ResolvedDescription;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const model = props.model;
-  const theme = getVendorTheme(model.vendor);
   const ctx = model.metadata?.contextWindow ?? model.metadata?.maxInputTokens;
   const released = model.release_ts;
   const [now] = useState(() => Date.now());
@@ -30,17 +32,12 @@ export function VendorModelCard(props: { model: PricingCatalogModel }) {
     <Link
       href={modelHref(model.model_name, model.vendor)}
       prefetch={false}
-      className={cn(
-        "flex flex-col gap-3 rounded-lg border p-4 transition-all hover:-translate-y-0.5",
-        theme.bg,
-        theme.border,
-        !model.online && "opacity-70",
-      )}
+      className="bg-card border-border flex flex-col gap-3 rounded-lg border p-4 transition-all hover:-translate-y-0.5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <VendorIcon vendor={model.vendor} size={18} />
-          <span className={cn("truncate text-sm", theme.text)}>
+          <span className="text-muted-foreground truncate text-sm">
             {model.vendor}
           </span>
         </div>
@@ -71,9 +68,12 @@ export function VendorModelCard(props: { model: PricingCatalogModel }) {
 
       <div className="truncate text-base font-medium">{model.model_name}</div>
 
-      {model.description && (
-        <p className="text-muted-foreground line-clamp-2 text-sm">
-          {model.description}
+      {props.description.text && (
+        <p
+          lang={props.description.lang}
+          className="text-muted-foreground line-clamp-2 text-sm wrap-anywhere"
+        >
+          {props.description.text}
         </p>
       )}
 

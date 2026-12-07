@@ -20,9 +20,8 @@ import {
 import type { PricingCatalogModel } from "@/openapi";
 import { getVendorCatalog } from "@/server/models/pricing/pricing.service";
 import { hasRealVendor, vendorSlug } from "@/lib/utils/base";
+import { getModelDescription } from "@/data/model-descriptions";
 import { APP_VALUES } from "@/lib/config/constants";
-import getQueryClient from "@/lib/react-query/client";
-import { queryKeys } from "@/lib/react-query/keys";
 import {
   getPageMetadata,
   MODEL_PAGE_LOCALES,
@@ -30,7 +29,6 @@ import {
   ogBadge,
 } from "@/lib/seo/metadata";
 import { serverLocale } from "@/lib/utils/server";
-import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 import { getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 
@@ -83,6 +81,9 @@ export async function generateMetadata(props: PageProps) {
     locale,
     href: canonicalHref(paidSibling ?? model),
     ...modelMetaText(t, hit),
+    description:
+      (await getModelDescription(model, locale)).text ||
+      modelMetaText(t, hit).description,
     ogImage: ogBadge("model", locale, { model: model.model_name }),
     locales: MODEL_PAGE_LOCALES,
     robots: indexed && hasRealVendor(model.vendor),
@@ -113,10 +114,8 @@ export default async function ModelDetailPage(props: PageProps) {
   if (resolved.kind === "vendor") {
     const vendor = resolved.vendor;
     const t = await getTranslations({ locale });
-    const queryClient = getQueryClient();
     const vendorModels = await getVendorCatalog(vendor);
     const values = vendorMetaValues(vendor, vendorModels);
-    queryClient.setQueryData(queryKeys.pricingVendor(vendor), vendorModels);
     const vendorUrl = localeUrl(locale, vendorHref(vendor));
     return (
       <>
@@ -142,9 +141,7 @@ export default async function ModelDetailPage(props: PageProps) {
               })),
           })}
         />
-        <HydrationBoundary state={dehydrate(queryClient)}>
-          <VendorModelsPage vendor={vendor} />
-        </HydrationBoundary>
+        <VendorModelsPage vendor={vendor} models={vendorModels} />
       </>
     );
   }

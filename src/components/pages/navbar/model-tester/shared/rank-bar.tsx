@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 
 function barColor(pct: number, lowN: boolean): string {
-  if (lowN) return "#9ca3af"; // muted gray-400
-  if (pct >= 75) return "#65c2b9"; // teal
-  if (pct >= 40) return "#d1b745"; // mustard
-  return "#e27553"; // terra-cotta
+  if (lowN) return "var(--muted-foreground)";
+  if (pct >= 75) return "var(--wm-ok)";
+  if (pct >= 40) return "var(--wm-warn)";
+  return "var(--wm-down)";
 }
 
 export function RankPill(props: { rank: number }) {

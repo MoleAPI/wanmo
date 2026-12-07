@@ -64,7 +64,7 @@ export function PerformanceSection(props: Props) {
   }
 
   if (groups.length === 0 || !summary) {
-    return <StatusBox>{t("MODELS.DETAIL.PERF_EMPTY")}</StatusBox>;
+    return null;
   }
 
   const intent = successIntent(summary.success_rate);

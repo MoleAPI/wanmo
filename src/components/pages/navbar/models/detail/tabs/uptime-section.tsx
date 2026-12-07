@@ -11,8 +11,7 @@ import type { StatusBucket } from "@/lib/types";
 import { StatCard } from "./stat-card";
 import { formatPct } from "@/lib/utils/format/number";
 import { successIntent } from "@/lib/utils/format/math";
-import { useTranslations } from "next-intl";
-import { StatusBox } from "../shared/status-box";
+import { useLocale, useTranslations } from "next-intl";
 
 type Props = {
   model: string;
@@ -39,6 +38,7 @@ function uptimeFromSeries(series: StatusBarData[]): number | null {
 
 export function UptimeSection(props: Props) {
   const t = useTranslations();
+  const locale = useLocale();
   const query = useModelStatusBucketsQuery(
     props.model,
     props.bucket ?? "15m",
@@ -51,7 +51,7 @@ export function UptimeSection(props: Props) {
 
   const series = query.data ?? [];
   if (series.length === 0) {
-    return <StatusBox>{t("MODELS.DETAIL.UPTIME_EMPTY")}</StatusBox>;
+    return null;
   }
 
   const uptime = uptimeFromSeries(series);
@@ -79,7 +79,15 @@ export function UptimeSection(props: Props) {
 
       <div className="border-border rounded-md border p-3">
         <StatusBlocksI18n>
-          <StatusBar data={series} />
+          <StatusBar
+            data={series}
+            ariaLabel={(point) =>
+              new Intl.DateTimeFormat(locale, {
+                dateStyle: "medium",
+                timeStyle: "short",
+              }).format(new Date(point.day))
+            }
+          />
         </StatusBlocksI18n>
       </div>
     </div>

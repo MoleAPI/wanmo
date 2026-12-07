@@ -50,9 +50,6 @@ export function ModelHeaderChips(props: {
 
   return (
     <div className="space-y-2">
-      <p className="text-muted-foreground text-xs">
-        {t("MODEL_PAGE.CAPABILITY_SCOPE")}
-      </p>
       <div className="flex flex-wrap items-center gap-1.5">
         {ctx ? (
           <span className={chip}>
@@ -81,6 +78,14 @@ export function ModelHeaderChips(props: {
           </span>
         ))}
         <ModelModalityChip metadata={meta} />
+        <span
+          role="img"
+          aria-label={t("MODEL_PAGE.CAPABILITY_SCOPE")}
+          title={t("MODEL_PAGE.CAPABILITY_SCOPE")}
+          className="text-muted-foreground inline-flex"
+        >
+          <Icon name="info" className="size-3.5" aria-hidden />
+        </span>
       </div>
     </div>
   );

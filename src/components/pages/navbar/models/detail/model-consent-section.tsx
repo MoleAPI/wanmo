@@ -14,15 +14,11 @@ import {
   useRevokeProviderConsentMutation,
 } from "@/hooks/auth/provider-consent-hook";
 import { Link } from "@/i18n/navigation";
-import type { getVendorTheme } from "@/lib/config/vendor-registry";
 import { DataTableId } from "@/lib/types/enums";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-export function ModelConsentSection(props: {
-  model: string;
-  theme: ReturnType<typeof getVendorTheme>;
-}) {
+export function ModelConsentSection(props: { model: string }) {
   const t = useTranslations();
   const query = useModelProviderConsentsQuery(props.model);
   const revokeMutation = useRevokeProviderConsentMutation();
@@ -38,6 +34,7 @@ export function ModelConsentSection(props: {
   const rows: ProviderRow[] = [...missing, ...covered, ...others].filter(
     (p) => p.active,
   );
+  if (rows.length === 0) return null;
   const handlers: ProviderHandlers = {
     open: (alias) => setGranting([alias]),
     revoke: (alias) => revokeMutation.mutate({ body: { alias } }),
@@ -54,7 +51,7 @@ export function ModelConsentSection(props: {
   // A single expandable row (critic P1-4): the status sentence is the label,
   // the provider table and the grant action open on demand.
   return (
-    <section className="mt-12">
+    <section className="mt-6">
       <details className="group border-border bg-card rounded-lg border">
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
           <Icon

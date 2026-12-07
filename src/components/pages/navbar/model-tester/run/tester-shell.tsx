@@ -39,20 +39,6 @@ export function TesterShell(props: { children: ReactNode }) {
 
   return (
     <div className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-150 opacity-20 dark:opacity-[0.10]"
-        style={{
-          background: [
-            "radial-gradient(ellipse 60% 50% at 20% 20%, oklch(0.72 0.16 155 / 80%) 0%, transparent 70%)",
-            "radial-gradient(ellipse 50% 40% at 80% 15%, oklch(0.70 0.13 185 / 60%) 0%, transparent 70%)",
-            "radial-gradient(ellipse 40% 35% at 50% 70%, oklch(0.74 0.12 140 / 40%) 0%, transparent 70%)",
-          ].join(", "),
-          maskImage: "linear-gradient(to bottom, black 40%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 40%, transparent 100%)",
-        }}
-      />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-3 pt-16 pb-10 sm:px-6 sm:pt-20 sm:pb-12 xl:px-8">
         <header className="space-y-2">
           <p className="text-muted-foreground text-xs font-medium tracking-widest uppercase">
@@ -61,7 +47,7 @@ export function TesterShell(props: { children: ReactNode }) {
           <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.15] font-bold tracking-tight">
             {t("MODEL_TESTER.HERO.TITLE")}
           </h1>
-          <p className="text-muted-foreground/80 max-w-2xl text-sm">
+          <p className="text-muted-foreground max-w-2xl text-sm">
             {t("MODEL_TESTER.HERO.SUBTITLE")}
           </p>
         </header>

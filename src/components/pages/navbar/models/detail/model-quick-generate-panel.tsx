@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  ParamPills,
-  useStudioPriceText,
-} from "@/components/pages/navbar/studio/studio-shared";
+import { ParamPills } from "@/components/pages/navbar/studio/studio-shared";
 import {
   CTA,
   FOCUS,
@@ -20,7 +17,6 @@ import {
   studioApiPath,
   studioRequestBody,
   writeStudioDraft,
-  type StudioCostEstimate,
   type StudioParams,
 } from "@/lib/studio/studio-params";
 import { cn } from "@/lib/utils";
@@ -55,11 +51,8 @@ export function ModelQuickGeneratePanel(props: {
   modes: readonly StudioMode[];
   defaults: StudioParams;
   pills: readonly string[];
-  /** From the page's own catalog read, via estimateStudioCost. */
-  price: StudioCostEstimate;
 }) {
   const t = useTranslations();
-  const priceText = useStudioPriceText();
   const [view, setView] = useState<"form" | "json">("form");
   const [example, setExample] = useState(0);
   const examples = EXAMPLES[props.mediaType];
@@ -139,19 +132,6 @@ export function ModelQuickGeneratePanel(props: {
               </dd>
             </div>
           )}
-          <div className={ROW}>
-            <dt className={TERM}>{t("STUDIO.QUICK_PANEL.PRICE")}</dt>
-            <dd
-              className={cn(
-                "font-mono text-sm tabular-nums",
-                props.price.kind === "unknown"
-                  ? "text-muted-foreground"
-                  : "text-foreground font-semibold",
-              )}
-            >
-              {priceText(props.price)}
-            </dd>
-          </div>
         </dl>
       ) : (
         <div className="mt-4">

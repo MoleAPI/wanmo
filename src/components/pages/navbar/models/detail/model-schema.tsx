@@ -14,6 +14,7 @@ import { getTranslations } from "next-intl/server";
 import { canonicalHref, vendorHref } from "./resolve-slug";
 import { buildModelPageJsonLd } from "./seo/model-json-ld";
 import { modelSeoFaqItems, pickSiblingModels } from "./seo/model-seo";
+import { getModelDescription } from "@/data/model-descriptions";
 
 export async function ModelSchema(props: {
   model: ModelWithPublicPricing<PricingCatalogDetail>;
@@ -28,6 +29,7 @@ export async function ModelSchema(props: {
   const t = await getTranslations({ locale: props.locale });
   const url = localeUrl(props.locale, canonicalHref(props.canonical));
   const vendorUrl = localeUrl(props.locale, vendorHref(model.vendor));
+  const description = await getModelDescription(model, props.locale);
 
   const ld = buildModelPageJsonLd({
     crumbs: {
@@ -45,9 +47,7 @@ export async function ModelSchema(props: {
       image: ogBadge("model", props.locale, { model: model.model_name }),
       vendorName: vendorDisplayName(model.vendor),
       pricing: getPublicModelPricing(model),
-      description: model.description?.trim()
-        ? model.description
-        : props.fallbackDescription,
+      description: description.text || props.fallbackDescription,
     },
     faq: modelSeoFaqItems(t, {
       model,

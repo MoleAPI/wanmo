@@ -8,6 +8,7 @@ import {
   deriveOutputModality,
   EMPTY_METADATA,
   fmtFixedPrice,
+  fixedPriceUnitLabel,
   type OutputModality,
 } from "@/lib/api/model-modality";
 import { modelDisplayName } from "@/lib/api/pricing";
@@ -309,7 +310,7 @@ export function priceSummary(m: SeoModel): string {
 }
 
 // ---------------------------------------------------------------------------
-// FAQ (exactly five, shared by the visible list and FAQPage JSON-LD)
+// FAQ (three or four items, shared by the visible list and FAQPage JSON-LD)
 
 export type FaqItem = { q: string; a: string };
 
@@ -413,18 +414,21 @@ export function modelSeoFaqItems(t: Translate, input: FaqInput): FaqItem[] {
       a: streamTools.join(" "),
     });
 
-  // 5. SDK compatibility.
   const host = input.apiUrl.replace(/\/+$/, "");
-  items.push({
-    q: t("MODEL_SEO.FAQ_SDK_Q", { name: displayName }),
-    a: t("MODEL_SEO.FAQ_SDK_A", {
-      ...APP_VALUES,
-      name,
-      baseUrl: `${host}/v1`,
-      host,
-      anthropic: isAnthropicModel(m) ? "yes" : "no",
-    }),
+  const sdkAnswer = t("MODEL_SEO.FAQ_SDK_A", {
+    ...APP_VALUES,
+    name,
+    baseUrl: `${host}/v1`,
+    host,
+    anthropic: isAnthropicModel(m) ? "yes" : "no",
   });
+  // Keep integration details with the capability answer when it is present.
+  if (streamTools.length > 0) items[items.length - 1].a += ` ${sdkAnswer}`;
+  else
+    items.push({
+      q: t("MODEL_SEO.FAQ_SDK_Q", { name: displayName }),
+      a: sdkAnswer,
+    });
 
   return items;
 }
@@ -436,6 +440,13 @@ function billingSentence(t: Translate, m: SeoModel): string {
     return t("MODEL_PAGE.FAQ_COST_FIXED_A", {
       name: m.model_name,
       price: formatPrice(m.fixed_price),
+      unit: t(
+        fixedPriceUnitLabel(m) === "second"
+          ? "MODEL_PAGE.PER_SECOND_UNIT"
+          : fixedPriceUnitLabel(m) === "image"
+            ? "MODEL_PAGE.PER_IMAGE_UNIT"
+            : "MODEL_PAGE.PER_REQUEST_UNIT",
+      ),
     });
   if (m.is_tiered)
     return t("MODEL_PAGE.FAQ_COST_TIERED_A", { name: m.model_name });

@@ -65,7 +65,7 @@ export function StatusPage() {
         <div className="mb-12 text-center">
           <a
             href={env.appUrl}
-            className="group focus-visible:ring-ring/50 mb-6 inline-flex cursor-pointer items-center gap-2 rounded-sm border border-red-500/30 bg-red-500/10 px-3 py-1.5 transition-colors hover:border-red-500/60 hover:bg-red-500/20 focus-visible:ring-2 focus-visible:outline-none"
+            className="group focus-visible:ring-ring/50 border-border bg-card hover:bg-muted/40 mb-6 inline-flex cursor-pointer items-center gap-2 rounded-sm border px-3 py-1.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
             aria-label={env.appName}
           >
             <LogoImage
@@ -73,7 +73,7 @@ export function StatusPage() {
               height={14}
               className="rounded-none transition-transform group-hover:scale-110"
             />
-            <span className="font-mono text-[10px] tracking-[0.2em] text-red-500 uppercase group-hover:underline">
+            <span className="text-foreground font-mono text-[10px] tracking-[0.2em] uppercase group-hover:underline">
               {t("STATUS.BADGE")}
             </span>
           </a>
@@ -213,21 +213,21 @@ export function StatusPage() {
                       <StatusCount
                         icon="circle-check"
                         count={item.operational}
-                        iconClass="text-emerald-500"
+                        iconClass="text-(--wm-ok)"
                       />
                       <StatusCount
                         icon="circle-alert"
                         count={item.degraded}
                         textClass={
-                          item.degraded > 0
-                            ? "text-amber-700 dark:text-amber-400"
-                            : undefined
+                          item.degraded > 0 ? "text-(--wm-warn)" : undefined
                         }
                       />
                       <StatusCount
                         icon="circle-x"
                         count={item.down}
-                        textClass={item.down > 0 ? "text-red-500" : undefined}
+                        textClass={
+                          item.down > 0 ? "text-(--wm-down)" : undefined
+                        }
                       />
                     </div>
                   </button>

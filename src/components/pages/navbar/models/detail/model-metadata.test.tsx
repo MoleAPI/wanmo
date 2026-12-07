@@ -363,9 +363,7 @@ test("retains the dev spec-bar deduplication and new model page sections", () =>
   );
   for (const name of [
     "ModelQuickGeneratePanel",
-    "UseCasesSection",
     "HowToCallSection",
-    "WhyWanmoSection",
     "CompareSiblingsSection",
     "OfficialReference",
     "ModelFaq",

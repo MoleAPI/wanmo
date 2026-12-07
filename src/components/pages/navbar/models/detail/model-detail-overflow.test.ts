@@ -6,6 +6,7 @@ test("long model text wraps locally without shrinking group prices", () => {
   const result = Bun.spawnSync(
     [
       process.execPath,
+      "--no-env-file",
       "--eval",
       `
       import { mock } from "bun:test";
@@ -23,6 +24,9 @@ test("long model text wraps locally without shrinking group prices", () => {
       const navigation = await import("@/i18n/navigation");
       mock.module("@/i18n/navigation", () => ({...navigation, Link: ({children, prefetch, ...props}) => React.createElement("a", props, children)}));
       const base = "./src/components/pages/navbar/models/detail/";
+      mock.module("server-only", () => ({}));
+      mock.module("@/data/model-descriptions", () => ({getModelDescription: async () => ({text: ""})}));
+      mock.module(base + "header/model-live-stats", () => ({ModelLiveStats: async () => null}));
       const {ModelDetail} = await import(base + "model-detail");
       const {ModelFaq} = await import(base + "header/model-faq");
       const {ModelDescription} = await import(base + "header/model-description");
@@ -32,7 +36,7 @@ test("long model text wraps locally without shrinking group prices", () => {
       const {UseCasesSection} = await import(base + "seo/use-cases-section");
       const {WhyWanmoSection} = await import(base + "seo/why-wanmo-section");
       const {CompareSiblingsSection} = await import(base + "seo/compare-siblings-section");
-      const {getVendorTheme} = await import("@/lib/config/vendor-registry");
+
       const groupName = "synthetic-" + "LongGroupName".repeat(40);
       const name = "synthetic-" + "超长模型APIIdentifier".repeat(40);
       const model = {model_name: name, vendor: "synthetic", vendor_id: 1, tags: ["Text"], metadata: {}, enable_groups: [groupName], input_price: 3, output_price: 6, model_ratio: 1.5, completion_ratio: 2, is_free: false, is_fixed_price: false, is_tiered: false};
@@ -64,10 +68,10 @@ test("long model text wraps locally without shrinking group prices", () => {
         await ModelBreadcrumb({modelName: name, vendorName: "synthetic", vendorHref: "/models"}),
         await UseCasesSection({model}), await WhyWanmoSection({model}),
         await CompareSiblingsSection({model, siblings: [{...model, model_name: name + "-other"}]}),
-        React.createElement(GroupPricingSection, {model, groupRatioMap: {[groupName]: 1}, groupProviders: {}, theme: getVendorTheme("synthetic"), defaultOpen: true})
+        React.createElement(GroupPricingSection, {model, groupRatioMap: {[groupName]: 1}, groupProviders: {}, defaultOpen: true})
       ));
       const textNodes = [...doc.querySelectorAll("h2, #faq h3, p")].filter(el => el.textContent.includes(name));
-      assert(textNodes.length >= 10, "exercise model interpolation across sections");
+      assert(textNodes.length >= 9, "exercise model interpolation across sections");
       for (const el of textNodes) assert(el.classList.contains("wrap-anywhere"), el.outerHTML.slice(0, 180));
       assert(doc.querySelector('[aria-current="page"]').classList.contains("truncate"));
       const group = [...doc.querySelectorAll("table")].find(table => table.textContent.includes("synthetic") && !table.textContent.includes(name));
@@ -95,7 +99,7 @@ test("long model text wraps locally without shrinking group prices", () => {
       assert.deepEqual(priceCells.map(td => td.textContent), ["$3.00", "$6.00"]);
       for (const td of priceCells) assert(td.classList.contains("whitespace-nowrap"));
       for (const cls of ["overflow-x-auto", "min-w-0", "max-w-full"]) assert(group.parentElement.classList.contains(cls));
-      const fixed = render(React.createElement(GroupPricingSection, {model: {...model, type: "image", is_fixed_price: true, fixed_price: 0.15}, groupRatioMap: {[groupName]: 1}, groupProviders: {}, theme: getVendorTheme("synthetic"), defaultOpen: true}));
+      const fixed = render(React.createElement(GroupPricingSection, {model: {...model, type: "image", is_fixed_price: true, fixed_price: 0.15}, groupRatioMap: {[groupName]: 1}, groupProviders: {}, defaultOpen: true}));
       assert.equal(fixed.querySelectorAll("th").length, 6);
       for (const el of [...fixed.querySelectorAll("th")].slice(1).concat([...fixed.querySelectorAll("td")].slice(1))) {
         assert(el.classList.contains("whitespace-nowrap"));

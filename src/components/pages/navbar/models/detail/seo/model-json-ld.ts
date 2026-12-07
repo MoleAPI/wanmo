@@ -21,7 +21,7 @@ export type ModelPageJsonLdInput = {
     description: string;
     pricing: ReturnType<typeof getPublicModelPricing>;
   };
-  /** The same five items the visible FAQ renders. */
+  /** The same items the visible FAQ renders. */
   faq: readonly FaqItem[];
 };
 

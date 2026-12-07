@@ -1,7 +1,6 @@
 "use client";
 
 import { useModelRankingQuery } from "@/hooks/models/model-ranking-hook";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { cn } from "@/lib/utils";
 import { formatTokenCount } from "@/lib/utils/format/number";
 import { RANKING_PERIODS } from "@/components/pages/navbar/rankings/rankings-helpers";
@@ -14,7 +13,6 @@ import {
   CHART_TOOLTIP_STYLE,
 } from "../shared/chart-primitives";
 import { SectionHeading } from "../shared/section-heading";
-import { StatusBox } from "../shared/status-box";
 import { useLocale, useTranslations } from "next-intl";
 import {
   Bar,
@@ -28,7 +26,7 @@ import {
 
 type Props = {
   modelName: string;
-  vendorName: string;
+  hasAnyData: boolean;
 };
 
 export function ModelRankingSection(props: Props) {
@@ -39,48 +37,50 @@ export function ModelRankingSection(props: Props) {
     parseAsStringLiteral(RANKING_PERIODS.map((p) => p.id)).withDefault("week"),
   );
   const query = useModelRankingQuery(props.modelName, period);
-  const theme = getVendorTheme(props.vendorName);
   const data = query.data;
   const series = data?.series ?? [];
   const growth = data?.growth_pct ?? 0;
+  if (!props.hasAnyData && series.length === 0) return null;
+
+  const selector = (
+    <div
+      role="group"
+      aria-label={t("MODEL_PAGE.USAGE_TITLE")}
+      className="flex items-center gap-1"
+    >
+      {RANKING_PERIODS.map((p) => {
+        const isActive = period === p.id;
+        return (
+          <button
+            key={p.id}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => setPeriod(p.id)}
+            className={cn(
+              "focus-visible:ring-ring rounded-sm px-2 py-1 text-xs transition-colors focus-visible:ring-2",
+              isActive
+                ? "bg-muted text-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {t(p.labelKey)}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div>
-      <SectionHeading
-        theme={theme}
-        action={
-          <div role="tablist" className="flex items-center gap-1">
-            {RANKING_PERIODS.map((p) => {
-              const isActive = period === p.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setPeriod(p.id)}
-                  className={cn(
-                    "rounded-sm px-2 py-1 text-xs transition-colors",
-                    isActive
-                      ? "bg-muted text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {t(p.labelKey)}
-                </button>
-              );
-            })}
-          </div>
-        }
-      >
-        {t("MODEL_PAGE.USAGE_TITLE")}
-      </SectionHeading>
-
-      {query.isLoading ? (
-        <StatusBox>{t("MODEL_PAGE.USAGE_LOADING")}</StatusBox>
-      ) : series.length === 0 ? (
-        <StatusBox>{t("MODEL_PAGE.USAGE_EMPTY")}</StatusBox>
+      {series.length > 0 ? (
+        <SectionHeading as="h3" action={selector}>
+          {t("MODEL_PAGE.USAGE_TITLE")}
+        </SectionHeading>
       ) : (
+        selector
+      )}
+
+      {series.length > 0 && (
         <div className="border-border rounded-md border p-3">
           <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-1">
             <span className="font-mono text-sm">

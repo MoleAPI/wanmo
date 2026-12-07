@@ -1,11 +1,7 @@
 "use client";
 
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
-import {
-  ALIAS_LOADERS,
-  VENDOR_LOADERS,
-  getVendorTheme,
-} from "@/lib/config/vendor-registry";
+import { ALIAS_LOADERS, VENDOR_LOADERS } from "@/lib/config/vendor-registry";
 import { Vendor } from "@/lib/types/enums";
 import { useState } from "react";
 
@@ -68,15 +64,14 @@ export function VendorGallery() {
 
       <div className="grid grid-cols-4 gap-0.5 sm:grid-cols-6 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-16">
         {vendors.map((vendor) => {
-          const theme = getVendorTheme(vendor);
           return (
             <div
               key={vendor}
-              className={`flex flex-col items-center gap-1 rounded border px-0.5 py-1.5 ${theme.bg} ${theme.border}`}
+              className={`bg-card border-border flex flex-col items-center gap-1 rounded border px-0.5 py-1.5`}
             >
               <VendorIcon vendor={vendor} size={size} />
               <span
-                className={`w-full truncate text-center font-mono text-[10px] ${theme.text}`}
+                className={`text-muted-foreground w-full truncate text-center font-mono text-[10px]`}
                 title={vendor}
               >
                 {vendor}
