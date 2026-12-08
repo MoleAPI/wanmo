@@ -221,7 +221,7 @@ function DemoPoster({
   return (
     <picture
       className={cn(
-        crop ? "block h-full" : "block",
+        crop ? "absolute inset-0 block h-full w-full" : "block",
         contain && "flex h-full items-center justify-center",
       )}
     >
@@ -471,8 +471,8 @@ function DemoCard(
                 ? "w-24 shrink-0 sm:w-36"
                 : !props.workspace &&
                     (entry.mediaType === "video"
-                      ? "aspect-[16/10] shrink-0"
-                      : "aspect-[4/3] shrink-0"),
+                      ? "aspect-[16/10] shrink-0 overflow-hidden"
+                      : "aspect-[4/3] shrink-0 overflow-hidden"),
             )}
           >
             <DemoPoster

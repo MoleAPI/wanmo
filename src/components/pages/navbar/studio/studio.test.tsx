@@ -1297,6 +1297,16 @@ describe("workspace template safety", () => {
         expect(video).toContain("aspect-[16/10]");
         expect(image).toContain("aspect-[4/3]");
         expect(image).toContain("object-cover object-center");
+        expect(
+          [
+            [video, "16/10"],
+            [image, "4/3"],
+          ].every(([html, ratio]) =>
+            html.includes(
+              `class="relative aspect-[${ratio}] shrink-0 overflow-hidden"><picture class="absolute inset-0 block h-full w-full">`,
+            ),
+          ),
+        ).toBe(true);
         expect(image).toContain("flex h-full flex-col");
         expect(image).toContain("mt-auto");
       }
