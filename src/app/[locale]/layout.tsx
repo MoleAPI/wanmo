@@ -13,6 +13,7 @@ import { allFontVariablesClass } from "@/lib/theme/fonts";
 import { migrateTheme } from "@/lib/theme/migrate";
 import { INITIAL_USER_THEME, USER_THEME_KEY } from "@/lib/theme/theme-types";
 import { APP_VALUES } from "@/lib/config/constants";
+import { env } from "@/lib/config/env";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { getPageMetadata } from "@/lib/seo/metadata";
 import {
@@ -77,7 +78,7 @@ export async function generateMetadata(props: {
   return {
     ...metadata,
     alternates: undefined,
-    robots: undefined,
+    robots: env.siteNoindex ? metadata.robots : undefined,
     openGraph: { ...metadata.openGraph, url: undefined },
   };
 }

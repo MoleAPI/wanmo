@@ -80,6 +80,7 @@ export async function GET(request: Request) {
   return new Response(lines.join("\n"), {
     status: models.size ? 200 : 503,
     headers: {
+      ...env.siteNoindexHeaders,
       "content-type": "text/markdown; charset=utf-8",
       "cache-control": models.size
         ? "public, max-age=3600, s-maxage=3600"

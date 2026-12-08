@@ -49,6 +49,9 @@ export function DemoGallery(props: GalleryProps) {
   const [scene, setScene] = useState<DemoSceneId | "all" | "favorites">("all");
   const [view, setView] = useState<"images" | "prompts">("images");
   const demos = demosFor(props.mediaType);
+  const visibleCount = demos.filter(
+    (demo) => scene === "all" || demo.scene === scene,
+  ).length;
   const local = demos.every(
     (entry) => resolveDemoMediaUrl(entry).source === "local",
   );
@@ -131,8 +134,11 @@ export function DemoGallery(props: GalleryProps) {
           view === "prompts" || scene === "favorites"
             ? "space-y-3"
             : props.workspace
-              ? "columns-2 @lg/canvas:columns-3 @3xl/canvas:columns-4 @5xl/canvas:columns-5 @7xl/canvas:columns-6"
-              : "columns-2 sm:columns-3 lg:columns-4 xl:columns-5 2xl:columns-6",
+              ? "columns-2 @lg/canvas:columns-3 @3xl/canvas:columns-4"
+              : cn(
+                  "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+                  visibleCount > 6 && "xl:grid-cols-4",
+                ),
         )}
       >
         {scene === "favorites" &&
@@ -201,19 +207,21 @@ function DemoPoster({
   locale,
   eager = false,
   contain = false,
+  crop = false,
   onError,
 }: {
   demo: StudioDemo;
   locale: StudioLocale;
   eager?: boolean;
   contain?: boolean;
+  crop?: boolean;
   onError?: () => void;
 }) {
   const media = resolveDemoMediaUrl(demo);
   return (
     <picture
       className={cn(
-        "block",
+        crop ? "block h-full" : "block",
         contain && "flex h-full items-center justify-center",
       )}
     >
@@ -228,8 +236,12 @@ function DemoPoster({
         alt={demo.alt[locale]}
         onError={onError}
         className={cn(
-          "block h-auto w-full",
-          contain ? "max-h-[70vh] object-contain" : "h-auto",
+          "block w-full",
+          contain
+            ? "h-auto max-h-[70vh] object-contain"
+            : crop
+              ? "h-full object-cover object-center"
+              : "h-auto",
         )}
       />
     </picture>
@@ -430,7 +442,11 @@ function DemoCard(
     <li
       hidden={props.hidden}
       data-scene={entry.scene}
-      className="mb-2.5 break-inside-avoid"
+      className={
+        props.workspace || props.promptView
+          ? "mb-2.5 break-inside-avoid"
+          : "h-full"
+      }
     >
       <Dialog
         open={open}
@@ -443,19 +459,27 @@ function DemoCard(
           data-demo-id={entry.id}
           className={cn(
             "group border-border bg-card relative min-w-0 overflow-hidden border",
-            props.promptView && "flex items-start gap-4 p-3",
+            props.promptView
+              ? "flex items-start gap-4 p-3"
+              : !props.workspace && "flex h-full flex-col",
           )}
         >
           <div
             className={cn(
               "relative",
-              props.promptView && "w-24 shrink-0 sm:w-36",
+              props.promptView
+                ? "w-24 shrink-0 sm:w-36"
+                : !props.workspace &&
+                    (entry.mediaType === "video"
+                      ? "aspect-[16/10] shrink-0"
+                      : "aspect-[4/3] shrink-0"),
             )}
           >
             <DemoPoster
               demo={entry}
               locale={props.locale}
               eager={props.eager}
+              crop={!props.workspace && !props.promptView}
               onError={() => setFailed(true)}
             />
             <DialogTrigger
@@ -486,7 +510,7 @@ function DemoCard(
               <DemoText {...props} demo={entry} />
             </div>
           ) : (
-            <div className="border-border bg-card space-y-1.5 border-t px-2.5 py-2">
+            <div className="border-border bg-card flex flex-1 flex-col gap-1.5 border-t px-2.5 py-2">
               <DialogTrigger
                 className={cn(
                   "text-muted-foreground line-clamp-2 text-start text-xs leading-relaxed",
@@ -495,7 +519,7 @@ function DemoCard(
               >
                 {entry.prompt[props.locale]}
               </DialogTrigger>
-              <div className="flex items-center justify-between gap-2">
+              <div className="mt-auto flex items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <DemoModel demo={entry} />
                 </div>

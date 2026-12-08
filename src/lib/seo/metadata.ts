@@ -147,7 +147,7 @@ export function getPageMetadata(params: MetadataParams): Metadata {
     : {};
 
   return {
-    metadataBase: new URL(env.appUrl),
+    metadataBase: new URL(env.siteOrigin),
     title,
     description: params.description,
     keywords: params.keywords.split(", "),
@@ -169,12 +169,14 @@ export function getPageMetadata(params: MetadataParams): Metadata {
       apple: { url: "/images/icons/apple-icon.png", sizes: "180x180" },
     },
     manifest: `/${params.locale}/manifest.webmanifest`,
-    ...(env.googleSiteVerification && {
-      verification: { google: env.googleSiteVerification },
-    }),
-    ...(env.adsenseAccount && {
-      other: { "google-adsense-account": env.adsenseAccount },
-    }),
+    ...(!env.siteNoindex &&
+      env.googleSiteVerification && {
+        verification: { google: env.googleSiteVerification },
+      }),
+    ...(!env.siteNoindex &&
+      env.adsenseAccount && {
+        other: { "google-adsense-account": env.adsenseAccount },
+      }),
     alternates: {
       canonical: canonicalPath,
       languages: buildAlternateLanguages(canonicalTarget, params.locales),
@@ -221,18 +223,25 @@ export function getPageMetadata(params: MetadataParams): Metadata {
     },
     // noindex pages still pass link equity: locale copies of model pages are
     // noindex but link to indexed ones.
-    robots: {
-      index: shouldIndex,
-      follow: true,
-      nocache: !shouldIndex,
-      googleBot: {
-        index: shouldIndex,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
+    robots: env.siteNoindex
+      ? {
+          index: false,
+          follow: false,
+          nocache: true,
+          googleBot: { index: false, follow: false, noimageindex: true },
+        }
+      : {
+          index: shouldIndex,
+          follow: true,
+          nocache: !shouldIndex,
+          googleBot: {
+            index: shouldIndex,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
   };
 }
 

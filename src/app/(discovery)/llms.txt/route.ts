@@ -258,6 +258,7 @@ export async function GET(request: Request) {
 
   return new Response(lines.join("\n"), {
     headers: {
+      ...env.siteNoindexHeaders,
       "content-type": "text/markdown; charset=utf-8",
       // The homepage can serve this representation to Markdown clients.
       "cache-control":

@@ -31,8 +31,10 @@ import {
   supportedParametersAtom,
   toolsOnlyAtom,
   viewModeAtom,
+  modelsStoreAtom,
+  type ModelsStoreState,
 } from "@/store/models-store";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom, useAtomValue, useStore } from "jotai";
 import { useDeferredValue, useMemo } from "react";
 
 export const NEW_MODEL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -62,6 +64,49 @@ function matchesFreeKeyword(query: string): boolean {
   });
 }
 
+export function discountedFilterState(
+  state: ModelsStoreState,
+  models: readonly ModelWithPublicPricing<PricingCatalogModel>[],
+  next: boolean,
+): ModelsStoreState {
+  const discounts = models.filter(
+    (model) => !model.is_free && resolveModelPricing(model).discountPct > 0,
+  );
+  return {
+    ...state,
+    discountedOnly: next,
+    outputModality:
+      next &&
+      !state.discountedOnly &&
+      state.outputModality !== "all" &&
+      discounts.length > 0 &&
+      !discounts.some((model) => matchesModality(model, state.outputModality))
+        ? "all"
+        : state.outputModality,
+  };
+}
+
+export function useDiscountedFilter(
+  models: readonly ModelWithPublicPricing<PricingCatalogModel>[],
+) {
+  const store = useStore();
+  return (next: boolean) => {
+    const previous = store.get(modelsStoreAtom);
+    store.set(modelsStoreAtom, discountedFilterState(previous, models, next));
+    if (!next || previous.discountedOnly) return;
+    const list = document.querySelector('[data-tour="models-list"]');
+    if (!list) return;
+    const top = list.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top)
+      window.scrollTo({
+        top: Math.max(0, top - 96),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  };
+}
+
 export function useModelsFilter() {
   const data = usePricingBrowseQuery().data;
   const rankings = useRankingsQuery("week");
@@ -71,7 +116,7 @@ export function useModelsFilter() {
   const [outputModality, setOutputModality] = useAtom(outputModalityAtom);
   const [freeOnly, setFreeOnlyRaw] = useAtom(freeOnlyAtom);
   const [hideFree, setHideFreeRaw] = useAtom(hideFreeAtom);
-  const [discountedOnly, setDiscountedOnly] = useAtom(discountedOnlyAtom);
+  const discountedOnly = useAtomValue(discountedOnlyAtom);
 
   const selectedVendors = useAtomValue(selectedVendorsAtom);
   const viewMode = useAtomValue(viewModeAtom);
@@ -105,6 +150,7 @@ export function useModelsFilter() {
     () => models.filter((m) => m.is_free).length,
     [models],
   );
+  const setDiscountedOnly = useDiscountedFilter(models);
   const freeActive = effectiveFreeOnly(freeOnly, freeCount);
 
   // Only verified provider_official comparisons count as a discount.

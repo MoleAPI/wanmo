@@ -329,7 +329,7 @@ export async function GET(
 ) {
   const name = (await context.params).name.replace(/\.xml$/, "");
   if (!SITEMAP_NAMES.some((sitemap) => sitemap === name)) {
-    return new Response(null, { status: 404 });
+    return new Response(null, { status: 404, headers: env.siteNoindexHeaders });
   }
 
   const urls = await entries(name as SitemapName);
@@ -342,6 +342,9 @@ export async function GET(
     throw new Error(`[sitemap] ${name} exceeds sitemap size limits`);
   }
   return new Response(xml, {
-    headers: { "Content-Type": "application/xml; charset=utf-8" },
+    headers: {
+      ...env.siteNoindexHeaders,
+      "Content-Type": "application/xml; charset=utf-8",
+    },
   });
 }

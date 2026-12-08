@@ -2,53 +2,83 @@
 
 import { modelsStoreAtom } from "@/store/models-store";
 import { useStore } from "jotai";
-import { useQueryStates } from "nuqs";
-import { useEffect, useEffectEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { createLoader, createSerializer } from "nuqs";
+import { useLayoutEffect, useRef } from "react";
 import {
   MODELS_URL_PARSERS,
   modelsStateFromParams,
   modelsStateToParams,
 } from "./models-url-state";
 
-// The URL owns every filter. The cookie keeps only view preferences
-// (models-store storage), so nothing a past visit left behind can be written
-// back into a bare /models URL.
+const load = createLoader(MODELS_URL_PARSERS);
+const serialize = createSerializer(MODELS_URL_PARSERS);
+
+export function bindModelsUrl(
+  store: ReturnType<typeof useStore>,
+  browser: Pick<
+    Window,
+    "location" | "history" | "addEventListener" | "removeEventListener"
+  >,
+) {
+  let applying = false;
+  let lastSearch: string | undefined;
+  let initial = true;
+  const read = () => {
+    const search = browser.location.search;
+    if (search === lastSearch) return;
+    lastSearch = search;
+    applying = true;
+    try {
+      const current = store.get(modelsStoreAtom);
+      store.set(
+        modelsStoreAtom,
+        modelsStateFromParams(
+          { ...current, viewMode: initial ? current.viewMode : "auto" },
+          load(search),
+        ),
+      );
+      initial = false;
+    } finally {
+      applying = false;
+    }
+  };
+  // Subscribe first so persisted preferences mount before the URL is applied.
+  const unsubscribe = store.sub(modelsStoreAtom, () => {
+    if (applying || initial) return;
+    const url = serialize(
+      browser.location.href,
+      modelsStateToParams(store.get(modelsStoreAtom)),
+    );
+    lastSearch = new URL(url).search;
+    if (url !== browser.location.href)
+      browser.history.replaceState(browser.history.state, "", url);
+  });
+  read();
+  browser.addEventListener("popstate", read);
+  return {
+    read,
+    dispose() {
+      unsubscribe();
+      browser.removeEventListener("popstate", read);
+    },
+  };
+}
+
 export function ModelsUrlSync() {
   const store = useStore();
-  const [params, setParams] = useQueryStates(MODELS_URL_PARSERS);
-  const readSeed = useEffectEvent(() => params);
-  const pushParams = useEffectEvent(setParams);
-
-  useEffect(() => {
-    let seeding = false;
-    let lastPushed = "";
-    const writeback = () => {
-      if (seeding) return;
-      const nextParams = modelsStateToParams(store.get(modelsStoreAtom));
-      const key = JSON.stringify(nextParams);
-      if (key === lastPushed) return;
-      lastPushed = key;
-      void pushParams(nextParams);
-    };
-    const unsub = store.sub(modelsStoreAtom, writeback);
-
-    const seed = readSeed();
-
-    const timer = setTimeout(() => {
-      const next = modelsStateFromParams(store.get(modelsStoreAtom), seed);
-      seeding = true;
-      try {
-        store.set(modelsStoreAtom, next);
-      } finally {
-        seeding = false;
-      }
-      writeback();
-    }, 0);
+  const params = useSearchParams();
+  const binding = useRef<ReturnType<typeof bindModelsUrl> | null>(null);
+  useLayoutEffect(() => {
+    const sync = bindModelsUrl(store, window);
+    binding.current = sync;
     return () => {
-      clearTimeout(timer);
-      unsub();
+      sync.dispose();
+      binding.current = null;
     };
   }, [store]);
-
+  useLayoutEffect(() => {
+    binding.current?.read();
+  }, [params]);
   return null;
 }

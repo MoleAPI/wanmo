@@ -7,11 +7,33 @@ const appName = process.env.NEXT_PUBLIC_APP_NAME;
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL;
 const cardsUrl = process.env.NEXT_PUBLIC_CARDS_URL;
 
+export function isSiteNoindex({
+  appUrl,
+  noindexEnv,
+  serverNoindexEnv,
+}: {
+  appUrl: string;
+  noindexEnv?: string;
+  serverNoindexEnv?: string;
+}): boolean {
+  if (noindexEnv === "true" || serverNoindexEnv === "true") return true;
+  if (noindexEnv === "false") return false;
+  try {
+    const url = new URL(appUrl);
+    return (
+      !["https:", "http:"].includes(url.protocol) ||
+      url.hostname.toLowerCase() !== "wanmo.ai"
+    );
+  } catch {
+    return true;
+  }
+}
+
 if (!apiUrl)
   throw new ParamError("ERRORS.MISSING_ENV", { var: "NEXT_PUBLIC_API_URL" });
 if (!cardsUrl)
   throw new ParamError("ERRORS.MISSING_ENV", { var: "NEXT_PUBLIC_CARDS_URL" });
-if (!appUrl)
+if (appUrl === undefined)
   throw new ParamError("ERRORS.MISSING_ENV", { var: "NEXT_PUBLIC_URL" });
 if (!appName)
   throw new ParamError("ERRORS.MISSING_ENV", { var: "NEXT_PUBLIC_APP_NAME" });
@@ -20,12 +42,33 @@ if (!supportEmail)
     var: "NEXT_PUBLIC_SUPPORT_EMAIL",
   });
 
+const siteNoindex = isSiteNoindex({
+  appUrl,
+  noindexEnv: process.env.NEXT_PUBLIC_SITE_NOINDEX,
+  serverNoindexEnv: process.env.SITE_NOINDEX,
+});
+
+const siteUrl = (() => {
+  try {
+    const url = new URL(appUrl);
+    return ["http:", "https:"].includes(url.protocol) ? url : null;
+  } catch {
+    return null;
+  }
+})();
+
 export const env = {
+  siteNoindex,
+  get siteNoindexHeaders(): Record<string, string> {
+    return this.siteNoindex
+      ? { "X-Robots-Tag": "noindex, nofollow, noarchive" }
+      : {};
+  },
   apiUrl: apiUrl.replace(/\/+$/, ""),
   cardsUrl,
   appName,
-  appUrl,
-  siteOrigin: new URL(appUrl).origin,
+  appUrl: siteUrl ? appUrl : "https://wanmo.ai",
+  siteOrigin: siteUrl?.origin ?? "https://wanmo.ai",
   apiOrigin: new URL(apiUrl).origin,
   statusUrl: process.env.NEXT_PUBLIC_STATUS_URL || "/status",
   supportEmail,

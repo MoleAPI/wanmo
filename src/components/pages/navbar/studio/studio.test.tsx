@@ -529,7 +529,7 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     expect(card).not.toContain("group-hover:opacity-100");
     expect(text).toContain(STUDIO_DEMOS[0].prompt.en.slice(0, 20));
     expect(card).toContain("h-auto");
-    expect(card).not.toContain("object-cover");
+    expect(card).toContain("object-cover object-center");
     expect(card).not.toContain("data-price");
   });
 
@@ -551,7 +551,7 @@ describe("/ai-image and /ai-video (server render, both languages)", () => {
     expect(image).toContain("$2.00 in / $12.00 out / 1M tokens");
     const video = prices("en");
     // Listed as the model page prints it, never multiplied by the seconds.
-    expect(video).toContain("$0.40 / request");
+    expect(video).toContain("$0.40 / second");
     expect(video).not.toMatch(/\$3\.20|\$2\.40/);
     const zhImage = prices("zh-CN");
     expect(zhImage).toContain("$0.04 ／ 张");
@@ -950,8 +950,43 @@ describe("/create (server render)", () => {
     const video = plain(
       workspace({ kind: "model", modelId: "veo-3.1-fast-generate-preview" }),
     );
-    expect(video).toContain("$0.40 / request");
+    expect(video).toContain("$0.40 / request × 1");
     expect(video).toContain("≈ $0.40");
+  });
+
+  test("video formulas follow billing at 4s and 8s while catalog labels stay shared", () => {
+    const cases: [StudioPreset, number][] = [
+      [{ kind: "model", modelId: VEO_FAST.model_name }, 4],
+      [
+        { kind: "template", templateId: "vid-social-unboxing", stale: false },
+        8,
+      ],
+    ];
+    for (const [preset, duration] of cases) {
+      for (const perCall of [true, false]) {
+        const video = {
+          ...VEO_FAST,
+          public_price: perCall ? VEO_FAST.public_price : undefined,
+        };
+        const catalog = { ...CATALOG, models: [video] };
+        const text = plain(workspace(preset, "en", catalog));
+        expect(text).toContain(
+          perCall ? "≈ $0.40" : duration === 4 ? "≈ $1.60" : "≈ $3.20",
+        );
+        expect(text).toContain(
+          perCall ? "$0.40 / request × 1" : `$0.40 / second × 1 × ${duration}s`,
+        );
+        if (perCall) expect(text).not.toMatch(/× (4|8)s/);
+        const price = plain(
+          render(
+            <LivePrice modelId={video.model_name} />,
+            stateOf(catalog),
+            "en",
+          ),
+        );
+        expect(price).toContain("$0.40 / second");
+      }
+    }
   });
 
   test("an unknown price is words, never $0", () => {
@@ -1233,7 +1268,7 @@ describe("SEO: metadata, JSON-LD, registry", () => {
 });
 
 describe("workspace template safety", () => {
-  test("gallery density stays consistent for image and video templates", () => {
+  test("landing galleries fill three or four columns while workspace density stays bounded", () => {
     for (const workspace of [false, true]) {
       const gallery = (mediaType: StudioMediaType) =>
         render(
@@ -1241,7 +1276,6 @@ describe("workspace template safety", () => {
             mediaType={mediaType}
             locale="en"
             workspace={workspace}
-            columns={4}
           />,
           stateOf(CATALOG),
           "en",
@@ -1250,18 +1284,23 @@ describe("workspace template safety", () => {
       const image = gallery("image");
       const grid = (html: string) =>
         /<ul class="([^"]+)"/.exec(html)?.[1] ?? "";
-      expect(grid(video)).toBe(grid(image));
-      expect(grid(video)).toContain(
-        workspace ? "@lg/canvas:columns-3" : "sm:columns-3",
-      );
-      expect(grid(video)).toContain(
-        workspace ? "@3xl/canvas:columns-4" : "lg:columns-4",
-      );
-      expect(grid(video)).toContain(
-        workspace ? "@5xl/canvas:columns-5" : "xl:columns-5",
-      );
+      if (workspace) {
+        expect(grid(video)).toBe(grid(image));
+        expect(grid(video)).toContain("@3xl/canvas:columns-4");
+        expect(grid(video)).not.toContain("columns-5");
+      } else {
+        expect(grid(video)).toContain("grid-cols-1");
+        expect(grid(video)).toContain("lg:grid-cols-3");
+        expect(grid(video)).not.toContain("xl:grid-cols-4");
+        expect(grid(image)).toContain("xl:grid-cols-4");
+        expect(grid(image)).not.toContain("columns-");
+        expect(video).toContain("aspect-[16/10]");
+        expect(image).toContain("aspect-[4/3]");
+        expect(image).toContain("object-cover object-center");
+        expect(image).toContain("flex h-full flex-col");
+        expect(image).toContain("mt-auto");
+      }
       expect(video).toContain("[scrollbar-width:none]");
-      expect(video).toContain("[&amp;::-webkit-scrollbar]:hidden");
     }
   });
 

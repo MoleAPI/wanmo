@@ -15,6 +15,11 @@ export function GET() {
       ...locations,
       "</sitemapindex>",
     ].join("\n"),
-    { headers: { "Content-Type": "application/xml; charset=utf-8" } },
+    {
+      headers: {
+        ...env.siteNoindexHeaders,
+        "Content-Type": "application/xml; charset=utf-8",
+      },
+    },
   );
 }

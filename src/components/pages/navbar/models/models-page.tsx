@@ -165,7 +165,7 @@ export function ModelsPage() {
             ) : m.viewMode === "list" ? (
               renderCardList()
             ) : m.viewMode === "table" ? (
-              <div className="overflow-x-auto">{renderTable()}</div>
+              renderTable()
             ) : (
               <>
                 <div className="hidden md:block">{renderTable()}</div>

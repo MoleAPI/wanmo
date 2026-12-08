@@ -6,6 +6,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
+import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { Button } from "@/components/ui/button";
 import {
   Sidebar,
@@ -53,10 +54,13 @@ export function CheckRow(props: {
   label: string;
   checked: boolean;
   onToggle: () => void;
+  icon?: ReactNode;
+  count?: number;
 }) {
   return (
     <button
       type="button"
+      aria-pressed={props.checked}
       onClick={props.onToggle}
       className={cn(
         "flex w-full items-center gap-2 rounded px-1.5 py-1 text-left font-mono text-sm transition-colors",
@@ -75,7 +79,13 @@ export function CheckRow(props: {
       >
         {props.checked && <Icon name="circle-check" className="h-3 w-3" />}
       </span>
+      {props.icon}
       <span className="truncate">{props.label}</span>
+      {props.count !== undefined && (
+        <span className="text-muted-foreground ml-auto text-xs tabular-nums">
+          {props.count}
+        </span>
+      )}
     </button>
   );
 }
@@ -98,7 +108,7 @@ export function InputModalitiesGroup(props: {
 }) {
   const t = useTranslations();
   return (
-    <GroupShell label={t("MODELS.FILTER.INPUT_MODALITIES")}>
+    <GroupShell label={t("MODELS.FILTER.INPUT_MODALITIES")} defaultOpen={false}>
       {INPUT_MODALITIES.map((mod) => (
         <CheckRow
           key={mod}
@@ -141,18 +151,18 @@ export function PricingGroup(props: {
   if (!props.showHideFree && !props.showDiscounted) return null;
   return (
     <GroupShell label={t("MODELS.FILTER.PRICING")}>
-      {props.showHideFree && (
-        <CheckRow
-          label={t("MODELS.FILTER.HIDE_FREE")}
-          checked={props.value}
-          onToggle={() => props.onChange(!props.value)}
-        />
-      )}
       {props.showDiscounted && (
         <CheckRow
           label={t("MODELS.FILTER.DISCOUNTED_ONLY")}
           checked={props.discountedOnly}
           onToggle={() => props.onDiscountedOnlyChange(!props.discountedOnly)}
+        />
+      )}
+      {props.showHideFree && (
+        <CheckRow
+          label={t("MODELS.FILTER.HIDE_FREE")}
+          checked={props.value}
+          onToggle={() => props.onChange(!props.value)}
         />
       )}
     </GroupShell>
@@ -276,6 +286,37 @@ export function ModelAgeGroup(props: {
           <span>{t("MODELS.FILTER.ANY")}</span>
           <span>{ageLabel(props.value)}</span>
         </div>
+      </div>
+    </GroupShell>
+  );
+}
+
+export function vendorCounts(models: readonly { vendor: string }[]) {
+  const counts = new Map<string, number>();
+  for (const model of models)
+    counts.set(model.vendor, (counts.get(model.vendor) ?? 0) + 1);
+  return [...counts].sort(([a, ac], [b, bc]) => bc - ac || a.localeCompare(b));
+}
+
+export function VendorFilterGroup(props: {
+  models: readonly { vendor: string }[];
+  value: string[];
+  onChange: (next: string[]) => void;
+}) {
+  const t = useTranslations();
+  return (
+    <GroupShell label={t("MODELS.FILTER.PROVIDERS")} defaultOpen={true}>
+      <div className="max-h-72 overflow-y-auto">
+        {vendorCounts(props.models).map(([name, count]) => (
+          <CheckRow
+            key={name}
+            label={name}
+            count={count}
+            icon={<VendorIcon vendor={name} size={16} color />}
+            checked={props.value.includes(name)}
+            onToggle={() => props.onChange(toggled(props.value, name))}
+          />
+        ))}
       </div>
     </GroupShell>
   );
