@@ -87,6 +87,7 @@ export const dynamic = "force-dynamic";
 export function GET(request: Request) {
   const host = request.headers.get("host") ?? new URL(request.url).host;
   if (
+    env.siteNoindex ||
     host.toLowerCase().split(":")[0] !== "wanmo.ai" ||
     new URL(env.siteOrigin).hostname !== "wanmo.ai"
   ) {
@@ -94,6 +95,7 @@ export function GET(request: Request) {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "no-store",
+        ...env.siteNoindexHeaders,
       },
     });
   }

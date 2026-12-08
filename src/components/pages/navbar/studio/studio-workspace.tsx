@@ -1574,7 +1574,7 @@ export function StudioWorkspace(props: {
               </p>
               <p className="text-muted-foreground mt-1 text-xs max-[391px]:hidden">
                 {cost?.kind === "fixed" && cost.total !== null
-                  ? `${priceText(cost)} × ${generationCount}${cost.unit === "second" ? ` × ${params.durationSeconds}s` : ""}`
+                  ? `${priceText({ ...cost, unit: cost.billingUnit })} × ${generationCount}${cost.billingUnit === "second" ? ` × ${params.durationSeconds}s` : ""}`
                   : cost?.kind === "fixed"
                     ? t("STUDIO.CREATE.COST_NOT_MULTIPLIED")
                     : cost?.kind === "tokens"

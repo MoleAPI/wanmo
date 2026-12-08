@@ -8,7 +8,7 @@ import type { StudioMode } from "@/lib/studio/demo-manifest";
  * the string.
  */
 
-export const WRAP = "mx-auto max-w-[1200px] px-5 lg:px-10";
+export const WRAP = "mx-auto max-w-[1280px] px-5 lg:px-10";
 export const SECTION = "border-border/70 scroll-mt-20 border-t py-12 lg:py-16";
 export const H2 =
   "font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl";

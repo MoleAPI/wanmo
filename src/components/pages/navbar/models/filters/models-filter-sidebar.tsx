@@ -1,6 +1,7 @@
 "use client";
 
 import { matchesModality } from "@/lib/api/model-modality";
+import { useDiscountedFilter } from "@/hooks/ui/use-models-hook";
 import { isMultimodalModality } from "@/lib/api/multimodal-cover";
 import {
   resolveModelPricing,
@@ -36,6 +37,7 @@ import {
   ToolsGroup,
   PricingGroup,
   FilterSidebarShell,
+  VendorFilterGroup,
 } from "./filter-groups";
 
 /**
@@ -76,7 +78,8 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
   const [selectedVendors, setSelectedVendors] = useAtom(selectedVendorsAtom);
   const [toolsOnly, setToolsOnly] = useAtom(toolsOnlyAtom);
   const [hideFree, setHideFree] = useAtom(hideFreeAtom);
-  const [discountedOnly, setDiscountedOnly] = useAtom(discountedOnlyAtom);
+  const discountedOnly = useAtomValue(discountedOnlyAtom);
+  const setDiscountedOnly = useDiscountedFilter(props.models);
   const outputModality = useAtomValue(outputModalityAtom);
   const isDirty = useAtomValue(isDirtyAtom);
   const clearFilters = useSetAtom(clearFiltersAtom);
@@ -97,15 +100,14 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
   const paramOptions = uniqueSorted(
     props.models.flatMap((m) => m.metadata?.supportedParametersAll ?? []),
   );
-  const vendorOptions = uniqueSorted(props.models.map((m) => m.vendor));
 
   return (
     <FilterSidebarShell showReset={isDirty} onReset={() => clearFilters()}>
-      <InputModalitiesGroup
-        value={inputModalities}
-        onChange={setInputModalities}
+      <VendorFilterGroup
+        models={props.models}
+        value={selectedVendors}
+        onChange={setSelectedVendors}
       />
-      <ToolsGroup value={toolsOnly} onChange={setToolsOnly} />
       <PricingGroup
         value={hideFree}
         onChange={setHideFree}
@@ -119,6 +121,11 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
             !m.is_free &&
             resolveModelPricing(m as ModelWithPublicPricing).discountPct > 0,
         )}
+      />
+      <ToolsGroup value={toolsOnly} onChange={setToolsOnly} />
+      <InputModalitiesGroup
+        value={inputModalities}
+        onChange={setInputModalities}
       />
       <ContextGroup value={contextMin} onChange={setContextMin} />
       <PriceGroup
@@ -137,28 +144,22 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
         maxAgeDays,
       }) && <ModelAgeGroup value={maxAgeDays} onChange={setMaxAgeDays} />}
       <MultiSelectGroup
-        label={t("MODELS.FILTER.SERIES")}
-        options={seriesOptions}
-        value={series}
-        onChange={setSeries}
-      />
-      <MultiSelectGroup
         label={t("MODELS.FILTER.CATEGORIES")}
         options={categoryOptions}
         value={categories}
         onChange={setCategories}
       />
       <MultiSelectGroup
+        label={t("MODELS.FILTER.SERIES")}
+        options={seriesOptions}
+        value={series}
+        onChange={setSeries}
+      />
+      <MultiSelectGroup
         label={t("MODELS.FILTER.SUPPORTED_PARAMETERS")}
         options={paramOptions}
         value={supportedParameters}
         onChange={setSupportedParameters}
-      />
-      <MultiSelectGroup
-        label={t("MODELS.FILTER.PROVIDERS")}
-        options={vendorOptions}
-        value={selectedVendors}
-        onChange={setSelectedVendors}
       />
     </FilterSidebarShell>
   );

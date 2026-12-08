@@ -2,26 +2,43 @@
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { isMultimodalModality } from "@/lib/api/multimodal-cover";
 import {
   viewModeAtom,
+  outputModalityAtom,
   type ViewMode as ModelsViewMode,
 } from "@/store/models-store";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useTranslations } from "next-intl";
 
 export type ViewMode = "table" | "list";
 
 export function ViewModeToggle() {
   const [viewMode, setViewMode] = useAtom(viewModeAtom);
-  return (
-    <ViewModeButtons
-      value={viewMode}
-      onChange={(next) => setViewMode(viewMode === next ? "auto" : next)}
-    />
-  );
+  const modality = useAtomValue(outputModalityAtom);
+  if (isMultimodalModality(modality)) return null;
+  return <ViewModeButtons value={viewMode} onChange={setViewMode} />;
 }
 
 export function ViewModeButtons(props: {
+  value: ModelsViewMode;
+  onChange: (next: ViewMode) => void;
+}) {
+  if (props.value === "auto")
+    return (
+      <>
+        <div className="hidden md:block">
+          <SelectedViewModeButtons {...props} value="table" />
+        </div>
+        <div className="md:hidden">
+          <SelectedViewModeButtons {...props} value="list" />
+        </div>
+      </>
+    );
+  return <SelectedViewModeButtons {...props} />;
+}
+
+function SelectedViewModeButtons(props: {
   value: ModelsViewMode;
   onChange: (next: ViewMode) => void;
 }) {

@@ -329,6 +329,8 @@ export type StudioCostEstimate =
       kind: "fixed";
       /** The unit the model page prints this price in. */
       unit: FixedPriceUnitKey;
+      /** Billing can differ from the shared catalog's display label. */
+      billingUnit: FixedPriceUnitKey;
       unitPrice: number;
       quantity: number;
       /** null: a per-second price without a chosen duration. */
@@ -368,29 +370,30 @@ export function estimateStudioCost(
     return { kind: "tokens", input: price.input, output: price.output };
   }
   if (!positive(price.value)) return { kind: "unknown" };
-  const publicUnit = String(model.public_price?.unit ?? "");
-  const unit =
-    publicUnit === "usd_per_call"
+  const unit = price.unit;
+  // Display follows the shared card; totals still follow the actual billing unit.
+  const billingUnit =
+    resolved.hasExplicitOffers && resolved.unit === "usd_per_call"
       ? "request"
-      : publicUnit === "usd_per_second"
-        ? "second"
-        : price.unit;
+      : unit;
+  const perSecond = billingUnit === "second";
   const count = Math.max(
     1,
     Math.floor(options.count ?? options.images ?? 1) || 1,
   );
   const quantity =
     count *
-    (unit === "second" && positive(options.durationSeconds ?? 0)
+    (perSecond && positive(options.durationSeconds ?? 0)
       ? options.durationSeconds!
       : 1);
   return {
     kind: "fixed",
     unit,
+    billingUnit,
     unitPrice: price.value,
     quantity,
     total:
-      unit === "second" && !positive(options.durationSeconds ?? 0)
+      perSecond && !positive(options.durationSeconds ?? 0)
         ? null
         : roundUsd(price.value * quantity),
   };

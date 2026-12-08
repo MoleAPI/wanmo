@@ -303,6 +303,7 @@ describe("estimateStudioCost", () => {
     expect(estimateStudioCost(IMAGE_FIXED)).toEqual({
       kind: "fixed",
       unit: "image",
+      billingUnit: "image",
       unitPrice: 0.04,
       quantity: 1,
       total: 0.04,
@@ -325,6 +326,7 @@ describe("estimateStudioCost", () => {
     expect(estimateStudioCost(VIDEO_T2V)).toEqual({
       kind: "fixed",
       unit: "second",
+      billingUnit: "second",
       unitPrice: 0.4,
       quantity: 1,
       total: null,
@@ -552,4 +554,19 @@ test("batch estimates multiply both per-call and per-second prices", () => {
   expect(
     estimateStudioCost(seconds, { count: 2, durationSeconds: 4 }),
   ).toMatchObject({ total: 0.8, quantity: 8 });
+});
+
+test("video display follows cardPrice while per-call totals never multiply duration", () => {
+  for (const durationSeconds of [undefined, 4, 8]) {
+    expect(
+      estimateStudioCost(VIDEO_I2V, { count: 2, durationSeconds }),
+    ).toMatchObject({
+      kind: "fixed",
+      unit: "second",
+      billingUnit: "request",
+      unitPrice: 0.4,
+      quantity: 2,
+      total: 0.8,
+    });
+  }
 });
