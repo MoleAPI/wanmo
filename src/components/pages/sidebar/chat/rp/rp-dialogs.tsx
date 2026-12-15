@@ -1,13 +1,16 @@
 "use client";
 
 import type { RpTab } from "@/lib/validation/rp-forms";
-import { atom, useAtom } from "jotai";
+import { extensionsOpenAtom } from "../agent/extensions-store";
+import { atom, useAtom, useAtomValue } from "jotai";
 import dynamic from "next/dynamic";
 
-const CharacterList = dynamic(() =>
-  import("@/components/pages/sidebar/chat/rp/character/list").then(
-    (m) => m.CharacterList,
-  ),
+const ExtensionsPanel = dynamic(() =>
+  import("../agent/extensions-panel").then((m) => m.ExtensionsPanel),
+);
+
+const RoleLibrary = dynamic(() =>
+  import("../role-library").then((m) => m.RoleLibrary),
 );
 const PersonaList = dynamic(() =>
   import("@/components/pages/sidebar/chat/rp/persona/list").then(
@@ -40,15 +43,18 @@ export const openRpTabAtom = atom<RpTab | null>(null);
 export const roomPanelOpenAtom = atom(false);
 
 export function RpDialogs() {
+  const extensionsOpen = useAtomValue(extensionsOpenAtom);
   const [openTab, setOpenTab] = useAtom(openRpTabAtom);
   const [roomOpen, setRoomOpen] = useAtom(roomPanelOpenAtom);
   return (
     <>
+      {extensionsOpen && <ExtensionsPanel />}
       {roomOpen && <RoomHostPanel open onOpenChange={setRoomOpen} />}
-      {openTab === "characters" && (
-        <CharacterList
-          open
-          onOpenChange={(o) => setOpenTab(o ? "characters" : null)}
+      {(openTab === "characters" || openTab === "presets") && (
+        <RoleLibrary
+          key={openTab}
+          initialTab={openTab}
+          onClose={() => setOpenTab(null)}
         />
       )}
       {openTab === "personas" && (

@@ -38,15 +38,17 @@ export async function ServerTagCutsFreeModelWaitContent() {
           discord,
         })}
       </p>
-      <p>
-        {t.rich(`${P}.P_LINKED`, {
-          ...values,
-          tagReward: rewards.tagReward,
-          rewards: (chunks) => (
-            <DocPageLink slug="discord-rewards">{chunks}</DocPageLink>
-          ),
-        })}
-      </p>
+      {env.discordRewardsEnabled && (
+        <p>
+          {t.rich(`${P}.P_LINKED`, {
+            ...values,
+            tagReward: rewards.tagReward,
+            rewards: (chunks) => (
+              <DocPageLink slug="discord-rewards">{chunks}</DocPageLink>
+            ),
+          })}
+        </p>
+      )}
 
       <h2 id="what-it-does-not-do">{t(`${P}.H_WHAT_IT_DOES_NOT_DO`)}</h2>
       <p>{t(`${P}.P_NOT_DO_1`, APP_VALUES)}</p>

@@ -12,6 +12,8 @@ type Props = {
   className?: string;
   iconSize?: string;
   toastMessage?: string;
+  /** Runs once the text is actually on the clipboard. */
+  onCopied?: () => void;
 };
 
 export function CopyButton(props: Props) {
@@ -26,6 +28,7 @@ export function CopyButton(props: Props) {
       : (props.toastMessage ?? t("DASHBOARD.COPIED"));
     void copyText(t, props.text, success).then((ok) => {
       if (!ok) return;
+      props.onCopied?.();
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     });

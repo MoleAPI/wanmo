@@ -27,7 +27,10 @@ function answerTags() {
   return {
     gh: inlineLink(TESTER_LINKS.source),
     ghIssue: inlineLink(TESTER_LINKS.issuesNew),
-    discord: inlineLink(TESTER_LINKS.discord),
+    // No community server configured: the word stays, the link does not.
+    discord: TESTER_LINKS.discord
+      ? inlineLink(TESTER_LINKS.discord)
+      : (chunks: ReactNode) => chunks,
     cors: inlineLink(CORS_DOCS_URL),
   };
 }

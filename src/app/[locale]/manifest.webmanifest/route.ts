@@ -17,8 +17,8 @@ export async function GET(
     lang: locale,
     start_url: `/${locale}`,
     display: "standalone",
-    background_color: "#0a0a0a",
-    theme_color: "#0a0a0a",
+    background_color: "#03194a",
+    theme_color: "#03194a",
     icons: [
       {
         src: "/images/icons/icon-192.png",

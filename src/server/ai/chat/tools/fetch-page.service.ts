@@ -8,7 +8,7 @@ const MAX_PDF_BYTES = 15 * 1024 * 1024;
 const PAGE_CHARS = 40_000;
 const TEXT_TYPES =
   /^(text\/html|application\/xhtml\+xml|text\/plain|text\/markdown)/;
-const USER_AGENT = "UnoRouterBot/1.0 (+https://unorouter.com)";
+const USER_AGENT = "WanmoBot/1.0 (+https://wanmo.ai)";
 
 async function htmlToMarkdown(html: string, url: string) {
   const [{ parseHTML }, { Readability }, { default: TurndownService }] =

@@ -1,168 +1,84 @@
 "use client";
 
-import { OUTPUT_MODALITIES } from "@/lib/api/model-modality";
-import {
-  INITIAL_MODELS_STATE,
-  modelsStoreAtom,
-  PRICE_MAX,
-  SORT_VALUES,
-  type ModelsStoreState,
-} from "@/store/models-store";
-import { nonEmptyArray } from "@/lib/utils/base";
+import { modelsStoreAtom } from "@/store/models-store";
 import { useStore } from "jotai";
+import { useSearchParams } from "next/navigation";
+import { createLoader, createSerializer } from "nuqs";
+import { useLayoutEffect, useRef } from "react";
 import {
-  parseAsArrayOf,
-  parseAsBoolean,
-  parseAsFloat,
-  parseAsInteger,
-  parseAsString,
-  parseAsStringLiteral,
-  useQueryStates,
-} from "nuqs";
-import { useEffect, useEffectEvent } from "react";
+  MODELS_URL_PARSERS,
+  modelsStateFromParams,
+  modelsStateToParams,
+} from "./models-url-state";
 
-const PARSERS = {
-  input_modalities: parseAsArrayOf(parseAsString),
-  arch: parseAsArrayOf(parseAsString),
-  categories: parseAsArrayOf(parseAsString),
-  supported_parameters: parseAsArrayOf(parseAsString),
-  providers: parseAsArrayOf(parseAsString),
-  vendor: parseAsArrayOf(parseAsString),
-  context: parseAsInteger,
-  max_price: parseAsFloat,
-  max_output_price: parseAsFloat,
-  max_age_days: parseAsInteger,
-  modality: parseAsStringLiteral(OUTPUT_MODALITIES),
-  order: parseAsArrayOf(parseAsStringLiteral(SORT_VALUES)),
-  tools: parseAsBoolean,
-  paid: parseAsBoolean,
-  discounted: parseAsBoolean,
-  q: parseAsString,
-  view: parseAsStringLiteral(["table", "list"] as const),
-};
+const load = createLoader(MODELS_URL_PARSERS);
+const serialize = createSerializer(MODELS_URL_PARSERS);
+
+export function bindModelsUrl(
+  store: ReturnType<typeof useStore>,
+  browser: Pick<
+    Window,
+    "location" | "history" | "addEventListener" | "removeEventListener"
+  >,
+) {
+  let applying = false;
+  let lastSearch: string | undefined;
+  let initial = true;
+  const read = () => {
+    const search = browser.location.search;
+    if (search === lastSearch) return;
+    lastSearch = search;
+    applying = true;
+    try {
+      const current = store.get(modelsStoreAtom);
+      store.set(
+        modelsStoreAtom,
+        modelsStateFromParams(
+          { ...current, viewMode: initial ? current.viewMode : "auto" },
+          load(search),
+        ),
+      );
+      initial = false;
+    } finally {
+      applying = false;
+    }
+  };
+  // Subscribe first so persisted preferences mount before the URL is applied.
+  const unsubscribe = store.sub(modelsStoreAtom, () => {
+    if (applying || initial) return;
+    const url = serialize(
+      browser.location.href,
+      modelsStateToParams(store.get(modelsStoreAtom)),
+    );
+    lastSearch = new URL(url).search;
+    if (url !== browser.location.href)
+      browser.history.replaceState(browser.history.state, "", url);
+  });
+  read();
+  browser.addEventListener("popstate", read);
+  return {
+    read,
+    dispose() {
+      unsubscribe();
+      browser.removeEventListener("popstate", read);
+    },
+  };
+}
 
 export function ModelsUrlSync() {
   const store = useStore();
-  const [params, setParams] = useQueryStates(PARSERS);
-  // The link's values, read once at mount.
-  const readSeed = useEffectEvent(() => params);
-  const pushParams = useEffectEvent(setParams);
-
-  useEffect(() => {
-    // setParams writes the URL and the atom's own setItem re-notifies this
-    // subscriber. Both guards below break that loop, which overflowed the stack
-    // on iOS: mute during the seed's writes, and only push a NEW value.
-    let seeding = false;
-    let lastPushed = "";
-    const writeback = () => {
-      if (seeding) return;
-      const s = store.get(modelsStoreAtom);
-      const priceMax = Array.isArray(s.priceRange)
-        ? (s.priceRange[1] ?? PRICE_MAX)
-        : PRICE_MAX;
-      const nextParams = {
-        input_modalities: nonEmptyArray<string>(s.inputModalities),
-        arch: nonEmptyArray<string>(s.series),
-        categories: nonEmptyArray<string>(s.categories),
-        supported_parameters: nonEmptyArray<string>(s.supportedParameters),
-        providers: nonEmptyArray<string>(s.selectedVendors),
-        vendor: null,
-        context: s.contextMin > 0 ? s.contextMin : null,
-        max_price: priceMax < PRICE_MAX ? priceMax : null,
-        max_output_price:
-          s.outputPriceMax < PRICE_MAX ? s.outputPriceMax : null,
-        max_age_days: s.maxAgeDays > 0 ? s.maxAgeDays : null,
-        modality: s.outputModality !== "all" ? s.outputModality : null,
-        // Runs against the RAW cookie value: one written before sortKeys
-        // existed has no such field.
-        order: nonEmptyArray<string>(s.sortKeys)
-          ? s.sortKeys
-          : s.sortOrder !== "newest"
-            ? [s.sortOrder]
-            : null,
-        tools: s.toolsOnly ? true : null,
-        paid: s.hideFree ? true : null,
-        discounted: s.discountedOnly ? true : null,
-        q: s.search ? s.search : null,
-        view: s.viewMode !== "table" ? s.viewMode : null,
-      };
-      const key = JSON.stringify(nextParams);
-      if (key === lastPushed) return;
-      lastPushed = key;
-      void pushParams(nextParams);
-    };
-    const unsub = store.sub(modelsStoreAtom, writeback);
-
-    // Read before the tick: subscribing above mounts the storage atom, whose
-    // cookie-hydration fires the writeback and rewrites the URL first.
-    const seed = readSeed();
-
-    // Deferred one tick: this effect runs BEFORE the page components' own
-    // subscription effects (child before parent), and jotai does not reconcile
-    // a value that changed between their render and subscribe.
-    const timer = setTimeout(() => {
-      const cur = store.get(modelsStoreAtom);
-      const next: ModelsStoreState = { ...cur };
-      if (seed.input_modalities?.length && !nonEmptyArray(cur.inputModalities))
-        next.inputModalities = seed.input_modalities;
-      if (seed.arch?.length && !nonEmptyArray(cur.series))
-        next.series = seed.arch;
-      if (seed.categories?.length && !nonEmptyArray(cur.categories))
-        next.categories = seed.categories;
-      if (
-        seed.supported_parameters?.length &&
-        !nonEmptyArray(cur.supportedParameters)
-      )
-        next.supportedParameters = seed.supported_parameters;
-      const prov = seed.providers ?? seed.vendor;
-      if (prov?.length && !nonEmptyArray(cur.selectedVendors))
-        next.selectedVendors = prov;
-      if (seed.context && seed.context > 0 && cur.contextMin === 0)
-        next.contextMin = seed.context;
-      const curMax = Array.isArray(cur.priceRange)
-        ? (cur.priceRange[1] ?? PRICE_MAX)
-        : PRICE_MAX;
-      if (seed.max_price && seed.max_price > 0 && curMax >= PRICE_MAX)
-        next.priceRange = [0, seed.max_price];
-      if (
-        seed.max_output_price &&
-        seed.max_output_price > 0 &&
-        (cur.outputPriceMax ?? PRICE_MAX) >= PRICE_MAX
-      )
-        next.outputPriceMax = seed.max_output_price;
-      if (
-        seed.max_age_days &&
-        seed.max_age_days > 0 &&
-        (cur.maxAgeDays ?? 0) === 0
-      )
-        next.maxAgeDays = seed.max_age_days;
-      if (seed.modality && cur.outputModality === "all")
-        next.outputModality = seed.modality;
-      if (seed.order?.length && !nonEmptyArray(cur.sortKeys))
-        next.sortKeys = seed.order;
-      if (seed.tools && !cur.toolsOnly) next.toolsOnly = true;
-      if (seed.paid && !cur.hideFree) next.hideFree = true;
-      if (seed.discounted && !cur.discountedOnly) next.discountedOnly = true;
-      if (seed.q && !cur.search) next.search = seed.q;
-      if (seed.view === "list" && cur.viewMode === "table")
-        next.viewMode = "list";
-
-      seeding = true;
-      try {
-        if (JSON.stringify(next) !== JSON.stringify(INITIAL_MODELS_STATE)) {
-          store.set(modelsStoreAtom, INITIAL_MODELS_STATE);
-        }
-        store.set(modelsStoreAtom, next);
-      } finally {
-        seeding = false;
-      }
-      writeback();
-    }, 0);
+  const params = useSearchParams();
+  const binding = useRef<ReturnType<typeof bindModelsUrl> | null>(null);
+  useLayoutEffect(() => {
+    const sync = bindModelsUrl(store, window);
+    binding.current = sync;
     return () => {
-      clearTimeout(timer);
-      unsub();
+      sync.dispose();
+      binding.current = null;
     };
   }, [store]);
-
+  useLayoutEffect(() => {
+    binding.current?.read();
+  }, [params]);
   return null;
 }

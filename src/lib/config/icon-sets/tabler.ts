@@ -163,10 +163,11 @@ import i159 from "@tabler/icons-react/dist/esm/icons/IconCircleX.mjs";
 import i160 from "@tabler/icons-react/dist/esm/icons/IconAlertCircle.mjs";
 import i161 from "@tabler/icons-react/dist/esm/icons/IconFileText.mjs";
 import i162 from "@tabler/icons-react/dist/esm/icons/IconSquare.mjs";
-import i163 from "@tabler/icons-react/dist/esm/icons/IconTool.mjs";
-import i164 from "@tabler/icons-react/dist/esm/icons/IconList.mjs";
-import i165 from "@tabler/icons-react/dist/esm/icons/IconCirclePlus.mjs";
-import i166 from "@tabler/icons-react/dist/esm/icons/IconCreditCard.mjs";
+import i163 from "@tabler/icons-react/dist/esm/icons/IconRobot.mjs";
+import i164 from "@tabler/icons-react/dist/esm/icons/IconTool.mjs";
+import i165 from "@tabler/icons-react/dist/esm/icons/IconList.mjs";
+import i166 from "@tabler/icons-react/dist/esm/icons/IconCirclePlus.mjs";
+import i167 from "@tabler/icons-react/dist/esm/icons/IconCreditCard.mjs";
 
 export const ICONS: Record<string, IconComponent> = {
   "arrow-down": i0,
@@ -332,8 +333,9 @@ export const ICONS: Record<string, IconComponent> = {
   "alert-circle": i160,
   "file-text": i161,
   "square": i162,
-  "wrench": i163,
-  "list": i164,
-  "plus-circle": i165,
-  "credit-card": i166,
+  "bot": i163,
+  "wrench": i164,
+  "list": i165,
+  "plus-circle": i166,
+  "credit-card": i167,
 };

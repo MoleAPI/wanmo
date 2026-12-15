@@ -1,562 +1,451 @@
-import { EMPTY_METADATA, fixedPriceUnitLabel } from "@/lib/api/model-modality";
-import { ApiKeyCodeBlock } from "@/components/elements/code/api-key-code-block";
-import { highlightCode } from "@/components/elements/code/code-block";
+import {
+  deriveOutputModality,
+  EMPTY_METADATA,
+  fixedPriceUnitLabel,
+} from "@/lib/api/model-modality";
 import { CopyButton } from "@/components/elements/code/copy-button";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
-  findContextTag,
   findSimilarModels,
   modelDisplayName,
+  resolveModelPricing,
+  vendorDisplayName,
 } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
 import type { ModelDetailData } from "@/lib/validation/data-policy";
-import { APP_VALUES } from "@/lib/config/constants";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
+import { env } from "@/lib/config/env";
+import type { TranslationKey } from "@/lib/config/constants";
 import { modelHref } from "@/lib/utils/base";
-import { discountPercent, formatPrice } from "@/lib/utils/format/number";
-import { formatMsDate, formatYearMonth } from "@/lib/utils/format/date";
-import { cn } from "@/lib/utils";
+import {
+  discountPercent,
+  formatPrice,
+  formatTokenCount,
+} from "@/lib/utils/format/number";
+import { formatYearMonth } from "@/lib/utils/format/date";
 import { getDocsApiKey } from "@/lib/api/page-data";
+import {
+  defaultStudioParams,
+  studioCapabilities,
+  studioParamPills,
+} from "@/lib/studio/studio-params";
 import { usesInputsForOwnPurposes } from "@/lib/api/own-purpose";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatModelReleaseDate } from "./header/release-date";
 import { AtCapacityBanner } from "./header/at-capacity-banner";
 import { OwnPurposeNotice } from "./header/own-purpose-notice";
 import { ModelDescription } from "./header/model-description";
 import { ModelFaq } from "./header/model-faq";
 import { ModelHeaderChips, ModelMetaStats } from "./header/model-header-chips";
 import { ModelLiveStats } from "./header/model-live-stats";
-import { CodeExamplesTabs } from "./tabs/code-examples-tabs";
 import { GridPricingTable } from "./pricing/grid-pricing-table";
 import { GroupPricingSection } from "./pricing/group-pricing-section";
 import { PriceHistory } from "./pricing/price-history";
-import { hasAnyParameter } from "./header/capability-helpers";
+import {
+  deriveCapabilityChips,
+  normalizedModalities,
+  hasAnyParameter,
+  modelContextTokens,
+  positiveTokenLimit,
+} from "./header/capability-helpers";
 import { ModelBreadcrumb } from "./header/model-breadcrumb";
-import { BenchmarksSection } from "./tabs/benchmarks-section";
 import { ModelConsentSection } from "./model-consent-section";
 import { ModelCrossLinks } from "./model-cross-links";
+import { ModelQuickGeneratePanel } from "./model-quick-generate-panel";
 import { SectionHeading } from "./shared/section-heading";
-import { ModelRankingSection } from "./tabs/model-ranking-section";
-import { ModelTabs } from "./tabs/model-tabs";
 import { PerfUptimePanel } from "./tabs/perf-uptime-panel";
 import { SupportedParameters } from "./tabs/supported-parameters";
 import { TryInChatButton } from "./header/try-in-chat-button";
 import { WatchModelButton } from "./header/watch-model-button";
+import { CompareSiblingsSection } from "./seo/compare-siblings-section";
+import { HowToCallSection } from "./seo/how-to-call-section";
+import { modelSeoFaqItems, pickSiblingModels } from "./seo/model-seo";
+import { OfficialReference } from "./seo/official-reference";
+import { getModelDescription } from "@/data/model-descriptions";
+import { StudioEntryLink } from "../../studio/studio-entry-link";
+import { CTA as STUDIO_CTA } from "../../studio/studio-style";
 
 interface ModelDetailProps {
   model: ModelDetailData;
-  // Only for the similar-models lookup, which compares vendor id and tags.
+  // Sibling selection, similar models and cross links read the full catalog.
   models: PricingCatalogModel[];
   groupRatioMap: Record<string, number>;
   offline: boolean;
   vendorHref: string;
 }
 
+const MODALITY_LABEL: Record<
+  ReturnType<typeof deriveOutputModality>,
+  TranslationKey
+> = {
+  text: "MODELS.MODALITY.TEXT",
+  image: "MODELS.MODALITY.IMAGE",
+  audio: "MODELS.MODALITY.AUDIO",
+  video: "MODELS.MODALITY.VIDEO",
+  embeddings: "MODELS.MODALITY.EMBEDDINGS",
+  decisions: "MODELS.MODALITY.DECISIONS",
+};
+
+const CTA =
+  "matrix-cta-ghost inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring";
+
 export async function ModelDetail(props: ModelDetailProps) {
   const m = props.model;
   const t = await getTranslations();
+  const locale = await getLocale();
   const docs = await getDocsApiKey();
-  const contextTag = findContextTag(m);
+  const description = await getModelDescription(m, locale);
+  const meta = m.metadata ?? EMPTY_METADATA;
+  const name = modelDisplayName(m);
+  // Strikethrough reads a verified official list price only, never original_*.
+  const official = resolveModelPricing(m);
+  const siblings = pickSiblingModels(m, props.models);
   const similar = findSimilarModels(props.models, {
     model_name: m.model_name,
     vendor_id: m.vendor_id,
     tags: m.tags,
   });
+  const faqItems = modelSeoFaqItems(t, {
+    model: m,
+    siblings,
+    apiUrl: env.apiUrl,
+    locale,
+  });
 
-  // A decisions model answers typed questions over a shared state and never
-  // speaks chat, so its samples call /v1/decisions instead.
-  const decisions = (m.supported_endpoint_types ?? []).includes(
-    "typesafe-decisions",
-  );
-
-  const decisionsBody = `{
-    "model": "${m.model_name}",
-    "state": {"ticket": "Payment failed twice, customer asks for a refund."},
-    "questions": {
-      "refund": {"type": "noul", "instructions": "Should we refund?"},
-      "team": {"type": "choice", "instructions": "Which team handles it?", "criteria": {"billing": null, "support": null}},
-      "urgency": {"type": "score", "instructions": "How urgent is it?", "criteria": ["Low", "Medium", "High"]}
-    }
-  }`;
-
-  const curlExample = decisions
-    ? `curl ${docs.apiUrl}/v1/decisions \\
-  -H "Authorization: Bearer ${docs.placeholder}" \\
-  -H "Content-Type: application/json" \\
-  -d '${decisionsBody}'`
-    : `curl ${docs.apiUrl}/v1/chat/completions \\
-  -H "Authorization: Bearer ${docs.placeholder}" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "model": "${m.model_name}",
-    "messages": [{"role": "user", "content": "Hello!"}]
-  }'`;
-
-  const tsExample = decisions
-    ? `const res = await fetch("${docs.apiUrl}/v1/decisions", {
-  method: "POST",
-  headers: {
-    Authorization: "Bearer ${docs.placeholder}",
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify(${decisionsBody}),
-});
-
-const { answers } = await res.json();
-console.log(answers);`
-    : `import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: "${docs.apiUrl}/v1",
-  apiKey: "${docs.placeholder}",
-});
-
-const res = await client.chat.completions.create({
-  model: "${m.model_name}",
-  messages: [{ role: "user", content: "Hello!" }],
-});
-
-console.log(res.choices[0].message.content);`;
-
-  const pyExample = decisions
-    ? `import requests
-
-res = requests.post(
-    "${docs.apiUrl}/v1/decisions",
-    headers={"Authorization": "Bearer ${docs.placeholder}"},
-    json=${decisionsBody.replace(/\bnull\b/g, "None")},
-)
-
-print(res.json()["answers"])`
-    : `from openai import OpenAI
-
-client = OpenAI(
-    base_url="${docs.apiUrl}/v1",
-    api_key="${docs.placeholder}",
-)
-
-res = client.chat.completions.create(
-    model="${m.model_name}",
-    messages=[{"role": "user", "content": "Hello!"}],
-)
-
-print(res.choices[0].message.content)`;
-
-  const [curlHtml, tsHtml, pyHtml] = await Promise.all([
-    highlightCode(curlExample, "bash"),
-    highlightCode(tsExample, "typescript"),
-    highlightCode(pyExample, "python"),
-  ]);
-
-  const theme = getVendorTheme(m.vendor);
-  const endpointsDisplay = (m.supported_endpoint_types ?? []).join(", ") || "-";
-
-  const released = m.release_ts;
-  const releaseDateLabel = released ? formatMsDate(released) : "";
-  const lastUpdatedMs = m.created_time ? m.created_time * 1000 : released;
-  const lastUpdatedLabel = lastUpdatedMs ? formatMsDate(lastUpdatedMs) : "";
-  const knowledgeCutoff = formatYearMonth(m.metadata?.knowledgeCutoff) ?? "";
+  const releaseDateLabel = formatModelReleaseDate(m.release_ts, locale);
+  const knowledgeCutoff = formatYearMonth(meta.knowledgeCutoff) ?? "";
   const releaseRow = (
     [
       ["calendar", t("MODEL_PAGE.RELEASE_DATE"), releaseDateLabel],
       ["clock", t("MODEL_PAGE.KNOWLEDGE_CUTOFF"), knowledgeCutoff],
-      ["refresh-cw", t("MODEL_PAGE.LAST_UPDATED"), lastUpdatedLabel],
     ] as const
   )
     .filter((row) => row[2])
     .map((row) => ({ icon: row[0], label: row[1], value: row[2] }));
 
-  const endpointPills = m.supported_endpoint_types ?? [];
+  const ctx = modelContextTokens(meta, m.tags);
+  const modality = deriveOutputModality(m);
+  const modalityInChips =
+    [
+      ...normalizedModalities(meta, "input"),
+      ...normalizedModalities(meta, "output"),
+    ].includes(modality) ||
+    deriveCapabilityChips(meta, m.tags, true).some(
+      ({ labelKey }) =>
+        labelKey === MODALITY_LABEL[modality] ||
+        (modality === "audio" &&
+          (labelKey === "MODELS.CAPABILITY.AUDIO_IN" ||
+            labelKey === "MODELS.CAPABILITY.AUDIO_OUT")) ||
+        (modality === "video" &&
+          (labelKey === "MODELS.CAPABILITY.VIDEO_IN" ||
+            labelKey === "MODELS.CAPABILITY.VIDEO_OUT")),
+    );
+  // Missing fields are left out, never estimated.
+  const specs = [
+    !modalityInChips
+      ? {
+          icon: "layers" as const,
+          label: t("MODEL_SEO.SPEC_MODALITY"),
+          value: t(MODALITY_LABEL[modality]),
+        }
+      : null,
+    ctx
+      ? {
+          icon: "layers" as const,
+          label: t("MODEL_SEO.SPEC_CONTEXT"),
+          value: formatTokenCount(ctx, locale),
+        }
+      : null,
+    positiveTokenLimit(meta.maxOutputTokens)
+      ? {
+          icon: "zap" as const,
+          label: t("MODEL_SEO.SPEC_MAX_OUTPUT"),
+          value: formatTokenCount(meta.maxOutputTokens, locale),
+        }
+      : null,
+    ...releaseRow,
+  ].filter((row) => row !== null);
 
-  const glow = theme.primary ?? "#94a3b8";
-  // Rendered twice: above the title on phones, beside it from sm up.
+  // Image and video models get the Quick Generate panel, by the catalog's
+  // own modality. An offline model cannot be run, so it gets none.
+  const studio = studioCapabilities(m);
+  const studioDefaults = studio && defaultStudioParams(studio);
+
+  const liveStats = await ModelLiveStats({
+    modelName: m.model_name,
+    providers: m.enable_groups.length,
+  });
   const actions = (
     <>
-      <TryInChatButton
-        modelName={m.model_name}
-        label={t("MODEL_PAGE.OPEN_CHAT")}
-        disabled={props.offline}
-      />
+      {studio ? (
+        !props.offline && (
+          <StudioEntryLink
+            data={{ kind: studio.mediaType, model: m.model_name }}
+            className={`${STUDIO_CTA} focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2`}
+          >
+            {t("STUDIO.COMMON.OPEN_IN_STUDIO")}
+          </StudioEntryLink>
+        )
+      ) : (
+        <TryInChatButton
+          modelName={m.model_name}
+          label={t("MODEL_SEO.CTA_TRY")}
+          disabled={props.offline}
+        />
+      )}
+      <a href="#how-to-call" className={CTA}>
+        <Icon name="code" className="size-4" />
+        {t("MODEL_SEO.CTA_CODE")}
+      </a>
+      {siblings.length > 0 && (
+        <a href="#compare-siblings" className={CTA}>
+          <Icon name="chart-column" className="size-4" />
+          {t("MODEL_SEO.CTA_COMPARE")}
+        </a>
+      )}
       <WatchModelButton modelName={m.model_name} />
     </>
   );
 
   return (
     <div className="relative mx-auto max-w-5xl px-6 pt-20 pb-16">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-0 left-1/2 -z-10 h-150 w-screen -translate-x-1/2 opacity-25 dark:opacity-[0.12]"
-        style={{
-          background: [
-            `radial-gradient(ellipse 45% 45% at 20% 12%, color-mix(in oklab, ${glow} 80%, transparent) 0%, transparent 70%)`,
-            `radial-gradient(ellipse 40% 40% at 78% 10%, color-mix(in oklab, ${glow} 55%, transparent) 0%, transparent 70%)`,
-            `radial-gradient(ellipse 35% 35% at 50% 50%, color-mix(in oklab, ${glow} 35%, transparent) 0%, transparent 70%)`,
-          ].join(", "),
-          maskImage: "linear-gradient(to bottom, black 40%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 40%, transparent 100%)",
-        }}
-      />
       <ModelBreadcrumb
         vendorName={m.vendor}
         vendorHref={props.vendorHref}
-        modelName={m.model_name}
+        modelName={name}
       />
-      <section className="pt-8 pb-6">
-        <div className="mb-4 flex gap-2 sm:hidden">{actions}</div>
-        <div className="flex items-start justify-between gap-4">
+      <section className="min-w-0 pt-6 pb-4">
+        <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-start gap-3">
             <div
-              className={cn(
-                "flex size-12 shrink-0 items-center justify-center rounded-xl border",
-                theme.bg,
-                theme.border,
-              )}
+              className="bg-card border-border mt-0.5 flex size-12 shrink-0 items-center justify-center rounded-lg border"
+              aria-hidden="true"
             >
               <VendorIcon vendor={m.icon ?? m.vendor} size={28} />
             </div>
             <div className="min-w-0">
-              <h1 className="text-2xl font-semibold tracking-tight wrap-break-word sm:text-3xl">
-                <span className={cn("font-normal", theme.text)}>
-                  {m.vendor}
-                </span>
-                <span className="text-muted-foreground">: </span>
-                {/* The searched name; the exact id is right below with a copy button. */}
-                {modelDisplayName(m)}
+              <p className="text-muted-foreground text-sm font-medium wrap-anywhere">
+                <a
+                  href={props.vendorHref}
+                  className="focus-visible:ring-ring rounded-sm focus-visible:ring-2"
+                >
+                  {vendorDisplayName(m.vendor)}
+                </a>
+              </p>
+              <h1 className="text-2xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-3xl">
+                {name}
               </h1>
-              <div className="text-muted-foreground mt-1 flex items-center gap-1 font-mono text-xs">
-                <span className="break-all">{m.model_name}</span>
-                <CopyButton
-                  text={m.model_name}
-                  className="text-muted-foreground hover:text-foreground flex size-5 shrink-0 items-center justify-center transition-colors"
-                  iconSize="h-3 w-3"
-                />
-              </div>
             </div>
           </div>
-          <div className="hidden shrink-0 items-center gap-2 sm:flex">
-            {actions}
-          </div>
-        </div>
 
-        <div className="mt-4">
-          <ModelHeaderChips metadata={m.metadata ?? EMPTY_METADATA} />
-        </div>
-
-        {releaseRow.length > 0 && (
-          <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs">
-            {releaseRow.map((row) => (
-              <span key={row.icon} className="inline-flex items-center gap-1.5">
-                <Icon name={row.icon} className="h-3 w-3" />
-                {row.label} {row.value}
-              </span>
+          <dl className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+            <div className="inline-flex max-w-full min-w-0 items-center gap-1">
+              <dt className="sr-only">{t("MODEL_SEO.SPEC_MODEL_ID")}</dt>
+              <dd className="text-foreground/90 flex min-w-0 items-center gap-1">
+                <a
+                  href="#how-to-call"
+                  aria-label={`${t("MODEL_SEO.SPEC_MODEL_ID")}: ${m.model_name}`}
+                  className="bg-muted/30 focus-visible:ring-ring min-w-0 rounded-md px-2 py-1 focus-visible:ring-2"
+                >
+                  <code dir="ltr" className="min-w-0 font-mono wrap-anywhere">
+                    {m.model_name}
+                  </code>
+                </a>
+                <CopyButton
+                  text={m.model_name}
+                  className="text-muted-foreground hover:text-foreground flex size-6 shrink-0 items-center justify-center transition-colors"
+                  iconSize="h-3 w-3"
+                />
+              </dd>
+            </div>
+            {specs.map((spec) => (
+              <div
+                key={spec.label}
+                title={spec.label}
+                className="inline-flex max-w-full min-w-0 items-center gap-1.5"
+              >
+                <dt className="shrink-0">
+                  <span className="sr-only">{spec.label}</span>
+                  <Icon name={spec.icon} className="size-3.5" aria-hidden />
+                </dt>
+                <dd className="text-foreground/90 min-w-0">{spec.value}</dd>
+              </div>
             ))}
-          </div>
-        )}
+          </dl>
 
-        {m.description && (
+          {description.text && (
+            <div className="mt-4">
+              <ModelDescription
+                text={description.text}
+                lang={description.lang}
+              />
+            </div>
+          )}
+
+          <div className="mt-3">
+            <ModelHeaderChips
+              metadata={meta}
+              tags={m.tags}
+              endpoints={m.supported_endpoint_types}
+              hideLimits
+            />
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">{actions}</div>
+
           <div className="mt-4">
-            <ModelDescription text={m.description} />
+            <ModelMetaStats metadata={meta} />
           </div>
-        )}
 
-        <div className="mt-4">
-          <ModelMetaStats metadata={m.metadata ?? EMPTY_METADATA} />
+          {props.offline && <AtCapacityBanner />}
+          {usesInputsForOwnPurposes(m) && (
+            <OwnPurposeNotice
+              model={m.model_name}
+              groupProviders={m.group_providers ?? {}}
+            />
+          )}
         </div>
-
-        {props.offline && <AtCapacityBanner />}
-        {usesInputsForOwnPurposes(m) && (
-          <OwnPurposeNotice groupProviders={m.group_providers ?? {}} />
-        )}
       </section>
 
-      <ModelTabs
-        overview={
+      <GroupPricingSection
+        model={m}
+        groupRatioMap={props.groupRatioMap}
+        groupProviders={m.group_providers ?? {}}
+        defaultOpen={false}
+        summary={
           <>
-            <ModelLiveStats
-              modelName={m.model_name}
-              providers={m.enable_groups.length}
-              theme={theme}
-            />
-
-            <section className="mt-12">
-              <SectionHeading theme={theme}>
-                {t("MODEL_PAGE.PRICING_TITLE")}
-              </SectionHeading>
-              <div className="flex flex-wrap items-stretch gap-2">
-                {m.is_fixed_price ? (
-                  <PriceCell
-                    label={t("MODEL_PAGE.FIXED_PRICE")}
-                    value={m.fixed_price}
-                    original={m.original_fixed_price ?? null}
-                    unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
-                    theme={theme}
-                  />
-                ) : (
-                  <>
-                    <PriceCell
-                      label={t("MODEL_PAGE.INPUT_PRICE")}
-                      value={m.input_price}
-                      original={m.original_input_price ?? null}
-                      unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-                      theme={theme}
-                    />
-                    <PriceCell
-                      label={t("MODEL_PAGE.OUTPUT_PRICE")}
-                      value={m.output_price}
-                      original={m.original_output_price ?? null}
-                      unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-                      theme={theme}
-                    />
-                  </>
+            {m.grid_pricing || m.is_tiered ? (
+              <p className="text-muted-foreground text-sm">
+                {t(
+                  m.grid_pricing
+                    ? "MODEL_PAGE.GRID_PRICING_TITLE"
+                    : "MODEL_PAGE.FAQ_COST_TIERED_A",
+                  { name },
                 )}
-              </div>
-              <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
-                {contextTag && (
-                  <span>
-                    {t("MODEL_PAGE.CONTEXT_WINDOW")}{" "}
-                    <span className="text-foreground/80">
-                      {t("MODEL_PAGE.CONTEXT_TOKENS", { count: contextTag })}
-                    </span>
-                  </span>
-                )}
-                <span>
-                  {t("MODEL_PAGE.ENDPOINTS")}{" "}
-                  <span className="text-foreground/80">{endpointsDisplay}</span>
-                </span>
-                <span>
-                  {t("MODEL_PAGE.VENDOR")}{" "}
-                  <span className="text-foreground/80">{m.vendor}</span>
-                </span>
-              </div>
-              {m.grid_pricing && (
-                <div className="mt-6">
-                  <h3 className="mb-3 text-sm font-semibold">
-                    {t("MODEL_PAGE.GRID_PRICING_TITLE")}
-                  </h3>
-                  <GridPricingTable
-                    rows={m.grid_pricing}
-                    priceLabel={t("MODEL_PAGE.GRID_PRICE_HEADER")}
-                    multiplier={m.grid_min_ratio}
-                  />
-                </div>
-              )}
-              {!m.is_fixed_price && <PriceHistory model={m} theme={theme} />}
-              {m.enable_groups.length > 0 && !m.is_tiered && (
-                <GroupPricingSection
-                  model={m}
-                  groupRatioMap={props.groupRatioMap}
-                  groupProviders={m.group_providers ?? {}}
-                  theme={theme}
-                  // The consent section below names providers by account
-                  // ("open"); this table is where each lane's host shows.
-                  defaultOpen
-                />
-              )}
-            </section>
-
-            <ModelConsentSection model={m.model_name} theme={theme} />
-
-            <PerfUptimePanel modelName={m.model_name} theme={theme} />
-
-            <section className="mt-12">
-              <ModelRankingSection
-                modelName={m.model_name}
-                vendorName={m.vendor}
-              />
-            </section>
-
-            {hasAnyParameter(m.metadata ?? EMPTY_METADATA) && (
-              <section className="mt-12">
-                <SectionHeading theme={theme}>
-                  {t("MODELS.DETAIL.SUPPORTED_PARAMETERS")}
-                </SectionHeading>
-                <div
-                  className={cn(
-                    "overflow-hidden rounded-lg border",
-                    theme.border,
-                    theme.bg,
-                  )}
-                >
-                  <SupportedParameters
-                    metadata={m.metadata ?? EMPTY_METADATA}
-                  />
-                </div>
-              </section>
-            )}
-
-            <section className="mt-12">
-              <ModelFaq
-                model={m}
-                hasFreeTwin={props.models.some(
-                  (x) => x.model_name === `${m.model_name}:free`,
-                )}
-              />
-            </section>
-
-            <ModelCrossLinks
-              modelName={m.model_name}
-              available={new Set(props.models.map((x) => x.model_name))}
-              theme={theme}
-            />
-
-            {(similar.sameVendor.length > 0 || similar.sameTag.length > 0) && (
-              <section className="mt-12">
-                <SectionHeading theme={theme}>
-                  {t("MODEL_PAGE.SIMILAR_TITLE")}
-                </SectionHeading>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {[...similar.sameVendor, ...similar.sameTag].map((sim) => {
-                    const simTheme = getVendorTheme(sim.vendor);
-                    return (
-                      <Link
-                        key={sim.model_name}
-                        href={modelHref(sim.model_name, sim.vendor)}
-                        prefetch={false}
-                        className={cn(
-                          "group flex items-center gap-3 rounded-lg border p-4 transition-all hover:-translate-y-0.5",
-                          simTheme.bg,
-                          simTheme.border,
-                        )}
-                      >
-                        <div
-                          className={cn(
-                            "flex size-10 shrink-0 items-center justify-center rounded-md border",
-                            simTheme.tagBg,
-                            simTheme.tagBorder,
-                          )}
-                        >
-                          <VendorIcon
-                            vendor={sim.icon ?? sim.vendor}
-                            size={24}
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate font-medium">
-                            {sim.model_name}
-                          </div>
-                          <div
-                            className={cn(
-                              "truncate font-mono text-[10px] tracking-wider uppercase",
-                              simTheme.text,
-                            )}
-                          >
-                            {sim.vendor}
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-          </>
-        }
-        api={
-          <>
-            <section className="mt-12">
-              <SectionHeading theme={theme}>
-                {t("MODEL_PAGE.BASE_URL")}
-              </SectionHeading>
-              <div
-                className={cn(
-                  "flex items-center gap-2 overflow-x-auto rounded-lg border px-4 py-3 font-mono text-sm",
-                  theme.border,
-                  theme.bg,
-                )}
-              >
-                <Icon
-                  name="link"
-                  className={cn("h-4 w-4 shrink-0", theme.text)}
-                />
-                <code className="whitespace-nowrap">{`${docs.apiUrl}/v1`}</code>
-              </div>
-            </section>
-
-            <section className="mt-12">
-              <SectionHeading theme={theme} className="mb-1">
-                {t("MODEL_PAGE.CODE_TITLE", { name: m.model_name })}
-              </SectionHeading>
-              <p className="text-muted-foreground mb-3 text-sm">
-                {t("MODEL_PAGE.CODE_DESC", APP_VALUES)}
               </p>
-              <CodeExamplesTabs
-                curl={
-                  <ApiKeyCodeBlock
-                    html={curlHtml}
-                    code={curlExample}
-                    language="bash"
-                    placeholder={docs.placeholder}
-                  />
-                }
-                typescript={
-                  <ApiKeyCodeBlock
-                    html={tsHtml}
-                    code={tsExample}
-                    language="typescript"
-                    placeholder={docs.placeholder}
-                  />
-                }
-                python={
-                  <ApiKeyCodeBlock
-                    html={pyHtml}
-                    code={pyExample}
-                    language="python"
-                    placeholder={docs.placeholder}
-                  />
-                }
+            ) : m.is_fixed_price ? (
+              <PriceCell
+                label={t("MODEL_PAGE.FIXED_PRICE")}
+                value={m.is_free ? 0 : m.fixed_price}
+                original={official.comparisonFixed}
+                unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
               />
-            </section>
-
-            <section className="mt-12">
-              <SectionHeading theme={theme}>
-                {t("MODEL_PAGE.AVAILABLE_ENDPOINTS")}
-              </SectionHeading>
-              {endpointPills.length > 0 ? (
-                <div className="flex flex-wrap gap-2">
-                  {endpointPills.map((ep: string) => (
-                    <Badge
-                      key={ep}
-                      variant="outline"
-                      className={cn(
-                        "font-mono text-xs",
-                        theme.tagBg,
-                        theme.tagBorder,
-                        theme.text,
-                      )}
-                    >
-                      {ep}
-                    </Badge>
-                  ))}
-                </div>
-              ) : (
-                <span className="text-muted-foreground font-mono text-sm">
-                  {endpointsDisplay}
-                </span>
-              )}
-              <div className="mt-8">
-                <Button
-                  nativeButton={false}
-                  variant="outline"
-                  render={<Link href="/docs/platform" />}
-                >
-                  <Icon name="file-text" className="h-4 w-4" />
-                  {t("MODEL_PAGE.VIEW_DOCS")}
-                </Button>
+            ) : (
+              <div className="sm:[&>div+div]:border-border flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 sm:[&>div+div]:border-s sm:[&>div+div]:ps-5">
+                <PriceCell
+                  label={t("MODELS.TABLE.INPUT")}
+                  value={m.is_free ? 0 : m.input_price}
+                  original={official.comparisonInput}
+                  unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+                />
+                <PriceCell
+                  label={t("MODELS.TABLE.OUTPUT")}
+                  value={m.is_free ? 0 : m.output_price}
+                  original={official.comparisonOutput}
+                  unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+                />
               </div>
-            </section>
+            )}
           </>
         }
-        benchmarks={
-          <section className="mt-12">
-            <BenchmarksSection modelName={m.model_name} vendorName={m.vendor} />
-          </section>
+        reference={<OfficialReference model={m} />}
+      />
+
+      {!props.offline && studio && studioDefaults && (
+        <ModelQuickGeneratePanel
+          modelName={m.model_name}
+          mediaType={studio.mediaType}
+          modes={studio.modes}
+          defaults={studioDefaults}
+          pills={studioParamPills(studioDefaults)}
+        />
+      )}
+
+      {m.grid_pricing && (
+        <div className="mt-6">
+          <h3 className="mb-3 text-sm font-semibold">
+            {t("MODEL_PAGE.GRID_PRICING_TITLE")}
+          </h3>
+          <GridPricingTable
+            rows={m.grid_pricing}
+            priceLabel={t("MODEL_PAGE.GRID_PRICE_HEADER")}
+            multiplier={m.grid_min_ratio}
+          />
+        </div>
+      )}
+      {!m.is_fixed_price && <PriceHistory model={m} />}
+      <ModelConsentSection model={m.model_name} />
+
+      <HowToCallSection
+        model={m}
+        offline={props.offline}
+        apiUrl={docs.apiUrl}
+        placeholder={docs.placeholder}
+        supportedParameters={
+          hasAnyParameter(meta) ? (
+            <SupportedParameters metadata={meta} />
+          ) : undefined
         }
       />
+
+      <CompareSiblingsSection
+        model={m}
+        siblings={siblings}
+        comparisonSet={[
+          m,
+          ...pickSiblingModels(m, props.models, props.models.length),
+        ]}
+      />
+
+      <PerfUptimePanel
+        modelName={m.model_name}
+        displayName={name}
+        liveStats={liveStats}
+      />
+
+      <ModelFaq title={t("MODEL_SEO.FAQ_H2", { name })} items={faqItems} />
+
+      <ModelCrossLinks
+        modelName={m.model_name}
+        available={new Set(props.models.map((x) => x.model_name))}
+      />
+
+      {similar.sameTag.length > 0 && (
+        <section className="mt-8">
+          <SectionHeading
+            icon={<Icon name="layers" className="size-4 shrink-0" />}
+          >
+            {t("MODEL_PAGE.SIMILAR_TITLE")}
+          </SectionHeading>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {similar.sameTag.slice(0, 3).map((sim) => {
+              return (
+                <Link
+                  key={sim.model_name}
+                  href={modelHref(sim.model_name, sim.vendor)}
+                  prefetch={false}
+                  className="group bg-card border-border flex items-center gap-3 rounded-lg border p-4 transition-all hover:-translate-y-0.5"
+                >
+                  <div
+                    className="bg-muted/40 border-border flex size-10 shrink-0 items-center justify-center rounded-md border"
+                    aria-hidden="true"
+                  >
+                    <VendorIcon vendor={sim.icon ?? sim.vendor} size={24} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-medium">{sim.model_name}</div>
+                    <div className="text-muted-foreground truncate text-sm">
+                      {sim.vendor}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -572,30 +461,26 @@ function PriceCell(props: {
   value: number;
   original: number | null;
   unit: string;
-  theme: ReturnType<typeof getVendorTheme>;
 }) {
   const t = useTranslations();
   const pct = discountPercent(props.value, props.original);
   return (
-    <div className="border-border bg-muted/20 min-w-36 flex-1 rounded-md border px-3 py-2.5">
-      <div className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
-        {props.label}
-      </div>
-      <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-        <span
-          className={cn("font-mono text-lg font-semibold", props.theme.text)}
-        >
+    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+      <span className="text-muted-foreground text-sm">{props.label}</span>
+      <span
+        dir="ltr"
+        className="inline-flex items-baseline gap-1.5 whitespace-nowrap"
+      >
+        <span className="text-foreground font-mono text-lg font-semibold tabular-nums">
           {formatPrice(props.value)}
         </span>
-        <span className="text-muted-foreground font-mono text-[11px]">
-          {props.unit}
+        <span className="text-muted-foreground text-sm">{props.unit}</span>
+      </span>
+      {pct > 0 && props.original !== null && (
+        <span className="rounded-sm bg-(--wm-discount-bg) px-1.5 text-xs whitespace-nowrap text-(--wm-discount-text)">
+          {t("MODELS.TABLE.OFF", { pct })}
         </span>
-        {pct > 0 && props.original !== null && (
-          <span className="rounded bg-green-500/15 px-1 font-mono text-[10px] text-green-600 dark:text-green-400">
-            {t("MODELS.TABLE.OFF", { pct })}
-          </span>
-        )}
-      </div>
+      )}
     </div>
   );
 }

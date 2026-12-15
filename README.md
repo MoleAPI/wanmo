@@ -1,8 +1,9 @@
-# UnoRouter
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/images/logo/wordmark-dark.svg">
+  <img src="public/images/logo/wordmark-light.svg" alt="Wanmo" width="242">
+</picture>
 
-[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
-
-Local-first frontend for the UnoRouter AI gateway (`new-api` fork, 130+ upstream providers). Next.js 16 + Elysia BFF on Bun. AGPL-3.0.
+Local-first frontend for the Wanmo AI gateway (`wanmo-api`, a `new-api` fork). Next.js 16 + Elysia BFF on Bun. AGPL-3.0, see `LICENSE` and `NOTICE`.
 
 Surfaces:
 
@@ -24,7 +25,7 @@ src/server/{ai,auth,billing,models,ops}                               BFF domain
 src/lib/ai/chat                                                       isomorphic chat engine (runs in the browser)
 src/lib/db/{client,server,schema}                                     SQLocal + libSQL, shared schema
 public/i18n                                                           18 locale files
-k8s/                                                                  ArgoCD-managed deployment
+k8s/                                                                  deployment manifests (templates)
 ```
 
 ## Develop
@@ -38,4 +39,4 @@ bun openapi             # regenerate src/openapi.ts from the upstream spec
 bun db:generate         # Drizzle migrations for both DBs, bundled for SQLocal
 ```
 
-Deploy: a push to `main` builds the image (GHCR) and ArgoCD rolls it. Rules and traps are in `CLAUDE.md`.
+Brand defaults (name, domains, support address) live in `.env.public`; logo, icons and the assets still waiting for final artwork are tracked in `BRAND-ASSET-CHECKLIST.md`. Branches and promotion are described in `.agents/skills/wanmo-release/SKILL.md`. Rules and traps are in `CLAUDE.md`.

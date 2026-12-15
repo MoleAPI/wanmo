@@ -31,12 +31,12 @@ export function GridPricingTable(props: GridPricingTableProps) {
             {columns.map((col) => (
               <TableHead
                 key={col}
-                className="text-muted-foreground text-xs font-medium tracking-wide uppercase"
+                className="text-muted-foreground text-xs font-medium"
               >
                 {col}
               </TableHead>
             ))}
-            <TableHead className="text-muted-foreground text-right text-xs font-medium tracking-wide uppercase">
+            <TableHead className="text-muted-foreground text-right text-xs font-medium">
               {props.priceLabel}
             </TableHead>
           </TableRow>

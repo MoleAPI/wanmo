@@ -84,7 +84,7 @@ export function ConversationItem(props: ConversationItemProps) {
       }
       data-active={props.isSelected || undefined}
       className={cn(
-        "group/conv flex min-h-12 cursor-pointer items-center gap-2 rounded-lg transition-colors",
+        "group/conv flex min-h-12 cursor-pointer items-center gap-2 rounded-none transition-colors",
         "hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
         props.isSelected && "bg-muted",
       )}

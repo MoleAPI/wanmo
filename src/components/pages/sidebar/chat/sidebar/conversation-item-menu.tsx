@@ -47,7 +47,7 @@ export function ConversationItemMenu(props: {
       <DropdownMenuTrigger
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "absolute right-1 flex size-7 shrink-0 items-center justify-center rounded-md p-0 transition-opacity",
+          "absolute right-1 flex size-7 shrink-0 items-center justify-center rounded-none p-0 transition-opacity",
           "opacity-0 group-hover/conv:opacity-100",
           "data-[state=open]:bg-accent data-[state=open]:opacity-100",
           props.isSelected && "opacity-100",

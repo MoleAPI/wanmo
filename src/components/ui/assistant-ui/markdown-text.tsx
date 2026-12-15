@@ -469,7 +469,7 @@ const defaultComponents = memoizeMarkdownComponents({
       <code
         className={cn(
           !isCodeBlock &&
-            "aui-md-inline-code border-border/50 bg-muted/50 rounded-md border px-1.5 py-0.5 font-mono text-[0.85em]",
+            "aui-md-inline-code border-border/50 bg-muted/50 rounded-none border px-1.5 py-0.5 font-mono text-[0.85em]",
           className,
         )}
         {...props}
@@ -533,7 +533,7 @@ const defaultComponents = memoizeMarkdownComponents({
         {isAudio ? (
           <audio src={imgSrc} controls className="w-full max-w-md" />
         ) : isVideo ? (
-          <video src={imgSrc} controls className="max-w-full rounded-lg" />
+          <video src={imgSrc} controls className="max-w-full rounded-none" />
         ) : imgSrc ? (
           <SmartImage
             src={imgSrc}
@@ -566,7 +566,7 @@ const defaultComponents = memoizeMarkdownComponents({
             decoding="async"
             data-asset={media.isAsset ? "" : undefined}
             className={cn(
-              "max-w-full rounded-lg",
+              "max-w-full rounded-none",
               // Generated images fill the column so the reserved aspect-ratio box
               // drives height; author assets keep their natural size.
               inlayMediaId ? "h-auto w-full" : "h-auto w-auto",

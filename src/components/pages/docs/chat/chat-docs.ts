@@ -28,6 +28,10 @@ export const CHAT_DOCS: ChatDoc[] = makeDocs(
       iconName: "sparkles",
       headings: [
         ["overview", "H_OVERVIEW"],
+        ["workspace", "H_WORKSPACE"],
+        ["agent", "H_AGENT"],
+        ["text-studio", "H_TEXT_STUDIO"],
+        ["first-use", "H_FIRST_USE"],
         ["loadout", "H_LOADOUT"],
         ["greetings", "H_GREETINGS"],
         ["messages", "H_MESSAGES"],
@@ -218,13 +222,11 @@ export const CHAT_DOCS: ChatDoc[] = makeDocs(
       section: "CONTEXT_MEDIA",
       iconName: "image",
       headings: [
-        ["enable", "H_ENABLE"],
-        ["flow", "H_FLOW"],
-        ["models", "H_MODELS"],
+        ["workspace", "H_WORKSPACE"],
         ["refs", "H_REFS"],
-        ["styles", "H_STYLES"],
-        ["preview", "H_PREVIEW"],
-        ["inlays", "H_INLAYS"],
+        ["size", "H_SIZE"],
+        ["optimize", "H_OPTIMIZE"],
+        ["results", "H_RESULTS"],
       ],
     },
     {

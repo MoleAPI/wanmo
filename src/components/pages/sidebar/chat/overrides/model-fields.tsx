@@ -65,7 +65,7 @@ function ModelIdPicker(props: {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         type="button"
-        className="border-input bg-background hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-xs"
+        className="border-input bg-background hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center justify-between rounded-none border px-3 text-xs"
       >
         <span
           className={cn(
@@ -187,7 +187,7 @@ function GroupRow(props: {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         type="button"
-        className="hover:bg-accent flex w-full items-center justify-between rounded-md px-1 py-1 text-xs"
+        className="hover:bg-accent flex w-full items-center justify-between rounded-none px-1 py-1 text-xs"
       >
         <span className="text-muted-foreground">{t("CHAT.GROUP.SELECT")}</span>
         <span className="flex items-center gap-1.5">

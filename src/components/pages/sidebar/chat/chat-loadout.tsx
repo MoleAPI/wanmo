@@ -78,7 +78,7 @@ function GalleryTile(props: {
       onClick={props.onToggle}
       aria-pressed={props.selected}
       className={cn(
-        "bg-muted/40 hover:bg-muted relative flex w-28 shrink-0 snap-start flex-col overflow-hidden rounded-md border text-left transition-colors",
+        "bg-muted/40 hover:bg-muted relative flex w-28 shrink-0 snap-start flex-col overflow-hidden rounded-none border text-left transition-colors",
         props.selected && "border-primary ring-primary ring-2",
       )}
     >
@@ -186,7 +186,7 @@ export function ChatLoadout() {
   if (hasNothing) return null;
 
   return (
-    <div className="border-border/60 bg-card/40 mx-auto flex w-full max-w-md flex-col gap-3 rounded-lg border p-3">
+    <div className="border-border/60 bg-card/40 mx-auto flex w-full max-w-md flex-col gap-3 rounded-none border p-3">
       <span className="text-foreground text-xs font-medium tracking-wide uppercase">
         {t("CHAT.LOADOUT.TITLE")}
       </span>

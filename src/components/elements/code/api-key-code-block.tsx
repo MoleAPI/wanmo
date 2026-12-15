@@ -62,7 +62,11 @@ export function ApiKeyCodeBlock(props: Props) {
           dangerouslySetInnerHTML={{ __html: displayHtml }}
         />
         <div className="absolute top-16 right-6 flex items-center gap-1">
-          <ApiKeyActions copyText={copyText} showReveal={!!apiKey} />
+          <ApiKeyActions
+            copyText={copyText}
+            showReveal={!!apiKey}
+            analyticsSurface={apiKey ? "onboarding" : undefined}
+          />
         </div>
       </div>
 

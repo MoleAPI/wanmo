@@ -23,7 +23,7 @@ export function PriceDropsSection() {
     <section className="bg-card overflow-hidden rounded-lg border">
       <header className="border-b px-4 py-3">
         <h3 className="text-foreground inline-flex items-center gap-2 text-sm font-semibold">
-          <Icon name="trending-down" className="size-4 text-emerald-500" />
+          <Icon name="trending-down" className="size-4 text-(--wm-ok)" />
           {t("RANKINGS.PRICE_DROPS.TITLE")}
         </h3>
         <p className="text-muted-foreground mt-0.5 text-xs">
@@ -69,7 +69,7 @@ export function PriceDropsSection() {
                     {formatPriceCompact(row.ratio * QUOTA_TO_USD)}
                   </span>
                 </div>
-                <div className="font-semibold text-emerald-700 dark:text-emerald-400">
+                <div className="font-semibold text-(--wm-ok)">
                   {t("RANKINGS.PRICE_DROPS.PCT", {
                     pct: Math.round(row.drop_pct),
                   })}

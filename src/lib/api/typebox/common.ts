@@ -34,3 +34,16 @@ export const contactBody = t.Object({
   message: t.String({ minLength: 10, maxLength: 5000 }),
   turnstile: t.Optional(t.String()),
 });
+
+// Enterprise inquiries post to the same route, told apart by `source`. Loose on
+// purpose: every other field is checked by validateEnterpriseContact
+// (src/lib/enterprise/contact-payload.ts), so a bad one answers with the typed
+// `validation_failed` envelope instead of a schema 422.
+export const enterpriseContactBody = t.Object(
+  { source: t.Literal("enterprise") },
+  { additionalProperties: true },
+);
+
+// Enterprise first: a body carrying `source: "enterprise"` must never be read
+// as a plain contact message.
+export const contactRouteBody = t.Union([enterpriseContactBody, contactBody]);

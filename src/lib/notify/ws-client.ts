@@ -13,7 +13,7 @@ import { getNotifyEvents } from "@/openapi";
 import { WebSocket as ReconnectingWebSocket } from "partysocket";
 
 const CHANNEL_NAME = `${env.appName}-notify-events`;
-const LEADER_LOCK = "unorouter-notify-ws-leader";
+const LEADER_LOCK = "wanmo-notify-ws-leader";
 const CLIENT_PING_MS = 40_000;
 
 type EventHandler = (evt: NotifyEvent) => void;

@@ -17,15 +17,17 @@ export function CommunityLinks(props: { githubHref?: string }) {
         <Icon name="brand-github" className="size-3.5" />
         {t("MODEL_TESTER.RANKINGS.REPORT_GITHUB")}
       </a>
-      <a
-        href={TESTER_LINKS.discord}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
-      >
-        <Icon name="brand-discord" className="size-3.5" />
-        {t("MODEL_TESTER.RANKINGS.REPORT_DISCORD")}
-      </a>
+      {TESTER_LINKS.discord && (
+        <a
+          href={TESTER_LINKS.discord}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+        >
+          <Icon name="brand-discord" className="size-3.5" />
+          {t("MODEL_TESTER.RANKINGS.REPORT_DISCORD")}
+        </a>
+      )}
     </span>
   );
 }

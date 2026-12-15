@@ -21,7 +21,13 @@ function buildDisallowList(): string[] {
   // Console, starving HTML discovery, and the pages are server-rendered anyway.
   // /*[ and /*%5B: the client bundles carry route templates like "/blog/[slug]"
   // as strings, Googlebot crawls them, and they were 404s in Search Console.
-  const disallow = new Set<string>(["/api/", "/*_rsc=", "/*[", "/*%5B"]);
+  const disallow = new Set<string>([
+    "/api$",
+    "/api/",
+    "/*_rsc=",
+    "/*[",
+    "/*%5B",
+  ]);
   for (const route of privateRoutes.static) {
     for (const locale of routing.locales) {
       const path = localizedPath(route, locale, false);
@@ -48,15 +54,28 @@ function buildAllowList(): string[] {
   return Array.from(allow).sort();
 }
 
-// Named explicitly so GEO visibility never depends on a CDN default flipping to
-// block-AI. They share the generic group: a crawler obeys only its most specific
-// group, so a separate "Allow: /" group would drop every Disallow for them.
+// Specific agents share private disallows: only their most specific group applies.
+// Robots and Content-Signal express preferences, not enforced access controls.
 const AI_CRAWLERS = [
-  "GPTBot",
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "Perplexity-User",
+  "DuckAssistBot",
   "OAI-SearchBot",
   "ChatGPT-User",
-  "ClaudeBot",
   "PerplexityBot",
+];
+
+const TRAINING_TOKENS = [
+  "GPTBot",
+  "CCBot",
+  "Bytespider",
+  "meta-externalagent",
+  "ClaudeBot",
+  // Controls training and non-Search grounding, not an independent crawler.
   "Google-Extended",
   "Applebot-Extended",
 ];
@@ -65,17 +84,43 @@ const AI_CRAWLERS = [
 // image (MODULE_NOT_FOUND, 500), and a 5xx robots.txt makes Google stop crawling.
 export const dynamic = "force-dynamic";
 
-export function GET() {
+export function GET(request: Request) {
+  const host = request.headers.get("host") ?? new URL(request.url).host;
+  if (
+    env.siteNoindex ||
+    host.toLowerCase().split(":")[0] !== "wanmo.ai" ||
+    new URL(env.siteOrigin).hostname !== "wanmo.ai"
+  ) {
+    return new Response("User-agent: *\nDisallow: /\n", {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        ...env.siteNoindexHeaders,
+      },
+    });
+  }
+
+  const allowTraining =
+    process.env.SEO_ALLOW_AI_TRAINING?.trim().toLowerCase() !== "false";
   const disallow = buildDisallowList();
   const allow = buildAllowList();
   const lines: string[] = [
-    ...AI_CRAWLERS.map((bot) => `User-Agent: ${bot}`),
+    ...[...AI_CRAWLERS, ...(allowTraining ? TRAINING_TOKENS : [])].map(
+      (bot) => `User-Agent: ${bot}`,
+    ),
     "User-Agent: *",
-    "Content-Signal: search=yes, ai-train=yes, ai-input=yes",
+    `Content-Signal: search=yes, ai-input=yes, ai-train=${allowTraining ? "yes" : "no"}`,
     "Allow: /",
     ...allow.map((path) => `Allow: ${path}`),
     ...disallow.map((path) => `Disallow: ${path}`),
     "",
+    ...(!allowTraining
+      ? [
+          ...TRAINING_TOKENS.map((bot) => `User-Agent: ${bot}`),
+          "Disallow: /",
+          "",
+        ]
+      : []),
     `Sitemap: ${env.siteOrigin}/sitemap.xml`,
     "",
   ];

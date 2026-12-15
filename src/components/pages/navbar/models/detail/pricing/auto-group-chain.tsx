@@ -27,16 +27,14 @@ export function AutoGroupChain(props: Props) {
         props.className,
       )}
     >
-      <span className="font-mono text-[10px] tracking-wider uppercase">
-        {t("MODELS.DETAIL.AUTO_CHAIN")}
-      </span>
+      <span className="text-xs">{t("MODELS.DETAIL.AUTO_CHAIN")}</span>
       {chain.map((group, idx) => (
         <span key={group} className="flex items-center gap-1">
-          <span className="rounded bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] text-cyan-400">
+          <span className="rounded bg-(--mx-soft) px-1.5 py-0.5 font-mono text-xs text-(--mx-accent)">
             {group}
           </span>
           {idx < chain.length - 1 && (
-            <span className="text-muted-foreground/40 font-mono text-[10px]">
+            <span className="text-muted-foreground/40 font-mono text-xs">
               {">"}
             </span>
           )}

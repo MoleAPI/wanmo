@@ -1,5 +1,6 @@
 "use client";
 
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { TooltipIconButton } from "@/components/ui/assistant-ui/tooltip-icon-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -173,7 +174,7 @@ const AttachmentUI: FC = () => {
           <TooltipTrigger
             render={
               <div
-                className="aui-attachment-tile bg-muted size-14 cursor-pointer overflow-hidden rounded-[calc(var(--composer-radius)-var(--composer-padding))] border transition-opacity hover:opacity-75"
+                className="aui-attachment-tile bg-muted size-14 cursor-pointer overflow-hidden rounded-none border transition-opacity hover:opacity-75"
                 role="button"
                 aria-label={`${typeLabel} ${t("CHAT.ATTACHMENT.LABEL")}`}
               />
@@ -229,7 +230,20 @@ export const ComposerAttachments: FC = () => {
   );
 };
 
-export const ComposerAddAttachment: FC = () => {
+const CATEGORIES = {
+  IMAGE: { icon: "image", accept: ".png,.jpg,.jpeg,.webp,.gif" },
+  PDF: { icon: "file-text", accept: ".pdf" },
+  WORD: { icon: "book-text", accept: ".docx,.doc" },
+  TABLE: { icon: "grid-3x3", accept: ".xlsx,.xls,.csv" },
+  TEXT: {
+    icon: "code",
+    accept: ".txt,.md,.json,.xml,.yaml,.yml,.ts,.js,.py,.go,.sql,.log",
+  },
+} as const;
+export const ComposerAddAttachment: FC<{
+  menuItem?: boolean;
+  category?: keyof typeof CATEGORIES;
+}> = ({ menuItem, category }) => {
   const t = useTranslations();
   const aui = useAui();
 
@@ -247,7 +261,9 @@ export const ComposerAddAttachment: FC = () => {
   };
 
   const handleClick = () => {
-    const accept = aui.composer().getState().attachmentAccept;
+    const accept = category
+      ? CATEGORIES[category].accept
+      : aui.composer().getState().attachmentAccept;
     const input = Object.assign(document.createElement("input"), {
       type: "file",
       multiple: true,
@@ -265,6 +281,18 @@ export const ComposerAddAttachment: FC = () => {
     input.click();
   };
 
+  if (menuItem)
+    return (
+      <DropdownMenuItem onClick={handleClick}>
+        <Icon
+          name={category ? CATEGORIES[category].icon : "paperclip"}
+          className="size-4"
+        />
+        {category
+          ? t(`CHAT.ATTACHMENT.CATEGORY_${category}`)
+          : t("CHAT.ACTION.ADD_ATTACHMENT")}
+      </DropdownMenuItem>
+    );
   return (
     <TooltipIconButton
       tooltip={t("CHAT.ACTION.ADD_ATTACHMENT")}
@@ -272,7 +300,7 @@ export const ComposerAddAttachment: FC = () => {
       variant="ghost"
       size="icon"
       onClick={handleClick}
-      className="aui-composer-add-attachment hover:bg-muted-foreground/15 dark:border-muted-foreground/15 dark:hover:bg-muted-foreground/30 size-8 rounded-full p-1 text-xs font-semibold"
+      className="aui-composer-add-attachment hover:bg-muted-foreground/15 dark:border-muted-foreground/15 dark:hover:bg-muted-foreground/30 size-8 rounded-none p-1 text-xs font-semibold"
       aria-label={t("CHAT.ACTION.ADD_ATTACHMENT")}
     >
       <Icon

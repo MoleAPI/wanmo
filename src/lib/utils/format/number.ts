@@ -25,6 +25,26 @@ export function formatPrice(price: number): string {
   return `$${price.toFixed(decimals)}`;
 }
 
+const USD_DECIMALS = 8;
+
+/**
+ * A USD amount without binary float noise: 0.5249999999999999 is 0.525.
+ * Eight decimals is finer than any per-million-token rate we publish.
+ */
+export function roundUsd(amount: number): number {
+  return Number(amount.toFixed(USD_DECIMALS));
+}
+
+/**
+ * The exact decimal text of a USD amount for machine-readable output
+ * (/llms.txt, structured data): no float tail, no exponent, no padding zeros.
+ * Unlike formatPrice it never rounds a rate to cents.
+ */
+export function formatUsdAmount(amount: number): string {
+  const fixed = amount.toFixed(USD_DECIMALS);
+  return fixed.includes(".") ? fixed.replace(/\.?0+$/, "") : fixed;
+}
+
 export function discountPercent(
   current: number,
   original: number | null,

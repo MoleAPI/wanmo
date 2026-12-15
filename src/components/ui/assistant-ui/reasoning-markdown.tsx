@@ -57,7 +57,7 @@ const reasoningComponents = memoizeMarkdownComponents({
   pre: ({ className, ...props }) => (
     <pre
       className={cn(
-        "bg-muted/60 my-1.5 overflow-x-auto rounded-md p-2 font-mono text-[0.85em]",
+        "bg-muted/60 my-1.5 overflow-x-auto rounded-none p-2 font-mono text-[0.85em]",
         className,
       )}
       {...props}

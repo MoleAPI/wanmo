@@ -5,33 +5,33 @@ import { Icon } from "@/components/ui/icon";
 import { env } from "@/lib/config/env";
 import { useTranslations } from "next-intl";
 
-export function ModelsEmpty(props: {
-  filtered: boolean;
-  count: number;
-  onReset: () => void;
-}) {
+export function ModelsEmpty(props: { filtered: boolean; onReset: () => void }) {
   const t = useTranslations();
   return (
-    <div className="text-muted-foreground flex flex-col items-center gap-3 py-24 text-center">
+    <div className="text-muted-foreground flex flex-col items-center gap-4 py-24 text-center text-base">
       {props.filtered ? (
         <>
-          <span>{t("MODELS.EMPTY_FILTERED", { count: props.count })}</span>
-          <Button size="sm" onClick={props.onReset}>
+          <p>{t("MODELS.EMPTY_FILTERED")}</p>
+          <Button
+            variant="outline"
+            onClick={props.onReset}
+            className="h-11 rounded-md px-5"
+          >
             <Icon name="filter-x" className="mr-1.5 h-4 w-4" />
-            {t("MODELS.FILTER.RESET")}
+            {t("MODELS.CLEAR_FILTERS")}
           </Button>
         </>
       ) : (
         <>
-          {t("MODELS.EMPTY")}
+          <p>{t("MODELS.EMPTY")}</p>
           {env.discordUrl && (
             <a
               href={env.discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground inline-flex items-center gap-1.5 text-xs transition-colors"
+              className="hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
             >
-              <Icon name="brand-discord" className="h-3.5 w-3.5" />
+              <Icon name="brand-discord" className="h-4 w-4" />
               {t("MODELS.DISCORD")}
             </a>
           )}

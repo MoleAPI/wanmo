@@ -35,22 +35,20 @@ export function SummaryCards() {
     {
       label: t("STATUS.KPI.OPERATIONAL"),
       value: counts.operational,
-      accent: "text-emerald-700 dark:text-emerald-400",
+      accent: "text-(--wm-ok)",
       icon: "circle-check",
     },
     {
       label: t("STATUS.STATE.DEGRADED"),
       value: counts.degraded,
       accent:
-        counts.degraded > 0
-          ? "text-amber-700 dark:text-amber-400"
-          : "text-muted-foreground",
+        counts.degraded > 0 ? "text-(--wm-warn)" : "text-muted-foreground",
       icon: "circle-alert",
     },
     {
       label: t("STATUS.KPI.DOWN"),
       value: counts.down,
-      accent: counts.down > 0 ? "text-red-500" : "text-muted-foreground",
+      accent: counts.down > 0 ? "text-(--wm-down)" : "text-muted-foreground",
       icon: "circle-x",
     },
   ];

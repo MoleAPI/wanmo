@@ -327,7 +327,7 @@ export function VoicePicker(props: {
         </Select>
       </div>
       {props.apiKey.trim() && (
-        <div className="border-border/40 flex max-h-40 flex-col overflow-y-auto rounded-md border">
+        <div className="border-border/40 flex max-h-40 flex-col overflow-y-auto rounded-none border">
           {voices.length === 0 && !voicesQuery.isFetching && (
             <div className="text-muted-foreground p-2 text-xs">
               {t("CHAT.VOICE.NO_VOICES")}

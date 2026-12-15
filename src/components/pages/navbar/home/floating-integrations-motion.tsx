@@ -58,7 +58,7 @@ export function FloatingIntegrationsMotion(props: {
           aria-label={props.titles[item.slug] ?? item.slug}
           title={props.titles[item.slug] ?? item.slug}
           style={chipVars(item)}
-          className="animate-float-chip border-border/60 bg-card/60 hover:border-foreground/40 hover:bg-card pointer-events-auto absolute flex size-11 items-center justify-center rounded-full border opacity-70 transition-[opacity,border-color] duration-200 hover:opacity-100"
+          className="animate-float-chip border-border/60 bg-card/60 hover:border-primary/60 hover:bg-card pointer-events-auto absolute flex size-11 items-center justify-center rounded-full border opacity-70 transition-[opacity,border-color] duration-200 hover:opacity-100"
         >
           <GuideIcon
             iconKey={item.iconKey}

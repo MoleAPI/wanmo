@@ -32,7 +32,7 @@ export function SamplingFields(props: { metadata?: ModelMetadata }) {
   const offReason = t("CHAT.SAMPLING.OFF");
 
   return (
-    <div className="flex flex-col gap-4 rounded-md border p-4">
+    <div className="flex flex-col gap-4 rounded-none border p-4">
       <div className="flex items-center justify-between">
         <span className="text-foreground text-sm font-medium">
           {t("CHAT.OVERRIDES.SAMPLING")}

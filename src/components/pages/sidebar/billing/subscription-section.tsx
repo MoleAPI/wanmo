@@ -314,20 +314,32 @@ export function SubscriptionSection() {
                     )}
                   </div>
 
-                  <div className="mt-auto pt-6">
-                    <Button
-                      variant={i === 0 ? "default" : "outline"}
-                      className="w-full"
-                      onClick={() => billing.subscribe(plan)}
-                      disabled={
-                        isMutating ||
-                        (!billing.enableStripe &&
-                          !billing.enableCreem &&
-                          !billing.enableNowPayments)
-                      }
-                    >
-                      {t("BILLING.SUBSCRIPTION.SUBSCRIBE_NOW")}
-                    </Button>
+                  <div className="mt-auto space-y-2 pt-6">
+                    {billing.canSubscribe(plan) && (
+                      <Button
+                        variant={i === 0 ? "default" : "outline"}
+                        className="w-full"
+                        onClick={() => billing.subscribe(plan)}
+                        disabled={isMutating}
+                      >
+                        {t("BILLING.SUBSCRIPTION.SUBSCRIBE_NOW")}
+                      </Button>
+                    )}
+                    {billing.epayMethods.map((method) => (
+                      <Button
+                        key={method.type}
+                        variant="outline"
+                        className="h-auto w-full py-2 whitespace-normal"
+                        disabled={isMutating}
+                        onClick={() =>
+                          billing.subscribeEpay(plan.plan.id, method.type)
+                        }
+                      >
+                        {t("BILLING.SUBSCRIPTION.SUBSCRIBE_WITH", {
+                          method: method.name || method.type,
+                        })}
+                      </Button>
+                    ))}
                   </div>
                 </div>
               );

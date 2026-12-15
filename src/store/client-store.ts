@@ -5,7 +5,8 @@ import { atomWithStorage } from "jotai/utils";
 
 export const CLIENT_STORE_KEY = "client-store";
 
-export type PaymentMethod = "card" | "crypto" | "paypal" | "digistore";
+export type PaymentMethod =
+  "card" | "alipay" | "wechat" | "crypto" | "paypal" | "digistore";
 
 type ClientState = {
   apiKey: string | null;

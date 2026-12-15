@@ -19,7 +19,17 @@ export async function QuickstartContent() {
   const t = await getTranslations();
   const k = (leaf: string) => t(docKey(P, leaf), APP_VALUES);
 
-  const curl = `curl ${env.apiUrl}/v1/chat/completions \\
+  // Responses API first. The Chat Completions forms of the same three calls
+  // sit in their own section below, for code written against the older API.
+  const curl = `curl ${env.apiUrl}/v1/responses \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer ${KEY}" \\
+  -d '{
+    "model": "gpt-oss-120b:free",
+    "input": "Hello!"
+  }'`;
+
+  const legacyCurl = `curl ${env.apiUrl}/v1/chat/completions \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer ${KEY}" \\
   -d '{
@@ -34,6 +44,19 @@ client = OpenAI(
     api_key="${KEY}",
 )
 
+response = client.responses.create(
+    model="gpt-oss-120b:free",
+    input="Hello!",
+)
+print(response.output_text)`;
+
+  const legacyPython = `from openai import OpenAI
+
+client = OpenAI(
+    base_url="${env.apiUrl}/v1",
+    api_key="${KEY}",
+)
+
 completion = client.chat.completions.create(
     model="gpt-oss-120b:free",
     messages=[{"role": "user", "content": "Hello!"}],
@@ -41,6 +64,19 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)`;
 
   const node = `import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "${env.apiUrl}/v1",
+  apiKey: "${KEY}",
+});
+
+const response = await client.responses.create({
+  model: "gpt-oss-120b:free",
+  input: "Hello!",
+});
+console.log(response.output_text);`;
+
+  const legacyNode = `import OpenAI from "openai";
 
 const client = new OpenAI({
   baseURL: "${env.apiUrl}/v1",
@@ -111,6 +147,30 @@ console.log(completion.choices[0].message.content);`;
         <ApiKeyCodeBlock
           html={await highlightCode(node, "typescript")}
           code={node}
+          language="typescript"
+          placeholder={KEY}
+          label="Node.js"
+        />
+      </DocSection>
+      <DocSection id="legacy-chat-completions" title={k("H_LEGACY")}>
+        <p>{k("P_LEGACY_1")}</p>
+        <ApiKeyCodeBlock
+          html={await highlightCode(legacyCurl, "bash")}
+          code={legacyCurl}
+          language="bash"
+          placeholder={KEY}
+          label="cURL"
+        />
+        <ApiKeyCodeBlock
+          html={await highlightCode(legacyPython, "python")}
+          code={legacyPython}
+          language="python"
+          placeholder={KEY}
+          label="Python"
+        />
+        <ApiKeyCodeBlock
+          html={await highlightCode(legacyNode, "typescript")}
+          code={legacyNode}
           language="typescript"
           placeholder={KEY}
           label="Node.js"

@@ -307,8 +307,8 @@ export function TesterForm() {
               />
 
               {publish ? (
-                <div className="flex flex-col gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3">
-                  <p className="flex items-center gap-2 text-sm font-medium text-amber-600 dark:text-amber-400">
+                <div className="flex flex-col gap-1.5 rounded-lg border border-(--wm-warn)/40 bg-(--wm-warn-bg) p-3">
+                  <p className="flex items-center gap-2 text-sm font-medium text-(--wm-warn)">
                     <Icon name="triangle-alert" className="size-4" />
                     {t("MODEL_TESTER.PUBLISH.WARN_TITLE")}
                   </p>
@@ -322,7 +322,7 @@ export function TesterForm() {
               ) : null}
 
               {formatDiffers && inferredFmt ? (
-                <div className="flex flex-wrap items-center gap-2 text-xs text-amber-600 dark:text-amber-400">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-(--wm-warn)">
                   <Icon name="info" className="size-4 shrink-0" />
                   <span className="min-w-0 flex-1">
                     {t("MODEL_TESTER.FORM.FORMAT_HINT", {
@@ -364,9 +364,9 @@ export function TesterForm() {
       ) : null}
 
       {corsBlocked ? (
-        <section className="bg-card flex flex-col gap-2 overflow-hidden rounded-lg border border-amber-500/40 px-5 py-4">
+        <section className="bg-card flex flex-col gap-2 overflow-hidden rounded-lg border border-(--wm-warn)/40 px-5 py-4">
           <p className="flex items-center gap-2 text-sm font-medium">
-            <Icon name="triangle-alert" className="size-4 text-amber-500" />
+            <Icon name="triangle-alert" className="size-4 text-(--wm-warn)" />
             {t("MODEL_TESTER.FORM.CORS_TITLE")}
           </p>
           <p className="text-muted-foreground text-sm">

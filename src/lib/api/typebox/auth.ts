@@ -1,5 +1,5 @@
 import { customerTypeSchema } from "@/lib/validation/auth";
-import { t } from "elysia";
+import { t, type Static } from "elysia";
 
 export const loginBody = t.Object({
   username: t.String(),
@@ -15,6 +15,29 @@ const termsShownFields = {
   terms_text: t.Optional(t.String({ maxLength: 20000 })),
 };
 
+// Marketing attribution the browser captured in the wanmo_attr cookie. Every
+// field is optional and unconstrained on purpose: a 422 here would block a
+// signup, and the gateway sanitizes and stores it best-effort.
+export const attributionTouchSchema = t.Object({
+  utm_source: t.Optional(t.String()),
+  utm_medium: t.Optional(t.String()),
+  utm_campaign: t.Optional(t.String()),
+  utm_content: t.Optional(t.String()),
+  utm_term: t.Optional(t.String()),
+  click_id_type: t.Optional(t.String()),
+  click_id: t.Optional(t.String()),
+  landing_path: t.Optional(t.String()),
+  referrer_host: t.Optional(t.String()),
+  seen_at: t.Optional(t.Number()),
+});
+export type AttributionTouchBody = Static<typeof attributionTouchSchema>;
+
+export const attributionPayloadSchema = t.Object({
+  first: t.Optional(attributionTouchSchema),
+  last: t.Optional(attributionTouchSchema),
+});
+export type AttributionPayloadBody = Static<typeof attributionPayloadSchema>;
+
 export const registerBody = t.Object({
   username: t.String(),
   password: t.String(),
@@ -23,6 +46,7 @@ export const registerBody = t.Object({
   aff_code: t.Optional(t.String()),
   customer_type: customerTypeSchema,
   turnstile: t.Optional(t.String()),
+  attribution: t.Optional(attributionPayloadSchema),
   ...termsShownFields,
 });
 
@@ -33,6 +57,9 @@ export const oauthStateQuery = t.Object({
   action: t.Optional(t.String()),
   customer_type: t.Optional(customerTypeSchema),
   turnstile: t.Optional(t.String()),
+  // Compact attribution JSON (<= 1500 bytes, built by the browser). Forwarded
+  // as-is; the gateway ignores it when oversized or malformed.
+  attr: t.Optional(t.String()),
   ...termsShownFields,
 });
 

@@ -11,6 +11,8 @@ import {
 import { invalidateAndBroadcast } from "@/lib/react-query/cross-tab-invalidate";
 import { queryKeys } from "@/lib/react-query/keys";
 import { dayjs } from "@/lib/utils/format/date";
+import { isCustomModelId } from "@/lib/ai/chat/custom-provider-id";
+import { pickDefaultChatModel } from "@/lib/ai/chat/default-model";
 import { pickBestDeal } from "@/lib/ai/chat/best-deal";
 import {
   bestDealAtom,
@@ -39,7 +41,11 @@ export function useResolvedChatModel(
   const authSettled = authQuery.isSuccess;
 
   const pricingReady = pricingQuery.isSuccess;
-  const firstFreeModel = pricingQuery.data?.first_free_model ?? null;
+  const defaultModel =
+    pickDefaultChatModel(
+      pricingQuery.data?.models,
+      pricingQuery.data?.first_free_model,
+    )?.model_name ?? null;
   const bestDeal = useAtomValue(bestDealAtom);
   const dealPick = bestDeal.enabled
     ? (pickBestDeal(pricingQuery.data?.models, bestDeal.pool)?.model_name ??
@@ -61,17 +67,24 @@ export function useResolvedChatModel(
       return;
     }
 
-    if (current) return;
+    if (
+      current &&
+      (!pricingReady ||
+        isCustomModelId(current) ||
+        pricingQuery.data?.models.some((model) => model.model_name === current))
+    )
+      return;
 
-    if (!pricingReady || !authSettled || !firstFreeModel) return;
-    setChatModel(firstFreeModel);
+    if (!pricingReady || !authSettled || !defaultModel) return;
+    setChatModel(defaultModel);
   }, [
     hydrated,
     isMain,
     remoteId,
     serverModel,
     pricingReady,
-    firstFreeModel,
+    pricingQuery.data,
+    defaultModel,
     authSettled,
     dealPick,
     setChatModel,

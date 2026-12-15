@@ -102,7 +102,7 @@ export function RpImageField(props: {
       ? (props.draft?.focal ?? props.storedFocal)
       : undefined;
   return (
-    <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+    <div className="border-border/40 flex flex-col gap-3 rounded-none border p-3">
       <div className="text-foreground text-xs font-medium tracking-wide uppercase">
         {t(props.labelKey)}
       </div>
@@ -115,7 +115,7 @@ export function RpImageField(props: {
           className={`border-border/40 relative cursor-zoom-in overflow-hidden border ${
             props.shape === "circle"
               ? "size-24 rounded-full"
-              : "h-28 w-full rounded-lg"
+              : "h-28 w-full rounded-none"
           }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- local data-URL preview, next/image can't optimize it */}
@@ -142,7 +142,7 @@ export function RpImageField(props: {
             <img
               src={props.preview}
               alt=""
-              className="max-h-[80svh] w-full rounded-md object-contain"
+              className="max-h-[80svh] w-full rounded-none object-contain"
             />
           )}
         </DialogContent>

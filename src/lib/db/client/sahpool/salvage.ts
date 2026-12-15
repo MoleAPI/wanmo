@@ -1,7 +1,10 @@
 "use client";
 
 import { env } from "@/lib/config/env";
-import { sahPoolDirName } from "@/lib/db/client/sahpool/pool-name";
+import {
+  LEGACY_DB_APP_NAME,
+  sahPoolDirName,
+} from "@/lib/db/client/sahpool/pool-name";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 
 // Each pool file is a 4096-byte header (logical filename + flags + digest)
@@ -56,12 +59,14 @@ export type LocalDatabase = {
 
 export async function listLocalDatabases(): Promise<LocalDatabase[]> {
   const appName = env.appName.toLowerCase();
+  const legacyName = LEGACY_DB_APP_NAME.toLowerCase();
   const found: LocalDatabase[] = [];
   try {
     const root = await navigator.storage.getDirectory();
     for await (const [name, handle] of root.entries()) {
       if (handle.kind !== "directory") continue;
-      const entry = describePool(name, appName);
+      const entry =
+        describePool(name, appName) ?? describePool(name, legacyName);
       if (!entry) continue;
       const stats = await measurePool(handle);
       found.push({ ...entry, ...stats });

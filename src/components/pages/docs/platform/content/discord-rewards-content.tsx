@@ -79,7 +79,7 @@ export async function DiscordRewardsContent() {
         <DocWarning>{k("P_INVITES_VANITY")}</DocWarning>
         <p>{k("P_INVITES_2")}</p>
         <DocImage
-          src="/images/docs/discord-invite-menu.webp"
+          src="/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_DISCORD_INVITE_MENU.svg"
           alt={k("ALT_INVITE_MENU")}
           width={486}
           height={397}

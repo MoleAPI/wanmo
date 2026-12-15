@@ -90,6 +90,7 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
     table: number;
     cells: number[];
   }>();
+  const [documentTop, setDocumentTop] = useState(0);
 
   const table = useTable<TableFeats, TData>({
     features: {
@@ -136,14 +137,12 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
     if (props.windowVirtual) setVirtualReady(true);
   }, [props.windowVirtual]);
   /* eslint-enable react-hooks/set-state-in-effect */
-  /* eslint-disable react-hooks/refs -- offsetTop seeds the initial scroll margin; the virtualizer re-measures after mount */
   const virtualizer = useWindowVirtualizer({
     count: props.windowVirtual ? rows.length : 0,
     estimateSize: () => props.estimateRowHeight ?? 53,
     overscan: 8,
-    scrollMargin: tableContainerRef.current?.offsetTop ?? 0,
+    scrollMargin: documentTop,
   });
-  /* eslint-enable react-hooks/refs */
   const virtualRows = virtualizer.getVirtualItems();
   const scrollMargin = virtualizer.options.scrollMargin;
   const paddingTop =
@@ -159,24 +158,53 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
   // zero-height header row inside the body table lays out.
   useEffect(() => {
     const bodyTable = bodyTableRef.current;
-    if (!props.stickyHeaderTop || !bodyTable) return;
+    const container = tableContainerRef.current;
+    if (!container || (!props.windowVirtual && !props.stickyHeaderTop)) return;
     const measure = () => {
+      if (props.windowVirtual)
+        setDocumentTop(container.getBoundingClientRect().top + window.scrollY);
+      if (!props.stickyHeaderTop || !bodyTable) return;
       const sizers = bodyTable.querySelectorAll<HTMLElement>(
         "thead th[data-sizer]",
       );
-      setHeadWidths({
+      const next = {
         table: bodyTable.offsetWidth,
         cells: Array.from(sizers, (th) => th.getBoundingClientRect().width),
-      });
+      };
+      setHeadWidths((previous) =>
+        previous?.table === next.table &&
+        previous.cells.length === next.cells.length &&
+        previous.cells.every((width, index) => width === next.cells[index])
+          ? previous
+          : next,
+      );
     };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(bodyTable);
+    observer.observe(container);
+    observer.observe(document.body);
+    if (bodyTable) observer.observe(bodyTable);
     bodyTable
-      .querySelectorAll("thead th[data-sizer]")
+      ?.querySelectorAll("thead th[data-sizer]")
       .forEach((th) => observer.observe(th));
-    return () => observer.disconnect();
-  }, [props.stickyHeaderTop]);
+    window.addEventListener("resize", measure);
+    const measureTop = () => {
+      if (props.windowVirtual)
+        setDocumentTop(container.getBoundingClientRect().top + window.scrollY);
+    };
+    window.addEventListener("scroll", measureTop, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measureTop);
+    };
+  }, [
+    props.stickyHeaderTop,
+    props.windowVirtual,
+    props.data,
+    props.columns,
+    store.columnVisibility,
+  ]);
 
   function renderHeaderRows(sizer: boolean) {
     return table.getHeaderGroups().map((headerGroup) => (

@@ -216,7 +216,7 @@ export function CharacterEditor(props: Props) {
           label={t("RP.CHARACTER_FIRST_MESSAGE")}
           rows={4}
         />
-        <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+        <div className="border-border/40 flex flex-col gap-3 rounded-none border p-3">
           <div className="text-foreground text-xs font-medium tracking-wide uppercase">
             {t("RP.CHARACTER_ALT_GREETINGS_TITLE")}
           </div>
@@ -352,7 +352,7 @@ export function CharacterEditor(props: Props) {
           shape="banner"
           {...background.field}
         />
-        <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+        <div className="border-border/40 flex flex-col gap-3 rounded-none border p-3">
           <div className="text-foreground text-xs font-medium tracking-wide uppercase">
             {t("RP.CHARACTER_ASSETS_TITLE")}
           </div>
@@ -397,7 +397,7 @@ export function CharacterEditor(props: Props) {
             }}
           />
         </div>
-        <div className="border-border/40 flex flex-col gap-3 rounded-lg border p-3">
+        <div className="border-border/40 flex flex-col gap-3 rounded-none border p-3">
           <div className="text-foreground text-xs font-medium tracking-wide uppercase">
             {t("RP.CHARACTER_ACTIVATION_TITLE")}
           </div>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1105" width="560" height="1105" role="img" aria-label="WANMO_ASSET_PLACEHOLDER_DOCS_CONSENTS_DIALOG">
+  <defs>
+    <pattern id="hatch" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="32" fill="#273449"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="1105" fill="#1f2937"/>
+  <rect width="560" height="1105" fill="url(#hatch)"/>
+  <rect x="12" y="12" width="536" height="1081" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="16 10"/>
+  <rect x="24" y="505" width="512" height="95" rx="8" fill="#111827"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="280" y="545" font-size="16" font-weight="700" fill="#fbbf24">WANMO_ASSET_PLACEHOLDER_DOCS_CONSENTS_DIALOG</text>
+    <text x="280" y="572" font-size="13" fill="#e5e7eb">consent dialog screenshot · 560 × 1105</text>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useFetchTokenKeyMutation } from "@/hooks/billing/token-hook";
+import { trackEvent } from "@/lib/analytics";
 import { copyToClipboardAsync } from "@/lib/utils/base";
 import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
@@ -30,9 +31,15 @@ export function useTokenKey(
 
   function copy() {
     if (!token) return;
-    const copied = () => toast.success(t("TOKEN.SUCCESS.KEY_COPIED"));
+    const tracked = () => trackEvent("api_key_copy", { surface: "tokens" });
+    const copied = () => {
+      tracked();
+      toast.success(t("TOKEN.SUCCESS.KEY_COPIED"));
+    };
     if (revealedKey) {
-      void copyText(t, `sk-${revealedKey}`, t("TOKEN.SUCCESS.KEY_COPIED"));
+      void copyText(t, `sk-${revealedKey}`, t("TOKEN.SUCCESS.KEY_COPIED")).then(
+        (ok) => ok && tracked(),
+      );
       return;
     }
     copyToClipboardAsync(() =>

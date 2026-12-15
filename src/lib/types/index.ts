@@ -21,7 +21,7 @@ import type { SQL } from "drizzle-orm";
 import type { SQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core";
 import type { SqliteRemoteDatabase } from "drizzle-orm/sqlite-proxy";
 import type { MetadataRoute } from "next";
-import type { useTranslations } from "next-intl";
+import type { Locale, useTranslations } from "next-intl";
 import type { ComponentType, CSSProperties } from "react";
 
 export type TranslationKey = Parameters<
@@ -288,6 +288,8 @@ export type BlogPost<Slug extends string = string> = {
   wordCount: number;
   headings: readonly BlogHeading[];
   heroImage?: string;
+  locales?: readonly Locale[];
+  schema?: "TechArticle";
 };
 
 export type BlogListPost = {
@@ -344,6 +346,14 @@ export type BlogEntry = {
   wordCount: number;
   headings: readonly BlogHeading[];
   heroImage?: string;
+  /**
+   * Locales with a real translation. Only these are indexed, cross-linked by
+   * hreflang and listed in the sitemap; the rest render the English text as a
+   * noindex copy. Omit for a post translated into every locale.
+   */
+  locales?: readonly Locale[];
+  /** Structured-data type when the post is a technical guide. */
+  schema?: "TechArticle";
 };
 
 type ExportRow = Record<string, unknown> & { id: string };

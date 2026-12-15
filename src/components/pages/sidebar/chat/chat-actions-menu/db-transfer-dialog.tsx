@@ -104,7 +104,7 @@ function SendBody(props: {
   const qrValue = `${window.location.origin}/${locale}/chat?transfer=${encodeURIComponent(sent.code)}`;
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex justify-center rounded-md border bg-white p-4">
+      <div className="flex justify-center rounded-none border bg-white p-4">
         <QRCodeSVG value={qrValue} size={192} level="M" />
       </div>
       <p className="text-muted-foreground text-center text-xs">
@@ -115,7 +115,7 @@ function SendBody(props: {
           {t("CHAT.DB_TRANSFER.CODE_LABEL")}
         </span>
         <div className="flex items-center gap-2">
-          <code className="bg-muted flex-1 rounded-md px-3 py-2 font-mono text-sm break-all select-all">
+          <code className="bg-muted flex-1 rounded-none px-3 py-2 font-mono text-sm break-all select-all">
             {sent.code}
           </code>
           <Button

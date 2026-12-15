@@ -33,17 +33,57 @@ import {
   buildGroupTree,
   type GroupNode,
 } from "@/lib/db/client/data/chat/group-tree";
+import { Fragment } from "react";
+import { dayjs } from "@/lib/utils/format/date";
 import { ConversationItem } from "./conversation-item";
 import { ChatGroupSection } from "./chat-group-section";
 import { useDebouncedValue } from "@/hooks/ui/use-debounced-value";
+import { useAtomValue, useAtom } from "jotai";
+import {
+  agentModeByConversationAtom,
+  chatAgentModeAtom,
+  chatHistorySearchAtom,
+} from "@/store/chat-store";
 import { PAGE_SIZE } from "@/lib/config/constants";
+
+export function ConversationSearch() {
+  const t = useTranslations();
+  const agent = useAtomValue(chatAgentModeAtom).on;
+  const [search, setSearch] = useAtom(chatHistorySearchAtom);
+  return (
+    <div className="relative">
+      <Icon
+        name="search"
+        className="text-muted-foreground absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2"
+      />
+      <Input
+        placeholder={t(
+          agent ? "CHAT.LIBRARY.SEARCH_TASKS" : "CHAT.SEARCH_PLACEHOLDER",
+        )}
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className="border-input bg-background focus-visible:border-primary h-9 truncate rounded-none pr-8 pl-9 text-xs"
+      />
+      {search && (
+        <button
+          type="button"
+          aria-label={t("COMMON.RESET")}
+          onClick={() => setSearch("")}
+          className="hover:bg-accent absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center"
+        >
+          <Icon name="x" className="size-4" />
+        </button>
+      )}
+    </div>
+  );
+}
 
 export function ConversationList() {
   const t = useTranslations();
   const aui = useAui();
   const sidebar = useSidebar();
   const activeThreadId = useAuiState((s) => s.threadListItem.remoteId);
-  const [search, setSearch] = useState("");
+  const [search] = useAtom(chatHistorySearchAtom);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string> | null>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -58,7 +98,11 @@ export function ConversationList() {
   const createGroup = useCreateChatGroupMutation();
   const updateGroup = useUpdateChatGroupMutation();
 
-  const conversations = conversationsQuery.data ?? [];
+  const agent = useAtomValue(chatAgentModeAtom).on;
+  const modes = useAtomValue(agentModeByConversationAtom);
+  const conversations = (conversationsQuery.data ?? []).filter(
+    (c) => !!modes[c.id] === agent,
+  );
   const empty = conversations.length === 0;
   const groups = groupsQuery.data ?? [];
   const grouped = !debouncedSearch && groups.length > 0;
@@ -132,20 +176,7 @@ export function ConversationList() {
     );
   };
 
-  const searchInput = (
-    <div className="relative">
-      <Icon
-        name="search"
-        className="text-muted-foreground absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2"
-      />
-      <Input
-        placeholder={t("CHAT.SEARCH_PLACEHOLDER")}
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="h-8 truncate pl-9 text-xs"
-      />
-    </div>
-  );
+  const searchInput = <ConversationSearch />;
 
   const renderItem = (conv: (typeof conversations)[number]) => (
     <ConversationItem
@@ -208,7 +239,9 @@ export function ConversationList() {
         ))
       ) : conversations.length === 0 ? (
         <div className="text-muted-foreground p-4 text-center text-xs">
-          {search ? t("CHAT.NO_RESULTS") : t("CHAT.NO_CONVERSATIONS")}
+          {search
+            ? t("CHAT.NO_RESULTS")
+            : t(agent ? "CHAT.LIBRARY.NO_TASKS" : "CHAT.NO_CONVERSATIONS")}
         </div>
       ) : (
         <>
@@ -271,7 +304,32 @@ export function ConversationList() {
           {grouped &&
             buildGroupTree(groups).map((node) => renderGroup(node, 1))}
 
-          {flat.slice(0, visible).map(renderItem)}
+          {flat.slice(0, visible).map((conv, index, shown) => {
+            const bucket = (date: Date) => {
+              const days = dayjs()
+                .startOf("day")
+                .diff(dayjs(date).startOf("day"), "day");
+              return days === 0
+                ? "STATUS.BLOCKS.TODAY"
+                : days === 1
+                  ? "CHAT.HISTORY_YESTERDAY"
+                  : days < 7
+                    ? "CHAT.HISTORY_WEEK"
+                    : "CHAT.HISTORY_EARLIER";
+            };
+            const label = bucket(conv.updatedAt);
+            return (
+              <Fragment key={conv.id}>
+                {(index === 0 ||
+                  bucket(shown[index - 1].updatedAt) !== label) && (
+                  <p className="text-muted-foreground px-3 pt-4 pb-1 text-xs">
+                    {t(label)}
+                  </p>
+                )}
+                {renderItem(conv)}
+              </Fragment>
+            );
+          })}
 
           <div ref={sentinelRef} className="h-1" />
         </>
@@ -321,9 +379,6 @@ export function ConversationList() {
 
   return (
     <>
-      <SidebarGroup className="shrink-0">
-        <SidebarGroupContent>{searchInput}</SidebarGroupContent>
-      </SidebarGroup>
       <SidebarGroup className="thin-scrollbar min-h-0 flex-1 overflow-y-auto max-md:min-h-56">
         <SidebarGroupContent>{conversationItems}</SidebarGroupContent>
       </SidebarGroup>

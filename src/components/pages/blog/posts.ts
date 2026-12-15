@@ -1,17 +1,15 @@
+import { GuideArticle } from "@/components/pages/blog/guide-article";
+import { GUIDE_ARTICLES } from "@/components/pages/blog/guide-articles";
 import { standardPost } from "@/components/pages/blog/post-sections";
-import { AgentReadyContent } from "@/components/pages/blog/posts/2026-04-25-agent-ready-content";
 import { ClaudeAuthenticityContent } from "@/components/pages/blog/posts/2026-04-26-claude-authenticity-content";
 import { SixInputImageModelsContent } from "@/components/pages/blog/posts/2026-05-18-six-input-image-models-content";
 import { DiscordCommunityContent } from "@/components/pages/blog/posts/2026-06-04-discord-community-content";
 import { FreeModelsAggregatedContent } from "@/components/pages/blog/posts/2026-06-08-free-models-aggregated-content";
-import { FeaturedOnContent } from "@/components/pages/blog/posts/2026-06-12-featured-on-content";
 import { OpenSourceOpenrouterAlternativeContent } from "@/components/pages/blog/posts/2026-07-10-open-source-openrouter-alternative-content";
-import { HowToConnectUnorouterToNevikaContent } from "@/components/pages/blog/posts/2026-08-01-how-to-connect-unorouter-to-nevika-content";
 import { ServerTagCutsFreeModelWaitContent } from "@/components/pages/blog/posts/2026-08-19-server-tag-cuts-free-model-wait-content";
 import { AiModelVerifierContent } from "@/components/pages/blog/posts/2026-09-03-ai-model-verifier-content";
 import { ConsentForFreeModelsContent } from "@/components/pages/blog/posts/2026-10-16-consent-for-free-models-content";
 import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10-21-consent-per-provider-content";
-import { QronosJoinsPartnersContent } from "@/components/pages/blog/posts/2026-10-23-qronos-joins-partners-content";
 import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
 import { BLOG_REGISTRY, type BlogSlug } from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
@@ -22,22 +20,27 @@ import type {
   TldrI18nKey,
 } from "@/lib/types";
 import type { useTranslations } from "next-intl";
-import type { ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
+import type { Locale } from "next-intl";
+
+function guideComponent(slug: BlogSlug): ComponentType | undefined {
+  const config = GUIDE_ARTICLES[slug];
+  if (!config) return undefined;
+  return function GuidePost() {
+    return createElement(GuideArticle, { slug, config });
+  };
+}
 
 const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
-  "agent-ready": AgentReadyContent,
   "claude-authenticity": ClaudeAuthenticityContent,
   "six-input-image-models": SixInputImageModelsContent,
   "discord-community": DiscordCommunityContent,
   "free-models-aggregated": FreeModelsAggregatedContent,
-  "featured-on": FeaturedOnContent,
   "open-source-openrouter-alternative": OpenSourceOpenrouterAlternativeContent,
-  "how-to-connect-unorouter-to-nevika": HowToConnectUnorouterToNevikaContent,
   "server-tag-cuts-free-model-wait": ServerTagCutsFreeModelWaitContent,
   "ai-model-verifier": AiModelVerifierContent,
   "consent-for-free-models": ConsentForFreeModelsContent,
   "consent-per-provider": ConsentPerProviderContent,
-  "qronos-joins-partners": QronosJoinsPartnersContent,
   "custom-provider-images-videos": CustomProviderImagesVideosContent,
 };
 
@@ -45,13 +48,23 @@ const POSTS: BlogPost<BlogSlug>[] = BLOG_REGISTRY.map((entry) => ({
   slug: entry.slug,
   date: entry.date,
   tags: [...entry.tags],
-  Component: CUSTOM_COMPONENTS[entry.slug] ?? standardPost(entry.slug),
+  Component:
+    CUSTOM_COMPONENTS[entry.slug] ??
+    guideComponent(entry.slug) ??
+    standardPost(entry.slug),
   i18nKey: entry.i18nKey,
   category: entry.category,
   wordCount: entry.wordCount,
   headings: entry.headings,
   heroImage: "heroImage" in entry ? entry.heroImage : undefined,
+  locales: "locales" in entry ? entry.locales : undefined,
+  schema: "schema" in entry ? entry.schema : undefined,
 }));
+
+/** True where the post has a real translation (or is translated everywhere). */
+export function isPostIndexed(post: BlogPost, locale: Locale): boolean {
+  return !post.locales || post.locales.some((l) => l === locale);
+}
 
 export function getAllPostsSorted(): BlogPost<BlogSlug>[] {
   // Build date, not the clock: the clock publishes a scheduled post mid-session.
@@ -62,7 +75,10 @@ export function getAllPostsSorted(): BlogPost<BlogSlug>[] {
 }
 
 const GEO_SLUGS = [
-  "unorouter-vs-openrouter",
+  "codex-key-alternatives",
+  "dsh-api-cost",
+  "claude-native-gateway",
+  "wanmo-vs-openrouter",
   "best-openrouter-alternatives-2026",
   "open-source-openrouter-alternative",
   "what-is-an-llm-gateway",
@@ -89,13 +105,13 @@ export function methodI18nKey(post: BlogPost): MethodI18nKey | null {
 }
 
 const METHOD_POSTS = new Set<string>([
-  "unorouter-vs-risuai",
-  "unorouter-vs-sillytavern",
-  "unorouter-vs-marinara",
-  "unorouter-vs-lumiverse",
-  "unorouter-vs-librechat",
-  "unorouter-vs-open-webui",
-  "unorouter-vs-agnai",
+  "wanmo-vs-risuai",
+  "wanmo-vs-sillytavern",
+  "wanmo-vs-marinara",
+  "wanmo-vs-lumiverse",
+  "wanmo-vs-librechat",
+  "wanmo-vs-open-webui",
+  "wanmo-vs-agnai",
 ]);
 
 export function getPost(slug: string): BlogPost<BlogSlug> | undefined {
@@ -117,7 +133,7 @@ export function getAdjacentPosts(slug: string): {
 
 // Pages that already rank pass readers on to posts on the same search intent.
 const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
-  "unorouter-vs-openrouter": [
+  "wanmo-vs-openrouter": [
     "best-openrouter-alternatives-2026",
     "open-source-openrouter-alternative",
     "what-is-an-llm-gateway",
@@ -132,11 +148,9 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "ai-model-verifier",
     "where-your-requests-go",
   ],
-  "featured-on": ["launch", "unorouter-vs-openrouter", "free-ai-api"],
   "discord-community": [
     "free-models-aggregated",
     "server-tag-cuts-free-model-wait",
-    "qronos-joins-partners",
   ],
   "claude-authenticity": [
     "ai-model-verifier",
@@ -144,12 +158,12 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
     "where-your-requests-go",
   ],
   "best-janitor-ai-proxy": [
-    "unorouter-vs-janitorai",
+    "wanmo-vs-janitorai",
     "free-deepseek-api-key",
     "free-ai-api",
   ],
-  "unorouter-vs-litellm": [
-    "unorouter-vs-portkey",
+  "wanmo-vs-litellm": [
+    "wanmo-vs-portkey",
     "open-source-openrouter-alternative",
     "what-is-an-llm-gateway",
   ],
@@ -168,19 +182,18 @@ const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
 const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
   "janitor-ai": [
     "best-janitor-ai-proxy",
-    "unorouter-vs-janitorai",
+    "wanmo-vs-janitorai",
     "free-deepseek-api-key",
   ],
   sillytavern: [
     "how-to-connect-any-llm-to-sillytavern",
     "best-ai-gateway-for-sillytavern",
-    "unorouter-vs-sillytavern",
+    "wanmo-vs-sillytavern",
   ],
-  chub: ["unorouter-vs-chub", "best-janitor-ai-proxy"],
-  risuai: ["unorouter-vs-risuai"],
-  nevika: ["how-to-connect-unorouter-to-nevika"],
-  librechat: ["unorouter-vs-librechat", "free-ai-api"],
-  "open-webui": ["unorouter-vs-open-webui", "free-ai-api"],
+  chub: ["wanmo-vs-chub", "best-janitor-ai-proxy"],
+  risuai: ["wanmo-vs-risuai"],
+  librechat: ["wanmo-vs-librechat", "free-ai-api"],
+  "open-webui": ["wanmo-vs-open-webui", "free-ai-api"],
   anythingllm: ["free-ai-api", "what-is-an-llm-gateway"],
   chatbox: ["free-ai-api", "free-deepseek-api-key"],
   lobechat: ["free-ai-api", "free-deepseek-api-key"],
@@ -199,7 +212,10 @@ const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
   "continue-dev": ["free-deepseek-api-key"],
   aider: ["free-deepseek-api-key"],
   zed: ["free-deepseek-api-key"],
-  codex: ["one-api-key-for-claude-code-and-roleplay"],
+  codex: ["codex-key-alternatives", "one-api-key-for-claude-code-and-roleplay"],
+  "claude-code": ["claude-native-gateway"],
+  dsh: ["dsh-api-cost"],
+  "dsh-desktop": ["dsh-api-cost"],
   "gemini-cli": ["free-ai-api"],
   hermes: ["free-ai-api"],
   openclaw: ["free-ai-api"],

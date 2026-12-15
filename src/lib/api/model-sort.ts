@@ -1,6 +1,6 @@
 import type { PricingCatalogModel, RankedModel } from "@/openapi";
-import { bestDiscountPercent } from "@/lib/utils/format/number";
 import type { SortOrder } from "@/store/models-store";
+import { resolveModelPricing, type ModelWithPublicPricing } from "./pricing";
 
 export function effectivePrice(model: PricingCatalogModel): number {
   return model.is_fixed_price ? model.fixed_price : model.input_price;
@@ -24,6 +24,7 @@ function compareBy(
   a: PricingCatalogModel,
   b: PricingCatalogModel,
   rankMap: Map<string, RankedModel>,
+  prices: Map<PricingCatalogModel, { price: number; discount: number }>,
 ): number {
   if (key === "newest") return b.release_ts - a.release_ts;
   if (key === "popular") {
@@ -42,10 +43,15 @@ function compareBy(
     const cb = b.metadata?.contextWindow ?? b.metadata?.maxInputTokens ?? 0;
     return cb - ca;
   }
-  if (key === "priceAsc") return effectivePrice(a) - effectivePrice(b);
-  if (key === "priceDesc") return effectivePrice(b) - effectivePrice(a);
+  if (key === "priceAsc" || key === "priceDesc") {
+    const diff =
+      (prices.get(a)?.price ?? effectivePrice(a)) -
+      (prices.get(b)?.price ?? effectivePrice(b));
+    return key === "priceAsc" ? diff : -diff;
+  }
+  // Verified provider_official discounts only; everything else is 0.
   if (key === "discountDesc")
-    return bestDiscountPercent(b) - bestDiscountPercent(a);
+    return (prices.get(b)?.discount ?? 0) - (prices.get(a)?.discount ?? 0);
   if (key === "uptimeDesc") return byReliability(a.uptime_24h, b.uptime_24h);
   if (key === "successDesc")
     return byReliability(a.success_rate, b.success_rate);
@@ -70,14 +76,33 @@ export function sortByKeys<T, K>(
 
 export function sortModels<T>(
   items: T[],
-  model: (item: T) => PricingCatalogModel,
+  model: (item: T) => ModelWithPublicPricing,
   keys: readonly SortOrder[],
   rankMap: Map<string, RankedModel>,
 ): T[] {
+  const prices = new Map<
+    PricingCatalogModel,
+    { price: number; discount: number }
+  >();
+  if (
+    keys.some(
+      (key) =>
+        key === "priceAsc" || key === "priceDesc" || key === "discountDesc",
+    )
+  ) {
+    for (const item of items) {
+      const entry = model(item);
+      const { fixed, input, discountPct } = resolveModelPricing(entry);
+      prices.set(entry, {
+        price: fixed > 0 ? fixed : input,
+        discount: discountPct,
+      });
+    }
+  }
   return sortByKeys(
     items,
     keys,
-    (key, x, y) => compareBy(key, model(x), model(y), rankMap),
+    (key, x, y) => compareBy(key, model(x), model(y), rankMap, prices),
     // Name last so the order is total; input order shifts between renders.
     (x, y) => model(x).model_name.localeCompare(model(y).model_name),
   );
