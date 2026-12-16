@@ -399,7 +399,7 @@ function ModelGroupPanel(props: {
   }
 
   return (
-    <div>
+    <div className="w-full min-w-0">
       <button
         type="button"
         onClick={props.onBack}
@@ -498,7 +498,7 @@ function ModelGroupPanel(props: {
                   value={option.group}
                   onSelect={() => toggleGroup(option.group)}
                   className={cn(
-                    "[&>svg]:hidden",
+                    "min-w-0 [&>svg]:hidden",
                     (!option.online || excludedByBand) && "opacity-50",
                     inBand && !isAuto && "bg-(--mx-soft)/40",
                   )}
@@ -526,7 +526,7 @@ function ModelGroupPanel(props: {
                       <GroupDataPolicyBadges policy={option.policy} />
                     )}
                   </span>
-                  <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight">
+                  <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight whitespace-nowrap">
                     <span className="block">
                       {option.missing
                         ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
@@ -643,17 +643,19 @@ function DiscountRateLimit(props: {
             <span>{`${DISCOUNT_TRACK_MIN.toFixed(2)}x`}</span>
             <span>{`${trackMax.toFixed(2)}x`}</span>
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <label className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            <label className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] leading-tight">
               <Switch
                 checked={rangeMode}
                 onCheckedChange={(checked) =>
                   commit(toggleRangeMode(band, checked))
                 }
               />
-              {t("TOKEN.FORM.DISCOUNT.RANGE_MODE")}
+              <span className="min-w-0 break-words">
+                {t("TOKEN.FORM.DISCOUNT.RANGE_MODE")}
+              </span>
             </label>
-            <label className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+            <label className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] leading-tight">
               <Switch
                 checked={premium}
                 onCheckedChange={(checked) => {
@@ -661,7 +663,9 @@ function DiscountRateLimit(props: {
                   if (!checked) commit(clampToListPrice(band));
                 }}
               />
-              {t("TOKEN.FORM.DISCOUNT.PREMIUM")}
+              <span className="min-w-0 break-words">
+                {t("TOKEN.FORM.DISCOUNT.PREMIUM")}
+              </span>
             </label>
           </div>
           {status &&
@@ -770,7 +774,7 @@ function FailoverOrder(props: {
 
   return (
     <div className={cn("border-t px-3 py-2", props.disabled && "opacity-50")}>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
+      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-medium">
           {t("TOKEN.FORM.ORDER_LABEL")}
         </span>
@@ -1022,8 +1026,10 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                 }
               />
               <PopoverContent
-                className="max-h-(--available-height) w-(--anchor-width) max-w-[calc(100vw-1rem)] overflow-y-auto p-0"
-                align="start"
+                className="max-h-(--available-height) w-[min(calc(100vw-1.5rem),max(var(--anchor-width),21rem))] max-w-[calc(100vw-1.5rem)] overflow-x-hidden overflow-y-auto p-0"
+                align="center"
+                collisionPadding={12}
+                collisionAvoidance={{ align: "shift" }}
               >
                 {openRow ? (
                   <ModelGroupPanel
