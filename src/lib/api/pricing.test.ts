@@ -342,6 +342,20 @@ describe("groupDisplayLabel", () => {
     ).toBe("s01-g1");
     expect(groupDisplayLabel("s02-g1-gpt-5-free", "gpt-5:free")).toBe("s02-g1");
   });
+
+  it("strips optional 8-hex hash suffixes produced by per-model lane slugs", () => {
+    expect(
+      groupDisplayLabel("s01-g1-claude-opus-4-8-47a46a22", "claude-opus-4.8"),
+    ).toBe("s01-g1");
+    expect(
+      groupDisplayLabel("s01-g1-claude-opus-4-8-47a46a22", "claude-opus-4-8"),
+    ).toBe("s01-g1");
+    expect(groupDisplayLabel("o07-gpt-5-1a2b3c4d", "gpt-5")).toBe("o07");
+    expect(groupDisplayLabel("r05-gpt-5-1a2b3c4d", "gpt-5")).toBe("r05");
+    expect(
+      groupDisplayLabel("s02-g1-gpt-5-free-a1b2c3d4", "gpt-5:free"),
+    ).toBe("s02-g1");
+  });
 });
 
 describe("startingRatioValue (v6 per_model_lane lowest-rate cue)", () => {

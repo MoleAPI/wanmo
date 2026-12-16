@@ -592,7 +592,10 @@ export function groupDisplayLabel(group: string, model: string | null): string {
   const suffixes = slug === model ? [model] : [model, slug];
   for (const suffix of suffixes) {
     const stripped = lane
-      .replace(new RegExp(`-?${escapeRegex(suffix)}$`, "i"), "")
+      .replace(
+        new RegExp(`-?${escapeRegex(suffix)}(?:-[0-9a-f]{8})?$`, "i"),
+        "",
+      )
       .replace(/-+$/, "");
     if (stripped !== lane) return stripped.length > 0 ? stripped : lane;
   }
