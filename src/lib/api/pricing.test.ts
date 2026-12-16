@@ -6,6 +6,7 @@ import {
   parsePublicPriceOffer,
   resolveModelPricing,
   showFreeSurfaces,
+  startingRatioValue,
   type ModelWithPublicPricing,
 } from "./pricing";
 import type { PricingCatalogModel } from "@/openapi";
@@ -333,5 +334,23 @@ describe("groupDisplayLabel", () => {
       "ims-lane-xyz-openrouter",
     );
     expect(groupDisplayLabel("default", "gpt-5")).toBe("default");
+  });
+  it("strips dotted and colon model slugs from v6 sanitized lane names", () => {
+    expect(groupDisplayLabel("s01-g1-gpt-5", "gpt-5")).toBe("s01-g1");
+    expect(
+      groupDisplayLabel("s01-g1-claude-sonnet-4-5", "claude-sonnet-4.5"),
+    ).toBe("s01-g1");
+    expect(groupDisplayLabel("s02-g1-gpt-5-free", "gpt-5:free")).toBe("s02-g1");
+  });
+});
+
+describe("startingRatioValue (v6 per_model_lane lowest-rate cue)", () => {
+  it("shows starting ratio for multi-lane or discounted models only", () => {
+    expect(startingRatioValue(0.35, 3, false)).toBe("0.35");
+    expect(startingRatioValue(0.35, 1, false)).toBe("0.35");
+    expect(startingRatioValue(1, 2, false)).toBe("1.00");
+    expect(startingRatioValue(1, 1, false)).toBeNull();
+    expect(startingRatioValue(0.35, 3, true)).toBeNull();
+    expect(startingRatioValue(null, 3, false)).toBeNull();
   });
 });

@@ -424,6 +424,7 @@
       "INPUT": "IN",
       "OUTPUT": "OUT",
       "FROM": "from",
+      "FROM_RATIO": "from {ratio}x",
       "PER_MILLION": " · 1M tokens",
       "VARIES_TOOLTIP": "Prices shown reflect the lowest available rate. Actual cost depends on which provider handles your request.",
       "CUSTOM": "Custom billing",

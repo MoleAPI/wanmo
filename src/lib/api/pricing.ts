@@ -1,4 +1,5 @@
 import type { PricingCatalogDetail, PricingCatalogModel } from "@/openapi";
+import { formatRatio } from "@/lib/api/discount-rate";
 import { escapeRegex, vendorSlug } from "@/lib/utils/base";
 import { discountPercent } from "@/lib/utils/format/number";
 
@@ -80,6 +81,7 @@ export type ResolvedModelPricing = {
   priceUpdatedAt: string | null;
   endsAt: string | null;
   hasExplicitOffers: boolean;
+  offerCount: number;
 };
 
 const PUBLIC_TIER_SET = new Set<string>(PUBLIC_PRICING_TIERS);
@@ -293,6 +295,19 @@ export function getDefaultPublicOffer(
  * offer. Upstream lanes stay behind priority routing and are never a choice
  * the catalog asks the reader to make.
  */
+const resolvedPricingCache = new WeakMap<object, ResolvedModelPricing>();
+
+export function startingRatioValue(
+  ratio: number | null | undefined,
+  laneCount: number,
+  isFree: boolean,
+): string | null {
+  if (isFree || ratio == null || !Number.isFinite(ratio) || ratio <= 0)
+    return null;
+  if (laneCount <= 1 && ratio >= 1) return null;
+  return formatRatio(ratio);
+}
+
 export function resolveModelPricing(
   model: ModelWithPublicPricing<
     Pick<
@@ -308,6 +323,16 @@ export function resolveModelPricing(
       | "type"
     >
   >,
+): ResolvedModelPricing {
+  const cached = resolvedPricingCache.get(model);
+  if (cached) return cached;
+  const result = computeResolvedModelPricing(model);
+  resolvedPricingCache.set(model, result);
+  return result;
+}
+
+function computeResolvedModelPricing(
+  model: Parameters<typeof resolveModelPricing>[0],
 ): ResolvedModelPricing {
   const offers = getPublicOffers(model);
   const hasExplicitOffers = offers.length > 0;
@@ -343,6 +368,7 @@ export function resolveModelPricing(
       priceUpdatedAt: freeOffer?.price_updated_at ?? null,
       endsAt: null,
       hasExplicitOffers,
+      offerCount: offers.length,
     };
   }
 
@@ -394,6 +420,7 @@ export function resolveModelPricing(
       endsAt:
         matchedOffer.tier === "temp" ? (matchedOffer.ends_at ?? null) : null,
       hasExplicitOffers: true,
+      offerCount: offers.length,
     };
   }
 
@@ -423,6 +450,7 @@ export function resolveModelPricing(
     priceUpdatedAt: null,
     endsAt: null,
     hasExplicitOffers: false,
+    offerCount: 0,
   };
 }
 
@@ -560,10 +588,15 @@ const IMS_LANE_PREFIX_RE = /^ims-lane-[0-9a-f]{8}-/i;
 export function groupDisplayLabel(group: string, model: string | null): string {
   const lane = group.replace(IMS_LANE_PREFIX_RE, "") || group;
   if (!model) return lane;
-  const stripped = lane
-    .replace(new RegExp(`-?${escapeRegex(model)}$`), "")
-    .replace(/-+$/, "");
-  return stripped.length > 0 ? stripped : lane;
+  const slug = model.replace(/[:./]+/g, "-");
+  const suffixes = slug === model ? [model] : [model, slug];
+  for (const suffix of suffixes) {
+    const stripped = lane
+      .replace(new RegExp(`-?${escapeRegex(suffix)}$`, "i"), "")
+      .replace(/-+$/, "");
+    if (stripped !== lane) return stripped.length > 0 ? stripped : lane;
+  }
+  return lane;
 }
 
 export function buildGroupEntries(

@@ -424,6 +424,7 @@
       "INPUT": "输入",
       "OUTPUT": "输出",
       "FROM": "起",
+      "FROM_RATIO": "{ratio}x 起",
       "PER_MILLION": " · 百万 Token",
       "VARIES_TOOLTIP": "此处显示的价格反映最低可用费率。实际费用取决于处理你请求的提供方。",
       "CUSTOM": "自定义计费",

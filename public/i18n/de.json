@@ -424,6 +424,7 @@
       "INPUT": "EIN",
       "OUTPUT": "AUS",
       "FROM": "ab",
+      "FROM_RATIO": "ab {ratio}x",
       "PER_MILLION": " · 1M Tokens",
       "VARIES_TOOLTIP": "Angezeigte Preise entsprechen dem niedrigsten verfügbaren Tarif. Die tatsächlichen Kosten hängen vom jeweiligen Anbieter ab.",
       "CUSTOM": "Individuelle Abrechnung",
