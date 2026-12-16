@@ -424,6 +424,7 @@
       "INPUT": "ENT",
       "OUTPUT": "SAL",
       "FROM": "desde",
+      "FROM_RATIO": "desde {ratio}x",
       "PER_MILLION": " · 1M tokens",
       "VARIES_TOOLTIP": "Los precios mostrados reflejan la tarifa más baja disponible. El costo real depende del proveedor que maneje tu solicitud.",
       "CUSTOM": "Facturación personalizada",

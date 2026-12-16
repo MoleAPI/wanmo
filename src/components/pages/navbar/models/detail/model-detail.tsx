@@ -8,9 +8,11 @@ import { VendorIcon } from "@/components/elements/brand/vendor-icon";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
+  buildGroupEntries,
   findSimilarModels,
   modelDisplayName,
   resolveModelPricing,
+  startingRatioValue,
   vendorDisplayName,
 } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
@@ -101,6 +103,12 @@ export async function ModelDetail(props: ModelDetailProps) {
   const name = modelDisplayName(m);
   // Strikethrough reads a verified official list price only, never original_*.
   const official = resolveModelPricing(m);
+  const laneEntries = buildGroupEntries(m.enable_groups, props.groupRatioMap);
+  const startRatio = startingRatioValue(
+    laneEntries[0]?.ratio ?? official.ratio,
+    laneEntries.length || official.offerCount,
+    m.is_free,
+  );
   const siblings = pickSiblingModels(m, props.models);
   const similar = findSimilarModels(props.models, {
     model_name: m.model_name,
@@ -313,7 +321,8 @@ export async function ModelDetail(props: ModelDetailProps) {
         model={m}
         groupRatioMap={props.groupRatioMap}
         groupProviders={m.group_providers ?? {}}
-        defaultOpen={false}
+        autoGroups={m.auto_chain}
+        defaultOpen={laneEntries.length > 1}
         summary={
           <>
             {m.grid_pricing || m.is_tiered ? (
@@ -325,27 +334,37 @@ export async function ModelDetail(props: ModelDetailProps) {
                   { name },
                 )}
               </p>
-            ) : m.is_fixed_price ? (
-              <PriceCell
-                label={t("MODEL_PAGE.FIXED_PRICE")}
-                value={m.is_free ? 0 : m.fixed_price}
-                original={official.comparisonFixed}
-                unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
-              />
             ) : (
-              <div className="sm:[&>div+div]:border-border flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 sm:[&>div+div]:border-s sm:[&>div+div]:ps-5">
-                <PriceCell
-                  label={t("MODELS.TABLE.INPUT")}
-                  value={m.is_free ? 0 : m.input_price}
-                  original={official.comparisonInput}
-                  unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-                />
-                <PriceCell
-                  label={t("MODELS.TABLE.OUTPUT")}
-                  value={m.is_free ? 0 : m.output_price}
-                  original={official.comparisonOutput}
-                  unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-                />
+              <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
+                {m.is_fixed_price ? (
+                  <PriceCell
+                    label={t("MODEL_PAGE.FIXED_PRICE")}
+                    value={m.is_free ? 0 : m.fixed_price}
+                    original={official.comparisonFixed}
+                    unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
+                  />
+                ) : (
+                  <div className="sm:[&>div+div]:border-border flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 sm:[&>div+div]:border-s sm:[&>div+div]:ps-5">
+                    <PriceCell
+                      label={t("MODELS.TABLE.INPUT")}
+                      value={m.is_free ? 0 : m.input_price}
+                      original={official.comparisonInput}
+                      unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+                    />
+                    <PriceCell
+                      label={t("MODELS.TABLE.OUTPUT")}
+                      value={m.is_free ? 0 : m.output_price}
+                      original={official.comparisonOutput}
+                      unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+                    />
+                  </div>
+                )}
+                {startRatio && (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded bg-(--mx-soft) px-2 py-0.5 font-mono text-xs text-(--mx-accent) tabular-nums">
+                    <Icon name="layers" className="size-3 shrink-0" />
+                    {t("MODELS.PRICE.FROM_RATIO", { ratio: startRatio })}
+                  </span>
+                )}
               </div>
             )}
           </>

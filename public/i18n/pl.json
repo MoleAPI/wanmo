@@ -424,6 +424,7 @@
       "INPUT": "WE",
       "OUTPUT": "WY",
       "FROM": "od",
+      "FROM_RATIO": "od {ratio}x",
       "PER_MILLION": " · 1M tokenów",
       "VARIES_TOOLTIP": "Pokazane ceny odzwierciedlają najniższą dostępną stawkę. Rzeczywisty koszt zależy od tego, który dostawca obsłuży twoje zapytanie.",
       "CUSTOM": "Rozliczenie niestandardowe",

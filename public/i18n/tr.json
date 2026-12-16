@@ -424,6 +424,7 @@
       "INPUT": "GİR",
       "OUTPUT": "ÇIK",
       "FROM": "başlangıç",
+      "FROM_RATIO": "{ratio}x'ten başlayan",
       "PER_MILLION": " · 1M token",
       "VARIES_TOOLTIP": "Gösterilen fiyatlar mevcut en düşük oranı yansıtır. Gerçek maliyet, isteğinizi hangi sağlayıcının yönettiğine bağlıdır.",
       "CUSTOM": "Özel faturalandırma",

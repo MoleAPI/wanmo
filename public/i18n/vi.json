@@ -424,6 +424,7 @@
       "INPUT": "VÀO",
       "OUTPUT": "RA",
       "FROM": "từ",
+      "FROM_RATIO": "từ {ratio}x",
       "PER_MILLION": " · 1 triệu token",
       "VARIES_TOOLTIP": "Giá hiển thị là mức thấp nhất khả dụng. Chi phí thực tế phụ thuộc vào nhà cung cấp xử lý yêu cầu của bạn.",
       "CUSTOM": "Tính phí tùy chỉnh",

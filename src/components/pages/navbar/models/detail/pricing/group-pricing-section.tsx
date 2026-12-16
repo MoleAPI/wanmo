@@ -5,8 +5,10 @@ import type { GroupResult, PricingCatalogDetail } from "@/openapi";
 import { CopyButton } from "@/components/elements/code/copy-button";
 import { GroupDataPolicyBadges } from "@/components/elements/model/group-data-policy";
 import { Icon } from "@/components/ui/icon";
+import { formatRatio } from "@/lib/api/discount-rate";
 import {
   buildGroupEntries,
+  groupDisplayLabel,
   type GroupEntry,
   type GridPricingRow,
 } from "@/lib/api/pricing";
@@ -26,7 +28,7 @@ import {
 } from "../shared/mini-table";
 import { useTranslations } from "next-intl";
 import type { TranslationKey } from "@/lib/config/constants";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { FixedPriceUnit } from "../shared/fixed-price-unit";
 import { AutoGroupChain } from "./auto-group-chain";
 import { GridPricingTable } from "./grid-pricing-table";
@@ -43,16 +45,30 @@ export function GroupPricingSection(props: {
 }) {
   const t = useTranslations();
   const [open, setOpen] = useState(props.defaultOpen ?? false);
+  const [showAll, setShowAll] = useState(false);
   const panelId = useId();
   const model = props.model;
   const hasGrid = !!model.grid_pricing?.length;
-  const entries = buildGroupEntries(model.enable_groups, props.groupRatioMap);
+  const entries = useMemo(
+    () => buildGroupEntries(model.enable_groups, props.groupRatioMap),
+    [model.enable_groups, props.groupRatioMap],
+  );
+  const visibleEntries = showAll ? entries : entries.slice(0, MAX_INITIAL_LANES);
+  const hiddenCount = entries.length - visibleEntries.length;
   // Passing null while collapsed leaves the query disabled, so opening the
   // section is what pays for it. On the detail page the same key is already in
   // flight for the performance panel, so this resolves from cache.
   const perfQuery = usePerfMetricsQuery(open ? model.model_name : null, 24);
-  const health = buildHealthMap(perfQuery.data?.groups);
-  const fixedPrice = model.original_fixed_price ?? model.fixed_price;
+  const health = useMemo(
+    () => buildHealthMap(perfQuery.data?.groups),
+    [perfQuery.data?.groups],
+  );
+  const cheapestRatio = entries[0]?.ratio;
+  const fixedPrice =
+    model.original_fixed_price ??
+    (cheapestRatio && cheapestRatio > 0
+      ? model.fixed_price / cheapestRatio
+      : model.fixed_price);
   const tokenPrice = model.model_ratio * QUOTA_TO_USD;
 
   const hasGroups = entries.length > 0 && !model.is_tiered;
@@ -71,6 +87,7 @@ export function GroupPricingSection(props: {
           enableGroups={model.enable_groups}
           autoGroups={props.autoGroups}
           groupRatioMap={props.groupRatioMap}
+          modelName={model.model_name}
           className="border-border/60 border-b px-4 py-2"
         />
       )}
@@ -92,6 +109,11 @@ export function GroupPricingSection(props: {
                   ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
                   : t("MODELS.DETAIL.GROUP_PRICING")}
               </span>
+              {entries.length > 1 && (
+                <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-xs tabular-nums">
+                  {entries.length}
+                </span>
+              )}
               <Icon
                 name="chevron-down"
                 className={cn(
@@ -108,14 +130,16 @@ export function GroupPricingSection(props: {
           <div className="border-border/60 min-w-0 space-y-4 border-t p-4">
             {hasGrid ? (
               <GroupGrid
-                entries={entries}
+                entries={visibleEntries}
+                modelName={model.model_name}
                 gridPricing={model.grid_pricing!}
                 health={health}
                 providers={props.groupProviders}
               />
             ) : (
               <GroupTable
-                entries={entries}
+                entries={visibleEntries}
+                modelName={model.model_name}
                 health={health}
                 providers={props.groupProviders}
                 heads={
@@ -145,12 +169,24 @@ export function GroupPricingSection(props: {
                 }
               />
             )}
+            {hiddenCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs underline underline-offset-2"
+              >
+                <Icon name="chevron-down" className="size-3" />
+                +{hiddenCount}
+              </button>
+            )}
           </div>
         )}
       </div>
     </section>
   );
 }
+
+const MAX_INITIAL_LANES = 8;
 
 type GroupHealth = {
   ttftMs: number;
@@ -244,10 +280,21 @@ function HealthHeaders(props: { columns: typeof HEALTH_COLUMNS }) {
 }
 
 // The group name IS the X-Group header value for pinning a request to it.
-function GroupNameCell(props: { group: string; providers: GroupProviders }) {
+function GroupNameCell(props: {
+  group: string;
+  modelName: string;
+  ratio: number;
+  providers: GroupProviders;
+}) {
+  const label = groupDisplayLabel(props.group, props.modelName);
   return (
     <span className="group/gn inline-flex max-w-full min-w-0 items-center gap-1.5">
-      <span className="max-w-48 min-w-0 truncate">{props.group}</span>
+      <span className="max-w-48 min-w-0 truncate font-mono" title={props.group}>
+        {label}
+      </span>
+      <span className="bg-muted/60 text-muted-foreground shrink-0 rounded px-1 py-0.5 font-mono text-xs tabular-nums">
+        {formatRatio(props.ratio)}x
+      </span>
       <GroupDataPolicyBadges policy={props.providers[props.group]} />
       <span className="opacity-0 transition-opacity group-hover/gn:opacity-100 focus-within:opacity-100">
         <CopyButton text={props.group} iconSize="h-3 w-3" />
@@ -258,6 +305,7 @@ function GroupNameCell(props: { group: string; providers: GroupProviders }) {
 
 function GroupTable(props: {
   entries: GroupEntry[];
+  modelName: string;
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
 
@@ -293,7 +341,12 @@ function GroupTable(props: {
           {props.entries.map((ge) => (
             <tr key={ge.group} className={MINI_TABLE_BODY_ROW}>
               <td className="text-muted-foreground py-1.5">
-                <GroupNameCell group={ge.group} providers={props.providers} />
+                <GroupNameCell
+                  group={ge.group}
+                  modelName={props.modelName}
+                  ratio={ge.ratio}
+                  providers={props.providers}
+                />
               </td>
               {props.prices(ge.ratio).map((price, i) => (
                 <td
@@ -318,6 +371,7 @@ function GroupTable(props: {
 
 function GroupGrid(props: {
   entries: GroupEntry[];
+  modelName: string;
   gridPricing: GridPricingRow[];
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
@@ -328,13 +382,16 @@ function GroupGrid(props: {
       {props.entries.map((ge) => (
         <div key={ge.group}>
           <div className="mb-2 flex min-w-0 flex-wrap items-center gap-2">
-            <span className="text-foreground min-w-0 font-mono text-sm wrap-anywhere">
-              {ge.group}
+            <span
+              title={ge.group}
+              className="text-foreground min-w-0 font-mono text-sm wrap-anywhere"
+            >
+              {groupDisplayLabel(ge.group, props.modelName)}
             </span>
             <GroupDataPolicyBadges policy={props.providers[ge.group]} />
             <CopyButton text={ge.group} iconSize="h-3 w-3" />
-            <span className="text-muted-foreground font-mono text-xs">
-              {ge.ratio}x
+            <span className="bg-muted/60 text-muted-foreground rounded px-1 py-0.5 font-mono text-xs tabular-nums">
+              {formatRatio(ge.ratio)}x
             </span>
             <GroupHealthInline health={props.health.get(ge.group)} />
           </div>

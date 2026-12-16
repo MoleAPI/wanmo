@@ -21,9 +21,10 @@ import {
   toolsOnlyAtom,
 } from "@/store/models-store";
 import type { OutputModality } from "@/lib/api/model-modality";
+import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { buildModelColumns } from "./browse/model-columns";
 import { ModelListCard } from "./browse/model-list-card";
 import { ModelsEmpty } from "./browse/models-empty";
@@ -39,6 +40,99 @@ import { ModelsFilterSidebar } from "./filters/models-filter-sidebar";
 import { ModelsUrlSync } from "./models-url-sync";
 
 const modelsTableAtoms = createTableAtoms(DataTableId.MODELS);
+const INITIAL_CARD_COUNT = 16;
+
+function subscribeDesktopMq(cb: () => void) {
+  const mq = window.matchMedia("(min-width: 768px)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function isDesktopViewport() {
+  return window.matchMedia("(min-width: 768px)").matches;
+}
+
+function VirtualModelCardList(props: {
+  models: ReturnType<typeof useModelsFilter>["filtered"];
+  rankMap: ReturnType<typeof useModelsFilter>["rankMap"];
+  badgeSlot: boolean;
+  /** In auto mode this container is md:hidden; skip mounting hidden desktop cards after hydration. */
+  mobileOnly?: boolean;
+}) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [documentTop, setDocumentTop] = useState(0);
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktopMq,
+    isDesktopViewport,
+    () => false,
+  );
+  const hiddenOnDesktop = !!props.mobileOnly && isDesktop;
+
+  useLayoutEffect(() => {
+    if (hiddenOnDesktop) return;
+    const el = listRef.current;
+    if (!el) return;
+    setDocumentTop(el.getBoundingClientRect().top + window.scrollY);
+  }, [hiddenOnDesktop, props.models.length]);
+
+  const activeCount = hiddenOnDesktop ? 0 : props.models.length;
+  const virtualizer = useWindowVirtualizer({
+    count: activeCount,
+    estimateSize: () => 188,
+    overscan: 6,
+    scrollMargin: documentTop,
+  });
+  const items = virtualizer.getVirtualItems();
+
+  if (hiddenOnDesktop) return <div ref={listRef} />;
+
+  return (
+    <div ref={listRef}>
+      {items.length > 0 ? (
+        <div
+          className="relative w-full"
+          style={{ height: virtualizer.getTotalSize() }}
+        >
+          {items.map((item) => {
+            const model = props.models[item.index];
+            return (
+              <div
+                key={model.model_name}
+                data-index={item.index}
+                ref={virtualizer.measureElement}
+                className="pb-3"
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  transform: `translateY(${item.start - virtualizer.options.scrollMargin}px)`,
+                }}
+              >
+                <ModelListCard
+                  model={model}
+                  rank={props.rankMap.get(model.model_name)}
+                  badgeSlot={props.badgeSlot}
+                />
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {props.models.slice(0, INITIAL_CARD_COUNT).map((model) => (
+            <ModelListCard
+              key={model.model_name}
+              model={model}
+              rank={props.rankMap.get(model.model_name)}
+              badgeSlot={props.badgeSlot}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function ModelsPage() {
   const t = useTranslations();
@@ -71,22 +165,19 @@ export function ModelsPage() {
         offLabel: (pct) => t("MODELS.TABLE.OFF", { pct }),
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
+        fromRatioLabel: (ratio) => t("MODELS.PRICE.FROM_RATIO", { ratio }),
         badgeSlot: m.discountedCount > 0,
       }),
     [m.rankMap, m.discountedCount, t],
   );
 
-  const renderCardList = () => (
-    <div className="space-y-3">
-      {m.filtered.map((model) => (
-        <ModelListCard
-          key={model.model_name}
-          model={model}
-          rank={m.rankMap.get(model.model_name)}
-          badgeSlot={m.discountedCount > 0}
-        />
-      ))}
-    </div>
+  const renderCardList = (mobileOnly = false) => (
+    <VirtualModelCardList
+      models={m.filtered}
+      rankMap={m.rankMap}
+      badgeSlot={m.discountedCount > 0}
+      mobileOnly={mobileOnly}
+    />
   );
 
   // Image / video / audio get the visual cover grid; text stays table / list.
@@ -169,7 +260,7 @@ export function ModelsPage() {
             ) : (
               <>
                 <div className="hidden md:block">{renderTable()}</div>
-                <div className="md:hidden">{renderCardList()}</div>
+                <div className="md:hidden">{renderCardList(true)}</div>
               </>
             )}
           </div>

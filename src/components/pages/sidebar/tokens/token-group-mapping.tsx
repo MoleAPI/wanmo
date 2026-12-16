@@ -40,7 +40,7 @@ import type { GroupDataPolicy, UserGroup } from "@/lib/validation/data-policy";
 import { GroupDataPolicyBadges } from "@/components/elements/model/group-data-policy";
 import { CheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Control } from "react-hook-form";
 import type { TokenFormSchema, TokenPinEntry } from "@/lib/validation/token";
 import { Slider } from "@/components/ui/slider";
@@ -74,10 +74,22 @@ export function normalizeGroupMapping(raw: unknown): GroupMapping {
     const groups = Array.isArray(entry.groups)
       ? entry.groups.filter((g): g is string => typeof g === "string")
       : [];
+    const min =
+      typeof entry.min === "number"
+        ? entry.min
+        : typeof entry.min_ratio === "number"
+          ? entry.min_ratio
+          : undefined;
+    const max =
+      typeof entry.max === "number"
+        ? entry.max
+        : typeof entry.max_ratio === "number"
+          ? entry.max_ratio
+          : undefined;
     out[model] = {
       groups,
-      min: typeof entry.min === "number" ? entry.min : undefined,
-      max: typeof entry.max === "number" ? entry.max : undefined,
+      min,
+      max,
       auto: entry.auto === true ? true : undefined,
       order: entry.order === "custom" ? "custom" : undefined,
     };
@@ -156,9 +168,14 @@ function sortOptions(list: GroupOption[]) {
   );
 }
 
-function buildModelGroupOptions(
+/**
+ * Indexes the catalogue's groups by model once per groups/models load.
+ * Splitting this from ghost pins keeps slider drags O(1) instead of
+ * re-parsing 1,000+ groups on every pointer move.
+ */
+export function buildBaseModelGroupOptions(
   groups: Record<string, UserGroup>,
-  mapping: GroupMapping = {},
+  models: readonly Pick<PricingVendorModel, "model_name">[],
 ): Map<string, GroupOption[]> {
   const byModel = new Map<string, GroupOption[]>();
   for (const [group, info] of Object.entries(groups)) {
@@ -178,9 +195,27 @@ function buildModelGroupOptions(
     if (list) list.push(option);
     else byModel.set(key, [option]);
   }
-  // Re-add anything the key still pins that the catalogue no longer lists.
+  mergeHiddenPreviewLanes(
+    byModel,
+    new Set(models.map((m) => modelKey(m.model_name))),
+  );
+  for (const list of byModel.values()) sortOptions(list);
+  return byModel;
+}
+
+/**
+ * Overlay pinned groups that no longer exist in the live catalogue.
+ * Returns the base map directly when no ghost pins exist.
+ */
+export function withGhostModelGroupOptions(
+  base: Map<string, GroupOption[]>,
+  mapping: GroupMapping,
+): Map<string, GroupOption[]> {
+  let next: Map<string, GroupOption[]> | null = null;
   for (const [model, entry] of Object.entries(mapping)) {
-    const list = byModel.get(modelKey(model));
+    if (entry.groups.length === 0) continue;
+    const key = modelKey(model);
+    const list = base.get(key);
     const known = new Set((list ?? []).map((o) => o.group));
     const ghosts = entry.groups
       .filter((group) => !known.has(group))
@@ -192,11 +227,22 @@ function buildModelGroupOptions(
         missing: true,
       }));
     if (ghosts.length === 0) continue;
-    if (list) list.push(...ghosts);
-    else byModel.set(modelKey(model), ghosts);
+    if (!next) next = new Map(base);
+    const merged = list ? [...list, ...ghosts] : ghosts;
+    sortOptions(merged);
+    next.set(key, merged);
   }
-  for (const list of byModel.values()) sortOptions(list);
-  return byModel;
+  return next ?? base;
+}
+
+/** Deduplicated union count of pinned groups and online lanes inside the band. */
+export function effectiveLaneCount(
+  options: readonly GroupOption[],
+  entry: TokenPinEntry,
+): number {
+  const matched = new Set<string>(entry.groups);
+  for (const lane of lanesInBand(options, entry)) matched.add(lane.group);
+  return matched.size;
 }
 
 /**
@@ -297,24 +343,44 @@ function ModelGroupPanel(props: {
   const t = useTranslations();
   const [search, setSearch] = useState("");
   // Unfiltered: searching must not change what a lane costs.
-  const cheapestRatio = cheapestOptionRatio(props.options);
+  const cheapestRatio = useMemo(
+    () => cheapestOptionRatio(props.options),
+    [props.options],
+  );
   const query = search.trim().toLowerCase();
-  const options = query
-    ? props.options.filter(
-        (o) =>
-          o.provider.toLowerCase().includes(query) ||
-          o.group.toLowerCase().includes(query),
-      )
-    : props.options;
+  const options = useMemo(
+    () =>
+      query
+        ? props.options.filter(
+            (o) =>
+              o.provider.toLowerCase().includes(query) ||
+              o.group.toLowerCase().includes(query),
+          )
+        : props.options,
+    [props.options, query],
+  );
   const selected = props.entry.groups;
+  const selectedSet = useMemo(() => new Set(selected), [selected]);
   // Purely the stored flag. Deriving it from "nothing is configured" made the
   // toggle impossible to switch off: turning it off cleared the flag, the
   // derivation saw an empty entry and turned it straight back on.
   const isAuto = props.entry.auto === true;
   const band: RatioBand = { min: props.entry.min, max: props.entry.max };
   const hasBand = hasDiscountLimit(band);
+  const inBandSet = useMemo(
+    () =>
+      hasBand
+        ? new Set(
+            lanesInBand(props.options, {
+              min: props.entry.min,
+              max: props.entry.max,
+            }).map((o) => o.group),
+          )
+        : null,
+    [hasBand, props.options, props.entry.min, props.entry.max],
+  );
   const allShownSelected =
-    options.length > 0 && options.every((o) => selected.includes(o.group));
+    options.length > 0 && options.every((o) => selectedSet.has(o.group));
 
   function toggleGroup(group: string) {
     const next = selected.includes(group)
@@ -333,7 +399,7 @@ function ModelGroupPanel(props: {
   }
 
   return (
-    <div>
+    <div className="w-full min-w-0">
       <button
         type="button"
         onClick={props.onBack}
@@ -423,17 +489,21 @@ function ModelGroupPanel(props: {
                 option.ratio,
                 cheapestRatio,
               );
+              const isPinned = selectedSet.has(option.group);
+              const inBand = inBandSet ? inBandSet.has(option.group) : false;
+              const excludedByBand = hasBand && !isPinned && !inBand;
               return (
                 <CommandItem
                   key={option.group}
                   value={option.group}
                   onSelect={() => toggleGroup(option.group)}
                   className={cn(
-                    "[&>svg]:hidden",
-                    !option.online && "opacity-50",
+                    "min-w-0 [&>svg]:hidden",
+                    (!option.online || excludedByBand) && "opacity-50",
+                    inBand && !isAuto && "bg-(--mx-soft)/40",
                   )}
                 >
-                  <CheckBox checked={selected.includes(option.group)} />
+                  <CheckBox checked={isPinned} />
                   {/* Same taxonomy as the chat model drawer's UptimeDot:
                       destructive = nothing behind it is serving right now. */}
                   <span
@@ -450,16 +520,13 @@ function ModelGroupPanel(props: {
                       className="font-mono text-xs break-all"
                       title={offline ?? undefined}
                     >
-                      {groupDisplayLabel(
-                        option.group,
-                        props.model.replace(/:/g, "-"),
-                      )}
+                      {groupDisplayLabel(option.group, props.model)}
                     </span>
                     {!option.missing && (
                       <GroupDataPolicyBadges policy={option.policy} />
                     )}
                   </span>
-                  <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight">
+                  <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight whitespace-nowrap">
                     <span className="block">
                       {option.missing
                         ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
@@ -576,17 +643,19 @@ function DiscountRateLimit(props: {
             <span>{`${DISCOUNT_TRACK_MIN.toFixed(2)}x`}</span>
             <span>{`${trackMax.toFixed(2)}x`}</span>
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <label className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            <label className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] leading-tight">
               <Switch
                 checked={rangeMode}
                 onCheckedChange={(checked) =>
                   commit(toggleRangeMode(band, checked))
                 }
               />
-              {t("TOKEN.FORM.DISCOUNT.RANGE_MODE")}
+              <span className="min-w-0 break-words">
+                {t("TOKEN.FORM.DISCOUNT.RANGE_MODE")}
+              </span>
             </label>
-            <label className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+            <label className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] leading-tight">
               <Switch
                 checked={premium}
                 onCheckedChange={(checked) => {
@@ -594,7 +663,9 @@ function DiscountRateLimit(props: {
                   if (!checked) commit(clampToListPrice(band));
                 }}
               />
-              {t("TOKEN.FORM.DISCOUNT.PREMIUM")}
+              <span className="min-w-0 break-words">
+                {t("TOKEN.FORM.DISCOUNT.PREMIUM")}
+              </span>
             </label>
           </div>
           {status &&
@@ -681,7 +752,7 @@ function FailoverOrder(props: {
           title={offline ? t("TOKEN.FORM.ORDER_SKIPPED") : undefined}
         />
         <span className="min-w-0 flex-1 truncate font-mono text-xs">
-          {groupDisplayLabel(group, props.model.replace(/:/g, "-"))}
+          {groupDisplayLabel(group, props.model)}
         </span>
         <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
           {option?.missing
@@ -703,7 +774,7 @@ function FailoverOrder(props: {
 
   return (
     <div className={cn("border-t px-3 py-2", props.disabled && "opacity-50")}>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
+      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-medium">
           {t("TOKEN.FORM.ORDER_LABEL")}
         </span>
@@ -844,44 +915,62 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
   // away under the cursor while its providers are being changed.
   const [orderSnapshot, setOrderSnapshot] = useState<Set<string>>(new Set());
 
-  const modelGroups = buildModelGroupOptions(props.groups, props.mapping);
-  mergeHiddenPreviewLanes(
-    modelGroups,
-    new Set(props.models.map((m) => modelKey(m.model_name))),
+  const baseModelGroups = useMemo(
+    () => buildBaseModelGroupOptions(props.groups, props.models),
+    [props.groups, props.models],
+  );
+  const modelGroups = useMemo(
+    () => withGhostModelGroupOptions(baseModelGroups, props.mapping),
+    [baseModelGroups, props.mapping],
+  );
+  const modelByName = useMemo(
+    () => new Map(props.models.map((m) => [m.model_name, m])),
+    [props.models],
   );
   const query = search.trim().toLowerCase();
 
-  const overriddenModels = Object.entries(props.mapping)
-    .filter(([, entry]) => entryOverrides(entry))
-    .map(([model]) => model);
-
-  const overridableModels = props.models.filter((m) =>
-    modelGroups.has(modelKey(m.model_name)),
+  const overriddenModels = useMemo(
+    () =>
+      Object.entries(props.mapping)
+        .filter(([, entry]) => entryOverrides(entry))
+        .map(([model]) => model),
+    [props.mapping],
   );
-  const TAG_ORDER = ["Text", "Image", "Video"];
-  const tags = [...new Set(overridableModels.map((m) => m.tag))].sort(
-    (a, b) => {
+
+  const overridableModels = useMemo(
+    () => props.models.filter((m) => modelGroups.has(modelKey(m.model_name))),
+    [props.models, modelGroups],
+  );
+  const tags = useMemo(() => {
+    const TAG_ORDER = ["Text", "Image", "Video"];
+    return [...new Set(overridableModels.map((m) => m.tag))].sort((a, b) => {
       const ra = TAG_ORDER.indexOf(a);
       const rb = TAG_ORDER.indexOf(b);
       return (
         (ra === -1 ? TAG_ORDER.length : ra) -
           (rb === -1 ? TAG_ORDER.length : rb) || a.localeCompare(b)
       );
-    },
-  );
+    });
+  }, [overridableModels]);
 
   const activeTag = tags.includes(typeFilter) ? typeFilter : (tags[0] ?? null);
 
-  const visibleModels = overridableModels
-    .filter((m) =>
-      query ? m.model_name.toLowerCase().includes(query) : m.tag === activeTag,
-    )
-    .sort((a, b) => {
-      const aOv = orderSnapshot.has(a.model_name);
-      const bOv = orderSnapshot.has(b.model_name);
-      if (aOv !== bOv) return aOv ? -1 : 1;
-      return b.release_ts - a.release_ts;
-    });
+  const visibleModels = useMemo(
+    () =>
+      overridableModels
+        .filter((m) =>
+          query
+            ? m.model_name.toLowerCase().includes(query)
+            : m.tag === activeTag,
+        )
+        .sort((a, b) => {
+          const aOv = orderSnapshot.has(a.model_name);
+          const bOv = orderSnapshot.has(b.model_name);
+          if (aOv !== bOv) return aOv ? -1 : 1;
+          return b.release_ts - a.release_ts;
+        }),
+    [overridableModels, query, activeTag, orderSnapshot],
+  );
 
   const [scrollTop, setScrollTop] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -891,7 +980,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
     Math.ceil((scrollTop + LIST_VIEWPORT_PX) / MODEL_ROW_PX) + 10,
   );
   const windowedModels = visibleModels.slice(startIdx, endIdx);
-  const openRow = overridableModels.find((m) => m.model_name === openModel);
+  const openRow = openModel ? modelByName.get(openModel) : undefined;
 
   return (
     <FormField
@@ -925,9 +1014,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                       <OverridePreview
                         models={overriddenModels.map((name) => ({
                           name,
-                          vendor: props.models.find(
-                            (m) => m.model_name === name,
-                          )?.vendor,
+                          vendor: modelByName.get(name)?.vendor,
                         }))}
                       />
                       <Icon
@@ -939,8 +1026,10 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                 }
               />
               <PopoverContent
-                className="max-h-(--available-height) w-(--anchor-width) overflow-y-auto p-0"
-                align="start"
+                className="max-h-(--available-height) w-[min(calc(100vw-1.5rem),max(var(--anchor-width),21rem))] max-w-[calc(100vw-1.5rem)] overflow-x-hidden overflow-y-auto p-0"
+                align="center"
+                collisionPadding={12}
+                collisionAvoidance={{ align: "shift" }}
               >
                 {openRow ? (
                   <ModelGroupPanel
@@ -1023,7 +1112,10 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                           const cheapest = options.find((o) =>
                             entry.groups.includes(o.group),
                           );
-                          const bandCount = lanesInBand(options, entry).length;
+                          const matchedCount = effectiveLaneCount(
+                            options,
+                            entry,
+                          );
                           return (
                             <CommandItem
                               key={model.model_name}
@@ -1045,7 +1137,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                               )}
                               {overridden ? (
                                 <Badge className="ml-2 shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-[10px]">
-                                  {entry.groups.length + bandCount}
+                                  {matchedCount}
                                   {bandOn && " ~"}
                                   {!bandOn &&
                                     cheapest?.ratio != null &&

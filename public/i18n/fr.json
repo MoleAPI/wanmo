@@ -424,6 +424,7 @@
       "INPUT": "ENTRÉE",
       "OUTPUT": "SORTIE",
       "FROM": "à partir de",
+      "FROM_RATIO": "dès {ratio}x",
       "PER_MILLION": " · 1M jetons",
       "VARIES_TOOLTIP": "Les prix affichés reflètent le tarif le plus bas disponible. Le coût réel dépend du fournisseur qui traite votre requête.",
       "CUSTOM": "Facturation personnalisée",
