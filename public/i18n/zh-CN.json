@@ -598,6 +598,10 @@
       "BASIS_SCC": "标准合同条款",
       "UNKNOWN": "暂无该提供商的数据保护信息"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "仅限 {clients} 流式调用。Auto 模式会自动跳过其他请求；强行钉选会返回 403。",
+      "TOOLTIP": "仅限 {clients} 调用。Auto 模式会自动跳过其他请求；强行钉选会返回 403。"
+    },
     "MARKET": {
       "H1": "AI 模型库",
       "SR_SUMMARY": "一个 API Key 接入大语言、图像、视频与音频模型，每款模型一个实时透明公开价。",

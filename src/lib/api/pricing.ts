@@ -1,3 +1,7 @@
+import type {
+  GroupClientRestriction,
+  GroupClientRestrictions,
+} from "@/lib/validation/data-policy";
 import type { PricingCatalogDetail, PricingCatalogModel } from "@/openapi";
 import { formatRatio } from "@/lib/api/discount-rate";
 import { escapeRegex, vendorSlug } from "@/lib/utils/base";
@@ -583,6 +587,7 @@ export type GroupEntry = { group: string; ratio: number };
 
 export type PricingData = {
   usableGroup?: Record<string, string>;
+  groupClientRestrictions?: GroupClientRestrictions;
 };
 
 export type LaneTierLabel = "Official" | "Eco" | "Balanced" | "Stable";
@@ -607,21 +612,112 @@ const USABLE_GROUP_VIA_RE =
 const USABLE_GROUP_PLAIN_VIA_RE = /\bvia\s+([a-z0-9-]+)\s*$/i;
 const OFFICIAL_PREFIX_RE = /^(?:official-([a-z0-9]+)|(o\d+))$/i;
 
-export function parsePricingData(raw: unknown): PricingData {
-  if (!raw || typeof raw !== "object") return {};
-  const usableRaw = (raw as Record<string, unknown>).usable_group;
-  if (!usableRaw || typeof usableRaw !== "object" || Array.isArray(usableRaw)) {
-    return {};
-  }
-  const usableGroup: Record<string, string> = {};
-  for (const [key, val] of Object.entries(
-    usableRaw as Record<string, unknown>,
-  )) {
-    if (typeof val === "string" && val.trim().length > 0) {
-      usableGroup[key] = val.trim();
+const CLIENT_LABELS: Record<string, string> = {
+  claude_code: "Claude Code",
+  codex: "Codex",
+  codex_cli: "Codex CLI",
+  codex_ide: "Codex IDE",
+  gemini_cli: "Gemini CLI",
+};
+
+function formatUnknownClientId(id: string): string {
+  return id
+    .split(/[_-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+/**
+ * Formats preset client IDs into compact display names. When both `codex_cli`
+ * and `codex_ide` (or the combined `codex` preset) are allowed, they merge into
+ * a single `Codex` badge.
+ */
+export function formatClientRestrictionLabels(
+  allowedClients: readonly string[] | undefined,
+): string[] {
+  if (!allowedClients?.length) return [];
+  const normalized = [
+    ...new Set(
+      allowedClients
+        .map((c) => (typeof c === "string" ? c.trim().toLowerCase() : ""))
+        .filter(Boolean),
+    ),
+  ];
+  if (normalized.length === 0) return [];
+  const set = new Set(normalized);
+  const mergeCodex =
+    set.has("codex") || (set.has("codex_cli") && set.has("codex_ide"));
+  const labels: string[] = [];
+  const seen = new Set<string>();
+  const push = (label: string) => {
+    if (!seen.has(label)) {
+      seen.add(label);
+      labels.push(label);
     }
+  };
+  for (const id of normalized) {
+    if (mergeCodex && (id === "codex" || id === "codex_cli" || id === "codex_ide")) {
+      push("Codex");
+      continue;
+    }
+    push(CLIENT_LABELS[id] ?? formatUnknownClientId(id));
   }
-  return Object.keys(usableGroup).length > 0 ? { usableGroup } : {};
+  return labels;
+}
+
+export function normalizeGroupClientRestrictions(
+  raw: unknown,
+): GroupClientRestrictions {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out: GroupClientRestrictions = {};
+  for (const [group, entry] of Object.entries(raw as Record<string, unknown>)) {
+    if (!group || !entry || typeof entry !== "object" || Array.isArray(entry)) {
+      continue;
+    }
+    const obj = entry as Record<string, unknown>;
+    if (!Array.isArray(obj.allowed_clients)) continue;
+    const allowed = [
+      ...new Set(
+        obj.allowed_clients
+          .map((c) => (typeof c === "string" ? c.trim().toLowerCase() : ""))
+          .filter(Boolean),
+      ),
+    ];
+    if (allowed.length === 0) continue;
+    const normalized: GroupClientRestriction = { allowed_clients: allowed };
+    if (obj.require_stream === true) normalized.require_stream = true;
+    out[group] = normalized;
+  }
+  return out;
+}
+
+export function parsePricingData(raw: unknown): PricingData {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const record = raw as Record<string, unknown>;
+  const out: PricingData = {};
+
+  const usableRaw = record.usable_group;
+  if (usableRaw && typeof usableRaw === "object" && !Array.isArray(usableRaw)) {
+    const usableGroup: Record<string, string> = {};
+    for (const [key, val] of Object.entries(
+      usableRaw as Record<string, unknown>,
+    )) {
+      if (typeof val === "string" && val.trim().length > 0) {
+        usableGroup[key] = val.trim();
+      }
+    }
+    if (Object.keys(usableGroup).length > 0) out.usableGroup = usableGroup;
+  }
+
+  const restrictions = normalizeGroupClientRestrictions(
+    record.group_client_restrictions,
+  );
+  if (Object.keys(restrictions).length > 0) {
+    out.groupClientRestrictions = restrictions;
+  }
+
+  return out;
 }
 
 export function pickUsableGroup(
@@ -633,6 +729,19 @@ export function pickUsableGroup(
   for (const g of groups) {
     const desc = all[g];
     if (typeof desc === "string" && desc.length > 0) out[g] = desc;
+  }
+  return out;
+}
+
+export function pickGroupClientRestrictions(
+  all: GroupClientRestrictions | undefined,
+  groups: readonly string[],
+): GroupClientRestrictions {
+  if (!all) return {};
+  const out: GroupClientRestrictions = {};
+  for (const g of groups) {
+    const entry = all[g];
+    if (entry && entry.allowed_clients.length > 0) out[g] = entry;
   }
   return out;
 }

@@ -442,6 +442,9 @@ export function TokenDialog(props: TokenDialogProps) {
                     groups={userGroupsQuery.data ?? {}}
                     models={pricingQuery.data?.model_vendors ?? []}
                     prices={modelPrices}
+                    clientRestrictions={
+                      catalogQuery.data?.group_client_restrictions
+                    }
                   />
                   <p className="text-muted-foreground text-[11px]">
                     {t("TOKEN.FORM.GROUP_MAPPING_HINT")}

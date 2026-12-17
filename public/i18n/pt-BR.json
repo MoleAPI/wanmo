@@ -598,6 +598,10 @@
       "BASIS_SCC": "Cláusulas contratuais-padrão",
       "UNKNOWN": "Sem informações de proteção de dados para este provedor"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "Apenas para {clients} com streaming. O modo Auto ignora esta rota para outras requisições; fixá-la retorna 403.",
+      "TOOLTIP": "Apenas para {clients}. O modo Auto ignora esta rota para outras requisições; fixá-la retorna 403."
+    },
     "MARKET": {
       "H1": "Biblioteca de modelos de IA",
       "SR_SUMMARY": "Uma chave de API para modelos LLM, de imagem, vídeo e áudio, com um preço ao vivo por modelo.",

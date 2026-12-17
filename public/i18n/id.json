@@ -598,6 +598,10 @@
       "BASIS_SCC": "Klausul kontrak standar",
       "UNKNOWN": "Tidak ada informasi perlindungan data untuk penyedia ini"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "Khusus {clients} dengan streaming. Mode Auto melewati jalur ini untuk permintaan lain; menyematkannya mengembalikan 403.",
+      "TOOLTIP": "Khusus {clients}. Mode Auto melewati jalur ini untuk permintaan lain; menyematkannya mengembalikan 403."
+    },
     "MARKET": {
       "H1": "Perpustakaan Model AI",
       "SR_SUMMARY": "Satu kunci API untuk model LLM, gambar, video, dan audio, dengan satu harga langsung per model.",

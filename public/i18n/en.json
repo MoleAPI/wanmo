@@ -598,6 +598,10 @@
       "BASIS_SCC": "Standard contractual clauses",
       "UNKNOWN": "No data protection information for this provider"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "{clients} only (streaming required). Auto skips this lane for other requests; pinning it returns 403.",
+      "TOOLTIP": "{clients} only. Auto skips this lane for other requests; pinning it returns 403."
+    },
     "MARKET": {
       "H1": "AI Model Library",
       "SR_SUMMARY": "One API key for LLM, image, video and audio models, with one live price per model.",

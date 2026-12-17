@@ -598,6 +598,10 @@
       "BASIS_SCC": "Điều khoản hợp đồng tiêu chuẩn",
       "UNKNOWN": "Không có thông tin bảo vệ dữ liệu cho nhà cung cấp này"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "Chỉ hỗ trợ {clients} ở chế độ streaming. Auto tự bỏ qua tuyến này với yêu cầu khác; ghim thủ công sẽ trả về 403.",
+      "TOOLTIP": "Chỉ hỗ trợ {clients}. Auto tự bỏ qua tuyến này với yêu cầu khác; ghim thủ công sẽ trả về 403."
+    },
     "MARKET": {
       "H1": "Thư viện mô hình AI",
       "SR_SUMMARY": "Một khóa API cho các mô hình LLM, hình ảnh, video và âm thanh, với một mức giá trực tiếp cho mỗi mô hình.",
