@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "儲存檔案後，在終端機執行 opencode models。你列出的每個 id 都應該出現，並以你的 provider 鍵作為前綴。",
       "STEP_4_TITLE": "選擇模型",
       "STEP_4_DESC": "開啟模型選擇器並切換到新模型。轉接器會處理串流與工具呼叫。",
-      "GOTCHA_1": "OpenCode 對相容 OpenAI 的 provider 並沒有即時模型探索功能。你想使用的每個模型，都必須以正確的 id 寫入 \"models\" 區塊。",
+      "STEP_5_TITLE": "選用：自動載入模型清單",
+      "STEP_5_DESC": "OpenCode 2.5.1 以上版本（來自 GitHub Releases，npm 上仍是 1.x）可以自行載入完整的 {appName} 模型清單，包括上下文長度、工具支援和價格，並保持更新。啟動 OpenCode 時設定 OPENCODE_FLAGS=litellm，並將 LITELLM_API_KEY 設為你的 {appName} 金鑰，然後在 opencode.json 中以此提供者取代上面的設定區塊。基礎 URL 必須以 /v1 結尾。",
+      "GOTCHA_1": "OpenAI 相容提供者不支援即時模型偵測。所需的每個模型都必須以準確的 ID 列在 \"models\" 區塊中。如需自動清單，請使用最後一步的 LiteLLM 提供者。",
       "GOTCHA_3": "請使用 {appName} 目錄中正確的模型 id。移除複製貼上時附帶的 provider 前綴，若 id 帶有 :free 後綴則保留。",
       "GOTCHA_4": "自訂 provider 鍵若缺少 \"models\" 區塊，載入的模型數會是零，該 provider 會完全從選擇器中消失。",
       "FORMAT_TITLE": "兩種設定格式",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "目前無法使用，恢復前會被略過",
       "GROUP_SELECT_ALL": "全選",
       "GROUP_SELECT_NONE": "取消全選",
+      "GROUP_PICK_HINT": "可以勾選任意多個供應商。其中一個離線時，下一個會自動接手。",
       "REASONING": "預設推理強度",
       "REASONING_DESC": "請求本身未設定推理強度時使用。強度越高，思考越久，消耗的 token 越多。",
       "REASONING_OFF": "關閉（模型預設）",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "自動：按原樣傳送請求。開啟：為提示開頭加上快取標記，部分供應商需要此標記才會快取，重複的上下文因此更便宜。關閉：每個請求都從頭開始，不會快取任何內容，所有輸入 token 都按全價計費。",
       "PROMPT_CACHE_AUTO": "自動",
       "PROMPT_CACHE_ON": "開啟",
-      "PROMPT_CACHE_OFF": "關閉"
+      "PROMPT_CACHE_OFF": "關閉",
+      "GROUP_BLOCK": "在此模型中封鎖",
+      "GROUP_UNBLOCK": "取消封鎖",
+      "GROUP_BLOCKED_COUNT": "已封鎖 {count}",
+      "GROUP_BLOCKED_HINT": "用減號按鈕封鎖某個供應商。即使在自動模式下，此模型也絕不會使用它。"
     },
     "ENUM": {
       "ENABLED": "已啟用",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "切換到我的順序後，可以把所選線路拖曳成任意順序。請求會先嘗試最上面的線路，只有失敗時才往下，因此你可以優先使用信任的供應商而不是更便宜的。依價格排序可把清單恢復為最便宜優先。無法使用的線路會保留位置，恢復前會被略過。",
       "P_ORDER_3": "設定了價格區間時，區間加入但你沒有勾選的線路會排在你的清單之後，最便宜的優先。之後進入區間的供應商也會排到那裡。",
       "ALT_ORDER_CUSTOM": "容錯移轉順序設為我的順序，所選線路顯示在帶編號與拖曳把手的清單中",
-      "ALT_ORDER_PRICE": "容錯移轉順序為最便宜優先，所選線路依費率排列"
+      "ALT_ORDER_PRICE": "容錯移轉順序為最便宜優先，所選線路依費率排列",
+      "H_BLOCKING": "封鎖供應商",
+      "P_BLOCKING_1": "每個供應商列的右側都有一個減號按鈕。點擊即可為該模型封鎖這個供應商。按鈕會變紅，該列以刪除線樣式保留在清單中，標題列會統計並列出所有已封鎖的供應商。這樣你一眼就能看到排除了哪些，並可一鍵取消封鎖。",
+      "P_BLOCKING_2": "被封鎖的供應商絕不會在這個金鑰上用於該模型。這適用於固定的供應商、價格區間、自動模式和最便宜優先的鏈路，也適用於請求容錯移轉到其他供應商時。固定與封鎖互斥，因此勾選一個已封鎖的供應商會取消封鎖。可用於會拒絕你所傳送內容的供應商，以免誤將它們重新啟用。"
     },
     "PLATFORM_API": {
       "META": {

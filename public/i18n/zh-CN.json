@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "保存文件，然后在终端运行 opencode models。你列出的每个 id 都应显示出来，并带上你的 provider 键作为前缀。",
       "STEP_4_TITLE": "选择模型",
       "STEP_4_DESC": "打开模型选择器并切换到新模型。适配器会处理流式输出和工具调用。",
-      "GOTCHA_1": "OpenCode 对 OpenAI 兼容的 provider 没有实时模型发现功能。你想使用的每个模型，都必须以准确的 id 写进 \"models\" 配置块。",
+      "STEP_5_TITLE": "可选：自动加载模型列表",
+      "STEP_5_DESC": "OpenCode 2.5.1 及以上版本（来自 GitHub Releases，npm 上仍是 1.x）可以自行加载完整的 {appName} 模型列表，包括上下文长度、工具支持和价格，并保持更新。启动 OpenCode 时设置 OPENCODE_FLAGS=litellm，并将 LITELLM_API_KEY 设为你的 {appName} 密钥，然后在 opencode.json 中用此提供商代替上面的配置块。基础 URL 必须以 /v1 结尾。",
+      "GOTCHA_1": "OpenAI 兼容提供商不支持实时模型发现。所需的每个模型都必须以准确的 ID 列在 \"models\" 块中。如需自动列表，请使用最后一步的 LiteLLM 提供商。",
       "GOTCHA_3": "请使用 {appName} 目录中准确的模型 id。删除复制粘贴时带上的 provider 前缀，若 id 带有 :free 后缀则保留。",
       "GOTCHA_4": "自定义 provider 键若缺少 \"models\" 配置块，就会加载到零个模型，该 provider 会从选择器中彻底消失。",
       "FORMAT_TITLE": "两种配置格式",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "当前不可用，恢复前会被跳过",
       "GROUP_SELECT_ALL": "全选",
       "GROUP_SELECT_NONE": "取消全选",
+      "GROUP_PICK_HINT": "可多选线路，故障时自动切换。",
       "REASONING": "默认推理强度",
       "REASONING_DESC": "请求本身未设置推理强度时使用。强度越高，思考越久，消耗的 token 越多。",
       "REASONING_OFF": "关闭（模型默认）",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "自动：按原样发送请求。开启：为提示开头添加缓存标记，部分提供商需要该标记才会缓存，重复的上下文因此更便宜。关闭：每个请求都从头开始，不会缓存任何内容，所有输入 token 都按全价计费。",
       "PROMPT_CACHE_AUTO": "自动",
       "PROMPT_CACHE_ON": "开启",
-      "PROMPT_CACHE_OFF": "关闭"
+      "PROMPT_CACHE_OFF": "关闭",
+      "GROUP_BLOCK": "屏蔽此线路",
+      "GROUP_UNBLOCK": "取消屏蔽",
+      "GROUP_BLOCKED_COUNT": "已屏蔽 {count}",
+      "GROUP_BLOCKED_HINT": "点减号屏蔽线路，自动模式也不会路由到它。"
     },
     "ENUM": {
       "ENABLED": "已启用",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "切换到我的顺序后，可以把所选线路拖成任意顺序。请求会先尝试最上面的线路，只有失败时才往下，因此你可以优先使用信任的提供商而不是更便宜的。按价格排序可把列表恢复为最便宜优先。不可用的线路会保留位置，恢复前会被跳过。",
       "P_ORDER_3": "设置了价格区间时，区间加入但你没有勾选的线路会排在你的列表之后，最便宜的优先。之后进入区间的提供商也会排到那里。",
       "ALT_ORDER_CUSTOM": "故障转移顺序设为我的顺序，所选线路显示在带编号和拖动手柄的列表中",
-      "ALT_ORDER_PRICE": "故障转移顺序为最便宜优先，所选线路按费率排列"
+      "ALT_ORDER_PRICE": "故障转移顺序为最便宜优先，所选线路按费率排列",
+      "H_BLOCKING": "屏蔽指定线路",
+      "P_BLOCKING_1": "每条线路右侧都有一个减号按钮。点击后按钮变红、该行以删除线保留，并在顶部列出所有已屏蔽线路，随时可一键恢复。",
+      "P_BLOCKING_2": "被屏蔽的线路不会在此密钥下用于该模型，对钉选线路、折扣上限、自动路由和故障转移均生效。钉选与屏蔽互斥，勾选已屏蔽线路会自动取消屏蔽。"
     },
     "PLATFORM_API": {
       "META": {

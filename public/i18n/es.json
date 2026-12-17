@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Guarda el archivo y ejecuta opencode models en una terminal. Cada id que hayas indicado debe aparecer con tu clave de proveedor como prefijo.",
       "STEP_4_TITLE": "Elegir un modelo",
       "STEP_4_DESC": "Abre el selector de modelos y cambia a tu nuevo modelo. El adaptador se encarga del streaming y de las llamadas a herramientas.",
-      "GOTCHA_1": "OpenCode no tiene descubrimiento dinámico de modelos para proveedores compatibles con OpenAI. Todo modelo que quieras usar debe estar en el bloque \"models\" con su id exacto.",
+      "STEP_5_TITLE": "Opcional: cargar la lista de modelos automáticamente",
+      "STEP_5_DESC": "OpenCode 2.5.1 o posterior (desde las releases de GitHub, npm todavía distribuye la 1.x) carga por sí mismo toda la lista de modelos de {appName}, con contexto, herramientas y precios, y la mantiene al día. Inicia OpenCode con OPENCODE_FLAGS=litellm y LITELLM_API_KEY con tu clave de {appName}, y pon este proveedor en opencode.json en lugar del bloque anterior. La URL base debe terminar en /v1.",
+      "GOTCHA_1": "El proveedor compatible con OpenAI no detecta modelos en vivo. Cada modelo que quieras debe figurar en el bloque \"models\" con su id exacto. Para una lista automática, usa el proveedor LiteLLM del último paso.",
       "GOTCHA_3": "Usa los ids exactos del catálogo de {appName}. Quita cualquier prefijo de proveedor que haya añadido un copiar y pegar, y conserva el sufijo :free cuando el id lo tenga.",
       "GOTCHA_4": "Una clave de proveedor personalizada sin bloque \"models\" carga cero modelos, así que el proveedor desaparece por completo del selector.",
       "FORMAT_TITLE": "Dos formatos de configuración",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Caída ahora mismo, se omite hasta que vuelva",
       "GROUP_SELECT_ALL": "Seleccionar todo",
       "GROUP_SELECT_NONE": "No seleccionar ninguno",
+      "GROUP_PICK_HINT": "Marca todos los proveedores que quieras. Si uno se cae, el siguiente toma el relevo.",
       "REASONING": "Razonamiento predeterminado",
       "REASONING_DESC": "Se usa cuando una solicitud no fija su propio nivel de razonamiento. Los niveles altos piensan más y consumen más tokens.",
       "REASONING_OFF": "Desactivado (predeterminado del modelo)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Auto envía las solicitudes tal cual. Activado marca el inicio del prompt para la caché, algo que algunos proveedores necesitan antes de guardar nada; así el contexto repetido cuesta menos. Desactivado hace que cada solicitud empiece de cero, por lo que nada se guarda en caché y cada token de entrada se cobra a precio completo.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Activado",
-      "PROMPT_CACHE_OFF": "Desactivado"
+      "PROMPT_CACHE_OFF": "Desactivado",
+      "GROUP_BLOCK": "Bloquear para este modelo",
+      "GROUP_UNBLOCK": "Desbloquear",
+      "GROUP_BLOCKED_COUNT": "Bloqueados {count}",
+      "GROUP_BLOCKED_HINT": "Usa el botón de menos para bloquear un proveedor. Nunca se usa para este modelo, ni siquiera en automático."
     },
     "ENUM": {
       "ENABLED": "Activada",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Cambia a Mi orden para arrastrar las rutas elegidas en cualquier secuencia. Las solicitudes prueban primero la ruta de arriba y solo bajan cuando falla, así puedes preferir un proveedor de confianza frente a uno más barato. Ordenar por precio devuelve la lista al orden más barato primero. Una ruta caída conserva su lugar y se omite hasta que vuelve.",
       "P_ORDER_3": "Con un rango de precios definido, las rutas que añade el rango y que no elegiste van después de tu lista, la más barata primero. Un proveedor que entre en el rango más tarde también va ahí.",
       "ALT_ORDER_CUSTOM": "Orden de respaldo en Mi orden, con las rutas elegidas en una lista numerada y asas para arrastrar",
-      "ALT_ORDER_PRICE": "Orden de respaldo en Más barato primero, con las rutas elegidas ordenadas por tarifa"
+      "ALT_ORDER_PRICE": "Orden de respaldo en Más barato primero, con las rutas elegidas ordenadas por tarifa",
+      "H_BLOCKING": "Bloquear un proveedor",
+      "P_BLOCKING_1": "Cada fila de proveedor tiene un botón de menos a la derecha. Púlsalo para bloquear ese proveedor en el modelo. El botón se vuelve rojo, la fila sigue en la lista tachada y la cabecera cuenta y muestra todos los proveedores bloqueados, así ves de un vistazo qué excluiste y lo desbloqueas con un clic.",
+      "P_BLOCKING_2": "Un proveedor bloqueado nunca se usa para ese modelo con esa clave. Vale para proveedores fijados, para un rango de precios, en Automático y en la cadena del más barato primero, y también cuando una solicitud pasa a otro proveedor. Fijar y bloquear se excluyen, así que marcar un proveedor bloqueado lo desbloquea. Úsalo con proveedores que rechazan el contenido que envías, para no volver a activarlos por error."
     },
     "PLATFORM_API": {
       "META": {

@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Zapisz plik i uruchom opencode models w terminalu. Każdy wypisany identyfikator powinien się pojawić z przedrostkiem twojego klucza dostawcy.",
       "STEP_4_TITLE": "Wybierz model",
       "STEP_4_DESC": "Otwórz listę modeli i przełącz się na nowy model. Adapter obsługuje strumieniowanie i wywoływanie narzędzi.",
-      "GOTCHA_1": "OpenCode nie ma dynamicznego wykrywania modeli dla dostawców zgodnych z OpenAI. Każdy potrzebny model musi znaleźć się w bloku \"models\" z dokładnym identyfikatorem.",
+      "STEP_5_TITLE": "Opcjonalnie: automatyczne ładowanie listy modeli",
+      "STEP_5_DESC": "OpenCode 2.5.1 lub nowszy (z wydań na GitHubie, npm nadal udostępnia 1.x) sam wczytuje całą listę modeli {appName}, z kontekstem, narzędziami i cenami, i na bieżąco ją aktualizuje. Uruchom OpenCode z OPENCODE_FLAGS=litellm oraz LITELLM_API_KEY ustawionym na Twój klucz {appName} i wpisz ten dostawcę do opencode.json zamiast bloku powyżej. Bazowy URL musi kończyć się na /v1.",
+      "GOTCHA_1": "Dostawca zgodny z OpenAI nie wykrywa modeli na żywo. Każdy potrzebny model musi być wpisany w bloku \"models\" z dokładnym id. Aby mieć listę automatyczną, użyj dostawcy LiteLLM z ostatniego kroku.",
       "GOTCHA_3": "Używaj dokładnych identyfikatorów z katalogu {appName}. Usuń przedrostek dostawcy dodany przez kopiowanie i zachowaj końcówkę :free tam, gdzie identyfikator ją ma.",
       "GOTCHA_4": "Własny klucz dostawcy bez bloku \"models\" wczytuje zero modeli, więc dostawca znika z listy wyboru całkowicie.",
       "FORMAT_TITLE": "Dwa formaty konfiguracji",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Teraz niedostępna, pomijana do czasu powrotu",
       "GROUP_SELECT_ALL": "Zaznacz wszystko",
       "GROUP_SELECT_NONE": "Odznacz wszystko",
+      "GROUP_PICK_HINT": "Zaznacz dowolnie wielu dostawców. Gdy jeden przestanie działać, przejmie go następny.",
       "REASONING": "Domyślne rozumowanie",
       "REASONING_DESC": "Używane, gdy zapytanie samo nie ustawia poziomu rozumowania. Wyższe poziomy myślą dłużej i zużywają więcej tokenów.",
       "REASONING_OFF": "Wyłączone (domyślne modelu)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Auto wysyła żądania bez zmian. Włączone oznacza początek promptu do buforowania, którego niektórzy dostawcy wymagają, zanim cokolwiek zapiszą; powtarzany kontekst kosztuje wtedy mniej. Wyłączone sprawia, że każde żądanie zaczyna się od nowa, więc nic nie jest buforowane, a każdy token wejściowy jest rozliczany po pełnej cenie.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Włączone",
-      "PROMPT_CACHE_OFF": "Wyłączone"
+      "PROMPT_CACHE_OFF": "Wyłączone",
+      "GROUP_BLOCK": "Zablokuj dla tego modelu",
+      "GROUP_UNBLOCK": "Odblokuj",
+      "GROUP_BLOCKED_COUNT": "Zablokowane {count}",
+      "GROUP_BLOCKED_HINT": "Przycisk minus blokuje dostawcę. Nie jest on nigdy używany dla tego modelu, nawet w trybie automatycznym."
     },
     "ENUM": {
       "ENABLED": "Włączony",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Przełącz na Moja kolejność, aby przeciągnąć wybrane ścieżki w dowolnej kolejności. Żądania najpierw próbują górnej ścieżki i schodzą niżej tylko wtedy, gdy zawiedzie, więc możesz przedkładać zaufanego dostawcę nad tańszego. Sortuj według ceny przywraca kolejność od najtańszej. Niedostępna ścieżka zachowuje swoje miejsce i jest pomijana do czasu powrotu.",
       "P_ORDER_3": "Gdy ustawiony jest zakres cen, ścieżki dodane przez zakres, których nie wybrałeś, idą po Twojej liście, najtańsza najpierw. Dostawca, który później wejdzie w zakres, też tam trafia.",
       "ALT_ORDER_CUSTOM": "Kolejność awaryjna ustawiona na Moja kolejność, z wybranymi ścieżkami na numerowanej liście i uchwytami do przeciągania",
-      "ALT_ORDER_PRICE": "Kolejność awaryjna na Najtańsze najpierw, z wybranymi ścieżkami posortowanymi według stawki"
+      "ALT_ORDER_PRICE": "Kolejność awaryjna na Najtańsze najpierw, z wybranymi ścieżkami posortowanymi według stawki",
+      "H_BLOCKING": "Blokowanie dostawcy",
+      "P_BLOCKING_1": "Każdy wiersz dostawcy ma po prawej przycisk minus. Naciśnij go, aby zablokować tego dostawcę dla modelu. Przycisk zmienia kolor na czerwony, wiersz zostaje na liście przekreślony, a nagłówek liczy i pokazuje wszystkich zablokowanych dostawców. Od razu widzisz, co wykluczyłeś, i odblokowujesz to jednym kliknięciem.",
+      "P_BLOCKING_2": "Zablokowany dostawca nigdy nie jest używany dla tego modelu na tym kluczu. Dotyczy to przypiętych dostawców, zakresu cen, trybu Automatycznie i kolejki od najtańszego, a także przełączenia żądania na innego dostawcę. Przypięcie i blokada wykluczają się, więc zaznaczenie zablokowanego dostawcy go odblokowuje. Przydaje się przy dostawcach, którzy odrzucają wysyłane przez ciebie treści, żeby przez pomyłkę ich nie włączyć."
     },
     "PLATFORM_API": {
       "META": {

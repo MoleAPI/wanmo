@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Salva il file ed esegui opencode models in un terminale. Ogni id elencato deve comparire, preceduto dalla tua chiave provider.",
       "STEP_4_TITLE": "Scegliere un modello",
       "STEP_4_DESC": "Apri il selettore dei modelli e passa al nuovo modello. L'adattatore gestisce lo streaming e le chiamate agli strumenti.",
-      "GOTCHA_1": "OpenCode non dispone di rilevamento dinamico dei modelli per i provider compatibili con OpenAI. Ogni modello desiderato va indicato nel blocco \"models\" con l'id esatto.",
+      "STEP_5_TITLE": "Facoltativo: caricare l’elenco dei modelli automaticamente",
+      "STEP_5_DESC": "OpenCode 2.5.1 o successivo (dalle release GitHub, npm distribuisce ancora la 1.x) carica da solo l’intero elenco dei modelli {appName}, con contesto, strumenti e prezzi, e lo tiene aggiornato. Avvia OpenCode con OPENCODE_FLAGS=litellm e LITELLM_API_KEY impostata sulla tua chiave {appName}, e inserisci questo provider in opencode.json al posto del blocco sopra. L’URL di base deve terminare con /v1.",
+      "GOTCHA_1": "Il provider compatibile con OpenAI non rileva i modelli in tempo reale. Ogni modello desiderato va elencato nel blocco \"models\" con l’id esatto. Per un elenco automatico usa il provider LiteLLM dell’ultimo passaggio.",
       "GOTCHA_3": "Usa gli id esatti del catalogo {appName}. Rimuovi eventuali prefissi provider aggiunti da un copia e incolla e mantieni il suffisso :free dove l'id lo prevede.",
       "GOTCHA_4": "Una chiave provider personalizzata senza blocco \"models\" carica zero modelli, quindi il provider sparisce del tutto dal selettore.",
       "FORMAT_TITLE": "Due formati di configurazione",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Non disponibile al momento, saltata finché non torna",
       "GROUP_SELECT_ALL": "Seleziona tutto",
       "GROUP_SELECT_NONE": "Deseleziona tutto",
+      "GROUP_PICK_HINT": "Seleziona tutti i fornitori che vuoi. Se uno non è disponibile, subentra il successivo.",
       "REASONING": "Ragionamento predefinito",
       "REASONING_DESC": "Usato quando una richiesta non imposta da sola un livello di ragionamento. I livelli più alti ragionano più a lungo e usano più token.",
       "REASONING_OFF": "Disattivato (predefinito del modello)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Auto invia le richieste così come sono. Attivo segna l'inizio del prompt per la cache, di cui alcuni provider hanno bisogno prima di memorizzare qualcosa; il contesto ripetuto costa così meno. Disattivo fa ripartire da zero ogni richiesta, quindi nulla viene memorizzato e ogni token di input è addebitato a prezzo pieno.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Attivo",
-      "PROMPT_CACHE_OFF": "Disattivo"
+      "PROMPT_CACHE_OFF": "Disattivo",
+      "GROUP_BLOCK": "Blocca per questo modello",
+      "GROUP_UNBLOCK": "Sblocca",
+      "GROUP_BLOCKED_COUNT": "Bloccati {count}",
+      "GROUP_BLOCKED_HINT": "Usa il pulsante meno per bloccare un provider. Non viene mai usato per questo modello, nemmeno in automatico."
     },
     "ENUM": {
       "ENABLED": "Abilitata",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Passa a Il mio ordine per trascinare le corsie scelte in qualsiasi sequenza. Le richieste provano prima la corsia in alto e scendono solo se fallisce, così puoi preferire un fornitore di cui ti fidi a uno più economico. Ordina per prezzo riporta l'elenco all'ordine dal più economico. Una corsia non disponibile mantiene il suo posto e viene saltata finché non torna.",
       "P_ORDER_3": "Con una fascia di prezzo impostata, le corsie aggiunte dalla fascia che non hai scelto seguono il tuo elenco, prima la più economica. Anche un fornitore che entra nella fascia più tardi finisce lì.",
       "ALT_ORDER_CUSTOM": "Ordine di riserva su Il mio ordine, con le corsie scelte in un elenco numerato e maniglie di trascinamento",
-      "ALT_ORDER_PRICE": "Ordine di riserva su Prima il più economico, con le corsie scelte ordinate per tariffa"
+      "ALT_ORDER_PRICE": "Ordine di riserva su Prima il più economico, con le corsie scelte ordinate per tariffa",
+      "H_BLOCKING": "Bloccare un provider",
+      "P_BLOCKING_1": "Ogni riga di provider ha un pulsante meno a destra. Premilo per bloccare quel provider per il modello. Il pulsante diventa rosso, la riga resta nell’elenco barrata e l’intestazione conta e mostra tutti i provider bloccati, così vedi subito cosa hai escluso e lo sblocchi con un clic.",
+      "P_BLOCKING_2": "Un provider bloccato non viene mai usato per quel modello con quella chiave. Vale per i provider fissati, per una fascia di prezzo, in Automatico e nella catena dal più economico, e anche quando una richiesta passa a un altro provider. Fissare e bloccare si escludono, quindi spuntare un provider bloccato lo sblocca. Usalo per i provider che rifiutano il tipo di contenuto che invii, così non li riattivi per sbaglio."
     },
     "PLATFORM_API": {
       "META": {

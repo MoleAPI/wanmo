@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Simpan berkas lalu jalankan opencode models di terminal. Setiap id yang Anda daftarkan harus muncul dengan awalan kunci penyedia Anda.",
       "STEP_4_TITLE": "Pilih model",
       "STEP_4_DESC": "Buka pemilih model lalu beralih ke model baru Anda. Adapter menangani streaming dan pemanggilan alat.",
-      "GOTCHA_1": "OpenCode tidak memiliki penemuan model langsung untuk penyedia yang kompatibel dengan OpenAI. Setiap model yang Anda inginkan harus dicantumkan di blok \"models\" dengan id persis.",
+      "STEP_5_TITLE": "Opsional: muat daftar model secara otomatis",
+      "STEP_5_DESC": "OpenCode 2.5.1 atau lebih baru (dari rilis GitHub, npm masih membagikan 1.x) memuat sendiri seluruh daftar model {appName}, lengkap dengan konteks, tools, dan harga, serta selalu memperbaruinya. Jalankan OpenCode dengan OPENCODE_FLAGS=litellm dan LITELLM_API_KEY berisi kunci {appName} kamu, lalu masukkan provider ini ke opencode.json sebagai ganti blok di atas. Base URL harus diakhiri /v1.",
+      "GOTCHA_1": "Provider yang kompatibel dengan OpenAI tidak punya deteksi model langsung. Setiap model yang kamu inginkan harus dicantumkan di blok \"models\" dengan id yang persis. Untuk daftar otomatis, pakai provider LiteLLM dari langkah terakhir.",
       "GOTCHA_3": "Gunakan id model yang persis dari katalog {appName}. Hapus awalan penyedia yang ikut tersalin, dan pertahankan akhiran :free bila id memilikinya.",
       "GOTCHA_4": "Kunci penyedia khusus tanpa blok \"models\" memuat nol model, sehingga penyedia hilang sepenuhnya dari pemilih.",
       "FORMAT_TITLE": "Dua format konfigurasi",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Sedang tidak aktif, dilewati sampai kembali",
       "GROUP_SELECT_ALL": "Pilih semua",
       "GROUP_SELECT_NONE": "Batalkan semua",
+      "GROUP_PICK_HINT": "Centang penyedia sebanyak yang Anda mau. Jika satu mati, yang berikutnya mengambil alih.",
       "REASONING": "Penalaran bawaan",
       "REASONING_DESC": "Dipakai saat permintaan tidak menetapkan tingkat penalarannya sendiri. Tingkat lebih tinggi berpikir lebih lama dan memakai lebih banyak token.",
       "REASONING_OFF": "Mati (bawaan model)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Otomatis mengirim permintaan apa adanya. Aktif menandai awal prompt untuk cache, yang dibutuhkan sebagian penyedia sebelum menyimpan apa pun; konteks yang berulang jadi lebih murah. Nonaktif membuat setiap permintaan mulai dari awal, sehingga tidak ada yang disimpan di cache dan setiap token input ditagih harga penuh.",
       "PROMPT_CACHE_AUTO": "Otomatis",
       "PROMPT_CACHE_ON": "Aktif",
-      "PROMPT_CACHE_OFF": "Nonaktif"
+      "PROMPT_CACHE_OFF": "Nonaktif",
+      "GROUP_BLOCK": "Blokir untuk model ini",
+      "GROUP_UNBLOCK": "Buka blokir",
+      "GROUP_BLOCKED_COUNT": "Diblokir {count}",
+      "GROUP_BLOCKED_HINT": "Gunakan tombol minus untuk memblokir penyedia. Penyedia itu tidak pernah dipakai untuk model ini, bahkan pada mode otomatis."
     },
     "ENUM": {
       "ENABLED": "Aktif",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Beralih ke Urutan saya untuk menyeret jalur yang dipilih ke urutan apa pun. Permintaan mencoba jalur teratas lebih dulu dan baru turun jika jalur itu gagal, jadi Anda bisa memilih penyedia yang Anda percaya daripada yang lebih murah. Urutkan menurut harga mengembalikan daftar ke termurah dulu. Jalur yang tidak aktif tetap di tempatnya dan dilewati sampai kembali.",
       "P_ORDER_3": "Jika rentang harga diatur, jalur yang ditambahkan rentang tetapi tidak Anda pilih menyusul setelah daftar Anda, yang termurah dulu. Penyedia yang masuk ke rentang belakangan juga ditempatkan di sana.",
       "ALT_ORDER_CUSTOM": "Urutan cadangan diatur ke Urutan saya, dengan jalur yang dipilih dalam daftar bernomor dan pegangan seret",
-      "ALT_ORDER_PRICE": "Urutan cadangan pada Termurah dulu, dengan jalur yang dipilih diurutkan menurut tarif"
+      "ALT_ORDER_PRICE": "Urutan cadangan pada Termurah dulu, dengan jalur yang dipilih diurutkan menurut tarif",
+      "H_BLOCKING": "Memblokir penyedia",
+      "P_BLOCKING_1": "Setiap baris penyedia punya tombol minus di sebelah kanan. Tekan untuk memblokir penyedia itu pada model. Tombolnya berubah merah, barisnya tetap ada di daftar dengan coretan, dan bagian atas menghitung serta menampilkan semua penyedia yang diblokir. Jadi Anda langsung melihat apa yang dikecualikan dan bisa membuka blokirnya dengan satu klik.",
+      "P_BLOCKING_2": "Penyedia yang diblokir tidak pernah dipakai untuk model itu pada kunci itu. Ini berlaku untuk penyedia yang disematkan, untuk rentang harga, pada mode Otomatis dan rantai termurah lebih dulu, juga saat permintaan dialihkan ke penyedia lain. Menyematkan dan memblokir saling meniadakan, jadi mencentang penyedia yang diblokir akan membuka blokirnya. Gunakan untuk penyedia yang menolak jenis konten yang Anda kirim, agar tidak menyalakannya lagi tanpa sengaja."
     },
     "PLATFORM_API": {
       "META": {

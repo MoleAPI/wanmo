@@ -89,6 +89,7 @@ describe("TokenGroupMapping v6 per_model_lane indexing & filtering", () => {
         max: 0.65,
         auto: undefined,
         order: undefined,
+        exclude: undefined,
       },
       "claude-sonnet-4.5": {
         groups: [],
@@ -96,7 +97,67 @@ describe("TokenGroupMapping v6 per_model_lane indexing & filtering", () => {
         max: 0.8,
         auto: undefined,
         order: undefined,
+        exclude: undefined,
       },
     });
+  });
+
+  it("normalizes per-model exclude safely when absent, empty, or populated", () => {
+    expect(
+      normalizeGroupMapping({
+        "gpt-5": { groups: [], exclude: ["s01-g1-gpt-5", "s01-g1-gpt-5", 123] },
+        "model-001": { groups: ["s02-g1-model-001"], exclude: [] },
+        "model-002": { groups: ["s03-g1-model-002"] },
+      }),
+    ).toEqual({
+      "gpt-5": {
+        groups: [],
+        min: undefined,
+        max: undefined,
+        auto: undefined,
+        order: undefined,
+        exclude: ["s01-g1-gpt-5"],
+      },
+      "model-001": {
+        groups: ["s02-g1-model-001"],
+        min: undefined,
+        max: undefined,
+        auto: undefined,
+        order: undefined,
+        exclude: undefined,
+      },
+      "model-002": {
+        groups: ["s03-g1-model-002"],
+        min: undefined,
+        max: undefined,
+        auto: undefined,
+        order: undefined,
+        exclude: undefined,
+      },
+    });
+  });
+
+  it("excludes blocked lanes from effectiveLaneCount and preserves ghost blocked lanes", () => {
+    const { models, groups } = makeSyntheticDataset(1);
+    const base = buildBaseModelGroupOptions(groups, models);
+    const lanes = base.get("gpt-5") ?? [];
+
+    // max 0.65 matches 0.35, 0.50, 0.60 -> blocking s01-g1 (0.35) leaves 2 lanes
+    expect(
+      effectiveLaneCount(lanes, {
+        groups: [],
+        max: 0.65,
+        exclude: ["s01-g1-gpt-5"],
+      }),
+    ).toBe(2);
+
+    // Ghost blocked lane is retained so the user can unblock it in UI
+    const withGhostBlocked = withGhostModelGroupOptions(base, {
+      "gpt-5": { groups: [], exclude: ["s99-g1-gpt-5"] },
+    });
+    expect(withGhostBlocked).not.toBe(base);
+    expect(
+      withGhostBlocked.get("gpt-5")?.some((o) => o.group === "s99-g1-gpt-5" && o.missing),
+    ).toBe(true);
   });
 });
