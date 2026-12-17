@@ -1,7 +1,10 @@
 import {
   normalizeModelPublicPricing,
+  parsePricingData,
+  pickUsableGroup,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
+import { customFetch } from "@/lib/custom-fetch";
 import { unwrap } from "@/lib/utils/base";
 import {
   getPricingCatalog,
@@ -61,14 +64,55 @@ export const getTaskImageModels = cache(async () => {
   return unwrap(res).models.map((m) => normalizeModelPublicPricing(m));
 });
 
+const USABLE_GROUPS_TTL_MS = 60_000;
+let usableGroupsCache: { expiresAt: number; data: Record<string, string> } | null = null;
+let usableGroupsInFlight: Promise<Record<string, string>> | null = null;
+
+export async function getUsableGroups(): Promise<Record<string, string>> {
+  const now = Date.now();
+  if (usableGroupsCache && usableGroupsCache.expiresAt > now) {
+    return usableGroupsCache.data;
+  }
+  if (!usableGroupsInFlight) {
+    usableGroupsInFlight = customFetch<{ data: unknown }>("/api/pricing", {
+      method: "GET",
+    })
+      .then((res) => {
+        const parsed = parsePricingData(res.data).usableGroup ?? {};
+        usableGroupsCache = {
+          expiresAt: Date.now() + USABLE_GROUPS_TTL_MS,
+          data: parsed,
+        };
+        return parsed;
+      })
+      .catch(() => usableGroupsCache?.data ?? {})
+      .finally(() => {
+        usableGroupsInFlight = null;
+      });
+  }
+  return usableGroupsInFlight;
+}
+
 export const getModelByName = cache(
   async (
     model: string,
   ): Promise<ModelWithPublicPricing<ModelDetailData> | null> => {
     try {
-      return normalizeModelPublicPricing(
-        unwrap(await getPricingCatalogModel({ model })),
-      );
+      const [detailRes, allUsable] = await Promise.all([
+        getPricingCatalogModel({ model }),
+        getUsableGroups(),
+      ]);
+      const detail = normalizeModelPublicPricing(unwrap(detailRes));
+      const keys = [
+        ...new Set([
+          ...(detail.enable_groups ?? []),
+          ...Object.keys(detail.group_ratio ?? {}),
+        ]),
+      ];
+      const usableGroup = pickUsableGroup(allUsable, keys);
+      return Object.keys(usableGroup).length > 0
+        ? { ...detail, usable_group: usableGroup }
+        : detail;
     } catch {
       return null;
     }

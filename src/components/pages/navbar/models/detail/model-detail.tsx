@@ -74,6 +74,7 @@ interface ModelDetailProps {
   // Sibling selection, similar models and cross links read the full catalog.
   models: PricingCatalogModel[];
   groupRatioMap: Record<string, number>;
+  usableGroup?: Record<string, string>;
   offline: boolean;
   vendorHref: string;
 }
@@ -321,6 +322,7 @@ export async function ModelDetail(props: ModelDetailProps) {
         model={m}
         groupRatioMap={props.groupRatioMap}
         groupProviders={m.group_providers ?? {}}
+        usableGroup={props.usableGroup ?? m.usable_group}
         autoGroups={m.auto_chain}
         defaultOpen={laneEntries.length > 1}
         summary={

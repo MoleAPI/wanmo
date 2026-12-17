@@ -163,6 +163,7 @@ export default async function ModelDetailPage(props: PageProps) {
         model={hit.model}
         models={hit.models}
         groupRatioMap={hit.model.group_ratio}
+        usableGroup={hit.model.usable_group}
         offline={hit.atCapacity}
         vendorHref={localeUrl(locale, vendorHref(hit.model.vendor))}
       />

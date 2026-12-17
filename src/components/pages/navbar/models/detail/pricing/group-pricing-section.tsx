@@ -37,6 +37,7 @@ export function GroupPricingSection(props: {
   model: PricingCatalogDetail;
   groupRatioMap: Record<string, number>;
   groupProviders: GroupProviders;
+  usableGroup?: Record<string, string>;
   autoGroups?: string[];
 
   defaultOpen?: boolean;
@@ -87,6 +88,7 @@ export function GroupPricingSection(props: {
           enableGroups={model.enable_groups}
           autoGroups={props.autoGroups}
           groupRatioMap={props.groupRatioMap}
+          usableGroup={props.usableGroup}
           modelName={model.model_name}
           className="border-border/60 border-b px-4 py-2"
         />
@@ -131,17 +133,21 @@ export function GroupPricingSection(props: {
             {hasGrid ? (
               <GroupGrid
                 entries={visibleEntries}
+                siblingGroups={model.enable_groups}
                 modelName={model.model_name}
                 gridPricing={model.grid_pricing!}
                 health={health}
                 providers={props.groupProviders}
+                usableGroup={props.usableGroup}
               />
             ) : (
               <GroupTable
                 entries={visibleEntries}
+                siblingGroups={model.enable_groups}
                 modelName={model.model_name}
                 health={health}
                 providers={props.groupProviders}
+                usableGroup={props.usableGroup}
                 heads={
                   model.is_fixed_price
                     ? [t("MODELS.DETAIL.PRICING")]
@@ -282,11 +288,16 @@ function HealthHeaders(props: { columns: typeof HEALTH_COLUMNS }) {
 // The group name IS the X-Group header value for pinning a request to it.
 function GroupNameCell(props: {
   group: string;
+  siblingGroups: readonly string[];
   modelName: string;
   ratio: number;
   providers: GroupProviders;
+  usableGroup?: Record<string, string>;
 }) {
-  const label = groupDisplayLabel(props.group, props.modelName);
+  const label = groupDisplayLabel(props.group, props.modelName, {
+    usableGroup: props.usableGroup,
+    siblingGroups: props.siblingGroups,
+  });
   return (
     <span className="group/gn inline-flex max-w-full min-w-0 items-center gap-1.5">
       <span className="max-w-48 min-w-0 truncate font-mono" title={props.group}>
@@ -305,9 +316,11 @@ function GroupNameCell(props: {
 
 function GroupTable(props: {
   entries: GroupEntry[];
+  siblingGroups: readonly string[];
   modelName: string;
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
+  usableGroup?: Record<string, string>;
 
   heads: string[];
   prices: (ratio: number) => ReactNode[];
@@ -343,9 +356,11 @@ function GroupTable(props: {
               <td className="text-muted-foreground py-1.5">
                 <GroupNameCell
                   group={ge.group}
+                  siblingGroups={props.siblingGroups}
                   modelName={props.modelName}
                   ratio={ge.ratio}
                   providers={props.providers}
+                  usableGroup={props.usableGroup}
                 />
               </td>
               {props.prices(ge.ratio).map((price, i) => (
@@ -371,10 +386,12 @@ function GroupTable(props: {
 
 function GroupGrid(props: {
   entries: GroupEntry[];
+  siblingGroups: readonly string[];
   modelName: string;
   gridPricing: GridPricingRow[];
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
+  usableGroup?: Record<string, string>;
 }) {
   const t = useTranslations();
   return (
@@ -386,7 +403,10 @@ function GroupGrid(props: {
               title={ge.group}
               className="text-foreground min-w-0 font-mono text-sm wrap-anywhere"
             >
-              {groupDisplayLabel(ge.group, props.modelName)}
+              {groupDisplayLabel(ge.group, props.modelName, {
+                usableGroup: props.usableGroup,
+                siblingGroups: props.siblingGroups,
+              })}
             </span>
             <GroupDataPolicyBadges policy={props.providers[ge.group]} />
             <CopyButton text={ge.group} iconSize="h-3 w-3" />

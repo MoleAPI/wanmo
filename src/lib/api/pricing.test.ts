@@ -3,7 +3,9 @@ import {
   groupDisplayLabel,
   isVerifiedOfficialComparison,
   normalizeModelPublicPricing,
+  parsePricingData,
   parsePublicPriceOffer,
+  pickUsableGroup,
   resolveModelPricing,
   showFreeSurfaces,
   startingRatioValue,
@@ -343,18 +345,130 @@ describe("groupDisplayLabel", () => {
     expect(groupDisplayLabel("s02-g1-gpt-5-free", "gpt-5:free")).toBe("s02-g1");
   });
 
-  it("strips optional 8-hex hash suffixes produced by per-model lane slugs", () => {
+  it("strips flat random short codes and optional 8-hex hash suffixes", () => {
+    expect(groupDisplayLabel("k4m9-gpt-5.4", "gpt-5.4")).toBe("k4m9");
+    expect(
+      groupDisplayLabel("p7x2-gemini-4-hydrogen", "gemini-4-hydrogen"),
+    ).toBe("p7x2");
+    expect(
+      groupDisplayLabel("m3n8-openai-gpt-5-1a2b3c4d", "openai/gpt-5"),
+    ).toBe("m3n8");
+    expect(
+      groupDisplayLabel(
+        "s01-g4-gemini-4-hydrogen-b5f21e2a",
+        "gemini-4-hydrogen",
+      ),
+    ).toBe("s01-g4");
     expect(
       groupDisplayLabel("s01-g1-claude-opus-4-8-47a46a22", "claude-opus-4.8"),
     ).toBe("s01-g1");
     expect(
       groupDisplayLabel("s01-g1-claude-opus-4-8-47a46a22", "claude-opus-4-8"),
     ).toBe("s01-g1");
-    expect(groupDisplayLabel("o07-gpt-5-1a2b3c4d", "gpt-5")).toBe("o07");
     expect(groupDisplayLabel("r05-gpt-5-1a2b3c4d", "gpt-5")).toBe("r05");
     expect(
       groupDisplayLabel("s02-g1-gpt-5-free-a1b2c3d4", "gpt-5:free"),
     ).toBe("s02-g1");
+  });
+
+  it("formats semantic tier labels from usable_group descriptions", () => {
+    const usableGroup = {
+      "k4m9-gemini-4-hydrogen": "gemini-4-hydrogen via Eco (k4m9)",
+      "m3n8-gemini-4-hydrogen": "gemini-4-hydrogen via Balanced (m3n8)",
+      "p7x2-gemini-4-hydrogen": "gemini-4-hydrogen via Stable (p7x2)",
+      "q8r4-gemini-4-hydrogen": "gemini-4-hydrogen via q8r4",
+      "official-v3n8-gemini-4-hydrogen":
+        "gemini-4-hydrogen via Official (v3n8)",
+    };
+    const siblings = Object.keys(usableGroup);
+
+    expect(
+      groupDisplayLabel("k4m9-gemini-4-hydrogen", "gemini-4-hydrogen", {
+        usableGroup,
+        siblingGroups: siblings,
+      }),
+    ).toBe("Eco · k4m9");
+    expect(
+      groupDisplayLabel("m3n8-gemini-4-hydrogen", "gemini-4-hydrogen", {
+        usableGroup,
+        siblingGroups: siblings,
+      }),
+    ).toBe("Balanced · m3n8");
+    expect(
+      groupDisplayLabel("p7x2-gemini-4-hydrogen", "gemini-4-hydrogen", {
+        usableGroup,
+        siblingGroups: siblings,
+      }),
+    ).toBe("Stable · p7x2");
+    expect(
+      groupDisplayLabel("q8r4-gemini-4-hydrogen", "gemini-4-hydrogen", {
+        usableGroup,
+        siblingGroups: siblings,
+      }),
+    ).toBe("q8r4");
+    expect(
+      groupDisplayLabel(
+        "official-v3n8-gemini-4-hydrogen",
+        "gemini-4-hydrogen",
+        { usableGroup, siblingGroups: siblings },
+      ),
+    ).toBe("Official");
+  });
+
+  it("disambiguates multiple Official lanes per model and keeps legacy oNN compatibility", () => {
+    const usableGroup = {
+      "k4m9-gpt-5.4": "gpt-5.4 via Eco (k4m9)",
+      "official-v3n8-gpt-5.4": "gpt-5.4 via Official (v3n8)",
+      "official-b9q4-gpt-5.4": "gpt-5.4 via Official (b9q4)",
+    };
+    const multiOfficial = Object.keys(usableGroup);
+
+    expect(
+      groupDisplayLabel("official-v3n8-gpt-5.4", "gpt-5.4", {
+        usableGroup,
+        siblingGroups: multiOfficial,
+      }),
+    ).toBe("Official · v3n8");
+    expect(
+      groupDisplayLabel("official-b9q4-gpt-5.4", "gpt-5.4", {
+        usableGroup,
+        siblingGroups: multiOfficial,
+      }),
+    ).toBe("Official · b9q4");
+
+    // Fallback without usableGroup: official-<code4> and legacy oNN
+    expect(groupDisplayLabel("official-v3n8-gpt-5.4", "gpt-5.4")).toBe(
+      "Official",
+    );
+    expect(groupDisplayLabel("o07-gpt-5-1a2b3c4d", "gpt-5")).toBe("Official");
+    expect(
+      groupDisplayLabel("o07-gpt-5-1a2b3c4d", "gpt-5", {
+        siblingGroups: ["o07-gpt-5-1a2b3c4d", "o08-gpt-5-1a2b3c4d"],
+      }),
+    ).toBe("Official · o07");
+  });
+});
+
+describe("parsePricingData & pickUsableGroup", () => {
+  it("extracts usable_group entries from /api/pricing payloads and scopes them per model", () => {
+    const parsed = parsePricingData({
+      success: true,
+      usable_group: {
+        "k4m9-gpt-5.4": " gpt-5.4 via Eco (k4m9) ",
+        "official-v3n8-gpt-5.4": "gpt-5.4 via Official (v3n8)",
+        "empty-val": "   ",
+        "bad-val": 123,
+      },
+    });
+    expect(parsed.usableGroup).toEqual({
+      "k4m9-gpt-5.4": "gpt-5.4 via Eco (k4m9)",
+      "official-v3n8-gpt-5.4": "gpt-5.4 via Official (v3n8)",
+    });
+    expect(pickUsableGroup(parsed.usableGroup, ["k4m9-gpt-5.4", "missing"])).toEqual({
+      "k4m9-gpt-5.4": "gpt-5.4 via Eco (k4m9)",
+    });
+    expect(parsePricingData(null)).toEqual({});
+    expect(parsePricingData({ usable_group: [] })).toEqual({});
   });
 });
 

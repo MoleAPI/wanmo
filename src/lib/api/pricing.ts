@@ -581,15 +581,74 @@ export function vendorSeoName(name: string): string {
 
 export type GroupEntry = { group: string; ratio: number };
 
+export type PricingData = {
+  usableGroup?: Record<string, string>;
+};
+
+export type LaneTierLabel = "Official" | "Eco" | "Balanced" | "Stable";
+
+export type GroupDisplayLabelOptions = {
+  usableGroup?: Record<string, string>;
+  siblingGroups?: readonly string[];
+};
+
+const TIER_CANONICAL: Record<string, LaneTierLabel> = {
+  official: "Official",
+  eco: "Eco",
+  balanced: "Balanced",
+  stable: "Stable",
+};
+
 // Lanes synced from IMS are named "ims-lane-<8 hex>-<provider>-<model>". The
 // sync id is internal, so it never reaches a label.
 const IMS_LANE_PREFIX_RE = /^ims-lane-[0-9a-f]{8}-/i;
+const USABLE_GROUP_VIA_RE =
+  /\bvia\s+(Official|Eco|Balanced|Stable)\s*\(([a-z0-9-]+)\)\s*$/i;
+const USABLE_GROUP_PLAIN_VIA_RE = /\bvia\s+([a-z0-9-]+)\s*$/i;
+const OFFICIAL_PREFIX_RE = /^(?:official-([a-z0-9]+)|(o\d+))$/i;
 
-export function groupDisplayLabel(group: string, model: string | null): string {
+export function parsePricingData(raw: unknown): PricingData {
+  if (!raw || typeof raw !== "object") return {};
+  const usableRaw = (raw as Record<string, unknown>).usable_group;
+  if (!usableRaw || typeof usableRaw !== "object" || Array.isArray(usableRaw)) {
+    return {};
+  }
+  const usableGroup: Record<string, string> = {};
+  for (const [key, val] of Object.entries(
+    usableRaw as Record<string, unknown>,
+  )) {
+    if (typeof val === "string" && val.trim().length > 0) {
+      usableGroup[key] = val.trim();
+    }
+  }
+  return Object.keys(usableGroup).length > 0 ? { usableGroup } : {};
+}
+
+export function pickUsableGroup(
+  all: Record<string, string> | undefined,
+  groups: readonly string[],
+): Record<string, string> {
+  if (!all) return {};
+  const out: Record<string, string> = {};
+  for (const g of groups) {
+    const desc = all[g];
+    if (typeof desc === "string" && desc.length > 0) out[g] = desc;
+  }
+  return out;
+}
+
+function stripLaneModel(group: string, model: string | null): string {
   const lane = group.replace(IMS_LANE_PREFIX_RE, "") || group;
   if (!model) return lane;
-  const slug = model.replace(/[:./]+/g, "-");
-  const suffixes = slug === model ? [model] : [model, slug];
+  const dashSlug = model
+    .replace(/[:./_]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const lossySlug = model
+    .replace(/[^a-z0-9-]+/gi, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const suffixes = [...new Set([model, dashSlug, lossySlug].filter(Boolean))];
   for (const suffix of suffixes) {
     const stripped = lane
       .replace(
@@ -600,6 +659,62 @@ export function groupDisplayLabel(group: string, model: string | null): string {
     if (stripped !== lane) return stripped.length > 0 ? stripped : lane;
   }
   return lane;
+}
+
+function resolveLaneIdentity(
+  group: string,
+  model: string | null,
+  usableGroup?: Record<string, string>,
+): { tier: LaneTierLabel | null; code: string } {
+  const desc = usableGroup?.[group]?.trim();
+  if (desc) {
+    const tierMatch = desc.match(USABLE_GROUP_VIA_RE);
+    if (tierMatch) {
+      const tier = TIER_CANONICAL[tierMatch[1].toLowerCase()] ?? null;
+      return { tier, code: tierMatch[2] };
+    }
+  }
+  const lane = group.replace(IMS_LANE_PREFIX_RE, "") || group;
+  let prefix = stripLaneModel(group, model);
+  if (prefix === lane && desc) {
+    const plainVia = desc.match(USABLE_GROUP_PLAIN_VIA_RE);
+    if (plainVia) prefix = plainVia[1];
+  }
+  const officialMatch = prefix.match(OFFICIAL_PREFIX_RE);
+  if (officialMatch) {
+    return {
+      tier: "Official",
+      code: officialMatch[1] ?? officialMatch[2] ?? prefix,
+    };
+  }
+  return { tier: null, code: prefix };
+}
+
+export function groupDisplayLabel(
+  group: string,
+  model: string | null,
+  options?: GroupDisplayLabelOptions,
+): string {
+  const usableGroup = options?.usableGroup;
+  const identity = resolveLaneIdentity(group, model, usableGroup);
+  if (identity.tier === "Official") {
+    const siblings = options?.siblingGroups;
+    if (siblings && siblings.length > 1) {
+      const uniqueSiblings = new Set(siblings);
+      uniqueSiblings.add(group);
+      let officialCount = 0;
+      for (const sibling of uniqueSiblings) {
+        if (resolveLaneIdentity(sibling, model, usableGroup).tier === "Official") {
+          officialCount += 1;
+          if (officialCount > 1) break;
+        }
+      }
+      if (officialCount > 1) return `Official · ${identity.code}`;
+    }
+    return "Official";
+  }
+  if (identity.tier) return `${identity.tier} · ${identity.code}`;
+  return identity.code;
 }
 
 export function buildGroupEntries(
