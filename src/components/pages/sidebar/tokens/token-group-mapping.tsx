@@ -17,7 +17,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
-import { groupDisplayLabel } from "@/lib/api/pricing";
+import {
+  formatClientRestrictionLabels,
+  groupDisplayLabel,
+} from "@/lib/api/pricing";
 import {
   bandFromSlider,
   bandMatchStatus,
@@ -36,7 +39,12 @@ import {
 } from "@/lib/api/discount-rate";
 import { cn } from "@/lib/utils";
 import type { PricingVendorModel } from "@/openapi";
-import type { GroupDataPolicy, UserGroup } from "@/lib/validation/data-policy";
+import type {
+  GroupClientRestrictions,
+  GroupDataPolicy,
+  UserGroup,
+} from "@/lib/validation/data-policy";
+import { GroupClientRestrictionBadge } from "@/components/elements/model/group-client-restriction";
 import { GroupDataPolicyBadges } from "@/components/elements/model/group-data-policy";
 import { CheckIcon, MinusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -148,6 +156,7 @@ type TokenGroupMappingProps = {
    * group's ratio. A row's rate is this scaled by its ratio over the cheapest.
    */
   prices: Map<string, { input: number; output: number }>;
+  clientRestrictions?: GroupClientRestrictions;
 };
 
 type GroupOption = {
@@ -364,6 +373,7 @@ function ModelGroupPanel(props: {
   price?: { input: number; output: number };
   options: GroupOption[];
   usableGroup: Record<string, string>;
+  clientRestrictions?: GroupClientRestrictions;
   entry: TokenPinEntry;
   onChange: (entry: TokenPinEntry) => void;
   onBack: () => void;
@@ -392,10 +402,23 @@ function ModelGroupPanel(props: {
                 siblingGroups,
               })
                 .toLowerCase()
+                .includes(query) ||
+              formatClientRestrictionLabels(
+                props.clientRestrictions?.[o.group]?.allowed_clients,
+              )
+                .join(" ")
+                .toLowerCase()
                 .includes(query),
           )
         : props.options,
-    [props.options, query, props.model, props.usableGroup, siblingGroups],
+    [
+      props.options,
+      query,
+      props.model,
+      props.usableGroup,
+      props.clientRestrictions,
+      siblingGroups,
+    ],
   );
   const selected = props.entry.groups;
   const selectedSet = useMemo(() => new Set(selected), [selected]);
@@ -643,7 +666,14 @@ function ModelGroupPanel(props: {
                         {label}
                       </span>
                       {!option.missing && (
-                        <GroupDataPolicyBadges policy={option.policy} />
+                        <span className="flex flex-wrap items-center gap-1">
+                          <GroupDataPolicyBadges policy={option.policy} />
+                          <GroupClientRestrictionBadge
+                            restriction={
+                              props.clientRestrictions?.[option.group]
+                            }
+                          />
+                        </span>
                       )}
                     </span>
                     <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight whitespace-nowrap">
@@ -697,6 +727,7 @@ function ModelGroupPanel(props: {
           model={props.model}
           options={props.options}
           usableGroup={props.usableGroup}
+          clientRestrictions={props.clientRestrictions}
           siblingGroups={siblingGroups}
           entry={props.entry}
           disabled={isAuto}
@@ -854,6 +885,7 @@ function FailoverOrder(props: {
   model: string;
   options: GroupOption[];
   usableGroup: Record<string, string>;
+  clientRestrictions?: GroupClientRestrictions;
   siblingGroups: readonly string[];
   entry: TokenPinEntry;
   disabled: boolean;
@@ -913,6 +945,10 @@ function FailoverOrder(props: {
             siblingGroups: props.siblingGroups,
           })}
         </span>
+        <GroupClientRestrictionBadge
+          restriction={props.clientRestrictions?.[group]}
+          compact
+        />
         <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
           {option?.missing
             ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
@@ -1219,6 +1255,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                       modelGroups.get(modelKey(openRow.model_name)) ?? []
                     }
                     usableGroup={usableGroup}
+                    clientRestrictions={props.clientRestrictions}
                     entry={entryOf(props.mapping, openRow.model_name)}
                     onChange={(next) => setModelEntry(openRow.model_name, next)}
                     onBack={() => {

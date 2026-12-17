@@ -16,7 +16,10 @@ import {
   vendorDisplayName,
 } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
-import type { ModelDetailData } from "@/lib/validation/data-policy";
+import type {
+  GroupClientRestrictions,
+  ModelDetailData,
+} from "@/lib/validation/data-policy";
 import { env } from "@/lib/config/env";
 import type { TranslationKey } from "@/lib/config/constants";
 import { modelHref } from "@/lib/utils/base";
@@ -75,6 +78,7 @@ interface ModelDetailProps {
   models: PricingCatalogModel[];
   groupRatioMap: Record<string, number>;
   usableGroup?: Record<string, string>;
+  groupClientRestrictions?: GroupClientRestrictions;
   offline: boolean;
   vendorHref: string;
 }
@@ -323,6 +327,9 @@ export async function ModelDetail(props: ModelDetailProps) {
         groupRatioMap={props.groupRatioMap}
         groupProviders={m.group_providers ?? {}}
         usableGroup={props.usableGroup ?? m.usable_group}
+        groupClientRestrictions={
+          props.groupClientRestrictions ?? m.group_client_restrictions
+        }
         autoGroups={m.auto_chain}
         defaultOpen={laneEntries.length > 1}
         summary={

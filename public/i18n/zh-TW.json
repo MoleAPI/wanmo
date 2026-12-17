@@ -598,6 +598,10 @@
       "BASIS_SCC": "標準契約條款",
       "UNKNOWN": "目前沒有此供應商的資料保護資訊"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "僅限 {clients} 串流呼叫。Auto 模式會自動略過其他請求；強行釘選會回傳 403。",
+      "TOOLTIP": "僅限 {clients} 呼叫。Auto 模式會自動略過其他請求；強行釘選會回傳 403。"
+    },
     "MARKET": {
       "H1": "AI 模型庫",
       "SR_SUMMARY": "一組 API 金鑰接入大型語言、圖像、影片與音訊模型，每款模型一個即時透明公開價。",

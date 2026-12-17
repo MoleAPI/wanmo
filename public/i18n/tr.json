@@ -598,6 +598,10 @@
       "BASIS_SCC": "Standart sözleşme maddeleri",
       "UNKNOWN": "Bu sağlayıcı için veri koruma bilgisi yok"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "Yalnızca akışlı {clients} istekleri içindir. Auto diğer isteklerde bu hattı atlar; sabitlemek 403 döndürür.",
+      "TOOLTIP": "Yalnızca {clients} içindir. Auto diğer isteklerde bu hattı atlar; sabitlemek 403 döndürür."
+    },
     "MARKET": {
       "H1": "Yapay Zeka Model Kütüphanesi",
       "SR_SUMMARY": "LLM, görsel, video ve ses modelleri için tek API anahtarı; her model için tek bir canlı fiyat.",

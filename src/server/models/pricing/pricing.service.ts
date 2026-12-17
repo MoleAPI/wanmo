@@ -1,8 +1,10 @@
 import {
   normalizeModelPublicPricing,
   parsePricingData,
+  pickGroupClientRestrictions,
   pickUsableGroup,
   type ModelWithPublicPricing,
+  type PricingData,
 } from "@/lib/api/pricing";
 import { customFetch } from "@/lib/custom-fetch";
 import { unwrap } from "@/lib/utils/base";
@@ -14,18 +16,29 @@ import {
   type PricingCatalogModel,
 } from "@/openapi";
 import { cache } from "react";
-import type { ModelDetailData } from "@/lib/validation/data-policy";
+import type {
+  GroupClientRestrictions,
+  ModelDetailData,
+} from "@/lib/validation/data-policy";
 
 export type NormalizedPricingCatalogData = Omit<PricingCatalogData, "models"> & {
   models: ModelWithPublicPricing<PricingCatalogModel>[];
+  group_client_restrictions?: GroupClientRestrictions;
 };
 
 function normalizeCatalog(
   data: PricingCatalogData,
 ): NormalizedPricingCatalogData {
+  const cachedRestrictions =
+    pricingMetaCache && pricingMetaCache.expiresAt > Date.now()
+      ? pricingMetaCache.data.groupClientRestrictions
+      : undefined;
+  const restrictions =
+    parsePricingData(data).groupClientRestrictions ?? cachedRestrictions;
   return {
     ...data,
     models: (data.models ?? []).map((m) => normalizeModelPublicPricing(m)),
+    ...(restrictions ? { group_client_restrictions: restrictions } : {}),
   };
 }
 
@@ -64,33 +77,37 @@ export const getTaskImageModels = cache(async () => {
   return unwrap(res).models.map((m) => normalizeModelPublicPricing(m));
 });
 
-const USABLE_GROUPS_TTL_MS = 60_000;
-let usableGroupsCache: { expiresAt: number; data: Record<string, string> } | null = null;
-let usableGroupsInFlight: Promise<Record<string, string>> | null = null;
+const PRICING_META_TTL_MS = 60_000;
+let pricingMetaCache: { expiresAt: number; data: PricingData } | null = null;
+let pricingMetaInFlight: Promise<PricingData> | null = null;
 
-export async function getUsableGroups(): Promise<Record<string, string>> {
+export async function getPricingMeta(): Promise<PricingData> {
   const now = Date.now();
-  if (usableGroupsCache && usableGroupsCache.expiresAt > now) {
-    return usableGroupsCache.data;
+  if (pricingMetaCache && pricingMetaCache.expiresAt > now) {
+    return pricingMetaCache.data;
   }
-  if (!usableGroupsInFlight) {
-    usableGroupsInFlight = customFetch<{ data: unknown }>("/api/pricing", {
+  if (!pricingMetaInFlight) {
+    pricingMetaInFlight = customFetch<{ data: unknown }>("/api/pricing", {
       method: "GET",
     })
       .then((res) => {
-        const parsed = parsePricingData(res.data).usableGroup ?? {};
-        usableGroupsCache = {
-          expiresAt: Date.now() + USABLE_GROUPS_TTL_MS,
+        const parsed = parsePricingData(res.data);
+        pricingMetaCache = {
+          expiresAt: Date.now() + PRICING_META_TTL_MS,
           data: parsed,
         };
         return parsed;
       })
-      .catch(() => usableGroupsCache?.data ?? {})
+      .catch(() => pricingMetaCache?.data ?? {})
       .finally(() => {
-        usableGroupsInFlight = null;
+        pricingMetaInFlight = null;
       });
   }
-  return usableGroupsInFlight;
+  return pricingMetaInFlight;
+}
+
+export async function getUsableGroups(): Promise<Record<string, string>> {
+  return (await getPricingMeta()).usableGroup ?? {};
 }
 
 export const getModelByName = cache(
@@ -98,21 +115,35 @@ export const getModelByName = cache(
     model: string,
   ): Promise<ModelWithPublicPricing<ModelDetailData> | null> => {
     try {
-      const [detailRes, allUsable] = await Promise.all([
+      const [detailRes, meta] = await Promise.all([
         getPricingCatalogModel({ model }),
-        getUsableGroups(),
+        getPricingMeta(),
       ]);
-      const detail = normalizeModelPublicPricing(unwrap(detailRes));
+      const rawDetail = unwrap(detailRes);
+      const detail = normalizeModelPublicPricing(rawDetail);
       const keys = [
         ...new Set([
           ...(detail.enable_groups ?? []),
           ...Object.keys(detail.group_ratio ?? {}),
         ]),
       ];
-      const usableGroup = pickUsableGroup(allUsable, keys);
-      return Object.keys(usableGroup).length > 0
-        ? { ...detail, usable_group: usableGroup }
-        : detail;
+      const usableGroup = pickUsableGroup(meta.usableGroup, keys);
+      const detailRestrictions = parsePricingData(rawDetail).groupClientRestrictions;
+      const clientRestrictions = {
+        ...pickGroupClientRestrictions(meta.groupClientRestrictions, keys),
+        ...(detailRestrictions
+          ? pickGroupClientRestrictions(detailRestrictions, keys)
+          : {}),
+      };
+      return {
+        ...detail,
+        ...(Object.keys(usableGroup).length > 0
+          ? { usable_group: usableGroup }
+          : {}),
+        ...(Object.keys(clientRestrictions).length > 0
+          ? { group_client_restrictions: clientRestrictions }
+          : {}),
+      };
     } catch {
       return null;
     }

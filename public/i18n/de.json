@@ -598,6 +598,10 @@
       "BASIS_SCC": "Standardvertragsklauseln",
       "UNKNOWN": "Keine Datenschutzangaben für diesen Anbieter"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "Nur für {clients} mit Streaming. Auto überspringt diese Route für andere Anfragen; manuelles Anpinnen liefert 403.",
+      "TOOLTIP": "Nur für {clients}. Auto überspringt diese Route für andere Anfragen; manuelles Anpinnen liefert 403."
+    },
     "MARKET": {
       "H1": "KI-Modellbibliothek",
       "SR_SUMMARY": "Ein API-Schlüssel für LLM-, Bild-, Video- und Audiomodelle, mit einem Live-Preis pro Modell.",

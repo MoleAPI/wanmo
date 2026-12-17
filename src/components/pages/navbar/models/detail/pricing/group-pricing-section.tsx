@@ -3,6 +3,7 @@
 import type { GroupResult, PricingCatalogDetail } from "@/openapi";
 
 import { CopyButton } from "@/components/elements/code/copy-button";
+import { GroupClientRestrictionBadge } from "@/components/elements/model/group-client-restriction";
 import { GroupDataPolicyBadges } from "@/components/elements/model/group-data-policy";
 import { Icon } from "@/components/ui/icon";
 import { formatRatio } from "@/lib/api/discount-rate";
@@ -13,7 +14,10 @@ import {
   type GridPricingRow,
 } from "@/lib/api/pricing";
 import { usePerfMetricsQuery } from "@/hooks/models/perf-metrics-hook";
-import type { GroupProviders } from "@/lib/validation/data-policy";
+import type {
+  GroupClientRestrictions,
+  GroupProviders,
+} from "@/lib/validation/data-policy";
 import { cn } from "@/lib/utils";
 import {
   formatLatency,
@@ -38,6 +42,7 @@ export function GroupPricingSection(props: {
   groupRatioMap: Record<string, number>;
   groupProviders: GroupProviders;
   usableGroup?: Record<string, string>;
+  groupClientRestrictions?: GroupClientRestrictions;
   autoGroups?: string[];
 
   defaultOpen?: boolean;
@@ -89,6 +94,7 @@ export function GroupPricingSection(props: {
           autoGroups={props.autoGroups}
           groupRatioMap={props.groupRatioMap}
           usableGroup={props.usableGroup}
+          groupClientRestrictions={props.groupClientRestrictions}
           modelName={model.model_name}
           className="border-border/60 border-b px-4 py-2"
         />
@@ -139,6 +145,7 @@ export function GroupPricingSection(props: {
                 health={health}
                 providers={props.groupProviders}
                 usableGroup={props.usableGroup}
+                clientRestrictions={props.groupClientRestrictions}
               />
             ) : (
               <GroupTable
@@ -148,6 +155,7 @@ export function GroupPricingSection(props: {
                 health={health}
                 providers={props.groupProviders}
                 usableGroup={props.usableGroup}
+                clientRestrictions={props.groupClientRestrictions}
                 heads={
                   model.is_fixed_price
                     ? [t("MODELS.DETAIL.PRICING")]
@@ -293,6 +301,7 @@ function GroupNameCell(props: {
   ratio: number;
   providers: GroupProviders;
   usableGroup?: Record<string, string>;
+  clientRestrictions?: GroupClientRestrictions;
 }) {
   const label = groupDisplayLabel(props.group, props.modelName, {
     usableGroup: props.usableGroup,
@@ -307,6 +316,9 @@ function GroupNameCell(props: {
         {formatRatio(props.ratio)}x
       </span>
       <GroupDataPolicyBadges policy={props.providers[props.group]} />
+      <GroupClientRestrictionBadge
+        restriction={props.clientRestrictions?.[props.group]}
+      />
       <span className="opacity-0 transition-opacity group-hover/gn:opacity-100 focus-within:opacity-100">
         <CopyButton text={props.group} iconSize="h-3 w-3" />
       </span>
@@ -321,6 +333,7 @@ function GroupTable(props: {
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
   usableGroup?: Record<string, string>;
+  clientRestrictions?: GroupClientRestrictions;
 
   heads: string[];
   prices: (ratio: number) => ReactNode[];
@@ -361,6 +374,7 @@ function GroupTable(props: {
                   ratio={ge.ratio}
                   providers={props.providers}
                   usableGroup={props.usableGroup}
+                  clientRestrictions={props.clientRestrictions}
                 />
               </td>
               {props.prices(ge.ratio).map((price, i) => (
@@ -392,6 +406,7 @@ function GroupGrid(props: {
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
   usableGroup?: Record<string, string>;
+  clientRestrictions?: GroupClientRestrictions;
 }) {
   const t = useTranslations();
   return (
@@ -409,6 +424,9 @@ function GroupGrid(props: {
               })}
             </span>
             <GroupDataPolicyBadges policy={props.providers[ge.group]} />
+            <GroupClientRestrictionBadge
+              restriction={props.clientRestrictions?.[ge.group]}
+            />
             <CopyButton text={ge.group} iconSize="h-3 w-3" />
             <span className="bg-muted/60 text-muted-foreground rounded px-1 py-0.5 font-mono text-xs tabular-nums">
               {formatRatio(ge.ratio)}x

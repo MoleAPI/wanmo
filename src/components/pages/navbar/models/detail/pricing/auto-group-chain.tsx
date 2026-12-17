@@ -1,8 +1,10 @@
 "use client";
 
+import { GroupClientRestrictionBadge } from "@/components/elements/model/group-client-restriction";
 import { formatRatio } from "@/lib/api/discount-rate";
 import { groupDisplayLabel } from "@/lib/api/pricing";
 import { cn } from "@/lib/utils";
+import type { GroupClientRestrictions } from "@/lib/validation/data-policy";
 import { useTranslations } from "next-intl";
 
 const MAX_VISIBLE_CHAIN = 6;
@@ -12,6 +14,7 @@ type Props = {
   autoGroups: string[];
   groupRatioMap?: Record<string, number>;
   usableGroup?: Record<string, string>;
+  groupClientRestrictions?: GroupClientRestrictions;
   modelName?: string;
   className?: string;
 };
@@ -47,12 +50,16 @@ export function AutoGroupChain(props: Props) {
           <span key={group} className="flex items-center gap-1">
             <span
               title={group}
-              className="inline-flex items-center gap-1 rounded bg-(--mx-soft) px-1.5 py-0.5 font-mono text-xs text-(--mx-accent) tabular-nums"
+              className="inline-flex flex-wrap items-center gap-1 rounded bg-(--mx-soft) px-1.5 py-0.5 font-mono text-xs text-(--mx-accent) tabular-nums"
             >
               <span>{label}</span>
               {ratio != null && (
                 <span className="opacity-75">{formatRatio(ratio)}x</span>
               )}
+              <GroupClientRestrictionBadge
+                restriction={props.groupClientRestrictions?.[group]}
+                compact
+              />
             </span>
             {(idx < visible.length - 1 || overflow > 0) && (
               <span className="text-muted-foreground/40 font-mono text-xs">

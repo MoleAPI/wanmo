@@ -598,6 +598,10 @@
       "BASIS_SCC": "Standardowe klauzule umowne",
       "UNKNOWN": "Brak informacji o ochronie danych dla tego dostawcy"
     },
+    "CLIENT_RESTRICTION": {
+      "TOOLTIP_STREAM": "Tylko dla {clients} ze streamingiem. Tryb Auto pomija tę trasę dla innych zapytań; przypięcie zwraca 403.",
+      "TOOLTIP": "Tylko dla {clients}. Tryb Auto pomija tę trasę dla innych zapytań; przypięcie zwraca 403."
+    },
     "MARKET": {
       "H1": "Biblioteka modeli AI",
       "SR_SUMMARY": "Jeden klucz API do modeli LLM, obrazu, wideo i audio, z jedną aktualną ceną dla każdego modelu.",

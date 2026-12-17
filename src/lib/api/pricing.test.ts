@@ -1,10 +1,13 @@
 import { describe, expect, it } from "bun:test";
 import {
+  formatClientRestrictionLabels,
   groupDisplayLabel,
   isVerifiedOfficialComparison,
+  normalizeGroupClientRestrictions,
   normalizeModelPublicPricing,
   parsePricingData,
   parsePublicPriceOffer,
+  pickGroupClientRestrictions,
   pickUsableGroup,
   resolveModelPricing,
   showFreeSurfaces,
@@ -480,5 +483,84 @@ describe("startingRatioValue (v6 per_model_lane lowest-rate cue)", () => {
     expect(startingRatioValue(1, 1, false)).toBeNull();
     expect(startingRatioValue(0.35, 3, true)).toBeNull();
     expect(startingRatioValue(null, 3, false)).toBeNull();
+  });
+});
+
+describe("group_client_restrictions parsing, merging, and fallback", () => {
+  it("formats official client presets and merges codex_cli + codex_ide into Codex", () => {
+    expect(formatClientRestrictionLabels(["claude_code"])).toEqual([
+      "Claude Code",
+    ]);
+    expect(formatClientRestrictionLabels(["codex_cli"])).toEqual(["Codex CLI"]);
+    expect(formatClientRestrictionLabels(["codex_ide"])).toEqual(["Codex IDE"]);
+    expect(formatClientRestrictionLabels(["codex_cli", "codex_ide"])).toEqual([
+      "Codex",
+    ]);
+    expect(
+      formatClientRestrictionLabels(["codex", "codex_cli", "claude_code"]),
+    ).toEqual(["Codex", "Claude Code"]);
+    expect(
+      formatClientRestrictionLabels([" GEMINI_CLI ", "gemini_cli"]),
+    ).toEqual(["Gemini CLI"]);
+    expect(formatClientRestrictionLabels([])).toEqual([]);
+    expect(formatClientRestrictionLabels(undefined)).toEqual([]);
+  });
+
+  it("parses group_client_restrictions from /api/pricing and /api/pricing/catalog and scopes per model", () => {
+    const parsed = parsePricingData({
+      usable_group: {
+        "zm2z-claude-sonnet-4-6": "claude-sonnet-4-6 via Eco (zm2z)",
+      },
+      group_client_restrictions: {
+        "zm2z-claude-sonnet-4-6": {
+          allowed_clients: ["Claude_Code", "claude_code"],
+          require_stream: true,
+        },
+        "k4m9-gpt-5": {
+          allowed_clients: ["codex_cli", "codex_ide"],
+          require_stream: false,
+        },
+        "empty-lane": {
+          allowed_clients: [],
+          require_stream: true,
+        },
+        "malformed-lane": null,
+      },
+    });
+
+    expect(parsed.groupClientRestrictions).toEqual({
+      "zm2z-claude-sonnet-4-6": {
+        allowed_clients: ["claude_code"],
+        require_stream: true,
+      },
+      "k4m9-gpt-5": {
+        allowed_clients: ["codex_cli", "codex_ide"],
+      },
+    });
+
+    expect(
+      pickGroupClientRestrictions(parsed.groupClientRestrictions, [
+        "zm2z-claude-sonnet-4-6",
+        "missing-lane",
+      ]),
+    ).toEqual({
+      "zm2z-claude-sonnet-4-6": {
+        allowed_clients: ["claude_code"],
+        require_stream: true,
+      },
+    });
+  });
+
+  it("degrades safely to empty when group_client_restrictions is missing or invalid", () => {
+    expect(parsePricingData({})).toEqual({});
+    expect(parsePricingData(null)).toEqual({});
+    expect(parsePricingData({ group_client_restrictions: [] })).toEqual({});
+    expect(normalizeGroupClientRestrictions(undefined)).toEqual({});
+    expect(
+      normalizeGroupClientRestrictions({
+        bad: { allowed_clients: [123, ""] },
+      }),
+    ).toEqual({});
+    expect(pickGroupClientRestrictions(undefined, ["any"])).toEqual({});
   });
 });
