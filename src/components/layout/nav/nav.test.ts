@@ -252,6 +252,9 @@ describe("mobile drawer: every route", () => {
   test("the drawer renders the public navigation", () => {
     const source = read("src/components/layout/nav/mobile-nav.tsx");
     expect(source).toContain("navigation(hydrated && !!authQuery.data)");
+    expect(source).toContain("<LoginLink");
+    expect(source).toContain('t("NAV.LOG_IN")');
+    expect(source).toContain('name: "SIDEBAR.TOKENS"');
     expect(source).not.toContain("barNavigation");
     expect(source).not.toContain("drawerOnly");
     const reachable = navigation(true)

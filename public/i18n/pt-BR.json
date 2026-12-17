@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Salve o arquivo e execute opencode models em um terminal. Todo id que você listou deve aparecer, prefixado pela sua chave de provedor.",
       "STEP_4_TITLE": "Escolher um modelo",
       "STEP_4_DESC": "Abra o seletor de modelos e troque para o seu novo modelo. O adaptador cuida do streaming e da chamada de ferramentas.",
-      "GOTCHA_1": "O OpenCode não faz descoberta dinâmica de modelos para provedores compatíveis com OpenAI. Todo modelo desejado precisa estar no bloco \"models\" com o id exato.",
+      "STEP_5_TITLE": "Opcional: carregar a lista de modelos automaticamente",
+      "STEP_5_DESC": "O OpenCode 2.5.1 ou mais recente (pelas releases do GitHub, o npm ainda distribui a 1.x) carrega sozinho toda a lista de modelos do {appName}, com contexto, ferramentas e preços, e a mantém atualizada. Inicie o OpenCode com OPENCODE_FLAGS=litellm e LITELLM_API_KEY com a sua chave do {appName}, e coloque este provedor no opencode.json no lugar do bloco acima. A URL base precisa terminar em /v1.",
+      "GOTCHA_1": "O provedor compatível com OpenAI não detecta modelos ao vivo. Todo modelo que você quiser precisa estar no bloco \"models\" com o id exato. Para uma lista automática, use o provedor LiteLLM do último passo.",
       "GOTCHA_3": "Use os ids exatos do catálogo da {appName}. Remova qualquer prefixo de provedor que um copiar e colar tenha acrescentado e mantenha o sufixo :free quando o id tiver um.",
       "GOTCHA_4": "Uma chave de provedor personalizada sem bloco \"models\" carrega zero modelos, então o provedor some por completo do seletor.",
       "FORMAT_TITLE": "Dois formatos de configuração",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Fora do ar agora, ignorada até voltar",
       "GROUP_SELECT_ALL": "Selecionar tudo",
       "GROUP_SELECT_NONE": "Desmarcar tudo",
+      "GROUP_PICK_HINT": "Marque quantos provedores quiser. Se um cair, o próximo assume.",
       "REASONING": "Raciocínio padrão",
       "REASONING_DESC": "Usado quando uma requisição não define o próprio nível de raciocínio. Níveis mais altos pensam por mais tempo e usam mais tokens.",
       "REASONING_OFF": "Desligado (padrão do modelo)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Auto envia as solicitações como estão. Ativado marca o início do prompt para cache, algo de que alguns provedores precisam antes de guardar qualquer coisa; o contexto repetido passa a custar menos. Desativado faz cada solicitação começar do zero, então nada fica em cache e cada token de entrada é cobrado pelo preço cheio.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "Ativado",
-      "PROMPT_CACHE_OFF": "Desativado"
+      "PROMPT_CACHE_OFF": "Desativado",
+      "GROUP_BLOCK": "Bloquear para este modelo",
+      "GROUP_UNBLOCK": "Desbloquear",
+      "GROUP_BLOCKED_COUNT": "Bloqueados {count}",
+      "GROUP_BLOCKED_HINT": "Use o botão de menos para bloquear um provedor. Ele nunca é usado para este modelo, nem no automático."
     },
     "ENUM": {
       "ENABLED": "Ativada",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Mude para Minha ordem para arrastar as rotas escolhidas em qualquer sequência. As solicitações tentam primeiro a rota do topo e só descem quando ela falha, então você pode preferir um provedor de confiança a um mais barato. Ordenar por preço volta a lista para o mais barato primeiro. Uma rota fora do ar mantém seu lugar e é ignorada até voltar.",
       "P_ORDER_3": "Com uma faixa de preço definida, as rotas que a faixa adiciona e que você não escolheu vêm depois da sua lista, a mais barata primeiro. Um provedor que entrar na faixa depois também vai para lá.",
       "ALT_ORDER_CUSTOM": "Ordem de reserva em Minha ordem, com as rotas escolhidas numa lista numerada e alças para arrastar",
-      "ALT_ORDER_PRICE": "Ordem de reserva em Mais barato primeiro, com as rotas escolhidas ordenadas por tarifa"
+      "ALT_ORDER_PRICE": "Ordem de reserva em Mais barato primeiro, com as rotas escolhidas ordenadas por tarifa",
+      "H_BLOCKING": "Bloquear um provedor",
+      "P_BLOCKING_1": "Cada linha de provedor tem um botão de menos à direita. Clique nele para bloquear esse provedor no modelo. O botão fica vermelho, a linha continua na lista riscada e o cabeçalho conta e mostra todos os provedores bloqueados, assim você vê na hora o que excluiu e desbloqueia com um clique.",
+      "P_BLOCKING_2": "Um provedor bloqueado nunca é usado para esse modelo nessa chave. Isso vale para provedores fixados, para uma faixa de preço, no Automático e na cadeia do mais barato primeiro, e também quando uma requisição passa para outro provedor. Fixar e bloquear se excluem, então marcar um provedor bloqueado o desbloqueia. Use para provedores que recusam o tipo de conteúdo que você envia, para não reativá-los por engano."
     },
     "PLATFORM_API": {
       "META": {

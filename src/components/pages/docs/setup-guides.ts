@@ -1340,6 +1340,22 @@ __FREE_MODEL_KEYS__
         titleKey: "DOCS.OPENCODE.STEP_4_TITLE",
         bodyKey: "DOCS.OPENCODE.STEP_4_DESC",
       },
+      {
+        titleKey: "DOCS.OPENCODE.STEP_5_TITLE",
+        bodyKey: "DOCS.OPENCODE.STEP_5_DESC",
+        code: {
+          lang: "json",
+          value: `{
+  "providers": {
+    "litellm": {
+      "settings": {
+        "baseURL": "${env.apiUrl}/v1"
+      }
+    }
+  }
+}`,
+        },
+      },
     ],
     notice: {
       type: "info",

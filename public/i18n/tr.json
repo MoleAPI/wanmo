@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Dosyayı kaydet ve terminalde opencode models komutunu çalıştır. Listelediğin her kimlik, sağlayıcı anahtarın ön ekiyle görünmelidir.",
       "STEP_4_TITLE": "Bir model seçin",
       "STEP_4_DESC": "Model seçiciyi açın ve yeni modelinize geçin. Adaptör akış ve araç çağırma işlerini üstlenir.",
-      "GOTCHA_1": "OpenCode, OpenAI uyumlu sağlayıcılar için canlı model keşfi sunmaz. İstediğin her model, tam kimliğiyle \"models\" bloğunda yer almalıdır.",
+      "STEP_5_TITLE": "İsteğe bağlı: model listesini otomatik yükleme",
+      "STEP_5_DESC": "OpenCode 2.5.1 veya daha yenisi (GitHub sürümlerinden, npm hâlâ 1.x dağıtıyor) {appName} model listesinin tamamını bağlam, araç ve fiyatlarıyla kendisi yükler ve güncel tutar. OpenCode’u OPENCODE_FLAGS=litellm ve {appName} anahtarınızı içeren LITELLM_API_KEY ile başlatın ve yukarıdaki blok yerine bu sağlayıcıyı opencode.json dosyasına ekleyin. Temel URL /v1 ile bitmelidir.",
+      "GOTCHA_1": "OpenAI uyumlu sağlayıcıda canlı model keşfi yoktur. İstediğiniz her model \"models\" bloğunda tam kimliğiyle listelenmelidir. Otomatik liste için son adımdaki LiteLLM sağlayıcısını kullanın.",
       "GOTCHA_3": "{appName} kataloğundaki tam model kimliklerini kullan. Kopyala yapıştır sırasında eklenen sağlayıcı ön ekini kaldır ve kimlikte varsa :free sonekini koru.",
       "GOTCHA_4": "\"models\" bloğu olmayan özel bir sağlayıcı anahtarı sıfır model yükler, bu yüzden sağlayıcı seçiciden tamamen kaybolur.",
       "FORMAT_TITLE": "İki yapılandırma biçimi",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Şu an çalışmıyor, geri gelene kadar atlanıyor",
       "GROUP_SELECT_ALL": "Tümünü seç",
       "GROUP_SELECT_NONE": "Seçimi kaldır",
+      "GROUP_PICK_HINT": "İstediğiniz kadar sağlayıcı işaretleyin. Biri çökerse sıradaki devralır.",
       "REASONING": "Varsayılan akıl yürütme",
       "REASONING_DESC": "Bir istek kendi akıl yürütme düzeyini belirtmediğinde kullanılır. Yüksek düzeyler daha uzun düşünür ve daha fazla token kullanır.",
       "REASONING_OFF": "Kapalı (model varsayılanı)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Otomatik, istekleri olduğu gibi gönderir. Açık, istemin başını önbellek için işaretler; bazı sağlayıcılar bir şeyi önbelleğe almadan önce buna ihtiyaç duyar ve tekrarlanan bağlam daha ucuza gelir. Kapalı, her isteğin sıfırdan başlamasını sağlar; hiçbir şey önbelleğe alınmaz ve her giriş tokenı tam fiyattan ücretlendirilir.",
       "PROMPT_CACHE_AUTO": "Otomatik",
       "PROMPT_CACHE_ON": "Açık",
-      "PROMPT_CACHE_OFF": "Kapalı"
+      "PROMPT_CACHE_OFF": "Kapalı",
+      "GROUP_BLOCK": "Bu model için engelle",
+      "GROUP_UNBLOCK": "Engeli kaldır",
+      "GROUP_BLOCKED_COUNT": "Engellenen {count}",
+      "GROUP_BLOCKED_HINT": "Bir sağlayıcıyı engellemek için eksi düğmesini kullanın. Bu model için otomatik modda bile asla kullanılmaz."
     },
     "ENUM": {
       "ENABLED": "Etkin",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Seçilen hatları istediğiniz sıraya sürüklemek için Benim sıram'a geçin. İstekler önce en üstteki hattı dener ve yalnızca o başarısız olursa aşağı iner, böylece güvendiğiniz bir sağlayıcıyı daha ucuz olana tercih edebilirsiniz. Fiyata göre sırala listeyi önce en ucuz sırasına döndürür. Çalışmayan bir hat yerini korur ve geri gelene kadar atlanır.",
       "P_ORDER_3": "Bir fiyat aralığı ayarlıysa, aralığın eklediği ama sizin seçmediğiniz hatlar listenizden sonra gelir, önce en ucuz. Aralığa sonradan giren bir sağlayıcı da oraya düşer.",
       "ALT_ORDER_CUSTOM": "Benim sıram'a ayarlı Yedek sırası, seçilen hatlar numaralı bir listede ve sürükleme tutamaklarıyla",
-      "ALT_ORDER_PRICE": "Önce en ucuz'da Yedek sırası, seçilen hatlar fiyata göre sıralı"
+      "ALT_ORDER_PRICE": "Önce en ucuz'da Yedek sırası, seçilen hatlar fiyata göre sıralı",
+      "H_BLOCKING": "Bir sağlayıcıyı engelleme",
+      "P_BLOCKING_1": "Her sağlayıcı satırının sağında bir eksi düğmesi vardır. Sağlayıcıyı bu model için engellemek üzere ona basın. Düğme kırmızı olur, satır üstü çizili olarak listede kalır ve başlık engellenen tüm sağlayıcıları sayar ve gösterir. Böylece neyi hariç tuttuğunuzu bir bakışta görür, tek tıkla engeli kaldırırsınız.",
+      "P_BLOCKING_2": "Engellenen bir sağlayıcı bu anahtarda o model için asla kullanılmaz. Bu, sabitlenen sağlayıcılar, fiyat aralığı, Otomatik mod ve en ucuzdan başlayan zincir için de, bir isteğin başka bir sağlayıcıya geçtiği durumda da geçerlidir. Sabitleme ve engelleme birbirini dışlar, bu yüzden engellenen bir sağlayıcıyı işaretlemek engeli kaldırır. Gönderdiğiniz içeriği reddeden sağlayıcılar için kullanın, böylece onları yanlışlıkla yeniden açmazsınız."
     },
     "PLATFORM_API": {
       "META": {

@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Lưu tệp rồi chạy opencode models trong terminal. Mọi id bạn đã liệt kê đều phải xuất hiện, kèm tiền tố là khóa nhà cung cấp của bạn.",
       "STEP_4_TITLE": "Chọn một mô hình",
       "STEP_4_DESC": "Mở bộ chọn mô hình và chuyển sang mô hình mới của bạn. Bộ chuyển đổi lo phần luồng và gọi công cụ.",
-      "GOTCHA_1": "OpenCode không có cơ chế tự phát hiện mô hình cho các nhà cung cấp tương thích OpenAI. Mọi mô hình bạn muốn dùng đều phải được liệt kê trong khối \"models\" với id chính xác.",
+      "STEP_5_TITLE": "Tùy chọn: tự động tải danh sách mô hình",
+      "STEP_5_DESC": "OpenCode 2.5.1 trở lên (từ bản phát hành trên GitHub, npm vẫn đang phát hành 1.x) tự tải toàn bộ danh sách mô hình của {appName}, kèm ngữ cảnh, công cụ và giá, và luôn cập nhật. Khởi động OpenCode với OPENCODE_FLAGS=litellm và LITELLM_API_KEY là khóa {appName} của bạn, rồi đặt nhà cung cấp này vào opencode.json thay cho khối ở trên. URL gốc phải kết thúc bằng /v1.",
+      "GOTCHA_1": "Nhà cung cấp tương thích OpenAI không tự phát hiện mô hình. Mỗi mô hình bạn muốn dùng phải được liệt kê trong khối \"models\" bằng id chính xác. Để có danh sách tự động, hãy dùng nhà cung cấp LiteLLM ở bước cuối.",
       "GOTCHA_3": "Dùng đúng id mô hình trong danh mục {appName}. Bỏ tiền tố nhà cung cấp do sao chép thêm vào, và giữ hậu tố :free ở những id có nó.",
       "GOTCHA_4": "Khóa nhà cung cấp tùy chỉnh mà không có khối \"models\" sẽ nạp không mô hình nào, nên nhà cung cấp biến mất hoàn toàn khỏi bộ chọn.",
       "FORMAT_TITLE": "Hai định dạng cấu hình",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Hiện không hoạt động, bị bỏ qua cho đến khi trở lại",
       "GROUP_SELECT_ALL": "Chọn tất cả",
       "GROUP_SELECT_NONE": "Bỏ chọn tất cả",
+      "GROUP_PICK_HINT": "Chọn bao nhiêu nhà cung cấp tùy ý. Nếu một nhà cung cấp ngừng hoạt động, nhà tiếp theo sẽ thay thế.",
       "REASONING": "Mức suy luận mặc định",
       "REASONING_DESC": "Áp dụng khi yêu cầu không tự đặt mức suy luận. Mức cao hơn suy nghĩ lâu hơn và dùng nhiều token hơn.",
       "REASONING_OFF": "Tắt (mặc định của mô hình)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Tự động gửi yêu cầu nguyên vẹn. Bật đánh dấu phần đầu prompt để lưu đệm, điều mà một số nhà cung cấp cần trước khi lưu bất cứ thứ gì; ngữ cảnh lặp lại khi đó sẽ rẻ hơn. Tắt khiến mỗi yêu cầu bắt đầu lại từ đầu, nên không có gì được lưu đệm và mọi token đầu vào đều tính giá đầy đủ.",
       "PROMPT_CACHE_AUTO": "Tự động",
       "PROMPT_CACHE_ON": "Bật",
-      "PROMPT_CACHE_OFF": "Tắt"
+      "PROMPT_CACHE_OFF": "Tắt",
+      "GROUP_BLOCK": "Chặn cho mô hình này",
+      "GROUP_UNBLOCK": "Bỏ chặn",
+      "GROUP_BLOCKED_COUNT": "Đã chặn {count}",
+      "GROUP_BLOCKED_HINT": "Dùng nút trừ để chặn một nhà cung cấp. Nhà cung cấp đó không bao giờ được dùng cho mô hình này, kể cả ở chế độ tự động."
     },
     "ENUM": {
       "ENABLED": "Đã bật",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Chuyển sang Thứ tự của tôi để kéo các tuyến đã chọn theo bất kỳ trình tự nào. Yêu cầu thử tuyến trên cùng trước và chỉ đi xuống khi tuyến đó lỗi, nên bạn có thể ưu tiên nhà cung cấp mình tin tưởng hơn một nhà cung cấp rẻ hơn. Sắp xếp theo giá đưa danh sách về thứ tự rẻ nhất trước. Một tuyến đang ngừng giữ nguyên vị trí và bị bỏ qua cho đến khi trở lại.",
       "P_ORDER_3": "Khi đã đặt khoảng giá, các tuyến mà khoảng giá thêm vào nhưng bạn không chọn sẽ đứng sau danh sách của bạn, rẻ nhất trước. Nhà cung cấp gia nhập khoảng giá sau này cũng được xếp vào đó.",
       "ALT_ORDER_CUSTOM": "Thứ tự dự phòng đặt ở Thứ tự của tôi, với các tuyến đã chọn trong danh sách đánh số và tay kéo",
-      "ALT_ORDER_PRICE": "Thứ tự dự phòng ở Rẻ nhất trước, với các tuyến đã chọn được sắp xếp theo giá"
+      "ALT_ORDER_PRICE": "Thứ tự dự phòng ở Rẻ nhất trước, với các tuyến đã chọn được sắp xếp theo giá",
+      "H_BLOCKING": "Chặn một nhà cung cấp",
+      "P_BLOCKING_1": "Mỗi dòng nhà cung cấp có một nút trừ ở bên phải. Nhấn vào đó để chặn nhà cung cấp cho mô hình. Nút chuyển sang màu đỏ, dòng vẫn nằm trong danh sách và bị gạch ngang, còn phần đầu đếm và liệt kê mọi nhà cung cấp bị chặn. Bạn nhìn là biết mình đã loại trừ gì và bỏ chặn chỉ bằng một cú nhấp.",
+      "P_BLOCKING_2": "Nhà cung cấp bị chặn không bao giờ được dùng cho mô hình đó trên khóa đó. Điều này áp dụng cho nhà cung cấp đã ghim, cho khoảng giá, ở chế độ Tự động và chuỗi rẻ nhất trước, cũng như khi một yêu cầu chuyển sang nhà cung cấp khác. Ghim và chặn loại trừ nhau, nên đánh dấu một nhà cung cấp đang bị chặn sẽ bỏ chặn nó. Hãy dùng cho những nhà cung cấp từ chối loại nội dung bạn gửi, để không vô tình bật lại chúng."
     },
     "PLATFORM_API": {
       "META": {

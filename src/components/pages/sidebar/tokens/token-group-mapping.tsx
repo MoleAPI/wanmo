@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils";
 import type { PricingVendorModel } from "@/openapi";
 import type { GroupDataPolicy, UserGroup } from "@/lib/validation/data-policy";
 import { GroupDataPolicyBadges } from "@/components/elements/model/group-data-policy";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, MinusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Control } from "react-hook-form";
@@ -74,6 +74,13 @@ export function normalizeGroupMapping(raw: unknown): GroupMapping {
     const groups = Array.isArray(entry.groups)
       ? entry.groups.filter((g): g is string => typeof g === "string")
       : [];
+    const exclude = Array.isArray(entry.exclude)
+      ? [
+          ...new Set(
+            entry.exclude.filter((g): g is string => typeof g === "string"),
+          ),
+        ]
+      : [];
     const min =
       typeof entry.min === "number"
         ? entry.min
@@ -92,6 +99,7 @@ export function normalizeGroupMapping(raw: unknown): GroupMapping {
       max,
       auto: entry.auto === true ? true : undefined,
       order: entry.order === "custom" ? "custom" : undefined,
+      exclude: exclude.length > 0 ? exclude : undefined,
     };
   }
   return out;
@@ -101,12 +109,23 @@ function entryOf(mapping: GroupMapping, model: string): TokenPinEntry {
   return mapping[model] ?? EMPTY_ENTRY;
 }
 
+function blockedOf(entry: TokenPinEntry): string[] {
+  return entry.exclude ?? [];
+}
+
+// undefined rather than [] so an entry that blocks nothing serializes without the key.
+function withoutGroup(groups: string[], group: string): string[] | undefined {
+  const next = groups.filter((g) => g !== group);
+  return next.length > 0 ? next : undefined;
+}
+
 function entryIsEmpty(entry: TokenPinEntry): boolean {
   return (
     entry.groups.length === 0 &&
     entry.min === undefined &&
     entry.max === undefined &&
-    !entry.auto
+    !entry.auto &&
+    blockedOf(entry).length === 0
   );
 }
 
@@ -213,11 +232,12 @@ export function withGhostModelGroupOptions(
 ): Map<string, GroupOption[]> {
   let next: Map<string, GroupOption[]> | null = null;
   for (const [model, entry] of Object.entries(mapping)) {
-    if (entry.groups.length === 0) continue;
+    const blocked = blockedOf(entry);
+    if (entry.groups.length === 0 && blocked.length === 0) continue;
     const key = modelKey(model);
     const list = base.get(key);
     const known = new Set((list ?? []).map((o) => o.group));
-    const ghosts = entry.groups
+    const ghosts = [...new Set([...entry.groups, ...blocked])]
       .filter((group) => !known.has(group))
       .map((group) => ({
         group,
@@ -235,13 +255,20 @@ export function withGhostModelGroupOptions(
   return next ?? base;
 }
 
-/** Deduplicated union count of pinned groups and online lanes inside the band. */
+/** Deduplicated union count of pinned groups and online lanes inside the band, excluding blocked lanes. */
 export function effectiveLaneCount(
   options: readonly GroupOption[],
   entry: TokenPinEntry,
 ): number {
-  const matched = new Set<string>(entry.groups);
-  for (const lane of lanesInBand(options, entry)) matched.add(lane.group);
+  const blocked = new Set(blockedOf(entry));
+  const matched = new Set<string>(
+    entry.groups.filter((g) => !blocked.has(g)),
+  );
+  const unblocked =
+    blocked.size > 0
+      ? options.filter((o) => !blocked.has(o.group))
+      : options;
+  for (const lane of lanesInBand(unblocked, entry)) matched.add(lane.group);
   return matched.size;
 }
 
@@ -372,6 +399,15 @@ function ModelGroupPanel(props: {
   );
   const selected = props.entry.groups;
   const selectedSet = useMemo(() => new Set(selected), [selected]);
+  const blocked = blockedOf(props.entry);
+  const blockedSet = useMemo(() => new Set(blocked), [blocked]);
+  const unblockedOptions = useMemo(
+    () =>
+      blockedSet.size > 0
+        ? props.options.filter((o) => !blockedSet.has(o.group))
+        : props.options,
+    [props.options, blockedSet],
+  );
   // Purely the stored flag. Deriving it from "nothing is configured" made the
   // toggle impossible to switch off: turning it off cleared the flag, the
   // derivation saw an empty entry and turned it straight back on.
@@ -382,22 +418,42 @@ function ModelGroupPanel(props: {
     () =>
       hasBand
         ? new Set(
-            lanesInBand(props.options, {
+            lanesInBand(unblockedOptions, {
               min: props.entry.min,
               max: props.entry.max,
             }).map((o) => o.group),
           )
         : null,
-    [hasBand, props.options, props.entry.min, props.entry.max],
+    [hasBand, unblockedOptions, props.entry.min, props.entry.max],
+  );
+  const pinnable = useMemo(
+    () => options.filter((o) => !blockedSet.has(o.group)),
+    [options, blockedSet],
   );
   const allShownSelected =
-    options.length > 0 && options.every((o) => selectedSet.has(o.group));
+    pinnable.length > 0 && pinnable.every((o) => selectedSet.has(o.group));
 
+  // Pinning and blocking exclude each other, so each action clears the other.
   function toggleGroup(group: string) {
     const next = selected.includes(group)
       ? selected.filter((g) => g !== group)
       : [...selected, group];
-    props.onChange({ ...props.entry, groups: next, auto: undefined });
+    props.onChange({
+      ...props.entry,
+      groups: next,
+      exclude: withoutGroup(blocked, group),
+      auto: undefined,
+    });
+  }
+
+  function toggleBlocked(group: string) {
+    props.onChange({
+      ...props.entry,
+      groups: selected.filter((g) => g !== group),
+      exclude: blockedSet.has(group)
+        ? withoutGroup(blocked, group)
+        : [...blocked, group],
+    });
   }
 
   function setBand(next: RatioBand) {
@@ -438,7 +494,7 @@ function ModelGroupPanel(props: {
       </div>
       <DiscountRateLimit
         band={band}
-        options={props.options}
+        options={unblockedOptions}
         disabled={isAuto}
         onChange={setBand}
       />
@@ -461,7 +517,7 @@ function ModelGroupPanel(props: {
                   : "TOKEN.FORM.GROUP_SELECT_ALL",
               )}
               onClick={() => {
-                const shown = options.map((o) => o.group);
+                const shown = pinnable.map((o) => o.group);
                 const next = allShownSelected
                   ? selected.filter((g) => !shown.includes(g))
                   : [...new Set([...selected, ...shown])];
@@ -484,10 +540,46 @@ function ModelGroupPanel(props: {
             />
           </div>
         )}
-        <CommandList className={cn("max-h-60", isAuto && "opacity-50")}>
+        <div className="flex flex-wrap items-center gap-1 border-b px-3 py-1.5 text-[11px]">
+          {blocked.length > 0 ? (
+            <span className="text-destructive font-medium">
+              {t("TOKEN.FORM.GROUP_BLOCKED_COUNT", { count: blocked.length })}
+            </span>
+          ) : (
+            <span className="text-muted-foreground text-[10px]">
+              {t("TOKEN.FORM.GROUP_BLOCKED_HINT")}
+            </span>
+          )}
+          {blocked.map((group) => {
+            const label = groupDisplayLabel(group, props.model, {
+              usableGroup: props.usableGroup,
+              siblingGroups,
+            });
+            return (
+              <button
+                key={group}
+                type="button"
+                title={t("TOKEN.FORM.GROUP_UNBLOCK")}
+                aria-label={`${t("TOKEN.FORM.GROUP_UNBLOCK")} ${label}`}
+                onClick={() => toggleBlocked(group)}
+                className="border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[10px]"
+              >
+                <span className="truncate">{label}</span>
+                <Icon name="x" className="size-2.5 shrink-0" />
+              </button>
+            );
+          })}
+        </div>
+        <CommandList className="max-h-60">
           <CommandEmpty>{t("TOKEN.FORM.GROUP_EMPTY")}</CommandEmpty>
+          {selected.length < 2 && options.length > 1 && (
+            <p className="text-muted-foreground px-3 pt-2 text-[10px]">
+              {t("TOKEN.FORM.GROUP_PICK_HINT")}
+            </p>
+          )}
           <CommandGroup>
             {options.map((option) => {
+              const isBlocked = blockedSet.has(option.group);
               const offline = option.online
                 ? null
                 : t(
@@ -503,6 +595,10 @@ function ModelGroupPanel(props: {
               const isPinned = selectedSet.has(option.group);
               const inBand = inBandSet ? inBandSet.has(option.group) : false;
               const excludedByBand = hasBand && !isPinned && !inBand;
+              const label = groupDisplayLabel(option.group, props.model, {
+                usableGroup: props.usableGroup,
+                siblingGroups,
+              });
               return (
                 <CommandItem
                   key={option.group}
@@ -510,44 +606,86 @@ function ModelGroupPanel(props: {
                   onSelect={() => toggleGroup(option.group)}
                   className={cn(
                     "min-w-0 [&>svg]:hidden",
-                    (!option.online || excludedByBand) && "opacity-50",
-                    inBand && !isAuto && "bg-(--mx-soft)/40",
+                    isBlocked && "bg-destructive/5",
+                    inBand && !isAuto && !isBlocked && "bg-(--mx-soft)/40",
                   )}
                 >
-                  <CheckBox checked={isPinned} />
-                  {/* Same taxonomy as the chat model drawer's UptimeDot:
-                      destructive = nothing behind it is serving right now. */}
                   <span
                     className={cn(
-                      "mr-1.5 h-2 w-2 shrink-0 rounded-full",
-                      option.online ? "bg-success" : "bg-destructive",
+                      "flex min-w-0 flex-1 items-center",
+                      (!option.online ||
+                        excludedByBand ||
+                        isAuto ||
+                        isBlocked) &&
+                        "opacity-50",
                     )}
-                    title={offline ?? undefined}
-                  />
-                  {/* Badges sit under the name: beside it they ate the width
-                      on phones and cut every name to its first two letters. */}
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  >
+                    <CheckBox checked={isPinned} />
+                    {/* Same taxonomy as the chat model drawer's UptimeDot:
+                        destructive = nothing behind it is serving right now. */}
                     <span
-                      className="font-mono text-xs break-all"
+                      className={cn(
+                        "mr-1.5 h-2 w-2 shrink-0 rounded-full",
+                        option.online ? "bg-success" : "bg-destructive",
+                      )}
                       title={offline ?? undefined}
-                    >
-                      {groupDisplayLabel(option.group, props.model, {
-                        usableGroup: props.usableGroup,
-                        siblingGroups,
-                      })}
+                    />
+                    {/* Badges sit under the name: beside it they ate the width
+                        on phones and cut every name to its first two letters. */}
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span
+                        className={cn(
+                          "font-mono text-xs break-all",
+                          isBlocked && "line-through",
+                        )}
+                        title={offline ?? undefined}
+                      >
+                        {label}
+                      </span>
+                      {!option.missing && (
+                        <GroupDataPolicyBadges policy={option.policy} />
+                      )}
                     </span>
-                    {!option.missing && (
-                      <GroupDataPolicyBadges policy={option.policy} />
+                    <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight whitespace-nowrap">
+                      <span className="block">
+                        {option.missing
+                          ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
+                          : ratioLabel(option.ratio)}
+                      </span>
+                      {price && (
+                        <span className="block opacity-70">{price}</span>
+                      )}
+                    </span>
+                  </span>
+                  {/* Blocks apply on auto too, so this stays undimmed. */}
+                  <button
+                    type="button"
+                    aria-pressed={isBlocked}
+                    aria-label={`${t(
+                      isBlocked
+                        ? "TOKEN.FORM.GROUP_UNBLOCK"
+                        : "TOKEN.FORM.GROUP_BLOCK",
+                    )} ${label}`}
+                    title={t(
+                      isBlocked
+                        ? "TOKEN.FORM.GROUP_UNBLOCK"
+                        : "TOKEN.FORM.GROUP_BLOCK",
                     )}
-                  </span>
-                  <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight whitespace-nowrap">
-                    <span className="block">
-                      {option.missing
-                        ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
-                        : ratioLabel(option.ratio)}
-                    </span>
-                    {price && <span className="block opacity-70">{price}</span>}
-                  </span>
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleBlocked(option.group);
+                    }}
+                    className={cn(
+                      "ml-1 flex size-5 shrink-0 items-center justify-center rounded-full border",
+                      isBlocked
+                        ? "border-destructive bg-destructive text-white"
+                        : "text-muted-foreground hover:border-destructive hover:text-destructive",
+                    )}
+                  >
+                    <MinusIcon
+                      className={cn("size-3!", isBlocked && "text-white!")}
+                    />
+                  </button>
                 </CommandItem>
               );
             })}
@@ -867,7 +1005,7 @@ function FailoverOrder(props: {
 
 // Measures a hidden copy: once collapsed to the count, no chips are left to measure.
 function OverridePreview(props: {
-  models: { name: string; vendor?: string }[];
+  models: { name: string; vendor?: string; pinned: number; blocked: number }[];
 }) {
   const t = useTranslations();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -896,6 +1034,12 @@ function OverridePreview(props: {
     <Badge key={model.name} variant="secondary" className={cn("gap-1", badge)}>
       {model.vendor && <VendorIcon vendor={model.vendor} size={12} />}
       {model.name}
+      {model.pinned > 1 && (
+        <span className="opacity-60">({model.pinned})</span>
+      )}
+      {model.blocked > 0 && (
+        <span className="text-destructive">-{model.blocked}</span>
+      )}
     </Badge>
   ));
 
@@ -960,7 +1104,9 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
   const overriddenModels = useMemo(
     () =>
       Object.entries(props.mapping)
-        .filter(([, entry]) => entryOverrides(entry))
+        .filter(
+          ([, entry]) => entryOverrides(entry) || blockedOf(entry).length > 0,
+        )
         .map(([model]) => model),
     [props.mapping],
   );
@@ -1040,10 +1186,15 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                       className="h-auto min-h-9 w-full items-center justify-between gap-2 px-2 py-1.5 font-normal"
                     >
                       <OverridePreview
-                        models={overriddenModels.map((name) => ({
-                          name,
-                          vendor: modelByName.get(name)?.vendor,
-                        }))}
+                        models={overriddenModels.map((name) => {
+                          const entry = entryOf(props.mapping, name);
+                          return {
+                            name,
+                            vendor: modelByName.get(name)?.vendor,
+                            pinned: entry.groups.length,
+                            blocked: blockedOf(entry).length,
+                          };
+                        })}
                       />
                       <Icon
                         name="chevrons-up-down"
@@ -1162,6 +1313,17 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                               {model.is_free && (
                                 <span className="shrink-0 rounded bg-emerald-500/15 px-1 py-0.5 text-[10px] leading-none font-medium text-emerald-700 dark:text-emerald-300">
                                   {t("CHAT.MODEL.FREE_BADGE")}
+                                </span>
+                              )}
+                              {blockedOf(entry).length > 0 && (
+                                <span
+                                  className="border-destructive/40 bg-destructive/10 text-destructive ml-2 flex shrink-0 items-center gap-0.5 rounded-sm border px-1 py-0.5 font-mono text-[10px] leading-none"
+                                  title={t("TOKEN.FORM.GROUP_BLOCKED_COUNT", {
+                                    count: blockedOf(entry).length,
+                                  })}
+                                >
+                                  <MinusIcon className="size-2.5!" />
+                                  {blockedOf(entry).length}
                                 </span>
                               )}
                               {overridden ? (

@@ -2777,7 +2777,9 @@
       "STEP_3_DESC": "Save the file and run opencode models in a terminal. Every id you listed should appear, prefixed with your provider key.",
       "STEP_4_TITLE": "Pick a model",
       "STEP_4_DESC": "Open the model picker and switch to your new model. The adapter handles streaming and tool calling.",
-      "GOTCHA_1": "OpenCode has no live model discovery for OpenAI-compatible providers. Every model you want must be listed in the \"models\" block by exact id.",
+      "STEP_5_TITLE": "Optional: load the model list automatically",
+      "STEP_5_DESC": "OpenCode 2.5.1 or newer (from the GitHub releases, npm still ships 1.x) can load the whole {appName} model list itself, with context, tools and prices, and keep it current. Start OpenCode with OPENCODE_FLAGS=litellm and LITELLM_API_KEY set to your {appName} key, and put this provider in opencode.json instead of the block above. The base URL has to end in /v1.",
+      "GOTCHA_1": "The OpenAI-compatible provider has no live model discovery. Every model you want must be listed in the \"models\" block by exact id. For an automatic list, use the LiteLLM provider from the last step.",
       "GOTCHA_3": "Use exact model ids from the {appName} catalog. Strip any leading provider prefix a copy-paste added, and keep the :free suffix where the id has one.",
       "GOTCHA_4": "A custom provider key with no \"models\" block loads zero models, so the provider disappears from the picker entirely.",
       "FORMAT_TITLE": "Two config formats",
@@ -3848,6 +3850,7 @@
       "ORDER_SKIPPED": "Down right now, skipped until it is back",
       "GROUP_SELECT_ALL": "Select all",
       "GROUP_SELECT_NONE": "Select none",
+      "GROUP_PICK_HINT": "Tick multiple lanes for automatic failover.",
       "REASONING": "Default reasoning",
       "REASONING_DESC": "Used when a request does not set a reasoning level itself. Higher levels think longer and use more tokens.",
       "REASONING_OFF": "Off (model default)",
@@ -3859,7 +3862,11 @@
       "PROMPT_CACHE_DESC": "Auto sends requests as they are. On marks the start of the prompt for caching, which some providers need before they cache anything; repeated context then costs less. Off makes every request start fresh, so nothing is cached and every input token is billed at full price.",
       "PROMPT_CACHE_AUTO": "Auto",
       "PROMPT_CACHE_ON": "On",
-      "PROMPT_CACHE_OFF": "Off"
+      "PROMPT_CACHE_OFF": "Off",
+      "GROUP_BLOCK": "Block for this model",
+      "GROUP_UNBLOCK": "Unblock",
+      "GROUP_BLOCKED_COUNT": "Blocked {count}",
+      "GROUP_BLOCKED_HINT": "Click minus to block a lane for this model, even on auto."
     },
     "ENUM": {
       "ENABLED": "Enabled",
@@ -7151,7 +7158,10 @@
       "P_ORDER_2": "Switch to My order to drag the picked lanes into any sequence. Requests try the top lane first and move down only when it fails, so you can prefer a provider you trust over a cheaper one. Sort by price resets the list to cheapest first. A lane that is down keeps its place and is skipped until it comes back.",
       "P_ORDER_3": "With a price range set, lanes the range adds but you did not pick follow after your list, cheapest first. A provider that joins the range later lands there too.",
       "ALT_ORDER_CUSTOM": "Fallback order set to My order, with picked lanes in a numbered list and drag handles",
-      "ALT_ORDER_PRICE": "Fallback order on Cheapest first, showing the picked lanes sorted by rate"
+      "ALT_ORDER_PRICE": "Fallback order on Cheapest first, showing the picked lanes sorted by rate",
+      "H_BLOCKING": "Blocking a lane",
+      "P_BLOCKING_1": "Each lane row has a minus button on the right. Press it to block that lane for the model. The button turns red, the row stays struck through, and the header counts and lists every blocked lane so you can unblock it with one click.",
+      "P_BLOCKING_2": "A blocked lane is never used for that model on that key. This applies to pinned lanes, discount limits, automatic routing, and failover. Pinning and blocking exclude each other, so ticking a blocked lane unblocks it."
     },
     "PLATFORM_API": {
       "META": {
