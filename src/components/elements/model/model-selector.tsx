@@ -304,9 +304,11 @@ function GroupSubmenu(props: {
   groupEntries: GroupEntry[];
   enableGroups: string[];
   groupProviders: GroupProviders;
+  usableGroup: Record<string, string>;
 }) {
   const t = useTranslations();
   const [groupOpen, setGroupOpen] = useState(false);
+  const siblingGroups = props.groupEntries.map((e) => e.group);
   const selectedGroupEntry = props.group
     ? props.groupEntries.find((e) => e.group === props.group)
     : null;
@@ -322,7 +324,10 @@ function GroupSubmenu(props: {
         <span className="flex items-center gap-1.5">
           <span className="truncate font-mono text-xs">
             {props.group
-              ? groupDisplayLabel(props.group, props.value)
+              ? groupDisplayLabel(props.group, props.value, {
+                  usableGroup: props.usableGroup,
+                  siblingGroups,
+                })
               : t("CHAT.GROUP.AUTO")}
             {selectedGroupEntry && (
               <span className="text-muted-foreground ml-1">
@@ -382,7 +387,10 @@ function GroupSubmenu(props: {
                 className="min-w-0 flex-1 truncate text-left font-mono"
                 title={entry.group}
               >
-                {groupDisplayLabel(entry.group, props.value)}
+                {groupDisplayLabel(entry.group, props.value, {
+                  usableGroup: props.usableGroup,
+                  siblingGroups,
+                })}
               </span>
               <span className="flex shrink-0 items-center gap-1.5">
                 <GroupDataPolicyBadges
@@ -640,6 +648,7 @@ export function ModelPicker(props: ModelSelectorProps) {
               groupEntries={groups.groupEntries}
               enableGroups={groups.enableGroups}
               groupProviders={groups.groupProviders}
+              usableGroup={groups.usableGroup}
             />
           )}
         </Command>

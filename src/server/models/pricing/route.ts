@@ -5,10 +5,12 @@ import {
   getPricingModelGroups,
   getPricingVendors,
 } from "@/openapi";
+import { pickUsableGroup } from "@/lib/api/pricing";
 import {
   getCatalog,
   getImageModels,
   getTaskImageModels,
+  getUsableGroups,
   getVendorCatalog,
   getModelByName,
   getSubscriptionPlansSummary,
@@ -52,8 +54,23 @@ export const pricingRoute = new Elysia({ prefix: "/pricing" })
 
   .get(
     "/model-groups",
-    async (ctx): Promise<ModelGroupsData> =>
-      unwrap(await getPricingModelGroups({ model: ctx.query.model })),
+    async (ctx): Promise<ModelGroupsData> => {
+      const [groupsRes, allUsable] = await Promise.all([
+        getPricingModelGroups({ model: ctx.query.model }),
+        getUsableGroups(),
+      ]);
+      const data = unwrap(groupsRes);
+      const keys = [
+        ...new Set([
+          ...(data.enable_groups ?? []),
+          ...Object.keys(data.group_ratio ?? {}),
+        ]),
+      ];
+      const usableGroup = pickUsableGroup(allUsable, keys);
+      return Object.keys(usableGroup).length > 0
+        ? { ...data, usable_group: usableGroup }
+        : data;
+    },
     { query: t.Object({ model: t.String() }) },
   )
 

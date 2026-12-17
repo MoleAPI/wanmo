@@ -18,8 +18,12 @@ export type GroupDataPolicy = {
 // A group without any recorded policy is absent from the map.
 export type GroupProviders = Record<string, GroupDataPolicy>;
 
-export type ModelDetailData = PricingCatalogDetail;
+export type ModelDetailData = PricingCatalogDetail & {
+  usable_group?: Record<string, string>;
+};
 
-export type ModelGroupsData = PricingModelGroupsData;
+export type ModelGroupsData = PricingModelGroupsData & {
+  usable_group?: Record<string, string>;
+};
 
 export type UserGroup = UserGroupInfo;

@@ -336,12 +336,17 @@ function ModelGroupPanel(props: {
   vendor?: string;
   price?: { input: number; output: number };
   options: GroupOption[];
+  usableGroup: Record<string, string>;
   entry: TokenPinEntry;
   onChange: (entry: TokenPinEntry) => void;
   onBack: () => void;
 }) {
   const t = useTranslations();
   const [search, setSearch] = useState("");
+  const siblingGroups = useMemo(
+    () => props.options.map((o) => o.group),
+    [props.options],
+  );
   // Unfiltered: searching must not change what a lane costs.
   const cheapestRatio = useMemo(
     () => cheapestOptionRatio(props.options),
@@ -354,10 +359,16 @@ function ModelGroupPanel(props: {
         ? props.options.filter(
             (o) =>
               o.provider.toLowerCase().includes(query) ||
-              o.group.toLowerCase().includes(query),
+              o.group.toLowerCase().includes(query) ||
+              groupDisplayLabel(o.group, props.model, {
+                usableGroup: props.usableGroup,
+                siblingGroups,
+              })
+                .toLowerCase()
+                .includes(query),
           )
         : props.options,
-    [props.options, query],
+    [props.options, query, props.model, props.usableGroup, siblingGroups],
   );
   const selected = props.entry.groups;
   const selectedSet = useMemo(() => new Set(selected), [selected]);
@@ -520,7 +531,10 @@ function ModelGroupPanel(props: {
                       className="font-mono text-xs break-all"
                       title={offline ?? undefined}
                     >
-                      {groupDisplayLabel(option.group, props.model)}
+                      {groupDisplayLabel(option.group, props.model, {
+                        usableGroup: props.usableGroup,
+                        siblingGroups,
+                      })}
                     </span>
                     {!option.missing && (
                       <GroupDataPolicyBadges policy={option.policy} />
@@ -544,6 +558,8 @@ function ModelGroupPanel(props: {
         <FailoverOrder
           model={props.model}
           options={props.options}
+          usableGroup={props.usableGroup}
+          siblingGroups={siblingGroups}
           entry={props.entry}
           disabled={isAuto}
           onChange={props.onChange}
@@ -699,6 +715,8 @@ function DiscountRateLimit(props: {
 function FailoverOrder(props: {
   model: string;
   options: GroupOption[];
+  usableGroup: Record<string, string>;
+  siblingGroups: readonly string[];
   entry: TokenPinEntry;
   disabled: boolean;
   onChange: (entry: TokenPinEntry) => void;
@@ -751,8 +769,11 @@ function FailoverOrder(props: {
           )}
           title={offline ? t("TOKEN.FORM.ORDER_SKIPPED") : undefined}
         />
-        <span className="min-w-0 flex-1 truncate font-mono text-xs">
-          {groupDisplayLabel(group, props.model)}
+        <span className="min-w-0 flex-1 truncate font-mono text-xs" title={group}>
+          {groupDisplayLabel(group, props.model, {
+            usableGroup: props.usableGroup,
+            siblingGroups: props.siblingGroups,
+          })}
         </span>
         <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
           {option?.missing
@@ -915,6 +936,13 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
   // away under the cursor while its providers are being changed.
   const [orderSnapshot, setOrderSnapshot] = useState<Set<string>>(new Set());
 
+  const usableGroup = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const [group, info] of Object.entries(props.groups)) {
+      if (info?.desc) map[group] = info.desc;
+    }
+    return map;
+  }, [props.groups]);
   const baseModelGroups = useMemo(
     () => buildBaseModelGroupOptions(props.groups, props.models),
     [props.groups, props.models],
@@ -1039,6 +1067,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                     options={
                       modelGroups.get(modelKey(openRow.model_name)) ?? []
                     }
+                    usableGroup={usableGroup}
                     entry={entryOf(props.mapping, openRow.model_name)}
                     onChange={(next) => setModelEntry(openRow.model_name, next)}
                     onBack={() => {

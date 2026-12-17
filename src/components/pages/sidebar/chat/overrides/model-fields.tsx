@@ -161,6 +161,7 @@ function GroupRow(props: {
     props.onGroupChange(AUTO_GROUP),
   );
   const groupEntries = groups.groupEntries;
+  const siblingGroups = groupEntries.map((e) => e.group);
   // The raw group ratio is half of a product whose other half (the model base)
   // the user never sees, so 47x reads as a markup and is not one. The catalog's
   // headline price is the cheapest enabled group's, so every row is headline
@@ -193,7 +194,10 @@ function GroupRow(props: {
         <span className="flex items-center gap-1.5">
           <span className="truncate font-mono text-xs">
             {pinned
-              ? groupDisplayLabel(pinned, props.model)
+              ? groupDisplayLabel(pinned, props.model, {
+                  usableGroup: groups.usableGroup,
+                  siblingGroups,
+                })
               : t("CHAT.GROUP.AUTO")}
             {selectedEntry && (
               <span className="text-muted-foreground ml-1">
@@ -236,7 +240,10 @@ function GroupRow(props: {
               className="min-w-0 flex-1 truncate text-left font-mono"
               title={entry.group}
             >
-              {groupDisplayLabel(entry.group, props.model)}
+              {groupDisplayLabel(entry.group, props.model, {
+                usableGroup: groups.usableGroup,
+                siblingGroups,
+              })}
             </span>
             <span className="flex shrink-0 items-center gap-1.5">
               <GroupDataPolicyBadges

@@ -11,6 +11,7 @@ type Props = {
   enableGroups: string[];
   autoGroups: string[];
   groupRatioMap?: Record<string, number>;
+  usableGroup?: Record<string, string>;
   modelName?: string;
   className?: string;
 };
@@ -38,7 +39,10 @@ export function AutoGroupChain(props: Props) {
       <span className="text-xs">{t("MODELS.DETAIL.AUTO_CHAIN")}</span>
       {visible.map((group, idx) => {
         const ratio = ratios?.[group];
-        const label = groupDisplayLabel(group, props.modelName ?? null);
+        const label = groupDisplayLabel(group, props.modelName ?? null, {
+          usableGroup: props.usableGroup,
+          siblingGroups: props.enableGroups,
+        });
         return (
           <span key={group} className="flex items-center gap-1">
             <span
