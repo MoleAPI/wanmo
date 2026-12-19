@@ -7,6 +7,7 @@ import {
   DocSection,
   DocTable,
 } from "@/components/pages/docs/doc-parts";
+import { getCatalog } from "@/server/models/pricing/pricing.service";
 import { env } from "@/lib/config/env";
 import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
@@ -15,8 +16,22 @@ import { docKey } from "../../doc-template";
 const P = "DOCS_PLATFORM.QUICKSTART";
 const KEY = "YOUR_API_KEY";
 
+async function firstTextModel() {
+  const catalog = await getCatalog().catch(() => null);
+  return (
+    catalog?.models.find(
+      (m) =>
+        m.type === "text" &&
+        m.online !== false &&
+        (m.release_ts ?? 0) <= Date.now() &&
+        /^[a-zA-Z0-9._:/+-]+$/.test(m.model_name),
+    )?.model_name ?? "model-name"
+  );
+}
+
 export async function QuickstartContent() {
   const t = await getTranslations();
+  const model = await firstTextModel();
   const k = (leaf: string) => t(docKey(P, leaf), APP_VALUES);
 
   // Responses API first. The Chat Completions forms of the same three calls
@@ -25,7 +40,7 @@ export async function QuickstartContent() {
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer ${KEY}" \\
   -d '{
-    "model": "gpt-oss-120b:free",
+    "model": "${model}",
     "input": "Hello!"
   }'`;
 
@@ -33,7 +48,7 @@ export async function QuickstartContent() {
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer ${KEY}" \\
   -d '{
-    "model": "gpt-oss-120b:free",
+    "model": "${model}",
     "messages": [{ "role": "user", "content": "Hello!" }]
   }'`;
 
@@ -45,7 +60,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="gpt-oss-120b:free",
+    model="${model}",
     input="Hello!",
 )
 print(response.output_text)`;
@@ -58,7 +73,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-    model="gpt-oss-120b:free",
+    model="${model}",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(completion.choices[0].message.content)`;
@@ -71,7 +86,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "gpt-oss-120b:free",
+  model: "${model}",
   input: "Hello!",
 });
 console.log(response.output_text);`;
@@ -84,7 +99,7 @@ const client = new OpenAI({
 });
 
 const completion = await client.chat.completions.create({
-  model: "gpt-oss-120b:free",
+  model: "${model}",
   messages: [{ role: "user", content: "Hello!" }],
 });
 console.log(completion.choices[0].message.content);`;

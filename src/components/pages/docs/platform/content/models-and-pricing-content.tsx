@@ -42,7 +42,7 @@ export async function ModelsAndPricingContent() {
       </DocSection>
       <DocSection id="free-vs-paid" title={k("H_FREE_VS_PAID")}>
         <p>
-          {k("P_FREE_VS_PAID_1")} <DocKbd>gpt-oss-120b:free</DocKbd>
+          {k("P_FREE_VS_PAID_1")} <DocKbd>model-name:free</DocKbd>
         </p>
         <p>{k("P_FREE_VS_PAID_2")}</p>
         <p>{k("P_FREE_VS_PAID_3")}</p>

@@ -3682,6 +3682,12 @@
       "LINKS": "Silakan baca <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> yang telah diperbarui.",
       "ACCEPT": "Terima",
       "LOG_OUT": "Keluar"
+    },
+    "WAITLIST": {
+      "JOIN": "Masuk daftar tunggu",
+      "DONE": "Anda sudah terdaftar.",
+      "MODELS": "Model segera hadir",
+      "PAYMENTS": "Pembayaran segera hadir"
     }
   },
   "SIDEBAR": {
@@ -6384,9 +6390,7 @@
       "H_AUTOCONTINUE": "Lanjut otomatis",
       "P_AUTOCONTINUE_1": "Lanjut otomatis meminta kelanjutan saat balasan berhenti di tengah kalimat, hingga tiga kali. Aktifkan per percakapan di laci pengaturan.",
       "H_BACKGROUND_MODELS": "Model latar belakang di log Anda",
-      "P_BACKGROUND_MODELS_1": "Log penggunaan Anda menampilkan panggilan kecil ke model yang tidak pernah Anda pilih. Ini wajar. Tugas latar belakang singkat berlomba memakai sekumpulan tetap model gratis:",
-      "P_BACKGROUND_MODELS_2": "Tiga tugas memakainya: menamai percakapan baru (sekali), memutuskan apakah sebuah pertanyaan butuh pencarian web, dan melipat giliran lama ke dalam ringkasan berjalan.",
-      "P_BACKGROUND_MODELS_3": "Tugas itu tidak pernah menyentuh model pilihan Anda dan tidak pernah membebani saldo Anda. Ketiganya berjalan bersamaan, jadi model gratis yang lambat tidak bisa menunda balasan Anda.",
+      "P_BACKGROUND_MODELS_1": "Log penggunaan juga dapat mencakup tugas latar belakang.",
       "H_NEXT": "Ke mana selanjutnya",
       "P_NEXT_1": "Impor kartu karakter, buat persona, lalu baca Preset untuk melihat cara prompt dirakit. Lorebook dan Makro membahas sistem yang lebih dalam.",
       "P_NEXT_2": "membuka pencarian di semua halaman dokumentasi.",
@@ -6743,7 +6747,6 @@
       "SUBTITLE": "Menjaga cerita panjang tetap runtut melampaui jendela konteks.",
       "H_SUMMARY": "Ringkasan bergulir",
       "P_SUMMARY_1": "Dengan memori aktif, potongan tertua dari obrolan panjang dilipat menjadi ringkasan berjalan dan keluar dari prompt. Penggunaan token tetap datar seiring cerita bertambah panjang.",
-      "P_SUMMARY_2": "Peringkasan berjalan di latar belakang pada model gratis yang cepat, jadi Anda bisa terus mengobrol. Ringkasan terkini ikut dibawa dalam blok system.",
       "H_RETRIEVAL": "Pengambilan semantik",
       "P_RETRIEVAL_1": "Obrolan terkini diubah menjadi embedding dan dibandingkan dengan pesan lama serta kandidat lore. Kecocokan terdekat disisipkan sebagai latar, sehingga detail lama muncul kembali saat relevan.",
       "H_WEBSEARCH": "Pencarian web",
@@ -7014,14 +7017,14 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Panduan cepat: permintaan pertama Anda dalam 5 menit",
-        "DESCRIPTION": "Buat kunci API {appName} dan kirim permintaan pertama yang kompatibel OpenAI dengan curl, Python, atau Node.js dalam lima menit. Model berakhiran :free gratis.",
+        "DESCRIPTION": "Pilih model teks di katalog dan periksa harganya. Permintaan API memerlukan kunci.",
         "KEYWORDS": "panduan cepat, kunci API, base URL, kompatibel OpenAI, permintaan pertama, curl, Python, Node.js"
       },
       "TITLE": "Panduan cepat",
       "SUBTITLE": "Panggilan API yang berfungsi dalam lima menit.",
       "H_OVERVIEW": "Cara kerja {appName}",
-      "P_OVERVIEW_1": "{appName} menyajikan 200+ model dari OpenAI, Anthropic, Google, DeepSeek, Qwen, dan 50+ penyedia pada satu endpoint yang kompatibel dengan OpenAI. Ganti model dengan mengubah satu string. Banyak yang gratis dan tidak butuh kartu.",
-      "P_OVERVIEW_2": "Obrolan bawaan menjalankan model gratis tanpa pendaftaran. Percakapan tetap di browser Anda.",
+      "P_OVERVIEW_1": "Pilih model teks di katalog dan periksa harganya.",
+      "P_OVERVIEW_2": "Masuk untuk mengobrol. Percakapan disimpan di peramban ini.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Arahkan klien apa pun yang kompatibel dengan OpenAI ke dua nilai ini:",
       "T_VARIABLE": "Variabel",
@@ -7030,10 +7033,10 @@
       "P_BASE_URL_2": "Alat yang memakai protokol asli menerima domain polos, tanpa /v1: Claude Code memakai ANTHROPIC_BASE_URL, Gemini CLI memakai GOOGLE_GEMINI_BASE_URL. Tiap panduan integrasi memberikan nilai persisnya.",
       "H_API_KEY": "Membuat kunci API",
       "P_API_KEY_1": "Daftar, buka Tokens page, buat kunci. Kunci hanya ditampilkan sekali.",
-      "P_API_KEY_2": "Obrolan bawaan berfungsi tanpa kunci pada model gratis. Permintaan API selalu membutuhkan kunci.",
+      "P_API_KEY_2": "Permintaan API memerlukan kunci.",
       "H_FIRST_REQUEST": "Lakukan permintaan pertama Anda",
       "P_FIRST_REQUEST_1": "Ganti YOUR_API_KEY dengan kunci Anda (terisi otomatis di bawah jika Anda sudah masuk):",
-      "P_FIRST_REQUEST_2": "Model berakhiran :free tidak berbiaya. Model lain memakai saldo Anda.",
+      "P_FIRST_REQUEST_2": "Pilih model teks di katalog dan periksa harganya.",
       "H_SDKS": "Menggunakan SDK resmi",
       "P_SDKS_1": "SDK OpenAI mana pun berfungsi tanpa perubahan. Setel base URL dan kuncinya:",
       "H_LEGACY": "API lama (Chat Completions)",

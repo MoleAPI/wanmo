@@ -3682,6 +3682,12 @@
       "LINKS": "Bitte lesen Sie die aktualisierten <terms>Nutzungsbedingungen</terms> und die <privacy>Datenschutzrichtlinie</privacy>.",
       "ACCEPT": "Akzeptieren",
       "LOG_OUT": "Abmelden"
+    },
+    "WAITLIST": {
+      "JOIN": "Auf die Warteliste",
+      "DONE": "Du stehst auf der Warteliste.",
+      "MODELS": "Modelle folgen in Kürze",
+      "PAYMENTS": "Zahlungen bald verfügbar"
     }
   },
   "SIDEBAR": {
@@ -6384,9 +6390,7 @@
       "H_AUTOCONTINUE": "Automatisch fortsetzen",
       "P_AUTOCONTINUE_1": "Auto-Fortsetzen fordert eine Fortsetzung an, wenn eine Antwort mitten im Satz endet, bis zu dreimal. Je Unterhaltung in der Einstellungsleiste umschaltbar.",
       "H_BACKGROUND_MODELS": "Hintergrundmodelle in deinen Logs",
-      "P_BACKGROUND_MODELS_1": "Die Nutzungsprotokolle zeigen kleine Aufrufe an nie gewählte Modelle. Das ist so vorgesehen. Kurze Hintergrundaufgaben laufen gegen einen festen Pool kostenloser Modelle:",
-      "P_BACKGROUND_MODELS_2": "Drei Aufgaben nutzen sie: eine neue Unterhaltung benennen (einmalig), entscheiden, ob eine Frage eine Websuche braucht, und ältere Züge in die laufende Zusammenfassung falten.",
-      "P_BACKGROUND_MODELS_3": "Sie rühren das gewählte Modell nie an und belasten nie das Guthaben. Alle drei laufen gleichzeitig, ein langsames kostenloses Modell kann die Antwort also nicht verzögern.",
+      "P_BACKGROUND_MODELS_1": "Auch Hintergrundaufgaben können im Protokoll erscheinen.",
       "H_NEXT": "Wie es weitergeht",
       "P_NEXT_1": "Eine Charakterkarte importieren, eine Persona anlegen, dann Presets lesen, um den Aufbau des Prompts zu verstehen. Lorebooks und Makros behandeln die tieferen Systeme.",
       "P_NEXT_2": "öffnet die Suche über alle Doku-Seiten.",
@@ -6743,7 +6747,6 @@
       "SUBTITLE": "Lange Geschichten über das Kontextfenster hinaus kohärent halten.",
       "H_SUMMARY": "Fortlaufende Zusammenfassung",
       "P_SUMMARY_1": "Bei aktiviertem Gedächtnis wandert der älteste Abschnitt eines langen Chats in eine laufende Zusammenfassung und verlässt den Prompt. Der Token-Verbrauch bleibt flach, während die Geschichte wächst.",
-      "P_SUMMARY_2": "Die Zusammenfassung läuft im Hintergrund auf schnellen kostenlosen Modellen, das Chatten geht also weiter. Die aktuelle Zusammenfassung reist in einem System-Block mit.",
       "H_RETRIEVAL": "Semantischer Abruf",
       "P_RETRIEVAL_1": "Der jüngste Chat wird eingebettet und mit älteren Nachrichten und Lore-Kandidaten verglichen. Die nächstliegenden Treffer werden als Hintergrund eingefügt, alte Details tauchen also wieder auf, wenn sie relevant sind.",
       "H_WEBSEARCH": "Websuche",
@@ -7014,14 +7017,14 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Schnellstart: deine erste Anfrage in 5 Minuten",
-        "DESCRIPTION": "Erstelle einen {appName}-API-Schlüssel und sende in fünf Minuten deine erste OpenAI-kompatible Anfrage mit curl, Python oder Node.js. Modelle mit :free sind gratis.",
+        "DESCRIPTION": "Wähle im Katalog ein Textmodell und prüfe den Preis. API-Anfragen erfordern einen Schlüssel.",
         "KEYWORDS": "Schnellstart, API-Schlüssel, Base-URL, OpenAI-kompatibel, erste Anfrage, curl, Python, Node.js"
       },
       "TITLE": "Schnellstart",
       "SUBTITLE": "Ein funktionierender API-Aufruf in fünf Minuten.",
       "H_OVERVIEW": "So funktioniert {appName}",
-      "P_OVERVIEW_1": "{appName} liefert 200+ Modelle von OpenAI, Anthropic, Google, DeepSeek, Qwen und 50+ Anbietern über einen OpenAI-kompatiblen Endpunkt. Ein Modellwechsel ist eine Zeichenkette. Viele sind kostenlos und brauchen keine Karte.",
-      "P_OVERVIEW_2": "Der eingebaute Chat betreibt kostenlose Modelle ohne Registrierung. Unterhaltungen bleiben im Browser.",
+      "P_OVERVIEW_1": "Wähle im Katalog ein Textmodell und prüfe den Preis.",
+      "P_OVERVIEW_2": "Melde dich zum Chatten an. Chats bleiben in diesem Browser.",
       "H_BASE_URL": "Base-URL",
       "P_BASE_URL_1": "Richte jeden OpenAI-kompatiblen Client auf diese beiden Werte aus:",
       "T_VARIABLE": "Variable",
@@ -7030,10 +7033,10 @@
       "P_BASE_URL_2": "Werkzeuge mit einem nativen Protokoll nehmen die blanke Domain ohne /v1: Claude Code nutzt ANTHROPIC_BASE_URL, Gemini CLI nutzt GOOGLE_GEMINI_BASE_URL. Jede Integrationsanleitung nennt den genauen Wert.",
       "H_API_KEY": "Einen API-Schlüssel erstellen",
       "P_API_KEY_1": "Registrieren, die Tokens page öffnen, einen Schlüssel erstellen. Er wird nur einmal angezeigt.",
-      "P_API_KEY_2": "Der eingebaute Chat funktioniert bei kostenlosen Modellen ohne Schlüssel. API-Anfragen brauchen immer einen.",
+      "P_API_KEY_2": "API-Anfragen erfordern einen Schlüssel.",
       "H_FIRST_REQUEST": "Deine erste Anfrage stellen",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY durch den eigenen Schlüssel ersetzen (unten eingesetzt, sofern angemeldet):",
-      "P_FIRST_REQUEST_2": "Modelle mit der Endung :free kosten nichts. Jedes andere Modell nutzt das Guthaben.",
+      "P_FIRST_REQUEST_2": "Wähle im Katalog ein Textmodell und prüfe den Preis.",
       "H_SDKS": "Die offiziellen SDKs verwenden",
       "P_SDKS_1": "Jedes OpenAI-SDK funktioniert unverändert. Basis-URL und Schlüssel setzen:",
       "H_LEGACY": "Ältere API (Chat Completions)",

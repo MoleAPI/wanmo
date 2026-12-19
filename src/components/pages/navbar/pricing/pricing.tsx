@@ -1,5 +1,7 @@
 "use client";
 
+import { Waitlist } from "@/components/pages/auth/waitlist";
+
 import { Icon } from "@/components/ui/icon";
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
 
@@ -8,10 +10,6 @@ import { TopUpAmountPicker } from "@/components/elements/billing/topup-amount-pi
 import { LantuPaymentDialog } from "@/components/pages/sidebar/billing/lantu-payment-dialog";
 import { TopUpQuoteDialog } from "@/components/elements/billing/topup-quote-dialog";
 import { PricingCard } from "@/components/elements/content/pricing-card";
-import {
-  ALTERNATIVE_COMPETITOR_NAMES,
-  ALTERNATIVE_SLUGS,
-} from "@/lib/alternatives/types";
 import { env } from "@/lib/config/env";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
@@ -249,6 +247,7 @@ export function Pricing() {
     </section>
   );
 
+  const canPay = billing.availableMethods.length > 0;
   const topUpBlock = (
     <section
       id="payg"
@@ -258,10 +257,21 @@ export function Pricing() {
       <h2 className="text-foreground text-center text-2xl font-semibold">
         {t("PRICING.TRACKS.PAYG_TITLE")}
       </h2>
-      <div data-tour="pricing-payment-methods">
-        <PaymentMethodToggle />
-      </div>
-      <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
+      {canPay ? (
+        <>
+          <div data-tour="pricing-payment-methods">
+            <PaymentMethodToggle />
+          </div>
+          <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
+        </>
+      ) : (
+        billing.topUpInfo && (
+          <div className="space-y-3 text-center">
+            <p>{t("AUTH.WAITLIST.PAYMENTS")}</p>
+            <Waitlist source="pricing" />
+          </div>
+        )
+      )}
     </section>
   );
 
@@ -288,7 +298,7 @@ export function Pricing() {
           </p>
         </header>
 
-        <FirstUseGuide surfaceId="pricing" />
+        {canPay && <FirstUseGuide surfaceId="pricing" />}
         {topUpBlock}
         {hasPlans && (
           <div className="mb-6 flex justify-center">
@@ -308,20 +318,6 @@ export function Pricing() {
           <Link href="/refund" className="matrix-link">
             {t("FOOTER.REFUND")}
           </Link>
-        </p>
-        {/* Comparison pages link here for current rates; this is the way
-            back. Provider names are brand names, so they are not translated. */}
-        <p className="text-muted-foreground mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
-          <span>{t("PRICING.COMPARE_PROVIDERS")}</span>
-          {ALTERNATIVE_SLUGS.map((slug) => (
-            <Link
-              key={slug}
-              href={{ pathname: "/alternatives/[slug]", params: { slug } }}
-              className="matrix-link"
-            >
-              {ALTERNATIVE_COMPETITOR_NAMES[slug]}
-            </Link>
-          ))}
         </p>
       </div>
     </section>

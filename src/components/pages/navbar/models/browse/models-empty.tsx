@@ -1,5 +1,7 @@
 "use client";
 
+import { Waitlist } from "@/components/pages/auth/waitlist";
+
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { env } from "@/lib/config/env";
@@ -23,7 +25,8 @@ export function ModelsEmpty(props: { filtered: boolean; onReset: () => void }) {
         </>
       ) : (
         <>
-          <p>{t("MODELS.EMPTY")}</p>
+          <p>{t("AUTH.WAITLIST.MODELS")}</p>
+          <Waitlist source="models" />
           {env.discordUrl && (
             <a
               href={env.discordUrl}

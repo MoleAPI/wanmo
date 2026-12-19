@@ -3682,6 +3682,12 @@
       "LINKS": "請閱讀更新後的<terms>服務條款</terms>與<privacy>隱私權政策</privacy>。",
       "ACCEPT": "接受",
       "LOG_OUT": "登出"
+    },
+    "WAITLIST": {
+      "JOIN": "加入候補名單",
+      "DONE": "已加入候補名單。",
+      "MODELS": "模型即將上線",
+      "PAYMENTS": "即將開放付款"
     }
   },
   "SIDEBAR": {
@@ -6384,9 +6390,7 @@
       "H_AUTOCONTINUE": "自動續寫",
       "P_AUTOCONTINUE_1": "自動續寫會在回覆中途停下時要求續寫，最多三次。可在設定抽屜中依對話開關。",
       "H_BACKGROUND_MODELS": "紀錄中的背景模型",
-      "P_BACKGROUND_MODELS_1": "你的使用記錄裡出現了你從未挑選過的模型的小額呼叫。這是正常的。短小的背景工作會競用一組固定的免費模型：",
-      "P_BACKGROUND_MODELS_2": "有三項工作會用到它們：替新對話命名（一次）、判斷某個問題是否需要網路搜尋，以及把較早的對話摺進滾動摘要。",
-      "P_BACKGROUND_MODELS_3": "它們完全不會動用你挑選的模型，也不會扣你的餘額。三者同時執行，因此某個較慢的免費模型不會拖慢你的回覆。",
+      "P_BACKGROUND_MODELS_1": "用量記錄也可能包含背景工作。",
       "H_NEXT": "接下來去哪",
       "P_NEXT_1": "先匯入一張角色卡、建立一個人設，接著閱讀預設，了解提示是怎麼組出來的。世界書與巨集介紹更深層的機制。",
       "P_NEXT_2": "可在所有文件頁面中搜尋。",
@@ -6743,7 +6747,6 @@
       "SUBTITLE": "讓長篇故事在上下文視窗之外仍保持連貫。",
       "H_SUMMARY": "滾動摘要",
       "P_SUMMARY_1": "啟用記憶後，長對話中最早的一段會摺進滾動摘要並退出提示。故事變長，token 用量仍維持平穩。",
-      "P_SUMMARY_2": "摘要會在背景由快速的免費模型產生，你可以繼續聊天。目前的摘要會隨系統區塊一起送出。",
       "H_RETRIEVAL": "語意擷取",
       "P_RETRIEVAL_1": "近期對話會被轉成向量，並與較早的訊息和候選世界書內容比對。最接近的內容會當作背景注入，因此舊細節會在相關時重新浮現。",
       "H_WEBSEARCH": "網路搜尋",
@@ -7014,14 +7017,14 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "快速上手：5 分鐘內完成你的第一個請求",
-        "DESCRIPTION": "建立 {appName} API 金鑰，五分鐘內用 curl、Python 或 Node.js 送出你的第一個 OpenAI 相容請求。以 :free 結尾的模型完全免費。",
+        "DESCRIPTION": "請在模型目錄選擇文字模型並確認價格。 呼叫 API 需要金鑰。",
         "KEYWORDS": "快速上手，API 金鑰，base URL，相容 OpenAI，第一個請求，curl，Python，Node.js"
       },
       "TITLE": "快速上手",
       "SUBTITLE": "五分鐘內跑出一次可用的 API 呼叫。",
       "H_OVERVIEW": "{appName} 的運作方式",
-      "P_OVERVIEW_1": "{appName} 在單一 OpenAI 相容端點上提供來自 OpenAI、Anthropic、Google、DeepSeek、Qwen 等 50 多家供應商的 200 多個模型。改一個字串就能換模型。其中許多是免費的，也不必綁卡。",
-      "P_OVERVIEW_2": "內建聊天不必註冊就能使用免費模型。對話會留在你的瀏覽器中。",
+      "P_OVERVIEW_1": "請在模型目錄選擇文字模型並確認價格。",
+      "P_OVERVIEW_2": "登入後即可對話，記錄保存在目前的瀏覽器。",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "將任何相容 OpenAI 的用戶端指向這兩個值：",
       "T_VARIABLE": "變數",
@@ -7030,10 +7033,10 @@
       "P_BASE_URL_2": "使用原生通訊協定的工具只要填不含 /v1 的網域：Claude Code 用 ANTHROPIC_BASE_URL，Gemini CLI 用 GOOGLE_GEMINI_BASE_URL。每篇整合指南都會給出確切的值。",
       "H_API_KEY": "建立 API 金鑰",
       "P_API_KEY_1": "註冊後開啟 Tokens 頁面建立金鑰。它只會顯示一次。",
-      "P_API_KEY_2": "內建聊天在免費模型上不需要金鑰就能用。API 請求則一律需要金鑰。",
+      "P_API_KEY_2": "呼叫 API 需要金鑰。",
       "H_FIRST_REQUEST": "發出你的第一個請求",
       "P_FIRST_REQUEST_1": "把 YOUR_API_KEY 換成你的金鑰（已登入時下方會自動填好）：",
-      "P_FIRST_REQUEST_2": "以 :free 結尾的模型不收費。其他模型會消耗你的餘額。",
+      "P_FIRST_REQUEST_2": "請在模型目錄選擇文字模型並確認價格。",
       "H_SDKS": "使用官方 SDK",
       "P_SDKS_1": "任何 OpenAI SDK 都能直接使用。只要設定基礎網址與金鑰：",
       "H_LEGACY": "舊版相容（Chat Completions）",

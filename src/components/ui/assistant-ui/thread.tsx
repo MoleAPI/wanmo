@@ -1,4 +1,6 @@
 "use client";
+
+import { Waitlist } from "@/components/pages/auth/waitlist";
 import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
 
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
@@ -292,7 +294,9 @@ export const Thread: FC = () => {
         scrollToBottomOnRunStart={autoScrollStream}
         className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-hidden overflow-y-auto scroll-smooth px-4"
       >
-        <FirstUseGuide surfaceId="chat" />
+        <AuiIf condition={(s) => !s.thread.isEmpty && !s.thread.isRunning}>
+          <FirstUseGuide surfaceId="chat" />
+        </AuiIf>
         <AuiIf condition={(s) => s.thread.isEmpty}>
           <ThreadWelcomeGate />
         </AuiIf>
@@ -505,8 +509,17 @@ const ThreadHistorySkeleton: FC = () => {
 };
 
 const ThreadWelcome: FC = () => {
+  const catalog = usePricingCatalogQuery();
   const t = useTranslations();
   const agent = useAtomValue(chatAgentModeAtom).on;
+  if (catalog.data?.models.length === 0) {
+    return (
+      <div className="my-auto space-y-4 px-4 text-center">
+        <p>{t("AUTH.WAITLIST.MODELS")}</p>
+        <Waitlist source="chat" />
+      </div>
+    );
+  }
   return (
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-(--thread-max-width) grow flex-col pt-6">
       <div className="aui-thread-welcome-center flex w-full grow flex-col items-center justify-center">
