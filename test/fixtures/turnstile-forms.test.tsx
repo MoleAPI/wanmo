@@ -20,6 +20,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   });
 
   let status = {
+    register_enabled: true,
     turnstile_check: true,
     turnstile_site_key: "site-key",
     email_verification: true,
@@ -103,6 +104,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
     useStatusQuery: () => ({ data: status }),
   }));
   mock.module("next-intl", () => ({
+    useLocale: () => "en",
     useTranslations: () => (key: string) => key,
   }));
   mock.module("nuqs", () => ({ useQueryState: () => [null, () => {}] }));
@@ -295,6 +297,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
           : "SETTINGS.ACCOUNT.SEND_CODE",
       );
     status = {
+      register_enabled: true,
       turnstile_check: true,
       turnstile_site_key: "site-key",
       email_verification: true,
@@ -423,6 +426,17 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       "AUTH.VERIFICATION.UNAVAILABLE",
     );
   }
+  status = {
+    ...status,
+    register_enabled: false,
+    turnstile_site_key: "site-key",
+  };
+  await mount("register");
+  assert.ok(container.querySelector('input[type="email"]'));
+  assert.equal(container.querySelector('input[type="password"]'), null);
+  assert.equal(button("AUTH.WAITLIST.JOIN").disabled, true);
+  await event("onSuccess", "waitlist-token");
+  assert.equal(button("AUTH.WAITLIST.JOIN").disabled, false);
   await act(async () => root.unmount());
   console.log(
     "Turnstile form checks passed: registration and binding, expiry/error/timeout, HTTP 200 rejection, network failure, resend, pending requests, disabled and missing-key settings.",

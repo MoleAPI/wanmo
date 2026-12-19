@@ -3682,6 +3682,12 @@
       "LINKS": "Leia os <terms>Termos de serviço</terms> e a <privacy>Política de privacidade</privacy> atualizados.",
       "ACCEPT": "Aceitar",
       "LOG_OUT": "Sair"
+    },
+    "WAITLIST": {
+      "JOIN": "Entrar na lista de espera",
+      "DONE": "Você está na lista.",
+      "MODELS": "Modelos em breve",
+      "PAYMENTS": "Pagamentos em breve"
     }
   },
   "SIDEBAR": {
@@ -6384,9 +6390,7 @@
       "H_AUTOCONTINUE": "Continuação automática",
       "P_AUTOCONTINUE_1": "A continuação automática pede a sequência quando uma resposta para no meio da frase, até três vezes. Ative por conversa na gaveta de configurações.",
       "H_BACKGROUND_MODELS": "Modelos em segundo plano nos seus registros",
-      "P_BACKGROUND_MODELS_1": "Seus registros de uso mostram chamadas pequenas a modelos que você nunca escolheu. Isso é esperado. Tarefas curtas em segundo plano disputam um conjunto fixo de modelos gratuitos:",
-      "P_BACKGROUND_MODELS_2": "Três tarefas os usam: nomear uma conversa nova (uma vez), decidir se uma pergunta precisa de busca na web e compactar turnos antigos no resumo contínuo.",
-      "P_BACKGROUND_MODELS_3": "Elas nunca tocam no modelo que você escolheu e nunca consomem seu saldo. As três rodam ao mesmo tempo, então um modelo gratuito lento não atrasa sua resposta.",
+      "P_BACKGROUND_MODELS_1": "O histórico pode incluir tarefas em segundo plano.",
       "H_NEXT": "Próximos passos",
       "P_NEXT_1": "Importe um card de personagem, crie uma persona e leia Presets para ver como o prompt é montado. Lorebooks e Macros cobrem os sistemas mais profundos.",
       "P_NEXT_2": "abre a busca em todas as páginas da documentação.",
@@ -6743,7 +6747,6 @@
       "SUBTITLE": "Mantendo histórias longas coerentes além da janela de contexto.",
       "H_SUMMARY": "Resumo contínuo",
       "P_SUMMARY_1": "Com a memória ativada, o trecho mais antigo de um chat longo é compactado em um resumo contínuo e sai do prompt. O uso de tokens fica estável conforme a história cresce.",
-      "P_SUMMARY_2": "O resumo roda em modelos gratuitos rápidos, em segundo plano, para você continuar conversando. O resumo atual acompanha a conversa em um bloco de sistema.",
       "H_RETRIEVAL": "Recuperação semântica",
       "P_RETRIEVAL_1": "O chat recente é convertido em embeddings e comparado com mensagens antigas e candidatos de lore. As correspondências mais próximas são injetadas como contexto de fundo, então detalhes antigos reaparecem quando são relevantes.",
       "H_WEBSEARCH": "Busca na web",
@@ -7014,14 +7017,14 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Início rápido: sua primeira requisição em 5 minutos",
-        "DESCRIPTION": "Crie uma chave de API {appName} e faça sua primeira requisição compatível com OpenAI com curl, Python ou Node.js em cinco minutos. Modelos com :free não custam nada.",
+        "DESCRIPTION": "Escolha um modelo de texto no catálogo e confira o preço. As solicitações à API exigem uma chave.",
         "KEYWORDS": "início rápido, chave de API, base URL, compatível com OpenAI, primeira requisição, curl, Python, Node.js"
       },
       "TITLE": "Início rápido",
       "SUBTITLE": "Uma chamada de API funcionando em cinco minutos.",
       "H_OVERVIEW": "Como o {appName} funciona",
-      "P_OVERVIEW_1": "O {appName} serve mais de 200 modelos da OpenAI, Anthropic, Google, DeepSeek, Qwen e mais de 50 provedores em um endpoint compatível com a OpenAI. Troque de modelo mudando uma string. Muitos são gratuitos e não pedem cartão.",
-      "P_OVERVIEW_2": "O chat integrado roda modelos gratuitos sem cadastro. As conversas ficam no seu navegador.",
+      "P_OVERVIEW_1": "Escolha um modelo de texto no catálogo e confira o preço.",
+      "P_OVERVIEW_2": "Entre para conversar. As conversas ficam neste navegador.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Aponte qualquer cliente compatível com OpenAI para estes dois valores:",
       "T_VARIABLE": "Variável",
@@ -7030,10 +7033,10 @@
       "P_BASE_URL_2": "Ferramentas que usam um protocolo nativo recebem o domínio puro, sem /v1: o Claude Code usa ANTHROPIC_BASE_URL, o Gemini CLI usa GOOGLE_GEMINI_BASE_URL. Cada guia de integração informa o valor exato.",
       "H_API_KEY": "Criar uma chave de API",
       "P_API_KEY_1": "Cadastre-se, abra a Tokens page e crie uma chave. Ela é exibida uma única vez.",
-      "P_API_KEY_2": "O chat integrado funciona sem chave nos modelos gratuitos. Requisições de API sempre precisam de uma.",
+      "P_API_KEY_2": "As solicitações à API exigem uma chave.",
       "H_FIRST_REQUEST": "Faça sua primeira requisição",
       "P_FIRST_REQUEST_1": "Troque YOUR_API_KEY pela sua chave (preenchida abaixo se você estiver conectado):",
-      "P_FIRST_REQUEST_2": "Modelos terminados em :free não custam nada. Qualquer outro modelo usa seu saldo.",
+      "P_FIRST_REQUEST_2": "Escolha um modelo de texto no catálogo e confira o preço.",
       "H_SDKS": "Usar os SDKs oficiais",
       "P_SDKS_1": "Qualquer SDK da OpenAI funciona sem alteração. Defina a URL base e a chave:",
       "H_LEGACY": "API anterior (Chat Completions)",

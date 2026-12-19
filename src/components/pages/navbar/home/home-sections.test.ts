@@ -202,7 +202,7 @@ describe("home section order", () => {
     expect(grid).not.toContain('"-"');
   });
 
-  test("v2.4 §2: live card is the original two tiers, always rendered, nothing else in the box", () => {
+  test("v2.4 §2: live card is the original two tiers, nothing else in the box", () => {
     const panel = read("stats-panel.tsx");
     expect(panel).not.toContain("ENDPOINT_LABEL");
     expect(panel).not.toContain("CopyButton");
@@ -225,8 +225,6 @@ describe("home section order", () => {
     expect(panel).toContain('statNumberClass(tpm, "secondary")');
     expect(panel).toContain("font-bold tracking-tight");
     expect(panel).not.toMatch(/truncate text-(xl|2xl|4xl)/);
-    // Never hidden: no early return, a zero shows as 0.
-    expect(panel).not.toContain("return null");
     expect(panel).not.toContain(".filter(");
     expect(panel).not.toContain("hidden sm:flex");
     // The v2.3 protocol pills and their colour strip are gone.

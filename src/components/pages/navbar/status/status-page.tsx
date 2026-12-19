@@ -97,7 +97,7 @@ export function StatusPage() {
         </div>
 
         <div className="space-y-6">
-          <StatusBanner status={s.overallStatus} />
+          {s.overallStatus && <StatusBanner status={s.overallStatus} />}
           <SummaryCards />
 
           <div className="flex flex-wrap items-center gap-3">

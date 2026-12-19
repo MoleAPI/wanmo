@@ -1,5 +1,6 @@
 "use client";
 
+import { Waitlist } from "@/components/pages/auth/waitlist";
 import { REDUCED_MOTION } from "@/components/elements/fx/rotate-words";
 import { usePricingBrowseQuery } from "@/hooks/models/pricing-hook";
 import { useAnimationActive } from "@/hooks/ui/use-animation-active";
@@ -76,6 +77,14 @@ export function CallReceiptPrinter() {
     ? receiptWindow(pool, start, RECEIPT_VISIBLE + 1)[RECEIPT_VISIBLE]
     : undefined;
   const saving = summary.verified > 0 && summary.saved > 0;
+  if (!models?.length) {
+    return (
+      <div className="border-border bg-card space-y-4 border px-4 py-8 text-center">
+        <p>{t("AUTH.WAITLIST.MODELS")}</p>
+        <Waitlist source="home" />
+      </div>
+    );
+  }
   const number = (n: number) => n.toLocaleString(locale);
 
   return (

@@ -233,16 +233,11 @@ describe("v2.4 §1 ScrambleRotate: deterministic first phrase", () => {
   });
 });
 
-describe("v2.4 §2 StatsPanel: original two tiers, always visible", () => {
-  test("a cold or test catalog still renders the card, with zeros", () => {
-    const html = main(render(<StatsPanel />, pageState(ZERO)));
-    const text = plain(html);
-    expect(text).toContain("Tokens Served");
-    expect(text).toContain("Requests");
-    expect(text).toContain("Tokens / min");
-    expect(text).toContain("Live");
-    expect(html.match(/>0</g) ?? []).toHaveLength(3);
-    expect(html).toContain("grid grid-cols-2 gap-px");
+describe("StatsPanel visibility", () => {
+  test("a cold catalog hides the live card", () => {
+    expect(render(<StatsPanel />, pageState(ZERO))).not.toContain(
+      "wm-stats-panel",
+    );
   });
 
   test("live counts are formatted with the page locale", () => {

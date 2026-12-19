@@ -23,6 +23,7 @@ import {
   LOGIN_CHALLENGE_COOKIE,
 } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
+import { customFetch } from "@/lib/custom-fetch";
 import { unwrap } from "@/lib/utils/base";
 import { sanitizeRedirectPath } from "@/lib/utils/server";
 import {
@@ -73,6 +74,32 @@ export const authRoute = new Elysia({ prefix: "/account" })
       return await handleAuthResponse(res, cookie);
     },
     { body: registerBody },
+  )
+
+  .post(
+    "/waitlist",
+    async ({ body, upstream }) => {
+      const { turnstile, email, locale, source } = body;
+      const query = turnstile ? "?" + new URLSearchParams({ turnstile }) : "";
+      const res = await customFetch<{ data: { success?: boolean } }>(
+        "/api/waitlist" + query,
+        {
+          ...upstream,
+          method: "POST",
+          headers: { ...upstream.headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ email, locale, source }),
+        },
+      );
+      return { success: res.data?.success === true };
+    },
+    {
+      body: t.Object({
+        email: t.String({ format: "email", maxLength: 254 }),
+        locale: t.String({ maxLength: 16 }),
+        source: t.Optional(t.String({ maxLength: 64 })),
+        turnstile: t.Optional(t.String()),
+      }),
+    },
   )
 
   .get("/logout", async ({ cookie, upstream }) => {

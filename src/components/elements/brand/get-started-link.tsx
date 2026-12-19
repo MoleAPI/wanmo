@@ -33,7 +33,10 @@ export function GetStartedLink(props: {
   }
 
   return (
-    <LoginLink className={props.className} ctaLocation={props.ctaLocation}>
+    <LoginLink
+      className={props.className}
+      ctaLocation={props.ctaLocation ?? "hero"}
+    >
       {props.icon}
       {label}
     </LoginLink>
@@ -57,7 +60,7 @@ export function GetStartedButton(props: {
   }
 
   return (
-    <Button nativeButton={false} render={<LoginLink />}>
+    <Button nativeButton={false} render={<LoginLink ctaLocation="hero" />}>
       {t(props.translationKey)}
     </Button>
   );

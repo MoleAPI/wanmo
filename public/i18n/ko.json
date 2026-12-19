@@ -3682,6 +3682,12 @@
       "LINKS": "변경된 <terms>서비스 약관</terms>과 <privacy>개인정보 처리방침</privacy>을 확인해 주십시오.",
       "ACCEPT": "동의",
       "LOG_OUT": "로그아웃"
+    },
+    "WAITLIST": {
+      "JOIN": "대기 명단 등록",
+      "DONE": "대기 명단에 등록되었습니다.",
+      "MODELS": "모델 출시 예정",
+      "PAYMENTS": "결제 지원 예정"
     }
   },
   "SIDEBAR": {
@@ -6384,9 +6390,7 @@
       "H_AUTOCONTINUE": "자동 이어쓰기",
       "P_AUTOCONTINUE_1": "자동 이어쓰기는 답변이 문장 도중에 멈추면 최대 세 번까지 이어쓰기를 요청합니다. 설정 서랍에서 대화별로 켜고 끕니다.",
       "H_BACKGROUND_MODELS": "로그에 보이는 백그라운드 모델",
-      "P_BACKGROUND_MODELS_1": "사용 로그에 고른 적 없는 모델로 보낸 작은 호출이 보입니다. 정상입니다. 짧은 백그라운드 작업이 고정된 무료 모델 풀을 경쟁적으로 사용합니다:",
-      "P_BACKGROUND_MODELS_2": "세 가지 작업이 이를 씁니다: 새 대화 이름 짓기(한 번), 질문에 웹 검색이 필요한지 판단하기, 오래된 대화를 갱신 요약으로 접어 넣기.",
-      "P_BACKGROUND_MODELS_3": "고른 모델은 전혀 건드리지 않으며 잔액도 청구하지 않습니다. 셋이 동시에 실행되므로 느린 무료 모델이 답변을 지연시킬 수 없습니다.",
+      "P_BACKGROUND_MODELS_1": "사용 기록에 백그라운드 작업이 표시될 수 있습니다.",
       "H_NEXT": "다음 단계",
       "P_NEXT_1": "캐릭터 카드를 가져오고 페르소나를 만든 뒤, 프리셋을 읽고 프롬프트가 어떻게 조립되는지 확인하세요. 로어북과 매크로가 더 깊은 구조를 다룹니다.",
       "P_NEXT_2": "로 모든 문서 페이지를 검색할 수 있습니다.",
@@ -6743,7 +6747,6 @@
       "SUBTITLE": "컨텍스트 창 너머까지 긴 이야기의 일관성 지키기.",
       "H_SUMMARY": "롤링 요약",
       "P_SUMMARY_1": "메모리를 켜면 긴 채팅에서 가장 오래된 덩어리가 갱신 요약으로 접히고 프롬프트에서 빠집니다. 이야기가 길어져도 토큰 사용량은 평평하게 유지됩니다.",
-      "P_SUMMARY_2": "요약은 빠른 무료 모델에서 백그라운드로 돌아가므로 대화를 계속할 수 있습니다. 현재 요약은 시스템 블록으로 함께 전달됩니다.",
       "H_RETRIEVAL": "시맨틱 검색",
       "P_RETRIEVAL_1": "최근 대화가 임베딩되어 이전 메시지와 로어 후보와 비교됩니다. 가장 가까운 것이 배경으로 주입되므로 오래된 세부 사항이 필요할 때 다시 떠오릅니다.",
       "H_WEBSEARCH": "웹 검색",
@@ -7014,14 +7017,14 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "빠른 시작: 5분 만에 첫 요청",
-        "DESCRIPTION": "{appName} API 키를 만들고 curl, Python, Node.js로 5분 만에 첫 OpenAI 호환 요청을 보내세요. :free로 끝나는 모델은 무료입니다.",
+        "DESCRIPTION": "목록에서 텍스트 모델을 선택하고 가격을 확인하세요. API 요청에는 키가 필요합니다.",
         "KEYWORDS": "빠른 시작, API 키, base URL, OpenAI 호환, 첫 요청, curl, Python, Node.js"
       },
       "TITLE": "빠른 시작",
       "SUBTITLE": "5분 만에 동작하는 API 호출.",
       "H_OVERVIEW": "{appName} 작동 방식",
-      "P_OVERVIEW_1": "{appName}은 OpenAI, Anthropic, Google, DeepSeek, Qwen 등 50개 이상 제공자의 200개 이상 모델을 하나의 OpenAI 호환 엔드포인트로 제공합니다. 문자열 하나만 바꾸면 모델이 바뀝니다. 상당수는 무료이며 카드도 필요 없습니다.",
-      "P_OVERVIEW_2": "내장 채팅은 가입 없이 무료 모델을 실행합니다. 대화는 브라우저에 남습니다.",
+      "P_OVERVIEW_1": "목록에서 텍스트 모델을 선택하고 가격을 확인하세요.",
+      "P_OVERVIEW_2": "로그인 후 채팅할 수 있습니다. 대화는 이 브라우저에 저장됩니다.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "OpenAI 호환 클라이언트를 다음 두 값으로 지정하세요:",
       "T_VARIABLE": "변수",
@@ -7030,10 +7033,10 @@
       "P_BASE_URL_2": "네이티브 프로토콜을 쓰는 도구에는 /v1 없이 도메인만 넣습니다: Claude Code는 ANTHROPIC_BASE_URL, Gemini CLI는 GOOGLE_GEMINI_BASE_URL을 씁니다. 정확한 값은 각 연동 안내에 있습니다.",
       "H_API_KEY": "API 키 만들기",
       "P_API_KEY_1": "가입하고 Tokens 페이지를 열어 키를 만드세요. 키는 한 번만 표시됩니다.",
-      "P_API_KEY_2": "내장 채팅은 무료 모델이라면 키 없이 동작합니다. API 요청에는 항상 키가 필요합니다.",
+      "P_API_KEY_2": "API 요청에는 키가 필요합니다.",
       "H_FIRST_REQUEST": "첫 요청 보내기",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY를 사용자의 키로 바꾸세요(로그인 상태라면 아래에 채워져 있습니다):",
-      "P_FIRST_REQUEST_2": ":free로 끝나는 모델은 무료입니다. 그 외 모델은 잔액을 씁니다.",
+      "P_FIRST_REQUEST_2": "목록에서 텍스트 모델을 선택하고 가격을 확인하세요.",
       "H_SDKS": "공식 SDK 사용하기",
       "P_SDKS_1": "어떤 OpenAI SDK든 그대로 동작합니다. 기본 URL과 키만 지정하세요:",
       "H_LEGACY": "레거시 호환(Chat Completions)",
