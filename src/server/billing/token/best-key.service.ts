@@ -9,6 +9,7 @@ import { verifyUserId } from "@/lib/utils/session-cookie";
 import { addToken, getTokenKey, searchTokens } from "@/openapi";
 import {
   bffServiceHeader,
+  upstreamApiUrl,
   cookieString,
   clientStoreApiKey,
 } from "@/server/constants";
@@ -40,14 +41,38 @@ export async function resolveBestKey(headers: Record<string, string>) {
 }
 
 // Concurrent dashboard mounts must share the empty-list check and creation.
-const starters = new Map<string, ReturnType<typeof selectKey>>();
+const starters = new Map<string, ReturnType<typeof starterSetup>>();
+
+async function starterSetup(headers: Record<string, string>) {
+  const token = await selectKey(headers, true);
+  const models = token.key
+    ? await listKeyModels(token.key).catch(() => null)
+    : null;
+  return { ...token, models };
+}
+
+async function listKeyModels(key: string): Promise<string[] | null> {
+  // The public catalog cannot tell which models this key may call.
+  const res = await fetch(new URL("/v1/models", upstreamApiUrl), {
+    headers: { Authorization: "Bearer sk-" + key },
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) return null;
+  const { data } = await res.json();
+  if (!Array.isArray(data) || !data.every((m) => typeof m?.id === "string"))
+    return null;
+  return data.map((m) => m.id);
+}
+
 export function starterKey(headers: Record<string, string>) {
   const id = headers[NEW_API_USER];
   if (!id || !headers.Authorization)
     throw status(401, msg("ERRORS.UNAUTHORIZED"));
   const pending = starters.get(id);
   if (pending) return pending;
-  const task = selectKey(headers, true).finally(() => starters.delete(id));
+  const task = starterSetup(headers).finally(() => starters.delete(id));
   starters.set(id, task);
   return task;
 }
