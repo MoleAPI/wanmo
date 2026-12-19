@@ -7,24 +7,21 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
-import {
-  buildTestRequest,
-  parseTestResponse,
-  DEFAULT_PROMPTS,
-} from "@/components/pages/navbar/models/detail/tabs/inline-api-request";
+import { starterModels, testStarterModels } from "./starter-models";
 import { extractErrorDetail } from "@/lib/utils/client";
 import { toast } from "sonner";
 
 export function KeySetup({
   apiKey,
-  test = false,
+  onTested,
 }: {
   apiKey: string;
-  test?: boolean;
+  onTested?: () => void;
 }) {
   const t = useTranslations();
   const [tool, setTool] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [workingModel, setWorkingModel] = useState<string>();
   const [sent, setSent] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof extractErrorDetail>>();
   const auth = useAuthQuery();
@@ -39,12 +36,14 @@ export function KeySetup({
         (m.release_ts ?? 0) <= now &&
         /^[a-zA-Z0-9._:/+-]+$/.test(m.model_name),
     ) ?? [];
-  const model =
-    models.find((m) =>
-      tool === 0
-        ? m.model_name.startsWith("claude-")
-        : m.model_name.startsWith("gpt-"),
-    ) ?? models[0];
+  const candidates = onTested ? starterModels(models, workingModel) : [];
+  const model = onTested
+    ? candidates[0]
+    : (models.find((m) =>
+        tool === 0
+          ? m.model_name.startsWith("claude-")
+          : m.model_name.startsWith("gpt-"),
+      ) ?? models[0]);
   const name = model?.model_name ?? "model-name";
   const base = env.apiUrl;
   const key = "YOUR_API_KEY";
@@ -81,34 +80,18 @@ export function KeySetup({
     ],
   ];
   async function send() {
-    if (!model || busy) return;
+    if (!onTested || !model || busy) return;
     setSent(false);
     setBusy(true);
     setResult(undefined);
     try {
-      const req = buildTestRequest({
-        apiKey,
-        model,
-        tab: "openai",
-        prompt: DEFAULT_PROMPTS.chat,
-      });
-      const signal = AbortSignal.timeout(req.timeout);
-      const response = await fetch(req.url, { ...req.init, signal });
-      const parsed = await parseTestResponse(
-        response,
-        "chat",
-        [apiKey],
-        signal,
-      );
-      if (!response.ok || !parsed.text) {
-        setResult(
-          extractErrorDetail({
-            status: response.status,
-            responseBody: parsed.raw,
-          }),
-        );
+      const outcome = await testStarterModels(candidates, apiKey);
+      if ("error" in outcome) {
+        setResult(outcome.error);
         return;
       }
+      setWorkingModel(outcome.model);
+      onTested();
       setSent(true);
       toast.success(t("LOGS.TASK.STATUS_VALUES.SUCCESS"));
       await auth.refetch();
@@ -124,10 +107,10 @@ export function KeySetup({
         apiKey={apiKey}
         code={key}
         placeholder={key}
-        language={(test ? "1 · " : "") + t("TOKEN.TABLE.KEY")}
+        language={(onTested ? "1 · " : "") + t("TOKEN.TABLE.KEY")}
       />
       <div className="flex flex-wrap items-center gap-1">
-        {test && (
+        {onTested && (
           <span className="w-full text-sm font-medium">
             2 · {t("STARTER.TOOL")}
           </span>
@@ -155,7 +138,7 @@ export function KeySetup({
         language={configs[tool][1]}
         placeholder={key}
       />
-      {test && (
+      {onTested && (
         <>
           <Button
             className="h-auto min-h-10 min-w-0 break-all whitespace-normal"

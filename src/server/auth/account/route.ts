@@ -28,6 +28,7 @@ import {
 import { env } from "@/lib/config/env";
 import { customFetch } from "@/lib/custom-fetch";
 import { unwrap } from "@/lib/utils/base";
+import { logger } from "@/lib/utils/logger";
 import { sanitizeRedirectPath } from "@/lib/utils/server";
 import {
   exchangeOAuthCode,
@@ -211,15 +212,13 @@ export const authRoute = new Elysia({ prefix: "/account" })
       typeof refresh === "string"
         ? refreshName + "=" + encodeURIComponent(refresh)
         : "";
+    clearSessionCookies(cookie);
     const res = await customFetch<{ data: { success: boolean } }>(
       "/api/user/auth/logout",
-      {
-        method: "POST",
-        headers,
-      },
-    );
-    if (res.data.success) clearSessionCookies(cookie);
-    return { success: res.data.success };
+      { method: "POST", headers },
+    ).catch(() => null);
+    if (!res?.data?.success) logger.warn("Logout: upstream revocation failed");
+    return { success: true };
   })
 
   // Server Components find expired sessions but cannot write cookies; they

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-test("logout validates origin and revokes the session before clearing cookies", () => {
+test("logout rejects untrusted origins and clears local sessions even when revocation fails", () => {
   const result = Bun.spawnSync(
     [
       process.execPath,
@@ -14,18 +14,15 @@ test("logout validates origin and revokes the session before clearing cookies", 
     const {authRoute} = await import("./src/server/auth/account/route");
     const token = crypto.randomUUID();
     const refresh = "new_api_refresh=" + crypto.randomUUID();
-    let calls = 0;
+    const calls = [];
     globalThis.fetch = async (url, opts) => {
       if (url.endsWith("/user/login")) return Response.json({
         success:true, data:{access_token:token,user:{id:1}}
       },{headers:{"set-cookie":refresh+"; Path=/api/user/auth; HttpOnly; Secure; Max-Age=900; SameSite=Strict"}});
-      calls++;
-      assert.ok(url.endsWith("/user/auth/logout"));
-      assert.equal(opts.method,"POST");
-      assert.equal(opts.headers.Origin,origin);
-      assert.equal(opts.headers.cookie,refresh);
-      if (calls === 1) assert.equal(opts.headers.Authorization,"Bearer "+token);
-      else assert.equal(opts.headers.Authorization,undefined);
+      calls.push({url,...opts});
+      if (calls.length === 3) return Response.json({success:false},{status:401});
+      if (calls.length === 4) return Response.json({success:false});
+      if (calls.length === 5) throw new Error("Network failure");
       return Response.json({success:true});
     };
     const login = await authRoute.handle(new Request(origin+"/account/login", {
@@ -38,17 +35,28 @@ test("logout validates origin and revokes the session before clearing cookies", 
     const logout = (headers) => authRoute.handle(new Request(origin+"/account/logout", {method:"POST",headers}));
     const cookie = "access_token="+token+"; "+refresh+"; theme=dark";
     for (const invalid of [{},{origin:"null"},{origin:"https://other.example"},{origin:origin+", "+origin}])
-      assert.equal((await logout({cookie,...invalid})).status,403);
-    assert.equal(calls,0);
-    for (const value of [cookie,refresh]) {
+    {
+      const denied = await logout({cookie,...invalid});
+      assert.equal(denied.status,403);
+      assert.deepEqual(denied.headers.getSetCookie(),[]);
+    }
+    assert.equal(calls.length,0);
+    for (const value of [cookie,refresh,cookie,cookie,cookie]) {
       const response = await logout({origin,cookie:value});
       assert.equal(response.status,200);
+      assert.equal((await response.json()).success,true);
+      const call = calls.at(-1);
+      assert.ok(call.url.endsWith("/user/auth/logout"));
+      assert.equal(call.method,"POST");
+      assert.equal(call.headers.Origin,origin);
+      assert.equal(call.headers.cookie,refresh);
+      assert.equal(call.headers.Authorization,value === cookie ? "Bearer "+token : undefined);
       const cleared = response.headers.getSetCookie();
       for (const name of ["access_token","user-id","new_api_refresh"])
         assert.ok(cleared.some(s=>s.startsWith(name+"=")&&s.includes("Max-Age=0")),name);
       assert.ok(!cleared.some(s=>s.startsWith("theme=")));
     }
-    assert.equal(calls,2);
+    assert.equal(calls.length,5);
   `,
     ],
     { cwd: import.meta.dir + "/../../../.." },

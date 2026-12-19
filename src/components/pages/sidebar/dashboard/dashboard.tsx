@@ -14,7 +14,7 @@ import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { Starter } from "./starter";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { trackEvent } from "@/lib/analytics";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnalyticsSection } from "./analytics-section";
 import { FlowSection } from "./flow-section";
 import { OverviewSection } from "./overview-section";
@@ -40,6 +40,8 @@ export function Dashboard(props: DashboardProps) {
   }
   const t = useTranslations();
   const user = useAuthQuery().data;
+  // Keep the working configuration visible when the first success refreshes usage.
+  const [testedBy, setTestedBy] = useState<number>();
   useEffect(() => {
     if (!user?.id || user.request_count == null) return;
     const flag = "first-request:" + user.id;
@@ -63,6 +65,7 @@ export function Dashboard(props: DashboardProps) {
   function setSection(next: string) {
     const section =
       SECTION_VALUES.find((value) => value === next) ?? "overview";
+    if (section !== "overview") setTestedBy(undefined);
     setActiveSection(section);
   }
 
@@ -93,8 +96,14 @@ export function Dashboard(props: DashboardProps) {
         </div>
       </div>
 
-      {user?.id && user.request_count === 0 && activeSection === "overview" ? (
-        <Starter key={user.id} id={user.id} />
+      {user?.id &&
+      (user.request_count === 0 || testedBy === user.id) &&
+      activeSection === "overview" ? (
+        <Starter
+          key={user.id}
+          id={user.id}
+          onTested={() => setTestedBy(user.id)}
+        />
       ) : null}
       <Tabs value={activeSection} onValueChange={setSection} className="gap-6">
         <TabsList variant="line">
