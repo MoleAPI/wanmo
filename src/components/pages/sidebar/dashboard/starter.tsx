@@ -1,6 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
 import { KeySetup } from "../tokens/key-setup";
 import { Link } from "@/i18n/navigation";
 import { trackEvent } from "@/lib/analytics";
@@ -16,6 +18,8 @@ export function Starter({
   onTested: () => void;
 }) {
   const t = useTranslations();
+  // Start the catalog fetch alongside key resolution.
+  usePricingCatalogQuery();
   const setup = useQuery({
     queryKey: ["starter", id],
     gcTime: 0,
@@ -24,14 +28,18 @@ export function Starter({
     queryFn: async () => {
       const data = handleElysia(await rpc.api.billing.token.starter.post());
       if (data.created) trackEvent("key_created", {});
-      return data.key;
+      return data;
     },
   });
   return (
     <section className="bg-card mb-6 grid min-w-0 gap-3 border p-4">
       <h2 className="text-base font-medium">{t("STARTER.TITLE")}</h2>
-      {setup.data ? (
-        <KeySetup apiKey={"sk-" + setup.data} onTested={onTested} />
+      {setup.data?.key ? (
+        <KeySetup
+          apiKey={"sk-" + setup.data.key}
+          allowedModels={setup.data.models ?? []}
+          onTested={onTested}
+        />
       ) : setup.isPending ? (
         "…"
       ) : (
@@ -45,6 +53,15 @@ export function Starter({
             {t("TOKEN.TABLE.KEY")}
           </Link>
         </>
+      )}
+      {setup.data?.key && setup.data.models == null && (
+        <Button
+          variant="outline"
+          disabled={setup.isFetching}
+          onClick={() => setup.refetch()}
+        >
+          {t("MAIN.ACTIONS.TRY_AGAIN")}
+        </Button>
       )}
     </section>
   );

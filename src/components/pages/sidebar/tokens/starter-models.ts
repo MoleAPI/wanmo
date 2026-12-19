@@ -1,3 +1,4 @@
+import { speaksChat } from "@/components/pages/navbar/models/detail/seo/model-seo";
 import {
   buildTestRequest,
   parseTestResponse,
@@ -14,14 +15,49 @@ function cost(model: PricingCatalogModel) {
   return Number.isFinite(price) ? price : Infinity;
 }
 
-export function starterModels(models: PricingCatalogModel[], working?: string) {
-  const unique = new Map(models.map((m) => [m.model_name, m]));
-  return [...unique.values()]
-    .sort(
-      (a, b) =>
-        Number(b.model_name === working) - Number(a.model_name === working) ||
-        cost(a) - cost(b),
+export function starterModels(
+  models: PricingCatalogModel[],
+  {
+    allowedModels,
+    family,
+    working,
+    now = Date.now(),
+  }: {
+    allowedModels?: string[];
+    family?: string;
+    working?: string;
+    now?: number;
+  } = {},
+) {
+  const allowed = allowedModels && new Set(allowedModels);
+  const unique = new Map<string, PricingCatalogModel>();
+  for (const model of models) {
+    const name = model.model_name;
+    const endpoints = model.supported_endpoint_types ?? [];
+    // Missing output metadata can set chat=false even for chat completions.
+    if (
+      (allowed && !allowed.has(name)) ||
+      model.online === false ||
+      (model.release_ts ?? 0) > now ||
+      !/^[a-zA-Z0-9._:/+-]+$/.test(name) ||
+      model.type !== "text" ||
+      !speaksChat(model) ||
+      (!model.chat && !endpoints.includes("openai")) ||
+      endpoints.some((ep) =>
+        ["embedding", "embeddings", "jina-rerank", "moderations"].includes(ep),
+      )
     )
+      continue;
+    unique.set(name, model);
+  }
+  const rank = (m: PricingCatalogModel) =>
+    m.model_name === working
+      ? 0
+      : family && m.model_name.startsWith(family)
+        ? 1
+        : 2;
+  return [...unique.values()]
+    .sort((a, b) => rank(a) - rank(b) || cost(a) - cost(b))
     .slice(0, 3);
 }
 

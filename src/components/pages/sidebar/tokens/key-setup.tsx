@@ -13,37 +13,31 @@ import { toast } from "sonner";
 
 export function KeySetup({
   apiKey,
+  allowedModels,
   onTested,
 }: {
   apiKey: string;
+  allowedModels?: string[];
   onTested?: () => void;
 }) {
   const t = useTranslations();
   const [tool, setTool] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [workingModel, setWorkingModel] = useState<string>();
+  const [workingModels, setWorkingModels] = useState<Record<number, string>>(
+    {},
+  );
   const [sent, setSent] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof extractErrorDetail>>();
   const auth = useAuthQuery();
   const catalog = usePricingCatalogQuery();
   const [now] = useState(Date.now);
-  const models =
-    catalog.data?.models.filter(
-      (m) =>
-        m.type === "text" &&
-        m.online !== false &&
-        m.chat &&
-        (m.release_ts ?? 0) <= now &&
-        /^[a-zA-Z0-9._:/+-]+$/.test(m.model_name),
-    ) ?? [];
-  const candidates = onTested ? starterModels(models, workingModel) : [];
-  const model = onTested
-    ? candidates[0]
-    : (models.find((m) =>
-        tool === 0
-          ? m.model_name.startsWith("claude-")
-          : m.model_name.startsWith("gpt-"),
-      ) ?? models[0]);
+  const candidates = starterModels(catalog.data?.models ?? [], {
+    allowedModels,
+    now,
+    family: ["claude-", "gpt-"][tool],
+    working: workingModels[tool],
+  });
+  const model = candidates[0];
   const name = model?.model_name ?? "model-name";
   const base = env.apiUrl;
   const key = "YOUR_API_KEY";
@@ -90,7 +84,7 @@ export function KeySetup({
         setResult(outcome.error);
         return;
       }
-      setWorkingModel(outcome.model);
+      setWorkingModels((prev) => ({ ...prev, [tool]: outcome.model }));
       onTested();
       setSent(true);
       toast.success(t("LOGS.TASK.STATUS_VALUES.SUCCESS"));
