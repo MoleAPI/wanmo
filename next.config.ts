@@ -1,7 +1,6 @@
 import { withSerwist } from "@serwist/turbopack";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { version as packageVersion } from "./package.json";
 import { pathnames } from "./src/i18n/routing";
 import { LOCALES } from "./src/lib/config/constants";
 import { env } from "./src/lib/config/env";
@@ -29,8 +28,6 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   env: {
     NEXT_PUBLIC_BUILD_DATE: new Date().toISOString().slice(0, 10),
-    // env.appVersion's fallback; only this string reaches the bundle.
-    NEXT_PUBLIC_PACKAGE_VERSION: packageVersion,
   },
   turbopack: {
     // GlitchTip matches stacks to source maps by these ids.
