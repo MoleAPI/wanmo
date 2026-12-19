@@ -3555,6 +3555,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "E-posta ile devam et",
+      "CHECK": "E-postanı kontrol et",
+      "HINT": "15 dakika içinde bağlantıyı bu tarayıcıda aç veya altı haneli kodu gir.",
+      "CHANGE": "E-postayı değiştir",
+      "PASSWORD": "Şifre veya diğer seçenekler",
+      "RETURN": "E-postayı istediğin sayfaya dön ve altı haneli kodu oraya gir.",
+      "INVALID": "Bağlantıyı veya kodu kontrol edip tekrar dene.",
+      "EXPIRED": "Süre doldu. Yeni bir e-posta iste."
+    },
     "LOGIN": {
       "TITLE": "Tekrar Hoş Geldiniz",
       "DESCRIPTION": "{appName} hesabınıza giriş yapın",

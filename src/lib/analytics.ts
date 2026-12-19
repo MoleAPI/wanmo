@@ -190,6 +190,10 @@ export const ANALYTICS_EVENTS = {
     tier: freeText,
     provider: freeText,
   }),
+  email_link_requested: t.Object({}),
+  email_link_login_link: t.Object({}),
+  email_link_login_code: t.Object({}),
+  email_link_wrong_browser: t.Object({}),
   signup_complete: t.Object({
     method: signupMethod,
     provider: freeText,

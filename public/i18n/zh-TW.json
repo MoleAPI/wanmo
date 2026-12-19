@@ -3555,6 +3555,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "使用電子郵件繼續",
+      "CHECK": "查看信箱",
+      "HINT": "用此瀏覽器開啟信中連結，或在下方輸入 6 位驗證碼。15 分鐘內有效。",
+      "CHANGE": "更換信箱",
+      "PASSWORD": "密碼或其他方式登入",
+      "RETURN": "請回到申請登入的頁面，輸入信中的 6 位驗證碼。",
+      "INVALID": "連結或驗證碼無效，請檢查後重試。",
+      "EXPIRED": "驗證已失效，請重新申請。"
+    },
     "LOGIN": {
       "TITLE": "歡迎回來",
       "DESCRIPTION": "登入您的 {appName} 帳戶",

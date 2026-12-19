@@ -34,6 +34,7 @@ import {
 } from "@/lib/validation/auth";
 import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
+import dynamic from "next/dynamic";
 import { Waitlist } from "./waitlist";
 import { AuthTurnstile } from "./auth-turnstile";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
@@ -42,6 +43,10 @@ import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+
+const EmailLinkForm = dynamic(() =>
+  import("./email-link-form").then((m) => m.EmailLinkForm),
+);
 
 export function RegisterForm() {
   const t = useTranslations();
@@ -166,6 +171,7 @@ export function RegisterForm() {
     );
   }
 
+  if (status.email_link_login === true) return <EmailLinkForm />;
   const showPasswordForm = status?.password_register_enabled !== false;
   const emailAsUsername = status?.email_verification === true;
 
