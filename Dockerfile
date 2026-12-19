@@ -4,6 +4,10 @@ COPY package.json ./
 # patchedDependencies in package.json point here; bun install fails without it.
 COPY patches ./patches
 RUN bun install
+# Initialize Next before listening so SQLite migrations don't wait for a request.
+RUN runtime=node_modules/next-bun-compile/dist/runtime/serve.js && \
+    test "$(grep -Fc 'let handler = null;' "$runtime")" = 1 && \
+    sed -i 's|let handler = null;|let handler = process.env.TURSO_DATABASE_URL?.startsWith("file:") ? await getHandlerOnce() : null;|' "$runtime"
 COPY . .
 RUN mkdir -p /app/data
 # The Docker context excludes all private env files.
@@ -58,7 +62,6 @@ ENV HOSTNAME="0.0.0.0"
 ENV NBC_RUNTIME_DIR=/app
 COPY --from=builder --chown=nonroot:nonroot /app/server ./server
 COPY --from=builder --chown=nonroot:nonroot /app/data ./data
-COPY --from=builder /app/drizzle/server ./drizzle/server
 COPY --from=builder --chown=nonroot:nonroot /app/sourcemaps ./sourcemaps
 EXPOSE 3000
 ENTRYPOINT ["./server"]
