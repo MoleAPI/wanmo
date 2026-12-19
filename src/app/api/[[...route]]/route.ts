@@ -40,7 +40,7 @@ const openapiRefs =
     : fromTypes("src/app/api/[[...route]]/route.ts");
 
 const PUBLIC_READ_TTL: { match: (p: string) => boolean; ttl: number }[] = [
-  { match: (p) => p.startsWith("/api/models/pricing/"), ttl: 300 },
+  { match: (p) => p.startsWith("/api/models/pricing/"), ttl: 60 },
   { match: (p) => p.startsWith("/api/models/model-status/"), ttl: 45 },
   { match: (p) => p.startsWith("/api/models/perf-metrics"), ttl: 300 },
   { match: (p) => p === "/api/models/rankings", ttl: 300 },
@@ -86,15 +86,18 @@ export const app = new Elysia({ prefix: "/api" })
     const ttl = PUBLIC_READ_TTL.find((e) => e.match(path))?.ttl;
     if (ttl === undefined) return;
     if (request.method !== "GET") return;
-    if (request.headers.get("authorization")) return;
     if (
+      request.headers.has("authorization") ||
       [...PERSONAL_COOKIES, EDGE_SESSION_COOKIE].some(
         (name) => cookie[name]?.value !== undefined,
       )
-    )
+    ) {
+      set.headers["cache-control"] = "private, no-store";
       return;
-    set.headers["cdn-cache-control"] =
-      `public, s-maxage=${ttl}, stale-while-revalidate=${ttl * 2}, stale-if-error=86400`;
+    }
+    set.headers["cdn-cache-control"] = path.startsWith("/api/models/pricing/")
+      ? `public, s-maxage=${ttl}, must-revalidate`
+      : `public, s-maxage=${ttl}, stale-while-revalidate=${ttl * 2}, stale-if-error=86400`;
   })
   // Sessions that predate the edge cookie get it from their next API call.
   .onAfterHandle(async ({ cookie }) => {

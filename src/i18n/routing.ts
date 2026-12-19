@@ -1224,6 +1224,8 @@ export const routing = defineRouting({
   defaultLocale: LOCALES[0],
   localePrefix: "always",
   localeDetection: true,
+  // Metadata already lists the supported locales using the configured origin.
+  alternateLinks: false,
   // A Set-Cookie on anonymous pages makes them uncacheable at the edge.
   localeCookie: false,
   pathnames,

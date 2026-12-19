@@ -305,6 +305,14 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       await submit();
       assert.equal(registered.length, 0);
     }
+    if (kind === "register") {
+      const script = widget.scriptOptions as unknown as { onError: () => void };
+      await act(async () => script.onError());
+      assert.equal(sendButton().disabled, true);
+      assert.equal(button("MAIN.ACTIONS.TRY_AGAIN").type, "button");
+      await event("onSuccess", "recovered");
+      assert.equal(container.querySelector('[role="alert"]'), null);
+    }
     for (const name of ["onExpire", "onError", "onTimeout"]) {
       await event("onSuccess", "expired-token");
       assert.equal(sendButton().disabled, false);

@@ -15,7 +15,8 @@ import {
 } from "@/lib/validation/auth";
 import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
-import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import { AuthTurnstile } from "./auth-turnstile";
+import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -38,6 +39,7 @@ export function ForgotPasswordForm() {
   const isValid = safeParse(forgotPasswordChecker, { email }).success;
 
   function onSubmit(data: ForgotPasswordSchema) {
+    if (statusQuery.data?.turnstile_check && !turnstileToken) return;
     resetMutation.mutate(
       { query: { email: data.email.trim(), turnstile: turnstileToken } },
       {
@@ -84,10 +86,10 @@ export function ForgotPasswordForm() {
               {statusQuery.data?.turnstile_check &&
                 statusQuery.data.turnstile_site_key && (
                   <div className="flex justify-center">
-                    <Turnstile
+                    <AuthTurnstile
                       ref={turnstileRef}
                       siteKey={statusQuery.data.turnstile_site_key}
-                      onSuccess={setTurnstileToken}
+                      onToken={setTurnstileToken}
                     />
                   </div>
                 )}

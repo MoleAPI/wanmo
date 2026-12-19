@@ -20,12 +20,14 @@ import { serverLocale } from "@/lib/utils/server";
 import { HydrationBoundary } from "@tanstack/react-query";
 import { getTranslations } from "next-intl/server";
 
-export function generateMetadata(props: {
+export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 }) {
   return pageMetadata({
     props,
     namespace: "MODELS",
+    robots: (await props.searchParams).q === undefined,
     href: "/models",
     badge: "sponsor",
   });

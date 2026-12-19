@@ -1,9 +1,9 @@
-import { env } from "@/lib/config/env";
+import { env, isSiteNoindex } from "@/lib/config/env";
 import { headers } from "next/headers";
 import { unstable_rethrow } from "next/navigation";
 
 /**
- * The site origin the CURRENT request was made to (spec v2.5 item 4), so
+ * Production always uses the configured origin. On other builds (v2.5 item 4),
  * /llms.txt, /llms-full.txt and every "send to your AI" prompt point at the
  * host the reader is on: https://staging.example.com/llms.txt on the test site,
  * https://wanmo.ai/llms.txt in production. `env.siteOrigin` stays the
@@ -71,6 +71,8 @@ export function resolveSiteOriginFromHeaders(
   headersList: HeaderReader,
   fallback: string = env.siteOrigin,
 ): string {
+  // Production discovery links must never reflect a proxy or preview host.
+  if (!isSiteNoindex({ appUrl: fallback })) return new URL(fallback).origin;
   const apex = apexOf(fallback);
   const candidates = [
     first(headersList.get("host")),
