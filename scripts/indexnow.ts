@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 // Submits only sitemap URLs that are new, changed (lastmod) or gone since the
 // previous run; IndexNow treats resubmitting unchanged URLs as noise.
+import { DOMParser, onErrorStopParsing } from "@xmldom/xmldom";
 import { error, log } from "console";
 import { existsSync, readFileSync, writeFileSync } from "fs";
 
@@ -14,17 +15,40 @@ if (!KEY || !SITE_URL) {
   process.exit(1);
 }
 
-const res = await fetch(`${SITE_URL}/sitemap.xml`);
-if (!res.ok) {
-  error(`[IndexNow] sitemap answered ${res.status}`);
-  process.exit(1);
-}
-const xml = await res.text();
+const current: Record<string, string> = Object.create(null);
+const site = new URL(SITE_URL);
+const parser = new DOMParser({ onError: onErrorStopParsing });
+// Set iteration visits newly added children and skips duplicate or cyclic links.
+const maps = new Set([new URL("/sitemap.xml", site).href]);
+for (const url of maps) {
+  const res = await fetch(url, { redirect: "error" });
+  if (res.status !== 200) {
+    error(`[IndexNow] ${url} answered ${res.status}`);
+    process.exit(1);
+  }
+  const root = parser.parseFromString(
+    await res.text(),
+    "application/xml",
+  ).documentElement;
+  const index = root?.localName === "sitemapindex";
+  if (!root || (!index && root.localName !== "urlset"))
+    throw new Error(`[IndexNow] Invalid sitemap: ${url}`);
 
-const current: Record<string, string> = {};
-for (const block of xml.match(/<url>[\s\S]*?<\/url>/g) ?? []) {
-  const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
-  if (loc) current[loc] = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? "";
+  for (const entry of Array.from(root.children)) {
+    const field = (name: string) =>
+      entry.getElementsByTagNameNS("*", name).item(0)?.textContent?.trim();
+    const loc = field("loc");
+    if (!loc || entry.localName !== (index ? "sitemap" : "url"))
+      throw new Error(`[IndexNow] Invalid sitemap entry: ${url}`);
+    if (index) {
+      const child = new URL(loc, url);
+      if (child.origin !== site.origin)
+        throw new Error(`[IndexNow] Unexpected sitemap origin: ${child.origin}`);
+      maps.add(child.href);
+    } else {
+      current[loc] = field("lastmod") ?? "";
+    }
+  }
 }
 const total = Object.keys(current).length;
 // A shrunken sitemap would read as thousands of removals.
@@ -43,7 +67,7 @@ log(
   `[IndexNow] sitemap ${total}, new or changed ${changed.length}, removed ${removed.length}`,
 );
 
-const host = new URL(SITE_URL).host;
+const host = site.host;
 for (let i = 0; i < urls.length; i += BATCH) {
   const urlList = urls.slice(i, i + BATCH);
   const r = await fetch("https://api.indexnow.org/indexnow", {
