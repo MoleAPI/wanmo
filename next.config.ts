@@ -225,8 +225,17 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          ...Object.entries(env.siteNoindexHeaders).map(([key, value]) => ({ key, value })),
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
+      },
+      {
+        source: "/api/:domain(auth|billing|ai)/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
+        source: "/api/ops/logs/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
       {
         source: "/images/:path*",

@@ -62,7 +62,7 @@ const privateSet = new Set<string>([
 ]);
 
 // next.config.ts redirects this permanently, so it is not a canonical URL.
-const REDIRECTED_ROUTES = new Set<string>(["/docs"]);
+const REDIRECTED_ROUTES = new Set<string>(["/docs", "/image"]);
 // noindex pages stay crawlable (no robots.txt block) so Google can read the noindex.
 const NOINDEX_ROUTES = new Set<string>(["/impressum", "/consents"]);
 
@@ -328,7 +328,7 @@ export async function GET(
   context: { params: Promise<{ name: string }> },
 ) {
   const name = (await context.params).name.replace(/\.xml$/, "");
-  if (!SITEMAP_NAMES.some((sitemap) => sitemap === name)) {
+  if (env.siteNoindex || !SITEMAP_NAMES.some((sitemap) => sitemap === name)) {
     return new Response(null, { status: 404, headers: env.siteNoindexHeaders });
   }
 
@@ -344,6 +344,7 @@ export async function GET(
   return new Response(xml, {
     headers: {
       ...env.siteNoindexHeaders,
+      "Cache-Control": "public, max-age=300",
       "Content-Type": "application/xml; charset=utf-8",
     },
   });

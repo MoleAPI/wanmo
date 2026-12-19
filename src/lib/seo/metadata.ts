@@ -227,7 +227,7 @@ export function getPageMetadata(params: MetadataParams): Metadata {
       ? {
           index: false,
           follow: false,
-          nocache: true,
+          noarchive: true,
           googleBot: { index: false, follow: false, noimageindex: true },
         }
       : {
@@ -256,7 +256,7 @@ export async function notFoundMetadata(): Promise<Metadata> {
     robots: {
       index: false,
       follow: false,
-      nocache: true,
+      noarchive: true,
       googleBot: { index: false, follow: false },
     },
     alternates: { canonical: null },
