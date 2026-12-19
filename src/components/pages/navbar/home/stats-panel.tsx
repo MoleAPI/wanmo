@@ -23,7 +23,7 @@ import { statNumberClass } from "./stats-size";
  * the server runtime and the browser agree, on the digits and on the size
  * step they pick.
  */
-const MIN_REQUESTS = 1;
+const MIN_REQUESTS = 1_000;
 
 export function StatsPanel() {
   const t = useTranslations();

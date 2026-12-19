@@ -21,7 +21,10 @@ import { handleElysia } from "@/lib/utils/base";
 import type { LantuCheckout, SubscriptionPlanDTO } from "@/openapi";
 import { paymentMethodAtom, type PaymentMethod } from "@/store/client-store";
 import { useAtom } from "jotai";
-import { useLocale } from "next-intl";
+import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { localeUrl } from "@/i18n/navigation";
+import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
 import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
 import { useEffect, useState } from "react";
 
@@ -59,6 +62,40 @@ function useCheckoutMutation() {
 
 export function useBillingActions() {
   const locale = useLocale();
+  const t = useTranslations();
+  const { refetch } = useAuthQuery();
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const result = url.searchParams.get("topup");
+    if (
+      !result ||
+      ![
+        "success",
+        "cancel",
+        "cancelled",
+        "canceled",
+        "fail",
+        "failed",
+        "failure",
+        "error",
+      ].includes(result)
+    )
+      return;
+    url.searchParams.delete("topup");
+    window.history.replaceState(window.history.state, "", url);
+    if (result === "success") {
+      void refetch();
+      trackEvent("payment_success", {});
+      toast.success(t("STARTER.PAID"), {
+        action: {
+          label: t("STARTER.FIRST"),
+          onClick: () =>
+            window.location.assign(localeUrl(locale, "/dashboard")),
+        },
+      });
+    } else if (result.startsWith("cancel")) toast.info(t("STARTER.CANCELLED"));
+    else toast.error(t("STARTER.FAILED"));
+  }, [refetch, locale, t]);
   const topUpInfoQuery = useTopUpInfoQuery();
   const subMutation = useCheckoutMutation();
   const epaySubMutation = useEpaySubscriptionMutation();
@@ -209,6 +246,7 @@ export function useBillingActions() {
   async function startStripe(amount: number) {
     const returnUrl = new URL(window.location.href);
     returnUrl.hash = "";
+    returnUrl.searchParams.set("topup", "cancel");
     const cancel_url = returnUrl.toString();
     returnUrl.searchParams.set("topup", "success");
     const success_url = returnUrl.toString();
@@ -225,6 +263,7 @@ export function useBillingActions() {
   function confirmTopUp() {
     if (!topUpQuote || topUpMutation.isPending) return;
     const { amount, provider } = topUpQuote;
+    setTopUpQuote(null);
     trackCheckout("credit_pack", packTier(amount), provider);
     topUpMutation.mutate(async () => {
       if (provider === "stripe") return startStripe(amount);

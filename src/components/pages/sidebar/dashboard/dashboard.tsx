@@ -11,7 +11,10 @@ import { dayjs } from "@/lib/utils/format/date";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
-import { useRef } from "react";
+import { Starter } from "./starter";
+import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { trackEvent } from "@/lib/analytics";
+import { useEffect, useRef } from "react";
 import { AnalyticsSection } from "./analytics-section";
 import { FlowSection } from "./flow-section";
 import { OverviewSection } from "./overview-section";
@@ -36,15 +39,30 @@ export function Dashboard(props: DashboardProps) {
     setDashboardStore(props.serverTimestamps);
   }
   const t = useTranslations();
+  const user = useAuthQuery().data;
+  useEffect(() => {
+    if (!user?.id || user.request_count == null) return;
+    const flag = "first-request:" + user.id;
+    try {
+      if (user.request_count === 0 && !localStorage.getItem(flag))
+        localStorage.setItem(flag, "waiting");
+      if (user.request_count > 0 && localStorage.getItem(flag) === "waiting") {
+        localStorage.setItem(flag, "sent");
+        trackEvent("first_request_success", {});
+      }
+    } catch {
+      /* Storage can be disabled. */
+    }
+  }, [user?.id, user?.request_count]);
   const displayName = useUserDisplay().displayName;
   const [activeSection, setActiveSection] = useQueryState(
     "section",
-    parseAsStringLiteral(SECTION_VALUES).withDefault("analytics"),
+    parseAsStringLiteral(SECTION_VALUES).withDefault("overview"),
   );
 
   function setSection(next: string) {
     const section =
-      SECTION_VALUES.find((value) => value === next) ?? "analytics";
+      SECTION_VALUES.find((value) => value === next) ?? "overview";
     setActiveSection(section);
   }
 
@@ -75,6 +93,9 @@ export function Dashboard(props: DashboardProps) {
         </div>
       </div>
 
+      {user?.id && user.request_count === 0 && activeSection === "overview" ? (
+        <Starter key={user.id} id={user.id} />
+      ) : null}
       <Tabs value={activeSection} onValueChange={setSection} className="gap-6">
         <TabsList variant="line">
           {SECTIONS.map((section) => (

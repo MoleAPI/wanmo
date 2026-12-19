@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { useApiMutation, useElysiaQuery } from "@/lib/react-query/hooks";
 
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
@@ -58,7 +59,8 @@ export function useCreateTokenMutation() {
   return useApiMutation({
     mutationFn: async (args: EdenArgs<TokenRoute, "post">) =>
       handleElysia(await rpc.api.billing.token.post(args.body)),
-    invalidates: [queryKey],
+    onSuccess: () => trackEvent("key_created", {}),
+    invalidates: [queryKey, queryKeys.bestKey()],
   });
 }
 
@@ -120,20 +122,25 @@ export function useCreateScopedKeyMutation() {
           cross_group_retry: true,
         }),
       );
-      const page = handleElysia(
-        await rpc.api.billing.token.search.get({
-          query: { keyword: args.name, page_size: 20 },
-        }),
-      );
-      const newest = (page.items ?? [])
-        .filter((token) => token.name === args.name)
-        .sort((a, b) => b.id - a.id)[0];
-      if (!newest) return null;
-      const key = handleElysia(
-        await rpc.api.billing.token({ id: newest.id }).key.post(),
-      );
-      return key.key ? `sk-${key.key}` : null;
+      trackEvent("key_created", {});
+      return readCreatedKey(args.name);
     },
     invalidates: [queryKey, queryKeys.bestKey()],
   });
+}
+
+export async function readCreatedKey(name: string) {
+  const page = handleElysia(
+    await rpc.api.billing.token.search.get({
+      query: { keyword: name, page_size: 20 },
+    }),
+  );
+  const newest = (page.items ?? [])
+    .filter((token) => token.name === name)
+    .sort((a, b) => b.id - a.id)[0];
+  if (!newest) return null;
+  const key = handleElysia(
+    await rpc.api.billing.token({ id: newest.id }).key.post(),
+  );
+  return key.key ? `sk-${key.key}` : null;
 }

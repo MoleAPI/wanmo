@@ -38,21 +38,15 @@ export async function generateChatTitle(
   opts?: { titleModel?: string; titleGroup?: string; titlePrompt?: string },
 ) {
   const titleModel = opts?.titleModel?.trim();
-  // The group pin belongs to the model it was set for. Sending it with the free
-  // trio stamps a lane those models do not serve and the gateway silently falls
-  // back to auto.
-  const deps = serverFreeModelRaceDeps(
-    apiKey,
-    titleModel ? opts?.titleGroup : null,
-  );
+  if (!titleModel) return { title: truncateToTitle(text) };
+  const deps = serverFreeModelRaceDeps(apiKey, opts?.titleGroup);
   try {
     const race = await freeModelRace({
       systemPrompt: opts?.titlePrompt?.trim() || TITLE_SYSTEM_PROMPT,
       prompt: text,
       maxOutputTokens: 200,
       ...deps,
-      // Unset keeps the free trio, so titles stay free by default.
-      ...(titleModel ? { listFreeModels: async () => [titleModel] } : {}),
+      listFreeModels: async () => [titleModel],
     });
     return {
       title: titleFromReply(stripThinkForDisplay(race.text).trim(), text),
@@ -61,7 +55,7 @@ export async function generateChatTitle(
     logger.warn("Title generation failed, using truncated fallback", {
       context: "title.generate",
       error: String(err),
-      ...(titleModel ? { model: titleModel } : {}),
+      model: titleModel,
     });
     return { title: truncateToTitle(text) };
   }

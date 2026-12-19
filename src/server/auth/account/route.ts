@@ -248,6 +248,12 @@ export const authRoute = new Elysia({ prefix: "/account" })
         data.access_expires_at,
       );
 
+      cookie.oauth_complete.set({
+        value: "1",
+        path: "/",
+        sameSite: "lax",
+        maxAge: 120,
+      });
       const redirectTo = String(cookie[AUTH_REDIRECT_COOKIE]?.value || "");
       if (redirectTo) cookie[AUTH_REDIRECT_COOKIE].remove();
       to(sanitizeRedirectPath(redirectTo) ?? "/dashboard");

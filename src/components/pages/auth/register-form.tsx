@@ -119,7 +119,7 @@ export function RegisterForm() {
       // Optional and best-effort: a missing or unreadable cookie sends nothing.
       const attributionCookie = readAttributionCookie();
       const attribution = toAttributionPayload(attributionCookie);
-      await registerMutation.mutateAsync({
+      const session = await registerMutation.mutateAsync({
         body: {
           username,
           password: data.password,
@@ -138,7 +138,12 @@ export function RegisterForm() {
         utm_source: attributionUtmSource(attributionCookie),
       });
       deleteCookie(AFF_CODE_KEY);
-      router.push("/login");
+      router.push(
+        session && "access_token" in session && session.access_token
+          ? "/dashboard"
+          : "/login",
+      );
+      router.refresh();
     } catch (e) {
       const detail = extractErrorDetail(e);
       logChatDebug("auth.register_error", { error: detail });

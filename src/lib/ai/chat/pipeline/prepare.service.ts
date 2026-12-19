@@ -69,7 +69,7 @@ export async function prepareChatRequest(
       : undefined) || body.tokenizer,
     body.model,
   );
-  await setActiveTokenizer(activeTokenizer);
+  setActiveTokenizer(activeTokenizer);
   const tokenizerState = activeTokenizerState();
 
   throwIfAborted(abortSignal);

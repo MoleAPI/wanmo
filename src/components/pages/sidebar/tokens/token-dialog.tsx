@@ -36,6 +36,7 @@ import {
   usePricingVendorsQuery,
 } from "@/hooks/models/pricing-hook";
 import {
+  readCreatedKey,
   useCreateTokenMutation,
   useDeleteTokenMutation,
   useToggleTokenStatusMutation,
@@ -43,11 +44,12 @@ import {
   useUserGroupsQuery,
 } from "@/hooks/billing/token-hook";
 import { dollarsToQuota, quotaToDollars } from "@/lib/config/constants";
-import { safeJsonParse, isOneOf } from "@/lib/utils/base";
+import { safeJsonParse, isOneOf, uid } from "@/lib/utils/base";
 import { tokenFormSchema, type TokenFormSchema } from "@/lib/validation/token";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo } from "react";
+import { KeySetup } from "./key-setup";
+import { useEffect, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import type { TokenRow } from "./token-columns";
@@ -94,6 +96,7 @@ const QUOTA_PRESETS = [1, 10, 50, 100, 500, 1000].map((dollars) => ({
 
 export function TokenDialog(props: TokenDialogProps) {
   const t = useTranslations();
+  const [created, setCreated] = useState<string | null>();
   const createMutation = useCreateTokenMutation();
   const updateMutation = useUpdateTokenMutation();
   const toggleMutation = useToggleTokenStatusMutation();
@@ -154,7 +157,13 @@ export function TokenDialog(props: TokenDialogProps) {
   }
 
   function handleDelete() {
-    if (!props.token) return;
+    if (
+      !props.token ||
+      !window.confirm(
+        t("TOKEN.DELETE.TITLE") + "\n" + t("TOKEN.DELETE.DESCRIPTION"),
+      )
+    )
+      return;
     deleteMutation.mutate(
       { id: props.token.id },
       {
@@ -183,7 +192,7 @@ export function TokenDialog(props: TokenDialogProps) {
       return;
     }
     const payload = {
-      name: data.name.trim(),
+      name: data.name.trim() || props.token?.name || `Key-${uid(6)}`,
       remain_quota: data.unlimited_quota ? 0 : data.remain_quota,
       expired_time: -1,
       unlimited_quota: data.unlimited_quota,
@@ -227,7 +236,10 @@ export function TokenDialog(props: TokenDialogProps) {
         {
           onSuccess: () => {
             toast.success(t("TOKEN.SUCCESS.CREATED"));
-            props.onOpenChange(false);
+            setCreated("");
+            void readCreatedKey(payload.name)
+              .catch(() => null)
+              .then((key) => setCreated((prev) => (prev === "" ? key : prev)));
           },
         },
       );
@@ -288,6 +300,27 @@ export function TokenDialog(props: TokenDialogProps) {
     name: "group_mapping",
   });
 
+  if (!isEdit && created !== undefined)
+    return (
+      <Dialog
+        open={props.open}
+        onOpenChange={(open) => {
+          if (!open) setCreated(undefined);
+          props.onOpenChange(open);
+        }}
+      >
+        <DialogContent className="max-h-[90svh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{t("TOKEN.SUCCESS.CREATED")}</DialogTitle>
+          </DialogHeader>
+          {created ? (
+            <KeySetup apiKey={created} />
+          ) : (
+            <p>{created === null ? t("TOKEN.ERROR.FETCH_KEY") : "…"}</p>
+          )}
+        </DialogContent>
+      </Dialog>
+    );
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent className="flex max-h-[90svh] flex-col gap-0 sm:max-w-lg">
@@ -328,228 +361,236 @@ export function TokenDialog(props: TokenDialogProps) {
                 />
               </div>
 
-              <Separator />
+              <details
+                open={isEdit || Object.keys(form.formState.errors).length > 0}
+              >
+                <summary className="cursor-pointer text-sm">
+                  {t("STUDIO.V2.ADVANCED")}
+                </summary>
+                <div className="mt-4 flex flex-col gap-6">
+                  <div>
+                    <SectionTitle icon="wallet" label={t("TOKEN.FORM.QUOTA")} />
 
-              <div>
-                <SectionTitle icon="wallet" label={t("TOKEN.FORM.QUOTA")} />
-
-                <div className="flex flex-col gap-4">
-                  <MyFormSwitch
-                    control={form.control}
-                    name="unlimited_quota"
-                    label={t("TOKEN.FORM.UNLIMITED_QUOTA")}
-                    description={t("TOKEN.FORM.UNLIMITED_QUOTA_DESC")}
-                    size="sm"
-                  />
-
-                  {!unlimitedQuota && (
-                    <>
-                      <FormField
+                    <div className="flex flex-col gap-4">
+                      <MyFormSwitch
                         control={form.control}
-                        name="remain_quota"
-                        render={({ field, fieldState }) => (
-                          <FormItem>
-                            <FormLabel>{t("TOKEN.FORM.QUOTA")}</FormLabel>
-                            <FormControl>
-                              <div className="relative">
-                                <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm">
-                                  $
-                                </span>
-                                <Input
-                                  type="number"
-                                  inputMode="decimal"
-                                  step="0.01"
-                                  min="0"
-                                  className="pl-7"
-                                  placeholder={t(
-                                    "TOKEN.FORM.QUOTA_PLACEHOLDER",
-                                  )}
-                                  value={Number(
-                                    quotaToDollars(field.value).toFixed(2),
-                                  )}
-                                  onChange={(e) => {
-                                    const v = e.target.value;
-                                    if (v === "") {
-                                      field.onChange(0);
-                                      return;
-                                    }
-                                    const dollars = Number(v);
-                                    if (Number.isNaN(dollars)) return;
-                                    const clamped =
-                                      Math.round(dollars * 100) / 100;
-                                    field.onChange(dollarsToQuota(clamped));
-                                  }}
-                                  onBlur={field.onBlur}
-                                />
-                              </div>
-                            </FormControl>
-                            <span className="text-muted-foreground font-mono text-[11px]">
-                              {t("TOKEN.FORM.QUOTA_EQUIVALENT", {
-                                quota: field.value.toLocaleString(),
-                              })}
-                            </span>
-                            {field.value <= 0 && (
-                              <p className="text-muted-foreground text-[11px]">
-                                {t("TOKEN.FORM.QUOTA_ZERO_HINT")}
-                              </p>
-                            )}
-                            <MyFormError
-                              name="remain_quota"
-                              schema={tokenFormSchema}
-                              error={fieldState.error?.message}
-                            />
-                          </FormItem>
-                        )}
+                        name="unlimited_quota"
+                        label={t("TOKEN.FORM.UNLIMITED_QUOTA")}
+                        description={t("TOKEN.FORM.UNLIMITED_QUOTA_DESC")}
+                        size="sm"
                       />
-                      <div className="flex flex-col gap-1.5">
-                        <span className="text-muted-foreground text-[11px]">
-                          {t("TOKEN.FORM.QUOTA_PRESETS")}
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {QUOTA_PRESETS.map((preset) => (
-                            <Button
-                              key={preset.value}
-                              type="button"
-                              variant={
-                                remainQuota === preset.value
-                                  ? "default"
-                                  : "outline"
-                              }
-                              size="xs"
-                              onClick={() => {
-                                form.setValue("remain_quota", preset.value);
-                              }}
-                            >
-                              {preset.label}
-                            </Button>
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
 
-              <Separator />
+                      {!unlimitedQuota && (
+                        <>
+                          <FormField
+                            control={form.control}
+                            name="remain_quota"
+                            render={({ field, fieldState }) => (
+                              <FormItem>
+                                <FormLabel>{t("TOKEN.FORM.QUOTA")}</FormLabel>
+                                <FormControl>
+                                  <div className="relative">
+                                    <span className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm">
+                                      $
+                                    </span>
+                                    <Input
+                                      type="number"
+                                      inputMode="decimal"
+                                      step="0.01"
+                                      min="0"
+                                      className="pl-7"
+                                      placeholder={t(
+                                        "TOKEN.FORM.QUOTA_PLACEHOLDER",
+                                      )}
+                                      value={Number(
+                                        quotaToDollars(field.value).toFixed(2),
+                                      )}
+                                      onChange={(e) => {
+                                        const v = e.target.value;
+                                        if (v === "") {
+                                          field.onChange(0);
+                                          return;
+                                        }
+                                        const dollars = Number(v);
+                                        if (Number.isNaN(dollars)) return;
+                                        const clamped =
+                                          Math.round(dollars * 100) / 100;
+                                        field.onChange(dollarsToQuota(clamped));
+                                      }}
+                                      onBlur={field.onBlur}
+                                    />
+                                  </div>
+                                </FormControl>
 
-              <div>
-                <SectionTitle icon="layers" label={t("TOKEN.FORM.GROUP")} />
+                                {field.value <= 0 && (
+                                  <p className="text-muted-foreground text-[11px]">
+                                    {t("TOKEN.FORM.QUOTA_ZERO_HINT")}
+                                  </p>
+                                )}
+                                <MyFormError
+                                  name="remain_quota"
+                                  schema={tokenFormSchema}
+                                  error={fieldState.error?.message}
+                                />
+                              </FormItem>
+                            )}
+                          />
+                          <div className="flex flex-col gap-1.5">
+                            <span className="text-muted-foreground text-[11px]">
+                              {t("TOKEN.FORM.QUOTA_PRESETS")}
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {QUOTA_PRESETS.map((preset) => (
+                                <Button
+                                  key={preset.value}
+                                  type="button"
+                                  variant={
+                                    remainQuota === preset.value
+                                      ? "default"
+                                      : "outline"
+                                  }
+                                  size="xs"
+                                  onClick={() => {
+                                    form.setValue("remain_quota", preset.value);
+                                  }}
+                                >
+                                  {preset.label}
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
 
-                <div className="flex flex-col gap-2">
-                  <TokenGroupMapping
-                    control={form.control}
-                    mapping={groupMapping}
-                    groups={userGroupsQuery.data ?? {}}
-                    models={pricingQuery.data?.model_vendors ?? []}
-                    prices={modelPrices}
-                    clientRestrictions={
-                      catalogQuery.data?.group_client_restrictions
-                    }
-                  />
-                  <p className="text-muted-foreground text-[11px]">
-                    {t("TOKEN.FORM.GROUP_MAPPING_HINT")}
-                  </p>
-                </div>
-              </div>
+                  <Separator />
 
-              <Separator />
+                  <div>
+                    <SectionTitle icon="layers" label={t("TOKEN.FORM.GROUP")} />
 
-              <div>
-                <SectionTitle icon="brain" label={t("TOKEN.FORM.REASONING")} />
-
-                <div className="flex flex-col gap-2">
-                  <MyFormKeyedSelect
-                    control={form.control}
-                    name="default_reasoning_effort"
-                    label={t("TOKEN.FORM.REASONING")}
-                    labelClassName="sr-only"
-                    fallback="off"
-                    optionKeys={REASONING_OPTION_KEYS}
-                  />
-                  <p className="text-muted-foreground text-[11px]">
-                    {t("TOKEN.FORM.REASONING_DESC")}
-                  </p>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div>
-                <SectionTitle
-                  icon="database"
-                  label={t("TOKEN.FORM.PROMPT_CACHE")}
-                />
-
-                <div className="flex flex-col gap-2">
-                  <MyFormKeyedSelect
-                    control={form.control}
-                    name="prompt_cache"
-                    label={t("TOKEN.FORM.PROMPT_CACHE")}
-                    labelClassName="sr-only"
-                    fallback="auto"
-                    optionKeys={PROMPT_CACHE_OPTION_KEYS}
-                  />
-                  <p className="text-muted-foreground text-[11px]">
-                    {t("TOKEN.FORM.PROMPT_CACHE_DESC")}
-                  </p>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div>
-                <SectionTitle
-                  icon="shield"
-                  label={t("TOKEN.FORM.MODEL_LIMITS")}
-                />
-
-                <div className="flex flex-col gap-4">
-                  <MyFormSwitch
-                    control={form.control}
-                    name="model_limits_enabled"
-                    label={t("TOKEN.FORM.MODEL_LIMITS")}
-                    description={t("TOKEN.FORM.MODEL_LIMITS_DESC")}
-                    size="sm"
-                  />
-
-                  {modelLimitsEnabled && (
-                    <TokenModelSelect
-                      control={form.control}
-                      selectedModels={selectedModels}
-                      modelsByVendor={modelsByVendor}
-                    />
-                  )}
-                </div>
-              </div>
-
-              <Separator />
-
-              <div>
-                <SectionTitle
-                  icon="globe"
-                  label={t("TOKEN.FORM.IP_WHITELIST")}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="allow_ips"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Textarea
-                          {...field}
-                          placeholder={t("TOKEN.FORM.IP_WHITELIST_PLACEHOLDER")}
-                          rows={3}
-                          className="font-mono text-xs"
-                        />
-                      </FormControl>
+                    <div className="flex flex-col gap-2">
+                      <TokenGroupMapping
+                        control={form.control}
+                        mapping={groupMapping}
+                        groups={userGroupsQuery.data ?? {}}
+                        models={pricingQuery.data?.model_vendors ?? []}
+                        prices={modelPrices}
+                        clientRestrictions={
+                          catalogQuery.data?.group_client_restrictions
+                        }
+                      />
                       <p className="text-muted-foreground text-[11px]">
-                        {t("TOKEN.FORM.IP_WHITELIST_DESC")}
+                        {t("TOKEN.FORM.GROUP_MAPPING_HINT")}
                       </p>
-                    </FormItem>
-                  )}
-                />
-              </div>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div>
+                    <SectionTitle
+                      icon="brain"
+                      label={t("TOKEN.FORM.REASONING")}
+                    />
+
+                    <div className="flex flex-col gap-2">
+                      <MyFormKeyedSelect
+                        control={form.control}
+                        name="default_reasoning_effort"
+                        label={t("TOKEN.FORM.REASONING")}
+                        labelClassName="sr-only"
+                        fallback="off"
+                        optionKeys={REASONING_OPTION_KEYS}
+                      />
+                      <p className="text-muted-foreground text-[11px]">
+                        {t("TOKEN.FORM.REASONING_DESC")}
+                      </p>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div>
+                    <SectionTitle
+                      icon="database"
+                      label={t("TOKEN.FORM.PROMPT_CACHE")}
+                    />
+
+                    <div className="flex flex-col gap-2">
+                      <MyFormKeyedSelect
+                        control={form.control}
+                        name="prompt_cache"
+                        label={t("TOKEN.FORM.PROMPT_CACHE")}
+                        labelClassName="sr-only"
+                        fallback="auto"
+                        optionKeys={PROMPT_CACHE_OPTION_KEYS}
+                      />
+                      <p className="text-muted-foreground text-[11px]">
+                        {t("TOKEN.FORM.PROMPT_CACHE_DESC")}
+                      </p>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div>
+                    <SectionTitle
+                      icon="shield"
+                      label={t("TOKEN.FORM.MODEL_LIMITS")}
+                    />
+
+                    <div className="flex flex-col gap-4">
+                      <MyFormSwitch
+                        control={form.control}
+                        name="model_limits_enabled"
+                        label={t("TOKEN.FORM.MODEL_LIMITS")}
+                        description={t("TOKEN.FORM.MODEL_LIMITS_DESC")}
+                        size="sm"
+                      />
+
+                      {modelLimitsEnabled && (
+                        <TokenModelSelect
+                          control={form.control}
+                          selectedModels={selectedModels}
+                          modelsByVendor={modelsByVendor}
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div>
+                    <SectionTitle
+                      icon="globe"
+                      label={t("TOKEN.FORM.IP_WHITELIST")}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="allow_ips"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Textarea
+                              {...field}
+                              placeholder={t(
+                                "TOKEN.FORM.IP_WHITELIST_PLACEHOLDER",
+                              )}
+                              rows={3}
+                              className="font-mono text-xs"
+                            />
+                          </FormControl>
+                          <p className="text-muted-foreground text-[11px]">
+                            {t("TOKEN.FORM.IP_WHITELIST_DESC")}
+                          </p>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+              </details>
             </div>
 
             <DialogFooter className="mt-6 flex-row gap-2 sm:justify-between">

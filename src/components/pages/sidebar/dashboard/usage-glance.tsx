@@ -4,7 +4,8 @@ import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useBurnRate } from "@/hooks/billing/use-burn-rate";
-import { useDashboardData } from "@/hooks/ui/use-dashboard-data";
+import { useDashboardQuotaQuery } from "@/hooks/billing/dashboard-hook";
+import { dayjs } from "@/lib/utils/format/date";
 import type { IconName } from "@/lib/config/icon-map";
 import { renderQuota } from "@/lib/utils/format/number";
 import { Link } from "@/i18n/navigation";
@@ -74,11 +75,18 @@ function GlanceCard(props: {
 export function UsageGlance() {
   const t = useTranslations();
   const authQuery = useAuthQuery();
-  const dashboard = useDashboardData();
+  const today = dayjs();
+  const quota = useDashboardQuotaQuery({
+    start_timestamp: today.startOf("day").unix(),
+    end_timestamp: today.endOf("day").unix(),
+  });
   const user = authQuery.data;
   const burnRate = useBurnRate(user?.quota);
 
-  const stats = processQuotaData(dashboard.rawData, dashboard.periodMinutes);
+  const stats = processQuotaData(
+    (quota.data ?? []).filter((item) => item != null),
+    1440,
+  );
   const isLoading = !user;
   const healthy = burnRate.available ? burnRate.daysRemaining > 30 : true;
 
@@ -93,24 +101,15 @@ export function UsageGlance() {
             {t("DASHBOARD.PANEL.USAGE_GLANCE_DESC")}
           </span>
         </div>
-        <div className="grid gap-4 p-5 md:grid-cols-3">
+        <div className="grid gap-4 p-5 md:grid-cols-2">
           <GlanceCard
             icon="dollar-sign"
-            label={t("DASHBOARD.PANEL.PERIOD_USAGE")}
+            label={t("STARTER.SPENT")}
             value={renderQuota(stats.totalQuota, 4)}
-            caption={t("DASHBOARD.PANEL.PERIOD_USAGE_CAPTION")}
+            caption={today.format("YYYY-MM-DD")}
             trend={stats.trends.quota}
             color="var(--chart-1)"
-            isLoading={isLoading}
-          />
-          <GlanceCard
-            icon="trending-down"
-            label={t("DASHBOARD.PANEL.HISTORICAL_USAGE")}
-            value={renderQuota(user?.used_quota)}
-            caption={t("DASHBOARD.PANEL.HISTORICAL_USAGE_CAPTION")}
-            trend={stats.trends.tokens}
-            color="var(--chart-2)"
-            isLoading={isLoading}
+            isLoading={isLoading || quota.isPending}
           />
           <GlanceCard
             icon="send"

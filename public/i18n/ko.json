@@ -3702,6 +3702,19 @@
     "GIFT_CARDS": "기프트 카드",
     "CONSENTS": "동의"
   },
+  "STARTER": {
+    "TITLE": "세 단계로 시작하기",
+    "TEST": "테스트 요청 보내기",
+    "SPENT": "오늘 지출",
+    "CREDIT": "잔액이 부족합니다. 충전하세요.",
+    "ROUTE": "사용 가능한 경로가 없습니다. 모델을 바꾸거나 다시 시도하세요.",
+    "IP": "이 네트워크의 가입 한도에 도달했습니다. 나중에 다시 시도하거나 로그인하세요.",
+    "LOGIN": "다시 로그인하세요.",
+    "PAID": "결제가 완료되었습니다. 잔액을 확인하세요.",
+    "CANCELLED": "결제가 취소되었습니다.",
+    "FAILED": "결제에 실패했습니다.",
+    "FIRST": "첫 요청 보내기"
+  },
   "DASHBOARD": {
     "GREETING": {
       "MORNING": "좋은 아침입니다",
@@ -6390,7 +6403,7 @@
       "H_AUTOCONTINUE": "자동 이어쓰기",
       "P_AUTOCONTINUE_1": "자동 이어쓰기는 답변이 문장 도중에 멈추면 최대 세 번까지 이어쓰기를 요청합니다. 설정 서랍에서 대화별로 켜고 끕니다.",
       "H_BACKGROUND_MODELS": "로그에 보이는 백그라운드 모델",
-      "P_BACKGROUND_MODELS_1": "사용 기록에 백그라운드 작업이 표시될 수 있습니다.",
+      "P_BACKGROUND_MODELS_1": "채팅 제목에 사용할 모델을 지정하면 제목 생성 요청이 사용 기록에 별도로 표시됩니다.",
       "H_NEXT": "다음 단계",
       "P_NEXT_1": "캐릭터 카드를 가져오고 페르소나를 만든 뒤, 프리셋을 읽고 프롬프트가 어떻게 조립되는지 확인하세요. 로어북과 매크로가 더 깊은 구조를 다룹니다.",
       "P_NEXT_2": "로 모든 문서 페이지를 검색할 수 있습니다.",
@@ -7017,22 +7030,22 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "빠른 시작: 5분 만에 첫 요청",
-        "DESCRIPTION": "목록에서 텍스트 모델을 선택하고 가격을 확인하세요. API 요청에는 키가 필요합니다.",
+        "DESCRIPTION": "5분 만에 동작하는 API 호출.",
         "KEYWORDS": "빠른 시작, API 키, base URL, OpenAI 호환, 첫 요청, curl, Python, Node.js"
       },
       "TITLE": "빠른 시작",
       "SUBTITLE": "5분 만에 동작하는 API 호출.",
       "H_OVERVIEW": "{appName} 작동 방식",
-      "P_OVERVIEW_1": "목록에서 텍스트 모델을 선택하고 가격을 확인하세요.",
+      "P_OVERVIEW_1": "Wanmo는 하나의 API 주소에서 요청을 받아 지정한 이름의 모델로 전달합니다.",
       "P_OVERVIEW_2": "로그인 후 채팅할 수 있습니다. 대화는 이 브라우저에 저장됩니다.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "OpenAI 호환 클라이언트를 다음 두 값으로 지정하세요:",
       "T_VARIABLE": "변수",
       "T_VALUE": "값",
-      "T_API_KEY_VALUE": "토큰 페이지에서 만드는 키",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "네이티브 프로토콜을 쓰는 도구에는 /v1 없이 도메인만 넣습니다: Claude Code는 ANTHROPIC_BASE_URL, Gemini CLI는 GOOGLE_GEMINI_BASE_URL을 씁니다. 정확한 값은 각 연동 안내에 있습니다.",
       "H_API_KEY": "API 키 만들기",
-      "P_API_KEY_1": "가입하고 Tokens 페이지를 열어 키를 만드세요. 키는 한 번만 표시됩니다.",
+      "P_API_KEY_1": "로그인한 후 API 키 페이지에서 기존 키를 복사하거나 새로 만드세요.",
       "P_API_KEY_2": "API 요청에는 키가 필요합니다.",
       "H_FIRST_REQUEST": "첫 요청 보내기",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY를 사용자의 키로 바꾸세요(로그인 상태라면 아래에 채워져 있습니다):",
@@ -7046,7 +7059,7 @@
       "P_NEXT_2": "가격, 할인, 가용성이 어떻게 동작하는지는 다음을 읽어보세요:",
       "P_API_KEY_SCOPES": "만료일, 지출 한도, 모델 허용 목록, IP 제한, 제공자 그룹 고정은 다음에서 다룹니다:",
       "P_NEXT_ERRORS": "배포 전에 상태 코드와 속도 제한을 훑어보세요:",
-      "ALT_CREATE_KEY": "Tokens 페이지의 키 생성 대화 상자"
+      "ALT_CREATE_KEY": "API 키 만들기"
     },
     "MODELS_AND_PRICING": {
       "META": {
