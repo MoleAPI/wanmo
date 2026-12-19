@@ -3555,6 +3555,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Kontynuuj przez e-mail",
+      "CHECK": "Sprawdź pocztę",
+      "HINT": "W ciągu 15 minut otwórz link w tej przeglądarce lub wpisz sześciocyfrowy kod.",
+      "CHANGE": "Zmień adres",
+      "PASSWORD": "Hasło lub inne metody",
+      "RETURN": "Wróć na stronę, z której wysłano prośbę o e-mail, i wpisz tam sześciocyfrowy kod.",
+      "INVALID": "Sprawdź link lub kod i spróbuj ponownie.",
+      "EXPIRED": "Żądanie wygasło. Poproś o nową wiadomość."
+    },
     "LOGIN": {
       "TITLE": "Witaj ponownie",
       "DESCRIPTION": "Zaloguj się do swojego konta {appName}",

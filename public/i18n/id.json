@@ -3555,6 +3555,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Lanjutkan dengan email",
+      "CHECK": "Periksa email",
+      "HINT": "Dalam 15 menit, buka tautan di peramban ini atau masukkan enam digit kode.",
+      "CHANGE": "Ganti email",
+      "PASSWORD": "Kata sandi atau cara lain",
+      "RETURN": "Kembali ke halaman tempat Anda meminta email dan masukkan enam digit kode di sana.",
+      "INVALID": "Periksa tautan atau kode dan coba lagi.",
+      "EXPIRED": "Permintaan kedaluwarsa. Minta email baru."
+    },
     "LOGIN": {
       "TITLE": "Selamat Datang Kembali",
       "DESCRIPTION": "Masuk ke akun {appName} Anda",

@@ -3555,6 +3555,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Tiếp tục bằng email",
+      "CHECK": "Kiểm tra email",
+      "HINT": "Trong 15 phút, mở liên kết trên trình duyệt này hoặc nhập mã gồm 6 chữ số.",
+      "CHANGE": "Đổi email",
+      "PASSWORD": "Mật khẩu hoặc cách khác",
+      "RETURN": "Quay lại trang yêu cầu email và nhập mã gồm 6 chữ số tại đó.",
+      "INVALID": "Kiểm tra liên kết hoặc mã và thử lại.",
+      "EXPIRED": "Yêu cầu đã hết hạn. Hãy yêu cầu email mới."
+    },
     "LOGIN": {
       "TITLE": "Chào mừng trở lại",
       "DESCRIPTION": "Đăng nhập vào tài khoản {appName} của bạn",

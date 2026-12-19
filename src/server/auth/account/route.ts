@@ -45,33 +45,125 @@ import { deriveUpstream } from "@/server/constants";
 import { Elysia, t } from "elysia";
 import { hasLocale } from "next-intl";
 
+const flowCookie = {
+  path: "/api/auth/account/login/email-link/verify",
+  secure: true,
+  httpOnly: true,
+  sameSite: "lax",
+} as const;
+
 export const authRoute = new Elysia({ prefix: "/account" })
   .derive(deriveUpstream)
   .post(
     "/login",
-    async ({ body, cookie, upstream }) => {
+    async ({ body, cookie, set, upstream }) => {
       const { turnstile, ...loginRequest } = body;
       const res = await login(loginRequest, { turnstile }, upstream);
-      return await handleAuthResponse(res, cookie);
+      return await handleAuthResponse(res, cookie, set);
     },
     { body: loginBody },
   )
 
   .post(
-    "/login/2fa",
+    "/login/email-link",
     async ({ body, cookie, upstream }) => {
+      const { turnstile, ...request } = body;
+      const query = turnstile ? "?" + new URLSearchParams({ turnstile }) : "";
+      const response = await customFetch<{
+        data: {
+          success?: boolean;
+          data?: { flow_token?: string };
+          error?: { code?: string };
+        };
+      }>("/api/user/login/email-link" + query, {
+        method: "POST",
+        headers: { ...upstream.headers, "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+      });
+      const token = response.data?.data?.flow_token;
+      if (!response.data?.success || typeof token !== "string" || !token)
+        return { success: false, code: response.data?.error?.code };
+      cookie.email_login.set({ ...flowCookie, value: token, maxAge: 900 });
+      return { success: true };
+    },
+    {
+      body: t.Object({
+        email: t.String({ format: "email", maxLength: 254 }),
+        locale: t.String({ maxLength: 16 }),
+        turnstile: t.Optional(t.String()),
+      }),
+    },
+  )
+  .post(
+    "/login/email-link/verify",
+    async ({ body, cookie, set, upstream }) => {
+      const token = cookie.email_login.value;
+      if (typeof token !== "string" || !token)
+        return { success: false, code: "missing_flow" } as const;
+      const proof =
+        "code" in body
+          ? { code: body.code }
+          : { link_secret: body.link_secret };
+      const response = await customFetch<{
+        data: { success?: boolean; error?: { code?: string } };
+      }>("/api/user/login/email-link/verify", {
+        method: "POST",
+        headers: {
+          ...upstream.headers,
+          cookie: "",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ ...proof, flow_token: token }),
+      });
+      if (!response.data?.success)
+        return { success: false, code: response.data?.error?.code } as const;
+      const data = (await handleAuthResponse(response, cookie, set))?.data;
+      if (!data) return { success: false } as const;
+      // A second factor has its own challenge, separate from the email cookie.
+      if (
+        data.require_verification &&
+        data.flow_token &&
+        data.flow_token !== token
+      ) {
+        cookie.email_login.set({ ...flowCookie, value: "", maxAge: 0 });
+        return {
+          success: true,
+          challenge: { flow_token: data.flow_token, methods: data.methods },
+        } as const;
+      }
+      if (!data.access_token || !data.user?.id)
+        return { success: false } as const;
+      cookie.email_login.set({ ...flowCookie, value: "", maxAge: 0 });
+      return { success: true } as const;
+    },
+    {
+      body: t.Union([
+        t.Object(
+          { code: t.String({ pattern: "^[0-9]{6}$" }) },
+          { additionalProperties: false },
+        ),
+        t.Object(
+          { link_secret: t.String({ minLength: 1, maxLength: 256 }) },
+          { additionalProperties: false },
+        ),
+      ]),
+    },
+  )
+  .post(
+    "/login/2fa",
+    async ({ body, cookie, set, upstream }) => {
       const res = await verify2FALogin(body, upstream);
-      return await handleAuthResponse(res, cookie);
+      return await handleAuthResponse(res, cookie, set);
     },
     { body: twoFALoginBody },
   )
 
   .post(
     "/register",
-    async ({ body, cookie, upstream }) => {
+    async ({ body, cookie, set, upstream }) => {
       const { turnstile, ...registerRequest } = body;
       const res = await register(registerRequest, { turnstile }, upstream);
-      return await handleAuthResponse(res, cookie);
+      return await handleAuthResponse(res, cookie, set);
     },
     { body: registerBody },
   )
@@ -136,7 +228,15 @@ export const authRoute = new Elysia({ prefix: "/account" })
     return self.user ?? status(self.expired ? 419 : 401);
   })
 
-  .get("/status", async () => unwrap(await getStatus()))
+  .get("/status", async () => {
+    const response = unwrap(await getStatus());
+    return {
+      ...response,
+      data: response.data as typeof response.data & {
+        email_link_login?: boolean;
+      },
+    };
+  })
 
   .get(
     "/oauth/state",
