@@ -34,7 +34,8 @@ import {
 } from "@/lib/validation/auth";
 import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
-import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import { AuthTurnstile } from "./auth-turnstile";
+import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { deleteCookie, getCookie } from "cookies-next/client";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { useTranslations } from "next-intl";
@@ -290,13 +291,10 @@ export function RegisterForm() {
 
               {turnstileRequired && status?.turnstile_site_key && (
                 <div className="flex justify-center">
-                  <Turnstile
+                  <AuthTurnstile
                     ref={turnstileRef}
                     siteKey={status.turnstile_site_key}
-                    onSuccess={setTurnstileToken}
-                    onExpire={() => setTurnstileToken(undefined)}
-                    onError={() => setTurnstileToken(undefined)}
-                    onTimeout={() => setTurnstileToken(undefined)}
+                    onToken={setTurnstileToken}
                   />
                 </div>
               )}
@@ -320,13 +318,10 @@ export function RegisterForm() {
           turnstileRequired &&
           status?.turnstile_site_key && (
             <div className="flex justify-center">
-              <Turnstile
+              <AuthTurnstile
                 ref={turnstileRef}
                 siteKey={status.turnstile_site_key}
-                onSuccess={setTurnstileToken}
-                onExpire={() => setTurnstileToken(undefined)}
-                onError={() => setTurnstileToken(undefined)}
-                onTimeout={() => setTurnstileToken(undefined)}
+                onToken={setTurnstileToken}
               />
             </div>
           )}

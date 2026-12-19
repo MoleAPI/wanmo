@@ -229,6 +229,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/api/:domain(auth|billing|ai)/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
+        source: "/api/ops/logs/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
         source: "/images/:path*",
         headers: [
           {

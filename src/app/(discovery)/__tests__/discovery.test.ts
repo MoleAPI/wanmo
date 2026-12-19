@@ -625,6 +625,11 @@ test("sitemap index and all six child XML documents parse and use canonical link
 
 test("static sitemaps remain available when the catalog is empty", async () => {
   const fetch = mockCatalog([]);
+  const index = await sitemap(request, { params: Promise.resolve({ name: "static.xml" }) });
+  const xml = await index.text();
+  expect(xml).not.toContain("/en/image</loc>");
+  expect(xml).not.toContain("/de/bild</loc>");
+  expect(xml).toContain("/en/ai-image</loc>");
   expect(
     (await sitemap(request, { params: Promise.resolve({ name: "docs.xml" }) }))
       .status,

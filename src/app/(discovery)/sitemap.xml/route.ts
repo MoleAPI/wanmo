@@ -18,6 +18,7 @@ export function GET() {
     {
       headers: {
         ...env.siteNoindexHeaders,
+        "Cache-Control": "public, max-age=300",
         "Content-Type": "application/xml; charset=utf-8",
       },
     },
