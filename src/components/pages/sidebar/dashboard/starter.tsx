@@ -8,7 +8,13 @@ import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
 import { RequestError } from "@/components/elements/content/request-error";
 import { extractErrorDetail } from "@/lib/utils/client";
-export function Starter({ id }: { id: number }) {
+export function Starter({
+  id,
+  onTested,
+}: {
+  id: number;
+  onTested: () => void;
+}) {
   const t = useTranslations();
   const setup = useQuery({
     queryKey: ["starter", id],
@@ -25,7 +31,7 @@ export function Starter({ id }: { id: number }) {
     <section className="bg-card mb-6 grid min-w-0 gap-3 border p-4">
       <h2 className="text-base font-medium">{t("STARTER.TITLE")}</h2>
       {setup.data ? (
-        <KeySetup apiKey={"sk-" + setup.data} test />
+        <KeySetup apiKey={"sk-" + setup.data} onTested={onTested} />
       ) : setup.isPending ? (
         "…"
       ) : (
