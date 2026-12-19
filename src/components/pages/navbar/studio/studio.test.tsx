@@ -1169,7 +1169,7 @@ describe("SEO: metadata, JSON-LD, registry", () => {
       expect(metadata.robots).toEqual({
         index: false,
         follow: false,
-        nocache: true,
+        noarchive: true,
         googleBot: { index: false, follow: false },
       });
       expect(metadata.alternates?.canonical).toBe(`/${locale}/create`);

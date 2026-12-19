@@ -225,6 +225,7 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          ...Object.entries(env.siteNoindexHeaders).map(([key, value]) => ({ key, value })),
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },

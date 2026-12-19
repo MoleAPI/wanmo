@@ -21,6 +21,8 @@ const intlMiddleware = createMiddleware(routing);
 
 export default function proxy(request: NextRequest) {
   request.headers.set(SERVER_URL_KEY, request.url);
+  if (env.siteNoindex && request.nextUrl.pathname.startsWith("/sitemaps/"))
+    return new NextResponse(null, { status: 404, headers: env.siteNoindexHeaders });
   const discovery =
     /^\/(?:robots\.txt|sitemap\.xml|sitemaps\/[^/]+)$/.test(
       request.nextUrl.pathname,
@@ -69,7 +71,7 @@ export const config = {
   matcher: [
     "/robots.txt",
     "/sitemap.xml",
-    "/sitemaps/:name",
+    "/sitemaps/:path*",
     "/llms.txt",
     "/llms-full.txt",
     "/:locale/blog/feed.xml",

@@ -70,7 +70,7 @@ export function studioCreateMetadata(locale: Locale, text: MetaText): Metadata {
     robots: {
       index: false,
       follow: false,
-      nocache: true,
+      noarchive: true,
       googleBot: { index: false, follow: false },
     },
   };

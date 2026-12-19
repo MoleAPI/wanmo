@@ -328,7 +328,7 @@ export async function GET(
   context: { params: Promise<{ name: string }> },
 ) {
   const name = (await context.params).name.replace(/\.xml$/, "");
-  if (!SITEMAP_NAMES.some((sitemap) => sitemap === name)) {
+  if (env.siteNoindex || !SITEMAP_NAMES.some((sitemap) => sitemap === name)) {
     return new Response(null, { status: 404, headers: env.siteNoindexHeaders });
   }
 
