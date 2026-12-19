@@ -45,7 +45,7 @@ function StatsHeader() {
           <span className="font-mono text-2xl font-semibold tabular-nums">
             {cell.value}
           </span>
-          <span className="text-muted-foreground/80 text-[10px] font-medium tracking-widest uppercase">
+          <span className="text-muted-foreground text-[10px] font-medium tracking-widest uppercase">
             {cell.label}
           </span>
         </div>

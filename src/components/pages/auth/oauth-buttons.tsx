@@ -8,6 +8,10 @@ import { Icon } from "@/components/ui/icon";
 import { AFF_CODE_KEY, type TranslationKey } from "@/lib/config/constants";
 import type { IconName } from "@/lib/config/icon-map";
 import { env } from "@/lib/config/env";
+import {
+  readAttributionCookie,
+  serializeAttributionForQuery,
+} from "@/lib/attribution";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
@@ -120,6 +124,7 @@ export function OAuthButtons(props: OAuthButtonsProps) {
             aff: typeof affCode === "string" ? affCode : undefined,
             customer_type: props.signup?.customerType,
             turnstile: props.turnstileToken,
+            attr: serializeAttributionForQuery(readAttributionCookie()),
             ...termsShown,
           },
         }),

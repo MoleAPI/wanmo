@@ -18,7 +18,11 @@ import type { IntegrationIconKey } from "@/components/pages/docs/integration-typ
 import type { LinkHref } from "@/i18n/routing";
 import type { TranslationKey } from "@/lib/config/constants";
 import type { IconName } from "@/lib/config/icon-map";
-import { docSections, type Doc } from "@/components/pages/docs/doc-registry";
+import {
+  ECOSYSTEM_DOCS,
+  docSections,
+  type Doc,
+} from "@/components/pages/docs/doc-registry";
 
 function docNavGroups(
   groups: { labelKey: TranslationKey; docs: Doc<string>[] }[],
@@ -115,3 +119,63 @@ export const docsNavGroups: DocsNavGroup[] = (() => {
     ];
   });
 })();
+
+export const ecosystemDocsNavItems: DocsNavItem[] = ECOSYSTEM_DOCS.map(
+  (doc) => ({
+    name: `${doc.i18nPrefix}.TITLE`,
+    href: doc.href,
+    iconName: doc.iconName,
+    exact: true,
+  }),
+);
+
+export const docsSearchRecommendations: DocsNavGroup[] = [
+  {
+    labelKey: "SEARCH.GUIDES",
+    items: [
+      "quickstart",
+      "models-and-pricing",
+      "errors-and-rate-limits",
+      "account-and-billing",
+    ].map((slug) =>
+      platformDocsNavGroups
+        .flatMap((group) => group.items)
+        .find(
+          (item) =>
+            typeof item.href === "object" &&
+            "params" in item.href &&
+            "slug" in item.href.params &&
+            item.href.params.slug === slug,
+        )!,
+    ),
+  },
+  {
+    labelKey: "SEARCH.CLIENTS",
+    items: ["claude-code", "cursor", "sillytavern"].map((slug) =>
+      docsNavGroups
+        .flatMap((group) => group.items)
+        .find(
+          (item) =>
+            typeof item.href === "object" &&
+            "params" in item.href &&
+            "slug" in item.href.params &&
+            item.href.params.slug === slug,
+        )!,
+    ),
+  },
+  {
+    labelKey: "SEARCH.ECOSYSTEM",
+    items: [
+      ...ecosystemDocsNavItems,
+      chatDocsNavGroups
+        .flatMap((group) => group.items)
+        .find(
+          (item) =>
+            typeof item.href === "object" &&
+            "params" in item.href &&
+            "slug" in item.href.params &&
+            item.href.params.slug === "getting-started",
+        )!,
+    ],
+  },
+];

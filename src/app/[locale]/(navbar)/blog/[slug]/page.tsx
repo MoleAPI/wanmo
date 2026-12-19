@@ -1,5 +1,10 @@
 import { BlogPost } from "@/components/pages/blog/blog-post";
-import { faqI18nKey, getPost, translated } from "@/components/pages/blog/posts";
+import {
+  faqI18nKey,
+  getPost,
+  isPostIndexed,
+  translated,
+} from "@/components/pages/blog/posts";
 import { localeUrl } from "@/i18n/navigation";
 import { APP_VALUES } from "@/lib/config/constants";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -40,6 +45,9 @@ export async function generateMetadata(props: PageProps) {
     description: metaDescription,
     keywords: post.tags.join(", "),
     ogImage: post.heroImage ?? ogBadge("banner", locale),
+    // A bilingual guide is indexed and hreflang-linked only where translated.
+    locales: post.locales,
+    robots: isPostIndexed(post, locale),
     article: {
       publishedTime: dayjs(ts?.published ?? post.date).toISOString(),
       modifiedTime: dayjs(ts?.modified ?? post.date).toISOString(),
@@ -75,7 +83,7 @@ export default async function BlogPostPage(props: PageProps) {
       <JsonLd
         id={`blog-${post.slug}-article`}
         data={buildArticleSchema({
-          kind: "BlogPosting",
+          kind: post.schema ?? "BlogPosting",
           locale,
           headline: title,
           description,

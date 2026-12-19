@@ -11,6 +11,7 @@ import {
 } from "fumadocs-core/toc";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
+import { TocAiSetupCard } from "./toc-ai-setup-card";
 import type { TOCState } from "./toc-utils";
 
 function getItemOffset(depth: number): number {
@@ -129,7 +130,11 @@ function ClerkTOCItem(props: {
   );
 }
 
-function TOCPanel(props: { toc: TOCState; className?: string }) {
+function TOCPanel(props: {
+  toc: TOCState;
+  aiPrompt?: string;
+  className?: string;
+}) {
   const items = props.toc.items;
   const title = props.toc.title;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -191,13 +196,15 @@ function TOCPanel(props: { toc: TOCState; className?: string }) {
   return (
     <aside
       className={cn(
-        "sticky top-24 hidden h-fit max-h-[calc(100svh-8rem)] w-56 shrink-0 overflow-hidden lg:block",
+        // A column, so a long list scrolls inside its own box and the AI setup
+        // card below it never leaves the viewport.
+        "sticky top-16 hidden h-fit max-h-[calc(100svh-5rem)] w-56 shrink-0 flex-col overflow-hidden lg:flex",
         "animate-in fade-in duration-150",
         props.className,
       )}
     >
       <AnchorProvider toc={items}>
-        <div className="no-scrollbar flex max-h-[calc(100svh-8rem)] flex-col overflow-y-auto">
+        <div className="no-scrollbar flex min-h-0 flex-col overflow-y-auto">
           <h3 className="text-muted-foreground mb-2 text-xs font-semibold">
             {title}
           </h3>
@@ -235,6 +242,9 @@ function TOCPanel(props: { toc: TOCState; className?: string }) {
           </ScrollProvider>
         </div>
       </AnchorProvider>
+      {props.aiPrompt ? (
+        <TocAiSetupCard prompt={props.aiPrompt} className="mt-4" />
+      ) : null}
     </aside>
   );
 }
@@ -242,6 +252,12 @@ function TOCPanel(props: { toc: TOCState; className?: string }) {
 interface TOCLayoutProps {
   children: React.ReactNode;
   toc: TOCState;
+  /**
+   * A finished "send to your AI" prompt, built by the SERVER page from the
+   * request origin. Present only on pages that own such a prompt; without it
+   * the column is the plain table of contents.
+   */
+  aiPrompt?: string;
 }
 
 export function TOCLayout(props: TOCLayoutProps) {
@@ -249,7 +265,11 @@ export function TOCLayout(props: TOCLayoutProps) {
     <div className="flex min-h-min w-full min-w-0 items-start">
       <ScrollHashSync />
       <main className="min-w-0 flex-1">{props.children}</main>
-      <TOCPanel toc={props.toc} className="mt-4 mr-4" />
+      <TOCPanel
+        toc={props.toc}
+        aiPrompt={props.aiPrompt}
+        className="mt-4 mr-4"
+      />
     </div>
   );
 }

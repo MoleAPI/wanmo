@@ -7,7 +7,10 @@ import type {
   StMessage,
   StMetadata,
 } from "@/lib/types";
-import { ORPG_EXTENSION_KEY } from "@/lib/config/constants";
+import {
+  LEGACY_ORPG_EXTENSION_KEY,
+  ORPG_EXTENSION_KEY,
+} from "@/lib/config/constants";
 import { dayjs } from "@/lib/utils/format/date";
 import { isMessageItemType, type MessageItemType } from "@/lib/validation/chat";
 import type { InferInsertModel } from "drizzle-orm";
@@ -250,7 +253,8 @@ function orpgTextPayload(content: unknown): { text: string } {
 
 export function mapOrpgImport(data: OrpgImport): MappedImport {
   const convId = uid();
-  const ext: OrpgExtension = data[ORPG_EXTENSION_KEY] ?? {};
+  const ext: OrpgExtension =
+    data[ORPG_EXTENSION_KEY] ?? data[LEGACY_ORPG_EXTENSION_KEY] ?? {};
   const orpgCharacters = data.characters ?? {};
   const orpgMessages = data.messages ?? {};
   const orpgItems = data.items ?? {};

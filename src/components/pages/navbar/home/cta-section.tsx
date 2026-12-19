@@ -1,61 +1,44 @@
 import { GetStartedLink } from "@/components/elements/brand/get-started-link";
-import { Link } from "@/i18n/navigation";
-
-import { getTranslations } from "next-intl/server";
 import { Icon } from "@/components/ui/icon";
-import { env } from "@/lib/config/env";
+import { Link } from "@/i18n/navigation";
+import { APP_VALUES } from "@/lib/config/constants";
+import { getTranslations } from "next-intl/server";
 
 export async function CtaSection() {
   const t = await getTranslations();
 
   return (
-    <section className="border-border/50 relative border-t py-16 lg:py-32">
-      <div className="mx-auto max-w-360 px-6 text-center">
-        <div className="space-y-8">
-          <h2 className="text-4xl font-bold tracking-tighter md:text-5xl">
-            {t("HOME.CTA.TITLE_1")}{" "}
-            <span className="text-purple-600 dark:text-purple-400">
-              {t("HOME.CTA.TITLE_2")}
+    // The one matrix-rule left on home: the seam above the footer (charter 2.2).
+    <section className="matrix-rule relative z-10 py-16 lg:py-24">
+      <div className="mx-auto max-w-[1200px] px-5 text-center lg:px-10">
+        <div className="border-border bg-card space-y-6 rounded-lg border px-5 py-12 sm:px-10 lg:py-16">
+          <h2 className="font-display text-foreground text-2xl font-semibold tracking-tight md:text-3xl">
+            {t("HOME.CTA.TITLE_1", APP_VALUES)}{" "}
+            <span className="matrix-accent">
+              {t("HOME.CTA.TITLE_2", APP_VALUES)}
             </span>
             {t("HOME.CTA.TITLE_END")}
           </h2>
-          <p className="text-muted-foreground mx-auto max-w-xl font-mono text-sm">
+          <p className="mx-auto max-w-xl text-base text-(--wm-text-secondary) md:text-lg">
             {t("HOME.CTA.SUBTITLE")}
           </p>
-          <div className="flex flex-col items-center justify-center gap-4 pt-4 font-mono text-xs sm:flex-row">
+          <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
             <GetStartedLink
-              className="bg-primary text-primary-foreground hover:bg-primary/80 flex h-12 w-full items-center justify-center gap-2 px-10 font-bold tracking-widest uppercase transition-colors sm:w-auto"
+              ctaLocation="footer"
+              className="matrix-cta flex h-12 w-full items-center justify-center gap-2 px-6 text-base font-semibold sm:w-auto"
               translationKey="HOME.CTA.PRIMARY"
+              icon={<Icon name="arrow-right" className="order-last size-4" />}
             />
             <Link
-              href="/chat"
-              className="border-border text-foreground hover:border-foreground flex h-12 w-full items-center justify-center gap-2 border bg-transparent px-10 font-bold tracking-widest uppercase transition-all sm:w-auto"
+              href="/pricing"
+              className="matrix-cta-ghost flex h-12 w-full items-center justify-center px-6 text-base font-semibold sm:w-auto"
             >
-              <Icon name="message-circle" className="h-3.5 w-3.5" />
-              {t("HOME.CTA.CHAT")}
+              {t("HOME.CTA.PRICING")}
             </Link>
-            <Link
-              href="/docs/integrations"
-              className="border-border text-foreground hover:border-foreground group flex h-12 w-full items-center justify-center gap-2 border bg-transparent px-10 font-bold tracking-widest uppercase transition-all sm:w-auto"
-            >
-              {t("HOME.CTA.SECONDARY")}
-              <Icon
-                name="chevron-right"
-                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-            {env.discordUrl && (
-              <a
-                href={env.discordUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-border text-foreground hover:border-foreground flex h-12 w-full items-center justify-center gap-2 border bg-transparent px-10 font-bold tracking-widest uppercase transition-all sm:w-auto"
-              >
-                <Icon name="brand-discord" className="h-3.5 w-3.5" />
-                {t("HOME.CTA.DISCORD")}
-              </a>
-            )}
           </div>
+          <p className="text-muted-foreground text-sm">
+            {t("HOME.CTA.FOOTNOTE")}
+          </p>
         </div>
       </div>
     </section>

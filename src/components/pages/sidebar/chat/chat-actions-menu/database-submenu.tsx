@@ -11,6 +11,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import type { DbExportOptions } from "@/lib/db/client/data/diagnostics/db-export";
 import type {
@@ -26,7 +27,12 @@ import {
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { pickFile } from "@/lib/utils/client";
 import { logger } from "@/lib/utils/logger";
-import { dbTransferAtom } from "@/store/chat-store";
+import { DataWarning } from "./data-warning";
+import {
+  dbTransferAtom,
+  localDataOpenAtom,
+  webDavOpenAtom,
+} from "@/store/chat-store";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
@@ -45,7 +51,15 @@ export async function askImportMode(t: T): Promise<ImportMode | null> {
     cancelLabel: t("COMMON.CANCEL"),
   });
   if (!choice) return null;
-  return choice === "primary" ? "merge" : "replace";
+  if (choice === "primary") return "merge";
+  const replace = await confirm({
+    title: t("COMMON.CONFIRM.IMPORT_DB_TITLE"),
+    description: t("CHAT.MORE.LOCAL_DB_IMPORT_CHOICE"),
+    confirmLabel: t("CHAT.MORE.LOCAL_DB_IMPORT_REPLACE"),
+    cancelLabel: t("COMMON.CANCEL"),
+    destructive: true,
+  });
+  return replace ? "replace" : null;
 }
 
 export function toastImportResult(
@@ -76,9 +90,11 @@ const EXPORT_OPTIONS = [
   ["directFromDisk", "CHAT.MORE.LOCAL_DB_EXPORT_DIRECT"],
 ] as const;
 
-export function DatabaseSubmenu() {
+export function DatabaseSubmenu({ panel = false }: { panel?: boolean }) {
   const t = useTranslations();
   const setTransfer = useSetAtom(dbTransferAtom);
+  const setWebDavOpen = useSetAtom(webDavOpenAtom);
+  const setDataOpen = useSetAtom(localDataOpenAtom);
   const qc = useQueryClient();
   const [reminderDays, setReminderDays] = useState(
     () => readBackupState().intervalDays,
@@ -149,13 +165,111 @@ export function DatabaseSubmenu() {
     location.reload();
   };
 
+  if (panel)
+    return (
+      <div className="space-y-4">
+        <fieldset className="flex flex-wrap gap-3">
+          <legend className="mb-2 font-medium">{t("CHAT.DATA.BACKUP")}</legend>
+          {EXPORT_OPTIONS.slice(0, 3).map(([key, label]) => (
+            <label key={key} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={opts[key]}
+                onChange={(e) => setOpts({ ...opts, [key]: e.target.checked })}
+              />
+              {t(label)}
+            </label>
+          ))}
+        </fieldset>
+        <p className="text-muted-foreground text-xs">
+          {t("CHAT.DATA.LIBRARY_INCLUDED")}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setDataOpen(false);
+              setWebDavOpen(true);
+            }}
+          >
+            <Icon name="refresh-cw" className="size-4" />
+            WebDAV
+          </Button>
+          <Button size="sm" onClick={() => void download(opts)}>
+            <Icon name="download" className="size-4" />
+            {t("CHAT.MORE.LOCAL_DB_DOWNLOAD")}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() =>
+              pickFile(
+                ".sqlite,.sqlite3,.db,application/octet-stream",
+                (file) => void upload(file),
+              )
+            }
+          >
+            {t("CHAT.MORE.LOCAL_DB_UPLOAD")}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setTransfer({ mode: "send", opts })}
+          >
+            {t("CHAT.MORE.LOCAL_DB_SEND")}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setTransfer({ mode: "receive" })}
+          >
+            {t("CHAT.MORE.LOCAL_DB_RECEIVE")}
+          </Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span>{t("CHAT.MORE.BACKUP_REMINDER")}</span>
+          {REMINDER_INTERVALS.map((days) => (
+            <Button
+              key={days}
+              size="sm"
+              variant={days === reminderDays ? "secondary" : "ghost"}
+              onClick={() => {
+                setReminderInterval(days);
+                setReminderDays(days);
+                void qc.invalidateQueries({
+                  queryKey: queryKeys.backupReminder(),
+                });
+              }}
+            >
+              {days === 0
+                ? t("CHAT.MORE.BACKUP_REMINDER_OFF")
+                : t("CHAT.MORE.BACKUP_REMINDER_EVERY", { days })}
+            </Button>
+          ))}
+        </div>
+        <div className="border-destructive/40 border p-3">
+          <Button size="sm" variant="destructive" onClick={() => void wipe()}>
+            <Icon name="triangle-alert" className="size-4" />
+            {t("CHAT.MORE.LOCAL_DB_WIPE")}
+          </Button>
+        </div>
+      </div>
+    );
+
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
         <Icon name="database" className="size-4" />
         {t("CHAT.MORE.LOCAL_DB")}
       </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent>
+      <DropdownMenuSubContent className="max-w-[calc(100vw-2rem)] sm:w-80">
+        <DataWarning />
+        <DropdownMenuItem onClick={() => setWebDavOpen(true)}>
+          <Icon name="refresh-cw" className="size-4" />
+          WebDAV
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         {EXPORT_OPTIONS.map(([key, label]) => (
           <DropdownMenuCheckboxItem
             key={key}

@@ -38,6 +38,15 @@ export function modelMetaText(t: Translator, hit: ResolvedModel) {
     price: formatPriceCompact(priced.fixed_price),
     free: hasFree ? "yes" : "no",
     fixed: priced.is_fixed_price ? "yes" : "no",
+    // What the title quotes: a per-request price, an input rate, or neither
+    // (tiered/grid or no listed input price), so it never prints "$0/M".
+    kind: priced.is_fixed_price
+      ? "fixed"
+      : tiered || model.grid_pricing
+        ? "variable"
+        : priced.input_price > 0
+          ? "tokens"
+          : "variable",
   };
 
   let title = t("MODEL_PAGE.META_TITLE_FREE_ONLY", values);

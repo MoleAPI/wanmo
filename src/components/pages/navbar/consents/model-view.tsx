@@ -119,11 +119,7 @@ export function ModelView(props: {
 
         <div className="mt-4 min-h-svh">
           {!loading && filters.filtered.length === 0 ? (
-            <ModelsEmpty
-              filtered={showReset}
-              count={filters.activeFilterCount}
-              onReset={resetAll}
-            />
+            <ModelsEmpty filtered={showReset} onReset={resetAll} />
           ) : props.view === "table" ? (
             <DataTable
               id={DataTableId.CONSENT_MODELS}

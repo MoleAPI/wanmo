@@ -162,7 +162,14 @@ export const MarkdownText = () => {
   const messageText = useAuiState((s) =>
     s.message.content.map((p) => (p.type === "text" ? p.text : "")).join("\n"),
   );
-  const hidden = splitHiddenBlocks(stripThinkForDisplay(messageText));
+  // An unclosed <thinking> or <!-- hides the rest of a streaming reply; in a
+  // user's own text it is just text, and a pasted prompt lost its whole tail.
+  const fromUser = useAuiState((s) => s.message.role === "user");
+  const displayText = (text: string) =>
+    fromUser ? text : splitHiddenBlocks(stripThinkForDisplay(text)).text;
+  const hidden = fromUser
+    ? { text: messageText, blocks: [] }
+    : splitHiddenBlocks(stripThinkForDisplay(messageText));
   const html = hasAllowedHtml(hidden.text);
   // The media counters are global and bump per resolved image; subscribing
   // every message re-parsed N messages x M images of base64 URIs and froze
@@ -215,7 +222,7 @@ export const MarkdownText = () => {
         className="aui-md"
         components={defaultComponents}
         preprocess={(text) => {
-          let t = splitHiddenBlocks(stripThinkForDisplay(text)).text;
+          let t = displayText(text);
           if (t.includes("{{inlay::")) t = replaceInlayTokens(t);
           if (t.includes("{{img::")) t = replaceImgTokens(t);
           // After the plugin pass on purpose: a display handler returns a string
@@ -469,7 +476,7 @@ const defaultComponents = memoizeMarkdownComponents({
       <code
         className={cn(
           !isCodeBlock &&
-            "aui-md-inline-code border-border/50 bg-muted/50 rounded-md border px-1.5 py-0.5 font-mono text-[0.85em]",
+            "aui-md-inline-code border-border/50 bg-muted/50 rounded-none border px-1.5 py-0.5 font-mono text-[0.85em]",
           className,
         )}
         {...props}
@@ -533,7 +540,7 @@ const defaultComponents = memoizeMarkdownComponents({
         {isAudio ? (
           <audio src={imgSrc} controls className="w-full max-w-md" />
         ) : isVideo ? (
-          <video src={imgSrc} controls className="max-w-full rounded-lg" />
+          <video src={imgSrc} controls className="max-w-full rounded-none" />
         ) : imgSrc ? (
           <SmartImage
             src={imgSrc}
@@ -566,7 +573,7 @@ const defaultComponents = memoizeMarkdownComponents({
             decoding="async"
             data-asset={media.isAsset ? "" : undefined}
             className={cn(
-              "max-w-full rounded-lg",
+              "max-w-full rounded-none",
               // Generated images fill the column so the reserved aspect-ratio box
               // drives height; author assets keep their natural size.
               inlayMediaId ? "h-auto w-full" : "h-auto w-auto",

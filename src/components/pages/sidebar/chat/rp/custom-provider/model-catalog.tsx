@@ -123,7 +123,7 @@ export function ModelCatalog(props: Props) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="bg-muted flex rounded-md p-0.5 text-xs">
+        <div className="bg-muted flex rounded-none p-0.5 text-xs">
           {(["enabled", "all"] as const).map((key) => (
             <button
               key={key}
@@ -213,7 +213,7 @@ export function ModelCatalog(props: Props) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="text-muted-foreground rounded-md border px-3 py-6 text-center text-xs">
+        <p className="text-muted-foreground rounded-none border px-3 py-6 text-center text-xs">
           {rows.length === 0
             ? t("CHAT.CUSTOM_PROVIDER.MODELS_EMPTY")
             : showEnabled && models.length === 0
@@ -223,7 +223,7 @@ export function ModelCatalog(props: Props) {
       ) : (
         <div
           ref={scrollRef}
-          className="overflow-y-auto rounded-md border"
+          className="overflow-y-auto rounded-none border"
           style={{
             height: Math.min(virtualizer.getTotalSize(), MAX_LIST_HEIGHT),
           }}
@@ -362,7 +362,7 @@ function ModelSettings(props: {
           {t("CHAT.CUSTOM_PROVIDER.MODEL_TYPE")}
         </span>
         <select
-          className="border-input bg-background h-7 rounded-md border px-2 text-xs"
+          className="border-input bg-background h-7 rounded-none border px-2 text-xs"
           value={props.form.watch(`${base}.type`) ?? "text"}
           onChange={(e) =>
             props.form.setValue(

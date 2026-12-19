@@ -142,10 +142,11 @@ import { XCircle as i138 } from "@phosphor-icons/react/dist/ssr/XCircle";
 import { WarningCircle as i139 } from "@phosphor-icons/react/dist/ssr/WarningCircle";
 import { FileText as i140 } from "@phosphor-icons/react/dist/ssr/FileText";
 import { Square as i141 } from "@phosphor-icons/react/dist/ssr/Square";
-import { Wrench as i142 } from "@phosphor-icons/react/dist/ssr/Wrench";
-import { List as i143 } from "@phosphor-icons/react/dist/ssr/List";
-import { PlusCircle as i144 } from "@phosphor-icons/react/dist/ssr/PlusCircle";
-import { CreditCard as i145 } from "@phosphor-icons/react/dist/ssr/CreditCard";
+import { Robot as i142 } from "@phosphor-icons/react/dist/ssr/Robot";
+import { Wrench as i143 } from "@phosphor-icons/react/dist/ssr/Wrench";
+import { List as i144 } from "@phosphor-icons/react/dist/ssr/List";
+import { PlusCircle as i145 } from "@phosphor-icons/react/dist/ssr/PlusCircle";
+import { CreditCard as i146 } from "@phosphor-icons/react/dist/ssr/CreditCard";
 
 export const ICONS: Record<string, IconComponent> = {
   "arrow-down": i0,
@@ -290,8 +291,9 @@ export const ICONS: Record<string, IconComponent> = {
   "alert-circle": i139,
   "file-text": i140,
   "square": i141,
-  "wrench": i142,
-  "list": i143,
-  "plus-circle": i144,
-  "credit-card": i145,
+  "bot": i142,
+  "wrench": i143,
+  "list": i144,
+  "plus-circle": i145,
+  "credit-card": i146,
 };

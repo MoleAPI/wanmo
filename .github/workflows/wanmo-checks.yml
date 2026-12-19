@@ -1,0 +1,19 @@
+name: Frontend checks
+on:
+  pull_request:
+    branches: [dev, main]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    name: Wanmo frontend checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: cp .env.public .env
+      - run: bun run prebuild
+      - run: bun x next typegen
+      - run: bun run typecheck
+      - run: bun run test

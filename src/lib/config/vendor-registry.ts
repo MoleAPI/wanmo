@@ -194,10 +194,13 @@ export function getVendorTheme(vendor: string | undefined): VendorTheme {
   return DEFAULT_THEME;
 }
 
-export type IconComponent = ComponentType<{
-  size?: number | string;
-  className?: string;
-}>;
+type IconProps = { size?: number | string; className?: string };
+
+/** A vendor mark. lobehub's default export is the mono mark; brands that ship
+ *  their official colours carry them as `.Color`. */
+export type IconComponent = ComponentType<IconProps> & {
+  Color?: ComponentType<IconProps>;
+};
 
 export type IconLoader = () => Promise<{ default: IconComponent }>;
 

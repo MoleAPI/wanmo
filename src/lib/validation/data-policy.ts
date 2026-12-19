@@ -18,8 +18,22 @@ export type GroupDataPolicy = {
 // A group without any recorded policy is absent from the map.
 export type GroupProviders = Record<string, GroupDataPolicy>;
 
-export type ModelDetailData = PricingCatalogDetail;
+export type GroupClientRestriction = {
+  allowed_clients: string[];
+  require_stream?: boolean;
+};
 
-export type ModelGroupsData = PricingModelGroupsData;
+// A group without client restrictions is absent from the map.
+export type GroupClientRestrictions = Record<string, GroupClientRestriction>;
+
+export type ModelDetailData = PricingCatalogDetail & {
+  usable_group?: Record<string, string>;
+  group_client_restrictions?: GroupClientRestrictions;
+};
+
+export type ModelGroupsData = PricingModelGroupsData & {
+  usable_group?: Record<string, string>;
+  group_client_restrictions?: GroupClientRestrictions;
+};
 
 export type UserGroup = UserGroupInfo;

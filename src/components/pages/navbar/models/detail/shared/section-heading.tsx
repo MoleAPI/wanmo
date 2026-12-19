@@ -1,22 +1,28 @@
-import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
-type Theme = ReturnType<typeof getVendorTheme>;
+const HEADING =
+  "text-foreground flex min-w-0 items-center gap-2 text-lg font-semibold wrap-anywhere";
 
-const HEADING = "font-mono text-[10px] tracking-widest uppercase";
-
-// Shared uppercase mono section label used across every model-detail section.
+// Shared section label used across model-detail sections.
 // `action` renders a right-aligned slot (period tabs); `icon` a leading glyph.
 export function SectionHeading(props: {
-  theme: Theme;
+  as?: "h2" | "h3";
   children: ReactNode;
   className?: string;
   icon?: ReactNode;
   action?: ReactNode;
 }) {
+  const Heading = props.as ?? "h2";
   const heading = (
-    <h2 className={cn(HEADING, props.theme.text)}>{props.children}</h2>
+    <Heading className={HEADING}>
+      {props.icon && (
+        <span className="flex size-4 shrink-0 items-center justify-center">
+          {props.icon}
+        </span>
+      )}
+      {props.children}
+    </Heading>
   );
 
   if (props.action) {
@@ -33,18 +39,14 @@ export function SectionHeading(props: {
     );
   }
 
-  if (props.icon) {
-    return (
-      <div className={cn("flex items-center gap-2", props.className ?? "mb-3")}>
-        {props.icon}
-        {heading}
-      </div>
-    );
-  }
-
   return (
-    <h2 className={cn(HEADING, props.className ?? "mb-3", props.theme.text)}>
+    <Heading className={cn(HEADING, props.className ?? "mb-3")}>
+      {props.icon && (
+        <span className="flex size-4 shrink-0 items-center justify-center">
+          {props.icon}
+        </span>
+      )}
       {props.children}
-    </h2>
+    </Heading>
   );
 }

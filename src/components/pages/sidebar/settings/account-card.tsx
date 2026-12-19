@@ -79,16 +79,26 @@ export function AccountCard() {
   const emailValue = form.watch("email");
 
   function handleSendCode() {
-    if (!emailValue) return;
-    if (turnstileEnabled && !turnstileToken) return;
+    if (
+      !emailValue?.trim() ||
+      sendVerificationMutation.isPending ||
+      countdown > 0
+    )
+      return;
+    if (turnstileEnabled && (!turnstileSiteKey || !turnstileToken)) return;
     sendVerificationMutation.mutate(
-      { query: { email: emailValue, turnstile: turnstileToken } },
+      {
+        query: {
+          email: emailValue.trim(),
+          turnstile: turnstileEnabled ? turnstileToken : undefined,
+        },
+      },
       {
         onSuccess: () => {
           toast.success(t("SETTINGS.ACCOUNT.CODE_SENT", { seconds: 60 }));
           setCountdown(60);
         },
-        onError: () => {
+        onSettled: () => {
           turnstileRef.current?.reset();
           setTurnstileToken(undefined);
         },
@@ -266,10 +276,11 @@ export function AccountCard() {
                       size="sm"
                       className="mt-0.5 shrink-0"
                       disabled={
-                        !emailValue ||
+                        !emailValue?.trim() ||
                         countdown > 0 ||
                         sendVerificationMutation.isPending ||
-                        (turnstileEnabled && !turnstileToken)
+                        (turnstileEnabled &&
+                          (!turnstileSiteKey || !turnstileToken))
                       }
                       onClick={handleSendCode}
                     >
@@ -284,8 +295,16 @@ export function AccountCard() {
                         ref={turnstileRef}
                         siteKey={turnstileSiteKey}
                         onSuccess={setTurnstileToken}
+                        onExpire={() => setTurnstileToken(undefined)}
+                        onError={() => setTurnstileToken(undefined)}
+                        onTimeout={() => setTurnstileToken(undefined)}
                       />
                     </div>
+                  )}
+                  {turnstileEnabled && !turnstileSiteKey && (
+                    <p role="alert" className="text-destructive text-sm">
+                      {t("AUTH.VERIFICATION.UNAVAILABLE")}
+                    </p>
                   )}
                   <div className="flex gap-2">
                     <div className="flex-1">

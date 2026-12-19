@@ -221,6 +221,16 @@ export const triggerImgTaskBody = t.Object({
   prompt: t.String({ maxLength: MAX_TEXT_LEN }),
   model: t.String({ maxLength: MAX_MODEL_LEN }),
   group: t.Optional(t.String({ maxLength: 128 })),
+  image: t.Optional(
+    t.String({
+      pattern: "^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$",
+      maxLength: 5_600_000,
+    }),
+  ),
+  size: t.Optional(
+    t.String({ pattern: "^(1280x720|720x1280|1920x1080|1080x1920)$" }),
+  ),
+  duration: t.Optional(t.Integer({ minimum: 4, maximum: 8, multipleOf: 2 })),
 });
 
 export const titleGenerationBody = t.Object({

@@ -115,6 +115,7 @@ export function useModelGroupPin(
     enableGroups,
     groupEntries: buildGroupEntries(candidates, ratioMap),
     groupProviders: query.data?.group_providers ?? {},
+    usableGroup: query.data?.usable_group ?? {},
   };
 }
 

@@ -15,10 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { blendedPrice, pickBestDeal } from "@/lib/ai/chat/best-deal";
-import {
-  bestDiscountPercent,
-  formatPriceCompact,
-} from "@/lib/utils/format/number";
+import { formatPriceCompact } from "@/lib/utils/format/number";
 import { bestDealAtom } from "@/store/chat-store";
 import { useAtom } from "jotai";
 import { useTranslations } from "next-intl";
@@ -66,16 +63,15 @@ export function BestDealDialog(props: {
             {t("CHAT.BEST_DEAL.POOL")}
           </span>
           {pool.length === 0 && (
-            <p className="text-muted-foreground rounded-md border border-dashed p-3 text-xs">
+            <p className="text-muted-foreground rounded-none border border-dashed p-3 text-xs">
               {t("CHAT.BEST_DEAL.POOL_EMPTY")}
             </p>
           )}
           {pool.map((m) => {
-            const discount = bestDiscountPercent(m);
             return (
               <div
                 key={m.model_name}
-                className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs"
+                className="flex items-center gap-2 rounded-none border px-2 py-1.5 text-xs"
               >
                 <VendorIcon vendor={m.vendor} size={14} />
                 <span className="min-w-0 flex-1">
@@ -89,7 +85,6 @@ export function BestDealDialog(props: {
                           input: formatPriceCompact(m.input_price),
                           output: formatPriceCompact(m.output_price),
                         })}
-                    {discount > 0 && ` (-${discount}%)`}
                   </span>
                 </span>
                 {pick?.model_name === m.model_name && (

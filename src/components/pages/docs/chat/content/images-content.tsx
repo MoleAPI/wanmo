@@ -1,7 +1,7 @@
 import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
 import { docKey } from "../../doc-template";
-import { DocKbd, DocSection } from "@/components/pages/docs/doc-parts";
+import { DocSection } from "@/components/pages/docs/doc-parts";
 
 const P = "DOCS_CHAT.IMAGES";
 
@@ -11,32 +11,21 @@ export async function ImagesContent() {
 
   return (
     <>
-      <DocSection id="enable" title={k("H_ENABLE")}>
-        <p>{k("P_ENABLE_1")}</p>
-      </DocSection>
-      <DocSection id="flow" title={k("H_FLOW")}>
-        <p>{k("P_FLOW_1")}</p>
-        <p>{k("P_FLOW_2")}</p>
-      </DocSection>
-      <DocSection id="models" title={k("H_MODELS")}>
-        <p>{k("P_MODELS_1")}</p>
+      <DocSection id="workspace" title={k("H_WORKSPACE")}>
+        <p>{k("P_WORKSPACE")}</p>
       </DocSection>
       <DocSection id="refs" title={k("H_REFS")}>
-        <p>{k("P_REFS_1")}</p>
-        <p>{k("P_REFS_2")}</p>
+        <p>{k("P_REFERENCES")}</p>
       </DocSection>
-      <DocSection id="styles" title={k("H_STYLES")}>
-        <p>{k("P_STYLES_1")}</p>
+      <DocSection id="size" title={k("H_SIZE")}>
+        <p>{k("P_SIZE")}</p>
       </DocSection>
-      <DocSection id="preview" title={k("H_PREVIEW")}>
-        <p>{k("P_PREVIEW_1")}</p>
-        <p>{k("P_PREVIEW_2")}</p>
+      <DocSection id="optimize" title={k("H_OPTIMIZE")}>
+        <p>{k("P_OPTIMIZE")}</p>
       </DocSection>
-      <DocSection id="inlays" title={k("H_INLAYS")}>
-        <p>
-          {k("P_INLAYS_1")} <DocKbd>{"{{inlay::<id>}}"}</DocKbd>{" "}
-          {k("P_INLAYS_2")}
-        </p>
+      <DocSection id="results" title={k("H_RESULTS")}>
+        <p>{k("P_RESULTS")}</p>
+        <p>{k("P_COST")}</p>
       </DocSection>
     </>
   );

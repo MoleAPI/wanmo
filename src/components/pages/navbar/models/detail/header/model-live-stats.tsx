@@ -1,5 +1,4 @@
 import { APP_VALUES } from "@/lib/config/constants";
-import { getVendorTheme } from "@/lib/config/vendor-registry";
 import { formatLatency, formatTps } from "@/lib/utils/format/number";
 import { getWeeklyModelStats } from "@/server/models/perf-metrics/perf-metrics.service";
 import { getTranslations } from "next-intl/server";
@@ -16,7 +15,6 @@ const MIN_SHOWN_SUCCESS = 90;
 export async function ModelLiveStats(props: {
   modelName: string;
   providers: number;
-  theme: ReturnType<typeof getVendorTheme>;
 }) {
   if (props.modelName.endsWith(":free")) return null;
   const stats = await getWeeklyModelStats(props.modelName);
@@ -34,10 +32,8 @@ export async function ModelLiveStats(props: {
   };
 
   return (
-    <section className="mt-12">
-      <SectionHeading theme={props.theme}>
-        {t("MODEL_PAGE.LIVE_TITLE", APP_VALUES)}
-      </SectionHeading>
+    <section>
+      <SectionHeading>{t("MODEL_PAGE.LIVE_TITLE", APP_VALUES)}</SectionHeading>
       <p className="text-muted-foreground mb-3 text-sm">
         {showSuccess
           ? t("MODEL_PAGE.LIVE_SUMMARY", values)

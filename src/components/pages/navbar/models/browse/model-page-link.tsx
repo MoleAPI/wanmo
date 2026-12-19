@@ -14,6 +14,7 @@ export function ModelPageLink(props: {
 }) {
   return (
     <Link
+      data-tour="models-card-action"
       href={modelHref(props.model.model_name, props.model.vendor)}
       prefetch={false}
       className={props.className}

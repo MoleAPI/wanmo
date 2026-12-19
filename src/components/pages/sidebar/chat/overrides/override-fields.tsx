@@ -126,7 +126,7 @@ export function OverridesGenerationFields(props: {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2">
         <MyFormKeyedSelect
           control={props.control}
           name="reasoningEffort"
@@ -199,7 +199,7 @@ export function OverridesGenerationFields(props: {
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border p-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-none border p-3">
         <SwitchField
           control={props.control}
           name="streamingEnabled"

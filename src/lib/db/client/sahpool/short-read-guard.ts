@@ -4,7 +4,7 @@
 // library fix as a browser bug (sqlite.org/bugs/forumpost/7418667df7), so the
 // read itself fails here and xRead reports it as an I/O error.
 // Self-contained: test/sahpool loads this file as-is in its worker.
-const INSTALLED = Symbol.for("unorouter.shortReadGuard");
+const INSTALLED = Symbol.for("wanmo.shortReadGuard");
 
 export function installShortReadGuard(): void {
   if (typeof FileSystemSyncAccessHandle === "undefined") return;

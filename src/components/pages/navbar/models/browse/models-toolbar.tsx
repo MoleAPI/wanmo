@@ -1,10 +1,12 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { useModelsFilter } from "@/hooks/ui/use-models-hook";
+import { Link } from "@/i18n/navigation";
+import { showFreeSurfaces } from "@/lib/api/pricing";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { SortFilter } from "../filters/sort-filter";
 import { ViewModeToggle } from "../filters/view-mode-toggle";
@@ -36,10 +38,11 @@ export function SearchInput(props: {
         className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
       />
       <Input
+        aria-label={props.placeholder}
         placeholder={props.placeholder}
         value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
-        className="pl-10"
+        className="h-10 rounded-md pl-10 text-base sm:h-9 sm:text-sm"
       />
     </div>
   );
@@ -55,16 +58,71 @@ export function ResetFiltersButton(props: {
       variant="default"
       size="sm"
       onClick={props.onReset}
-      className="h-9 px-2 lg:px-3"
+      className="h-9 rounded-md px-2 lg:px-3"
     >
       <Icon name="filter-x" className="h-4 w-4 lg:mr-1.5" />
       <span className="hidden lg:inline">{t("MODELS.FILTER.RESET")}</span>
       {props.activeFilterCount > 0 && (
-        <span className="bg-background/25 ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-semibold">
+        <span className="bg-background/25 ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-sm px-1 text-xs leading-none font-semibold">
           {props.activeFilterCount}
         </span>
       )}
     </Button>
+  );
+}
+
+export function ModelsQuickFilterBar() {
+  const t = useTranslations();
+  const m = useModelsFilter();
+  // One public price per model: no lane switcher. Each chip renders only when
+  // it can match something, so an empty catalog slice never gets a button.
+  const showFree = showFreeSurfaces(m.freeCount);
+  const showDiscounted = m.discountedCount > 0;
+  if (!showFree && !showDiscounted) return null;
+
+  return (
+    <div className="mt-2.5 flex items-center gap-2 overflow-x-auto pb-1 font-mono text-xs">
+      {showFree && (
+        <button
+          type="button"
+          onClick={() => m.setFreeOnly(!m.freeOnly)}
+          aria-pressed={m.freeOnly}
+          className={cn(
+            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors",
+            m.freeOnly
+              ? "border-(--mx-accent) bg-(--wm-free-bg) font-semibold text-(--wm-free-text)"
+              : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
+          )}
+        >
+          <Icon name="gift" className="h-3.5 w-3.5 shrink-0" />
+          <span>{t("MODELS.FILTER.FREE_ONLY")}</span>
+          <span className="text-xs tabular-nums opacity-80">
+            ({m.freeCount})
+          </span>
+        </button>
+      )}
+
+      {/* Verified provider_official discounts only. */}
+      {showDiscounted && (
+        <button
+          type="button"
+          onClick={() => m.setDiscountedOnly(!m.discountedOnly)}
+          aria-pressed={m.discountedOnly}
+          className={cn(
+            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors",
+            m.discountedOnly
+              ? "border-(--mx-accent) bg-(--wm-discount-bg) font-semibold text-(--wm-discount-text)"
+              : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
+          )}
+        >
+          <Icon name="zap" className="h-3.5 w-3.5 shrink-0" />
+          <span>{t("MODELS.FILTER.DISCOUNT_CHIP")}</span>
+          <span className="text-xs tabular-nums opacity-80">
+            ({m.discountedCount})
+          </span>
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -75,12 +133,15 @@ export function ModelsToolbar(props: {
 }) {
   const t = useTranslations();
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-2">
-      <h1 className="mr-2 basis-full text-lg font-semibold tracking-tight @5xl:basis-auto">
-        {t("MODELS.TITLE")}
+    <div className="mb-3 flex flex-wrap items-center gap-2">
+      {/* v2.6 item 2: one short title on the controls' row (the row wraps
+          only when a long locale cannot fit beside them), and one
+          screen-reader sentence that says what the meta description says. */}
+      <h1 className="mr-2 shrink-0 text-lg font-semibold tracking-tight whitespace-nowrap sm:text-xl">
+        {t("MODELS.MARKET.H1")}
       </h1>
-      <p className="text-muted-foreground sr-only">{t("MODELS.SUBTITLE")}</p>
-      <div className="ml-auto flex flex-1 items-center justify-end gap-2">
+      <p className="sr-only">{t("MODELS.MARKET.SR_SUMMARY")}</p>
+      <div className="ml-auto flex min-w-fit flex-1 items-center justify-end gap-2">
         {props.showReset && (
           <ResetFiltersButton
             activeFilterCount={props.activeFilterCount}
@@ -93,7 +154,7 @@ export function ModelsToolbar(props: {
           size="sm"
           nativeButton={false}
           render={<Link href="/compare" />}
-          className="h-9 px-2 lg:px-3"
+          className="h-9 rounded-md px-2 lg:px-3"
           aria-label={t("MODELS.COMPARE.BADGE")}
         >
           <Icon name="chart-column" className="h-4 w-4 lg:mr-1.5" />

@@ -150,7 +150,7 @@ export const imageSubmitBody = t.Object({
   negativePrompt: t.Optional(t.String({ maxLength: 4000 })),
   params: t.Optional(imageParams),
   loras: t.Optional(t.Array(imageLoraEntry, { maxItems: 12 })),
-  references: t.Optional(t.Array(imageReferenceEntry, { maxItems: 6 })),
+  references: t.Optional(t.Array(imageReferenceEntry, { maxItems: 10 })),
   extraParams: t.Optional(submitExtraParams),
   visibility: t.Optional(imageVisibility),
   sessionId: t.Optional(t.String({ maxLength: 64 })),
@@ -208,7 +208,7 @@ export const imageLorasChecker = TypeCompiler.Compile(
   t.Array(imageLoraEntry, { maxItems: 12 }),
 );
 export const imageReferencesChecker = TypeCompiler.Compile(
-  t.Array(imageReferenceEntry, { maxItems: 6 }),
+  t.Array(imageReferenceEntry, { maxItems: 10 }),
 );
 
 export type GeneratedImage = {

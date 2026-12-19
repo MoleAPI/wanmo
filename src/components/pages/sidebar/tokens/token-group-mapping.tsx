@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { discountLimitAnalyticsBand, trackEvent } from "@/lib/analytics";
 import {
   Command,
   CommandEmpty,
@@ -16,14 +17,38 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
-import { groupDisplayLabel } from "@/lib/api/pricing";
+import {
+  formatClientRestrictionLabels,
+  groupDisplayLabel,
+} from "@/lib/api/pricing";
+import {
+  bandFromSlider,
+  bandMatchStatus,
+  bandNeedsPremiumTrack,
+  clampToListPrice,
+  discountReadout,
+  DISCOUNT_PREMIUM_MAX,
+  DISCOUNT_STEP,
+  DISCOUNT_TRACK_MAX,
+  DISCOUNT_TRACK_MIN,
+  hasDiscountLimit,
+  lanesInBand,
+  toggleDiscountLimit,
+  toggleRangeMode,
+  type RatioBand,
+} from "@/lib/api/discount-rate";
 import { cn } from "@/lib/utils";
 import type { PricingVendorModel } from "@/openapi";
-import type { GroupDataPolicy, UserGroup } from "@/lib/validation/data-policy";
+import type {
+  GroupClientRestrictions,
+  GroupDataPolicy,
+  UserGroup,
+} from "@/lib/validation/data-policy";
+import { GroupClientRestrictionBadge } from "@/components/elements/model/group-client-restriction";
 import { GroupDataPolicyBadges } from "@/components/elements/model/group-data-policy";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, MinusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Control } from "react-hook-form";
 import type { TokenFormSchema, TokenPinEntry } from "@/lib/validation/token";
 import { Slider } from "@/components/ui/slider";
@@ -35,55 +60,6 @@ const MODEL_ROW_PX = 33;
 const LIST_VIEWPORT_PX = 288;
 
 export type GroupMapping = Record<string, TokenPinEntry>;
-
-/**
- * Slider geometry. The interesting choices are all cheap: of the live non-zero
- * lanes 66% sit under 1x and the median is 0.70x, so a linear 0-4 track would
- * squeeze every real decision into its left quarter. The first 150 steps cover
- * 0-1x and the last 50 cover 1-4x, which keeps the 0.02x-0.04x lanes on
- * distinct steps. The stored value is always the RATIO, never the position, so
- * this curve can be retuned later without rewriting anyone's saved band.
- */
-const BAND_STEPS = 200;
-const BAND_KNEE_POS = 150;
-const BAND_MAX = 4;
-
-function bandPosToRatio(pos: number): number {
-  if (pos <= BAND_KNEE_POS) return pos / BAND_KNEE_POS;
-  return (
-    1 + ((pos - BAND_KNEE_POS) / (BAND_STEPS - BAND_KNEE_POS)) * (BAND_MAX - 1)
-  );
-}
-
-function bandRatioToPos(ratio: number): number {
-  if (ratio <= 1) return Math.round(ratio * BAND_KNEE_POS);
-  return Math.round(
-    BAND_KNEE_POS +
-      ((ratio - 1) / (BAND_MAX - 1)) * (BAND_STEPS - BAND_KNEE_POS),
-  );
-}
-
-// A slider step lands on values like 0.2266666. Rounding here rather than at the
-// input keeps the two in step, so a typed ratio is stored and shown exactly.
-function roundBand(ratio: number): number {
-  return Number(ratio.toFixed(3));
-}
-
-/** Groups the band currently catches, cheapest first. */
-function groupsInBand(
-  options: GroupOption[],
-  min: number | undefined,
-  max: number | undefined,
-): GroupOption[] {
-  if (min === undefined && max === undefined) return [];
-  return options.filter(
-    (o) =>
-      o.ratio != null &&
-      o.online &&
-      (min === undefined || o.ratio >= min) &&
-      (max === undefined || o.ratio <= max),
-  );
-}
 
 const EMPTY_ENTRY: TokenPinEntry = { groups: [] };
 
@@ -106,12 +82,32 @@ export function normalizeGroupMapping(raw: unknown): GroupMapping {
     const groups = Array.isArray(entry.groups)
       ? entry.groups.filter((g): g is string => typeof g === "string")
       : [];
+    const exclude = Array.isArray(entry.exclude)
+      ? [
+          ...new Set(
+            entry.exclude.filter((g): g is string => typeof g === "string"),
+          ),
+        ]
+      : [];
+    const min =
+      typeof entry.min === "number"
+        ? entry.min
+        : typeof entry.min_ratio === "number"
+          ? entry.min_ratio
+          : undefined;
+    const max =
+      typeof entry.max === "number"
+        ? entry.max
+        : typeof entry.max_ratio === "number"
+          ? entry.max_ratio
+          : undefined;
     out[model] = {
       groups,
-      min: typeof entry.min === "number" ? entry.min : undefined,
-      max: typeof entry.max === "number" ? entry.max : undefined,
+      min,
+      max,
       auto: entry.auto === true ? true : undefined,
       order: entry.order === "custom" ? "custom" : undefined,
+      exclude: exclude.length > 0 ? exclude : undefined,
     };
   }
   return out;
@@ -121,12 +117,23 @@ function entryOf(mapping: GroupMapping, model: string): TokenPinEntry {
   return mapping[model] ?? EMPTY_ENTRY;
 }
 
+function blockedOf(entry: TokenPinEntry): string[] {
+  return entry.exclude ?? [];
+}
+
+// undefined rather than [] so an entry that blocks nothing serializes without the key.
+function withoutGroup(groups: string[], group: string): string[] | undefined {
+  const next = groups.filter((g) => g !== group);
+  return next.length > 0 ? next : undefined;
+}
+
 function entryIsEmpty(entry: TokenPinEntry): boolean {
   return (
     entry.groups.length === 0 &&
     entry.min === undefined &&
     entry.max === undefined &&
-    !entry.auto
+    !entry.auto &&
+    blockedOf(entry).length === 0
   );
 }
 
@@ -149,6 +156,7 @@ type TokenGroupMappingProps = {
    * group's ratio. A row's rate is this scaled by its ratio over the cheapest.
    */
   prices: Map<string, { input: number; output: number }>;
+  clientRestrictions?: GroupClientRestrictions;
 };
 
 type GroupOption = {
@@ -188,9 +196,14 @@ function sortOptions(list: GroupOption[]) {
   );
 }
 
-function buildModelGroupOptions(
+/**
+ * Indexes the catalogue's groups by model once per groups/models load.
+ * Splitting this from ghost pins keeps slider drags O(1) instead of
+ * re-parsing 1,000+ groups on every pointer move.
+ */
+export function buildBaseModelGroupOptions(
   groups: Record<string, UserGroup>,
-  mapping: GroupMapping = {},
+  models: readonly Pick<PricingVendorModel, "model_name">[],
 ): Map<string, GroupOption[]> {
   const byModel = new Map<string, GroupOption[]>();
   for (const [group, info] of Object.entries(groups)) {
@@ -210,11 +223,30 @@ function buildModelGroupOptions(
     if (list) list.push(option);
     else byModel.set(key, [option]);
   }
-  // Re-add anything the key still pins that the catalogue no longer lists.
+  mergeHiddenPreviewLanes(
+    byModel,
+    new Set(models.map((m) => modelKey(m.model_name))),
+  );
+  for (const list of byModel.values()) sortOptions(list);
+  return byModel;
+}
+
+/**
+ * Overlay pinned groups that no longer exist in the live catalogue.
+ * Returns the base map directly when no ghost pins exist.
+ */
+export function withGhostModelGroupOptions(
+  base: Map<string, GroupOption[]>,
+  mapping: GroupMapping,
+): Map<string, GroupOption[]> {
+  let next: Map<string, GroupOption[]> | null = null;
   for (const [model, entry] of Object.entries(mapping)) {
-    const list = byModel.get(modelKey(model));
+    const blocked = blockedOf(entry);
+    if (entry.groups.length === 0 && blocked.length === 0) continue;
+    const key = modelKey(model);
+    const list = base.get(key);
     const known = new Set((list ?? []).map((o) => o.group));
-    const ghosts = entry.groups
+    const ghosts = [...new Set([...entry.groups, ...blocked])]
       .filter((group) => !known.has(group))
       .map((group) => ({
         group,
@@ -224,11 +256,29 @@ function buildModelGroupOptions(
         missing: true,
       }));
     if (ghosts.length === 0) continue;
-    if (list) list.push(...ghosts);
-    else byModel.set(modelKey(model), ghosts);
+    if (!next) next = new Map(base);
+    const merged = list ? [...list, ...ghosts] : ghosts;
+    sortOptions(merged);
+    next.set(key, merged);
   }
-  for (const list of byModel.values()) sortOptions(list);
-  return byModel;
+  return next ?? base;
+}
+
+/** Deduplicated union count of pinned groups and online lanes inside the band, excluding blocked lanes. */
+export function effectiveLaneCount(
+  options: readonly GroupOption[],
+  entry: TokenPinEntry,
+): number {
+  const blocked = new Set(blockedOf(entry));
+  const matched = new Set<string>(
+    entry.groups.filter((g) => !blocked.has(g)),
+  );
+  const unblocked =
+    blocked.size > 0
+      ? options.filter((o) => !blocked.has(o.group))
+      : options;
+  for (const lane of lanesInBand(unblocked, entry)) matched.add(lane.group);
+  return matched.size;
 }
 
 /**
@@ -302,45 +352,6 @@ function cheapestOptionRatio(options: GroupOption[]): number | null {
   return online ?? any;
 }
 
-// Typing a ratio is the only way to reach a value between two slider steps,
-// and the low end is where the steps are coarsest relative to the prices.
-function BandNumber(props: {
-  value: number | undefined;
-  placeholder: string;
-  ariaLabel: string;
-  onCommit: (next: number | undefined) => void;
-}) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const shown = draft ?? (props.value === undefined ? "" : String(props.value));
-
-  const commit = () => {
-    if (draft === null) return;
-    setDraft(null);
-    const trimmed = draft.trim();
-    if (trimmed === "") return props.onCommit(undefined);
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed) || parsed < 0) return;
-    props.onCommit(Math.min(parsed, BAND_MAX));
-  };
-
-  return (
-    <input
-      type="text"
-      inputMode="decimal"
-      value={shown}
-      placeholder={props.placeholder}
-      aria-label={props.ariaLabel}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") e.currentTarget.blur();
-        if (e.key === "Escape") setDraft(null);
-      }}
-      className="focus-visible:ring-ring/50 h-6 w-14 rounded bg-transparent px-1 text-center font-mono text-[11px] outline-none focus-visible:ring-2"
-    />
-  );
-}
-
 function CheckBox(props: { checked: boolean }) {
   return (
     <div
@@ -361,59 +372,124 @@ function ModelGroupPanel(props: {
   vendor?: string;
   price?: { input: number; output: number };
   options: GroupOption[];
+  usableGroup: Record<string, string>;
+  clientRestrictions?: GroupClientRestrictions;
   entry: TokenPinEntry;
   onChange: (entry: TokenPinEntry) => void;
   onBack: () => void;
 }) {
   const t = useTranslations();
   const [search, setSearch] = useState("");
+  const siblingGroups = useMemo(
+    () => props.options.map((o) => o.group),
+    [props.options],
+  );
   // Unfiltered: searching must not change what a lane costs.
-  const cheapestRatio = cheapestOptionRatio(props.options);
+  const cheapestRatio = useMemo(
+    () => cheapestOptionRatio(props.options),
+    [props.options],
+  );
   const query = search.trim().toLowerCase();
-  const options = query
-    ? props.options.filter(
-        (o) =>
-          o.provider.toLowerCase().includes(query) ||
-          o.group.toLowerCase().includes(query),
-      )
-    : props.options;
+  const options = useMemo(
+    () =>
+      query
+        ? props.options.filter(
+            (o) =>
+              o.provider.toLowerCase().includes(query) ||
+              o.group.toLowerCase().includes(query) ||
+              groupDisplayLabel(o.group, props.model, {
+                usableGroup: props.usableGroup,
+                siblingGroups,
+              })
+                .toLowerCase()
+                .includes(query) ||
+              formatClientRestrictionLabels(
+                props.clientRestrictions?.[o.group]?.allowed_clients,
+              )
+                .join(" ")
+                .toLowerCase()
+                .includes(query),
+          )
+        : props.options,
+    [
+      props.options,
+      query,
+      props.model,
+      props.usableGroup,
+      props.clientRestrictions,
+      siblingGroups,
+    ],
+  );
   const selected = props.entry.groups;
+  const selectedSet = useMemo(() => new Set(selected), [selected]);
+  const blocked = blockedOf(props.entry);
+  const blockedSet = useMemo(() => new Set(blocked), [blocked]);
+  const unblockedOptions = useMemo(
+    () =>
+      blockedSet.size > 0
+        ? props.options.filter((o) => !blockedSet.has(o.group))
+        : props.options,
+    [props.options, blockedSet],
+  );
   // Purely the stored flag. Deriving it from "nothing is configured" made the
   // toggle impossible to switch off: turning it off cleared the flag, the
   // derivation saw an empty entry and turned it straight back on.
   const isAuto = props.entry.auto === true;
-  const hasBand =
-    props.entry.min !== undefined || props.entry.max !== undefined;
-  const bandLow = props.entry.min ?? 0;
-  const bandHigh = props.entry.max ?? BAND_MAX;
+  const band: RatioBand = { min: props.entry.min, max: props.entry.max };
+  const hasBand = hasDiscountLimit(band);
+  const inBandSet = useMemo(
+    () =>
+      hasBand
+        ? new Set(
+            lanesInBand(unblockedOptions, {
+              min: props.entry.min,
+              max: props.entry.max,
+            }).map((o) => o.group),
+          )
+        : null,
+    [hasBand, unblockedOptions, props.entry.min, props.entry.max],
+  );
+  const pinnable = useMemo(
+    () => options.filter((o) => !blockedSet.has(o.group)),
+    [options, blockedSet],
+  );
   const allShownSelected =
-    options.length > 0 && options.every((o) => selected.includes(o.group));
+    pinnable.length > 0 && pinnable.every((o) => selectedSet.has(o.group));
 
+  // Pinning and blocking exclude each other, so each action clears the other.
   function toggleGroup(group: string) {
     const next = selected.includes(group)
       ? selected.filter((g) => g !== group)
       : [...selected, group];
-    props.onChange({ ...props.entry, groups: next, auto: undefined });
-  }
-
-  function setBand(low: number, high: number) {
-    // Typing a bigger number into the left box reads as intent, not as an empty
-    // band: order the pair rather than storing min above max, which matches nothing.
-    const lo = Math.min(low, high);
-    const hi = Math.max(low, high);
-    // The top thumb means "and above", so it stores no upper bound at all: a
-    // provider that later prices above the ceiling must not be silently
-    // excluded by a slider someone parked at the top.
     props.onChange({
       ...props.entry,
-      min: lo <= 0 ? undefined : lo,
-      max: hi >= BAND_MAX ? undefined : hi,
+      groups: next,
+      exclude: withoutGroup(blocked, group),
+      auto: undefined,
+    });
+  }
+
+  function toggleBlocked(group: string) {
+    props.onChange({
+      ...props.entry,
+      groups: selected.filter((g) => g !== group),
+      exclude: blockedSet.has(group)
+        ? withoutGroup(blocked, group)
+        : [...blocked, group],
+    });
+  }
+
+  function setBand(next: RatioBand) {
+    props.onChange({
+      ...props.entry,
+      min: next.min,
+      max: next.max,
       auto: undefined,
     });
   }
 
   return (
-    <div>
+    <div className="w-full min-w-0">
       <button
         type="button"
         onClick={props.onBack}
@@ -439,69 +515,12 @@ function ModelGroupPanel(props: {
           }
         />
       </div>
-      <div className={cn("border-b px-3 py-2", isAuto && "opacity-50")}>
-        {/* The two ends are one field: the boxes ARE the readout, so a drag and a
-              typed ratio land in the same place instead of being shown twice. */}
-        <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium">
-            {t("TOKEN.FORM.BAND_LABEL")}
-          </span>
-          <div className="border-input bg-background flex items-center rounded border">
-            <BandNumber
-              value={props.entry.min}
-              placeholder="0"
-              ariaLabel={t("TOKEN.FORM.BAND_MIN")}
-              onCommit={(next) =>
-                setBand(next ?? 0, props.entry.max ?? BAND_MAX)
-              }
-            />
-            <span className="text-muted-foreground px-0.5 text-[11px]">-</span>
-            <BandNumber
-              value={props.entry.max}
-              placeholder={`${BAND_MAX}+`}
-              ariaLabel={t("TOKEN.FORM.BAND_MAX")}
-              onCommit={(next) =>
-                setBand(props.entry.min ?? 0, next ?? BAND_MAX)
-              }
-            />
-          </div>
-        </div>
-        <Slider
-          min={0}
-          max={BAND_STEPS}
-          step={1}
-          value={[bandRatioToPos(bandLow), bandRatioToPos(bandHigh)]}
-          aria-label={t("TOKEN.FORM.BAND_LABEL")}
-          onValueChange={(value) => {
-            if (!Array.isArray(value)) return;
-            const [low, high] = value;
-            setBand(
-              roundBand(bandPosToRatio(low)),
-              roundBand(bandPosToRatio(high)),
-            );
-          }}
-        />
-        <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-muted-foreground text-[10px]">
-            {hasBand ? "" : t("TOKEN.FORM.BAND_HINT")}
-          </span>
-          {hasBand && (
-            <button
-              type="button"
-              className="text-muted-foreground hover:text-foreground text-[10px] underline"
-              onClick={() =>
-                props.onChange({
-                  ...props.entry,
-                  min: undefined,
-                  max: undefined,
-                })
-              }
-            >
-              {t("TOKEN.FORM.BAND_CLEAR")}
-            </button>
-          )}
-        </div>
-      </div>
+      <DiscountRateLimit
+        band={band}
+        options={unblockedOptions}
+        disabled={isAuto}
+        onChange={setBand}
+      />
       <Command shouldFilter={false}>
         {props.options.length > GROUP_SEARCH_THRESHOLD && (
           <div className="flex items-center border-b pl-3">
@@ -521,7 +540,7 @@ function ModelGroupPanel(props: {
                   : "TOKEN.FORM.GROUP_SELECT_ALL",
               )}
               onClick={() => {
-                const shown = options.map((o) => o.group);
+                const shown = pinnable.map((o) => o.group);
                 const next = allShownSelected
                   ? selected.filter((g) => !shown.includes(g))
                   : [...new Set([...selected, ...shown])];
@@ -544,10 +563,46 @@ function ModelGroupPanel(props: {
             />
           </div>
         )}
-        <CommandList className={cn("max-h-60", isAuto && "opacity-50")}>
+        <div className="flex flex-wrap items-center gap-1 border-b px-3 py-1.5 text-[11px]">
+          {blocked.length > 0 ? (
+            <span className="text-destructive font-medium">
+              {t("TOKEN.FORM.GROUP_BLOCKED_COUNT", { count: blocked.length })}
+            </span>
+          ) : (
+            <span className="text-muted-foreground text-[10px]">
+              {t("TOKEN.FORM.GROUP_BLOCKED_HINT")}
+            </span>
+          )}
+          {blocked.map((group) => {
+            const label = groupDisplayLabel(group, props.model, {
+              usableGroup: props.usableGroup,
+              siblingGroups,
+            });
+            return (
+              <button
+                key={group}
+                type="button"
+                title={t("TOKEN.FORM.GROUP_UNBLOCK")}
+                aria-label={`${t("TOKEN.FORM.GROUP_UNBLOCK")} ${label}`}
+                onClick={() => toggleBlocked(group)}
+                className="border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 flex max-w-full items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[10px]"
+              >
+                <span className="truncate">{label}</span>
+                <Icon name="x" className="size-2.5 shrink-0" />
+              </button>
+            );
+          })}
+        </div>
+        <CommandList className="max-h-60">
           <CommandEmpty>{t("TOKEN.FORM.GROUP_EMPTY")}</CommandEmpty>
+          {selected.length < 2 && options.length > 1 && (
+            <p className="text-muted-foreground px-3 pt-2 text-[10px]">
+              {t("TOKEN.FORM.GROUP_PICK_HINT")}
+            </p>
+          )}
           <CommandGroup>
             {options.map((option) => {
+              const isBlocked = blockedSet.has(option.group);
               const offline = option.online
                 ? null
                 : t(
@@ -560,52 +615,107 @@ function ModelGroupPanel(props: {
                 option.ratio,
                 cheapestRatio,
               );
+              const isPinned = selectedSet.has(option.group);
+              const inBand = inBandSet ? inBandSet.has(option.group) : false;
+              const excludedByBand = hasBand && !isPinned && !inBand;
+              const label = groupDisplayLabel(option.group, props.model, {
+                usableGroup: props.usableGroup,
+                siblingGroups,
+              });
               return (
                 <CommandItem
                   key={option.group}
                   value={option.group}
                   onSelect={() => toggleGroup(option.group)}
                   className={cn(
-                    "[&>svg]:hidden",
-                    !option.online && "opacity-50",
+                    "min-w-0 [&>svg]:hidden",
+                    isBlocked && "bg-destructive/5",
+                    inBand && !isAuto && !isBlocked && "bg-(--mx-soft)/40",
                   )}
                 >
-                  <CheckBox checked={selected.includes(option.group)} />
-                  {/* Same taxonomy as the chat model drawer's UptimeDot:
-                      destructive = nothing behind it is serving right now. */}
                   <span
                     className={cn(
-                      "mr-1.5 h-2 w-2 shrink-0 rounded-full",
-                      option.online ? "bg-success" : "bg-destructive",
+                      "flex min-w-0 flex-1 items-center",
+                      (!option.online ||
+                        excludedByBand ||
+                        isAuto ||
+                        isBlocked) &&
+                        "opacity-50",
                     )}
-                    title={offline ?? undefined}
-                  />
-                  {/* Badges sit under the name: beside it they ate the width
-                      on phones and cut every name to its first two letters. */}
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  >
+                    <CheckBox checked={isPinned} />
+                    {/* Same taxonomy as the chat model drawer's UptimeDot:
+                        destructive = nothing behind it is serving right now. */}
                     <span
-                      className="font-mono text-xs break-all"
-                      title={
-                        offline ? `${option.group} - ${offline}` : option.group
-                      }
-                    >
-                      {groupDisplayLabel(
-                        option.group,
-                        props.model.replace(/:/g, "-"),
+                      className={cn(
+                        "mr-1.5 h-2 w-2 shrink-0 rounded-full",
+                        option.online ? "bg-success" : "bg-destructive",
+                      )}
+                      title={offline ?? undefined}
+                    />
+                    {/* Badges sit under the name: beside it they ate the width
+                        on phones and cut every name to its first two letters. */}
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span
+                        className={cn(
+                          "font-mono text-xs break-all",
+                          isBlocked && "line-through",
+                        )}
+                        title={offline ?? undefined}
+                      >
+                        {label}
+                      </span>
+                      {!option.missing && (
+                        <span className="flex flex-wrap items-center gap-1">
+                          <GroupDataPolicyBadges policy={option.policy} />
+                          <GroupClientRestrictionBadge
+                            restriction={
+                              props.clientRestrictions?.[option.group]
+                            }
+                          />
+                        </span>
                       )}
                     </span>
-                    {!option.missing && (
-                      <GroupDataPolicyBadges policy={option.policy} />
-                    )}
-                  </span>
-                  <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight">
-                    <span className="block">
-                      {option.missing
-                        ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
-                        : ratioLabel(option.ratio)}
+                    <span className="text-muted-foreground ml-auto shrink-0 pl-2 text-right font-mono text-[11px] leading-tight whitespace-nowrap">
+                      <span className="block">
+                        {option.missing
+                          ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
+                          : ratioLabel(option.ratio)}
+                      </span>
+                      {price && (
+                        <span className="block opacity-70">{price}</span>
+                      )}
                     </span>
-                    {price && <span className="block opacity-70">{price}</span>}
                   </span>
+                  {/* Blocks apply on auto too, so this stays undimmed. */}
+                  <button
+                    type="button"
+                    aria-pressed={isBlocked}
+                    aria-label={`${t(
+                      isBlocked
+                        ? "TOKEN.FORM.GROUP_UNBLOCK"
+                        : "TOKEN.FORM.GROUP_BLOCK",
+                    )} ${label}`}
+                    title={t(
+                      isBlocked
+                        ? "TOKEN.FORM.GROUP_UNBLOCK"
+                        : "TOKEN.FORM.GROUP_BLOCK",
+                    )}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleBlocked(option.group);
+                    }}
+                    className={cn(
+                      "ml-1 flex size-5 shrink-0 items-center justify-center rounded-full border",
+                      isBlocked
+                        ? "border-destructive bg-destructive text-white"
+                        : "text-muted-foreground hover:border-destructive hover:text-destructive",
+                    )}
+                  >
+                    <MinusIcon
+                      className={cn("size-3!", isBlocked && "text-white!")}
+                    />
+                  </button>
                 </CommandItem>
               );
             })}
@@ -616,10 +726,151 @@ function ModelGroupPanel(props: {
         <FailoverOrder
           model={props.model}
           options={props.options}
+          usableGroup={props.usableGroup}
+          clientRestrictions={props.clientRestrictions}
+          siblingGroups={siblingGroups}
           entry={props.entry}
           disabled={isAuto}
           onChange={props.onChange}
         />
+      )}
+    </div>
+  );
+}
+
+/**
+ * The per-model discount-rate limit. Off = unlimited, the router picks the best
+ * lane. On = only lanes priced at or under the cap (or inside the range) are
+ * used. Reads and writes the entry's existing min / max ratio, so keys saved by
+ * the old price-band presets keep their exact bounds until the user moves it.
+ */
+function DiscountRateLimit(props: {
+  band: RatioBand;
+  options: GroupOption[];
+  disabled: boolean;
+  onChange: (band: RatioBand) => void;
+}) {
+  const t = useTranslations();
+  const { band } = props;
+  const on = hasDiscountLimit(band);
+  // A floor under 0.01 only kept free (0x) lanes out, so it reads as a cap.
+  const rangeMode = (band.min ?? 0) >= 0.01;
+  const [premiumOpen, setPremiumOpen] = useState(false);
+  const premium = premiumOpen || bandNeedsPremiumTrack(band);
+  const trackMax = premium ? DISCOUNT_PREMIUM_MAX : DISCOUNT_TRACK_MAX;
+  const clamp = (v: number) =>
+    Math.min(Math.max(v, DISCOUNT_TRACK_MIN), trackMax);
+  const sliderValue = rangeMode
+    ? [clamp(band.min ?? DISCOUNT_TRACK_MIN), clamp(band.max ?? trackMax)]
+    : [clamp(band.max ?? trackMax)];
+  const readout = discountReadout(band);
+  const status = bandMatchStatus(props.options, band);
+
+  const commit = (next: RatioBand) => {
+    trackEvent("price_band_preset_select", {
+      band: discountLimitAnalyticsBand(next),
+    });
+    props.onChange(next);
+  };
+
+  return (
+    <div className={cn("border-b px-3 py-2", props.disabled && "opacity-50")}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-xs font-medium">
+            {t("TOKEN.FORM.DISCOUNT.TITLE")}
+          </div>
+          <div className="text-muted-foreground text-[10px]">
+            {t(
+              on
+                ? "TOKEN.FORM.DISCOUNT.HINT_ON"
+                : "TOKEN.FORM.DISCOUNT.HINT_OFF",
+            )}
+          </div>
+        </div>
+        <Switch
+          checked={on}
+          aria-label={t("TOKEN.FORM.DISCOUNT.TITLE")}
+          onCheckedChange={(checked) =>
+            commit(toggleDiscountLimit(band, checked))
+          }
+        />
+      </div>
+      {on && (
+        <div className="mt-2 space-y-2">
+          {readout && (
+            <p className="text-foreground font-mono text-xs font-semibold">
+              {t(readout.key, readout.values)}
+            </p>
+          )}
+          <Slider
+            min={DISCOUNT_TRACK_MIN}
+            max={trackMax}
+            step={DISCOUNT_STEP}
+            value={sliderValue}
+            aria-label={t("TOKEN.FORM.DISCOUNT.TITLE")}
+            onValueChange={(value) =>
+              props.onChange(
+                bandFromSlider(
+                  band,
+                  Array.isArray(value) ? value : [value],
+                  rangeMode,
+                ),
+              )
+            }
+            onValueCommitted={() =>
+              trackEvent("price_band_preset_select", {
+                band: discountLimitAnalyticsBand(band),
+              })
+            }
+          />
+          <div className="text-muted-foreground flex justify-between font-mono text-[10px]">
+            <span>{`${DISCOUNT_TRACK_MIN.toFixed(2)}x`}</span>
+            <span>{`${trackMax.toFixed(2)}x`}</span>
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            <label className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] leading-tight">
+              <Switch
+                checked={rangeMode}
+                onCheckedChange={(checked) =>
+                  commit(toggleRangeMode(band, checked))
+                }
+              />
+              <span className="min-w-0 break-words">
+                {t("TOKEN.FORM.DISCOUNT.RANGE_MODE")}
+              </span>
+            </label>
+            <label className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] leading-tight">
+              <Switch
+                checked={premium}
+                onCheckedChange={(checked) => {
+                  setPremiumOpen(checked);
+                  if (!checked) commit(clampToListPrice(band));
+                }}
+              />
+              <span className="min-w-0 break-words">
+                {t("TOKEN.FORM.DISCOUNT.PREMIUM")}
+              </span>
+            </label>
+          </div>
+          {status &&
+            (status.blocked ? (
+              <p
+                role="alert"
+                className="flex items-start gap-1.5 rounded-[2px] bg-(--wm-warn-bg) px-2 py-1.5 text-[11px] text-(--wm-warn)"
+              >
+                <Icon
+                  name="triangle-alert"
+                  className="mt-0.5 size-3 shrink-0"
+                />
+                {t("TOKEN.FORM.DISCOUNT.NO_MATCH")}
+              </p>
+            ) : (
+              <p className="text-muted-foreground text-[11px]">
+                {t("TOKEN.FORM.DISCOUNT.MATCHES", { count: status.count })}
+              </p>
+            ))}
+        </div>
       )}
     </div>
   );
@@ -633,6 +884,9 @@ function ModelGroupPanel(props: {
 function FailoverOrder(props: {
   model: string;
   options: GroupOption[];
+  usableGroup: Record<string, string>;
+  clientRestrictions?: GroupClientRestrictions;
+  siblingGroups: readonly string[];
   entry: TokenPinEntry;
   disabled: boolean;
   onChange: (entry: TokenPinEntry) => void;
@@ -685,9 +939,16 @@ function FailoverOrder(props: {
           )}
           title={offline ? t("TOKEN.FORM.ORDER_SKIPPED") : undefined}
         />
-        <span className="min-w-0 flex-1 truncate font-mono text-xs">
-          {groupDisplayLabel(group, props.model.replace(/:/g, "-"))}
+        <span className="min-w-0 flex-1 truncate font-mono text-xs" title={group}>
+          {groupDisplayLabel(group, props.model, {
+            usableGroup: props.usableGroup,
+            siblingGroups: props.siblingGroups,
+          })}
         </span>
+        <GroupClientRestrictionBadge
+          restriction={props.clientRestrictions?.[group]}
+          compact
+        />
         <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
           {option?.missing
             ? t("TOKEN.FORM.GROUP_MISSING_SHORT")
@@ -708,7 +969,7 @@ function FailoverOrder(props: {
 
   return (
     <div className={cn("border-t px-3 py-2", props.disabled && "opacity-50")}>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
+      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-medium">
           {t("TOKEN.FORM.ORDER_LABEL")}
         </span>
@@ -780,7 +1041,7 @@ function FailoverOrder(props: {
 
 // Measures a hidden copy: once collapsed to the count, no chips are left to measure.
 function OverridePreview(props: {
-  models: { name: string; vendor?: string }[];
+  models: { name: string; vendor?: string; pinned: number; blocked: number }[];
 }) {
   const t = useTranslations();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -809,6 +1070,12 @@ function OverridePreview(props: {
     <Badge key={model.name} variant="secondary" className={cn("gap-1", badge)}>
       {model.vendor && <VendorIcon vendor={model.vendor} size={12} />}
       {model.name}
+      {model.pinned > 1 && (
+        <span className="opacity-60">({model.pinned})</span>
+      )}
+      {model.blocked > 0 && (
+        <span className="text-destructive">-{model.blocked}</span>
+      )}
     </Badge>
   ));
 
@@ -849,44 +1116,71 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
   // away under the cursor while its providers are being changed.
   const [orderSnapshot, setOrderSnapshot] = useState<Set<string>>(new Set());
 
-  const modelGroups = buildModelGroupOptions(props.groups, props.mapping);
-  mergeHiddenPreviewLanes(
-    modelGroups,
-    new Set(props.models.map((m) => modelKey(m.model_name))),
+  const usableGroup = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const [group, info] of Object.entries(props.groups)) {
+      if (info?.desc) map[group] = info.desc;
+    }
+    return map;
+  }, [props.groups]);
+  const baseModelGroups = useMemo(
+    () => buildBaseModelGroupOptions(props.groups, props.models),
+    [props.groups, props.models],
+  );
+  const modelGroups = useMemo(
+    () => withGhostModelGroupOptions(baseModelGroups, props.mapping),
+    [baseModelGroups, props.mapping],
+  );
+  const modelByName = useMemo(
+    () => new Map(props.models.map((m) => [m.model_name, m])),
+    [props.models],
   );
   const query = search.trim().toLowerCase();
 
-  const overriddenModels = Object.entries(props.mapping)
-    .filter(([, entry]) => entryOverrides(entry))
-    .map(([model]) => model);
-
-  const overridableModels = props.models.filter((m) =>
-    modelGroups.has(modelKey(m.model_name)),
+  const overriddenModels = useMemo(
+    () =>
+      Object.entries(props.mapping)
+        .filter(
+          ([, entry]) => entryOverrides(entry) || blockedOf(entry).length > 0,
+        )
+        .map(([model]) => model),
+    [props.mapping],
   );
-  const TAG_ORDER = ["Text", "Image", "Video"];
-  const tags = [...new Set(overridableModels.map((m) => m.tag))].sort(
-    (a, b) => {
+
+  const overridableModels = useMemo(
+    () => props.models.filter((m) => modelGroups.has(modelKey(m.model_name))),
+    [props.models, modelGroups],
+  );
+  const tags = useMemo(() => {
+    const TAG_ORDER = ["Text", "Image", "Video"];
+    return [...new Set(overridableModels.map((m) => m.tag))].sort((a, b) => {
       const ra = TAG_ORDER.indexOf(a);
       const rb = TAG_ORDER.indexOf(b);
       return (
         (ra === -1 ? TAG_ORDER.length : ra) -
           (rb === -1 ? TAG_ORDER.length : rb) || a.localeCompare(b)
       );
-    },
-  );
+    });
+  }, [overridableModels]);
 
   const activeTag = tags.includes(typeFilter) ? typeFilter : (tags[0] ?? null);
 
-  const visibleModels = overridableModels
-    .filter((m) =>
-      query ? m.model_name.toLowerCase().includes(query) : m.tag === activeTag,
-    )
-    .sort((a, b) => {
-      const aOv = orderSnapshot.has(a.model_name);
-      const bOv = orderSnapshot.has(b.model_name);
-      if (aOv !== bOv) return aOv ? -1 : 1;
-      return b.release_ts - a.release_ts;
-    });
+  const visibleModels = useMemo(
+    () =>
+      overridableModels
+        .filter((m) =>
+          query
+            ? m.model_name.toLowerCase().includes(query)
+            : m.tag === activeTag,
+        )
+        .sort((a, b) => {
+          const aOv = orderSnapshot.has(a.model_name);
+          const bOv = orderSnapshot.has(b.model_name);
+          if (aOv !== bOv) return aOv ? -1 : 1;
+          return b.release_ts - a.release_ts;
+        }),
+    [overridableModels, query, activeTag, orderSnapshot],
+  );
 
   const [scrollTop, setScrollTop] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -896,7 +1190,7 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
     Math.ceil((scrollTop + LIST_VIEWPORT_PX) / MODEL_ROW_PX) + 10,
   );
   const windowedModels = visibleModels.slice(startIdx, endIdx);
-  const openRow = overridableModels.find((m) => m.model_name === openModel);
+  const openRow = openModel ? modelByName.get(openModel) : undefined;
 
   return (
     <FormField
@@ -928,12 +1222,15 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                       className="h-auto min-h-9 w-full items-center justify-between gap-2 px-2 py-1.5 font-normal"
                     >
                       <OverridePreview
-                        models={overriddenModels.map((name) => ({
-                          name,
-                          vendor: props.models.find(
-                            (m) => m.model_name === name,
-                          )?.vendor,
-                        }))}
+                        models={overriddenModels.map((name) => {
+                          const entry = entryOf(props.mapping, name);
+                          return {
+                            name,
+                            vendor: modelByName.get(name)?.vendor,
+                            pinned: entry.groups.length,
+                            blocked: blockedOf(entry).length,
+                          };
+                        })}
                       />
                       <Icon
                         name="chevrons-up-down"
@@ -944,8 +1241,10 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                 }
               />
               <PopoverContent
-                className="max-h-(--available-height) w-(--anchor-width) overflow-y-auto p-0"
-                align="start"
+                className="max-h-(--available-height) w-[min(calc(100vw-1.5rem),max(var(--anchor-width),21rem))] max-w-[calc(100vw-1.5rem)] overflow-x-hidden overflow-y-auto p-0"
+                align="center"
+                collisionPadding={12}
+                collisionAvoidance={{ align: "shift" }}
               >
                 {openRow ? (
                   <ModelGroupPanel
@@ -955,6 +1254,8 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                     options={
                       modelGroups.get(modelKey(openRow.model_name)) ?? []
                     }
+                    usableGroup={usableGroup}
+                    clientRestrictions={props.clientRestrictions}
                     entry={entryOf(props.mapping, openRow.model_name)}
                     onChange={(next) => setModelEntry(openRow.model_name, next)}
                     onBack={() => {
@@ -1028,9 +1329,10 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                           const cheapest = options.find((o) =>
                             entry.groups.includes(o.group),
                           );
-                          const bandCount = bandOn
-                            ? groupsInBand(options, entry.min, entry.max).length
-                            : 0;
+                          const matchedCount = effectiveLaneCount(
+                            options,
+                            entry,
+                          );
                           return (
                             <CommandItem
                               key={model.model_name}
@@ -1050,9 +1352,20 @@ export function TokenGroupMapping(props: TokenGroupMappingProps) {
                                   {t("CHAT.MODEL.FREE_BADGE")}
                                 </span>
                               )}
+                              {blockedOf(entry).length > 0 && (
+                                <span
+                                  className="border-destructive/40 bg-destructive/10 text-destructive ml-2 flex shrink-0 items-center gap-0.5 rounded-sm border px-1 py-0.5 font-mono text-[10px] leading-none"
+                                  title={t("TOKEN.FORM.GROUP_BLOCKED_COUNT", {
+                                    count: blockedOf(entry).length,
+                                  })}
+                                >
+                                  <MinusIcon className="size-2.5!" />
+                                  {blockedOf(entry).length}
+                                </span>
+                              )}
                               {overridden ? (
                                 <Badge className="ml-2 shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-[10px]">
-                                  {entry.groups.length + bandCount}
+                                  {matchedCount}
                                   {bandOn && " ~"}
                                   {!bandOn &&
                                     cheapest?.ratio != null &&

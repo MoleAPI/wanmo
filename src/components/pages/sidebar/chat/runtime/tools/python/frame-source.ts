@@ -29,6 +29,7 @@ def _uno_save_figures(save):
 const WORKER = `
 importScripts("${PYODIDE_BASE}pyodide.js");
 let py = null;
+let workspaceRestored = false;
 let out = [];
 let err = [];
 const MAX_TEXT = 6000;
@@ -37,7 +38,8 @@ function walk(dir, acc) {
   for (const name of py.FS.readdir(dir)) {
     if (name === "." || name === "..") continue;
     const path = dir + "/" + name;
-    const st = py.FS.stat(path);
+    const st = py.FS.lstat(path);
+    if (py.FS.isLink(st.mode)) continue;
     if (py.FS.isDir(st.mode)) walk(path, acc);
     else acc.set(path, st.mtime + ":" + st.size);
   }
@@ -53,6 +55,12 @@ self.onmessage = async (e) => {
       py.setStderr({ batched: (s) => err.push(s) });
       await py.runPythonAsync(${JSON.stringify(PRELUDE)});
     }
+    for (const file of job.workspace || []) {
+      if (!file.name.startsWith("/work/") || file.name.split("/").some((part) => part === "..")) continue;
+      py.FS.mkdirTree(file.name.slice(0, file.name.lastIndexOf("/")));
+      py.FS.writeFile(file.name, file.bytes);
+    }
+    workspaceRestored = true;
     const quiet = { messageCallback: () => {}, errorCallback: (m) => err.push(m) };
     await py.loadPackagesFromImports(job.code, quiet);
     if (job.packages.length > 0) await py.loadPackage(job.packages, quiet);
@@ -75,10 +83,13 @@ self.onmessage = async (e) => {
       files.push({ name: path.slice("/work/output/".length), bytes });
       transfer.push(bytes.buffer);
     }
-    self.postMessage({ type: "done", id: job.id, ok: true, stdout: clip(out.join("\\n")), stderr: clip(err.join("\\n")), result: repr ? clip(repr) : null, files }, transfer);
+    const workspace = [...walk("/work", new Map()).keys()].map((name) => ({ name, bytes: py.FS.readFile(name) }));
+    for (const file of workspace) transfer.push(file.bytes.buffer);
+    self.postMessage({ type: "done", id: job.id, ok: true, workspace, stdout: clip(out.join("\\n")), stderr: clip(err.join("\\n")), result: repr ? clip(repr) : null, files }, transfer);
   } catch (ex) {
     const msg = String(ex && ex.message || ex);
-    self.postMessage({ type: "done", id: job.id, ok: false, stdout: clip(out.join("\\n")), stderr: clip(err.join("\\n")), error: clip(msg) });
+    const workspace = workspaceRestored ? [...walk("/work", new Map()).keys()].map((name) => ({ name, bytes: py.FS.readFile(name) })) : undefined;
+    self.postMessage({ type: "done", id: job.id, ok: false, workspace, stdout: clip(out.join("\\n")), stderr: clip(err.join("\\n")), error: clip(msg) });
   }
 };
 `;
@@ -96,7 +107,7 @@ export function frameSrcdoc(): string {
   return `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${CSP}"></head><body><script>
 const src = ${JSON.stringify(WORKER)};
 const worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
-worker.onmessage = (e) => parent.postMessage(e.data, "*", (e.data.files || []).map((f) => f.bytes.buffer));
+worker.onmessage = (e) => parent.postMessage(e.data, "*", [...(e.data.files || []), ...(e.data.workspace || [])].map((f) => f.bytes.buffer));
 worker.onerror = (e) => parent.postMessage({ type: "fatal", error: String(e.message || "worker failed to start") }, "*");
 addEventListener("message", (e) => { if (e.source === parent) worker.postMessage(e.data); });
 parent.postMessage({ type: "frame-ready" }, "*");

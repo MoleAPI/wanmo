@@ -163,6 +163,7 @@ import Wallet from "lucide-react/dist/esm/icons/wallet.mjs";
 import Wand from "lucide-react/dist/esm/icons/wand.mjs";
 import WifiOff from "lucide-react/dist/esm/icons/wifi-off.mjs";
 import Wrench from "lucide-react/dist/esm/icons/wrench.mjs";
+import Bot from "lucide-react/dist/esm/icons/bot.mjs";
 import X from "lucide-react/dist/esm/icons/x.mjs";
 import Zap from "lucide-react/dist/esm/icons/zap.mjs";
 
@@ -332,6 +333,7 @@ export const LUCIDE_STATIC: Record<string, IconComponent> = {
   "file-text": FileText,
   square: Square,
   wrench: Wrench,
+  bot: Bot,
   list: List,
   "plus-circle": CirclePlus,
   "credit-card": CreditCard,

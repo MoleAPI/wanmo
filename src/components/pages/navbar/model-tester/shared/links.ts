@@ -1,17 +1,15 @@
 import { env } from "@/lib/config/env";
 
-const ORG = (env.githubUrl ?? "https://github.com/unorouter").replace(
-  /\/+$/,
-  "",
-);
-const REPO = `${ORG}/unorouter`;
-// The detection engine lives in its own repo now, so "read the code" has to
-// point there rather than at a path in this one.
-const VERIFY_REPO = `${ORG}/verify-core`;
+const ORG = (env.githubUrl ?? "https://github.com/MoleAPI").replace(/\/+$/, "");
+const REPO = `${ORG}/wanmo`;
+// The detection engine is a separate package, so "read the code" points at
+// its published source rather than at a path in this repo.
+const VERIFY_SOURCE =
+  "https://www.npmjs.com/package/ai-model-verifier?activeTab=code";
 
 export const TESTER_LINKS = {
-  discord: env.discordUrl ?? "https://discord.gg/eRAeFd9aqy",
-  source: VERIFY_REPO,
+  discord: env.discordUrl,
+  source: VERIFY_SOURCE,
   issuesNew: `${REPO}/issues/new`,
 } as const;
 

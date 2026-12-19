@@ -128,10 +128,11 @@ import i124 from "@heroicons/react/24/outline/XCircleIcon";
 import i125 from "@heroicons/react/24/outline/ExclamationCircleIcon";
 import i126 from "@heroicons/react/24/outline/DocumentTextIcon";
 import i127 from "@heroicons/react/24/outline/StopIcon";
-import i128 from "@heroicons/react/24/outline/WrenchIcon";
-import i129 from "@heroicons/react/24/outline/ListBulletIcon";
-import i130 from "@heroicons/react/24/outline/PlusCircleIcon";
-import i131 from "@heroicons/react/24/outline/CreditCardIcon";
+import i128 from "@heroicons/react/24/outline/CpuChipIcon";
+import i129 from "@heroicons/react/24/outline/WrenchIcon";
+import i130 from "@heroicons/react/24/outline/ListBulletIcon";
+import i131 from "@heroicons/react/24/outline/PlusCircleIcon";
+import i132 from "@heroicons/react/24/outline/CreditCardIcon";
 
 export const ICONS: Record<string, IconComponent> = {
   "arrow-down": i0,
@@ -262,8 +263,9 @@ export const ICONS: Record<string, IconComponent> = {
   "alert-circle": i125,
   "file-text": i126,
   "square": i127,
-  "wrench": i128,
-  "list": i129,
-  "plus-circle": i130,
-  "credit-card": i131,
+  "bot": i128,
+  "wrench": i129,
+  "list": i130,
+  "plus-circle": i131,
+  "credit-card": i132,
 };

@@ -10,15 +10,23 @@ import { APP_VALUES, msg } from "@/lib/config/constants";
 import { getDocsApiKey } from "@/lib/api/page-data";
 import Claude from "@lobehub/icons/es/Claude";
 import { getTranslations } from "next-intl/server";
+import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import { CCSwitchSetup } from "../cc-switch/cc-switch-setup";
 import { OSCodeBlock } from "../../os/os-code-block";
 import { buildOSVariants, envVarCode } from "../../os/os-code-helpers";
 import { OS } from "@/lib/types/enums";
 import { OSTabs } from "../../os/os-tabs";
+import { getSetupGuide } from "../../setup-guides";
+import { setupPromptValues } from "../../setup-prompt";
+import { SetupPromptCopy } from "../../setup-prompt-copy";
+import { serverLocale } from "@/lib/utils/server";
 
 export async function ClaudeCodeContent() {
   const t = await getTranslations();
   const docs = await getDocsApiKey();
+  const locale = await serverLocale();
+  const siteOrigin = await getRequestSiteOrigin();
+  const guide = getSetupGuide("claude-code");
 
   const toc = createTOC(
     [
@@ -213,6 +221,7 @@ npm install -g @anthropic-ai/claude-code`}
   "env": {
     "ANTHROPIC_BASE_URL": "${docs.apiUrl}",
     "ANTHROPIC_API_KEY": "${docs.placeholder}",
+    "ANTHROPIC_MODEL": "${docs.anthropicModel}",
     "MAX_THINKING_TOKENS": "0",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
@@ -222,6 +231,7 @@ npm install -g @anthropic-ai/claude-code`}
   const envVars = {
     ANTHROPIC_BASE_URL: docs.apiUrl,
     ANTHROPIC_API_KEY: docs.placeholder,
+    ANTHROPIC_MODEL: docs.anthropicModel,
     MAX_THINKING_TOKENS: "0",
     CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: "1",
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
@@ -262,8 +272,21 @@ npm install -g @anthropic-ai/claude-code`}
     },
   });
 
+  // One string for the in-page card and the sticky one under the TOC.
+  const aiPrompt = guide
+    ? t(
+        "DOCS.SETUP_GUIDE.AI_PROMPT",
+        setupPromptValues(
+          guide,
+          locale,
+          t("DOCS.CLAUDE_CODE.BADGE"),
+          siteOrigin,
+        ),
+      )
+    : undefined;
+
   return (
-    <TOCLayout toc={toc}>
+    <TOCLayout toc={toc} aiPrompt={aiPrompt}>
       <div className="mx-auto max-w-3xl px-6 py-16">
         <PageHeader
           badge={t("DOCS.CLAUDE_CODE.BADGE")}
@@ -287,6 +310,12 @@ npm install -g @anthropic-ai/claude-code`}
             })}
           </p>
         </Callout>
+
+        {aiPrompt ? (
+          <section className="mt-8">
+            <SetupPromptCopy prompt={aiPrompt} />
+          </section>
+        ) : null}
 
         <section className="mt-12">
           <h2 className="mb-4 text-2xl font-semibold" id="features">
@@ -336,6 +365,12 @@ npm install -g @anthropic-ai/claude-code`}
           <p className="text-muted-foreground mb-6 text-sm">
             {t("DOCS.CLAUDE_CODE.CONFIG_DESC", APP_VALUES)}
           </p>
+          <ul className="text-muted-foreground mb-6 list-disc space-y-2 pl-5 text-sm">
+            <li>{t("DOCS.CLAUDE_CODE.ENV_BASE_URL", APP_VALUES)}</li>
+            <li>{t("DOCS.CLAUDE_CODE.ENV_API_KEY", APP_VALUES)}</li>
+            <li>{t("DOCS.CLAUDE_CODE.ENV_MODEL", APP_VALUES)}</li>
+            <li>{t("DOCS.CLAUDE_CODE.ENV_SETTINGS", APP_VALUES)}</li>
+          </ul>
 
           <h3 className="mb-2 text-lg font-medium">
             {t("DOCS.CONFIG.FILE_LABEL")}

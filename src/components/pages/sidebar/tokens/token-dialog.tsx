@@ -47,7 +47,7 @@ import { safeJsonParse, isOneOf } from "@/lib/utils/base";
 import { tokenFormSchema, type TokenFormSchema } from "@/lib/validation/token";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import type { TokenRow } from "./token-columns";
@@ -241,29 +241,28 @@ export function TokenDialog(props: TokenDialogProps) {
   // populated when the cheapest ratio is a DISCOUNT, so on the 18 models whose
   // cheapest lane is a markup it fell through to input_price and applied that
   // ratio twice.
-  const modelPrices = new Map<string, { input: number; output: number }>();
-  for (const m of catalogQuery.data?.models ?? [])
-    if (!m.is_free && !m.is_fixed_price)
-      modelPrices.set(m.model_name, {
-        input: m.input_price,
-        output: m.output_price,
-      });
+  const modelPrices = useMemo(() => {
+    const map = new Map<string, { input: number; output: number }>();
+    for (const m of catalogQuery.data?.models ?? [])
+      if (!m.is_free && !m.is_fixed_price)
+        map.set(m.model_name, {
+          input: m.input_price,
+          output: m.output_price,
+        });
+    return map;
+  }, [catalogQuery.data?.models]);
 
-  const modelsByVendorMap = new Map<
-    string,
-    { name: string; vendor: string }[]
-  >();
-  for (const m of pricingQuery.data?.model_vendors ?? []) {
-    const list = modelsByVendorMap.get(m.vendor);
-    if (list) list.push({ name: m.model_name, vendor: m.vendor });
-    else
-      modelsByVendorMap.set(m.vendor, [
-        { name: m.model_name, vendor: m.vendor },
-      ]);
-  }
-  const modelsByVendor = [...modelsByVendorMap.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([vendor, items]) => ({ vendor, models: items }));
+  const modelsByVendor = useMemo(() => {
+    const map = new Map<string, { name: string; vendor: string }[]>();
+    for (const m of pricingQuery.data?.model_vendors ?? []) {
+      const list = map.get(m.vendor);
+      if (list) list.push({ name: m.model_name, vendor: m.vendor });
+      else map.set(m.vendor, [{ name: m.model_name, vendor: m.vendor }]);
+    }
+    return [...map.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([vendor, items]) => ({ vendor, models: items }));
+  }, [pricingQuery.data?.model_vendors]);
 
   const isPending = createMutation.isPending || updateMutation.isPending;
   const isEnabled = props.token?.status === 1;
@@ -443,6 +442,9 @@ export function TokenDialog(props: TokenDialogProps) {
                     groups={userGroupsQuery.data ?? {}}
                     models={pricingQuery.data?.model_vendors ?? []}
                     prices={modelPrices}
+                    clientRestrictions={
+                      catalogQuery.data?.group_client_restrictions
+                    }
                   />
                   <p className="text-muted-foreground text-[11px]">
                     {t("TOKEN.FORM.GROUP_MAPPING_HINT")}

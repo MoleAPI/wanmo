@@ -6,6 +6,7 @@ import { downloadJson, streamFileToDisk } from "@/lib/utils/client";
 import { getChatDebugLog, logChatDebug } from "@/lib/utils/chat-debug-log";
 import { markBackedUp } from "@/lib/utils/backup-reminder";
 import { env } from "@/lib/config/env";
+import { projectSyncSnapshot } from "../../webdav/policy";
 
 export async function downloadDiagnostics(filename: string): Promise<void> {
   logChatDebug("export.diagnostics.start", { filename });
@@ -76,7 +77,7 @@ export async function downloadRawLocalDb(): Promise<boolean> {
     import("@/lib/db/client/sahpool/salvage"),
     import("@/lib/db/client/data-migrate/adopt-single-db"),
   ]);
-  const candidates = await salvagePoolDatabases(singleDbPath());
+  const candidates = await salvagePoolDatabases(await singleDbPath());
   const pick =
     candidates.find((c) => c.isLive) ??
     candidates.reduce<(typeof candidates)[number] | null>(
@@ -91,10 +92,10 @@ export async function downloadRawLocalDb(): Promise<boolean> {
   if (!pick) return false;
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   await streamFileToDisk(
-    new File([pick.blob], `unorouter-raw-${stamp}.sqlite`, {
+    new File([pick.blob], `wanmo-raw-${stamp}.sqlite`, {
       type: "application/x-sqlite3",
     }),
-    `unorouter-raw-${stamp}.sqlite`,
+    `wanmo-raw-${stamp}.sqlite`,
   );
   markBackedUp();
   return true;
@@ -167,15 +168,18 @@ export async function downloadLocalDb(
 // pressure that later killed tabs (#33076). The live database is never mutated.
 export async function buildExportFile(
   opts: Required<DbExportOptions>,
+  syncOnly = false,
 ): Promise<{ file: File; lazy: boolean; cleanup: () => Promise<void> }> {
   const local = await getLocalDb();
   if (!local) throw new Error("SQLocal unavailable");
   const info = await local.getDatabaseInfo();
-  const dbName = (info.databasePath ?? "unorouter.sqlite").replace(/^\/+/, "");
+  const dbName = (info.databasePath ?? "wanmo.sqlite").replace(/^\/+/, "");
   const tempName = `/backup-${Date.now()}--${dbName}`;
   logChatDebug("export.db.copy", { srcBytes: info.databaseSizeBytes ?? 0 });
 
   const cleanup = async () => {
+    if (syncOnly)
+      await local.unlinkPoolFile(`${tempName}-safe`).catch(() => {});
     await local.unlinkPoolFile(tempName).catch((err) =>
       logChatDebug("export.db.cleanup_failed", {
         stage: "unlink",
@@ -191,6 +195,25 @@ export async function buildExportFile(
     let deleted: string[] = [];
     try {
       before = await attachedSize(local);
+      if (syncOnly) {
+        const safeName = `${tempName}-safe`;
+        await local.exec("ATTACH DATABASE ? AS davsafe", [safeName], "run");
+        try {
+          await projectSyncSnapshot(async (sql) => {
+            await local.exec(sql, [], "run");
+            return [];
+          }, opts.includeMedia);
+          await local.exec("VACUUM davsafe", [], "run");
+        } finally {
+          await local.exec("DETACH DATABASE davsafe", [], "run");
+        }
+        try {
+          const file = await local.exportPoolFile(safeName, dbName);
+          return { file, lazy: false, cleanup };
+        } finally {
+          await local.unlinkPoolFile(safeName);
+        }
+      }
       deleted = await deleteExcluded(local, opts);
       await local.exec("VACUUM exp", [], "run");
       after = await attachedSize(local);

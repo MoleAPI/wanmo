@@ -1,5 +1,5 @@
 import { ConsentForm } from "@/components/pages/auth/consent-form";
-import { CompanyName, LogoImage } from "@/components/elements/brand/brand";
+import { BrandLockup } from "@/components/elements/brand/brand";
 import { Link, redirect } from "@/i18n/navigation";
 import { APP_VALUES, AUTH_REDIRECT_QUERY } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
@@ -76,9 +76,8 @@ export default async function ConsentPage(props: ConsentPageProps) {
   return (
     <div className="from-background via-muted to-background flex min-h-dvh flex-col items-center justify-center bg-linear-to-br px-4 py-12">
       <div className="animate-slide-up mb-8 flex items-center gap-2">
-        <Link href="/" className="flex items-center gap-2">
-          <LogoImage width={36} height={36} />
-          <CompanyName className="text-foreground font-mono text-xl" />
+        <Link href="/" className="flex items-center">
+          <BrandLockup size={36} />
         </Link>
       </div>
 

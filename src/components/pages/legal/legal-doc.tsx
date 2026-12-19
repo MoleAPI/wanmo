@@ -23,9 +23,7 @@ export async function LegalDoc(props: {
   const key = (leaf: string) => `${props.ns}.${leaf}` as TranslationKey;
   const values = {
     ...APP_VALUES,
-    discordUrl: env.discordUrl ?? "",
-    legalName: env.legalName,
-    legalAddress: env.legalAddress,
+    operator: [env.legalName, env.legalAddress].filter(Boolean).join("\n"),
     vatId: env.legalVatId,
   };
   const para = (leaf: string) => t(key(leaf), values);

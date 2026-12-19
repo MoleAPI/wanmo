@@ -21,6 +21,9 @@ export type AssemblerDeps = {
 
   upstreamTarget?: { endpoint: string; url: string };
 
+  /** Agent Mode: assembly appends the planner fragment to the system content. */
+  agentMode?: boolean;
+
   inlinePdfText: (messages: StreamMessages) => Promise<StreamMessages>;
 
   webSearch: (args: {

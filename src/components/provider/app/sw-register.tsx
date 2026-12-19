@@ -25,8 +25,36 @@ export function SwRegister() {
     session?.removeItem("chunk-reload-once");
     session?.removeItem("sw-reload-pending");
 
-    if (process.env.NODE_ENV !== "production") return;
     if (!("serviceWorker" in navigator)) return;
+    if (process.env.NODE_ENV !== "production") {
+      // A worker left by a production preview must not cache development chunks.
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) =>
+          Promise.all(
+            registrations
+              .filter((registration) =>
+                [
+                  registration.active,
+                  registration.waiting,
+                  registration.installing,
+                ].some(
+                  (worker) =>
+                    worker &&
+                    new URL(worker.scriptURL).pathname === "/sw-worker/sw.js",
+                ),
+              )
+              .map((registration) => registration.unregister()),
+          ),
+        )
+        .catch((error) =>
+          logger.warn("Service worker cleanup failed", {
+            context: "pwa.sw-register",
+            error: String(error),
+          }),
+        );
+      return;
+    }
 
     // An installing worker asks every open page whether it has finished
     // loading and holds its install until they all have (see sw.ts). It

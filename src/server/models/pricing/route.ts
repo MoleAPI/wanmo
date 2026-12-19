@@ -6,9 +6,15 @@ import {
   getPricingVendors,
 } from "@/openapi";
 import {
+  parsePricingData,
+  pickGroupClientRestrictions,
+  pickUsableGroup,
+} from "@/lib/api/pricing";
+import {
   getCatalog,
   getImageModels,
   getTaskImageModels,
+  getPricingMeta,
   getVendorCatalog,
   getModelByName,
   getSubscriptionPlansSummary,
@@ -52,8 +58,36 @@ export const pricingRoute = new Elysia({ prefix: "/pricing" })
 
   .get(
     "/model-groups",
-    async (ctx): Promise<ModelGroupsData> =>
-      unwrap(await getPricingModelGroups({ model: ctx.query.model })),
+    async (ctx): Promise<ModelGroupsData> => {
+      const [groupsRes, meta] = await Promise.all([
+        getPricingModelGroups({ model: ctx.query.model }),
+        getPricingMeta(),
+      ]);
+      const data = unwrap(groupsRes);
+      const keys = [
+        ...new Set([
+          ...(data.enable_groups ?? []),
+          ...Object.keys(data.group_ratio ?? {}),
+        ]),
+      ];
+      const usableGroup = pickUsableGroup(meta.usableGroup, keys);
+      const dataRestrictions = parsePricingData(data).groupClientRestrictions;
+      const clientRestrictions = {
+        ...pickGroupClientRestrictions(meta.groupClientRestrictions, keys),
+        ...(dataRestrictions
+          ? pickGroupClientRestrictions(dataRestrictions, keys)
+          : {}),
+      };
+      return {
+        ...data,
+        ...(Object.keys(usableGroup).length > 0
+          ? { usable_group: usableGroup }
+          : {}),
+        ...(Object.keys(clientRestrictions).length > 0
+          ? { group_client_restrictions: clientRestrictions }
+          : {}),
+      };
+    },
     { query: t.Object({ model: t.String() }) },
   )
 

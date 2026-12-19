@@ -1,6 +1,6 @@
-const LAST_BACKUP_KEY = "unorouter-last-backup-at";
-const SNOOZE_KEY = "unorouter-backup-snooze-until";
-const INTERVAL_KEY = "unorouter-backup-reminder-days";
+const LAST_BACKUP_KEY = "wanmo-last-backup-at";
+const SNOOZE_KEY = "wanmo-backup-snooze-until";
+const INTERVAL_KEY = "wanmo-backup-reminder-days";
 const DAY_MS = 86_400_000;
 
 export type BackupState = {

@@ -5,7 +5,6 @@ import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
 
 const P = "BLOG.POSTS.AI_MODEL_VERIFIER";
-const REPO_URL = "https://github.com/unorouter/ai-model-verifier";
 const NPM_URL = "https://www.npmjs.com/package/ai-model-verifier";
 const VERIDROP_URL = "https://veridrop.org";
 
@@ -56,7 +55,7 @@ export async function AiModelVerifierContent() {
     rankings: (chunks: React.ReactNode) => (
       <Link href="/rankings">{chunks}</Link>
     ),
-    repo: external(REPO_URL),
+    repo: external(NPM_URL),
     npm: external(NPM_URL),
     veridrop: external(VERIDROP_URL),
   };

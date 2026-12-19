@@ -21,7 +21,7 @@ export function PulseSection(props: PulseSectionProps) {
       <PulseCard
         title={t("RANKINGS.PULSE.UP_TITLE")}
         description={t("RANKINGS.PULSE.UP_SUBTITLE")}
-        icon={<Icon name="trending-up" className="size-4 text-emerald-500" />}
+        icon={<Icon name="trending-up" className="size-4 text-(--wm-ok)" />}
       >
         {props.movers.length === 0 ? (
           <PulseEmpty label={t("RANKINGS.PULSE.UP_EMPTY")} />
@@ -37,7 +37,7 @@ export function PulseSection(props: PulseSectionProps) {
       <PulseCard
         title={t("RANKINGS.PULSE.DOWN_TITLE")}
         description={t("RANKINGS.PULSE.DOWN_SUBTITLE")}
-        icon={<Icon name="trending-down" className="size-4 text-rose-500" />}
+        icon={<Icon name="trending-down" className="size-4 text-(--wm-down)" />}
       >
         {props.droppers.length === 0 ? (
           <PulseEmpty label={t("RANKINGS.PULSE.DOWN_EMPTY")} />
@@ -108,9 +108,7 @@ function MoverRow(props: { row: RankingMover; intent: "up" | "down" }) {
       <span
         className={cn(
           "inline-flex shrink-0 items-center gap-0.5 font-mono text-xs font-semibold tabular-nums",
-          props.intent === "up"
-            ? "text-emerald-700 dark:text-emerald-400"
-            : "text-rose-600 dark:text-rose-400",
+          props.intent === "up" ? "text-(--wm-ok)" : "text-(--wm-down)",
         )}
       >
         <Icon

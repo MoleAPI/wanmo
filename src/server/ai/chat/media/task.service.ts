@@ -61,6 +61,7 @@ export async function submitVideoTask(
   prompt: string,
   group?: string | null,
   image?: string,
+  options?: { size?: string; duration?: number },
 ): Promise<TaskSubmitResult> {
   const res = await postV1VideoGenerations({
     headers: {
@@ -69,7 +70,12 @@ export async function submitVideoTask(
       ...groupHeader(group),
       ...bffServiceHeader(),
     },
-    body: JSON.stringify({ model, prompt, ...(image ? { image } : {}) }),
+    body: JSON.stringify({
+      model,
+      prompt,
+      ...(image ? { image } : {}),
+      ...options,
+    }),
   });
 
   const payload = unwrapTaskData<UpstreamSubmitResp>(res.data);

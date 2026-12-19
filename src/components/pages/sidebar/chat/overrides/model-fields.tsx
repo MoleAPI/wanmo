@@ -65,7 +65,7 @@ function ModelIdPicker(props: {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         type="button"
-        className="border-input bg-background hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-xs"
+        className="border-input bg-background hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center justify-between rounded-none border px-3 text-xs"
       >
         <span
           className={cn(
@@ -161,6 +161,7 @@ function GroupRow(props: {
     props.onGroupChange(AUTO_GROUP),
   );
   const groupEntries = groups.groupEntries;
+  const siblingGroups = groupEntries.map((e) => e.group);
   // The raw group ratio is half of a product whose other half (the model base)
   // the user never sees, so 47x reads as a markup and is not one. The catalog's
   // headline price is the cheapest enabled group's, so every row is headline
@@ -187,13 +188,16 @@ function GroupRow(props: {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         type="button"
-        className="hover:bg-accent flex w-full items-center justify-between rounded-md px-1 py-1 text-xs"
+        className="hover:bg-accent flex w-full items-center justify-between rounded-none px-1 py-1 text-xs"
       >
         <span className="text-muted-foreground">{t("CHAT.GROUP.SELECT")}</span>
         <span className="flex items-center gap-1.5">
           <span className="truncate font-mono text-xs">
             {pinned
-              ? groupDisplayLabel(pinned, props.model)
+              ? groupDisplayLabel(pinned, props.model, {
+                  usableGroup: groups.usableGroup,
+                  siblingGroups,
+                })
               : t("CHAT.GROUP.AUTO")}
             {selectedEntry && (
               <span className="text-muted-foreground ml-1">
@@ -236,7 +240,10 @@ function GroupRow(props: {
               className="min-w-0 flex-1 truncate text-left font-mono"
               title={entry.group}
             >
-              {groupDisplayLabel(entry.group, props.model)}
+              {groupDisplayLabel(entry.group, props.model, {
+                usableGroup: groups.usableGroup,
+                siblingGroups,
+              })}
             </span>
             <span className="flex shrink-0 items-center gap-1.5">
               <GroupDataPolicyBadges

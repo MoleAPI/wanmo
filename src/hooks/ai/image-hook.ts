@@ -248,7 +248,11 @@ async function runSubmit(
 export function useSubmitGenerationMutation() {
   const qc = useQueryClient();
   return useApiMutation({
-    mutationFn: async (body: SubmitArgs) => runSubmit(body, qc),
+    mutationFn: async ({
+      regenerate,
+      ...body
+    }: SubmitArgs & { regenerate?: boolean }) =>
+      runSubmit(body, qc, !regenerate),
     invalidates: (_body, data) => [
       queryKeys.imageSessionLists(),
       queryKeys.imageSession(data.sessionId),

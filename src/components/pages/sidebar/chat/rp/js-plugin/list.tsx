@@ -132,7 +132,7 @@ export function JsPluginList(props: Props) {
                   ? "CHAT.JS_PLUGIN.SUMMARY_JANITOR"
                   : plugin.kind === "perchance"
                     ? "CHAT.JS_PLUGIN.SUMMARY_PERCHANCE"
-                    : "CHAT.JS_PLUGIN.SUMMARY_UNO"
+                    : "CHAT.JS_PLUGIN.SUMMARY_NATIVE"
                 : "CHAT.JS_PLUGIN.SUMMARY_DISABLED",
             )}
             actions={

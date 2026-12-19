@@ -1,5 +1,7 @@
 "use client";
 
+import { RoleDropImport } from "./role-import";
+import { BackupReminder } from "./layout/backup-reminder";
 import { useQueryState } from "nuqs";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
 import { ProviderConsentPanel } from "@/components/elements/model/provider-consent-panel";
@@ -13,11 +15,8 @@ import { useAuiState } from "@assistant-ui/react";
 import { useSetAtom } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import {
-  ActiveConfigBadge,
-  CharacterBackground,
-  NeedsTokenGate,
-} from "./chat-elements";
+import { CharacterBackground, NeedsTokenGate } from "./chat-elements";
+import { pickRequestedModel } from "./model-from-url";
 
 type ChatProps = {
   convId?: string;
@@ -31,8 +30,8 @@ function useModelFromUrl() {
   const [requested, setRequested] = useQueryState("model");
   useEffect(() => {
     if (!catalog || !requested) return;
-    if (catalog.some((m) => m.model_name === requested))
-      setChatModel(requested);
+    const model = pickRequestedModel(requested, catalog);
+    if (model) setChatModel(model);
     void setRequested(null);
   }, [catalog, requested, setChatModel, setRequested]);
 }
@@ -55,7 +54,11 @@ export function Chat(props: ChatProps) {
       if (!threadId || props.convId) return;
     }
     const url = threadId ? `/${locale}/chat/${threadId}` : `/${locale}/chat`;
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(
+      null,
+      "",
+      url + window.location.search + window.location.hash,
+    );
   }, [threadId, locale, props.convId]);
 
   useEffect(() => {
@@ -68,30 +71,35 @@ export function Chat(props: ChatProps) {
   if (gate.needsToken)
     return (
       <div className="chat-shell-reveal flex min-h-0 flex-1 flex-col">
+        <BackupReminder />
         <NeedsTokenGate />
       </div>
     );
 
   if (gate.business)
     return (
-      <div className="chat-shell-reveal flex min-h-0 flex-1 flex-col items-center justify-center p-8">
-        <p className="text-muted-foreground text-center text-sm">
-          {t("CONSENT.BUSINESS")}
-        </p>
+      <div className="chat-shell-reveal flex min-h-0 flex-1 flex-col">
+        <BackupReminder />
+        <div className="flex flex-1 items-center justify-center p-8">
+          <p className="text-muted-foreground text-center text-sm">
+            {t("CONSENT.BUSINESS")}
+          </p>
+        </div>
       </div>
     );
 
   if (gate.needsConsent && gate.selectedModel)
     return (
       <div className="chat-shell-reveal flex min-h-0 flex-1 flex-col">
+        <BackupReminder />
         <ProviderConsentPanel model={gate.selectedModel} />
       </div>
     );
 
   return (
     <div className="relative isolate flex min-h-0 min-w-0 flex-1 flex-col">
+      <RoleDropImport />
       <CharacterBackground convId={effectiveId} />
-      <ActiveConfigBadge />
       <SectionBoundary source="chat.thread">
         <Thread />
       </SectionBoundary>

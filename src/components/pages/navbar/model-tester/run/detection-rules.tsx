@@ -55,7 +55,7 @@ export function DetectionRules() {
                     </span>
                     {t(ruleKey(ruleId, "WHY"))}
                   </p>
-                  <p className="text-emerald-700 dark:text-emerald-400">
+                  <p className="text-(--wm-ok)">
                     <span className="font-medium">
                       {t("MODEL_TESTER.RULES.NOT_FLAGGED_LABEL")}{" "}
                     </span>
@@ -77,7 +77,7 @@ export function DetectionRules() {
             <li key={id} className="flex gap-2 text-sm">
               <Icon
                 name="circle-check"
-                className="mt-0.5 size-4 shrink-0 text-emerald-500"
+                className="mt-0.5 size-4 shrink-0 text-(--wm-ok)"
               />
               <span>
                 <span className="text-foreground font-medium">

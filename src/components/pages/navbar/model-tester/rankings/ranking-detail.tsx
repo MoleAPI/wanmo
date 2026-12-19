@@ -156,15 +156,17 @@ export function RankingDetail(props: { host: string; model: string }) {
             </div>
             <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-5 py-3 text-xs">
               <span>{t("MODEL_TESTER.DETAIL.REPORT_HELP")}</span>
-              <a
-                href={TESTER_LINKS.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
-              >
-                <Icon name="brand-discord" className="size-3.5" />
-                {t("MODEL_TESTER.RANKINGS.REPORT_DISCORD")}
-              </a>
+              {TESTER_LINKS.discord && (
+                <a
+                  href={TESTER_LINKS.discord}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+                >
+                  <Icon name="brand-discord" className="size-3.5" />
+                  {t("MODEL_TESTER.RANKINGS.REPORT_DISCORD")}
+                </a>
+              )}
               <a
                 href={githubReportUrl(props.host, props.model)}
                 target="_blank"

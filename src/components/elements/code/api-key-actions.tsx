@@ -8,6 +8,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { useApiKey } from "@/hooks/ui/use-api-key";
+import { trackEvent, type ApiKeySurface } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { apiKeyRevealedAtom } from "@/store/client-store";
 import { useAtom } from "jotai";
@@ -17,6 +18,8 @@ import { CopyButton } from "./copy-button";
 export function ApiKeyActions(props: {
   copyText: string;
   showReveal?: boolean;
+  /** Set when the copied text holds the user's real key (api_key_copy). */
+  analyticsSurface?: ApiKeySurface;
 }) {
   const t = useTranslations();
   const [revealed, setRevealed] = useAtom(apiKeyRevealedAtom);
@@ -44,6 +47,10 @@ export function ApiKeyActions(props: {
       )}
       <CopyButton
         text={props.copyText}
+        onCopied={() => {
+          if (props.analyticsSurface)
+            trackEvent("api_key_copy", { surface: props.analyticsSurface });
+        }}
         className="text-muted-foreground hover:text-foreground hover:bg-muted rounded-sm p-1.5 transition-colors"
       />
     </>

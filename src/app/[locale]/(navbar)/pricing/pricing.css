@@ -1,0 +1,38 @@
+.pricing-scope {
+  --mx-accent: var(--primary);
+  --mx-phosphor-glow: transparent;
+}
+.wanmo-shell .pricing-integrations [data-category],
+.wanmo-shell .pricing-integrations [data-category]:is(:hover, :focus-visible) {
+  --wm-tint: var(--mx-ink);
+  box-shadow: none;
+}
+.pricing-integrations .wm-glow::before,
+.pricing-integrations .wm-glow::after {
+  display: none;
+}
+
+html:has(.pricing-plan-jump) {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.pricing-plan-jump) {
+    scroll-behavior: smooth;
+  }
+  .pricing-plan-jump svg {
+    animation: pricing-plan-intro 800ms ease-in-out 2;
+    transition: transform 150ms ease;
+  }
+  .pricing-plan-jump:is(:hover, :focus-visible) svg {
+    transform: translateY(2px);
+  }
+  @keyframes pricing-plan-intro {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 2px;
+    }
+  }
+}

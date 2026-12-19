@@ -1,3 +1,4 @@
+import { IMAGE_RATIOS } from "@/lib/studio/provider-capabilities";
 import { API_ENDPOINTS } from "@/lib/ai/endpoints";
 
 const SYNC_IMAGE_ENDPOINTS = ["image-generation", "openai", "gemini"] as const;
@@ -53,6 +54,7 @@ type SubmitArgs = {
   prompt: string;
   size?: string;
   refs: RefBytes[];
+  mask?: RefBytes;
   n?: number;
   quality?: string;
   outputFormat?: string;
@@ -82,6 +84,14 @@ function buildImageGenerationsBody(args: SubmitArgs): Built {
   for (const [k, v] of Object.entries(args.diffusion ?? {})) {
     if (v !== undefined && v !== null && v !== "") fields.push([k, v]);
   }
+  if (/seedream/i.test(args.model) && args.refs.length) {
+    fields.push(["image", args.refs.map((ref) => ref.dataUri)]);
+    return {
+      kind: "json",
+      path: API_ENDPOINTS.imagesGenerations,
+      body: JSON.stringify(Object.fromEntries(fields)),
+    };
+  }
   if (args.refs.length === 0) {
     return {
       kind: "json",
@@ -101,7 +111,34 @@ function buildImageGenerationsBody(args: SubmitArgs): Built {
       `ref-${form.getAll("image[]").length}.${mimeExt(r.mime)}`,
     );
   }
+  if (args.mask)
+    form.append(
+      "mask",
+      new Blob([new Uint8Array(args.mask.buf)], { type: args.mask.mime }),
+      "mask.png",
+    );
   return { kind: "multipart", path: API_ENDPOINTS.imagesEdits, form };
+}
+
+function imageConfig(size: string) {
+  const [width, height] = size.split("x").map(Number);
+  const ratio = width / height;
+  const aspectRatio = IMAGE_RATIOS.reduce((best, option) => {
+    const value = (entry: string) => {
+      const [w, h] = entry.split(":").map(Number);
+      return Math.abs(w / h - ratio);
+    };
+    return value(option) < value(best) ? option : best;
+  });
+  return {
+    aspectRatio,
+    imageSize:
+      Math.max(width, height) > 2048
+        ? "4K"
+        : Math.max(width, height) > 1024
+          ? "2K"
+          : "1K",
+  };
 }
 
 function buildChatCompletionsBody(args: SubmitArgs): Built {
@@ -118,6 +155,19 @@ function buildChatCompletionsBody(args: SubmitArgs): Built {
     modalities: ["image", "text"],
     n: 1,
   };
+  if (args.size) {
+    body.size = args.size;
+    if (/gemini/i.test(args.model)) {
+      const config = imageConfig(args.size);
+      body.image_config = {
+        aspect_ratio: config.aspectRatio,
+        image_size: config.imageSize,
+      };
+    }
+  }
+  if (args.outputFormat) body.output_format = args.outputFormat;
+  if (args.quality) body.quality = args.quality;
+  if (args.background) body.background = args.background;
   if (args.seed !== undefined) body.seed = args.seed;
   if (args.strength !== undefined) body.strength = args.strength;
   return {
@@ -137,7 +187,7 @@ function buildGeminiGenerateBody(args: SubmitArgs): Built {
   const generationConfig: Record<string, unknown> = {
     responseModalities: ["IMAGE"],
   };
-  if (args.quality) generationConfig.imageSize = args.quality;
+  if (args.size) generationConfig.imageConfig = imageConfig(args.size);
   if (args.seed !== undefined) generationConfig.seed = args.seed;
   const body: Record<string, unknown> = {
     contents: [{ parts }],

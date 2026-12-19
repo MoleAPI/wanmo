@@ -1,15 +1,45 @@
 "use client";
 
-import { useTopUpInfoQuery } from "@/hooks/billing/billing-hook";
+import {
+  useTopUpInfoQuery,
+  type TopUpQuote,
+} from "@/hooks/billing/billing-hook";
+import { useEpaySubscriptionMutation } from "@/hooks/billing/subscription-hook";
+import {
+  epayMethods,
+  lantuClient,
+  rememberLantuOrder,
+  submitEpayCheckout,
+  topUpMinimum,
+  validateLantuCheckout,
+} from "@/lib/api/payment-checkout";
+import { resolvePlanTierKey } from "@/lib/api/subscription";
+import { creditPackTier, trackEvent, type CheckoutMode } from "@/lib/analytics";
 import { useApiMutation } from "@/lib/react-query/hooks";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
-import type { SubscriptionPlanDTO } from "@/openapi";
+import type { LantuCheckout, SubscriptionPlanDTO } from "@/openapi";
 import { paymentMethodAtom, type PaymentMethod } from "@/store/client-store";
 import { useAtom } from "jotai";
-import { useEffect } from "react";
+import { useLocale } from "next-intl";
+import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
+import { useEffect, useState } from "react";
 
-type SubscribeOptions = { onUnauthorized?: () => void };
+type SubscribeOptions = {
+  onUnauthorized?: () => void;
+  /** The tier the caller already resolved (index fallback); else the row's tier_key. */
+  tier?: string;
+};
+
+// Funnel event only: provider is our own gateway name, tier a dictionary key
+// or "custom"/"other". No amounts, ids or user data.
+function trackCheckout(mode: CheckoutMode, tier: string, provider: string) {
+  trackEvent("checkout_start", { mode, tier, provider });
+}
+
+function packTier(amount: number, custom?: boolean): string {
+  return (!custom && creditPackTier(amount)) || "custom";
+}
 
 const core = rpc.api.billing.core;
 
@@ -28,16 +58,23 @@ function useCheckoutMutation() {
 }
 
 export function useBillingActions() {
+  const locale = useLocale();
   const topUpInfoQuery = useTopUpInfoQuery();
   const subMutation = useCheckoutMutation();
+  const epaySubMutation = useEpaySubscriptionMutation();
   const topUpMutation = useCheckoutMutation();
+  const [topUpQuote, setTopUpQuote] = useState<TopUpQuote | null>(null);
+  const [lantuCheckout, setLantuCheckout] = useState<LantuCheckout | null>(
+    null,
+  );
   const [paymentMethod, setPaymentMethod] = useAtom(paymentMethodAtom);
 
   const topUpInfo = topUpInfoQuery.data;
   const enableStripe = topUpInfo?.enable_stripe_topup ?? false;
   const enableCreem = topUpInfo?.enable_creem_topup ?? false;
   const enableNowPayments = topUpInfo?.enable_nowpayments_topup ?? false;
-  const enableCard = enableStripe || enableCreem;
+  const enableCard =
+    enableStripe || (enableCreem && !!topUpInfo?.creemProducts?.length);
   const enableCrypto = enableNowPayments;
   // PayPal runs through Freemius, which sells fixed priced amounts only.
   const enablePayPal = topUpInfo?.enable_freemius_topup ?? false;
@@ -48,34 +85,66 @@ export function useBillingActions() {
   const digistoreAmounts = topUpInfo?.digistore_amounts ?? [];
   const digistoreSubscriptionPlans =
     topUpInfo?.digistore_subscription_plans ?? [];
-  const discount = topUpInfo?.discount ?? {};
+  const localMethods = epayMethods(topUpInfo);
+  const enableLantu = topUpInfo?.enable_lantu_topup ?? false;
+  const lantuMethod = topUpInfo?.pay_methods?.find(
+    (method) => method.type === "lantu",
+  );
+  const stripeMethod = topUpInfo?.pay_methods?.find(
+    (method) => method.type === "stripe",
+  );
+  const nowPaymentsMethod = topUpInfo?.pay_methods?.find(
+    (method) => method.type === "nowpayments",
+  );
+  const lantuMin = topUpMinimum(
+    topUpInfo?.lantu_min_topup,
+    lantuMethod?.min_topup,
+  );
+  const stripeMin = topUpMinimum(
+    topUpInfo?.stripe_min_topup,
+    stripeMethod?.min_topup,
+  );
+  const nowPaymentsMin = topUpMinimum(
+    topUpInfo?.nowpayments_min_topup,
+    nowPaymentsMethod?.min_topup,
+  );
   const creemFeeFixed = topUpInfo?.creem_fee_fixed ?? 0;
   const creemFeePercent = topUpInfo?.creem_fee_percent ?? 0;
   const creemFeeThreshold = topUpInfo?.creem_fee_threshold ?? 0;
 
+  const enableAlipay = localMethods.some((method) => method.type === "alipay");
+  const enableWechat = enableLantu;
+  const alipayMin = topUpMinimum(
+    topUpInfo?.min_topup,
+    localMethods.find((method) => method.type === "alipay")?.min_topup,
+  );
+  const wechatMin = lantuMin;
+  const amountBonus = topUpInfo?.amount_bonus;
+  const partnerInvoiceFeePercent =
+    topUpInfo?.partner_invoice_fee_percent ?? 0.05;
+  const partnerInvoiceWaiveMinUsd =
+    topUpInfo?.partner_invoice_waive_min_usd ?? 1000;
   const availableMethods: PaymentMethod[] = [];
   if (enableCard) availableMethods.push("card");
   if (enablePayPal) availableMethods.push("paypal");
   if (enableCrypto) availableMethods.push("crypto");
   if (enableDigistore) availableMethods.push("digistore");
 
+  if (supportsPartnerPayments(locale)) {
+    if (enableAlipay) availableMethods.push("alipay");
+    if (enableWechat) availableMethods.push("wechat");
+  }
+
   // The stored choice can outlive its provider being switched off upstream, so
   // fall back to the first one still offered.
-  const firstAvailable = availableMethods[0];
-  const methodOffered = availableMethods.includes(paymentMethod);
+  const firstAvailable = availableMethods[0] ?? "card";
+  const methodOffered =
+    availableMethods.includes(paymentMethod) &&
+    (!isPartnerMethod(paymentMethod) || supportsPartnerPayments(locale));
   useEffect(() => {
     if (!topUpInfo || methodOffered || !firstAvailable) return;
     setPaymentMethod(firstAvailable);
   }, [topUpInfo, methodOffered, firstAvailable, setPaymentMethod]);
-
-  function discountFactor(amount: number): number | undefined {
-    return discount[String(amount)];
-  }
-
-  function discountedAmount(amount: number): number {
-    const factor = discountFactor(amount);
-    return factor ? Math.round(amount * factor * 100) / 100 : amount;
-  }
 
   function chargedWithFee(
     credited: number,
@@ -98,70 +167,108 @@ export function useBillingActions() {
     );
   }
 
-  function discountSavings(amount: number): number {
-    return Math.round((amount - discountedAmount(amount)) * 100) / 100;
-  }
-
-  function subscribe(plan: SubscriptionPlanDTO, opts?: SubscribeOptions) {
-    const body = { plan_id: plan.plan.id };
-    const sub = core.subscription;
-    const crypto =
-      enableNowPayments &&
-      (paymentMethod === "crypto" || (!enableStripe && !enableCreem));
+  function subscriptionGateway(plan: SubscriptionPlanDTO) {
     if (
       paymentMethod === "paypal" &&
       enablePayPal &&
       payPalSubscriptionPlans.includes(plan.plan.id)
     )
-      subMutation.mutate(
-        async () => handleElysia(await sub["freemius-pay"].post(body)).pay_link,
-      );
-    else if (
+      return "freemius-pay";
+    if (
       paymentMethod === "digistore" &&
       enableDigistore &&
       digistoreSubscriptionPlans.includes(plan.plan.id)
     )
-      subMutation.mutate(
-        async () =>
-          handleElysia(await sub["digistore-pay"].post(body)).pay_link,
-      );
-    else if (crypto)
-      subMutation.mutate(
-        async () =>
-          handleElysia(await sub["nowpayments-pay"].post(body)).pay_link,
-      );
-    else if (enableStripe)
-      subMutation.mutate(
-        async () => handleElysia(await sub["stripe-pay"].post(body)).pay_link,
-      );
-    else if (enableCreem)
-      subMutation.mutate(
-        async () =>
-          handleElysia(await sub["creem-pay"].post(body)).checkout_url,
-      );
-    else opts?.onUnauthorized?.();
+      return "digistore-pay";
+    if (
+      enableNowPayments &&
+      (paymentMethod === "crypto" || (!enableStripe && !enableCreem))
+    )
+      return "nowpayments-pay";
+    if (enableStripe) return "stripe-pay";
+    if (enableCreem) return "creem-pay";
   }
 
-  function payStripe(amount: number) {
+  function subscribe(plan: SubscriptionPlanDTO, opts?: SubscribeOptions) {
+    const gateway = subscriptionGateway(plan);
+    if (!gateway) return opts?.onUnauthorized?.();
+    trackCheckout(
+      "subscription",
+      opts?.tier ?? resolvePlanTierKey(plan, -1) ?? "other",
+      gateway.replace(/-pay$/, ""),
+    );
+    const body = { plan_id: plan.plan.id };
+    subMutation.mutate(async () => {
+      if (gateway === "creem-pay")
+        return handleElysia(await core.subscription[gateway].post(body))
+          .checkout_url;
+      return handleElysia(await core.subscription[gateway].post(body)).pay_link;
+    });
+  }
+
+  async function startStripe(amount: number) {
     const returnUrl = new URL(window.location.href);
     returnUrl.hash = "";
     const cancel_url = returnUrl.toString();
     returnUrl.searchParams.set("topup", "success");
     const success_url = returnUrl.toString();
-    topUpMutation.mutate(
-      async () =>
-        handleElysia(
-          await core["stripe-pay"].post({
+    return handleElysia(
+      await core["stripe-pay"].post({
+        amount,
+        payment_method: "stripe",
+        success_url,
+        cancel_url,
+      }),
+    ).pay_link;
+  }
+
+  function confirmTopUp() {
+    if (!topUpQuote || topUpMutation.isPending) return;
+    const { amount, provider } = topUpQuote;
+    trackCheckout("credit_pack", packTier(amount), provider);
+    topUpMutation.mutate(async () => {
+      if (provider === "stripe") return startStripe(amount);
+      if (provider === "nowpayments")
+        return handleElysia(
+          await core["nowpayments-pay"].post({
             amount,
-            payment_method: "stripe",
-            success_url,
-            cancel_url,
+            payment_method: "nowpayments",
           }),
-        ).pay_link,
-    );
+        ).pay_link;
+      if (topUpQuote.provider === "epay") {
+        submitEpayCheckout(
+          handleElysia(
+            await core["epay-pay"].post({
+              amount,
+              payment_method: topUpQuote.paymentMethod,
+              need_invoice: topUpQuote.needInvoice,
+            }),
+          ),
+        );
+        return;
+      }
+      const client = lantuClient(navigator.userAgent, navigator.maxTouchPoints);
+      const checkout = validateLantuCheckout(
+        handleElysia(
+          await core["lantu-pay"].post({
+            amount,
+            client,
+            need_invoice: topUpQuote.needInvoice,
+          }),
+        ),
+        client,
+      );
+      if (client === "h5") {
+        rememberLantuOrder(checkout.trade_no);
+        return checkout.pay_link;
+      }
+      setTopUpQuote(null);
+      setLantuCheckout(checkout);
+    });
   }
 
   function payCreem(productId: string, amount?: number, custom?: boolean) {
+    trackCheckout("credit_pack", packTier(amount ?? 0, custom), "creem");
     topUpMutation.mutate(
       async () =>
         handleElysia(
@@ -174,19 +281,8 @@ export function useBillingActions() {
     );
   }
 
-  function payNowPayments(amount: number) {
-    topUpMutation.mutate(
-      async () =>
-        handleElysia(
-          await core["nowpayments-pay"].post({
-            amount,
-            payment_method: "nowpayments",
-          }),
-        ).pay_link,
-    );
-  }
-
   function payPayPal(amount: number) {
+    trackCheckout("credit_pack", packTier(amount), "freemius");
     topUpMutation.mutate(
       async () =>
         handleElysia(
@@ -199,6 +295,7 @@ export function useBillingActions() {
   }
 
   function payDigistore(amount: number) {
+    trackCheckout("credit_pack", packTier(amount), "digistore");
     topUpMutation.mutate(
       async () =>
         handleElysia(
@@ -218,21 +315,67 @@ export function useBillingActions() {
     enablePayPal,
     payPalAmounts,
     enableDigistore,
+    enableLantu,
+    enableAlipay,
+    enableWechat,
+    alipayMin,
+    wechatMin,
+    amountBonus,
+    partnerInvoiceFeePercent,
+    partnerInvoiceWaiveMinUsd,
+    lantuMin,
+    stripeMin,
+    nowPaymentsMin,
+    epayMethods: localMethods,
     digistoreAmounts,
     enableCard,
     availableMethods,
     paymentMethod,
     setPaymentMethod,
-    isSubMutating: subMutation.isPending,
+    isSubMutating: subMutation.isPending || epaySubMutation.isPending,
     isTopUpMutating: topUpMutation.isPending,
     subscribe,
-    payStripe,
+    canSubscribe: (plan: SubscriptionPlanDTO) => !!subscriptionGateway(plan),
+    subscribeEpay: (planId: number, method: string) => {
+      trackCheckout("subscription", "other", "epay");
+      epaySubMutation.mutate({ plan_id: planId, payment_method: method });
+    },
+    topUpQuote,
+    closeTopUpQuote: () => setTopUpQuote(null),
+    lantuCheckout,
+    closeLantuCheckout: () => setLantuCheckout(null),
+    confirmTopUp,
+    payStripe: (amount: number) =>
+      setTopUpQuote({ amount, provider: "stripe", currency: "USD" }),
+    payNowPayments: (amount: number) =>
+      setTopUpQuote({
+        amount,
+        provider: "nowpayments",
+        currency: nowPaymentsMethod?.price_currency || "USD",
+      }),
+    payLantu: (amount: number, needInvoice?: boolean) =>
+      setTopUpQuote({
+        amount,
+        needInvoice,
+        provider: "lantu",
+        currency: "CNY",
+      }),
+    payEpay: (
+      amount: number,
+      method: string,
+      currency: string,
+      needInvoice?: boolean,
+    ) =>
+      setTopUpQuote({
+        amount,
+        provider: "epay",
+        needInvoice,
+        paymentMethod: method,
+        currency,
+      }),
     payCreem,
-    payNowPayments,
     payPayPal,
     payDigistore,
-    discountedAmount,
-    discountSavings,
     creemChargedAmount,
   };
 }

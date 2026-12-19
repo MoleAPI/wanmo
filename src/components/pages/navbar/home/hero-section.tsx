@@ -1,102 +1,84 @@
 import { GetStartedLink } from "@/components/elements/brand/get-started-link";
-import { Link } from "@/i18n/navigation";
-import { FloatingIntegrations } from "@/components/pages/navbar/home/floating-integrations";
+import { rotateWords } from "@/components/elements/fx/rotate-words";
+import { ScrambleRotate } from "@/components/elements/fx/scramble-rotate";
+import { CallReceiptPrinter } from "@/components/pages/navbar/home/call-receipt-printer";
+import { HeroClientStrip } from "@/components/pages/navbar/home/hero-client-strip";
 import { HeroStatsGrid } from "@/components/pages/navbar/home/hero-stats-grid";
 import { HeroSubtitle } from "@/components/pages/navbar/home/hero-subtitle";
+import { HeroValueStrip } from "@/components/pages/navbar/home/hero-value-strip";
 import { StatsPanel } from "@/components/pages/navbar/home/stats-panel";
-import { ScrambleRotate } from "@/components/elements/fx/scramble-rotate";
-import { SETUP_GUIDES } from "@/components/pages/docs/setup-guides";
-import { APP_VALUES } from "@/lib/config/constants";
-import { getTranslations } from "next-intl/server";
 import { Icon } from "@/components/ui/icon";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
+
+/** Spec v2.4 §3: all three hero CTAs are 48px with square corners
+ *  (`--radius`), full width stacked on mobile with the primary on top, side
+ *  by side from `sm` (wrapping in long locales). */
+const HERO_CTA_CLASS =
+  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-(--radius) px-6 text-base font-semibold whitespace-nowrap sm:w-auto";
 
 export async function HeroSection() {
   const t = await getTranslations();
-  const chipTitles = Object.fromEntries(
-    SETUP_GUIDES.map((g) => [g.slug, t(g.titleKey, APP_VALUES)]),
-  );
+  const rotate = rotateWords(t("HOME.HERO.TITLE_ROTATE"));
 
   return (
-    <main className="relative z-10 mx-auto flex max-w-360 flex-col items-center gap-10 px-6 pt-24 pb-16 lg:flex-row lg:gap-20 lg:pt-48 lg:pb-32">
-      <div className="w-full flex-1 space-y-6 text-center lg:space-y-10 lg:text-left">
-        <div className="space-y-6">
-          <div className="border-border bg-secondary inline-flex items-center gap-3 rounded-sm border px-3 py-1.5 backdrop-blur-md">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
+    <section className="relative z-10 mx-auto max-w-[1200px] overflow-x-clip px-5 pt-24 pb-12 sm:pt-28 lg:px-10 lg:pt-32 lg:pb-16 xl:pt-36">
+      {/* Spec v2.4: left 7fr (the two-line display H1 with its rotating
+          second line, subtitle with the product slot, the one-line tagline,
+          three CTAs, three counts), right 5fr (the live card with the receipt
+          printer docked under it). v2.5 item 1: the right column is
+          top-aligned (lg:items-start), so the card's top edge sits level with
+          the top of the H1 instead of floating centred. The two-row client
+          band runs full width under both. One column on mobile, so the DOM
+          order is the 375px stack order. */}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-16">
+        <div className="hero-copy min-w-0 text-left">
+          <h1 className="font-display text-foreground text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
+            <span className="block">{t("HOME.HERO.TITLE_LINE1")}</span>
+            {/* Fixed line box: a word switch never moves the subtitle. */}
+            <span className="hero-accent block min-h-[1.15em]">
+              <ScrambleRotate words={rotate} />
             </span>
-            <span className="text-foreground/70 font-mono text-[10px] tracking-[0.2em] uppercase">
-              {t("HOME.HERO.BADGE")}
-            </span>
-          </div>
-
-          {/* The stylised wordmark below says nothing a searcher typed; the
-              page heading carries what people actually search for. */}
-          <h1 className="text-muted-foreground font-mono text-xs tracking-widest uppercase">
-            {t("HOME.HERO.SEO_HEADING")}
           </h1>
 
-          <p className="text-foreground text-[2.5rem] leading-[1.05] font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-            {t("HOME.HERO.TITLE_LINE1")} <br />
-            <span className="text-muted-foreground">
-              <ScrambleRotate
-                words={t("HOME.HERO.TITLE_ROTATE")
-                  .split(",")
-                  .map((w) => w.trim())
-                  .filter((w) => w.length > 0)}
-                className="font-mono tracking-wider"
-              />
-            </span>
-            {t("HOME.HERO.TITLE_END")}
-          </p>
-
           <HeroSubtitle />
-        </div>
 
-        <div className="flex flex-col items-center justify-center gap-4 font-mono text-xs sm:flex-row lg:justify-start">
-          <GetStartedLink
-            className="bg-primary text-primary-foreground hover:bg-primary/80 flex h-11 w-full items-center justify-center gap-2 px-8 font-bold tracking-widest uppercase transition-colors sm:w-auto"
-            icon={<Icon name="zap" className="h-3.5 w-3.5" />}
-          />
-          <Link
-            href="/models"
-            className="border-border text-foreground hover:border-foreground group flex h-11 w-full items-center justify-center gap-2 border bg-transparent px-8 font-bold tracking-widest uppercase transition-all sm:w-auto"
-          >
-            {t("HOME.HERO.CTA_SECONDARY")}
-            <Icon
-              name="chevron-right"
-              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+          <HeroValueStrip />
+
+          {/* Spec v2.4 §3, v2.5 item 2: Get Started (solid), Explore
+              models (outline) and Playground (outline with the chat icon),
+              three equal buttons. */}
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
+            <GetStartedLink
+              ctaLocation="hero"
+              className={`matrix-cta ${HERO_CTA_CLASS}`}
+              icon={<Icon name="arrow-right" className="order-last size-4" />}
             />
-          </Link>
-          <Link
-            href="/chat"
-            className="border-border text-foreground hover:border-foreground group flex h-11 w-full items-center justify-center gap-2 border bg-transparent px-8 font-bold tracking-widest uppercase transition-all sm:w-auto"
-          >
-            <Icon name="message-circle" className="h-3.5 w-3.5" />
-            {t("HOME.CHAT.CTA_OPEN")}
-          </Link>
+            <Link
+              href="/models"
+              className={`matrix-cta-ghost ${HERO_CTA_CLASS}`}
+            >
+              {t("HOME.HERO.CTA_MODELS")}
+            </Link>
+            <Link href="/chat" className={`matrix-cta-ghost ${HERO_CTA_CLASS}`}>
+              <Icon name="message-circle" className="size-4" />
+              {t("HOME.HERO.CTA_WORKSPACE")}
+            </Link>
+          </div>
+
+          <HeroStatsGrid />
         </div>
 
-        <Link
-          href={{
-            pathname: "/docs/integrations/[slug]",
-            params: { slug: "janitor-ai" },
-          }}
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs underline underline-offset-4"
-        >
-          {t("DOCS.JANITOR_AI.TITLE")}
-          <Icon name="chevron-right" className="h-3 w-3" />
-        </Link>
-
-        <HeroStatsGrid />
-      </div>
-
-      <div className="flex w-full max-w-lg flex-1 justify-center lg:max-w-none lg:justify-end">
-        <div className="relative w-full max-w-lg">
-          <FloatingIntegrations titles={chipTitles} />
+        {/* The live card, then the receipt printer docked to its foot. */}
+        <div className="min-w-0">
           <StatsPanel />
+          <CallReceiptPrinter />
         </div>
       </div>
-    </main>
+
+      <div className="mt-10 lg:mt-14">
+        <HeroClientStrip />
+      </div>
+    </section>
   );
 }

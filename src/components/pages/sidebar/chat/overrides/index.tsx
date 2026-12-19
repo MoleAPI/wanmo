@@ -2,6 +2,7 @@
 
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
 
+import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import {
@@ -54,6 +55,7 @@ import {
 import { formDefaults } from "@/lib/validation/helpers";
 
 type DrawerProps = {
+  embedded?: boolean;
   convId: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -146,49 +148,84 @@ export function ConversationOverridesDrawer(props: DrawerProps) {
     }
   };
 
+  const content = (
+    <>
+      {props.embedded ? (
+        <div className="flex items-start justify-between border-b p-4">
+          <div>
+            <h2 className="text-sm font-semibold">
+              {t("CHAT.STUDIO.SETTINGS")}
+            </h2>
+            <p className="text-muted-foreground mt-1 text-xs">
+              {t("CHAT.OVERRIDES.DESCRIPTION")}
+            </p>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t("COMMON.CLOSE")}
+            onClick={() => props.onOpenChange(false)}
+          >
+            <Icon name="x" className="size-4" />
+          </Button>
+        </div>
+      ) : (
+        <SheetHeader>
+          <SheetTitle>{t("CHAT.OVERRIDES.TITLE")}</SheetTitle>
+          <SheetDescription>{t("CHAT.OVERRIDES.DESCRIPTION")}</SheetDescription>
+        </SheetHeader>
+      )}
+
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="@container flex min-h-0 flex-1 flex-col"
+        >
+          <div className="flex flex-col gap-5 px-4">
+            {!isDefaultsMode && (
+              <OverridesBindingFields control={form.control} />
+            )}
+
+            <OverridesGenerationFields
+              control={form.control}
+              webSearchEnabled={webSearchEnabled}
+            />
+
+            {!isDefaultsMode && <ImageRefsField convId={props.convId!} />}
+
+            <SamplingFields metadata={activeModelMetadata} />
+
+            <OverridesPromptFields control={form.control} />
+          </div>
+
+          <SheetFooter>
+            <Button
+              type="submit"
+              disabled={updateSettings.isPending || updateBindings.isPending}
+            >
+              {t("COMMON.SAVE")}
+            </Button>
+          </SheetFooter>
+        </form>
+      </Form>
+    </>
+  );
+  if (props.embedded)
+    return (
+      <aside
+        aria-label={t("CHAT.STUDIO.SETTINGS")}
+        className="bg-background flex w-[360px] shrink-0 flex-col overflow-y-auto border-l"
+      >
+        {content}
+      </aside>
+    );
   return (
     <Sheet open={props.open} onOpenChange={props.onOpenChange}>
       <SheetContent
         side={isMobile ? "bottom" : "right"}
         className="max-h-[90dvh] overflow-x-hidden overflow-y-auto sm:max-w-md"
       >
-        <SheetHeader>
-          <SheetTitle>{t("CHAT.OVERRIDES.TITLE")}</SheetTitle>
-          <SheetDescription>{t("CHAT.OVERRIDES.DESCRIPTION")}</SheetDescription>
-        </SheetHeader>
-
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex min-h-0 flex-1 flex-col"
-          >
-            <div className="flex flex-col gap-5 px-4">
-              {!isDefaultsMode && (
-                <OverridesBindingFields control={form.control} />
-              )}
-
-              <OverridesGenerationFields
-                control={form.control}
-                webSearchEnabled={webSearchEnabled}
-              />
-
-              {!isDefaultsMode && <ImageRefsField convId={props.convId!} />}
-
-              <SamplingFields metadata={activeModelMetadata} />
-
-              <OverridesPromptFields control={form.control} />
-            </div>
-
-            <SheetFooter>
-              <Button
-                type="submit"
-                disabled={updateSettings.isPending || updateBindings.isPending}
-              >
-                {t("COMMON.SAVE")}
-              </Button>
-            </SheetFooter>
-          </form>
-        </Form>
+        {content}
       </SheetContent>
     </Sheet>
   );

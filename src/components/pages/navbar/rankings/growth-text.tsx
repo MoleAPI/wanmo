@@ -25,9 +25,7 @@ export function GrowthText(props: GrowthTextProps) {
     <span
       className={cn(
         "font-mono tabular-nums",
-        isUp
-          ? "text-emerald-700 dark:text-emerald-400"
-          : "text-rose-600 dark:text-rose-400",
+        isUp ? "text-(--wm-ok)" : "text-(--wm-down)",
         props.className,
       )}
     >

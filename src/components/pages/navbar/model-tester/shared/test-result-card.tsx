@@ -68,24 +68,24 @@ export type ResultCardData = {
 };
 
 type VerdictTone = {
-  badge: "default" | "destructive" | "secondary";
+  className: string;
   icon: string;
   labelKey: TranslationKey;
 };
 
 const VERDICT_TONE: Record<ResultCardData["verdict"], VerdictTone> = {
   genuine: {
-    badge: "default",
+    className: "border-(--wm-ok)/30 bg-(--wm-ok-bg) text-(--wm-ok)",
     icon: "shield-check",
     labelKey: "MODEL_TESTER.VERDICT.GENUINE",
   },
   suspicious: {
-    badge: "destructive",
+    className: "border-(--wm-down)/30 bg-(--wm-down-bg) text-(--wm-down)",
     icon: "triangle-alert",
     labelKey: "MODEL_TESTER.VERDICT.SUSPICIOUS",
   },
   unverified: {
-    badge: "secondary",
+    className: "border-border bg-muted/40 text-muted-foreground",
     icon: "circle-help",
     labelKey: "MODEL_TESTER.VERDICT.UNVERIFIED",
   },
@@ -127,10 +127,9 @@ const SEVERITY_KEY: Record<string, TranslationKey> = {
   note: "MODEL_TESTER.RESULT.SEVERITY.NOTE",
 };
 const SEVERITY_TONE: Record<string, string> = {
-  fail: "border-destructive/30 bg-destructive/10 text-destructive",
-  suspect: "border-destructive/30 bg-destructive/10 text-destructive",
-  inconclusive:
-    "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+  fail: "border-(--wm-down)/30 bg-(--wm-down-bg) text-(--wm-down)",
+  suspect: "border-(--wm-down)/30 bg-(--wm-down-bg) text-(--wm-down)",
+  inconclusive: "border-(--wm-warn)/30 bg-(--wm-warn-bg) text-(--wm-warn)",
   note: "border-border bg-muted/40 text-muted-foreground",
 };
 
@@ -144,12 +143,12 @@ const SURVEY_KEY: Record<string, TranslationKey> = {
 
 const HIGHLIGHT_CLASS: Record<NonNullable<HighlightKind>, string> = {
   foreign:
-    "rounded-sm bg-destructive/15 text-destructive px-0.5 font-medium dark:bg-destructive/25",
+    "rounded-sm bg-(--wm-down-bg)/50 text-(--wm-down) px-0.5 font-medium",
   "coding-tool":
-    "rounded-sm bg-destructive/15 text-destructive px-0.5 font-medium dark:bg-destructive/25",
-  scam: "rounded-sm bg-destructive/15 text-destructive px-0.5 font-medium dark:bg-destructive/25",
-  cjk: "rounded-sm bg-amber-500/20 px-0.5 font-medium text-amber-700 dark:text-amber-400",
-  home: "rounded-sm bg-emerald-500/20 px-0.5 font-medium text-emerald-700 dark:text-emerald-400",
+    "rounded-sm bg-(--wm-down-bg)/50 text-(--wm-down) px-0.5 font-medium",
+  scam: "rounded-sm bg-(--wm-down-bg)/50 text-(--wm-down) px-0.5 font-medium",
+  cjk: "rounded-sm bg-(--wm-warn-bg)/50 px-0.5 font-medium text-(--wm-warn)",
+  home: "rounded-sm bg-(--wm-ok-bg)/50 px-0.5 font-medium text-(--wm-ok)",
 };
 
 const LEGEND_KEY: Record<NonNullable<HighlightKind>, TranslationKey> = {
@@ -296,11 +295,11 @@ function ProbeRow(props: { probe: TestResultProbe; provider: VendorId }) {
           ) : null}
 
           {ruleTitleKey && ruleWhyKey ? (
-            <div className="border-destructive/40 bg-destructive/5 flex flex-col gap-1 rounded-md border p-2">
+            <div className="flex flex-col gap-1 rounded-md border border-(--wm-down)/40 bg-(--wm-down-bg) p-2">
               <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
                 <Icon
                   name="triangle-alert"
-                  className="text-destructive size-3.5"
+                  className="size-3.5 text-(--wm-down)"
                 />
                 {t(ruleTitleKey)}
               </span>
@@ -447,10 +446,9 @@ function probeTone(probe: TestResultProbe): ProbeTone {
 }
 
 const PROBE_PILL_TONE: Record<ProbeTone, string> = {
-  pass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  transient:
-    "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  fail: "border-destructive/30 bg-destructive/10 text-destructive",
+  pass: "border-(--wm-ok)/30 bg-(--wm-ok-bg) text-(--wm-ok)",
+  transient: "border-(--wm-warn)/30 bg-(--wm-warn-bg) text-(--wm-warn)",
+  fail: "border-(--wm-down)/30 bg-(--wm-down-bg) text-(--wm-down)",
 };
 const PROBE_TONE_ICON: Record<
   ProbeTone,
@@ -461,9 +459,9 @@ const PROBE_TONE_ICON: Record<
   fail: "circle-x",
 };
 const PROBE_ROW_ICON_TONE: Record<ProbeTone, string> = {
-  pass: "text-emerald-500",
-  transient: "text-amber-500",
-  fail: "text-destructive",
+  pass: "text-(--wm-ok)",
+  transient: "text-(--wm-warn)",
+  fail: "text-(--wm-down)",
 };
 
 function ProbePill(props: { probe: TestResultProbe }) {
@@ -521,7 +519,7 @@ export function TestResultCard(props: {
                 {props.timestamp}
               </span>
             ) : null}
-            <Badge variant={tone.badge} className="gap-1.5">
+            <Badge variant="outline" className={cn("gap-1.5", tone.className)}>
               <Icon name={tone.icon} className="size-3.5" />
               {t(tone.labelKey)}
             </Badge>
@@ -572,9 +570,9 @@ export function TestResultCard(props: {
               <span
                 className={
                   result.signature.state === "signed"
-                    ? "font-mono text-emerald-600 dark:text-emerald-400"
+                    ? "font-mono text-(--wm-ok)"
                     : result.signature.state === "no-thinking"
-                      ? "font-mono text-red-600 dark:text-red-400"
+                      ? "font-mono text-(--wm-down)"
                       : "text-foreground font-mono"
                 }
               >
@@ -591,8 +589,8 @@ export function TestResultCard(props: {
               <span
                 className={
                   result.tokenTruth.ok
-                    ? "font-mono text-emerald-600 dark:text-emerald-400"
-                    : "font-mono text-red-600 dark:text-red-400"
+                    ? "font-mono text-(--wm-ok)"
+                    : "font-mono text-(--wm-down)"
                 }
               >
                 {t(
@@ -611,8 +609,8 @@ export function TestResultCard(props: {
               <span
                 className={
                   result.thinkingFloor.state === "no-thinking"
-                    ? "font-mono text-red-600 dark:text-red-400"
-                    : "font-mono text-emerald-600 dark:text-emerald-400"
+                    ? "font-mono text-(--wm-down)"
+                    : "font-mono text-(--wm-ok)"
                 }
               >
                 {t(
@@ -652,7 +650,7 @@ export function TestResultCard(props: {
         ) : null}
 
         {result.connectivityError ? (
-          <p className="text-destructive flex items-center gap-2 text-sm">
+          <p className="flex items-center gap-2 text-sm text-(--wm-down)">
             <Icon name="triangle-alert" className="size-4" />
             {t(
               CONN_KEY[result.connectivityError] ??

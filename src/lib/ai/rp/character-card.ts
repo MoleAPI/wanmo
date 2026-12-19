@@ -1,4 +1,5 @@
 import { msg } from "@/lib/config/constants";
+import { MAX_DESC_LEN, MAX_NAME_LEN } from "@/lib/validation/rp";
 import { parseCard } from "@character-foundry/character-foundry/loader";
 import {
   exportCard,
@@ -51,6 +52,52 @@ const MIME_TO_EXT: Record<string, string> = {
   "image/jpeg": "jpeg",
   "image/png": "png",
 };
+
+/** Generated cards import only text fields, never extensions or remote assets. */
+export function parseGeneratedCharacterCard(json: string) {
+  if (json.length > 2_000_000) return null;
+  try {
+    const raw = JSON.parse(json);
+    if (raw?.spec !== "chara_card_v2" || raw.spec_version !== "2.0")
+      return null;
+    const data = raw.data;
+    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+    const fields = {
+      name: "name",
+      description: "description",
+      personality: "personality",
+      scenario: "scenario",
+      firstMessage: "first_mes",
+      exampleMessages: "mes_example",
+      systemPrompt: "system_prompt",
+      postHistoryInstructions: "post_history_instructions",
+    } as const;
+    const clean: Record<string, string> = {};
+    for (const [field, source] of Object.entries(fields)) {
+      const value = data[source] === undefined ? "" : data[source];
+      if (typeof value !== "string") return null;
+      const text = value.trim();
+      if (text.length > (field === "name" ? MAX_NAME_LEN : MAX_DESC_LEN))
+        return null;
+      clean[field] = text;
+    }
+    if (!clean.name) return null;
+    const parsed = parseCard(new TextEncoder().encode(json));
+    if (parsed.spec !== "v2" || !parsed.card.data?.name) return null;
+    return clean;
+  } catch {
+    return null;
+  }
+}
+
+export function generatedCharacterCards(text: string) {
+  return [
+    ...text.matchAll(/^```(?:json)?[^\S\r\n]*\r?\n([\s\S]*?)^```[^\S\r\n]*$/gm),
+  ].flatMap((match) => {
+    const body = parseGeneratedCharacterCard(match[1]);
+    return body ? [{ json: match[1], body }] : [];
+  });
+}
 
 export async function parseCharacterCardFile(
   file: File,

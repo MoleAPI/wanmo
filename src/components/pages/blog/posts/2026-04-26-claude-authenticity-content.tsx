@@ -3,9 +3,7 @@ import { LINK_CHUNKS } from "@/components/pages/blog/post-sections";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 
-const VERIFIER_URL = "https://github.com/unorouter/ai-model-verifier";
 const NPM_URL = "https://www.npmjs.com/package/ai-model-verifier";
-const SYNC_URL = "https://github.com/unorouter/new-api-sync";
 
 const external = (href: string) => (chunks: React.ReactNode) => (
   <a href={href} target="_blank" rel="noopener noreferrer">
@@ -19,9 +17,9 @@ const marks = {
   link: (chunks: React.ReactNode) => (
     <Link href="/ai-api-model-tester">{chunks}</Link>
   ),
-  verifier: external(VERIFIER_URL),
+  verifier: external(NPM_URL),
   npm: external(NPM_URL),
-  sync: external(SYNC_URL),
+  sync: (chunks: React.ReactNode) => <code>{chunks}</code>,
 };
 
 const P = "BLOG.POSTS.CLAUDE_AUTHENTICITY";

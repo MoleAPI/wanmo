@@ -1,5 +1,13 @@
 "use client";
 
+import { matchesModality } from "@/lib/api/model-modality";
+import { useDiscountedFilter } from "@/hooks/ui/use-models-hook";
+import { isMultimodalModality } from "@/lib/api/multimodal-cover";
+import {
+  resolveModelPricing,
+  showFreeSurfaces,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
 import {
   categoriesAtom,
@@ -8,6 +16,7 @@ import {
   inputModalitiesAtom,
   isDirtyAtom,
   maxAgeDaysAtom,
+  outputModalityAtom,
   outputPriceMaxAtom,
   priceRangeAtom,
   selectedVendorsAtom,
@@ -28,7 +37,26 @@ import {
   ToolsGroup,
   PricingGroup,
   FilterSidebarShell,
+  VendorFilterGroup,
 } from "./filter-groups";
+
+/**
+ * The release-age filter only shows where it can narrow something: not on
+ * image / video / audio tabs, and not while no model on the tab carries a
+ * release date (it would filter everything out). An active value always
+ * shows, so a URL that set it can still be cleared here.
+ */
+export function showAgeFilter(input: {
+  models: readonly { release_ts: number; type: string; model_name: string }[];
+  outputModality: Parameters<typeof matchesModality>[1];
+  maxAgeDays: number;
+}): boolean {
+  if (input.maxAgeDays > 0) return true;
+  if (isMultimodalModality(input.outputModality)) return false;
+  return input.models.some(
+    (m) => m.release_ts > 0 && matchesModality(m, input.outputModality),
+  );
+}
 
 function uniqueSorted(values: string[]): string[] {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b));
@@ -50,7 +78,9 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
   const [selectedVendors, setSelectedVendors] = useAtom(selectedVendorsAtom);
   const [toolsOnly, setToolsOnly] = useAtom(toolsOnlyAtom);
   const [hideFree, setHideFree] = useAtom(hideFreeAtom);
-  const [discountedOnly, setDiscountedOnly] = useAtom(discountedOnlyAtom);
+  const discountedOnly = useAtomValue(discountedOnlyAtom);
+  const setDiscountedOnly = useDiscountedFilter(props.models);
+  const outputModality = useAtomValue(outputModalityAtom);
   const isDirty = useAtomValue(isDirtyAtom);
   const clearFilters = useSetAtom(clearFiltersAtom);
 
@@ -70,20 +100,32 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
   const paramOptions = uniqueSorted(
     props.models.flatMap((m) => m.metadata?.supportedParametersAll ?? []),
   );
-  const vendorOptions = uniqueSorted(props.models.map((m) => m.vendor));
 
   return (
     <FilterSidebarShell showReset={isDirty} onReset={() => clearFilters()}>
-      <InputModalitiesGroup
-        value={inputModalities}
-        onChange={setInputModalities}
+      <VendorFilterGroup
+        models={props.models}
+        value={selectedVendors}
+        onChange={setSelectedVendors}
       />
-      <ToolsGroup value={toolsOnly} onChange={setToolsOnly} />
       <PricingGroup
         value={hideFree}
         onChange={setHideFree}
         discountedOnly={discountedOnly}
         onDiscountedOnlyChange={setDiscountedOnly}
+        showHideFree={showFreeSurfaces(
+          props.models.filter((m) => m.is_free).length,
+        )}
+        showDiscounted={props.models.some(
+          (m) =>
+            !m.is_free &&
+            resolveModelPricing(m as ModelWithPublicPricing).discountPct > 0,
+        )}
+      />
+      <ToolsGroup value={toolsOnly} onChange={setToolsOnly} />
+      <InputModalitiesGroup
+        value={inputModalities}
+        onChange={setInputModalities}
       />
       <ContextGroup value={contextMin} onChange={setContextMin} />
       <PriceGroup
@@ -96,13 +138,11 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
         value={outputPriceMax}
         onChange={setOutputPriceMax}
       />
-      <ModelAgeGroup value={maxAgeDays} onChange={setMaxAgeDays} />
-      <MultiSelectGroup
-        label={t("MODELS.FILTER.SERIES")}
-        options={seriesOptions}
-        value={series}
-        onChange={setSeries}
-      />
+      {showAgeFilter({
+        models: props.models,
+        outputModality,
+        maxAgeDays,
+      }) && <ModelAgeGroup value={maxAgeDays} onChange={setMaxAgeDays} />}
       <MultiSelectGroup
         label={t("MODELS.FILTER.CATEGORIES")}
         options={categoryOptions}
@@ -110,16 +150,16 @@ export function ModelsFilterSidebar(props: { models: PricingCatalogModel[] }) {
         onChange={setCategories}
       />
       <MultiSelectGroup
+        label={t("MODELS.FILTER.SERIES")}
+        options={seriesOptions}
+        value={series}
+        onChange={setSeries}
+      />
+      <MultiSelectGroup
         label={t("MODELS.FILTER.SUPPORTED_PARAMETERS")}
         options={paramOptions}
         value={supportedParameters}
         onChange={setSupportedParameters}
-      />
-      <MultiSelectGroup
-        label={t("MODELS.FILTER.PROVIDERS")}
-        options={vendorOptions}
-        value={selectedVendors}
-        onChange={setSelectedVendors}
       />
     </FilterSidebarShell>
   );
