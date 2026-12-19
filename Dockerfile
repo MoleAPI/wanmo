@@ -4,7 +4,12 @@ COPY package.json ./
 # patchedDependencies in package.json point here; bun install fails without it.
 COPY patches ./patches
 RUN bun install
+# Warm Next after its cache hooks are ready so SQLite migrations run on boot.
+RUN runtime=node_modules/next-bun-compile/dist/runtime/serve.js && \
+    test "$(grep -Fc 'const shutdown = async () =>' "$runtime")" = 1 && \
+    sed -i '/const shutdown = async () =>/i\  if (process.env.TURSO_DATABASE_URL?.startsWith("file:")) handler = await getHandlerOnce();' "$runtime"
 COPY . .
+RUN mkdir -p /app/data
 # The Docker context excludes all private env files.
 RUN cp .env.public .env
 ENV STANDALONE=1
@@ -48,7 +53,7 @@ RUN mkdir -p /app/sourcemaps/server && cd .next/server && find . \( -name '*.js.
 
 FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f AS prod
 WORKDIR /app
-ENV NODE_ENV=production
+ENV NODE_ENV=production STANDALONE=1
 ARG GIT_SHA=dev
 ENV NEXT_DEPLOYMENT_ID=$GIT_SHA
 ENV PORT=3000
@@ -56,6 +61,7 @@ ENV HOSTNAME="0.0.0.0"
 # the binary extracts its runtime tree here on first start and runs with it as cwd
 ENV NBC_RUNTIME_DIR=/app
 COPY --from=builder --chown=nonroot:nonroot /app/server ./server
+COPY --from=builder --chown=nonroot:nonroot /app/data ./data
 COPY --from=builder --chown=nonroot:nonroot /app/sourcemaps ./sourcemaps
 EXPOSE 3000
 ENTRYPOINT ["./server"]

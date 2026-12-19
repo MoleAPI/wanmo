@@ -24,7 +24,7 @@ export function getDb(): LibSQLDatabase<typeof schema> {
   _db = drizzle(client, { schema });
 
   if (!serverEnv.standalone) {
-    migrate(_db, { migrationsFolder: resolve("drizzle/server") })
+    migrateServerDb(_db)
       .catch((e) => {
         if (isAlreadyExistsError(e)) {
           logger.warn("Migration baseline already applied; skipping", {
@@ -53,6 +53,10 @@ export function getDb(): LibSQLDatabase<typeof schema> {
   }
 
   return _db;
+}
+
+export function migrateServerDb(db = getDb()) {
+  return migrate(db, { migrationsFolder: resolve("drizzle/server") });
 }
 
 function isAlreadyExistsError(e: unknown): boolean {
