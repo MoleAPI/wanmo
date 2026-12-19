@@ -16,7 +16,7 @@ import {
 import { Elysia } from "elysia";
 import type { UserGroup } from "@/lib/validation/data-policy";
 import { deriveUpstream } from "@/server/constants";
-import { resolveBestKey } from "./best-key.service";
+import { resolveBestKey, starterKey } from "./best-key.service";
 
 export const tokenRoute = new Elysia({ prefix: "/token" })
   .derive(deriveUpstream)
@@ -93,6 +93,7 @@ export const tokenRoute = new Elysia({ prefix: "/token" })
     { params: tokenIdParams },
   )
 
+  .post("/starter", ({ upstream }) => starterKey(upstream.headers))
   .get("/best-key", async ({ upstream }) => {
     const key = await resolveBestKey(upstream.headers);
     return { key };

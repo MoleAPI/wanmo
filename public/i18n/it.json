@@ -3702,6 +3702,19 @@
     "GIFT_CARDS": "Carte regalo",
     "CONSENTS": "Consensi"
   },
+  "STARTER": {
+    "TITLE": "Inizia in tre passi",
+    "TEST": "Invia richiesta di prova",
+    "SPENT": "Spesa di oggi",
+    "CREDIT": "Credito insufficiente. Ricarica il conto.",
+    "ROUTE": "Nessun percorso disponibile. Cambia modello o riprova.",
+    "IP": "Limite di registrazioni per la rete raggiunto. Riprova più tardi o accedi.",
+    "LOGIN": "Accedi di nuovo.",
+    "PAID": "Pagamento ricevuto. Controlla il saldo.",
+    "CANCELLED": "Pagamento annullato.",
+    "FAILED": "Pagamento non riuscito.",
+    "FIRST": "Invia la prima richiesta"
+  },
   "DASHBOARD": {
     "GREETING": {
       "MORNING": "Buongiorno",
@@ -6390,7 +6403,7 @@
       "H_AUTOCONTINUE": "Continuazione automatica",
       "P_AUTOCONTINUE_1": "La continuazione automatica richiede un seguito quando una risposta si interrompe a metà frase, fino a tre volte. Attivala per singola conversazione nel pannello impostazioni.",
       "H_BACKGROUND_MODELS": "Modelli in background nei tuoi log",
-      "P_BACKGROUND_MODELS_1": "Il registro può includere attività in background.",
+      "P_BACKGROUND_MODELS_1": "Se scegli un modello per i titoli delle chat, ogni richiesta di titolo compare separatamente nel registro di utilizzo.",
       "H_NEXT": "Dove andare adesso",
       "P_NEXT_1": "Importa una card di personaggio, crea una persona, poi leggi Preset per capire come viene assemblato il prompt. Lorebook e Macro coprono i sistemi più profondi.",
       "P_NEXT_2": "apre la ricerca in tutte le pagine della documentazione.",
@@ -7017,22 +7030,22 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Avvio rapido: la tua prima richiesta in 5 minuti",
-        "DESCRIPTION": "Scegli un modello di testo dal catalogo e controlla il prezzo. Le richieste API richiedono una chiave.",
+        "DESCRIPTION": "Una chiamata API funzionante in cinque minuti.",
         "KEYWORDS": "avvio rapido, chiave API, base URL, compatibile con OpenAI, prima richiesta, curl, Python, Node.js"
       },
       "TITLE": "Avvio rapido",
       "SUBTITLE": "Una chiamata API funzionante in cinque minuti.",
       "H_OVERVIEW": "Come funziona {appName}",
-      "P_OVERVIEW_1": "Scegli un modello di testo dal catalogo e controlla il prezzo.",
+      "P_OVERVIEW_1": "Wanmo inoltra le richieste ai modelli indicati per nome tramite un unico endpoint API.",
       "P_OVERVIEW_2": "Accedi per chattare. Le chat restano in questo browser.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Punta qualsiasi client compatibile con OpenAI a questi due valori:",
       "T_VARIABLE": "Variabile",
       "T_VALUE": "Valore",
-      "T_API_KEY_VALUE": "La chiave che crei nella pagina Token",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Gli strumenti che usano un protocollo nativo vogliono il dominio nudo, senza /v1: Claude Code usa ANTHROPIC_BASE_URL, Gemini CLI usa GOOGLE_GEMINI_BASE_URL. Ogni guida di integrazione indica il valore esatto.",
       "H_API_KEY": "Creare una chiave API",
-      "P_API_KEY_1": "Registrati, apri la Tokens page, crea una chiave. Viene mostrata una sola volta.",
+      "P_API_KEY_1": "Accedi e apri Chiavi API per copiare una chiave o crearne una.",
       "P_API_KEY_2": "Le richieste API richiedono una chiave.",
       "H_FIRST_REQUEST": "Effettua la tua prima richiesta",
       "P_FIRST_REQUEST_1": "Sostituisci YOUR_API_KEY con la tua chiave (già compilata sotto se hai effettuato l'accesso):",
@@ -7046,7 +7059,7 @@
       "P_NEXT_2": "Per capire prezzi, sconti e disponibilità, leggi",
       "P_API_KEY_SCOPES": "Scadenze, limiti di spesa, allowlist di modelli, restrizioni IP e blocco dei gruppi sono trattati in",
       "P_NEXT_ERRORS": "Prima di andare in produzione, scorri codici di stato e limiti in",
-      "ALT_CREATE_KEY": "Finestra di creazione chiave nella pagina Tokens"
+      "ALT_CREATE_KEY": "Creare una chiave API"
     },
     "MODELS_AND_PRICING": {
       "META": {

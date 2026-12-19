@@ -80,7 +80,13 @@ export function TopUpAmountPicker({
   const rate = paygBonusRate(amount, billing.amountBonus);
   const bonus = Math.round(amount * rate * 100) / 100;
   const pay = () => {
-    if (!valid || !configured || billing.isTopUpMutating) return;
+    if (
+      !valid ||
+      !configured ||
+      !!billing.topUpQuote ||
+      billing.isTopUpMutating
+    )
+      return;
     onPay(() => {
       if (partner && method === "wechat") billing.payLantu(amount, needInvoice);
       else if (partner && method === "alipay")
@@ -200,7 +206,12 @@ export function TopUpAmountPicker({
         )}
         <button
           type="button"
-          disabled={!valid || !configured || billing.isTopUpMutating}
+          disabled={
+            !valid ||
+            !configured ||
+            !!billing.topUpQuote ||
+            billing.isTopUpMutating
+          }
           onClick={pay}
           className="matrix-cta flex h-10 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >

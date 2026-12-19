@@ -123,6 +123,8 @@ export function isConsumeLike(type: number): boolean {
 }
 
 export interface ParsedOther {
+  error_code?: string;
+  status_code?: number;
   group?: string;
   cache_tokens?: number;
   cache_creation_tokens?: number;

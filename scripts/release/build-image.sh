@@ -26,6 +26,10 @@ build() {
     --build-arg "GIT_SHA=$sha" \
     --build-arg "NEXT_PUBLIC_URL=$2" \
     --build-arg "NEXT_PUBLIC_API_URL=$3" \
+    --build-arg "NEXT_PUBLIC_UMAMI_SCRIPT_URL=${NEXT_PUBLIC_UMAMI_SCRIPT_URL:-}" \
+    --build-arg "NEXT_PUBLIC_UMAMI_WEBSITE_ID=${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}" \
+    --build-arg "NEXT_PUBLIC_UMAMI_HOST_URL=${NEXT_PUBLIC_UMAMI_HOST_URL:-}" \
+    --build-arg "NEXT_PUBLIC_UMAMI_DOMAINS=${NEXT_PUBLIC_UMAMI_DOMAINS:-}" \
     -t "$WANMO_REGISTRY/$1:$tag" -
 }
 

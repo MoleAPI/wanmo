@@ -293,6 +293,9 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
       separator: true,
       disabled: deleteMutation.isPending,
       onClick: () =>
+        window.confirm(
+          t("TOKEN.DELETE.TITLE") + "\n" + t("TOKEN.DELETE.DESCRIPTION"),
+        ) &&
         deleteMutation.mutate(
           { id: token.id },
           {

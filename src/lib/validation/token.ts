@@ -3,7 +3,6 @@ import { msg } from "../config/constants";
 
 export const tokenFormSchema = t.Object({
   name: t.String({
-    minLength: 1,
     maxLength: 50,
     default: "",
     error: msg("FORM.ERROR.REQUIRED"),
