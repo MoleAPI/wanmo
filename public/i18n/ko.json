@@ -3682,6 +3682,7 @@
       "REQUEST_NEW_LINK": "새 링크 요청"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "로그인하면 <terms>서비스 약관</terms>에 동의하게 됩니다. <privacy>개인정보 처리방침</privacy>을 확인하세요.",
       "REGISTER": "계정을 만들면 <terms>서비스 약관</terms>에 동의하는 것으로 간주됩니다. 데이터 처리 방식에 관한 정보는 <privacy>개인정보 처리방침</privacy>에서 확인하실 수 있습니다.",
       "OAUTH": "이 서비스 중 하나로 새 계정을 만들면 <terms>서비스 약관</terms>에 동의하는 것으로 간주됩니다. 데이터 처리 방식에 관한 정보는 <privacy>개인정보 처리방침</privacy>에서 확인하실 수 있습니다."
     },
@@ -3713,6 +3714,7 @@
     "CONSENTS": "동의"
   },
   "STARTER": {
+    "TOOL": "도구 선택",
     "TITLE": "세 단계로 시작하기",
     "TEST": "테스트 요청 보내기",
     "SPENT": "오늘 지출",

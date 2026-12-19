@@ -3682,6 +3682,7 @@
       "REQUEST_NEW_LINK": "重新申請連結"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "登入即表示你同意<terms>服務條款</terms>。如需瞭解我們如何處理你的資料，請參閱<privacy>隱私權政策</privacy>。",
       "REGISTER": "建立帳戶即表示你接受我們的<terms>服務條款</terms>。關於我們如何處理你的資料，請參閱我們的<privacy>隱私權政策</privacy>。",
       "OAUTH": "如果你透過以下任一服務建立新帳戶，即表示你接受我們的<terms>服務條款</terms>。關於我們如何處理你的資料，請參閱我們的<privacy>隱私權政策</privacy>。"
     },
@@ -3713,6 +3714,7 @@
     "CONSENTS": "同意"
   },
   "STARTER": {
+    "TOOL": "選擇工具",
     "TITLE": "三步開始",
     "TEST": "傳送測試請求",
     "SPENT": "今日花費",

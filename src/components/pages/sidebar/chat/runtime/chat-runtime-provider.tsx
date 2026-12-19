@@ -217,8 +217,6 @@ function ChatRuntimeHook() {
         status: detail.status,
         requestId: detail.requestId,
       });
-      if (mapped) toast.error(t(mapped));
-      else handleError(e, t);
     },
     onFinish: ({ message }) => {
       releaseStreamLock();

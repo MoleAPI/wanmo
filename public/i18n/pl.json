@@ -3682,6 +3682,7 @@
       "REQUEST_NEW_LINK": "Poproś o nowy link"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Logując się, akceptujesz <terms>regulamin</terms>. Zobacz <privacy>politykę prywatności</privacy>.",
       "REGISTER": "Tworząc konto, akceptujesz nasze <terms>Warunki usługi</terms>. Informacje o tym, jak przetwarzamy Twoje dane, znajdziesz w naszej <privacy>Polityce prywatności</privacy>.",
       "OAUTH": "Jeśli utworzysz nowe konto za pomocą jednej z tych usług, akceptujesz nasze <terms>Warunki usługi</terms>. Informacje o tym, jak przetwarzamy Twoje dane, znajdziesz w naszej <privacy>Polityce prywatności</privacy>."
     },
@@ -3713,6 +3714,7 @@
     "CONSENTS": "Zgody"
   },
   "STARTER": {
+    "TOOL": "Wybierz narzędzie",
     "TITLE": "Zacznij w trzech krokach",
     "TEST": "Wyślij zapytanie testowe",
     "SPENT": "Dzisiejsze wydatki",

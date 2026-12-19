@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 const MESSAGE_KEYS = {
   register: "AUTH.TERMS_NOTICE.REGISTER",
+  login: "AUTH.TERMS_NOTICE.LOGIN",
   oauth: "AUTH.TERMS_NOTICE.OAUTH",
 } as const;
 

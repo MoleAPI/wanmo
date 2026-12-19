@@ -110,7 +110,7 @@ export function useResetPasswordMutation() {
 export function useLogoutMutation() {
   return useApiMutation({
     mutationFn: async () =>
-      handleElysia(await rpc.api.auth.account.logout.get()),
+      handleElysia(await rpc.api.auth.account.logout.post()),
     onSuccess: () => window.location.reload(),
   });
 }

@@ -11,13 +11,18 @@ test("email login binds proofs to the initiating browser and keeps credentials s
     process.env.SESSION_SECRET = crypto.randomUUID();
     process.env.INTERNAL_API_URL = "https://gateway.example";
     const { authRoute } = await import("./src/server/auth/account/route");
+    const notice = {terms_locale:"en",terms_version:"2026-10-20",terms_text:"Sign in to accept the terms."};
     const flow = crypto.randomUUID();
     const calls = [];
     globalThis.fetch = async (url, opts) => {
       const body = JSON.parse(opts.body);
       calls.push(body);
       const ok = data => Response.json({success:true,data});
-      if (url.endsWith("/email-link?turnstile=sample")) return ok({flow_token:flow});
+      if (url.endsWith("/email-link?turnstile=sample")) {
+        for (const [key,value] of Object.entries(notice)) assert.equal(body[key],value);
+        return ok({flow_token:flow});
+      }
+      for (const key of Object.keys(notice)) assert.ok(!(key in body));
       assert.ok(url.endsWith("/email-link/verify"));
       assert.equal(body.flow_token,flow);
       if (body.link_secret) return ok({require_verification:true,flow_token:"next-step",methods:[]});
@@ -28,7 +33,7 @@ test("email login binds proofs to the initiating browser and keeps credentials s
       new Request("https://site.example/account/login/email-link"+path, {
         method:"POST", headers:{"content-type":"application/json",cookie},body:JSON.stringify(body)
       }));
-    const request = await post({email:"demo@example.com",locale:"en",turnstile:"sample"},"","");
+    const request = await post({email:"demo@example.com",locale:"en",turnstile:"sample",...notice},"","");
     assert.deepEqual(await request.json(),{success:true});
     const header = request.headers.get("set-cookie");
     for (const part of ["HttpOnly","Secure","SameSite=Lax","Max-Age=900","Path=/api/auth/account/login/email-link/verify"])

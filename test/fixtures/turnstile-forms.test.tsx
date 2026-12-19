@@ -39,6 +39,10 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   let release: (() => void) | undefined;
   let delay = false;
   let redirects: string[] = [];
+  Object.defineProperty(window, "location", {
+    value: { replace: (path: string) => redirects.push(path) },
+    configurable: true,
+  });
   let notices: string[] = [];
   const timers = new Set<() => void>();
   const nativeTimeout = globalThis.setTimeout;
@@ -84,6 +88,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   mock.module("@/components/ui/form", () => ({ Form: Box }));
   mock.module("@/components/ui/glass-auth-card", () => ({
     GlassAuthCard: Box,
+    AuthCardSkeleton: Box,
   }));
   mock.module("@/components/ui/card", () => ({
     Card: Box,
@@ -116,7 +121,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   }));
   mock.module("@/i18n/navigation", () => ({
     Link: ({ children }: { children: ReactNode }) => <a>{children}</a>,
-    useRouter: () => ({ push: (path: string) => redirects.push(path) }),
+    localeUrl: (locale: string, path: string) => "/" + locale + path,
   }));
   mock.module("cookies-next/client", () => ({
     getCookie: () => undefined,
@@ -386,7 +391,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       await event("onSuccess", "token-register-success");
       response = "success";
       await submit();
-      assert.deepEqual(redirects, ["/login"]);
+      assert.deepEqual(redirects, ["/en/login"]);
       assert.equal(registered.at(-1)!.body.turnstile, "token-register-success");
       assert.equal(button("AUTH.REGISTER.BUTTON").disabled, true);
     }

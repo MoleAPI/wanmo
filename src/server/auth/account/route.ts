@@ -1,5 +1,7 @@
 import {
   clearSessionCookies,
+  keepLogoutCookie,
+  refreshName,
   handleAuthResponse,
   setSessionCookies,
 } from "@/lib/api/auth";
@@ -10,6 +12,7 @@ import {
   oauthUnbindParams,
   passwordResetBody,
   registerBody,
+  termsShownFields,
 } from "@/lib/api/typebox/auth";
 import { twoFALoginBody, verificationQuery } from "@/lib/api/typebox/common";
 import {
@@ -31,7 +34,6 @@ import {
   generateOAuthCodeQuery,
   getStatus,
   login,
-  logout,
   register,
   resetPassword,
   selfClearBinding,
@@ -90,6 +92,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
       body: t.Object({
         email: t.String({ format: "email", maxLength: 254 }),
         locale: t.String({ maxLength: 16 }),
+        ...termsShownFields,
         turnstile: t.Optional(t.String()),
       }),
     },
@@ -105,6 +108,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
           ? { code: body.code }
           : { link_secret: body.link_secret };
       const response = await customFetch<{
+        headers: Headers;
         data: { success?: boolean; error?: { code?: string } };
       }>("/api/user/login/email-link/verify", {
         method: "POST",
@@ -194,13 +198,28 @@ export const authRoute = new Elysia({ prefix: "/account" })
     },
   )
 
-  .get("/logout", async ({ cookie, upstream }) => {
-    const res = await logout(upstream);
-    for (const name of Object.keys(cookie)) {
-      cookie[name].remove();
-    }
-    clearSessionCookies(cookie);
-    return unwrap(res);
+  .post("/logout", async ({ cookie, upstream, request, status }) => {
+    const origin = request.headers.get("origin");
+    if (origin !== env.siteOrigin) return status(403, { success: false });
+
+    const headers = upstream.headers;
+    headers.Origin = origin;
+    if (headers.Authorization)
+      headers.Authorization = "Bearer " + headers.Authorization;
+    const refresh = cookie[refreshName].value;
+    headers.cookie =
+      typeof refresh === "string"
+        ? refreshName + "=" + encodeURIComponent(refresh)
+        : "";
+    const res = await customFetch<{ data: { success: boolean } }>(
+      "/api/user/auth/logout",
+      {
+        method: "POST",
+        headers,
+      },
+    );
+    if (res.data.success) clearSessionCookies(cookie);
+    return { success: res.data.success };
   })
 
   // Server Components find expired sessions but cannot write cookies; they
@@ -341,6 +360,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
         return to("/login");
       }
 
+      keepLogoutCookie(cookie, res.headers);
       await setSessionCookies(
         cookie,
         data.user_id,

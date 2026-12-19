@@ -4,17 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GlassAuthCard } from "@/components/ui/glass-auth-card";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
-import { extractErrorDetail, sameOriginPath } from "@/lib/utils/client";
-import {
-  AUTH_REDIRECT_COOKIE,
-  RESEND_COOLDOWN_SECONDS,
-} from "@/lib/config/constants";
-import type { RouterPush } from "@/i18n/routing";
+import { extractErrorDetail } from "@/lib/utils/client";
+import { RESEND_COOLDOWN_SECONDS } from "@/lib/config/constants";
+import { finishLogin } from "./auth-redirect-capture";
 import type { VerificationMethod } from "@/lib/validation/auth";
-import { deleteCookie, getCookie } from "cookies-next/client";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -26,7 +22,7 @@ import {
 } from "react";
 import { AuthTurnstile } from "./auth-turnstile";
 import { TwoFAForm } from "./twofa-form";
-import { TermsNotice } from "./terms-notice";
+import { TermsNotice, useTermsShown } from "./terms-notice";
 
 const api = rpc.api.auth.account.login["email-link"];
 export function EmailLinkForm({
@@ -38,7 +34,6 @@ export function EmailLinkForm({
 }) {
   const t = useTranslations();
   const locale = useLocale();
-  const router = useRouter();
   const { data: status, isError } = useStatusQuery();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
@@ -55,6 +50,8 @@ export function EmailLinkForm({
   const submitting = useRef(false);
   const started = useRef(false);
   const link = useRef<string | null>(null);
+  const notice = status?.register_enabled === false ? "login" : "register";
+  const terms = useTermsShown(notice);
   const required = status?.turnstile_check;
   const enabled = status?.email_link_login === true;
   useEffect(() => {
@@ -65,10 +62,7 @@ export function EmailLinkForm({
 
   function finish() {
     trackEvent(landing ? "email_link_login_link" : "email_link_login_code", {});
-    const redirect = sameOriginPath(getCookie(AUTH_REDIRECT_COOKIE));
-    deleteCookie(AUTH_REDIRECT_COOKIE);
-    router.replace((redirect as RouterPush) || "/dashboard");
-    router.refresh();
+    finishLogin(locale);
   }
   async function submit(proof?: { link_secret: string } | { code: string }) {
     if (
@@ -85,6 +79,7 @@ export function EmailLinkForm({
         const result = await api.post({
           email: email.trim(),
           locale,
+          ...terms,
           turnstile: captcha,
         });
         if (!result.data?.success) throw result;
@@ -285,7 +280,7 @@ export function EmailLinkForm({
             >
               {t("AUTH.VERIFICATION.SEND_CODE")}
             </Button>
-            <TermsNotice variant="register" />
+            <TermsNotice variant={notice} />
             {onPassword ? (
               <button
                 type="button"

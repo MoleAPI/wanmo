@@ -3682,6 +3682,7 @@
       "REQUEST_NEW_LINK": "Yêu cầu liên kết mới"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Khi đăng nhập, bạn đồng ý với <terms>Điều khoản dịch vụ</terms>. Xem <privacy>Chính sách quyền riêng tư</privacy>.",
       "REGISTER": "Khi tạo tài khoản, bạn chấp nhận <terms>Điều khoản dịch vụ</terms> của chúng tôi. Bạn có thể tìm hiểu cách chúng tôi xử lý dữ liệu của bạn trong <privacy>Chính sách bảo mật</privacy>.",
       "OAUTH": "Nếu bạn tạo tài khoản mới bằng một trong các dịch vụ này, bạn chấp nhận <terms>Điều khoản dịch vụ</terms> của chúng tôi. Bạn có thể tìm hiểu cách chúng tôi xử lý dữ liệu của bạn trong <privacy>Chính sách bảo mật</privacy>."
     },
@@ -3713,6 +3714,7 @@
     "CONSENTS": "Đồng ý"
   },
   "STARTER": {
+    "TOOL": "Chọn công cụ",
     "TITLE": "Bắt đầu với ba bước",
     "TEST": "Gửi yêu cầu thử",
     "SPENT": "Chi phí hôm nay",

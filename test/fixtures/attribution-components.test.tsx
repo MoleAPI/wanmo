@@ -17,6 +17,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
 
   // A browser-like location, history and cookie jar the components can see.
   const loc = {
+    replace: (path: string) => redirects.push(path),
     pathname: "/",
     search: "",
     hostname: "wanmo.ai",
@@ -134,6 +135,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
   mock.module("@/components/ui/form", () => ({ Form: Box }));
   mock.module("@/components/ui/glass-auth-card", () => ({
     GlassAuthCard: Box,
+    AuthCardSkeleton: Box,
   }));
   mock.module("@/components/ui/icon", () => ({ Icon: () => null }));
   let status: Record<string, unknown> = {};
@@ -162,7 +164,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
       </a>
     ),
     usePathname: () => pathname,
-    useRouter: () => ({ push: (path: string) => redirects.push(path) }),
+    localeUrl: (locale: string, path: string) => "/" + locale + path,
   }));
   mock.module("@/lib/utils/client", () => ({
     extractErrorDetail: String,
@@ -234,7 +236,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
       useMutation({
         mutationFn: async (args: (typeof registered)[number]) => {
           registered.push(args);
-          return null;
+          return { access_token: crypto.randomUUID() };
         },
       }),
   }));
@@ -391,7 +393,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
     "register body carries the cookie's attribution",
   );
   assert.equal(registered[0].body.username, "tester");
-  assert.deepEqual(redirects, ["/login"]);
+  assert.deepEqual(redirects, ["/en/dashboard"]);
   assert.deepEqual(tracked, [
     [
       "signup_complete",
