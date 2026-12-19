@@ -8,13 +8,16 @@ import {
 } from "@/components/pages/auth/terms-notice";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
-import { GlassAuthCard } from "@/components/ui/glass-auth-card";
+import {
+  AuthCardSkeleton,
+  GlassAuthCard,
+} from "@/components/ui/glass-auth-card";
 import {
   useRegisterMutation,
   useSendVerificationMutation,
 } from "@/hooks/auth/auth-hook";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, localeUrl } from "@/i18n/navigation";
 import { extractErrorDetail } from "@/lib/utils/client";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -40,17 +43,18 @@ import { AuthTurnstile } from "./auth-turnstile";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { deleteCookie, getCookie } from "cookies-next/client";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
-const EmailLinkForm = dynamic(() =>
-  import("./email-link-form").then((m) => m.EmailLinkForm),
+const EmailLinkForm = dynamic(
+  () => import("./email-link-form").then((m) => m.EmailLinkForm),
+  { loading: AuthCardSkeleton },
 );
 
 export function RegisterForm() {
   const t = useTranslations();
-  const router = useRouter();
+  const locale = useLocale();
   const registerMutation = useRegisterMutation();
   const verificationMutation = useSendVerificationMutation();
   const statusQuery = useStatusQuery();
@@ -143,12 +147,14 @@ export function RegisterForm() {
         utm_source: attributionUtmSource(attributionCookie),
       });
       deleteCookie(AFF_CODE_KEY);
-      router.push(
-        session && "access_token" in session && session.access_token
-          ? "/dashboard"
-          : "/login",
+      window.location.replace(
+        localeUrl(
+          locale,
+          session && "access_token" in session && session.access_token
+            ? "/dashboard"
+            : "/login",
+        ),
       );
-      router.refresh();
     } catch (e) {
       const detail = extractErrorDetail(e);
       logChatDebug("auth.register_error", { error: detail });
@@ -158,7 +164,7 @@ export function RegisterForm() {
     }
   }
 
-  if (statusQuery.isPending) return null;
+  if (statusQuery.isPending) return <AuthCardSkeleton />;
   if (!status) return <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>;
   if (status.register_enabled === false) {
     return (

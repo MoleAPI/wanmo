@@ -127,7 +127,11 @@ export function KeySetup({
         language={(test ? "1 · " : "") + t("TOKEN.TABLE.KEY")}
       />
       <div className="flex flex-wrap items-center gap-1">
-        {test && <span>2 ·</span>}
+        {test && (
+          <span className="w-full text-sm font-medium">
+            2 · {t("STARTER.TOOL")}
+          </span>
+        )}
         {configs.map(([label], i) => (
           <Button
             key={label}

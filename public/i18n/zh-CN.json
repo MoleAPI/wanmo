@@ -3682,6 +3682,7 @@
       "REQUEST_NEW_LINK": "重新申请链接"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "登录即表示你同意<terms>服务条款</terms>。了解我们如何处理你的数据，请查看<privacy>隐私政策</privacy>。",
       "REGISTER": "创建账户即表示你接受我们的<terms>服务条款</terms>。关于我们如何处理你的数据，请参阅我们的<privacy>隐私政策</privacy>。",
       "OAUTH": "如果你通过以下任一服务创建新账户，即表示你接受我们的<terms>服务条款</terms>。关于我们如何处理你的数据，请参阅我们的<privacy>隐私政策</privacy>。"
     },
@@ -3713,6 +3714,7 @@
     "CONSENTS": "同意"
   },
   "STARTER": {
+    "TOOL": "选择工具",
     "TITLE": "三步开始",
     "TEST": "发一条测试请求",
     "SPENT": "今日花费",

@@ -3682,6 +3682,7 @@
       "REQUEST_NEW_LINK": "Minta tautan baru"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Dengan masuk, Anda menyetujui <terms>Ketentuan Layanan</terms> kami. Lihat <privacy>Kebijakan Privasi</privacy> kami.",
       "REGISTER": "Dengan membuat akun, Anda menyetujui <terms>Ketentuan Layanan</terms> kami. Informasi tentang cara kami menangani data Anda tersedia di <privacy>Kebijakan Privasi</privacy> kami.",
       "OAUTH": "Jika Anda membuat akun baru melalui salah satu layanan ini, Anda menyetujui <terms>Ketentuan Layanan</terms> kami. Informasi tentang cara kami menangani data Anda tersedia di <privacy>Kebijakan Privasi</privacy> kami."
     },
@@ -3713,6 +3714,7 @@
     "CONSENTS": "Persetujuan"
   },
   "STARTER": {
+    "TOOL": "Pilih alat",
     "TITLE": "Mulai dalam tiga langkah",
     "TEST": "Kirim permintaan uji",
     "SPENT": "Pengeluaran hari ini",

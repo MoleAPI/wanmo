@@ -5,9 +5,23 @@ import {
   AUTH_REDIRECT_QUERY,
 } from "@/lib/config/constants";
 import { sameOriginPath } from "@/lib/utils/client";
-import { setCookie } from "cookies-next/client";
+import { getPathname } from "@/i18n/navigation";
+import type { Locale } from "next-intl";
+import type { Pathname } from "@/i18n/routing";
+import { deleteCookie, getCookie, setCookie } from "cookies-next/client";
 import { useQueryState } from "nuqs";
 import { useEffect } from "react";
+
+// A single document navigation starts with the new session and no guest cache.
+export function finishLogin(locale: Locale) {
+  const target = sameOriginPath(getCookie(AUTH_REDIRECT_COOKIE));
+  deleteCookie(AUTH_REDIRECT_COOKIE);
+  const path = getPathname({
+    locale,
+    href: (target as Pathname) || "/dashboard",
+  });
+  window.location.replace(window.location.origin + path);
+}
 
 export function AuthRedirectCapture() {
   const [redirect, setRedirect] = useQueryState(AUTH_REDIRECT_QUERY);

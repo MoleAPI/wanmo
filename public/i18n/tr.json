@@ -3682,6 +3682,7 @@
       "REQUEST_NEW_LINK": "Yeni bağlantı iste"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Giriş yaparak <terms>Hizmet Şartları</terms>’nı kabul edersiniz. <privacy>Gizlilik Politikası</privacy>’nı inceleyin.",
       "REGISTER": "Hesap oluşturarak <terms>Hizmet Şartlarımızı</terms> kabul etmiş olursunuz. Verilerinizi nasıl işlediğimize ilişkin bilgileri <privacy>Gizlilik Politikamızda</privacy> bulabilirsiniz.",
       "OAUTH": "Bu hizmetlerden biriyle yeni bir hesap oluşturursanız <terms>Hizmet Şartlarımızı</terms> kabul etmiş olursunuz. Verilerinizi nasıl işlediğimize ilişkin bilgileri <privacy>Gizlilik Politikamızda</privacy> bulabilirsiniz."
     },
@@ -3713,6 +3714,7 @@
     "CONSENTS": "Onaylar"
   },
   "STARTER": {
+    "TOOL": "Araç seçin",
     "TITLE": "Üç adımda başla",
     "TEST": "Test isteği gönder",
     "SPENT": "Bugünkü harcama",
