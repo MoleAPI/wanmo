@@ -29,7 +29,8 @@ import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { extractErrorDetail, sameOriginPath } from "@/lib/utils/client";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
-import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import { AuthTurnstile } from "./auth-turnstile";
+import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { deleteCookie, getCookie } from "cookies-next/client";
 import { useQueryState } from "nuqs";
 import { useTranslations } from "next-intl";
@@ -85,6 +86,7 @@ export function LoginForm() {
   }
 
   async function onSubmit(data: LoginSchema) {
+    if (statusQuery.data?.turnstile_check && !turnstileToken) return;
     setFormError(undefined);
     try {
       const result = await loginMutation.mutateAsync({
@@ -208,10 +210,10 @@ export function LoginForm() {
               {statusQuery.data?.turnstile_check &&
                 statusQuery.data.turnstile_site_key && (
                   <div className="flex justify-center">
-                    <Turnstile
+                    <AuthTurnstile
                       ref={turnstileRef}
                       siteKey={statusQuery.data.turnstile_site_key}
-                      onSuccess={setTurnstileToken}
+                      onToken={setTurnstileToken}
                     />
                   </div>
                 )}
@@ -243,10 +245,10 @@ export function LoginForm() {
           statusQuery.data?.turnstile_check &&
           statusQuery.data.turnstile_site_key && (
             <div className="flex justify-center">
-              <Turnstile
+              <AuthTurnstile
                 ref={turnstileRef}
                 siteKey={statusQuery.data.turnstile_site_key}
-                onSuccess={setTurnstileToken}
+                onToken={setTurnstileToken}
               />
             </div>
           )}

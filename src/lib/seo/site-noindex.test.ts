@@ -109,7 +109,7 @@ test("metadata, verification, ads, robots and all proxy response kinds obey the 
         expect(result.headers.get("X-Robots-Tag")).toBe(noindex ? tag : null);
         if (
           path.startsWith("/sitemap") ||
-          path.includes("llms") ||
+          (!noindex && path.includes("llms")) ||
           path === "/robots.txt"
         ) {
           expect(result.headers.get("x-middleware-next")).toBe("1");
@@ -234,6 +234,11 @@ test("actual configuration imports fail closed for malformed URLs and preserve v
         const {NextRequest} = await import("next/server");
         const expected = process.env.SYNTHETIC_EXPECTED_NOINDEX === "true";
         assert.equal(env.siteNoindex, expected);
+        for (const path of ["/llms.txt", "/llms-full.txt", "/en/blog/feed.xml", "/.well-known/mcp.json", "/.well-known/agent-card.json"]) {
+          const res = proxy(new NextRequest(env.siteOrigin + path));
+          assert.equal(res.status, expected ? 404 : 200);
+          assert.equal(await res.text(), "");
+        }
         assert.equal(env.appUrl, process.env.SYNTHETIC_EXPECTED_URL);
         assert.equal(env.siteOrigin, new URL(env.appUrl).origin);
         assert.equal(APP_VALUES.appDomain, new URL(env.siteOrigin).hostname);
@@ -269,4 +274,22 @@ test("actual configuration imports fail closed for malformed URLs and preserve v
     expect(result.stderr.toString()).toBe("");
     expect(result.exitCode).toBe(0);
   }
+});
+
+test("private and authenticated documents never use the public cache", () => {
+  const read = (path: string, extra = {}) =>
+    proxy(
+      new NextRequest(env.siteOrigin + path, {
+        headers: { accept: "text/html", ...extra },
+      }),
+    ).headers;
+  for (const path of ["/en/token", "/en/billing", "/en/chat/sample", "/de/anmelden"]) {
+    expect(read(path).get("cache-control")).toBe("private, no-store");
+  }
+  expect(
+    read("/en", { authorization: "Bearer example" }).get("cache-control"),
+  ).toBe("private, no-store");
+  expect(read("/en/models").get("cache-control")).toContain("must-revalidate");
+  expect(read("/en").get("cache-control")).toContain("public");
+  expect(read("/en").get("link")).toBeNull();
 });

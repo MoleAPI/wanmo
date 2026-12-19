@@ -10,6 +10,13 @@ const resolve = (headers: Record<string, string>, fallback = PROD) =>
   resolveSiteOriginFromHeaders(new Headers(headers), fallback);
 
 describe("v2.5 item 4: resolveSiteOriginFromHeaders", () => {
+  test("production discovery ignores host and proxy overrides", () => {
+    const origin = "https://wanmo.ai";
+    for (const name of ["host", "x-forwarded-host"]) {
+      expect(resolve({ [name]: "other.wanmo.ai" }, origin)).toBe(origin);
+    }
+  });
+
   test("the test site resolves to itself", () => {
     expect(
       resolve({
