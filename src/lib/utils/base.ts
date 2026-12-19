@@ -176,7 +176,10 @@ export function handleElysia<T extends { data: unknown; status: number }>(
       message?: unknown;
     } = body;
     if (!envelope.success) {
-      throw new Error(String(envelope.message ?? msg("ERRORS.REQUEST_FAILED")));
+      throw Object.assign(
+        new Error(String(envelope.message ?? msg("ERRORS.REQUEST_FAILED"))),
+        { data: body },
+      );
     }
     if ("data" in envelope) {
       return envelope.data as UnwrapApiResponse<ExtractData<T>>;

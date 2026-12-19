@@ -1,4 +1,5 @@
 "use client";
+import { RequestError } from "@/components/elements/content/request-error";
 
 import { Waitlist } from "@/components/pages/auth/waitlist";
 import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
@@ -1097,11 +1098,6 @@ const ErrorCard: FC<{
     props.model && isCustomModelId(props.model)
       ? (parseCustomModelId(props.model)?.modelKey ?? props.model)
       : props.model;
-  const meta = [
-    props.status ? `HTTP ${props.status}` : null,
-    props.code ?? null,
-    props.requestId ? `#${props.requestId}` : null,
-  ].filter(Boolean);
   const errorText = [
     props.model ? `model: ${props.model}` : null,
     props.status ? `status: ${props.status}` : null,
@@ -1117,9 +1113,10 @@ const ErrorCard: FC<{
       className="aui-message-error-root border-destructive bg-destructive/10 text-destructive dark:bg-destructive/5 mt-2 max-w-full min-w-0 rounded-none border p-3 text-sm [overflow-wrap:anywhere] dark:text-red-200"
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="aui-message-error-message min-w-0">
-          {displayModel ? `${displayModel}: ${message}` : message}
-        </span>
+        <div className="aui-message-error-message min-w-0">
+          {displayModel && <strong>{displayModel}</strong>}
+          {props.objection ? message : <RequestError {...props} />}
+        </div>
         <TooltipIconButton
           tooltip={t("CHAT.ACTION.COPY")}
           className="-mt-1 -mr-1 h-6 w-6 shrink-0"
@@ -1132,15 +1129,6 @@ const ErrorCard: FC<{
       </div>
       {props.objection && (
         <OwnPurposeObjectionWithdrawButton className="mt-2" />
-      )}
-      {meta.length > 0 && (
-        <div className="mt-1.5 flex min-w-0 flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] opacity-70">
-          {meta.map((m) => (
-            <span key={m} className="min-w-0">
-              {m}
-            </span>
-          ))}
-        </div>
       )}
     </div>
   );

@@ -35,6 +35,18 @@ export function topUpMinimum(...values: (number | string | undefined)[]) {
   return Math.max(1, ...values.map(Number).filter(Number.isFinite));
 }
 
+export function matchesTopUp(
+  quote: { currency: string; amount: number; needInvoice?: boolean },
+  price: unknown,
+) {
+  return (
+    quote.currency === "USD" &&
+    !quote.needInvoice &&
+    isPaymentAmount(price) &&
+    Number(price) === quote.amount
+  );
+}
+
 export function isPaymentAmount(amount: unknown): amount is string {
   return (
     typeof amount === "string" &&

@@ -42,7 +42,6 @@ const APPROXIMATE: Encoder = (text) => Math.ceil(text.length / 4);
 
 const instanceCache = new Map<string, Encoder>();
 const inflight = new Map<string, Promise<Encoder>>();
-const degraded = new Set<string>();
 
 // Keep cl100k lazy: gpt-tokenizer embeds ~2MB of BPE ranks and a static import
 // lands it in the chat entry chunk (983KB brotli).
@@ -152,13 +151,14 @@ async function loadHuggingFace(source: string, name: string): Promise<Encoder> {
     return loadFromJson(cached.tokenizerJson, cached.tokenizerConfig ?? null);
   }
   const urls = hfFileUrls(source);
-  const jsonRes = await fetch(urls.json);
+  const signal = AbortSignal.timeout(3000);
+  const jsonRes = await fetch(urls.json, { signal });
   if (!jsonRes.ok)
     throw new Error(`tokenizer fetch failed: ${urls.json} (${jsonRes.status})`);
   const tokenizerJson = await jsonRes.text();
   let tokenizerConfig: string | null = null;
   if (urls.config) {
-    const cfgRes = await fetch(urls.config).catch(() => null);
+    const cfgRes = await fetch(urls.config, { signal }).catch(() => null);
     if (cfgRes?.ok) tokenizerConfig = await cfgRes.text();
   }
   await writeCache({ source, name, tokenizerJson, tokenizerConfig });
@@ -209,7 +209,6 @@ async function loadTokenizer(ref: TokenizerRef): Promise<Encoder> {
   const job = target
     .load()
     .catch(() => {
-      degraded.add(target.source);
       return APPROXIMATE;
     })
     .then((enc) => {
@@ -221,10 +220,15 @@ async function loadTokenizer(ref: TokenizerRef): Promise<Encoder> {
   return job;
 }
 
-export async function setActiveTokenizer(ref: TokenizerRef): Promise<void> {
-  const enc = await loadTokenizer(ref);
-  active = enc;
-  activeId = resolveSource(ref).source;
+export function setActiveTokenizer(ref: TokenizerRef) {
+  const { source } = resolveSource(ref);
+  activeId = source;
+  active = instanceCache.get(source) ?? APPROXIMATE;
+  // A cold encoder must never hold up a send or replace a newer selection.
+  if (!instanceCache.has(source))
+    void loadTokenizer(ref).then((enc) => {
+      if (activeId === source) active = enc;
+    });
 }
 
 export function activeTokenizerState(): {
@@ -233,11 +237,12 @@ export function activeTokenizerState(): {
   used: boolean;
 } {
   const used = activeId !== "approximate";
-  return { source: activeId, exact: used && !degraded.has(activeId), used };
+  return { source: activeId, exact: used && active !== APPROXIMATE, used };
 }
 
 export function countTokens(text: string | undefined): number {
   if (!text) return 0;
+  if (active === APPROXIMATE) return APPROXIMATE(text);
   const key = `${activeId} ${text.length} ${hashText(text)}`;
   const hit = countCache.get(key);
   if (hit !== undefined) return hit;

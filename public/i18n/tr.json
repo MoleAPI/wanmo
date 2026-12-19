@@ -3702,6 +3702,19 @@
     "GIFT_CARDS": "Hediye kartları",
     "CONSENTS": "Onaylar"
   },
+  "STARTER": {
+    "TITLE": "Üç adımda başla",
+    "TEST": "Test isteği gönder",
+    "SPENT": "Bugünkü harcama",
+    "CREDIT": "Bakiye yetersiz. Bakiye yükleyin.",
+    "ROUTE": "Uygun rota yok. Modeli değiştirin veya tekrar deneyin.",
+    "IP": "Bu ağın kayıt sınırına ulaşıldı. Daha sonra deneyin veya giriş yapın.",
+    "LOGIN": "Tekrar giriş yapın.",
+    "PAID": "Ödeme alındı. Bakiyenizi kontrol edin.",
+    "CANCELLED": "Ödeme iptal edildi.",
+    "FAILED": "Ödeme başarısız.",
+    "FIRST": "İlk isteği gönder"
+  },
   "DASHBOARD": {
     "GREETING": {
       "MORNING": "Günaydın",
@@ -6390,7 +6403,7 @@
       "H_AUTOCONTINUE": "Otomatik devam",
       "P_AUTOCONTINUE_1": "Otomatik devam, bir yanıt cümle ortasında durduğunda en fazla üç kez devam isteği gönderir. Ayarlar çekmecesinde konuşma başına açıp kapatın.",
       "H_BACKGROUND_MODELS": "Kayıtlarınızdaki arka plan modelleri",
-      "P_BACKGROUND_MODELS_1": "Kayıtlarda arka plan görevleri de görünebilir.",
+      "P_BACKGROUND_MODELS_1": "Sohbet başlıkları için bir model seçerseniz her başlık isteği kullanım günlüğüne ayrı kaydedilir.",
       "H_NEXT": "Sırada ne var",
       "P_NEXT_1": "Bir karakter kartı içe aktarın, bir persona oluşturun, ardından promptun nasıl kurulduğunu görmek için Presetler bölümünü okuyun. Lorebooklar ve Makrolar daha derin sistemleri anlatır.",
       "P_NEXT_2": "tüm dokümantasyon sayfalarında aramayı açar.",
@@ -7017,22 +7030,22 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Hızlı başlangıç: 5 dakikada ilk isteğiniz",
-        "DESCRIPTION": "Katalogdan bir metin modeli seçip fiyatını kontrol et. API istekleri için anahtar gerekir.",
+        "DESCRIPTION": "Beş dakikada çalışan bir API çağrısı.",
         "KEYWORDS": "hızlı başlangıç, API anahtarı, base URL, OpenAI uyumlu, ilk istek, curl, Python, Node.js"
       },
       "TITLE": "Hızlı başlangıç",
       "SUBTITLE": "Beş dakikada çalışan bir API çağrısı.",
       "H_OVERVIEW": "{appName} nasıl çalışır",
-      "P_OVERVIEW_1": "Katalogdan bir metin modeli seçip fiyatını kontrol et.",
+      "P_OVERVIEW_1": "Wanmo, tek bir API adresinden aldığı istekleri adı belirtilen modele iletir.",
       "P_OVERVIEW_2": "Sohbet etmek için giriş yap. Sohbetler bu tarayıcıda saklanır.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Herhangi bir OpenAI uyumlu istemciyi şu iki değere yönlendirin:",
       "T_VARIABLE": "Değişken",
       "T_VALUE": "Değer",
-      "T_API_KEY_VALUE": "Token sayfasında oluşturduğunuz anahtar",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Yerel bir protokol kullanan araçlar /v1 olmadan çıplak alan adını alır: Claude Code ANTHROPIC_BASE_URL, Gemini CLI ise GOOGLE_GEMINI_BASE_URL kullanır. Her entegrasyon rehberi tam değeri verir.",
       "H_API_KEY": "Bir API anahtarı oluşturma",
-      "P_API_KEY_1": "Kaydolun, Tokens page bölümünü açın, bir anahtar oluşturun. Yalnızca bir kez gösterilir.",
+      "P_API_KEY_1": "Oturum açıp API Anahtarları bölümünden bir anahtarı kopyalayın veya yenisini oluşturun.",
       "P_API_KEY_2": "API istekleri için anahtar gerekir.",
       "H_FIRST_REQUEST": "İlk isteğinizi yapın",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY yerine kendi anahtarınızı yazın (giriş yaptıysanız aşağıda doldurulmuştur):",
@@ -7046,7 +7059,7 @@
       "P_NEXT_2": "Fiyatların, indirimlerin ve erişilebilirliğin nasıl çalıştığını okuyun:",
       "P_API_KEY_SCOPES": "Son kullanma tarihleri, harcama limitleri, model izin listeleri, IP kısıtlamaları ve grup sabitleme şurada anlatılır:",
       "P_NEXT_ERRORS": "Yayına almadan önce durum kodlarına ve hız limitlerine göz atın:",
-      "ALT_CREATE_KEY": "Tokens sayfasındaki anahtar oluşturma penceresi"
+      "ALT_CREATE_KEY": "Bir API anahtarı oluşturma"
     },
     "MODELS_AND_PRICING": {
       "META": {

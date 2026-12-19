@@ -195,6 +195,10 @@ export const ANALYTICS_EVENTS = {
     provider: freeText,
     utm_source: freeText,
   }),
+  oauth_complete: t.Object({}),
+  key_created: t.Object({}),
+  payment_success: t.Object({}),
+  first_request_success: t.Object({}),
   api_key_copy: t.Object({ surface: apiKeySurface }),
   chat_first_prompt: t.Object({
     model: t.String({ minLength: 1, maxLength: 128 }),

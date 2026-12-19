@@ -3702,6 +3702,19 @@
     "GIFT_CARDS": "禮品卡",
     "CONSENTS": "同意"
   },
+  "STARTER": {
+    "TITLE": "三步開始",
+    "TEST": "傳送測試請求",
+    "SPENT": "今日花費",
+    "CREDIT": "餘額不足，請先儲值。",
+    "ROUTE": "暫無可用線路，請更換模型或重試。",
+    "IP": "同一 IP 的註冊次數已達上限，請稍後重試或登入。",
+    "LOGIN": "請重新登入。",
+    "PAID": "付款成功，請查看餘額。",
+    "CANCELLED": "已取消付款。",
+    "FAILED": "付款失敗。",
+    "FIRST": "傳送第一筆請求"
+  },
   "DASHBOARD": {
     "GREETING": {
       "MORNING": "早安",
@@ -6390,7 +6403,7 @@
       "H_AUTOCONTINUE": "自動續寫",
       "P_AUTOCONTINUE_1": "自動續寫會在回覆中途停下時要求續寫，最多三次。可在設定抽屜中依對話開關。",
       "H_BACKGROUND_MODELS": "紀錄中的背景模型",
-      "P_BACKGROUND_MODELS_1": "用量記錄也可能包含背景工作。",
+      "P_BACKGROUND_MODELS_1": "若指定了對話標題模型，產生標題的請求也會列入用量記錄。",
       "H_NEXT": "接下來去哪",
       "P_NEXT_1": "先匯入一張角色卡、建立一個人設，接著閱讀預設，了解提示是怎麼組出來的。世界書與巨集介紹更深層的機制。",
       "P_NEXT_2": "可在所有文件頁面中搜尋。",
@@ -7017,22 +7030,22 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "快速上手：5 分鐘內完成你的第一個請求",
-        "DESCRIPTION": "請在模型目錄選擇文字模型並確認價格。 呼叫 API 需要金鑰。",
+        "DESCRIPTION": "五分鐘內跑出一次可用的 API 呼叫。",
         "KEYWORDS": "快速上手，API 金鑰，base URL，相容 OpenAI，第一個請求，curl，Python，Node.js"
       },
       "TITLE": "快速上手",
       "SUBTITLE": "五分鐘內跑出一次可用的 API 呼叫。",
       "H_OVERVIEW": "{appName} 的運作方式",
-      "P_OVERVIEW_1": "請在模型目錄選擇文字模型並確認價格。",
+      "P_OVERVIEW_1": "Wanmo 透過同一個 API 網址連接多個模型，依請求中的模型名稱轉送。",
       "P_OVERVIEW_2": "登入後即可對話，記錄保存在目前的瀏覽器。",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "將任何相容 OpenAI 的用戶端指向這兩個值：",
       "T_VARIABLE": "變數",
       "T_VALUE": "值",
-      "T_API_KEY_VALUE": "你在權杖頁面建立的金鑰",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "使用原生通訊協定的工具只要填不含 /v1 的網域：Claude Code 用 ANTHROPIC_BASE_URL，Gemini CLI 用 GOOGLE_GEMINI_BASE_URL。每篇整合指南都會給出確切的值。",
       "H_API_KEY": "建立 API 金鑰",
-      "P_API_KEY_1": "註冊後開啟 Tokens 頁面建立金鑰。它只會顯示一次。",
+      "P_API_KEY_1": "登入後，到金鑰頁複製現有金鑰或建立一把。",
       "P_API_KEY_2": "呼叫 API 需要金鑰。",
       "H_FIRST_REQUEST": "發出你的第一個請求",
       "P_FIRST_REQUEST_1": "把 YOUR_API_KEY 換成你的金鑰（已登入時下方會自動填好）：",
@@ -7046,7 +7059,7 @@
       "P_NEXT_2": "價格、折扣與可用性的運作方式請閱讀：",
       "P_API_KEY_SCOPES": "到期時間、消費上限、模型白名單、IP 限制與供應商群組釘選見：",
       "P_NEXT_ERRORS": "上線前請瀏覽狀態碼與速率限制：",
-      "ALT_CREATE_KEY": "Tokens 頁面上的建立金鑰對話框"
+      "ALT_CREATE_KEY": "建立 API 金鑰"
     },
     "MODELS_AND_PRICING": {
       "META": {

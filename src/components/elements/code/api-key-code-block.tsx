@@ -21,14 +21,34 @@ type Props = {
 export function ApiKeyCodeBlock(props: Props) {
   const t = useTranslations();
   const token = useApiKey();
-  const revealed = useAtomValue(apiKeyRevealedAtom);
+  return (
+    <>
+      <KeySnippet {...props} apiKey={token.apiKey} />
+      {token.isLoggedIn && token.needsToken && (
+        <GenerateKeyBanner token={token} className="mt-2" />
+      )}
+      {!token.isLoggedIn && (
+        <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs">
+          <Icon name="key" className="size-3" />
+          <Link href="/login" className="text-primary underline">
+            {t("DOCS.SETUP.LOGIN_REQUIRED")}
+          </Link>
+        </p>
+      )}
+    </>
+  );
+}
 
-  const apiKey = token.apiKey;
+export function KeySnippet(
+  props: Omit<Props, "html"> & { html?: string; apiKey: string | null },
+) {
+  const revealed = useAtomValue(apiKeyRevealedAtom);
+  const apiKey = props.apiKey;
   const obfuscated = apiKey ? obfuscateApiKey(apiKey) : null;
 
   const displayKey = apiKey ? (revealed ? apiKey : obfuscated!) : null;
   const displayHtml = displayKey
-    ? props.html.split(props.placeholder).join(displayKey)
+    ? props.html?.split(props.placeholder).join(displayKey)
     : props.html;
   const copyText = apiKey
     ? props.code.split(props.placeholder).join(apiKey)
@@ -47,7 +67,12 @@ export function ApiKeyCodeBlock(props: Props) {
           props.className,
         )}
       >
-        <div className="bg-muted border-border/50 flex items-center justify-between border-b px-4 py-3">
+        <div
+          className={cn(
+            "bg-muted border-border/50 flex items-center justify-between border-b px-4 py-3",
+            !displayHtml && "pr-20",
+          )}
+        >
           <div className="flex gap-1.5">
             <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
             <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
@@ -57,11 +82,25 @@ export function ApiKeyCodeBlock(props: Props) {
             {props.language}
           </span>
         </div>
+        {displayHtml ? (
+          <div
+            className="p-8 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:break-all [&_pre]:whitespace-pre-wrap md:[&_pre]:text-sm"
+            dangerouslySetInnerHTML={{ __html: displayHtml }}
+          />
+        ) : (
+          <pre className="p-3 text-xs break-all whitespace-pre-wrap">
+            {props.code
+              .split(props.placeholder)
+              .join(displayKey ?? props.placeholder)}
+          </pre>
+        )}
         <div
-          className="p-8 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:break-all [&_pre]:whitespace-pre-wrap md:[&_pre]:text-sm"
-          dangerouslySetInnerHTML={{ __html: displayHtml }}
-        />
-        <div className="absolute top-16 right-6 flex items-center gap-1">
+          className={cn(
+            "absolute",
+            displayHtml ? "top-16 right-6" : "top-1.5 right-2",
+            "flex items-center gap-1",
+          )}
+        >
           <ApiKeyActions
             copyText={copyText}
             showReveal={!!apiKey}
@@ -69,19 +108,6 @@ export function ApiKeyCodeBlock(props: Props) {
           />
         </div>
       </div>
-
-      {token.isLoggedIn && token.needsToken && (
-        <GenerateKeyBanner token={token} className="mt-2" />
-      )}
-
-      {!token.isLoggedIn && (
-        <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs">
-          <Icon name="key" className="size-3" />
-          <Link href="/login" className="text-primary underline">
-            {t("DOCS.SETUP.LOGIN_REQUIRED")}
-          </Link>
-        </p>
-      )}
     </div>
   );
 }

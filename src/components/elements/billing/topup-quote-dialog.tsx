@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -8,6 +9,7 @@ import {
   DialogFooter,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { matchesTopUp } from "@/lib/api/payment-checkout";
 import { useTopUpQuote } from "@/hooks/billing/billing-hook";
 import type { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import type { TranslationKey } from "@/lib/config/constants";
@@ -26,7 +28,26 @@ export function TopUpQuoteDialog({
   const { topUpQuote, closeTopUpQuote, confirmTopUp, isTopUpMutating } =
     billing;
   const quote = useTopUpQuote(topUpQuote);
-  if (!topUpQuote) return null;
+  const submitted = useRef<typeof topUpQuote>(null);
+  const direct =
+    topUpQuote &&
+    quote.isSuccess &&
+    !quote.isFetching &&
+    matchesTopUp(topUpQuote, quote.data);
+  useEffect(() => {
+    if (direct && !isTopUpMutating && submitted.current !== topUpQuote) {
+      submitted.current = topUpQuote;
+      confirmTopUp();
+    }
+  }, [direct, isTopUpMutating, topUpQuote, confirmTopUp]);
+  if (
+    !topUpQuote ||
+    direct ||
+    (quote.isPending &&
+      topUpQuote.currency === "USD" &&
+      !topUpQuote.needInvoice)
+  )
+    return null;
   const error =
     quote.error && (extractErrorDetail(quote.error).message as TranslationKey);
   return (

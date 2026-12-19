@@ -3702,6 +3702,19 @@
     "GIFT_CARDS": "Kartu hadiah",
     "CONSENTS": "Persetujuan"
   },
+  "STARTER": {
+    "TITLE": "Mulai dalam tiga langkah",
+    "TEST": "Kirim permintaan uji",
+    "SPENT": "Pengeluaran hari ini",
+    "CREDIT": "Saldo tidak cukup. Isi ulang saldo.",
+    "ROUTE": "Tidak ada rute. Ganti model atau coba lagi.",
+    "IP": "Batas pendaftaran jaringan ini tercapai. Coba nanti atau masuk.",
+    "LOGIN": "Masuk kembali.",
+    "PAID": "Pembayaran diterima. Periksa saldo.",
+    "CANCELLED": "Pembayaran dibatalkan.",
+    "FAILED": "Pembayaran gagal.",
+    "FIRST": "Kirim permintaan pertama"
+  },
   "DASHBOARD": {
     "GREETING": {
       "MORNING": "Selamat pagi",
@@ -6390,7 +6403,7 @@
       "H_AUTOCONTINUE": "Lanjut otomatis",
       "P_AUTOCONTINUE_1": "Lanjut otomatis meminta kelanjutan saat balasan berhenti di tengah kalimat, hingga tiga kali. Aktifkan per percakapan di laci pengaturan.",
       "H_BACKGROUND_MODELS": "Model latar belakang di log Anda",
-      "P_BACKGROUND_MODELS_1": "Log penggunaan juga dapat mencakup tugas latar belakang.",
+      "P_BACKGROUND_MODELS_1": "Jika Anda memilih model untuk judul obrolan, setiap permintaan judul dicatat terpisah di riwayat penggunaan.",
       "H_NEXT": "Ke mana selanjutnya",
       "P_NEXT_1": "Impor kartu karakter, buat persona, lalu baca Preset untuk melihat cara prompt dirakit. Lorebook dan Makro membahas sistem yang lebih dalam.",
       "P_NEXT_2": "membuka pencarian di semua halaman dokumentasi.",
@@ -7017,22 +7030,22 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Panduan cepat: permintaan pertama Anda dalam 5 menit",
-        "DESCRIPTION": "Pilih model teks di katalog dan periksa harganya. Permintaan API memerlukan kunci.",
+        "DESCRIPTION": "Panggilan API yang berfungsi dalam lima menit.",
         "KEYWORDS": "panduan cepat, kunci API, base URL, kompatibel OpenAI, permintaan pertama, curl, Python, Node.js"
       },
       "TITLE": "Panduan cepat",
       "SUBTITLE": "Panggilan API yang berfungsi dalam lima menit.",
       "H_OVERVIEW": "Cara kerja {appName}",
-      "P_OVERVIEW_1": "Pilih model teks di katalog dan periksa harganya.",
+      "P_OVERVIEW_1": "Wanmo menerima permintaan di satu alamat API dan meneruskannya ke model sesuai namanya.",
       "P_OVERVIEW_2": "Masuk untuk mengobrol. Percakapan disimpan di peramban ini.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Arahkan klien apa pun yang kompatibel dengan OpenAI ke dua nilai ini:",
       "T_VARIABLE": "Variabel",
       "T_VALUE": "Nilai",
-      "T_API_KEY_VALUE": "Kunci yang Anda buat di halaman Token",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Alat yang memakai protokol asli menerima domain polos, tanpa /v1: Claude Code memakai ANTHROPIC_BASE_URL, Gemini CLI memakai GOOGLE_GEMINI_BASE_URL. Tiap panduan integrasi memberikan nilai persisnya.",
       "H_API_KEY": "Membuat kunci API",
-      "P_API_KEY_1": "Daftar, buka Tokens page, buat kunci. Kunci hanya ditampilkan sekali.",
+      "P_API_KEY_1": "Masuk dan buka Kunci API untuk menyalin kunci yang ada atau membuat kunci baru.",
       "P_API_KEY_2": "Permintaan API memerlukan kunci.",
       "H_FIRST_REQUEST": "Lakukan permintaan pertama Anda",
       "P_FIRST_REQUEST_1": "Ganti YOUR_API_KEY dengan kunci Anda (terisi otomatis di bawah jika Anda sudah masuk):",
@@ -7046,7 +7059,7 @@
       "P_NEXT_2": "Untuk memahami harga, diskon, dan ketersediaan, baca",
       "P_API_KEY_SCOPES": "Tanggal kedaluwarsa, batas pengeluaran, daftar model yang diizinkan, pembatasan IP, dan penyematan grup dibahas di",
       "P_NEXT_ERRORS": "Sebelum rilis, lihat sekilas kode status dan batas laju di",
-      "ALT_CREATE_KEY": "Dialog pembuatan kunci di halaman Tokens"
+      "ALT_CREATE_KEY": "Membuat kunci API"
     },
     "MODELS_AND_PRICING": {
       "META": {

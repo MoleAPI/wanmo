@@ -3702,6 +3702,19 @@
     "GIFT_CARDS": "Cartes cadeaux",
     "CONSENTS": "Consentements"
   },
+  "STARTER": {
+    "TITLE": "Démarrer en trois étapes",
+    "TEST": "Envoyer une requête test",
+    "SPENT": "Dépenses du jour",
+    "CREDIT": "Solde insuffisant. Rechargez votre compte.",
+    "ROUTE": "Aucune route disponible. Changez de modèle ou réessayez.",
+    "IP": "Limite d’inscriptions atteinte sur ce réseau. Réessayez plus tard ou connectez-vous.",
+    "LOGIN": "Reconnectez-vous.",
+    "PAID": "Paiement reçu. Vérifiez votre solde.",
+    "CANCELLED": "Paiement annulé.",
+    "FAILED": "Échec du paiement.",
+    "FIRST": "Envoyer la première requête"
+  },
   "DASHBOARD": {
     "GREETING": {
       "MORNING": "Bonjour",
@@ -6390,7 +6403,7 @@
       "H_AUTOCONTINUE": "Continuation automatique",
       "P_AUTOCONTINUE_1": "La continuation automatique demande une suite quand une réponse s'arrête en pleine phrase, jusqu'à trois fois. Activez-la par conversation dans le tiroir de paramètres.",
       "H_BACKGROUND_MODELS": "Modèles en arrière-plan dans vos journaux",
-      "P_BACKGROUND_MODELS_1": "Le journal peut aussi inclure des tâches en arrière-plan.",
+      "P_BACKGROUND_MODELS_1": "Si vous choisissez un modèle pour les titres de discussion, chaque demande de titre apparaît séparément dans le journal d’utilisation.",
       "H_NEXT": "Et ensuite",
       "P_NEXT_1": "Importez une carte de personnage, créez un persona, puis lisez Préréglages pour voir comment le prompt est assemblé. Lorebooks et Macros couvrent les systèmes plus profonds.",
       "P_NEXT_2": "ouvre la recherche dans toutes les pages de documentation.",
@@ -7017,22 +7030,22 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Démarrage rapide : votre première requête en 5 minutes",
-        "DESCRIPTION": "Choisissez un modèle de texte dans le catalogue et vérifiez son prix. Les requêtes API nécessitent une clé.",
+        "DESCRIPTION": "Un appel API fonctionnel en cinq minutes.",
         "KEYWORDS": "démarrage rapide, clé d'API, base URL, compatible OpenAI, première requête, curl, Python, Node.js"
       },
       "TITLE": "Démarrage rapide",
       "SUBTITLE": "Un appel API fonctionnel en cinq minutes.",
       "H_OVERVIEW": "Comment fonctionne {appName}",
-      "P_OVERVIEW_1": "Choisissez un modèle de texte dans le catalogue et vérifiez son prix.",
+      "P_OVERVIEW_1": "Wanmo transmet chaque requête au modèle indiqué par son nom via une seule API.",
       "P_OVERVIEW_2": "Connectez-vous pour discuter. Les conversations restent dans ce navigateur.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Pointez n'importe quel client compatible OpenAI vers ces deux valeurs :",
       "T_VARIABLE": "Variable",
       "T_VALUE": "Valeur",
-      "T_API_KEY_VALUE": "La clé que vous créez sur la page Jetons",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Les outils utilisant un protocole natif prennent le domaine nu, sans /v1 : Claude Code utilise ANTHROPIC_BASE_URL, Gemini CLI utilise GOOGLE_GEMINI_BASE_URL. Chaque guide d'intégration donne la valeur exacte.",
       "H_API_KEY": "Créer une clé d'API",
-      "P_API_KEY_1": "Inscrivez-vous, ouvrez la Tokens page, créez une clé. Elle n'est affichée qu'une fois.",
+      "P_API_KEY_1": "Connectez-vous puis ouvrez Clés API pour copier une clé ou en créer une.",
       "P_API_KEY_2": "Les requêtes API nécessitent une clé.",
       "H_FIRST_REQUEST": "Effectuer votre première requête",
       "P_FIRST_REQUEST_1": "Remplacez YOUR_API_KEY par votre clé (préremplie ci-dessous si vous êtes connecté) :",
@@ -7046,7 +7059,7 @@
       "P_NEXT_2": "Pour comprendre prix, remises et disponibilité, lisez",
       "P_API_KEY_SCOPES": "Dates d'expiration, plafonds de dépense, listes de modèles autorisés, restrictions IP et épinglage de groupes sont couverts dans",
       "P_NEXT_ERRORS": "Avant de déployer, survolez les codes de statut et limites dans",
-      "ALT_CREATE_KEY": "Boîte de dialogue de création de clé sur la page Tokens"
+      "ALT_CREATE_KEY": "Créer une clé d'API"
     },
     "MODELS_AND_PRICING": {
       "META": {

@@ -14,17 +14,17 @@ import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
 import ShikiHighlighter from "react-shiki";
 
-const FALLBACK_MODEL = "claude-opus-4-8";
+const FALLBACK_MODEL = "model-name";
 
 export function TokenEndpoint() {
   const t = useTranslations();
   const pricing = usePricingVendorsQuery();
-  const endpoint = `${env.apiUrl}/v1/chat/completions`;
+  const endpoint = `${env.apiUrl}/v1`;
   const exampleModel =
     pricing.data?.model_vendors?.find(
-      (m) => m.chat && m.model_name.startsWith("claude-"),
+      (m) => m.chat && /^[a-zA-Z0-9._:/+-]+$/.test(m.model_name),
     )?.model_name ?? FALLBACK_MODEL;
-  const curlExample = `curl ${endpoint} \\
+  const curlExample = `curl ${endpoint}/chat/completions \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -67,6 +67,8 @@ export function TokenEndpoint() {
       </div>
       <p className="text-muted-foreground mt-2 text-xs">
         {t("TOKEN.ENDPOINT.HINT")}
+        <br />
+        Claude Code · <code>{env.apiUrl}</code>
       </p>
 
       <div className="mt-4">
