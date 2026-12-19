@@ -71,11 +71,14 @@ export function clearSessionCookies(cookie: Context["cookie"]): void {
 export async function handleAuthResponse(
   res: { data: unknown },
   cookie: Context["cookie"],
+  set: Context["set"],
 ) {
   const body = parseAuthResponse(res.data);
   const data = body?.data;
   const id = data?.user?.id;
   if (data?.access_token && id) {
+    // Multiple cookies turn Elysia's headers into a Headers instance before JSON detection.
+    set.headers["content-type"] = "application/json";
     await setSessionCookies(
       cookie,
       id,

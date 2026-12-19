@@ -305,6 +305,7 @@ export const pathnames = {
     id: "/status",
     pl: "/status",
   },
+  "/auth/email-link": "/auth/email-link",
   "/login": {
     de: "/anmelden",
     fr: "/connexion",
@@ -1253,6 +1254,7 @@ export const privateRoutes = {
     "/offline",
     "/forgot-password",
     "/reset",
+    "/auth/email-link",
     "/login",
     "/register",
     "/recover",

@@ -4,6 +4,7 @@ import { safeJsonParse } from "@/lib/utils/base";
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { OAuthButtons } from "@/components/pages/auth/oauth-buttons";
 import { TermsNotice } from "@/components/pages/auth/terms-notice";
+import { EmailLinkForm } from "./email-link-form";
 import { TwoFAForm } from "@/components/pages/auth/twofa-form";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
@@ -48,6 +49,8 @@ export function LoginForm() {
     defaultValues: formDefaults(loginSchema),
   });
 
+  const [mode, setMode] = useQueryState("mode");
+  const passwordMode = mode === "password";
   const [show2FA, setShow2FA] = useState(false);
   const [twoFAFlowToken, setTwoFAFlowToken] = useState<string | undefined>();
   const [challengeMethods, setChallengeMethods] = useState<
@@ -151,6 +154,12 @@ export function LoginForm() {
     );
   }
 
+  if (
+    !passwordMode &&
+    !formError &&
+    statusQuery.data?.email_link_login === true
+  )
+    return <EmailLinkForm onPassword={() => void setMode("password")} />;
   const showPasswordForm = statusQuery.data?.password_login_enabled !== false;
   const emailAsUsername = statusQuery.data?.email_verification === true;
 
@@ -160,6 +169,15 @@ export function LoginForm() {
       description={t("AUTH.LOGIN.DESCRIPTION", APP_VALUES)}
     >
       <div className="space-y-6">
+        {passwordMode && statusQuery.data?.email_link_login === true && (
+          <Button
+            variant="ghost"
+            className="w-full"
+            onClick={() => void setMode(null)}
+          >
+            {t("AUTH.EMAIL_LINK.CONTINUE")}
+          </Button>
+        )}
         {showPasswordForm && (
           <Form {...form}>
             <form

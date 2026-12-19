@@ -3555,6 +3555,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Mit E-Mail fortfahren",
+      "CHECK": "Posteingang prüfen",
+      "HINT": "Öffne den Link in diesem Browser oder gib innerhalb von 15 Minuten den sechsstelligen Code ein.",
+      "CHANGE": "E-Mail ändern",
+      "PASSWORD": "Passwort oder andere Anmeldung",
+      "RETURN": "Gib den sechsstelligen Code auf der Seite ein, auf der du die E-Mail angefordert hast.",
+      "INVALID": "Prüfe den Link oder Code und versuche es erneut.",
+      "EXPIRED": "Die Anmeldung ist abgelaufen. Fordere eine neue E-Mail an."
+    },
     "LOGIN": {
       "TITLE": "Willkommen zurück",
       "DESCRIPTION": "Melde dich bei deinem {appName}-Konto an",
