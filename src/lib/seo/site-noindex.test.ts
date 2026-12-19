@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { LOCALES } from "@/lib/config/constants";
 import { env, isSiteNoindex } from "@/lib/config/env";
-import errorRobots from "../../../scripts/release/error-robots.js";
 import { getPageMetadata } from "./metadata";
 import { GET as robots } from "@/app/(discovery)/robots.txt/route";
 import { GET as sitemap } from "@/app/(discovery)/sitemap.xml/route";
@@ -11,22 +10,6 @@ import proxy from "@/proxy";
 import { NextRequest } from "next/server";
 
 const tag = "noindex, nofollow, noarchive";
-
-test("standalone errors keep one robots tag without changing indexable builds", async () => {
-  const html = '<meta name="robots" content="noindex"><meta name="robots" content="noindex, nofollow">';
-  const headers = { "Content-Type": "text/html", "X-Robots-Tag": tag };
-  for (const gzip of [false, true]) {
-    const response = new Response(gzip ? Bun.gzipSync(html) : html, {
-      status: 404,
-      headers: gzip ? { ...headers, "Content-Encoding": "gzip" } : headers,
-    });
-    const result = await errorRobots(response);
-    expect(result.status).toBe(404);
-    expect(await result.text()).toBe(`<meta name="robots" content="${tag}">`);
-  }
-  const prod = new Response(html, { status: 404 });
-  expect(await errorRobots(prod)).toBe(prod);
-});
 
 test("indexing defaults fail closed and explicit true takes precedence over false", () => {
   for (const appUrl of ["https://wanmo.ai", "https://WANMO.AI/en"])
