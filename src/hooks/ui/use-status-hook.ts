@@ -34,9 +34,9 @@ const DEGRADED_RATIO = 0.1;
 
 function deriveOverallStatus(
   components: { status: string }[],
-): Exclude<StatusType, "empty"> {
+): Exclude<StatusType, "empty"> | null {
   const probed = components.filter((c) => c.status !== "empty");
-  if (probed.length === 0) return "success";
+  if (probed.length === 0) return null;
 
   const errors = probed.filter((c) => c.status === "error").length;
   const degraded = probed.filter((c) => c.status === "degraded").length;

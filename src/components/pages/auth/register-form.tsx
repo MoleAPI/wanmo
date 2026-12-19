@@ -34,6 +34,7 @@ import {
 } from "@/lib/validation/auth";
 import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
+import { Waitlist } from "./waitlist";
 import { AuthTurnstile } from "./auth-turnstile";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { deleteCookie, getCookie } from "cookies-next/client";
@@ -145,6 +146,19 @@ export function RegisterForm() {
       turnstileRef.current?.reset();
       setTurnstileToken(undefined);
     }
+  }
+
+  if (statusQuery.isPending) return null;
+  if (!status) return <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>;
+  if (status.register_enabled === false) {
+    return (
+      <GlassAuthCard title={t("AUTH.WAITLIST.JOIN")}>
+        <Waitlist source="register" />
+        <Link className="mt-5 block text-center underline" href="/login">
+          {t("NAV.LOG_IN")}
+        </Link>
+      </GlassAuthCard>
+    );
   }
 
   const showPasswordForm = status?.password_register_enabled !== false;

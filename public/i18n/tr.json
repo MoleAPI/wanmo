@@ -3682,6 +3682,12 @@
       "LINKS": "Lütfen güncellenmiş <terms>Hizmet Şartlarını</terms> ve <privacy>Gizlilik Politikasını</privacy> okuyun.",
       "ACCEPT": "Kabul et",
       "LOG_OUT": "Çıkış yap"
+    },
+    "WAITLIST": {
+      "JOIN": "Bekleme listesine katıl",
+      "DONE": "Listedeysin.",
+      "MODELS": "Modeller yakında",
+      "PAYMENTS": "Ödemeler yakında"
     }
   },
   "SIDEBAR": {
@@ -6384,9 +6390,7 @@
       "H_AUTOCONTINUE": "Otomatik devam",
       "P_AUTOCONTINUE_1": "Otomatik devam, bir yanıt cümle ortasında durduğunda en fazla üç kez devam isteği gönderir. Ayarlar çekmecesinde konuşma başına açıp kapatın.",
       "H_BACKGROUND_MODELS": "Kayıtlarınızdaki arka plan modelleri",
-      "P_BACKGROUND_MODELS_1": "Kullanım loglarınızda hiç seçmediğiniz modellere küçük çağrılar görünür. Bu beklenen bir durumdur. Kısa arka plan işleri sabit bir ücretsiz model havuzunda yarışır:",
-      "P_BACKGROUND_MODELS_2": "Bunları üç iş kullanır: yeni bir konuşmayı adlandırmak (bir kez), bir sorunun web araması gerektirip gerektirmediğine karar vermek ve eski turları ilerleyen özete katlamak.",
-      "P_BACKGROUND_MODELS_3": "Seçtiğiniz modele hiç dokunmaz ve bakiyenizden hiç düşmez. Üçü aynı anda çalışır, bu yüzden yavaş bir ücretsiz model yanıtınızı geciktiremez.",
+      "P_BACKGROUND_MODELS_1": "Kayıtlarda arka plan görevleri de görünebilir.",
       "H_NEXT": "Sırada ne var",
       "P_NEXT_1": "Bir karakter kartı içe aktarın, bir persona oluşturun, ardından promptun nasıl kurulduğunu görmek için Presetler bölümünü okuyun. Lorebooklar ve Makrolar daha derin sistemleri anlatır.",
       "P_NEXT_2": "tüm dokümantasyon sayfalarında aramayı açar.",
@@ -6743,7 +6747,6 @@
       "SUBTITLE": "Uzun hikayeleri bağlam penceresinin ötesinde tutarlı tutmak.",
       "H_SUMMARY": "Yuvarlanan özet",
       "P_SUMMARY_1": "Hafıza açıkken uzun bir sohbetin en eski bölümü ilerleyen bir özete katlanır ve prompttan çıkar. Hikaye büyüse de token kullanımı sabit kalır.",
-      "P_SUMMARY_2": "Özetleme arka planda hızlı ücretsiz modellerde çalışır, böylece sohbete devam edersiniz. Güncel özet bir sistem bloğunda taşınır.",
       "H_RETRIEVAL": "Anlamsal getirme",
       "P_RETRIEVAL_1": "Yakın sohbet gömülür ve eski mesajlar ile lore adaylarıyla karşılaştırılır. En yakın eşleşmeler arka plan olarak enjekte edilir, böylece eski ayrıntılar ilgili olduğunda yeniden yüzeye çıkar.",
       "H_WEBSEARCH": "Web araması",
@@ -7014,14 +7017,14 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Hızlı başlangıç: 5 dakikada ilk isteğiniz",
-        "DESCRIPTION": "Bir {appName} API anahtarı oluşturun ve beş dakikada curl, Python veya Node.js ile ilk OpenAI uyumlu isteğinizi gönderin. :free ile biten modeller ücretsizdir.",
+        "DESCRIPTION": "Katalogdan bir metin modeli seçip fiyatını kontrol et. API istekleri için anahtar gerekir.",
         "KEYWORDS": "hızlı başlangıç, API anahtarı, base URL, OpenAI uyumlu, ilk istek, curl, Python, Node.js"
       },
       "TITLE": "Hızlı başlangıç",
       "SUBTITLE": "Beş dakikada çalışan bir API çağrısı.",
       "H_OVERVIEW": "{appName} nasıl çalışır",
-      "P_OVERVIEW_1": "{appName}, OpenAI, Anthropic, Google, DeepSeek, Qwen ve 50''den fazla sağlayıcıdan 200''den fazla modeli tek bir OpenAI uyumlu endpointte sunar. Tek bir dizeyi değiştirerek model değiştirin. Çoğu ücretsizdir ve kart gerektirmez.",
-      "P_OVERVIEW_2": "Yerleşik sohbet, kayıt olmadan ücretsiz modelleri çalıştırır. Konuşmalar tarayıcınızda kalır.",
+      "P_OVERVIEW_1": "Katalogdan bir metin modeli seçip fiyatını kontrol et.",
+      "P_OVERVIEW_2": "Sohbet etmek için giriş yap. Sohbetler bu tarayıcıda saklanır.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Herhangi bir OpenAI uyumlu istemciyi şu iki değere yönlendirin:",
       "T_VARIABLE": "Değişken",
@@ -7030,10 +7033,10 @@
       "P_BASE_URL_2": "Yerel bir protokol kullanan araçlar /v1 olmadan çıplak alan adını alır: Claude Code ANTHROPIC_BASE_URL, Gemini CLI ise GOOGLE_GEMINI_BASE_URL kullanır. Her entegrasyon rehberi tam değeri verir.",
       "H_API_KEY": "Bir API anahtarı oluşturma",
       "P_API_KEY_1": "Kaydolun, Tokens page bölümünü açın, bir anahtar oluşturun. Yalnızca bir kez gösterilir.",
-      "P_API_KEY_2": "Yerleşik sohbet ücretsiz modellerde anahtarsız çalışır. API istekleri her zaman anahtar gerektirir.",
+      "P_API_KEY_2": "API istekleri için anahtar gerekir.",
       "H_FIRST_REQUEST": "İlk isteğinizi yapın",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY yerine kendi anahtarınızı yazın (giriş yaptıysanız aşağıda doldurulmuştur):",
-      "P_FIRST_REQUEST_2": ":free ile biten modeller ücretsizdir. Diğer her model bakiyenizi kullanır.",
+      "P_FIRST_REQUEST_2": "Katalogdan bir metin modeli seçip fiyatını kontrol et.",
       "H_SDKS": "Resmi SDK'leri kullanma",
       "P_SDKS_1": "Her OpenAI SDK'si değişmeden çalışır. Temel URL'yi ve anahtarı ayarlayın:",
       "H_LEGACY": "Eski API (Chat Completions)",

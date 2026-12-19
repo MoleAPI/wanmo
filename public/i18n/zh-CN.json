@@ -3682,6 +3682,12 @@
       "LINKS": "请阅读更新后的<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
       "ACCEPT": "接受",
       "LOG_OUT": "退出登录"
+    },
+    "WAITLIST": {
+      "JOIN": "加入候补名单",
+      "DONE": "已加入候补名单。",
+      "MODELS": "模型即将上线",
+      "PAYMENTS": "支付即将开放"
     }
   },
   "SIDEBAR": {
@@ -6384,9 +6390,7 @@
       "H_AUTOCONTINUE": "自动续写",
       "P_AUTOCONTINUE_1": "自动续写会在回复中途停下时请求续写，最多三次。可在设置抽屉中按对话开关。",
       "H_BACKGROUND_MODELS": "日志中的后台模型",
-      "P_BACKGROUND_MODELS_1": "你的用量日志里出现了你从未选择的模型的小额调用。这是正常的。短小的后台任务会并发使用一组固定的免费模型：",
-      "P_BACKGROUND_MODELS_2": "有三个任务会用到它们：给新对话命名（一次）、判断某个问题是否需要联网搜索，以及把较早的对话折叠进滚动摘要。",
-      "P_BACKGROUND_MODELS_3": "它们从不使用你选择的模型，也不会扣你的余额。三者同时运行，因此某个慢的免费模型不会拖慢你的回复。",
+      "P_BACKGROUND_MODELS_1": "用量日志也可能包含后台任务。",
       "H_NEXT": "接下来去哪",
       "P_NEXT_1": "先导入一张角色卡，创建一个人设，然后阅读预设，了解提示词是如何拼装的。世界书和宏介绍了更深层的机制。",
       "P_NEXT_2": "可在所有文档页面中搜索。",
@@ -6743,7 +6747,6 @@
       "SUBTITLE": "让长篇故事在上下文窗口之外仍保持连贯。",
       "H_SUMMARY": "滚动摘要",
       "P_SUMMARY_1": "启用记忆后，长对话中最早的一段会折叠进滚动摘要并退出提示词。故事变长，token 用量仍保持平稳。",
-      "P_SUMMARY_2": "摘要在后台由快速的免费模型生成，你可以继续聊天。当前摘要会随系统块一起发送。",
       "H_RETRIEVAL": "语义检索",
       "P_RETRIEVAL_1": "近期对话会被向量化，并与较早的消息和候选世界书内容比对。最接近的内容会作为背景注入，因此旧细节会在相关时重新浮现。",
       "H_WEBSEARCH": "网络搜索",
@@ -7014,14 +7017,14 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "快速入门：5 分钟内完成你的第一个请求",
-        "DESCRIPTION": "创建 {appName} API 密钥，五分钟内用 curl、Python 或 Node.js 发出你的第一个 OpenAI 兼容请求。以 :free 结尾的模型完全免费。",
+        "DESCRIPTION": "在模型目录选择文本模型，查看当前价格。 调用 API 需要密钥。",
         "KEYWORDS": "快速入门，API 密钥，base URL，兼容 OpenAI，第一个请求，curl，Python，Node.js"
       },
       "TITLE": "快速入门",
       "SUBTITLE": "五分钟内跑通一次 API 调用。",
       "H_OVERVIEW": "{appName} 的工作方式",
-      "P_OVERVIEW_1": "{appName} 在一个 OpenAI 兼容端点上提供来自 OpenAI、Anthropic、Google、DeepSeek、Qwen 等 50 多家提供商的 200 多个模型。改一个字符串就能切换模型。其中很多是免费的，也不需要绑卡。",
-      "P_OVERVIEW_2": "内置聊天无需注册即可使用免费模型。对话保存在你的浏览器中。",
+      "P_OVERVIEW_1": "在模型目录选择文本模型，查看当前价格。",
+      "P_OVERVIEW_2": "登录后可使用对话，记录保存在当前浏览器中。",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "将任何兼容 OpenAI 的客户端指向这两个值：",
       "T_VARIABLE": "变量",
@@ -7030,10 +7033,10 @@
       "P_BASE_URL_2": "使用原生协议的工具只填不带 /v1 的裸域名：Claude Code 用 ANTHROPIC_BASE_URL，Gemini CLI 用 GOOGLE_GEMINI_BASE_URL。每篇接入指南都给出了确切的值。",
       "H_API_KEY": "创建 API 密钥",
       "P_API_KEY_1": "注册后打开 Tokens 页面创建密钥。它只显示一次。",
-      "P_API_KEY_2": "内置聊天在免费模型上无需密钥即可使用。API 请求则始终需要密钥。",
+      "P_API_KEY_2": "调用 API 需要密钥。",
       "H_FIRST_REQUEST": "发出你的第一个请求",
       "P_FIRST_REQUEST_1": "把 YOUR_API_KEY 替换成你的密钥（已登录时下面会自动填好）：",
-      "P_FIRST_REQUEST_2": "以 :free 结尾的模型不收费。其他模型会消耗你的余额。",
+      "P_FIRST_REQUEST_2": "在模型目录选择文本模型，查看当前价格。",
       "H_SDKS": "使用官方 SDK",
       "P_SDKS_1": "任何 OpenAI SDK 都可以直接使用。只需设置基础 URL 和密钥：",
       "H_LEGACY": "旧版兼容（Chat Completions）",
