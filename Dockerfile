@@ -9,6 +9,12 @@ RUN runtime=node_modules/next-bun-compile/dist/runtime/serve.js && \
     test "$(grep -Fc 'const shutdown = async () =>' "$runtime")" = 1 && \
     sed -i '/const shutdown = async () =>/i\  if (process.env.TURSO_DATABASE_URL?.startsWith("file:")) handler = await getHandlerOnce();' "$runtime"
 COPY . .
+# Next adds its own robots tag on errors, outside the metadata API.
+RUN runtime=node_modules/next-bun-compile/dist/runtime/serve.js && \
+    test "$(grep -Fc 'const bridgeLazy = async' "$runtime")" = 1 && \
+    sed -i '/const bridgeLazy = async/,/^  };/s/return bridge(req, server);/return errorRobots(await bridge(req, server));/' "$runtime" && \
+    grep -q 'return errorRobots(' "$runtime" && \
+    sed 's/^module.exports = //' scripts/release/error-robots.js >> "$runtime"
 RUN mkdir -p /app/data
 # The Docker context excludes all private env files.
 RUN cp .env.public .env
