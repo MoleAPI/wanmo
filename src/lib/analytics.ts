@@ -193,6 +193,9 @@ export const ANALYTICS_EVENTS = {
   email_link_requested: t.Object({}),
   email_link_login_link: t.Object({}),
   email_link_login_code: t.Object({}),
+  chat_login_open: t.Object({}),
+  chat_login_verified: t.Object({}),
+  chat_login_sent: t.Object({}),
   email_link_wrong_browser: t.Object({}),
   signup_complete: t.Object({
     method: signupMethod,

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { restoreChatDraft } from "./chat-draft";
+import { restoreChatDraft, saveChatDraft } from "./chat-draft";
 
 test("login draft restores once without replacing text already entered", () => {
   let saved: string | null = "Preserved draft";
@@ -42,4 +42,57 @@ test("a runtime that is not ready cannot consume the saved draft", () => {
     }),
   ).toThrow("not ready");
   expect(deleted).toBe(false);
+});
+
+test("only the original authenticated conversation sends once, even on failure", () => {
+  const items = new Map<string, string>();
+  const storage = {
+    getItem: (k: string) => items.get(k) ?? null,
+    setItem: (k: string, v: string) => items.set(k, v),
+    removeItem: (k: string) => items.delete(k),
+  };
+  const pending = {
+    text: "Question",
+    model: "chosen",
+    convId: null,
+    expires: Date.now() + 600000,
+  };
+  let text = "";
+  let sends = 0;
+  const composer = {
+    getState: () => ({ text }),
+    setText: (value: string) => {
+      text = value;
+    },
+  };
+  const resume = {
+    loggedIn: true,
+    convId: null,
+    send: (model: string | null) => {
+      expect(items.size).toBe(0);
+      expect(text).toBe(pending.text);
+      expect(model).toBe(pending.model);
+      sends++;
+      throw new Error("rejected");
+    },
+  };
+  saveChatDraft(storage, pending.text, pending);
+  expect(() => restoreChatDraft(storage, composer, resume)).toThrow("rejected");
+  text = "";
+  restoreChatDraft(storage, composer, resume);
+  expect(sends).toBe(1);
+
+  for (const [loggedIn, convId, draft] of [
+    [false, null, pending],
+    [true, "other", pending],
+    [true, null, { ...pending, expires: Date.now() - 1 }],
+    [true, null, undefined],
+  ] as const) {
+    text = "";
+    saveChatDraft(storage, pending.text, draft);
+    restoreChatDraft(storage, composer, { ...resume, loggedIn, convId });
+    expect(text).toBe(convId ? "" : pending.text);
+    expect(items.size).toBe(0);
+  }
+  expect(sends).toBe(1);
 });

@@ -5248,6 +5248,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "לכתובת דוא״ל חדשה ייווצר חשבון.",
     "LOGIN_DRAFT": "יש להתחבר כדי לשלוח. הטיוטה נשמרה.",
     "SHORTCUTS": {
       "1": "הסבירו את השגיאה",

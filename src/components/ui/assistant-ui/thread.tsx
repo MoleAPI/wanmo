@@ -78,13 +78,11 @@ import {
   ActiveConfigBadge,
   ChatControls,
 } from "@/components/pages/sidebar/chat/chat-elements";
-import {
-  CHAT_LOGIN_DRAFT,
-  restoreChatDraft,
-} from "@/components/pages/sidebar/chat/chat-draft";
+import { trackEvent } from "@/lib/analytics";
+import { restoreChatDraft } from "@/components/pages/sidebar/chat/chat-draft";
 import { useRoleImport } from "@/components/pages/sidebar/chat/role-import";
 import {
-  ChatLoginBar,
+  ChatLoginDialog,
   chatLoginRequiredAtom,
 } from "@/components/pages/sidebar/chat/login-bar";
 import { AgentModeNudge } from "@/components/pages/sidebar/chat/agent/agent-nudge";
@@ -104,6 +102,7 @@ import {
   chatAgentModeAtom,
   chatLoadoutAtom,
   chatModelAtom,
+  chooseChatModelAtom,
   chatRunningAtom,
   chatStore,
   chatToolsAtom,
@@ -315,6 +314,7 @@ export const Thread: FC = () => {
             recommend for ViewportFooter. */}
         <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer bg-background sticky bottom-0 z-10 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-4 overflow-visible rounded-none pb-[max(--spacing(1),env(safe-area-inset-bottom))] md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))]">
           <ThreadScrollToBottom viewportEl={viewportEl} />
+          <ChatLoginDialog />
           <Composer />
         </ThreadPrimitive.ViewportFooter>
       </ThreadPrimitive.Viewport>
@@ -568,9 +568,10 @@ const ThreadSuggestions: FC = () => {
 };
 
 const ThreadSuggestionItem: FC = () => {
+  const auth = useAuthQuery();
   return (
     <div className="aui-thread-welcome-suggestion-display fade-in slide-in-from-bottom-2 animate-in fill-mode-both duration-200 nth-[n+3]:hidden @md:nth-[n+3]:block">
-      <SuggestionPrimitive.Trigger send asChild>
+      <SuggestionPrimitive.Trigger send={!!auth.data} asChild>
         <Button
           variant="ghost"
           className="aui-thread-welcome-suggestion bg-background hover:bg-muted h-auto w-full flex-wrap items-start justify-start gap-1 rounded-none border px-4 py-3 text-left text-sm transition-colors @md:flex-col"
@@ -671,18 +672,45 @@ const Composer: FC = () => {
   const agent = useAtomValue(chatAgentModeAtom);
   const hydrated = useHydrated();
   const threadLoading = useAuiState((state) => state.thread.isLoading);
+  const catalog = usePricingCatalogQuery();
+  const params = useParams<{ convId?: string }>();
   useEffect(() => {
-    if (!hydrated || threadLoading) return;
+    if (
+      !hydrated ||
+      threadLoading ||
+      auth.isPending ||
+      catalog.isPending ||
+      (params.convId && params.convId !== convId)
+    )
+      return;
     // The runtime claims its composer in effects, before the next frame.
     const frame = requestAnimationFrame(() => {
       try {
-        restoreChatDraft(sessionStorage, aui.composer());
+        restoreChatDraft(sessionStorage, aui.composer(), {
+          loggedIn: !!auth.data,
+          convId: convId ?? null,
+          send: (model) => {
+            if (model && model !== chatStore.get(chatModelAtom))
+              chatStore.set(chooseChatModelAtom, model);
+            aui.composer().send();
+            trackEvent("chat_login_sent", {});
+          },
+        });
       } catch {
         /* Keep the stored draft when storage or the runtime is unavailable. */
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [aui, hydrated, threadLoading, convId]);
+  }, [
+    aui,
+    hydrated,
+    threadLoading,
+    convId,
+    params.convId,
+    auth.isPending,
+    auth.data,
+    catalog.isPending,
+  ]);
   const setPrivacyOpen = useSetAtom(localPrivacyOpenAtom);
   const blockGuest = (event: {
     preventDefault(): void;
@@ -691,12 +719,14 @@ const Composer: FC = () => {
     if (auth.data) return;
     event.preventDefault();
     event.stopPropagation();
-    try {
-      sessionStorage.setItem(CHAT_LOGIN_DRAFT, aui.composer().getState().text);
-    } catch {
-      /* Keep the current draft. */
-    }
-    requireLogin(true);
+    const text = aui.composer().getState().text;
+    if (!text.trim()) return;
+    requireLogin({
+      text,
+      model: chatStore.get(chatModelAtom),
+      convId: convId ?? null,
+      expires: Date.now() + 10 * 60_000,
+    });
   };
   return (
     <ComposerPrimitive.Root
@@ -717,7 +747,6 @@ const Composer: FC = () => {
           blockGuest(event);
       }}
     >
-      <ChatLoginBar />
       <ActiveConfigBadge />
       <ConversationStats convId={convId ?? undefined} />
       <AgentToolsUnsupportedBanner />
