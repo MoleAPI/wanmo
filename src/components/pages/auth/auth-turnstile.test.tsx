@@ -23,7 +23,7 @@ test("retrying verification keeps the guest question and never submits it", () =
     const { AuthTurnstile } = await import("./src/components/pages/auth/auth-turnstile");
     const root = createRoot(document.querySelector("main"));
     const retry = async () => {
-      const button = document.querySelector("[role=alert] button");
+      const button = document.querySelector("[role=alert] button, [role=status] button");
       assert.equal(button.type, "button");
       await act(async () => button.click());
       assert.equal(draft.value, "Explain an eclipse");
@@ -61,6 +61,8 @@ test("retrying verification keeps the guest question and never submits it", () =
     // Rendering the frame does not mean it returned a verification token.
     assert.equal(typeof timeout, "function");
     await act(async () => timeout());
+    assert.equal(document.querySelector("[role=alert]"), null);
+    assert.match(document.querySelector("[role=status]").textContent, /VERIFYING/);
     await retry();
     assert.equal(renders, 3);
     await act(async () => callbacks["before-interactive-callback"]());

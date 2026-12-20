@@ -75,7 +75,7 @@ export const earlySendScript = `(() => {
       event.preventDefault();
       if (queued || !current() || !intent.waiting || !email.value.trim()) return;
       queued = {address:email.value.trim(), until:Date.now()+60000};
-      expiry = setTimeout(() => finish({error:"turnstile_failed"}),60000);
+      expiry = setTimeout(() => finish({error:"code_not_sent"}),60000);
       dialog.dataset.queued = "true";
       send.disabled = other.disabled = email.readOnly = true;
       return request();
