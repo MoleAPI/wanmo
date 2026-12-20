@@ -66,11 +66,17 @@ export function TopUpAmountPicker({
         : compact
           ? (billing.topUpInfo?.amount_options ?? [])
           : paygReferenceAmounts(billing.topUpInfo?.amount_options, min);
+  const guestStripe = guest && stripe;
+  const info = billing.topUpInfo;
+  const cap =
+    guestStripe && info && "guest_topup_max_usd" in info
+      ? info.guest_topup_max_usd
+      : 0;
+  const max = typeof cap === "number" && cap > 0 ? Math.min(cap, 10000) : 10000;
   const options = amounts.filter(
-    (amount) => Number.isFinite(amount) && amount >= min && amount <= 10000,
+    (amount) => Number.isFinite(amount) && amount >= min && amount <= max,
   );
   if (compact) options.sort((a, b) => a - b);
-  const guestStripe = guest && stripe;
   const customAllowed = partner || stripe || creem || crypto;
   const useCustom = customAllowed && custom.trim() !== "";
   const amount = useCustom
@@ -83,7 +89,7 @@ export function TopUpAmountPicker({
   const valid =
     (creem ? Number.isFinite(amount) : Number.isSafeInteger(amount)) &&
     amount >= min &&
-    amount <= 10000;
+    amount <= max;
   const configured = partner
     ? method === "alipay"
       ? billing.enableAlipay
@@ -235,7 +241,7 @@ export function TopUpAmountPicker({
                 type="number"
                 inputMode={creem ? "decimal" : "numeric"}
                 min={min}
-                max={10000}
+                max={max}
                 step={creem ? "0.01" : "1"}
                 value={custom}
                 onChange={(e) => setCustom(e.target.value)}
@@ -244,7 +250,10 @@ export function TopUpAmountPicker({
                 className="w-20 bg-transparent pl-1 outline-none"
               />
             </span>
-            <span className="text-muted-foreground text-xs">{usd(min)}+</span>
+            <span className="text-muted-foreground text-xs">
+              {usd(min)}
+              {max < 10000 ? "–" + usd(max) : "+"}
+            </span>
           </label>
         )}
         {guestStripe && (selected !== null || useCustom) ? (

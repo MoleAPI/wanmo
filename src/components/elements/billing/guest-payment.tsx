@@ -5,6 +5,8 @@ import {
   TermsNotice,
   useTermsShown,
 } from "@/components/pages/auth/terms-notice";
+import { retrySeconds } from "@/components/pages/auth/retry-seconds";
+import { Link } from "@/i18n/navigation";
 import { Input } from "@/components/ui/input";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
@@ -12,7 +14,7 @@ import { creditPackTier, trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { useLocale, useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function GuestPayment({
   amount,
@@ -32,8 +34,14 @@ export function GuestPayment({
   const [captcha, setCaptcha] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    if (!seconds) return;
+    const timer = setTimeout(() => setSeconds(seconds - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [seconds]);
   useMarkDirtyForm(!!email || busy);
-  const ready = status && (!status.turnstile_check || captcha);
+  const ready = !seconds && status && (!status.turnstile_check || captcha);
   async function pay(address: string) {
     if (busy || !ready || !amount) return;
     setBusy(true);
@@ -46,14 +54,15 @@ export function GuestPayment({
         turnstile: captcha,
         ...terms,
       });
-      if (!result.data?.pay_link) throw new Error();
+      if (!result.data?.pay_link) throw result;
       trackEvent("checkout_start", {
         mode: "credit_pack",
         tier: creditPackTier(amount) || "custom",
         provider: "stripe",
       });
       window.location.assign(result.data.pay_link);
-    } catch {
+    } catch (failure) {
+      setSeconds(retrySeconds(failure));
       setBusy(false);
       setError(true);
       ref.current?.reset();
@@ -99,7 +108,12 @@ export function GuestPayment({
         ))}
       {(isError || error) && (
         <p role="alert" className="text-destructive text-sm">
-          {t("ERRORS.REQUEST_FAILED")}
+          {seconds
+            ? t("STUDIO.BATCH.RATE_WAIT", { seconds })
+            : t("ERRORS.REQUEST_FAILED")}{" "}
+          <Link href="/login" className="underline">
+            {t("NAV.LOG_IN")}
+          </Link>
         </p>
       )}
       <div className="flex flex-wrap items-center justify-end gap-2">
