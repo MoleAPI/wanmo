@@ -18,7 +18,9 @@ export function AuthTurnstile({
   onToken: (token?: string) => void;
 }) {
   const t = useTranslations();
-  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  const [state, setState] = useState<
+    "loading" | "interactive" | "ready" | "failed"
+  >("loading");
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -46,12 +48,20 @@ export function AuthTurnstile({
         ref={ref}
         siteKey={siteKey}
         scriptOptions={{ onError: fail }}
-        onWidgetLoad={() => setState("ready")}
+        onBeforeInteractive={() => setState("interactive")}
+        onAfterInteractive={() =>
+          setState((current) =>
+            current === "interactive" ? "loading" : current,
+          )
+        }
         onSuccess={(token) => {
           setState("ready");
           onToken(token);
         }}
-        onExpire={() => onToken()}
+        onExpire={() => {
+          onToken();
+          setState("loading");
+        }}
         onTimeout={fail}
         onUnsupported={fail}
         onError={fail}
