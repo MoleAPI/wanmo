@@ -26,8 +26,7 @@ import {
   PLAN_TIER_COPY,
   POPULAR_PLAN_TIER,
   planMonthlyCredit,
-  resolvePlanTierKey,
-  sortPlansByMonthlyPrice,
+  pricingPlans,
   type PlanTierKey,
 } from "@/lib/api/subscription";
 import { trackEvent } from "@/lib/analytics";
@@ -80,25 +79,7 @@ export function Pricing() {
     };
   };
 
-  // Monthly rows map to tiers by tier_key, else by cheapest-first index.
-  // Annual rows need a real tier_key: an index guess could put a yearly Team
-  // row on the Starter card.
-  const monthlyEntries: PlanEntry[] = sortPlansByMonthlyPrice(
-    plans.filter((plan) => !isAnnualPlan(plan)),
-  ).map((plan, index) => ({ plan, tier: resolvePlanTierKey(plan, index) }));
-  const annualByTier = new Map<PlanTierKey, SubscriptionPlanDTO>();
-  for (const plan of plans.filter(isAnnualPlan)) {
-    const tier = resolvePlanTierKey(plan, -1);
-    if (tier && !annualByTier.has(tier)) annualByTier.set(tier, plan);
-  }
-  // The toggle only exists when yearly rows exist, and never claims savings.
-  const hasAnnual = annualByTier.size > 0;
-  const showAnnual = hasAnnual && billingInterval === "year";
-  const entries: PlanEntry[] = monthlyEntries.map((entry) => {
-    const annual =
-      showAnnual && entry.tier ? annualByTier.get(entry.tier) : undefined;
-    return annual ? { plan: annual, tier: entry.tier } : entry;
-  });
+  const { entries, hasAnnual } = pricingPlans(plans, billingInterval);
   const hasPlans = entries.length > 0;
 
   function cardProps(entry: PlanEntry) {

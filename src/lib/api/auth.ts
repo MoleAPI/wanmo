@@ -9,6 +9,7 @@ import {
   USER_ID_COOKIE,
 } from "../config/constants";
 import { serverEnv } from "@/server/env";
+import { env } from "../config/env";
 import { edgeSessionValue, signUserId } from "../utils/session-cookie";
 import { authResponseChecker, type AuthResponseData } from "../validation/auth";
 
@@ -16,13 +17,20 @@ function parseAuthResponse(raw: unknown): AuthResponseData | undefined {
   return authResponseChecker.Check(raw) ? raw : undefined;
 }
 
+export const secureAuthCookies =
+  process.env.NODE_ENV === "production" || env.siteOrigin.startsWith("https:");
+
 export async function setSessionCookies(
   cookie: Context["cookie"],
   userId: string | number,
   accessToken: string,
   accessExpiresAt?: number,
 ): Promise<void> {
-  const base: CookieOptions = { path: "/", sameSite: "lax" };
+  const base: CookieOptions = {
+    path: "/",
+    sameSite: "lax",
+    secure: secureAuthCookies,
+  };
   cookie[USER_ID_COOKIE].set({
     ...base,
     value: await signUserId(userId),
@@ -50,6 +58,7 @@ export function setEdgeSessionCookie(
   if (!serverEnv.edgeSessionSecret) return;
   cookie[EDGE_SESSION_COOKIE].set({
     path: "/",
+    secure: secureAuthCookies,
     sameSite: "lax",
     value: edgeSessionValue(userId),
     maxAge: COOKIE_MAX_AGE,

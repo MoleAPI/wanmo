@@ -52,8 +52,10 @@ export async function getModelTokenLimits(names: string[]) {
 
 export function getPlansData() {
   return Promise.all([
-    getSubscriptionPlansSummary(),
-    getTopUpInfo().then((res) => unwrap(res).data),
+    getSubscriptionPlansSummary().catch(() => []),
+    getTopUpInfo()
+      .then((res) => unwrap(res).data)
+      .catch(() => null),
   ]);
 }
 

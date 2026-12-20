@@ -192,7 +192,12 @@ export function useBillingActions() {
     if (credited <= 0) return credited;
     if (threshold > 0 && credited > threshold) return credited;
     const billed = credited * (1 + percent) + fixed;
-    return Math.max(credited, Math.ceil(billed * 100) / 100);
+    // Discard floating-point noise at whole cents before rounding up.
+    const cents = billed * 100;
+    return Math.max(
+      credited,
+      Math.ceil(cents - cents * Number.EPSILON * 2) / 100,
+    );
   }
 
   function creemChargedAmount(amount: number): number {

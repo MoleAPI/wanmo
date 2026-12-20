@@ -14,6 +14,7 @@ import {
   planMonthlyPrice,
   planTokenEquivalence,
   PLAN_TIER_COPY,
+  pricingPlans,
   resolvePlanTierKey,
   sharedResetPeriod,
   sortPlansByMonthlyPrice,
@@ -199,6 +200,27 @@ describe("planTokenEquivalence", () => {
     expect(
       planTokenEquivalence(dto({}, { estimated_total_usd: 0 }), offer()),
     ).toBeNull();
+  });
+});
+
+describe("pricingPlans", () => {
+  const monthly = dto({ id: 1, tier_key: "starter" });
+  const annual = dto({ id: 2, duration_unit: "year", tier_key: "pro" });
+  it("keeps annual-only tiers visible without offering monthly checkout under year", () => {
+    const plans = [monthly, annual];
+    expect(pricingPlans(plans, "month").entries.map((e) => e.plan)).toEqual([
+      monthly,
+    ]);
+    expect(pricingPlans(plans, "year").entries.map((e) => e.plan)).toEqual([
+      annual,
+    ]);
+  });
+  it("shows the only available interval without a switch", () => {
+    expect(pricingPlans([annual], "month")).toEqual({
+      entries: [{ plan: annual, tier: "pro" }],
+      hasAnnual: false,
+    });
+    expect(pricingPlans([monthly], "year").entries[0]?.plan).toEqual(monthly);
   });
 });
 

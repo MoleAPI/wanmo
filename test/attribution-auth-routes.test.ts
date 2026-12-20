@@ -172,6 +172,9 @@ describe("GET /account/oauth/state attr passthrough", () => {
       data: "state-1",
     });
     const upstream = calls.find((c) => c.path === "/api/oauth/state")!;
+    expect(res.headers.getSetCookie().some(
+      (value) => value.startsWith("oauth_flow=") && value.includes("Secure"),
+    )).toBe(true);
     expect(upstream.search.get("attr")).toBe(attr);
     expect(JSON.parse(upstream.search.get("attr")!)).toEqual(JSON.parse(attr));
     expect(upstream.search.get("provider")).toBe("github");
