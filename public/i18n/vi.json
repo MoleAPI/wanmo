@@ -8968,5 +8968,33 @@
     "IMAGE": "Ảnh đã tạo",
     "RAW": "Phản hồi gốc (có giới hạn)",
     "OFFLINE": "Mô hình ngoại tuyến. Không thể thử."
+  },
+  "CONSOLE": {
+    "INVITE": "Bạn bè mời bạn tham gia",
+    "TRIAL": "Số dư dùng thử",
+    "EMPTY": "Hết số dư",
+    "LOW": "Số dư thấp",
+    "PENDING": "Đang xác nhận tiền vào",
+    "DELAYED": "Tiền vào chậm. Xem lịch sử nạp",
+    "PAID": "Đã vào tài khoản",
+    "REFER": "Mời bạn bè",
+    "SETUP": "Đặt nội dung sau vào ~/.claude/settings.json. Nếu đã có file, chỉ gộp trường env.",
+    "PREPARE": "Đang chuẩn bị khóa",
+    "COST": "Chi phí lần này",
+    "MORE": "Số tiền khác",
+    "DEV": "Nhà phát triển",
+    "TOKEN": "Token quản lý tài khoản",
+    "TOKEN_DESC": "Chỉ để quản lý tài khoản. Đừng dùng làm khóa API.",
+    "CONNECT": "Kết nối công cụ khác",
+    "SIGNUP": "Quà đăng ký",
+    "REWARD": "Thưởng mời",
+    "USAGE": "Mức dùng",
+    "HOME": "Trang chủ",
+    "MONTH": "Chi tháng này",
+    "RESEND": "Gửi lại sau {seconds} giây",
+    "BONUS": "Bạn nhận {inviter}, bạn bè nhận {invitee}",
+    "RATE": "Hoa hồng nạp {rate}",
+    "READY": "Đã kết nối công cụ ngoài",
+    "STEPS": "Đã xong {count}/3 bước"
   }
 }

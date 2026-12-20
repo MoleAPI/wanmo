@@ -8968,5 +8968,33 @@
     "IMAGE": "生成的圖片",
     "RAW": "原始回應（已限制長度）",
     "OFFLINE": "模型已離線，暫時無法測試。"
+  },
+  "CONSOLE": {
+    "INVITE": "好友邀請你加入",
+    "TRIAL": "試用餘額",
+    "EMPTY": "餘額已用完",
+    "LOW": "餘額偏低",
+    "PENDING": "正在確認到帳",
+    "DELAYED": "到帳較慢，請查看儲值紀錄",
+    "PAID": "已到帳",
+    "REFER": "邀請好友",
+    "SETUP": "將以下內容放入 ~/.claude/settings.json。已有檔案只需合併 env 欄位。",
+    "PREPARE": "正在準備金鑰",
+    "COST": "本次花費",
+    "MORE": "更多金額",
+    "DEV": "開發者",
+    "TOKEN": "帳戶管理權杖",
+    "TOKEN_DESC": "僅用於管理帳戶，請勿用作 API 金鑰。",
+    "CONNECT": "接入另一個工具",
+    "SIGNUP": "註冊贈送",
+    "REWARD": "邀請獎勵",
+    "USAGE": "用量",
+    "HOME": "首頁",
+    "MONTH": "本月花費",
+    "RESEND": "{seconds} 秒後可重發",
+    "BONUS": "你獲得 {inviter}，好友獲得 {invitee}",
+    "RATE": "儲值返佣 {rate}",
+    "READY": "外部工具已接通",
+    "STEPS": "已完成 {count}/3 步"
   }
 }

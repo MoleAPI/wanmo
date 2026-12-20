@@ -8968,5 +8968,33 @@
     "IMAGE": "Erzeugtes Bild",
     "RAW": "Rohantwort (begrenzt)",
     "OFFLINE": "Modell offline. Test nicht verfügbar."
+  },
+  "CONSOLE": {
+    "INVITE": "Freund lädt dich ein",
+    "TRIAL": "Testguthaben",
+    "EMPTY": "Guthaben aufgebraucht",
+    "LOW": "Guthaben niedrig",
+    "PENDING": "Zahlung wird geprüft",
+    "DELAYED": "Gutschrift dauert, Ladehistorie prüfen",
+    "PAID": "Gutgeschrieben",
+    "REFER": "Freunde einladen",
+    "SETUP": "Füge Folgendes in ~/.claude/settings.json ein. Bei vorhandener Datei nur das Feld env zusammenführen.",
+    "PREPARE": "Schlüssel wird vorbereitet",
+    "COST": "Diese Kosten",
+    "MORE": "Weitere Beträge",
+    "DEV": "Entwickler",
+    "TOKEN": "Kontoverwaltungs-Token",
+    "TOKEN_DESC": "Nur zur Kontoverwaltung. Nicht als API-Schlüssel nutzen.",
+    "CONNECT": "Weiteres Tool anbinden",
+    "SIGNUP": "Startguthaben",
+    "REWARD": "Einladungsbonus",
+    "USAGE": "Verbrauch",
+    "HOME": "Start",
+    "MONTH": "Ausgaben diesen Monat",
+    "RESEND": "Erneut in {seconds} s",
+    "BONUS": "Du erhältst {inviter}, dein Freund {invitee}",
+    "RATE": "Auflade-Provision {rate}",
+    "READY": "Externes Tool verbunden",
+    "STEPS": "{count}/3 Schritte fertig"
   }
 }

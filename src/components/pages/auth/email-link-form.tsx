@@ -8,7 +8,8 @@ import { Link } from "@/i18n/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
 import { extractErrorDetail } from "@/lib/utils/client";
-import { RESEND_COOLDOWN_SECONDS } from "@/lib/config/constants";
+import { getCookie } from "cookies-next/client";
+import { AFF_CODE_KEY, RESEND_COOLDOWN_SECONDS } from "@/lib/config/constants";
 import { finishLogin } from "./auth-redirect-capture";
 import type { VerificationMethod } from "@/lib/validation/auth";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
@@ -53,6 +54,10 @@ export function EmailLinkForm({
   const notice = status?.register_enabled === false ? "login" : "register";
   const terms = useTermsShown(notice);
   const required = status?.turnstile_check;
+  const [invited, setInvited] = useState(false);
+  useEffect(() => {
+    queueMicrotask(() => setInvited(!!getCookie(AFF_CODE_KEY)));
+  }, []);
   const enabled = status?.email_link_login === true;
   useEffect(() => {
     if (!seconds) return;
@@ -80,6 +85,7 @@ export function EmailLinkForm({
           email: email.trim(),
           locale,
           ...terms,
+          aff_code: getCookie(AFF_CODE_KEY) || undefined,
           turnstile: captcha,
         });
         if (!result.data?.success) throw result;
@@ -173,7 +179,16 @@ export function EmailLinkForm({
     <GlassAuthCard
       title={t(sent ? "AUTH.EMAIL_LINK.CHECK" : "AUTH.EMAIL_LINK.CONTINUE")}
       description={
-        sent ? <bdi className="wrap-anywhere">{email}</bdi> : undefined
+        sent ? (
+          <bdi className="wrap-anywhere">{email}</bdi>
+        ) : invited && status?.register_enabled !== false ? (
+          <span className="text-primary">
+            {t("CONSOLE.INVITE")}
+            {status?.quota_for_invitee && status.quota_per_unit
+              ? " +$" + status.quota_for_invitee / status.quota_per_unit
+              : ""}
+          </span>
+        ) : undefined
       }
     >
       <form

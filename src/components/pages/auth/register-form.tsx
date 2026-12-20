@@ -207,7 +207,11 @@ export function RegisterForm() {
   return (
     <GlassAuthCard
       title={t("AUTH.REGISTER.TITLE")}
-      description={t("AUTH.REGISTER.DESCRIPTION", APP_VALUES)}
+      description={
+        formValues.aff_code
+          ? t("CONSOLE.INVITE")
+          : t("AUTH.REGISTER.DESCRIPTION", APP_VALUES)
+      }
     >
       <div className="space-y-6">
         {showPasswordForm && (

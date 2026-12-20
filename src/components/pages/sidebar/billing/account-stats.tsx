@@ -1,117 +1,164 @@
 "use client";
-
-import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useBurnRate } from "@/hooks/billing/use-burn-rate";
-import { quotaToDollars, renderQuota } from "@/lib/config/constants";
+import { useTopUpHistoryQuery } from "@/hooks/billing/billing-hook";
+import { renderQuota } from "@/lib/config/constants";
+import { trackEvent } from "@/lib/analytics";
+import { Link } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { balanceState, checkoutOrder } from "./credit";
 
-const LOW_BALANCE_DOLLARS = 5;
-const LOW_BALANCE_DAYS = 7;
-const CRITICAL_BALANCE_DOLLARS = 1;
-const CRITICAL_BALANCE_DAYS = 2;
+export function EmptyBalanceBanner() {
+  const t = useTranslations();
+  const { data: user } = useAuthQuery();
+  const params = useSearchParams();
+  if (
+    user?.quota == null ||
+    user.quota > 0 ||
+    params.get("topup") === "success"
+  )
+    return null;
+  return (
+    <aside
+      role="status"
+      className="bg-muted flex flex-wrap items-center gap-3 px-4 py-2 text-sm"
+    >
+      <span className="grow">{t("CONSOLE.EMPTY")}</span>
+      <Link
+        href="/billing"
+        className="bg-primary text-primary-foreground px-3 py-2"
+      >
+        {t("DASHBOARD.PANEL.TOP_UP")}
+      </Link>
+      <Link href="/affiliate" className="underline">
+        {t("CONSOLE.REFER")}
+      </Link>
+    </aside>
+  );
+}
 
 export function AccountStats() {
   const t = useTranslations();
-  const authQuery = useAuthQuery();
-
-  const user = authQuery.data;
-  const isLoading = authQuery.isLoading;
+  const { data: user, refetch: refresh } = useAuthQuery();
   const burn = useBurnRate(user?.quota);
-
-  const balance = quotaToDollars(user?.quota ?? 0);
-  const isLow =
-    !isLoading &&
-    (burn.available
-      ? burn.daysRemaining < LOW_BALANCE_DAYS
-      : balance < LOW_BALANCE_DOLLARS);
-  const isCritical =
-    isLow &&
-    (burn.available
-      ? burn.daysRemaining < CRITICAL_BALANCE_DAYS
-      : balance < CRITICAL_BALANCE_DOLLARS);
-  const balanceColor = isCritical
-    ? "text-destructive"
-    : isLow
-      ? "text-amber-600 dark:text-amber-400"
-      : "text-foreground";
-
-  const secondary = [
-    {
-      label: t("BILLING.USED_QUOTA"),
-      value: renderQuota(user?.used_quota),
-      icon: <Icon name="trending-down" className="h-4 w-4" />,
-      color: "var(--chart-3)",
-    },
-    {
-      label: t("BILLING.REQUESTS"),
-      value: (user?.request_count ?? 0).toLocaleString(),
-      icon: <Icon name="send" className="h-4 w-4" />,
-      color: "var(--chart-1)",
-    },
-  ];
-
+  const { data, refetch } = useTopUpHistoryQuery({ p: 1, page_size: 100 });
+  const params = useSearchParams();
+  const returning = params.get("topup") === "success";
+  const key = "topup:" + user?.id + ":" + params.get("checkout");
+  const [result, setResult] = useState<{
+    key: string;
+    paid: boolean;
+    order?: string;
+  }>();
+  useEffect(() => {
+    if (!returning || !user?.id) return;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    let checkout: Parameters<typeof checkoutOrder>[1];
+    try {
+      checkout = JSON.parse(localStorage.getItem(key) ?? "null");
+    } catch {
+      /* unavailable */
+    }
+    function finish(paid: boolean, order?: string) {
+      stopped = true;
+      clearTimeout(timer);
+      setResult({ key, paid, order });
+      const url = new URL(window.location.href);
+      url.searchParams.delete("topup");
+      url.searchParams.delete("checkout");
+      window.history.replaceState(null, "", url);
+      if (paid) trackEvent("payment_success", {});
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        /* unavailable */
+      }
+    }
+    let order: string | undefined;
+    const deadline = setTimeout(() => finish(false, order), 120000);
+    async function poll() {
+      const history = await refetch();
+      if (stopped) return;
+      const row = checkoutOrder(history.data?.items ?? [], checkout);
+      if (row) {
+        order = row.trade_no;
+        if (checkout) checkout.order = order;
+        if (["paid", "success"].includes(row.status)) {
+          await refresh();
+          if (stopped) return;
+          clearTimeout(deadline);
+          finish(true, order);
+          return;
+        }
+      }
+      timer = setTimeout(poll, 2000);
+    }
+    void poll();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      clearTimeout(deadline);
+    };
+  }, [returning, user?.id, key, refetch, refresh]);
+  const trial =
+    !!data &&
+    data.total <= (data.items?.length ?? 0) &&
+    !data.items?.some((row) => ["paid", "success"].includes(row.status));
+  const state =
+    user &&
+    balanceState(
+      user.quota,
+      trial,
+      burn.available ? burn.daysRemaining : undefined,
+    );
+  const label =
+    returning && result?.key !== key
+      ? "PENDING"
+      : result
+        ? result.paid
+          ? "PAID"
+          : "DELAYED"
+        : state;
   return (
-    <div className="border-border border">
-      <div className="flex flex-wrap items-start justify-between gap-4 p-5">
-        <div className="min-w-0">
-          <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
-            {t("BILLING.CURRENT_BALANCE")}
-          </span>
-          {isLoading ? (
-            <Skeleton className="mt-2 h-10 w-40" />
-          ) : (
-            <span
-              className={`block text-4xl font-bold tracking-tight tabular-nums ${balanceColor}`}
-            >
-              {renderQuota(user?.quota)}
-            </span>
+    <section className="flex flex-wrap items-center justify-between gap-3 border p-4">
+      <div>
+        <p className="text-muted-foreground text-sm">
+          {t("BILLING.CURRENT_BALANCE")}
+        </p>
+        {user ? (
+          <strong className="text-3xl tracking-tight tabular-nums">
+            {renderQuota(user.quota, 4)}
+          </strong>
+        ) : (
+          <Skeleton className="h-9 w-32" />
+        )}
+      </div>
+      {label && (
+        <div
+          role="status"
+          className={
+            label === "PAID"
+              ? "text-emerald-600"
+              : label === "LOW"
+                ? "text-amber-600"
+                : "text-primary"
+          }
+        >
+          {t(`CONSOLE.${label}`)}
+          {label === "DELAYED" && (
+            <code className="block break-all select-all">{result?.order}</code>
           )}
-          {isCritical && (
-            <span className="text-destructive mt-2 block font-mono text-xs">
-              {t("BILLING.BALANCE.LOW")}
-            </span>
+          {label === "PAID" && (
+            <Link href="/dashboard" className="block underline">
+              {t("STARTER.FIRST")}
+            </Link>
           )}
         </div>
-        <div className="min-w-0 text-right">
-          <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
-            {t("BILLING.ACCOUNT")}
-          </span>
-          {isLoading ? (
-            <Skeleton className="mt-1 ml-auto h-5 w-32" />
-          ) : (
-            <span className="text-foreground block truncate text-base font-semibold">
-              {user?.display_name || user?.username}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="bg-border grid grid-cols-1 gap-px border-t md:grid-cols-2">
-        {secondary.map((stat, i) => (
-          <div key={i} className="bg-background flex items-center gap-3 p-4">
-            <div
-              className="flex h-8 w-8 shrink-0 items-center justify-center"
-              style={{ color: stat.color }}
-            >
-              {stat.icon}
-            </div>
-            <div className="min-w-0 flex-1">
-              <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
-                {stat.label}
-              </span>
-              {isLoading ? (
-                <Skeleton className="mt-1 h-5 w-20" />
-              ) : (
-                <span className="text-foreground block text-base font-bold tracking-tight tabular-nums">
-                  {stat.value}
-                </span>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+      )}
+    </section>
   );
 }

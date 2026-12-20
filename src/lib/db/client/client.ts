@@ -1,4 +1,5 @@
 "use client";
+import { sahPoolDirName } from "./sahpool/pool-name";
 import { sleep } from "@/lib/utils/base";
 
 import * as client from "@/lib/db/schema/client";
@@ -27,10 +28,7 @@ import {
   stealLock,
 } from "@/lib/db/client/outbox/resource-lock";
 import { runMigrations } from "@/lib/db/client/schema-migrate/migrations";
-import {
-  adoptSingleDatabase,
-  singleDbPath,
-} from "@/lib/db/client/data-migrate/adopt-single-db";
+import { singleDbPath } from "@/lib/db/client/data-migrate/adopt-single-db";
 import type { LocalClient } from "@/lib/types";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { reportDbActivity } from "@/lib/db/client/db-activity";
@@ -39,6 +37,7 @@ import { drizzle } from "drizzle-orm/sqlite-proxy";
 import type { SQLocalDrizzle } from "sqlocal/drizzle";
 import { salvagePoolDatabases } from "@/lib/db/client/sahpool/salvage";
 
+let owner = "";
 let cached: Promise<LocalClient> | null = null;
 
 // Without this the incoming page finds the pool still held and fails TAB_LOCK.
@@ -58,6 +57,12 @@ let cached: Promise<LocalClient> | null = null;
 // (a killed page runs no more code), which is why the only fix a user found
 // was quitting the whole browser.
 if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key === "wanmo-session-changed") window.location.reload();
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) window.location.reload();
+  });
   window.addEventListener("pagehide", () => {
     cached = null;
     unloadAllSql(UNLOAD_GRACE_MS);
@@ -88,7 +93,11 @@ export async function getLocalDb(): Promise<LocalClient | null> {
   if (typeof window === "undefined" || typeof indexedDB === "undefined")
     return null;
   if (liveSuspended) return null;
+  const path = singleDbPath();
+  if (cached && owner !== path)
+    await releaseLocalDbForReload().finally(resumeLocalDb);
   if (cached) return cached;
+  owner = path;
   const promise = openClient();
   cached = promise;
   try {
@@ -176,10 +185,13 @@ async function removeOpfsEntries(): Promise<void> {
   } catch {}
   const root = await navigator.storage.getDirectory();
   // Collect first: removing while async-iterating a directory skips entries.
-  const names: string[] = [];
-  for await (const [name] of root.entries()) names.push(name);
+  const path = singleDbPath();
+  const names = [path, sahPoolDirName(path)];
+  const entries: string[] = [];
+  for await (const [name] of root.entries())
+    if (names.includes(name)) entries.push(name);
   const failed: string[] = [];
-  for (const name of names) {
+  for (const name of entries) {
     try {
       await root.removeEntry(name, { recursive: true });
     } catch (err) {
@@ -197,8 +209,10 @@ export async function wipeLocalDb(): Promise<void> {
   cached = null;
   try {
     const local = await pending;
-    await local?.wipe();
-    return;
+    if (local) {
+      await local.wipe();
+      return;
+    }
   } catch {
     // Either the open never resolved, so there was no client to wipe through,
     // or the removal was refused because a worker still holds the pool. Both
@@ -415,20 +429,14 @@ async function assertNotSilentlyEmptied(
 // A database the storage layer truncated opens as a normal empty one and the
 // orphan check above finds nothing, since the bytes are gone: the loss left no
 // trace anywhere. What this device held at its last open is the only witness.
-const LAST_ROWS_KEY = "wanmo-db-last-rows";
-const LEGACY_LAST_ROWS_KEY = "unorouter-db-last-rows";
-
-function readLastRows(): number {
-  return Number(
-    localStorage.getItem(LAST_ROWS_KEY) ??
-      localStorage.getItem(LEGACY_LAST_ROWS_KEY) ??
-      0,
-  );
+function lastRowsKey() {
+  return "wanmo-db-last-rows:" + singleDbPath();
 }
-
-function clearLastRows(): void {
-  localStorage.removeItem(LAST_ROWS_KEY);
-  localStorage.removeItem(LEGACY_LAST_ROWS_KEY);
+function readLastRows() {
+  return Number(localStorage.getItem(lastRowsKey()) ?? 0);
+}
+function clearLastRows() {
+  localStorage.removeItem(lastRowsKey());
 }
 
 function noteRowCount(
@@ -453,8 +461,7 @@ function noteRowCount(
       // Kept, so every open stops here until the user chooses.
       return true;
     }
-    localStorage.setItem(LAST_ROWS_KEY, String(rowCount));
-    localStorage.removeItem(LEGACY_LAST_ROWS_KEY);
+    localStorage.setItem(lastRowsKey(), String(rowCount));
   } catch {
     // Storage blocked: nothing to compare against.
   }
@@ -529,14 +536,6 @@ async function openClient(): Promise<LocalClient> {
         `${TAB_LOCK_MARKER}: ${dbPath} is open in another tab or window`,
       );
     }
-  }
-  // Never swallow: a failure here opens an empty database while the user's
-  // history sits in the old per-user pool.
-  try {
-    await adoptSingleDatabase(dbPath);
-  } catch (err) {
-    releaseLock(lockKey);
-    throw err;
   }
   try {
     const { recoverPendingImport } =

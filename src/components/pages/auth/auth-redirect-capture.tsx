@@ -15,6 +15,11 @@ import { useEffect } from "react";
 // A single document navigation starts with the new session and no guest cache.
 export function finishLogin(locale: Locale) {
   const target = sameOriginPath(getCookie(AUTH_REDIRECT_COOKIE));
+  try {
+    localStorage.setItem("wanmo-session-changed", String(Date.now()));
+  } catch {
+    /* storage disabled */
+  }
   deleteCookie(AUTH_REDIRECT_COOKIE);
   const path = getPathname({
     locale,

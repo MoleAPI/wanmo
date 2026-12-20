@@ -11,7 +11,7 @@ test("email login binds proofs to the initiating browser and keeps credentials s
     process.env.SESSION_SECRET = crypto.randomUUID();
     process.env.INTERNAL_API_URL = "https://gateway.example";
     const { authRoute } = await import("./src/server/auth/account/route");
-    const notice = {terms_locale:"en",terms_version:"2026-10-20",terms_text:"Sign in to accept the terms."};
+    const notice = {aff_code:"invite",terms_locale:"en",terms_version:"2026-10-20",terms_text:"Sign in to accept the terms."};
     const flow = crypto.randomUUID();
     const calls = [];
     globalThis.fetch = async (url, opts) => {

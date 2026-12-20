@@ -93,6 +93,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
       body: t.Object({
         email: t.String({ format: "email", maxLength: 254 }),
         locale: t.String({ maxLength: 16 }),
+        aff_code: t.Optional(t.String({ maxLength: 128 })),
         ...termsShownFields,
         turnstile: t.Optional(t.String()),
       }),
@@ -252,6 +253,11 @@ export const authRoute = new Elysia({ prefix: "/account" })
       ...response,
       data: response.data as typeof response.data & {
         email_link_login?: boolean;
+        quota_for_new_user?: number;
+        quota_for_invitee?: number;
+        quota_for_inviter?: number;
+        referral_commission_percent?: number;
+        quota_per_unit?: number;
       },
     };
   })

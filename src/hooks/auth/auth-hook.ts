@@ -111,6 +111,13 @@ export function useLogoutMutation() {
   return useApiMutation({
     mutationFn: async () =>
       handleElysia(await rpc.api.auth.account.logout.post()),
-    onSuccess: () => window.location.reload(),
+    onSuccess: () => {
+      try {
+        localStorage.setItem("wanmo-session-changed", String(Date.now()));
+      } catch {
+        /* storage disabled */
+      }
+      window.location.reload();
+    },
   });
 }

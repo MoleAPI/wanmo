@@ -8968,5 +8968,33 @@
     "IMAGE": "Immagine generata",
     "RAW": "Risposta originale (limitata)",
     "OFFLINE": "Modello offline. Test non disponibile."
+  },
+  "CONSOLE": {
+    "INVITE": "Un amico ti invita",
+    "TRIAL": "Saldo di prova",
+    "EMPTY": "Saldo esaurito",
+    "LOW": "Saldo basso",
+    "PENDING": "Conferma accredito",
+    "DELAYED": "Accredito lento. Vedi lo storico ricariche",
+    "PAID": "Accreditato",
+    "REFER": "Invita amici",
+    "SETUP": "Inserisci quanto segue in ~/.claude/settings.json. Se il file esiste, unisci solo il campo env.",
+    "PREPARE": "Preparazione chiave",
+    "COST": "Costo di questa volta",
+    "MORE": "Altri importi",
+    "DEV": "Sviluppatore",
+    "TOKEN": "Token di gestione account",
+    "TOKEN_DESC": "Solo per gestire l'account. Non usarlo come chiave API.",
+    "CONNECT": "Collega un altro strumento",
+    "SIGNUP": "Bonus iscrizione",
+    "REWARD": "Premio invito",
+    "USAGE": "Utilizzo",
+    "HOME": "Home",
+    "MONTH": "Spesa del mese",
+    "RESEND": "Reinvia tra {seconds} s",
+    "BONUS": "Tu ricevi {inviter}, l'amico {invitee}",
+    "RATE": "Commissione ricarica {rate}",
+    "READY": "Strumento esterno collegato",
+    "STEPS": "{count}/3 passi fatti"
   }
 }

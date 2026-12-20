@@ -8968,5 +8968,33 @@
     "IMAGE": "Gambar yang dihasilkan",
     "RAW": "Respons mentah (dibatasi)",
     "OFFLINE": "Model offline. Pengujian tidak tersedia."
+  },
+  "CONSOLE": {
+    "INVITE": "Teman mengundangmu",
+    "TRIAL": "Saldo uji coba",
+    "EMPTY": "Saldo habis",
+    "LOW": "Saldo rendah",
+    "PENDING": "Mengonfirmasi masuk",
+    "DELAYED": "Masuk lambat. Cek riwayat isi ulang",
+    "PAID": "Sudah masuk",
+    "REFER": "Undang teman",
+    "SETUP": "Masukkan berikut ke ~/.claude/settings.json. Jika file ada, gabungkan hanya bidang env.",
+    "PREPARE": "Menyiapkan kunci",
+    "COST": "Biaya ini",
+    "MORE": "Nominal lain",
+    "DEV": "Pengembang",
+    "TOKEN": "Token kelola akun",
+    "TOKEN_DESC": "Hanya untuk kelola akun. Jangan dipakai sebagai kunci API.",
+    "CONNECT": "Hubungkan alat lain",
+    "SIGNUP": "Bonus daftar",
+    "REWARD": "Hadiah undangan",
+    "USAGE": "Pemakaian",
+    "HOME": "Beranda",
+    "MONTH": "Belanja bulan ini",
+    "RESEND": "Kirim ulang dalam {seconds} dtk",
+    "BONUS": "Kamu dapat {inviter}, teman dapat {invitee}",
+    "RATE": "Komisi isi ulang {rate}",
+    "READY": "Alat eksternal terhubung",
+    "STEPS": "{count}/3 langkah selesai"
   }
 }

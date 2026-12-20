@@ -1127,6 +1127,14 @@ const ErrorCard: FC<{
           <Icon name="copy" className="h-3.5 w-3.5" />
         </TooltipIconButton>
       </div>
+      {!props.objection && (
+        <ActionBarPrimitive.Reload asChild>
+          <Button size="sm" variant="outline" className="mt-2">
+            <Icon name="refresh-cw" />
+            {t("MAIN.ACTIONS.TRY_AGAIN")}
+          </Button>
+        </ActionBarPrimitive.Reload>
+      )}
       {props.objection && (
         <OwnPurposeObjectionWithdrawButton className="mt-2" />
       )}

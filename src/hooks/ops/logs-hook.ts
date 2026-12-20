@@ -13,16 +13,19 @@ const FRESH_ON_NAV = { staleTime: 10_000 } as const;
 
 // Gated on hydration: the cookie filters land an effect-tick after mount, and
 // fetching earlier fires a throwaway default-filter request pair.
-function useFreshOnNav() {
+function useFreshOnNav(fixedFilters = false) {
   const hydrated = useAtomValue(tablesHydratedAtom);
-  return { ...FRESH_ON_NAV, enabled: hydrated };
+  return { ...FRESH_ON_NAV, enabled: fixedFilters || hydrated };
 }
 
-export function useUsageLogsQuery(query?: EdenQuery<typeof rpc.api.ops.logs>) {
+export function useUsageLogsQuery(
+  query?: EdenQuery<typeof rpc.api.ops.logs>,
+  fixedFilters = false,
+) {
   return useElysiaQuery(
     queryKeys.usageLogs(query),
     () => rpc.api.ops.logs.get({ query }),
-    useFreshOnNav(),
+    useFreshOnNav(fixedFilters),
   );
 }
 
