@@ -37,3 +37,8 @@
 .docs-theme article p {
   text-wrap: pretty;
 }
+
+/* Vitesse's punctuation gray is too dark on the docs code background. */
+html.dark .docs-theme .shiki span[style*="--shiki-dark:#666666"] {
+  color: var(--muted-foreground);
+}
