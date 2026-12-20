@@ -86,6 +86,12 @@ import {
   takeReloadDraft,
 } from "@/components/pages/sidebar/chat/chat-draft";
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
+import {
+  takeEarlySend,
+  type StartDialog,
+} from "@/components/pages/sidebar/chat/early-send";
+import { useStatusQuery } from "@/hooks/ops/status-hook";
+import { Input } from "@/components/ui/input";
 import { useRoleImport } from "@/components/pages/sidebar/chat/role-import";
 import {
   ChatLoginDialog,
@@ -732,7 +738,7 @@ function useComposerDraft(
     }, 300);
     return () => clearTimeout(timer);
   }, [convId, text]);
-  return { input, early, setEarly };
+  return { input, early, setEarly, text };
 }
 
 const Composer: FC = () => {
@@ -748,7 +754,7 @@ const Composer: FC = () => {
   const catalog = usePricingCatalogQuery();
   const params = useParams<{ convId?: string }>();
   const loading = !hydrated || threadLoading;
-  const { input, early, setEarly } = useComposerDraft(
+  const { input, early, setEarly, text } = useComposerDraft(
     convId ?? null,
     auth.isPending ||
       auth.isError ||
@@ -796,6 +802,52 @@ const Composer: FC = () => {
     catalog.isPending,
   ]);
   const setPrivacyOpen = useSetAtom(localPrivacyOpenAtom);
+  const dialog = useRef<StartDialog>(null);
+  const model = useAtomValue(chatModelAtom);
+  const status = useStatusQuery();
+  const newChat = !params.convId && !convId;
+  const booting = loading && newChat;
+  const userId = auth.data?.id ?? 0;
+  useEffect(() => {
+    const start = dialog.current;
+    if (
+      !start?.open ||
+      loading ||
+      !newChat ||
+      auth.isPending ||
+      catalog.isPending ||
+      !text
+    )
+      return;
+    const intent = takeEarlySend(start, userId, model, text);
+    if (!intent || auth.isError || catalog.isError) return;
+    if (userId) {
+      // Reuse the real button's permissions, including its disabled state.
+      input.current?.form
+        ?.querySelector<HTMLButtonElement>(".aui-composer-send:enabled")
+        ?.click();
+    } else {
+      requireLogin({
+        text,
+        model,
+        convId: null,
+        expires: Date.now() + 10 * 60_000,
+        ...intent,
+      });
+    }
+  }, [
+    loading,
+    newChat,
+    text,
+    userId,
+    model,
+    input,
+    auth.isPending,
+    auth.isError,
+    catalog.isPending,
+    catalog.isError,
+    requireLogin,
+  ]);
   const blockGuest = (event: {
     preventDefault(): void;
     stopPropagation(): void;
@@ -814,77 +866,128 @@ const Composer: FC = () => {
     });
   };
   return (
-    <ComposerPrimitive.Root
-      data-tour="chat-composer"
-      className="aui-composer-root relative flex w-full flex-col"
-      onSubmit={blockGuest}
-      onClickCapture={(event) => {
-        if ((event.target as Element).closest(".aui-composer-send"))
-          blockGuest(event);
-      }}
-      onKeyDownCapture={(event) => {
-        if (
-          event.key === "Enter" &&
-          !event.shiftKey &&
-          !event.nativeEvent.isComposing &&
-          !isMobile
-        )
-          blockGuest(event);
-      }}
-    >
-      <ActiveConfigBadge />
-      <ConversationStats convId={convId ?? undefined} />
-      <AgentToolsUnsupportedBanner />
-      <ComposerPrimitive.AttachmentDropzone asChild>
-        <div
-          data-slot="composer-shell"
-          className="bg-composer focus-within:border-ring/75 focus-within:ring-ring/20 data-[dragging=true]:border-ring data-[dragging=true]:bg-accent/50 flex w-full flex-col gap-2 rounded-none border p-(--composer-padding) transition-shadow focus-within:ring-2 data-[dragging=true]:border-dashed"
+    <>
+      {newChat && (
+        <dialog
+          id="chat-start"
+          ref={dialog}
+          suppressHydrationWarning
+          aria-label={t(
+            userId ? "CHAT.ACTION.SEND" : "AUTH.EMAIL_LINK.CONTINUE",
+          )}
+          className="bg-background text-foreground fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border p-7 shadow-xl backdrop:bg-black/50"
         >
-          <ComposerAttachments />
-          <ComposerPrimitive.Input
-            ref={input}
-            name={loading ? undefined : "input"}
-            disabled={loading && !!params.convId}
-            aria-busy={loading}
-            {...(loading && !convId
-              ? {
-                  value: early,
-                  onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-                    event.preventDefault();
-                    setEarly(event.target.value);
-                  },
-                }
-              : {})}
-            placeholder={t(
-              agent.on
-                ? "CHAT.AGENT.INPUT_PLACEHOLDER"
-                : "CHAT.INPUT_PLACEHOLDER",
+          <div className="grid gap-4 text-center">
+            <p className="text-xl font-semibold">
+              {t(userId ? "CHAT.ACTION.SEND" : "AUTH.EMAIL_LINK.CONTINUE")}
+            </p>
+            {!userId && status.data?.email_link_login && (
+              <Input
+                type="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                maxLength={254}
+                aria-label={t("AUTH.FORM.EMAIL")}
+                placeholder={t("AUTH.FORM.EMAIL_PLACEHOLDER")}
+                className="h-11"
+              />
             )}
-            // maxRows bounds react-textarea-autosize's INLINE height. A CSS-only
-            // max-height (max-h-32) left the lib believing the textarea was as
-            // tall as the full content, which desynced iOS Safari caret
-            // hit-testing (tap mid-text, caret shown there but typing inserted
-            // at the end). overflow-y-auto scrolls within the bound.
-            className="aui-composer-input placeholder:text-muted-foreground min-h-14 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
-            rows={2}
-            minRows={2}
-            maxRows={8}
-            autoFocus
-            aria-label={t("CHAT.MESSAGE_INPUT")}
-            submitMode={isMobile || loading ? "none" : "enter"}
-          />
-          <ComposerAction />
-        </div>
-      </ComposerPrimitive.AttachmentDropzone>
-      <button
-        type="button"
-        onClick={() => setPrivacyOpen(true)}
-        className="text-muted-foreground mt-2 text-center text-xs hover:underline"
+            <p
+              role="status"
+              className="text-muted-foreground flex items-center justify-center gap-2 text-sm"
+            >
+              <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />
+              {t(
+                userId
+                  ? "CHAT.TASK.STATUS_QUEUED"
+                  : "SETTINGS.SECURITY.VERIFY.LOADING",
+              )}
+            </p>
+            <form method="dialog">
+              <Button type="submit" variant="outline">
+                {t("COMMON.CANCEL")}
+              </Button>
+            </form>
+          </div>
+        </dialog>
+      )}
+      <ComposerPrimitive.Root
+        data-early-chat={booting ? userId : undefined}
+        data-early-model={booting ? (model ?? undefined) : undefined}
+        data-tour="chat-composer"
+        className="aui-composer-root relative flex w-full flex-col"
+        onSubmit={blockGuest}
+        onClickCapture={(event) => {
+          if ((event.target as Element).closest(".aui-composer-send"))
+            blockGuest(event);
+        }}
+        onKeyDownCapture={(event) => {
+          if (
+            event.key === "Enter" &&
+            !event.shiftKey &&
+            !event.nativeEvent.isComposing &&
+            !isMobile
+          )
+            blockGuest(event);
+        }}
       >
-        {t("CHAT.LOCAL_ONLY_NOTICE")}
-      </button>
-      <AgentModeNudge />
-    </ComposerPrimitive.Root>
+        <ActiveConfigBadge />
+        <ConversationStats convId={convId ?? undefined} />
+        <AgentToolsUnsupportedBanner />
+        <ComposerPrimitive.AttachmentDropzone asChild>
+          <div
+            data-slot="composer-shell"
+            className="bg-composer focus-within:border-ring/75 focus-within:ring-ring/20 data-[dragging=true]:border-ring data-[dragging=true]:bg-accent/50 flex w-full flex-col gap-2 rounded-none border p-(--composer-padding) transition-shadow focus-within:ring-2 data-[dragging=true]:border-dashed"
+          >
+            <ComposerAttachments />
+            <ComposerPrimitive.Input
+              ref={input}
+              name={loading ? undefined : "input"}
+              disabled={loading && !!params.convId}
+              aria-busy={loading}
+              {...(loading && !convId
+                ? {
+                    value: early,
+                    onChange: (
+                      event: React.ChangeEvent<HTMLTextAreaElement>,
+                    ) => {
+                      event.preventDefault();
+                      setEarly(event.target.value);
+                    },
+                  }
+                : {})}
+              placeholder={t(
+                agent.on
+                  ? "CHAT.AGENT.INPUT_PLACEHOLDER"
+                  : "CHAT.INPUT_PLACEHOLDER",
+              )}
+              // maxRows bounds react-textarea-autosize's INLINE height. A CSS-only
+              // max-height (max-h-32) left the lib believing the textarea was as
+              // tall as the full content, which desynced iOS Safari caret
+              // hit-testing (tap mid-text, caret shown there but typing inserted
+              // at the end). overflow-y-auto scrolls within the bound.
+              className="aui-composer-input placeholder:text-muted-foreground min-h-14 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
+              rows={2}
+              minRows={2}
+              maxRows={8}
+              autoFocus
+              aria-label={t("CHAT.MESSAGE_INPUT")}
+              submitMode={isMobile || loading ? "none" : "enter"}
+            />
+            <ComposerAction booting={booting} />
+          </div>
+        </ComposerPrimitive.AttachmentDropzone>
+        <button
+          type="button"
+          onClick={() => setPrivacyOpen(true)}
+          className="text-muted-foreground mt-2 text-center text-xs hover:underline"
+        >
+          {t("CHAT.LOCAL_ONLY_NOTICE")}
+        </button>
+        <AgentModeNudge />
+      </ComposerPrimitive.Root>
+    </>
   );
 };
 
@@ -1064,7 +1167,7 @@ const StorageBlockedNotice: FC = () => {
 
 const CONTINUE_PROMPT = "(OOC: Continue.)";
 
-const ComposerAction: FC = () => {
+const ComposerAction: FC<{ booting: boolean }> = ({ booting }) => {
   const importer = useRoleImport();
   const agent = useAtomValue(chatAgentModeAtom).on;
   const t = useTranslations();
@@ -1135,7 +1238,7 @@ const ComposerAction: FC = () => {
       <div className="ml-auto flex w-full min-w-0 items-center gap-2 sm:w-auto">
         <ChatControls />
         <AuiIf condition={(s) => !s.thread.isRunning}>
-          {emptySend ? (
+          {emptySend || booting ? (
             sendButton
           ) : (
             <ComposerPrimitive.Send asChild>

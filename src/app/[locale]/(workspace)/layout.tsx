@@ -34,6 +34,12 @@ export default async function ChatLayout(props: Props) {
     prefetchAuth(queryClient),
     prefetchElysia(
       queryClient,
+      queryKeys.status(),
+      () => rpc.api.auth.account.status.get(),
+      { public: true },
+    ),
+    prefetchElysia(
+      queryClient,
       queryKeys.pricingCatalog(),
       () => rpc.api.models.pricing.catalog.get(),
       { public: true },
