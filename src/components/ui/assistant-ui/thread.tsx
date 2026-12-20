@@ -88,7 +88,7 @@ import {
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
 import {
   takeEarlySend,
-  type StartDialog,
+  readEarlyDraft,
 } from "@/components/pages/sidebar/chat/early-send";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { Input } from "@/components/ui/input";
@@ -647,7 +647,8 @@ function useComposerDraft(
         /* Tab storage is optional. */
       }
       const composer = aui.composer();
-      const value = early || draft;
+      const value =
+        early || (!convId && readEarlyDraft(document, userId)) || draft;
       if (value && !composer.getState().text) composer.setText(value);
       if (early) setEarly("");
     };
@@ -802,24 +803,15 @@ const Composer: FC = () => {
     catalog.isPending,
   ]);
   const setPrivacyOpen = useSetAtom(localPrivacyOpenAtom);
-  const dialog = useRef<StartDialog>(null);
   const model = useAtomValue(chatModelAtom);
   const status = useStatusQuery();
   const newChat = !params.convId && !convId;
-  const booting = loading && newChat;
+  const booting = newChat && (loading || (!!early && !text));
   const userId = auth.data?.id ?? 0;
   useEffect(() => {
-    const start = dialog.current;
-    if (
-      !start?.open ||
-      loading ||
-      !newChat ||
-      auth.isPending ||
-      catalog.isPending ||
-      !text
-    )
+    if (loading || !newChat || auth.isPending || catalog.isPending || !text)
       return;
-    const intent = takeEarlySend(start, userId, model, text);
+    const intent = takeEarlySend(document, userId, model, text);
     if (!intent || auth.isError || catalog.isError) return;
     if (userId) {
       // Reuse the real button's permissions, including its disabled state.
@@ -870,7 +862,6 @@ const Composer: FC = () => {
       {newChat && (
         <dialog
           id="chat-start"
-          ref={dialog}
           suppressHydrationWarning
           aria-label={t(
             userId ? "CHAT.ACTION.SEND" : "AUTH.EMAIL_LINK.CONTINUE",
@@ -975,7 +966,7 @@ const Composer: FC = () => {
               aria-label={t("CHAT.MESSAGE_INPUT")}
               submitMode={isMobile || loading ? "none" : "enter"}
             />
-            <ComposerAction booting={booting} />
+            <ComposerAction booting={booting} guest={!auth.data && newChat} />
           </div>
         </ComposerPrimitive.AttachmentDropzone>
         <button
@@ -1167,7 +1158,10 @@ const StorageBlockedNotice: FC = () => {
 
 const CONTINUE_PROMPT = "(OOC: Continue.)";
 
-const ComposerAction: FC<{ booting: boolean }> = ({ booting }) => {
+const ComposerAction: FC<{ booting: boolean; guest: boolean }> = ({
+  booting,
+  guest,
+}) => {
   const importer = useRoleImport();
   const agent = useAtomValue(chatAgentModeAtom).on;
   const t = useTranslations();
@@ -1187,6 +1181,7 @@ const ComposerAction: FC<{ booting: boolean }> = ({ booting }) => {
       side="bottom"
       variant="default"
       className="aui-composer-send size-8 rounded-none"
+      {...(guest && !booting ? { disabled: composerEmpty } : {})}
       aria-label={t("CHAT.ACTION.SEND")}
       onClick={emptySend ? runFromTip : undefined}
     >
@@ -1238,7 +1233,7 @@ const ComposerAction: FC<{ booting: boolean }> = ({ booting }) => {
       <div className="ml-auto flex w-full min-w-0 items-center gap-2 sm:w-auto">
         <ChatControls />
         <AuiIf condition={(s) => !s.thread.isRunning}>
-          {emptySend || booting ? (
+          {emptySend || booting || guest ? (
             sendButton
           ) : (
             <ComposerPrimitive.Send asChild>
