@@ -1,5 +1,6 @@
 "use client";
 import { RequestError } from "@/components/elements/content/request-error";
+import { messageDisplayBlocks } from "@/lib/ai/chat/html-tags";
 
 import { Waitlist } from "@/components/pages/auth/waitlist";
 import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
@@ -158,12 +159,24 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+function PlainMessageText() {
+  const text = useAuiState((s) => (s.part.type === "text" ? s.part.text : ""));
+  const fromUser = useAuiState((s) => s.message.role === "user");
+  const visible = messageDisplayBlocks(text, fromUser).text;
+  if (!visible || visible.includes("](data:")) return null;
+  return (
+    <pre className="aui-md font-sans wrap-anywhere whitespace-pre-wrap">
+      {visible}
+    </pre>
+  );
+}
+
 const MarkdownText = dynamic<TextMessagePartProps>(
   () =>
     import("@/components/ui/assistant-ui/markdown-text").then(
       (m) => m.MarkdownText,
     ),
-  { ssr: false },
+  { ssr: false, loading: PlainMessageText },
 );
 
 // One message whose markdown tree breaks a visitor must not unmount the
@@ -172,9 +185,7 @@ function GuardedMarkdownText(props: TextMessagePartProps) {
   return (
     <SectionBoundary
       source="chat.markdown"
-      fallback={() => (
-        <pre className="aui-md font-sans whitespace-pre-wrap">{props.text}</pre>
-      )}
+      fallback={() => <PlainMessageText />}
     >
       <MarkdownText {...props} />
     </SectionBoundary>

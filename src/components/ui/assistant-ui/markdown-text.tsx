@@ -31,9 +31,8 @@ import {
   HTML_SANITIZE_SCHEMA,
   escapeUnknownTags,
   hasAllowedHtml,
-  splitHiddenBlocks,
+  messageDisplayBlocks,
 } from "@/lib/ai/chat/html-tags";
-import { stripThinkForDisplay } from "@/lib/ai/chat/think-tags";
 import {
   imgVersionAtom,
   replaceImgTokens,
@@ -165,11 +164,7 @@ export const MarkdownText = () => {
   // An unclosed <thinking> or <!-- hides the rest of a streaming reply; in a
   // user's own text it is just text, and a pasted prompt lost its whole tail.
   const fromUser = useAuiState((s) => s.message.role === "user");
-  const displayText = (text: string) =>
-    fromUser ? text : splitHiddenBlocks(stripThinkForDisplay(text)).text;
-  const hidden = fromUser
-    ? { text: messageText, blocks: [] }
-    : splitHiddenBlocks(stripThinkForDisplay(messageText));
+  const hidden = messageDisplayBlocks(messageText, fromUser);
   const html = hasAllowedHtml(hidden.text);
   // The media counters are global and bump per resolved image; subscribing
   // every message re-parsed N messages x M images of base64 URIs and froze
@@ -222,7 +217,7 @@ export const MarkdownText = () => {
         className="aui-md"
         components={defaultComponents}
         preprocess={(text) => {
-          let t = displayText(text);
+          let t = messageDisplayBlocks(text, fromUser).text;
           if (t.includes("{{inlay::")) t = replaceInlayTokens(t);
           if (t.includes("{{img::")) t = replaceImgTokens(t);
           // After the plugin pass on purpose: a display handler returns a string
@@ -260,10 +255,7 @@ export const StandaloneMarkdownText: FC = () => (
     className="aui-md"
     components={defaultComponents}
     preprocess={(text) =>
-      outsideCode(
-        splitHiddenBlocks(stripThinkForDisplay(text)).text,
-        escapeUnknownTags,
-      )
+      outsideCode(messageDisplayBlocks(text, false).text, escapeUnknownTags)
     }
   />
 );
