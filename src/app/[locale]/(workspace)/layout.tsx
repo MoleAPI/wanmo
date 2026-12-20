@@ -8,7 +8,7 @@ import { ConversationList } from "@/components/pages/sidebar/chat/sidebar/conver
 import { AuthHydration } from "@/components/provider/state/auth-hydration";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
-import { prefetchElysia } from "@/lib/react-query/prefetch";
+import { prefetchAuth, prefetchElysia } from "@/lib/react-query/prefetch";
 import { rpc } from "@/lib/rpc";
 
 import { ChatStudioSplit } from "@/components/pages/sidebar/chat/layout/chat-studio-split";
@@ -31,11 +31,18 @@ export default async function ChatLayout(props: Props) {
   const [{ locale }, siteOrigin] = await Promise.all([
     props.params,
     getRequestSiteOrigin(),
-    prefetchElysia(queryClient, queryKeys.pricingCatalog(), () =>
-      rpc.api.models.pricing.catalog.get(),
+    prefetchAuth(queryClient),
+    prefetchElysia(
+      queryClient,
+      queryKeys.pricingCatalog(),
+      () => rpc.api.models.pricing.catalog.get(),
+      { public: true },
     ),
-    prefetchElysia(queryClient, queryKeys.modelStatusComponents(), () =>
-      rpc.api.models["model-status"].components.get(),
+    prefetchElysia(
+      queryClient,
+      queryKeys.modelStatusComponents(),
+      () => rpc.api.models["model-status"].components.get(),
+      { public: true },
     ),
   ]);
 

@@ -1,5 +1,33 @@
 import { expect, test } from "bun:test";
-import { restoreChatDraft, saveChatDraft } from "./chat-draft";
+import {
+  restoreChatDraft,
+  saveChatDraft,
+  saveReloadDraft,
+  takeReloadDraft,
+} from "./chat-draft";
+
+test("reload drafts are tab-local, consumed once and never schedule a send", () => {
+  const items = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => items.get(key) ?? null,
+    setItem: (key: string, value: string) => items.set(key, value),
+    removeItem: (key: string) => items.delete(key),
+  } as Storage;
+  saveReloadDraft(storage, 0, null, "draft\n草稿 ");
+  expect(items.size).toBe(1);
+  expect(takeReloadDraft(storage, 0, null)).toBe("draft\n草稿 ");
+  expect(takeReloadDraft(storage, 0, null)).toBeUndefined();
+  saveReloadDraft(storage, 1, "a", "private");
+  expect(takeReloadDraft(storage, 2, "a")).toBeUndefined();
+  saveReloadDraft(storage, 1, "a", "private");
+  expect(takeReloadDraft(storage, 1, "b")).toBeUndefined();
+  saveReloadDraft(storage, 1, "a", "");
+  expect(takeReloadDraft(storage, 1, "a")).toBe("");
+  saveChatDraft(storage, "login");
+  saveReloadDraft(storage, 0, null, "old");
+  expect(takeReloadDraft(storage, 0, null)).toBeUndefined();
+  expect(items.size).toBe(1);
+});
 
 test("login draft restores once without replacing text already entered", () => {
   let saved: string | null = "Preserved draft";
