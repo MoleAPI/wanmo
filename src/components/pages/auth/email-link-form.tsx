@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { GlassAuthCard } from "@/components/ui/glass-auth-card";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
 import { extractErrorDetail } from "@/lib/utils/client";
@@ -28,15 +28,18 @@ import { AuthTurnstile } from "./auth-turnstile";
 import { TwoFAForm } from "./twofa-form";
 import { TermsNotice, useTermsShown } from "./terms-notice";
 
+const CHAT_FLOW = "chat-email-flow";
 const api = rpc.api.auth.account.login["email-link"];
 export function EmailLinkForm({
   initialEmail = "",
   landing = false,
   onPassword,
+  onChatVerified,
 }: {
   initialEmail?: string;
   landing?: boolean;
   onPassword?: () => void;
+  onChatVerified?: () => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -47,6 +50,7 @@ export function EmailLinkForm({
     if (input?.value) setEmail(input.value);
   }, []);
   const [sent, setSent] = useState(false);
+  const [chatVerified, setChatVerified] = useState(false);
   // Returning from the inbox must not apply a pending update mid-verification.
   useMarkDirtyForm(email.length > 0 || sent);
   const [seconds, setSeconds] = useState(0);
@@ -78,10 +82,38 @@ export function EmailLinkForm({
     return () => clearTimeout(timer);
   }, [seconds]);
 
+  // Only the requesting tab holds this id in memory. A link in a new tab
+  // completes the same browser-bound flow without inheriting permission to send.
+  const chatFlow = useRef<string | null>(null);
+  useEffect(() => {
+    if (!onChatVerified) return;
+    const verified = (event: StorageEvent) => {
+      if (
+        event.key === "wanmo-session-changed" &&
+        chatFlow.current &&
+        event.newValue === chatFlow.current
+      ) {
+        chatFlow.current = null;
+        onChatVerified();
+      }
+    };
+    window.addEventListener("storage", verified, true);
+    return () => window.removeEventListener("storage", verified, true);
+  }, [onChatVerified]);
+
   function finish() {
     deleteCookie(AFF_CODE_KEY);
     trackEvent(landing ? "email_link_login_link" : "email_link_login_code", {});
-    finishLogin(locale);
+    let emailFlow = null;
+    try {
+      if (landing) emailFlow = localStorage.getItem(CHAT_FLOW);
+      localStorage.removeItem(CHAT_FLOW);
+    } catch {
+      /* Cross-tab notification is optional. */
+    }
+    if (emailFlow) setChatVerified(true);
+    onChatVerified?.();
+    finishLogin(locale, { reload: !!onChatVerified, emailFlow });
   }
   async function submit(proof?: { link_secret: string } | { code: string }) {
     if (
@@ -104,6 +136,14 @@ export function EmailLinkForm({
         });
         if (!result.data?.success) throw result;
         setVerifyLimited(false);
+        try {
+          if (onChatVerified) {
+            chatFlow.current = crypto.randomUUID();
+            localStorage.setItem(CHAT_FLOW, chatFlow.current);
+          } else localStorage.removeItem(CHAT_FLOW);
+        } catch {
+          /* Code verification in this tab still works. */
+        }
         setSent(true);
         if (codeInput.current) codeInput.current.value = "";
         setSeconds(RESEND_COOLDOWN_SECONDS);
@@ -151,6 +191,21 @@ export function EmailLinkForm({
     link.current = null;
     queueMicrotask(() => submitLink(secret));
   }, [landing, enabled]);
+
+  if (chatVerified)
+    return (
+      <GlassAuthCard
+        title={t("SETTINGS.SECURITY.VERIFY.OAUTH_DONE")}
+        description={t("SETTINGS.SECURITY.VERIFY.OAUTH_CLOSE_WINDOW")}
+      >
+        <a
+          className="block text-center text-sm underline"
+          href={getPathname({ locale, href: "/chat" })}
+        >
+          {t("HOME.CTA.CHAT")}
+        </a>
+      </GlassAuthCard>
+    );
 
   if (challenge)
     return (
@@ -300,6 +355,7 @@ export function EmailLinkForm({
               disabled={busy}
               className="underline"
               onClick={() => {
+                chatFlow.current = null;
                 setSent(false);
                 setSeconds(0);
                 setEmail("");
@@ -313,6 +369,11 @@ export function EmailLinkForm({
           </div>
         ) : (
           <>
+            {onChatVerified && status?.register_enabled !== false && (
+              <p className="text-muted-foreground text-center text-sm">
+                {t("CHAT.NEW_EMAIL_ACCOUNT")}
+              </p>
+            )}
             <Button
               type="submit"
               disabled={
@@ -325,6 +386,11 @@ export function EmailLinkForm({
                 : t("AUTH.VERIFICATION.SEND_CODE")}
             </Button>
             <TermsNotice variant={notice} />
+            {onChatVerified && status?.register_enabled === false && (
+              <Link href="/register" className="text-center text-sm underline">
+                {t("AUTH.WAITLIST.JOIN")}
+              </Link>
+            )}
             {onPassword ? (
               <button
                 type="button"

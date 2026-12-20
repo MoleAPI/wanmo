@@ -5248,6 +5248,7 @@
       "MCP": "支持 MCP 的客户端可读取",
       "ERROR": "Key 已创建但读取失败，请前往 API Key 页面复制。"
     },
+    "NEW_EMAIL_ACCOUNT": "首次使用此邮箱将自动创建账号。",
     "LOGIN_DRAFT": "登录后即可发送，草稿已保留",
     "SHORTCUTS": {
       "1": "解释这段报错",

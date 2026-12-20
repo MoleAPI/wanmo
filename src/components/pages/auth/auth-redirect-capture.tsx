@@ -13,14 +13,23 @@ import { useQueryState } from "nuqs";
 import { useEffect } from "react";
 
 // A single document navigation starts with the new session and no guest cache.
-export function finishLogin(locale: Locale) {
+export function finishLogin(
+  locale: Locale,
+  options?: { reload?: boolean; emailFlow?: string | null },
+) {
   const target = sameOriginPath(getCookie(AUTH_REDIRECT_COOKIE));
   try {
-    localStorage.setItem("wanmo-session-changed", String(Date.now()));
+    localStorage.setItem(
+      "wanmo-session-changed",
+      options?.emailFlow || String(Date.now()),
+    );
   } catch {
     /* storage disabled */
   }
   deleteCookie(AUTH_REDIRECT_COOKIE);
+  // The original chat tab resumes the request. Do not also open a dashboard here.
+  if (options?.emailFlow) return;
+  if (options?.reload) return window.location.reload();
   const path = getPathname({
     locale,
     href: (target as Pathname) || "/dashboard",

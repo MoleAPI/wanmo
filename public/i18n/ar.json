@@ -5248,6 +5248,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "سننشئ حسابًا إذا كان البريد الإلكتروني جديدًا.",
     "LOGIN_DRAFT": "سجّل الدخول للإرسال. تم حفظ المسودة.",
     "SHORTCUTS": {
       "1": "اشرح هذا الخطأ",

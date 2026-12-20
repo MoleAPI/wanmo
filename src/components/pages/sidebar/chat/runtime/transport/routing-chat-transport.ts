@@ -532,6 +532,8 @@ export function makeRoutingTransport(
 
   return {
     sendMessages: async (options) => {
+      if (authUserId() === GUEST_USER_ID)
+        throw new Error(msg("ERRORS.UNAUTHORIZED"));
       onSend?.(options.messages);
       const modelId = chatStore.get(chatModelAtom) ?? "";
       if (!isCustomModelId(modelId) && (await isMediaModel(modelId)))

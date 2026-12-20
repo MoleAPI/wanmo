@@ -5248,6 +5248,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "Email baru akan dibuatkan akun.",
     "LOGIN_DRAFT": "Masuk untuk mengirim. Draf Anda tersimpan.",
     "SHORTCUTS": {
       "1": "Jelaskan galat ini",
