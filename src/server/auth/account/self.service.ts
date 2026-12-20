@@ -11,9 +11,7 @@ export async function resolveSelf(
   request: Request,
   cookie?: Context["cookie"],
 ): Promise<{
-  user:
-    | (UserSelfData & { has_paid?: boolean; has_external_request?: boolean })
-    | null;
+  user: (UserSelfData & { has_paid?: boolean }) | null;
   expired: boolean;
 }> {
   const { upstream } = await deriveUpstream({ request });

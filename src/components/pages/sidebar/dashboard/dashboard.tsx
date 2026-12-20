@@ -11,8 +11,6 @@ import {
   useUsageLogsQuery,
   useUsageLogsStatQuery,
 } from "@/hooks/ops/logs-hook";
-import { parseOther } from "../logs/common/log-helpers";
-import { env } from "@/lib/config/env";
 import { Starter } from "./starter";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { trackEvent } from "@/lib/analytics";
@@ -35,50 +33,30 @@ export function Dashboard(props: DashboardProps) {
   }
   const t = useTranslations();
   const user = useAuthQuery().data;
-  const [closed, setClosed] = useState<number>();
-  const knownExternal =
-    typeof user?.has_external_request === "boolean"
-      ? user.has_external_request
-      : undefined;
-  const checkHistory =
-    !!user?.id &&
-    knownExternal == null &&
-    user.request_count !== 0 &&
-    closed !== user.id;
-  const logs = useUsageLogsQuery(
-    { type: 2, p: 1, page_size: 100 },
-    true,
-    checkHistory,
-  );
-  const external =
-    knownExternal ??
-    (checkHistory &&
-      logs.data?.items?.some((row) => {
-        const other = parseOther(row?.other);
-        const url = other?.client_origin || other?.client_referer;
-        if (url && URL.canParse(url))
-          return new URL(url).origin !== env.siteOrigin;
-        return /curl|claude-code|codex|cursor|openai|python-requests|httpx|anthropic/i.test(
-          other?.client_user_agent ?? "",
-        );
-      }));
-  const key = "starter:closed:" + user?.id;
-  function closeStarter() {
-    setClosed(user?.id);
+  const id = user?.id;
+  const key = "starter:closed:" + id;
+  const [choice, setChoice] = useState<{ id: number; closed: boolean }>();
+  useEffect(() => {
+    if (!id) return;
+    let closed = false;
     try {
-      localStorage.setItem(key, "1");
+      // Older versions also wrote "1" for inferred browser activity.
+      closed = localStorage.getItem(key) === "manual";
+    } catch {
+      /* private storage */
+    }
+    queueMicrotask(() => setChoice({ id, closed }));
+  }, [id, key]);
+
+  function closeStarter() {
+    if (!id) return;
+    setChoice({ id, closed: true });
+    try {
+      localStorage.setItem(key, "manual");
     } catch {
       /* private storage */
     }
   }
-  useEffect(() => {
-    if (!user?.id) return;
-    try {
-      if (localStorage.getItem(key)) queueMicrotask(() => setClosed(user.id));
-    } catch {
-      /* private storage */
-    }
-  }, [key, user?.id]);
   useEffect(() => {
     if (!user?.id || user.request_count == null) return;
     const flag = "first-request:" + user.id;
@@ -111,17 +89,17 @@ export function Dashboard(props: DashboardProps) {
             {new Intl.DateTimeFormat(locale).format(new Date())}
           </time>
         </div>
-        {external || closed === user.id ? (
+        {choice?.id !== user.id ? (
+          <div className="bg-muted h-36 animate-pulse rounded-xl" />
+        ) : choice.closed ? (
           <Overview quota={user.quota} />
-        ) : !checkHistory || !logs.isPending ? (
+        ) : (
           <>
             <p>
               {t("BILLING.CURRENT_BALANCE")} · {renderQuota(user.quota, 6)}
             </p>
             <Starter key={user.id} id={user.id} onDismiss={closeStarter} />
           </>
-        ) : (
-          <div className="bg-muted h-36 animate-pulse rounded-xl" />
         )}
       </div>
     </PageContent>
