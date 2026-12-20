@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { parseHTML } from "linkedom";
 import {
   earlySendScript,
   takeEarlySend,
@@ -90,4 +91,109 @@ test("cancel, expiry, changed message, account or model cannot authorize a send"
   expect(takeEarlySend(page, 0, "other", "问题")).toBeUndefined();
   fire("click");
   expect(takeEarlySend(page, 0, "chosen", "changed")).toBeUndefined();
+});
+
+function emailStart() {
+  const { document } = parseHTML(`<html><head></head><body>
+    <form data-early-chat="0"><textarea class="aui-composer-input">hello</textarea>
+      <button class="aui-composer-send"></button></form>
+    <dialog id="chat-start">
+      <form data-terms='{"terms_locale":"en","terms_version":"v1"}'>
+        <input type="email" value="user@example.com" />
+        <div data-sitekey="fixture"></div><button disabled></button><button data-other></button>
+      </form><input data-code />
+    </dialog></body></html>`);
+  const dialog = document.querySelector("dialog")!;
+  dialog.showModal = () => {
+    dialog.open = true;
+  };
+  dialog.close = () => {
+    dialog.open = false;
+  };
+  const submit = dialog.querySelector("form")!;
+  const handlers: Record<string, (event: object) => void> = {};
+  const page = {
+    head: document.head,
+    createElement: document.createElement.bind(document),
+    getElementById: document.getElementById.bind(document),
+    dispatchEvent: () => {},
+    addEventListener: (key: string, fn: (event: object) => void) => {
+      handlers[key] = fn;
+    },
+  } as unknown as StartDocument;
+  const requests: unknown[] = [];
+  const options: Record<string, (value?: string) => void> = {};
+  const turnstile = {
+    render: (_: unknown, config: object) => {
+      Object.assign(options, config);
+      return "widget";
+    },
+    remove: () => {},
+  };
+  new Function("document", "window", "fetch", earlySendScript)(
+    page,
+    { turnstile },
+    async (path: string, init: RequestInit) => {
+      requests.push([path, JSON.parse(String(init.body))]);
+      return Response.json({ success: true });
+    },
+  );
+  handlers.click({
+    type: "click",
+    isTrusted: true,
+    target: document.querySelector("button"),
+    preventDefault() {},
+    stopPropagation() {},
+  });
+  return {
+    options,
+    requests,
+    dialog,
+    send: () => submit.onsubmit!(new Event("submit") as SubmitEvent),
+    take: () => takeEarlySend(page, 0, null, "hello"),
+  };
+}
+
+test("the first HTML verifies and requests one code before hydration, then hands off once", async () => {
+  const { options, requests, dialog, send, take } = emailStart();
+  await send();
+  expect(requests).toHaveLength(0);
+  expect(take()).toBeUndefined();
+  expect(dialog.open).toBe(true);
+  options.callback("expired");
+  options["expired-callback"]();
+  await send();
+  expect(requests).toHaveLength(0);
+  options.callback("proof");
+  await Promise.all([send(), send()]);
+  expect(requests).toEqual([
+    [
+      "/api/auth/account/login/email-link",
+      {
+        email: "user@example.com",
+        turnstile: "proof",
+        locale: "en",
+        terms_locale: "en",
+        terms_version: "v1",
+      },
+    ],
+  ]);
+  dialog.querySelector<HTMLInputElement>("[data-code]")!.value = "123";
+  expect(take()).toMatchObject({
+    initialEmail: "user@example.com",
+    earlyEmail: { code: "123", sentAt: expect.any(Number) },
+  });
+  expect(take()).toBeUndefined();
+});
+
+test("a challenge failure resumes regular login, a cancelled challenge cannot send", async () => {
+  const first = emailStart();
+  first.options["error-callback"]();
+  expect(first.take()).toEqual({ initialEmail: "user@example.com" });
+  const second = emailStart();
+  second.dialog.close();
+  second.options.callback("late");
+  await second.send();
+  expect(second.requests).toHaveLength(0);
+  expect(second.take()).toBeUndefined();
 });
