@@ -236,8 +236,9 @@ function DetailRow(props: {
         </span>
         {props.copyable && (
           <button
+            aria-label={t("COMMON.COPY")}
             type="button"
-            className="text-muted-foreground hover:text-foreground shrink-0"
+            className="text-muted-foreground hover:text-foreground grid size-8 shrink-0 place-items-center"
             onClick={() => {
               void copyText(t, props.value, t("COMMON.COPIED_CLIPBOARD"));
             }}

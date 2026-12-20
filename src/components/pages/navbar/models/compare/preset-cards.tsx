@@ -103,7 +103,7 @@ export function PresetCards(props: {
                 {preset.desc}
               </span>
             </div>
-            <span className="text-muted-foreground/70 border-border/60 truncate border-t pt-2 font-mono text-xs">
+            <span className="text-muted-foreground border-border/60 truncate border-t pt-2 font-mono text-xs">
               {cards.map((m) => m.model_name).join(", ")}
             </span>
           </button>

@@ -32,7 +32,7 @@ export function VendorModelCard(props: {
     <Link
       href={modelHref(model.model_name, model.vendor)}
       prefetch={false}
-      className="bg-card border-border flex flex-col gap-3 rounded-lg border p-4 transition-all hover:-translate-y-0.5"
+      className="bg-card border-border flex flex-col gap-3 rounded-lg border p-4 transition-[color,background-color,border-color,translate] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">

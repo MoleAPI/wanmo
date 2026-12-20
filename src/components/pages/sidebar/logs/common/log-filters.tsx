@@ -43,7 +43,7 @@ function SearchFilterInput(props: {
         type={props.type}
         onChange={(e) => props.onChange(e.target.value || undefined)}
         placeholder={props.placeholder}
-        className={`h-8 pl-7 font-mono text-xs ${props.className ?? "w-40"}`}
+        className={`h-8 pl-7 font-mono text-base md:text-xs ${props.className ?? "w-40"}`}
         aria-label={props.placeholder}
       />
     </div>
@@ -97,6 +97,7 @@ export function LogFilters(props: {
     <div className="flex w-full flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         <DateTimeRangePicker
+          className="max-sm:min-h-11"
           value={{
             from: dayjs(startDate).toDate(),
             to: dayjs(endDate).toDate(),
@@ -121,7 +122,11 @@ export function LogFilters(props: {
             );
           }}
         >
-          <SelectTrigger size="sm" className="w-32">
+          <SelectTrigger
+            aria-label={t("LOGS.FILTERS")}
+            size="sm"
+            className="w-32"
+          >
             <SelectValue>
               {logTypeOptions.find(
                 (o) => o.value === (logType != null ? String(logType) : "all"),
@@ -162,6 +167,7 @@ export function LogFilters(props: {
         <Button
           variant="outline"
           size="sm"
+          aria-expanded={filtersExpanded}
           onClick={() => setFiltersExpanded(!filtersExpanded)}
         >
           <Icon
@@ -208,6 +214,7 @@ export function LogFilters(props: {
             upstreamRequestId ||
             subscriptionPlan) && (
             <Button
+              aria-label={t("DASHBOARD.TOOLBAR.CLEAR_FILTERS")}
               variant="ghost"
               size="icon-xs"
               onClick={() => {

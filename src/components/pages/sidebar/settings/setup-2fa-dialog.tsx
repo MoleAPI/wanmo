@@ -206,6 +206,7 @@ export function Setup2FADialog(props: {
               <div className="bg-muted flex items-center justify-between rounded-md p-2">
                 <code className="text-xs break-all">{setupData.secret}</code>
                 <Button
+                  aria-label={t("COMMON.COPY")}
                   variant="ghost"
                   size="sm"
                   onClick={() => {

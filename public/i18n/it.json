@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Vai al contenuto principale",
+    "FIRST_PAGE": "Prima pagina",
+    "LAST_PAGE": "Ultima pagina",
     "COPY_CODE": "Copia codice",
     "OPEN_MENU": "Apri menu",
     "SEARCH": "Cerca...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "In corso",
       "REPORT_RESOLVED": "Rapporto risolto",
       "CLICK_AGAIN_TO_UNPIN": "Clicca di nuovo per sbloccare",
+      "PICK_TIME": "Seleziona orario",
       "ARIA_STATUS_TRACKER": "Tracker di stato",
       "ARIA_DAY_STATUS": "Stato giorno {n}",
       "DURATION_IN": "(in {duration})",

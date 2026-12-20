@@ -101,6 +101,8 @@ export function TwoFAForm(props: TwoFAFormProps) {
         <div className="flex justify-center">
           <Input
             name="otp"
+            spellCheck={false}
+            autoCapitalize="none"
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"

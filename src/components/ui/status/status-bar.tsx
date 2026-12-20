@@ -83,7 +83,7 @@ function useStatusBar({ dataLength, isTouch }: UseStatusBarProps) {
   const handleClick = (index: number) => {
     clearHoverTimeout();
     setActiveIndex((prev) => {
-      if (prev === index) {
+      if (prev === index && interactionType === "pin") {
         setInteractionType(null);
         return null;
       }
@@ -205,6 +205,7 @@ function useStatusBar({ dataLength, isTouch }: UseStatusBarProps) {
     interactionType,
     containerRef,
     handlers: {
+      focusDay: (index: number) => buttonRefs.current[index]?.focus(),
       onClick: handleClick,
       onHoverStart: handleHoverStart,
       onHoverEnd: handleHoverEnd,
@@ -300,11 +301,32 @@ export function StatusBar({
       </div>
       {first && last && (
         <div
-          className="text-muted-foreground flex w-full justify-between font-mono text-[10px] tabular-nums"
+          className="text-muted-foreground grid w-full grid-cols-2 items-center gap-1 font-mono text-xs tabular-nums"
           data-slot="status-bar-axis"
         >
           <span>{labels.formatDateTime(new Date(first.day))}</span>
-          <span>{labels.formatDateTime(new Date(last.day))}</span>
+          {data.length > 1 && (
+            <select
+              aria-label={labels.pickTime}
+              className="border-border bg-background text-foreground focus-visible:outline-primary col-span-2 row-start-2 h-9 max-w-full min-w-0 justify-self-center rounded-md border px-2 text-base focus-visible:outline-2 md:text-sm"
+              value=""
+              onChange={(event) =>
+                handlers.focusDay(Number(event.target.value))
+              }
+            >
+              <option value="" disabled>
+                {labels.pickTime}
+              </option>
+              {data.map((item, index) => (
+                <option key={item.day} value={index}>
+                  {labels.formatDateTime(new Date(item.day))}
+                </option>
+              ))}
+            </select>
+          )}
+          <span className="text-end">
+            {labels.formatDateTime(new Date(last.day))}
+          </span>
         </div>
       )}
       {activeItem && (

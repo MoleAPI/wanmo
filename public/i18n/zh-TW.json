@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "跳至主要內容",
+    "FIRST_PAGE": "第一頁",
+    "LAST_PAGE": "最後一頁",
     "COPY_CODE": "複製程式碼",
     "OPEN_MENU": "開啟選單",
     "SEARCH": "搜尋...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "進行中",
       "REPORT_RESOLVED": "報告已關閉",
       "CLICK_AGAIN_TO_UNPIN": "再次點擊取消釘選",
+      "PICK_TIME": "選擇時間查看狀態",
       "ARIA_STATUS_TRACKER": "狀態追蹤器",
       "ARIA_DAY_STATUS": "第 {n} 天狀態",
       "DURATION_IN": "（{duration}後）",

@@ -99,6 +99,8 @@ export function QuickPromptBar(props: { mediaType: StudioMediaType }) {
       <input
         id={`${id}-prompt`}
         type="text"
+        name="prompt"
+        autoComplete="off"
         value={prompt}
         maxLength={STUDIO_PROMPT_MAX}
         onChange={(event) => setPrompt(event.target.value)}
@@ -107,7 +109,11 @@ export function QuickPromptBar(props: { mediaType: StudioMediaType }) {
             ? "STUDIO.AI_IMAGE.QUICK_PLACEHOLDER"
             : "STUDIO.AI_VIDEO.QUICK_PLACEHOLDER",
         )}
-        className={cn(FIELD, FOCUS, "h-12 w-full text-base")}
+        className={cn(
+          FIELD,
+          FOCUS,
+          "placeholder:text-muted-foreground h-12 w-full text-base",
+        )}
       />
 
       <div className="mt-3 flex flex-wrap items-center gap-2">

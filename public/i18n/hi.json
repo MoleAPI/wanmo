@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "मुख्य सामग्री पर जाएँ",
+    "FIRST_PAGE": "पहला पेज",
+    "LAST_PAGE": "आखिरी पेज",
     "COPY_CODE": "कोड copy करें",
     "OPEN_MENU": "Menu खोलें",
     "SEARCH": "खोजें...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "जारी",
       "REPORT_RESOLVED": "Report हल",
       "CLICK_AGAIN_TO_UNPIN": "Unpin करने के लिए फिर से क्लिक करें",
+      "PICK_TIME": "समय चुनें",
       "ARIA_STATUS_TRACKER": "Status tracker",
       "ARIA_DAY_STATUS": "Day {n} status",
       "DURATION_IN": "({duration} में)",

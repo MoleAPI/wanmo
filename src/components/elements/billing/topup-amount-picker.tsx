@@ -170,7 +170,7 @@ export function TopUpAmountPicker({
                 setCustom("");
               }}
               className={cn(
-                "relative flex h-10 cursor-pointer flex-col items-center justify-center gap-0 rounded-md border px-1 text-sm font-semibold tabular-nums transition-colors sm:flex-row sm:gap-1",
+                "relative flex min-h-11 cursor-pointer flex-col flex-wrap items-center justify-center gap-0 rounded-md border px-1 py-1 text-sm font-semibold tabular-nums transition-colors sm:flex-row sm:gap-1",
                 !useCustom && amount === value
                   ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-ink)"
                   : "border-border hover:bg-accent",
@@ -188,7 +188,7 @@ export function TopUpAmountPicker({
       </div>
       {limited && (customAllowed || options.length > 3) && (
         <button
-          className="cursor-pointer text-sm underline"
+          className="min-h-9 cursor-pointer text-sm underline"
           type="button"
           onClick={() => setMore(true)}
         >
@@ -232,7 +232,7 @@ export function TopUpAmountPicker({
       <div className="flex flex-wrap items-center gap-3 sm:justify-between">
         {guestStripe && !more && (
           <button
-            className="cursor-pointer text-sm underline"
+            className="min-h-9 cursor-pointer text-sm underline"
             type="button"
             onClick={() => {
               if (selected !== null) setCustom(String(selected));
@@ -245,7 +245,7 @@ export function TopUpAmountPicker({
         {!limited && customAllowed && (!guestStripe || more) && (
           <label className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
             <span>{t("BILLING.TOPUP.CUSTOM_AMOUNT")}</span>
-            <span className="border-border flex h-10 items-center rounded-md border px-3 font-mono text-base">
+            <span className="border-border focus-within:ring-primary flex h-11 items-center rounded-md border px-3 font-mono text-base focus-within:ring-2">
               $
               <input
                 autoFocus={guestStripe}
@@ -260,7 +260,9 @@ export function TopUpAmountPicker({
                 aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
                 aria-invalid={useCustom && !valid}
                 aria-describedby={useCustom && !valid ? errorId : undefined}
-                className="w-20 bg-transparent pl-1 outline-none"
+                name="amount"
+                autoComplete="off"
+                className="placeholder:text-muted-foreground w-20 bg-transparent pl-1 outline-none"
               />
             </span>
             <span className="text-muted-foreground text-xs">

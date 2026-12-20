@@ -102,7 +102,7 @@
   --accent: #e8f0fe;
   --accent-foreground: #005efa;
   --destructive: #ef4444;
-  --success: #10b981;
+  --success: #08754c;
   --warning: #f59e0b;
   --info: #3b82f6;
   --border: #dce6f5;
@@ -446,6 +446,11 @@ html.dark .shiki span[style*="#758575"] {
   color: #9aa89a;
 }
 
+/* Vitesse renders string delimiters at 47% opacity. Keep their string ink. */
+html.dark .shiki span[style*="#c98a7d77" i] {
+  color: #c98a7d;
+}
+
 /* Hide assistant-ui dot cursor when markdown is empty (our StreamingIndicator handles it) */
 .aui-md[data-status="running"]:empty::after {
   display: none !important;
@@ -565,11 +570,9 @@ html.dark .wanmo-wordmark-mo {
   --wm-free-text: #0047c2;
   --wm-tier-relay: #0f766e;
   --wm-tier-temp: #b45309;
-  /* Status trio (lane health, test results only; never decoration). WCAG AA
-     text contrast, light: --wm-ok 5.06:1, --wm-warn 4.96:1, --wm-down 6.28:1
-     on #f7faff. Dark: 11.57 / 12.08 / 7.29 on #030806. Retune here, components
-     never change. */
-  --wm-ok: #0f7b4f;
+  /* Status trio (lane health, test results only; never decoration). Test contrast
+     on both plain and tinted surfaces in theme-consistency.test.ts. */
+  --wm-ok: #096c44;
   --wm-ok-bg: rgb(15 123 79 / 0.1);
   --wm-warn: #a15c07;
   --wm-warn-bg: rgb(161 92 7 / 0.1);
@@ -579,7 +582,7 @@ html.dark .wanmo-wordmark-mo {
      body text or a second brand. Each is AA (>= 4.5:1) as text on --card.
      Soft fills and borders are derived from these by the .wm-tint-* rules
      below, so a retune happens here and nowhere else. */
-  --wm-vendor-anthropic: #c2481a;
+  --wm-vendor-anthropic: #ad3d14;
   --wm-vendor-openai: #0b7a64;
   --wm-vendor-google: #1a5fd6;
   --wm-vendor-bytedance: #4338ca;
@@ -587,7 +590,7 @@ html.dark .wanmo-wordmark-mo {
   --wm-mod-text: #1d63d8;
   --wm-mod-image: #b0268f;
   --wm-mod-video: #b45309;
-  --wm-mod-audio: #0e7c74;
+  --wm-mod-audio: #086e68;
   /* Client category colours (v2.4 §6), the four path cards on home. AA as
      text on --card. */
   --wm-cat-coding: #1d63d8;
@@ -602,7 +605,7 @@ html.dark .wanmo-wordmark-mo {
   --wm-paper-rule: rgb(3 24 70 / 0.24);
   /* Receipt ink (Sprint 2b): the paid price and the saved total. */
   --wm-receipt-paid: #c85a32;
-  --wm-receipt-saved: #2e7d52;
+  --wm-receipt-saved: #206942;
   --wm-printer: #0b1630;
   --wm-printer-lip: #2a3a5c;
 

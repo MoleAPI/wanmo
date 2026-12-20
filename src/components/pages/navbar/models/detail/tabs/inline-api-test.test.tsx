@@ -141,7 +141,7 @@ test("explicit click, auth/offline gates, protocol switch, cancel/timeout races 
       await act(async()=>root6.render(React.createElement(InlineApiTest,{model,tab:'curl',apiKey:key})));
       const before=calls.length; await click('RUN'); assert.equal(calls.length,before); assert(document.body.textContent.includes('INVALID'));
     } finally { Object.assign(env,{apiUrl:originalApiUrl}); await act(async()=>root6.unmount()); }
-    mock.module('@/components/ui/status/status-i18n',()=>({useStatusBlocksLabels:()=>({ariaStatusTracker:'Uptime',ariaDayStatus:n=>'Day '+n,formatDateTime:d=>d.toISOString()})}));
+    mock.module('@/components/ui/status/status-i18n',()=>({useStatusBlocksLabels:()=>({ariaStatusTracker:'Uptime',pickTime:'Select time',ariaDayStatus:n=>'Day '+n,formatDateTime:d=>d.toISOString()})}));
     mock.module('@/hooks/ui/use-media-query',()=>({useMediaQuery:()=>false}));
     const {StatusBar,StatusBarSkeleton}=await import('./src/components/ui/status/status-bar');
     const html=renderToStaticMarkup(React.createElement(StatusBar,{data:[{day:'2026-01-01',bar:[{status:'success',height:100}],card:[],events:[]}],ariaLabel:()=> 'Localized timestamp'}));

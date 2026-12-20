@@ -51,7 +51,7 @@ export function ChatLoginDialog() {
 
   return (
     <Dialog open onOpenChange={(next) => !next && setRequired(false)}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto p-0">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto overscroll-contain p-0">
         <DialogTitle className="sr-only">{t("NAV.LOG_IN")}</DialogTitle>
         {status.isPending ? (
           <AuthCardSkeleton />

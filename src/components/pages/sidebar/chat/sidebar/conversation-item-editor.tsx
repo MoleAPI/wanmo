@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/icon";
 import { useState } from "react";
 
@@ -8,6 +9,7 @@ export function ConversationItemEditor(props: {
   onSave: (title: string) => void;
   onCancel: () => void;
 }) {
+  const t = useTranslations();
   const [editValue, setEditValue] = useState(props.initialTitle);
 
   return (
@@ -17,6 +19,9 @@ export function ConversationItemEditor(props: {
     >
       <input
         autoFocus
+        aria-label={t("CHAT.ACTION.RENAME")}
+        name="title"
+        autoComplete="off"
         value={editValue}
         onChange={(e) => setEditValue(e.target.value)}
         onKeyDown={(e) => {
@@ -27,6 +32,7 @@ export function ConversationItemEditor(props: {
         className="bg-background border-border ring-ring min-w-0 flex-1 rounded border px-1.5 py-0.5 text-sm outline-none focus:ring-1"
       />
       <button
+        aria-label={t("COMMON.SAVE")}
         type="button"
         className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-none"
         onClick={() => props.onSave(editValue.trim())}
@@ -34,6 +40,7 @@ export function ConversationItemEditor(props: {
         <Icon name="check" className="size-3.5" />
       </button>
       <button
+        aria-label={t("COMMON.CANCEL")}
         type="button"
         className="text-muted-foreground hover:text-foreground flex size-6 items-center justify-center rounded-none"
         onClick={props.onCancel}

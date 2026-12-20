@@ -187,6 +187,8 @@ export function LoginForm() {
                 <MyFormInput
                   control={form.control}
                   name="username"
+                  spellCheck={false}
+                  autoCapitalize="none"
                   schema={loginSchema}
                   label={
                     emailAsUsername

@@ -767,7 +767,7 @@ const Composer: FC = () => {
             // tall as the full content, which desynced iOS Safari caret
             // hit-testing (tap mid-text, caret shown there but typing inserted
             // at the end). overflow-y-auto scrolls within the bound.
-            className="aui-composer-input placeholder:text-muted-foreground/80 min-h-14 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
+            className="aui-composer-input placeholder:text-muted-foreground min-h-14 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
             rows={2}
             minRows={2}
             maxRows={8}

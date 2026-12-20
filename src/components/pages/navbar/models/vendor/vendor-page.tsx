@@ -43,6 +43,7 @@ export async function VendorModelsPage(props: {
     <div className="mx-auto w-full max-w-6xl px-4 pt-20 pb-16 md:px-6">
       <div className="mb-6 flex min-w-0 flex-wrap items-center gap-3">
         <Button
+          aria-label={t("NAV.MODELS")}
           variant="ghost"
           size="icon"
           nativeButton={false}
