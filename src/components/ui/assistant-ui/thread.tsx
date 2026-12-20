@@ -1310,10 +1310,13 @@ const StreamingIndicator: FC = () => {
 
 const HideReasoning: FC = () => null;
 
-const GeneratedCardActions = dynamic(() =>
-  import("@/components/pages/sidebar/chat/generated-card-actions").then(
-    (m) => m.GeneratedCardActions,
-  ),
+// Optional card tools must never suspend the whole reply.
+const GeneratedCardActions = dynamic(
+  () =>
+    import("@/components/pages/sidebar/chat/generated-card-actions").then(
+      (m) => m.GeneratedCardActions,
+    ),
+  { ssr: false },
 );
 
 const AssistantMessage: FC = () => {
@@ -1372,7 +1375,9 @@ const AssistantMessage: FC = () => {
               <MessageError />
             </div>
 
-            <GeneratedCardActions />
+            {messageContent.some(
+              (part) => part.type === "text" && part.text.includes("```"),
+            ) && <GeneratedCardActions />}
             <div className="aui-assistant-message-footer mt-1 ml-4 flex min-h-6 flex-wrap items-center gap-y-1">
               <BranchPicker />
               <AssistantActionBar />
