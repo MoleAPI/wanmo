@@ -5252,6 +5252,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "CODE_PENDING": "पुष्टि होते ही कोड भेजा जाएगा",
     "NEW_EMAIL_ACCOUNT": "नए ईमेल पते से खाता बन जाएगा।",
     "LOGIN_DRAFT": "भेजने के लिए लॉग इन करें। ड्राफ़्ट सहेजा गया है।",
     "SHORTCUTS": {

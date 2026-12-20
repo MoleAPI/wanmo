@@ -73,6 +73,18 @@ export function EmailLinkForm({
     methods?: VerificationMethod[];
   }>();
   const [captcha, setCaptcha] = useState<string>();
+  const [queued, setQueued] = useState(earlyEmail?.queued);
+  useEffect(() => {
+    if (!queued) return;
+    const timer = setTimeout(
+      () => {
+        setQueued(undefined);
+        setError("turnstile_failed");
+      },
+      Math.max(0, queued.until - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [queued]);
   const ref = useRef<TurnstileInstance>(null);
   const codeInput = useRef<HTMLInputElement>(null);
   const submitting = useRef(false);
@@ -145,12 +157,15 @@ export function EmailLinkForm({
     const resumed = await onChatVerified?.(userId);
     finishLogin(locale, { reload: !!onChatVerified, emailFlow, resumed });
   }
-  async function submit(proof?: { link_secret: string } | { code: string }) {
+  async function submit(
+    proof?: { link_secret: string } | { code: string },
+    verification = captcha,
+  ) {
     if (
       submitting.current ||
       (proof && verifyLimited && seconds > 0) ||
       !enabled ||
-      (!proof && (seconds || (required && !captcha)))
+      (!proof && (seconds || (required && !verification)))
     )
       return;
     submitting.current = true;
@@ -162,7 +177,7 @@ export function EmailLinkForm({
           email: email.trim(),
           locale,
           ...terms,
-          turnstile: captcha,
+          turnstile: verification,
         });
         if (!result.data?.success) throw result;
         setVerifyLimited(false);
@@ -295,6 +310,21 @@ export function EmailLinkForm({
         className="grid min-w-0 gap-4"
         onSubmit={(e) => {
           e.preventDefault();
+          if (queued) return;
+          if (
+            !sent &&
+            onChatVerified &&
+            required &&
+            !captcha &&
+            !busy &&
+            !seconds &&
+            email.trim() &&
+            status.turnstile_site_key
+          ) {
+            setError("");
+            setQueued({ address: email.trim(), until: Date.now() + 60000 });
+            return;
+          }
           void submit(
             sent
               ? { code: String(new FormData(e.currentTarget).get("code")) }
@@ -336,6 +366,7 @@ export function EmailLinkForm({
         ) : (
           <Input
             key="email"
+            readOnly={!!queued}
             name="email"
             spellCheck={false}
             autoCapitalize="none"
@@ -358,7 +389,18 @@ export function EmailLinkForm({
               <AuthTurnstile
                 ref={ref}
                 siteKey={status.turnstile_site_key}
-                onToken={setCaptcha}
+                onToken={(token) => {
+                  setCaptcha(token);
+                  if (!token || !queued) return;
+                  setQueued(undefined);
+                  if (
+                    onChatVerified &&
+                    !sent &&
+                    queued.address === email.trim() &&
+                    queued.until > Date.now()
+                  )
+                    void submit(undefined, token);
+                }}
               />
             </div>
           ) : (
@@ -408,14 +450,31 @@ export function EmailLinkForm({
             <Button
               type="submit"
               disabled={
-                busy || seconds > 0 || !email.trim() || (required && !captcha)
+                busy ||
+                !!queued ||
+                seconds > 0 ||
+                !email.trim() ||
+                (required &&
+                  !captcha &&
+                  !(onChatVerified && status.turnstile_site_key))
               }
               className="h-11"
             >
-              {seconds
-                ? t("CONSOLE.RESEND", { seconds })
-                : t("AUTH.VERIFICATION.SEND_CODE")}
+              {queued
+                ? t("CHAT.CODE_PENDING")
+                : seconds
+                  ? t("CONSOLE.RESEND", { seconds })
+                  : t("AUTH.VERIFICATION.SEND_CODE")}
             </Button>
+            {queued && (
+              <button
+                type="button"
+                className="text-sm underline"
+                onClick={() => setQueued(undefined)}
+              >
+                {t("COMMON.CANCEL")}
+              </button>
+            )}
             <TermsNotice variant={notice} />
             {onChatVerified && status?.register_enabled === false && (
               <Link href="/register" className="text-center text-sm underline">
@@ -425,6 +484,7 @@ export function EmailLinkForm({
             {onPassword ? (
               <button
                 type="button"
+                disabled={!!queued}
                 className="text-center text-sm underline"
                 onClick={onPassword}
               >
