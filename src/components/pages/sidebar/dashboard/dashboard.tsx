@@ -6,8 +6,11 @@ import type { TimeRange } from "@/store/dashboard-store";
 import { dashboardStoreAtom } from "@/store/dashboard-store";
 import { dayjs } from "@/lib/utils/format/date";
 import { useSetAtom } from "jotai";
-import { useTranslations } from "next-intl";
-import { useUsageLogsQuery } from "@/hooks/ops/logs-hook";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  useUsageLogsQuery,
+  useUsageLogsStatQuery,
+} from "@/hooks/ops/logs-hook";
 import { parseOther } from "../logs/common/log-helpers";
 import { env } from "@/lib/config/env";
 import { Starter } from "./starter";
@@ -15,15 +18,13 @@ import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 
+import { renderQuota } from "@/lib/config/constants";
+import { useBurnRate } from "@/hooks/billing/use-burn-rate";
+import { UsageRow } from "../logs/common/usage-row";
+
 type DashboardProps = {
   serverTimestamps: TimeRange;
 };
-
-import { useUsageLogsStatQuery } from "@/hooks/ops/logs-hook";
-import { renderQuota } from "@/lib/config/constants";
-import { useBurnRate } from "@/hooks/billing/use-burn-rate";
-import { useLocale } from "next-intl";
-import { UsageRow } from "../logs/common/usage-row";
 
 export function Dashboard(props: DashboardProps) {
   const setDashboardStore = useSetAtom(dashboardStoreAtom);
@@ -81,7 +82,7 @@ export function Dashboard(props: DashboardProps) {
   if (!user?.id || user.quota <= 0) return null;
   return (
     <PageContent>
-      <div className="mx-auto max-w-3xl space-y-4">
+      <div className="mx-auto w-full max-w-3xl min-w-0 space-y-4">
         <div className="flex items-center justify-between">
           <SidebarPageHeader
             eyebrow={t("SIDEBAR.DASHBOARD")}
@@ -99,7 +100,7 @@ export function Dashboard(props: DashboardProps) {
         ) : user.request_count === 0 || !logs.isPending ? (
           <>
             <p>
-              {t("BILLING.CURRENT_BALANCE")} · {renderQuota(user.quota, 4)}
+              {t("BILLING.CURRENT_BALANCE")} · {renderQuota(user.quota, 6)}
             </p>
             <Starter key={user.id} id={user.id} onDismiss={closeStarter} />
           </>
@@ -130,7 +131,7 @@ function Overview({ quota }: { quota: number }) {
       <dl className="grid gap-4 p-5 sm:grid-cols-3">
         <div>
           <dt>{t("BILLING.CURRENT_BALANCE")}</dt>
-          <dd className="text-xl font-semibold">{renderQuota(quota, 4)}</dd>
+          <dd className="text-xl font-semibold">{renderQuota(quota, 6)}</dd>
           {burn.available && burn.daysRemaining > 0 && (
             <dd className="text-muted-foreground text-xs">
               ≈{" "}
