@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { rpc } from "@/lib/rpc";
 import { useLocale, useTranslations } from "next-intl";
@@ -20,6 +21,8 @@ export function Waitlist({ source }: { source: string }) {
   );
   const required = status?.turnstile_check;
   const disabled = !status || state === "pending" || (required && !token);
+  const user = useAuthQuery().data;
+  if (user) return null;
   if (state === "done") return <p role="status">{t("AUTH.WAITLIST.DONE")}</p>;
   return (
     <form

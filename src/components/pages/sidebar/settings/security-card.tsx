@@ -18,7 +18,6 @@ import { ChangePasswordDialog } from "./change-password-dialog";
 import { Setup2FADialog } from "./setup-2fa-dialog";
 import { PasskeyDialog } from "./passkey-dialog";
 import { DeleteAccountDialog } from "./delete-account-dialog";
-import { ApiAccessTabs } from "./api-access-tabs";
 
 export function SecurityCard() {
   const t = useTranslations();
@@ -48,10 +47,6 @@ export function SecurityCard() {
           <CardTitle>{t("SETTINGS.SECURITY.TITLE")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          <ApiAccessTabs />
-
-          <Separator />
-
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Icon name="lock" className="text-muted-foreground h-4 w-4" />

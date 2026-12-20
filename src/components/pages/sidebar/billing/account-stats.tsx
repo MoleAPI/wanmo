@@ -33,7 +33,10 @@ export function EmptyBalanceBanner() {
       >
         {t("DASHBOARD.PANEL.TOP_UP")}
       </Link>
-      <Link href="/affiliate" className="underline">
+      <Link
+        href={{ pathname: "/billing", hash: "invite" }}
+        className="underline"
+      >
         {t("CONSOLE.REFER")}
       </Link>
     </aside>
@@ -131,7 +134,7 @@ export function AccountStats() {
         </p>
         {user ? (
           <strong className="text-3xl tracking-tight tabular-nums">
-            {renderQuota(user.quota, 4)}
+            {renderQuota(user.quota, 6)}
           </strong>
         ) : (
           <Skeleton className="h-9 w-32" />

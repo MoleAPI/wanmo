@@ -8,9 +8,12 @@ import { PaymentMethodToggle } from "@/components/elements/billing/payment-metho
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { Link } from "@/i18n/navigation";
 import { env } from "@/lib/config/env";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { Invitation } from "../affiliate/affiliate";
 import { AccountStats } from "./account-stats";
 import { RedeemSection } from "./redeem-section";
 import { SubscriptionSection } from "./subscription-section";
@@ -21,6 +24,7 @@ import {
 } from "./transactions-section";
 
 export function Billing() {
+  const partner = (useAuthQuery().data?.topup_bonus_percent ?? 0) > 0;
   const t = useTranslations();
 
   return (
@@ -28,7 +32,7 @@ export function Billing() {
       <SidebarPageHeader
         className="mb-6"
         eyebrow={t("SIDEBAR.BILLING")}
-        title={t("BILLING.TITLE")}
+        title={t("DASHBOARD.PANEL.TOP_UP")}
       />
 
       <div className="mb-6">
@@ -38,7 +42,7 @@ export function Billing() {
       </div>
 
       <Tabs defaultValue="buy" className="mb-6">
-        <TabsList>
+        <TabsList className="max-w-full flex-wrap group-data-horizontal/tabs:h-auto">
           <TabsTrigger value="buy">{t("BILLING.TABS.BUY")}</TabsTrigger>
           <TabsTrigger value="topup-transactions">
             {t("BILLING.TABS.TOPUP_TRANSACTIONS")}
@@ -50,24 +54,35 @@ export function Billing() {
 
         <TabsContent value="buy" className="space-y-4">
           <BuySection
-            title={t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
-            hint={t("BILLING.SECTIONS.SUBSCRIPTIONS_HINT")}
-          >
-            <SubscriptionSection />
-          </BuySection>
-          <BuySection
             title={t("BILLING.SECTIONS.QUOTA_TOPUP")}
             hint={t("BILLING.SECTIONS.QUOTA_TOPUP_HINT")}
             action={<PaymentMethodToggle compact />}
           >
             <TopUpSection />
           </BuySection>
-          <BuySection
-            title={t("BILLING.SECTIONS.REDEEM")}
-            hint={t("BILLING.SECTIONS.REDEEM_HINT")}
-          >
-            <RedeemSection />
-          </BuySection>
+
+          <Invitation compact />
+          <details className="rounded-lg border p-4">
+            <summary className="cursor-pointer">
+              {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
+            </summary>
+            <SectionBoundary>
+              <SubscriptionSection />
+            </SectionBoundary>
+          </details>
+          <details className="rounded-lg border p-4">
+            <summary className="cursor-pointer">
+              {t("BILLING.SECTIONS.REDEEM")}
+            </summary>
+            <SectionBoundary>
+              <RedeemSection />
+              {partner && (
+                <Link href="/gift-cards" className="text-primary underline">
+                  {t("SIDEBAR.GIFT_CARDS")}
+                </Link>
+              )}
+            </SectionBoundary>
+          </details>
         </TabsContent>
 
         <TabsContent value="topup-transactions">

@@ -8,7 +8,7 @@ import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { useTranslations } from "next-intl";
 import { AccountCard } from "./account-card";
 import { AccountHeader } from "./account-header";
-import { BackupCard } from "./backup-card";
+import { ApiAccessTabs } from "./api-access-tabs";
 import { ConsentsCard } from "./consents-card";
 import { CustomerTypeCard } from "./customer-type-card";
 import { NotificationCard } from "./notification-card";
@@ -36,10 +36,15 @@ export function SettingsPage() {
         <AccountCard />
         <SecurityCard />
         <NotificationCard />
-        <TimeoutCard />
-        <ConsentsCard />
-        <OwnPurposeObjectionCard />
-        <BackupCard />
+        <details className="space-y-5 border p-4">
+          <summary className="cursor-pointer font-medium">
+            {t("CONSOLE.DEV")}
+          </summary>
+          <ApiAccessTabs />
+          <TimeoutCard />
+          <ConsentsCard />
+          <OwnPurposeObjectionCard />
+        </details>
       </div>
     </PageContent>
   );

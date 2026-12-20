@@ -7,21 +7,21 @@ import { DataTable } from "@/components/elements/table/data-table";
 import { DataTableGlobalFilter } from "@/components/elements/table/data-table-global-filter";
 import { Button } from "@/components/ui/button";
 import { useTokensQuery } from "@/hooks/billing/token-hook";
-import { msg } from "@/lib/config/constants";
+import { useLocale } from "next-intl";
+import { useDashboardFlowQuery } from "@/hooks/billing/dashboard-hook";
+import { dayjs } from "@/lib/utils/format/date";
+import { msg, renderQuota } from "@/lib/config/constants";
 import { DataTableId } from "@/lib/types/enums";
 import { createTableAtoms } from "@/store/data-table-store";
 import type { ColumnDef } from "@tanstack/react-table";
-import { type TableFeats, titledColumn } from "@/lib/config/table-features";
+import { type TableFeats } from "@/lib/config/table-features";
 import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   TokenActionCell,
-  TokenDateCell,
   TokenEmptyState,
-  TokenGroupCell,
   TokenKeyCell,
-  TokenModelsCell,
   TokenQuotaCell,
   type TokenRow,
   TokenStatusCell,
@@ -44,50 +44,71 @@ export function TokenList() {
   const keyword = store.globalFilter || undefined;
   const tokensQuery = useTokensQuery({ p, keyword });
 
+  const locale = useLocale();
+  const now = dayjs();
+  const monthly = useDashboardFlowQuery({
+    start_timestamp: now.startOf("month").unix(),
+    end_timestamp: now.endOf("day").unix(),
+  });
+  const spent = new Map<number, number>();
+  for (const row of monthly.data ?? []) {
+    if (row.token_id)
+      spent.set(
+        row.token_id,
+        (spent.get(row.token_id) ?? 0) + (row.quota ?? 0),
+      );
+  }
   const columns: ColumnDef<TableFeats, TokenRow>[] = [
-    titledColumn(t, "TOKEN.TABLE.NAME", {
-      accessorKey: "name",
-      enableHiding: false,
-      cell: ({ row }) => (
-        <span className="text-foreground font-medium">{row.original.name}</span>
+    {
+      id: "summary",
+      header: () => (
+        <div className="hidden grid-cols-4 md:grid">
+          <span>{t("TOKEN.TABLE.NAME")}</span>
+          <span>{t("TOKEN.TABLE.KEY")}</span>
+          <span>{t("DASHBOARD.PANEL.LAST_USED", { when: "" })}</span>
+          <span>{t("CONSOLE.MONTH")}</span>
+        </div>
       ),
-    }),
-    titledColumn(t, "TOKEN.TABLE.STATUS", {
-      accessorKey: "status",
-      cell: TokenStatusCell,
-    }),
-    titledColumn(t, "TOKEN.TABLE.QUOTA", {
-      id: "quota",
-      cell: TokenQuotaCell,
-    }),
-    titledColumn(t, "TOKEN.TABLE.GROUP", {
-      accessorKey: "group",
-      cell: TokenGroupCell,
-    }),
-    titledColumn(t, "TOKEN.TABLE.KEY", {
-      accessorKey: "key",
       enableHiding: false,
-      cell: TokenKeyCell,
-    }),
-    titledColumn(t, "TOKEN.TABLE.MODELS", {
-      id: "models",
-      cell: TokenModelsCell,
-    }),
-    titledColumn(t, "TOKEN.TABLE.CREATED", {
-      accessorKey: "created_time",
-      cell: TokenDateCell,
-    }),
-    titledColumn(t, "TOKEN.TABLE.EXPIRES", {
-      accessorKey: "expired_time",
-      cell: TokenDateCell,
-    }),
+      enableSorting: false,
+      cell: (props) => {
+        const token = props.row.original;
+        return (
+          <div className="grid grid-cols-1 items-center gap-2 whitespace-normal md:grid-cols-4">
+            <div className="font-medium break-all">
+              {token.name}{" "}
+              {token.status !== 1 && <TokenStatusCell {...props} />}
+              {!token.unlimited_quota && <TokenQuotaCell {...props} />}
+            </div>
+            <TokenKeyCell {...props} />
+            <span className="text-muted-foreground text-xs">
+              {t("DASHBOARD.PANEL.LAST_USED", {
+                when: token.accessed_time
+                  ? new Intl.DateTimeFormat(locale, {
+                      dateStyle: "short",
+                      timeStyle: "short",
+                    }).format(token.accessed_time * 1000)
+                  : "—",
+              })}
+            </span>
+            <span>
+              <span className="md:hidden">{t("CONSOLE.MONTH")} · </span>
+              {monthly.data ? renderQuota(spent.get(token.id) ?? 0, 6) : "—"}
+            </span>
+          </div>
+        );
+      },
+    },
     {
       id: "actions",
+      size: 56,
+      minSize: 44,
+      maxSize: 72,
       meta: {
         title: msg("TOKEN.TABLE.ACTIONS"),
         headerClassName: "text-right",
       },
-      header: t("TOKEN.TABLE.ACTIONS"),
+      header: "",
       enableHiding: false,
       enableSorting: false,
       cell: TokenActionCell,
@@ -99,8 +120,7 @@ export function TokenList() {
       <div className="mb-6 flex items-center justify-between">
         <SidebarPageHeader
           eyebrow={t("TOKEN.TITLE")}
-          title={t("TOKEN.TITLE")}
-          description={t("TOKEN.DESCRIPTION")}
+          title={t("TOKEN.TABLE.KEY")}
         />
         <Button onClick={() => setCreateOpen(true)} size="sm">
           <Icon name="plus" data-icon="inline-start" className="h-4 w-4" />
@@ -116,7 +136,6 @@ export function TokenList() {
         columns={columns}
         total={tokensQuery.data?.total ?? 0}
         isLoading={tokensQuery.isLoading}
-        columnVisibility
         filter={({ table }) => (
           <DataTableGlobalFilter
             table={table}

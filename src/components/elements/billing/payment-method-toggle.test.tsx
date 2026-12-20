@@ -181,13 +181,11 @@ it("uses compact single-line names with full accessible names in all 18 locales"
         }).html,
       );
       const buttons = [...document.querySelectorAll("button")];
-      expect(buttons).toHaveLength(4);
-      for (const [index, method] of [
-        "CARD",
-        "CRYPTO",
-        "ALIPAY",
-        "WECHAT",
-      ].entries()) {
+      expect(buttons).toHaveLength(compact ? 1 : 4);
+      for (const [index, method] of (compact
+        ? ["CARD"]
+        : ["CARD", "CRYPTO", "ALIPAY", "WECHAT"]
+      ).entries()) {
         const button = buttons[index];
         expect(button.getAttribute("aria-label")).toBe(
           copy.BILLING.PAYMENT_METHOD[method],
