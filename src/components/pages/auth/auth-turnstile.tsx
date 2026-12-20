@@ -1,6 +1,10 @@
 "use client";
 
-import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import {
+  DEFAULT_SCRIPT_ID,
+  Turnstile,
+  type TurnstileInstance,
+} from "@marsidev/react-turnstile";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type Ref } from "react";
 
@@ -15,6 +19,7 @@ export function AuthTurnstile({
 }) {
   const t = useTranslations();
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (state !== "loading") return;
@@ -27,9 +32,17 @@ export function AuthTurnstile({
     setState("failed");
   }
 
+  function retry() {
+    // A failed script tag prevents the loader from injecting a replacement.
+    if (!window.turnstile) document.getElementById(DEFAULT_SCRIPT_ID)?.remove();
+    setState("loading");
+    setAttempt((current) => current + 1);
+  }
+
   return (
     <div>
       <Turnstile
+        key={attempt}
         ref={ref}
         siteKey={siteKey}
         scriptOptions={{ onError: fail }}
@@ -46,11 +59,7 @@ export function AuthTurnstile({
       {state === "failed" && (
         <p role="alert" className="text-destructive text-center text-sm">
           {t("AUTH.VERIFICATION.UNAVAILABLE")}{" "}
-          <button
-            type="button"
-            className="underline"
-            onClick={() => window.location.reload()}
-          >
+          <button type="button" className="underline" onClick={retry}>
             {t("MAIN.ACTIONS.TRY_AGAIN")}
           </button>
         </p>
