@@ -47,11 +47,11 @@ export default async function PricingPage(props: {
 
   const queryClient = getQueryClient();
   const [[plans, topUpInfo], browse] = await Promise.all([
-    getPlansData().catch(() => [[], null] as const),
+    getPlansData(),
     getCatalog(true).catch(() => null),
   ]);
   queryClient.setQueryData(queryKeys.subscriptionPlans(), plans);
-  queryClient.setQueryData(queryKeys.topUpInfo(), topUpInfo);
+  if (topUpInfo) queryClient.setQueryData(queryKeys.topUpInfo(), topUpInfo);
   if (browse) {
     queryClient.setQueryData(queryKeys.pricingBrowse(), browse);
     queryClient.setQueryData(queryKeys.pricingCounts(), browse.counts);
@@ -107,7 +107,7 @@ export default async function PricingPage(props: {
                   </span>
                   <Icon
                     name="chevron-down"
-                    className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0 transition-all duration-200 group-open:rotate-180 group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
+                    className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0 transition-[color,rotate] duration-200 group-open:rotate-180 group-open:text-(--mx-ink) group-hover:text-(--mx-ink) motion-reduce:transition-none"
                   />
                 </summary>
                 <div className="pr-6 pb-5 pl-8 font-sans text-sm leading-relaxed text-(--wm-text-secondary) sm:pr-10">

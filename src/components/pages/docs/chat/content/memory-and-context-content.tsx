@@ -13,7 +13,6 @@ export async function MemoryAndContextContent() {
     <>
       <DocSection id="summary" title={k("H_SUMMARY")}>
         <p>{k("P_SUMMARY_1")}</p>
-        <p>{k("P_SUMMARY_2")}</p>
       </DocSection>
       <DocSection id="retrieval" title={k("H_RETRIEVAL")}>
         <p>{k("P_RETRIEVAL_1")}</p>

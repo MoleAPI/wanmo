@@ -1,4 +1,6 @@
 "use client";
+import { RequestError } from "@/components/elements/content/request-error";
+import { LOG_TYPE_ERROR } from "./log-helpers";
 
 import { CopyButton } from "@/components/elements/code/copy-button";
 import { Badge } from "@/components/ui/badge";
@@ -46,6 +48,15 @@ export function LogExpandedRow(props: { row: Row<TableFeats, LogRow> }) {
   const t = useTranslations();
   const log = props.row.original;
   const other = parseOther(log.other);
+  const error =
+    log.type === LOG_TYPE_ERROR ? (
+      <RequestError
+        message={log.content || ""}
+        requestId={log.request_id}
+        code={String(other?.error_code ?? "")}
+        status={Number(other?.status_code) || undefined}
+      />
+    ) : null;
 
   const items: { label: string; value: React.ReactNode }[] = [];
 
@@ -63,6 +74,7 @@ export function LogExpandedRow(props: { row: Row<TableFeats, LogRow> }) {
     });
   }
 
+  if (error) return error;
   if (log.request_id) {
     items.push({
       label: t("LOGS.DETAIL.REQUEST_ID"),

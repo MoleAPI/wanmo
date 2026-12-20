@@ -31,6 +31,7 @@ import { FooterFreeLink } from "./footer-free-link";
  * reproduces the server order exactly.
  */
 
+const coldPhrase = zh.HOME.HERO.TAGLINE_COLD.split(" · ")[0];
 const COUNTS = { models: 87, free: 0, paid: 87, vendors: 5 };
 
 const catalogModel = (model_name: string, vendor: string) => ({
@@ -107,18 +108,16 @@ describe("SSR hydration safety (React #418)", () => {
     const html = clientFirstRender();
     expect(html).toContain("87+");
     expect(html).toContain(">87<");
-    expect(html).not.toContain("主流前沿模型");
+    expect(html).not.toContain(coldPhrase);
     // The gallery renders on the server from the prefetched catalog.
     expect(html).toContain("claude-opus-5");
     expect(html).toContain("/images/models/gpt-image-2.webp");
   });
 
   test("control: layout chrome reading the query first breaks the server HTML", () => {
-    // This is the bug: the server HTML says "主流前沿模型" while the client
-    // says "87+ 前沿模型", so React throws #418. Kept as a guard on the
-    // mechanism.
+    // An early reader leaves the server on cold copy and the client on live counts.
     const html = main(render(<EagerCountsReader />, pageState()));
-    expect(html).toContain("主流前沿模型");
+    expect(html).toContain(coldPhrase);
     expect(html).not.toBe(clientFirstRender());
   });
 

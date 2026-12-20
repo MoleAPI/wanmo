@@ -20,6 +20,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   });
 
   let status = {
+    register_enabled: true,
     turnstile_check: true,
     turnstile_site_key: "site-key",
     email_verification: true,
@@ -38,6 +39,10 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   let release: (() => void) | undefined;
   let delay = false;
   let redirects: string[] = [];
+  Object.defineProperty(window, "location", {
+    value: { replace: (path: string) => redirects.push(path) },
+    configurable: true,
+  });
   let notices: string[] = [];
   const timers = new Set<() => void>();
   const nativeTimeout = globalThis.setTimeout;
@@ -66,6 +71,9 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
     OAuthButtons: () => null,
     buildOAuthAuthorizeUrl: () => "",
   }));
+  mock.module("@/components/pages/auth/email-link-form", () => ({
+    EmailLinkForm: () => null,
+  }));
   mock.module("@/components/pages/auth/terms-notice", () => ({
     TermsNotice: () => null,
     useTermsShown: () => ({}),
@@ -83,6 +91,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   mock.module("@/components/ui/form", () => ({ Form: Box }));
   mock.module("@/components/ui/glass-auth-card", () => ({
     GlassAuthCard: Box,
+    AuthCardSkeleton: Box,
   }));
   mock.module("@/components/ui/card", () => ({
     Card: Box,
@@ -103,6 +112,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
     useStatusQuery: () => ({ data: status }),
   }));
   mock.module("next-intl", () => ({
+    useLocale: () => "en",
     useTranslations: () => (key: string) => key,
   }));
   mock.module("nuqs", () => ({ useQueryState: () => [null, () => {}] }));
@@ -114,7 +124,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
   }));
   mock.module("@/i18n/navigation", () => ({
     Link: ({ children }: { children: ReactNode }) => <a>{children}</a>,
-    useRouter: () => ({ push: (path: string) => redirects.push(path) }),
+    localeUrl: (locale: string, path: string) => "/" + locale + path,
   }));
   mock.module("cookies-next/client", () => ({
     getCookie: () => undefined,
@@ -160,7 +170,9 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       },
   };
   mock.module("react-hook-form", () => ({ useForm: () => form }));
+  const { DEFAULT_SCRIPT_ID } = await import("@marsidev/react-turnstile");
   mock.module("@marsidev/react-turnstile", () => ({
+    DEFAULT_SCRIPT_ID,
     Turnstile: (props: Record<string, unknown>) => {
       widget = props as typeof widget;
       useImperativeHandle(props.ref, () => ({
@@ -196,8 +208,9 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       },
     });
   }
+  let signedIn = true;
   mock.module("@/hooks/auth/auth-hook", () => ({
-    useAuthQuery: () => ({ data: { id: 1, email: "" } }),
+    useAuthQuery: () => ({ data: signedIn ? { id: 1, email: "" } : null }),
     useSendVerificationMutation: useVerification,
     useRegisterMutation: () =>
       useMutation({
@@ -295,6 +308,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
           : "SETTINGS.ACCOUNT.SEND_CODE",
       );
     status = {
+      register_enabled: true,
       turnstile_check: true,
       turnstile_site_key: "site-key",
       email_verification: true,
@@ -383,7 +397,7 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       await event("onSuccess", "token-register-success");
       response = "success";
       await submit();
-      assert.deepEqual(redirects, ["/login"]);
+      assert.deepEqual(redirects, ["/en/login"]);
       assert.equal(registered.at(-1)!.body.turnstile, "token-register-success");
       assert.equal(button("AUTH.REGISTER.BUTTON").disabled, true);
     }
@@ -423,6 +437,20 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       "AUTH.VERIFICATION.UNAVAILABLE",
     );
   }
+  status = {
+    ...status,
+    register_enabled: false,
+    turnstile_site_key: "site-key",
+  };
+  await mount("register");
+  assert.equal(container.querySelector('input[type="email"]'), null);
+  signedIn = false;
+  await mount("register");
+  assert.ok(container.querySelector('input[type="email"]'));
+  assert.equal(container.querySelector('input[type="password"]'), null);
+  assert.equal(button("AUTH.WAITLIST.JOIN").disabled, true);
+  await event("onSuccess", "waitlist-token");
+  assert.equal(button("AUTH.WAITLIST.JOIN").disabled, false);
   await act(async () => root.unmount());
   console.log(
     "Turnstile form checks passed: registration and binding, expiry/error/timeout, HTTP 200 rejection, network failure, resend, pending requests, disabled and missing-key settings.",

@@ -21,7 +21,10 @@ import { handleElysia } from "@/lib/utils/base";
 import type { LantuCheckout, SubscriptionPlanDTO } from "@/openapi";
 import { paymentMethodAtom, type PaymentMethod } from "@/store/client-store";
 import { useAtom } from "jotai";
-import { useLocale } from "next-intl";
+import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { localeUrl } from "@/i18n/navigation";
+import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
 import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
 import { useEffect, useState } from "react";
 
@@ -59,6 +62,31 @@ function useCheckoutMutation() {
 
 export function useBillingActions() {
   const locale = useLocale();
+  const t = useTranslations();
+  const user = useAuthQuery().data;
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const result = url.searchParams.get("topup");
+    if (
+      !result ||
+      ![
+        "success",
+        "cancel",
+        "cancelled",
+        "canceled",
+        "fail",
+        "failed",
+        "failure",
+        "error",
+      ].includes(result)
+    )
+      return;
+    if (result === "success") return;
+    url.searchParams.delete("topup");
+    window.history.replaceState(window.history.state, "", url);
+    if (result.startsWith("cancel")) toast.info(t("STARTER.CANCELLED"));
+    else toast.error(t("STARTER.FAILED"));
+  }, [t]);
   const topUpInfoQuery = useTopUpInfoQuery();
   const subMutation = useCheckoutMutation();
   const epaySubMutation = useEpaySubscriptionMutation();
@@ -155,7 +183,12 @@ export function useBillingActions() {
     if (credited <= 0) return credited;
     if (threshold > 0 && credited > threshold) return credited;
     const billed = credited * (1 + percent) + fixed;
-    return Math.max(credited, Math.ceil(billed * 100) / 100);
+    // Discard floating-point noise at whole cents before rounding up.
+    const cents = billed * 100;
+    return Math.max(
+      credited,
+      Math.ceil(cents - cents * Number.EPSILON * 2) / 100,
+    );
   }
 
   function creemChargedAmount(amount: number): number {
@@ -207,24 +240,45 @@ export function useBillingActions() {
   }
 
   async function startStripe(amount: number) {
-    const returnUrl = new URL(window.location.href);
+    const returnUrl = new URL(
+      localeUrl(locale, "/billing"),
+      window.location.origin,
+    );
     returnUrl.hash = "";
+    returnUrl.searchParams.set("topup", "cancel");
     const cancel_url = returnUrl.toString();
     returnUrl.searchParams.set("topup", "success");
+    const ref = crypto.randomUUID();
+    returnUrl.searchParams.set("checkout", ref);
+    const started = Math.floor(Date.now() / 1000);
     const success_url = returnUrl.toString();
-    return handleElysia(
+    const result = handleElysia(
       await core["stripe-pay"].post({
         amount,
         payment_method: "stripe",
         success_url,
         cancel_url,
       }),
-    ).pay_link;
+    );
+    try {
+      const order =
+        "trade_no" in result && typeof result.trade_no === "string"
+          ? result.trade_no
+          : undefined;
+      localStorage.setItem(
+        "topup:" + user?.id + ":" + ref,
+        JSON.stringify({ order, started, amount }),
+      );
+    } catch {
+      /* Storage is optional. */
+    }
+    return result.pay_link;
   }
 
   function confirmTopUp() {
     if (!topUpQuote || topUpMutation.isPending) return;
     const { amount, provider } = topUpQuote;
+    setTopUpQuote(null);
     trackCheckout("credit_pack", packTier(amount), provider);
     topUpMutation.mutate(async () => {
       if (provider === "stripe") return startStripe(amount);
@@ -309,6 +363,7 @@ export function useBillingActions() {
 
   return {
     topUpInfo,
+    topUpPending: topUpInfoQuery.isPending,
     enableStripe,
     enableCreem,
     enableNowPayments,

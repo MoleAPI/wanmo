@@ -96,7 +96,7 @@ export function useLantuOrderStatus(tradeNo: string) {
   useEffect(() => {
     if (result.data !== "success") return;
     void refreshBalance();
-    invalidateAndBroadcast(qc, [[queryKeys.topUpHistory()[0]]]);
+    invalidateAndBroadcast(qc, [queryKeys.topUpHistory()]);
   }, [qc, refreshBalance, result.data]);
 
   return result;
@@ -108,12 +108,22 @@ export function useTopUpInfoQuery() {
     () => rpc.api.billing.core["topup-info"].get(),
     {
       staleTime: "static",
-      select: (data) => ({
-        ...data,
-        creemProducts: safeJsonParse<
-          { productId: string; name: string; price: number; currency: string }[]
-        >(data.creem_products, []),
-      }),
+      select: (data) => {
+        const products = safeJsonParse<unknown>(data.creem_products, []);
+        return {
+          ...data,
+          creemProducts: Array.isArray(products)
+            ? products.filter(
+                (p): p is { productId: string; price: number } =>
+                  typeof p?.productId === "string" &&
+                  !!p.productId.trim() &&
+                  Number.isFinite(p.price) &&
+                  p.price >= 1 &&
+                  p.price <= 10000,
+              )
+            : [],
+        };
+      },
     },
   );
 }
@@ -138,6 +148,14 @@ export function useSubscriptionSelfQuery() {
   );
 }
 
+export function useHasActiveSubscription() {
+  return (
+    useSubscriptionSelfQuery().data?.subscriptions?.some(
+      (item) => item.subscription?.status === "active",
+    ) ?? false
+  );
+}
+
 export function useUpdateBillingPreferenceMutation() {
   return useApiMutation({
     mutationFn: async (
@@ -147,6 +165,7 @@ export function useUpdateBillingPreferenceMutation() {
         await rpc.api.billing.core["subscription-preference"].put(args.body),
       ),
     invalidates: [queryKeys.subscriptionSelf()],
+    successKey: "COMMON.SAVED",
   });
 }
 
@@ -164,12 +183,13 @@ export function useBillingPortalMutation() {
 
 export function useTopUpHistoryQuery(
   query?: EdenQuery<typeof rpc.api.billing.core.transactions.topups>,
+  enabled = true,
 ) {
   const isLoggedIn = !!useAuthQuery().data;
   return useElysiaQuery(
     queryKeys.topUpHistory(query),
     () => rpc.api.billing.core.transactions.topups.get({ query }),
-    { enabled: isLoggedIn },
+    { enabled: isLoggedIn && enabled },
   );
 }
 

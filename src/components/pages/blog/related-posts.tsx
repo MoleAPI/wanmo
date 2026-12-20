@@ -37,7 +37,7 @@ export async function RelatedPosts(props: RelatedPostsProps) {
                 params: { slug: post.slug },
               }}
               className={cn(
-                "group flex flex-col overflow-hidden rounded-lg border transition-all hover:-translate-y-0.5",
+                "group flex flex-col overflow-hidden rounded-lg border transition-[color,background-color,border-color,translate] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none",
                 theme.border,
                 theme.bg,
               )}

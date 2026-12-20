@@ -1,6 +1,5 @@
 "use client";
 
-import { sidebarNavigation } from "@/components/layout/nav/navigation";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -20,7 +19,6 @@ import { Link } from "@/i18n/navigation";
 import { quotaToDollars } from "@/lib/config/constants";
 import { useTranslations } from "next-intl";
 import { ReactElement } from "react";
-import { DataSubmenu } from "./data-submenu";
 import { UserInfo } from "./user-info";
 
 export function UserDropdown(props: {
@@ -104,19 +102,19 @@ export function UserDropdown(props: {
         )}
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          {sidebarNavigation(
-            (userDisplay.user?.topup_bonus_percent ?? 0) > 0,
-          ).map((item) => (
-            <Link key={String(item.href)} href={item.href}>
-              <DropdownMenuItem>
-                {item.iconName && <Icon name={item.iconName} />}
-                {t(item.name)}
-              </DropdownMenuItem>
-            </Link>
-          ))}
+          <Link href="/settings">
+            <DropdownMenuItem>
+              <Icon name="settings" />
+              {t("SIDEBAR.SETTINGS")}
+            </DropdownMenuItem>
+          </Link>
+          <Link href="/docs/platform">
+            <DropdownMenuItem>
+              <Icon name="book-open" />
+              {t("NAV.DOCS")}
+            </DropdownMenuItem>
+          </Link>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DataSubmenu />
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => logoutMutation.mutate()}>
           <Icon name="log-out" />

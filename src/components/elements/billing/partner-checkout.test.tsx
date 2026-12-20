@@ -29,8 +29,74 @@ test("invoice choices render both the fee and verified-business waiver honestly"
   expect(invoice(true, 999)).toContain("含 5% 开票服务费");
 });
 
+function renderPicker(
+  billing: Partial<ReturnType<typeof useBillingActions>>,
+  guest = false,
+) {
+  const client = new QueryClient();
+  const html = renderToStaticMarkup(
+    <QueryClientProvider client={client}>
+      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+        <TopUpAmountPicker
+          guest={guest}
+          billing={billing as ReturnType<typeof useBillingActions>}
+        />
+      </NextIntlClientProvider>
+    </QueryClientProvider>,
+  );
+  client.clear();
+  return html;
+}
+
+test("only guest Stripe presets respect a positive guest cap", () => {
+  const render = (guest: boolean, guest_topup_max_usd?: number) =>
+    renderPicker(
+      {
+        paymentMethod: "card",
+        enableStripe: true,
+        stripeMin: 5,
+        topUpInfo: { amount_options: [5, 20, 50], guest_topup_max_usd },
+      } as ReturnType<typeof useBillingActions>,
+      guest,
+    );
+  expect(render(true, 20)).toContain("$20");
+  expect(render(true, 20)).not.toContain("$50");
+  expect(render(true, 0)).toContain("$50");
+  expect(render(true)).toContain("$50");
+  expect(render(false, 20)).toContain("$50");
+});
+
+test("repeated preset amounts show once, in ascending order, with policy links", () => {
+  const html = renderPicker({
+    paymentMethod: "card",
+    enableStripe: true,
+    stripeMin: 5,
+    topUpInfo: { amount_options: [50, 10, 10, 5] },
+  } as ReturnType<typeof useBillingActions>);
+  expect(html.match(/role="radio"/g)).toHaveLength(3);
+  expect(html.indexOf(">$5<")).toBeGreaterThan(-1);
+  expect(html.indexOf(">$5<")).toBeLessThan(html.indexOf(">$50<"));
+  expect(html).toContain(zh.FOOTER.REFUND);
+});
+
+for (const paymentMethod of ["paypal", "digistore"] as const) {
+  test(`${paymentMethod} requires a purchasable fixed amount`, () => {
+    const render = (amounts: number[]) =>
+      renderPicker({
+        paymentMethod,
+        enablePayPal: true,
+        enableDigistore: true,
+        payPalAmounts: amounts,
+        digistoreAmounts: amounts,
+      });
+    expect(render([])).toContain('disabled=""');
+    expect(render([0, 10001])).toContain('disabled=""');
+    expect(render([5])).not.toContain('disabled=""');
+  });
+}
+
 test("an unconfigured partner still has bonus and invoice previews with payment disabled", () => {
-  const billing = {
+  const html = renderPicker({
     paymentMethod: "alipay",
     alipayMin: 5,
     enableAlipay: false,
@@ -38,15 +104,7 @@ test("an unconfigured partner still has bonus and invoice previews with payment 
     partnerInvoiceFeePercent: 0.05,
     partnerInvoiceWaiveMinUsd: 1000,
     topUpInfo: { amount_options: [5, 1000, 10000, 10001], creemProducts: [] },
-  } as ReturnType<typeof useBillingActions>;
-  const client = new QueryClient();
-  const html = renderToStaticMarkup(
-    <QueryClientProvider client={client}>
-      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
-        <TopUpAmountPicker billing={billing} />
-      </NextIntlClientProvider>
-    </QueryClientProvider>,
-  );
+  } as ReturnType<typeof useBillingActions>);
   expect(html).toContain("+3%");
   expect(html).toContain("+5%");
   expect(html).toContain("下单后无法补开");
@@ -55,5 +113,4 @@ test("an unconfigured partner still has bonus and invoice previews with payment 
   expect(html).not.toContain("$10,001");
   expect(html).toContain('max="10000"');
   expect(html).toContain('step="1"');
-  client.clear();
 });

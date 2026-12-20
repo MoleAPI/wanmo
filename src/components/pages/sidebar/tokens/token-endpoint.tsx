@@ -14,17 +14,17 @@ import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
 import ShikiHighlighter from "react-shiki";
 
-const FALLBACK_MODEL = "claude-opus-4-8";
+const FALLBACK_MODEL = "model-name";
 
 export function TokenEndpoint() {
   const t = useTranslations();
   const pricing = usePricingVendorsQuery();
-  const endpoint = `${env.apiUrl}/v1/chat/completions`;
+  const endpoint = `${env.apiUrl}/v1`;
   const exampleModel =
     pricing.data?.model_vendors?.find(
-      (m) => m.chat && m.model_name.startsWith("claude-"),
+      (m) => m.chat && /^[a-zA-Z0-9._:/+-]+$/.test(m.model_name),
     )?.model_name ?? FALLBACK_MODEL;
-  const curlExample = `curl ${endpoint} \\
+  const curlExample = `curl ${endpoint}/chat/completions \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -56,7 +56,12 @@ export function TokenEndpoint() {
           <Tooltip>
             <TooltipTrigger
               render={
-                <Button variant="ghost" size="icon-sm" onClick={handleCopy} />
+                <Button
+                  aria-label={t("TOKEN.ENDPOINT.COPY")}
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={handleCopy}
+                />
               }
             >
               <Icon name="copy" className="h-3.5 w-3.5" />
@@ -67,13 +72,15 @@ export function TokenEndpoint() {
       </div>
       <p className="text-muted-foreground mt-2 text-xs">
         {t("TOKEN.ENDPOINT.HINT")}
+        <br />
+        Claude Code · <code>{env.apiUrl}</code>
       </p>
 
-      <div className="mt-4">
+      <details className="mt-4">
+        <summary className="cursor-pointer text-sm">
+          {t("TOKEN.ENDPOINT.CURL_EXAMPLE")}
+        </summary>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
-            {t("TOKEN.ENDPOINT.CURL_EXAMPLE")}
-          </span>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -89,11 +96,11 @@ export function TokenEndpoint() {
           addDefaultStyles={false}
           showLanguage={false}
           defaultColor="light-dark()"
-          className="[&_pre]:border-border/50 [&_pre]:bg-background [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:whitespace-pre"
+          className="[&_pre]:border-border/50 [&_pre]:bg-background [&_pre]:rounded [&_pre]:border [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:break-all [&_pre]:whitespace-pre [&_pre]:whitespace-pre-wrap"
         >
           {curlExample}
         </ShikiHighlighter>
-      </div>
+      </details>
     </div>
   );
 }

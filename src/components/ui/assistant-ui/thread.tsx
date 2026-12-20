@@ -1,4 +1,8 @@
 "use client";
+import { RequestError } from "@/components/elements/content/request-error";
+import { messageDisplayBlocks } from "@/lib/ai/chat/html-tags";
+
+import { Waitlist } from "@/components/pages/auth/waitlist";
 import { BackupReminder } from "@/components/pages/sidebar/chat/layout/backup-reminder";
 
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
@@ -75,13 +79,11 @@ import {
   ActiveConfigBadge,
   ChatControls,
 } from "@/components/pages/sidebar/chat/chat-elements";
-import {
-  CHAT_LOGIN_DRAFT,
-  restoreChatDraft,
-} from "@/components/pages/sidebar/chat/chat-draft";
+import { trackEvent } from "@/lib/analytics";
+import { restoreChatDraft } from "@/components/pages/sidebar/chat/chat-draft";
 import { useRoleImport } from "@/components/pages/sidebar/chat/role-import";
 import {
-  ChatLoginBar,
+  ChatLoginDialog,
   chatLoginRequiredAtom,
 } from "@/components/pages/sidebar/chat/login-bar";
 import { AgentModeNudge } from "@/components/pages/sidebar/chat/agent/agent-nudge";
@@ -101,6 +103,7 @@ import {
   chatAgentModeAtom,
   chatLoadoutAtom,
   chatModelAtom,
+  chooseChatModelAtom,
   chatRunningAtom,
   chatStore,
   chatToolsAtom,
@@ -156,12 +159,24 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+function PlainMessageText() {
+  const text = useAuiState((s) => (s.part.type === "text" ? s.part.text : ""));
+  const fromUser = useAuiState((s) => s.message.role === "user");
+  const visible = messageDisplayBlocks(text, fromUser).text;
+  if (!visible || visible.includes("](data:")) return null;
+  return (
+    <pre className="aui-md font-sans wrap-anywhere whitespace-pre-wrap">
+      {visible}
+    </pre>
+  );
+}
+
 const MarkdownText = dynamic<TextMessagePartProps>(
   () =>
     import("@/components/ui/assistant-ui/markdown-text").then(
       (m) => m.MarkdownText,
     ),
-  { ssr: false },
+  { ssr: false, loading: PlainMessageText },
 );
 
 // One message whose markdown tree breaks a visitor must not unmount the
@@ -170,9 +185,7 @@ function GuardedMarkdownText(props: TextMessagePartProps) {
   return (
     <SectionBoundary
       source="chat.markdown"
-      fallback={() => (
-        <pre className="aui-md font-sans whitespace-pre-wrap">{props.text}</pre>
-      )}
+      fallback={() => <PlainMessageText />}
     >
       <MarkdownText {...props} />
     </SectionBoundary>
@@ -292,7 +305,9 @@ export const Thread: FC = () => {
         scrollToBottomOnRunStart={autoScrollStream}
         className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-hidden overflow-y-auto scroll-smooth px-4"
       >
-        <FirstUseGuide surfaceId="chat" />
+        <AuiIf condition={(s) => !s.thread.isEmpty && !s.thread.isRunning}>
+          <FirstUseGuide surfaceId="chat" />
+        </AuiIf>
         <AuiIf condition={(s) => s.thread.isEmpty}>
           <ThreadWelcomeGate />
         </AuiIf>
@@ -310,6 +325,7 @@ export const Thread: FC = () => {
             recommend for ViewportFooter. */}
         <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer bg-background sticky bottom-0 z-10 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-4 overflow-visible rounded-none pb-[max(--spacing(1),env(safe-area-inset-bottom))] md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))]">
           <ThreadScrollToBottom viewportEl={viewportEl} />
+          <ChatLoginDialog />
           <Composer />
         </ThreadPrimitive.ViewportFooter>
       </ThreadPrimitive.Viewport>
@@ -505,8 +521,17 @@ const ThreadHistorySkeleton: FC = () => {
 };
 
 const ThreadWelcome: FC = () => {
+  const catalog = usePricingCatalogQuery();
   const t = useTranslations();
   const agent = useAtomValue(chatAgentModeAtom).on;
+  if (catalog.data?.models.length === 0) {
+    return (
+      <div className="my-auto space-y-4 px-4 text-center">
+        <p>{t("AUTH.WAITLIST.MODELS")}</p>
+        <Waitlist source="chat" />
+      </div>
+    );
+  }
   return (
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-(--thread-max-width) grow flex-col pt-6">
       <div className="aui-thread-welcome-center flex w-full grow flex-col items-center justify-center">
@@ -554,9 +579,10 @@ const ThreadSuggestions: FC = () => {
 };
 
 const ThreadSuggestionItem: FC = () => {
+  const auth = useAuthQuery();
   return (
     <div className="aui-thread-welcome-suggestion-display fade-in slide-in-from-bottom-2 animate-in fill-mode-both duration-200 nth-[n+3]:hidden @md:nth-[n+3]:block">
-      <SuggestionPrimitive.Trigger send asChild>
+      <SuggestionPrimitive.Trigger send={!!auth.data} asChild>
         <Button
           variant="ghost"
           className="aui-thread-welcome-suggestion bg-background hover:bg-muted h-auto w-full flex-wrap items-start justify-start gap-1 rounded-none border px-4 py-3 text-left text-sm transition-colors @md:flex-col"
@@ -657,18 +683,46 @@ const Composer: FC = () => {
   const agent = useAtomValue(chatAgentModeAtom);
   const hydrated = useHydrated();
   const threadLoading = useAuiState((state) => state.thread.isLoading);
+  const catalog = usePricingCatalogQuery();
+  const params = useParams<{ convId?: string }>();
   useEffect(() => {
-    if (!hydrated || threadLoading) return;
+    if (
+      !hydrated ||
+      threadLoading ||
+      auth.isPending ||
+      catalog.isPending ||
+      (params.convId && params.convId !== convId)
+    )
+      return;
     // The runtime claims its composer in effects, before the next frame.
     const frame = requestAnimationFrame(() => {
       try {
-        restoreChatDraft(sessionStorage, aui.composer());
+        restoreChatDraft(sessionStorage, aui.composer(), {
+          loggedIn: !!auth.data,
+          userId: auth.data?.id,
+          convId: convId ?? null,
+          send: (model) => {
+            if (model && model !== chatStore.get(chatModelAtom))
+              chatStore.set(chooseChatModelAtom, model);
+            aui.composer().send();
+            trackEvent("chat_login_sent", {});
+          },
+        });
       } catch {
         /* Keep the stored draft when storage or the runtime is unavailable. */
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [aui, hydrated, threadLoading, convId]);
+  }, [
+    aui,
+    hydrated,
+    threadLoading,
+    convId,
+    params.convId,
+    auth.isPending,
+    auth.data,
+    catalog.isPending,
+  ]);
   const setPrivacyOpen = useSetAtom(localPrivacyOpenAtom);
   const blockGuest = (event: {
     preventDefault(): void;
@@ -677,12 +731,14 @@ const Composer: FC = () => {
     if (auth.data) return;
     event.preventDefault();
     event.stopPropagation();
-    try {
-      sessionStorage.setItem(CHAT_LOGIN_DRAFT, aui.composer().getState().text);
-    } catch {
-      /* Keep the current draft. */
-    }
-    requireLogin(true);
+    const text = aui.composer().getState().text;
+    if (!text.trim()) return;
+    requireLogin({
+      text,
+      model: chatStore.get(chatModelAtom),
+      convId: convId ?? null,
+      expires: Date.now() + 10 * 60_000,
+    });
   };
   return (
     <ComposerPrimitive.Root
@@ -703,7 +759,6 @@ const Composer: FC = () => {
           blockGuest(event);
       }}
     >
-      <ChatLoginBar />
       <ActiveConfigBadge />
       <ConversationStats convId={convId ?? undefined} />
       <AgentToolsUnsupportedBanner />
@@ -714,6 +769,8 @@ const Composer: FC = () => {
         >
           <ComposerAttachments />
           <ComposerPrimitive.Input
+            disabled={!hydrated}
+            aria-busy={!hydrated}
             placeholder={t(
               agent.on
                 ? "CHAT.AGENT.INPUT_PLACEHOLDER"
@@ -724,7 +781,7 @@ const Composer: FC = () => {
             // tall as the full content, which desynced iOS Safari caret
             // hit-testing (tap mid-text, caret shown there but typing inserted
             // at the end). overflow-y-auto scrolls within the bound.
-            className="aui-composer-input placeholder:text-muted-foreground/80 min-h-14 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
+            className="aui-composer-input placeholder:text-muted-foreground min-h-14 w-full resize-none overflow-y-auto bg-transparent px-1.75 py-1 text-base outline-none sm:text-sm"
             rows={2}
             minRows={2}
             maxRows={8}
@@ -1084,11 +1141,6 @@ const ErrorCard: FC<{
     props.model && isCustomModelId(props.model)
       ? (parseCustomModelId(props.model)?.modelKey ?? props.model)
       : props.model;
-  const meta = [
-    props.status ? `HTTP ${props.status}` : null,
-    props.code ?? null,
-    props.requestId ? `#${props.requestId}` : null,
-  ].filter(Boolean);
   const errorText = [
     props.model ? `model: ${props.model}` : null,
     props.status ? `status: ${props.status}` : null,
@@ -1104,9 +1156,10 @@ const ErrorCard: FC<{
       className="aui-message-error-root border-destructive bg-destructive/10 text-destructive dark:bg-destructive/5 mt-2 max-w-full min-w-0 rounded-none border p-3 text-sm [overflow-wrap:anywhere] dark:text-red-200"
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="aui-message-error-message min-w-0">
-          {displayModel ? `${displayModel}: ${message}` : message}
-        </span>
+        <div className="aui-message-error-message min-w-0">
+          {displayModel && <strong>{displayModel}</strong>}
+          {props.objection ? message : <RequestError {...props} />}
+        </div>
         <TooltipIconButton
           tooltip={t("CHAT.ACTION.COPY")}
           className="-mt-1 -mr-1 h-6 w-6 shrink-0"
@@ -1117,17 +1170,16 @@ const ErrorCard: FC<{
           <Icon name="copy" className="h-3.5 w-3.5" />
         </TooltipIconButton>
       </div>
+      {!props.objection && (
+        <ActionBarPrimitive.Reload asChild>
+          <Button size="sm" variant="outline" className="mt-2">
+            <Icon name="refresh-cw" />
+            {t("MAIN.ACTIONS.TRY_AGAIN")}
+          </Button>
+        </ActionBarPrimitive.Reload>
+      )}
       {props.objection && (
         <OwnPurposeObjectionWithdrawButton className="mt-2" />
-      )}
-      {meta.length > 0 && (
-        <div className="mt-1.5 flex min-w-0 flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] opacity-70">
-          {meta.map((m) => (
-            <span key={m} className="min-w-0">
-              {m}
-            </span>
-          ))}
-        </div>
       )}
     </div>
   );
@@ -1259,10 +1311,13 @@ const StreamingIndicator: FC = () => {
 
 const HideReasoning: FC = () => null;
 
-const GeneratedCardActions = dynamic(() =>
-  import("@/components/pages/sidebar/chat/generated-card-actions").then(
-    (m) => m.GeneratedCardActions,
-  ),
+// Optional card tools must never suspend the whole reply.
+const GeneratedCardActions = dynamic(
+  () =>
+    import("@/components/pages/sidebar/chat/generated-card-actions").then(
+      (m) => m.GeneratedCardActions,
+    ),
+  { ssr: false },
 );
 
 const AssistantMessage: FC = () => {
@@ -1321,7 +1376,9 @@ const AssistantMessage: FC = () => {
               <MessageError />
             </div>
 
-            <GeneratedCardActions />
+            {messageContent.some(
+              (part) => part.type === "text" && part.text.includes("```"),
+            ) && <GeneratedCardActions />}
             <div className="aui-assistant-message-footer mt-1 ml-4 flex min-h-6 flex-wrap items-center gap-y-1">
               <BranchPicker />
               <AssistantActionBar />

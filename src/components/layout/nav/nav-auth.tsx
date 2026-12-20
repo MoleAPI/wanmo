@@ -40,7 +40,10 @@ export async function NavAuth() {
           19 fixed. Two SSR renders here now emit identical base-ui ids, so
           this is belt-and-braces, not load-bearing. */}
       <UserDropdown triggerId="nav-user-trigger">
-        <button className="cursor-pointer focus:outline-none">
+        <button
+          aria-label={t("COMMON.OPEN_MENU")}
+          className="focus-visible:outline-primary grid size-8 cursor-pointer place-items-center focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
           {/* Deliberately NOT <UserAvatar />: it gates on the auth query, and
               HydrationBoundary defers an already-cached query to useEffect,
               which never runs during SSR, so the two sides can disagree on the
@@ -59,7 +62,7 @@ function NavLoginLink(props: { label: string }) {
   return (
     <LoginLink
       aria-label={props.label}
-      className="text-muted-foreground hover:text-foreground text-[11px] font-bold tracking-wider whitespace-nowrap uppercase transition-colors"
+      className="text-muted-foreground hover:text-foreground grid min-h-8 min-w-8 place-items-center text-[11px] font-bold tracking-wider whitespace-nowrap uppercase transition-colors"
     >
       <Icon name="log-in" className="h-5 w-5 sm:hidden" />
       <span className="hidden sm:inline">{props.label}</span>

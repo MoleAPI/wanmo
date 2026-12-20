@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Перейти к основному содержимому",
+    "FIRST_PAGE": "Первая страница",
+    "LAST_PAGE": "Последняя страница",
     "COPY_CODE": "Скопировать код",
     "OPEN_MENU": "Открыть меню",
     "SEARCH": "Поиск...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Продолжить с почтой",
+      "CHECK": "Проверьте почту",
+      "HINT": "Откройте ссылку в этом браузере или введите шесть цифр в течение 15 минут.",
+      "CHANGE": "Сменить адрес",
+      "PASSWORD": "Пароль или другой способ",
+      "RETURN": "Вернитесь на страницу, где вы запросили письмо, и введите там шесть цифр из письма.",
+      "INVALID": "Проверьте ссылку или код и повторите попытку.",
+      "EXPIRED": "Запрос устарел. Запросите новое письмо."
+    },
     "LOGIN": {
       "TITLE": "С возвращением",
       "DESCRIPTION": "Войдите в аккаунт {appName}",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "Запросить новую ссылку"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Входя в аккаунт, вы принимаете <terms>условия использования</terms>. Ознакомьтесь с <privacy>политикой конфиденциальности</privacy>.",
       "REGISTER": "Создавая аккаунт, вы принимаете наши <terms>Условия использования</terms>. Информацию о том, как мы обрабатываем ваши данные, вы найдёте в нашей <privacy>Политике конфиденциальности</privacy>.",
       "OAUTH": "Если вы создаёте новый аккаунт через один из этих сервисов, вы принимаете наши <terms>Условия использования</terms>. Информацию о том, как мы обрабатываем ваши данные, вы найдёте в нашей <privacy>Политике конфиденциальности</privacy>."
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "Ознакомьтесь с обновлёнными <terms>Условиями использования</terms> и <privacy>Политикой конфиденциальности</privacy>.",
       "ACCEPT": "Принять",
       "LOG_OUT": "Выйти"
+    },
+    "WAITLIST": {
+      "JOIN": "Встать в очередь",
+      "DONE": "Вы в списке ожидания.",
+      "MODELS": "Модели скоро появятся",
+      "PAYMENTS": "Оплата скоро появится"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "Настройки",
     "GIFT_CARDS": "Подарочные карты",
     "CONSENTS": "Согласия"
+  },
+  "STARTER": {
+    "TOOL": "Выберите инструмент",
+    "TITLE": "Начните за три шага",
+    "TEST": "Отправить тестовый запрос",
+    "SPENT": "Расходы сегодня",
+    "CREDIT": "Недостаточно средств. Пополните баланс.",
+    "ROUTE": "Нет доступных маршрутов. Смените модель или повторите попытку.",
+    "IP": "Достигнут лимит регистраций в этой сети. Повторите позже или войдите.",
+    "LOGIN": "Войдите снова.",
+    "PAID": "Платёж получен. Проверьте баланс.",
+    "CANCELLED": "Платёж отменён.",
+    "FAILED": "Ошибка оплаты.",
+    "FIRST": "Отправить первый запрос"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "Квота",
       "QUOTA_PLACEHOLDER": "Сумма в USD (напр. 10)",
       "QUOTA_PRESETS": "Пресеты",
-      "UNLIMITED_QUOTA": "Неограниченная квота",
+      "UNLIMITED_QUOTA": "Без отдельного лимита (баланс счёта)",
       "UNLIMITED_QUOTA_DESC": "Квота токена ограничивает только сам ключ. Фактическое использование всё равно ограничено балансом аккаунта.",
       "MODEL_LIMITS": "Ограничения по моделям",
       "MODEL_LIMITS_PLACEHOLDER": "Оставьте пустым для всех моделей",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "Порог предупреждения по квоте",
-      "QUOTA_THRESHOLD_DESC": "Получайте уведомление, когда баланс опускается ниже этой суммы.",
+      "QUOTA_THRESHOLD_DESC": "При 0 уведомления приходят только при отказе в запросе из-за нехватки средств.",
       "EMAIL_ADDRESS": "Email для уведомлений",
       "EMAIL_PLACEHOLDER": "Введите email для уведомлений",
       "WEBHOOK_URL": "URL webhook",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "Для нового адреса почты мы создадим аккаунт.",
     "LOGIN_DRAFT": "Войдите для отправки. Черновик сохранён.",
     "SHORTCUTS": {
       "1": "Объяснить эту ошибку",
@@ -5913,6 +5948,7 @@
       "ONGOING": "Продолжается",
       "REPORT_RESOLVED": "Отчёт закрыт",
       "CLICK_AGAIN_TO_UNPIN": "Нажмите снова, чтобы открепить",
+      "PICK_TIME": "Выбрать время",
       "ARIA_STATUS_TRACKER": "Трекер статуса",
       "ARIA_DAY_STATUS": "Статус {n}-го дня",
       "DURATION_IN": "(через {duration})",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "Автопродолжение",
       "P_AUTOCONTINUE_1": "Автопродолжение запрашивает продолжение, когда ответ обрывается на полуслове, до трёх раз. Включается для каждого разговора в панели настроек.",
       "H_BACKGROUND_MODELS": "Фоновые модели в ваших логах",
-      "P_BACKGROUND_MODELS_1": "В логах использования видны небольшие вызовы моделей, которые вы не выбирали. Это нормально. Короткие фоновые задачи соревнуются между фиксированным набором бесплатных моделей:",
-      "P_BACKGROUND_MODELS_2": "Их используют три задачи: именование нового разговора (один раз), решение о том, нужен ли вопросу поиск в интернете, и сворачивание старых реплик в текущее краткое содержание.",
-      "P_BACKGROUND_MODELS_3": "Они никогда не трогают выбранную вами модель и не списывают ваш баланс. Все три выполняются одновременно, поэтому медленная бесплатная модель не задержит ваш ответ.",
+      "P_BACKGROUND_MODELS_1": "Если выбрать модель для заголовков чата, запросы на их создание появятся в журнале расхода отдельно.",
       "H_NEXT": "Что дальше",
       "P_NEXT_1": "Импортируйте карточку персонажа, создайте персону, затем прочитайте раздел Пресеты, чтобы понять, как собирается промпт. Лорбуки и Макросы описывают более глубокие механизмы.",
       "P_NEXT_2": "открывает поиск по всем страницам документации.",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "Длинные истории остаются связными за пределами контекстного окна.",
       "H_SUMMARY": "Скользящая сводка",
       "P_SUMMARY_1": "При включённой памяти самый старый фрагмент длинного чата сворачивается в текущее краткое содержание и покидает промпт. Расход токенов остаётся ровным по мере роста истории.",
-      "P_SUMMARY_2": "Свёртка выполняется на быстрых бесплатных моделях в фоне, поэтому вы продолжаете общаться. Текущее краткое содержание едет вместе с запросом в системном блоке.",
       "H_RETRIEVAL": "Семантическое извлечение",
       "P_RETRIEVAL_1": "Недавний чат превращается в эмбеддинги и сравнивается со старыми сообщениями и кандидатами из лора. Ближайшие совпадения добавляются как фон, поэтому старые детали всплывают, когда становятся уместны.",
       "H_WEBSEARCH": "Веб-поиск",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Быстрый старт: ваш первый запрос за 5 минут",
-        "DESCRIPTION": "Создайте ключ API {appName} и отправьте первый OpenAI-совместимый запрос через curl, Python или Node.js за пять минут. Модели с окончанием :free бесплатны.",
+        "DESCRIPTION": "Рабочий вызов API за пять минут.",
         "KEYWORDS": "быстрый старт, API-ключ, base URL, OpenAI-совместимый, первый запрос, curl, Python, Node.js"
       },
       "TITLE": "Быстрый старт",
       "SUBTITLE": "Рабочий вызов API за пять минут.",
       "H_OVERVIEW": "Как работает {appName}",
-      "P_OVERVIEW_1": "{appName} отдаёт более 200 моделей от OpenAI, Anthropic, Google, DeepSeek, Qwen и более чем 50 провайдеров через один OpenAI-совместимый эндпоинт. Модель меняется правкой одной строки. Многие модели бесплатны и не требуют карты.",
-      "P_OVERVIEW_2": "Встроенный чат запускает бесплатные модели без регистрации. Разговоры остаются в вашем браузере.",
+      "P_OVERVIEW_1": "Wanmo принимает запросы по одному адресу API и направляет их модели, указанной по имени.",
+      "P_OVERVIEW_2": "Войдите для общения. Чаты хранятся в этом браузере.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Направьте любой OpenAI-совместимый клиент на эти два значения:",
       "T_VARIABLE": "Переменная",
       "T_VALUE": "Значение",
-      "T_API_KEY_VALUE": "Ключ, который вы создаёте на странице Токены",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Инструменты, использующие нативный протокол, принимают чистый домен, без /v1: Claude Code использует ANTHROPIC_BASE_URL, Gemini CLI использует GOOGLE_GEMINI_BASE_URL. Точное значение указано в руководстве по каждой интеграции.",
       "H_API_KEY": "Создание API-ключа",
-      "P_API_KEY_1": "Зарегистрируйтесь, откройте страницу Tokens, создайте ключ. Он показывается один раз.",
-      "P_API_KEY_2": "Встроенный чат работает без ключа на бесплатных моделях. Запросам к API ключ нужен всегда.",
+      "P_API_KEY_1": "Войдите и в разделе «Ключи API» скопируйте ключ или создайте новый.",
+      "P_API_KEY_2": "Для запросов к API нужен ключ.",
       "H_FIRST_REQUEST": "Выполните свой первый запрос",
       "P_FIRST_REQUEST_1": "Замените YOUR_API_KEY своим ключом (он подставлен ниже, если вы вошли в аккаунт):",
-      "P_FIRST_REQUEST_2": "Модели, оканчивающиеся на :free, ничего не стоят. Любая другая модель расходует ваш баланс.",
+      "P_FIRST_REQUEST_2": "Выберите текстовую модель в каталоге и проверьте цену.",
       "H_SDKS": "Использование официальных SDK",
       "P_SDKS_1": "Любой SDK OpenAI работает без изменений. Задайте базовый URL и ключ:",
       "H_LEGACY": "Прежний API (Chat Completions)",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "Как устроены цены, скидки и доступность, объясняет",
       "P_API_KEY_SCOPES": "Сроки действия, лимиты расходов, списки разрешённых моделей, ограничения по IP и закрепление групп описаны в",
       "P_NEXT_ERRORS": "Перед запуском пробегитесь по статус-кодам и лимитам в",
-      "ALT_CREATE_KEY": "Диалог создания ключа на странице Tokens"
+      "ALT_CREATE_KEY": "Создание API-ключа"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "Созданное изображение",
     "RAW": "Исходный ответ (ограничен)",
     "OFFLINE": "Модель не в сети. Проверка недоступна."
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "Войти и продолжить",
+    "AMOUNT_RANGE": "Введите сумму от {min} до {max} с шагом {step}.",
+    "RENEWAL": "Подписка продлевается автоматически. Остаток не переносится. Управляйте подпиской в разделе оплаты.",
+    "INVITE": "Друг приглашает вас",
+    "TRIAL": "Пробный баланс",
+    "EMPTY": "Баланс исчерпан",
+    "LOW": "Низкий баланс",
+    "PENDING": "Подтверждаем зачисление",
+    "DELAYED": "Зачисление задерживается. Смотрите историю пополнений",
+    "PAID": "Зачислено",
+    "REFER": "Пригласить друзей",
+    "SETUP": "Вставьте следующее в ~/.claude/settings.json. Если файл есть, объедините только поле env.",
+    "PREPARE": "Готовим ключ",
+    "COST": "Расход за раз",
+    "MORE": "Другие суммы",
+    "DEV": "Разработчик",
+    "TOKEN": "Токен управления аккаунтом",
+    "TOKEN_DESC": "Только для управления аккаунтом. Не используйте как API-ключ.",
+    "CONNECT": "Подключить другой инструмент",
+    "SIGNUP": "Бонус за регистрацию",
+    "REWARD": "Награда за приглашение",
+    "USAGE": "Расход",
+    "HOME": "Главная",
+    "MONTH": "Расход за месяц",
+    "RESEND": "Повтор через {seconds} с",
+    "BONUS": "Вам {inviter}, другу {invitee}",
+    "RATE": "Комиссия с пополнения {rate}",
+    "READY": "Внешний инструмент подключён",
+    "STEPS": "Готово {count}/3 шага"
   }
 }

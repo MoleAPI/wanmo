@@ -97,6 +97,7 @@ export function StatusBlocksI18n(props: { children: React.ReactNode }) {
     poweredBy: t("STATUS.BLOCKS.POWERED_BY"),
     getInTouch: t("STATUS.BLOCKS.GET_IN_TOUCH"),
 
+    pickTime: t("STATUS.BLOCKS.PICK_TIME"),
     ariaStatusTracker: t("STATUS.BLOCKS.ARIA_STATUS_TRACKER"),
     ariaDayStatus: (n) => t("STATUS.BLOCKS.ARIA_DAY_STATUS", { n }),
     clickAgainToUnpin: t("STATUS.BLOCKS.CLICK_AGAIN_TO_UNPIN"),

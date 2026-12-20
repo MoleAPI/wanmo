@@ -1,5 +1,7 @@
 "use client";
 
+import { useStatusQuery } from "@/hooks/ops/status-hook";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { trackEvent, type CtaLocation } from "@/lib/analytics";
 import { AUTH_REDIRECT_COOKIE } from "@/lib/config/constants";
@@ -16,12 +18,14 @@ const SIDEBAR_REDIRECT_PREFIXES = ["/chat", "/docs"];
 
 export function LoginLink(props: LoginLinkProps) {
   const pathname = usePathname();
-  const { ctaLocation, ...linkProps } = props;
+  const { ctaLocation, children, ...linkProps } = props;
 
+  const t = useTranslations();
+  const closed = useStatusQuery().data?.register_enabled === false;
   return (
     <Link
       {...linkProps}
-      href="/login"
+      href={ctaLocation ? "/register" : "/login"}
       onClick={(e) => {
         if (ctaLocation)
           trackEvent("cta_register_click", { location: ctaLocation });
@@ -32,6 +36,8 @@ export function LoginLink(props: LoginLinkProps) {
         }
         props.onClick?.(e);
       }}
-    />
+    >
+      {ctaLocation && closed ? t("AUTH.WAITLIST.JOIN") : children}
+    </Link>
   );
 }

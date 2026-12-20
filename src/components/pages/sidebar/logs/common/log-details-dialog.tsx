@@ -1,4 +1,6 @@
 "use client";
+import { RequestError } from "@/components/elements/content/request-error";
+import { LOG_TYPE_ERROR } from "./log-helpers";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -32,6 +34,15 @@ export function LogDetailsDialog(props: {
   }
 
   const other = parseOther(log.other);
+  const error =
+    log.type === LOG_TYPE_ERROR ? (
+      <RequestError
+        message={log.content || ""}
+        requestId={log.request_id}
+        code={String(other?.error_code ?? "")}
+        status={Number(other?.status_code) || undefined}
+      />
+    ) : null;
   const client = getClientAttribution(other);
   const clientSource = client?.origin ?? client?.referer;
   const modelRatio = other?.model_ratio ?? 0;
@@ -64,7 +75,8 @@ export function LogDetailsDialog(props: {
         </DialogHeader>
 
         <div className="flex flex-col gap-3 text-sm">
-          {log.request_id && (
+          {error}
+          {!error && log.request_id && (
             <DetailRow
               label={t("LOGS.DETAIL.REQUEST_ID")}
               value={log.request_id}
@@ -193,7 +205,7 @@ export function LogDetailsDialog(props: {
             />
           </div>
 
-          {log.content && (
+          {!error && log.content && (
             <div className="border-border/40 flex flex-col gap-1 rounded-md border p-3">
               <span className="text-muted-foreground text-xs tracking-wider uppercase">
                 {t("LOGS.DETAIL.LOG_DETAILS")}
@@ -224,8 +236,9 @@ function DetailRow(props: {
         </span>
         {props.copyable && (
           <button
+            aria-label={t("COMMON.COPY")}
             type="button"
-            className="text-muted-foreground hover:text-foreground shrink-0"
+            className="text-muted-foreground hover:text-foreground grid size-8 shrink-0 place-items-center"
             onClick={() => {
               void copyText(t, props.value, t("COMMON.COPIED_CLIPBOARD"));
             }}

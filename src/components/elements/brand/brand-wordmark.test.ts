@@ -109,6 +109,7 @@ describe("v2.4 §9 WAN / MO wordmark split", () => {
       "utf8",
     );
     expect(navbar).toContain("<BrandLockup size={28}");
+    expect(navbar).toContain('wordmarkClassName="max-[380px]:sr-only"');
     expect(navbar).not.toContain("--wanmo-mark:18px");
     for (const [file, size] of [
       ["components/layout/nav/mobile-nav.tsx", "28"],

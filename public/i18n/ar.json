@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "تخطَّ إلى المحتوى الرئيسي",
+    "FIRST_PAGE": "الصفحة الأولى",
+    "LAST_PAGE": "الصفحة الأخيرة",
     "COPY_CODE": "نسخ الكود",
     "OPEN_MENU": "افتح القائمة",
     "SEARCH": "بحث...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "المتابعة بالبريد الإلكتروني",
+      "CHECK": "تحقق من بريدك",
+      "HINT": "افتح الرابط في هذا المتصفح أو أدخل الرمز المكون من ستة أرقام خلال 15 دقيقة.",
+      "CHANGE": "تغيير البريد",
+      "PASSWORD": "كلمة المرور أو طرق أخرى",
+      "RETURN": "ارجع إلى الصفحة التي طلبت منها الرسالة وأدخل الرمز المكون من ستة أرقام هناك.",
+      "INVALID": "تحقق من الرابط أو الرمز وحاول مجددًا.",
+      "EXPIRED": "انتهت صلاحية الطلب. اطلب رسالة جديدة."
+    },
     "LOGIN": {
       "TITLE": "أهلاً بعودتك",
       "DESCRIPTION": "سجّل الدخول إلى حسابك في {appName}",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "طلب رابط جديد"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "بتسجيل الدخول، فإنك توافق على <terms>شروط الخدمة</terms>. راجع <privacy>سياسة الخصوصية</privacy>.",
       "REGISTER": "بإنشاء حساب، فإنك توافق على <terms>شروط الخدمة</terms> الخاصة بنا. يمكنك الاطلاع على كيفية تعاملنا مع بياناتك في <privacy>سياسة الخصوصية</privacy>.",
       "OAUTH": "إذا أنشأت حسابًا جديدًا عبر إحدى هذه الخدمات، فإنك توافق على <terms>شروط الخدمة</terms> الخاصة بنا. يمكنك الاطلاع على كيفية تعاملنا مع بياناتك في <privacy>سياسة الخصوصية</privacy>."
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "يُرجى قراءة <terms>شروط الخدمة</terms> و<privacy>سياسة الخصوصية</privacy> المحدّثتين.",
       "ACCEPT": "قبول",
       "LOG_OUT": "تسجيل الخروج"
+    },
+    "WAITLIST": {
+      "JOIN": "انضم إلى قائمة الانتظار",
+      "DONE": "أُضيف اسمك إلى القائمة.",
+      "MODELS": "النماذج متاحة قريبًا",
+      "PAYMENTS": "الدفع متاح قريبًا"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "الإعدادات",
     "GIFT_CARDS": "بطاقات الهدايا",
     "CONSENTS": "الموافقات"
+  },
+  "STARTER": {
+    "TOOL": "اختر أداة",
+    "TITLE": "ابدأ بثلاث خطوات",
+    "TEST": "إرسال طلب تجريبي",
+    "SPENT": "إنفاق اليوم",
+    "CREDIT": "الرصيد غير كافٍ. اشحن رصيدك.",
+    "ROUTE": "لا يوجد مسار متاح. غيّر النموذج أو أعد المحاولة.",
+    "IP": "بلغت حد التسجيل في هذه الشبكة. حاول لاحقًا أو سجل الدخول.",
+    "LOGIN": "سجل الدخول مجددًا.",
+    "PAID": "تم استلام الدفعة. تحقق من الرصيد.",
+    "CANCELLED": "تم إلغاء الدفع.",
+    "FAILED": "فشل الدفع.",
+    "FIRST": "إرسال الطلب الأول"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "الحصّة",
       "QUOTA_PLACEHOLDER": "المبلغ بالدولار (مثل 10)",
       "QUOTA_PRESETS": "إعدادات مسبقة",
-      "UNLIMITED_QUOTA": "حصّة غير محدودة",
+      "UNLIMITED_QUOTA": "بدون حد مستقل للمفتاح (يستخدم رصيد الحساب)",
       "UNLIMITED_QUOTA_DESC": "حصّة token تحدّ المفتاح نفسه فقط. الاستخدام الفعلي لا يزال مقيّداً برصيد حسابك.",
       "MODEL_LIMITS": "قيود النماذج",
       "MODEL_LIMITS_PLACEHOLDER": "اتركه فارغاً لكل النماذج",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "حدّ تحذير الحصّة",
-      "QUOTA_THRESHOLD_DESC": "احصل على إشعار عندما ينخفض رصيدك دون هذا المبلغ.",
+      "QUOTA_THRESHOLD_DESC": "أدخل 0 للتنبيه فقط عند رفض طلب لنقص الرصيد.",
       "EMAIL_ADDRESS": "بريد الإشعار",
       "EMAIL_PLACEHOLDER": "أدخل بريد الإشعار",
       "WEBHOOK_URL": "رابط Webhook",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "سننشئ حسابًا إذا كان البريد الإلكتروني جديدًا.",
     "LOGIN_DRAFT": "سجّل الدخول للإرسال. تم حفظ المسودة.",
     "SHORTCUTS": {
       "1": "اشرح هذا الخطأ",
@@ -5913,6 +5948,7 @@
       "ONGOING": "جارٍ",
       "REPORT_RESOLVED": "تقرير محلول",
       "CLICK_AGAIN_TO_UNPIN": "انقر مجدّداً لإلغاء التثبيت",
+      "PICK_TIME": "اختر وقتًا",
       "ARIA_STATUS_TRACKER": "متتبّع الحالة",
       "ARIA_DAY_STATUS": "حالة اليوم {n}",
       "DURATION_IN": "(خلال {duration})",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "المتابعة التلقائية",
       "P_AUTOCONTINUE_1": "تطلب المتابعة التلقائية استكمالًا حين يتوقّف الردّ في منتصف الجملة، حتّى ثلاث مرّات. فعّلها لكلّ محادثة من درج الإعدادات.",
       "H_BACKGROUND_MODELS": "النماذج العاملة في الخلفية داخل سجلاتك",
-      "P_BACKGROUND_MODELS_1": "تُظهر سجلّات استخدامك استدعاءات صغيرة لنماذج لم تخترها. هذا متوقّع. فمهامّ خلفية قصيرة تتسابق على مجموعة ثابتة من النماذج المجانية:",
-      "P_BACKGROUND_MODELS_2": "ثلاث مهامّ تستخدمها: تسمية محادثة جديدة (مرّة واحدة)، وتقرير ما إن كان سؤال يحتاج بحثًا في الويب، وطيّ الأدوار الأقدم في الملخّص المتدحرج.",
-      "P_BACKGROUND_MODELS_3": "لا تمسّ هذه المهامّ نموذجك المختار أبدًا ولا تخصم من رصيدك. وتعمل الثلاثة معًا، فلا يستطيع نموذج مجاني بطيء تأخير ردّك.",
+      "P_BACKGROUND_MODELS_1": "إذا اخترت نموذجًا لعناوين المحادثات، يظهر كل طلب لإنشاء عنوان بشكل منفصل في سجل الاستخدام.",
       "H_NEXT": "إلى أين تتجه بعد ذلك",
       "P_NEXT_1": "استورد بطاقة شخصية، وأنشئ هوية، ثمّ اقرأ قسم الإعدادات المسبقة لترى كيف تُجمَّع المطالبة. ويغطّي قسما كتب المعرفة والماكرو الأنظمة الأعمق.",
       "P_NEXT_2": "يفتح البحث عبر كل صفحات التوثيق.",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "إبقاء القصص الطويلة متماسكة بعد نافذة السياق.",
       "H_SUMMARY": "الملخص المتدحرج",
       "P_SUMMARY_1": "مع تفعيل الذاكرة، تُطوى أقدم قطعة من دردشة طويلة في ملخّص متدحرج وتغادر المطالبة. فيبقى استهلاك الرموز ثابتًا مع نمو القصّة.",
-      "P_SUMMARY_2": "يعمل التلخيص على نماذج مجانية سريعة في الخلفية، فتواصل الدردشة. ويرافق الملخّص الحالي الطلب في كتلة نظام.",
       "H_RETRIEVAL": "الاسترجاع الدلالي",
       "P_RETRIEVAL_1": "تُضمَّن الدردشة الأخيرة وتُقارن بالرسائل الأقدم ومرشّحات المعرفة. وتُحقن أقرب المطابقات كخلفية، فتعود التفاصيل القديمة إلى السطح حين تكون ذات صلة.",
       "H_WEBSEARCH": "البحث على الويب",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "البدء السريع: طلبك الأول في 5 دقائق",
-        "DESCRIPTION": "أنشئ مفتاح API في {appName} وأرسل أول طلب متوافق مع OpenAI باستخدام curl أو Python أو Node.js في خمس دقائق. النماذج المنتهية بـ :free مجانية تمامًا.",
+        "DESCRIPTION": "استدعاء API يعمل في خمس دقائق.",
         "KEYWORDS": "البدء السريع، مفتاح API، base URL، متوافق مع OpenAI، الطلب الأول، curl، Python، Node.js"
       },
       "TITLE": "البدء السريع",
       "SUBTITLE": "استدعاء API يعمل في خمس دقائق.",
       "H_OVERVIEW": "كيف يعمل {appName}",
-      "P_OVERVIEW_1": "يخدّم {appName} أكثر من 200 نموذج من OpenAI وAnthropic وGoogle وDeepSeek وQwen وأكثر من 50 مزوّدًا عبر نقطة نهاية واحدة متوافقة مع OpenAI. بدّل النماذج بتغيير سلسلة نصّية واحدة. وكثير منها مجاني ولا يحتاج بطاقة.",
-      "P_OVERVIEW_2": "تشغّل الدردشة المدمجة نماذج مجانية دون تسجيل. وتبقى المحادثات في متصفّحك.",
+      "P_OVERVIEW_1": "يستقبل Wanmo الطلبات عبر عنوان API واحد ويوجّه كل طلب إلى النموذج المحدد بالاسم.",
+      "P_OVERVIEW_2": "سجّل الدخول للدردشة. تُحفظ المحادثات في هذا المتصفح.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "وجّه أي عميل متوافق مع OpenAI إلى هاتين القيمتين:",
       "T_VARIABLE": "المتغير",
       "T_VALUE": "القيمة",
-      "T_API_KEY_VALUE": "المفتاح الذي تنشئه في صفحة الرموز المميزة",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "الأدوات التي تستخدم بروتوكولًا أصليًا تأخذ النطاق المجرّد بلا ‎/v1: يستخدم Claude Code المتغيّر ANTHROPIC_BASE_URL، وGemini CLI يستخدم GOOGLE_GEMINI_BASE_URL. ويعطي كلّ دليل تكامل القيمة الدقيقة.",
       "H_API_KEY": "إنشاء مفتاح API",
-      "P_API_KEY_1": "سجّل، وافتح Tokens page، وأنشئ مفتاحًا. يُعرض مرّة واحدة.",
-      "P_API_KEY_2": "تعمل الدردشة المدمجة بلا مفتاح على النماذج المجانية. أمّا طلبات API فتحتاج مفتاحًا دائمًا.",
+      "P_API_KEY_1": "سجّل الدخول وافتح مفاتيح API لنسخ مفتاح موجود أو إنشاء مفتاح جديد.",
+      "P_API_KEY_2": "تتطلب طلبات API مفتاحًا.",
       "H_FIRST_REQUEST": "قم بطلبك الأول",
       "P_FIRST_REQUEST_1": "استبدل YOUR_API_KEY بمفتاحك (معبّأ أدناه إن كنت مسجّل الدخول):",
-      "P_FIRST_REQUEST_2": "النماذج المنتهية بـ ‎:free مجانية. وأي نموذج آخر يستهلك رصيدك.",
+      "P_FIRST_REQUEST_2": "اختر نموذجًا نصيًا من الكتالوج وتحقق من سعره.",
       "H_SDKS": "استخدام حِزم SDK الرسمية",
       "P_SDKS_1": "أي حزمة تطوير من OpenAI تعمل دون تغيير. اضبط الرابط الأساسي والمفتاح:",
       "H_LEGACY": "الواجهة السابقة (Chat Completions)",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "لفهم الأسعار والخصومات والتوافر، اقرأ",
       "P_API_KEY_SCOPES": "تواريخ الانتهاء وحدود الإنفاق وقوائم النماذج المسموحة وقيود IP وتثبيت مجموعات المزودين مشروحة في",
       "P_NEXT_ERRORS": "قبل الإطلاق، راجع رموز الحالة وحدود المعدل في",
-      "ALT_CREATE_KEY": "نافذة إنشاء مفتاح في صفحة Tokens"
+      "ALT_CREATE_KEY": "إنشاء مفتاح API"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "الصورة المُنشأة",
     "RAW": "الاستجابة الأصلية (محدودة)",
     "OFFLINE": "النموذج غير متصل. الاختبار غير متاح."
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "سجّل الدخول للمتابعة",
+    "AMOUNT_RANGE": "أدخل مبلغًا من {min} إلى {max} بزيادات قدرها {step}.",
+    "RENEWAL": "يتجدد الاشتراك تلقائيًا ولا يُرحّل الرصيد المتبقي. يمكنك إدارة اشتراكك من صفحة الفوترة.",
+    "INVITE": "صديق دعاك للانضمام",
+    "TRIAL": "رصيد تجريبي",
+    "EMPTY": "نفد الرصيد",
+    "LOW": "الرصيد منخفض",
+    "PENDING": "جارٍ تأكيد الإيداع",
+    "DELAYED": "الإيداع بطيء، راجع سجل الشحن",
+    "PAID": "تم الإيداع",
+    "REFER": "ادعُ أصدقاء",
+    "SETUP": "ضع التالي في ~/.claude/settings.json. إن وُجد الملف، ادمج حقل env فقط.",
+    "PREPARE": "جارٍ تجهيز المفتاح",
+    "COST": "تكلفة هذه العملية",
+    "MORE": "مبالغ أخرى",
+    "DEV": "مطوّر",
+    "TOKEN": "رمز إدارة الحساب",
+    "TOKEN_DESC": "لإدارة الحساب فقط. لا تستخدمه كمفتاح API.",
+    "CONNECT": "ربط أداة أخرى",
+    "SIGNUP": "هدية التسجيل",
+    "REWARD": "مكافأة الدعوة",
+    "USAGE": "الاستخدام",
+    "HOME": "الرئيسية",
+    "MONTH": "إنفاق هذا الشهر",
+    "RESEND": "إعادة الإرسال بعد {seconds} ث",
+    "BONUS": "تحصل على {inviter}، وصديقك على {invitee}",
+    "RATE": "عمولة الشحن {rate}",
+    "READY": "تم ربط الأداة الخارجية",
+    "STEPS": "اكتملت {count}/3 خطوات"
   }
 }

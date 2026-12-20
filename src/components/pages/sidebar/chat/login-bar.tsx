@@ -1,43 +1,101 @@
 "use client";
 
-import { CHAT_LOGIN_DRAFT } from "./chat-draft";
 import { useAui } from "@assistant-ui/react";
 import { LoginLink } from "@/components/elements/brand/login-link";
+import { EmailLinkForm } from "@/components/pages/auth/email-link-form";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { AuthCardSkeleton } from "@/components/ui/glass-auth-card";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
+import { useStatusQuery } from "@/hooks/ops/status-hook";
+import { useRouter } from "@/i18n/navigation";
+import { trackEvent } from "@/lib/analytics";
+import { AUTH_REDIRECT_COOKIE } from "@/lib/config/constants";
+import { resumeGuestChat } from "@/lib/db/client/client";
+import { currentPathForRedirect } from "@/lib/utils/client";
+import { chatStore } from "@/store/chat-store";
+import { setCookie } from "cookies-next/client";
 import { atom, useAtom } from "jotai";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { saveChatDraft, type PendingChat } from "./chat-draft";
 
-export const chatLoginRequiredAtom = atom(false);
+export const chatLoginRequiredAtom = atom<boolean | PendingChat>(false);
 
-export function ChatLoginBar() {
+export function ChatLoginDialog() {
   const t = useTranslations();
-  const [required] = useAtom(chatLoginRequiredAtom);
+  const [required, setRequired] = useAtom(chatLoginRequiredAtom);
   const auth = useAuthQuery();
+  const status = useStatusQuery();
+  const router = useRouter();
   const aui = useAui();
-  const saveDraft = () => {
+  const open = !!required && !auth.data;
+  useEffect(() => {
+    if (open) trackEvent("chat_login_open", {});
+  }, [open]);
+  useEffect(() => () => setRequired(false), [setRequired]);
+
+  if (!open) return null;
+
+  function save(verified = false, userId?: number) {
     try {
-      sessionStorage.setItem(CHAT_LOGIN_DRAFT, aui.composer().getState().text);
+      const pending =
+        verified && typeof required === "object" ? required : undefined;
+      saveChatDraft(
+        sessionStorage,
+        pending?.text ?? aui.composer().getState().text,
+        pending && { ...pending, userId },
+      );
+      return pending;
     } catch {
-      /* The current input still holds the draft. */
+      /* Without tab storage, never schedule an automatic send. */
     }
-  };
-  if (!required || auth.data) return null;
+  }
+
   return (
-    <div
-      role="status"
-      className="bg-muted mb-2 flex flex-wrap items-center gap-3 rounded-none border px-4 py-3 text-sm"
-    >
-      <span className="flex-1">{t("CHAT.LOGIN_DRAFT")}</span>
-      <LoginLink onClick={saveDraft} className="font-medium underline">
-        {t("NAV.LOG_IN")}
-      </LoginLink>
-      <LoginLink
-        onClick={saveDraft}
-        ctaLocation="hero"
-        className="font-medium underline"
-      >
-        {t("AUTH.REGISTER.BUTTON")}
-      </LoginLink>
-    </div>
+    <Dialog open onOpenChange={(next) => !next && setRequired(false)}>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto overscroll-contain p-0">
+        <DialogTitle className="sr-only">{t("NAV.LOG_IN")}</DialogTitle>
+        {status.isPending ? (
+          <AuthCardSkeleton />
+        ) : status.data?.email_link_login ? (
+          <EmailLinkForm
+            onChatVerified={async (userId) => {
+              const current = () =>
+                chatStore.get(chatLoginRequiredAtom) === required;
+              if (!current()) return false;
+              const pending = save(true, userId);
+              trackEvent("chat_login_verified", {});
+              if (!userId || !pending || pending.convId !== null) return false;
+              try {
+                return await resumeGuestChat(userId, current);
+              } catch {
+                return false;
+              }
+            }}
+            onPassword={() => {
+              save();
+              setCookie(AUTH_REDIRECT_COOKIE, currentPathForRedirect(), {
+                maxAge: 600,
+              });
+              router.push({ pathname: "/login", query: { mode: "password" } });
+            }}
+          />
+        ) : (
+          <div className="flex flex-col gap-4 p-8 text-center">
+            {t("CHAT.LOGIN_DRAFT")}
+            <LoginLink onClick={() => save()} className="underline">
+              {t("NAV.LOG_IN")}
+            </LoginLink>
+            <LoginLink
+              onClick={() => save()}
+              ctaLocation="hero"
+              className="underline"
+            >
+              {t("AUTH.REGISTER.BUTTON")}
+            </LoginLink>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

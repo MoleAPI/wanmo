@@ -1,5 +1,7 @@
 "use client";
 
+import { Waitlist } from "@/components/pages/auth/waitlist";
+
 import { Icon } from "@/components/ui/icon";
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
 
@@ -8,10 +10,6 @@ import { TopUpAmountPicker } from "@/components/elements/billing/topup-amount-pi
 import { LantuPaymentDialog } from "@/components/pages/sidebar/billing/lantu-payment-dialog";
 import { TopUpQuoteDialog } from "@/components/elements/billing/topup-quote-dialog";
 import { PricingCard } from "@/components/elements/content/pricing-card";
-import {
-  ALTERNATIVE_COMPETITOR_NAMES,
-  ALTERNATIVE_SLUGS,
-} from "@/lib/alternatives/types";
 import { env } from "@/lib/config/env";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
@@ -28,13 +26,14 @@ import {
   PLAN_TIER_COPY,
   POPULAR_PLAN_TIER,
   planMonthlyCredit,
-  resolvePlanTierKey,
-  sortPlansByMonthlyPrice,
+  pricingPlans,
   type PlanTierKey,
 } from "@/lib/api/subscription";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { GuestReturn } from "./guest-return";
+import { useCallback, useMemo, useState } from "react";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import { useLocale, useTranslations } from "next-intl";
 import { BillingFlow } from "./billing-flow";
@@ -82,25 +81,7 @@ export function Pricing() {
     };
   };
 
-  // Monthly rows map to tiers by tier_key, else by cheapest-first index.
-  // Annual rows need a real tier_key: an index guess could put a yearly Team
-  // row on the Starter card.
-  const monthlyEntries: PlanEntry[] = sortPlansByMonthlyPrice(
-    plans.filter((plan) => !isAnnualPlan(plan)),
-  ).map((plan, index) => ({ plan, tier: resolvePlanTierKey(plan, index) }));
-  const annualByTier = new Map<PlanTierKey, SubscriptionPlanDTO>();
-  for (const plan of plans.filter(isAnnualPlan)) {
-    const tier = resolvePlanTierKey(plan, -1);
-    if (tier && !annualByTier.has(tier)) annualByTier.set(tier, plan);
-  }
-  // The toggle only exists when yearly rows exist, and never claims savings.
-  const hasAnnual = annualByTier.size > 0;
-  const showAnnual = hasAnnual && billingInterval === "year";
-  const entries: PlanEntry[] = monthlyEntries.map((entry) => {
-    const annual =
-      showAnnual && entry.tier ? annualByTier.get(entry.tier) : undefined;
-    return annual ? { plan: annual, tier: entry.tier } : entry;
-  });
+  const { entries, hasAnnual } = pricingPlans(plans, billingInterval);
   const hasPlans = entries.length > 0;
 
   function cardProps(entry: PlanEntry) {
@@ -215,6 +196,7 @@ export function Pricing() {
                 type="button"
                 role="radio"
                 aria-checked={billingInterval === value}
+                disabled={!hydrated}
                 onClick={() => setBillingInterval(value)}
                 className={cn(
                   "h-9 cursor-pointer rounded-md px-3 transition-colors",
@@ -239,7 +221,7 @@ export function Pricing() {
             key={entry.plan.plan.id}
             {...cardProps(entry)}
             onSubscribe={handleSubscribe(entry)}
-            disabled={billing.isSubMutating}
+            disabled={!hydrated || billing.isSubMutating}
           />
         ))}
       </div>
@@ -249,6 +231,37 @@ export function Pricing() {
     </section>
   );
 
+  const params = useSearchParams();
+  const checkout = params.get("guest") ?? params.get("cancel_guest");
+  const [draft, setDraft] = useState<{ email: string; amount: number }>();
+  const { setPaymentMethod, topUpInfo } = billing;
+  const restore = useCallback(
+    (draft: { email: string; amount: number }) => {
+      setPaymentMethod("card");
+      setDraft(draft);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("cancel_guest");
+      window.history.replaceState(null, "", url);
+    },
+    [setPaymentMethod],
+  );
+  if (checkout && !authQuery.data && !draft)
+    return (
+      <GuestReturn
+        key={checkout}
+        checkout={checkout}
+        cancel={!params.has("guest")}
+        onCancel={restore}
+      />
+    );
+  const guest =
+    hydrated &&
+    !isLoggedIn &&
+    !!topUpInfo &&
+    "guest_topup" in topUpInfo &&
+    topUpInfo.guest_topup === true;
+  const ready = hydrated && !billing.topUpPending;
+  const canPay = ready && billing.availableMethods.length > 0;
   const topUpBlock = (
     <section
       id="payg"
@@ -258,10 +271,34 @@ export function Pricing() {
       <h2 className="text-foreground text-center text-2xl font-semibold">
         {t("PRICING.TRACKS.PAYG_TITLE")}
       </h2>
-      <div data-tour="pricing-payment-methods">
-        <PaymentMethodToggle />
-      </div>
-      <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
+      {!ready ? (
+        <p
+          role="status"
+          className="text-muted-foreground grid min-h-72 place-items-center text-sm sm:min-h-56"
+        >
+          {t("STUDIO.COMMON.PRICE_LOADING")}
+        </p>
+      ) : canPay ? (
+        <>
+          <div data-tour="pricing-payment-methods">
+            <PaymentMethodToggle />
+          </div>
+          <TopUpAmountPicker
+            key={guest && draft ? "restored" : "default"}
+            guest={guest}
+            restored={guest ? draft : undefined}
+            billing={billing}
+            onPay={(pay) => authed(pay)()}
+          />
+        </>
+      ) : !topUpInfo ? (
+        <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>
+      ) : (
+        <div className="space-y-3 text-center">
+          <p>{t("AUTH.WAITLIST.PAYMENTS")}</p>
+          <Waitlist source="pricing" />
+        </div>
+      )}
     </section>
   );
 
@@ -288,7 +325,7 @@ export function Pricing() {
           </p>
         </header>
 
-        <FirstUseGuide surfaceId="pricing" />
+        {canPay && !guest && <FirstUseGuide surfaceId="pricing" />}
         {topUpBlock}
         {hasPlans && (
           <div className="mb-6 flex justify-center">
@@ -308,20 +345,6 @@ export function Pricing() {
           <Link href="/refund" className="matrix-link">
             {t("FOOTER.REFUND")}
           </Link>
-        </p>
-        {/* Comparison pages link here for current rates; this is the way
-            back. Provider names are brand names, so they are not translated. */}
-        <p className="text-muted-foreground mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
-          <span>{t("PRICING.COMPARE_PROVIDERS")}</span>
-          {ALTERNATIVE_SLUGS.map((slug) => (
-            <Link
-              key={slug}
-              href={{ pathname: "/alternatives/[slug]", params: { slug } }}
-              className="matrix-link"
-            >
-              {ALTERNATIVE_COMPETITOR_NAMES[slug]}
-            </Link>
-          ))}
         </p>
       </div>
     </section>

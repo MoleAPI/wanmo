@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Saltar al contenido principal",
+    "FIRST_PAGE": "Primera página",
+    "LAST_PAGE": "Última página",
     "COPY_CODE": "Copiar código",
     "OPEN_MENU": "Abrir menú",
     "SEARCH": "Buscar...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Continuar con correo",
+      "CHECK": "Revisa tu correo",
+      "HINT": "Abre el enlace en este navegador o escribe el código de seis dígitos en 15 minutos.",
+      "CHANGE": "Cambiar correo",
+      "PASSWORD": "Contraseña u otras opciones",
+      "RETURN": "Introduce los seis dígitos en la página donde solicitaste el correo.",
+      "INVALID": "Revisa el enlace o el código e inténtalo de nuevo.",
+      "EXPIRED": "La solicitud caducó. Pide otro correo."
+    },
     "LOGIN": {
       "TITLE": "Bienvenido de nuevo",
       "DESCRIPTION": "Inicia sesión en tu cuenta de {appName}",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "Solicitar un enlace nuevo"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Al iniciar sesión, aceptas los <terms>Términos del servicio</terms>. Consulta la <privacy>Política de privacidad</privacy>.",
       "REGISTER": "Al crear una cuenta, aceptas nuestros <terms>Términos de servicio</terms>. Encontrarás información sobre cómo tratamos tus datos en nuestra <privacy>Política de privacidad</privacy>.",
       "OAUTH": "Si creas una cuenta nueva con uno de estos servicios, aceptas nuestros <terms>Términos de servicio</terms>. Encontrarás información sobre cómo tratamos tus datos en nuestra <privacy>Política de privacidad</privacy>."
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "Lee los <terms>Términos de servicio</terms> y la <privacy>Política de privacidad</privacy> actualizados.",
       "ACCEPT": "Aceptar",
       "LOG_OUT": "Cerrar sesión"
+    },
+    "WAITLIST": {
+      "JOIN": "Unirme a la lista de espera",
+      "DONE": "Ya estás en la lista.",
+      "MODELS": "Pronto habrá modelos",
+      "PAYMENTS": "Pagos disponibles próximamente"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "Configuración",
     "GIFT_CARDS": "Tarjetas regalo",
     "CONSENTS": "Consentimientos"
+  },
+  "STARTER": {
+    "TOOL": "Elige una herramienta",
+    "TITLE": "Empieza en tres pasos",
+    "TEST": "Enviar solicitud de prueba",
+    "SPENT": "Gasto de hoy",
+    "CREDIT": "Saldo insuficiente. Recarga tu cuenta.",
+    "ROUTE": "No hay rutas disponibles. Cambia de modelo o reintenta.",
+    "IP": "Límite de registros en esta red. Inténtalo más tarde o inicia sesión.",
+    "LOGIN": "Vuelve a iniciar sesión.",
+    "PAID": "Pago recibido. Revisa tu saldo.",
+    "CANCELLED": "Pago cancelado.",
+    "FAILED": "Error en el pago.",
+    "FIRST": "Enviar la primera solicitud"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "Cuota",
       "QUOTA_PLACEHOLDER": "Cantidad en USD (ej. 10)",
       "QUOTA_PRESETS": "Presets",
-      "UNLIMITED_QUOTA": "Cuota ilimitada",
+      "UNLIMITED_QUOTA": "Sin límite propio (usa el saldo de la cuenta)",
       "UNLIMITED_QUOTA_DESC": "La cuota de token solo limita la clave misma. El uso real aún está limitado por tu saldo de cuenta.",
       "MODEL_LIMITS": "Restricciones de modelo",
       "MODEL_LIMITS_PLACEHOLDER": "Deja vacío para todos los modelos",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "Umbral de advertencia de cuota",
-      "QUOTA_THRESHOLD_DESC": "Recibe notificación cuando tu saldo baje de este monto.",
+      "QUOTA_THRESHOLD_DESC": "Con 0 solo recibirás un aviso si se rechaza una solicitud por falta de saldo.",
       "EMAIL_ADDRESS": "Correo de notificación",
       "EMAIL_PLACEHOLDER": "Introduce correo de notificación",
       "WEBHOOK_URL": "URL Webhook",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "Si el correo es nuevo, crearemos una cuenta.",
     "LOGIN_DRAFT": "Inicia sesión para enviar. Tu borrador está guardado.",
     "SHORTCUTS": {
       "1": "Explicar este error",
@@ -5913,6 +5948,7 @@
       "ONGOING": "En curso",
       "REPORT_RESOLVED": "Reporte resuelto",
       "CLICK_AGAIN_TO_UNPIN": "Clic de nuevo para desfijar",
+      "PICK_TIME": "Elegir momento",
       "ARIA_STATUS_TRACKER": "Rastreador de estado",
       "ARIA_DAY_STATUS": "Estado del día {n}",
       "DURATION_IN": "(en {duration})",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "Continuación automática",
       "P_AUTOCONTINUE_1": "La continuación automática pide una continuación cuando una respuesta se corta a mitad de frase, hasta tres veces. Actívala por conversación en el cajón de ajustes.",
       "H_BACKGROUND_MODELS": "Modelos en segundo plano en tus registros",
-      "P_BACKGROUND_MODELS_1": "En tus registros de uso aparecen llamadas pequeñas a modelos que nunca elegiste. Es normal. Hay tareas cortas en segundo plano que compiten sobre un conjunto fijo de modelos gratuitos:",
-      "P_BACKGROUND_MODELS_2": "Tres tareas los usan: poner nombre a una conversación nueva (una vez), decidir si una pregunta necesita búsqueda web y plegar los turnos antiguos en el resumen continuo.",
-      "P_BACKGROUND_MODELS_3": "Nunca tocan el modelo que has elegido ni cobran de tu saldo. Las tres se ejecutan a la vez, así que un modelo gratuito lento no puede retrasar tu respuesta.",
+      "P_BACKGROUND_MODELS_1": "Si eliges un modelo para los títulos del chat, cada solicitud de título figura por separado en el registro de uso.",
       "H_NEXT": "Siguientes pasos",
       "P_NEXT_1": "Importa una tarjeta de personaje, crea una persona y luego lee Presets para ver cómo se ensambla el prompt. Lorebooks y Macros cubren los sistemas más profundos.",
       "P_NEXT_2": "abre la búsqueda en todas las páginas de documentación.",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "Mantener coherentes las historias largas más allá de la ventana de contexto.",
       "H_SUMMARY": "Resumen continuo",
       "P_SUMMARY_1": "Con la memoria activada, el fragmento más antiguo de un chat largo se pliega en un resumen continuo y sale del prompt. El uso de tokens se mantiene estable a medida que crece la historia.",
-      "P_SUMMARY_2": "El resumen se ejecuta en segundo plano sobre modelos gratuitos rápidos, así que puedes seguir chateando. El resumen actual viaja en un bloque de sistema.",
       "H_RETRIEVAL": "Recuperación semántica",
       "P_RETRIEVAL_1": "El chat reciente se convierte en embeddings y se compara con los mensajes antiguos y los candidatos de lore. Las coincidencias más cercanas se inyectan como contexto de fondo, así que los detalles antiguos reaparecen cuando vienen al caso.",
       "H_WEBSEARCH": "Búsqueda web",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Inicio rápido: tu primera solicitud en 5 minutos",
-        "DESCRIPTION": "Crea una clave de API de {appName} y haz tu primera solicitud compatible con OpenAI con curl, Python o Node.js en cinco minutos. Los modelos con :free son gratis.",
+        "DESCRIPTION": "Una llamada a la API funcionando en cinco minutos.",
         "KEYWORDS": "inicio rápido, clave de API, base URL, compatible con OpenAI, primera solicitud, curl, Python, Node.js"
       },
       "TITLE": "Inicio rápido",
       "SUBTITLE": "Una llamada a la API funcionando en cinco minutos.",
       "H_OVERVIEW": "Cómo funciona {appName}",
-      "P_OVERVIEW_1": "{appName} sirve más de 200 modelos de OpenAI, Anthropic, Google, DeepSeek, Qwen y más de 50 proveedores en un solo endpoint compatible con OpenAI. Cambia de modelo cambiando una cadena. Muchos son gratuitos y no necesitan tarjeta.",
-      "P_OVERVIEW_2": "El chat integrado ejecuta modelos gratuitos sin registro. Las conversaciones se quedan en tu navegador.",
+      "P_OVERVIEW_1": "Wanmo envía cada solicitud al modelo indicado por nombre a través de una sola API.",
+      "P_OVERVIEW_2": "Inicia sesión para chatear. Los chats se guardan en este navegador.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Apunta cualquier cliente compatible con OpenAI a estos dos valores:",
       "T_VARIABLE": "Variable",
       "T_VALUE": "Valor",
-      "T_API_KEY_VALUE": "La clave que creas en la página de Tokens",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Las herramientas que usan un protocolo nativo toman el dominio pelado, sin /v1: Claude Code usa ANTHROPIC_BASE_URL y Gemini CLI usa GOOGLE_GEMINI_BASE_URL. Cada guía de integración indica el valor exacto.",
       "H_API_KEY": "Crear una clave de API",
-      "P_API_KEY_1": "Regístrate, abre la Tokens page y crea una clave. Se muestra una sola vez.",
-      "P_API_KEY_2": "El chat integrado funciona sin clave en los modelos gratuitos. Las peticiones a la API siempre necesitan una.",
+      "P_API_KEY_1": "Inicia sesión y abre Claves de API para copiar una clave o crear otra.",
+      "P_API_KEY_2": "Las solicitudes a la API requieren una clave.",
       "H_FIRST_REQUEST": "Haz tu primera solicitud",
       "P_FIRST_REQUEST_1": "Sustituye YOUR_API_KEY por tu clave (rellenada abajo si has iniciado sesión):",
-      "P_FIRST_REQUEST_2": "Los modelos que terminan en :free no cuestan nada. Cualquier otro modelo consume tu saldo.",
+      "P_FIRST_REQUEST_2": "Elige un modelo de texto del catálogo y consulta su precio.",
       "H_SDKS": "Usar los SDK oficiales",
       "P_SDKS_1": "Cualquier SDK de OpenAI funciona sin cambios. Define la URL base y la clave:",
       "H_LEGACY": "API anterior (Chat Completions)",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "Para entender precios, descuentos y disponibilidad, lee",
       "P_API_KEY_SCOPES": "Fechas de caducidad, límites de gasto, listas de modelos permitidos, restricciones de IP y fijación de grupos se tratan en",
       "P_NEXT_ERRORS": "Antes de publicar, repasa los códigos de estado y límites en",
-      "ALT_CREATE_KEY": "Diálogo de creación de clave en la página Tokens"
+      "ALT_CREATE_KEY": "Crear una clave de API"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "Imagen generada",
     "RAW": "Respuesta original (limitada)",
     "OFFLINE": "Modelo desconectado. Prueba no disponible."
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "Inicia sesión para continuar",
+    "AMOUNT_RANGE": "Introduce un importe entre {min} y {max} en pasos de {step}.",
+    "RENEWAL": "La suscripción se renueva automáticamente. El saldo sin usar no se acumula. Gestiona tu suscripción en Facturación.",
+    "INVITE": "Un amigo te invitó",
+    "TRIAL": "Saldo de prueba",
+    "EMPTY": "Saldo agotado",
+    "LOW": "Saldo bajo",
+    "PENDING": "Confirmando el abono",
+    "DELAYED": "El abono tarda. Revisa el historial de recargas",
+    "PAID": "Abonado",
+    "REFER": "Invitar amigos",
+    "SETUP": "Pon lo siguiente en ~/.claude/settings.json. Si el archivo existe, fusiona solo el campo env.",
+    "PREPARE": "Preparando clave",
+    "COST": "Gasto de esta vez",
+    "MORE": "Más importes",
+    "DEV": "Desarrollador",
+    "TOKEN": "Token de gestión de cuenta",
+    "TOKEN_DESC": "Solo para gestionar la cuenta. No lo uses como clave API.",
+    "CONNECT": "Conectar otra herramienta",
+    "SIGNUP": "Regalo de registro",
+    "REWARD": "Premio por invitar",
+    "USAGE": "Uso",
+    "HOME": "Inicio",
+    "MONTH": "Gasto de este mes",
+    "RESEND": "Reenviar en {seconds} s",
+    "BONUS": "Tú recibes {inviter}, tu amigo {invitee}",
+    "RATE": "Comisión de recarga {rate}",
+    "READY": "Herramienta externa conectada",
+    "STEPS": "{count}/3 pasos listos"
   }
 }

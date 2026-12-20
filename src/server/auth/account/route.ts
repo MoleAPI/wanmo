@@ -1,6 +1,9 @@
 import {
   clearSessionCookies,
+  keepLogoutCookie,
+  refreshName,
   handleAuthResponse,
+  secureAuthCookies,
   setSessionCookies,
 } from "@/lib/api/auth";
 import {
@@ -10,8 +13,10 @@ import {
   oauthUnbindParams,
   passwordResetBody,
   registerBody,
+  termsShownFields,
 } from "@/lib/api/typebox/auth";
 import { twoFALoginBody, verificationQuery } from "@/lib/api/typebox/common";
+import { signupAttribution } from "@/lib/attribution";
 import {
   AUTH_REDIRECT_COOKIE,
   AUTH_REDIRECT_QUERY,
@@ -23,14 +28,15 @@ import {
   LOGIN_CHALLENGE_COOKIE,
 } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
+import { customFetch } from "@/lib/custom-fetch";
 import { unwrap } from "@/lib/utils/base";
+import { logger } from "@/lib/utils/logger";
 import { sanitizeRedirectPath } from "@/lib/utils/server";
 import {
   exchangeOAuthCode,
   generateOAuthCodeQuery,
   getStatus,
   login,
-  logout,
   register,
   resetPassword,
   selfClearBinding,
@@ -44,44 +50,180 @@ import { deriveUpstream } from "@/server/constants";
 import { Elysia, t } from "elysia";
 import { hasLocale } from "next-intl";
 
+const flowCookie = {
+  path: "/api/auth/account/login/email-link/verify",
+  secure: true,
+  httpOnly: true,
+  sameSite: "lax",
+} as const;
+
 export const authRoute = new Elysia({ prefix: "/account" })
   .derive(deriveUpstream)
   .post(
     "/login",
-    async ({ body, cookie, upstream }) => {
+    async ({ body, cookie, set, upstream }) => {
       const { turnstile, ...loginRequest } = body;
       const res = await login(loginRequest, { turnstile }, upstream);
-      return await handleAuthResponse(res, cookie);
+      return await handleAuthResponse(res, cookie, set);
     },
     { body: loginBody },
   )
 
   .post(
+    "/login/email-link",
+    async ({ body, cookie, upstream, request }) => {
+      const { turnstile, ...fields } = body;
+      const query = turnstile ? "?" + new URLSearchParams({ turnstile }) : "";
+      const response = await customFetch<{
+        data: {
+          success?: boolean;
+          data?: { flow_token?: string };
+          error?: { code?: string };
+        };
+      }>("/api/user/login/email-link" + query, {
+        method: "POST",
+        headers: { ...upstream.headers, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...fields,
+          ...signupAttribution(request),
+        }),
+      });
+      const token = response.data?.data?.flow_token;
+      if (!response.data?.success || typeof token !== "string" || !token)
+        return { success: false, code: response.data?.error?.code };
+      cookie.email_login.set({ ...flowCookie, value: token, maxAge: 900 });
+      return { success: true };
+    },
+    {
+      body: t.Object({
+        email: t.String({ format: "email", maxLength: 254 }),
+        locale: t.String({ maxLength: 16 }),
+        ...termsShownFields,
+        turnstile: t.Optional(t.String()),
+      }),
+    },
+  )
+  .post(
+    "/login/email-link/verify",
+    async ({ body, cookie, set, upstream }) => {
+      const token = cookie.email_login.value;
+      if (typeof token !== "string" || !token)
+        return { success: false, code: "missing_flow" } as const;
+      const proof =
+        "code" in body
+          ? { code: body.code }
+          : { link_secret: body.link_secret };
+      const response = await customFetch<{
+        headers: Headers;
+        data: { success?: boolean; error?: { code?: string } };
+      }>("/api/user/login/email-link/verify", {
+        method: "POST",
+        headers: {
+          ...upstream.headers,
+          cookie: "",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ ...proof, flow_token: token }),
+      });
+      if (!response.data?.success)
+        return { success: false, code: response.data?.error?.code } as const;
+      const data = (await handleAuthResponse(response, cookie, set))?.data;
+      if (!data) return { success: false } as const;
+      // A second factor has its own challenge, separate from the email cookie.
+      if (
+        data.require_verification &&
+        data.flow_token &&
+        data.flow_token !== token
+      ) {
+        cookie.email_login.set({ ...flowCookie, value: "", maxAge: 0 });
+        return {
+          success: true,
+          challenge: { flow_token: data.flow_token, methods: data.methods },
+        } as const;
+      }
+      if (!data.access_token || !data.user?.id)
+        return { success: false } as const;
+      cookie.email_login.set({ ...flowCookie, value: "", maxAge: 0 });
+      return { success: true, userId: Number(data.user.id) } as const;
+    },
+    {
+      body: t.Union([
+        t.Object(
+          { code: t.String({ pattern: "^[0-9]{6}$" }) },
+          { additionalProperties: false },
+        ),
+        t.Object(
+          { link_secret: t.String({ minLength: 1, maxLength: 256 }) },
+          { additionalProperties: false },
+        ),
+      ]),
+    },
+  )
+  .post(
     "/login/2fa",
-    async ({ body, cookie, upstream }) => {
+    async ({ body, cookie, set, upstream }) => {
       const res = await verify2FALogin(body, upstream);
-      return await handleAuthResponse(res, cookie);
+      return await handleAuthResponse(res, cookie, set);
     },
     { body: twoFALoginBody },
   )
 
   .post(
     "/register",
-    async ({ body, cookie, upstream }) => {
+    async ({ body, cookie, set, upstream }) => {
       const { turnstile, ...registerRequest } = body;
       const res = await register(registerRequest, { turnstile }, upstream);
-      return await handleAuthResponse(res, cookie);
+      return await handleAuthResponse(res, cookie, set);
     },
     { body: registerBody },
   )
 
-  .get("/logout", async ({ cookie, upstream }) => {
-    const res = await logout(upstream);
-    for (const name of Object.keys(cookie)) {
-      cookie[name].remove();
-    }
+  .post(
+    "/waitlist",
+    async ({ body, upstream }) => {
+      const { turnstile, email, locale, source } = body;
+      const query = turnstile ? "?" + new URLSearchParams({ turnstile }) : "";
+      const res = await customFetch<{ data: { success?: boolean } }>(
+        "/api/waitlist" + query,
+        {
+          ...upstream,
+          method: "POST",
+          headers: { ...upstream.headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ email, locale, source }),
+        },
+      );
+      return { success: res.data?.success === true };
+    },
+    {
+      body: t.Object({
+        email: t.String({ format: "email", maxLength: 254 }),
+        locale: t.String({ maxLength: 16 }),
+        source: t.Optional(t.String({ maxLength: 64 })),
+        turnstile: t.Optional(t.String()),
+      }),
+    },
+  )
+
+  .post("/logout", async ({ cookie, upstream, request, status }) => {
+    const origin = request.headers.get("origin");
+    if (origin !== env.siteOrigin) return status(403, { success: false });
+
+    const headers = upstream.headers;
+    headers.Origin = origin;
+    if (headers.Authorization)
+      headers.Authorization = "Bearer " + headers.Authorization;
+    const refresh = cookie[refreshName].value;
+    headers.cookie =
+      typeof refresh === "string"
+        ? refreshName + "=" + encodeURIComponent(refresh)
+        : "";
     clearSessionCookies(cookie);
-    return unwrap(res);
+    const res = await customFetch<{ data: { success: boolean } }>(
+      "/api/user/auth/logout",
+      { method: "POST", headers },
+    ).catch(() => null);
+    if (!res?.data?.success) logger.warn("Logout: upstream revocation failed");
+    return { success: true };
   })
 
   // Server Components find expired sessions but cannot write cookies; they
@@ -109,7 +251,20 @@ export const authRoute = new Elysia({ prefix: "/account" })
     return self.user ?? status(self.expired ? 419 : 401);
   })
 
-  .get("/status", async () => unwrap(await getStatus()))
+  .get("/status", async () => {
+    const response = unwrap(await getStatus());
+    return {
+      ...response,
+      data: response.data as typeof response.data & {
+        email_link_login?: boolean;
+        quota_for_new_user?: number;
+        quota_for_invitee?: number;
+        quota_for_inviter?: number;
+        referral_commission_percent?: number;
+        quota_per_unit?: number;
+      },
+    };
+  })
 
   .get(
     "/oauth/state",
@@ -141,6 +296,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
           path: "/api/auth/account/oauth",
           maxAge: 15 * 60,
           httpOnly: true,
+          secure: secureAuthCookies,
           sameSite: "lax",
         });
       return body;
@@ -209,11 +365,13 @@ export const authRoute = new Elysia({ prefix: "/account" })
           }),
           path: "/",
           maxAge: 5 * 60,
+          secure: secureAuthCookies,
           sameSite: "lax",
         });
         return to("/login");
       }
 
+      keepLogoutCookie(cookie, res.headers);
       await setSessionCookies(
         cookie,
         data.user_id,
@@ -221,6 +379,12 @@ export const authRoute = new Elysia({ prefix: "/account" })
         data.access_expires_at,
       );
 
+      cookie.oauth_complete.set({
+        value: "1",
+        path: "/",
+        sameSite: "lax",
+        maxAge: 120,
+      });
       const redirectTo = String(cookie[AUTH_REDIRECT_COOKIE]?.value || "");
       if (redirectTo) cookie[AUTH_REDIRECT_COOKIE].remove();
       to(sanitizeRedirectPath(redirectTo) ?? "/dashboard");

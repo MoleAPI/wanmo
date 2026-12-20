@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "メインコンテンツに移動",
+    "FIRST_PAGE": "最初のページ",
+    "LAST_PAGE": "最後のページ",
     "COPY_CODE": "コードをコピー",
     "OPEN_MENU": "メニューを開く",
     "SEARCH": "検索...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "メールで続ける",
+      "CHECK": "メールをご確認ください",
+      "HINT": "15 分以内にこのブラウザでリンクを開くか、6 桁のコードを入力してください。",
+      "CHANGE": "アドレスを変更",
+      "PASSWORD": "パスワードなどでログイン",
+      "RETURN": "メールをリクエストしたページに戻り、6 桁のコードを入力してください。",
+      "INVALID": "リンクまたはコードを確認してやり直してください。",
+      "EXPIRED": "有効期限が切れました。再送してください。"
+    },
     "LOGIN": {
       "TITLE": "おかえりなさい",
       "DESCRIPTION": "{appName} アカウントにサインイン",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "新しいリンクをリクエスト"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "ログインすると、<terms>利用規約</terms>に同意したことになります。<privacy>プライバシーポリシー</privacy>をご確認ください。",
       "REGISTER": "アカウントを作成すると、<terms>利用規約</terms>に同意したものとみなされます。データの取り扱いについては<privacy>プライバシーポリシー</privacy>をご覧ください。",
       "OAUTH": "これらのサービスで新しくアカウントを作成すると、<terms>利用規約</terms>に同意したものとみなされます。データの取り扱いについては<privacy>プライバシーポリシー</privacy>をご覧ください。"
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "改定後の<terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>をご確認ください。",
       "ACCEPT": "同意する",
       "LOG_OUT": "ログアウト"
+    },
+    "WAITLIST": {
+      "JOIN": "ウェイティングリストに登録",
+      "DONE": "登録しました。",
+      "MODELS": "モデルは近日公開予定です",
+      "PAYMENTS": "決済は近日開始予定です"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "設定",
     "GIFT_CARDS": "ギフトカード",
     "CONSENTS": "同意"
+  },
+  "STARTER": {
+    "TOOL": "ツールを選択",
+    "TITLE": "3ステップで開始",
+    "TEST": "テストリクエストを送信",
+    "SPENT": "本日の利用額",
+    "CREDIT": "残高不足です。チャージしてください。",
+    "ROUTE": "利用可能な経路がありません。モデルを変更するか再試行してください。",
+    "IP": "このネットワークの登録上限に達しました。後で再試行するかログインしてください。",
+    "LOGIN": "再度ログインしてください。",
+    "PAID": "支払いが完了しました。残高を確認してください。",
+    "CANCELLED": "支払いをキャンセルしました。",
+    "FAILED": "支払いに失敗しました。",
+    "FIRST": "最初のリクエストを送信"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "クォータ",
       "QUOTA_PLACEHOLDER": "USD金額（例：10）",
       "QUOTA_PRESETS": "プリセット",
-      "UNLIMITED_QUOTA": "無制限クォータ",
+      "UNLIMITED_QUOTA": "個別の上限なし（アカウント残高を使用）",
       "UNLIMITED_QUOTA_DESC": "トークンクォータはキー自体にのみ制限を設けます。実際の使用量はアカウント残高によって制限されます。",
       "MODEL_LIMITS": "モデル制限",
       "MODEL_LIMITS_PLACEHOLDER": "空欄の場合はすべてのモデルが対象",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "クォータ警告しきい値",
-      "QUOTA_THRESHOLD_DESC": "残高がこの額を下回ったときに通知します。",
+      "QUOTA_THRESHOLD_DESC": "0 にすると、残高不足でリクエストが拒否されたときだけ通知します。",
       "EMAIL_ADDRESS": "通知用メールアドレス",
       "EMAIL_PLACEHOLDER": "通知用メールアドレスを入力",
       "WEBHOOK_URL": "Webhook URL",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "初めて使うメールアドレスならアカウントが作成されます。",
     "LOGIN_DRAFT": "送信にはログインが必要です。下書きは保存済みです。",
     "SHORTCUTS": {
       "1": "このエラーを説明",
@@ -5913,6 +5948,7 @@
       "ONGOING": "進行中",
       "REPORT_RESOLVED": "レポート解決",
       "CLICK_AGAIN_TO_UNPIN": "もう一度クリックで固定解除",
+      "PICK_TIME": "日時を選択",
       "ARIA_STATUS_TRACKER": "ステータストラッカー",
       "ARIA_DAY_STATUS": "{n}日目のステータス",
       "DURATION_IN": "（{duration}後）",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "自動継続",
       "P_AUTOCONTINUE_1": "自動継続は、返信が文の途中で止まったときに最大3回まで続きを要求します。会話ごとに設定ドロワーで切り替えます。",
       "H_BACKGROUND_MODELS": "ログに表示されるバックグラウンドのモデル",
-      "P_BACKGROUND_MODELS_1": "利用ログに、自分が選んでいないモデルへの小さな呼び出しが表示されます。これは想定どおりです。短いバックグラウンド処理が、固定された無料モデルのプールを競合させて使います：",
-      "P_BACKGROUND_MODELS_2": "3つの処理が使います：新しい会話の命名（1回）、質問にウェブ検索が必要かの判定、古いやり取りのローリング要約への畳み込みです。",
-      "P_BACKGROUND_MODELS_3": "選択したモデルには一切触れず、残高も請求しません。3つは同時に走るため、遅い無料モデルが返信を遅らせることはありません。",
+      "P_BACKGROUND_MODELS_1": "チャットのタイトル用にモデルを指定すると、タイトル生成のリクエストも個別に利用履歴に記録されます。",
       "H_NEXT": "次のステップ",
       "P_NEXT_1": "キャラクターカードをインポートし、ペルソナを作り、次にプリセットを読んでプロンプトの組み立て方を確認してください。ロアブックとマクロがより深い仕組みを扱います。",
       "P_NEXT_2": "で全ドキュメントページを検索できます。",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "コンテキスト窓を超えて長い物語の一貫性を保つ。",
       "H_SUMMARY": "ローリング要約",
       "P_SUMMARY_1": "メモリを有効にすると、長いチャットの最も古い塊がローリング要約に畳み込まれ、プロンプトから外れます。物語が長くなってもトークン使用量は横ばいのままです。",
-      "P_SUMMARY_2": "要約は高速な無料モデルでバックグラウンド実行されるため、チャットを続けられます。現在の要約はシステムブロックとして同行します。",
       "H_RETRIEVAL": "セマンティック検索",
       "P_RETRIEVAL_1": "直近のチャットが埋め込みに変換され、古いメッセージやロアの候補と比較されます。最も近いものが背景として注入されるため、古い設定が必要なときに再び現れます。",
       "H_WEBSEARCH": "ウェブ検索",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "クイックスタート：5 分で最初のリクエスト",
-        "DESCRIPTION": "{appName} の API キーを作成し、curl、Python、Node.js で最初の OpenAI 互換リクエストを5分で送信。末尾が :free のモデルは無料です。",
+        "DESCRIPTION": "5分で動くAPI呼び出し。",
         "KEYWORDS": "クイックスタート、API キー、base URL、OpenAI 互換、最初のリクエスト、curl、Python、Node.js"
       },
       "TITLE": "クイックスタート",
       "SUBTITLE": "5分で動くAPI呼び出し。",
       "H_OVERVIEW": "{appName} の仕組み",
-      "P_OVERVIEW_1": "{appName} は OpenAI、Anthropic、Google、DeepSeek、Qwen など50以上のプロバイダーの200以上のモデルを、1つのOpenAI互換エンドポイントで提供します。文字列を1つ変えるだけでモデルを切り替えられます。多くは無料でカードも不要です。",
-      "P_OVERVIEW_2": "組み込みのチャットは登録なしで無料モデルを動かせます。会話はブラウザ内に残ります。",
+      "P_OVERVIEW_1": "Wanmo は共通の API でリクエストを受け取り、指定された名前のモデルに転送します。",
+      "P_OVERVIEW_2": "チャットにはログインが必要です。履歴はこのブラウザに保存されます。",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "任意の OpenAI 互換クライアントを、次の 2 つの値に向けてください：",
       "T_VARIABLE": "変数",
       "T_VALUE": "値",
-      "T_API_KEY_VALUE": "トークンページで作成するキー",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "ネイティブのプロトコルを使うツールには、/v1 を付けないドメインのみを渡します：Claude Code は ANTHROPIC_BASE_URL、Gemini CLI は GOOGLE_GEMINI_BASE_URL を使います。正確な値は各連携ガイドに記載があります。",
       "H_API_KEY": "API キーを作成する",
-      "P_API_KEY_1": "登録し、Tokens ページを開き、キーを作成します。表示は一度きりです。",
-      "P_API_KEY_2": "組み込みのチャットは無料モデルならキーなしで動きます。API リクエストには常にキーが必要です。",
+      "P_API_KEY_1": "ログインして API キー画面で既存のキーをコピーするか、新しく作成します。",
+      "P_API_KEY_2": "API の呼び出しにはキーが必要です。",
       "H_FIRST_REQUEST": "最初のリクエストを送信する",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY を自分のキーに置き換えてください（ログイン中なら下に入力済みです）：",
-      "P_FIRST_REQUEST_2": ":free で終わるモデルは無料です。それ以外のモデルは残高を使います。",
+      "P_FIRST_REQUEST_2": "カタログでテキストモデルを選び、料金を確認してください。",
       "H_SDKS": "公式 SDK を使う",
       "P_SDKS_1": "どの OpenAI SDK もそのまま使えます。ベースURLとキーを設定してください：",
       "H_LEGACY": "旧 API 互換（Chat Completions）",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "価格・割引・可用性の仕組みは次を参照：",
       "P_API_KEY_SCOPES": "有効期限、支出上限、モデル許可リスト、IP制限、プロバイダグループのピン留めは次で扱います：",
       "P_NEXT_ERRORS": "公開前にステータスコードとレート制限に目を通してください：",
-      "ALT_CREATE_KEY": "Tokens ページのキー作成ダイアログ"
+      "ALT_CREATE_KEY": "API キーを作成する"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "生成された画像",
     "RAW": "元の応答（長さ制限あり）",
     "OFFLINE": "モデルはオフラインです。テストできません。"
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "ログインして続ける",
+    "AMOUNT_RANGE": "{min} から {max} までの金額を {step} 刻みで入力してください。",
+    "RENEWAL": "サブスクリプションは自動更新されます。未使用分の繰り越しはありません。請求ページで管理できます。",
+    "INVITE": "友だちが招待しました",
+    "TRIAL": "お試し残高",
+    "EMPTY": "残高を使い切りました",
+    "LOW": "残高が少ないです",
+    "PENDING": "入金を確認中",
+    "DELAYED": "入金が遅れています。チャージ履歴を確認",
+    "PAID": "入金済み",
+    "REFER": "友だちを招待",
+    "SETUP": "次の内容を ~/.claude/settings.json に入れてください。既存ファイルは env だけマージ。",
+    "PREPARE": "キーを準備中",
+    "COST": "今回の利用額",
+    "MORE": "その他の金額",
+    "DEV": "開発者",
+    "TOKEN": "アカウント管理トークン",
+    "TOKEN_DESC": "アカウント管理専用です。APIキーに使わないでください。",
+    "CONNECT": "別のツールを接続",
+    "SIGNUP": "登録ボーナス",
+    "REWARD": "招待報酬",
+    "USAGE": "使用量",
+    "HOME": "ホーム",
+    "MONTH": "今月の利用額",
+    "RESEND": "{seconds}秒後に再送できます",
+    "BONUS": "あなたは{inviter}、友だちは{invitee}",
+    "RATE": "チャージ還元 {rate}",
+    "READY": "外部ツール接続済み",
+    "STEPS": "{count}/3 ステップ完了"
   }
 }

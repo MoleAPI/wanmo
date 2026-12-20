@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { StatusBanner } from "@/components/ui/status/status-banner";
-import { StatusBar } from "@/components/ui/status/status-bar";
+import { StatusBar, StatusTimePicker } from "@/components/ui/status/status-bar";
 import {
   StatusComponent,
   StatusComponentBody,
@@ -97,7 +97,7 @@ export function StatusPage() {
         </div>
 
         <div className="space-y-6">
-          <StatusBanner status={s.overallStatus} />
+          {s.overallStatus && <StatusBanner status={s.overallStatus} />}
           <SummaryCards />
 
           <div className="flex flex-wrap items-center gap-3">
@@ -112,7 +112,10 @@ export function StatusPage() {
               value={s.bucket}
               onValueChange={(v) => {
                 const option = BUCKET_OPTIONS.find((o) => o.value === v);
-                if (option) s.setBucket(option.value);
+                if (option && option.value !== s.bucket) {
+                  s.setDay("");
+                  s.setBucket(option.value);
+                }
               }}
             >
               <SelectTrigger
@@ -138,6 +141,11 @@ export function StatusPage() {
                 ))}
               </SelectContent>
             </Select>
+            <StatusTimePicker
+              data={s.timeline}
+              value={s.selectedDay}
+              onChange={s.setDay}
+            />
             <div className="flex flex-wrap items-center gap-1">
               {(
                 [
@@ -267,7 +275,10 @@ export function StatusPage() {
                         </StatusComponentHeaderRight>
                       </StatusComponentHeader>
                       <StatusComponentBody className="p-2.5">
-                        <StatusBar data={s.bars[item.component.name] ?? []} />
+                        <StatusBar
+                          selectedDay={s.selectedDay}
+                          data={s.bars[item.component.name] ?? []}
+                        />
                       </StatusComponentBody>
                     </StatusComponent>
                   </div>

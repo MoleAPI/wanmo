@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1866,12 +1866,12 @@
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
     "TITLE": "Pay as you go, or subscribe",
-    "SUBTITLE": "One balance for every model. Failed calls cost $0.",
+    "SUBTITLE": "Top up for occasional use. Compare subscriptions if you use AI every week.",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1962,7 +1962,7 @@
       "SUB_RULE": "{period, select, daily {Refills every day} weekly {Refills every week} monthly {Refills every month} other {Refills on a schedule}} · No rollover",
       "SUB_CTA": "Compare plans",
       "PAYG_PREVIEW_CTA": "See top-up tiers",
-      "SUB_INTRO": "Credit refills on a schedule during your subscription, for use with all supported models."
+      "SUB_INTRO": "Check how much of each refill you expect to use."
     },
     "BRIDGE": {
       "TITLE": "Use it often? Get more credit each month with a subscription.",
@@ -3247,7 +3247,7 @@
     "REFUND": "Refund Policy",
     "CONTACT_TITLE": "Contact",
     "CONTACT_SUBTITLE": "Questions or concerns?",
-    "DESCRIPTION": "Unified AI API platform providing access to hundreds of models from multiple providers through a single, intelligent endpoint.",
+    "DESCRIPTION": "Connect to multiple AI providers with one API key and track usage and costs in one account.",
     "COPYRIGHT": "© {year} {appName}. All rights reserved.",
     "LEGAL_TERMS": "Terms of Service",
     "LEGAL_PRIVACY": "Privacy Policy",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Skip to main content",
+    "FIRST_PAGE": "First page",
+    "LAST_PAGE": "Last page",
     "COPY_CODE": "Copy code",
     "OPEN_MENU": "Open menu",
     "SEARCH": "Search...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Continue with email",
+      "CHECK": "Check your email",
+      "HINT": "Open the link in this browser or enter the six-digit code below within 15 minutes.",
+      "CHANGE": "Change email",
+      "PASSWORD": "Password or other sign-in options",
+      "RETURN": "Return to the page where you requested the email and enter the six-digit code there.",
+      "INVALID": "Check the link or code and try again.",
+      "EXPIRED": "This attempt has expired. Request another email."
+    },
     "LOGIN": {
       "TITLE": "Welcome Back",
       "DESCRIPTION": "Sign in to your {appName} account",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "Request a new link"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "By signing in, you agree to our <terms>Terms of Service</terms>. See our <privacy>Privacy Policy</privacy>.",
       "REGISTER": "By creating an account, you accept our <terms>Terms of Service</terms>. You can find information on how we handle your data in our <privacy>Privacy Policy</privacy>.",
       "OAUTH": "If you create a new account with one of these services, you accept our <terms>Terms of Service</terms>. You can find information on how we handle your data in our <privacy>Privacy Policy</privacy>."
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "Please read the updated <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
       "ACCEPT": "Accept",
       "LOG_OUT": "Log out"
+    },
+    "WAITLIST": {
+      "JOIN": "Join waitlist",
+      "DONE": "You're on the list.",
+      "MODELS": "Models coming soon",
+      "PAYMENTS": "Payments coming soon"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "Settings",
     "GIFT_CARDS": "Gift Cards",
     "CONSENTS": "Consents"
+  },
+  "STARTER": {
+    "TOOL": "Choose a tool",
+    "TITLE": "Three steps to get started",
+    "TEST": "Send a test request",
+    "SPENT": "Today's spend",
+    "CREDIT": "Not enough credit. Top up to continue.",
+    "ROUTE": "No route available. Choose another model or retry.",
+    "IP": "Registration limit reached on this network. Try later or sign in.",
+    "LOGIN": "Sign in again to continue.",
+    "PAID": "Payment received. Check your balance.",
+    "CANCELLED": "Payment cancelled.",
+    "FAILED": "Payment failed.",
+    "FIRST": "Start a chat or connect a tool"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "Quota",
       "QUOTA_PLACEHOLDER": "Amount in USD (e.g. 10)",
       "QUOTA_PRESETS": "Presets",
-      "UNLIMITED_QUOTA": "Unlimited Quota",
+      "UNLIMITED_QUOTA": "No separate limit (uses account balance)",
       "UNLIMITED_QUOTA_DESC": "Token quota only limits the key itself. Actual usage is still bounded by your account balance.",
       "MODEL_LIMITS": "Model Restrictions",
       "MODEL_LIMITS_PLACEHOLDER": "Leave empty for all models",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "Quota Warning Threshold",
-      "QUOTA_THRESHOLD_DESC": "Get notified when your balance falls below this amount.",
+      "QUOTA_THRESHOLD_DESC": "Set to 0 to be notified only when a request is declined for insufficient balance.",
       "EMAIL_ADDRESS": "Notification Email",
       "EMAIL_PLACEHOLDER": "Enter notification email",
       "WEBHOOK_URL": "Webhook URL",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "We’ll create an account if you’re new.",
     "LOGIN_DRAFT": "Log in to send. Your draft is saved.",
     "SHORTCUTS": {
       "1": "Explain this error",
@@ -5913,6 +5948,7 @@
       "ONGOING": "Ongoing",
       "REPORT_RESOLVED": "Report resolved",
       "CLICK_AGAIN_TO_UNPIN": "Click again to unpin",
+      "PICK_TIME": "Select time",
       "ARIA_STATUS_TRACKER": "Status tracker",
       "ARIA_DAY_STATUS": "Day {n} status",
       "DURATION_IN": "(in {duration})",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "Auto-continue",
       "P_AUTOCONTINUE_1": "Auto-continue requests a continuation when a reply stops mid-sentence, up to three times. Toggle it per conversation in the settings drawer.",
       "H_BACKGROUND_MODELS": "Background models in your logs",
-      "P_BACKGROUND_MODELS_1": "Your usage logs show small calls to models you never picked. This is expected. Short background jobs race a fixed pool of free models:",
-      "P_BACKGROUND_MODELS_2": "Three jobs use them: naming a new conversation (once), deciding whether a question needs a web search, and folding older turns into the rolling summary.",
-      "P_BACKGROUND_MODELS_3": "They never touch your picked model and never bill your balance. All three run at once, so a slow free model cannot delay your reply.",
+      "P_BACKGROUND_MODELS_1": "If you select a model for chat titles, each title request appears separately in the usage log.",
       "H_NEXT": "Where to go next",
       "P_NEXT_1": "Import a character card, create a persona, then read Presets to see how the prompt is assembled. Lorebooks and Macros cover the deeper systems.",
       "P_NEXT_2": "opens search across all docs pages.",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "Keeping long stories coherent past the context window.",
       "H_SUMMARY": "Rolling summary",
       "P_SUMMARY_1": "With memory enabled, the oldest chunk of a long chat folds into a running summary and leaves the prompt. Token use stays flat as the story grows.",
-      "P_SUMMARY_2": "Summarization runs on fast free models in the background, so you keep chatting. The current summary rides along in a system block.",
       "H_RETRIEVAL": "Semantic retrieval",
       "P_RETRIEVAL_1": "Recent chat is embedded and compared against older messages and lore candidates. The closest matches are injected as background, so old details resurface when relevant.",
       "H_WEBSEARCH": "Web search",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Quickstart: your first request in 5 minutes",
-        "DESCRIPTION": "Create an {appName} API key and make your first OpenAI-compatible request with curl, Python or Node.js in five minutes. Models ending in :free cost nothing.",
+        "DESCRIPTION": "A working API call in five minutes.",
         "KEYWORDS": "quickstart, API key, base URL, OpenAI compatible, first request, curl, Python, Node.js"
       },
       "TITLE": "Quickstart",
       "SUBTITLE": "A working API call in five minutes.",
       "H_OVERVIEW": "How {appName} works",
-      "P_OVERVIEW_1": "{appName} serves 200+ models from OpenAI, Anthropic, Google, DeepSeek, Qwen and 50+ providers on one OpenAI-compatible endpoint. Switch models by changing one string. Many are free and need no card.",
-      "P_OVERVIEW_2": "The built-in chat runs free models without signup. Conversations stay in your browser.",
+      "P_OVERVIEW_1": "Wanmo routes requests to different models by name through one API endpoint.",
+      "P_OVERVIEW_2": "Sign in to chat. Conversations stay in this browser.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Point any OpenAI-compatible client at these two values:",
       "T_VARIABLE": "Variable",
       "T_VALUE": "Value",
-      "T_API_KEY_VALUE": "The key you create on the Tokens page",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Tools using a native protocol take the bare domain, without /v1: Claude Code uses ANTHROPIC_BASE_URL, Gemini CLI uses GOOGLE_GEMINI_BASE_URL. Each integration guide gives the exact value.",
       "H_API_KEY": "Create an API key",
-      "P_API_KEY_1": "Sign up, open the Tokens page, create a key. It is shown once.",
-      "P_API_KEY_2": "The built-in chat works without a key on free models. API requests always need one.",
+      "P_API_KEY_1": "Sign in and open API Keys to copy an existing key or create one.",
+      "P_API_KEY_2": "API requests require a key.",
       "H_FIRST_REQUEST": "Make your first request",
       "P_FIRST_REQUEST_1": "Replace YOUR_API_KEY with your key (filled in below if you are logged in):",
-      "P_FIRST_REQUEST_2": "Models ending in :free cost nothing. Any other model uses your balance.",
+      "P_FIRST_REQUEST_2": "Choose a text model from the catalog and check its price.",
       "H_SDKS": "Use the official SDKs",
       "P_SDKS_1": "Any OpenAI SDK works unchanged. Set the base URL and key:",
       "H_LEGACY": "Legacy Chat Completions",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "For how pricing, discounts and availability work, read",
       "P_API_KEY_SCOPES": "Expiry dates, spending limits, model allowlists, IP restrictions and provider group pinning are covered in",
       "P_NEXT_ERRORS": "Before you ship, skim the status codes and rate limits in",
-      "ALT_CREATE_KEY": "Create Key dialog on the Tokens page"
+      "ALT_CREATE_KEY": "Create an API key"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "Generated image",
     "RAW": "Raw response (limited)",
     "OFFLINE": "Model offline. Testing unavailable."
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "Log in to continue",
+    "AMOUNT_RANGE": "Enter {min} to {max} in increments of {step}.",
+    "RENEWAL": "Subscriptions renew automatically. Unused credit does not roll over. Manage your subscription in Billing.",
+    "INVITE": "A friend invited you",
+    "TRIAL": "Trial balance",
+    "EMPTY": "Balance used up",
+    "LOW": "Low balance",
+    "PENDING": "Confirming credit",
+    "DELAYED": "Credit is slow. Check top-up history",
+    "PAID": "Credited",
+    "REFER": "Invite friends",
+    "SETUP": "Put the following in ~/.claude/settings.json. If the file exists, merge only the env field.",
+    "PREPARE": "Preparing key",
+    "COST": "This charge",
+    "MORE": "More amounts",
+    "DEV": "Developer",
+    "TOKEN": "Account management token",
+    "TOKEN_DESC": "For account management only. Do not use as an API key.",
+    "CONNECT": "Connect another tool",
+    "SIGNUP": "Signup bonus",
+    "REWARD": "Invite reward",
+    "USAGE": "Usage",
+    "HOME": "Home",
+    "MONTH": "Spent this month",
+    "RESEND": "Resend in {seconds}s",
+    "BONUS": "You get {inviter}, your friend gets {invitee}",
+    "RATE": "Top-up commission {rate}",
+    "READY": "External tool connected",
+    "STEPS": "{count}/3 steps done"
   }
 }

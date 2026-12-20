@@ -11,7 +11,6 @@ import { useState } from "react";
 import { FailReasonDialog } from "../common/fail-reason-dialog";
 import {
   TaskAudioPreviewDialog,
-  TaskChannelCell,
   TaskDetailsCell,
   TaskDialogContext,
   TaskDurationCell,
@@ -43,9 +42,6 @@ export function TaskLogs() {
   const columns: ColumnDef<TableFeats, TaskRow>[] = [
     logColumn(t, "LOGS.TASK.SUBMIT_TIME", TaskTimeCell, {
       accessorKey: "submit_time",
-    }),
-    logColumn(t, "LOGS.TABLE.CHANNEL", TaskChannelCell, {
-      accessorKey: "channel_id",
     }),
     logColumn(t, "LOGS.TASK.TASK_ID", TaskIdCell, {
       accessorKey: "task_id",

@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 const MESSAGE_KEYS = {
   register: "AUTH.TERMS_NOTICE.REGISTER",
+  login: "AUTH.TERMS_NOTICE.LOGIN",
   oauth: "AUTH.TERMS_NOTICE.OAUTH",
 } as const;
 
@@ -22,12 +23,18 @@ export function TermsNotice(props: TermsNoticeProps) {
     <p className="text-muted-foreground text-center text-xs leading-relaxed">
       {t.rich(MESSAGE_KEYS[props.variant], {
         terms: (chunks) => (
-          <Link href="/terms" className="text-foreground hover:underline">
+          <Link
+            href="/terms"
+            className="text-foreground hover:text-primary underline underline-offset-2"
+          >
             {chunks}
           </Link>
         ),
         privacy: (chunks) => (
-          <Link href="/privacy" className="text-foreground hover:underline">
+          <Link
+            href="/privacy"
+            className="text-foreground hover:text-primary underline underline-offset-2"
+          >
             {chunks}
           </Link>
         ),

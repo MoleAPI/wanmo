@@ -256,7 +256,7 @@
       "Q3": "如何计费？",
       "A3": "可选套餐获得周期补充的额度，也可按量充值，余额永不过期。每次调用按模型公开单价按 Token 结算，失败请求不扣费。",
       "Q4": "套餐额度用完会怎样？",
-      "A4": "自动改用账户余额继续调用，会话不中断。建议保留少量余额或开启余额提醒。",
+      "A4": "如果选择优先使用套餐，且套餐允许扣余额，用完后会改扣账户余额。若只想用套餐，请在账单的计费偏好里选择“仅使用套餐”。额度不足时，请求可能会停止。",
       "Q5": "每个模型怎么定价？",
       "A5": "每个模型只有一个公开单价。背后由优先级与健康度在多个上游之间自动路由并故障切换，无需选择通道。如有需要，可在控制台为每把 Key 设置折扣率上限。",
       "Q6": "如何确认模型没有被偷换或静默降级？",
@@ -1505,7 +1505,7 @@
         "H_FREE": "DeepSeek API 免费吗？",
         "P_FREE": "DeepSeek 官方不免费：它的平台按 token 付费。免费使用来自那些用免费算力运行 DeepSeek 模型的网关。在 {appName} 上，所有以 <c>:free</c> 结尾的模型 ID 都不花钱，撰写本文时包括 <c>deepseek-v4.1-flash-1017:free</c>、<c>deepseek-v4-pro:free</c> 和 <c>deepseek-chat:free</c>。免费模型会随算力增减，所以请以<models>模型页面</models>上当前显示的免费模型为准。",
         "H_GET": "两分钟拿到密钥",
-        "P_GET": "<register>创建账号</register>，最快的方式是用 Google、Discord 或 GitHub 登录。打开 Tokens 页面，复制你的 API 密钥。设置就这么多：不用绑卡，不用充值。这把密钥适用于任何兼容 OpenAI 的库或客户端。",
+        "P_GET": "<register>创建账号</register>，最快的方式是用 Google、Discord 或 GitHub 登录。打开 密钥页，复制你的 API 密钥。设置就这么多：不用绑卡，不用充值。这把密钥适用于任何兼容 OpenAI 的库或客户端。",
         "H_CALL": "用它调用 DeepSeek",
         "P_CALL": "把 base URL 设为 <c>{apiUrl}/v1</c>，把密钥作为 Bearer token，再选一个免费的 DeepSeek 模型，例如在 <c>POST /v1/chat/completions</c> 上使用 <c>model: deepseek-v4.1-flash-1017:free</c>。流式输出和工具调用的用法与 OpenAI API 完全相同，所以现有代码只需改 base URL 和模型名称。",
         "H_LIMITS": "有哪些限制",
@@ -1517,7 +1517,7 @@
         "FAQ_1_Q": "DeepSeek API 免费吗？",
         "FAQ_1_A": "在 DeepSeek 官方平台上不免费，它按 token 计费。{appName} 通过所有以 :free 结尾的模型 ID 免费提供 DeepSeek 模型。",
         "FAQ_2_Q": "如何免费获取 DeepSeek API 密钥？",
-        "FAQ_2_A": "用 Google、Discord 或 GitHub 注册 {appName}，在 Tokens 页面复制密钥，配合 base URL {apiUrl}/v1 和一个免费 DeepSeek 模型使用即可。无需信用卡。",
+        "FAQ_2_A": "用 Google、Discord 或 GitHub 注册 {appName}，在 密钥页复制密钥，配合 base URL {apiUrl}/v1 和一个免费 DeepSeek 模型使用即可。无需信用卡。",
         "FAQ_3_Q": "免费 DeepSeek API 有什么限制？",
         "FAQ_3_A": "每个账号每个模型每分钟大约一次请求。请求过快会收到带 Retry-After 头的 HTTP 429；请等待，或换用另一个免费模型。"
       },
@@ -1530,7 +1530,7 @@
         "H_WHAT": "这个 AI API 有哪些免费内容",
         "P_WHAT": "所有以 <c>:free</c> 结尾的模型 ID 都不收费。目前包括 100 多个聊天模型、约 30 个图像模型、用于搜索和 RAG 的嵌入模型，以及语音模型。免费算力来自许多服务商，所以列表会变化；<models>模型页面</models>始终显示当前免费的模型。",
         "H_START": "免费 AI API 怎么用：两分钟上手",
-        "P_START": "用 Google、Discord 或 GitHub <register>创建账号</register>，在 Tokens 页面复制密钥，并把 base URL 设为 <c>{apiUrl}/v1</c>。任何 OpenAI SDK 或兼容客户端都无需改动：用 <c>gemini-3.8-flash:free</c> 这样的模型发送 <c>POST /v1/chat/completions</c> 即可。不需要信用卡。",
+        "P_START": "用 Google、Discord 或 GitHub <register>创建账号</register>，在 密钥页复制密钥，并把 base URL 设为 <c>{apiUrl}/v1</c>。任何 OpenAI SDK 或兼容客户端都无需改动：用 <c>gemini-3.8-flash:free</c> 这样的模型发送 <c>POST /v1/chat/completions</c> 即可。不需要信用卡。",
         "H_IMAGE": "免费 AI 图像生成 API",
         "P_IMAGE": "图像模型用同一个密钥调用 <c>POST /v1/images/generations</c>。<c>flux-2-dev:free</c> 是不错的起点，另外还有免费的动漫风格和写实照片风格模型。你也可以不写代码，直接在内置的<image>图像工作室</image>里试用。",
         "H_LIMITS": "免费 AI API 有什么限制？",
@@ -1866,12 +1866,12 @@
       "KEYWORDS": "AI API 价格，AI API 套餐，Claude Code 套餐，按 Token 付费，AI 模型价格，OpenAI 兼容价格，多模型 API 价格"
     },
     "TITLE": "按量付费，或订阅套餐",
-    "SUBTITLE": "一个余额通用所有模型，失败请求不扣费。",
+    "SUBTITLE": "偶尔用就充值，常用再比较订阅。",
     "FAQ": {
       "Q1": "{appName} 如何计费？",
       "A1": "可选择按月补充额度的订阅套餐，或购买永不过期的充值包。每次调用按模型页展示的公开单价按 Token 计费。",
       "Q2": "套餐额度用完会怎样？",
-      "A2": "自动改用账户余额继续调用，会话不中断。建议保留少量余额或开启余额提醒。",
+      "A2": "如果选择优先使用套餐，且套餐允许扣余额，用完后会改扣账户余额。若只想用套餐，请在账单的计费偏好里选择“仅使用套餐”。额度不足时，请求可能会停止。",
       "Q3": "未用完的套餐额度会结转吗？",
       "A3": "不会。套餐额度按周期补充，每次补充时未用部分作废；按量充值的余额则永不过期。",
       "Q4": "套餐卡片上的额度如何计算？",
@@ -1962,7 +1962,7 @@
       "SUB_RULE": "{period, select, daily {每天补充} weekly {每周补充} monthly {每月补充} other {按周期补充}} · 不结转",
       "SUB_CTA": "比较套餐",
       "PAYG_PREVIEW_CTA": "查看起充档位",
-      "SUB_INTRO": "订阅期内定期补充额度，适用于所有支持的模型。"
+      "SUB_INTRO": "先看每次补充的额度，再估算自己能用掉多少。"
     },
     "BRIDGE": {
       "TITLE": "经常使用？订阅可每月获得更多额度。",
@@ -3247,7 +3247,7 @@
     "REFUND": "退款政策",
     "CONTACT_TITLE": "联系我们",
     "CONTACT_SUBTITLE": "有疑问或建议？",
-    "DESCRIPTION": "统一的 AI API 平台，通过单一智能端点接入多家提供方的数百个模型。",
+    "DESCRIPTION": "用一把 API 密钥连接多家 AI 模型，在同一个账户查看用量和费用。",
     "COPYRIGHT": "© {year} {appName}。保留所有权利。",
     "LEGAL_TERMS": "服务条款",
     "LEGAL_PRIVACY": "隐私政策",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "跳到主要内容",
+    "FIRST_PAGE": "第一页",
+    "LAST_PAGE": "最后一页",
     "COPY_CODE": "复制代码",
     "OPEN_MENU": "打开菜单",
     "SEARCH": "搜索...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "用邮箱继续",
+      "CHECK": "查收邮件",
+      "HINT": "在此浏览器打开邮件链接，或在下方输入 6 位验证码。15 分钟内有效。",
+      "CHANGE": "换个邮箱",
+      "PASSWORD": "密码或其他方式登录",
+      "RETURN": "请回到刚才申请登录的页面，输入邮件里的 6 位验证码。",
+      "INVALID": "链接或验证码无效，请检查后重试。",
+      "EXPIRED": "本次验证已失效，请重新申请。"
+    },
     "LOGIN": {
       "TITLE": "欢迎回来",
       "DESCRIPTION": "登录您的 {appName} 账户",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "重新申请链接"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "登录即表示你同意<terms>服务条款</terms>。了解我们如何处理你的数据，请查看<privacy>隐私政策</privacy>。",
       "REGISTER": "创建账户即表示你接受我们的<terms>服务条款</terms>。关于我们如何处理你的数据，请参阅我们的<privacy>隐私政策</privacy>。",
       "OAUTH": "如果你通过以下任一服务创建新账户，即表示你接受我们的<terms>服务条款</terms>。关于我们如何处理你的数据，请参阅我们的<privacy>隐私政策</privacy>。"
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "请阅读更新后的<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
       "ACCEPT": "接受",
       "LOG_OUT": "退出登录"
+    },
+    "WAITLIST": {
+      "JOIN": "加入候补名单",
+      "DONE": "已加入候补名单。",
+      "MODELS": "模型即将上线",
+      "PAYMENTS": "支付即将开放"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "设置",
     "GIFT_CARDS": "礼品卡",
     "CONSENTS": "同意"
+  },
+  "STARTER": {
+    "TOOL": "选择工具",
+    "TITLE": "三步开始",
+    "TEST": "发一条测试请求",
+    "SPENT": "今日花费",
+    "CREDIT": "余额不足，请先充值。",
+    "ROUTE": "暂无可用线路，请换模型或重试。",
+    "IP": "同一 IP 的注册次数已达上限，请稍后再试或登录已有账号。",
+    "LOGIN": "请重新登录。",
+    "PAID": "支付成功，请查看到账余额。",
+    "CANCELLED": "已取消支付。",
+    "FAILED": "支付失败。",
+    "FIRST": "开始第一次对话或接入工具"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,8 +3834,8 @@
       "QUOTA": "额度",
       "QUOTA_PLACEHOLDER": "美元金额（如 10）",
       "QUOTA_PRESETS": "预设",
-      "UNLIMITED_QUOTA": "无限额度",
-      "UNLIMITED_QUOTA_DESC": "令牌额度仅限制密钥本身。实际用量仍受您账户余额约束。",
+      "UNLIMITED_QUOTA": "不单独限额（用账户余额）",
+      "UNLIMITED_QUOTA_DESC": "关闭后可单独设置这把密钥的消费上限。",
       "MODEL_LIMITS": "模型限制",
       "MODEL_LIMITS_PLACEHOLDER": "留空表示全部模型",
       "MODEL_LIMITS_DESC": "此密钥只能调用你在这里选择的模型，其他模型都会被拒绝。它不会改变模型的回答方式或允许的内容。如需使用全部模型，请保持关闭。",
@@ -4332,10 +4366,10 @@
       "RENEWS_ON": "将于 {date} 续订"
     },
     "PREFERENCE": {
-      "WALLET_FIRST": "优先钱包",
-      "WALLET_ONLY": "仅使用钱包",
-      "SUBSCRIPTION_FIRST": "优先订阅",
-      "SUBSCRIPTION_ONLY": "仅使用订阅"
+      "WALLET_FIRST": "优先使用余额",
+      "WALLET_ONLY": "仅使用余额",
+      "SUBSCRIPTION_FIRST": "优先使用套餐",
+      "SUBSCRIPTION_ONLY": "仅使用套餐"
     },
     "TOPUP": {
       "ACTUAL_PAYMENT": "实付金额",
@@ -4478,7 +4512,7 @@
       "SEND_CODE": "发送验证码",
       "CODE_SENT": "验证码已发送，{seconds} 秒后重试",
       "CODE_PLACEHOLDER": "请输入验证码",
-      "OAUTH_BINDINGS": "OAuth 绑定",
+      "OAUTH_BINDINGS": "第三方登录",
       "GITHUB": "GitHub",
       "DISCORD": "Discord",
       "GOOGLE": "Google",
@@ -4575,7 +4609,7 @@
     },
     "NOTIFICATIONS": {
       "TITLE": "通知设置",
-      "QUOTA_WARNING_ENABLED": "配额预警通知",
+      "QUOTA_WARNING_ENABLED": "余额提醒",
       "QUOTA_WARNING_ENABLED_DESC": "默认关闭。开启后，余额不足时将收到提醒。",
       "METHOD": "通知方式",
       "METHOD_EMAIL": "邮箱",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "额度告警阈值",
-      "QUOTA_THRESHOLD_DESC": "当您的余额低于此金额时接收通知。",
+      "QUOTA_THRESHOLD_DESC": "填 0 只在余额不足、请求被拒时提醒。",
       "EMAIL_ADDRESS": "通知邮箱",
       "EMAIL_PLACEHOLDER": "请输入通知邮箱",
       "WEBHOOK_URL": "Webhook URL",
@@ -5217,6 +5251,7 @@
       "MCP": "支持 MCP 的客户端可读取",
       "ERROR": "Key 已创建但读取失败，请前往 API Key 页面复制。"
     },
+    "NEW_EMAIL_ACCOUNT": "首次使用此邮箱将自动创建账号。",
     "LOGIN_DRAFT": "登录后即可发送，草稿已保留",
     "SHORTCUTS": {
       "1": "解释这段报错",
@@ -5913,6 +5948,7 @@
       "ONGOING": "进行中",
       "REPORT_RESOLVED": "报告已关闭",
       "CLICK_AGAIN_TO_UNPIN": "再次点击取消固定",
+      "PICK_TIME": "选择时间查看状态",
       "ARIA_STATUS_TRACKER": "状态追踪器",
       "ARIA_DAY_STATUS": "第 {n} 天状态",
       "DURATION_IN": "（{duration}后）",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "自动续写",
       "P_AUTOCONTINUE_1": "自动续写会在回复中途停下时请求续写，最多三次。可在设置抽屉中按对话开关。",
       "H_BACKGROUND_MODELS": "日志中的后台模型",
-      "P_BACKGROUND_MODELS_1": "你的用量日志里出现了你从未选择的模型的小额调用。这是正常的。短小的后台任务会并发使用一组固定的免费模型：",
-      "P_BACKGROUND_MODELS_2": "有三个任务会用到它们：给新对话命名（一次）、判断某个问题是否需要联网搜索，以及把较早的对话折叠进滚动摘要。",
-      "P_BACKGROUND_MODELS_3": "它们从不使用你选择的模型，也不会扣你的余额。三者同时运行，因此某个慢的免费模型不会拖慢你的回复。",
+      "P_BACKGROUND_MODELS_1": "如果为对话标题指定了模型，生成标题的请求也会单独记入用量日志。",
       "H_NEXT": "接下来去哪",
       "P_NEXT_1": "先导入一张角色卡，创建一个人设，然后阅读预设，了解提示词是如何拼装的。世界书和宏介绍了更深层的机制。",
       "P_NEXT_2": "可在所有文档页面中搜索。",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "让长篇故事在上下文窗口之外仍保持连贯。",
       "H_SUMMARY": "滚动摘要",
       "P_SUMMARY_1": "启用记忆后，长对话中最早的一段会折叠进滚动摘要并退出提示词。故事变长，token 用量仍保持平稳。",
-      "P_SUMMARY_2": "摘要在后台由快速的免费模型生成，你可以继续聊天。当前摘要会随系统块一起发送。",
       "H_RETRIEVAL": "语义检索",
       "P_RETRIEVAL_1": "近期对话会被向量化，并与较早的消息和候选世界书内容比对。最接近的内容会作为背景注入，因此旧细节会在相关时重新浮现。",
       "H_WEBSEARCH": "网络搜索",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "快速入门：5 分钟内完成你的第一个请求",
-        "DESCRIPTION": "创建 {appName} API 密钥，五分钟内用 curl、Python 或 Node.js 发出你的第一个 OpenAI 兼容请求。以 :free 结尾的模型完全免费。",
+        "DESCRIPTION": "五分钟内跑通一次 API 调用。",
         "KEYWORDS": "快速入门，API 密钥，base URL，兼容 OpenAI，第一个请求，curl，Python，Node.js"
       },
       "TITLE": "快速入门",
       "SUBTITLE": "五分钟内跑通一次 API 调用。",
       "H_OVERVIEW": "{appName} 的工作方式",
-      "P_OVERVIEW_1": "{appName} 在一个 OpenAI 兼容端点上提供来自 OpenAI、Anthropic、Google、DeepSeek、Qwen 等 50 多家提供商的 200 多个模型。改一个字符串就能切换模型。其中很多是免费的，也不需要绑卡。",
-      "P_OVERVIEW_2": "内置聊天无需注册即可使用免费模型。对话保存在你的浏览器中。",
+      "P_OVERVIEW_1": "Wanmo 用一个 API 地址接入多个模型，按请求中的模型名转发。",
+      "P_OVERVIEW_2": "登录后可使用对话，记录保存在当前浏览器中。",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "将任何兼容 OpenAI 的客户端指向这两个值：",
       "T_VARIABLE": "变量",
       "T_VALUE": "值",
-      "T_API_KEY_VALUE": "你在令牌页面创建的密钥",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "使用原生协议的工具只填不带 /v1 的裸域名：Claude Code 用 ANTHROPIC_BASE_URL，Gemini CLI 用 GOOGLE_GEMINI_BASE_URL。每篇接入指南都给出了确切的值。",
       "H_API_KEY": "创建 API 密钥",
-      "P_API_KEY_1": "注册后打开 Tokens 页面创建密钥。它只显示一次。",
-      "P_API_KEY_2": "内置聊天在免费模型上无需密钥即可使用。API 请求则始终需要密钥。",
+      "P_API_KEY_1": "登录后，在密钥页复制已有密钥或新建一把。",
+      "P_API_KEY_2": "调用 API 需要密钥。",
       "H_FIRST_REQUEST": "发出你的第一个请求",
       "P_FIRST_REQUEST_1": "把 YOUR_API_KEY 替换成你的密钥（已登录时下面会自动填好）：",
-      "P_FIRST_REQUEST_2": "以 :free 结尾的模型不收费。其他模型会消耗你的余额。",
+      "P_FIRST_REQUEST_2": "在模型目录选择文本模型，查看当前价格。",
       "H_SDKS": "使用官方 SDK",
       "P_SDKS_1": "任何 OpenAI SDK 都可以直接使用。只需设置基础 URL 和密钥：",
       "H_LEGACY": "旧版兼容（Chat Completions）",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "价格、折扣和可用性的工作原理请阅读：",
       "P_API_KEY_SCOPES": "过期时间、消费上限、模型白名单、IP 限制和提供方分组固定见：",
       "P_NEXT_ERRORS": "上线前请浏览状态码和速率限制：",
-      "ALT_CREATE_KEY": "Tokens 页面上的创建密钥对话框"
+      "ALT_CREATE_KEY": "创建 API 密钥"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -7252,7 +7285,7 @@
       "R_400_MEANING": "无效请求：参数有误，或提示词被审核拦截。",
       "R_400_ACTION": "请修正请求。原样重试仍会失败。",
       "R_401_MEANING": "密钥缺失、无效、已过期或已停用。",
-      "R_401_ACTION": "请检查 Authorization 请求头和 Tokens 页面。",
+      "R_401_ACTION": "请检查 Authorization 请求头和 密钥页。",
       "R_402_MEANING": "此密钥自身的支出上限已用尽。",
       "R_402_ACTION": "提高该密钥的上限，或创建一个新密钥。",
       "R_403_MEANING": "余额为零、该密钥不允许使用此模型，或 IP 不在白名单中。",
@@ -7309,7 +7342,7 @@
       "P_EARN_3": "奖励余额闲置 12 个月后会过期。购买的余额永不过期。",
       "P_EARN_EXPIRY": "每笔奖励都有各自的 12 个月有效期，从你获得它的那天起算。消费时总是先扣除最早的奖励，因此只有在满 12 个月时仍未用掉的那部分奖励会过期。购买的余额永不过期。",
       "H_KEYS": "API 密钥",
-      "P_KEYS_1": "密钥在 Tokens 页面管理。每个密钥都有各自的名称、有效期、消费上限、模型白名单和 IP 白名单。",
+      "P_KEYS_1": "密钥在 密钥页管理。每个密钥都有各自的名称、有效期、消费上限、模型白名单和 IP 白名单。",
       "P_KEYS_2": "达到消费上限的密钥会返回 402。你的余额和其他密钥不受影响。",
       "H_CHARGES": "会收取哪些费用",
       "P_CHARGES_1": "每个付费请求都会按该模型的费率扣除输入加输出的 token，或按次扣除固定价格。",
@@ -8940,5 +8973,36 @@
     "IMAGE": "生成的图片",
     "RAW": "原始响应（已限制长度）",
     "OFFLINE": "模型已离线，暂时无法测试。"
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "登录后继续",
+    "AMOUNT_RANGE": "请输入 {min} 至 {max} 的金额，最小增量为 {step}。",
+    "RENEWAL": "订阅会自动续费，未用额度不结转。请在账单页管理订阅。",
+    "INVITE": "好友邀请你加入",
+    "TRIAL": "试用余额",
+    "EMPTY": "余额已用完",
+    "LOW": "余额偏低",
+    "PENDING": "正在入账",
+    "DELAYED": "入账较慢，请查看充值记录",
+    "PAID": "已到账",
+    "REFER": "邀请好友",
+    "SETUP": "写入 ~/.claude/settings.json。已有文件只合并 env 字段，保留其他设置。",
+    "PREPARE": "正在准备密钥",
+    "COST": "本次花费",
+    "MORE": "更多金额",
+    "DEV": "开发者",
+    "TOKEN": "账户管理令牌",
+    "TOKEN_DESC": "仅用于管理账户，不能当作 API 密钥。",
+    "CONNECT": "接入其他工具",
+    "SIGNUP": "注册赠送",
+    "REWARD": "邀请奖励",
+    "USAGE": "用量",
+    "HOME": "首页",
+    "MONTH": "本月花费",
+    "RESEND": "{seconds} 秒后可重发",
+    "BONUS": "你得 {inviter}，好友得 {invitee}",
+    "RATE": "充值返佣 {rate}",
+    "READY": "已接入外部工具",
+    "STEPS": "已完成 {count}/3 步"
   }
 }

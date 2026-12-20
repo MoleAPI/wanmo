@@ -447,6 +447,7 @@ function AssetRowItem(props: {
   onPick: () => void;
   onRemove: () => void;
 }) {
+  const t = useTranslations();
   const existingSrc = useMediaSrc(props.existingMediaId);
   const preview = props.row.dataUrl ?? existingSrc;
   return (
@@ -457,6 +458,7 @@ function AssetRowItem(props: {
           <img src={preview} alt="" className="h-full w-full object-cover" />
         ) : (
           <button
+            aria-label={t("IMAGE.UPLOAD_IMAGE")}
             type="button"
             onClick={props.onPick}
             className="text-muted-foreground flex h-full w-full items-center justify-center"
@@ -468,13 +470,21 @@ function AssetRowItem(props: {
       <Input
         value={props.row.name}
         onChange={(e) => props.onRename(e.target.value)}
+        aria-label={props.namePlaceholder}
         placeholder={props.namePlaceholder}
         className="h-9 flex-1"
       />
-      <Button type="button" variant="ghost" size="icon" onClick={props.onPick}>
+      <Button
+        aria-label={t("IMAGE.UPLOAD_IMAGE")}
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={props.onPick}
+      >
         <Icon name="upload" className="size-3.5" />
       </Button>
       <Button
+        aria-label={t("COMMON.DELETE")}
         type="button"
         variant="ghost"
         size="icon"

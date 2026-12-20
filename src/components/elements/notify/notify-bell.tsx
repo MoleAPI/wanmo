@@ -141,13 +141,13 @@ export function NotifyBell() {
           <button
             type="button"
             aria-label={t("NOTIFY.BELL_LABEL")}
-            className="text-muted-foreground hover:text-foreground relative transition-colors"
+            className="text-muted-foreground hover:text-foreground relative grid size-9 shrink-0 place-items-center transition-colors"
           />
         }
       >
         <Icon name="bell" className="h-5 w-5" />
         {unread > 0 && (
-          <span className="bg-primary text-primary-foreground absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold">
+          <span className="bg-primary text-primary-foreground absolute top-0 right-0 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

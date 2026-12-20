@@ -123,6 +123,8 @@ export function isConsumeLike(type: number): boolean {
 }
 
 export interface ParsedOther {
+  error_code?: string;
+  status_code?: number;
   group?: string;
   cache_tokens?: number;
   cache_creation_tokens?: number;
@@ -298,14 +300,15 @@ export function buildLogQueryFilters(
     page_size: pagination.pageSize,
     ...(filterValues.log_type != null ? { type: filterValues.log_type } : {}),
     ...(startDate ? { start_timestamp: dayjs(startDate).unix() } : {}),
-    ...(endDate ? { end_timestamp: dayjs(endDate).unix() } : {}),
+    ...(endDate
+      ? { end_timestamp: dayjs(endDate).endOf("minute").unix() }
+      : {}),
     ...(filterValues.token_name ? { token_name: filterValues.token_name } : {}),
     ...(filterValues.model_name ? { model_name: filterValues.model_name } : {}),
     ...(filterValues.request_id ? { request_id: filterValues.request_id } : {}),
     ...(filterValues.upstream_request_id
       ? { upstream_request_id: filterValues.upstream_request_id }
       : {}),
-    ...(filterValues.group ? { group: filterValues.group } : {}),
     ...(filterValues.subscription_plan
       ? { subscription_plan: filterValues.subscription_plan }
       : {}),
@@ -314,7 +317,9 @@ export function buildLogQueryFilters(
   const statFilters: GetLogsStatParams = {
     ...(filterValues.log_type != null ? { type: filterValues.log_type } : {}),
     ...(startDate ? { start_timestamp: dayjs(startDate).unix() } : {}),
-    ...(endDate ? { end_timestamp: dayjs(endDate).unix() } : {}),
+    ...(endDate
+      ? { end_timestamp: dayjs(endDate).endOf("minute").unix() }
+      : {}),
     ...(filterValues.token_name ? { token_name: filterValues.token_name } : {}),
     ...(filterValues.model_name ? { model_name: filterValues.model_name } : {}),
   };

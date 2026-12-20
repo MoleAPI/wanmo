@@ -12,10 +12,6 @@ import { statNumberClass } from "./stats-size";
  * dot, then Requests and Tokens / min side by side, split by 1px rules (the
  * `gap-px` over a border-coloured fill). Nothing else in the box.
  *
- * Always rendered, a cold or test catalog included: a count of 0 shows as 0,
- * it never hides the card. The receipt printer (call-receipt-printer.tsx)
- * docks under its bottom edge.
- *
  * Spec v2.5 item 1: compact padding so the card and the printer under it
  * sit level with the H1 (the hero grid is `lg:items-start`), and every number
  * steps its type size down by formatted length (stats-size.ts), so a
@@ -27,10 +23,14 @@ import { statNumberClass } from "./stats-size";
  * the server runtime and the browser agree, on the digits and on the size
  * step they pick.
  */
+const MIN_REQUESTS = 1_000;
+
 export function StatsPanel() {
   const t = useTranslations();
   const locale = useLocale();
   const liveStats = useLiveStats();
+  if (!(liveStats.requests >= MIN_REQUESTS && liveStats.tokens > 0))
+    return null;
   const format = (n: number) =>
     (Number.isFinite(n) && n > 0 ? Math.round(n) : 0).toLocaleString(locale);
   const tokens = format(liveStats.tokens);

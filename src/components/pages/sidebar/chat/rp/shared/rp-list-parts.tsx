@@ -405,7 +405,12 @@ export function RpListDialog(props: {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {props.onBack && (
-              <Button variant="ghost" size="icon-sm" onClick={props.onBack}>
+              <Button
+                aria-label={t("SETTINGS.BACK")}
+                variant="ghost"
+                size="icon-sm"
+                onClick={props.onBack}
+              >
                 <Icon name="arrow-left" className="size-4" />
               </Button>
             )}

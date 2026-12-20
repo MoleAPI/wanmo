@@ -23,6 +23,7 @@ import {
   type BadgeType,
   type Theme,
 } from "@/lib/validation/badge";
+import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useState } from "react";
@@ -39,20 +40,19 @@ type BadgeGeneratorProps = {
 export function BadgeGenerator(props: BadgeGeneratorProps) {
   const t = useTranslations();
   const themes = useTheme();
+  const resolvedTheme = useHydrated() ? themes.resolvedTheme : undefined;
   const [type, setType] = useState<BadgeType>(props.defaultType ?? "referral");
   const [size, setSize] = useState<BadgeSize>("md");
   const [theme, setTheme] = useState<Theme>(
-    themes.resolvedTheme === "light" ? "light" : "dark",
+    resolvedTheme === "light" ? "light" : "dark",
   );
-  const [prevResolvedTheme, setPrevResolvedTheme] = useState(
-    themes.resolvedTheme,
-  );
+  const [prevResolvedTheme, setPrevResolvedTheme] = useState(resolvedTheme);
   if (
-    prevResolvedTheme !== themes.resolvedTheme &&
-    (themes.resolvedTheme === "light" || themes.resolvedTheme === "dark")
+    prevResolvedTheme !== resolvedTheme &&
+    (resolvedTheme === "light" || resolvedTheme === "dark")
   ) {
-    setPrevResolvedTheme(themes.resolvedTheme);
-    setTheme(themes.resolvedTheme);
+    setPrevResolvedTheme(resolvedTheme);
+    setTheme(resolvedTheme);
   }
   const [format, setFormat] = useState<BadgeFormat>("svg");
   const [locale, setLocale] = useState<(typeof LOCALES)[number]>(LOCALES[0]);
@@ -218,7 +218,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
           />
           <CopyButton
             text={badgeAbsoluteUrl}
-            className="text-muted-foreground hover:text-foreground absolute top-2 right-2 transition-colors"
+            className="text-muted-foreground hover:text-foreground absolute top-1 right-1 grid size-8 place-items-center transition-colors"
           />
         </div>
       </div>
@@ -251,7 +251,7 @@ export function BadgeGenerator(props: BadgeGeneratorProps) {
                 <CopyButton
                   text={ef.code}
                   toastMessage={t("AFFILIATE.BADGE_GENERATOR.COPIED")}
-                  className="text-muted-foreground hover:text-foreground absolute top-2 right-2 transition-colors"
+                  className="text-muted-foreground hover:text-foreground absolute top-1 right-1 grid size-8 place-items-center transition-colors"
                 />
               </div>
             </TabsContent>

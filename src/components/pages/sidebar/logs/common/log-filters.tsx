@@ -43,7 +43,7 @@ function SearchFilterInput(props: {
         type={props.type}
         onChange={(e) => props.onChange(e.target.value || undefined)}
         placeholder={props.placeholder}
-        className={`h-8 pl-7 font-mono text-xs ${props.className ?? "w-40"}`}
+        className={`h-8 pl-7 font-mono text-base md:text-xs ${props.className ?? "w-40"}`}
         aria-label={props.placeholder}
       />
     </div>
@@ -57,8 +57,6 @@ export function LogFilters(props: {
 }) {
   const t = useTranslations();
   const [filtersExpanded, setFiltersExpanded] = useState(false);
-  // Never persist this: masked is the safe state.
-  const [sensitiveVisible, setSensitiveVisible] = useState(false);
 
   const startOfDay = formatDateForInput(dayjs().startOf("day"));
   const endOfDay = formatDateForInput(dayjs().endOf("day"));
@@ -69,7 +67,6 @@ export function LogFilters(props: {
   const modelName = props.filters.model_name ?? "";
   const requestId = props.filters.request_id ?? "";
   const upstreamRequestId = props.filters.upstream_request_id ?? "";
-  const group = props.filters.group ?? "";
   const subscriptionPlan = props.filters.subscription_plan ?? "";
 
   const dateChanged =
@@ -83,7 +80,6 @@ export function LogFilters(props: {
     (modelName ? 1 : 0) +
     (requestId ? 1 : 0) +
     (upstreamRequestId ? 1 : 0) +
-    (group ? 1 : 0) +
     (subscriptionPlan ? 1 : 0);
   const hasActiveFilters = activeFilterCount > 0;
 
@@ -101,6 +97,7 @@ export function LogFilters(props: {
     <div className="flex w-full flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         <DateTimeRangePicker
+          className="max-sm:min-h-11"
           value={{
             from: dayjs(startDate).toDate(),
             to: dayjs(endDate).toDate(),
@@ -125,7 +122,11 @@ export function LogFilters(props: {
             );
           }}
         >
-          <SelectTrigger size="sm" className="w-32">
+          <SelectTrigger
+            aria-label={t("LOGS.FILTERS")}
+            size="sm"
+            className="w-32"
+          >
             <SelectValue>
               {logTypeOptions.find(
                 (o) => o.value === (logType != null ? String(logType) : "all"),
@@ -163,16 +164,10 @@ export function LogFilters(props: {
           onChange={(v) => props.onFilterChange("model_name", v)}
           placeholder={t("LOGS.FILTER.MODEL")}
         />
-        <SearchFilterInput
-          value={group}
-          onChange={(v) => props.onFilterChange("group", v)}
-          placeholder={t("LOGS.FILTER.GROUP")}
-          className="w-32"
-          type={sensitiveVisible ? "text" : "password"}
-        />
         <Button
           variant="outline"
           size="sm"
+          aria-expanded={filtersExpanded}
           onClick={() => setFiltersExpanded(!filtersExpanded)}
         >
           <Icon
@@ -181,19 +176,6 @@ export function LogFilters(props: {
             className="h-3.5 w-3.5"
           />
           {t("LOGS.FILTERS")}
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          onClick={() => setSensitiveVisible(!sensitiveVisible)}
-          aria-label={t(
-            sensitiveVisible ? "LOGS.HIDE_SENSITIVE" : "LOGS.SHOW_SENSITIVE",
-          )}
-        >
-          <Icon
-            name={sensitiveVisible ? "eye" : "eye-off"}
-            className="h-3.5 w-3.5"
-          />
         </Button>
       </div>
       {hasActiveFilters && (
@@ -230,9 +212,9 @@ export function LogFilters(props: {
             modelName ||
             requestId ||
             upstreamRequestId ||
-            group ||
             subscriptionPlan) && (
             <Button
+              aria-label={t("DASHBOARD.TOOLBAR.CLEAR_FILTERS")}
               variant="ghost"
               size="icon-xs"
               onClick={() => {
@@ -240,7 +222,6 @@ export function LogFilters(props: {
                 props.onFilterChange("model_name", undefined);
                 props.onFilterChange("request_id", undefined);
                 props.onFilterChange("upstream_request_id", undefined);
-                props.onFilterChange("group", undefined);
                 props.onFilterChange("subscription_plan", undefined);
               }}
             >

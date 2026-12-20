@@ -1,3 +1,5 @@
+import { stripThinkForDisplay } from "./think-tags";
+
 // Formatting only, and deliberately attribute free. Model output, imported
 // character cards and other people's messages in a room all reach the renderer,
 // so this list is the whole defence: nothing here can load, link out or run.
@@ -48,6 +50,15 @@ const COMMENT_OPEN_RE = /<!--/;
 const COMMENT_PARTIAL_RE = /<(?:!(?:-(?:-)?)?)?$/;
 
 export type HiddenBlocks = { text: string; blocks: string[] };
+
+export function messageDisplayBlocks(
+  text: string,
+  fromUser: boolean,
+): HiddenBlocks {
+  return fromUser
+    ? { text, blocks: [] }
+    : splitHiddenBlocks(stripThinkForDisplay(text));
+}
 
 // Same shape as stripThinkForDisplay: closed blocks come out, an unclosed one
 // truncates the rest, and the content resurfaces in its own panel.

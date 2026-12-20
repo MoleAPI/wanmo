@@ -5,26 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Progress } from "@/components/ui/progress";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
   useBillingPlansQuery,
   useBillingPortalMutation,
   useSubscriptionSelfQuery,
   useTopUpInfoQuery,
-  useUpdateBillingPreferenceMutation,
 } from "@/hooks/billing/billing-hook";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import {
-  BILLING_PREFERENCE_OPTIONS,
   RESET_PERIOD_LABEL_KEYS,
   RESET_TRANSLATION_KEYS,
 } from "@/lib/api/subscription";
 import { quotaToDollars } from "@/lib/config/constants";
+import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { dayjs } from "@/lib/utils/format/date";
 import { useTranslations } from "next-intl";
 
@@ -32,17 +24,16 @@ const EXPIRED_RETENTION_DAYS = 30;
 
 export function SubscriptionSection() {
   const t = useTranslations();
+  const free = usePricingCountsQuery().data?.free ?? 0;
   const plansQuery = useBillingPlansQuery();
   const selfQuery = useSubscriptionSelfQuery();
   const topUpInfoQuery = useTopUpInfoQuery();
-  const preferenceMutation = useUpdateBillingPreferenceMutation();
   const portalMutation = useBillingPortalMutation();
   const billing = useBillingActions();
 
   const plans = plansQuery.data ?? [];
   const selfData = selfQuery.data;
 
-  const billingPreference = selfData?.billing_preference ?? "wallet_first";
   const activeSubscriptions = (selfData?.subscriptions ?? []).filter(
     (s) => s.subscription && s.subscription.status === "active",
   );
@@ -56,12 +47,6 @@ export function SubscriptionSection() {
     },
   );
   const primarySubscription = activeSubscriptions[0]?.subscription;
-
-  function handlePreferenceChange(value: string | null) {
-    if (value) {
-      preferenceMutation.mutate({ body: { billing_preference: value } });
-    }
-  }
 
   function getPlanTitle(planId: number): string {
     const plan = plans.find((p) => p.plan.id === planId);
@@ -89,38 +74,14 @@ export function SubscriptionSection() {
               </Badge>
             )}
           </div>
-          {primarySubscription && (
-            <span className="text-muted-foreground mt-1 block font-mono text-xs">
-              {t("BILLING.SUBSCRIPTION.RENEWS_ON", {
-                date: dayjs
-                  .unix(primarySubscription.end_time)
-                  .format("MMM D, YYYY"),
-              })}
+          {primarySubscription && primarySubscription.end_time > 0 && (
+            <span className="text-muted-foreground mt-1 block text-sm">
+              {t("BILLING.SUBSCRIPTION.VALIDITY")} ·{" "}
+              {dayjs.unix(primarySubscription.end_time).format("YYYY-MM-DD")}
             </span>
           )}
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <Select
-            value={billingPreference}
-            onValueChange={handlePreferenceChange}
-          >
-            <SelectTrigger className="w-full sm:w-48">
-              <SelectValue>
-                {t(
-                  BILLING_PREFERENCE_OPTIONS.find(
-                    (o) => o.value === billingPreference,
-                  )?.key ?? BILLING_PREFERENCE_OPTIONS[0].key,
-                )}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              {BILLING_PREFERENCE_OPTIONS.map((opt) => (
-                <SelectItem key={opt.value} value={opt.value}>
-                  {t(opt.key)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
           <Button
             variant="outline"
             size="sm"
@@ -133,6 +94,7 @@ export function SubscriptionSection() {
           <Button
             variant="ghost"
             size="icon"
+            aria-label={t("CHAT.ACTION.REFRESH")}
             onClick={() => {
               selfQuery.refetch();
               plansQuery.refetch();
@@ -217,11 +179,11 @@ export function SubscriptionSection() {
       )}
 
       {plans.length > 0 && (
-        <div className="space-y-3">
+        <div className="@container space-y-3">
           <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
             {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
           </span>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-3">
             {plans.map((plan, i) => {
               const recommended = i === Math.floor((plans.length - 1) / 2);
               const multiplier =
@@ -238,22 +200,21 @@ export function SubscriptionSection() {
               return (
                 <div
                   key={plan.plan.id}
-                  className={`border-border hover:border-primary/50 relative flex flex-col border p-6 transition-colors ${
+                  className={`border-border hover:border-primary/50 flex min-w-0 flex-col border p-5 transition-colors ${
                     recommended ? "border-primary/50 bg-primary/2" : ""
                   }`}
                 >
-                  {recommended && (
-                    <div className="absolute top-3 right-3">
-                      <Badge className="bg-primary/10 text-primary gap-1">
+                  <div className="flex min-w-0 items-center justify-between gap-2">
+                    <h3 className="text-foreground truncate text-sm font-bold">
+                      {plan.plan.title}
+                    </h3>
+                    {recommended && (
+                      <Badge className="bg-primary/10 text-primary shrink-0 gap-1">
                         <Icon name="sparkles" className="h-3 w-3" />
                         {t("BILLING.SUBSCRIPTION.RECOMMENDED")}
                       </Badge>
-                    </div>
-                  )}
-
-                  <h3 className="text-foreground text-sm font-bold">
-                    {plan.plan.title}
-                  </h3>
+                    )}
+                  </div>
 
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-muted-foreground text-sm">$</span>
@@ -300,7 +261,7 @@ export function SubscriptionSection() {
                     {/* Read from the plan rather than the card's position: the
                         pricing page derives it from a tier index, which silently
                         mislabels every plan once one is added or reordered. */}
-                    {plan.plan.free_rate_limit_window_pct > 0 && (
+                    {free > 0 && plan.plan.free_rate_limit_window_pct > 0 && (
                       <div className="flex items-center gap-2">
                         <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
                         {plan.plan.free_rate_limit_window_pct >= 100

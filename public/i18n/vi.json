@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Chuyển đến nội dung chính",
+    "FIRST_PAGE": "Trang đầu",
+    "LAST_PAGE": "Trang cuối",
     "COPY_CODE": "Sao chép mã",
     "OPEN_MENU": "Mở menu",
     "SEARCH": "Tìm kiếm...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "Tiếp tục bằng email",
+      "CHECK": "Kiểm tra email",
+      "HINT": "Trong 15 phút, mở liên kết trên trình duyệt này hoặc nhập mã gồm 6 chữ số.",
+      "CHANGE": "Đổi email",
+      "PASSWORD": "Mật khẩu hoặc cách khác",
+      "RETURN": "Quay lại trang yêu cầu email và nhập mã gồm 6 chữ số tại đó.",
+      "INVALID": "Kiểm tra liên kết hoặc mã và thử lại.",
+      "EXPIRED": "Yêu cầu đã hết hạn. Hãy yêu cầu email mới."
+    },
     "LOGIN": {
       "TITLE": "Chào mừng trở lại",
       "DESCRIPTION": "Đăng nhập vào tài khoản {appName} của bạn",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "Yêu cầu liên kết mới"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Khi đăng nhập, bạn đồng ý với <terms>Điều khoản dịch vụ</terms>. Xem <privacy>Chính sách quyền riêng tư</privacy>.",
       "REGISTER": "Khi tạo tài khoản, bạn chấp nhận <terms>Điều khoản dịch vụ</terms> của chúng tôi. Bạn có thể tìm hiểu cách chúng tôi xử lý dữ liệu của bạn trong <privacy>Chính sách bảo mật</privacy>.",
       "OAUTH": "Nếu bạn tạo tài khoản mới bằng một trong các dịch vụ này, bạn chấp nhận <terms>Điều khoản dịch vụ</terms> của chúng tôi. Bạn có thể tìm hiểu cách chúng tôi xử lý dữ liệu của bạn trong <privacy>Chính sách bảo mật</privacy>."
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "Vui lòng đọc <terms>Điều khoản dịch vụ</terms> và <privacy>Chính sách bảo mật</privacy> đã cập nhật.",
       "ACCEPT": "Chấp nhận",
       "LOG_OUT": "Đăng xuất"
+    },
+    "WAITLIST": {
+      "JOIN": "Vào danh sách chờ",
+      "DONE": "Bạn đã có tên trong danh sách.",
+      "MODELS": "Sắp có mô hình",
+      "PAYMENTS": "Sắp hỗ trợ thanh toán"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "Cài đặt",
     "GIFT_CARDS": "Thẻ quà tặng",
     "CONSENTS": "Đồng ý"
+  },
+  "STARTER": {
+    "TOOL": "Chọn công cụ",
+    "TITLE": "Bắt đầu với ba bước",
+    "TEST": "Gửi yêu cầu thử",
+    "SPENT": "Chi phí hôm nay",
+    "CREDIT": "Không đủ số dư. Hãy nạp tiền.",
+    "ROUTE": "Không có tuyến khả dụng. Đổi mô hình hoặc thử lại.",
+    "IP": "Mạng này đã đạt giới hạn đăng ký. Thử lại sau hoặc đăng nhập.",
+    "LOGIN": "Hãy đăng nhập lại.",
+    "PAID": "Đã nhận thanh toán. Kiểm tra số dư.",
+    "CANCELLED": "Đã hủy thanh toán.",
+    "FAILED": "Thanh toán thất bại.",
+    "FIRST": "Gửi yêu cầu đầu tiên"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "Hạn mức",
       "QUOTA_PLACEHOLDER": "Số tiền USD (vd. 10)",
       "QUOTA_PRESETS": "Mẫu sẵn",
-      "UNLIMITED_QUOTA": "Hạn mức không giới hạn",
+      "UNLIMITED_QUOTA": "Không giới hạn riêng (dùng số dư tài khoản)",
       "UNLIMITED_QUOTA_DESC": "Hạn mức token chỉ giới hạn bản thân key. Mức sử dụng thực tế vẫn bị giới hạn bởi số dư tài khoản.",
       "MODEL_LIMITS": "Giới hạn mô hình",
       "MODEL_LIMITS_PLACEHOLDER": "Để trống để áp dụng mọi mô hình",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "Ngưỡng cảnh báo hạn mức",
-      "QUOTA_THRESHOLD_DESC": "Nhận thông báo khi số dư giảm xuống dưới mức này.",
+      "QUOTA_THRESHOLD_DESC": "Nhập 0 để chỉ nhận thông báo khi yêu cầu bị từ chối vì không đủ số dư.",
       "EMAIL_ADDRESS": "Email nhận thông báo",
       "EMAIL_PLACEHOLDER": "Nhập email nhận thông báo",
       "WEBHOOK_URL": "URL Webhook",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "Nếu email mới, chúng tôi sẽ tạo tài khoản.",
     "LOGIN_DRAFT": "Đăng nhập để gửi. Bản nháp đã được lưu.",
     "SHORTCUTS": {
       "1": "Giải thích lỗi này",
@@ -5913,6 +5948,7 @@
       "ONGOING": "Đang diễn ra",
       "REPORT_RESOLVED": "Báo cáo đã đóng",
       "CLICK_AGAIN_TO_UNPIN": "Nhấp lại để bỏ ghim",
+      "PICK_TIME": "Chọn thời điểm",
       "ARIA_STATUS_TRACKER": "Trình theo dõi trạng thái",
       "ARIA_DAY_STATUS": "Trạng thái ngày {n}",
       "DURATION_IN": "(trong {duration})",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "Tiếp tục tự động",
       "P_AUTOCONTINUE_1": "Tự động viết tiếp sẽ yêu cầu viết tiếp khi câu trả lời dừng giữa câu, tối đa ba lần. Bật tắt theo từng cuộc trò chuyện trong ngăn cài đặt.",
       "H_BACKGROUND_MODELS": "Mô hình chạy nền trong nhật ký của bạn",
-      "P_BACKGROUND_MODELS_1": "Nhật ký sử dụng của bạn hiện những lượt gọi nhỏ tới các mô hình bạn chưa từng chọn. Đó là chuyện bình thường. Các tác vụ nền ngắn cùng chạy đua trên một nhóm mô hình miễn phí cố định:",
-      "P_BACKGROUND_MODELS_2": "Có ba tác vụ dùng chúng: đặt tên cho cuộc trò chuyện mới (một lần), quyết định xem câu hỏi có cần tìm kiếm trên web không, và gộp các lượt cũ vào bản tóm tắt cuốn chiếu.",
-      "P_BACKGROUND_MODELS_3": "Chúng không bao giờ đụng tới mô hình bạn đã chọn và không trừ số dư của bạn. Cả ba chạy cùng lúc, nên một mô hình miễn phí chậm cũng không làm trễ câu trả lời của bạn.",
+      "P_BACKGROUND_MODELS_1": "Nếu bạn chọn mô hình đặt tiêu đề cuộc trò chuyện, mỗi yêu cầu đặt tiêu đề sẽ được ghi riêng trong nhật ký sử dụng.",
       "H_NEXT": "Đi đâu tiếp theo",
       "P_NEXT_1": "Hãy nhập một thẻ nhân vật, tạo một hồ sơ nhân vật, rồi đọc phần cấu hình dựng sẵn để xem câu lệnh được ghép ra sao. Sổ tri thức và macro nói về những cơ chế sâu hơn.",
       "P_NEXT_2": "mở tìm kiếm trên mọi trang tài liệu.",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "Giữ các câu chuyện dài mạch lạc vượt ngoài cửa sổ ngữ cảnh.",
       "H_SUMMARY": "Tóm tắt cuộn",
       "P_SUMMARY_1": "Khi bật bộ nhớ, phần cũ nhất của một cuộc trò chuyện dài sẽ được gộp vào bản tóm tắt cuốn chiếu và rời khỏi câu lệnh. Lượng token dùng vẫn ổn định dù câu chuyện dài ra.",
-      "P_SUMMARY_2": "Việc tóm tắt chạy nền trên các mô hình miễn phí nhanh, nên bạn cứ trò chuyện tiếp. Bản tóm tắt hiện tại đi kèm trong một khối hệ thống.",
       "H_RETRIEVAL": "Truy hồi ngữ nghĩa",
       "P_RETRIEVAL_1": "Phần trò chuyện gần đây được nhúng và so với các tin nhắn cũ hơn cùng các ứng viên tri thức. Những phần gần nhất được chèn vào làm nền, nên các chi tiết cũ lại nổi lên khi có liên quan.",
       "H_WEBSEARCH": "Tìm kiếm web",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Bắt đầu nhanh: yêu cầu đầu tiên của bạn trong 5 phút",
-        "DESCRIPTION": "Tạo khóa API {appName} và gửi yêu cầu tương thích OpenAI đầu tiên bằng curl, Python hoặc Node.js trong năm phút. Mô hình có đuôi :free hoàn toàn miễn phí.",
+        "DESCRIPTION": "Một lượt gọi API chạy được trong năm phút.",
         "KEYWORDS": "bắt đầu nhanh, khóa API, base URL, tương thích OpenAI, yêu cầu đầu tiên, curl, Python, Node.js"
       },
       "TITLE": "Bắt đầu nhanh",
       "SUBTITLE": "Một lượt gọi API chạy được trong năm phút.",
       "H_OVERVIEW": "{appName} hoạt động như thế nào",
-      "P_OVERVIEW_1": "{appName} phục vụ hơn 200 mô hình từ OpenAI, Anthropic, Google, DeepSeek, Qwen và hơn 50 nhà cung cấp trên cùng một điểm cuối tương thích OpenAI. Đổi mô hình chỉ bằng cách đổi một chuỗi. Nhiều mô hình miễn phí và không cần thẻ.",
-      "P_OVERVIEW_2": "Phần trò chuyện tích hợp chạy các mô hình miễn phí mà không cần đăng ký. Cuộc trò chuyện nằm lại trong trình duyệt của bạn.",
+      "P_OVERVIEW_1": "Wanmo nhận yêu cầu qua một địa chỉ API và chuyển đến mô hình có tên trong yêu cầu.",
+      "P_OVERVIEW_2": "Đăng nhập để trò chuyện. Lịch sử được lưu trong trình duyệt này.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Trỏ bất kỳ client tương thích OpenAI nào tới hai giá trị này:",
       "T_VARIABLE": "Biến",
       "T_VALUE": "Giá trị",
-      "T_API_KEY_VALUE": "Khóa bạn tạo trên trang Token",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Các công cụ dùng giao thức gốc nhận tên miền trần, không có /v1: Claude Code dùng ANTHROPIC_BASE_URL, Gemini CLI dùng GOOGLE_GEMINI_BASE_URL. Mỗi hướng dẫn tích hợp đều nêu giá trị chính xác.",
       "H_API_KEY": "Tạo một khóa API",
-      "P_API_KEY_1": "Đăng ký, mở trang Tokens, tạo một khóa. Nó chỉ hiện một lần.",
-      "P_API_KEY_2": "Phần trò chuyện tích hợp chạy được không cần khóa trên các mô hình miễn phí. Yêu cầu API thì luôn cần khóa.",
+      "P_API_KEY_1": "Đăng nhập và mở mục Khóa API để sao chép khóa có sẵn hoặc tạo khóa mới.",
+      "P_API_KEY_2": "Yêu cầu API cần có khóa.",
       "H_FIRST_REQUEST": "Thực hiện yêu cầu đầu tiên của bạn",
       "P_FIRST_REQUEST_1": "Thay YOUR_API_KEY bằng khóa của bạn (đã điền sẵn bên dưới nếu bạn đang đăng nhập):",
-      "P_FIRST_REQUEST_2": "Các mô hình kết thúc bằng :free không mất phí. Mọi mô hình khác đều dùng số dư của bạn.",
+      "P_FIRST_REQUEST_2": "Chọn mô hình văn bản trong danh mục và kiểm tra giá.",
       "H_SDKS": "Dùng các SDK chính thức",
       "P_SDKS_1": "Mọi SDK của OpenAI đều dùng được mà không cần sửa. Chỉ cần đặt URL cơ sở và khóa:",
       "H_LEGACY": "API cũ (Chat Completions)",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "Để hiểu giá, giảm giá và độ khả dụng, hãy đọc",
       "P_API_KEY_SCOPES": "Ngày hết hạn, hạn mức chi tiêu, danh sách mô hình được phép, giới hạn IP và ghim nhóm nhà cung cấp được đề cập trong",
       "P_NEXT_ERRORS": "Trước khi triển khai, hãy lướt qua mã trạng thái và giới hạn tốc độ trong",
-      "ALT_CREATE_KEY": "Hộp thoại tạo khóa trên trang Tokens"
+      "ALT_CREATE_KEY": "Tạo một khóa API"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "Ảnh đã tạo",
     "RAW": "Phản hồi gốc (có giới hạn)",
     "OFFLINE": "Mô hình ngoại tuyến. Không thể thử."
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "Đăng nhập để tiếp tục",
+    "AMOUNT_RANGE": "Nhập từ {min} đến {max}, mỗi bước {step}.",
+    "RENEWAL": "Gói tự động gia hạn. Tín dụng chưa dùng không được chuyển sang kỳ sau. Quản lý gói trong mục Thanh toán.",
+    "INVITE": "Bạn bè mời bạn tham gia",
+    "TRIAL": "Số dư dùng thử",
+    "EMPTY": "Hết số dư",
+    "LOW": "Số dư thấp",
+    "PENDING": "Đang xác nhận tiền vào",
+    "DELAYED": "Tiền vào chậm. Xem lịch sử nạp",
+    "PAID": "Đã vào tài khoản",
+    "REFER": "Mời bạn bè",
+    "SETUP": "Đặt nội dung sau vào ~/.claude/settings.json. Nếu đã có file, chỉ gộp trường env.",
+    "PREPARE": "Đang chuẩn bị khóa",
+    "COST": "Chi phí lần này",
+    "MORE": "Số tiền khác",
+    "DEV": "Nhà phát triển",
+    "TOKEN": "Token quản lý tài khoản",
+    "TOKEN_DESC": "Chỉ để quản lý tài khoản. Đừng dùng làm khóa API.",
+    "CONNECT": "Kết nối công cụ khác",
+    "SIGNUP": "Quà đăng ký",
+    "REWARD": "Thưởng mời",
+    "USAGE": "Mức dùng",
+    "HOME": "Trang chủ",
+    "MONTH": "Chi tháng này",
+    "RESEND": "Gửi lại sau {seconds} giây",
+    "BONUS": "Bạn nhận {inviter}, bạn bè nhận {invitee}",
+    "RATE": "Hoa hồng nạp {rate}",
+    "READY": "Đã kết nối công cụ ngoài",
+    "STEPS": "Đã xong {count}/3 bước"
   }
 }

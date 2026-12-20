@@ -38,6 +38,7 @@ export type StatusBlocksLabels = {
   getInTouch: string;
 
   ariaStatusTracker: string;
+  pickTime: string;
   ariaDayStatus: (n: number) => string;
   clickAgainToUnpin: string;
 

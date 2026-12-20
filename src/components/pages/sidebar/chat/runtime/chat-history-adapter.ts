@@ -24,7 +24,10 @@ import {
   replaceLocalMessageItems,
 } from "@/lib/db/client/data/chat/chat";
 import { runRegexScripts } from "@/lib/ai/chat/regex-scripts";
-import type { IllustratorConvSettings } from "@/components/pages/sidebar/chat/illustrator/run";
+import {
+  resolveIllustratorSettings,
+  type IllustratorConvSettings,
+} from "../illustrator/settings";
 import { requestImagePromptReview } from "@/components/pages/sidebar/chat/illustrator/prompt-dialog-store";
 import { makeTriggerContext, runTriggers } from "@/lib/ai/chat/triggers/vm";
 import { makeClientTriggerOps } from "@/components/pages/sidebar/chat/runtime/transport/trigger-ops-client";
@@ -280,8 +283,7 @@ async function prepareIllustratorJob(
   items: PersistMessageItem[],
   resolvedModel: string | null,
 ): Promise<IllustratorJob | null> {
-  const { resolveIllustratorSettings } =
-    await import("@/components/pages/sidebar/chat/illustrator/run");
+  // Saving a text reply must not wait for the image generator to download.
   const illu = await resolveIllustratorSettings(convId);
   const hasError = items.some((it) => it.type === "error");
   if (!illu?.imageEnabled || hasError) return null;

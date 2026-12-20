@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "मुख्य सामग्री पर जाएँ",
+    "FIRST_PAGE": "पहला पेज",
+    "LAST_PAGE": "आखिरी पेज",
     "COPY_CODE": "कोड copy करें",
     "OPEN_MENU": "Menu खोलें",
     "SEARCH": "खोजें...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "ईमेल से जारी रखें",
+      "CHECK": "ईमेल देखें",
+      "HINT": "15 मिनट के भीतर इसी ब्राउज़र में लिंक खोलें या नीचे छह अंकों का कोड डालें।",
+      "CHANGE": "ईमेल बदलें",
+      "PASSWORD": "पासवर्ड या दूसरे तरीके",
+      "RETURN": "जिस पेज पर ईमेल माँगा था, वहाँ लौटकर छह अंकों का कोड डालें।",
+      "INVALID": "लिंक या कोड जाँचकर फिर कोशिश करें।",
+      "EXPIRED": "समय समाप्त हो गया। नया ईमेल माँगें।"
+    },
     "LOGIN": {
       "TITLE": "वापसी पर स्वागत है",
       "DESCRIPTION": "अपने {appName} खाते में साइन इन करें",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "नया लिंक माँगें"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "साइन इन करके आप हमारी <terms>सेवा की शर्तें</terms> स्वीकार करते हैं। हमारी <privacy>गोपनीयता नीति</privacy> देखें।",
       "REGISTER": "खाता बनाकर आप हमारी <terms>सेवा की शर्तें</terms> स्वीकार करते हैं। हम आपके डेटा को कैसे संभालते हैं, इसकी जानकारी आपको हमारी <privacy>गोपनीयता नीति</privacy> में मिलेगी।",
       "OAUTH": "यदि आप इनमें से किसी सेवा के ज़रिए नया खाता बनाते हैं, तो आप हमारी <terms>सेवा की शर्तें</terms> स्वीकार करते हैं। हम आपके डेटा को कैसे संभालते हैं, इसकी जानकारी आपको हमारी <privacy>गोपनीयता नीति</privacy> में मिलेगी।"
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "कृपया अपडेट की गई <terms>सेवा की शर्तें</terms> और <privacy>गोपनीयता नीति</privacy> पढ़ें।",
       "ACCEPT": "स्वीकार करें",
       "LOG_OUT": "लॉग आउट"
+    },
+    "WAITLIST": {
+      "JOIN": "प्रतीक्षा सूची में जुड़ें",
+      "DONE": "आप सूची में हैं।",
+      "MODELS": "मॉडल जल्द उपलब्ध होंगे",
+      "PAYMENTS": "भुगतान जल्द उपलब्ध होगा"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "Settings",
     "GIFT_CARDS": "गिफ़्ट कार्ड",
     "CONSENTS": "सहमतियाँ"
+  },
+  "STARTER": {
+    "TOOL": "टूल चुनें",
+    "TITLE": "तीन चरणों में शुरू करें",
+    "TEST": "परीक्षण अनुरोध भेजें",
+    "SPENT": "आज का खर्च",
+    "CREDIT": "बैलेंस कम है। रिचार्ज करें।",
+    "ROUTE": "कोई रूट उपलब्ध नहीं है। मॉडल बदलें या फिर कोशिश करें।",
+    "IP": "इस नेटवर्क पर पंजीकरण की सीमा पूरी हो गई है। बाद में कोशिश करें या लॉग इन करें।",
+    "LOGIN": "दोबारा लॉग इन करें।",
+    "PAID": "भुगतान मिला। बैलेंस देखें।",
+    "CANCELLED": "भुगतान रद्द हुआ।",
+    "FAILED": "भुगतान विफल रहा।",
+    "FIRST": "पहला अनुरोध भेजें"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "Quota",
       "QUOTA_PLACEHOLDER": "USD में राशि (जैसे 10)",
       "QUOTA_PRESETS": "Presets",
-      "UNLIMITED_QUOTA": "असीमित Quota",
+      "UNLIMITED_QUOTA": "अलग सीमा नहीं (खाते का बैलेंस इस्तेमाल होगा)",
       "UNLIMITED_QUOTA_DESC": "Token quota केवल key को ही सीमित करता है। वास्तविक उपयोग अभी भी आपके खाता balance से सीमित है।",
       "MODEL_LIMITS": "Model प्रतिबंध",
       "MODEL_LIMITS_PLACEHOLDER": "सभी मॉडलों के लिए खाली छोड़ें",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "Quota Warning Threshold",
-      "QUOTA_THRESHOLD_DESC": "जब आपका balance इस राशि से नीचे गिरता है तब सूचित हों।",
+      "QUOTA_THRESHOLD_DESC": "0 पर सूचना तभी मिलेगी जब बैलेंस कम होने से अनुरोध अस्वीकार हो।",
       "EMAIL_ADDRESS": "Notification ईमेल",
       "EMAIL_PLACEHOLDER": "Notification ईमेल दर्ज करें",
       "WEBHOOK_URL": "Webhook URL",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "नए ईमेल पते से खाता बन जाएगा।",
     "LOGIN_DRAFT": "भेजने के लिए लॉग इन करें। ड्राफ़्ट सहेजा गया है।",
     "SHORTCUTS": {
       "1": "यह त्रुटि समझाएँ",
@@ -5913,6 +5948,7 @@
       "ONGOING": "जारी",
       "REPORT_RESOLVED": "Report हल",
       "CLICK_AGAIN_TO_UNPIN": "Unpin करने के लिए फिर से क्लिक करें",
+      "PICK_TIME": "समय चुनें",
       "ARIA_STATUS_TRACKER": "Status tracker",
       "ARIA_DAY_STATUS": "Day {n} status",
       "DURATION_IN": "({duration} में)",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "स्वतः निरंतरता",
       "P_AUTOCONTINUE_1": "उत्तर वाक्य के बीच रुक जाए तो स्वतः-जारी अधिकतम तीन बार आगे लिखने का अनुरोध करता है। इसे सेटिंग्स ड्रॉअर में हर बातचीत के लिए चालू-बंद करें।",
       "H_BACKGROUND_MODELS": "आपके लॉग में पृष्ठभूमि के मॉडल",
-      "P_BACKGROUND_MODELS_1": "आपके उपयोग लॉग में उन मॉडलों की छोटी कॉल दिखती हैं जिन्हें आपने कभी चुना ही नहीं। यह सामान्य है। छोटे पृष्ठभूमि काम मुफ़्त मॉडलों के एक तय समूह पर साथ-साथ चलते हैं:",
-      "P_BACKGROUND_MODELS_2": "तीन काम इनका उपयोग करते हैं: नई बातचीत को नाम देना (एक बार), यह तय करना कि किसी सवाल के लिए वेब खोज चाहिए या नहीं, और पुरानी बातों को चलती-फिरती सारांश में समेटना।",
-      "P_BACKGROUND_MODELS_3": "ये आपके चुने मॉडल को कभी नहीं छूते और आपके बैलेंस से कुछ नहीं काटते। तीनों एक साथ चलते हैं, इसलिए कोई धीमा मुफ़्त मॉडल आपके उत्तर में देरी नहीं कर सकता।",
+      "P_BACKGROUND_MODELS_1": "अगर आप चैट के शीर्षक के लिए कोई मॉडल चुनते हैं, तो हर शीर्षक का अनुरोध उपयोग लॉग में अलग दिखता है।",
       "H_NEXT": "आगे कहां जाएं",
       "P_NEXT_1": "एक किरदार कार्ड आयात करें, एक व्यक्तित्व बनाएँ, फिर प्रीसेट पढ़कर देखें कि प्रॉम्प्ट कैसे जुड़ता है। लोरबुक और मैक्रो गहरी प्रणालियों को समझाते हैं।",
       "P_NEXT_2": "सभी दस्तावेज़ पृष्ठों में खोज खोलता है।",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "लंबी कहानियों को संदर्भ खिड़की से परे सुसंगत रखना।",
       "H_SUMMARY": "चलता सारांश",
       "P_SUMMARY_1": "स्मृति चालू होने पर लंबी चैट का सबसे पुराना हिस्सा चलती-फिरती सारांश में सिमटकर प्रॉम्प्ट से बाहर हो जाता है। कहानी बढ़ने पर भी टोकन खर्च लगभग सपाट रहता है।",
-      "P_SUMMARY_2": "सारांश तेज़ मुफ़्त मॉडलों पर पृष्ठभूमि में बनता है, इसलिए आप बात जारी रख सकते हैं। मौजूदा सारांश एक सिस्टम हिस्से के साथ जाता है।",
       "H_RETRIEVAL": "सिमेंटिक पुनर्प्राप्ति",
       "P_RETRIEVAL_1": "हाल की चैट को एम्बेड करके पुराने संदेशों और लोर के उम्मीदवारों से मिलाया जाता है। सबसे नज़दीकी मिलान पृष्ठभूमि के रूप में जोड़े जाते हैं, इसलिए पुराने ब्योरे ज़रूरत पड़ने पर फिर उभर आते हैं।",
       "H_WEBSEARCH": "वेब खोज",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "क्विकस्टार्ट: 5 मिनट में आपका पहला अनुरोध",
-        "DESCRIPTION": "एक {appName} API कुंजी बनाएँ और पाँच मिनट में curl, Python या Node.js से अपना पहला OpenAI-संगत अनुरोध भेजें। :free पर खत्म होने वाले मॉडल बिल्कुल मुफ़्त हैं।",
+        "DESCRIPTION": "पाँच मिनट में चलने वाली एक API कॉल।",
         "KEYWORDS": "क्विकस्टार्ट, API कुंजी, base URL, OpenAI संगत, पहला अनुरोध, curl, Python, Node.js"
       },
       "TITLE": "क्विकस्टार्ट",
       "SUBTITLE": "पाँच मिनट में चलने वाली एक API कॉल।",
       "H_OVERVIEW": "{appName} कैसे काम करता है",
-      "P_OVERVIEW_1": "{appName} एक ही OpenAI-संगत एंडपॉइंट पर OpenAI, Anthropic, Google, DeepSeek, Qwen और 50 से ज़्यादा प्रदाताओं के 200 से अधिक मॉडल देता है। एक स्ट्रिंग बदलकर मॉडल बदल जाता है। कई मॉडल मुफ़्त हैं और उनके लिए कार्ड भी नहीं चाहिए।",
-      "P_OVERVIEW_2": "अंतर्निर्मित चैट बिना साइन अप के मुफ़्त मॉडल चलाती है। बातचीत आपके ब्राउज़र में ही रहती है।",
+      "P_OVERVIEW_1": "Wanmo एक ही API पते पर अनुरोध लेता है और उन्हें दिए गए नाम वाले मॉडल को भेजता है।",
+      "P_OVERVIEW_2": "चैट के लिए लॉग इन करें। बातचीत इसी ब्राउज़र में रहती है।",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "किसी भी OpenAI-संगत क्लाइंट को इन दो मानों की ओर इंगित करें:",
       "T_VARIABLE": "वेरिएबल",
       "T_VALUE": "मान",
-      "T_API_KEY_VALUE": "वह कुंजी जो आप टोकन पेज पर बनाते हैं",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "मूल प्रोटोकॉल इस्तेमाल करने वाले टूल /v1 के बिना सिर्फ़ डोमेन लेते हैं: Claude Code ANTHROPIC_BASE_URL इस्तेमाल करता है, Gemini CLI GOOGLE_GEMINI_BASE_URL। हर एकीकरण गाइड सटीक मान बताती है।",
       "H_API_KEY": "एक API कुंजी बनाएँ",
-      "P_API_KEY_1": "साइन अप करें, Tokens पेज खोलें, कुंजी बनाएँ। यह केवल एक बार दिखती है।",
-      "P_API_KEY_2": "अंतर्निर्मित चैट मुफ़्त मॉडलों पर बिना कुंजी के चलती है। API अनुरोधों के लिए कुंजी हमेशा चाहिए।",
+      "P_API_KEY_1": "साइन इन करके API कुंजी पेज पर मौजूदा कुंजी कॉपी करें या नई बनाएँ।",
+      "P_API_KEY_2": "API अनुरोध के लिए कुंजी ज़रूरी है।",
       "H_FIRST_REQUEST": "अपना पहला अनुरोध करें",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY की जगह अपनी कुंजी डालें (साइन इन होने पर नीचे पहले से भरी होती है):",
-      "P_FIRST_REQUEST_2": ":free पर खत्म होने वाले मॉडल मुफ़्त हैं। बाकी हर मॉडल आपका बैलेंस खर्च करता है।",
+      "P_FIRST_REQUEST_2": "सूची से टेक्स्ट मॉडल चुनें और कीमत देखें।",
       "H_SDKS": "आधिकारिक SDK का उपयोग करें",
       "P_SDKS_1": "कोई भी OpenAI SDK बिना बदलाव के चलता है। बस बेस URL और कुंजी सेट करें:",
       "H_LEGACY": "पुराना API (Chat Completions)",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "कीमतें, छूट और उपलब्धता कैसे काम करती हैं, पढ़ें",
       "P_API_KEY_SCOPES": "समाप्ति तिथि, खर्च सीमा, अनुमत मॉडल सूची, IP प्रतिबंध और प्रदाता समूह पिनिंग यहाँ बताए गए हैं",
       "P_NEXT_ERRORS": "शिप करने से पहले स्थिति कोड और दर सीमाएँ देख लें",
-      "ALT_CREATE_KEY": "Tokens पृष्ठ पर कुंजी बनाने का संवाद"
+      "ALT_CREATE_KEY": "एक API कुंजी बनाएँ"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "बना हुआ चित्र",
     "RAW": "मूल प्रतिक्रिया (सीमित)",
     "OFFLINE": "मॉडल ऑफ़लाइन है। जाँच उपलब्ध नहीं है।"
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "आगे बढ़ने के लिए लॉग इन करें",
+    "AMOUNT_RANGE": "{min} से {max} तक की राशि {step} के अंतराल में दर्ज करें।",
+    "RENEWAL": "सदस्यता अपने आप नवीनीकृत होती है। बचा क्रेडिट अगली अवधि में नहीं जुड़ता। बिलिंग में सदस्यता प्रबंधित करें।",
+    "INVITE": "मित्र ने आपको बुलाया",
+    "TRIAL": "ट्रायल बैलेंस",
+    "EMPTY": "बैलंस खत्म",
+    "LOW": "बैलंस कम है",
+    "PENDING": "जमा की पुष्टि हो रही है",
+    "DELAYED": "जमा धीमी है। रिचार्ज इतिहास देखें",
+    "PAID": "जमा हो गया",
+    "REFER": "मित्रों को बुलाएँ",
+    "SETUP": "इसे ~/.claude/settings.json में रखें। फ़ाइल हो तो केवल env फ़ील्ड मर्ज करें।",
+    "PREPARE": "कुंजी तैयार हो रही है",
+    "COST": "इस बार का खर्च",
+    "MORE": "और राशियाँ",
+    "DEV": "डेवलपर",
+    "TOKEN": "खाता प्रबंधन टोकन",
+    "TOKEN_DESC": "केवल खाता प्रबंधन के लिए। API कुंजी के रूप में न उपयोग करें।",
+    "CONNECT": "दूसरा टूल जोड़ें",
+    "SIGNUP": "साइनअप बोनस",
+    "REWARD": "आमंत्रण इनाम",
+    "USAGE": "उपयोग",
+    "HOME": "होम",
+    "MONTH": "इस महीने का खर्च",
+    "RESEND": "{seconds} सेकंड बाद फिर भेजें",
+    "BONUS": "आपको {inviter}, मित्र को {invitee}",
+    "RATE": "रिचार्ज कमीशन {rate}",
+    "READY": "बाहरी टूल जुड़ गया",
+    "STEPS": "{count}/3 चरण पूरे"
   }
 }

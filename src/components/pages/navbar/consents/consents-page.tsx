@@ -37,7 +37,9 @@ const PARSERS = {
   alias: parseAsString,
 };
 
-export function ConsentsPage() {
+export function ConsentsPage({
+  embedded = false,
+}: { embedded?: boolean } = {}) {
   const t = useTranslations();
   const [params, setParams] = useQueryStates(PARSERS);
   const token = useApiKey();
@@ -48,7 +50,7 @@ export function ConsentsPage() {
   }
 
   return (
-    <div className="w-full pt-20 pb-16">
+    <div className={embedded ? "w-full pt-4" : "w-full pt-20 pb-16"}>
       <div className="mb-4 space-y-3 px-4 md:px-6">
         <h1 className="text-lg font-semibold tracking-tight">
           {t("CONSENT.PAGE_TITLE")}
@@ -56,7 +58,7 @@ export function ConsentsPage() {
         <p className="text-muted-foreground text-sm">
           {t("CONSENT.PAGE_INTRO")}
         </p>
-        {authQuery.data && (
+        {!embedded && authQuery.data && (
           <div className="border-primary/40 bg-primary/10 flex items-center gap-3 rounded-lg border p-4">
             <Icon
               name="circle-check"
@@ -69,7 +71,7 @@ export function ConsentsPage() {
             </p>
           </div>
         )}
-        {!token.isLoggedIn && (
+        {!embedded && !token.isLoggedIn && (
           <div className="border-warning/40 bg-warning/10 flex flex-wrap items-center gap-3 rounded-lg border p-4">
             <Icon
               name="triangle-alert"
@@ -136,18 +138,20 @@ export function ConsentsPage() {
         />
       )}
 
-      <div className="mt-6 px-4 md:px-6">
-        <div className="bg-card space-y-2 rounded-lg border p-4">
-          <h2 className="text-foreground text-sm font-medium">
-            {t("OWN_PURPOSE.TITLE")}
-          </h2>
-          <p className="text-warning flex items-start gap-1.5 text-sm">
-            <Icon name="triangle-alert" className="mt-0.5 h-4 w-4 shrink-0" />
-            {t("OWN_PURPOSE.NOT_CONSENT")}
-          </p>
-          <OwnPurposeObjectionToggle />
+      {!embedded && (
+        <div className="mt-6 px-4 md:px-6">
+          <div className="bg-card space-y-2 rounded-lg border p-4">
+            <h2 className="text-foreground text-sm font-medium">
+              {t("OWN_PURPOSE.TITLE")}
+            </h2>
+            <p className="text-warning flex items-start gap-1.5 text-sm">
+              <Icon name="triangle-alert" className="mt-0.5 h-4 w-4 shrink-0" />
+              {t("OWN_PURPOSE.NOT_CONSENT")}
+            </p>
+            <OwnPurposeObjectionToggle />
+          </div>
         </div>
-      </div>
+      )}
 
       <ProviderConsentDialog
         open={params.alias !== null}

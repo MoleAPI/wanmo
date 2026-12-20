@@ -35,7 +35,7 @@ test("older ORPG exports retain their lorebooks", () => {
   ]);
 });
 
-test("recognizes older OPFS pools and prefers the current database when both exist", async () => {
+test("keeps older OPFS pools intact without opening them for any account", async () => {
   const previous = Object.getOwnPropertyDescriptor(navigator, "storage");
   const legacy = "unorouter.sqlite";
   const current = `${env.appName.toLowerCase()}.sqlite`;
@@ -59,17 +59,19 @@ test("recognizes older OPFS pools and prefers the current database when both exi
   });
 
   try {
-    expect(await singleDbPath()).toBe(legacy);
+    expect(singleDbPath(42)).not.toBe(legacy);
     expect((await listLocalDatabases()).map((db) => db.dbPath)).toEqual([
       legacy,
       "unorouter-42.sqlite3",
     ]);
     names.push(sahPoolDirName(current));
-    expect(await singleDbPath()).toBe(current);
+    expect(singleDbPath(42)).not.toBe(current);
     names.splice(0, names.length, legacy);
-    expect(await singleDbPath()).toBe(legacy);
+    expect(singleDbPath(42)).not.toBe(legacy);
     names.length = 0;
-    expect(await singleDbPath()).toBe(current);
+    expect(singleDbPath(42)).not.toBe(singleDbPath(43));
+    expect(singleDbPath(42)).not.toBe(singleDbPath(0));
+    expect(singleDbPath(42)).not.toBe(current);
   } finally {
     if (previous) Object.defineProperty(navigator, "storage", previous);
     else Reflect.deleteProperty(navigator, "storage");

@@ -155,12 +155,10 @@ export function ApiAccessTabs() {
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <Icon name="key" className="text-muted-foreground h-4 w-4" />
-            <span className="font-medium">
-              {t("SETTINGS.SECURITY.ACCESS_TOKEN")}
-            </span>
+            <span className="font-medium">{t("CONSOLE.TOKEN")}</span>
           </div>
           <p className="text-muted-foreground text-xs">
-            {t("SETTINGS.SECURITY.ACCESS_TOKEN_DESC")}
+            {t("CONSOLE.TOKEN_DESC")}
           </p>
           {accessToken ? (
             <CopyRow
@@ -179,25 +177,6 @@ export function ApiAccessTabs() {
               {t("SETTINGS.SECURITY.GENERATE_TOKEN")}
             </Button>
           )}
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <Icon name="globe" className="text-muted-foreground h-4 w-4" />
-            <span className="font-medium">
-              {t("SETTINGS.SECURITY.API_BASE_URL")}
-            </span>
-          </div>
-          <p className="text-muted-foreground text-xs">
-            {t("SETTINGS.SECURITY.API_BASE_URL_DESC")}
-          </p>
-          <CopyRow
-            value={env.apiUrl}
-            label={t("SETTINGS.SECURITY.COPY_TOKEN")}
-            onCopy={() =>
-              copy(env.apiUrl, t("SETTINGS.SECURITY.API_URL_COPIED"))
-            }
-          />
         </div>
 
         {userId !== undefined && (

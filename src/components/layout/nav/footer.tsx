@@ -53,13 +53,13 @@ const BADGE_ROWS = 3;
 const NEW_API_URL = "https://github.com/QuantumNous/new-api";
 const UNOROUTER_URL = "https://github.com/unorouter/unorouter";
 const ATTRIBUTION_LINK =
-  "hover:text-foreground/80 underline-offset-2 transition-colors hover:underline";
+  "hover:text-foreground underline underline-offset-2 transition-colors";
 
 // AGPL-3.0 attribution for the two upstreams this site derives from (New API by
 // QuantumNous for the gateway, UnoRouter for this frontend). Do not remove it.
 function UpstreamAttribution() {
   return (
-    <p className="text-foreground/50 mt-3 text-center font-mono text-[11px] text-balance">
+    <p className="text-foreground/75 mt-3 text-center font-mono text-[11px] text-balance">
       Based on{" "}
       <a
         href={NEW_API_URL}
@@ -290,7 +290,7 @@ export function Footer() {
             {badgeRows.map((row, rowIndex) => (
               <div
                 key={rowIndex}
-                className="marquee-row relative overflow-hidden opacity-70"
+                className="marquee-row relative overflow-hidden"
               >
                 <div
                   className={cn(
@@ -362,7 +362,7 @@ export function Footer() {
                                 : "sponsored nofollow noopener noreferrer"
                             }
                             tabIndex={isDup ? -1 : undefined}
-                            className="text-foreground/50 hover:text-foreground/70 shrink-0 text-xs whitespace-nowrap transition-colors"
+                            className="text-foreground/75 hover:text-foreground shrink-0 text-xs whitespace-nowrap transition-colors"
                           >
                             {item.label}
                           </NextLink>
@@ -381,7 +381,7 @@ export function Footer() {
         <div className="border-muted/50 relative border-t pt-8">
           <div className="via-primary/70 absolute top-0 left-1/2 h-px w-1/2 -translate-x-1/2 bg-linear-to-r from-transparent to-transparent"></div>
           <div className="text-foreground/70 relative flex items-center justify-center text-sm">
-            <p className="text-center" suppressHydrationWarning>
+            <p className="px-8 text-center" suppressHydrationWarning>
               {t("FOOTER.COPYRIGHT", {
                 year:
                   (process.env.NEXT_PUBLIC_BUILD_DATE ?? "").slice(0, 4) ||
@@ -393,7 +393,7 @@ export function Footer() {
               type="button"
               onClick={() => setBreakoutOpen(true)}
               aria-label={t("FOOTER.EASTER_EGG_LABEL")}
-              className="text-foreground/60 hover:text-primary absolute right-0 font-mono text-xs leading-none transition-colors"
+              className="text-foreground/80 hover:text-primary absolute right-0 grid size-8 place-items-center font-mono text-xs leading-none transition-colors"
             >
               ▞
             </button>

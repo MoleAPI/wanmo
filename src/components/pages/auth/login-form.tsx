@@ -1,20 +1,25 @@
 "use client";
 
+import { useHydrated } from "@/hooks/ui/use-hydrated";
+
 import { safeJsonParse } from "@/lib/utils/base";
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { OAuthButtons } from "@/components/pages/auth/oauth-buttons";
 import { TermsNotice } from "@/components/pages/auth/terms-notice";
+import { EmailLinkForm } from "./email-link-form";
 import { TwoFAForm } from "@/components/pages/auth/twofa-form";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
-import { GlassAuthCard } from "@/components/ui/glass-auth-card";
+import {
+  AuthCardSkeleton,
+  GlassAuthCard,
+} from "@/components/ui/glass-auth-card";
 import { useLoginMutation } from "@/hooks/auth/auth-hook";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
-import { Link, useRouter } from "@/i18n/navigation";
-import { RouterPush } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { finishLogin } from "./auth-redirect-capture";
 import {
   APP_VALUES,
-  AUTH_REDIRECT_COOKIE,
   LOGIN_CHALLENGE_COOKIE,
   OAUTH_ERROR_QUERY,
 } from "@/lib/config/constants";
@@ -27,27 +32,30 @@ import {
 } from "@/lib/validation/auth";
 import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
-import { extractErrorDetail, sameOriginPath } from "@/lib/utils/client";
+import { extractErrorDetail } from "@/lib/utils/client";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
 import { AuthTurnstile } from "./auth-turnstile";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { deleteCookie, getCookie } from "cookies-next/client";
 import { useQueryState } from "nuqs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 export function LoginForm() {
   const t = useTranslations();
-  const router = useRouter();
+  const locale = useLocale();
   const loginMutation = useLoginMutation();
   const statusQuery = useStatusQuery();
+  const hydrated = useHydrated();
 
   const form = useForm({
     resolver: typeboxResolver(loginSchema),
     defaultValues: formDefaults(loginSchema),
   });
 
+  const [mode, setMode] = useQueryState("mode");
+  const passwordMode = mode === "password";
   const [show2FA, setShow2FA] = useState(false);
   const [twoFAFlowToken, setTwoFAFlowToken] = useState<string | undefined>();
   const [challengeMethods, setChallengeMethods] = useState<
@@ -78,12 +86,6 @@ export function LoginForm() {
   const username = useWatch({ control: form.control, name: "username" });
   const password = useWatch({ control: form.control, name: "password" });
   const isValid = safeParse(loginChecker, { username, password }).success;
-
-  function getRedirectPath() {
-    const redirect = sameOriginPath(getCookie(AUTH_REDIRECT_COOKIE));
-    deleteCookie(AUTH_REDIRECT_COOKIE);
-    return (redirect as RouterPush) || "/dashboard";
-  }
 
   async function onSubmit(data: LoginSchema) {
     if (statusQuery.data?.turnstile_check && !turnstileToken) return;
@@ -125,10 +127,8 @@ export function LoginForm() {
         return;
       }
 
-      const to = getRedirectPath();
-      logChatDebug("auth.login_done", { via: "password", to: String(to) });
-      router.push(to);
-      router.refresh();
+      logChatDebug("auth.login_done", { via: "password" });
+      finishLogin(locale);
     } catch (e) {
       logChatDebug("auth.login_error", { error: extractErrorDetail(e) });
       turnstileRef.current?.reset();
@@ -142,15 +142,24 @@ export function LoginForm() {
         flowToken={twoFAFlowToken}
         methods={challengeMethods}
         onSuccess={() => {
-          const to = getRedirectPath();
-          logChatDebug("auth.login_done", { via: "2fa", to: String(to) });
-          router.push(to);
-          router.refresh();
+          logChatDebug("auth.login_done", { via: "2fa" });
+          finishLogin(locale);
         }}
       />
     );
   }
 
+  if (!hydrated || statusQuery.isPending) return <AuthCardSkeleton />;
+  if (!statusQuery.data)
+    return <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>;
+  const notice =
+    statusQuery.data.register_enabled === false ? "login" : "oauth";
+  if (
+    !passwordMode &&
+    !formError &&
+    statusQuery.data?.email_link_login === true
+  )
+    return <EmailLinkForm onPassword={() => void setMode("password")} />;
   const showPasswordForm = statusQuery.data?.password_login_enabled !== false;
   const emailAsUsername = statusQuery.data?.email_verification === true;
 
@@ -160,6 +169,15 @@ export function LoginForm() {
       description={t("AUTH.LOGIN.DESCRIPTION", APP_VALUES)}
     >
       <div className="space-y-6">
+        {passwordMode && statusQuery.data?.email_link_login === true && (
+          <Button
+            variant="ghost"
+            className="w-full"
+            onClick={() => void setMode(null)}
+          >
+            {t("AUTH.EMAIL_LINK.CONTINUE")}
+          </Button>
+        )}
         {showPasswordForm && (
           <Form {...form}>
             <form
@@ -172,6 +190,8 @@ export function LoginForm() {
                 <MyFormInput
                   control={form.control}
                   name="username"
+                  spellCheck={false}
+                  autoCapitalize="none"
                   schema={loginSchema}
                   label={
                     emailAsUsername
@@ -256,8 +276,8 @@ export function LoginForm() {
         {statusQuery.data && (
           <OAuthButtons
             status={statusQuery.data}
-            notice={<TermsNotice variant="oauth" />}
-            termsVariant="oauth"
+            notice={<TermsNotice variant={notice} />}
+            termsVariant={notice}
             turnstileToken={turnstileToken}
             onTurnstileSpent={() => {
               turnstileRef.current?.reset();

@@ -164,7 +164,7 @@ export function ModelShowcaseCard({
           </Link>
           <StudioEntryLink
             data={{ kind: modality, model: name }}
-            className="matrix-link mx-4 mb-3 self-start text-sm font-medium"
+            className="matrix-link mx-4 mb-3 inline-flex min-h-9 items-center self-start text-sm font-medium"
           >
             {t("STUDIO.COMMON.RECREATE")} →
           </StudioEntryLink>

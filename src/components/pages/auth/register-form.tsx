@@ -1,5 +1,7 @@
 "use client";
 
+import { useHydrated } from "@/hooks/ui/use-hydrated";
+
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { OAuthButtons } from "@/components/pages/auth/oauth-buttons";
 import {
@@ -8,13 +10,16 @@ import {
 } from "@/components/pages/auth/terms-notice";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
-import { GlassAuthCard } from "@/components/ui/glass-auth-card";
+import {
+  AuthCardSkeleton,
+  GlassAuthCard,
+} from "@/components/ui/glass-auth-card";
 import {
   useRegisterMutation,
   useSendVerificationMutation,
 } from "@/hooks/auth/auth-hook";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, localeUrl } from "@/i18n/navigation";
 import { extractErrorDetail } from "@/lib/utils/client";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -34,20 +39,23 @@ import {
 } from "@/lib/validation/auth";
 import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
+import { EmailLinkForm } from "./email-link-form";
+import { Waitlist } from "./waitlist";
 import { AuthTurnstile } from "./auth-turnstile";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { deleteCookie, getCookie } from "cookies-next/client";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function RegisterForm() {
   const t = useTranslations();
-  const router = useRouter();
+  const locale = useLocale();
   const registerMutation = useRegisterMutation();
   const verificationMutation = useSendVerificationMutation();
   const statusQuery = useStatusQuery();
+  const hydrated = useHydrated();
   const status = statusQuery.data;
   const turnstileRequired = status?.turnstile_check === true;
   const termsShown = useTermsShown("register");
@@ -118,7 +126,7 @@ export function RegisterForm() {
       // Optional and best-effort: a missing or unreadable cookie sends nothing.
       const attributionCookie = readAttributionCookie();
       const attribution = toAttributionPayload(attributionCookie);
-      await registerMutation.mutateAsync({
+      const session = await registerMutation.mutateAsync({
         body: {
           username,
           password: data.password,
@@ -137,7 +145,14 @@ export function RegisterForm() {
         utm_source: attributionUtmSource(attributionCookie),
       });
       deleteCookie(AFF_CODE_KEY);
-      router.push("/login");
+      window.location.replace(
+        localeUrl(
+          locale,
+          session && "access_token" in session && session.access_token
+            ? "/dashboard"
+            : "/login",
+        ),
+      );
     } catch (e) {
       const detail = extractErrorDetail(e);
       logChatDebug("auth.register_error", { error: detail });
@@ -147,6 +162,20 @@ export function RegisterForm() {
     }
   }
 
+  if (!hydrated || statusQuery.isPending) return <AuthCardSkeleton />;
+  if (!status) return <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>;
+  if (status.register_enabled === false) {
+    return (
+      <GlassAuthCard title={t("AUTH.WAITLIST.JOIN")}>
+        <Waitlist source="register" />
+        <Link className="mt-5 block text-center underline" href="/login">
+          {t("NAV.LOG_IN")}
+        </Link>
+      </GlassAuthCard>
+    );
+  }
+
+  if (status.email_link_login === true) return <EmailLinkForm />;
   const showPasswordForm = status?.password_register_enabled !== false;
   const emailAsUsername = status?.email_verification === true;
 
@@ -176,7 +205,11 @@ export function RegisterForm() {
   return (
     <GlassAuthCard
       title={t("AUTH.REGISTER.TITLE")}
-      description={t("AUTH.REGISTER.DESCRIPTION", APP_VALUES)}
+      description={
+        formValues.aff_code
+          ? t("CONSOLE.INVITE")
+          : t("AUTH.REGISTER.DESCRIPTION", APP_VALUES)
+      }
     >
       <div className="space-y-6">
         {showPasswordForm && (

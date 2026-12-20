@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -60,11 +59,12 @@ export function NotificationCard() {
     if (!user?.setting) return;
     const s = safeJsonParse<Partial<ServerSetting>>(user.setting, {});
     form.reset({
-      quota_warning_enabled: s.quota_warning_enabled ?? false,
+      quota_warning_enabled: s.quota_warning_enabled ?? true,
       notify_type: s.notify_type || "email",
-      quota_threshold_dollars: s.quota_warning_threshold
-        ? quotaToDollars(s.quota_warning_threshold)
-        : 1,
+      quota_threshold_dollars:
+        s.quota_warning_threshold != null
+          ? quotaToDollars(s.quota_warning_threshold)
+          : 0,
       notification_email: s.notification_email || "",
       webhook_url: s.webhook_url || "",
       webhook_secret: s.webhook_secret || "",
@@ -82,7 +82,7 @@ export function NotificationCard() {
         quota_warning_enabled: data.quota_warning_enabled,
         notify_type: data.notify_type,
         quota_warning_threshold: dollarsToQuota(
-          data.quota_threshold_dollars || 1,
+          data.quota_threshold_dollars ?? 0,
         ),
         accept_unset_model_ratio_model:
           parsed.accept_unset_model_ratio_model ?? false,
@@ -120,9 +120,6 @@ export function NotificationCard() {
                     <FormLabel>
                       {t("SETTINGS.NOTIFICATIONS.QUOTA_WARNING_ENABLED")}
                     </FormLabel>
-                    <FormDescription className="text-muted-foreground text-xs">
-                      {t("SETTINGS.NOTIFICATIONS.QUOTA_WARNING_ENABLED_DESC")}
-                    </FormDescription>
                   </div>
                   <FormControl>
                     <Switch

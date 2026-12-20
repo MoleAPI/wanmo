@@ -19,6 +19,8 @@ test("desktop workspace transitions respect manual toggles and mobile state", ()
     const open = atom(true), store = createStore();
     const Box = ({children}) => React.createElement("div", null, children);
     const Empty = () => null;
+    mock.module("next-intl", () => ({ useTranslations: () => key => key }));
+    mock.module("@/components/pages/sidebar/billing/account-stats",()=>({EmptyBalanceBanner:Empty}));
     mock.module("@/store/client-store", () => ({ sidebarOpenAtom: open }));
     mock.module("@/i18n/navigation", () => ({ usePathname: () => path }));
     mock.module("@/components/elements/feedback/content-boundary", () => ({ContentBoundary: Box}));
@@ -31,6 +33,8 @@ test("desktop workspace transitions respect manual toggles and mobile state", ()
     let navConfig = "chat";
     const render = () => act(async () => root.render(React.createElement(Provider, {store}, React.createElement(SidebarLayout, {navConfig}))));
     await render(); assert.equal(store.get(open), false);
+    assert.equal(document.querySelector('a[href="#main-content"]').textContent, "COMMON.SKIP_TO_CONTENT");
+    assert.equal(document.getElementById("main-content").getAttribute("tabindex"), "-1");
     await act(async () => store.set(open, true)); await render(); assert.equal(store.get(open), true);
     path = "/create/image"; await render(); assert.equal(store.get(open), true);
     path = "/chat"; await render(); assert.equal(store.get(open), true);

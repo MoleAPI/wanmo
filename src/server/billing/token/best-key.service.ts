@@ -9,6 +9,7 @@ import { verifyUserId } from "@/lib/utils/session-cookie";
 import { addToken, getTokenKey, searchTokens } from "@/openapi";
 import {
   bffServiceHeader,
+  upstreamApiUrl,
   cookieString,
   clientStoreApiKey,
 } from "@/server/constants";
@@ -35,12 +36,56 @@ function isGuestToken(maskedKey: string | undefined): boolean {
   return serverEnv.guestApiKey.startsWith(`sk-${prefix}`);
 }
 
-export async function resolveBestKey(
-  headers: Record<string, string>,
-): Promise<string | null> {
+export async function resolveBestKey(headers: Record<string, string>) {
+  return (await selectKey(headers, false)).key;
+}
+
+// Concurrent dashboard mounts must share the empty-list check and creation.
+const starters = new Map<string, ReturnType<typeof starterSetup>>();
+
+async function starterSetup(headers: Record<string, string>) {
+  const token = await selectKey(headers, true);
+  const models = token.key
+    ? await listKeyModels(token.key).catch(() => null)
+    : null;
+  return { ...token, models };
+}
+
+async function listKeyModels(key: string): Promise<string[] | null> {
+  // The public catalog cannot tell which models this key may call.
+  const res = await fetch(new URL("/v1/models", upstreamApiUrl), {
+    headers: { Authorization: "Bearer sk-" + key },
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) return null;
+  const { data } = await res.json();
+  if (!Array.isArray(data) || !data.every((m) => typeof m?.id === "string"))
+    return null;
+  return data.map((m) => m.id);
+}
+
+export function starterKey(headers: Record<string, string>) {
+  const id = headers[NEW_API_USER];
+  if (!id || !headers.Authorization)
+    throw status(401, msg("ERRORS.UNAUTHORIZED"));
+  const pending = starters.get(id);
+  if (pending) return pending;
+  const task = starterSetup(headers).finally(() => starters.delete(id));
+  starters.set(id, task);
+  return task;
+}
+
+async function selectKey(headers: Record<string, string>, starter: boolean) {
   const res = await searchTokens({ p: 1, page_size: 100 }, { headers });
   const tokens = res.data?.data?.items;
-  if (!tokens?.length) return createAutoToken(headers);
+  if (!res.data?.success || !Array.isArray(tokens))
+    throw new Error(msg("ERRORS.UNEXPECTED_RESPONSE"));
+  if (!tokens.length && !res.data.data?.total) {
+    const key = await createAutoToken(headers);
+    return { key, created: !!key };
+  }
 
   // Group-pinned tokens are NEVER eligible: when that group's channel churns
   // away every request dies with get_channel_failed, writing no usage rows.
@@ -61,12 +106,16 @@ export async function resolveBestKey(
     enabled.find((tok) => unpinned(tok.group) && !tok.model_limits_enabled) ??
     enabled.find((tok) => unpinned(tok.group));
 
-  if (!best) return createAutoToken(headers);
+  if (!best)
+    return {
+      key: starter ? null : await createAutoToken(headers),
+      created: false,
+    };
 
   const keyRes = await getTokenKey(String(best.id), {
     headers: resolveHeaders(headers),
   });
-  return keyRes.data?.data?.key ?? null;
+  return { key: keyRes.data?.data?.key ?? null, created: false };
 }
 
 async function createAutoToken(

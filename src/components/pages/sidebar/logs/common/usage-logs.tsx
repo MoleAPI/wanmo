@@ -10,33 +10,12 @@ import { renderQuota } from "@/lib/config/constants";
 import { DataTableId } from "@/lib/types/enums";
 import { useLogFilters } from "./use-log-filters";
 import type { ColumnDef } from "@tanstack/react-table";
-import { type TableFeats, titledColumn } from "@/lib/config/table-features";
+import { type TableFeats } from "@/lib/config/table-features";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
-import {
-  LogClientCell,
-  LogDetailsContext,
-  LogExpandToggleCell,
-  LogModelCell,
-  LogPricingDetailsCell,
-  LogSpendCell,
-  LogStreamCell,
-  LogTimeCell,
-  LogTimingCell,
-  LogTokenNameCell,
-  LogTokensCell,
-  LogUserCell,
-} from "./log-cells";
-import { LogDetailsDialog } from "./log-details-dialog";
-import { LogExpandedRow } from "./log-expanded-row";
+import { UsageRow } from "./usage-row";
 import { LogFilters } from "./log-filters";
 import { LogsEmptyState } from "./id-filter-bar";
-import {
-  isConsumeLike,
-  LOG_TYPE_ERROR,
-  LOG_TYPE_REFUND,
-  type LogRow,
-} from "./log-helpers";
+import { type LogRow } from "./log-helpers";
 
 function StatBadge(props: {
   label: string;
@@ -56,9 +35,6 @@ function StatBadge(props: {
 
 export function UsageLogs() {
   const t = useTranslations();
-  const [detailsOpen, setDetailsOpen] = useState(false);
-  const [detailsLog, setDetailsLog] = useState<LogRow | null>(null);
-
   const filters = useLogFilters(DataTableId.LOGS);
   const store = filters.store;
 
@@ -73,93 +49,33 @@ export function UsageLogs() {
 
   const columns: ColumnDef<TableFeats, LogRow>[] = [
     {
-      id: "expand",
-      header: "",
+      id: "request",
+      meta: { headerClassName: "max-md:sr-only" },
+      header: () => (
+        <div className="grid grid-cols-4">
+          {[
+            t("LOGS.TABLE.TIME"),
+            t("LOGS.TABLE.MODEL"),
+            t("LOGS.TABLE.SPEND"),
+            t("TOKEN.TABLE.STATUS"),
+          ].map((x) => (
+            <span key={x}>{x}</span>
+          ))}
+        </div>
+      ),
       enableHiding: false,
       enableSorting: false,
-      meta: { cellClassName: "w-8 px-1" },
-      cell: LogExpandToggleCell,
+      cell: ({ row }) => <UsageRow row={row.original} />,
     },
-    titledColumn(t, "LOGS.TABLE.TIME", {
-      accessorKey: "created_at",
-      enableHiding: false,
-      cell: LogTimeCell,
-      size: 180,
-    }),
-    titledColumn(t, "LOGS.TABLE.USER", {
-      accessorKey: "username",
-      cell: LogUserCell,
-      size: 120,
-    }),
-    titledColumn(t, "LOGS.TABLE.TOKEN", {
-      accessorKey: "token_name",
-      cell: LogTokenNameCell,
-      size: 140,
-    }),
-    titledColumn(t, "LOGS.TABLE.MODEL", {
-      accessorKey: "model_name",
-      cell: LogModelCell,
-      size: 260,
-    }),
-    titledColumn(t, "LOGS.TABLE.CLIENT", {
-      id: "client",
-      cell: LogClientCell,
-      size: 150,
-    }),
-    titledColumn(t, "LOGS.TABLE.STREAM", {
-      id: "stream",
-      cell: LogStreamCell,
-      size: 100,
-    }),
-    titledColumn(t, "LOGS.TABLE.TOKENS", {
-      id: "tokens",
-      meta: { headerClassName: "text-right", cellClassName: "text-right" },
-      cell: LogTokensCell,
-      size: 110,
-    }),
-    titledColumn(t, "LOGS.TABLE.SPEND", {
-      accessorKey: "quota",
-      cell: LogSpendCell,
-      size: 130,
-    }),
-    titledColumn(t, "LOGS.TABLE.TIME_FIRST", {
-      id: "timing",
-      cell: LogTimingCell,
-      size: 130,
-    }),
-    titledColumn(t, "LOGS.TABLE.DETAILS", {
-      accessorKey: "content",
-      cell: LogPricingDetailsCell,
-      size: 180,
-      maxSize: 200,
-    }),
   ];
-
   return (
-    <LogDetailsContext.Provider
-      value={{
-        open: (log) => {
-          setDetailsLog(log);
-          setDetailsOpen(true);
-        },
-      }}
-    >
+    <>
       {stat && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <StatBadge
             label={t("LOGS.STAT.USAGE")}
-            value={renderQuota(stat.quota, 4)}
+            value={renderQuota(stat.quota, 6)}
             accent="bg-sky-500/70"
-          />
-          <StatBadge
-            label={t("LOGS.STAT.RPM")}
-            value={stat.rpm}
-            accent="bg-rose-500/65"
-          />
-          <StatBadge
-            label={t("LOGS.STAT.TPM")}
-            value={stat.tpm.toLocaleString()}
-            accent="bg-slate-400/70"
           />
         </div>
       )}
@@ -171,16 +87,6 @@ export function UsageLogs() {
         columns={columns}
         total={logsQuery.data?.total ?? 0}
         isLoading={logsQuery.isLoading}
-        columnVisibility
-        getRowCanExpand={(row) => isConsumeLike(row.original.type)}
-        rowClassName={(row) =>
-          row.original.type === LOG_TYPE_ERROR
-            ? "bg-red-500/4 hover:bg-red-500/7"
-            : row.original.type === LOG_TYPE_REFUND
-              ? "bg-blue-500/4 hover:bg-blue-500/7"
-              : undefined
-        }
-        renderExpandedRow={(row) => <LogExpandedRow row={row} />}
         filter={() => (
           <LogFilters
             filters={filterValues}
@@ -190,11 +96,6 @@ export function UsageLogs() {
         )}
         emptyState={<LogsEmptyState />}
       />
-      <LogDetailsDialog
-        log={detailsLog}
-        open={detailsOpen}
-        onOpenChange={setDetailsOpen}
-      />
-    </LogDetailsContext.Provider>
+    </>
   );
 }

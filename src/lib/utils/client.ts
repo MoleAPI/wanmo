@@ -17,6 +17,8 @@ import {
   ValueErrorType,
 } from "@sinclair/typebox/errors";
 import { useTranslations } from "next-intl";
+import { errorAction } from "@/lib/api/actionable-error";
+import { createElement } from "react";
 import { toast } from "sonner";
 
 // The resolver forwards only `message` and drops the schema, so a key whose
@@ -75,7 +77,7 @@ export function extractErrorDetail(e: unknown): ErrorDetail {
       body = obj.responseBody;
     else if ("data" in obj && obj.data != null) body = obj.data;
     // Eden Treaty parks a non-2xx body under error.value.
-    else if ("error" in obj && obj.error != null) {
+    else if ("error" in obj && obj.error != null && !("message" in obj)) {
       const edenError = obj.error;
       body =
         typeof edenError === "object" && edenError && "value" in edenError
@@ -137,7 +139,10 @@ export function extractErrorDetail(e: unknown): ErrorDetail {
       param = errObj.param;
   }
 
-  const requestId = message.match(REQUEST_ID_RE)?.[1];
+  const requestId =
+    (isRecord(parsed) && typeof parsed.request_id === "string"
+      ? parsed.request_id
+      : undefined) ?? message.match(REQUEST_ID_RE)?.[1];
   return { message, params: found?.params, code, param, status, requestId };
 }
 
@@ -232,6 +237,40 @@ export function handleError(
   toastId?: string,
 ) {
   const detail = extractErrorDetail(e);
+  const action = errorAction(detail);
+  if (
+    t &&
+    (action ||
+      ((detail.code || detail.status) &&
+        !t.has(detail.message as TranslationKey)))
+  ) {
+    const detailText = [
+      detail.status && "HTTP " + detail.status,
+      detail.code,
+      detail.requestId,
+      detail.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    toast.error(t(action?.message ?? "ERRORS.REQUEST_FAILED"), {
+      duration: 8000,
+      id: toastId,
+      description: createElement(
+        "details",
+        null,
+        createElement("summary", null, t("LOGS.TASK.DETAILS")),
+        detailText,
+      ),
+      action: action && {
+        label: t(action.label),
+        onClick: () =>
+          window.location.assign(
+            action.href === "/login" ? loginHref() : action.href,
+          ),
+      },
+    });
+    return;
+  }
   const title =
     t && t.has(detail.message as TranslationKey)
       ? t(detail.message as TranslationKey, detail.params)

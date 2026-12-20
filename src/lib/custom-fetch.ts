@@ -22,7 +22,14 @@ export class UpstreamError extends Error {
   }
 
   toResponse() {
-    return Response.json(this.data, { status: this.status });
+    const retry = this.headers.get("retry-after");
+    return Response.json(this.data, {
+      status: this.status,
+      headers:
+        this.status === 429 && retry && /^\d+$/.test(retry)
+          ? { "Retry-After": retry }
+          : undefined,
+    });
   }
 }
 

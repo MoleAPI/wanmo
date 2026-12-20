@@ -10,7 +10,10 @@ import type { Context } from "elysia";
 export async function resolveSelf(
   request: Request,
   cookie?: Context["cookie"],
-): Promise<{ user: UserSelfData | null; expired: boolean }> {
+): Promise<{
+  user: (UserSelfData & { has_paid?: boolean }) | null;
+  expired: boolean;
+}> {
   const { upstream } = await deriveUpstream({ request });
   if (!upstream.headers[NEW_API_USER]) {
     // A token without a verifiable user-id is a dead session, not a guest:

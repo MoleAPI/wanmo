@@ -1,5 +1,19 @@
+import { Skeleton } from "./skeleton";
 import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
+
+export function AuthCardSkeleton() {
+  return (
+    <GlassAuthCard>
+      <div aria-busy="true" role="status" className="grid gap-4">
+        <Skeleton className="mx-auto mb-4 h-8 w-1/2" />
+        <Skeleton className="h-11" />
+        <Skeleton className="h-11" />
+        <Skeleton className="mx-auto h-4 w-3/4" />
+      </div>
+    </GlassAuthCard>
+  );
+}
 
 interface GlassAuthCardProps {
   children: ReactNode;

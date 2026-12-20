@@ -1,25 +1,24 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+
+const Consents = dynamic(() =>
+  import("@/components/pages/navbar/consents/consents-page").then(
+    (m) => m.ConsentsPage,
+  ),
+);
 
 export function ConsentsCard() {
   const t = useTranslations();
-
+  const [open, setOpen] = useState(false);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("CONSENT.SETTINGS_TITLE")}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Link
-          href="/consents"
-          className="text-primary text-sm underline-offset-4 hover:underline"
-        >
-          {t("CONSENT.MANAGE")}
-        </Link>
-      </CardContent>
-    </Card>
+    <details onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary className="text-primary cursor-pointer text-sm">
+        {t("CONSENT.MANAGE")}
+      </summary>
+      {open && <Consents embedded />}
+    </details>
   );
 }

@@ -1,11 +1,55 @@
+import { safeJsonParse } from "@/lib/utils/base";
+
 export const CHAT_LOGIN_DRAFT = "chat-login-draft";
+
+const PENDING = "chat-login-send";
+export type PendingChat = {
+  text: string;
+  model: string | null;
+  convId: string | null;
+  expires: number;
+  userId?: number;
+};
+
+export function saveChatDraft(
+  storage: Pick<Storage, "setItem" | "removeItem">,
+  text: string,
+  pending?: PendingChat,
+) {
+  storage.removeItem(PENDING);
+  storage.setItem(CHAT_LOGIN_DRAFT, text);
+  if (pending) storage.setItem(PENDING, JSON.stringify(pending));
+}
 
 export function restoreChatDraft(
   storage: Pick<Storage, "getItem" | "removeItem">,
   composer: { getState(): { text: string }; setText(text: string): void },
+  resume?: {
+    loggedIn: boolean;
+    userId?: number;
+    convId: string | null;
+    send: (model: string | null) => void;
+  },
 ) {
   const draft = storage.getItem(CHAT_LOGIN_DRAFT);
   if (!draft) return;
-  if (!composer.getState().text) composer.setText(draft);
+  const pending = safeJsonParse<PendingChat | null>(
+    storage.getItem(PENDING),
+    null,
+  );
+  const empty =
+    !composer.getState().text &&
+    (!pending || pending.convId === resume?.convId) &&
+    (pending?.userId === undefined || pending.userId === resume?.userId);
+  if (empty) composer.setText(draft);
+  storage.removeItem(PENDING);
   storage.removeItem(CHAT_LOGIN_DRAFT);
+  if (
+    empty &&
+    resume?.loggedIn &&
+    pending?.text === draft &&
+    draft.trim() &&
+    pending.expires > Date.now()
+  )
+    resume.send(pending.model);
 }

@@ -19,6 +19,7 @@ import {
 } from "@/hooks/billing/token-hook";
 import { usePricingVendorsQuery } from "@/hooks/models/pricing-hook";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { confirm } from "@/components/ui/confirm";
 import { renderQuota } from "@/lib/config/constants";
 import { safeJsonParse } from "@/lib/utils/base";
 import type { TokenResponse } from "@/openapi";
@@ -69,7 +70,7 @@ export function TokenKeyCell(props: CellContext<TableFeats, TokenRow>) {
 
   return (
     <div className="flex items-center gap-1">
-      <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-xs">
+      <code className="bg-muted text-foreground min-w-0 rounded px-1.5 py-0.5 font-mono text-xs break-all whitespace-normal">
         {tokenKey.displayKey}
       </code>
       <TooltipProvider>
@@ -292,13 +293,15 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
       variant: "destructive",
       separator: true,
       disabled: deleteMutation.isPending,
-      onClick: () =>
-        deleteMutation.mutate(
-          { id: token.id },
-          {
-            onSuccess: () => toast.success(t("TOKEN.SUCCESS.DELETED")),
-          },
-        ),
+      onClick: async () => {
+        if (await confirmTokenDelete(t))
+          deleteMutation.mutate(
+            { id: token.id },
+            {
+              onSuccess: () => toast.success(t("TOKEN.SUCCESS.DELETED")),
+            },
+          );
+      },
     },
   ];
 
@@ -330,4 +333,16 @@ export function TokenEmptyState(props: { onCreate: () => void }) {
       </Button>
     </div>
   );
+}
+
+export function confirmTokenDelete(
+  t: ReturnType<typeof useTranslations<never>>,
+) {
+  return confirm({
+    title: t("TOKEN.DELETE.TITLE"),
+    description: t("TOKEN.DELETE.DESCRIPTION"),
+    confirmLabel: t("TOKEN.DELETE.BUTTON"),
+    cancelLabel: t("COMMON.CANCEL"),
+    destructive: true,
+  });
 }

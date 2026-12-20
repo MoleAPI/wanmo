@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/icon";
 import { useCharactersQuery } from "@/hooks/ai/rp/characters";
 import { useLorebooksQuery } from "@/hooks/ai/rp/lorebooks";
@@ -13,6 +14,7 @@ import { chatLoadoutAtom, greetingIndexAtom } from "@/store/chat-store";
 import { useAtom, useAtomValue } from "jotai";
 
 export function GreetingPreview() {
+  const t = useTranslations();
   const loadout = useAtomValue(chatLoadoutAtom);
   const [index, setIndex] = useAtom(greetingIndexAtom);
   const charactersQuery = useCharactersQuery();
@@ -46,6 +48,7 @@ export function GreetingPreview() {
       {greetings.length > 1 && (
         <div className="text-muted-foreground mt-2 flex items-center justify-end gap-1 text-xs">
           <Button
+            aria-label={t("CHAT.ACTION.PREVIOUS")}
             variant="ghost"
             size="icon-xs"
             disabled={safeIndex === 0}
@@ -59,6 +62,7 @@ export function GreetingPreview() {
             {safeIndex + 1} / {greetings.length}
           </span>
           <Button
+            aria-label={t("CHAT.ACTION.NEXT")}
             variant="ghost"
             size="icon-xs"
             disabled={safeIndex === greetings.length - 1}

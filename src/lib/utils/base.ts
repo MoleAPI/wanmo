@@ -106,6 +106,8 @@ export function uid(length = 21): string {
 export function copyToClipboardAsync(
   getData: () => Promise<string>,
 ): Promise<void> {
+  if (typeof ClipboardItem === "undefined")
+    return getData().then((t) => navigator.clipboard.writeText(t));
   const blob = getData().then((t) => new Blob([t], { type: "text/plain" }));
   // Without this a getData rejection reports as UNHANDLED even though write() is caught.
   blob.catch(() => {});
@@ -174,7 +176,10 @@ export function handleElysia<T extends { data: unknown; status: number }>(
       message?: unknown;
     } = body;
     if (!envelope.success) {
-      throw new Error(String(envelope.message ?? msg("ERRORS.REQUEST_FAILED")));
+      throw Object.assign(
+        new Error(String(envelope.message ?? msg("ERRORS.REQUEST_FAILED"))),
+        { data: body },
+      );
     }
     if ("data" in envelope) {
       return envelope.data as UnwrapApiResponse<ExtractData<T>>;

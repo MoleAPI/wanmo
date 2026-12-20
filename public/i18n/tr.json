@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Ana içeriğe geç",
+    "FIRST_PAGE": "İlk sayfa",
+    "LAST_PAGE": "Son sayfa",
     "COPY_CODE": "Kodu kopyala",
     "OPEN_MENU": "Menüyü aç",
     "SEARCH": "Ara...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "E-posta ile devam et",
+      "CHECK": "E-postanı kontrol et",
+      "HINT": "15 dakika içinde bağlantıyı bu tarayıcıda aç veya altı haneli kodu gir.",
+      "CHANGE": "E-postayı değiştir",
+      "PASSWORD": "Şifre veya diğer seçenekler",
+      "RETURN": "E-postayı istediğin sayfaya dön ve altı haneli kodu oraya gir.",
+      "INVALID": "Bağlantıyı veya kodu kontrol edip tekrar dene.",
+      "EXPIRED": "Süre doldu. Yeni bir e-posta iste."
+    },
     "LOGIN": {
       "TITLE": "Tekrar Hoş Geldiniz",
       "DESCRIPTION": "{appName} hesabınıza giriş yapın",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "Yeni bağlantı iste"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "Giriş yaparak <terms>Hizmet Şartları</terms>’nı kabul edersiniz. <privacy>Gizlilik Politikası</privacy>’nı inceleyin.",
       "REGISTER": "Hesap oluşturarak <terms>Hizmet Şartlarımızı</terms> kabul etmiş olursunuz. Verilerinizi nasıl işlediğimize ilişkin bilgileri <privacy>Gizlilik Politikamızda</privacy> bulabilirsiniz.",
       "OAUTH": "Bu hizmetlerden biriyle yeni bir hesap oluşturursanız <terms>Hizmet Şartlarımızı</terms> kabul etmiş olursunuz. Verilerinizi nasıl işlediğimize ilişkin bilgileri <privacy>Gizlilik Politikamızda</privacy> bulabilirsiniz."
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "Lütfen güncellenmiş <terms>Hizmet Şartlarını</terms> ve <privacy>Gizlilik Politikasını</privacy> okuyun.",
       "ACCEPT": "Kabul et",
       "LOG_OUT": "Çıkış yap"
+    },
+    "WAITLIST": {
+      "JOIN": "Bekleme listesine katıl",
+      "DONE": "Listedeysin.",
+      "MODELS": "Modeller yakında",
+      "PAYMENTS": "Ödemeler yakında"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "Ayarlar",
     "GIFT_CARDS": "Hediye kartları",
     "CONSENTS": "Onaylar"
+  },
+  "STARTER": {
+    "TOOL": "Araç seçin",
+    "TITLE": "Üç adımda başla",
+    "TEST": "Test isteği gönder",
+    "SPENT": "Bugünkü harcama",
+    "CREDIT": "Bakiye yetersiz. Bakiye yükleyin.",
+    "ROUTE": "Uygun rota yok. Modeli değiştirin veya tekrar deneyin.",
+    "IP": "Bu ağın kayıt sınırına ulaşıldı. Daha sonra deneyin veya giriş yapın.",
+    "LOGIN": "Tekrar giriş yapın.",
+    "PAID": "Ödeme alındı. Bakiyenizi kontrol edin.",
+    "CANCELLED": "Ödeme iptal edildi.",
+    "FAILED": "Ödeme başarısız.",
+    "FIRST": "İlk isteği gönder"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "Kota",
       "QUOTA_PLACEHOLDER": "USD cinsinden miktar (ör. 10)",
       "QUOTA_PRESETS": "Presetler",
-      "UNLIMITED_QUOTA": "Sınırsız Kota",
+      "UNLIMITED_QUOTA": "Ayrı sınır yok (hesap bakiyesi kullanılır)",
       "UNLIMITED_QUOTA_DESC": "Token kotası sadece anahtarın kendisini sınırlar. Gerçek kullanım hala hesap bakiyenizle sınırlıdır.",
       "MODEL_LIMITS": "Model Kısıtlamaları",
       "MODEL_LIMITS_PLACEHOLDER": "Tüm modeller için boş bırakın",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "Kota Uyarı Eşiği",
-      "QUOTA_THRESHOLD_DESC": "Bakiyeniz bu miktarın altına düştüğünde bildirim alın.",
+      "QUOTA_THRESHOLD_DESC": "0 girerseniz yalnızca yetersiz bakiye nedeniyle reddedilen isteklerde bildirim alırsınız.",
       "EMAIL_ADDRESS": "Bildirim E-postası",
       "EMAIL_PLACEHOLDER": "Bildirim e-postası girin",
       "WEBHOOK_URL": "Webhook URL",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "Yeni bir e-posta adresi için hesap oluşturulur.",
     "LOGIN_DRAFT": "Göndermek için giriş yapın. Taslağınız kaydedildi.",
     "SHORTCUTS": {
       "1": "Bu hatayı açıkla",
@@ -5913,6 +5948,7 @@
       "ONGOING": "Devam Ediyor",
       "REPORT_RESOLVED": "Rapor çözüldü",
       "CLICK_AGAIN_TO_UNPIN": "Sabitlemeyi kaldırmak için tekrar tıkla",
+      "PICK_TIME": "Zaman seç",
       "ARIA_STATUS_TRACKER": "Durum izleyici",
       "ARIA_DAY_STATUS": "Gün {n} durumu",
       "DURATION_IN": "({duration} içinde)",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "Otomatik devam",
       "P_AUTOCONTINUE_1": "Otomatik devam, bir yanıt cümle ortasında durduğunda en fazla üç kez devam isteği gönderir. Ayarlar çekmecesinde konuşma başına açıp kapatın.",
       "H_BACKGROUND_MODELS": "Kayıtlarınızdaki arka plan modelleri",
-      "P_BACKGROUND_MODELS_1": "Kullanım loglarınızda hiç seçmediğiniz modellere küçük çağrılar görünür. Bu beklenen bir durumdur. Kısa arka plan işleri sabit bir ücretsiz model havuzunda yarışır:",
-      "P_BACKGROUND_MODELS_2": "Bunları üç iş kullanır: yeni bir konuşmayı adlandırmak (bir kez), bir sorunun web araması gerektirip gerektirmediğine karar vermek ve eski turları ilerleyen özete katlamak.",
-      "P_BACKGROUND_MODELS_3": "Seçtiğiniz modele hiç dokunmaz ve bakiyenizden hiç düşmez. Üçü aynı anda çalışır, bu yüzden yavaş bir ücretsiz model yanıtınızı geciktiremez.",
+      "P_BACKGROUND_MODELS_1": "Sohbet başlıkları için bir model seçerseniz her başlık isteği kullanım günlüğüne ayrı kaydedilir.",
       "H_NEXT": "Sırada ne var",
       "P_NEXT_1": "Bir karakter kartı içe aktarın, bir persona oluşturun, ardından promptun nasıl kurulduğunu görmek için Presetler bölümünü okuyun. Lorebooklar ve Makrolar daha derin sistemleri anlatır.",
       "P_NEXT_2": "tüm dokümantasyon sayfalarında aramayı açar.",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "Uzun hikayeleri bağlam penceresinin ötesinde tutarlı tutmak.",
       "H_SUMMARY": "Yuvarlanan özet",
       "P_SUMMARY_1": "Hafıza açıkken uzun bir sohbetin en eski bölümü ilerleyen bir özete katlanır ve prompttan çıkar. Hikaye büyüse de token kullanımı sabit kalır.",
-      "P_SUMMARY_2": "Özetleme arka planda hızlı ücretsiz modellerde çalışır, böylece sohbete devam edersiniz. Güncel özet bir sistem bloğunda taşınır.",
       "H_RETRIEVAL": "Anlamsal getirme",
       "P_RETRIEVAL_1": "Yakın sohbet gömülür ve eski mesajlar ile lore adaylarıyla karşılaştırılır. En yakın eşleşmeler arka plan olarak enjekte edilir, böylece eski ayrıntılar ilgili olduğunda yeniden yüzeye çıkar.",
       "H_WEBSEARCH": "Web araması",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "Hızlı başlangıç: 5 dakikada ilk isteğiniz",
-        "DESCRIPTION": "Bir {appName} API anahtarı oluşturun ve beş dakikada curl, Python veya Node.js ile ilk OpenAI uyumlu isteğinizi gönderin. :free ile biten modeller ücretsizdir.",
+        "DESCRIPTION": "Beş dakikada çalışan bir API çağrısı.",
         "KEYWORDS": "hızlı başlangıç, API anahtarı, base URL, OpenAI uyumlu, ilk istek, curl, Python, Node.js"
       },
       "TITLE": "Hızlı başlangıç",
       "SUBTITLE": "Beş dakikada çalışan bir API çağrısı.",
       "H_OVERVIEW": "{appName} nasıl çalışır",
-      "P_OVERVIEW_1": "{appName}, OpenAI, Anthropic, Google, DeepSeek, Qwen ve 50''den fazla sağlayıcıdan 200''den fazla modeli tek bir OpenAI uyumlu endpointte sunar. Tek bir dizeyi değiştirerek model değiştirin. Çoğu ücretsizdir ve kart gerektirmez.",
-      "P_OVERVIEW_2": "Yerleşik sohbet, kayıt olmadan ücretsiz modelleri çalıştırır. Konuşmalar tarayıcınızda kalır.",
+      "P_OVERVIEW_1": "Wanmo, tek bir API adresinden aldığı istekleri adı belirtilen modele iletir.",
+      "P_OVERVIEW_2": "Sohbet etmek için giriş yap. Sohbetler bu tarayıcıda saklanır.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "Herhangi bir OpenAI uyumlu istemciyi şu iki değere yönlendirin:",
       "T_VARIABLE": "Değişken",
       "T_VALUE": "Değer",
-      "T_API_KEY_VALUE": "Token sayfasında oluşturduğunuz anahtar",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "Yerel bir protokol kullanan araçlar /v1 olmadan çıplak alan adını alır: Claude Code ANTHROPIC_BASE_URL, Gemini CLI ise GOOGLE_GEMINI_BASE_URL kullanır. Her entegrasyon rehberi tam değeri verir.",
       "H_API_KEY": "Bir API anahtarı oluşturma",
-      "P_API_KEY_1": "Kaydolun, Tokens page bölümünü açın, bir anahtar oluşturun. Yalnızca bir kez gösterilir.",
-      "P_API_KEY_2": "Yerleşik sohbet ücretsiz modellerde anahtarsız çalışır. API istekleri her zaman anahtar gerektirir.",
+      "P_API_KEY_1": "Oturum açıp API Anahtarları bölümünden bir anahtarı kopyalayın veya yenisini oluşturun.",
+      "P_API_KEY_2": "API istekleri için anahtar gerekir.",
       "H_FIRST_REQUEST": "İlk isteğinizi yapın",
       "P_FIRST_REQUEST_1": "YOUR_API_KEY yerine kendi anahtarınızı yazın (giriş yaptıysanız aşağıda doldurulmuştur):",
-      "P_FIRST_REQUEST_2": ":free ile biten modeller ücretsizdir. Diğer her model bakiyenizi kullanır.",
+      "P_FIRST_REQUEST_2": "Katalogdan bir metin modeli seçip fiyatını kontrol et.",
       "H_SDKS": "Resmi SDK'leri kullanma",
       "P_SDKS_1": "Her OpenAI SDK'si değişmeden çalışır. Temel URL'yi ve anahtarı ayarlayın:",
       "H_LEGACY": "Eski API (Chat Completions)",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "Fiyatların, indirimlerin ve erişilebilirliğin nasıl çalıştığını okuyun:",
       "P_API_KEY_SCOPES": "Son kullanma tarihleri, harcama limitleri, model izin listeleri, IP kısıtlamaları ve grup sabitleme şurada anlatılır:",
       "P_NEXT_ERRORS": "Yayına almadan önce durum kodlarına ve hız limitlerine göz atın:",
-      "ALT_CREATE_KEY": "Tokens sayfasındaki anahtar oluşturma penceresi"
+      "ALT_CREATE_KEY": "Bir API anahtarı oluşturma"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "Oluşturulan görsel",
     "RAW": "Ham yanıt (sınırlı)",
     "OFFLINE": "Model çevrimdışı. Test kullanılamıyor."
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "Devam etmek için giriş yap",
+    "AMOUNT_RANGE": "{min} ile {max} arasında {step} adımlarla bir tutar girin.",
+    "RENEWAL": "Abonelik otomatik yenilenir. Kullanılmayan krediler devretmez. Aboneliğinizi Faturalandırma bölümünden yönetin.",
+    "INVITE": "Arkadaşın seni davet etti",
+    "TRIAL": "Deneme bakiyesi",
+    "EMPTY": "Bakiye bitti",
+    "LOW": "Bakiye düşük",
+    "PENDING": "Yatırma doğrulanıyor",
+    "DELAYED": "Yatırma gecikiyor. Yükleme geçmişine bak",
+    "PAID": "Yatırıldı",
+    "REFER": "Arkadaş davet et",
+    "SETUP": "Aşağıdakini ~/.claude/settings.json içine koy. Dosya varsa yalnızca env alanını birleştir.",
+    "PREPARE": "Anahtar hazırlanıyor",
+    "COST": "Bu işlem tutarı",
+    "MORE": "Diğer tutarlar",
+    "DEV": "Geliştirici",
+    "TOKEN": "Hesap yönetim belirteci",
+    "TOKEN_DESC": "Yalnızca hesap yönetimi içindir. API anahtarı olarak kullanma.",
+    "CONNECT": "Başka araç bağla",
+    "SIGNUP": "Kayıt bonusu",
+    "REWARD": "Davet ödülü",
+    "USAGE": "Kullanım",
+    "HOME": "Ana sayfa",
+    "MONTH": "Bu ayın harcaması",
+    "RESEND": "{seconds} sn sonra yeniden gönder",
+    "BONUS": "Sen {inviter}, arkadaşın {invitee} alır",
+    "RATE": "Yükleme komisyonu {rate}",
+    "READY": "Dış araç bağlandı",
+    "STEPS": "{count}/3 adım tamam"
   }
 }

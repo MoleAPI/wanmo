@@ -80,11 +80,11 @@ export function DateTimeRangePicker(props: DateTimeRangePickerProps) {
   // wait for hydration instead of mismatching it.
   const fromLabel =
     hasRange && hydrated
-      ? dayjs(props.value.from).format("MMM D, YYYY HH:mm")
+      ? dayjs(props.value.from).format("YYYY-MM-DD HH:mm")
       : "";
   const toLabel =
     hasRange && hydrated
-      ? dayjs(props.value.to).format("MMM D, YYYY HH:mm")
+      ? dayjs(props.value.to).format("YYYY-MM-DD HH:mm")
       : "";
 
   return (

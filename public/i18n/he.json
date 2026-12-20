@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1871,7 +1871,7 @@
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "דילוג לתוכן הראשי",
+    "FIRST_PAGE": "עמוד ראשון",
+    "LAST_PAGE": "עמוד אחרון",
     "COPY_CODE": "העתק קוד",
     "OPEN_MENU": "פתח תפריט",
     "SEARCH": "חיפוש...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "המשך בדוא״ל",
+      "CHECK": "בדיקת הדואר",
+      "HINT": "יש לפתוח את הקישור בדפדפן הזה או להזין את שש הספרות תוך 15 דקות.",
+      "CHANGE": "שינוי כתובת",
+      "PASSWORD": "סיסמה או דרך אחרת",
+      "RETURN": "יש לחזור לעמוד שבו ביקשת את המייל ולהזין שם את שש הספרות.",
+      "INVALID": "יש לבדוק את הקישור או הקוד ולנסות שוב.",
+      "EXPIRED": "תוקף הבקשה פג. יש לבקש הודעה חדשה."
+    },
     "LOGIN": {
       "TITLE": "ברוכים השבים",
       "DESCRIPTION": "התחברו לחשבון {appName} שלכם",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "בקשת קישור חדש"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "בכניסה לחשבון יש הסכמה ל<terms>תנאי השירות</terms>. אפשר לעיין ב<privacy>מדיניות הפרטיות</privacy>.",
       "REGISTER": "ביצירת חשבון אתם מקבלים את <terms>תנאי השירות</terms> שלנו. מידע על האופן שבו אנו מטפלים במידע שלכם תמצאו ב<privacy>מדיניות הפרטיות</privacy> שלנו.",
       "OAUTH": "אם תיצרו חשבון חדש באמצעות אחד מהשירותים האלה, אתם מקבלים את <terms>תנאי השירות</terms> שלנו. מידע על האופן שבו אנו מטפלים במידע שלכם תמצאו ב<privacy>מדיניות הפרטיות</privacy> שלנו."
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "אנא קראו את <terms>תנאי השירות</terms> ואת <privacy>מדיניות הפרטיות</privacy> המעודכנים.",
       "ACCEPT": "קבלה",
       "LOG_OUT": "התנתקות"
+    },
+    "WAITLIST": {
+      "JOIN": "הצטרפות לרשימת ההמתנה",
+      "DONE": "נרשמת לרשימה.",
+      "MODELS": "מודלים יגיעו בקרוב",
+      "PAYMENTS": "תשלומים בקרוב"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "הגדרות",
     "GIFT_CARDS": "כרטיסי מתנה",
     "CONSENTS": "הסכמות"
+  },
+  "STARTER": {
+    "TOOL": "בחירת כלי",
+    "TITLE": "מתחילים בשלושה שלבים",
+    "TEST": "שליחת בקשת בדיקה",
+    "SPENT": "הוצאות היום",
+    "CREDIT": "אין מספיק יתרה. יש לטעון את החשבון.",
+    "ROUTE": "אין נתיב זמין. אפשר להחליף מודל או לנסות שוב.",
+    "IP": "הגעת למגבלת ההרשמה ברשת זו. נסה מאוחר יותר או התחבר.",
+    "LOGIN": "יש להתחבר שוב.",
+    "PAID": "התשלום התקבל. יש לבדוק את היתרה.",
+    "CANCELLED": "התשלום בוטל.",
+    "FAILED": "התשלום נכשל.",
+    "FIRST": "שליחת הבקשה הראשונה"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "מכסה",
       "QUOTA_PLACEHOLDER": "סכום ב-USD (לדוגמה 10)",
       "QUOTA_PRESETS": "Presets",
-      "UNLIMITED_QUOTA": "מכסה ללא הגבלה",
+      "UNLIMITED_QUOTA": "ללא מגבלה נפרדת (יתרת החשבון)",
       "UNLIMITED_QUOTA_DESC": "מכסת הטוקן מגבילה רק את המפתח עצמו. השימוש בפועל עדיין מוגבל ביתרת החשבון שלכם.",
       "MODEL_LIMITS": "הגבלות מודל",
       "MODEL_LIMITS_PLACEHOLDER": "השאירו ריק לכל המודלים",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "סף אזהרת מכסה",
-      "QUOTA_THRESHOLD_DESC": "קבלו התראה כשהיתרה שלכם יורדת מתחת לסכום הזה.",
+      "QUOTA_THRESHOLD_DESC": "ערך 0 מפעיל התראה רק כשבקשה נדחית בשל יתרה לא מספקת.",
       "EMAIL_ADDRESS": "דואר אלקטרוני להתראות",
       "EMAIL_PLACEHOLDER": "הזינו דואר אלקטרוני להתראות",
       "WEBHOOK_URL": "כתובת Webhook",
@@ -5217,6 +5251,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "NEW_EMAIL_ACCOUNT": "לכתובת דוא״ל חדשה ייווצר חשבון.",
     "LOGIN_DRAFT": "יש להתחבר כדי לשלוח. הטיוטה נשמרה.",
     "SHORTCUTS": {
       "1": "הסבירו את השגיאה",
@@ -5913,6 +5948,7 @@
       "ONGOING": "מתמשך",
       "REPORT_RESOLVED": "הדוח נפתר",
       "CLICK_AGAIN_TO_UNPIN": "לחצו שוב כדי לבטל הצמדה",
+      "PICK_TIME": "בחירת זמן",
       "ARIA_STATUS_TRACKER": "מעקב סטטוס",
       "ARIA_DAY_STATUS": "סטטוס יום {n}",
       "DURATION_IN": "(בתוך {duration})",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "המשך אוטומטי",
       "P_AUTOCONTINUE_1": "המשך אוטומטי מבקש המשך כשתשובה נעצרת באמצע משפט, עד שלוש פעמים. הפעילו או כבו אותו לכל שיחה במגירת ההגדרות.",
       "H_BACKGROUND_MODELS": "מודלים שרצים ברקע ביומנים שלך",
-      "P_BACKGROUND_MODELS_1": "יומני השימוש שלכם מציגים קריאות קטנות למודלים שמעולם לא בחרתם. זה צפוי. משימות רקע קצרות מתחרות על מאגר קבוע של מודלים חינמיים:",
-      "P_BACKGROUND_MODELS_2": "שלוש משימות משתמשות בהם: מתן שם לשיחה חדשה (פעם אחת), החלטה אם שאלה דורשת חיפוש ברשת, וקיפול תורות ישנים לתוך הסיכום המתגלגל.",
-      "P_BACKGROUND_MODELS_3": "הם לעולם לא נוגעים במודל שבחרתם ולעולם לא מחייבים את היתרה שלכם. שלושתם רצים בבת אחת, כך שמודל חינמי איטי לא יכול לעכב את התשובה שלכם.",
+      "P_BACKGROUND_MODELS_1": "אם בחרת מודל לכותרות השיחה, כל בקשה ליצירת כותרת מופיעה בנפרד ביומן השימוש.",
       "H_NEXT": "לאן ממשיכים",
       "P_NEXT_1": "ייבאו כרטיס דמות, צרו פרסונה, ואז קראו את פרק הפריסטים כדי לראות איך ההנחיה מורכבת. ספרי לור ומאקרו מכסים את המערכות העמוקות יותר.",
       "P_NEXT_2": "פותח חיפוש בכל עמודי התיעוד.",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "לשמור על סיפורים ארוכים קוהרנטיים מעבר לחלון ההקשר.",
       "H_SUMMARY": "תקציר מתגלגל",
       "P_SUMMARY_1": "כשהזיכרון מופעל, הקטע הישן ביותר של שיחה ארוכה מתקפל לתוך סיכום מתגלגל ויוצא מההנחיה. השימוש בטוקנים נשאר קבוע ככל שהסיפור גדל.",
-      "P_SUMMARY_2": "הסיכום רץ על מודלים חינמיים מהירים ברקע, כך שאתם ממשיכים לשוחח. הסיכום הנוכחי נלווה בבלוק מערכת.",
       "H_RETRIEVAL": "אחזור סמנטי",
       "P_RETRIEVAL_1": "השיחה האחרונה עוברת הטמעה ומושווית מול הודעות ישנות ומועמדי לור. ההתאמות הקרובות ביותר מוזרקות כרקע, כך שפרטים ישנים צפים כשהם רלוונטיים.",
       "H_WEBSEARCH": "חיפוש ברשת",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "התחלה מהירה: הבקשה הראשונה שלך ב-5 דקות",
-        "DESCRIPTION": "צרו מפתח API של {appName} ושלחו את הבקשה הראשונה תואמת OpenAI עם curl, Python או Node.js בחמש דקות. מודלים שמסתיימים ב-:free לא עולים כלום.",
+        "DESCRIPTION": "קריאת API עובדת בחמש דקות.",
         "KEYWORDS": "התחלה מהירה, מפתח API, base URL, תואם OpenAI, בקשה ראשונה, curl, Python, Node.js"
       },
       "TITLE": "התחלה מהירה",
       "SUBTITLE": "קריאת API עובדת בחמש דקות.",
       "H_OVERVIEW": "איך {appName} עובד",
-      "P_OVERVIEW_1": "{appName} מספק יותר מ-200 מודלים מ-OpenAI, Anthropic, Google, DeepSeek, Qwen ומעל 50 ספקים בנקודת קצה אחת תואמת OpenAI. החליפו מודלים על ידי שינוי מחרוזת אחת. רבים מהם חינמיים ולא דורשים כרטיס אשראי.",
-      "P_OVERVIEW_2": "הצ'אט המובנה מריץ מודלים חינמיים ללא הרשמה. השיחות נשארות בדפדפן שלכם.",
+      "P_OVERVIEW_1": "Wanmo מקבל בקשות בכתובת API אחת ומעביר כל בקשה למודל ששמו צוין בה.",
+      "P_OVERVIEW_2": "יש להתחבר כדי לשוחח. השיחות נשמרות בדפדפן הזה.",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "כוון כל לקוח תואם OpenAI לשני הערכים האלה:",
       "T_VARIABLE": "משתנה",
       "T_VALUE": "ערך",
-      "T_API_KEY_VALUE": "המפתח שאתה יוצר בעמוד האסימונים",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "כלים שמשתמשים בפרוטוקול מקורי מקבלים את הדומיין החשוף, בלי /v1: ‏Claude Code משתמש ב-ANTHROPIC_BASE_URL, ‏Gemini CLI משתמש ב-GOOGLE_GEMINI_BASE_URL. כל מדריך אינטגרציה נותן את הערך המדויק.",
       "H_API_KEY": "יצירת מפתח API",
-      "P_API_KEY_1": "הירשמו, פתחו את Tokens page, צרו מפתח. הוא מוצג פעם אחת בלבד.",
-      "P_API_KEY_2": "הצ'אט המובנה עובד ללא מפתח על מודלים חינמיים. בקשות API תמיד דורשות מפתח.",
+      "P_API_KEY_1": "לאחר הכניסה אפשר להעתיק מפתח קיים או ליצור מפתח חדש בדף מפתחות API.",
+      "P_API_KEY_2": "בקשות API דורשות מפתח.",
       "H_FIRST_REQUEST": "בצע את הבקשה הראשונה שלך",
       "P_FIRST_REQUEST_1": "החליפו את YOUR_API_KEY במפתח שלכם (ממולא למטה אם אתם מחוברים):",
-      "P_FIRST_REQUEST_2": "מודלים שמסתיימים ב-:free לא עולים דבר. כל מודל אחר משתמש ביתרה שלכם.",
+      "P_FIRST_REQUEST_2": "בחרו מודל טקסט בקטלוג ובדקו את המחיר.",
       "H_SDKS": "שימוש ב-SDK הרשמיים",
       "P_SDKS_1": "כל SDK של OpenAI עובד ללא שינוי. הגדירו את כתובת הבסיס ואת המפתח:",
       "H_LEGACY": "API קודם (Chat Completions)",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "כדי להבין מחירים, הנחות וזמינות, קראו את",
       "P_API_KEY_SCOPES": "תאריכי תפוגה, מגבלות הוצאה, רשימות מודלים מותרים, הגבלות IP והצמדת קבוצות מוסברים ב",
       "P_NEXT_ERRORS": "לפני עלייה לאוויר, עברו על קודי הסטטוס והמגבלות ב",
-      "ALT_CREATE_KEY": "חלון יצירת מפתח בעמוד Tokens"
+      "ALT_CREATE_KEY": "יצירת מפתח API"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "תמונה שנוצרה",
     "RAW": "תגובה גולמית (מוגבלת)",
     "OFFLINE": "המודל אינו מקוון. הבדיקה אינה זמינה."
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "כניסה להמשך",
+    "AMOUNT_RANGE": "יש להזין סכום בין {min} ל־{max} בקפיצות של {step}.",
+    "RENEWAL": "המינוי מתחדש אוטומטית. יתרת הזיכוי אינה עוברת לתקופה הבאה. ניתן לנהל את המינוי בדף החיוב.",
+    "INVITE": "חבר הזמין אותך",
+    "TRIAL": "יתרת ניסיון",
+    "EMPTY": "היתרה אזלה",
+    "LOW": "יתרה נמוכה",
+    "PENDING": "מאשרים את הזיכוי",
+    "DELAYED": "הזיכוי איטי. בדוק היסטוריית טעינות",
+    "PAID": "זוכה",
+    "REFER": "הזמן חברים",
+    "SETUP": "שים את הבא ב-~/.claude/settings.json. אם הקובץ קיים, מזג רק את שדה env.",
+    "PREPARE": "מכינים מפתח",
+    "COST": "עלות הפעם",
+    "MORE": "סכומים נוספים",
+    "DEV": "מפתח",
+    "TOKEN": "אסימון ניהול חשבון",
+    "TOKEN_DESC": "לניהול החשבון בלבד. אל תשתמש בו כמפתח API.",
+    "CONNECT": "חבר כלי נוסף",
+    "SIGNUP": "מתנת הרשמה",
+    "REWARD": "פרס הזמנה",
+    "USAGE": "שימוש",
+    "HOME": "בית",
+    "MONTH": "הוצאה החודש",
+    "RESEND": "שליחה חוזרת בעוד {seconds} שנ'",
+    "BONUS": "אתה מקבל {inviter}, החבר מקבל {invitee}",
+    "RATE": "עמלת טעינה {rate}",
+    "READY": "כלי חיצוני חובר",
+    "STEPS": "הושלמו {count}/3 שלבים"
   }
 }

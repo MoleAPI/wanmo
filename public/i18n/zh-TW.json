@@ -256,7 +256,7 @@
       "Q3": "如何計費？",
       "A3": "可選擇方案取得週期補充的額度，也可按量儲值，餘額永不過期。每次呼叫依模型公開單價按 Token 計費，失敗請求不扣費。",
       "Q4": "方案額度用完會怎樣？",
-      "A4": "自動改用帳戶餘額繼續呼叫，對話不中斷。建議保留少量餘額或開啟餘額提醒。",
+      "A4": "若優先使用訂閱且方案允許，額度用完後會改扣帳戶餘額。若不想使用餘額，請在帳單的計費偏好選擇僅使用訂閱。額度不足時，請求可能會停止。",
       "Q5": "每個模型如何定價？",
       "A5": "每個模型只有一個公開單價。背後依優先級與健康度在多個上游之間自動路由並故障切換，無需選擇通道。如有需要，可在控制台為每組金鑰設定折扣率上限。",
       "Q6": "如何確認模型沒有被偷換或靜默降級？",
@@ -1871,7 +1871,7 @@
       "Q1": "{appName} 如何計費？",
       "A1": "可選擇按月補充額度的訂閱方案，或購買永不過期的儲值包。每次呼叫依模型頁顯示的公開單價按 Token 計費。",
       "Q2": "方案額度用完會怎樣？",
-      "A2": "自動改用帳戶餘額繼續呼叫，對話不中斷。建議保留少量餘額或開啟餘額提醒。",
+      "A2": "若優先使用訂閱且方案允許，額度用完後會改扣帳戶餘額。若不想使用餘額，請在帳單的計費偏好選擇僅使用訂閱。額度不足時，請求可能會停止。",
       "Q3": "未用完的方案額度會結轉嗎？",
       "A3": "不會。方案額度依週期補充，每次補充時未用部分作廢；按量儲值的餘額則永不過期。",
       "Q4": "方案卡片上的額度如何計算？",
@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "跳至主要內容",
+    "FIRST_PAGE": "第一頁",
+    "LAST_PAGE": "最後一頁",
     "COPY_CODE": "複製程式碼",
     "OPEN_MENU": "開啟選單",
     "SEARCH": "搜尋...",
@@ -3555,6 +3558,16 @@
     "PL": "Polski"
   },
   "AUTH": {
+    "EMAIL_LINK": {
+      "CONTINUE": "使用電子郵件繼續",
+      "CHECK": "查看信箱",
+      "HINT": "用此瀏覽器開啟信中連結，或在下方輸入 6 位驗證碼。15 分鐘內有效。",
+      "CHANGE": "更換信箱",
+      "PASSWORD": "密碼或其他方式登入",
+      "RETURN": "請回到申請登入的頁面，輸入信中的 6 位驗證碼。",
+      "INVALID": "連結或驗證碼無效，請檢查後重試。",
+      "EXPIRED": "驗證已失效，請重新申請。"
+    },
     "LOGIN": {
       "TITLE": "歡迎回來",
       "DESCRIPTION": "登入您的 {appName} 帳戶",
@@ -3672,6 +3685,7 @@
       "REQUEST_NEW_LINK": "重新申請連結"
     },
     "TERMS_NOTICE": {
+      "LOGIN": "登入即表示你同意<terms>服務條款</terms>。如需瞭解我們如何處理你的資料，請參閱<privacy>隱私權政策</privacy>。",
       "REGISTER": "建立帳戶即表示你接受我們的<terms>服務條款</terms>。關於我們如何處理你的資料，請參閱我們的<privacy>隱私權政策</privacy>。",
       "OAUTH": "如果你透過以下任一服務建立新帳戶，即表示你接受我們的<terms>服務條款</terms>。關於我們如何處理你的資料，請參閱我們的<privacy>隱私權政策</privacy>。"
     },
@@ -3682,6 +3696,12 @@
       "LINKS": "請閱讀更新後的<terms>服務條款</terms>與<privacy>隱私權政策</privacy>。",
       "ACCEPT": "接受",
       "LOG_OUT": "登出"
+    },
+    "WAITLIST": {
+      "JOIN": "加入候補名單",
+      "DONE": "已加入候補名單。",
+      "MODELS": "模型即將上線",
+      "PAYMENTS": "即將開放付款"
     }
   },
   "SIDEBAR": {
@@ -3695,6 +3715,20 @@
     "SETTINGS": "設定",
     "GIFT_CARDS": "禮品卡",
     "CONSENTS": "同意"
+  },
+  "STARTER": {
+    "TOOL": "選擇工具",
+    "TITLE": "三步開始",
+    "TEST": "傳送測試請求",
+    "SPENT": "今日花費",
+    "CREDIT": "餘額不足，請先儲值。",
+    "ROUTE": "暫無可用線路，請更換模型或重試。",
+    "IP": "同一 IP 的註冊次數已達上限，請稍後重試或登入。",
+    "LOGIN": "請重新登入。",
+    "PAID": "付款成功，請查看餘額。",
+    "CANCELLED": "已取消付款。",
+    "FAILED": "付款失敗。",
+    "FIRST": "傳送第一筆請求"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -3800,7 +3834,7 @@
       "QUOTA": "額度",
       "QUOTA_PLACEHOLDER": "美元金額（如 10）",
       "QUOTA_PRESETS": "預設值",
-      "UNLIMITED_QUOTA": "無限額度",
+      "UNLIMITED_QUOTA": "不另設上限（使用帳戶餘額）",
       "UNLIMITED_QUOTA_DESC": "金鑰額度僅限制該金鑰本身，實際用量仍會受帳戶餘額限制。",
       "MODEL_LIMITS": "模型限制",
       "MODEL_LIMITS_PLACEHOLDER": "留空則代表所有模型",
@@ -4583,7 +4617,7 @@
       "METHOD_BARK": "Bark",
       "METHOD_GOTIFY": "Gotify",
       "QUOTA_THRESHOLD": "額度警示門檻",
-      "QUOTA_THRESHOLD_DESC": "當餘額低於此金額時收到通知。",
+      "QUOTA_THRESHOLD_DESC": "填 0 只在餘額不足而拒絕請求時通知。",
       "EMAIL_ADDRESS": "通知信箱",
       "EMAIL_PLACEHOLDER": "請輸入通知信箱",
       "WEBHOOK_URL": "Webhook URL",
@@ -5217,6 +5251,7 @@
       "MCP": "支援 MCP 的用戶端可讀取",
       "ERROR": "Key 已建立但讀取失敗，請前往 API Key 頁面複製。"
     },
+    "NEW_EMAIL_ACCOUNT": "首次使用此信箱將自動建立帳號。",
     "LOGIN_DRAFT": "登入後即可傳送，草稿已保留",
     "SHORTCUTS": {
       "1": "解釋這段錯誤",
@@ -5913,6 +5948,7 @@
       "ONGOING": "進行中",
       "REPORT_RESOLVED": "報告已關閉",
       "CLICK_AGAIN_TO_UNPIN": "再次點擊取消釘選",
+      "PICK_TIME": "選擇時間查看狀態",
       "ARIA_STATUS_TRACKER": "狀態追蹤器",
       "ARIA_DAY_STATUS": "第 {n} 天狀態",
       "DURATION_IN": "（{duration}後）",
@@ -6384,9 +6420,7 @@
       "H_AUTOCONTINUE": "自動續寫",
       "P_AUTOCONTINUE_1": "自動續寫會在回覆中途停下時要求續寫，最多三次。可在設定抽屜中依對話開關。",
       "H_BACKGROUND_MODELS": "紀錄中的背景模型",
-      "P_BACKGROUND_MODELS_1": "你的使用記錄裡出現了你從未挑選過的模型的小額呼叫。這是正常的。短小的背景工作會競用一組固定的免費模型：",
-      "P_BACKGROUND_MODELS_2": "有三項工作會用到它們：替新對話命名（一次）、判斷某個問題是否需要網路搜尋，以及把較早的對話摺進滾動摘要。",
-      "P_BACKGROUND_MODELS_3": "它們完全不會動用你挑選的模型，也不會扣你的餘額。三者同時執行，因此某個較慢的免費模型不會拖慢你的回覆。",
+      "P_BACKGROUND_MODELS_1": "若指定了對話標題模型，產生標題的請求也會列入用量記錄。",
       "H_NEXT": "接下來去哪",
       "P_NEXT_1": "先匯入一張角色卡、建立一個人設，接著閱讀預設，了解提示是怎麼組出來的。世界書與巨集介紹更深層的機制。",
       "P_NEXT_2": "可在所有文件頁面中搜尋。",
@@ -6743,7 +6777,6 @@
       "SUBTITLE": "讓長篇故事在上下文視窗之外仍保持連貫。",
       "H_SUMMARY": "滾動摘要",
       "P_SUMMARY_1": "啟用記憶後，長對話中最早的一段會摺進滾動摘要並退出提示。故事變長，token 用量仍維持平穩。",
-      "P_SUMMARY_2": "摘要會在背景由快速的免費模型產生，你可以繼續聊天。目前的摘要會隨系統區塊一起送出。",
       "H_RETRIEVAL": "語意擷取",
       "P_RETRIEVAL_1": "近期對話會被轉成向量，並與較早的訊息和候選世界書內容比對。最接近的內容會當作背景注入，因此舊細節會在相關時重新浮現。",
       "H_WEBSEARCH": "網路搜尋",
@@ -7014,26 +7047,26 @@
     "QUICKSTART": {
       "META": {
         "TITLE": "快速上手：5 分鐘內完成你的第一個請求",
-        "DESCRIPTION": "建立 {appName} API 金鑰，五分鐘內用 curl、Python 或 Node.js 送出你的第一個 OpenAI 相容請求。以 :free 結尾的模型完全免費。",
+        "DESCRIPTION": "五分鐘內跑出一次可用的 API 呼叫。",
         "KEYWORDS": "快速上手，API 金鑰，base URL，相容 OpenAI，第一個請求，curl，Python，Node.js"
       },
       "TITLE": "快速上手",
       "SUBTITLE": "五分鐘內跑出一次可用的 API 呼叫。",
       "H_OVERVIEW": "{appName} 的運作方式",
-      "P_OVERVIEW_1": "{appName} 在單一 OpenAI 相容端點上提供來自 OpenAI、Anthropic、Google、DeepSeek、Qwen 等 50 多家供應商的 200 多個模型。改一個字串就能換模型。其中許多是免費的，也不必綁卡。",
-      "P_OVERVIEW_2": "內建聊天不必註冊就能使用免費模型。對話會留在你的瀏覽器中。",
+      "P_OVERVIEW_1": "Wanmo 透過同一個 API 網址連接多個模型，依請求中的模型名稱轉送。",
+      "P_OVERVIEW_2": "登入後即可對話，記錄保存在目前的瀏覽器。",
       "H_BASE_URL": "Base URL",
       "P_BASE_URL_1": "將任何相容 OpenAI 的用戶端指向這兩個值：",
       "T_VARIABLE": "變數",
       "T_VALUE": "值",
-      "T_API_KEY_VALUE": "你在權杖頁面建立的金鑰",
+      "T_API_KEY_VALUE": "API Key",
       "P_BASE_URL_2": "使用原生通訊協定的工具只要填不含 /v1 的網域：Claude Code 用 ANTHROPIC_BASE_URL，Gemini CLI 用 GOOGLE_GEMINI_BASE_URL。每篇整合指南都會給出確切的值。",
       "H_API_KEY": "建立 API 金鑰",
-      "P_API_KEY_1": "註冊後開啟 Tokens 頁面建立金鑰。它只會顯示一次。",
-      "P_API_KEY_2": "內建聊天在免費模型上不需要金鑰就能用。API 請求則一律需要金鑰。",
+      "P_API_KEY_1": "登入後，到金鑰頁複製現有金鑰或建立一把。",
+      "P_API_KEY_2": "呼叫 API 需要金鑰。",
       "H_FIRST_REQUEST": "發出你的第一個請求",
       "P_FIRST_REQUEST_1": "把 YOUR_API_KEY 換成你的金鑰（已登入時下方會自動填好）：",
-      "P_FIRST_REQUEST_2": "以 :free 結尾的模型不收費。其他模型會消耗你的餘額。",
+      "P_FIRST_REQUEST_2": "請在模型目錄選擇文字模型並確認價格。",
       "H_SDKS": "使用官方 SDK",
       "P_SDKS_1": "任何 OpenAI SDK 都能直接使用。只要設定基礎網址與金鑰：",
       "H_LEGACY": "舊版相容（Chat Completions）",
@@ -7043,7 +7076,7 @@
       "P_NEXT_2": "價格、折扣與可用性的運作方式請閱讀：",
       "P_API_KEY_SCOPES": "到期時間、消費上限、模型白名單、IP 限制與供應商群組釘選見：",
       "P_NEXT_ERRORS": "上線前請瀏覽狀態碼與速率限制：",
-      "ALT_CREATE_KEY": "Tokens 頁面上的建立金鑰對話框"
+      "ALT_CREATE_KEY": "建立 API 金鑰"
     },
     "MODELS_AND_PRICING": {
       "META": {
@@ -8940,5 +8973,36 @@
     "IMAGE": "生成的圖片",
     "RAW": "原始回應（已限制長度）",
     "OFFLINE": "模型已離線，暫時無法測試。"
+  },
+  "CONSOLE": {
+    "LOGIN_CONTINUE": "登入後繼續",
+    "AMOUNT_RANGE": "請輸入 {min} 至 {max} 的金額，最小增量為 {step}。",
+    "RENEWAL": "訂閱會自動續費，未用額度不結轉。請在帳單頁管理訂閱。",
+    "INVITE": "好友邀請你加入",
+    "TRIAL": "試用餘額",
+    "EMPTY": "餘額已用完",
+    "LOW": "餘額偏低",
+    "PENDING": "正在確認到帳",
+    "DELAYED": "到帳較慢，請查看儲值紀錄",
+    "PAID": "已到帳",
+    "REFER": "邀請好友",
+    "SETUP": "將以下內容放入 ~/.claude/settings.json。已有檔案只需合併 env 欄位。",
+    "PREPARE": "正在準備金鑰",
+    "COST": "本次花費",
+    "MORE": "更多金額",
+    "DEV": "開發者",
+    "TOKEN": "帳戶管理權杖",
+    "TOKEN_DESC": "僅用於管理帳戶，請勿用作 API 金鑰。",
+    "CONNECT": "接入另一個工具",
+    "SIGNUP": "註冊贈送",
+    "REWARD": "邀請獎勵",
+    "USAGE": "用量",
+    "HOME": "首頁",
+    "MONTH": "本月花費",
+    "RESEND": "{seconds} 秒後可重發",
+    "BONUS": "你獲得 {inviter}，好友獲得 {invitee}",
+    "RATE": "儲值返佣 {rate}",
+    "READY": "外部工具已接通",
+    "STEPS": "已完成 {count}/3 步"
   }
 }

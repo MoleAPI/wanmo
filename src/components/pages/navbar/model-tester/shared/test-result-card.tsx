@@ -528,6 +528,7 @@ export function TestResultCard(props: {
             </span>
             {props.onDelete ? (
               <Button
+                aria-label={t("COMMON.DELETE")}
                 size="icon"
                 variant="ghost"
                 className="size-7"

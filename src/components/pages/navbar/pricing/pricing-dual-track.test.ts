@@ -42,6 +42,23 @@ describe("/pricing dual track (P0-3)", () => {
     expect(page).toContain("aria-checked={billingInterval === value}");
   });
 
+  it("does not expose checkout or credential inputs before hydration", () => {
+    expect(page).toContain("const ready = hydrated && !billing.topUpPending");
+    expect(page).toMatch(
+      /!ready \? \([\s\S]+?role="status"[\s\S]+?: canPay \? \([\s\S]+?<TopUpAmountPicker/,
+    );
+    expect(page).toContain("disabled={!hydrated || billing.isSubMutating}");
+    for (const form of ["login", "register"]) {
+      const source = readFileSync(
+        join(import.meta.dir, "../../auth", form + "-form.tsx"),
+        "utf8",
+      );
+      expect(source).toContain(
+        "if (!hydrated || statusQuery.isPending) return <AuthCardSkeleton />",
+      );
+    }
+  });
+
   it("both pages share amount, bonus and invoice choices", () => {
     expect(page).toContain("<TopUpAmountPicker");
     expect(page).toContain("<LantuPaymentDialog");
