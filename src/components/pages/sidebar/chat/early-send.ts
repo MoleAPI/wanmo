@@ -19,10 +19,11 @@ export const earlySendScript = `(() => {
     const dialog = intent.dialog, send = form.querySelector("button");
     const slot = form.querySelector("[data-sitekey]"), email = form.querySelector("input");
     const other = dialog.querySelector("[data-other]");
-    let widget, token, timer, busy = false;
+    let widget, token, timer, expiry, queued, busy = false;
     const current = () => dialog.open && document.chatStart === intent;
     const stop = () => {
       clearTimeout(timer);
+      clearTimeout(expiry);
       if (widget != null) window.turnstile.remove(widget);
       widget = token = undefined;
       send.disabled = true;
@@ -32,36 +33,38 @@ export const earlySendScript = `(() => {
       if (!current() || !intent.waiting) return;
       intent.waiting = false;
       intent.result = result;
+      delete dialog.dataset.queued;
       stop();
       dialog.dataset.step = result?.sentAt ? "code" : "loading";
       document.dispatchEvent(new Event("chat-email-ready"));
       if (dialog.open && result?.sentAt) dialog.querySelector("[data-code]").focus();
     };
     const fail = () => {
-      if (current() && !busy) finish();
+      if (current() && !busy) finish(queued ? {queued} : undefined);
       return true;
     };
     dialog.onclose = () => {
       if (dialog.open) return;
       stop();
       dialog.onclose = null;
+      delete dialog.dataset.queued;
       delete dialog.dataset.step;
       form.onsubmit = other.onclick = email.oninput = null;
       dialog.querySelector("[data-code]").value = "";
     };
     other.onclick = () => { if (!busy) finish({password:true}); };
-    email.oninput = () => { send.disabled = busy || !token || !email.value.trim(); };
-    form.onsubmit = async event => {
-      event.preventDefault();
-      if (!current() || !intent.waiting || busy || !token || !email.value.trim()) return;
+    email.oninput = () => { send.disabled = busy || !!queued || !email.value.trim(); };
+    const request = async () => {
+      if (!current() || !intent.waiting || busy || !token || !queued) return;
+      if (queued.address !== email.value.trim() || queued.until <= Date.now()) return finish();
       busy = true;
-      send.disabled = other.disabled = email.readOnly = true;
+      clearTimeout(expiry);
       dialog.dataset.step = "sending";
       try {
         const terms = JSON.parse(form.dataset.terms);
         const response = await fetch("/api/auth/account/login/email-link", {
           method: "POST", headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({...terms, locale:terms.terms_locale, email:email.value.trim(), turnstile:token}),
+          body: JSON.stringify({...terms, locale:terms.terms_locale, email:queued.address, turnstile:token}),
           signal: AbortSignal.timeout(20000)
         });
         const data = await response.json().catch(() => ({}));
@@ -69,8 +72,18 @@ export const earlySendScript = `(() => {
           {error: response.status === 429 ? "rate_limit_exceeded" : data.code || "unknown"});
       } catch { finish({error:"unknown"}); }
     };
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (queued || !current() || !intent.waiting || !email.value.trim()) return;
+      queued = {address:email.value.trim(), until:Date.now()+60000};
+      expiry = setTimeout(() => finish({error:"turnstile_failed"}),60000);
+      dialog.dataset.queued = "true";
+      send.disabled = other.disabled = email.readOnly = true;
+      return request();
+    };
     dialog.dataset.step = "verify";
     other.disabled = email.readOnly = false;
+    send.disabled = !email.value.trim();
     const render = () => {
       if (!current() || !intent.waiting) return;
       clearTimeout(timer);
@@ -80,9 +93,9 @@ export const earlySendScript = `(() => {
           callback: value => {
             if (!current() || busy || !intent.waiting) return;
             token = value;
-            send.disabled = !value || !email.value.trim();
+            return request();
           },
-          "expired-callback": () => { token = undefined; send.disabled = true; },
+          "expired-callback": () => { token = undefined; },
           "error-callback": fail, "timeout-callback": fail, "unsupported-callback": fail
         });
       } catch { fail(); }
@@ -146,6 +159,7 @@ type ChatIntent = {
 };
 
 export type EarlyEmail = {
+  queued?: { address: string; until: number };
   sentAt?: number;
   code?: string;
   error?: string;

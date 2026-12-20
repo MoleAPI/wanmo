@@ -885,10 +885,10 @@ const Composer: FC = () => {
           className="group/start bg-background text-foreground fixed inset-0 m-auto w-[calc(100%-1rem)] max-w-md rounded-2xl border p-3 shadow-xl backdrop:bg-black/50 sm:p-7"
         >
           {verifyKey && (
-            <link
-              rel="preload"
-              as="script"
-              href={verificationScript}
+            <script
+              id="cf-turnstile-script"
+              src={verificationScript}
+              async
               fetchPriority="high"
             />
           )}
@@ -932,7 +932,15 @@ const Composer: FC = () => {
                       suppressHydrationWarning
                       className={cn(buttonVariants(), "h-11")}
                     >
-                      {t("AUTH.VERIFICATION.SEND_CODE")}
+                      <span className="group-data-[queued]/start:hidden">
+                        {t("AUTH.VERIFICATION.SEND_CODE")}
+                      </span>
+                      <span
+                        role="status"
+                        className="hidden group-data-[queued]/start:inline"
+                      >
+                        {t("CHAT.CODE_PENDING")}
+                      </span>
                     </button>
                     <TermsNotice variant={notice} />
                     <button

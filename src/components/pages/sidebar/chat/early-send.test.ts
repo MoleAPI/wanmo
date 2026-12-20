@@ -156,15 +156,13 @@ function emailStart() {
 
 test("the first HTML verifies and requests one code before hydration, then hands off once", async () => {
   const { options, requests, dialog, send, take } = emailStart();
-  await send();
-  expect(requests).toHaveLength(0);
   expect(take()).toBeUndefined();
   expect(dialog.open).toBe(true);
   options.callback("expired");
   options["expired-callback"]();
-  await send();
+  await Promise.all([send(), send()]);
   expect(requests).toHaveLength(0);
-  options.callback("proof");
+  await options.callback("proof");
   await Promise.all([send(), send()]);
   expect(requests).toEqual([
     [
@@ -191,9 +189,28 @@ test("a challenge failure resumes regular login, a cancelled challenge cannot se
   first.options["error-callback"]();
   expect(first.take()).toEqual({ initialEmail: "user@example.com" });
   const second = emailStart();
-  second.dialog.close();
-  second.options.callback("late");
   await second.send();
+  second.dialog.close();
+  second.dialog.onclose?.(new Event("close"));
+  second.options.callback("late");
   expect(second.requests).toHaveLength(0);
   expect(second.take()).toBeUndefined();
+});
+
+test("a queued email cannot follow an address change or survive a delayed verification", async () => {
+  const first = emailStart();
+  await first.send();
+  first.dialog.querySelector("input")!.value = "other@example.com";
+  await first.options.callback("proof");
+  expect(first.requests).toHaveLength(0);
+  const second = emailStart();
+  await second.send();
+  const now = Date.now;
+  try {
+    Date.now = () => now() + 61000;
+    await second.options.callback("late");
+    expect(second.requests).toHaveLength(0);
+  } finally {
+    Date.now = now;
+  }
 });

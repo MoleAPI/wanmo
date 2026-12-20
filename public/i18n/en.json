@@ -5252,6 +5252,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "CODE_PENDING": "We’ll send your code after verification",
     "NEW_EMAIL_ACCOUNT": "We’ll create an account if you’re new.",
     "LOGIN_DRAFT": "Log in to send. Your draft is saved.",
     "SHORTCUTS": {
