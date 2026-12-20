@@ -24,7 +24,7 @@ export const queryKeys = {
     ["dashboard-flow", params] as const,
 
   tokens: (params?: EdenQuery<typeof rpc.api.billing.token.search>) =>
-    ["tokens", params] as const,
+    params ? (["tokens", params] as const) : (["tokens"] as const),
   bestKey: () => ["best-key"] as const,
   userGroups: () => ["user-groups"] as const,
 
@@ -35,7 +35,10 @@ export const queryKeys = {
 
   topUpHistory: (
     params?: EdenQuery<typeof rpc.api.billing.core.transactions.topups>,
-  ) => ["topup-history", params] as const,
+  ) =>
+    params
+      ? (["topup-history", params] as const)
+      : (["topup-history"] as const),
   subscriptionOrders: (
     params?: EdenQuery<typeof rpc.api.billing.core.transactions.orders>,
   ) => ["subscription-orders", params] as const,
@@ -49,7 +52,10 @@ export const queryKeys = {
 
   partnerGiftCards: (
     params?: EdenQuery<typeof rpc.api.billing.partner.redemption>,
-  ) => ["partner-gift-cards", params] as const,
+  ) =>
+    params
+      ? (["partner-gift-cards", params] as const)
+      : (["partner-gift-cards"] as const),
 
   usageLogs: (params?: EdenQuery<typeof rpc.api.ops.logs>) =>
     ["usage-logs", params] as const,
@@ -59,7 +65,10 @@ export const queryKeys = {
   taskLogs: (params?: EdenQuery<typeof rpc.api.ops.logs.task>) =>
     ["task-logs", params] as const,
 
-  conversations: (keyword?: string) => ["conversations", keyword] as const,
+  conversations: (keyword?: string) =>
+    keyword
+      ? (["conversations", keyword] as const)
+      : (["conversations"] as const),
   chatGroups: () => ["chat-groups"] as const,
   chatMeta: (id: string) => ["chat-meta", id] as const,
   chatMessages: (id: string) => ["chat-messages", id] as const,
