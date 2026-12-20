@@ -99,7 +99,7 @@ function emailStart() {
       <button class="aui-composer-send"></button></form>
     <dialog id="chat-start">
       <form data-terms='{"terms_locale":"en","terms_version":"v1"}'>
-        <input type="email" value="user@example.com" />
+        <input type="email" required />
         <div data-sitekey="fixture"></div><button disabled></button><button data-other></button>
       </form><input data-code />
     </dialog></body></html>`);
@@ -145,6 +145,9 @@ function emailStart() {
     preventDefault() {},
     stopPropagation() {},
   });
+  // Simulate a browser filling the email without input/change events.
+  submit.querySelector("input")!.value = "user@example.com";
+  expect(submit.querySelector("button")!.disabled).toBe(false);
   return {
     options,
     requests,

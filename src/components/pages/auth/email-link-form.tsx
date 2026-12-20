@@ -160,6 +160,7 @@ export function EmailLinkForm({
   async function submit(
     proof?: { link_secret: string } | { code: string },
     verification = captcha,
+    address = email.trim(),
   ) {
     if (
       submitting.current ||
@@ -174,7 +175,7 @@ export function EmailLinkForm({
     try {
       if (!proof) {
         const result = await api.post({
-          email: email.trim(),
+          email: address,
           locale,
           ...terms,
           turnstile: verification,
@@ -311,25 +312,25 @@ export function EmailLinkForm({
         onSubmit={(e) => {
           e.preventDefault();
           if (queued) return;
+          const fields = new FormData(e.currentTarget);
+          if (sent) return void submit({ code: String(fields.get("code")) });
+          // Autofill during hydration may not dispatch a change event.
+          const address = String(fields.get("email") ?? "").trim();
+          if (!address) return;
+          setEmail(address);
           if (
-            !sent &&
             onChatVerified &&
             required &&
             !captcha &&
             !busy &&
             !seconds &&
-            email.trim() &&
             status.turnstile_site_key
           ) {
             setError("");
-            setQueued({ address: email.trim(), until: Date.now() + 60000 });
+            setQueued({ address, until: Date.now() + 60000 });
             return;
           }
-          void submit(
-            sent
-              ? { code: String(new FormData(e.currentTarget).get("code")) }
-              : undefined,
-          );
+          void submit(undefined, captcha, address);
         }}
       >
         {sent ? (
@@ -453,7 +454,7 @@ export function EmailLinkForm({
                 busy ||
                 !!queued ||
                 seconds > 0 ||
-                !email.trim() ||
+                (!onChatVerified && !email.trim()) ||
                 (required &&
                   !captcha &&
                   !(onChatVerified && status.turnstile_site_key))

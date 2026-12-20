@@ -928,7 +928,6 @@ const Composer: FC = () => {
                     )}
                     <button
                       type="submit"
-                      disabled
                       suppressHydrationWarning
                       className={cn(buttonVariants(), "h-11")}
                     >
