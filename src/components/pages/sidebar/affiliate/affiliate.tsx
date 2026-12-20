@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CommissionsTab } from "./commissions-tab";
 import { InviteesTab } from "./invitees-tab";
+import { commissionRate } from "./commission-rate";
 import { TransferDialog } from "./transfer-dialog";
 
 export function Invitation({ compact = false }: { compact?: boolean }) {
@@ -24,7 +25,10 @@ export function Invitation({ compact = false }: { compact?: boolean }) {
   const user = useAuthQuery().data;
   const status = useStatusQuery().data;
   const affCode = user?.aff_code;
-  const rate = user?.aff_commission_rate ?? status?.referral_commission_percent;
+  const rate = commissionRate(
+    user?.aff_commission_rate,
+    status?.referral_commission_percent,
+  );
   const unit = status?.quota_per_unit;
   const inviter = status?.quota_for_inviter;
   const invitee = status?.quota_for_invitee;
@@ -56,7 +60,7 @@ export function Invitation({ compact = false }: { compact?: boolean }) {
             })}
           </p>
         )}
-      {rate != null && rate > 0 && (
+      {rate != null && (
         <p className="text-sm">
           {t("CONSOLE.RATE", { rate: rate + "%" })}
           {!!user?.aff_commission_max_recharges &&

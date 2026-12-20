@@ -71,6 +71,9 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
     OAuthButtons: () => null,
     buildOAuthAuthorizeUrl: () => "",
   }));
+  mock.module("@/components/pages/auth/email-link-form", () => ({
+    EmailLinkForm: () => null,
+  }));
   mock.module("@/components/pages/auth/terms-notice", () => ({
     TermsNotice: () => null,
     useTermsShown: () => ({}),

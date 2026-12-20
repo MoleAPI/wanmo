@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
 import { extractErrorDetail } from "@/lib/utils/client";
-import { getCookie } from "cookies-next/client";
+import { deleteCookie, getCookie } from "cookies-next/client";
 import { retrySeconds } from "./retry-seconds";
 import { AFF_CODE_KEY, RESEND_COOLDOWN_SECONDS } from "@/lib/config/constants";
 import { finishLogin } from "./auth-redirect-capture";
@@ -16,6 +16,7 @@ import type { VerificationMethod } from "@/lib/validation/auth";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { useLocale, useTranslations } from "next-intl";
 import {
+  useCallback,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
@@ -38,6 +39,10 @@ export function EmailLinkForm({
   const locale = useLocale();
   const { data: status, isError } = useStatusQuery();
   const [email, setEmail] = useState("");
+  // The server-rendered input can be filled before the form hydrates.
+  const captureEmail = useCallback((input: HTMLInputElement | null) => {
+    if (input?.value) setEmail(input.value);
+  }, []);
   const [sent, setSent] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [verifyLimited, setVerifyLimited] = useState(false);
@@ -68,6 +73,7 @@ export function EmailLinkForm({
   }, [seconds]);
 
   function finish() {
+    deleteCookie(AFF_CODE_KEY);
     trackEvent(landing ? "email_link_login_link" : "email_link_login_code", {});
     finishLogin(locale);
   }
@@ -243,7 +249,7 @@ export function EmailLinkForm({
             name="email"
             type="email"
             autoComplete="email"
-            value={email}
+            ref={captureEmail}
             onChange={(e) => setEmail(e.target.value)}
             maxLength={254}
             required

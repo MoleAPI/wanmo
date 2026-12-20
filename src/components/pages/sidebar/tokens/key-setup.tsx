@@ -36,6 +36,7 @@ export function KeySetup({
   const [chosen, setChosen] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof extractErrorDetail>>();
   const auth = useAuthQuery();
+  const steps = sent || (auth.data?.request_count ?? 0) > 0 ? 3 : chosen ? 2 : 1;
   const catalog = usePricingCatalogQuery();
   const [now] = useState(Date.now);
   const candidates = starterModels(catalog.data?.models ?? [], {
@@ -125,10 +126,10 @@ export function KeySetup({
         <div className="text-muted-foreground flex items-center gap-3 text-xs">
           <progress
             className="accent-primary h-1 grow"
-            value={sent ? 3 : chosen ? 2 : 1}
+            value={steps}
             max={3}
           />
-          {t("CONSOLE.STEPS", { count: sent ? 3 : chosen ? 2 : 1 })}
+          {t("CONSOLE.STEPS", { count: steps })}
         </div>
       )}
       <KeySnippet

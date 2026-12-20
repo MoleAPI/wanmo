@@ -73,7 +73,7 @@ export function Dashboard(props: DashboardProps) {
   }, [user?.id, user?.request_count]);
 
   const locale = useLocale();
-  if (!user?.id || user.quota <= 0) return null;
+  if (!user?.id) return null;
   return (
     <PageContent>
       <div className="mx-auto w-full max-w-3xl min-w-0 space-y-4">
@@ -91,7 +91,7 @@ export function Dashboard(props: DashboardProps) {
         </div>
         {choice?.id !== user.id ? (
           <div className="bg-muted h-36 animate-pulse rounded-xl" />
-        ) : choice.closed ? (
+        ) : user.quota <= 0 || choice.closed ? (
           <Overview quota={user.quota} />
         ) : (
           <>

@@ -116,6 +116,9 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
   mock.module("@/components/elements/form/my-form-input", () => ({
     MyFormInput: () => null,
   }));
+  mock.module("@/components/pages/auth/email-link-form", () => ({
+    EmailLinkForm: () => null,
+  }));
   mock.module("@/components/pages/auth/terms-notice", () => ({
     TermsNotice: () => null,
     useTermsShown: () => ({}),
