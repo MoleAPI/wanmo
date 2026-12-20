@@ -74,6 +74,8 @@ export function Dashboard(props: DashboardProps) {
 
   const locale = useLocale();
   if (!user?.id) return null;
+  const showStarter = user.quota > 0 && !choice?.closed;
+  const showOverview = !showStarter || user.request_count > 0;
   return (
     <PageContent>
       <div className="mx-auto w-full max-w-3xl min-w-0 space-y-4">
@@ -91,14 +93,17 @@ export function Dashboard(props: DashboardProps) {
         </div>
         {choice?.id !== user.id ? (
           <div className="bg-muted h-36 animate-pulse rounded-xl" />
-        ) : user.quota <= 0 || choice.closed ? (
-          <Overview quota={user.quota} />
         ) : (
           <>
-            <p>
-              {t("BILLING.CURRENT_BALANCE")} · {renderQuota(user.quota, 6)}
-            </p>
-            <Starter key={user.id} id={user.id} onDismiss={closeStarter} />
+            {!showOverview && (
+              <p>
+                {t("BILLING.CURRENT_BALANCE")} · {renderQuota(user.quota, 6)}
+              </p>
+            )}
+            {showStarter && (
+              <Starter key={user.id} id={user.id} onDismiss={closeStarter} />
+            )}
+            {showOverview && <Overview quota={user.quota} />}
           </>
         )}
       </div>
