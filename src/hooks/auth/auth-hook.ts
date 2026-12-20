@@ -7,6 +7,7 @@ import { queryKeys } from "@/lib/react-query/keys";
 import { rpc } from "@/lib/rpc";
 import type { EdenArgs } from "@/lib/types/eden";
 import { handleElysia } from "@/lib/utils/base";
+import { reloadAfterLogout } from "@/lib/utils/session-navigation";
 import { useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 import type { UserSelfData } from "@/openapi";
@@ -113,11 +114,11 @@ export function useLogoutMutation() {
       handleElysia(await rpc.api.auth.account.logout.post()),
     onSuccess: () => {
       try {
-        localStorage.setItem("wanmo-session-changed", String(Date.now()));
+        localStorage.setItem("wanmo-session-changed", `logout:${Date.now()}`);
       } catch {
         /* storage disabled */
       }
-      window.location.reload();
+      reloadAfterLogout();
     },
   });
 }
