@@ -77,7 +77,7 @@ export function guideClientLabel(name: string, version?: string): string {
  * the same host's rendered guide as the source of instructions there.
  */
 export function setupPromptValues(
-  guide: SetupGuide,
+  guide: Omit<SetupGuide, "steps"> & { steps: readonly unknown[] },
   locale: Locale,
   clientName: string,
   siteOrigin: string,
