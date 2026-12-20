@@ -68,7 +68,10 @@ function NavGroup(props: { label: string; items: NavigationItem[] }) {
                   )}
                 >
                   {item.guideIcon ? (
-                    <span className="flex size-4 shrink-0 items-center justify-center">
+                    <span
+                      aria-hidden
+                      className="flex size-4 shrink-0 items-center justify-center"
+                    >
                       <GuideIcon
                         iconKey={item.guideIcon.iconKey}
                         logoSrc={item.guideIcon.logoSrc}

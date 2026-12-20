@@ -1,3 +1,4 @@
+import { env } from "@/lib/config/env";
 import { localeUrl } from "@/i18n/navigation";
 import type { Pathname } from "@/i18n/routing";
 import { APP_VALUES, type TranslationKey } from "@/lib/config/constants";
@@ -72,15 +73,15 @@ export function guideClientLabel(name: string, version?: string): string {
  * reader did not choose.
  *
  * `siteOrigin` is the request's origin, resolved by the SERVER caller with
- * getRequestSiteOrigin (spec v2.5 item 4), so "Send to your AI" on
- * staging.example.com copies staging.example.com/llms.txt. Required on purpose: a caller
- * that forgets it would silently point the test site at production.
+ * getRequestSiteOrigin. Non-indexed sites disable discovery feeds, so use
+ * the same host's rendered guide as the source of instructions there.
  */
 export function setupPromptValues(
   guide: SetupGuide,
   locale: Locale,
   clientName: string,
   siteOrigin: string,
+  noindex = env.siteNoindex,
 ) {
   const origin = siteOrigin.replace(/\/+$/, "");
   const page = (href: Pathname) => origin + localeUrl(locale, href);
@@ -95,6 +96,8 @@ export function setupPromptValues(
     modelsUrl: page("/models"),
     guideUrl: page(guide.href),
     pricingUrl: page("/pricing"),
-    llmsUrl: `${origin}/llms.txt`,
+    llmsUrl: noindex
+      ? page(guide.href) + (guide.steps.length ? "#step-1" : "")
+      : `${origin}/llms.txt`,
   };
 }

@@ -57,9 +57,11 @@ export default async function SetupGuidePage(props: PageProps) {
             t(docKey(guide.i18nPrefix, "TITLE"), APP_VALUES),
             t(docKey(guide.i18nPrefix, "META.DESCRIPTION"), APP_VALUES),
             `/${params.locale}/docs/integrations/${guide.slug}`,
-            guide.steps.map((step) => ({
+            guide.steps.map((step, index) => ({
+              url: `/${params.locale}/docs/integrations/${guide.slug}#step-${index + 1}`,
+              image: step.image?.src,
               name: t(step.titleKey, APP_VALUES),
-              text: t(step.bodyKey, APP_VALUES),
+              text: t(step.bodyKey, APP_VALUES).replaceAll("`", ""),
             })),
           )}
         />

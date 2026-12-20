@@ -84,7 +84,10 @@ export function KeySnippet(
             dangerouslySetInnerHTML={{ __html: displayHtml }}
           />
         ) : (
-          <pre className="p-3 text-xs break-all whitespace-pre-wrap">
+          <pre
+            tabIndex={0}
+            className="overflow-x-auto p-4 text-xs leading-relaxed md:text-sm"
+          >
             {props.code
               .split(props.placeholder)
               .join(displayKey ?? props.placeholder)}

@@ -6,14 +6,23 @@ export function ScrollHashSync() {
   useEffect(() => {
     const root = document.querySelector("main") ?? document;
     const headings = Array.from(
-      root.querySelectorAll<HTMLHeadingElement>("h2[id]"),
+      root.querySelectorAll<HTMLElement>("h2[id], li[id^=step-]"),
     ).filter(
       // Base UI useIds (base-ui-_R_...) are generated, never real anchors.
       (h) => !h.id.startsWith("base-ui") && !h.closest(".sr-only"),
     );
     if (headings.length === 0) return;
 
-    const current = decodeURIComponent(window.location.hash.slice(1));
+    const current = window.location.hash.slice(1);
+    function revealTarget() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      const details = target?.closest("details");
+      if (details && !details.open) {
+        details.open = true;
+        target?.scrollIntoView();
+      }
+    }
+    revealTarget();
     const isRealTarget =
       !current.startsWith("base-ui") &&
       root instanceof Element &&
@@ -32,6 +41,7 @@ export function ScrollHashSync() {
     function apply() {
       let currentId: string | null = null;
       for (const h of headings) {
+        if (!h.getClientRects().length) continue;
         if (h.getBoundingClientRect().top <= TRIGGER_LINE) currentId = h.id;
         else break;
       }
@@ -57,10 +67,12 @@ export function ScrollHashSync() {
     };
 
     // No initial apply(): it would clear the deep-link anchor before the scroll to it.
+    window.addEventListener("hashchange", revealTarget);
     scroller?.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
+      window.removeEventListener("hashchange", revealTarget);
       scroller?.removeEventListener("scroll", onScroll);
       window.removeEventListener("scroll", onScroll);
     };

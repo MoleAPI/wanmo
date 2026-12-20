@@ -471,6 +471,8 @@ export function buildModelSchema(
 }
 
 export type HowToStepInput = {
+  url?: string;
+  image?: string;
   name: string;
   text: string;
 };
@@ -490,6 +492,8 @@ export function buildHowToSchema(
     step: steps.map((step, i) => ({
       "@type": "HowToStep" as const,
       position: i + 1,
+      ...(step.url ? { url: abs(step.url) } : {}),
+      ...(step.image ? { image: abs(step.image) } : {}),
       name: step.name,
       text: step.text,
     })),

@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "Gabungkan blok ini ke opencode.jsonc dan cantumkan setiap ID model yang Anda inginkan dengan nama persisnya.",
       "JSONC_STEP_2_TITLE": "Ekspor key dan pilih model",
       "JSONC_STEP_2_DESC": "Ekspor variabel yang disebut di env pada shell yang menjalankan OpenCode, lalu pilih model dengan /models.",
-      "LEGACY_STEP_TITLE": "Ganti package",
-      "LEGACY_STEP_DESC": "Ubah hanya baris package untuk format konfigurasi Anda. Biarkan Base URL, kunci, dan model apa adanya."
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "Ubah hanya baris `npm` untuk format konfigurasi Anda. Biarkan Base URL, kunci, dan model apa adanya."
     },
     "KILO_CODE": {
       "META": {

@@ -25,6 +25,7 @@ export async function DocsIndexContent() {
 
   return (
     <GuideDirectory
+      clearLabel={t("MODELS.FILTER.CLEAR")}
       tocTitle={t("DOCS.TOC_TITLE")}
       searchLabel={t("DOCS_INDEX.PATHS_TITLE")}
       fallbackTitle={t("DOCS_INDEX.FALLBACK_TITLE")}
@@ -53,9 +54,9 @@ export async function DocsIndexContent() {
             <Link
               href={guide.href}
               id={guide.slug}
-              className="border-border hover:border-primary/50 hover:bg-muted group flex h-full items-center gap-3 rounded-lg border p-4 transition-colors"
+              className="border-border group hover:text-primary hover:bg-muted flex h-full min-h-14 items-center gap-3 border-t px-2 py-3 transition-colors"
             >
-              <span className="shrink-0">
+              <span aria-hidden className="shrink-0">
                 <GuideIcon
                   iconKey={guide.iconKey}
                   logoSrc={guide.logoSrc}
@@ -65,15 +66,11 @@ export async function DocsIndexContent() {
                   size={24}
                 />
               </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-semibold">
-                  {t(guide.badgeKey, APP_VALUES)}
-                </h3>
-                <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-                  {t(guide.subtitleKey, APP_VALUES)}
-                </p>
-              </div>
+              <h3 className="min-w-0 flex-1 font-medium">
+                {t(guide.badgeKey, APP_VALUES)}
+              </h3>
               <Icon
+                aria-hidden
                 name="arrow-right"
                 className="text-muted-foreground group-hover:text-primary size-4 shrink-0"
               />
@@ -82,7 +79,7 @@ export async function DocsIndexContent() {
         })),
       }))}
     >
-      <section id="fallback" className="border-border mt-20 border-t pt-12">
+      <section id="fallback" className="border-border mt-10 border-t pt-7">
         <h2 className="text-muted-foreground mb-1 font-mono text-xs tracking-widest uppercase">
           {t("DOCS_INDEX.FALLBACK_EYEBROW")}
         </h2>
@@ -118,7 +115,7 @@ export async function DocsIndexContent() {
         </div>
       </section>
 
-      <section className="border-border mt-20 border-t pt-12 text-center">
+      <section className="border-border mt-10 border-t pt-7 text-center">
         <h2 className="text-2xl font-semibold" id="get-started">
           {t("DOCS_INDEX.CTA_TITLE")}
         </h2>

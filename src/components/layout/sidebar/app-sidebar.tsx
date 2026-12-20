@@ -39,7 +39,12 @@ export function AppSidebar(props: AppSidebarProps) {
   const studio = navConfig === "chat" && pathname === "/create";
 
   return (
-    <Sidebar collapsible="icon" {...sidebarProps}>
+    <Sidebar
+      collapsible="icon"
+      role={navConfig === "docs" ? "navigation" : undefined}
+      aria-label={navConfig === "docs" ? t("DOCS_INDEX.TITLE") : undefined}
+      {...sidebarProps}
+    >
       <SidebarHeader className="h-14 justify-center border-b py-0">
         <SidebarMenu>
           <SidebarMenuItem>

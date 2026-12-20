@@ -45,7 +45,10 @@ function render(page: ReactNode, locale: "en" | "zh-CN" = "en") {
 function tocCard(html: string): string {
   const start = html.indexOf('data-ai-setup="toc"');
   if (start === -1) return "";
-  return html.slice(start, html.indexOf("</section>", start));
+  return html.slice(
+    html.lastIndexOf("<section", start),
+    html.indexOf("</section>", start),
+  );
 }
 
 describe("TOCLayout AI setup card", () => {
@@ -94,11 +97,11 @@ describe("TOCLayout AI setup card", () => {
     expect(card).not.toMatch(/<details[^>]*\sopen/);
   });
 
-  test("title, subtitle, badge and live copy label, in en and zh-CN", () => {
+  test("labelled setup area, preview and live copy label, in en and zh-CN", () => {
     const card = tocCard(withPrompt);
     expect(card).toContain("Copy for AI Setup");
-    expect(card).toContain("One-click setup · Paste to your AI");
-    expect(card).toContain("One-click AI setup");
+    expect(card).toContain("Preview the prompt");
+    expect(card).toContain("Copy for your AI");
     expect(card).toMatch(/<button type="button"[^>]*>/);
     expect(card).toMatch(/<span aria-live="polite">[^<]+<\/span>/);
 
@@ -111,7 +114,7 @@ describe("TOCLayout AI setup card", () => {
       ),
     );
     expect(zhCard).toContain("复制让 AI 配置");
-    expect(zhCard).toContain("支持一键配置 · 粘贴给 AI 自动完成");
+    expect(zhCard).toContain("<summary");
   });
 
   test("blue by day, phosphor green at night, within the design charter", () => {

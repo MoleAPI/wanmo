@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "इस ब्लॉक को opencode.jsonc में मर्ज करें और जो भी मॉडल ID चाहिए उसे उसके सटीक नाम से सूचीबद्ध करें।",
       "JSONC_STEP_2_TITLE": "Key export करें और मॉडल चुनें",
       "JSONC_STEP_2_DESC": "env में बताए गए वेरिएबल को उस शेल में export करें जो OpenCode शुरू करता है, फिर /models से मॉडल चुनें।",
-      "LEGACY_STEP_TITLE": "package बदलें",
-      "LEGACY_STEP_DESC": "अपने कॉन्फ़िगरेशन प्रारूप के लिए केवल package वाली पंक्ति बदलें। Base URL, कुंजी और मॉडल वैसे ही रहने दें।"
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "अपने कॉन्फ़िगरेशन प्रारूप के लिए केवल `npm` वाली पंक्ति बदलें। Base URL, कुंजी और मॉडल वैसे ही रहने दें।"
     },
     "KILO_CODE": {
       "META": {

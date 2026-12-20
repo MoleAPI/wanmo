@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "ادمج هذه الكتلة في opencode.jsonc واذكر كل معرّف نموذج تريده باسمه الدقيق.",
       "JSONC_STEP_2_TITLE": "صدّر المفتاح واختر النموذج",
       "JSONC_STEP_2_DESC": "صدّر المتغير المسمّى في env داخل الـ shell الذي يشغّل OpenCode، ثم اختر النموذج عبر /models.",
-      "LEGACY_STEP_TITLE": "استبدل package",
-      "LEGACY_STEP_DESC": "غيّر سطر package فقط بحسب صيغة الإعداد لديك. اترك Base URL والمفتاح والنماذج كما هي."
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "غيّر سطر `npm` فقط بحسب صيغة الإعداد لديك. اترك Base URL والمفتاح والنماذج كما هي."
     },
     "KILO_CODE": {
       "META": {
