@@ -2,7 +2,7 @@ import { ApiKeyCodeBlock } from "@/components/elements/code/api-key-code-block";
 import { highlightCode } from "@/components/elements/code/code-block";
 import { Callout } from "@/components/elements/content/callout";
 import { DocImage, DocKbd } from "./doc-parts";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { OpenCodeConfig } from "./opencode-config";
 import { guideModels } from "./guide-models";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
 import { GetStartedButton } from "@/components/elements/brand/get-started-link";
@@ -132,7 +132,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
   const tocItems: TOCItemType[] = [
     h2(t("DOCS.SETUP_GUIDE.TOC_QUICK_CONFIG"), "#quick-config"),
 
-    h2(t("DOCS.SETUP_GUIDE.TOC_MODELS"), "#models"),
+    ...(!isOpenCode ? [h2(t("DOCS.SETUP_GUIDE.TOC_MODELS"), "#models")] : []),
     ...(hasSteps
       ? [
           h2(t("DOCS.SETUP_GUIDE.TOC_STEPS"), "#steps"),
@@ -189,14 +189,9 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
         .join(",\n"),
     );
 
-  const chatCodeHtml = await Promise.all(
-    guide.steps.map(({ code }) =>
-      code?.chatValue ? highlightCode(code.chatValue, code.lang) : null,
-    ),
-  );
   const stepCodeHtml = await Promise.all(
     guide.steps.map((step) =>
-      step.code
+      step.code && !step.code.chatValue
         ? highlightCode(fillCode(step.code.value), step.code.lang)
         : null,
     ),
@@ -235,10 +230,10 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
 
   return (
     <TOCLayout toc={toc} aiPrompt={aiPrompt}>
-      <div className="mx-auto max-w-3xl px-5 py-7 [overflow-wrap:anywhere] sm:px-7 sm:py-9 [&_h2]:scroll-mt-20 [&_li]:scroll-mt-20">
+      <div className="mx-auto max-w-3xl px-5 py-5 [overflow-wrap:anywhere] sm:px-7 sm:py-9 [&_h2]:scroll-mt-20 [&_li]:scroll-mt-20">
         <nav
           aria-label="Breadcrumb"
-          className="text-muted-foreground mb-5 flex items-center gap-1.5 text-sm"
+          className="text-muted-foreground mb-4 flex items-center gap-1.5 text-sm"
         >
           <Link
             href="/docs/integrations"
@@ -250,22 +245,22 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
           <span className="text-foreground">{t(guide.badgeKey)}</span>
         </nav>
         <div className="flex items-center gap-3">
-          <span className="shrink-0">
+          <span aria-hidden className="shrink-0">
             <GuideIcon
               iconKey={guide.iconKey}
               logoSrc={guide.logoSrc}
               logoBg={guide.logoBg}
               logoMono={guide.logoMono}
               accentClass={guide.color.accent}
-              size={36}
+              size={30}
             />
           </span>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {t(guide.titleKey, APP_VALUES)}
           </h1>
         </div>
-        <p className="text-muted-foreground mt-3 leading-relaxed" id="overview">
-          {t(guide.subtitleKey, APP_VALUES)}
+        <p className="text-muted-foreground mt-2 leading-relaxed" id="overview">
+          {inlineCode(t(guide.subtitleKey, APP_VALUES))}
         </p>
 
         {guide.notice ? (
@@ -291,42 +286,68 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
           </Callout>
         ) : null}
 
-        <section className="mt-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold" id="quick-config">
+        <nav
+          aria-label={t("DOCS.SETUP_GUIDE.TOC_STEPS")}
+          className="text-primary mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium"
+        >
+          {hasSteps && (
+            <a href="#step-1" className="py-1 hover:underline">
+              {t("DOCS.SETUP_GUIDE.TOC_STEPS")} ↓
+            </a>
+          )}
+          <Link href="/token" className="py-1 hover:underline">
+            {t("DOCS_PLATFORM.QUICKSTART.H_API_KEY")} →
+          </Link>
+          {isOpenCode && (
+            <a href="#opencode-v1" className="py-1 hover:underline">
+              OpenCode 1.x ↓
+            </a>
+          )}
+          {troubleshooting.length > 0 && (
+            <a href="#troubleshooting" className="py-1 hover:underline">
+              {t("DOCS.SETUP_GUIDE.TROUBLESHOOTING")} ↓
+            </a>
+          )}
+        </nav>
+        <section className="bg-muted border-primary/60 mt-4 rounded-md border-s-2 px-4 py-3">
+          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold" id="quick-config">
               {t("DOCS.SETUP_GUIDE.QUICK_CONFIG")}
             </h2>
-            <Link
-              href="/token"
-              className="text-primary text-sm underline-offset-4 hover:underline"
-            >
-              {t("DOCS_PLATFORM.QUICKSTART.H_API_KEY")} →
-            </Link>
+            {isOpenCode && (
+              <a
+                className="text-primary text-sm underline-offset-2 hover:underline"
+                href="https://opencode.ai/docs/providers"
+              >
+                opencode.ai ↗
+              </a>
+            )}
           </div>
           {hasOverview && (
-            <p className="text-muted-foreground mb-3 text-sm leading-relaxed">
+            <p className="text-muted-foreground mb-2 text-sm leading-relaxed">
               {inlineCode(
                 t(docKey(guide.i18nPrefix, "OVERVIEW_DESC"), APP_VALUES),
               )}
-              {isOpenCode && (
-                <a
-                  href="#opencode-v1"
-                  className="text-primary ml-2 whitespace-nowrap underline underline-offset-2"
-                >
-                  OpenCode 1.x
-                </a>
-              )}
             </p>
           )}
-          <ApiKeyCodeBlock
-            html={await highlightCode(quickConfigCode, "text")}
-            code={quickConfigCode}
-            language="text"
-            placeholder={placeholder}
-          />
+          {isOpenCode ? (
+            <p className="text-muted-foreground text-sm">
+              {t("DOCS.SETUP_GUIDE.BASE_URL_LABEL")}{" "}
+              <code className="text-foreground select-all">
+                {guide.baseUrl}
+              </code>
+            </p>
+          ) : (
+            <ApiKeyCodeBlock
+              html={await highlightCode(quickConfigCode, "text")}
+              code={quickConfigCode}
+              language="text"
+              placeholder={placeholder}
+            />
+          )}
         </section>
 
-        {hasCompat ? (
+        {hasCompat && !isOpenCode ? (
           <section className="mt-4">
             <h2 className="sr-only" id="compatibility">
               {t("DOCS.SETUP_GUIDE.COMPATIBILITY")}
@@ -351,62 +372,63 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
           </section>
         ) : null}
 
-        <section className="mt-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold" id="models">
-              {t("DOCS.SETUP_GUIDE.MODELS_TITLE", { app: clientName })}
-            </h2>
-            <Link
-              href="/models"
-              className="text-primary text-sm underline-offset-4 hover:underline"
-            >
-              {t("NAV.MODELS")} →
-            </Link>
-          </div>
-          {models.length ? (
-            <ul className="mt-2 flex flex-wrap gap-2 text-sm">
-              {models.map((model) => (
-                <li key={model.model_name} className="min-w-0">
-                  <Link
-                    className="border-border hover:border-primary inline-flex max-w-full flex-wrap items-center gap-x-2 rounded-md border px-2.5 py-1.5"
-                    href={modelHref(
-                      model.model_name,
-                      model.vendor || model.model_name,
-                    )}
-                    prefetch={false}
-                  >
-                    <code className="break-all">{model.model_name}</code>
-                    <span className="text-muted-foreground text-xs">
-                      {model.is_free ? t("BADGE.FREE") : t("BADGE.PAID")}
-                    </span>
-                    {guide.responsesFirst && (
-                      <span className="text-muted-foreground text-xs">
-                        {t(
-                          model.supported_endpoint_types?.includes(
-                            "openai-response",
-                          )
-                            ? "DOCS.SETUP_GUIDE.COMPAT_RESPONSES"
-                            : "DOCS.SETUP_GUIDE.COMPAT_CHAT_COMPLETIONS",
-                        )}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-muted-foreground mt-2 text-sm">
-              {catalog
-                ? t("STUDIO.CREATE.NO_MODELS")
-                : t("DOCS.SETUP_GUIDE.MODELS_UNAVAILABLE")}{" "}
-              <Link href="/models" className="underline">
-                {t("DOCS_INDEX.FALLBACK_MODELS")}
+        {!isOpenCode && (
+          <section className="mt-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold" id="models">
+                {t("DOCS.SETUP_GUIDE.MODELS_TITLE", { app: clientName })}
+              </h2>
+              <Link
+                href="/models"
+                className="text-primary text-sm underline-offset-4 hover:underline"
+              >
+                {t("NAV.MODELS")} →
               </Link>
-            </p>
-          )}
-        </section>
-
-        <details className="mt-4 lg:hidden">
+            </div>
+            {models.length ? (
+              <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+                {models.map((model) => (
+                  <li key={model.model_name} className="min-w-0">
+                    <Link
+                      className="border-border hover:border-primary inline-flex max-w-full flex-wrap items-center gap-x-2 rounded-md border px-2.5 py-1.5"
+                      href={modelHref(
+                        model.model_name,
+                        model.vendor || model.model_name,
+                      )}
+                      prefetch={false}
+                    >
+                      <code className="break-all">{model.model_name}</code>
+                      <span className="text-muted-foreground text-xs">
+                        {model.is_free ? t("BADGE.FREE") : t("BADGE.PAID")}
+                      </span>
+                      {guide.responsesFirst && (
+                        <span className="text-muted-foreground text-xs">
+                          {t(
+                            model.supported_endpoint_types?.includes(
+                              "openai-response",
+                            )
+                              ? "DOCS.SETUP_GUIDE.COMPAT_RESPONSES"
+                              : "DOCS.SETUP_GUIDE.COMPAT_CHAT_COMPLETIONS",
+                          )}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-muted-foreground mt-2 text-sm">
+                {catalog
+                  ? t("STUDIO.CREATE.NO_MODELS")
+                  : t("DOCS.SETUP_GUIDE.MODELS_UNAVAILABLE")}{" "}
+                <Link href="/models" className="underline">
+                  {t("DOCS_INDEX.FALLBACK_MODELS")}
+                </Link>
+              </p>
+            )}
+          </section>
+        )}
+        <details className="mt-1 lg:hidden">
           <summary className="text-primary cursor-pointer py-2 text-sm">
             {t("DOCS.SETUP_GUIDE.AI_COPY_TITLE")}
           </summary>
@@ -414,8 +436,13 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
         </details>
 
         {hasSteps ? (
-          <section className="mt-9">
-            <h2 className="mb-4 text-xl font-semibold" id="steps">
+          <section
+            id="steps"
+            className="border-border mt-5 scroll-mt-20 border-t pt-5"
+          >
+            <h2
+              className={isOpenCode ? "sr-only" : "mb-4 text-xl font-semibold"}
+            >
               {t("DOCS.SETUP_GUIDE.STEPS")}
             </h2>
             <ol className="text-muted-foreground space-y-7 text-[15px] leading-relaxed">
@@ -425,64 +452,51 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
                   id={`step-${idx + 1}`}
                   className="flex gap-3"
                 >
-                  <span className="bg-primary/10 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
+                  <span
+                    aria-hidden
+                    className="bg-primary/10 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold"
+                  >
                     {idx + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <strong className="text-foreground">
+                    <h3 className="text-foreground text-base font-semibold sm:text-lg">
                       {t(step.titleKey, APP_VALUES)}
-                    </strong>
-                    <p className="mt-1">
-                      {inlineCode(t(step.bodyKey, APP_VALUES))}
-                    </p>
-                    {step.code?.chatValue &&
-                    chatCodeHtml[idx] &&
-                    stepCodeHtml[idx] ? (
-                      <Tabs
-                        id="opencode-jsonc"
-                        className="mt-3 scroll-mt-20"
-                        defaultValue={
-                          models.length &&
-                          !models.some((m) =>
-                            m.supported_endpoint_types?.includes(
-                              "openai-response",
+                    </h3>
+                    {!step.code?.chatValue && (
+                      <p className="mt-1.5 whitespace-pre-line">
+                        {inlineCode(t(step.bodyKey, APP_VALUES))}
+                      </p>
+                    )}
+                    {step.code?.chatValue ? (
+                      <>
+                        {!models.length && (
+                          <p className="text-foreground mt-3 text-sm font-medium">
+                            {catalog
+                              ? t("STUDIO.CREATE.NO_MODELS")
+                              : t("DOCS.SETUP_GUIDE.MODELS_UNAVAILABLE")}
+                          </p>
+                        )}
+                        <OpenCodeConfig
+                          models={models.map((m) => ({
+                            id: m.model_name,
+                            vendor: m.vendor || m.model_name,
+                            free: !!m.is_free,
+                            chat: !!m.supported_endpoint_types?.includes(
+                              "openai",
                             ),
-                          )
-                            ? "chat"
-                            : "responses"
-                        }
-                      >
-                        <TabsList variant="line" className="max-w-full">
-                          <TabsTrigger
-                            value="responses"
-                            className="max-sm:px-1 max-sm:text-xs"
-                          >
-                            {t("DOCS.SETUP_GUIDE.COMPAT_RESPONSES")}
-                          </TabsTrigger>
-                          <TabsTrigger
-                            value="chat"
-                            className="max-sm:px-1 max-sm:text-xs"
-                          >
-                            {t("DOCS.SETUP_GUIDE.COMPAT_CHAT_COMPLETIONS")}
-                          </TabsTrigger>
-                        </TabsList>
-                        <TabsContent value="responses">
-                          <ApiKeyCodeBlock
-                            html={stepCodeHtml[idx]}
-                            code={step.code.value}
-                            language="jsonc"
-                            placeholder={placeholder}
-                          />
-                        </TabsContent>
-                        <TabsContent value="chat">
-                          <ApiKeyCodeBlock
-                            html={chatCodeHtml[idx]}
-                            code={step.code.chatValue}
-                            language="jsonc"
-                            placeholder={placeholder}
-                          />
-                        </TabsContent>
-                      </Tabs>
+                            responses:
+                              !!m.supported_endpoint_types?.includes(
+                                "openai-response",
+                              ),
+                          }))}
+                          chat={step.code.chatValue}
+                          responses={step.code.value}
+                        >
+                          <p className="my-3 whitespace-pre-line">
+                            {inlineCode(t(step.bodyKey, APP_VALUES))}
+                          </p>
+                        </OpenCodeConfig>
+                      </>
                     ) : step.code && stepCodeHtml[idx] ? (
                       <div className="mt-3">
                         <ApiKeyCodeBlock
@@ -502,7 +516,7 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
                       </Link>
                     )}
                     {step.image && (
-                      <div className="mt-3 -ml-9 sm:ml-0">
+                      <div className="-ms-9 mt-3 sm:ms-0">
                         <DocImage
                           {...step.image}
                           alt={t(step.titleKey, APP_VALUES)}
@@ -530,8 +544,11 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
             ) : null}
           </section>
         ) : osVariants ? (
-          <section className="mt-9">
-            <h2 className="mb-4 text-xl font-semibold" id="steps">
+          <section className="mt-6">
+            <h2
+              className="border-border mb-4 border-t pt-5 text-xl font-semibold"
+              id="steps"
+            >
               {t("DOCS.SETUP_GUIDE.STEPS")}
             </h2>
             <OSTabs
@@ -563,55 +580,86 @@ export async function SetupGuideTemplate(props: { guide: SetupGuide }) {
           </section>
         ) : null}
 
-        {sections.map((section, sectionIdx) => (
-          <section className="mt-12" key={section.id}>
-            <h2 className="mb-4 text-xl font-semibold" id={section.id}>
+        {sections.map((section, sectionIdx) => {
+          const title = (
+            <h2 className="inline text-lg font-semibold" id={section.id}>
               {t(section.titleKey, APP_VALUES)}
             </h2>
-            <p className="text-muted-foreground mb-6 text-sm">
-              {inlineCode(t(section.descKey, APP_VALUES))}
-            </p>
-            <ol className="text-muted-foreground space-y-7 text-[15px] leading-relaxed">
-              {section.steps.map((step, idx) => {
-                const html = sectionCode[sectionIdx].html[idx];
-                const os = sectionCode[sectionIdx].os[idx];
-                return (
-                  <li key={step.titleKey} className="flex gap-3">
-                    <span className="bg-primary/10 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs">
-                      {idx + 1}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <strong className="text-foreground">
-                        {t(step.titleKey, APP_VALUES)}
-                      </strong>
-                      <p className="mt-1">
-                        {inlineCode(t(step.bodyKey, APP_VALUES))}
-                      </p>
-                      {step.code && html ? (
-                        <div className="mt-3">
-                          <ApiKeyCodeBlock
-                            html={html}
-                            code={fillCode(step.code.value)}
-                            language={step.code.lang}
-                            placeholder={placeholder}
-                          />
-                        </div>
-                      ) : null}
-                      {os ? (
-                        <div className="mt-3">
-                          <OSCodeBlock
-                            variants={os}
-                            placeholder={placeholder}
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        ))}
+          );
+          const body = (
+            <>
+              <p className="text-muted-foreground mt-2 mb-5 text-sm leading-relaxed">
+                {inlineCode(t(section.descKey, APP_VALUES))}
+              </p>
+              <ol className="text-muted-foreground space-y-7 text-[15px] leading-relaxed">
+                {section.steps.map((step, idx) => {
+                  const html = sectionCode[sectionIdx].html[idx];
+                  const os = sectionCode[sectionIdx].os[idx];
+                  return (
+                    <li
+                      key={step.titleKey}
+                      id={
+                        step.titleKey === "DOCS.OPENCODE.LEGACY_STEP_TITLE"
+                          ? "legacy-chat-completions"
+                          : undefined
+                      }
+                      className="flex gap-3"
+                    >
+                      <span
+                        aria-hidden
+                        className="bg-primary/10 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold"
+                      >
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-foreground text-base font-semibold sm:text-lg">
+                          {t(step.titleKey, APP_VALUES)}
+                        </h3>
+                        <p className="mt-1">
+                          {inlineCode(t(step.bodyKey, APP_VALUES))}
+                        </p>
+                        {step.code && html ? (
+                          <div className="mt-3">
+                            <ApiKeyCodeBlock
+                              html={html}
+                              code={fillCode(step.code.value)}
+                              language={step.code.lang}
+                              placeholder={placeholder}
+                            />
+                          </div>
+                        ) : null}
+                        {os ? (
+                          <div className="mt-3">
+                            <OSCodeBlock
+                              variants={os}
+                              placeholder={placeholder}
+                            />
+                          </div>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          );
+          return isOpenCode ? (
+            <details
+              key={section.id}
+              className="border-border mt-5 border-y py-4"
+            >
+              <summary className="hover:text-primary cursor-pointer">
+                {title}
+              </summary>
+              {body}
+            </details>
+          ) : (
+            <section className="mt-9" key={section.id}>
+              {title}
+              {body}
+            </section>
+          );
+        })}
 
         {hasGotchas ? (
           <section className="mt-9">

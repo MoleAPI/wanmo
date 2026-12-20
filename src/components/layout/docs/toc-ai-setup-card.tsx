@@ -2,7 +2,6 @@
 
 import {
   AI_SETUP_BUTTON,
-  AI_SETUP_INK,
   AI_SETUP_SURFACE,
   useSetupPromptCopy,
 } from "@/components/pages/docs/setup-prompt-copy";
@@ -28,21 +27,6 @@ export function TocAiSetupCard(props: { prompt: string; className?: string }) {
       className={cn(AI_SETUP_SURFACE, "shrink-0", props.className)}
     >
       <div className="space-y-2 p-3">
-        <p
-          className={cn(
-            "flex items-center gap-1.5 text-xs font-semibold",
-            AI_SETUP_INK,
-          )}
-        >
-          <Icon name="sparkles" className="size-3.5 shrink-0" />
-          {t("DOCS.SETUP_GUIDE.AI_COPY_BADGE")}
-        </p>
-        <p className="text-foreground text-sm font-semibold">
-          {t("DOCS.SETUP_GUIDE.AI_COPY_TITLE")}
-        </p>
-        <p className="text-muted-foreground text-xs leading-relaxed">
-          {t("DOCS.SETUP_GUIDE.AI_COPY_SUBTITLE")}
-        </p>
         <button
           type="button"
           onClick={onCopy}

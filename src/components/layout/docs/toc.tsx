@@ -264,7 +264,7 @@ export function TOCLayout(props: TOCLayoutProps) {
   return (
     <div className="flex min-h-min w-full min-w-0 items-start">
       <ScrollHashSync />
-      <main className="min-w-0 flex-1">{props.children}</main>
+      <article className="min-w-0 flex-1">{props.children}</article>
       <TOCPanel
         toc={props.toc}
         aiPrompt={props.aiPrompt}

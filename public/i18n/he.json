@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "מזגו את הבלוק הזה לתוך opencode.jsonc ופרטו כל מזהה מודל רצוי בשמו המדויק.",
       "JSONC_STEP_2_TITLE": "ייצאו את המפתח ובחרו את המודל",
       "JSONC_STEP_2_DESC": "ייצאו את המשתנה שמצוין ב-env ב-shell שמפעיל את OpenCode, ואז בחרו את המודל באמצעות /models.",
-      "LEGACY_STEP_TITLE": "החליפו את ה-package",
-      "LEGACY_STEP_DESC": "שנו רק את שורת ה-package בפורמט התצורה שלכם. השאירו את ה-Base URL, המפתח והמודלים כמו שהם."
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "שנו רק את שורת ה-`npm` בפורמט התצורה שלכם. השאירו את ה-Base URL, המפתח והמודלים כמו שהם."
     },
     "KILO_CODE": {
       "META": {

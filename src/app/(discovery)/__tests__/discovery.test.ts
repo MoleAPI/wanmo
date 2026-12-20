@@ -140,6 +140,9 @@ test("llms.txt is English, attributed, and capped at 20 public models", async ()
   expect(body).not.toContain("X-Group: default | discount | relay | temp");
   expect(body).not.toContain("Wanmo Standard");
   expect(body).toContain("OpenCode");
+  expect(body).toContain("OpenCode 2.x");
+  expect(body).toContain("providers.wanmo.settings.baseURL");
+  expect(body).toContain("Stop if YOUR_MODEL_ID remains.");
   expect(body).not.toContain("Trae");
   expect(body).toContain("https://github.com/MoleAPI/wanmo");
   expect(body).toContain("https://github.com/MoleAPI/wanmo-api");
@@ -391,6 +394,9 @@ test("llms-full.txt includes all public model IDs, documentation and blogs", asy
   );
   expect(body).toContain("[public-model-20]");
   expect(body).toContain("/en/docs/integrations/opencode");
+  expect(body).toContain("OpenCode 2.x");
+  expect(body).toContain("providers.wanmo.settings.baseURL");
+  expect(body).toContain("Stop if YOUR_MODEL_ID remains.");
   expect(body).toContain("/en/blog/");
   expect(body).toContain("https://wanmo.ai/en/ai-image");
   expect(body).toContain("https://wanmo.ai/en/ai-video");
@@ -625,7 +631,9 @@ test("sitemap index and all six child XML documents parse and use canonical link
 
 test("static sitemaps remain available when the catalog is empty", async () => {
   const fetch = mockCatalog([]);
-  const index = await sitemap(request, { params: Promise.resolve({ name: "static.xml" }) });
+  const index = await sitemap(request, {
+    params: Promise.resolve({ name: "static.xml" }),
+  });
   const xml = await index.text();
   expect(xml).not.toContain("/en/image</loc>");
   expect(xml).not.toContain("/de/bild</loc>");

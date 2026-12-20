@@ -183,3 +183,12 @@ export function clientSetupMarkdown(apiUrl: string): string[] {
     }),
   ];
 }
+
+export function openCodeInstructions(apiUrl: string) {
+  return [
+    `- OpenCode: set baseURL to \`${origin(apiUrl)}/v1\`. Back up the file and merge only the new provider. Never print secrets. Use WANMO_API_KEY.`,
+    '- OpenCode 2.x: in `opencode.jsonc`, set `providers.wanmo.settings.baseURL`, `env: ["WANMO_API_KEY"]` and `models` keyed by an exact model ID. For `POST /v1/chat/completions` use package `@opencode/ai/providers/openai-compatible`. For `POST /v1/responses` use `@opencode/ai/providers/openai-compatible/responses`.',
+    "- OpenCode 1.x: in `opencode.json`, set `provider.wanmo-live.options.baseURL` and `npm` to `@ai-sdk/openai-compatible` for Chat Completions or `@ai-sdk/openai` for Responses.",
+    "- Stop if YOUR_MODEL_ID remains. `opencode models` reads local settings. It does not verify access. Check the price before sending a test, then confirm the reply, model and charge in Usage Logs.",
+  ];
+}
