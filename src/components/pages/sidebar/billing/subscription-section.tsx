@@ -74,13 +74,10 @@ export function SubscriptionSection() {
               </Badge>
             )}
           </div>
-          {primarySubscription && (
-            <span className="text-muted-foreground mt-1 block font-mono text-xs">
-              {t("BILLING.SUBSCRIPTION.RENEWS_ON", {
-                date: dayjs
-                  .unix(primarySubscription.end_time)
-                  .format("MMM D, YYYY"),
-              })}
+          {primarySubscription && primarySubscription.end_time > 0 && (
+            <span className="text-muted-foreground mt-1 block text-sm">
+              {t("BILLING.SUBSCRIPTION.VALIDITY")} ·{" "}
+              {dayjs.unix(primarySubscription.end_time).format("YYYY-MM-DD")}
             </span>
           )}
         </div>
