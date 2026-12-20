@@ -22,7 +22,8 @@ export interface SetupCompatibility {
 export interface SetupStep {
   titleKey: TranslationKey;
   bodyKey: TranslationKey;
-  code?: { lang: string; value: string };
+  image?: { src: string; width: number; height: number };
+  code?: { lang: string; value: string; chatValue?: string };
   /** Per-OS command for this step, rendered as OS tabs in place. */
   osCode?: Record<OS, { lang: string; value: string }>;
 }
@@ -130,11 +131,6 @@ function guideColor(c: string): IntegrationColor {
   };
 }
 
-const FREE_GUIDE_MODEL = "glm-5.3-flash:free";
-const PAID_GUIDE_MODEL = "claude-sonnet-5-5";
-const GUIDE_MODEL_IDS = `${FREE_GUIDE_MODEL}
-${PAID_GUIDE_MODEL}`;
-
 // Shared by a guide's steps and its agentConfig, so the two never drift.
 const CURSOR_SETTINGS = `OpenAI API Key: YOUR_API_KEY
 Override OpenAI Base URL: ${env.apiUrl}/v1`;
@@ -169,6 +165,23 @@ function legacyChatSection(value: string): SetupSection {
   };
 }
 const PROVIDER_ID = env.appName.toLowerCase();
+
+function openCodeConfig(chat: boolean) {
+  return `{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "${PROVIDER_ID}": {
+      "name": "${env.appName}",
+      "package": "@opencode/ai/providers/openai-compatible${chat ? "" : "/responses"}",
+      "settings": { "baseURL": "${env.apiUrl}/v1" },
+      "env": ["WANMO_API_KEY"],
+      "models": {
+        "YOUR_MODEL_ID": {}
+      }
+    }
+  }
+}`;
+}
 
 // One table for every custom-endpoint client: the failure is almost always
 // the address form (base vs full), not the key.
@@ -458,12 +471,9 @@ Provider Type: OpenAI
 API Host: ${env.apiUrl}/v1
 API Key: YOUR_API_KEY`),
     ],
-    gotchaKeys: [
-      "DOCS.CHERRY_STUDIO.TS_1_DESC",
-      "DOCS.CHERRY_STUDIO.TS_2_DESC",
-    ],
+    gotchaKeys: ["DOCS.CHERRY_STUDIO.TS_2_DESC"],
     verification: {
-      reviewed: REVIEWED_RESPONSES,
+      reviewed: "2026-12-20",
       sources: [
         {
           label: "Cherry Studio provider types (source)",
@@ -759,7 +769,7 @@ API key: YOUR_API_KEY`,
       {
         titleKey: "DOCS.JAN.STEP_4_TITLE",
         bodyKey: "DOCS.JAN.STEP_4_DESC",
-        code: { lang: "text", value: GUIDE_MODEL_IDS },
+        code: { lang: "text", value: "YOUR_MODEL_ID" },
       },
     ],
     gotchaKeys: ["DOCS.JAN.GOTCHA_1", "DOCS.JAN.GOTCHA_2"],
@@ -800,7 +810,7 @@ Endpoint: ${env.apiUrl}/v1`,
       {
         titleKey: "DOCS.MSTY.STEP_3_TITLE",
         bodyKey: "DOCS.MSTY.STEP_3_DESC",
-        code: { lang: "text", value: GUIDE_MODEL_IDS },
+        code: { lang: "text", value: "YOUR_MODEL_ID" },
       },
       {
         titleKey: "DOCS.MSTY.STEP_4_TITLE",
@@ -847,7 +857,7 @@ Base URL: ${env.apiUrl}/v1`,
       {
         titleKey: "DOCS.OBSIDIAN_COPILOT.STEP_3_TITLE",
         bodyKey: "DOCS.OBSIDIAN_COPILOT.STEP_3_DESC",
-        code: { lang: "text", value: GUIDE_MODEL_IDS },
+        code: { lang: "text", value: "YOUR_MODEL_ID" },
       },
       {
         titleKey: "DOCS.OBSIDIAN_COPILOT.STEP_4_TITLE",
@@ -893,7 +903,7 @@ Base URL: ${env.apiUrl}/v1`,
       {
         titleKey: "DOCS.N8N.STEP_3_TITLE",
         bodyKey: "DOCS.N8N.STEP_3_DESC",
-        code: { lang: "text", value: GUIDE_MODEL_IDS },
+        code: { lang: "text", value: "YOUR_MODEL_ID" },
       },
       {
         titleKey: "DOCS.N8N.STEP_4_TITLE",
@@ -1255,7 +1265,7 @@ Request Format: OpenAI Compat (Chat)`,
       {
         titleKey: "DOCS.AGNAI.STEP_3_TITLE",
         bodyKey: "DOCS.AGNAI.STEP_3_DESC",
-        code: { lang: "text", value: GUIDE_MODEL_IDS },
+        code: { lang: "text", value: "YOUR_MODEL_ID" },
       },
     ],
     gotchaKeys: ["DOCS.AGNAI.GOTCHA_1", "DOCS.AGNAI.GOTCHA_2"],
@@ -1275,9 +1285,7 @@ Request Format: OpenAI Compat (Chat)`,
     iconKey: "opencode",
     color: guideColor("cyan"),
     baseUrl: `${env.apiUrl}/v1`,
-    // OpenCode picks the wire API by package. Both config formats document a
-    // Responses package for a custom base URL, so the steps use those and the
-    // Chat Completions packages sit in the legacy section.
+    // OpenCode selects the API by package. Show both packages in step 1.
     compatibility: {
       chatCompletions: true,
       responses: true,
@@ -1288,39 +1296,104 @@ Request Format: OpenAI Compat (Chat)`,
     recommendedModels: [],
     steps: [
       {
-        titleKey: "DOCS.OPENCODE.STEP_1_TITLE",
-        bodyKey: "DOCS.OPENCODE.STEP_1_DESC",
+        titleKey: "DOCS.OPENCODE.JSONC_STEP_1_TITLE",
+        bodyKey: "DOCS.OPENCODE.JSONC_STEP_1_DESC",
+        code: {
+          lang: "jsonc",
+          value: openCodeConfig(false),
+          chatValue: openCodeConfig(true),
+        },
+      },
+      {
+        titleKey: "DOCS.OPENCODE.JSONC_STEP_2_TITLE",
+        bodyKey: "DOCS.OPENCODE.JSONC_STEP_2_DESC",
         osCode: {
           windows: {
             lang: "powershell",
-            value: `$f = "$env:USERPROFILE\\.config\\opencode\\opencode.json"
-md -Force (Split-Path $f) | Out-Null; New-Item $f -ea 0 | Out-Null; Invoke-Item $f`,
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password
+opencode models`,
           },
           macos: {
             lang: "bash",
-            value: `mkdir -p ~/.config/opencode && touch ~/.config/opencode/opencode.json
-open -t ~/.config/opencode/opencode.json`,
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo && opencode models`,
           },
           linux: {
             lang: "bash",
-            value: `mkdir -p ~/.config/opencode && touch ~/.config/opencode/opencode.json
-xdg-open ~/.config/opencode/opencode.json`,
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo && opencode models`,
           },
         },
       },
       {
-        titleKey: "DOCS.OPENCODE.STEP_2_TITLE",
-        bodyKey: "DOCS.OPENCODE.STEP_2_DESC",
-        code: {
-          lang: "json",
-          value: `{
+        titleKey: "DOCS.OPENCODE.STEP_3_TITLE",
+        bodyKey: "DOCS.OPENCODE.STEP_3_DESC",
+        code: { lang: "bash", value: "opencode" },
+        image: {
+          src: "/images/docs/opencode-models.webp",
+          width: 1194,
+          height: 253,
+        },
+      },
+      {
+        titleKey: "DOCS.OPENCODE.STEP_4_TITLE",
+        bodyKey: "DOCS.OPENCODE.STEP_4_DESC",
+        image: {
+          src: "/images/docs/opencode-provider.webp",
+          width: 957,
+          height: 306,
+        },
+      },
+      {
+        titleKey: "DOCS.OPENCODE.STEP_5_TITLE",
+        bodyKey: "DOCS.OPENCODE.STEP_5_DESC",
+        image: {
+          src: "/images/docs/opencode-verify.webp",
+          width: 1194,
+          height: 185,
+        },
+      },
+    ],
+    sections: [
+      {
+        id: "opencode-v1",
+        titleKey: "DOCS.OPENCODE.FORMAT_TITLE",
+        descKey: "DOCS.OPENCODE.FORMAT_DESC",
+        steps: [
+          {
+            titleKey: "DOCS.OPENCODE.STEP_1_TITLE",
+            bodyKey: "DOCS.OPENCODE.STEP_1_DESC",
+            osCode: {
+              windows: {
+                lang: "powershell",
+                value: `$f = "$env:USERPROFILE\\.config\\opencode\\opencode.json"
+New-Item -ItemType Directory -Force (Split-Path $f) | Out-Null
+if (!(Test-Path $f)) { New-Item -ItemType File $f | Out-Null }
+notepad.exe $f`,
+              },
+              macos: {
+                lang: "bash",
+                value: `mkdir -p ~/.config/opencode && touch ~/.config/opencode/opencode.json
+open -t ~/.config/opencode/opencode.json`,
+              },
+              linux: {
+                lang: "bash",
+                value: `mkdir -p ~/.config/opencode && touch ~/.config/opencode/opencode.json
+xdg-open ~/.config/opencode/opencode.json`,
+              },
+            },
+          },
+          {
+            titleKey: "DOCS.OPENCODE.STEP_2_TITLE",
+            bodyKey: "DOCS.OPENCODE.STEP_2_DESC",
+            code: {
+              lang: "json",
+              value: `{
   "$schema": "https://opencode.ai/config.json",
   "provider": {
     "${env.appName.toLowerCase()}-live": {
       "name": "${env.appName}",
       "npm": "@ai-sdk/openai",
       "options": {
-        "apiKey": "YOUR_API_KEY",
+        "apiKey": "{env:WANMO_API_KEY}",
         "baseURL": "${env.apiUrl}/v1"
       },
       "models": {
@@ -1329,84 +1402,6 @@ __FREE_MODEL_KEYS__
     }
   }
 }`,
-        },
-      },
-      {
-        titleKey: "DOCS.OPENCODE.STEP_3_TITLE",
-        bodyKey: "DOCS.OPENCODE.STEP_3_DESC",
-        code: { lang: "bash", value: "opencode models" },
-      },
-      {
-        titleKey: "DOCS.OPENCODE.STEP_4_TITLE",
-        bodyKey: "DOCS.OPENCODE.STEP_4_DESC",
-      },
-      {
-        titleKey: "DOCS.OPENCODE.STEP_5_TITLE",
-        bodyKey: "DOCS.OPENCODE.STEP_5_DESC",
-        code: {
-          lang: "json",
-          value: `{
-  "providers": {
-    "litellm": {
-      "settings": {
-        "baseURL": "${env.apiUrl}/v1"
-      }
-    }
-  }
-}`,
-        },
-      },
-    ],
-    notice: {
-      type: "info",
-      titleKey: "DOCS.OPENCODE.FORMAT_TITLE",
-      bodyKey: "DOCS.OPENCODE.FORMAT_DESC",
-    },
-    sections: [
-      {
-        id: "opencode-jsonc",
-        titleKey: "DOCS.OPENCODE.JSONC_TITLE",
-        descKey: "DOCS.OPENCODE.JSONC_DESC",
-        steps: [
-          {
-            titleKey: "DOCS.OPENCODE.JSONC_STEP_1_TITLE",
-            bodyKey: "DOCS.OPENCODE.JSONC_STEP_1_DESC",
-            code: {
-              lang: "jsonc",
-              value: `// opencode.jsonc
-{
-  "providers": {
-    "${PROVIDER_ID}": {
-      "package": "@opencode/ai/providers/openai-compatible/responses",
-      "settings": { "baseURL": "${env.apiUrl}/v1" },
-      "env": ["WANMO_API_KEY"],
-      "models": {
-        "YOUR_MODEL_ID": {}
-      }
-    }
-  }
-}`,
-            },
-          },
-          {
-            titleKey: "DOCS.OPENCODE.JSONC_STEP_2_TITLE",
-            bodyKey: "DOCS.OPENCODE.JSONC_STEP_2_DESC",
-            osCode: {
-              windows: {
-                lang: "powershell",
-                value: `$env:WANMO_API_KEY="YOUR_API_KEY"
-opencode`,
-              },
-              macos: {
-                lang: "bash",
-                value: `export WANMO_API_KEY="YOUR_API_KEY"
-opencode`,
-              },
-              linux: {
-                lang: "bash",
-                value: `export WANMO_API_KEY="YOUR_API_KEY"
-opencode`,
-              },
             },
           },
         ],
@@ -1429,14 +1424,20 @@ opencode`,
         ],
       },
     ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
     gotchaKeys: [
       "DOCS.OPENCODE.GOTCHA_1",
       "DOCS.OPENCODE.GOTCHA_3",
       "DOCS.OPENCODE.GOTCHA_4",
     ],
     verification: {
-      reviewed: REVIEWED_RESPONSES,
+      version: "OpenCode CLI 2.6.6",
+      reviewed: "2026-12-20",
       sources: [
+        {
+          label: "OpenCode configuration",
+          url: "https://opencode.ai/docs/config",
+        },
         {
           label: "OpenCode providers",
           url: "https://opencode.ai/docs/providers",
@@ -2088,10 +2089,6 @@ Model ID: YOUR_MODEL_ID`,
     recommendedModels: [],
     steps: [
       {
-        titleKey: "DOCS.ROO_CODE.STEP_1_TITLE",
-        bodyKey: "DOCS.ROO_CODE.STEP_1_DESC",
-      },
-      {
         titleKey: "DOCS.ROO_CODE.STEP_2_TITLE",
         bodyKey: "DOCS.ROO_CODE.STEP_2_DESC",
       },
@@ -2265,7 +2262,7 @@ model: openai/YOUR_MODEL_ID`,
         titleKey: "DOCS.CURSOR.STEP_3_TITLE",
         bodyKey: "DOCS.CURSOR.STEP_3_DESC",
         // Cursor routes any id starting with claude- to its Anthropic key slot.
-        code: { lang: "text", value: `${FREE_GUIDE_MODEL}\ngpt-5.5` },
+        code: { lang: "text", value: "YOUR_MODEL_ID" },
       },
       {
         titleKey: "DOCS.CURSOR.STEP_4_TITLE",
@@ -2316,22 +2313,13 @@ model: openai/YOUR_MODEL_ID`,
           lang: "json",
           value: `"models": [
   {
-    "id": "${FREE_GUIDE_MODEL}",
-    "name": "GLM 5.3 Flash (free)",
+    "id": "YOUR_MODEL_ID",
+    "name": "${env.appName}",
     "url": "${env.apiUrl}/v1/chat/completions",
     "toolCalling": true,
     "vision": false,
     "maxInputTokens": 128000,
     "maxOutputTokens": 16000
-  },
-  {
-    "id": "${PAID_GUIDE_MODEL}",
-    "name": "Claude Sonnet 5.5",
-    "url": "${env.apiUrl}/v1/chat/completions",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 200000,
-    "maxOutputTokens": 32000
   }
 ]`,
         },

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { IntlMessageFormat } from "intl-messageformat";
+import { guideModels } from "./guide-models";
 import { DOCS_REGISTRY } from "@/i18n/registry";
 import { env } from "@/lib/config/env";
 import {
@@ -90,6 +91,7 @@ function guideKeys(g: SetupGuide): string[] {
 const SHARED_KEYS = [
   "COMPAT_GEMINI",
   "MODELS_TITLE",
+  "MODELS_UNAVAILABLE",
   "MODELS_DESC",
   "AI_COPY_TITLE",
   "AI_COPY_SUBTITLE",
@@ -242,17 +244,70 @@ describe("corrected guides", () => {
     expect(JSON.stringify(SETUP_GUIDES)).not.toMatch(/unorouter/i);
   });
 
+  test("API recommendations follow endpoints, availability and price, not web chat", () => {
+    const paid = {
+      model_name: "paid",
+      type: "text",
+      supported_endpoint_types: ["openai"],
+      is_free: false,
+      chat: false,
+      online: true,
+      release_ts: 0,
+    };
+    const free = { ...paid, model_name: "sample:free", is_free: true };
+    const catalog = [
+      paid,
+      free,
+      { ...paid, online: false },
+      { ...paid, type: "image" },
+      { ...paid, release_ts: Date.now() + 60000 },
+      { ...paid, model_name: 'invalid"id' },
+      { ...paid, supported_endpoint_types: ["gemini"] },
+    ];
+    expect(guideModels(catalog, guide("open-webui"))).toEqual([free, paid]);
+    expect(guideModels(catalog, guide("codex"))).toEqual([]);
+    expect(guideModels([], guide("opencode"))).toEqual([]);
+    expect(guideModels(catalog, guide("claude-code"))).toEqual([]);
+    const messages = { ...free, supported_endpoint_types: ["anthropic"] };
+    expect(guideModels([messages], guide("claude-code"))).toEqual([messages]);
+  });
+
   test("OpenCode shows the current jsonc format apart from the legacy one", () => {
     const oc = guide("opencode");
-    expect(stepCode(oc.steps)).toContain('"npm": "@ai-sdk/openai"');
-    const current = stepCode(oc.sections?.[0].steps ?? []);
-    expect(oc.sections?.[0].id).toBe("opencode-jsonc");
+    expect(stepCode(oc.sections?.[0].steps ?? [])).toContain(
+      '"npm": "@ai-sdk/openai"',
+    );
+    const current = stepCode(oc.steps);
+    expect(oc.sections?.[0].id).toBe("opencode-v1");
     expect(current).toContain(
       '"package": "@opencode/ai/providers/openai-compatible/responses"',
     );
     expect(current).toContain(`"baseURL": "${env.apiUrl}/v1"`);
     expect(current).not.toContain("@ai-sdk/");
-    expect(oc.notice?.type).toBe("info");
+    const config = JSON.parse(oc.steps[0].code!.value);
+    const chat = JSON.parse(oc.steps[0].code!.chatValue!);
+    expect(chat.providers[env.appName.toLowerCase()].package).toBe(
+      "@opencode/ai/providers/openai-compatible",
+    );
+    for (const { value } of Object.values(oc.steps[1].osCode!)) {
+      expect(value).not.toContain("YOUR_API_KEY");
+      expect(value).toContain("opencode models");
+    }
+    expect(config.providers[env.appName.toLowerCase()].env).toEqual([
+      "WANMO_API_KEY",
+    ]);
+    expect(config.providers[env.appName.toLowerCase()].models).toEqual({
+      YOUR_MODEL_ID: {},
+    });
+    expect(oc.steps.filter((step) => step.image)).toHaveLength(3);
+    for (const step of oc.steps) {
+      if (step.image)
+        expect(
+          readFileSync("public" + step.image.src)
+            .subarray(8, 12)
+            .toString(),
+        ).toBe("WEBP");
+    }
   });
 
   test("SillyTavern takes the base address, Janitor AI the full one", () => {
@@ -367,7 +422,11 @@ describe("protocol audit: Responses first, by what each client speaks", () => {
       );
       expect(
         setupPromptValues(g, "en", slug, "https://wanmo.ai").protocol,
-      ).toBe("OpenAI Responses");
+      ).toBe(
+        slug === "opencode"
+          ? "OpenAI Responses / Chat Completions"
+          : "OpenAI Responses",
+      );
       // Checked against a source, and the base address is unchanged.
       expect(g.verification?.sources.length).toBeGreaterThan(0);
       expect(g.baseUrl).toBe(`${env.apiUrl}/v1`);
@@ -387,7 +446,7 @@ describe("protocol audit: Responses first, by what each client speaks", () => {
 
   test("OpenCode: Responses packages in the steps, chat packages as legacy", () => {
     const oc = guide("opencode");
-    expect(stepCode(oc.steps)).not.toContain("openai-compatible");
+    expect(stepCode(oc.steps)).toContain("openai-compatible/responses");
     const fallback = stepCode(legacy(oc)?.steps ?? []);
     expect(fallback).toContain('"npm": "@ai-sdk/openai-compatible"');
     expect(fallback).toContain(
@@ -396,7 +455,7 @@ describe("protocol audit: Responses first, by what each client speaks", () => {
     expect(fallback).toContain("/v1/chat/completions");
     expect(fallback).not.toContain("/responses");
     expect(oc.sections?.map((s) => s.id)).toEqual([
-      "opencode-jsonc",
+      "opencode-v1",
       "legacy-chat-completions",
     ]);
   });
@@ -506,6 +565,7 @@ describe("guide copy in 18 locales", () => {
     app: "X",
     client: "C",
     protocol: "P",
+    endpoint: "/v1/chat/completions",
     address: "A",
     modelsUrl: "u",
     guideUrl: "u",

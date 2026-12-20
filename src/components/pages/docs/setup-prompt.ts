@@ -87,7 +87,10 @@ export function setupPromptValues(
   return {
     ...APP_VALUES,
     client: guideClientLabel(clientName, guide.verification?.version),
-    protocol: guideProtocol(guide.compatibility, guide.responsesFirst),
+    protocol:
+      guide.slug === "opencode"
+        ? "OpenAI Responses / Chat Completions"
+        : guideProtocol(guide.compatibility, guide.responsesFirst),
     address: guideAddressText(guide),
     modelsUrl: page("/models"),
     guideUrl: page(guide.href),

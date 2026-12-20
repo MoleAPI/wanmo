@@ -105,7 +105,7 @@ export const docsNavGroups: DocsNavGroup[] = (() => {
       {
         labelKey: CATEGORY_LABELS[category],
         items: guides.map((guide) => ({
-          name: guide.titleKey,
+          name: guide.badgeKey,
           href: guide.href,
           iconName: CATEGORY_ICONS[category],
           guideIcon: {
