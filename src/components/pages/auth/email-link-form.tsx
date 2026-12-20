@@ -30,16 +30,18 @@ import { TermsNotice, useTermsShown } from "./terms-notice";
 
 const api = rpc.api.auth.account.login["email-link"];
 export function EmailLinkForm({
+  initialEmail = "",
   landing = false,
   onPassword,
 }: {
+  initialEmail?: string;
   landing?: boolean;
   onPassword?: () => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const { data: status, isError } = useStatusQuery();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   // The server-rendered input can be filled before the form hydrates.
   const captureEmail = useCallback((input: HTMLInputElement | null) => {
     if (input?.value) setEmail(input.value);
@@ -61,7 +63,8 @@ export function EmailLinkForm({
   const submitting = useRef(false);
   const started = useRef(false);
   const link = useRef<string | null>(null);
-  const notice = status?.register_enabled === false ? "login" : "register";
+  const notice =
+    initialEmail || status?.register_enabled === false ? "login" : "register";
   const terms = useTermsShown(notice);
   const required = status?.turnstile_check;
   const [invited, setInvited] = useState(false);
@@ -199,7 +202,7 @@ export function EmailLinkForm({
       description={
         sent ? (
           <bdi className="wrap-anywhere">{email}</bdi>
-        ) : invited && status?.register_enabled !== false ? (
+        ) : !initialEmail && invited && status?.register_enabled !== false ? (
           <span className="text-primary">
             {t("CONSOLE.INVITE")}
             {status?.quota_for_invitee && status.quota_per_unit
@@ -252,6 +255,7 @@ export function EmailLinkForm({
             name="email"
             type="email"
             autoComplete="email"
+            defaultValue={initialEmail}
             ref={captureEmail}
             onChange={(e) => setEmail(e.target.value)}
             maxLength={254}

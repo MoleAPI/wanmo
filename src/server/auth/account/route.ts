@@ -16,13 +16,8 @@ import {
   termsShownFields,
 } from "@/lib/api/typebox/auth";
 import { twoFALoginBody, verificationQuery } from "@/lib/api/typebox/common";
+import { signupAttribution } from "@/lib/attribution";
 import {
-  cookieValue,
-  readAttributionCookie,
-  toAttributionPayload,
-} from "@/lib/attribution";
-import {
-  AFF_CODE_KEY,
   AUTH_REDIRECT_COOKIE,
   AUTH_REDIRECT_QUERY,
   LOCALES,
@@ -78,23 +73,6 @@ export const authRoute = new Elysia({ prefix: "/account" })
     "/login/email-link",
     async ({ body, cookie, upstream, request }) => {
       const { turnstile, ...fields } = body;
-      // Read the original spelling, including leading zeroes.
-      const raw = cookieValue(
-        request.headers.get("cookie") ?? "",
-        AFF_CODE_KEY,
-      );
-      let aff: string | undefined;
-      if (raw && raw.length <= 384) {
-        try {
-          const value = decodeURIComponent(raw);
-          if (value.length <= 128) aff = value;
-        } catch {
-          /* Ignore malformed referral cookies. */
-        }
-      }
-      const attribution = readAttributionCookie(
-        request.headers.get("cookie") ?? "",
-      );
       const query = turnstile ? "?" + new URLSearchParams({ turnstile }) : "";
       const response = await customFetch<{
         data: {
@@ -107,8 +85,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
         headers: { ...upstream.headers, "Content-Type": "application/json" },
         body: JSON.stringify({
           ...fields,
-          aff_code: aff,
-          attribution: toAttributionPayload(attribution),
+          ...signupAttribution(request),
         }),
       });
       const token = response.data?.data?.flow_token;
