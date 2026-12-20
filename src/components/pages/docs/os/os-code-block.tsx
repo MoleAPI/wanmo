@@ -33,7 +33,11 @@ export function OSCodeBlock(props: OSCodeBlockProps) {
     <Tabs value={docs.os} onValueChange={(v) => isOS(v) && docs.setOs(v)}>
       <TabsList variant="line">
         {osTabs.map((tab) => (
-          <TabsTrigger key={tab.value} value={tab.value}>
+          <TabsTrigger
+            key={tab.value}
+            value={tab.value}
+            className="max-sm:gap-1 max-sm:px-1 max-sm:text-xs"
+          >
             <Icon name={tab.icon} className="size-3" />
             {tab.label}
           </TabsTrigger>

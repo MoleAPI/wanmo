@@ -1404,21 +1404,12 @@ __FREE_MODEL_KEYS__
 }`,
             },
           },
-        ],
-      },
-      {
-        ...legacyChatSection(""),
-        steps: [
           {
             titleKey: "DOCS.OPENCODE.LEGACY_STEP_TITLE",
             bodyKey: "DOCS.OPENCODE.LEGACY_STEP_DESC",
             code: {
               lang: "jsonc",
-              value: `// opencode.jsonc (current format), sends POST /v1/chat/completions
-"package": "@opencode/ai/providers/openai-compatible"
-
-// opencode.json (older format), sends POST /v1/chat/completions
-"npm": "@ai-sdk/openai-compatible"`,
+              value: `"npm": "@ai-sdk/openai-compatible"`,
             },
           },
         ],

@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "把這段區塊合併進 opencode.jsonc，並依準確名稱列出需要的每個模型 ID。",
       "JSONC_STEP_2_TITLE": "匯出金鑰並選擇模型",
       "JSONC_STEP_2_DESC": "在啟動 OpenCode 的 shell 中匯出 env 裡指定的變數，然後用 /models 選擇模型。",
-      "LEGACY_STEP_TITLE": "替換 package",
-      "LEGACY_STEP_DESC": "依你的設定格式只改 package 這一行。Base URL、金鑰和模型保持不變。"
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "依你的設定格式只改 `npm` 這一行。Base URL、金鑰和模型保持不變。"
     },
     "KILO_CODE": {
       "META": {

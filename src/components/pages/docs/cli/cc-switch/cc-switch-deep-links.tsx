@@ -24,7 +24,7 @@ type DeepLinkApp = {
 interface CCSwitchDeepLinksProps {
   apps: DeepLinkApp[];
   apiUrl: string;
-  cliCodeBlock: ReactNode;
+  cliCodeBlock?: ReactNode;
 }
 
 export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
@@ -87,25 +87,21 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {props.apps.map((app) => (
-          <a
+          <Button
             key={app.app}
-            href={buildDeepLink(app)}
             onClick={(e) => openDeepLink(e, buildDeepLink(app))}
+            className="w-full gap-2"
+            variant="outline"
+            size="lg"
+            disabled={token.isLoading}
           >
-            <Button
-              className="w-full gap-2"
-              variant="outline"
-              size="lg"
-              disabled={token.isLoading}
-            >
-              {token.isLoading ? (
-                <Icon name="loader" className="size-4 animate-spin" />
-              ) : (
-                <Icon name="external-link" className="size-4" />
-              )}
-              {app.label}
-            </Button>
-          </a>
+            {token.isLoading ? (
+              <Icon name="loader" className="size-4 animate-spin" />
+            ) : (
+              <Icon name="external-link" className="size-4" />
+            )}
+            {app.label}
+          </Button>
         ))}
       </div>
 
@@ -141,13 +137,15 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
         </div>
       )}
 
-      <div>
-        <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-sm font-medium">
-          <Icon name="terminal" className="size-3.5" />
-          {t("DOCS.CC_SWITCH.CLI_ALTERNATIVE")}
-        </p>
-        {props.cliCodeBlock}
-      </div>
+      {props.cliCodeBlock && (
+        <div>
+          <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-sm font-medium">
+            <Icon name="terminal" className="size-3.5" />
+            {t("DOCS.CC_SWITCH.CLI_ALTERNATIVE")}
+          </p>
+          {props.cliCodeBlock}
+        </div>
+      )}
     </div>
   );
 }

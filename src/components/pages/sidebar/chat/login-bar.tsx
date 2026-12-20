@@ -19,7 +19,9 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { saveChatDraft, type PendingChat } from "./chat-draft";
 
-export const chatLoginRequiredAtom = atom<boolean | PendingChat>(false);
+export const chatLoginRequiredAtom = atom<
+  boolean | (PendingChat & { initialEmail?: string })
+>(false);
 
 export function ChatLoginDialog() {
   const t = useTranslations();
@@ -43,7 +45,13 @@ export function ChatLoginDialog() {
       saveChatDraft(
         sessionStorage,
         pending?.text ?? aui.composer().getState().text,
-        pending && { ...pending, userId },
+        pending && {
+          text: pending.text,
+          model: pending.model,
+          convId: pending.convId,
+          expires: pending.expires,
+          userId,
+        },
       );
       return pending;
     } catch {
@@ -59,6 +67,9 @@ export function ChatLoginDialog() {
           <AuthCardSkeleton />
         ) : status.data?.email_link_login ? (
           <EmailLinkForm
+            initialEmail={
+              typeof required === "object" ? required.initialEmail : undefined
+            }
             onChatVerified={async (userId) => {
               const current = () =>
                 chatStore.get(chatLoginRequiredAtom) === required;

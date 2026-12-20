@@ -1,3 +1,5 @@
+import { guideContent } from "./guide-content";
+import { matchesGuide } from "./guide-search";
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -444,20 +446,16 @@ describe("protocol audit: Responses first, by what each client speaks", () => {
     expect(allCode(codex)).not.toContain("chat/completions");
   });
 
-  test("OpenCode: Responses packages in the steps, chat packages as legacy", () => {
+  test("OpenCode keeps both 2.x choices in one step and the 1.x alternative together", () => {
     const oc = guide("opencode");
-    expect(stepCode(oc.steps)).toContain("openai-compatible/responses");
-    const fallback = stepCode(legacy(oc)?.steps ?? []);
-    expect(fallback).toContain('"npm": "@ai-sdk/openai-compatible"');
-    expect(fallback).toContain(
-      '"package": "@opencode/ai/providers/openai-compatible"\n',
+    expect(oc.steps[0].code?.chatValue).toContain(
+      '"@opencode/ai/providers/openai-compatible"',
     );
-    expect(fallback).toContain("/v1/chat/completions");
-    expect(fallback).not.toContain("/responses");
-    expect(oc.sections?.map((s) => s.id)).toEqual([
-      "opencode-v1",
-      "legacy-chat-completions",
-    ]);
+    expect(oc.steps[0].code?.value).toContain("openai-compatible/responses");
+    expect(oc.sections?.map((s) => s.id)).toEqual(["opencode-v1"]);
+    const v1 = stepCode(oc.sections?.[0].steps ?? []);
+    expect(v1).toContain('"npm": "@ai-sdk/openai-compatible"');
+    expect(v1).not.toContain('"package"');
   });
 
   test("Cherry Studio: OpenAI-Response first, classic OpenAI as legacy", () => {
@@ -627,12 +625,24 @@ describe("v2.5 item 4: Send to your AI follows the served host", () => {
   const guide = getSetupGuide("opencode");
   if (!guide) throw new Error("opencode guide missing");
 
+  test("non-indexed sites link AI to rendered instructions instead of disabled feeds", () => {
+    const values = setupPromptValues(
+      guide,
+      "en",
+      "OpenCode",
+      "https://staging.example.com",
+      true,
+    );
+    expect(values.llmsUrl).toBe(values.guideUrl + "#step-1");
+  });
+
   test("staging.example.com copies staging.example.com links, wanmo.ai copies wanmo.ai", () => {
     const onTest = setupPromptValues(
       guide,
       "en",
       "OpenCode",
       "https://staging.example.com",
+      false,
     );
     expect(onTest.llmsUrl).toBe("https://staging.example.com/llms.txt");
     expect(onTest.guideUrl).toBe(
@@ -644,6 +654,7 @@ describe("v2.5 item 4: Send to your AI follows the served host", () => {
       "zh-CN",
       "OpenCode",
       "https://wanmo.ai/",
+      false,
     );
     expect(onProd.llmsUrl).toBe("https://wanmo.ai/llms.txt");
     expect(onProd.pricingUrl).toStartWith("https://wanmo.ai/zh-CN/");
@@ -659,12 +670,75 @@ describe("v2.5 item 4: Send to your AI follows the served host", () => {
         "en",
         "OpenCode",
         "https://staging.example.com",
+        false,
       );
       const text = String(
         new IntlMessageFormat(message, locale).format(values),
       );
       expect(text).toContain("https://staging.example.com/llms.txt");
       expect(text).not.toContain("https://wanmo.ai/");
+    }
+  });
+});
+
+test("directory matches spaced, hyphenated and compact client names", () => {
+  for (const name of ["open code", "OpenCode", " open-code ", "OPEN_CODE"]) {
+    expect(
+      SETUP_GUIDES.filter((g) => matchesGuide(g.slug, g.slug, name)).map(
+        (g) => g.slug,
+      ),
+    ).toEqual(["opencode"]);
+  }
+  expect(matchesGuide("Open WebUI", "open-webui", "web ui")).toBe(true);
+  expect(matchesGuide("Open WebUI", "open-webui", "zed")).toBe(false);
+});
+
+describe("illustrated English walkthroughs", () => {
+  const en = load("en");
+  const text = (k: string) => String(lookup(en, k));
+  for (const slug of ["claude-code", "codex", "open-webui", "cc-switch"]) {
+    test(
+      slug + " keeps usable steps, local screenshots and a safe exit",
+      () => {
+        const source = guide(slug);
+        const content = guideContent(source, "en", text);
+        expect(content.illustrated).toBe(true);
+        expect(content.steps.length).toBeGreaterThanOrEqual(4);
+        expect(content.steps.at(-1)?.body).toContain("Usage Logs");
+        expect(content.issues.join(" ")).toMatch(
+          /switch back|disable this connection/i,
+        );
+        expect(
+          content.steps.filter((s) => s.image).length,
+        ).toBeGreaterThanOrEqual(2);
+        for (const step of content.steps) {
+          expect(step.title).not.toBe("undefined");
+          expect(step.body).not.toBe("undefined");
+          if (step.image) {
+            expect(step.alt).toBeTruthy();
+            const file = readFileSync(join(DIR, "..", step.image.src));
+            expect(file.toString("ascii", 8, 12)).toBe("WEBP");
+          }
+          expect(JSON.stringify(step)).not.toContain(
+            "experimental_bearer_token",
+          );
+        }
+        expect(guideContent(source, "ja", text).illustrated).toBeUndefined();
+      },
+    );
+  }
+  test("both terminal clients prompt for the key on each OS", () => {
+    for (const [slug, key] of [
+      ["claude-code", "ANTHROPIC_API_KEY"],
+      ["codex", "WANMO_API_KEY"],
+    ]) {
+      const content = guideContent(guide(slug), "en", text);
+      const prompt = content.steps.find((step) =>
+        step.osCode?.windows.value.includes(key),
+      )?.osCode;
+      expect(prompt?.windows.value).toContain("-AsSecureString");
+      expect(prompt?.macos.value).toContain("read -rs " + key);
+      expect(prompt?.linux.value).toContain("read -rs " + key);
     }
   });
 });

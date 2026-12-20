@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "Bu bloğu opencode.jsonc dosyasıyla birleştirin ve istediğiniz her model kimliğini tam adıyla listeleyin.",
       "JSONC_STEP_2_TITLE": "Anahtarı dışa aktarın ve modeli seçin",
       "JSONC_STEP_2_DESC": "env içinde adı geçen değişkeni OpenCode’u başlatan kabukta dışa aktarın, ardından modeli /models ile seçin.",
-      "LEGACY_STEP_TITLE": "package'i değiştirin",
-      "LEGACY_STEP_DESC": "Yalnızca yapılandırma biçiminize ait package satırını değiştirin. Base URL, anahtar ve modelleri olduğu gibi bırakın."
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "Yalnızca yapılandırma biçiminize ait `npm` satırını değiştirin. Base URL, anahtar ve modelleri olduğu gibi bırakın."
     },
     "KILO_CODE": {
       "META": {

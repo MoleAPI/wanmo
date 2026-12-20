@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "Gộp khối này vào opencode.jsonc và liệt kê từng ID mô hình bạn muốn theo đúng tên chính xác của nó.",
       "JSONC_STEP_2_TITLE": "Export key và chọn mô hình",
       "JSONC_STEP_2_DESC": "Export biến có tên ghi trong env ngay trong shell dùng để khởi động OpenCode, rồi chọn mô hình bằng /models.",
-      "LEGACY_STEP_TITLE": "Đổi package",
-      "LEGACY_STEP_DESC": "Chỉ đổi dòng package theo định dạng cấu hình của bạn. Giữ nguyên Base URL, khóa và mô hình."
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "Chỉ đổi dòng `npm` theo định dạng cấu hình của bạn. Giữ nguyên Base URL, khóa và mô hình."
     },
     "KILO_CODE": {
       "META": {

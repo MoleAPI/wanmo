@@ -68,7 +68,9 @@ export function EmailLinkForm({
   const started = useRef(false);
   const link = useRef<string | null>(null);
   const notice =
-    initialEmail || status?.register_enabled === false ? "login" : "register";
+    (initialEmail && !onChatVerified) || status?.register_enabled === false
+      ? "login"
+      : "register";
   const terms = useTermsShown(notice);
   const required = status?.turnstile_check;
   const [invited, setInvited] = useState(false);
@@ -257,7 +259,9 @@ export function EmailLinkForm({
       description={
         sent ? (
           <bdi className="wrap-anywhere">{email}</bdi>
-        ) : !initialEmail && invited && status?.register_enabled !== false ? (
+        ) : (!initialEmail || onChatVerified) &&
+          invited &&
+          status?.register_enabled !== false ? (
           <span className="text-primary">
             {t("CONSOLE.INVITE")}
             {status?.quota_for_invitee && status.quota_per_unit

@@ -9,6 +9,12 @@ import type { SQLocalDrizzle } from "sqlocal/drizzle";
 
 import manifest from "./migrations.json" with { type: "json" };
 
+const statements = (migration: MigrationManifest["migrations"][number]) =>
+  migration.sql
+    .split("--> statement-breakpoint")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 export async function runMigrations(sql: SQLocalDrizzle): Promise<void> {
   const { migrations }: MigrationManifest = manifest;
   if (migrations.length === 0) return;
@@ -17,7 +23,20 @@ export async function runMigrations(sql: SQLocalDrizzle): Promise<void> {
 
   await sql.sql`PRAGMA busy_timeout = 5000`;
 
-  await migrateCursorTable(sql);
+  const tables = await sql.sql<{ name: string }>(
+    "SELECT name FROM sqlite_master WHERE type = 'table'",
+  );
+  if (tables.length === 0) {
+    // Only an empty database can replay the entire history atomically.
+    // Existing databases may need foreign key toggles or drift recovery.
+    await sql.batch((query) => [
+      ...migrations.flatMap(statements).map((statement) => query(statement)),
+      query`INSERT INTO local_migrations (name, tag, applied_at)
+        VALUES (${LOCAL_MIGRATION_KEYS.migrationVersion}, ${migrations[migrations.length - 1].tag}, unixepoch() * 1000)`,
+    ]);
+  } else {
+    await migrateCursorTable(sql, new Set(tables.map((row) => row.name)));
+  }
 
   let lastTag: string | null = null;
   try {
@@ -38,11 +57,7 @@ export async function runMigrations(sql: SQLocalDrizzle): Promise<void> {
 
   for (let i = startIndex; i < migrations.length; i++) {
     const m = migrations[i];
-    const statements = m.sql
-      .split("--> statement-breakpoint")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    for (const statement of statements) {
+    for (const statement of statements(m)) {
       try {
         await sql.sql(statement);
       } catch (err) {
@@ -116,11 +131,10 @@ async function ensureTables(
   }
 }
 
-async function migrateCursorTable(sql: SQLocalDrizzle): Promise<void> {
-  const existing = await sql.sql<{ name: string }>(
-    `SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('local_meta', 'local_migrations')`,
-  );
-  const names = new Set(existing.map((r) => r.name));
+async function migrateCursorTable(
+  sql: SQLocalDrizzle,
+  names: Set<string>,
+): Promise<void> {
   if (!names.has("local_meta")) return;
 
   if (names.has("local_migrations")) {
@@ -306,17 +320,20 @@ async function validateColumns(
   migrations: MigrationManifest["migrations"],
 ): Promise<void> {
   const expected = parseManifestDdl(migrations);
-  const tableRows = await sql.sql<{ name: string }>(
-    `SELECT name FROM sqlite_master WHERE type = 'table'`,
+  // Read the same PRAGMA results in one worker round trip on every open.
+  const columns = await sql.sql<{ tbl: string; col: string }>(
+    `SELECT t.name AS tbl, c.name AS col
+       FROM sqlite_master t CROSS JOIN pragma_table_info(t.name) c
+      WHERE t.type = 'table'`,
   );
-  const existing = new Set(tableRows.map((r) => r.name));
-
+  const existing = new Map<string, Set<string>>();
+  for (const { tbl, col } of columns) {
+    if (!existing.has(tbl)) existing.set(tbl, new Set());
+    existing.get(tbl)!.add(col);
+  }
   for (const [table, ddl] of expected) {
-    if (!existing.has(table)) continue;
-    const actual = await sql.sql<{ name: string }>(
-      `PRAGMA table_info(\`${table}\`)`,
-    );
-    const have = new Set(actual.map((r) => r.name));
+    const have = existing.get(table);
+    if (!have) continue;
     const unfixable: string[] = [];
     for (const def of ddl.colDefs) {
       const col = colName(def);

@@ -3,6 +3,47 @@ import { safeJsonParse } from "@/lib/utils/base";
 export const CHAT_LOGIN_DRAFT = "chat-login-draft";
 
 const PENDING = "chat-login-send";
+const RELOAD_DRAFT = "chat-reload-draft";
+
+// One page handoff in this tab. It never carries permission to send.
+export function saveReloadDraft(
+  storage: Storage,
+  userId: number,
+  convId: string | null,
+  text: string,
+) {
+  if (text || convId)
+    storage.setItem(
+      RELOAD_DRAFT,
+      JSON.stringify({
+        userId,
+        convId,
+        text,
+        expires: Date.now() + 30 * 60_000,
+      }),
+    );
+  else storage.removeItem(RELOAD_DRAFT);
+}
+
+export function takeReloadDraft(
+  storage: Storage,
+  userId: number,
+  convId: string | null,
+) {
+  const draft = safeJsonParse<Pick<
+    PendingChat,
+    "text" | "userId" | "convId" | "expires"
+  > | null>(storage.getItem(RELOAD_DRAFT), null);
+  storage.removeItem(RELOAD_DRAFT);
+  if (
+    draft?.userId === userId &&
+    draft.convId === convId &&
+    draft.expires > Date.now() &&
+    typeof draft.text === "string" &&
+    !storage.getItem(CHAT_LOGIN_DRAFT)
+  )
+    return draft.text;
+}
 export type PendingChat = {
   text: string;
   model: string | null;

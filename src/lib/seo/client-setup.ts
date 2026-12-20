@@ -183,3 +183,23 @@ export function clientSetupMarkdown(apiUrl: string): string[] {
     }),
   ];
 }
+
+export function illustratedClientInstructions(apiUrl: string) {
+  const root = origin(apiUrl);
+  return [
+    `- Claude Code: set ANTHROPIC_BASE_URL to ${root} (no /v1), ANTHROPIC_MODEL to a compatible Claude ID and ANTHROPIC_API_KEY in the current shell. Verify /status. Close the terminal to revert.`,
+    `- Codex: back up ~/.codex/config.toml. Put model and model_provider = "wanmo" before all tables. Merge [model_providers.wanmo] with name = "Wanmo", base_url = "${root}/v1", wire_api = "responses", env_key = "WANMO_API_KEY". Use a streaming Responses model. Enter the key privately in the same shell. Restore the backup to revert.`,
+    `- Open WebUI: as admin open Settings > Connections, add OpenAI-Compatible (Chat Completions) with ${root}/v1 and Bearer authentication. Limit workspace access. Model discovery alone does not verify a chat. Disable the connection to revert.`,
+    `- CC Switch: back up settings. In Claude Code use Direct > Add Provider > Custom Configuration, API Endpoint ${root}, Anthropic Messages, Full URL off. Codex uses a separate provider with ${root}/v1 and Responses. Switch back to the previous provider to revert.`,
+    "- Never share a key or use a placeholder model ID. Check the price, send a short test, then match the reply to its time, model and charge in Usage Logs.",
+  ];
+}
+
+export function openCodeInstructions(apiUrl: string) {
+  return [
+    `- OpenCode: set baseURL to \`${origin(apiUrl)}/v1\`. Back up the file and merge only the new provider. Never print secrets. Use WANMO_API_KEY.`,
+    '- OpenCode 2.x: in `opencode.jsonc`, set `providers.wanmo.settings.baseURL`, `env: ["WANMO_API_KEY"]` and `models` keyed by an exact model ID. For `POST /v1/chat/completions` use package `@opencode/ai/providers/openai-compatible`. For `POST /v1/responses` use `@opencode/ai/providers/openai-compatible/responses`.',
+    "- OpenCode 1.x: in `opencode.json`, set `provider.wanmo-live.options.baseURL` and `npm` to `@ai-sdk/openai-compatible` for Chat Completions or `@ai-sdk/openai` for Responses.",
+    "- Stop if YOUR_MODEL_ID remains. `opencode models` reads local settings. It does not verify access. Check the price before sending a test, then confirm the reply, model and charge in Usage Logs.",
+  ];
+}

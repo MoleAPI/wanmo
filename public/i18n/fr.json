@@ -2795,8 +2795,8 @@
       "JSONC_STEP_1_DESC": "Fusionnez ce bloc dans opencode.jsonc et listez chaque ID de modèle souhaité par son nom exact.",
       "JSONC_STEP_2_TITLE": "Exporter la clé et choisir le modèle",
       "JSONC_STEP_2_DESC": "Exportez la variable nommée dans env dans le shell qui lance OpenCode, puis choisissez le modèle avec /models.",
-      "LEGACY_STEP_TITLE": "Remplacer le package",
-      "LEGACY_STEP_DESC": "Modifiez uniquement la ligne package de votre format de configuration. Laissez la Base URL, la clé et les modèles tels quels."
+      "LEGACY_STEP_TITLE": "1.x · Chat Completions",
+      "LEGACY_STEP_DESC": "Modifiez uniquement la ligne `npm` de votre format de configuration. Laissez la Base URL, la clé et les modèles tels quels."
     },
     "KILO_CODE": {
       "META": {
