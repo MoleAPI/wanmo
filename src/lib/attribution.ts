@@ -294,7 +294,10 @@ export function parseAttributionCookie(
   }
 }
 
-function cookieValue(cookieString: string, name: string): string | undefined {
+export function cookieValue(
+  cookieString: string,
+  name: string,
+): string | undefined {
   for (const part of cookieString.split(";")) {
     const eq = part.indexOf("=");
     if (eq < 0) continue;

@@ -8968,5 +8968,33 @@
     "IMAGE": "생성된 이미지",
     "RAW": "원본 응답 (길이 제한)",
     "OFFLINE": "모델이 오프라인 상태입니다. 테스트할 수 없습니다."
+  },
+  "CONSOLE": {
+    "INVITE": "친구가 초대했습니다",
+    "TRIAL": "체험 잔액",
+    "EMPTY": "잔액 소진",
+    "LOW": "잔액 부족",
+    "PENDING": "입금 확인 중",
+    "DELAYED": "입금이 지연됩니다. 충전 내역을 확인하세요",
+    "PAID": "입금됨",
+    "REFER": "친구 초대",
+    "SETUP": "아래 내용을 ~/.claude/settings.json에 넣으세요. 파일이 있으면 env 필드만 병합하세요.",
+    "PREPARE": "키 준비 중",
+    "COST": "이번 사용액",
+    "MORE": "다른 금액",
+    "DEV": "개발자",
+    "TOKEN": "계정 관리 토큰",
+    "TOKEN_DESC": "계정 관리 전용입니다. API 키로 쓰지 마세요.",
+    "CONNECT": "다른 도구 연결",
+    "SIGNUP": "가입 보너스",
+    "REWARD": "초대 보상",
+    "USAGE": "사용량",
+    "HOME": "홈",
+    "MONTH": "이번 달 사용액",
+    "RESEND": "{seconds}초 후 재전송",
+    "BONUS": "당신은 {inviter}, 친구는 {invitee}",
+    "RATE": "충전 커미션 {rate}",
+    "READY": "외부 도구 연결됨",
+    "STEPS": "{count}/3단계 완료"
   }
 }

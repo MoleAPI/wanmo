@@ -8968,5 +8968,33 @@
     "IMAGE": "Oluşturulan görsel",
     "RAW": "Ham yanıt (sınırlı)",
     "OFFLINE": "Model çevrimdışı. Test kullanılamıyor."
+  },
+  "CONSOLE": {
+    "INVITE": "Arkadaşın seni davet etti",
+    "TRIAL": "Deneme bakiyesi",
+    "EMPTY": "Bakiye bitti",
+    "LOW": "Bakiye düşük",
+    "PENDING": "Yatırma doğrulanıyor",
+    "DELAYED": "Yatırma gecikiyor. Yükleme geçmişine bak",
+    "PAID": "Yatırıldı",
+    "REFER": "Arkadaş davet et",
+    "SETUP": "Aşağıdakini ~/.claude/settings.json içine koy. Dosya varsa yalnızca env alanını birleştir.",
+    "PREPARE": "Anahtar hazırlanıyor",
+    "COST": "Bu işlem tutarı",
+    "MORE": "Diğer tutarlar",
+    "DEV": "Geliştirici",
+    "TOKEN": "Hesap yönetim belirteci",
+    "TOKEN_DESC": "Yalnızca hesap yönetimi içindir. API anahtarı olarak kullanma.",
+    "CONNECT": "Başka araç bağla",
+    "SIGNUP": "Kayıt bonusu",
+    "REWARD": "Davet ödülü",
+    "USAGE": "Kullanım",
+    "HOME": "Ana sayfa",
+    "MONTH": "Bu ayın harcaması",
+    "RESEND": "{seconds} sn sonra yeniden gönder",
+    "BONUS": "Sen {inviter}, arkadaşın {invitee} alır",
+    "RATE": "Yükleme komisyonu {rate}",
+    "READY": "Dış araç bağlandı",
+    "STEPS": "{count}/3 adım tamam"
   }
 }

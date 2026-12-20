@@ -8968,5 +8968,33 @@
     "IMAGE": "Image générée",
     "RAW": "Réponse brute (limitée)",
     "OFFLINE": "Modèle hors ligne. Test indisponible."
+  },
+  "CONSOLE": {
+    "INVITE": "Un ami t'invite",
+    "TRIAL": "Solde d'essai",
+    "EMPTY": "Solde épuisé",
+    "LOW": "Solde bas",
+    "PENDING": "Confirmation du crédit",
+    "DELAYED": "Crédit lent. Voir l'historique des recharges",
+    "PAID": "Crédité",
+    "REFER": "Inviter des amis",
+    "SETUP": "Colle ceci dans ~/.claude/settings.json. Si le fichier existe, fusionne seulement le champ env.",
+    "PREPARE": "Préparation de la clé",
+    "COST": "Coût de cette fois",
+    "MORE": "Autres montants",
+    "DEV": "Développeur",
+    "TOKEN": "Jeton de gestion du compte",
+    "TOKEN_DESC": "Uniquement pour gérer le compte. Ne pas l'utiliser comme clé API.",
+    "CONNECT": "Connecter un autre outil",
+    "SIGNUP": "Bonus d'inscription",
+    "REWARD": "Récompense d'invitation",
+    "USAGE": "Usage",
+    "HOME": "Accueil",
+    "MONTH": "Dépenses du mois",
+    "RESEND": "Renvoyer dans {seconds} s",
+    "BONUS": "Tu reçois {inviter}, ton ami {invitee}",
+    "RATE": "Commission de recharge {rate}",
+    "READY": "Outil externe connecté",
+    "STEPS": "{count}/3 étapes faites"
   }
 }

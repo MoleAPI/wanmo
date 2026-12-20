@@ -9,16 +9,18 @@ import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { starterModels, testStarterModels } from "./starter-models";
 import { extractErrorDetail } from "@/lib/utils/client";
-import { toast } from "sonner";
+import { renderQuota } from "@/lib/config/constants";
+import { handleElysia } from "@/lib/utils/base";
+import { rpc } from "@/lib/rpc";
 
 export function KeySetup({
   apiKey,
   allowedModels,
-  onTested,
+  showTest,
 }: {
   apiKey: string;
   allowedModels?: string[];
-  onTested?: () => void;
+  showTest?: boolean;
 }) {
   const t = useTranslations();
   const [tool, setTool] = useState(0);
@@ -26,7 +28,12 @@ export function KeySetup({
   const [workingModels, setWorkingModels] = useState<Record<number, string>>(
     {},
   );
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<{
+    text: string;
+    cost?: number;
+    balance?: number;
+  }>();
+  const [chosen, setChosen] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof extractErrorDetail>>();
   const auth = useAuthQuery();
   const catalog = usePricingCatalogQuery();
@@ -74,8 +81,8 @@ export function KeySetup({
     ],
   ];
   async function send() {
-    if (!onTested || !model || busy) return;
-    setSent(false);
+    if (!showTest || !model || busy) return;
+    setSent(undefined);
     setBusy(true);
     setResult(undefined);
     try {
@@ -85,10 +92,27 @@ export function KeySetup({
         return;
       }
       setWorkingModels((prev) => ({ ...prev, [tool]: outcome.model }));
-      onTested();
-      setSent(true);
-      toast.success(t("LOGS.TASK.STATUS_VALUES.SUCCESS"));
-      await auth.refetch();
+
+      setSent({ text: outcome.text });
+      const fresh = (await auth.refetch()).data;
+      let cost: number | undefined;
+      if (outcome.requestId) {
+        for (let i = 0; i < 3 && cost == null; i++) {
+          if (i) await new Promise((resolve) => setTimeout(resolve, 600 * i));
+          try {
+            cost =
+              handleElysia(
+                await rpc.api.ops.logs["by-request"].get({
+                  query: { request_id: outcome.requestId },
+                  fetch: { signal: AbortSignal.timeout(2000) },
+                }),
+              ).quota ?? undefined;
+          } catch {
+            /* The usage row can arrive after the reply. */
+          }
+        }
+      }
+      setSent({ text: outcome.text, cost, balance: fresh?.quota });
     } catch (e) {
       setResult(extractErrorDetail(e));
     } finally {
@@ -97,14 +121,24 @@ export function KeySetup({
   }
   return (
     <div className="grid min-w-0 gap-3">
+      {showTest && (
+        <div className="text-muted-foreground flex items-center gap-3 text-xs">
+          <progress
+            className="accent-primary h-1 grow"
+            value={sent ? 3 : chosen ? 2 : 1}
+            max={3}
+          />
+          {t("CONSOLE.STEPS", { count: sent ? 3 : chosen ? 2 : 1 })}
+        </div>
+      )}
       <KeySnippet
         apiKey={apiKey}
         code={key}
         placeholder={key}
-        language={(onTested ? "1 · " : "") + t("TOKEN.TABLE.KEY")}
+        language={(showTest ? "1 · " : "") + t("TOKEN.TABLE.KEY")}
       />
       <div className="flex flex-wrap items-center gap-1">
-        {onTested && (
+        {showTest && (
           <span className="w-full text-sm font-medium">
             2 · {t("STARTER.TOOL")}
           </span>
@@ -116,7 +150,8 @@ export function KeySetup({
             variant={i === tool ? "default" : "outline"}
             onClick={() => {
               setTool(i);
-              setSent(false);
+              setChosen(true);
+              setSent(undefined);
               setResult(undefined);
             }}
             aria-pressed={tool === i}
@@ -126,13 +161,18 @@ export function KeySetup({
           </Button>
         ))}
       </div>
+      {tool === 0 && (
+        <p className="text-muted-foreground text-xs break-words">
+          {t("CONSOLE.SETUP")}
+        </p>
+      )}
       <KeySnippet
         apiKey={apiKey}
         code={configs[tool][2]}
         language={configs[tool][1]}
         placeholder={key}
       />
-      {onTested && (
+      {showTest && (
         <>
           <Button
             className="h-auto min-h-10 min-w-0 break-all whitespace-normal"
@@ -142,7 +182,24 @@ export function KeySetup({
             3 · {t("STARTER.TEST")} {busy ? "…" : model?.model_name}
           </Button>
           {!model && !catalog.isLoading && <p>{t("STARTER.ROUTE")}</p>}
-          {sent && <p role="status">{t("LOGS.TASK.STATUS_VALUES.SUCCESS")}</p>}
+          {sent && (
+            <div role="status" className="grid gap-2 text-sm break-words">
+              <p className="whitespace-pre-wrap">{sent.text}</p>
+              <div className="text-muted-foreground flex flex-wrap gap-3 text-xs">
+                {sent.cost != null && (
+                  <span>
+                    {t("CONSOLE.COST")} {renderQuota(sent.cost, 6)}
+                  </span>
+                )}
+                {sent.balance != null && (
+                  <span>
+                    {t("BILLING.CURRENT_BALANCE")}{" "}
+                    {renderQuota(sent.balance, 6)}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
           {result && <RequestError {...result} />}
         </>
       )}

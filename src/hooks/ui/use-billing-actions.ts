@@ -63,7 +63,7 @@ function useCheckoutMutation() {
 export function useBillingActions() {
   const locale = useLocale();
   const t = useTranslations();
-  const { refetch } = useAuthQuery();
+  const user = useAuthQuery().data;
   useEffect(() => {
     const url = new URL(window.location.href);
     const result = url.searchParams.get("topup");
@@ -81,21 +81,12 @@ export function useBillingActions() {
       ].includes(result)
     )
       return;
+    if (result === "success") return;
     url.searchParams.delete("topup");
     window.history.replaceState(window.history.state, "", url);
-    if (result === "success") {
-      void refetch();
-      trackEvent("payment_success", {});
-      toast.success(t("STARTER.PAID"), {
-        action: {
-          label: t("STARTER.FIRST"),
-          onClick: () =>
-            window.location.assign(localeUrl(locale, "/dashboard")),
-        },
-      });
-    } else if (result.startsWith("cancel")) toast.info(t("STARTER.CANCELLED"));
+    if (result.startsWith("cancel")) toast.info(t("STARTER.CANCELLED"));
     else toast.error(t("STARTER.FAILED"));
-  }, [refetch, locale, t]);
+  }, [t]);
   const topUpInfoQuery = useTopUpInfoQuery();
   const subMutation = useCheckoutMutation();
   const epaySubMutation = useEpaySubscriptionMutation();
@@ -249,20 +240,39 @@ export function useBillingActions() {
   }
 
   async function startStripe(amount: number) {
-    const returnUrl = new URL(window.location.href);
+    const returnUrl = new URL(
+      localeUrl(locale, "/billing"),
+      window.location.origin,
+    );
     returnUrl.hash = "";
     returnUrl.searchParams.set("topup", "cancel");
     const cancel_url = returnUrl.toString();
     returnUrl.searchParams.set("topup", "success");
+    const ref = crypto.randomUUID();
+    returnUrl.searchParams.set("checkout", ref);
+    const started = Math.floor(Date.now() / 1000);
     const success_url = returnUrl.toString();
-    return handleElysia(
+    const result = handleElysia(
       await core["stripe-pay"].post({
         amount,
         payment_method: "stripe",
         success_url,
         cancel_url,
       }),
-    ).pay_link;
+    );
+    try {
+      const order =
+        "trade_no" in result && typeof result.trade_no === "string"
+          ? result.trade_no
+          : undefined;
+      localStorage.setItem(
+        "topup:" + user?.id + ":" + ref,
+        JSON.stringify({ order, started, amount }),
+      );
+    } catch {
+      /* Storage is optional. */
+    }
+    return result.pay_link;
   }
 
   function confirmTopUp() {

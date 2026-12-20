@@ -8968,5 +8968,33 @@
     "IMAGE": "Generated image",
     "RAW": "Raw response (limited)",
     "OFFLINE": "Model offline. Testing unavailable."
+  },
+  "CONSOLE": {
+    "INVITE": "A friend invited you",
+    "TRIAL": "Trial balance",
+    "EMPTY": "Balance used up",
+    "LOW": "Low balance",
+    "PENDING": "Confirming credit",
+    "DELAYED": "Credit is slow. Check top-up history",
+    "PAID": "Credited",
+    "REFER": "Invite friends",
+    "SETUP": "Put the following in ~/.claude/settings.json. If the file exists, merge only the env field.",
+    "PREPARE": "Preparing key",
+    "COST": "This charge",
+    "MORE": "More amounts",
+    "DEV": "Developer",
+    "TOKEN": "Account management token",
+    "TOKEN_DESC": "For account management only. Do not use as an API key.",
+    "CONNECT": "Connect another tool",
+    "SIGNUP": "Signup bonus",
+    "REWARD": "Invite reward",
+    "USAGE": "Usage",
+    "HOME": "Home",
+    "MONTH": "Spent this month",
+    "RESEND": "Resend in {seconds}s",
+    "BONUS": "You get {inviter}, your friend gets {invitee}",
+    "RATE": "Top-up commission {rate}",
+    "READY": "External tool connected",
+    "STEPS": "{count}/3 steps done"
   }
 }

@@ -16,7 +16,11 @@ import {
   termsShownFields,
 } from "@/lib/api/typebox/auth";
 import { twoFALoginBody, verificationQuery } from "@/lib/api/typebox/common";
-import { readAttributionCookie, toAttributionPayload } from "@/lib/attribution";
+import {
+  cookieValue,
+  readAttributionCookie,
+  toAttributionPayload,
+} from "@/lib/attribution";
 import {
   AFF_CODE_KEY,
   AUTH_REDIRECT_COOKIE,
@@ -74,7 +78,20 @@ export const authRoute = new Elysia({ prefix: "/account" })
     "/login/email-link",
     async ({ body, cookie, upstream, request }) => {
       const { turnstile, ...fields } = body;
-      const aff = cookie[AFF_CODE_KEY].value;
+      // Read the original spelling, including leading zeroes.
+      const raw = cookieValue(
+        request.headers.get("cookie") ?? "",
+        AFF_CODE_KEY,
+      );
+      let aff: string | undefined;
+      if (raw && raw.length <= 384) {
+        try {
+          const value = decodeURIComponent(raw);
+          if (value.length <= 128) aff = value;
+        } catch {
+          /* Ignore malformed referral cookies. */
+        }
+      }
       const attribution = readAttributionCookie(
         request.headers.get("cookie") ?? "",
       );
@@ -90,7 +107,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
         headers: { ...upstream.headers, "Content-Type": "application/json" },
         body: JSON.stringify({
           ...fields,
-          aff_code: typeof aff === "string" ? aff : undefined,
+          aff_code: aff,
           attribution: toAttributionPayload(attribution),
         }),
       });
@@ -263,6 +280,11 @@ export const authRoute = new Elysia({ prefix: "/account" })
       ...response,
       data: response.data as typeof response.data & {
         email_link_login?: boolean;
+        quota_for_new_user?: number;
+        quota_for_invitee?: number;
+        quota_for_inviter?: number;
+        referral_commission_percent?: number;
+        quota_per_unit?: number;
       },
     };
   })

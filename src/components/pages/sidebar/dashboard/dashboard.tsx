@@ -11,6 +11,9 @@ import { dayjs } from "@/lib/utils/format/date";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
+import { useUsageLogsQuery } from "@/hooks/ops/logs-hook";
+import { parseOther } from "../logs/common/log-helpers";
+import { env } from "@/lib/config/env";
 import { Starter } from "./starter";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { trackEvent } from "@/lib/analytics";
@@ -40,8 +43,34 @@ export function Dashboard(props: DashboardProps) {
   }
   const t = useTranslations();
   const user = useAuthQuery().data;
-  // Keep the working configuration visible when the first success refreshes usage.
-  const [testedBy, setTestedBy] = useState<number>();
+  const [closed, setClosed] = useState<number>();
+  const logs = useUsageLogsQuery({ type: 2, p: 1, page_size: 100 }, true);
+  const external = logs.data?.items?.some((row) => {
+    const other = parseOther(row?.other);
+    const url = other?.client_origin || other?.client_referer;
+    if (url && URL.canParse(url)) return new URL(url).origin !== env.siteOrigin;
+    return /curl|claude-code|codex|cursor|openai|python-requests|httpx|anthropic/i.test(
+      other?.client_user_agent ?? "",
+    );
+  });
+  const key = "starter:closed:" + user?.id;
+  function closeStarter() {
+    setClosed(user?.id);
+    try {
+      localStorage.setItem(key, "1");
+    } catch {
+      /* private storage */
+    }
+  }
+  useEffect(() => {
+    if (!user?.id) return;
+    try {
+      if (external) localStorage.setItem(key, "1");
+      if (localStorage.getItem(key)) queueMicrotask(() => setClosed(user.id));
+    } catch {
+      /* private storage */
+    }
+  }, [key, external, user?.id]);
   useEffect(() => {
     if (!user?.id || user.request_count == null) return;
     const flag = "first-request:" + user.id;
@@ -65,7 +94,7 @@ export function Dashboard(props: DashboardProps) {
   function setSection(next: string) {
     const section =
       SECTION_VALUES.find((value) => value === next) ?? "overview";
-    if (section !== "overview") setTestedBy(undefined);
+
     setActiveSection(section);
   }
 
@@ -97,13 +126,11 @@ export function Dashboard(props: DashboardProps) {
       </div>
 
       {user?.id &&
-      (user.request_count === 0 || testedBy === user.id) &&
+      !external &&
+      closed !== user.id &&
+      (user.request_count === 0 || !logs.isPending) &&
       activeSection === "overview" ? (
-        <Starter
-          key={user.id}
-          id={user.id}
-          onTested={() => setTestedBy(user.id)}
-        />
+        <Starter key={user.id} id={user.id} onDismiss={closeStarter} />
       ) : null}
       <Tabs value={activeSection} onValueChange={setSection} className="gap-6">
         <TabsList variant="line">

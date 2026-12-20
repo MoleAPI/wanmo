@@ -8968,5 +8968,33 @@
     "IMAGE": "Imagem gerada",
     "RAW": "Resposta bruta (limitada)",
     "OFFLINE": "Modelo offline. Teste indisponível."
+  },
+  "CONSOLE": {
+    "INVITE": "Um amigo te convidou",
+    "TRIAL": "Saldo de teste",
+    "EMPTY": "Saldo esgotado",
+    "LOW": "Saldo baixo",
+    "PENDING": "Confirmando o crédito",
+    "DELAYED": "Crédito lento. Veja o histórico de recargas",
+    "PAID": "Creditado",
+    "REFER": "Convidar amigos",
+    "SETUP": "Coloque o seguinte em ~/.claude/settings.json. Se o arquivo existir, mescle só o campo env.",
+    "PREPARE": "Preparando a chave",
+    "COST": "Gasto desta vez",
+    "MORE": "Outros valores",
+    "DEV": "Desenvolvedor",
+    "TOKEN": "Token de gestão da conta",
+    "TOKEN_DESC": "Só para gerir a conta. Não use como chave de API.",
+    "CONNECT": "Conectar outra ferramenta",
+    "SIGNUP": "Bônus de cadastro",
+    "REWARD": "Recompensa de convite",
+    "USAGE": "Uso",
+    "HOME": "Início",
+    "MONTH": "Gasto deste mês",
+    "RESEND": "Reenviar em {seconds} s",
+    "BONUS": "Você ganha {inviter}, seu amigo {invitee}",
+    "RATE": "Comissão de recarga {rate}",
+    "READY": "Ferramenta externa conectada",
+    "STEPS": "{count}/3 passos concluídos"
   }
 }

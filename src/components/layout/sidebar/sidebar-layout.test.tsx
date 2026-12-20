@@ -19,6 +19,7 @@ test("desktop workspace transitions respect manual toggles and mobile state", ()
     const open = atom(true), store = createStore();
     const Box = ({children}) => React.createElement("div", null, children);
     const Empty = () => null;
+    mock.module("@/components/pages/sidebar/billing/account-stats",()=>({EmptyBalanceBanner:Empty}));
     mock.module("@/store/client-store", () => ({ sidebarOpenAtom: open }));
     mock.module("@/i18n/navigation", () => ({ usePathname: () => path }));
     mock.module("@/components/elements/feedback/content-boundary", () => ({ContentBoundary: Box}));

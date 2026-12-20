@@ -28,6 +28,7 @@ export function PageContent(props: {
   );
 }
 
+import { EmptyBalanceBanner } from "@/components/pages/sidebar/billing/account-stats";
 interface SidebarLayoutProps {
   navConfig?: SidebarNavConfig;
   showSearch?: boolean;
@@ -80,6 +81,7 @@ export function SidebarLayout(props: SidebarLayoutProps) {
           showSearch={props.showSearch}
           navConfig={props.navConfig}
         />
+        {props.navConfig !== "docs" && <EmptyBalanceBanner />}
         {/* Chat owns its own scroll area, so it stays clamped to the viewport.
             Everywhere else the row must grow to its content: a sticky child
             cannot outlive its parent's box, so clamping it to one screen made

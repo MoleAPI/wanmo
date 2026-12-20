@@ -8968,5 +8968,33 @@
     "IMAGE": "Imagen generada",
     "RAW": "Respuesta original (limitada)",
     "OFFLINE": "Modelo desconectado. Prueba no disponible."
+  },
+  "CONSOLE": {
+    "INVITE": "Un amigo te invitó",
+    "TRIAL": "Saldo de prueba",
+    "EMPTY": "Saldo agotado",
+    "LOW": "Saldo bajo",
+    "PENDING": "Confirmando el abono",
+    "DELAYED": "El abono tarda. Revisa el historial de recargas",
+    "PAID": "Abonado",
+    "REFER": "Invitar amigos",
+    "SETUP": "Pon lo siguiente en ~/.claude/settings.json. Si el archivo existe, fusiona solo el campo env.",
+    "PREPARE": "Preparando clave",
+    "COST": "Gasto de esta vez",
+    "MORE": "Más importes",
+    "DEV": "Desarrollador",
+    "TOKEN": "Token de gestión de cuenta",
+    "TOKEN_DESC": "Solo para gestionar la cuenta. No lo uses como clave API.",
+    "CONNECT": "Conectar otra herramienta",
+    "SIGNUP": "Regalo de registro",
+    "REWARD": "Premio por invitar",
+    "USAGE": "Uso",
+    "HOME": "Inicio",
+    "MONTH": "Gasto de este mes",
+    "RESEND": "Reenviar en {seconds} s",
+    "BONUS": "Tú recibes {inviter}, tu amigo {invitee}",
+    "RATE": "Comisión de recarga {rate}",
+    "READY": "Herramienta externa conectada",
+    "STEPS": "{count}/3 pasos listos"
   }
 }

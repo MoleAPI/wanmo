@@ -8968,5 +8968,33 @@
     "IMAGE": "Wygenerowany obraz",
     "RAW": "Surowa odpowiedź (ograniczona)",
     "OFFLINE": "Model offline. Test niedostępny."
+  },
+  "CONSOLE": {
+    "INVITE": "Znajomy cię zaprasza",
+    "TRIAL": "Saldo próbne",
+    "EMPTY": "Saldo wyczerpane",
+    "LOW": "Niskie saldo",
+    "PENDING": "Potwierdzanie wpłaty",
+    "DELAYED": "Wpłata trwa. Sprawdź historię doładowań",
+    "PAID": "Zaksięgowano",
+    "REFER": "Zaproś znajomych",
+    "SETUP": "Wklej poniższe do ~/.claude/settings.json. Jeśli plik istnieje, scal tylko pole env.",
+    "PREPARE": "Przygotowywanie klucza",
+    "COST": "Koszt tej operacji",
+    "MORE": "Inne kwoty",
+    "DEV": "Deweloper",
+    "TOKEN": "Token zarządzania kontem",
+    "TOKEN_DESC": "Tylko do zarządzania kontem. Nie używaj jako klucza API.",
+    "CONNECT": "Podłącz inne narzędzie",
+    "SIGNUP": "Bonus za rejestrację",
+    "REWARD": "Nagroda za zaproszenie",
+    "USAGE": "Zużycie",
+    "HOME": "Start",
+    "MONTH": "Wydatki w tym miesiącu",
+    "RESEND": "Wyślij ponownie za {seconds} s",
+    "BONUS": "Ty dostajesz {inviter}, znajomy {invitee}",
+    "RATE": "Prowizja od doładowania {rate}",
+    "READY": "Narzędzie zewnętrzne połączone",
+    "STEPS": "Ukończono {count}/3 kroki"
   }
 }

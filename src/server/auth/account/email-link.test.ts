@@ -50,6 +50,10 @@ test("email login binds proofs to the initiating browser and keeps credentials s
     assert.deepEqual(await (await post(signup,"wanmo_attr=invalid","")).json(),{success:true});
     assert.ok(!("aff_code" in calls[1] || "attribution" in calls[1]));
     assert.equal((await (await post({code:"111111"},cookie)).json()).code,"email_link_invalid");
+    for(const code of ["1234","0012"]){
+      assert.equal((await post(signup,"aff="+code,"")).status,200);
+      assert.equal(calls.at(-1).aff_code,code);
+    }
     const challenge = await post({link_secret:"link"},cookie);
     assert.deepEqual(await challenge.json(),{success:true,challenge:{flow_token:"next-step",methods:[]}});
     const session = await post({code:"000123"},cookie);

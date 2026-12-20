@@ -75,7 +75,12 @@ export async function testStarterModels(
     const signal = AbortSignal.timeout(req.timeout);
     const response = await fetch(req.url, { ...req.init, signal });
     const parsed = await parseTestResponse(response, "chat", [apiKey], signal);
-    if (response.ok && parsed.text) return { model: model.model_name };
+    if (response.ok && parsed.text)
+      return {
+        model: model.model_name,
+        text: parsed.text,
+        requestId: response.headers.get("x-oneapi-request-id"),
+      };
     const error = extractErrorDetail({
       status: response.status,
       responseBody: parsed.raw,
