@@ -170,7 +170,9 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       },
   };
   mock.module("react-hook-form", () => ({ useForm: () => form }));
+  const { DEFAULT_SCRIPT_ID } = await import("@marsidev/react-turnstile");
   mock.module("@marsidev/react-turnstile", () => ({
+    DEFAULT_SCRIPT_ID,
     Turnstile: (props: Record<string, unknown>) => {
       widget = props as typeof widget;
       useImperativeHandle(props.ref, () => ({

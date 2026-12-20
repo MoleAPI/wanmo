@@ -228,7 +228,11 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
       },
   };
   mock.module("react-hook-form", () => ({ useForm: () => form }));
-  mock.module("@marsidev/react-turnstile", () => ({ Turnstile: () => null }));
+  const { DEFAULT_SCRIPT_ID } = await import("@marsidev/react-turnstile");
+  mock.module("@marsidev/react-turnstile", () => ({
+    DEFAULT_SCRIPT_ID,
+    Turnstile: () => null,
+  }));
   let authed: unknown = null;
   const registered: { body: Record<string, unknown> }[] = [];
   mock.module("@/hooks/auth/auth-hook", () => ({
