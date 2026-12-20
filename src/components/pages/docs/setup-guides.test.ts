@@ -1,3 +1,4 @@
+import { guideContent } from "./guide-content";
 import { matchesGuide } from "./guide-search";
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
@@ -690,4 +691,54 @@ test("directory matches spaced, hyphenated and compact client names", () => {
   }
   expect(matchesGuide("Open WebUI", "open-webui", "web ui")).toBe(true);
   expect(matchesGuide("Open WebUI", "open-webui", "zed")).toBe(false);
+});
+
+describe("illustrated English walkthroughs", () => {
+  const en = load("en");
+  const text = (k: string) => String(lookup(en, k));
+  for (const slug of ["claude-code", "codex", "open-webui", "cc-switch"]) {
+    test(
+      slug + " keeps usable steps, local screenshots and a safe exit",
+      () => {
+        const source = guide(slug);
+        const content = guideContent(source, "en", text);
+        expect(content.illustrated).toBe(true);
+        expect(content.steps.length).toBeGreaterThanOrEqual(4);
+        expect(content.steps.at(-1)?.body).toContain("Usage Logs");
+        expect(content.issues.join(" ")).toMatch(
+          /switch back|disable this connection/i,
+        );
+        expect(
+          content.steps.filter((s) => s.image).length,
+        ).toBeGreaterThanOrEqual(2);
+        for (const step of content.steps) {
+          expect(step.title).not.toBe("undefined");
+          expect(step.body).not.toBe("undefined");
+          if (step.image) {
+            expect(step.alt).toBeTruthy();
+            const file = readFileSync(join(DIR, "..", step.image.src));
+            expect(file.toString("ascii", 8, 12)).toBe("WEBP");
+          }
+          expect(JSON.stringify(step)).not.toContain(
+            "experimental_bearer_token",
+          );
+        }
+        expect(guideContent(source, "ja", text).illustrated).toBeUndefined();
+      },
+    );
+  }
+  test("both terminal clients prompt for the key on each OS", () => {
+    for (const [slug, key] of [
+      ["claude-code", "ANTHROPIC_API_KEY"],
+      ["codex", "WANMO_API_KEY"],
+    ]) {
+      const content = guideContent(guide(slug), "en", text);
+      const prompt = content.steps.find((step) =>
+        step.osCode?.windows.value.includes(key),
+      )?.osCode;
+      expect(prompt?.windows.value).toContain("-AsSecureString");
+      expect(prompt?.macos.value).toContain("read -rs " + key);
+      expect(prompt?.linux.value).toContain("read -rs " + key);
+    }
+  });
 });

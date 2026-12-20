@@ -350,6 +350,8 @@ test("llms.txt opens with the agent Quick Connect protocol rules", async () => {
   for (const [client, slug] of [
     ["Claude Code", "claude-code"],
     ["Codex", "codex"],
+    ["CC Switch", "cc-switch"],
+    ["Open WebUI", "open-webui"],
     ["OpenCode", "opencode"],
     ["DSH (DeepSeek Harness)", "dsh"],
     ["WorkBuddy", "workbuddy"],

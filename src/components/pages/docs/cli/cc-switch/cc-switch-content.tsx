@@ -188,19 +188,7 @@ brew install --cask cc-switch`}
           </Callout>
 
           <div className="mt-6">
-            <CCSwitchDeepLinks
-              apiUrl={env.apiUrl}
-              apps={[
-                { label: "Claude Code", app: "claude", suffix: "" },
-                { label: "Codex CLI", app: "codex", suffix: "/v1" },
-                { label: "Gemini CLI", app: "gemini", suffix: "" },
-                { label: "OpenCode", app: "opencode", suffix: "/v1" },
-                { label: "OpenClaw", app: "openclaw", suffix: "/v1" },
-              ]}
-              cliCodeBlock={
-                <CodeBlock language="bash" code="cc-switch provider add" />
-              }
-            />
+            <CCSwitchImports showCli />
           </div>
         </section>
 
@@ -227,5 +215,23 @@ brew install --cask cc-switch`}
         </section>
       </div>
     </TOCLayout>
+  );
+}
+
+export function CCSwitchImports({ showCli = false }: { showCli?: boolean }) {
+  return (
+    <CCSwitchDeepLinks
+      apiUrl={env.apiUrl}
+      apps={[
+        { label: "Claude Code", app: "claude", suffix: "" },
+        { label: "Codex CLI", app: "codex", suffix: "/v1" },
+        { label: "Gemini CLI", app: "gemini", suffix: "" },
+        { label: "OpenCode", app: "opencode", suffix: "/v1" },
+        { label: "OpenClaw", app: "openclaw", suffix: "/v1" },
+      ]}
+      cliCodeBlock={
+        showCli && <CodeBlock language="bash" code="cc-switch provider add" />
+      }
+    />
   );
 }

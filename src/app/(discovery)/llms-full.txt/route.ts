@@ -7,6 +7,7 @@ import { resolveSiteOriginFromHeaders } from "@/lib/config/request-origin";
 import {
   protocolRuleLines,
   openCodeInstructions,
+  illustratedClientInstructions,
 } from "@/lib/seo/client-setup";
 import { formatPublicModelPricing } from "@/lib/seo/structured-data";
 import {
@@ -39,6 +40,7 @@ export async function GET(request: Request) {
     "## API Protocols",
     "",
     ...protocolRuleLines(env.apiUrl),
+    ...illustratedClientInstructions(env.apiUrl),
     ...openCodeInstructions(env.apiUrl),
     "",
     "## Models",
