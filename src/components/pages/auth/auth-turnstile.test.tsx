@@ -37,17 +37,40 @@ test("retrying verification keeps the guest question and never submits it", () =
     await retry();
     assert.ok(script() && script() !== failed);
 
-    let renders = 0, fail;
+    let renders = 0, callbacks, timeout;
+    const schedule = globalThis.setTimeout, cancel = globalThis.clearTimeout;
+    const timer = {};
+    globalThis.setTimeout = (fn, delay, ...args) => {
+      if (delay === 15000) { timeout = fn; return timer; }
+      return schedule(fn, delay, ...args);
+    };
+    globalThis.clearTimeout = id => {
+      if (id === timer) timeout = undefined;
+      else cancel(id);
+    };
     window.turnstile = {
-      render(_, options) { fail = options["error-callback"]; return String(++renders); },
+      render(_, options) { callbacks = options; return String(++renders); },
       remove() {},
     };
     await act(async () => { await Bun.sleep(110); });
     const loaded = script();
-    await act(async () => fail());
+    await act(async () => callbacks["error-callback"]());
     await retry();
     assert.equal(script(), loaded);
     assert.equal(renders, 2);
+    // Rendering the frame does not mean it returned a verification token.
+    assert.equal(typeof timeout, "function");
+    await act(async () => timeout());
+    await retry();
+    assert.equal(renders, 3);
+    await act(async () => callbacks["before-interactive-callback"]());
+    assert.equal(timeout, undefined);
+    await act(async () => callbacks["after-interactive-callback"]());
+    assert.equal(typeof timeout, "function");
+    await act(async () => callbacks.callback());
+    assert.equal(timeout, undefined);
+    globalThis.setTimeout = schedule;
+    globalThis.clearTimeout = cancel;
     await act(async () => root.unmount());
     `,
   ]);
