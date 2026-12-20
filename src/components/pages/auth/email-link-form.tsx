@@ -27,16 +27,19 @@ import {
 import { AuthTurnstile } from "./auth-turnstile";
 import { TwoFAForm } from "./twofa-form";
 import { TermsNotice, useTermsShown } from "./terms-notice";
+import type { EarlyEmail } from "../sidebar/chat/early-send";
 
 const CHAT_FLOW = "chat-email-flow";
 const api = rpc.api.auth.account.login["email-link"];
 export function EmailLinkForm({
   initialEmail = "",
+  earlyEmail,
   landing = false,
   onPassword,
   onChatVerified,
 }: {
   initialEmail?: string;
+  earlyEmail?: EarlyEmail;
   landing?: boolean;
   onPassword?: () => void;
   onChatVerified?: (userId?: number) => Promise<boolean>;
@@ -49,19 +52,39 @@ export function EmailLinkForm({
   const captureEmail = useCallback((input: HTMLInputElement | null) => {
     if (input?.value) setEmail(input.value);
   }, []);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(!!earlyEmail?.sentAt);
   const [chatVerified, setChatVerified] = useState(false);
   // Returning from the inbox must not apply a pending update mid-verification.
   useMarkDirtyForm(email.length > 0 || sent);
-  const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(() =>
+    earlyEmail?.sentAt
+      ? Math.max(
+          0,
+          RESEND_COOLDOWN_SECONDS -
+            Math.floor((Date.now() - earlyEmail.sentAt) / 1000),
+        )
+      : 0,
+  );
   const [verifyLimited, setVerifyLimited] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(earlyEmail?.error ?? "");
   const [challenge, setChallenge] = useState<{
     flow_token: string;
     methods?: VerificationMethod[];
   }>();
   const [captcha, setCaptcha] = useState<string>();
+  const [queued, setQueued] = useState(earlyEmail?.queued);
+  useEffect(() => {
+    if (!queued) return;
+    const timer = setTimeout(
+      () => {
+        setQueued(undefined);
+        setError("turnstile_failed");
+      },
+      Math.max(0, queued.until - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [queued]);
   const ref = useRef<TurnstileInstance>(null);
   const codeInput = useRef<HTMLInputElement>(null);
   const submitting = useRef(false);
@@ -87,6 +110,23 @@ export function EmailLinkForm({
   // Only the requesting tab holds this id in memory. A link in a new tab
   // completes the same browser-bound flow without inheriting permission to send.
   const chatFlow = useRef<string | null>(null);
+  function requested() {
+    try {
+      if (onChatVerified) {
+        chatFlow.current = crypto.randomUUID();
+        localStorage.setItem(CHAT_FLOW, chatFlow.current);
+      } else localStorage.removeItem(CHAT_FLOW);
+    } catch {
+      /* Code verification in this tab still works. */
+    }
+    trackEvent("email_link_requested", {});
+  }
+  const resumeRequest = useEffectEvent(requested);
+  const showPassword = useEffectEvent(() => onPassword?.());
+  useEffect(() => {
+    if (earlyEmail?.password) showPassword();
+    if (earlyEmail?.sentAt && !chatFlow.current) resumeRequest();
+  }, [earlyEmail]);
   useEffect(() => {
     if (!onChatVerified) return;
     const verified = (event: StorageEvent) => {
@@ -117,12 +157,16 @@ export function EmailLinkForm({
     const resumed = await onChatVerified?.(userId);
     finishLogin(locale, { reload: !!onChatVerified, emailFlow, resumed });
   }
-  async function submit(proof?: { link_secret: string } | { code: string }) {
+  async function submit(
+    proof?: { link_secret: string } | { code: string },
+    verification = captcha,
+    address = email.trim(),
+  ) {
     if (
       submitting.current ||
       (proof && verifyLimited && seconds > 0) ||
       !enabled ||
-      (!proof && (seconds || (required && !captcha)))
+      (!proof && (seconds || (required && !verification)))
     )
       return;
     submitting.current = true;
@@ -131,25 +175,17 @@ export function EmailLinkForm({
     try {
       if (!proof) {
         const result = await api.post({
-          email: email.trim(),
+          email: address,
           locale,
           ...terms,
-          turnstile: captcha,
+          turnstile: verification,
         });
         if (!result.data?.success) throw result;
         setVerifyLimited(false);
-        try {
-          if (onChatVerified) {
-            chatFlow.current = crypto.randomUUID();
-            localStorage.setItem(CHAT_FLOW, chatFlow.current);
-          } else localStorage.removeItem(CHAT_FLOW);
-        } catch {
-          /* Code verification in this tab still works. */
-        }
+        requested();
         setSent(true);
         if (codeInput.current) codeInput.current.value = "";
         setSeconds(RESEND_COOLDOWN_SECONDS);
-        trackEvent("email_link_requested", {});
       } else {
         const result = await api.verify.post(proof);
         if (!result.data?.success) throw result;
@@ -275,11 +311,26 @@ export function EmailLinkForm({
         className="grid min-w-0 gap-4"
         onSubmit={(e) => {
           e.preventDefault();
-          void submit(
-            sent
-              ? { code: String(new FormData(e.currentTarget).get("code")) }
-              : undefined,
-          );
+          if (queued) return;
+          const fields = new FormData(e.currentTarget);
+          if (sent) return void submit({ code: String(fields.get("code")) });
+          // Autofill during hydration may not dispatch a change event.
+          const address = String(fields.get("email") ?? "").trim();
+          if (!address) return;
+          setEmail(address);
+          if (
+            onChatVerified &&
+            required &&
+            !captcha &&
+            !busy &&
+            !seconds &&
+            status.turnstile_site_key
+          ) {
+            setError("");
+            setQueued({ address, until: Date.now() + 60000 });
+            return;
+          }
+          void submit(undefined, captcha, address);
         }}
       >
         {sent ? (
@@ -289,6 +340,9 @@ export function EmailLinkForm({
             </p>
             <Input
               ref={codeInput}
+              defaultValue={
+                email === initialEmail ? earlyEmail?.code : undefined
+              }
               key="code"
               name="code"
               spellCheck={false}
@@ -313,6 +367,7 @@ export function EmailLinkForm({
         ) : (
           <Input
             key="email"
+            readOnly={!!queued}
             name="email"
             spellCheck={false}
             autoCapitalize="none"
@@ -335,7 +390,18 @@ export function EmailLinkForm({
               <AuthTurnstile
                 ref={ref}
                 siteKey={status.turnstile_site_key}
-                onToken={setCaptcha}
+                onToken={(token) => {
+                  setCaptcha(token);
+                  if (!token || !queued) return;
+                  setQueued(undefined);
+                  if (
+                    onChatVerified &&
+                    !sent &&
+                    queued.address === email.trim() &&
+                    queued.until > Date.now()
+                  )
+                    void submit(undefined, token);
+                }}
               />
             </div>
           ) : (
@@ -385,14 +451,31 @@ export function EmailLinkForm({
             <Button
               type="submit"
               disabled={
-                busy || seconds > 0 || !email.trim() || (required && !captcha)
+                busy ||
+                !!queued ||
+                seconds > 0 ||
+                (!onChatVerified && !email.trim()) ||
+                (required &&
+                  !captcha &&
+                  !(onChatVerified && status.turnstile_site_key))
               }
               className="h-11"
             >
-              {seconds
-                ? t("CONSOLE.RESEND", { seconds })
-                : t("AUTH.VERIFICATION.SEND_CODE")}
+              {queued
+                ? t("CHAT.CODE_PENDING")
+                : seconds
+                  ? t("CONSOLE.RESEND", { seconds })
+                  : t("AUTH.VERIFICATION.SEND_CODE")}
             </Button>
+            {queued && (
+              <button
+                type="button"
+                className="text-sm underline"
+                onClick={() => setQueued(undefined)}
+              >
+                {t("COMMON.CANCEL")}
+              </button>
+            )}
             <TermsNotice variant={notice} />
             {onChatVerified && status?.register_enabled === false && (
               <Link href="/register" className="text-center text-sm underline">
@@ -402,6 +485,7 @@ export function EmailLinkForm({
             {onPassword ? (
               <button
                 type="button"
+                disabled={!!queued}
                 className="text-center text-sm underline"
                 onClick={onPassword}
               >

@@ -1,6 +1,114 @@
-// Installed with the first HTML, before the chat bundles. No network or storage:
-// the native dialog holds one explicit action until the real composer is ready.
+// The first HTML can start verification without waiting for the chat bundles.
+export const verificationScript =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 export const earlySendScript = `(() => {
+  const load = () => {
+    let script = document.getElementById("cf-turnstile-script");
+    if (!script) {
+      script = document.createElement("script");
+      script.id = "cf-turnstile-script";
+      script.src = "${verificationScript}";
+      script.async = true;
+      script.fetchPriority = "high";
+      script.addEventListener("error", () => script.remove());
+      document.head.append(script);
+    }
+    return script;
+  };
+  const verify = (intent, form) => {
+    const dialog = intent.dialog, send = form.querySelector("button");
+    const slot = form.querySelector("[data-sitekey]"), email = form.querySelector("input");
+    const other = dialog.querySelector("[data-other]");
+    let widget, token, timer, expiry, queued, busy = false;
+    const current = () => dialog.open && document.chatStart === intent;
+    const stop = () => {
+      clearTimeout(timer);
+      clearTimeout(expiry);
+      if (widget != null) window.turnstile.remove(widget);
+      widget = token = undefined;
+      send.disabled = true;
+    };
+    intent.waiting = true;
+    const finish = (result) => {
+      if (!current() || !intent.waiting) return;
+      intent.waiting = false;
+      intent.result = result;
+      delete dialog.dataset.queued;
+      stop();
+      dialog.dataset.step = result?.sentAt ? "code" : "loading";
+      document.dispatchEvent(new Event("chat-email-ready"));
+      if (dialog.open && result?.sentAt) dialog.querySelector("[data-code]").focus();
+    };
+    const fail = () => {
+      if (current() && !busy) finish(queued ? {queued} : undefined);
+      return true;
+    };
+    dialog.onclose = () => {
+      if (dialog.open) return;
+      stop();
+      dialog.onclose = null;
+      delete dialog.dataset.queued;
+      delete dialog.dataset.step;
+      form.onsubmit = other.onclick = null;
+      dialog.querySelector("[data-code]").value = "";
+    };
+    other.onclick = () => { if (!busy) finish({password:true}); };
+    const request = async () => {
+      if (!current() || !intent.waiting || busy || !token || !queued) return;
+      if (queued.address !== email.value.trim() || queued.until <= Date.now()) return finish();
+      busy = true;
+      clearTimeout(expiry);
+      dialog.dataset.step = "sending";
+      try {
+        const terms = JSON.parse(form.dataset.terms);
+        const response = await fetch("/api/auth/account/login/email-link", {
+          method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({...terms, locale:terms.terms_locale, email:queued.address, turnstile:token}),
+          signal: AbortSignal.timeout(20000)
+        });
+        const data = await response.json().catch(() => ({}));
+        finish(response.ok && data.success === true ? {sentAt: Date.now()} :
+          {error: response.status === 429 ? "rate_limit_exceeded" : data.code || "unknown"});
+      } catch { finish({error:"unknown"}); }
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (queued || !current() || !intent.waiting || !email.value.trim()) return;
+      queued = {address:email.value.trim(), until:Date.now()+60000};
+      expiry = setTimeout(() => finish({error:"turnstile_failed"}),60000);
+      dialog.dataset.queued = "true";
+      send.disabled = other.disabled = email.readOnly = true;
+      return request();
+    };
+    dialog.dataset.step = "verify";
+    send.disabled = other.disabled = email.readOnly = false;
+    const render = () => {
+      if (!current() || !intent.waiting) return;
+      clearTimeout(timer);
+      try {
+        widget = window.turnstile.render(slot, {
+          sitekey: slot.dataset.sitekey, size: "flexible", "response-field": false,
+          callback: value => {
+            if (!current() || busy || !intent.waiting) return;
+            token = value;
+            return request();
+          },
+          "expired-callback": () => { token = undefined; },
+          "error-callback": fail, "timeout-callback": fail, "unsupported-callback": fail
+        });
+      } catch { fail(); }
+    };
+    if (window.turnstile) render();
+    else {
+      const script = load();
+      script.addEventListener("load", render, {once:true});
+      script.addEventListener("error", fail, {once:true});
+      timer = setTimeout(() => {
+        if (!window.turnstile) script.remove();
+        fail();
+      }, 15000);
+    }
+  };
   const handle = (event) => {
     const form = event.target.closest?.("form[data-early-chat]");
     if (!form || !event.isTrusted) return;
@@ -9,7 +117,10 @@ export const earlySendScript = `(() => {
     const snapshot = () => ({text:input.value, owner:form.dataset.earlyChat,
       model:form.dataset.earlyModel, expires:Date.now()+60000});
     if (event.type === "input") {
-      if (event.target === input) document.chatStart = snapshot();
+      if (event.target === input) {
+        document.chatStart = snapshot();
+        if (document.getElementById("chat-start")?.querySelector("form[data-terms]")?.dataset?.terms) load();
+      }
       return;
     }
     if (event.type === "keydown") {
@@ -22,8 +133,13 @@ export const earlySendScript = `(() => {
     event.preventDefault();
     event.stopPropagation();
     if (!input.value.trim()) return input.focus();
-    document.chatStart = {...snapshot(),dialog};
+    const intent = document.chatStart = {...snapshot(),dialog};
     dialog.showModal();
+    const mail = dialog.querySelector("form[data-terms]");
+    if (intent.owner === "0" && mail?.dataset?.terms) {
+      intent.expires = Date.now()+600000;
+      verify(intent, mail);
+    }
   };
   document.addEventListener("input", handle, true);
   document.addEventListener("click", handle, true);
@@ -36,6 +152,16 @@ type ChatIntent = {
   model?: string;
   expires: number;
   dialog?: HTMLDialogElement;
+  waiting?: boolean;
+  result?: EarlyEmail;
+};
+
+export type EarlyEmail = {
+  queued?: { address: string; until: number };
+  sentAt?: number;
+  code?: string;
+  error?: string;
+  password?: boolean;
 };
 
 // The account runtime replaces the guest DOM during sign-in hydration.
@@ -54,6 +180,8 @@ export function takeEarlySend(
   text: string,
 ) {
   const intent = page.chatStart;
+  if (intent?.waiting && intent.dialog?.open && intent.owner === String(userId))
+    return;
   delete page.chatStart;
   const dialog = intent?.dialog;
   if (!intent || !dialog?.open) return;
@@ -69,5 +197,11 @@ export function takeEarlySend(
   const email = dialog.querySelector("input");
   const initialEmail = email?.value ?? "";
   if (email) email.value = "";
-  return { initialEmail };
+  if (intent.result?.sentAt) {
+    intent.result.code =
+      dialog.querySelector<HTMLInputElement>("[data-code]")?.value;
+  }
+  return intent.result
+    ? { initialEmail, earlyEmail: intent.result }
+    : { initialEmail };
 }

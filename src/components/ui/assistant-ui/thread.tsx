@@ -31,7 +31,7 @@ import {
   parseObjectedProviders,
 } from "@/components/elements/model/own-purpose-objection-withdraw";
 import { TooltipIconButton } from "@/components/ui/assistant-ui/tooltip-icon-button";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -88,9 +88,14 @@ import {
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
 import {
   takeEarlySend,
+  verificationScript,
   readEarlyDraft,
 } from "@/components/pages/sidebar/chat/early-send";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
+import {
+  TermsNotice,
+  useTermsShown,
+} from "@/components/pages/auth/terms-notice";
 import { Input } from "@/components/ui/input";
 import { useRoleImport } from "@/components/pages/sidebar/chat/role-import";
 import {
@@ -805,28 +810,39 @@ const Composer: FC = () => {
   const setPrivacyOpen = useSetAtom(localPrivacyOpenAtom);
   const model = useAtomValue(chatModelAtom);
   const status = useStatusQuery();
+  const notice = status.data?.register_enabled === false ? "login" : "register";
+  const terms = useTermsShown(notice);
+  const verifyKey =
+    status.data?.email_link_login && status.data.turnstile_check && !auth.data
+      ? status.data.turnstile_site_key
+      : undefined;
   const newChat = !params.convId && !convId;
   const booting = newChat && (loading || (!!early && !text));
   const userId = auth.data?.id ?? 0;
   useEffect(() => {
     if (loading || !newChat || auth.isPending || catalog.isPending || !text)
       return;
-    const intent = takeEarlySend(document, userId, model, text);
-    if (!intent || auth.isError || catalog.isError) return;
-    if (userId) {
-      // Reuse the real button's permissions, including its disabled state.
-      input.current?.form
-        ?.querySelector<HTMLButtonElement>(".aui-composer-send:enabled")
-        ?.click();
-    } else {
-      requireLogin({
-        text,
-        model,
-        convId: null,
-        expires: Date.now() + 10 * 60_000,
-        ...intent,
-      });
-    }
+    const resume = () => {
+      const intent = takeEarlySend(document, userId, model, text);
+      if (!intent || auth.isError || catalog.isError) return;
+      if (userId) {
+        // Reuse the real button's permissions, including its disabled state.
+        input.current?.form
+          ?.querySelector<HTMLButtonElement>(".aui-composer-send:enabled")
+          ?.click();
+      } else {
+        requireLogin({
+          text,
+          model,
+          convId: null,
+          expires: Date.now() + 10 * 60_000,
+          ...intent,
+        });
+      }
+    };
+    resume();
+    document.addEventListener("chat-email-ready", resume);
+    return () => document.removeEventListener("chat-email-ready", resume);
   }, [
     loading,
     newChat,
@@ -866,27 +882,95 @@ const Composer: FC = () => {
           aria-label={t(
             userId ? "CHAT.ACTION.SEND" : "AUTH.EMAIL_LINK.CONTINUE",
           )}
-          className="bg-background text-foreground fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border p-7 shadow-xl backdrop:bg-black/50"
+          className="group/start bg-background text-foreground fixed inset-0 m-auto w-[calc(100%-1rem)] max-w-md rounded-2xl border p-3 shadow-xl backdrop:bg-black/50 sm:p-7"
         >
-          <div className="grid gap-4 text-center">
+          {verifyKey && (
+            <script
+              id="cf-turnstile-script"
+              src={verificationScript}
+              async
+              fetchPriority="high"
+            />
+          )}
+          <div className="grid min-w-0 gap-4 text-center">
             <p className="text-xl font-semibold">
               {t(userId ? "CHAT.ACTION.SEND" : "AUTH.EMAIL_LINK.CONTINUE")}
             </p>
             {!userId && status.data?.email_link_login && (
-              <Input
-                type="email"
-                autoComplete="email"
-                autoCapitalize="none"
-                spellCheck={false}
-                maxLength={254}
-                aria-label={t("AUTH.FORM.EMAIL")}
-                placeholder={t("AUTH.FORM.EMAIL_PLACEHOLDER")}
-                className="h-11"
-              />
+              <form
+                data-terms={verifyKey ? JSON.stringify(terms) : undefined}
+                method="dialog"
+                className="grid gap-4 group-data-[step=code]/start:hidden"
+              >
+                <Input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  maxLength={254}
+                  aria-label={t("AUTH.FORM.EMAIL")}
+                  placeholder={t("AUTH.FORM.EMAIL_PLACEHOLDER")}
+                  className="h-11"
+                />
+                {verifyKey && (
+                  <div className="hidden gap-3 group-data-[step=verify]/start:grid">
+                    <div
+                      data-sitekey={verifyKey}
+                      className="min-h-[65px]"
+                      suppressHydrationWarning
+                      dangerouslySetInnerHTML={{ __html: "" }}
+                    />
+                    {notice === "register" && (
+                      <p className="text-muted-foreground text-sm">
+                        {t("CHAT.NEW_EMAIL_ACCOUNT")}
+                      </p>
+                    )}
+                    <button
+                      type="submit"
+                      suppressHydrationWarning
+                      className={cn(buttonVariants(), "h-11")}
+                    >
+                      <span className="group-data-[queued]/start:hidden">
+                        {t("AUTH.VERIFICATION.SEND_CODE")}
+                      </span>
+                      <span
+                        role="status"
+                        className="hidden group-data-[queued]/start:inline"
+                      >
+                        {t("CHAT.CODE_PENDING")}
+                      </span>
+                    </button>
+                    <TermsNotice variant={notice} />
+                    <button
+                      type="button"
+                      data-other
+                      className="text-sm underline"
+                    >
+                      {t("AUTH.EMAIL_LINK.PASSWORD")}
+                    </button>
+                  </div>
+                )}
+              </form>
+            )}
+            {verifyKey && (
+              <div className="hidden gap-3 group-data-[step=code]/start:grid">
+                <p className="text-muted-foreground text-sm">
+                  {t("AUTH.EMAIL_LINK.HINT")}
+                </p>
+                <Input
+                  data-code
+                  aria-label={t("AUTH.FORM.VERIFICATION_CODE")}
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  placeholder="000000"
+                />
+              </div>
             )}
             <p
               role="status"
-              className="text-muted-foreground flex items-center justify-center gap-2 text-sm"
+              className="text-muted-foreground flex items-center justify-center gap-2 text-sm group-data-[step=verify]/start:hidden"
             >
               <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />
               {t(

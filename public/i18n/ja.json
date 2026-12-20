@@ -5252,6 +5252,7 @@
       "MCP": "MCP-aware clients can read",
       "ERROR": "The key was created but could not be read back. Open API keys to copy it."
     },
+    "CODE_PENDING": "認証後にコードを自動送信します",
     "NEW_EMAIL_ACCOUNT": "初めて使うメールアドレスならアカウントが作成されます。",
     "LOGIN_DRAFT": "送信にはログインが必要です。下書きは保存済みです。",
     "SHORTCUTS": {
