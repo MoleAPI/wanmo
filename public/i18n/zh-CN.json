@@ -41,15 +41,15 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "万模归一，",
-      "TITLE_ROTATE": "写代码。,跑 Agent。,生图视频。,直达生产。",
-      "SUBTITLE": "一把 Key，接入 <product></product> 和你的生产代码。",
+      "TITLE_LINE1": "一把密钥，",
+      "TITLE_ROTATE": "切换多种模型。,接入编程工具。,用 AI 写代码。,对比模型效果。",
+      "SUBTITLE": "在网页上直接对话，或接入 <product></product>",
       "CTA_PRIMARY": "开始使用",
       "SEO_HEADING": "面向开发者与 AI Agent 的统一多协议大模型网关",
       "CTA_WORKSPACE": "在线体验",
       "CTA_MODELS": "查看模型",
-      "TAGLINE": "{modelCount}+ 前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
-      "TAGLINE_COLD": "主流前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾"
+      "TAGLINE": "{modelCount}+ 个模型 · 按量计费 · 余额不过期 · 可查每笔花费",
+      "TAGLINE_COLD": "多种模型 · 按量计费 · 余额不过期 · 可查每笔花费"
     },
     "GALLERY": {
       "TITLE": "模型与实时价格",
@@ -3247,7 +3247,7 @@
     "REFUND": "退款政策",
     "CONTACT_TITLE": "联系我们",
     "CONTACT_SUBTITLE": "有疑问或建议？",
-    "DESCRIPTION": "统一的 AI API 平台，通过单一智能端点接入多家提供方的数百个模型。",
+    "DESCRIPTION": "用一把 API 密钥连接多家 AI 模型，在同一个账户查看用量和费用。",
     "COPYRIGHT": "© {year} {appName}。保留所有权利。",
     "LEGAL_TERMS": "服务条款",
     "LEGAL_PRIVACY": "隐私政策",

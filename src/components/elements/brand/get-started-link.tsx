@@ -27,7 +27,7 @@ export function GetStartedLink(props: {
     return (
       <Link href="/dashboard" className={props.className}>
         {props.icon}
-        {label}
+        {t("NAV.DASHBOARD")}
       </Link>
     );
   }
