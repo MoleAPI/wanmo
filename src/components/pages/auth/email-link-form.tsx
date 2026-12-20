@@ -79,7 +79,7 @@ export function EmailLinkForm({
     const timer = setTimeout(
       () => {
         setQueued(undefined);
-        setError("turnstile_failed");
+        setError("code_not_sent");
       },
       Math.max(0, queued.until - Date.now()),
     );
@@ -258,17 +258,20 @@ export function EmailLinkForm({
     error === "email_link_expired" ||
     error === "email_link_code_attempts" ||
     (!landing && error === "missing_flow");
-  const message = wrong
-    ? t("AUTH.EMAIL_LINK.RETURN")
-    : failed
-      ? t("AUTH.EMAIL_LINK.EXPIRED")
-      : error === "email_link_invalid"
-        ? t("AUTH.EMAIL_LINK.INVALID")
-        : error === "email_link_disabled" || error === "turnstile_failed"
-          ? t("AUTH.VERIFICATION.UNAVAILABLE")
-          : error === "rate_limit_exceeded"
-            ? t("ERRORS.RATE_LIMITED")
-            : t("ERRORS.REQUEST_FAILED");
+  const message =
+    error === "code_not_sent"
+      ? t("AUTH.VERIFICATION.FAILED")
+      : wrong
+        ? t("AUTH.EMAIL_LINK.RETURN")
+        : failed
+          ? t("AUTH.EMAIL_LINK.EXPIRED")
+          : error === "email_link_invalid"
+            ? t("AUTH.EMAIL_LINK.INVALID")
+            : error === "email_link_disabled" || error === "turnstile_failed"
+              ? t("AUTH.VERIFICATION.UNAVAILABLE")
+              : error === "rate_limit_exceeded"
+                ? t("ERRORS.RATE_LIMITED")
+                : t("ERRORS.REQUEST_FAILED");
   if (landing)
     return (
       <GlassAuthCard title={t("AUTH.LOGIN.TITLE")}>
@@ -392,8 +395,9 @@ export function EmailLinkForm({
                 siteKey={status.turnstile_site_key}
                 onToken={(token) => {
                   setCaptcha(token);
-                  if (!token || !queued) return;
+                  if (!queued) return;
                   setQueued(undefined);
+                  if (!token) return;
                   if (
                     onChatVerified &&
                     !sent &&

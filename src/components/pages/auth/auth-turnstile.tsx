@@ -19,13 +19,13 @@ export function AuthTurnstile({
 }) {
   const t = useTranslations();
   const [state, setState] = useState<
-    "loading" | "interactive" | "ready" | "failed"
+    "loading" | "slow" | "interactive" | "ready" | "failed"
   >("loading");
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (state !== "loading") return;
-    const timeout = setTimeout(() => setState("failed"), 15000);
+    const timeout = setTimeout(() => setState("slow"), 15000);
     return () => clearTimeout(timeout);
   }, [state]);
 
@@ -66,9 +66,18 @@ export function AuthTurnstile({
         onUnsupported={fail}
         onError={fail}
       />
-      {state === "failed" && (
-        <p role="alert" className="text-destructive text-center text-sm">
-          {t("AUTH.VERIFICATION.UNAVAILABLE")}{" "}
+      {(state === "failed" || state === "slow") && (
+        <p
+          role={state === "failed" ? "alert" : "status"}
+          className={
+            state === "failed"
+              ? "text-destructive text-center text-sm"
+              : "text-muted-foreground text-center text-sm"
+          }
+        >
+          {state === "failed"
+            ? t("AUTH.VERIFICATION.UNAVAILABLE")
+            : t("AUTH.TWO_FA.VERIFYING")}{" "}
           <button type="button" className="underline" onClick={retry}>
             {t("MAIN.ACTIONS.TRY_AGAIN")}
           </button>
