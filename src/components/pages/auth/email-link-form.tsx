@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GlassAuthCard } from "@/components/ui/glass-auth-card";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
+import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
 import { Link } from "@/i18n/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
@@ -44,6 +45,8 @@ export function EmailLinkForm({
     if (input?.value) setEmail(input.value);
   }, []);
   const [sent, setSent] = useState(false);
+  // Returning from the inbox must not apply a pending update mid-verification.
+  useMarkDirtyForm(email.length > 0 || sent);
   const [seconds, setSeconds] = useState(0);
   const [verifyLimited, setVerifyLimited] = useState(false);
   const [busy, setBusy] = useState(false);
