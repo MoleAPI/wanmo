@@ -49,11 +49,10 @@ export const earlySendScript = `(() => {
       dialog.onclose = null;
       delete dialog.dataset.queued;
       delete dialog.dataset.step;
-      form.onsubmit = other.onclick = email.oninput = null;
+      form.onsubmit = other.onclick = null;
       dialog.querySelector("[data-code]").value = "";
     };
     other.onclick = () => { if (!busy) finish({password:true}); };
-    email.oninput = () => { send.disabled = busy || !!queued || !email.value.trim(); };
     const request = async () => {
       if (!current() || !intent.waiting || busy || !token || !queued) return;
       if (queued.address !== email.value.trim() || queued.until <= Date.now()) return finish();
@@ -82,8 +81,7 @@ export const earlySendScript = `(() => {
       return request();
     };
     dialog.dataset.step = "verify";
-    other.disabled = email.readOnly = false;
-    send.disabled = !email.value.trim();
+    send.disabled = other.disabled = email.readOnly = false;
     const render = () => {
       if (!current() || !intent.waiting) return;
       clearTimeout(timer);
