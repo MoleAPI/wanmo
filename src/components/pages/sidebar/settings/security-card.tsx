@@ -19,7 +19,6 @@ import { Setup2FADialog } from "./setup-2fa-dialog";
 import { PasskeyDialog } from "./passkey-dialog";
 import { DeleteAccountDialog } from "./delete-account-dialog";
 
-
 export function SecurityCard() {
   const t = useTranslations();
   const twoFAStatusQuery = use2FAStatusQuery();
@@ -48,8 +47,6 @@ export function SecurityCard() {
           <CardTitle>{t("SETTINGS.SECURITY.TITLE")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-
-
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Icon name="lock" className="text-muted-foreground h-4 w-4" />

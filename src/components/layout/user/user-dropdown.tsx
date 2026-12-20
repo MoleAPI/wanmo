@@ -102,8 +102,18 @@ export function UserDropdown(props: {
         )}
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <Link href="/settings"><DropdownMenuItem><Icon name="settings"/>{t("SIDEBAR.SETTINGS")}</DropdownMenuItem></Link>
-          <Link href="/docs/platform"><DropdownMenuItem><Icon name="book-open"/>{t("NAV.DOCS")}</DropdownMenuItem></Link>
+          <Link href="/settings">
+            <DropdownMenuItem>
+              <Icon name="settings" />
+              {t("SIDEBAR.SETTINGS")}
+            </DropdownMenuItem>
+          </Link>
+          <Link href="/docs/platform">
+            <DropdownMenuItem>
+              <Icon name="book-open" />
+              {t("NAV.DOCS")}
+            </DropdownMenuItem>
+          </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => logoutMutation.mutate()}>

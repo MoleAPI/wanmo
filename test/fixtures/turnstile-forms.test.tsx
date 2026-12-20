@@ -203,8 +203,9 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
       },
     });
   }
+  let signedIn = true;
   mock.module("@/hooks/auth/auth-hook", () => ({
-    useAuthQuery: () => ({ data: { id: 1, email: "" } }),
+    useAuthQuery: () => ({ data: signedIn ? { id: 1, email: "" } : null }),
     useSendVerificationMutation: useVerification,
     useRegisterMutation: () =>
       useMutation({
@@ -436,6 +437,9 @@ if (process.env.TURNSTILE_FORM_FIXTURE === "1") {
     register_enabled: false,
     turnstile_site_key: "site-key",
   };
+  await mount("register");
+  assert.equal(container.querySelector('input[type="email"]'), null);
+  signedIn = false;
   await mount("register");
   assert.ok(container.querySelector('input[type="email"]'));
   assert.equal(container.querySelector('input[type="password"]'), null);

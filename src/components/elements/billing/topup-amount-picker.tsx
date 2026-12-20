@@ -19,16 +19,18 @@ const usd = (amount: number) =>
 
 /** Shared amount, bonus and invoice choices for both checkout entry points. */
 export function TopUpAmountPicker({
-  billing,compact=false,
+  billing,
+  compact = false,
   onPay = (pay) => pay(),
 }: {
-  billing: Billing;compact?:boolean;
+  billing: Billing;
+  compact?: boolean;
   onPay?: (pay: () => void) => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const auth = useAuthQuery();
-  const [more,setMore]=useState(false);
+  const [more, setMore] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [custom, setCustom] = useState("");
   const [needInvoice, setNeedInvoice] = useState(false);
@@ -54,11 +56,13 @@ export function TopUpAmountPicker({
       ? billing.payPalAmounts
       : method === "digistore"
         ? billing.digistoreAmounts
-        : paygReferenceAmounts(billing.topUpInfo?.amount_options, min);
+        : compact
+          ? (billing.topUpInfo?.amount_options ?? [])
+          : paygReferenceAmounts(billing.topUpInfo?.amount_options, min);
   const options = amounts.filter(
     (amount) => Number.isFinite(amount) && amount >= min && amount <= 10000,
   );
-  if(compact)options.sort((a,b)=>a-b);
+  if (compact) options.sort((a, b) => a - b);
   const customAllowed = partner || stripe || creem || crypto;
   const useCustom = customAllowed && custom.trim() !== "";
   const amount = useCustom
@@ -112,16 +116,16 @@ export function TopUpAmountPicker({
     });
   };
 
-  if(compact&&!configured)return null;
-  const limited=compact&&!more;
+  if (compact && !configured) return null;
+  const limited = compact && !more && options.length > 0;
   return (
     <div className="space-y-3">
       <div
         role="radiogroup"
         aria-label={t("PRICING.TOPUP.LABEL")}
-        className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:grid-cols-6"
+        className={cn("grid grid-cols-3 gap-1.5", !limited && "sm:grid-cols-6")}
       >
-        {(limited?options.slice(0,3):options).map((value) => {
+        {(limited ? options.slice(0, 3) : options).map((value) => {
           const tierRate = paygBonusRate(value, billing.amountBonus);
           return (
             <button
@@ -150,7 +154,15 @@ export function TopUpAmountPicker({
           );
         })}
       </div>
-      {limited && (customAllowed||options.length>3) && <button className="cursor-pointer text-sm underline" type="button" onClick={()=>setMore(true)}>{t("CONSOLE.MORE")}</button>}
+      {limited && (customAllowed || options.length > 3) && (
+        <button
+          className="cursor-pointer text-sm underline"
+          type="button"
+          onClick={() => setMore(true)}
+        >
+          {t("CONSOLE.MORE")}
+        </button>
+      )}
       {valid && rate > 0 && (
         <p role="status" className="text-primary text-sm font-semibold">
           {t("BILLING.TOPUP.BONUS_SUMMARY", {
@@ -204,9 +216,7 @@ export function TopUpAmountPicker({
                 className="w-20 bg-transparent pl-1 outline-none"
               />
             </span>
-            <span className="text-muted-foreground text-xs">
-              {usd(min)}–$10,000
-            </span>
+            <span className="text-muted-foreground text-xs">{usd(min)}+</span>
           </label>
         )}
         <button
@@ -218,9 +228,15 @@ export function TopUpAmountPicker({
             billing.isTopUpMutating
           }
           onClick={pay}
-          className="matrix-cta flex h-10 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className={cn(
+            "flex h-11 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50",
+            compact
+              ? "bg-primary text-primary-foreground hover:bg-primary/90"
+              : "matrix-cta sm:w-auto",
+          )}
         >
-          {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}{compact&&valid?" "+usd(amount):""}
+          {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
+          {compact && valid ? " " + usd(amount) : ""}
         </button>
       </div>
       {method === "digistore" && (

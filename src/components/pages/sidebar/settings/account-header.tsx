@@ -1,10 +1,8 @@
 "use client";
 
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
-import { renderQuota } from "@/lib/config/constants";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { useTranslations } from "next-intl";
 
 const AVATAR_COLORS = [
@@ -61,32 +59,6 @@ export function AccountHeader() {
                 {user.display_name || user.username}
               </span>
               <Badge variant={roleBadge.variant}>{roleBadge.label}</Badge>
-            </div>
-            <span className="text-muted-foreground text-sm">
-              {t("SETTINGS.USER_ID")}: {user.id}
-            </span>
-            <span className="text-2xl font-bold">
-              {renderQuota(user.quota)}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 text-sm sm:gap-6">
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-muted-foreground text-xs">
-                {t("SETTINGS.CONSUMPTION")}
-              </span>
-              <span className="font-medium">
-                {renderQuota(user.used_quota)}
-              </span>
-            </div>
-            <Separator orientation="vertical" className="h-8" />
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-muted-foreground text-xs">
-                {t("SETTINGS.REQUEST_COUNT")}
-              </span>
-              <span className="font-medium">
-                {user.request_count?.toLocaleString()}
-              </span>
             </div>
           </div>
         </div>

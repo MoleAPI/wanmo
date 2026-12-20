@@ -9,6 +9,7 @@ import { trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
 import { extractErrorDetail } from "@/lib/utils/client";
 import { getCookie } from "cookies-next/client";
+import { retrySeconds } from "./retry-seconds";
 import { AFF_CODE_KEY, RESEND_COOLDOWN_SECONDS } from "@/lib/config/constants";
 import { finishLogin } from "./auth-redirect-capture";
 import type { VerificationMethod } from "@/lib/validation/auth";
@@ -39,6 +40,7 @@ export function EmailLinkForm({
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [verifyLimited, setVerifyLimited] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [challenge, setChallenge] = useState<{
@@ -72,6 +74,7 @@ export function EmailLinkForm({
   async function submit(proof?: { link_secret: string } | { code: string }) {
     if (
       submitting.current ||
+      (proof && verifyLimited && seconds > 0) ||
       !enabled ||
       (!proof && (seconds || (required && !captcha)))
     )
@@ -88,6 +91,7 @@ export function EmailLinkForm({
           turnstile: captcha,
         });
         if (!result.data?.success) throw result;
+        setVerifyLimited(false);
         setSent(true);
         if (codeInput.current) codeInput.current.value = "";
         setSeconds(RESEND_COOLDOWN_SECONDS);
@@ -102,6 +106,12 @@ export function EmailLinkForm({
       const { code, status } = extractErrorDetail(e);
       if (code === "missing_flow" && landing)
         trackEvent("email_link_wrong_browser", {});
+      const retry = retrySeconds(e);
+      if (retry) {
+        setSeconds(retry);
+        setVerifyLimited(!!proof);
+        return;
+      }
       setError(status === 429 ? "rate_limit_exceeded" : code || "unknown");
     } finally {
       if (!proof) {
@@ -220,7 +230,10 @@ export function EmailLinkForm({
               className="h-12 text-center font-mono text-lg tracking-widest"
               dir="ltr"
             />
-            <Button type="submit" disabled={busy || failed}>
+            <Button
+              type="submit"
+              disabled={busy || failed || (verifyLimited && seconds > 0)}
+            >
               {t("AUTH.LOGIN.BUTTON")}
             </Button>
           </>
@@ -266,7 +279,7 @@ export function EmailLinkForm({
               onClick={() => void submit()}
             >
               {seconds
-                ? t("AUTH.VERIFICATION.RESEND_IN", { seconds })
+                ? t("CONSOLE.RESEND", { seconds })
                 : t("AUTH.VERIFICATION.RESEND")}
             </button>
             <button
@@ -289,10 +302,14 @@ export function EmailLinkForm({
           <>
             <Button
               type="submit"
-              disabled={busy || !email.trim() || (required && !captcha)}
+              disabled={
+                busy || seconds > 0 || !email.trim() || (required && !captcha)
+              }
               className="h-11"
             >
-              {t("AUTH.VERIFICATION.SEND_CODE")}
+              {seconds
+                ? t("CONSOLE.RESEND", { seconds })
+                : t("AUTH.VERIFICATION.SEND_CODE")}
             </Button>
             <TermsNotice variant={notice} />
             {onPassword ? (

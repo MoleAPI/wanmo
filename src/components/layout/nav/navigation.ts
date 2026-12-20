@@ -174,13 +174,17 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
     submenu: docsSubmenu(),
   },
 ];
-export const sidebarNavigation = (isPartner=false):NavigationItem[]=>{
- const items:NavigationItem[]=[
- {name:"CONSOLE.HOME",href:"/dashboard",iconName:"layout-dashboard"},
- {name:"TOKEN.TABLE.KEY",href:"/token",iconName:"key"},
- {name:"CONSOLE.USAGE",href:"/logs",iconName:"scroll-text"},
- {name:"DASHBOARD.PANEL.TOP_UP",href:"/billing",iconName:"wallet"},
- {name:"NAV.CHAT",href:"/chat",iconName:"message-circle"}];
- if(isPartner)items.push({name:"SIDEBAR.GIFT_CARDS",href:"/gift-cards",iconName:"ticket"});
- return items;
+
+export const barNavigation = (authenticated?: boolean): NavigationItem[] =>
+  navigation(authenticated).filter((item) => !item.hidden);
+
+export const sidebarNavigation = (): NavigationItem[] => {
+  const items: NavigationItem[] = [
+    { name: "CONSOLE.HOME", href: "/dashboard", iconName: "layout-dashboard" },
+    { name: "TOKEN.TABLE.KEY", href: "/token", iconName: "key" },
+    { name: "CONSOLE.USAGE", href: "/logs", iconName: "scroll-text" },
+    { name: "DASHBOARD.PANEL.TOP_UP", href: "/billing", iconName: "wallet" },
+    { name: "NAV.CHAT", href: "/chat", iconName: "message-circle" },
+  ];
+  return items;
 };

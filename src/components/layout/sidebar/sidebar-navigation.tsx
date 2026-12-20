@@ -17,6 +17,7 @@ import {
 } from "@/components/layout/nav/navigation";
 import { WorkspaceSidebarHeader } from "@/components/pages/sidebar/chat/sidebar/workspace-header";
 import {
+  useSidebar,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -37,6 +38,7 @@ import type { SidebarNavConfig } from "./app-sidebar";
 function NavGroup(props: { label: string; items: NavigationItem[] }) {
   const t = useTranslations();
   const pathname = usePathname();
+  const sidebar = useSidebar();
 
   return (
     <SidebarGroup>
@@ -49,11 +51,19 @@ function NavGroup(props: { label: string; items: NavigationItem[] }) {
               <SidebarMenuItem key={item.name}>
                 <SidebarMenuButton
                   render={
-                    <PrefetchLink href={item.href} onClick={item.onClick} />
+                    <PrefetchLink
+                      href={item.href}
+                      onClick={(e) => {
+                        item.onClick?.(e);
+                        if (sidebar.isMobile && !e.defaultPrevented)
+                          sidebar.setOpenMobile(false);
+                      }}
+                    />
                   }
                   tooltip={t(item.name, APP_VALUES)}
                   isActive={isActive}
                   className={cn(
+                    "max-md:min-h-11",
                     isActive && "bg-primary/10 text-primary font-medium",
                   )}
                 >
@@ -94,9 +104,6 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   const pathname = usePathname();
   const { data: user } = useAuthQuery();
   const authenticated = !!user;
-  // A negotiated top-up bonus is what marks an enterprise partner account.
-  const isPartner = (user?.topup_bonus_percent ?? 0) > 0;
-
   if (props.navConfig === "chat") return <WorkspaceSidebarHeader />;
   if (props.navConfig === "workspace")
     return (
@@ -154,8 +161,8 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
     );
   }
 
-  const navItems = sidebarNavigation(isPartner).filter((item) => !item.hidden);
-  return <NavGroup label={t("SIDEBAR.MENU")} items={navItems}/>;
+  const navItems = sidebarNavigation().filter((item) => !item.hidden);
+  return <NavGroup label={t("SIDEBAR.MENU")} items={navItems} />;
 }
 
 function GenerateSidebarNav(props: { authenticated: boolean }) {

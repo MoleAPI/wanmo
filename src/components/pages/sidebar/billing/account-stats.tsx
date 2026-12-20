@@ -33,7 +33,10 @@ export function EmptyBalanceBanner() {
       >
         {t("DASHBOARD.PANEL.TOP_UP")}
       </Link>
-      <Link href="/affiliate" className="underline">
+      <Link
+        href={{ pathname: "/billing", hash: "invite" }}
+        className="underline"
+      >
         {t("CONSOLE.REFER")}
       </Link>
     </aside>

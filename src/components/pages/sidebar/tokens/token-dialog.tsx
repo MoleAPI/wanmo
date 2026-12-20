@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { MyFormKeyedSelect } from "@/components/elements/form/my-form-keyed-select";
 import { MyFormSwitch } from "@/components/elements/form/my-form-switch";
+import { confirmTokenDelete } from "./token-columns";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -156,14 +157,8 @@ export function TokenDialog(props: TokenDialogProps) {
     );
   }
 
-  function handleDelete() {
-    if (
-      !props.token ||
-      !window.confirm(
-        t("TOKEN.DELETE.TITLE") + "\n" + t("TOKEN.DELETE.DESCRIPTION"),
-      )
-    )
-      return;
+  async function handleDelete() {
+    if (!props.token || !(await confirmTokenDelete(t))) return;
     deleteMutation.mutate(
       { id: props.token.id },
       {

@@ -2,15 +2,11 @@
 
 import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
-import { Icon } from "@/components/ui/icon";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useUserDisplay } from "@/hooks/ui/user-display-hook";
 import type { TimeRange } from "@/store/dashboard-store";
 import { dashboardStoreAtom } from "@/store/dashboard-store";
 import { dayjs } from "@/lib/utils/format/date";
 import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
-import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { useUsageLogsQuery } from "@/hooks/ops/logs-hook";
 import { parseOther } from "../logs/common/log-helpers";
 import { env } from "@/lib/config/env";
@@ -18,21 +14,16 @@ import { Starter } from "./starter";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
-import { AnalyticsSection } from "./analytics-section";
-import { FlowSection } from "./flow-section";
-import { OverviewSection } from "./overview-section";
-import { upper } from "@/lib/utils/base";
 
 type DashboardProps = {
   serverTimestamps: TimeRange;
 };
 
-const SECTIONS = [
-  { value: "analytics", Component: AnalyticsSection },
-  { value: "overview", Component: OverviewSection },
-  { value: "flow", Component: FlowSection },
-] as const;
-const SECTION_VALUES = SECTIONS.map((section) => section.value);
+import { useUsageLogsStatQuery } from "@/hooks/ops/logs-hook";
+import { renderQuota } from "@/lib/config/constants";
+import { useBurnRate } from "@/hooks/billing/use-burn-rate";
+import { useLocale } from "next-intl";
+import { UsageRow } from "../logs/common/usage-row";
 
 export function Dashboard(props: DashboardProps) {
   const setDashboardStore = useSetAtom(dashboardStoreAtom);
@@ -85,72 +76,87 @@ export function Dashboard(props: DashboardProps) {
       /* Storage can be disabled. */
     }
   }, [user?.id, user?.request_count]);
-  const displayName = useUserDisplay().displayName;
-  const [activeSection, setActiveSection] = useQueryState(
-    "section",
-    parseAsStringLiteral(SECTION_VALUES).withDefault("overview"),
-  );
 
-  function setSection(next: string) {
-    const section =
-      SECTION_VALUES.find((value) => value === next) ?? "overview";
-
-    setActiveSection(section);
-  }
-
-  const hours = dayjs().hour();
-  const greetingKey =
-    hours >= 5 && hours < 12
-      ? "DASHBOARD.GREETING.MORNING"
-      : hours >= 12 && hours < 18
-        ? "DASHBOARD.GREETING.AFTERNOON"
-        : "DASHBOARD.GREETING.EVENING";
-  const greeting = t(greetingKey);
-
+  const locale = useLocale();
+  if (!user?.id || user.quota <= 0) return null;
   return (
     <PageContent>
-      <div className="mb-6 flex items-center justify-between">
-        <SidebarPageHeader
-          eyebrow={t("SIDEBAR.DASHBOARD")}
-          title={`${greeting}, ${displayName}`}
-        />
-        <div className="text-muted-foreground hidden items-center gap-1.5 md:flex">
-          <Icon name="activity" className="h-3 w-3" />
-          <span
-            className="font-mono text-[10px] tracking-widest uppercase"
+      <div className="mx-auto max-w-3xl space-y-4">
+        <div className="flex items-center justify-between">
+          <SidebarPageHeader
+            eyebrow={t("SIDEBAR.DASHBOARD")}
+            title={t("CONSOLE.HOME")}
+          />
+          <time
+            className="text-muted-foreground text-sm"
             suppressHydrationWarning
           >
-            {dayjs().format("MMM D, YYYY")}
-          </span>
+            {new Intl.DateTimeFormat(locale).format(new Date())}
+          </time>
         </div>
+        {external || closed === user.id ? (
+          <Overview quota={user.quota} />
+        ) : user.request_count === 0 || !logs.isPending ? (
+          <>
+            <p>
+              {t("BILLING.CURRENT_BALANCE")} · {renderQuota(user.quota, 4)}
+            </p>
+            <Starter key={user.id} id={user.id} onDismiss={closeStarter} />
+          </>
+        ) : (
+          <div className="bg-muted h-36 animate-pulse rounded-xl" />
+        )}
       </div>
-
-      {user?.id &&
-      !external &&
-      closed !== user.id &&
-      (user.request_count === 0 || !logs.isPending) &&
-      activeSection === "overview" ? (
-        <Starter key={user.id} id={user.id} onDismiss={closeStarter} />
-      ) : null}
-      <Tabs value={activeSection} onValueChange={setSection} className="gap-6">
-        <TabsList variant="line">
-          {SECTIONS.map((section) => (
-            <TabsTrigger
-              key={section.value}
-              value={section.value}
-              className="font-mono text-xs"
-            >
-              {t(`DASHBOARD.SECTION.${upper(section.value)}`)}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-
-        {SECTIONS.map((section) => (
-          <TabsContent key={section.value} value={section.value}>
-            <section.Component />
-          </TabsContent>
-        ))}
-      </Tabs>
     </PageContent>
+  );
+}
+function Overview({ quota }: { quota: number }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const burn = useBurnRate(quota);
+  const now = dayjs();
+  const today = {
+    start_timestamp: now.startOf("day").unix(),
+    end_timestamp: now.endOf("day").unix(),
+  };
+  const spend = useUsageLogsStatQuery(today, true);
+  const count = useUsageLogsQuery(
+    { ...today, type: 2, p: 1, page_size: 5 },
+    true,
+  );
+  const recent = useUsageLogsQuery({ p: 1, page_size: 20 }, true);
+  return (
+    <section className="rounded-xl border">
+      <dl className="grid gap-4 p-5 sm:grid-cols-3">
+        <div>
+          <dt>{t("BILLING.CURRENT_BALANCE")}</dt>
+          <dd className="text-xl font-semibold">{renderQuota(quota, 4)}</dd>
+          {burn.available && burn.daysRemaining > 0 && (
+            <dd className="text-muted-foreground text-xs">
+              ≈{" "}
+              {new Intl.NumberFormat(locale, {
+                style: "unit",
+                unit: "day",
+                unitDisplay: "long",
+              }).format(burn.daysRemaining)}
+            </dd>
+          )}
+        </div>
+        <div>
+          <dt>{t("STARTER.SPENT")}</dt>
+          <dd className="text-xl font-semibold">
+            {spend.data ? renderQuota(spend.data.quota, 6) : "…"}
+          </dd>
+        </div>
+        <div>
+          <dt>{t("BILLING.REQUESTS")}</dt>
+          <dd className="text-xl font-semibold">{count.data?.total ?? "…"}</dd>
+        </div>
+      </dl>
+      {recent.data?.items
+        ?.filter((row) => row?.type === 2 || row?.type === 5)
+        .slice(0, 5)
+        .map((row) => row && <UsageRow key={row.id} row={row} />)}
+    </section>
   );
 }

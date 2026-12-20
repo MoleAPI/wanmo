@@ -31,11 +31,12 @@ export function useUsageLogsQuery(
 
 export function useUsageLogsStatQuery(
   query?: EdenQuery<typeof rpc.api.ops.logs.stat>,
+  fixedFilters = false,
 ) {
   return useElysiaQuery(
     queryKeys.usageLogsStat(query),
     () => rpc.api.ops.logs.stat.get({ query }),
-    useFreshOnNav(),
+    useFreshOnNav(fixedFilters),
   );
 }
 

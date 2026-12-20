@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -62,9 +61,10 @@ export function NotificationCard() {
     form.reset({
       quota_warning_enabled: s.quota_warning_enabled ?? true,
       notify_type: s.notify_type || "email",
-      quota_threshold_dollars: s.quota_warning_threshold!=null
-        ? quotaToDollars(s.quota_warning_threshold)
-        : 0,
+      quota_threshold_dollars:
+        s.quota_warning_threshold != null
+          ? quotaToDollars(s.quota_warning_threshold)
+          : 0,
       notification_email: s.notification_email || "",
       webhook_url: s.webhook_url || "",
       webhook_secret: s.webhook_secret || "",
@@ -120,9 +120,6 @@ export function NotificationCard() {
                     <FormLabel>
                       {t("SETTINGS.NOTIFICATIONS.QUOTA_WARNING_ENABLED")}
                     </FormLabel>
-                    <FormDescription className="text-muted-foreground text-xs">
-                      {t("SETTINGS.NOTIFICATIONS.QUOTA_WARNING_ENABLED_DESC")}
-                    </FormDescription>
                   </div>
                   <FormControl>
                     <Switch

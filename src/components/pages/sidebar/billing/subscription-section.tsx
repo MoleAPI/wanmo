@@ -16,6 +16,7 @@ import {
   RESET_TRANSLATION_KEYS,
 } from "@/lib/api/subscription";
 import { quotaToDollars } from "@/lib/config/constants";
+import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { dayjs } from "@/lib/utils/format/date";
 import { useTranslations } from "next-intl";
 
@@ -23,6 +24,7 @@ const EXPIRED_RETENTION_DAYS = 30;
 
 export function SubscriptionSection() {
   const t = useTranslations();
+  const free = usePricingCountsQuery().data?.free ?? 0;
   const plansQuery = useBillingPlansQuery();
   const selfQuery = useSubscriptionSelfQuery();
   const topUpInfoQuery = useTopUpInfoQuery();
@@ -83,7 +85,6 @@ export function SubscriptionSection() {
           )}
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-
           <Button
             variant="outline"
             size="sm"
@@ -262,7 +263,7 @@ export function SubscriptionSection() {
                     {/* Read from the plan rather than the card's position: the
                         pricing page derives it from a tier index, which silently
                         mislabels every plan once one is added or reordered. */}
-                    {plan.plan.free_rate_limit_window_pct > 0 && (
+                    {free > 0 && plan.plan.free_rate_limit_window_pct > 0 && (
                       <div className="flex items-center gap-2">
                         <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
                         {plan.plan.free_rate_limit_window_pct >= 100

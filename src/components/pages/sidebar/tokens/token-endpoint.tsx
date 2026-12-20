@@ -71,11 +71,11 @@ export function TokenEndpoint() {
         Claude Code · <code>{env.apiUrl}</code>
       </p>
 
-      <div className="mt-4">
+      <details className="mt-4">
+        <summary className="cursor-pointer text-sm">
+          {t("TOKEN.ENDPOINT.CURL_EXAMPLE")}
+        </summary>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
-            {t("TOKEN.ENDPOINT.CURL_EXAMPLE")}
-          </span>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -91,11 +91,11 @@ export function TokenEndpoint() {
           addDefaultStyles={false}
           showLanguage={false}
           defaultColor="light-dark()"
-          className="[&_pre]:border-border/50 [&_pre]:bg-background [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:whitespace-pre"
+          className="[&_pre]:border-border/50 [&_pre]:bg-background [&_pre]:rounded [&_pre]:border [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:break-all [&_pre]:whitespace-pre [&_pre]:whitespace-pre-wrap"
         >
           {curlExample}
         </ShikiHighlighter>
-      </div>
+      </details>
     </div>
   );
 }

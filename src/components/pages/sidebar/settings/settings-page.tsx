@@ -36,11 +36,14 @@ export function SettingsPage() {
         <AccountCard />
         <SecurityCard />
         <NotificationCard />
-        <details className="space-y-5 border p-4"><summary className="cursor-pointer font-medium">{t("CONSOLE.DEV")}</summary>
-        <ApiAccessTabs/>
-        <TimeoutCard />
-        <ConsentsCard />
-        <OwnPurposeObjectionCard />
+        <details className="space-y-5 border p-4">
+          <summary className="cursor-pointer font-medium">
+            {t("CONSOLE.DEV")}
+          </summary>
+          <ApiAccessTabs />
+          <TimeoutCard />
+          <ConsentsCard />
+          <OwnPurposeObjectionCard />
         </details>
       </div>
     </PageContent>
