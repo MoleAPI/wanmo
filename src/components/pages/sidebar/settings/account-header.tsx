@@ -88,13 +88,6 @@ export function AccountHeader() {
                 {user.request_count?.toLocaleString()}
               </span>
             </div>
-            <Separator orientation="vertical" className="h-8" />
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-muted-foreground text-xs">
-                {t("SETTINGS.DEFAULT_GROUP")}
-              </span>
-              <span className="font-medium">{user.group || "default"}</span>
-            </div>
           </div>
         </div>
       </CardContent>

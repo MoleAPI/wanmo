@@ -5,22 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Progress } from "@/components/ui/progress";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
   useBillingPlansQuery,
   useBillingPortalMutation,
   useSubscriptionSelfQuery,
   useTopUpInfoQuery,
-  useUpdateBillingPreferenceMutation,
 } from "@/hooks/billing/billing-hook";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import {
-  BILLING_PREFERENCE_OPTIONS,
   RESET_PERIOD_LABEL_KEYS,
   RESET_TRANSLATION_KEYS,
 } from "@/lib/api/subscription";
@@ -35,14 +26,12 @@ export function SubscriptionSection() {
   const plansQuery = useBillingPlansQuery();
   const selfQuery = useSubscriptionSelfQuery();
   const topUpInfoQuery = useTopUpInfoQuery();
-  const preferenceMutation = useUpdateBillingPreferenceMutation();
   const portalMutation = useBillingPortalMutation();
   const billing = useBillingActions();
 
   const plans = plansQuery.data ?? [];
   const selfData = selfQuery.data;
 
-  const billingPreference = selfData?.billing_preference ?? "wallet_first";
   const activeSubscriptions = (selfData?.subscriptions ?? []).filter(
     (s) => s.subscription && s.subscription.status === "active",
   );
@@ -56,12 +45,6 @@ export function SubscriptionSection() {
     },
   );
   const primarySubscription = activeSubscriptions[0]?.subscription;
-
-  function handlePreferenceChange(value: string | null) {
-    if (value) {
-      preferenceMutation.mutate({ body: { billing_preference: value } });
-    }
-  }
 
   function getPlanTitle(planId: number): string {
     const plan = plans.find((p) => p.plan.id === planId);
@@ -100,27 +83,7 @@ export function SubscriptionSection() {
           )}
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <Select
-            value={billingPreference}
-            onValueChange={handlePreferenceChange}
-          >
-            <SelectTrigger className="w-full sm:w-48">
-              <SelectValue>
-                {t(
-                  BILLING_PREFERENCE_OPTIONS.find(
-                    (o) => o.value === billingPreference,
-                  )?.key ?? BILLING_PREFERENCE_OPTIONS[0].key,
-                )}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              {BILLING_PREFERENCE_OPTIONS.map((opt) => (
-                <SelectItem key={opt.value} value={opt.value}>
-                  {t(opt.key)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+
           <Button
             variant="outline"
             size="sm"

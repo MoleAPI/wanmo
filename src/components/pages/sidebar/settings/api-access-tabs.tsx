@@ -156,11 +156,11 @@ export function ApiAccessTabs() {
           <div className="flex items-center gap-2">
             <Icon name="key" className="text-muted-foreground h-4 w-4" />
             <span className="font-medium">
-              {t("SETTINGS.SECURITY.ACCESS_TOKEN")}
+              {t("CONSOLE.TOKEN")}
             </span>
           </div>
           <p className="text-muted-foreground text-xs">
-            {t("SETTINGS.SECURITY.ACCESS_TOKEN_DESC")}
+            {t("CONSOLE.TOKEN_DESC")}
           </p>
           {accessToken ? (
             <CopyRow

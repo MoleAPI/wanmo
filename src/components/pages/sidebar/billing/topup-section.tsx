@@ -18,7 +18,7 @@ export function TopUpSection() {
         />
       )}
       <LantuPaymentResume />
-      <TopUpAmountPicker billing={billing} />
+      <TopUpAmountPicker billing={billing} compact />
     </div>
   );
 }

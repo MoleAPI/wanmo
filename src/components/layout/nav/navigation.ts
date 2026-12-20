@@ -174,56 +174,13 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
     submenu: docsSubmenu(),
   },
 ];
-
-export const barNavigation = (authenticated?: boolean): NavigationItem[] =>
-  navigation(authenticated).filter((item) => !item.hidden);
-
-// isPartner gates the enterprise gift-card section. Presentation only: the
-// upstream API refuses a non-partner regardless of what the sidebar renders.
-// The entry is omitted rather than flagged `hidden`, because callers here render
-// the list as-is; only one of the three filters on `hidden`.
-export const sidebarNavigation = (isPartner = false): NavigationItem[] => {
-  const items: (NavigationItem | false)[] = [
-    {
-      name: "SIDEBAR.DASHBOARD",
-      href: "/dashboard",
-      iconName: "layout-dashboard",
-    },
-    {
-      name: "SIDEBAR.TOKENS",
-      href: "/token",
-      iconName: "key",
-    },
-    {
-      name: "SIDEBAR.LOGS",
-      href: "/logs",
-      iconName: "scroll-text",
-    },
-    {
-      name: "SIDEBAR.BILLING",
-      href: "/billing",
-      iconName: "wallet",
-    },
-    {
-      name: "SIDEBAR.AFFILIATE",
-      href: "/affiliate",
-      iconName: "gift",
-    },
-    isPartner && {
-      name: "SIDEBAR.GIFT_CARDS",
-      href: "/gift-cards",
-      iconName: "ticket",
-    },
-    {
-      name: "SIDEBAR.SETTINGS",
-      href: "/settings",
-      iconName: "settings",
-    },
-    {
-      name: "SIDEBAR.CONSENTS",
-      href: "/consents",
-      iconName: "shield-check",
-    },
-  ];
-  return items.filter((item) => item !== false);
+export const sidebarNavigation = (isPartner=false):NavigationItem[]=>{
+ const items:NavigationItem[]=[
+ {name:"CONSOLE.HOME",href:"/dashboard",iconName:"layout-dashboard"},
+ {name:"TOKEN.TABLE.KEY",href:"/token",iconName:"key"},
+ {name:"CONSOLE.USAGE",href:"/logs",iconName:"scroll-text"},
+ {name:"DASHBOARD.PANEL.TOP_UP",href:"/billing",iconName:"wallet"},
+ {name:"NAV.CHAT",href:"/chat",iconName:"message-circle"}];
+ if(isPartner)items.push({name:"SIDEBAR.GIFT_CARDS",href:"/gift-cards",iconName:"ticket"});
+ return items;
 };

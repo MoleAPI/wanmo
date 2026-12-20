@@ -72,6 +72,7 @@ export function PaymentMethodToggle(props: {
           const localeRestricted =
             isPartnerMethod(method) && !supportsPartnerPayments(locale);
           const restricted = unconfigured || localeRestricted;
+          if(props.compact && restricted)return null;
           // Reserve space above and inside the border for the half-height pill.
           return (
             <div key={method} className="min-w-0 pt-2">

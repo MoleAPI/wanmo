@@ -66,11 +66,11 @@ export const deleteAccountSchema = t.Object({
 export type DeleteAccountSchema = Static<typeof deleteAccountSchema>;
 
 export const notificationSettingSchema = t.Object({
-  quota_warning_enabled: t.Boolean({ default: false }),
+  quota_warning_enabled: t.Boolean({ default: true }),
   notify_type: t.String({ default: "email" }),
   quota_threshold_dollars: t.Number({
     minimum: 0,
-    default: 1,
+    default: 0,
     error: msg("FORM.ERROR.MIN_VALUE"),
   }),
   notification_email: t.String({ default: "" }),

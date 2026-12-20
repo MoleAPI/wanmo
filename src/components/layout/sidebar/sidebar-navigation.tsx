@@ -155,17 +155,7 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   }
 
   const navItems = sidebarNavigation(isPartner).filter((item) => !item.hidden);
-  const sidebarPaths = new Set(navItems.map((item) => item.href));
-  const mainNavItems = navigation(authenticated).filter(
-    (item) => !item.hidden && !sidebarPaths.has(item.href),
-  );
-
-  return (
-    <>
-      <NavGroup label={t("SIDEBAR.MENU")} items={navItems} />
-      <NavGroup label={t("SIDEBAR.NAVIGATE")} items={mainNavItems} />
-    </>
-  );
+  return <NavGroup label={t("SIDEBAR.MENU")} items={navItems}/>;
 }
 
 function GenerateSidebarNav(props: { authenticated: boolean }) {

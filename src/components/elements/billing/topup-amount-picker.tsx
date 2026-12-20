@@ -19,15 +19,16 @@ const usd = (amount: number) =>
 
 /** Shared amount, bonus and invoice choices for both checkout entry points. */
 export function TopUpAmountPicker({
-  billing,
+  billing,compact=false,
   onPay = (pay) => pay(),
 }: {
-  billing: Billing;
+  billing: Billing;compact?:boolean;
   onPay?: (pay: () => void) => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const auth = useAuthQuery();
+  const [more,setMore]=useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [custom, setCustom] = useState("");
   const [needInvoice, setNeedInvoice] = useState(false);
@@ -57,6 +58,7 @@ export function TopUpAmountPicker({
   const options = amounts.filter(
     (amount) => Number.isFinite(amount) && amount >= min && amount <= 10000,
   );
+  if(compact)options.sort((a,b)=>a-b);
   const customAllowed = partner || stripe || creem || crypto;
   const useCustom = customAllowed && custom.trim() !== "";
   const amount = useCustom
@@ -110,6 +112,8 @@ export function TopUpAmountPicker({
     });
   };
 
+  if(compact&&!configured)return null;
+  const limited=compact&&!more;
   return (
     <div className="space-y-3">
       <div
@@ -117,7 +121,7 @@ export function TopUpAmountPicker({
         aria-label={t("PRICING.TOPUP.LABEL")}
         className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:grid-cols-6"
       >
-        {options.map((value) => {
+        {(limited?options.slice(0,3):options).map((value) => {
           const tierRate = paygBonusRate(value, billing.amountBonus);
           return (
             <button
@@ -146,6 +150,7 @@ export function TopUpAmountPicker({
           );
         })}
       </div>
+      {limited && (customAllowed||options.length>3) && <button className="cursor-pointer text-sm underline" type="button" onClick={()=>setMore(true)}>{t("CONSOLE.MORE")}</button>}
       {valid && rate > 0 && (
         <p role="status" className="text-primary text-sm font-semibold">
           {t("BILLING.TOPUP.BONUS_SUMMARY", {
@@ -181,7 +186,7 @@ export function TopUpAmountPicker({
         </p>
       )}
       <div className="flex flex-wrap items-center gap-3 sm:justify-between">
-        {customAllowed && (
+        {!limited && customAllowed && (
           <label className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
             <span>{t("BILLING.TOPUP.CUSTOM_AMOUNT")}</span>
             <span className="border-border flex h-10 items-center rounded-md border px-3 font-mono text-base">
@@ -215,7 +220,7 @@ export function TopUpAmountPicker({
           onClick={pay}
           className="matrix-cta flex h-10 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
-          {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
+          {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}{compact&&valid?" "+usd(amount):""}
         </button>
       </div>
       {method === "digistore" && (
