@@ -37,7 +37,7 @@ import {
 } from "@/lib/validation/auth";
 import { formDefaults, safeParse } from "@/lib/validation/helpers";
 import { typeboxResolver } from "@hookform/resolvers/typebox";
-import dynamic from "next/dynamic";
+import { EmailLinkForm } from "./email-link-form";
 import { Waitlist } from "./waitlist";
 import { AuthTurnstile } from "./auth-turnstile";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
@@ -46,11 +46,6 @@ import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-
-const EmailLinkForm = dynamic(
-  () => import("./email-link-form").then((m) => m.EmailLinkForm),
-  { loading: AuthCardSkeleton },
-);
 
 export function RegisterForm() {
   const t = useTranslations();

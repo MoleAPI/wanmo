@@ -156,7 +156,7 @@ export function AccountStats() {
           {label === "DELAYED" && (
             <code className="block break-all select-all">{result?.order}</code>
           )}
-          {label === "PAID" && (
+          {label === "PAID" && user?.request_count === 0 && (
             <Link href="/dashboard" className="block underline">
               {t("STARTER.FIRST")}
             </Link>
