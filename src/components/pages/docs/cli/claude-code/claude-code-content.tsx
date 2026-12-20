@@ -7,7 +7,9 @@ import { createTOC } from "@/components/layout/docs/toc-utils";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { APP_VALUES, msg } from "@/lib/config/constants";
-import { getDocsApiKey } from "@/lib/api/page-data";
+import { env } from "@/lib/config/env";
+import { getCatalog } from "@/server/models/pricing/pricing.service";
+import { guideModels } from "../../guide-models";
 import Claude from "@lobehub/icons/es/Claude";
 import { getTranslations } from "next-intl/server";
 import { getRequestSiteOrigin } from "@/lib/config/request-origin";
@@ -23,10 +25,14 @@ import { serverLocale } from "@/lib/utils/server";
 
 export async function ClaudeCodeContent() {
   const t = await getTranslations();
-  const docs = await getDocsApiKey();
+  const placeholder = "YOUR_API_KEY";
   const locale = await serverLocale();
   const siteOrigin = await getRequestSiteOrigin();
   const guide = getSetupGuide("claude-code");
+  const catalog = await getCatalog().catch(() => null);
+  const models = guide ? guideModels(catalog?.models ?? [], guide) : [];
+  const anthropicModel =
+    models.find((m) => m.is_free)?.model_name ?? "YOUR_MODEL_ID";
 
   const toc = createTOC(
     [
@@ -219,9 +225,9 @@ npm install -g @anthropic-ai/claude-code`}
 
   const configCode = `{
   "env": {
-    "ANTHROPIC_BASE_URL": "${docs.apiUrl}",
-    "ANTHROPIC_API_KEY": "${docs.placeholder}",
-    "ANTHROPIC_MODEL": "${docs.anthropicModel}",
+    "ANTHROPIC_BASE_URL": "${env.apiUrl}",
+    "ANTHROPIC_API_KEY": "${placeholder}",
+    "ANTHROPIC_MODEL": "${anthropicModel}",
     "MAX_THINKING_TOKENS": "0",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
@@ -229,9 +235,9 @@ npm install -g @anthropic-ai/claude-code`}
 }`;
 
   const envVars = {
-    ANTHROPIC_BASE_URL: docs.apiUrl,
-    ANTHROPIC_API_KEY: docs.placeholder,
-    ANTHROPIC_MODEL: docs.anthropicModel,
+    ANTHROPIC_BASE_URL: env.apiUrl,
+    ANTHROPIC_API_KEY: placeholder,
+    ANTHROPIC_MODEL: anthropicModel,
     MAX_THINKING_TOKENS: "0",
     CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: "1",
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
@@ -312,7 +318,7 @@ npm install -g @anthropic-ai/claude-code`}
         </Callout>
 
         {aiPrompt ? (
-          <section className="mt-8">
+          <section className="mt-8 lg:hidden">
             <SetupPromptCopy prompt={aiPrompt} />
           </section>
         ) : null}
@@ -349,7 +355,7 @@ npm install -g @anthropic-ai/claude-code`}
 
         <CCSwitchSetup
           app="claude"
-          endpoint={docs.apiUrl}
+          endpoint={env.apiUrl}
           cliCodeBlock={
             <CodeBlock language="bash" code="cc-switch provider add" />
           }
@@ -378,10 +384,7 @@ npm install -g @anthropic-ai/claude-code`}
           <p className="text-muted-foreground mb-3 text-sm">
             {t("DOCS.CONFIG.FILE_DESC")}
           </p>
-          <OSCodeBlock
-            variants={configVariants}
-            placeholder={docs.placeholder}
-          />
+          <OSCodeBlock variants={configVariants} placeholder={placeholder} />
 
           <h3 className="mt-8 mb-2 text-lg font-medium">
             {t("DOCS.CONFIG.ENV_LABEL")}
@@ -389,7 +392,7 @@ npm install -g @anthropic-ai/claude-code`}
           <p className="text-muted-foreground mb-3 text-sm">
             {t("DOCS.CONFIG.ENV_DESC")}
           </p>
-          <OSCodeBlock variants={envVariants} placeholder={docs.placeholder} />
+          <OSCodeBlock variants={envVariants} placeholder={placeholder} />
 
           <h3 className="mt-10 mb-2 text-lg font-medium">
             {t("DOCS.CLAUDE_CODE.INSTALLATION_TITLE")}
@@ -414,7 +417,7 @@ npm install -g @anthropic-ai/claude-code`}
             <li>
               {t("DOCS.CLAUDE_CODE.DESKTOP_STEP_3", {
                 ...APP_VALUES,
-                url: docs.apiUrl,
+                url: env.apiUrl,
               })}
             </li>
             <li>{t("DOCS.CLAUDE_CODE.DESKTOP_STEP_4", APP_VALUES)}</li>

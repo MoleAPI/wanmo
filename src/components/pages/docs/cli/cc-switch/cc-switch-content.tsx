@@ -10,11 +10,10 @@ import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { OSTabs } from "../../os/os-tabs";
 import { CCSwitchDeepLinks } from "./cc-switch-deep-links";
-import { getDocsApiKey } from "@/lib/api/page-data";
+import { env } from "@/lib/config/env";
 
 export async function CCSwitchContent() {
   const t = await getTranslations();
-  const docs = await getDocsApiKey();
 
   const toc = createTOC(
     [
@@ -190,7 +189,7 @@ brew install --cask cc-switch`}
 
           <div className="mt-6">
             <CCSwitchDeepLinks
-              apiUrl={docs.apiUrl}
+              apiUrl={env.apiUrl}
               apps={[
                 { label: "Claude Code", app: "claude", suffix: "" },
                 { label: "Codex CLI", app: "codex", suffix: "/v1" },

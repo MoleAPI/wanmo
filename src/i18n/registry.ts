@@ -67,8 +67,9 @@ const GUIDE_UPDATED: Record<string, string> = {
   "gemini-cli": "2026-11-29",
   sillytavern: "2026-11-29",
   chatbox: "2026-11-29",
-  opencode: "2026-11-29",
-  "roo-code": "2026-11-29",
+  opencode: "2026-12-20",
+  "cherry-studio": "2026-12-20",
+  "roo-code": "2026-12-20",
 };
 
 const PRIORITY_GUIDES = new Set([

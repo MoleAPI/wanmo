@@ -81,7 +81,7 @@ export function DocsSearch() {
                 <CommandGroup key={group.labelKey} heading={t(group.labelKey)}>
                   {group.items.map((item) => {
                     const descriptionKey = item.name.replace(
-                      /\.TITLE$/,
+                      /\.(TITLE|BADGE)$/,
                       ".SUBTITLE",
                     ) as TranslationKey;
                     return (

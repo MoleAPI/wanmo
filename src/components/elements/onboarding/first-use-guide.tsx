@@ -175,15 +175,18 @@ function cardPosition(box: Box, width: number, height: number) {
   };
 }
 
-export function FirstUseGuide({ surfaceId }: { surfaceId: Surface }) {
+type GuideProps = { surfaceId: Surface; manual?: boolean };
+
+export function FirstUseGuide({ surfaceId, manual }: GuideProps) {
   const hydrated = useHydrated();
   return hydrated ? (
-    <HydratedGuide key={surfaceId} surfaceId={surfaceId} />
+    <HydratedGuide key={surfaceId} surfaceId={surfaceId} manual={manual} />
   ) : null;
 }
 
-function HydratedGuide({ surfaceId }: { surfaceId: Surface }) {
+function HydratedGuide({ surfaceId, manual }: GuideProps) {
   const t = useTranslations();
+  const [started, setStarted] = useState(!manual);
   const id = useId();
   const token = useRef(Symbol());
   const card = useRef<HTMLDivElement>(null);
@@ -209,7 +212,7 @@ function HydratedGuide({ surfaceId }: { surfaceId: Surface }) {
   });
 
   useEffect(() => {
-    if (dismissed) return;
+    if (dismissed || !started) return;
     const identity = token.current;
     let frame = 0,
       ready = false,
@@ -359,9 +362,20 @@ function HydratedGuide({ surfaceId }: { surfaceId: Surface }) {
           priorFocus.focus();
       }
     };
-  }, [dismissed, guide, surfaceId]);
+  }, [dismissed, guide, started, surfaceId]);
 
-  if (dismissed || !measurement) return null;
+  if (dismissed) return null;
+  if (!started)
+    return (
+      <button
+        type="button"
+        className="text-muted-foreground hover:text-foreground min-h-9 text-sm underline-offset-4 hover:underline"
+        onClick={() => setStarted(true)}
+      >
+        {t("ONBOARDING.DOCS")}
+      </button>
+    );
+  if (!measurement) return null;
   const { box, steps, index } = measurement;
   const progress = steps.indexOf(index);
   const copy = (part: "TITLE" | "BODY") =>

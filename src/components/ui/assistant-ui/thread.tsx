@@ -305,9 +305,6 @@ export const Thread: FC = () => {
         scrollToBottomOnRunStart={autoScrollStream}
         className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-hidden overflow-y-auto scroll-smooth px-4"
       >
-        <AuiIf condition={(s) => !s.thread.isEmpty && !s.thread.isRunning}>
-          <FirstUseGuide surfaceId="chat" />
-        </AuiIf>
         <AuiIf condition={(s) => s.thread.isEmpty}>
           <ThreadWelcomeGate />
         </AuiIf>
@@ -549,6 +546,7 @@ const ThreadWelcome: FC = () => {
           </div>
           <StorageBlockedNotice />
           <WorkspaceStarterTiles />
+          <FirstUseGuide surfaceId="chat" manual />
           {!agent && <GreetingPreview />}
           {env.discordUrl && (
             <a

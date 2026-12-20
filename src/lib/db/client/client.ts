@@ -1,6 +1,7 @@
 "use client";
 import { sahPoolDirName } from "./sahpool/pool-name";
 import { sleep } from "@/lib/utils/base";
+import { reloadAfterLogout } from "@/lib/utils/session-navigation";
 
 import * as client from "@/lib/db/schema/client";
 import * as shared from "@/lib/db/schema/shared";
@@ -51,7 +52,8 @@ async function confirmOwner() {
     return false;
   const user = result.status === 200 ? result.data : null;
   if (owner && owner !== singleDbPath(user?.id ?? 0)) {
-    window.location.reload();
+    if (!user) reloadAfterLogout();
+    else window.location.reload();
     return false;
   }
   qc.setQueryData(queryKeys.auth(), user);
@@ -123,7 +125,9 @@ let cached: Promise<LocalClient> | null = null;
 // was quitting the whole browser.
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (e) => {
-    if (e.key === "wanmo-session-changed") window.location.reload();
+    if (e.key !== "wanmo-session-changed") return;
+    if (e.newValue?.startsWith("logout:")) reloadAfterLogout();
+    else window.location.reload();
   });
   window.addEventListener("pageshow", (e) => {
     if (e.persisted && owner) void checkOwner();

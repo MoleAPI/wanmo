@@ -59,9 +59,7 @@ export async function enrichRequestLogFromUpstream(
     channelName: channels.length > 0 ? channels.join(", ") : undefined,
   });
   const keys: QueryKey[] = [queryKeys.requestLog(msgId)];
-  // The conversation totals were bumped with whatever the stream reported,
-  // which is nothing for a lane that never sends usage. Move them by the
-  // difference so the chat total reflects the gateway's numbers.
+  // Apply only the difference, including for older logs with a saved estimate.
   if (before) {
     keys.push(queryKeys.requestLogList(before.convId));
     const delta = {
@@ -72,8 +70,7 @@ export async function enrichRequestLogFromUpstream(
     if (delta.inputTokens || delta.outputTokens || delta.cost) {
       await bumpLocalConversationTotals(before.convId, delta);
       keys.push(queryKeys.chatMeta(before.convId), queryKeys.conversations());
-      // The message footer reads the message row, which holds the catalog
-      // estimate; a continued message already carries earlier turns' totals.
+      // A continued message already carries earlier turns' totals.
       const message = await messageStore.get(msgId);
       if (message) {
         await updateLocalMessage(msgId, {

@@ -443,6 +443,16 @@ async function placeOnBranch(
   return { parentId, parentBranchVars, nextBranchIndex };
 }
 
+// Gateway charges arrive through log enrichment. Never book a catalog estimate first.
+export function persistedChatMetadata(
+  metadata: ChatMessageMetadata | null,
+  model: string | null,
+): ChatMessageMetadata | null {
+  if (!metadata?.usage || !metadata.debug?.requestId || isCustomModelId(model))
+    return metadata;
+  return { ...metadata, usage: { ...metadata.usage, cost: null } };
+}
+
 async function persistRequestLog(
   queryClient: QueryClient,
   convId: string,
@@ -675,8 +685,10 @@ export function createChatHistoryAdapter(
             : null;
 
         const now = dayjs().toDate();
-        const metadata =
-          (item.message as { metadata?: ChatMessageMetadata }).metadata ?? null;
+        const metadata = persistedChatMetadata(
+          (item.message as { metadata?: ChatMessageMetadata }).metadata ?? null,
+          resolvedModel,
+        );
         const usage = metadata?.usage ?? null;
         const varsWriteback = metadata?.vars ?? null;
         await persistInlayMedia(id, metadata);

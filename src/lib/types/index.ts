@@ -44,7 +44,7 @@ type MessageUsage = {
   inputTokens: number;
   outputTokens: number;
   cachedInputTokens?: number | null;
-  cost: number;
+  cost: number | null;
   durationMs?: number;
   tokensPerSecond?: number;
 };
