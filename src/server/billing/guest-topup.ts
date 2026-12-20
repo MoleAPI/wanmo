@@ -1,9 +1,14 @@
 import { handleAuthResponse } from "@/lib/api/auth";
 import { termsShownFields } from "@/lib/api/typebox/auth";
 import { signupAttribution } from "@/lib/attribution";
-import { LOCALES, NEW_API_USER } from "@/lib/config/constants";
+import {
+  LOCALES,
+  NEW_API_USER,
+  SECURITY_PROOF_HEADER,
+} from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
 import { customFetch, UpstreamError } from "@/lib/custom-fetch";
+import { isRecord } from "@/lib/utils/base";
 import { localeUrl } from "@/i18n/navigation";
 import { deriveUpstream } from "@/server/constants";
 import { serverEnv } from "@/server/env";
@@ -32,6 +37,11 @@ async function postGuest<T>(
   headers: Record<string, string>,
   body: unknown,
 ) {
+  // A signed user id may survive an expired session. Only the order proves ownership.
+  const anonymous: Record<string, string> = { ...headers, cookie: "" };
+  delete anonymous.Authorization;
+  delete anonymous[NEW_API_USER];
+  delete anonymous[SECURITY_PROOF_HEADER];
   try {
     return await customFetch<{
       headers: Headers;
@@ -39,8 +49,7 @@ async function postGuest<T>(
     }>("/api/user/guest/topup/" + path, {
       method: "POST",
       headers: {
-        ...headers,
-        cookie: "",
+        ...anonymous,
         Origin: env.siteOrigin,
         "Content-Type": "application/json",
       },
@@ -48,8 +57,24 @@ async function postGuest<T>(
     });
   } catch (error) {
     // Never pass through gateway bodies on credential-bearing endpoints.
-    if (error instanceof UpstreamError)
-      throw new UpstreamError(error.status, { success: false }, error.headers);
+    if (error instanceof UpstreamError) {
+      const headers = new Headers(error.headers);
+      if (
+        error.status === 429 &&
+        !headers.has("retry-after") &&
+        isRecord(error.data) &&
+        isRecord(error.data.data)
+      ) {
+        const seconds = error.data.data.retry_after_seconds;
+        if (
+          typeof seconds === "number" &&
+          Number.isSafeInteger(seconds) &&
+          seconds > 0
+        )
+          headers.set("retry-after", String(seconds));
+      }
+      throw new UpstreamError(error.status, { success: false }, headers);
+    }
     throw error;
   }
 }
@@ -125,22 +150,29 @@ export const guestTopUpRoute = new Elysia({ prefix: "/guest" })
     async ({ params: { ref }, body, cookie, upstream, set, status }) => {
       const raw = cookie.guest_checkout.value;
       const login = { status: "login_required", paid: false } as const;
-      if (typeof raw !== "string" || upstream.headers[NEW_API_USER])
-        return login;
+      if (typeof raw !== "string") return login;
       const checkout = await unsealData<Checkout>(raw, {
         password: serverEnv.sessionSecret,
         ttl,
       }).catch(() => null);
       if (checkout?.ref !== ref || !checkout.claim_token) return login;
       const { trade_no, claim_token, email, amount } = checkout;
+      const proof = { trade_no, claim_token };
       if (body.cancel) {
+        // Restoring the draft does not depend on the provider releasing the hold.
+        await postGuest("claim", upstream.headers, {
+          ...proof,
+          cancel: true,
+        }).catch(() => {
+          console.warn("Guest checkout cancellation could not be confirmed");
+        });
         cookie.guest_checkout.set({ ...scope(ref), maxAge: 0, value: "" });
         return { status: "cancel", email, amount } as const;
       }
       const result = await postGuest<{ status: string; paid: boolean }>(
         "claim",
         upstream.headers,
-        { trade_no, claim_token },
+        proof,
       );
       const data = result.data.data;
       if (!result.data.success || !data) return status(502, { success: false });
