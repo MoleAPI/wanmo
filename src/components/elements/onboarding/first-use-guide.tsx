@@ -375,7 +375,7 @@ function HydratedGuide({ surfaceId }: { surfaceId: Surface }) {
       <style>{`
         [data-tour-shade] { fill: rgba(3, 10, 26, 0.56); }
         .dark [data-tour-shade] { fill: rgba(0, 0, 0, 0.68); }
-        [data-tour-window], [data-tour-highlight] { transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+        [data-tour-window], [data-tour-highlight] { transition-property: x, y, top, left, width, height; transition-duration: 220ms; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
         @media (prefers-reduced-motion: reduce) { [data-tour-window], [data-tour-highlight] { transition: none; } }
       `}</style>
       <svg data-tour-mask className="absolute inset-0 size-full" aria-hidden>

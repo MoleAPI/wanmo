@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Перейти к основному содержимому",
+    "FIRST_PAGE": "Первая страница",
+    "LAST_PAGE": "Последняя страница",
     "COPY_CODE": "Скопировать код",
     "OPEN_MENU": "Открыть меню",
     "SEARCH": "Поиск...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "Продолжается",
       "REPORT_RESOLVED": "Отчёт закрыт",
       "CLICK_AGAIN_TO_UNPIN": "Нажмите снова, чтобы открепить",
+      "PICK_TIME": "Выбрать время",
       "ARIA_STATUS_TRACKER": "Трекер статуса",
       "ARIA_DAY_STATUS": "Статус {n}-го дня",
       "DURATION_IN": "(через {duration})",

@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Lewati ke konten utama",
+    "FIRST_PAGE": "Halaman pertama",
+    "LAST_PAGE": "Halaman terakhir",
     "COPY_CODE": "Salin kode",
     "OPEN_MENU": "Buka menu",
     "SEARCH": "Cari...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "Berlangsung",
       "REPORT_RESOLVED": "Laporan diselesaikan",
       "CLICK_AGAIN_TO_UNPIN": "Klik lagi untuk melepas pin",
+      "PICK_TIME": "Pilih waktu",
       "ARIA_STATUS_TRACKER": "Pelacak status",
       "ARIA_DAY_STATUS": "Status hari {n}",
       "DURATION_IN": "(dalam {duration})",

@@ -33,7 +33,7 @@ const BLOG_CATEGORY_THEMES: Record<BlogCategory, VendorTheme> = {
   update: {
     bg: "bg-amber-500/5",
     border: "border-amber-500/20",
-    text: "text-amber-700 dark:text-amber-300",
+    text: "text-amber-800 dark:text-amber-300",
     tagBg: "bg-amber-500/10",
     tagBorder: "border-amber-500/20",
   },

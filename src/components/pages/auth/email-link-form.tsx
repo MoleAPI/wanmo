@@ -287,6 +287,8 @@ export function EmailLinkForm({
               ref={codeInput}
               key="code"
               name="code"
+              spellCheck={false}
+              autoCapitalize="none"
               placeholder="000000"
               aria-label={t("AUTH.FORM.VERIFICATION_CODE")}
               required
@@ -308,6 +310,8 @@ export function EmailLinkForm({
           <Input
             key="email"
             name="email"
+            spellCheck={false}
+            autoCapitalize="none"
             type="email"
             autoComplete="email"
             defaultValue={initialEmail}

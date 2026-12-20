@@ -56,7 +56,12 @@ export function TokenEndpoint() {
           <Tooltip>
             <TooltipTrigger
               render={
-                <Button variant="ghost" size="icon-sm" onClick={handleCopy} />
+                <Button
+                  aria-label={t("TOKEN.ENDPOINT.COPY")}
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={handleCopy}
+                />
               }
             >
               <Icon name="copy" className="h-3.5 w-3.5" />

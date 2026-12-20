@@ -40,6 +40,10 @@ export function DataTableGlobalFilter<TData extends RowData>(
         className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
       />
       <Input
+        name="search"
+        type="search"
+        autoComplete="off"
+        aria-label={props.placeholder || t("COMMON.SEARCH")}
         placeholder={props.placeholder || t("COMMON.SEARCH")}
         value={value}
         onChange={(event) => setValue(event.target.value)}

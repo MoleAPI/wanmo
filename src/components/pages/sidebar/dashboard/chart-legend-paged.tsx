@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/icon";
 import { modelColor } from "@/lib/utils/format/color";
 import { useState } from "react";
@@ -7,6 +8,7 @@ import { useState } from "react";
 const PER_PAGE = 24;
 
 export function PagedChartLegend(props: { names: string[] }) {
+  const t = useTranslations();
   const [page, setPage] = useState(0);
   const pageCount = Math.max(1, Math.ceil(props.names.length / PER_PAGE));
   const current = Math.min(page, pageCount - 1);
@@ -38,8 +40,9 @@ export function PagedChartLegend(props: { names: string[] }) {
       {pageCount > 1 && (
         <div className="flex shrink-0 items-center gap-1">
           <button
+            aria-label={t("MODEL_TESTER.RANKINGS.PREV")}
             type="button"
-            className="text-muted-foreground hover:text-foreground disabled:opacity-30"
+            className="text-muted-foreground hover:text-foreground grid size-8 place-items-center disabled:opacity-30"
             onClick={() => setPage(current - 1)}
             disabled={current === 0}
           >
@@ -49,8 +52,9 @@ export function PagedChartLegend(props: { names: string[] }) {
             {current + 1}/{pageCount}
           </span>
           <button
+            aria-label={t("MODEL_TESTER.RANKINGS.NEXT")}
             type="button"
-            className="text-muted-foreground hover:text-foreground disabled:opacity-30"
+            className="text-muted-foreground hover:text-foreground grid size-8 place-items-center disabled:opacity-30"
             onClick={() => setPage(current + 1)}
             disabled={current >= pageCount - 1}
           >

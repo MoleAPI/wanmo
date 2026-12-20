@@ -290,7 +290,7 @@ export function McpDirectory(props: { locale: McpLocale; repoUrl: string }) {
       </div>
 
       {results.length > 0 ? (
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((server) => (
             <McpServerCard
               key={server.slug}

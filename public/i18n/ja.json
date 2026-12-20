@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "メインコンテンツに移動",
+    "FIRST_PAGE": "最初のページ",
+    "LAST_PAGE": "最後のページ",
     "COPY_CODE": "コードをコピー",
     "OPEN_MENU": "メニューを開く",
     "SEARCH": "検索...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "進行中",
       "REPORT_RESOLVED": "レポート解決",
       "CLICK_AGAIN_TO_UNPIN": "もう一度クリックで固定解除",
+      "PICK_TIME": "日時を選択",
       "ARIA_STATUS_TRACKER": "ステータストラッカー",
       "ARIA_DAY_STATUS": "{n}日目のステータス",
       "DURATION_IN": "（{duration}後）",

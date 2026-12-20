@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Ana içeriğe geç",
+    "FIRST_PAGE": "İlk sayfa",
+    "LAST_PAGE": "Son sayfa",
     "COPY_CODE": "Kodu kopyala",
     "OPEN_MENU": "Menüyü aç",
     "SEARCH": "Ara...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "Devam Ediyor",
       "REPORT_RESOLVED": "Rapor çözüldü",
       "CLICK_AGAIN_TO_UNPIN": "Sabitlemeyi kaldırmak için tekrar tıkla",
+      "PICK_TIME": "Zaman seç",
       "ARIA_STATUS_TRACKER": "Durum izleyici",
       "ARIA_DAY_STATUS": "Gün {n} durumu",
       "DURATION_IN": "({duration} içinde)",

@@ -61,8 +61,9 @@ export function TokenList() {
   const columns: ColumnDef<TableFeats, TokenRow>[] = [
     {
       id: "summary",
+      meta: { headerClassName: "max-md:sr-only" },
       header: () => (
-        <div className="hidden grid-cols-4 md:grid">
+        <div className="grid grid-cols-4">
           <span>{t("TOKEN.TABLE.NAME")}</span>
           <span>{t("TOKEN.TABLE.KEY")}</span>
           <span>{t("DASHBOARD.PANEL.LAST_USED", { when: "" })}</span>
@@ -106,9 +107,9 @@ export function TokenList() {
       maxSize: 72,
       meta: {
         title: msg("TOKEN.TABLE.ACTIONS"),
-        headerClassName: "text-right",
+        headerClassName: "text-right max-md:sr-only",
       },
-      header: "",
+      header: () => <span className="sr-only">{t("TOKEN.TABLE.ACTIONS")}</span>,
       enableHiding: false,
       enableSorting: false,
       cell: TokenActionCell,

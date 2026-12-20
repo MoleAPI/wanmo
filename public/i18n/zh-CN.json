@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "跳到主要内容",
+    "FIRST_PAGE": "第一页",
+    "LAST_PAGE": "最后一页",
     "COPY_CODE": "复制代码",
     "OPEN_MENU": "打开菜单",
     "SEARCH": "搜索...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "进行中",
       "REPORT_RESOLVED": "报告已关闭",
       "CLICK_AGAIN_TO_UNPIN": "再次点击取消固定",
+      "PICK_TIME": "选择时间查看状态",
       "ARIA_STATUS_TRACKER": "状态追踪器",
       "ARIA_DAY_STATUS": "第 {n} 天状态",
       "DURATION_IN": "（{duration}后）",

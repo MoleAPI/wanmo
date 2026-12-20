@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "דילוג לתוכן הראשי",
+    "FIRST_PAGE": "עמוד ראשון",
+    "LAST_PAGE": "עמוד אחרון",
     "COPY_CODE": "העתק קוד",
     "OPEN_MENU": "פתח תפריט",
     "SEARCH": "חיפוש...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "מתמשך",
       "REPORT_RESOLVED": "הדוח נפתר",
       "CLICK_AGAIN_TO_UNPIN": "לחצו שוב כדי לבטל הצמדה",
+      "PICK_TIME": "בחירת זמן",
       "ARIA_STATUS_TRACKER": "מעקב סטטוס",
       "ARIA_DAY_STATUS": "סטטוס יום {n}",
       "DURATION_IN": "(בתוך {duration})",

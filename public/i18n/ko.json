@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "본문으로 건너뛰기",
+    "FIRST_PAGE": "첫 페이지",
+    "LAST_PAGE": "마지막 페이지",
     "COPY_CODE": "코드 복사",
     "OPEN_MENU": "메뉴 열기",
     "SEARCH": "검색...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "진행 중",
       "REPORT_RESOLVED": "보고 해결됨",
       "CLICK_AGAIN_TO_UNPIN": "고정 해제하려면 다시 클릭",
+      "PICK_TIME": "시간 선택",
       "ARIA_STATUS_TRACKER": "상태 트래커",
       "ARIA_DAY_STATUS": "{n}일차 상태",
       "DURATION_IN": "({duration} 후)",

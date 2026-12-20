@@ -224,7 +224,7 @@ function TOCPanel(props: {
                 >
                   <TocThumb
                     containerRef={containerRef}
-                    className="bg-primary mt-(--fd-top) h-(--fd-height) transition-all"
+                    className="bg-primary mt-(--fd-top) h-(--fd-height) transition-[top,height] motion-reduce:transition-none"
                   />
                 </div>
               ) : null}

@@ -105,6 +105,7 @@ export function ImageRefsField(props: { convId: string }) {
 }
 
 function RefThumb(props: { mediaId: string; onRemove: () => void }) {
+  const t = useTranslations();
   const src = useMediaSrc(props.mediaId);
   if (!src) return null;
   return (
@@ -116,10 +117,11 @@ function RefThumb(props: { mediaId: string; onRemove: () => void }) {
         className="size-14 rounded-none border object-cover"
       />
       <Button
+        aria-label={t("MODELS.COMPARE.REMOVE")}
         type="button"
         variant="destructive"
         size="icon"
-        className="absolute -top-1.5 -right-1.5 size-4 rounded-full p-0"
+        className="absolute -top-1.5 -right-1.5 size-6 rounded-full p-0"
         onClick={props.onRemove}
       >
         <Icon name="x" className="size-2.5" />

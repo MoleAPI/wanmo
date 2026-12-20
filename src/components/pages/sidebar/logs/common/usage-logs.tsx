@@ -50,8 +50,9 @@ export function UsageLogs() {
   const columns: ColumnDef<TableFeats, LogRow>[] = [
     {
       id: "request",
+      meta: { headerClassName: "max-md:sr-only" },
       header: () => (
-        <div className="hidden grid-cols-4 md:grid">
+        <div className="grid grid-cols-4">
           {[
             t("LOGS.TABLE.TIME"),
             t("LOGS.TABLE.MODEL"),

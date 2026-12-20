@@ -78,7 +78,7 @@ export function Navbar(props: { authSlot?: React.ReactNode }) {
         <div className="flex shrink-0 items-center gap-2">
           <MobileNav />
           <Link href="/" prefetch={false} className="flex items-center">
-            <BrandLockup size={28} />
+            <BrandLockup size={28} wordmarkClassName="max-[380px]:sr-only" />
           </Link>
         </div>
 

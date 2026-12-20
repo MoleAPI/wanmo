@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "Chuyển đến nội dung chính",
+    "FIRST_PAGE": "Trang đầu",
+    "LAST_PAGE": "Trang cuối",
     "COPY_CODE": "Sao chép mã",
     "OPEN_MENU": "Mở menu",
     "SEARCH": "Tìm kiếm...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "Đang diễn ra",
       "REPORT_RESOLVED": "Báo cáo đã đóng",
       "CLICK_AGAIN_TO_UNPIN": "Nhấp lại để bỏ ghim",
+      "PICK_TIME": "Chọn thời điểm",
       "ARIA_STATUS_TRACKER": "Trình theo dõi trạng thái",
       "ARIA_DAY_STATUS": "Trạng thái ngày {n}",
       "DURATION_IN": "(trong {duration})",

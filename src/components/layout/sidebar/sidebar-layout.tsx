@@ -2,6 +2,7 @@
 
 import { ContentBoundary } from "@/components/elements/feedback/content-boundary";
 import type { SidebarNavConfig } from "@/components/layout/sidebar/app-sidebar";
+import { SkipLink } from "@/components/layout/skip-link";
 import { AppSidebar } from "@/components/layout/sidebar/app-sidebar";
 import { SidebarHeader } from "@/components/layout/sidebar/sidebar-header";
 import { TermsAcceptanceGate } from "@/components/pages/auth/terms-acceptance-gate";
@@ -75,6 +76,7 @@ export function SidebarLayout(props: SidebarLayoutProps) {
     >
       {props.before}
       <TermsAcceptanceGate />
+      <SkipLink />
       <AppSidebar navConfig={props.navConfig} chatContent={props.chatContent} />
       <SidebarInset className={isChat ? "overflow-hidden" : undefined}>
         <SidebarHeader
@@ -87,6 +89,8 @@ export function SidebarLayout(props: SidebarLayoutProps) {
             cannot outlive its parent's box, so clamping it to one screen made
             the docs tab bar scroll away at the first viewport boundary. */}
         <div
+          id="main-content"
+          tabIndex={-1}
           data-workspace-content={isChat ? "" : undefined}
           className={cn(
             "flex min-w-0",

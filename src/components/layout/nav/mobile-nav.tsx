@@ -56,7 +56,11 @@ export function MobileNav() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<button className="text-foreground lg:hidden" />}>
+      <SheetTrigger
+        render={
+          <button className="text-foreground -ms-2 grid size-9 place-items-center lg:hidden" />
+        }
+      >
         <Icon name="menu" className="h-5 w-5" />
         <span className="sr-only">{t("NAV.MENU")}</span>
       </SheetTrigger>

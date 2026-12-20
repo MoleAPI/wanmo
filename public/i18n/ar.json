@@ -3477,6 +3477,9 @@
     }
   },
   "COMMON": {
+    "SKIP_TO_CONTENT": "تخطَّ إلى المحتوى الرئيسي",
+    "FIRST_PAGE": "الصفحة الأولى",
+    "LAST_PAGE": "الصفحة الأخيرة",
     "COPY_CODE": "نسخ الكود",
     "OPEN_MENU": "افتح القائمة",
     "SEARCH": "بحث...",
@@ -5945,6 +5948,7 @@
       "ONGOING": "جارٍ",
       "REPORT_RESOLVED": "تقرير محلول",
       "CLICK_AGAIN_TO_UNPIN": "انقر مجدّداً لإلغاء التثبيت",
+      "PICK_TIME": "اختر وقتًا",
       "ARIA_STATUS_TRACKER": "متتبّع الحالة",
       "ARIA_DAY_STATUS": "حالة اليوم {n}",
       "DURATION_IN": "(خلال {duration})",

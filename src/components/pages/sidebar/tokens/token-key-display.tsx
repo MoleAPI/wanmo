@@ -45,6 +45,11 @@ export function TokenKeyDisplay(props: TokenKeyDisplayProps) {
                 <Button
                   variant="ghost"
                   size="icon-sm"
+                  aria-label={
+                    props.revealedKey
+                      ? t("TOKEN.KEY_DISPLAY.HIDE")
+                      : t("TOKEN.KEY_DISPLAY.REVEAL")
+                  }
                   onClick={props.onToggleReveal}
                 />
               }
@@ -68,6 +73,7 @@ export function TokenKeyDisplay(props: TokenKeyDisplayProps) {
                 <Button
                   variant="ghost"
                   size="icon-sm"
+                  aria-label={t("TOKEN.COPY_KEY")}
                   onClick={props.onCopyKey}
                 />
               }

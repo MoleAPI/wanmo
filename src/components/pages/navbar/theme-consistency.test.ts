@@ -82,6 +82,14 @@ describe("public model and status theme consistency", () => {
       const background = color(SHELL_THEMES[mode].background);
       const card = over(tokens.card, background);
       const muted = over(tokens.muted, card, 0.5);
+      for (const key of ["wm-vendor-anthropic", "wm-mod-audio"]) {
+        const ink = tokens[key];
+        expect(contrast(ink, over(ink, card, 0.1))).toBeGreaterThanOrEqual(4.5);
+      }
+      const savings = tokens["wm-receipt-saved"];
+      expect(
+        contrast(savings, over(savings, tokens["wm-paper"], 0.12)),
+      ).toBeGreaterThanOrEqual(4.5);
       const surfaces = [
         background,
         card,

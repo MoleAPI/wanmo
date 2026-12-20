@@ -454,7 +454,7 @@ export async function ModelDetail(props: ModelDetailProps) {
                   key={sim.model_name}
                   href={modelHref(sim.model_name, sim.vendor)}
                   prefetch={false}
-                  className="group bg-card border-border flex items-center gap-3 rounded-lg border p-4 transition-all hover:-translate-y-0.5"
+                  className="group bg-card border-border flex items-center gap-3 rounded-lg border p-4 transition-[color,background-color,border-color,translate] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
                 >
                   <div
                     className="bg-muted/40 border-border flex size-10 shrink-0 items-center justify-center rounded-md border"

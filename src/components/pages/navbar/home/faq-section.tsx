@@ -51,7 +51,7 @@ export async function FaqSection() {
                 </span>
                 <Icon
                   name="chevron-down"
-                  className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0 transition-all duration-200 group-open:rotate-180 group-open:text-(--mx-ink) group-hover:text-(--mx-ink)"
+                  className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0 transition-[color,rotate] duration-200 group-open:rotate-180 group-open:text-(--mx-ink) group-hover:text-(--mx-ink) motion-reduce:transition-none"
                 />
               </summary>
               <div className="pr-6 pb-5 pl-9 text-sm leading-relaxed text-(--wm-text-secondary) sm:pr-10 sm:text-base">
