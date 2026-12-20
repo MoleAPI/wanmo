@@ -20,6 +20,7 @@ import { openSnapshot, sealSnapshot } from "./snapshot";
 import { poolLog } from "../sahpool/pool-log";
 import { runMigrations } from "../schema-migrate/migrations";
 import type { SQLocalDrizzle } from "sqlocal/drizzle";
+import type { SqlTag, Statement } from "sqlocal";
 
 // Only synthetic SQLite databases and an in-process server are used here.
 const config: DavConfig = {
@@ -591,10 +592,27 @@ async function realSchemaDevice(
     db.query(sql).all(...(params as (string | number | null)[])) as Awaited<
       ReturnType<SyncQuery>
     >;
-  await runMigrations({
+  let batches = 0;
+  const client = {
     sql: (sql: string | TemplateStringsArray, ...params: unknown[]) =>
       query(typeof sql === "string" ? sql : sql.join("?"), params),
-  } as SQLocalDrizzle);
+    batch: async (build: (tag: SqlTag) => Statement[]) => {
+      batches++;
+      const statements = build((sql, ...params) => ({
+        sql: typeof sql === "string" ? sql : sql.join("?"),
+        params,
+      }));
+      db.transaction(() => {
+        for (const { sql, params } of statements)
+          db.query(sql).run(...(params as (string | number | null)[]));
+      })();
+      return [];
+    },
+  } as SQLocalDrizzle;
+  await runMigrations(client);
+  await runMigrations(client);
+  expect(batches).toBe(1);
+  expect(db.query("PRAGMA foreign_key_check").all()).toEqual([]);
   db.exec(
     "INSERT INTO characters(id,name,created_at,updated_at) VALUES ('character','Synthetic character',1,1); INSERT INTO sampling_presets(id,name,created_at,updated_at) VALUES ('preset','Synthetic preset',1,1)",
   );

@@ -80,7 +80,12 @@ import {
   ChatControls,
 } from "@/components/pages/sidebar/chat/chat-elements";
 import { trackEvent } from "@/lib/analytics";
-import { restoreChatDraft } from "@/components/pages/sidebar/chat/chat-draft";
+import {
+  restoreChatDraft,
+  saveReloadDraft,
+  takeReloadDraft,
+} from "@/components/pages/sidebar/chat/chat-draft";
+import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
 import { useRoleImport } from "@/components/pages/sidebar/chat/role-import";
 import {
   ChatLoginDialog,
@@ -596,9 +601,10 @@ const ThreadSuggestionItem: FC = () => {
 // The draft lives on the conversation row, so a reload, a crash or a closed
 // tab hands it back. The stored copy is restored only into an empty composer
 // and only once per conversation, so clearing the input by hand stays cleared.
-function useComposerDraft(convId: string | null) {
+function useComposerDraft(convId: string | null, userId: number | undefined) {
   const aui = useAui();
   const text = useAuiState((s) => s.composer.text);
+  useMarkDirtyForm(!!text);
   const settingsQuery = useChatSettingsQuery(convId ?? undefined);
   const loaded = settingsQuery.data !== undefined;
   const stored = settingsQuery.data?.draft ?? null;
@@ -607,12 +613,44 @@ function useComposerDraft(convId: string | null) {
   const received = useRef<StudioHandoff | null>(null);
   const restoredFor = useRef<string | null>(null);
   const lastSaved = useRef<string | null>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const early = useRef("");
+  useLayoutEffect(() => {
+    // Capture typing from the server-rendered field before React controls it.
+    early.current = input.current?.value ?? "";
+  }, []);
   useEffect(() => {
-    if (!convId || !loaded || restoredFor.current === convId) return;
-    restoredFor.current = convId;
-    lastSaved.current = stored;
-    if (stored && text === "") aui.composer().setText(stored);
-  }, [aui, convId, loaded, stored, text]);
+    if (userId === undefined || (convId && !loaded && !settingsQuery.isError))
+      return;
+    if (!convId || restoredFor.current !== convId) {
+      restoredFor.current = convId;
+      lastSaved.current = stored;
+      let draft = stored;
+      try {
+        draft = takeReloadDraft(sessionStorage, userId, convId) ?? stored;
+      } catch {
+        /* Tab storage is optional. */
+      }
+      const composer = aui.composer();
+      const value = early.current || draft;
+      early.current = "";
+      if (value && !composer.getState().text) composer.setText(value);
+    }
+    const snapshot = () => {
+      try {
+        saveReloadDraft(
+          sessionStorage,
+          userId,
+          convId,
+          input.current?.value ?? aui.composer().getState().text,
+        );
+      } catch {
+        /* Keep the conversation's persisted copy. */
+      }
+    };
+    window.addEventListener("pagehide", snapshot);
+    return () => window.removeEventListener("pagehide", snapshot);
+  }, [aui, convId, loaded, stored, userId, settingsQuery.isError]);
   useEffect(() => {
     if (
       !incoming ||
@@ -668,13 +706,13 @@ function useComposerDraft(convId: string | null) {
     }, 300);
     return () => clearTimeout(timer);
   }, [convId, text]);
+  return input;
 }
 
 const Composer: FC = () => {
   const t = useTranslations();
   const isMobile = useIsMobile();
   const convId = useAuiState((s) => s.threadListItem?.remoteId);
-  useComposerDraft(convId ?? null);
   const aui = useAui();
   const auth = useAuthQuery();
   const requireLogin = useSetAtom(chatLoginRequiredAtom);
@@ -683,6 +721,14 @@ const Composer: FC = () => {
   const threadLoading = useAuiState((state) => state.thread.isLoading);
   const catalog = usePricingCatalogQuery();
   const params = useParams<{ convId?: string }>();
+  const input = useComposerDraft(
+    convId ?? null,
+    auth.isPending ||
+      auth.isError ||
+      (params.convId && params.convId !== convId)
+      ? undefined
+      : (auth.data?.id ?? 0),
+  );
   useEffect(() => {
     if (
       !hydrated ||
@@ -767,7 +813,9 @@ const Composer: FC = () => {
         >
           <ComposerAttachments />
           <ComposerPrimitive.Input
-            disabled={!hydrated}
+            ref={input}
+            name={hydrated ? "input" : undefined}
+            disabled={!hydrated && !!params.convId}
             aria-busy={!hydrated}
             placeholder={t(
               agent.on
