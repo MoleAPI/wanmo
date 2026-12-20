@@ -238,8 +238,8 @@ export function StatusComponentStatus({
       className={cn(
         "font-mono text-sm leading-none",
         "group-data-[variant=success]/component:text-success",
-        "group-data-[variant=degraded]/component:text-warning",
-        "group-data-[variant=error]/component:text-destructive",
+        "group-data-[variant=degraded]/component:text-(--wm-warn)",
+        "group-data-[variant=error]/component:text-(--wm-down)",
         "group-data-[variant=info]/component:text-info",
         className,
       )}

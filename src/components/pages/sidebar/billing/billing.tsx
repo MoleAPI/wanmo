@@ -132,7 +132,7 @@ export function Billing() {
         </p>
         <a
           href={`mailto:${env.supportEmail}`}
-          className="text-foreground hover:text-muted-foreground mt-1 inline-block text-sm font-medium underline underline-offset-4"
+          className="text-foreground hover:text-muted-foreground mt-1 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
         >
           {env.supportEmail}
         </a>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useHydrated } from "@/hooks/ui/use-hydrated";
+
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { OAuthButtons } from "@/components/pages/auth/oauth-buttons";
 import {
@@ -53,6 +55,7 @@ export function RegisterForm() {
   const registerMutation = useRegisterMutation();
   const verificationMutation = useSendVerificationMutation();
   const statusQuery = useStatusQuery();
+  const hydrated = useHydrated();
   const status = statusQuery.data;
   const turnstileRequired = status?.turnstile_check === true;
   const termsShown = useTermsShown("register");
@@ -159,7 +162,7 @@ export function RegisterForm() {
     }
   }
 
-  if (statusQuery.isPending) return <AuthCardSkeleton />;
+  if (!hydrated || statusQuery.isPending) return <AuthCardSkeleton />;
   if (!status) return <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>;
   if (status.register_enabled === false) {
     return (

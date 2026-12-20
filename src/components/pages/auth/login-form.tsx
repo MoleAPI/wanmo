@@ -1,5 +1,7 @@
 "use client";
 
+import { useHydrated } from "@/hooks/ui/use-hydrated";
+
 import { safeJsonParse } from "@/lib/utils/base";
 import { MyFormInput } from "@/components/elements/form/my-form-input";
 import { OAuthButtons } from "@/components/pages/auth/oauth-buttons";
@@ -45,6 +47,7 @@ export function LoginForm() {
   const locale = useLocale();
   const loginMutation = useLoginMutation();
   const statusQuery = useStatusQuery();
+  const hydrated = useHydrated();
 
   const form = useForm({
     resolver: typeboxResolver(loginSchema),
@@ -146,7 +149,7 @@ export function LoginForm() {
     );
   }
 
-  if (statusQuery.isPending) return <AuthCardSkeleton />;
+  if (!hydrated || statusQuery.isPending) return <AuthCardSkeleton />;
   if (!statusQuery.data)
     return <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>;
   const notice =

@@ -17,6 +17,7 @@ import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card
 import { useEffect, useRef, useState } from "react";
 
 interface StatusBarProps {
+  selectedDay?: string;
   data: StatusBarData[];
   ariaLabel?: (item: StatusBarData, index: number) => string;
   renderCard?: (
@@ -205,7 +206,6 @@ function useStatusBar({ dataLength, isTouch }: UseStatusBarProps) {
     interactionType,
     containerRef,
     handlers: {
-      focusDay: (index: number) => buttonRefs.current[index]?.focus(),
       onClick: handleClick,
       onHoverStart: handleHoverStart,
       onHoverEnd: handleHoverEnd,
@@ -222,8 +222,37 @@ function useStatusBar({ dataLength, isTouch }: UseStatusBarProps) {
   };
 }
 
+export function StatusTimePicker({
+  data,
+  value,
+  onChange,
+}: {
+  data: StatusBarData[];
+  value: string;
+  onChange: (day: string) => void;
+}) {
+  const labels = useStatusBlocksLabels();
+  if (data.length < 2) return null;
+  return (
+    <select
+      aria-label={labels.pickTime}
+      className="border-border bg-background text-foreground focus-visible:outline-primary h-11 max-w-full min-w-0 rounded-md border px-2 text-base focus-visible:outline-2 md:text-sm"
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    >
+      <option value="">{labels.pickTime}</option>
+      {data.map((item) => (
+        <option key={item.day} value={item.day}>
+          {labels.formatDateTime(new Date(item.day))}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 export function StatusBar({
   data,
+  selectedDay,
   ariaLabel,
   renderCard,
   renderBar,
@@ -237,6 +266,9 @@ export function StatusBar({
       isTouch,
     });
 
+  const [localDay, setLocalDay] = useState("");
+  const day = selectedDay ?? localDay;
+  const selected = day ? data.find((item) => item.day === day) : undefined;
   const first = data[0];
   const last = data[data.length - 1];
   const activeItem = activeIndex !== null ? data[activeIndex] : null;
@@ -271,6 +303,7 @@ export function StatusBar({
                 index={index}
                 item={item}
                 isActive={isActive}
+                selected={item === selected}
                 isLastItem={isLastItem}
                 isPinned={isActive && isPinned}
                 handlers={handlers}
@@ -288,6 +321,7 @@ export function StatusBar({
               index={index}
               item={item}
               isActive={isActive}
+              selected={item === selected}
               isLastItem={isLastItem}
               isPinned={isActive && isPinned}
               handlers={handlers}
@@ -305,28 +339,38 @@ export function StatusBar({
           data-slot="status-bar-axis"
         >
           <span>{labels.formatDateTime(new Date(first.day))}</span>
-          {data.length > 1 && (
-            <select
-              aria-label={labels.pickTime}
-              className="border-border bg-background text-foreground focus-visible:outline-primary col-span-2 row-start-2 h-9 max-w-full min-w-0 justify-self-center rounded-md border px-2 text-base focus-visible:outline-2 md:text-sm"
-              value=""
-              onChange={(event) =>
-                handlers.focusDay(Number(event.target.value))
-              }
-            >
-              <option value="" disabled>
-                {labels.pickTime}
-              </option>
-              {data.map((item, index) => (
-                <option key={item.day} value={index}>
-                  {labels.formatDateTime(new Date(item.day))}
-                </option>
-              ))}
-            </select>
-          )}
           <span className="text-end">
             {labels.formatDateTime(new Date(last.day))}
           </span>
+        </div>
+      )}
+      {selectedDay === undefined && (
+        <StatusTimePicker
+          data={data}
+          value={selected?.day ?? ""}
+          onChange={setLocalDay}
+        />
+      )}
+      {day && (selectedDay !== undefined || selected) && (
+        <div
+          data-slot="selected-status"
+          className="bg-muted/50 rounded-md text-sm"
+        >
+          {selected &&
+          (selected.card.length > 0 || selected.events.length > 0) ? (
+            <StatusBarCard
+              item={selected}
+              isPinned={false}
+              isTouch={isTouch}
+              renderCard={renderCard}
+              renderEvent={renderEvent}
+            />
+          ) : (
+            <p className="text-muted-foreground p-2">
+              {labels.formatDateTime(new Date(day))} ·{" "}
+              {labels.requestStatus.empty}
+            </p>
+          )}
         </div>
       )}
       {activeItem && (
@@ -366,6 +410,7 @@ interface StatusBarBarProps {
   index: number;
   item: StatusBarData;
   isActive: boolean;
+  selected: boolean;
   isPinned: boolean;
   isLastItem: boolean;
   handlers: ReturnType<typeof useStatusBar>["handlers"];
@@ -380,7 +425,8 @@ function StatusBarBar(props: StatusBarBarProps) {
       ref={(el) => props.setButtonRef(props.index, el)}
       data-slot="status-bar-item"
       data-bar-index={props.index}
-      className="group focus-visible:ring-ring/50 relative flex h-full min-w-0 flex-1 cursor-pointer flex-col rounded-none outline-none hover:opacity-80 focus-visible:opacity-80 focus-visible:ring-2 aria-pressed:opacity-80"
+      aria-current={props.selected ? "time" : undefined}
+      className="group aria-[current=time]:outline-primary focus-visible:ring-ring/50 relative flex h-full min-w-0 flex-1 cursor-pointer flex-col rounded-none outline-none hover:opacity-80 focus-visible:opacity-80 focus-visible:ring-2 aria-pressed:opacity-80 aria-[current=time]:outline-2 aria-[current=time]:outline-offset-1"
       role="button"
       aria-label={props.ariaLabel}
       aria-pressed={props.isPinned}
@@ -522,7 +568,7 @@ function StatusBarContent({
         />
         <div className="text-sm">{labels.requestStatus[status]}</div>
       </div>
-      <div className="text-muted-foreground ml-auto font-mono text-xs tracking-tight whitespace-nowrap">
+      <div className="text-muted-foreground ms-auto min-w-0 font-mono text-xs tracking-tight wrap-anywhere">
         {value}
       </div>
     </div>

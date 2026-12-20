@@ -363,6 +363,7 @@ export function useBillingActions() {
 
   return {
     topUpInfo,
+    topUpPending: topUpInfoQuery.isPending,
     enableStripe,
     enableCreem,
     enableNowPayments,

@@ -25,34 +25,32 @@ export function DataTablePagination<TData extends RowData>(
   const t = useTranslations();
 
   return (
-    <div className="flex items-center justify-between px-2">
-      <div className="text-muted-foreground flex-1 font-mono text-xs">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 text-xs">
+      <div className="text-muted-foreground me-auto font-mono whitespace-nowrap">
         {t("COMMON.TOTAL_COUNT", { count: props.total ?? 0 })}
       </div>
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">
-            {t("COMMON.ROWS")}
-          </span>
-          <Select
-            value={`${props.table.state.pagination.pageSize}`}
-            onValueChange={(value) => props.table.setPageSize(Number(value))}
-          >
-            <SelectTrigger aria-label={t("COMMON.ROWS")} className="h-8 w-17.5">
-              <SelectValue
-                placeholder={props.table.state.pagination.pageSize}
-              />
-            </SelectTrigger>
-            <SelectContent side="top">
-              {PAGE_SIZE_OPTIONS.map((size) => (
-                <SelectItem key={size} value={`${size}`}>
-                  {size}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <span className="text-muted-foreground font-mono text-xs">
+      <div className="flex items-center gap-2">
+        <span className="text-muted-foreground whitespace-nowrap">
+          {t("COMMON.ROWS")}
+        </span>
+        <Select
+          value={`${props.table.state.pagination.pageSize}`}
+          onValueChange={(value) => props.table.setPageSize(Number(value))}
+        >
+          <SelectTrigger aria-label={t("COMMON.ROWS")} className="h-8 w-17.5">
+            <SelectValue placeholder={props.table.state.pagination.pageSize} />
+          </SelectTrigger>
+          <SelectContent side="top">
+            {PAGE_SIZE_OPTIONS.map((size) => (
+              <SelectItem key={size} value={`${size}`}>
+                {size}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="flex items-center gap-4 whitespace-nowrap max-sm:w-full max-sm:justify-between">
+        <span className="text-muted-foreground font-mono">
           {props.table.state.pagination.pageIndex + 1} /{" "}
           {props.table.getPageCount()}
         </span>

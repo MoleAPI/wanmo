@@ -86,6 +86,9 @@ describe("public model and status theme consistency", () => {
         const ink = tokens[key];
         expect(contrast(ink, over(ink, card, 0.1))).toBeGreaterThanOrEqual(4.5);
       }
+      expect(
+        contrast(tokens["accent-foreground"], over(tokens.accent, card)),
+      ).toBeGreaterThanOrEqual(4.5);
       const savings = tokens["wm-receipt-saved"];
       expect(
         contrast(savings, over(savings, tokens["wm-paper"], 0.12)),
