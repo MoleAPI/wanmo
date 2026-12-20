@@ -7,31 +7,29 @@ import {
   DocSection,
   DocTable,
 } from "@/components/pages/docs/doc-parts";
+import { Link } from "@/i18n/navigation";
 import { getCatalog } from "@/server/models/pricing/pricing.service";
 import { env } from "@/lib/config/env";
 import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
+import { isAvailableTextModel } from "../../guide-models";
 import { docKey } from "../../doc-template";
 
 const P = "DOCS_PLATFORM.QUICKSTART";
 const KEY = "YOUR_API_KEY";
 
-async function firstTextModel() {
-  const catalog = await getCatalog().catch(() => null);
-  return (
-    catalog?.models.find(
-      (m) =>
-        m.type === "text" &&
-        m.online !== false &&
-        (m.release_ts ?? 0) <= Date.now() &&
-        /^[a-zA-Z0-9._:/+-]+$/.test(m.model_name),
-    )?.model_name ?? "model-name"
-  );
-}
-
 export async function QuickstartContent() {
   const t = await getTranslations();
-  const model = await firstTextModel();
+  const catalog = await getCatalog().catch(() => null);
+  const example = (endpoint: string) =>
+    catalog?.models.find(
+      (m) =>
+        isAvailableTextModel(m, Date.now()) &&
+        m.is_free &&
+        m.supported_endpoint_types?.includes(endpoint),
+    )?.model_name ?? "YOUR_MODEL_ID";
+  const model = example("openai-response");
+  const chatModel = example("openai");
   const k = (leaf: string) => t(docKey(P, leaf), APP_VALUES);
 
   // Responses API first. The Chat Completions forms of the same three calls
@@ -48,7 +46,7 @@ export async function QuickstartContent() {
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer ${KEY}" \\
   -d '{
-    "model": "${model}",
+    "model": "${chatModel}",
     "messages": [{ "role": "user", "content": "Hello!" }]
   }'`;
 
@@ -73,7 +71,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-    model="${model}",
+    model="${chatModel}",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(completion.choices[0].message.content)`;
@@ -99,7 +97,7 @@ const client = new OpenAI({
 });
 
 const completion = await client.chat.completions.create({
-  model: "${model}",
+  model: "${chatModel}",
   messages: [{ role: "user", content: "Hello!" }],
 });
 console.log(completion.choices[0].message.content);`;
@@ -141,7 +139,12 @@ console.log(completion.choices[0].message.content);`;
         <p>{k("P_API_KEY_2")}</p>
       </DocSection>
       <DocSection id="first-request" title={k("H_FIRST_REQUEST")}>
-        <p>{k("P_FIRST_REQUEST_1")}</p>
+        <p>
+          {k("P_FIRST_REQUEST_1")}{" "}
+          <Link href="/models" className="text-primary underline">
+            {t("NAV.MODELS")}
+          </Link>
+        </p>
         <ApiKeyCodeBlock
           html={await highlightCode(curl, "bash")}
           code={curl}

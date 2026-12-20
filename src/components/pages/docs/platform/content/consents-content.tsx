@@ -91,13 +91,6 @@ export async function ConsentsContent() {
           height={433}
         />
         <p>{k("P_HOW_3")}</p>
-        <DocImage
-          src="/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_CONSENTS_DIALOG.svg"
-          alt={k("ALT_DIALOG")}
-          width={560}
-          height={1105}
-          natural
-        />
         <p>{k("P_HOW_GUEST")}</p>
       </DocSection>
       <DocSection id="objection" title={k("H_OBJECTION")}>

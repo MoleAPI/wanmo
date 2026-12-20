@@ -1984,12 +1984,12 @@
     "CTA_SIGNUP": "Sign Up for API Key",
     "CTA_DASHBOARD": "Go to Dashboard",
     "CTA_MODELS": "View All Models",
-    "PATHS_TITLE": "Popular paths",
+    "PATHS_TITLE": "Search by app name",
     "PATHS_DESC": "Start from what you are trying to connect. Jump straight to the right base URL, route, and model setup.",
     "PATH_ROLEPLAY_TITLE": "Character & fiction clients",
     "PATH_ROLEPLAY_DESC": "SillyTavern, Janitor.AI, Chub, and RisuAI.",
     "PATH_CODING_TITLE": "Coding agents",
-    "PATH_CODING_DESC": "OpenCode, Cline, Roo Code, Kilo Code, Zed, and more.",
+    "PATH_CODING_DESC": "OpenCode, Cline, Kilo Code, Zed, and more.",
     "PATH_GENERAL_TITLE": "Chat clients",
     "PATH_GENERAL_DESC": "Desktop apps, web UIs, and generic OpenAI-compatible clients.",
     "GUIDE_COUNT_ONE": "{count} guide",
@@ -2030,20 +2030,20 @@
     "TOC_TITLE": "On this page",
     "SETUP_GUIDE": {
       "OVERVIEW": "Overview",
-      "QUICK_CONFIG": "Quick Config",
+      "QUICK_CONFIG": "Connection settings",
       "QUICK_CONFIG_DESC": "Paste these into the client. Your key auto-fills when signed in.",
       "BASE_URL_LABEL": "Base URL",
       "API_KEY_LABEL": "API Key",
       "STEPS": "Step-by-step setup",
       "COMPATIBILITY": "Compatibility",
       "RECOMMENDED_MODELS_DESC": "Free models that work here. Paste any model id into the client.",
-      "GOTCHAS": "Gotchas",
+      "GOTCHAS": "Common issues",
       "TOC_OVERVIEW": "Overview",
-      "TOC_QUICK_CONFIG": "Quick Config",
+      "TOC_QUICK_CONFIG": "Connection settings",
       "TOC_STEPS": "Setup steps",
       "TOC_COMPATIBILITY": "Compatibility",
-      "TOC_MODELS": "Recommended models",
-      "TOC_GOTCHAS": "Gotchas",
+      "TOC_MODELS": "Models and pricing",
+      "TOC_GOTCHAS": "Common issues",
       "COMPAT_CHAT_COMPLETIONS": "Chat Completions",
       "COMPAT_MESSAGES": "Anthropic Messages",
       "COMPAT_RESPONSES": "Responses API",
@@ -2062,7 +2062,8 @@
       "TOC_FAQ": "FAQ",
       "BEST_FREE_MODELS": "Best free models for {app}",
       "COMPAT_GEMINI": "Gemini native",
-      "MODELS_TITLE": "Models to try with {app}",
+      "MODELS_UNAVAILABLE": "The model list could not be loaded. Try again later.",
+      "MODELS_TITLE": "Models for {app}",
       "MODELS_DESC": "Recent models from the live catalog. Paste any model ID into the client.",
       "AI_COPY_TITLE": "Copy for AI Setup",
       "AI_COPY_SUBTITLE": "One-click setup · Paste to your AI",
@@ -2071,23 +2072,23 @@
       "AI_COPY_DONE": "Copied",
       "AI_COPY_PREVIEW": "Preview the prompt",
       "AI_PROMPT": "Help me configure {client} to use {appName}. Protocol checked on the guide: {protocol}. Address to enter: {address}. First let me confirm how I sign in to the client today, then tell me what goes in each field. Write the key as YOUR_API_KEY; I will type the real key on my own machine only. I will pick the model ID from {modelsUrl}. Give me the smallest test request, the reply to expect, how to check the cost afterwards and how to restore my previous settings. Guide: {guideUrl}. Pricing: {pricingUrl}. Machine-readable setup rules: {llmsUrl}.",
-      "VERIFIED_TITLE": "What this guide was checked against",
+      "VERIFIED_TITLE": "Version and sources",
       "VERIFIED_VERSION": "Version checked",
       "VERIFIED_PROTOCOL": "Protocol",
       "VERIFIED_REVIEWED": "Last reviewed",
       "VERIFIED_SOURCES": "Official sources",
-      "STATUS_DOCS_ONLY": "Status: checked against the vendor documentation and release files listed above. It has not yet been run end to end with a live {appName} key, so send one real request before you rely on it.",
+      "STATUS_DOCS_ONLY": "Checked against the sources above. A live request with a {appName} key is still needed to confirm end-to-end access.",
       "RELATED_GUIDES": "Related guides",
       "TROUBLESHOOTING": "Troubleshooting",
       "TS_COL_SYMPTOM": "What you see",
       "TS_COL_CHECK": "What to check",
       "TS_COL_FIX": "Fix and success signal",
-      "TS_1_SYMPTOM": "404, and the path contains /v1 twice or /chat/completions twice",
+      "TS_1_SYMPTOM": "404 with a repeated path segment",
       "TS_1_CHECK": "Read the actual request path in a log with the key hidden, and compare it with what this client appends by itself.",
-      "TS_1_FIX": "Enter the address form this client expects, base or full. The final POST must hit /v1/chat/completions exactly once.",
-      "TS_2_SYMPTOM": "404, and the request goes to /chat/completions only, or to /v1 only",
+      "TS_1_FIX": "Use the address shown above. Check the final request path for the API you selected. {endpoint}",
+      "TS_2_SYMPTOM": "404 with a missing /v1 or a path ending at /v1",
       "TS_2_CHECK": "The first is missing the version segment. The second is typical when a client was told the address is already complete.",
-      "TS_2_FIX": "Add /v1, or enter the full chat path. If the path is already right, look for model_not_found in the response and check the model ID and your access to it.",
+      "TS_2_FIX": "Check the base URL against the example. If the path is correct, look for model_not_found and check your model ID and access.",
       "TS_3_SYMPTOM": "401 or 403",
       "TS_3_CHECK": "Check which provider is selected, where the key comes from and whether the key may use that model. A key saved in the client can take priority over an environment variable.",
       "TS_3_FIX": "Correct the credential on your own machine and retest the same route. Support only needs the status code, the request ID and the path with the key removed.",
@@ -2414,15 +2415,15 @@
     },
     "JANITOR_AI": {
       "META": {
-        "TITLE": "Janitor AI Proxy Guide (2026): Free Proxy URL and Setup | {appName}",
-        "DESCRIPTION": "Proxy URL: {apiUrl}/v1/chat/completions. Free DeepSeek and GLM models for Janitor AI, a two-minute setup and the refresh step most guides miss.",
-        "KEYWORDS": "free proxy for Janitor AI, Janitor AI free proxy, best free proxy for Janitor AI, Janitor AI proxy URL, Janitor AI proxy, free Janitor AI models, {appName} Janitor AI"
+        "TITLE": "Janitor AI Proxy URL and Setup | {appName}",
+        "DESCRIPTION": "Set the Janitor AI proxy URL to {apiUrl}/v1/chat/completions, add your key, and refresh the configuration.",
+        "KEYWORDS": "Janitor AI proxy URL, Janitor AI proxy, {appName} Janitor AI"
       },
       "BADGE": "Janitor.AI",
-      "TITLE": "Janitor AI Proxy Guide: Free Proxy Setup",
-      "SUBTITLE": "Connect {appName} to Janitor.AI as a free custom proxy, with free models and the exact URL format its API Settings panel expects.",
+      "TITLE": "Janitor AI proxy setup",
+      "SUBTITLE": "Connect {appName} to Janitor AI with a custom proxy URL and your own API key.",
       "INTRO_TITLE": "What is Janitor.AI?",
-      "INTRO_DESC": "Janitor.AI is a browser-based character chat platform that accepts any OpenAI-compatible proxy. {appName} plugs in at the API Settings panel and gives you free models, with paid models on the same key.",
+      "INTRO_DESC": "Add {appName} in the Janitor AI API Settings panel and choose an available model.",
       "OVERVIEW": "Overview",
       "OVERVIEW_DESC": "Janitor.AI calls your proxy at the full `/v1/chat/completions` URL. Paste that URL, your API key, and the model name, hit Save, then hard-refresh the browser to activate the configuration.",
       "QUICK_CONFIG": "Quick Config",
@@ -2457,11 +2458,11 @@
       "GOTCHA_4": "A ''Free tier limit reached'' banner is Janitor''s built-in tier, not {appName}. Switch the chat to your proxy configuration in the model dropdown.",
       "GOTCHA_5": "The Model Name must match a model id exactly. Copy-paste it from {appName}''s models page.",
       "FAQ_1_Q": "Is {appName} a free proxy for Janitor AI?",
-      "FAQ_1_A": "Yes. Every model with a :free suffix costs nothing. Create an account (signing in with Google, Discord or GitHub is the fastest), copy your API key and pick a free model. Paid models work on the same key if you ever want them.",
-      "FAQ_2_Q": "Which free model is best for Janitor AI roleplay?",
-      "FAQ_2_A": "Pick one from the recommended models above. The DeepSeek and GLM families follow character cards and lore best in long roleplay, while small models tend to lose track of the story.",
+      "FAQ_1_A": "Check the live catalog for a free option before sending a request. Availability changes. Models marked as paid incur charges.",
+      "FAQ_2_Q": "How do I choose a model for roleplay?",
+      "FAQ_2_A": "Compare price and context length in the catalog. Check the exact model ID before saving the proxy.",
       "FAQ_3_Q": "Why do I get \"Too many requests\" (429)?",
-      "FAQ_3_A": "Free models allow a limited number of requests per account and model, usually one per minute. Resending right away does not help: wait for the countdown or switch to another free model. Paid models have no per-minute limit.",
+      "FAQ_3_A": "Wait for the retry interval shown in the error message and check your account limits before sending another request.",
       "FAQ_4_Q": "What is the Janitor AI proxy URL for {appName}?",
       "FAQ_4_A": "{apiUrl}/v1/chat/completions. Paste the full URL, including /v1/chat/completions, into the Proxy URL field, then hard-refresh the browser.",
       "FAQ_5_Q": "Janitor AI says \"A network error occurred\" or \"failed to fetch\". What do I do?",
@@ -2520,8 +2521,8 @@
     },
     "CHUB": {
       "META": {
-        "TITLE": "Chub AI (Venus) Reverse Proxy Setup: URL and Free Models | {appName}",
-        "DESCRIPTION": "Connect Chub AI (Venus) to {appName} as a reverse proxy: paste {apiUrl}/v1/chat/completions, pick a free model and start chatting.",
+        "TITLE": "Chub AI (Venus) Reverse Proxy Setup: URL and Models | {appName}",
+        "DESCRIPTION": "Connect Chub AI (Venus) to {appName} as a reverse proxy: paste {apiUrl}/v1/chat/completions, pick a model and start chatting.",
         "KEYWORDS": "Chub AI, Venus AI, Chub reverse proxy, {appName} Chub, AI character chat, OpenAI-compatible API, Chub OpenAI setup"
       },
       "BADGE": "Chub / Venus",
@@ -2566,8 +2567,8 @@
     },
     "LIBRECHAT": {
       "META": {
-        "TITLE": "LibreChat Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect LibreChat to {appName} with a custom OpenAI-compatible endpoint. Add the block to librechat.yaml and set the env var. Free models included.",
+        "TITLE": "LibreChat Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect LibreChat to {appName} with a custom OpenAI-compatible endpoint. Add the block to librechat.yaml and set the env var.",
         "KEYWORDS": "LibreChat, LibreChat custom endpoint, LibreChat OpenAI compatible, {appName} LibreChat, self-hosted chat UI"
       },
       "BADGE": "LibreChat",
@@ -2586,8 +2587,8 @@
     },
     "OPEN_WEBUI": {
       "META": {
-        "TITLE": "Open WebUI Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect Open WebUI to {appName} as an OpenAI connection in the admin panel. The model picker fills from the catalog. Free models included.",
+        "TITLE": "Open WebUI Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect Open WebUI to {appName} as an OpenAI connection in the admin panel. The model picker fills from the catalog.",
         "KEYWORDS": "Open WebUI, Open WebUI OpenAI connection, {appName} Open WebUI, self-hosted ChatGPT UI"
       },
       "BADGE": "Open WebUI",
@@ -2607,8 +2608,8 @@
     },
     "LOBECHAT": {
       "META": {
-        "TITLE": "LobeChat Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect LobeChat to {appName} with Add Custom Provider or Docker env vars for self hosting. One OpenAI-compatible key for every model, free models included.",
+        "TITLE": "LobeChat Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect LobeChat to {appName} with Add Custom Provider or Docker env vars for self hosting. One OpenAI-compatible key for every model.",
         "KEYWORDS": "LobeChat, LobeChat custom provider, {appName} LobeChat, open-source web chat UI"
       },
       "BADGE": "LobeChat",
@@ -2626,8 +2627,8 @@
     },
     "ANYTHINGLLM": {
       "META": {
-        "TITLE": "AnythingLLM Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect AnythingLLM to {appName} as a Generic OpenAI provider. Type the model, set the context window, save. Free models included.",
+        "TITLE": "AnythingLLM Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect AnythingLLM to {appName} as a Generic OpenAI provider. Type the model, set the context window, save.",
         "KEYWORDS": "AnythingLLM, AnythingLLM Generic OpenAI, {appName} AnythingLLM, self-hosted RAG"
       },
       "BADGE": "AnythingLLM",
@@ -2645,8 +2646,8 @@
     },
     "CHERRY_STUDIO": {
       "META": {
-        "TITLE": "Cherry Studio Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect Cherry Studio to {appName} as an OpenAI provider. Add the host and key, then load your models. Free models included.",
+        "TITLE": "Cherry Studio Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect Cherry Studio to {appName} as an OpenAI provider. Add the host and key, then load your models.",
         "KEYWORDS": "Cherry Studio, Cherry Studio OpenAI provider, {appName} Cherry Studio, cross-platform desktop chat"
       },
       "BADGE": "Cherry Studio",
@@ -2659,13 +2660,13 @@
       "STEP_2_DESC": "Set the provider type to OpenAI-Response, which sends requests to /v1/responses. Some builds name it OpenAI Responses. Fill in name, host, and key.",
       "STEP_3_TITLE": "Add models",
       "STEP_3_DESC": "Click Manage under Models, then Add Model. Paste {appName} model ids, one per row.",
-      "TS_1_DESC": "Cherry Studio appends the version path itself, so enter the host without /v1. To send an address verbatim instead, type the full URL and end it with #.",
+      "TS_1_DESC": "Check the final request URL. It should contain /v1 exactly once.",
       "TS_2_DESC": "Cherry's Test button sends a one-token probe to chat completions. A length finish on reasoning models still confirms auth."
     },
     "TYPINGMIND": {
       "META": {
-        "TITLE": "TypingMind Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect TypingMind to {appName} as a custom OpenAI-compatible model. Set the endpoint, add your key as an Authorization header and test. Free models included.",
+        "TITLE": "TypingMind Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect TypingMind to {appName} as a custom OpenAI-compatible model. Set the endpoint, add your key as an Authorization header and test.",
         "KEYWORDS": "TypingMind, TypingMind custom model, {appName} TypingMind, BYOK web frontend"
       },
       "BADGE": "TypingMind",
@@ -2685,8 +2686,8 @@
     },
     "BOLTAI": {
       "META": {
-        "TITLE": "BoltAI Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect BoltAI on macOS to {appName} as a custom OpenAI-compatible server. Enter the URL, key, model id and context length, then chat. Free models included.",
+        "TITLE": "BoltAI Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect BoltAI on macOS to {appName} as a custom OpenAI-compatible server. Enter the URL, key, model id and context length, then chat.",
         "KEYWORDS": "BoltAI, BoltAI OpenAI compatible, {appName} BoltAI, macOS AI assistant"
       },
       "BADGE": "BoltAI",
@@ -2704,8 +2705,8 @@
     },
     "PAGE_ASSIST": {
       "META": {
-        "TITLE": "Page Assist Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect the Page Assist browser extension to {appName} as a custom OpenAI-compatible API. Add the base URL and key and chat in the side panel with free models.",
+        "TITLE": "Page Assist Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect the Page Assist browser extension to {appName} as a custom OpenAI-compatible API. Add the base URL and key and chat in the side panel.",
         "KEYWORDS": "Page Assist, Page Assist OpenAI compatible, {appName} Page Assist, browser AI extension"
       },
       "BADGE": "Page Assist",
@@ -2746,8 +2747,8 @@
     },
     "BIG_AGI": {
       "META": {
-        "TITLE": "Big-AGI Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect Big-AGI to {appName} as a custom OpenAI source. Enter your key and endpoint, and Big-AGI fetches the full model catalog for you. Free models included.",
+        "TITLE": "Big-AGI Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect Big-AGI to {appName} as a custom OpenAI source. Enter your key and endpoint, and Big-AGI fetches the full model catalog for you.",
         "KEYWORDS": "Big-AGI, Big-AGI OpenAI source, {appName} Big-AGI, web AI workbench"
       },
       "BADGE": "Big-AGI",
@@ -2765,42 +2766,42 @@
     },
     "OPENCODE": {
       "META": {
-        "TITLE": "OpenCode Setup Guide | {appName}",
-        "DESCRIPTION": "Connect OpenCode to {appName} with a custom OpenAI-compatible provider in opencode.json. Copy the config, list exact model ids, avoid the registry name clash.",
+        "TITLE": "OpenCode Custom Provider Setup for 2.x and 1.x | {appName}",
+        "DESCRIPTION": "Set up a custom provider in OpenCode with {appName}. Follow the illustrated opencode.jsonc guide, verify your model and troubleshoot requests.",
         "KEYWORDS": "OpenCode, OpenCode setup, OpenCode provider, {appName} OpenCode, coding agent, OpenAI-compatible"
       },
       "BADGE": "OpenCode",
-      "TITLE": "OpenCode Setup Guide",
-      "SUBTITLE": "Add {appName} as a custom provider in OpenCode and pick any model as the active agent.",
-      "OVERVIEW_DESC": "OpenCode reads providers from a config file. The numbered steps below use the older opencode.json format; the current opencode.jsonc format has its own section further down.",
-      "STEP_1_TITLE": "Open the OpenCode config file",
-      "STEP_1_DESC": "Open your OpenCode config in a text editor. Create the file if it does not exist.",
-      "STEP_2_TITLE": "Replace the file contents",
-      "STEP_2_DESC": "Add the {appName} provider block to your config. Merge it into the existing file, keeping any mcp or agent blocks you already have.",
-      "STEP_3_TITLE": "Verify the models load",
-      "STEP_3_DESC": "Save the file and run opencode models in a terminal. Every id you listed should appear, prefixed with your provider key.",
-      "STEP_4_TITLE": "Pick a model",
-      "STEP_4_DESC": "Open the model picker and switch to your new model. The adapter handles streaming and tool calling.",
-      "STEP_5_TITLE": "Optional: load the model list automatically",
-      "STEP_5_DESC": "OpenCode 2.5.1 or newer (from the GitHub releases, npm still ships 1.x) can load the whole {appName} model list itself, with context, tools and prices, and keep it current. Start OpenCode with OPENCODE_FLAGS=litellm and LITELLM_API_KEY set to your {appName} key, and put this provider in opencode.json instead of the block above. The base URL has to end in /v1.",
-      "GOTCHA_1": "The OpenAI-compatible provider has no live model discovery. Every model you want must be listed in the \"models\" block by exact id. For an automatic list, use the LiteLLM provider from the last step.",
-      "GOTCHA_3": "Use exact model ids from the {appName} catalog. Strip any leading provider prefix a copy-paste added, and keep the :free suffix where the id has one.",
-      "GOTCHA_4": "A custom provider key with no \"models\" block loads zero models, so the provider disappears from the picker entirely.",
-      "FORMAT_TITLE": "Two config formats",
-      "FORMAT_DESC": "Current OpenCode documentation describes opencode.jsonc with a providers block and the package @opencode/ai/providers/openai-compatible/responses. Older builds read opencode.json with a provider block and @ai-sdk/openai. Use the format your installed version documents and do not mix the two in one file.",
+      "TITLE": "OpenCode custom provider setup",
+      "SUBTITLE": "Connect OpenCode to {appName}, choose a model, and verify your first request.",
+      "OVERVIEW_DESC": "Check your version with `opencode --version`. These steps cover 2.x. To install it, run `npm install -g @opencode/cli`.",
+      "STEP_1_TITLE": "Open the 1.x configuration file",
+      "STEP_1_DESC": "Back up your existing configuration. Use the command for your system to open `opencode.json`.",
+      "STEP_2_TITLE": "Merge the provider into your existing settings",
+      "STEP_2_DESC": "Add only `wanmo-live` under `provider` if you already have a configuration. Keep your other providers, agents and MCP settings. Use an exact {appName} model ID. The example uses Responses. For Chat Completions, change `npm` to `@ai-sdk/openai-compatible`. Run `opencode models` and select `wanmo-live/YOUR_MODEL_ID` with `/models`.",
+      "STEP_3_TITLE": "Open the model picker with /models",
+      "STEP_3_DESC": "Start OpenCode in the same terminal. Type `/models` in the prompt, then press Enter on `Switch model`.",
+      "STEP_4_TITLE": "Choose the model labeled Wanmo",
+      "STEP_4_DESC": "Type `wanmo` to filter the list. Select your model and press Enter. If you see `Select variant`, choose `Default`. The screenshots use `gpt-5.4-mini` as an example. Your list may differ.",
+      "STEP_5_TITLE": "Verify the active model and send a test",
+      "STEP_5_DESC": "Check that `Wanmo` appears next to the model. Confirm the price before sending `Reply with OK. Do not use tools.` Expect a short reply, then check the model and charge in your usage log. The screenshot shows the prompt before sending.",
+      "GOTCHA_1": "No Wanmo entry? Start OpenCode in the folder containing your configuration. Reopen it after editing the file or changing the key.",
+      "GOTCHA_3": "Model rejected? Use the exact ID from {appName}. Add the provider prefix only when selecting the model in OpenCode.",
+      "GOTCHA_4": "To switch back, open `/models` and select your previous model. Restore the backup or remove only the entry you added. Close the terminal to discard the temporary key.",
+      "FORMAT_TITLE": "OpenCode 1.x setup",
+      "FORMAT_DESC": "Use this alternative only for 1.x. Set `WANMO_API_KEY` as shown above. Version 1 uses `provider` and `npm`, while version 2 uses `providers` and `package`. Keep the two formats separate.",
       "JSONC_TITLE": "Current format: opencode.jsonc",
       "JSONC_DESC": "The field names follow the official provider documentation: package, settings.baseURL, env and models under providers. The sample has not been run with a live key, so compare it with the documentation for your version.",
-      "JSONC_STEP_1_TITLE": "Add the provider block",
-      "JSONC_STEP_1_DESC": "Merge this block into opencode.jsonc and list each model ID you want by its exact name.",
-      "JSONC_STEP_2_TITLE": "Export the key and choose the model",
-      "JSONC_STEP_2_DESC": "Export the variable named in env in the shell that starts OpenCode, then choose the model with /models.",
-      "LEGACY_STEP_TITLE": "Swap the package",
-      "LEGACY_STEP_DESC": "Change only the package line for your config format. Leave the base URL, key and models as they are."
+      "JSONC_STEP_1_TITLE": "Add the provider to opencode.jsonc",
+      "JSONC_STEP_1_DESC": "Open `opencode.jsonc` in your project folder. If it exists, back it up and merge only the `wanmo` entry into `providers`. Otherwise create the file with the example below. Replace `YOUR_MODEL_ID` with an exact model ID. Choose the tab that matches your model’s API before copying. Keep `/v1` in the base URL.",
+      "JSONC_STEP_2_TITLE": "Set your key and check the model list",
+      "JSONC_STEP_2_DESC": "Run the command in the same folder. Paste your key at the hidden prompt and press Enter. It stays in this terminal session. Look for `wanmo/YOUR_MODEL_ID` in the output, with your actual model ID after the slash. This checks your configuration. It does not test the key.",
+      "LEGACY_STEP_TITLE": "Use the package for your version",
+      "LEGACY_STEP_DESC": "For a Chat Completions model, use the Chat Completions tab in step 1 on 2.x. On 1.x, change only the `npm` value as shown below. Restart OpenCode after editing the file."
     },
     "KILO_CODE": {
       "META": {
         "TITLE": "Kilo Code Setup Guide | {appName}",
-        "DESCRIPTION": "Connect Kilo Code in VSCode to {appName} with a custom OpenAI-compatible provider. Paste the values, keep tool support on and code with any model, free or paid.",
+        "DESCRIPTION": "Connect Kilo Code in VSCode to {appName} with a custom OpenAI-compatible provider. Paste the values, keep tool support on and code with any model.",
         "KEYWORDS": "Kilo Code, Kilo Code setup, VSCode coding agent, {appName} Kilo Code, custom provider, OpenAI-compatible"
       },
       "BADGE": "Kilo Code",
@@ -2824,7 +2825,7 @@
     "ZED": {
       "META": {
         "TITLE": "Zed IDE Setup Guide | {appName}",
-        "DESCRIPTION": "Connect the Zed editor agent panel to {appName} as a custom OpenAI-compatible provider. Step by step settings, model list and keychain tips, free models too.",
+        "DESCRIPTION": "Connect the Zed editor agent panel to {appName} as a custom OpenAI-compatible provider. Step by step settings, model list and keychain tips.",
         "KEYWORDS": "Zed, Zed IDE, Zed agent, {appName} Zed, custom provider, OpenAI-compatible editor"
       },
       "BADGE": "Zed IDE",
@@ -2920,7 +2921,7 @@
     "CLINE": {
       "META": {
         "TITLE": "Cline Setup Guide | {appName}",
-        "DESCRIPTION": "Connect Cline in VSCode to {appName} as an OpenAI Compatible provider. Run its full agent loop to read, edit and run code with any model, free models included.",
+        "DESCRIPTION": "Connect Cline in VSCode to {appName} as an OpenAI Compatible provider. Run its full agent loop to read, edit and run code with any model.",
         "KEYWORDS": "Cline, Cline setup, VSCode autonomous agent, {appName} Cline, OpenAI Compatible, coding agent"
       },
       "BADGE": "Cline",
@@ -2945,9 +2946,9 @@
         "KEYWORDS": "Roo Code, Roo Code setup, multi-agent VSCode, {appName} Roo Code, OpenAI Compatible, coding agent"
       },
       "BADGE": "Roo Code",
-      "TITLE": "Roo Code Setup Guide",
-      "SUBTITLE": "Add {appName} as the OpenAI Compatible provider and Roo Code''s agent roles share one base URL.",
-      "OVERVIEW_DESC": "Roo Code splits the agent into planning, code, and QA roles. Add {appName} as the OpenAI Compatible provider and all roles share one base URL.",
+      "TITLE": "Roo Code migration guide",
+      "SUBTITLE": "Keep an existing {appName} connection or switch to Cline or Kilo Code.",
+      "OVERVIEW_DESC": "Before switching, save your existing settings. In Cline or Kilo Code, choose OpenAI Compatible, enter the same base URL and key, and test your model before removing Roo Code.",
       "STEP_1_TITLE": "Install Roo Code",
       "STEP_1_DESC": "Install the Roo Code extension in VSCode and open the panel.",
       "STEP_2_TITLE": "Open API configuration",
@@ -2964,7 +2965,7 @@
     "CONTINUE_DEV": {
       "META": {
         "TITLE": "Continue.dev Setup Guide | {appName}",
-        "DESCRIPTION": "Connect Continue.dev to {appName} with a model entry in config.yaml. It hot-reloads in VSCode and JetBrains with one OpenAI-compatible key, free models too.",
+        "DESCRIPTION": "Connect Continue.dev to {appName} with a model entry in config.yaml. It hot-reloads in VSCode and JetBrains with one OpenAI-compatible key.",
         "KEYWORDS": "Continue.dev, Continue setup, VSCode JetBrains assistant, {appName} Continue, config.yaml, OpenAI-compatible"
       },
       "BADGE": "Continue.dev",
@@ -2982,8 +2983,8 @@
     },
     "AIDER": {
       "META": {
-        "TITLE": "Aider Setup with a Free OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect the Aider pair-programming CLI to {appName}. Set two env vars and pass openai/MODEL_ID as the model. Free models included.",
+        "TITLE": "Aider Setup with an OpenAI-Compatible API | {appName}",
+        "DESCRIPTION": "Connect the Aider pair-programming CLI to {appName}. Set two env vars and pass openai/MODEL_ID as the model.",
         "KEYWORDS": "Aider, Aider setup, AI pair programming CLI, {appName} Aider, LiteLLM, OpenAI-compatible"
       },
       "BADGE": "Aider",
@@ -3038,7 +3039,7 @@
       "STEP_2_TITLE": "Add a Custom Endpoint",
       "STEP_2_DESC": "Click Add Models and choose Custom Endpoint. Enter a group name, a display name and your {appName} key, and keep the API type on Chat Completions.",
       "STEP_3_TITLE": "Edit the model list",
-      "STEP_3_DESC": "VS Code opens chatLanguageModels.json. Put these models into the group it created, with the full chat completions URL for each. Keep toolCalling on for agent mode.",
+      "STEP_3_DESC": "In chatLanguageModels.json, add this entry to the group that VS Code created. Replace YOUR_MODEL_ID and match the token limits, tool calling and vision settings to your model.",
       "STEP_4_TITLE": "Pick the model",
       "STEP_4_DESC": "Choose the model in the Chat model picker. Restart VS Code if it does not show up.",
       "GOTCHA_1": "Your own models cover chat, agent mode and tools. Inline code completions and next edit suggestions still need a GitHub sign-in and Copilot.",
@@ -3090,7 +3091,7 @@
     "MSTY": {
       "META": {
         "TITLE": "Msty Studio Setup Guide | {appName}",
-        "DESCRIPTION": "Add {appName} to Msty Studio as an OpenAI-compatible provider: paste the base URL and key, fetch the model list, and chat with free and paid models in one app.",
+        "DESCRIPTION": "Add {appName} to Msty Studio as an OpenAI-compatible provider: paste the base URL and key, fetch the model list, and chat.",
         "KEYWORDS": "Msty, Msty Studio, Msty OpenAI-compatible, Msty remote provider, Msty custom model, {appName} Msty"
       },
       "BADGE": "Msty",
@@ -3111,7 +3112,7 @@
     "OBSIDIAN_COPILOT": {
       "META": {
         "TITLE": "Obsidian Copilot Setup Guide | {appName}",
-        "DESCRIPTION": "Add {appName} to Copilot for Obsidian as a custom BYOK provider and chat with your notes using any model. No Copilot license needed, free models included.",
+        "DESCRIPTION": "Add {appName} to Copilot for Obsidian as a custom BYOK provider and chat with your notes using any model. No Copilot license needed.",
         "KEYWORDS": "Obsidian Copilot, Copilot for Obsidian, Obsidian AI plugin, Obsidian custom provider, Obsidian BYOK, {appName} Obsidian"
       },
       "BADGE": "Obsidian Copilot",
@@ -7065,8 +7066,8 @@
       "P_API_KEY_1": "Sign in and open API Keys to copy an existing key or create one.",
       "P_API_KEY_2": "API requests require a key.",
       "H_FIRST_REQUEST": "Make your first request",
-      "P_FIRST_REQUEST_1": "Replace YOUR_API_KEY with your key (filled in below if you are logged in):",
-      "P_FIRST_REQUEST_2": "Choose a text model from the catalog and check its price.",
+      "P_FIRST_REQUEST_1": "Choose a model that supports the request type. Check its price before sending. Replace YOUR_MODEL_ID if shown and enter your key in place of YOUR_API_KEY.",
+      "P_FIRST_REQUEST_2": "Look for a response containing the assistant reply. Check the model and cost in your usage log.",
       "H_SDKS": "Use the official SDKs",
       "P_SDKS_1": "Any OpenAI SDK works unchanged. Set the base URL and key:",
       "H_LEGACY": "Legacy Chat Completions",

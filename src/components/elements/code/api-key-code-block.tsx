@@ -21,13 +21,14 @@ type Props = {
 export function ApiKeyCodeBlock(props: Props) {
   const t = useTranslations();
   const token = useApiKey();
+  const usesKey = props.code.includes(props.placeholder);
   return (
     <>
-      <KeySnippet {...props} apiKey={token.apiKey} />
-      {token.isLoggedIn && token.needsToken && (
+      <KeySnippet {...props} apiKey={usesKey ? token.apiKey : null} />
+      {usesKey && token.isLoggedIn && token.needsToken && (
         <GenerateKeyBanner token={token} className="mt-2" />
       )}
-      {!token.isLoggedIn && (
+      {usesKey && !token.isLoggedIn && (
         <p className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs">
           <Icon name="key" className="size-3" />
           <Link href="/login" className="text-primary underline">
@@ -67,12 +68,7 @@ export function KeySnippet(
           props.className,
         )}
       >
-        <div
-          className={cn(
-            "bg-muted border-border/50 flex items-center justify-between border-b px-4 py-3",
-            !displayHtml && "pr-20",
-          )}
-        >
+        <div className="bg-muted border-border/50 flex items-center justify-between border-b py-3 pr-20 pl-4">
           <div className="flex gap-1.5">
             <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
             <div className="bg-muted-foreground/20 h-2 w-2 rounded-full" />
@@ -84,7 +80,7 @@ export function KeySnippet(
         </div>
         {displayHtml ? (
           <div
-            className="p-8 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:break-all [&_pre]:whitespace-pre-wrap md:[&_pre]:text-sm"
+            className="p-4 [&_code]:bg-transparent! [&_pre]:bg-transparent! [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-relaxed [&_pre]:break-all [&_pre]:whitespace-pre-wrap md:[&_pre]:text-sm"
             dangerouslySetInnerHTML={{ __html: displayHtml }}
           />
         ) : (
@@ -94,13 +90,7 @@ export function KeySnippet(
               .join(displayKey ?? props.placeholder)}
           </pre>
         )}
-        <div
-          className={cn(
-            "absolute",
-            displayHtml ? "top-16 right-6" : "top-1.5 right-2",
-            "flex items-center gap-1",
-          )}
-        >
+        <div className="absolute top-1.5 right-2 flex items-center gap-1">
           <ApiKeyActions
             copyText={copyText}
             showReveal={!!apiKey}

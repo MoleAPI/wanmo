@@ -1,11 +1,7 @@
 import { APP_VALUES } from "@/lib/config/constants";
 import { getTranslations } from "next-intl/server";
 import { docKey } from "../../doc-template";
-import {
-  DocImage,
-  DocKbd,
-  DocSection,
-} from "@/components/pages/docs/doc-parts";
+import { DocKbd, DocSection } from "@/components/pages/docs/doc-parts";
 
 const P = "DOCS_CHAT.GETTING_STARTED";
 
@@ -18,12 +14,6 @@ export async function GettingStartedContent() {
       <DocSection id="overview" title={k("H_OVERVIEW")}>
         <p>{k("P_OVERVIEW_1")}</p>
         <p>{k("P_OVERVIEW_2")}</p>
-        <DocImage
-          src="/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_CHAT_OVERVIEW.svg"
-          alt={k("ALT_OVERVIEW")}
-          width={2550}
-          height={1280}
-        />
       </DocSection>
       <DocSection id="workspace" title={k("H_WORKSPACE")}>
         <p>{k("P_WORKSPACE")}</p>
