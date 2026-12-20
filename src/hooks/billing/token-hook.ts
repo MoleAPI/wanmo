@@ -7,22 +7,11 @@ import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { queryKeys } from "@/lib/react-query/keys";
 import { rpc } from "@/lib/rpc";
 import type { EdenArgs, EdenQuery } from "@/lib/types/eden";
-import { DataTableId } from "@/lib/types/enums";
 import { handleElysia } from "@/lib/utils/base";
-import { createTableAtoms } from "@/store/data-table-store";
-import { useAtomValue } from "jotai";
 
 type TokenRoute = typeof rpc.api.billing.token;
 
-const tokenTableAtoms = createTableAtoms(DataTableId.TOKENS);
-
-function useTokenTableQueryKey() {
-  const store = useAtomValue(tokenTableAtoms.baseAtom);
-  return queryKeys.tokens({
-    p: store.pagination.pageIndex + 1,
-    keyword: store.globalFilter || undefined,
-  });
-}
+const tokenQueries = [queryKeys.tokens(), queryKeys.bestKey()];
 
 export function useBestKeyQuery() {
   const authQuery = useAuthQuery();
@@ -55,30 +44,27 @@ export function useUserGroupsQuery() {
 }
 
 export function useCreateTokenMutation() {
-  const queryKey = useTokenTableQueryKey();
   return useApiMutation({
     mutationFn: async (args: EdenArgs<TokenRoute, "post">) =>
       handleElysia(await rpc.api.billing.token.post(args.body)),
     onSuccess: () => trackEvent("key_created", {}),
-    invalidates: [queryKey, queryKeys.bestKey()],
+    invalidates: tokenQueries,
   });
 }
 
 export function useUpdateTokenMutation() {
-  const queryKey = useTokenTableQueryKey();
   return useApiMutation({
     mutationFn: async (args: EdenArgs<TokenRoute, "put">) =>
       handleElysia(await rpc.api.billing.token.put(args.body)),
-    invalidates: [queryKey],
+    invalidates: tokenQueries,
   });
 }
 
 export function useToggleTokenStatusMutation() {
-  const queryKey = useTokenTableQueryKey();
   return useApiMutation({
     mutationFn: async (args: EdenArgs<TokenRoute["status"], "put">) =>
       handleElysia(await rpc.api.billing.token.status.put(args.body)),
-    invalidates: [queryKey],
+    invalidates: tokenQueries,
   });
 }
 
@@ -90,11 +76,10 @@ export function useFetchTokenKeyMutation() {
 }
 
 export function useDeleteTokenMutation() {
-  const queryKey = useTokenTableQueryKey();
   return useApiMutation({
     mutationFn: async (args: { id: string | number }) =>
       handleElysia(await rpc.api.billing.token(args).delete()),
-    invalidates: [queryKey],
+    invalidates: tokenQueries,
   });
 }
 
@@ -105,7 +90,6 @@ export function useDeleteTokenMutation() {
  * group "auto" with an empty mapping.
  */
 export function useCreateScopedKeyMutation() {
-  const queryKey = useTokenTableQueryKey();
   return useApiMutation({
     mutationFn: async (args: { name: string; capQuota: number }) => {
       handleElysia(
@@ -125,7 +109,7 @@ export function useCreateScopedKeyMutation() {
       trackEvent("key_created", {});
       return readCreatedKey(args.name);
     },
-    invalidates: [queryKey, queryKeys.bestKey()],
+    invalidates: tokenQueries,
   });
 }
 

@@ -75,8 +75,8 @@ export function TopUpAmountPicker({
     : stripe ||
       (creem && products.length > 0) ||
       crypto ||
-      (method === "paypal" && billing.enablePayPal) ||
-      (method === "digistore" && billing.enableDigistore);
+      (method === "paypal" && billing.enablePayPal && options.length > 0) ||
+      (method === "digistore" && billing.enableDigistore && options.length > 0);
   const rate = paygBonusRate(amount, billing.amountBonus);
   const bonus = Math.round(amount * rate * 100) / 100;
   const pay = () => {

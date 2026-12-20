@@ -142,6 +142,34 @@ export function sortPlansByMonthlyPrice(
     .map((entry) => entry.plan);
 }
 
+export function pricingPlans(
+  plans: readonly SubscriptionPlanDTO[],
+  billingInterval: "month" | "year",
+) {
+  // Monthly rows map to tiers by tier_key, else by cheapest-first index.
+  // Annual rows need a real tier_key: an index guess could put a yearly Team
+  // row on the Starter card.
+  const monthlyEntries = sortPlansByMonthlyPrice(
+    plans.filter((plan) => !isAnnualPlan(plan)),
+  ).map((plan, index) => ({ plan, tier: resolvePlanTierKey(plan, index) }));
+  const annualByTier = new Map<PlanTierKey, SubscriptionPlanDTO>();
+  for (const plan of plans.filter(isAnnualPlan)) {
+    const tier = resolvePlanTierKey(plan, -1);
+    if (tier && !annualByTier.has(tier)) annualByTier.set(tier, plan);
+  }
+  const annualEntries = PLAN_TIER_ORDER.flatMap((tier) => {
+    const plan = annualByTier.get(tier);
+    return plan ? [{ plan, tier }] : [];
+  });
+  const showAnnual =
+    !monthlyEntries.length ||
+    (annualEntries.length > 0 && billingInterval === "year");
+  return {
+    entries: showAnnual ? annualEntries : monthlyEntries,
+    hasAnnual: monthlyEntries.length > 0 && annualEntries.length > 0,
+  };
+}
+
 type ReferenceModel = ModelWithPublicPricing<
   Parameters<typeof resolveModelPricing>[0] & {
     model_name: string;

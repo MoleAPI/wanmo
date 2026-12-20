@@ -85,7 +85,6 @@ export function EmailLinkForm({
           email: email.trim(),
           locale,
           ...terms,
-          aff_code: getCookie(AFF_CODE_KEY) || undefined,
           turnstile: captcha,
         });
         if (!result.data?.success) throw result;

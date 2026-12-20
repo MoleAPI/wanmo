@@ -96,7 +96,7 @@ export function useLantuOrderStatus(tradeNo: string) {
   useEffect(() => {
     if (result.data !== "success") return;
     void refreshBalance();
-    invalidateAndBroadcast(qc, [[queryKeys.topUpHistory()[0]]]);
+    invalidateAndBroadcast(qc, [queryKeys.topUpHistory()]);
   }, [qc, refreshBalance, result.data]);
 
   return result;
@@ -108,12 +108,22 @@ export function useTopUpInfoQuery() {
     () => rpc.api.billing.core["topup-info"].get(),
     {
       staleTime: "static",
-      select: (data) => ({
-        ...data,
-        creemProducts: safeJsonParse<
-          { productId: string; name: string; price: number; currency: string }[]
-        >(data.creem_products, []),
-      }),
+      select: (data) => {
+        const products = safeJsonParse<unknown>(data.creem_products, []);
+        return {
+          ...data,
+          creemProducts: Array.isArray(products)
+            ? products.filter(
+                (p): p is { productId: string; price: number } =>
+                  typeof p?.productId === "string" &&
+                  !!p.productId.trim() &&
+                  Number.isFinite(p.price) &&
+                  p.price >= 1 &&
+                  p.price <= 10000,
+              )
+            : [],
+        };
+      },
     },
   );
 }

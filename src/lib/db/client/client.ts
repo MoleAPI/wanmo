@@ -37,7 +37,34 @@ import { drizzle } from "drizzle-orm/sqlite-proxy";
 import type { SQLocalDrizzle } from "sqlocal/drizzle";
 import { salvagePoolDatabases } from "@/lib/db/client/sahpool/salvage";
 
+import getQueryClient from "@/lib/react-query/client";
+import { queryKeys } from "@/lib/react-query/keys";
+import { rpc } from "@/lib/rpc";
+
 let owner = "";
+let checking: Promise<boolean> | undefined;
+
+async function confirmOwner() {
+  const qc = getQueryClient();
+  const result = await rpc.api.auth.account.self.get();
+  if (result.status !== 401 && !(result.status === 200 && result.data?.id))
+    return false;
+  const user = result.status === 200 ? result.data : null;
+  if (owner && owner !== singleDbPath(user?.id ?? 0)) {
+    window.location.reload();
+    return false;
+  }
+  qc.setQueryData(queryKeys.auth(), user);
+  qc.setQueryData(queryKeys.sessionExpired(), false);
+  return true;
+}
+function checkOwner() {
+  return (checking ??= confirmOwner()
+    .catch(() => false)
+    .finally(() => {
+      checking = undefined;
+    }));
+}
 let cached: Promise<LocalClient> | null = null;
 
 // Without this the incoming page finds the pool still held and fails TAB_LOCK.
@@ -61,7 +88,7 @@ if (typeof window !== "undefined") {
     if (e.key === "wanmo-session-changed") window.location.reload();
   });
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) window.location.reload();
+    if (e.persisted && owner) void checkOwner();
   });
   window.addEventListener("pagehide", () => {
     cached = null;
@@ -93,12 +120,21 @@ export async function getLocalDb(): Promise<LocalClient | null> {
   if (typeof window === "undefined" || typeof indexedDB === "undefined")
     return null;
   if (liveSuspended) return null;
+  const qc = getQueryClient();
+  // Hydration normally supplies a user or a confirmed guest. Never open a guest pool while identity is pending.
+  if (
+    checking ||
+    qc.getQueryData(queryKeys.auth()) === undefined ||
+    qc.getQueryData(queryKeys.sessionExpired()) === true
+  ) {
+    if (!(await checkOwner()) || liveSuspended) return null;
+  }
   const path = singleDbPath();
   if (cached && owner !== path)
     await releaseLocalDbForReload().finally(resumeLocalDb);
   if (cached) return cached;
   owner = path;
-  const promise = openClient();
+  const promise = openClient(path);
   cached = promise;
   try {
     const client = await promise;
@@ -522,8 +558,7 @@ async function migrateLegacySqliteFile(
   logChatDebug("db.migrate.sahpool.done", { bytes: file.size });
 }
 
-async function openClient(): Promise<LocalClient> {
-  const dbPath = await singleDbPath();
+async function openClient(dbPath: string): Promise<LocalClient> {
   logChatDebug("db.open.start");
   // Take the Web Lock BEFORE any pool access: a second tab's failed install can
   // tear a pool header, after which the FIRST tab opens empty and looks wiped.

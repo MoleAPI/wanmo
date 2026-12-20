@@ -47,11 +47,11 @@ export default async function PricingPage(props: {
 
   const queryClient = getQueryClient();
   const [[plans, topUpInfo], browse] = await Promise.all([
-    getPlansData().catch(() => [[], null] as const),
+    getPlansData(),
     getCatalog(true).catch(() => null),
   ]);
   queryClient.setQueryData(queryKeys.subscriptionPlans(), plans);
-  queryClient.setQueryData(queryKeys.topUpInfo(), topUpInfo);
+  if (topUpInfo) queryClient.setQueryData(queryKeys.topUpInfo(), topUpInfo);
   if (browse) {
     queryClient.setQueryData(queryKeys.pricingBrowse(), browse);
     queryClient.setQueryData(queryKeys.pricingCounts(), browse.counts);

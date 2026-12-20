@@ -3,6 +3,7 @@ import {
   keepLogoutCookie,
   refreshName,
   handleAuthResponse,
+  secureAuthCookies,
   setSessionCookies,
 } from "@/lib/api/auth";
 import {
@@ -16,6 +17,12 @@ import {
 } from "@/lib/api/typebox/auth";
 import { twoFALoginBody, verificationQuery } from "@/lib/api/typebox/common";
 import {
+  cookieValue,
+  readAttributionCookie,
+  toAttributionPayload,
+} from "@/lib/attribution";
+import {
+  AFF_CODE_KEY,
   AUTH_REDIRECT_COOKIE,
   AUTH_REDIRECT_QUERY,
   LOCALES,
@@ -69,8 +76,25 @@ export const authRoute = new Elysia({ prefix: "/account" })
 
   .post(
     "/login/email-link",
-    async ({ body, cookie, upstream }) => {
-      const { turnstile, ...request } = body;
+    async ({ body, cookie, upstream, request }) => {
+      const { turnstile, ...fields } = body;
+      // Read the original spelling, including leading zeroes.
+      const raw = cookieValue(
+        request.headers.get("cookie") ?? "",
+        AFF_CODE_KEY,
+      );
+      let aff: string | undefined;
+      if (raw && raw.length <= 384) {
+        try {
+          const value = decodeURIComponent(raw);
+          if (value.length <= 128) aff = value;
+        } catch {
+          /* Ignore malformed referral cookies. */
+        }
+      }
+      const attribution = readAttributionCookie(
+        request.headers.get("cookie") ?? "",
+      );
       const query = turnstile ? "?" + new URLSearchParams({ turnstile }) : "";
       const response = await customFetch<{
         data: {
@@ -81,7 +105,11 @@ export const authRoute = new Elysia({ prefix: "/account" })
       }>("/api/user/login/email-link" + query, {
         method: "POST",
         headers: { ...upstream.headers, "Content-Type": "application/json" },
-        body: JSON.stringify(request),
+        body: JSON.stringify({
+          ...fields,
+          aff_code: aff,
+          attribution: toAttributionPayload(attribution),
+        }),
       });
       const token = response.data?.data?.flow_token;
       if (!response.data?.success || typeof token !== "string" || !token)
@@ -93,7 +121,6 @@ export const authRoute = new Elysia({ prefix: "/account" })
       body: t.Object({
         email: t.String({ format: "email", maxLength: 254 }),
         locale: t.String({ maxLength: 16 }),
-        aff_code: t.Optional(t.String({ maxLength: 128 })),
         ...termsShownFields,
         turnstile: t.Optional(t.String()),
       }),
@@ -292,6 +319,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
           path: "/api/auth/account/oauth",
           maxAge: 15 * 60,
           httpOnly: true,
+          secure: secureAuthCookies,
           sameSite: "lax",
         });
       return body;
@@ -360,6 +388,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
           }),
           path: "/",
           maxAge: 5 * 60,
+          secure: secureAuthCookies,
           sameSite: "lax",
         });
         return to("/login");

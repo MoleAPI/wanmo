@@ -20,8 +20,11 @@ function render(
   const client = new QueryClient();
   client.setQueryData(queryKeys.topUpInfo(), info);
   let methods: string[] = [];
+  let charge = 0;
   function Probe() {
-    methods = useBillingActions().availableMethods;
+    const billing = useBillingActions();
+    methods = billing.availableMethods;
+    charge = billing.creemChargedAmount(100);
     return <PaymentMethodToggle {...props} />;
   }
   const html = renderToStaticMarkup(
@@ -34,10 +37,17 @@ function render(
     </Provider>,
   );
   client.clear();
-  return { methods, html };
+  return { methods, html, charge };
 }
 
 describe("shared payment capabilities", () => {
+  it("rounds up fractional cents without adding a cent to exact fees", () => {
+    expect(render({ creem_fee_percent: 0.1 }).charge).toBe(110);
+    expect(render({ creem_fee_percent: 0.10001 }).charge).toBe(110.01);
+    expect(
+      render({ creem_fee_percent: 0.1, creem_fee_threshold: 50 }).charge,
+    ).toBe(100);
+  });
   it("offers card first and crypto only when configured, with disabled partner buttons", () => {
     const { methods, html } = render({
       enable_stripe_topup: true,
@@ -56,6 +66,17 @@ describe("shared payment capabilities", () => {
     expect(methods).toEqual([]);
     expect(html.match(/disabled=""/g)).toHaveLength(4);
     expect(html).not.toContain('aria-pressed="true"');
+  });
+  it("ignores malformed card products and preserves usable ones", () => {
+    const methods = (products: unknown) =>
+      render({
+        enable_creem_topup: true,
+        creem_products: JSON.stringify(products),
+      }).methods;
+    expect(methods([null, {}, { productId: "", price: 5 }])).toEqual([]);
+    expect(methods([null, { productId: "sample", price: 5 }])).toEqual([
+      "card",
+    ]);
   });
   it("accepts configured partner rails only in supported locales", () => {
     const info = {
