@@ -27,16 +27,19 @@ import {
 import { AuthTurnstile } from "./auth-turnstile";
 import { TwoFAForm } from "./twofa-form";
 import { TermsNotice, useTermsShown } from "./terms-notice";
+import type { EarlyEmail } from "../sidebar/chat/early-send";
 
 const CHAT_FLOW = "chat-email-flow";
 const api = rpc.api.auth.account.login["email-link"];
 export function EmailLinkForm({
   initialEmail = "",
+  earlyEmail,
   landing = false,
   onPassword,
   onChatVerified,
 }: {
   initialEmail?: string;
+  earlyEmail?: EarlyEmail;
   landing?: boolean;
   onPassword?: () => void;
   onChatVerified?: (userId?: number) => Promise<boolean>;
@@ -49,14 +52,22 @@ export function EmailLinkForm({
   const captureEmail = useCallback((input: HTMLInputElement | null) => {
     if (input?.value) setEmail(input.value);
   }, []);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(!!earlyEmail?.sentAt);
   const [chatVerified, setChatVerified] = useState(false);
   // Returning from the inbox must not apply a pending update mid-verification.
   useMarkDirtyForm(email.length > 0 || sent);
-  const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(() =>
+    earlyEmail?.sentAt
+      ? Math.max(
+          0,
+          RESEND_COOLDOWN_SECONDS -
+            Math.floor((Date.now() - earlyEmail.sentAt) / 1000),
+        )
+      : 0,
+  );
   const [verifyLimited, setVerifyLimited] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(earlyEmail?.error ?? "");
   const [challenge, setChallenge] = useState<{
     flow_token: string;
     methods?: VerificationMethod[];
@@ -87,6 +98,23 @@ export function EmailLinkForm({
   // Only the requesting tab holds this id in memory. A link in a new tab
   // completes the same browser-bound flow without inheriting permission to send.
   const chatFlow = useRef<string | null>(null);
+  function requested() {
+    try {
+      if (onChatVerified) {
+        chatFlow.current = crypto.randomUUID();
+        localStorage.setItem(CHAT_FLOW, chatFlow.current);
+      } else localStorage.removeItem(CHAT_FLOW);
+    } catch {
+      /* Code verification in this tab still works. */
+    }
+    trackEvent("email_link_requested", {});
+  }
+  const resumeRequest = useEffectEvent(requested);
+  const showPassword = useEffectEvent(() => onPassword?.());
+  useEffect(() => {
+    if (earlyEmail?.password) showPassword();
+    if (earlyEmail?.sentAt && !chatFlow.current) resumeRequest();
+  }, [earlyEmail]);
   useEffect(() => {
     if (!onChatVerified) return;
     const verified = (event: StorageEvent) => {
@@ -138,18 +166,10 @@ export function EmailLinkForm({
         });
         if (!result.data?.success) throw result;
         setVerifyLimited(false);
-        try {
-          if (onChatVerified) {
-            chatFlow.current = crypto.randomUUID();
-            localStorage.setItem(CHAT_FLOW, chatFlow.current);
-          } else localStorage.removeItem(CHAT_FLOW);
-        } catch {
-          /* Code verification in this tab still works. */
-        }
+        requested();
         setSent(true);
         if (codeInput.current) codeInput.current.value = "";
         setSeconds(RESEND_COOLDOWN_SECONDS);
-        trackEvent("email_link_requested", {});
       } else {
         const result = await api.verify.post(proof);
         if (!result.data?.success) throw result;
@@ -289,6 +309,9 @@ export function EmailLinkForm({
             </p>
             <Input
               ref={codeInput}
+              defaultValue={
+                email === initialEmail ? earlyEmail?.code : undefined
+              }
               key="code"
               name="code"
               spellCheck={false}
