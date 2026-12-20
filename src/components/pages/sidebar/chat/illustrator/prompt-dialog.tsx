@@ -1,5 +1,6 @@
 "use client";
 
+import { resolveIllustratorSettings } from "./settings";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -68,7 +69,7 @@ function ImagePromptEditor(props: { request: ImagePromptRequest }) {
     if (request.mode !== "media" || !prompt.trim()) return;
     setBusy(true);
     try {
-      const { requestImggen, resolveIllustratorSettings, resolveRefUrls } =
+      const { requestImggen, resolveRefUrls } =
         await import("@/components/pages/sidebar/chat/illustrator/run");
       const settings = convId ? await resolveIllustratorSettings(convId) : null;
       const refUrls = settings?.refMediaIds.length
