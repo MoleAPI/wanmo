@@ -601,10 +601,15 @@ const ThreadSuggestionItem: FC = () => {
 // The draft lives on the conversation row, so a reload, a crash or a closed
 // tab hands it back. The stored copy is restored only into an empty composer
 // and only once per conversation, so clearing the input by hand stays cleared.
-function useComposerDraft(convId: string | null, userId: number | undefined) {
+function useComposerDraft(
+  convId: string | null,
+  userId: number | undefined,
+  loading: boolean,
+) {
   const aui = useAui();
   const text = useAuiState((s) => s.composer.text);
-  useMarkDirtyForm(!!text);
+  const [early, setEarly] = useState("");
+  useMarkDirtyForm(!!text || !!early);
   const settingsQuery = useChatSettingsQuery(convId ?? undefined);
   const loaded = settingsQuery.data !== undefined;
   const stored = settingsQuery.data?.draft ?? null;
@@ -614,15 +619,19 @@ function useComposerDraft(convId: string | null, userId: number | undefined) {
   const restoredFor = useRef<string | null>(null);
   const lastSaved = useRef<string | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
-  const early = useRef("");
   useLayoutEffect(() => {
     // Capture typing from the server-rendered field before React controls it.
-    early.current = input.current?.value ?? "";
+    if (input.current?.value) setEarly(input.current.value);
   }, []);
   useEffect(() => {
-    if (userId === undefined || (convId && !loaded && !settingsQuery.isError))
+    if (
+      loading ||
+      userId === undefined ||
+      (convId && !loaded && !settingsQuery.isError)
+    )
       return;
-    if (!convId || restoredFor.current !== convId) {
+    if (convId && restoredFor.current === convId) return;
+    const restore = () => {
       restoredFor.current = convId;
       lastSaved.current = stored;
       let draft = stored;
@@ -632,12 +641,29 @@ function useComposerDraft(convId: string | null, userId: number | undefined) {
         /* Tab storage is optional. */
       }
       const composer = aui.composer();
-      const value = early.current || draft;
-      early.current = "";
+      const value = early || draft;
       if (value && !composer.getState().text) composer.setText(value);
-    }
+      if (early) setEarly("");
+    };
+    if (convId) return restore();
+    // The new thread claims its composer in effects, before the next frame.
+    const frame = requestAnimationFrame(restore);
+    return () => cancelAnimationFrame(frame);
+  }, [
+    aui,
+    convId,
+    loaded,
+    stored,
+    userId,
+    settingsQuery.isError,
+    loading,
+    early,
+  ]);
+  useEffect(() => {
+    if (userId === undefined || (convId && !loaded)) return;
     const snapshot = () => {
       try {
+        if (loading && !input.current?.value) return;
         saveReloadDraft(
           sessionStorage,
           userId,
@@ -650,7 +676,7 @@ function useComposerDraft(convId: string | null, userId: number | undefined) {
     };
     window.addEventListener("pagehide", snapshot);
     return () => window.removeEventListener("pagehide", snapshot);
-  }, [aui, convId, loaded, stored, userId, settingsQuery.isError]);
+  }, [aui, convId, loaded, userId, loading]);
   useEffect(() => {
     if (
       !incoming ||
@@ -706,7 +732,7 @@ function useComposerDraft(convId: string | null, userId: number | undefined) {
     }, 300);
     return () => clearTimeout(timer);
   }, [convId, text]);
-  return input;
+  return { input, early, setEarly };
 }
 
 const Composer: FC = () => {
@@ -721,13 +747,15 @@ const Composer: FC = () => {
   const threadLoading = useAuiState((state) => state.thread.isLoading);
   const catalog = usePricingCatalogQuery();
   const params = useParams<{ convId?: string }>();
-  const input = useComposerDraft(
+  const loading = !hydrated || threadLoading;
+  const { input, early, setEarly } = useComposerDraft(
     convId ?? null,
     auth.isPending ||
       auth.isError ||
       (params.convId && params.convId !== convId)
       ? undefined
       : (auth.data?.id ?? 0),
+    loading,
   );
   useEffect(() => {
     if (
@@ -772,9 +800,10 @@ const Composer: FC = () => {
     preventDefault(): void;
     stopPropagation(): void;
   }) => {
-    if (auth.data) return;
+    if (!loading && auth.data) return;
     event.preventDefault();
     event.stopPropagation();
+    if (loading) return;
     const text = aui.composer().getState().text;
     if (!text.trim()) return;
     requireLogin({
@@ -814,9 +843,18 @@ const Composer: FC = () => {
           <ComposerAttachments />
           <ComposerPrimitive.Input
             ref={input}
-            name={hydrated ? "input" : undefined}
-            disabled={!hydrated && !!params.convId}
-            aria-busy={!hydrated}
+            name={loading ? undefined : "input"}
+            disabled={loading && !!params.convId}
+            aria-busy={loading}
+            {...(loading && !convId
+              ? {
+                  value: early,
+                  onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+                    event.preventDefault();
+                    setEarly(event.target.value);
+                  },
+                }
+              : {})}
             placeholder={t(
               agent.on
                 ? "CHAT.AGENT.INPUT_PLACEHOLDER"
@@ -833,7 +871,7 @@ const Composer: FC = () => {
             maxRows={8}
             autoFocus
             aria-label={t("CHAT.MESSAGE_INPUT")}
-            submitMode={isMobile ? "none" : "enter"}
+            submitMode={isMobile || loading ? "none" : "enter"}
           />
           <ComposerAction />
         </div>
