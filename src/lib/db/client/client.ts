@@ -94,8 +94,14 @@ export async function resumeGuestChat(
   await releaseLocalDbForReload();
   try {
     if (!guest()) return false;
+    // The public model list was already rendered for this guest. Discard
+    // account-specific queries (including prices and permissions) as before.
+    const catalog = qc
+      .getQueryCache()
+      .find({ queryKey: queryKeys.pricingCatalog(), exact: true });
     qc.removeQueries({
-      predicate: ({ queryKey }) => queryKey[0] !== queryKeys.auth()[0],
+      predicate: (query) =>
+        query !== catalog && query.queryKey[0] !== queryKeys.auth()[0],
     });
     owner = "";
     qc.setQueryData(queryKeys.sessionExpired(), false);
