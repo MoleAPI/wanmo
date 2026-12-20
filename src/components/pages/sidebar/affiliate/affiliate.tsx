@@ -88,7 +88,10 @@ export function Invitation({ compact = false }: { compact?: boolean }) {
       </div>
 
       {compact && (
-        <Link href="/affiliate" className="text-sm underline">
+        <Link
+          href="/affiliate"
+          className="inline-flex min-h-11 items-center text-sm underline"
+        >
           {t("AFFILIATE.TAB_INVITEES")} · {t("AFFILIATE.TRANSFER.SECTION")}
         </Link>
       )}

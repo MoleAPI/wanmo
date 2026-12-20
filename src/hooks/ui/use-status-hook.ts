@@ -69,6 +69,7 @@ export function useStatusFilter() {
   const data = q.data;
   const pricing = usePricingVendorsQuery();
 
+  const [day, setDay] = useState("");
   const [search, setSearch] = useState("");
   const deferredSearch = useDeferredValue(search);
 
@@ -79,7 +80,15 @@ export function useStatusFilter() {
   const toggleVendorCollapsed = useSetAtom(toggleVendorCollapsedAtom);
   const collapsedSet = new Set(collapsedVendors);
 
+  const bars = data?.bars ?? {};
+  // Compact series share the same start and interval, but can end early.
+  const timeline = Object.values(bars).reduce(
+    (longest, series) => (series.length > longest.length ? series : longest),
+    [] as (typeof bars)[string],
+  );
+  const selectedDay = timeline.some((point) => point.day === day) ? day : "";
   const hasActiveFilters =
+    !!selectedDay ||
     search.trim().length > 0 ||
     statusFilter !== "all" ||
     selectedVendors.length > 0 ||
@@ -87,6 +96,7 @@ export function useStatusFilter() {
     bucket !== "1m";
 
   const resetFilters = () => {
+    setDay("");
     setSearch("");
     setStatusFilter("all");
     setSelectedVendors([]);
@@ -95,7 +105,6 @@ export function useStatusFilter() {
   };
 
   const components: StatusComponent[] = data?.components ?? [];
-  const bars = data?.bars ?? {};
   const modelVendors = pricing.data?.model_vendors ?? [];
 
   const vendorByModel = new Map<string, string>();
@@ -181,6 +190,9 @@ export function useStatusFilter() {
   return {
     bucket,
     setBucket,
+    timeline,
+    selectedDay,
+    setDay,
     search,
     setSearch,
     statusFilter,

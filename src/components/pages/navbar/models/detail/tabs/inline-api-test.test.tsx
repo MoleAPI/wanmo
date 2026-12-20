@@ -141,11 +141,23 @@ test("explicit click, auth/offline gates, protocol switch, cancel/timeout races 
       await act(async()=>root6.render(React.createElement(InlineApiTest,{model,tab:'curl',apiKey:key})));
       const before=calls.length; await click('RUN'); assert.equal(calls.length,before); assert(document.body.textContent.includes('INVALID'));
     } finally { Object.assign(env,{apiUrl:originalApiUrl}); await act(async()=>root6.unmount()); }
-    mock.module('@/components/ui/status/status-i18n',()=>({useStatusBlocksLabels:()=>({ariaStatusTracker:'Uptime',pickTime:'Select time',ariaDayStatus:n=>'Day '+n,formatDateTime:d=>d.toISOString()})}));
+    mock.module('@/components/ui/status/status-i18n',()=>({useStatusBlocksLabels:()=>({requestStatus:{success:'OK',empty:'No data'},ariaStatusTracker:'Uptime',pickTime:'Select time',ariaDayStatus:n=>'Day '+n,formatDateTime:d=>d.toISOString()})}));
     mock.module('@/hooks/ui/use-media-query',()=>({useMediaQuery:()=>false}));
-    const {StatusBar,StatusBarSkeleton}=await import('./src/components/ui/status/status-bar');
+    const {StatusBar,StatusBarSkeleton,StatusTimePicker}=await import('./src/components/ui/status/status-bar');
     const html=renderToStaticMarkup(React.createElement(StatusBar,{data:[{day:'2026-01-01',bar:[{status:'success',height:100}],card:[],events:[]}],ariaLabel:()=> 'Localized timestamp'}));
     const skeleton=renderToStaticMarkup(React.createElement(StatusBarSkeleton));
+    const points=['2026-01-01','2026-01-02'].map(day=>({day,bar:[],events:[],card:[{status:'success',value:day+' result'}]}));
+    const selectedDay=points[1].day;
+    const shared=renderToStaticMarkup(React.createElement(React.Fragment,null,
+      React.createElement(StatusTimePicker,{data:points,value:selectedDay,onChange:()=>{}}),
+      React.createElement(StatusBar,{data:points,selectedDay}),
+      React.createElement(StatusBar,{data:points.slice(0,1),selectedDay})));
+    assert.equal(shared.match(/<select /g)?.length,1);
+    assert.equal(shared.match(/aria-current="time"/g)?.length,1);
+    assert(shared.includes('2026-01-02 result') && !shared.includes('2026-01-01 result'));
+    assert(shared.includes('No data'));
+    const standalone=renderToStaticMarkup(React.createElement(StatusBar,{data:points}));
+    assert(standalone.includes('aria-label="Select time"'));
     assert(html.includes('h-6')); assert(skeleton.includes('h-6')); assert(skeleton.includes('rounded-none'));
     assert(!html.includes('rounded-full')); assert(!html.includes('rounded-t-full')); assert(!html.includes('rounded-b-full'));
     assert(html.includes('gap-[2px] sm:gap-[3px]')); assert(html.includes('aria-label="Localized timestamp"'));

@@ -203,14 +203,14 @@ describe("submenu trigger: hover and open feedback", () => {
     source.indexOf("export function Navbar("),
   );
 
-  test("blue text and an ice surface on hover and while open", () => {
+  test("contrasting text and an ice surface on hover and while open", () => {
     for (const token of [
-      "hover:text-primary",
+      "hover:text-accent-foreground",
       "hover:bg-accent",
       "data-open:bg-accent",
-      "data-open:text-primary",
+      "data-open:text-accent-foreground",
       "data-popup-open:bg-accent",
-      "data-popup-open:text-primary",
+      "data-popup-open:text-accent-foreground",
     ])
       expect(trigger).toContain(token);
     // The old trigger cancelled every surface.

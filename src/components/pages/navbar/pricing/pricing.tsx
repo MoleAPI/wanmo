@@ -196,6 +196,7 @@ export function Pricing() {
                 type="button"
                 role="radio"
                 aria-checked={billingInterval === value}
+                disabled={!hydrated}
                 onClick={() => setBillingInterval(value)}
                 className={cn(
                   "h-9 cursor-pointer rounded-md px-3 transition-colors",
@@ -220,7 +221,7 @@ export function Pricing() {
             key={entry.plan.plan.id}
             {...cardProps(entry)}
             onSubscribe={handleSubscribe(entry)}
-            disabled={billing.isSubMutating}
+            disabled={!hydrated || billing.isSubMutating}
           />
         ))}
       </div>
@@ -259,7 +260,8 @@ export function Pricing() {
     !!topUpInfo &&
     "guest_topup" in topUpInfo &&
     topUpInfo.guest_topup === true;
-  const canPay = billing.availableMethods.length > 0;
+  const ready = hydrated && !billing.topUpPending;
+  const canPay = ready && billing.availableMethods.length > 0;
   const topUpBlock = (
     <section
       id="payg"
@@ -269,7 +271,14 @@ export function Pricing() {
       <h2 className="text-foreground text-center text-2xl font-semibold">
         {t("PRICING.TRACKS.PAYG_TITLE")}
       </h2>
-      {canPay ? (
+      {!ready ? (
+        <p
+          role="status"
+          className="text-muted-foreground grid min-h-72 place-items-center text-sm sm:min-h-56"
+        >
+          {t("STUDIO.COMMON.PRICE_LOADING")}
+        </p>
+      ) : canPay ? (
         <>
           <div data-tour="pricing-payment-methods">
             <PaymentMethodToggle />
@@ -282,13 +291,13 @@ export function Pricing() {
             onPay={(pay) => authed(pay)()}
           />
         </>
+      ) : !topUpInfo ? (
+        <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>
       ) : (
-        billing.topUpInfo && (
-          <div className="space-y-3 text-center">
-            <p>{t("AUTH.WAITLIST.PAYMENTS")}</p>
-            <Waitlist source="pricing" />
-          </div>
-        )
+        <div className="space-y-3 text-center">
+          <p>{t("AUTH.WAITLIST.PAYMENTS")}</p>
+          <Waitlist source="pricing" />
+        </div>
       )}
     </section>
   );

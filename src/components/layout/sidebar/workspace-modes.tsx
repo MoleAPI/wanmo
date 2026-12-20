@@ -39,7 +39,7 @@ export function WorkspaceModes() {
       <nav
         data-tour="workspace-modes"
         aria-label={t("STUDIO.CREATE.H1")}
-        className="relative isolate grid w-full max-w-80 grid-cols-4 rounded-md border p-0.5"
+        className="@container relative isolate grid w-full max-w-80 grid-cols-4 rounded-md border p-0.5"
       >
         <span
           aria-hidden
@@ -58,7 +58,7 @@ export function WorkspaceModes() {
                 : { pathname: "/create", query: { tab: mode } }
             }
             aria-current={i === index ? "page" : undefined}
-            className={`flex min-h-8 min-w-0 items-center justify-center gap-1 rounded-sm px-1 text-xs font-medium whitespace-nowrap focus-visible:outline-2 sm:text-sm ${i === index ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+            className={`flex min-h-8 min-w-0 items-center justify-center gap-1 rounded-sm px-0.5 text-xs font-medium whitespace-nowrap focus-visible:outline-2 @[15rem]:text-sm ${i === index ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
             onClick={(event) => {
               if (
                 event.button !== 0 ||
@@ -95,17 +95,19 @@ export function WorkspaceModes() {
                     ? "file-text"
                     : mode
               }
-              className="hidden size-4 shrink-0 sm:block"
+              className="hidden size-4 shrink-0 @[15rem]:block"
             />
-            {t(
-              mode === "chat"
-                ? "NAV.CHAT"
-                : mode === "image"
-                  ? "STUDIO.COMMON.TAB_IMAGE"
-                  : mode === "video"
-                    ? "STUDIO.COMMON.TAB_VIDEO"
-                    : "MODELS.MODALITY.TEXT",
-            )}
+            <span className="truncate">
+              {t(
+                mode === "chat"
+                  ? "NAV.CHAT"
+                  : mode === "image"
+                    ? "STUDIO.COMMON.TAB_IMAGE"
+                    : mode === "video"
+                      ? "STUDIO.COMMON.TAB_VIDEO"
+                      : "MODELS.MODALITY.TEXT",
+              )}
+            </span>
           </Link>
         ))}
       </nav>
