@@ -29,8 +29,39 @@ test("invoice choices render both the fee and verified-business waiver honestly"
   expect(invoice(true, 999)).toContain("含 5% 开票服务费");
 });
 
+function renderPicker(billing: Partial<ReturnType<typeof useBillingActions>>) {
+  const client = new QueryClient();
+  const html = renderToStaticMarkup(
+    <QueryClientProvider client={client}>
+      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+        <TopUpAmountPicker
+          billing={billing as ReturnType<typeof useBillingActions>}
+        />
+      </NextIntlClientProvider>
+    </QueryClientProvider>,
+  );
+  client.clear();
+  return html;
+}
+
+for (const paymentMethod of ["paypal", "digistore"] as const) {
+  test(`${paymentMethod} requires a purchasable fixed amount`, () => {
+    const render = (amounts: number[]) =>
+      renderPicker({
+        paymentMethod,
+        enablePayPal: true,
+        enableDigistore: true,
+        payPalAmounts: amounts,
+        digistoreAmounts: amounts,
+      });
+    expect(render([])).toContain('disabled=""');
+    expect(render([0, 10001])).toContain('disabled=""');
+    expect(render([5])).not.toContain('disabled=""');
+  });
+}
+
 test("an unconfigured partner still has bonus and invoice previews with payment disabled", () => {
-  const billing = {
+  const html = renderPicker({
     paymentMethod: "alipay",
     alipayMin: 5,
     enableAlipay: false,
@@ -38,15 +69,7 @@ test("an unconfigured partner still has bonus and invoice previews with payment 
     partnerInvoiceFeePercent: 0.05,
     partnerInvoiceWaiveMinUsd: 1000,
     topUpInfo: { amount_options: [5, 1000, 10000, 10001], creemProducts: [] },
-  } as ReturnType<typeof useBillingActions>;
-  const client = new QueryClient();
-  const html = renderToStaticMarkup(
-    <QueryClientProvider client={client}>
-      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
-        <TopUpAmountPicker billing={billing} />
-      </NextIntlClientProvider>
-    </QueryClientProvider>,
-  );
+  } as ReturnType<typeof useBillingActions>);
   expect(html).toContain("+3%");
   expect(html).toContain("+5%");
   expect(html).toContain("下单后无法补开");
@@ -55,5 +78,4 @@ test("an unconfigured partner still has bonus and invoice previews with payment 
   expect(html).not.toContain("$10,001");
   expect(html).toContain('max="10000"');
   expect(html).toContain('step="1"');
-  client.clear();
 });
