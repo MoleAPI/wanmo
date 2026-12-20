@@ -38,7 +38,7 @@ export function Starter({
     },
   });
   return (
-    <section className="bg-card mb-6 grid min-w-0 gap-3 border p-4">
+    <section className="bg-card grid min-w-0 grid-cols-1 gap-3 border p-4">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-medium">{t("STARTER.TITLE")}</h2>
         <Button

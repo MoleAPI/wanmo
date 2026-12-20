@@ -3725,7 +3725,7 @@
     "PAID": "支付成功，请查看到账余额。",
     "CANCELLED": "已取消支付。",
     "FAILED": "支付失败。",
-    "FIRST": "去发第一条请求"
+    "FIRST": "开始第一次对话或接入工具"
   },
   "DASHBOARD": {
     "GREETING": {

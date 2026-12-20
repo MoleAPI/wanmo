@@ -4,7 +4,9 @@ import { RequestError } from "@/components/elements/content/request-error";
 import { Button } from "@/components/ui/button";
 import { env } from "@/lib/config/env";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRef, useState } from "react";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { starterModels, testStarterModels } from "./starter-models";
@@ -23,6 +25,7 @@ export function KeySetup({
   showTest?: boolean;
 }) {
   const t = useTranslations();
+  const reply = useRef<HTMLDivElement>(null);
   const [tool, setTool] = useState(0);
   const [busy, setBusy] = useState(false);
   const [workingModels, setWorkingModels] = useState<Record<number, string>>(
@@ -33,10 +36,9 @@ export function KeySetup({
     cost?: number;
     balance?: number;
   }>();
-  const [chosen, setChosen] = useState(false);
+  const client = useQueryClient();
   const [result, setResult] = useState<ReturnType<typeof extractErrorDetail>>();
   const auth = useAuthQuery();
-  const steps = sent || (auth.data?.request_count ?? 0) > 0 ? 3 : chosen ? 2 : 1;
   const catalog = usePricingCatalogQuery();
   const [now] = useState(Date.now);
   const candidates = starterModels(catalog.data?.models ?? [], {
@@ -95,7 +97,7 @@ export function KeySetup({
       setWorkingModels((prev) => ({ ...prev, [tool]: outcome.model }));
 
       setSent({ text: outcome.text });
-      const fresh = (await auth.refetch()).data;
+      const fresh = await auth.refetch();
       let cost: number | undefined;
       if (outcome.requestId) {
         for (let i = 0; i < 3 && cost == null; i++) {
@@ -113,25 +115,24 @@ export function KeySetup({
           }
         }
       }
-      setSent({ text: outcome.text, cost, balance: fresh?.quota });
+      setSent({
+        text: outcome.text,
+        cost,
+        balance: fresh.isSuccess ? fresh.data?.quota : undefined,
+      });
+      for (const key of ["usage-logs", "usage-logs-stat", "dashboard-quota"])
+        void client.invalidateQueries({ queryKey: [key] });
     } catch (e) {
       setResult(extractErrorDetail(e));
     } finally {
       setBusy(false);
+      requestAnimationFrame(() =>
+        reply.current?.scrollIntoView({ block: "nearest" }),
+      );
     }
   }
   return (
-    <div className="grid min-w-0 gap-3">
-      {showTest && (
-        <div className="text-muted-foreground flex items-center gap-3 text-xs">
-          <progress
-            className="accent-primary h-1 grow"
-            value={steps}
-            max={3}
-          />
-          {t("CONSOLE.STEPS", { count: steps })}
-        </div>
-      )}
+    <div className="grid min-w-0 grid-cols-1 gap-3">
       <KeySnippet
         apiKey={apiKey}
         code={key}
@@ -151,7 +152,6 @@ export function KeySetup({
             variant={i === tool ? "default" : "outline"}
             onClick={() => {
               setTool(i);
-              setChosen(true);
               setSent(undefined);
               setResult(undefined);
             }}
@@ -167,14 +167,24 @@ export function KeySetup({
           {t("CONSOLE.SETUP")}
         </p>
       )}
-      <KeySnippet
-        apiKey={apiKey}
-        code={configs[tool][2]}
-        language={configs[tool][1]}
-        placeholder={key}
-      />
+      {(!showTest || model) && (
+        <KeySnippet
+          apiKey={apiKey}
+          code={configs[tool][2]}
+          language={configs[tool][1]}
+          placeholder={key}
+        />
+      )}
       {showTest && (
         <>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            {candidates.some((item) => !item.is_free) && (
+              <span>{t("MODEL_API_TEST.PAID")}</span>
+            )}
+            <Link className="text-primary underline" href="/models">
+              {t("ENTERPRISE.GLANCE.CTA")}
+            </Link>
+          </div>
           <Button
             className="h-auto min-h-10 min-w-0 break-all whitespace-normal"
             disabled={!model || busy}
@@ -182,26 +192,51 @@ export function KeySetup({
           >
             3 · {t("STARTER.TEST")} {busy ? "…" : model?.model_name}
           </Button>
-          {!model && !catalog.isLoading && <p>{t("STARTER.ROUTE")}</p>}
-          {sent && (
-            <div role="status" className="grid gap-2 text-sm break-words">
-              <p className="whitespace-pre-wrap">{sent.text}</p>
-              <div className="text-muted-foreground flex flex-wrap gap-3 text-xs">
-                {sent.cost != null && (
-                  <span>
-                    {t("CONSOLE.COST")} {renderQuota(sent.cost, 6)}
-                  </span>
-                )}
-                {sent.balance != null && (
-                  <span>
-                    {t("BILLING.CURRENT_BALANCE")}{" "}
-                    {renderQuota(sent.balance, 6)}
-                  </span>
-                )}
-              </div>
+          {!model && !catalog.isLoading && (
+            <div role="status">
+              {t("STARTER.ROUTE")}
+              <Button
+                variant="link"
+                disabled={catalog.isFetching}
+                onClick={() => catalog.refetch()}
+              >
+                {t("MAIN.ACTIONS.TRY_AGAIN")}
+              </Button>
             </div>
           )}
-          {result && <RequestError {...result} />}
+          {(sent || result) && (
+            <div ref={reply} className="scroll-my-4">
+              {sent && (
+                <div
+                  role="status"
+                  className="bg-muted grid gap-2 p-3 text-sm break-words"
+                >
+                  <p className="font-medium">
+                    {t("LOGS.TASK.STATUS_VALUES.SUCCESS")} ·{" "}
+                    {workingModels[tool]}
+                  </p>
+                  <p className="whitespace-pre-wrap">{sent.text}</p>
+                  <div className="text-muted-foreground flex flex-wrap gap-3 text-xs">
+                    <Link href="/logs" className="text-primary underline">
+                      {t("SIDEBAR.LOGS")}
+                    </Link>
+                    {sent.cost != null && (
+                      <span>
+                        {t("CONSOLE.COST")} {renderQuota(sent.cost, 6)}
+                      </span>
+                    )}
+                    {sent.balance != null && (
+                      <span>
+                        {t("BILLING.CURRENT_BALANCE")}{" "}
+                        {renderQuota(sent.balance, 6)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+              {result && <RequestError {...result} />}
+            </div>
+          )}
         </>
       )}
     </div>

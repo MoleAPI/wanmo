@@ -3725,7 +3725,7 @@
     "PAID": "Payment received. Check your balance.",
     "CANCELLED": "Payment cancelled.",
     "FAILED": "Payment failed.",
-    "FIRST": "Send your first request"
+    "FIRST": "Start a chat or connect a tool"
   },
   "DASHBOARD": {
     "GREETING": {
