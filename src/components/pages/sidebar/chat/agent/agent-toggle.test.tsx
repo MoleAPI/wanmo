@@ -74,6 +74,7 @@ test("composer bounds and sidebar action order stay consistent", () => {
     "utf8",
   );
   expect(thread).toContain("minRows={2}");
+  expect(thread).toMatch(/<ComposerPrimitive\.Input\s+disabled=\{!hydrated\}/);
   expect(thread).toContain("maxRows={8}");
   expect(thread.indexOf("<AgentToolsUnsupportedBanner")).toBeLessThan(
     thread.indexOf("<ComposerPrimitive.AttachmentDropzone"),

@@ -757,6 +757,8 @@ const Composer: FC = () => {
         >
           <ComposerAttachments />
           <ComposerPrimitive.Input
+            disabled={!hydrated}
+            aria-busy={!hydrated}
             placeholder={t(
               agent.on
                 ? "CHAT.AGENT.INPUT_PLACEHOLDER"
