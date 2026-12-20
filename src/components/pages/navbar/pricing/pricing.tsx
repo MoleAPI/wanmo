@@ -31,7 +31,9 @@ import {
 } from "@/lib/api/subscription";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { GuestReturn } from "./guest-return";
+import { useCallback, useMemo, useState } from "react";
 import type { SubscriptionPlanDTO } from "@/openapi";
 import { useLocale, useTranslations } from "next-intl";
 import { BillingFlow } from "./billing-flow";
@@ -228,6 +230,35 @@ export function Pricing() {
     </section>
   );
 
+  const params = useSearchParams();
+  const checkout = params.get("guest") ?? params.get("cancel_guest");
+  const [draft, setDraft] = useState<{ email: string; amount: number }>();
+  const { setPaymentMethod, topUpInfo } = billing;
+  const restore = useCallback(
+    (draft: { email: string; amount: number }) => {
+      setPaymentMethod("card");
+      setDraft(draft);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("cancel_guest");
+      window.history.replaceState(null, "", url);
+    },
+    [setPaymentMethod],
+  );
+  if (checkout && !authQuery.data && !draft)
+    return (
+      <GuestReturn
+        key={checkout}
+        checkout={checkout}
+        cancel={!params.has("guest")}
+        onCancel={restore}
+      />
+    );
+  const guest =
+    hydrated &&
+    !isLoggedIn &&
+    !!topUpInfo &&
+    "guest_topup" in topUpInfo &&
+    topUpInfo.guest_topup === true;
   const canPay = billing.availableMethods.length > 0;
   const topUpBlock = (
     <section
@@ -243,7 +274,13 @@ export function Pricing() {
           <div data-tour="pricing-payment-methods">
             <PaymentMethodToggle />
           </div>
-          <TopUpAmountPicker billing={billing} onPay={(pay) => authed(pay)()} />
+          <TopUpAmountPicker
+            key={guest && draft ? "restored" : "default"}
+            guest={guest}
+            restored={guest ? draft : undefined}
+            billing={billing}
+            onPay={(pay) => authed(pay)()}
+          />
         </>
       ) : (
         billing.topUpInfo && (
@@ -279,7 +316,7 @@ export function Pricing() {
           </p>
         </header>
 
-        {canPay && <FirstUseGuide surfaceId="pricing" />}
+        {canPay && !guest && <FirstUseGuide surfaceId="pricing" />}
         {topUpBlock}
         {hasPlans && (
           <div className="mb-6 flex justify-center">

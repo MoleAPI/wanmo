@@ -3,6 +3,7 @@ import type {
   AttributionTouchBody,
 } from "@/lib/api/typebox/auth";
 import {
+  AFF_CODE_KEY,
   ATTRIBUTION_COOKIE,
   ATTRIBUTION_MAX_AGE,
 } from "@/lib/config/constants";
@@ -497,4 +498,21 @@ function fitAttributionQuery(
 /** The utm_source analytics reports for this browser: last, else first, else "direct". */
 export function attributionUtmSource(cookie: AttributionCookie | null): string {
   return cookie?.last.utm_source || cookie?.first.utm_source || "direct";
+}
+
+export function signupAttribution(request: Request) {
+  const cookies = request.headers.get("cookie") ?? "";
+  // Read the original spelling, including leading zeroes.
+  const raw = cookieValue(cookies, AFF_CODE_KEY);
+  let aff: string | undefined;
+  if (raw && raw.length <= 384) {
+    try {
+      const value = decodeURIComponent(raw);
+      if (value.length <= 128) aff = value;
+    } catch {
+      /* Ignore malformed referral cookies. */
+    }
+  }
+  const attribution = readAttributionCookie(cookies);
+  return { aff_code: aff, attribution: toAttributionPayload(attribution) };
 }

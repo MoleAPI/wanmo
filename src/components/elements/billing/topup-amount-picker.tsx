@@ -11,6 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { GuestPayment } from "./guest-payment";
 import { PartnerInvoiceOptions } from "./partner-invoice-options";
 
 type Billing = ReturnType<typeof useBillingActions>;
@@ -21,17 +22,23 @@ const usd = (amount: number) =>
 export function TopUpAmountPicker({
   billing,
   compact = false,
+  guest = false,
+  restored,
   onPay = (pay) => pay(),
 }: {
   billing: Billing;
   compact?: boolean;
+  guest?: boolean;
+  restored?: { amount: number; email: string };
   onPay?: (pay: () => void) => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const auth = useAuthQuery();
   const [more, setMore] = useState(false);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(
+    restored?.amount ?? null,
+  );
   const [custom, setCustom] = useState("");
   const [needInvoice, setNeedInvoice] = useState(false);
   const method = billing.paymentMethod;
@@ -63,11 +70,14 @@ export function TopUpAmountPicker({
     (amount) => Number.isFinite(amount) && amount >= min && amount <= 10000,
   );
   if (compact) options.sort((a, b) => a - b);
+  const guestStripe = guest && stripe;
   const customAllowed = partner || stripe || creem || crypto;
   const useCustom = customAllowed && custom.trim() !== "";
   const amount = useCustom
     ? Number(custom)
-    : selected !== null && options.includes(selected)
+    : selected !== null &&
+        (options.includes(selected) ||
+          (guestStripe && selected === restored?.amount))
       ? selected
       : (options[0] ?? min);
   const valid =
@@ -93,6 +103,10 @@ export function TopUpAmountPicker({
       billing.isTopUpMutating
     )
       return;
+    if (guestStripe) {
+      setSelected(amount);
+      return;
+    }
     onPay(() => {
       if (partner && method === "wechat") billing.payLantu(amount, needInvoice);
       else if (partner && method === "alipay")
@@ -134,6 +148,7 @@ export function TopUpAmountPicker({
               role="radio"
               aria-checked={!useCustom && amount === value}
               onClick={() => {
+                if (guestStripe) setMore(false);
                 setSelected(value);
                 setCustom("");
               }}
@@ -198,12 +213,25 @@ export function TopUpAmountPicker({
         </p>
       )}
       <div className="flex flex-wrap items-center gap-3 sm:justify-between">
-        {!limited && customAllowed && (
+        {guestStripe && !more && (
+          <button
+            className="cursor-pointer text-sm underline"
+            type="button"
+            onClick={() => {
+              if (selected !== null) setCustom(String(selected));
+              setMore(true);
+            }}
+          >
+            {t("BILLING.TOPUP.CUSTOM_AMOUNT")}
+          </button>
+        )}
+        {!limited && customAllowed && (!guestStripe || more) && (
           <label className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
             <span>{t("BILLING.TOPUP.CUSTOM_AMOUNT")}</span>
             <span className="border-border flex h-10 items-center rounded-md border px-3 font-mono text-base">
               $
               <input
+                autoFocus={guestStripe}
                 type="number"
                 inputMode={creem ? "decimal" : "numeric"}
                 min={min}
@@ -219,25 +247,33 @@ export function TopUpAmountPicker({
             <span className="text-muted-foreground text-xs">{usd(min)}+</span>
           </label>
         )}
-        <button
-          type="button"
-          disabled={
-            !valid ||
-            !configured ||
-            !!billing.topUpQuote ||
-            billing.isTopUpMutating
-          }
-          onClick={pay}
-          className={cn(
-            "flex h-11 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50",
-            compact
-              ? "bg-primary text-primary-foreground hover:bg-primary/90"
-              : "matrix-cta sm:w-auto",
-          )}
-        >
-          {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
-          {compact && valid ? " " + usd(amount) : ""}
-        </button>
+        {guestStripe && (selected !== null || useCustom) ? (
+          <GuestPayment
+            amount={valid ? amount : 0}
+            focus={!useCustom && !restored}
+            initialEmail={restored?.email}
+          />
+        ) : (
+          <button
+            type="button"
+            disabled={
+              !valid ||
+              !configured ||
+              !!billing.topUpQuote ||
+              billing.isTopUpMutating
+            }
+            onClick={pay}
+            className={cn(
+              "flex h-11 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50",
+              compact
+                ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                : "matrix-cta sm:w-auto",
+            )}
+          >
+            {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
+            {compact && valid ? " " + usd(amount) : ""}
+          </button>
+        )}
       </div>
       {method === "digistore" && (
         <p className="text-muted-foreground text-sm">
