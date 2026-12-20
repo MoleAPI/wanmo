@@ -256,7 +256,7 @@
       "Q3": "How does billing work?",
       "A3": "Choose a plan for refilling credit, or top up credit packs that never expire. Every call bills per token at the model's public price, and failed calls cost $0.",
       "Q4": "What happens when my plan credit runs out?",
-      "A4": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A4": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q5": "How is each model priced?",
       "A5": "Every model has one public price. Behind it, routing spreads calls across several upstreams by priority and health and fails over automatically, so there is no lane to choose. You can optionally cap the discount rate per key in the dashboard.",
       "Q6": "How can I verify that models are never swapped or downgraded?",
@@ -1866,12 +1866,12 @@
       "KEYWORDS": "AI API pricing, AI API plans, Claude Code plan, pay per token, AI model pricing, OpenAI-compatible pricing, multi-model API pricing"
     },
     "TITLE": "Pay as you go, or subscribe",
-    "SUBTITLE": "One balance for every model. Failed calls cost $0.",
+    "SUBTITLE": "Top up for occasional use. Compare subscriptions if you use AI every week.",
     "FAQ": {
       "Q1": "How does {appName} pricing work?",
       "A1": "Pick a plan for refilling monthly credit, or top up credit packs that never expire. Every call bills per token at the model's public price shown on its model page.",
       "Q2": "What happens when my plan credit runs out?",
-      "A2": "Calls continue on your credit balance automatically, so nothing stops mid-session. Keep a small balance or enable low-balance email alerts.",
+      "A2": "With Subscription first, calls may use your balance after plan credit runs out if the plan allows it. Choose Subscription only in Billing to avoid using your balance. Calls may stop when credit runs out.",
       "Q3": "Does unused plan credit roll over?",
       "A3": "No. Plan credit refills on its schedule and unused plan credit lapses at each refill, while credit packs never expire.",
       "Q4": "How is the credit on each plan card calculated?",
@@ -1962,7 +1962,7 @@
       "SUB_RULE": "{period, select, daily {Refills every day} weekly {Refills every week} monthly {Refills every month} other {Refills on a schedule}} · No rollover",
       "SUB_CTA": "Compare plans",
       "PAYG_PREVIEW_CTA": "See top-up tiers",
-      "SUB_INTRO": "Credit refills on a schedule during your subscription, for use with all supported models."
+      "SUB_INTRO": "Check how much of each refill you expect to use."
     },
     "BRIDGE": {
       "TITLE": "Use it often? Get more credit each month with a subscription.",
@@ -3247,7 +3247,7 @@
     "REFUND": "Refund Policy",
     "CONTACT_TITLE": "Contact",
     "CONTACT_SUBTITLE": "Questions or concerns?",
-    "DESCRIPTION": "Unified AI API platform providing access to hundreds of models from multiple providers through a single, intelligent endpoint.",
+    "DESCRIPTION": "Connect to multiple AI providers with one API key and track usage and costs in one account.",
     "COPYRIGHT": "© {year} {appName}. All rights reserved.",
     "LEGAL_TERMS": "Terms of Service",
     "LEGAL_PRIVACY": "Privacy Policy",
@@ -3725,7 +3725,7 @@
     "PAID": "Payment received. Check your balance.",
     "CANCELLED": "Payment cancelled.",
     "FAILED": "Payment failed.",
-    "FIRST": "Send your first request"
+    "FIRST": "Start a chat or connect a tool"
   },
   "DASHBOARD": {
     "GREETING": {
@@ -8970,6 +8970,9 @@
     "OFFLINE": "Model offline. Testing unavailable."
   },
   "CONSOLE": {
+    "LOGIN_CONTINUE": "Log in to continue",
+    "AMOUNT_RANGE": "Enter {min} to {max} in increments of {step}.",
+    "RENEWAL": "Subscriptions renew automatically. Unused credit does not roll over. Manage your subscription in Billing.",
     "INVITE": "A friend invited you",
     "TRIAL": "Trial balance",
     "EMPTY": "Balance used up",

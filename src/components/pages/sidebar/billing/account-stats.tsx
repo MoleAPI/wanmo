@@ -2,10 +2,13 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useBurnRate } from "@/hooks/billing/use-burn-rate";
-import { useTopUpHistoryQuery } from "@/hooks/billing/billing-hook";
+import {
+  useHasActiveSubscription,
+  useTopUpHistoryQuery,
+} from "@/hooks/billing/billing-hook";
 import { renderQuota } from "@/lib/config/constants";
 import { trackEvent } from "@/lib/analytics";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -15,7 +18,12 @@ export function EmptyBalanceBanner() {
   const t = useTranslations();
   const { data: user } = useAuthQuery();
   const params = useSearchParams();
+  const pathname = usePathname();
+  const hasPlan = useHasActiveSubscription();
   if (
+    hasPlan ||
+    pathname === "/billing" ||
+    pathname === "/dashboard" ||
     user?.quota == null ||
     user.quota > 0 ||
     params.get("topup") === "success"
@@ -43,10 +51,11 @@ export function EmptyBalanceBanner() {
   );
 }
 
-export function AccountStats() {
+export function AccountStats({ onHistory }: { onHistory: () => void }) {
   const t = useTranslations();
   const { data: user, refetch: refresh } = useAuthQuery();
   const burn = useBurnRate(user?.quota);
+  const hasPlan = useHasActiveSubscription();
   const params = useSearchParams();
   const returning = params.get("topup") === "success";
   const { data, refetch } = useTopUpHistoryQuery(
@@ -126,7 +135,9 @@ export function AccountStats() {
         ? result.paid
           ? "PAID"
           : "DELAYED"
-        : state;
+        : hasPlan
+          ? undefined
+          : state;
   return (
     <section className="flex flex-wrap items-center justify-between gap-3 border p-4">
       <div>
@@ -156,9 +167,22 @@ export function AccountStats() {
           {label === "DELAYED" && (
             <code className="block break-all select-all">{result?.order}</code>
           )}
-          {label === "PAID" && user?.request_count === 0 && (
+          {(label === "PENDING" || label === "DELAYED") && (
+            <button
+              type="button"
+              className="block min-h-11 cursor-pointer underline"
+              onClick={onHistory}
+            >
+              {t("BILLING.TABS.TOPUP_TRANSACTIONS")}
+            </button>
+          )}
+          {label === "PAID" && (
             <Link href="/dashboard" className="block underline">
-              {t("STARTER.FIRST")}
+              {t(
+                user?.request_count === 0
+                  ? "STARTER.FIRST"
+                  : "SIDEBAR.DASHBOARD",
+              )}
             </Link>
           )}
         </div>

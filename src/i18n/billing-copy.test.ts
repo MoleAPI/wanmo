@@ -21,6 +21,9 @@ const keys = [...en.keys()].filter(
     key.startsWith("BILLING.PAYMENT_METHOD.") ||
     key.startsWith("PRICING.BRIDGE.") ||
     [
+      "CONSOLE.LOGIN_CONTINUE",
+      "CONSOLE.RENEWAL",
+      "CONSOLE.AMOUNT_RANGE",
       "BILLING.TOPUP.BONUS_SUMMARY",
       "PRICING.CARD.CREDIT_MONTH",
       "PRICING.CARD.REFILL",
@@ -38,6 +41,9 @@ test("billing copy covers all 18 locales with valid ICU and localized prose", ()
       expect(message?.trim()).toBeTruthy();
       expect(() =>
         new IntlMessageFormat(message, locale.replace(".json", "")).format({
+          min: "$5",
+          max: "$10,000",
+          step: "$1",
           percent: 5,
           threshold: "$1,000",
           amount: "$1,050",

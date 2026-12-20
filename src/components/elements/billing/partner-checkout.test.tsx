@@ -66,6 +66,19 @@ test("only guest Stripe presets respect a positive guest cap", () => {
   expect(render(false, 20)).toContain("$50");
 });
 
+test("repeated preset amounts show once, in ascending order, with policy links", () => {
+  const html = renderPicker({
+    paymentMethod: "card",
+    enableStripe: true,
+    stripeMin: 5,
+    topUpInfo: { amount_options: [50, 10, 10, 5] },
+  } as ReturnType<typeof useBillingActions>);
+  expect(html.match(/role="radio"/g)).toHaveLength(3);
+  expect(html.indexOf(">$5<")).toBeGreaterThan(-1);
+  expect(html.indexOf(">$5<")).toBeLessThan(html.indexOf(">$50<"));
+  expect(html).toContain(zh.FOOTER.REFUND);
+});
+
 for (const paymentMethod of ["paypal", "digistore"] as const) {
   test(`${paymentMethod} requires a purchasable fixed amount`, () => {
     const render = (amounts: number[]) =>

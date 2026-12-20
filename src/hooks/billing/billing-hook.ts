@@ -148,6 +148,14 @@ export function useSubscriptionSelfQuery() {
   );
 }
 
+export function useHasActiveSubscription() {
+  return (
+    useSubscriptionSelfQuery().data?.subscriptions?.some(
+      (item) => item.subscription?.status === "active",
+    ) ?? false
+  );
+}
+
 export function useUpdateBillingPreferenceMutation() {
   return useApiMutation({
     mutationFn: async (
@@ -157,6 +165,7 @@ export function useUpdateBillingPreferenceMutation() {
         await rpc.api.billing.core["subscription-preference"].put(args.body),
       ),
     invalidates: [queryKeys.subscriptionSelf()],
+    successKey: "COMMON.SAVED",
   });
 }
 

@@ -9,8 +9,9 @@ import {
   supportsPartnerPayments,
 } from "@/lib/api/payg";
 import { cn } from "@/lib/utils";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { GuestPayment } from "./guest-payment";
 import { PartnerInvoiceOptions } from "./partner-invoice-options";
 
@@ -35,6 +36,7 @@ export function TopUpAmountPicker({
   const t = useTranslations();
   const locale = useLocale();
   const auth = useAuthQuery();
+  const errorId = useId();
   const [more, setMore] = useState(false);
   const [selected, setSelected] = useState<number | null>(
     restored?.amount ?? null,
@@ -73,10 +75,10 @@ export function TopUpAmountPicker({
       ? info.guest_topup_max_usd
       : 0;
   const max = typeof cap === "number" && cap > 0 ? Math.min(cap, 10000) : 10000;
-  const options = amounts.filter(
+  const options = [...new Set(amounts)].filter(
     (amount) => Number.isFinite(amount) && amount >= min && amount <= max,
   );
-  if (compact) options.sort((a, b) => a - b);
+  options.sort((a, b) => a - b);
   const customAllowed = partner || stripe || creem || crypto;
   const useCustom = customAllowed && custom.trim() !== "";
   const amount = useCustom
@@ -136,7 +138,16 @@ export function TopUpAmountPicker({
     });
   };
 
-  if (compact && !configured) return null;
+  if (compact && !configured)
+    return (
+      <p role="status" className="text-muted-foreground text-sm">
+        {t(
+          billing.topUpInfo
+            ? "AUTH.WAITLIST.PAYMENTS"
+            : "BILLING.TOPUP.FETCHING_QUOTE",
+        )}
+      </p>
+    );
   const limited = compact && !more && options.length > 0;
   return (
     <div className="space-y-3">
@@ -247,6 +258,8 @@ export function TopUpAmountPicker({
                 onChange={(e) => setCustom(e.target.value)}
                 placeholder={String(min)}
                 aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
+                aria-invalid={useCustom && !valid}
+                aria-describedby={useCustom && !valid ? errorId : undefined}
                 className="w-20 bg-transparent pl-1 outline-none"
               />
             </span>
@@ -254,6 +267,19 @@ export function TopUpAmountPicker({
               {usd(min)}
               {max < 10000 ? "–" + usd(max) : "+"}
             </span>
+            {useCustom && !valid && (
+              <span
+                id={errorId}
+                role="alert"
+                className="text-destructive w-full text-sm"
+              >
+                {t("CONSOLE.AMOUNT_RANGE", {
+                  min: usd(min),
+                  max: usd(max),
+                  step: creem ? "$0.01" : "$1",
+                })}
+              </span>
+            )}
           </label>
         )}
         {guestStripe && (selected !== null || useCustom) ? (
@@ -280,9 +306,17 @@ export function TopUpAmountPicker({
             )}
           >
             {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
-            {compact && valid ? " " + usd(amount) : ""}
+            {configured && valid ? " " + usd(amount) : ""}
           </button>
         )}
+      </div>
+      <div className="text-muted-foreground flex flex-wrap gap-x-5 text-sm">
+        <Link href="/refund" className="py-1 underline">
+          {t("FOOTER.REFUND")}
+        </Link>
+        <Link href="/contact" className="py-1 underline">
+          {t("FOOTER.CONTACT_TITLE")}
+        </Link>
       </div>
       {method === "digistore" && (
         <p className="text-muted-foreground text-sm">

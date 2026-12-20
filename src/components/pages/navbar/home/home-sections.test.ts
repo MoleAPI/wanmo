@@ -129,7 +129,7 @@ describe("home section order", () => {
     expect(rotate).not.toContain("Math.random");
   });
 
-  test("v2.4 §3: three equal 48px square CTAs, Playground is an outline button with the chat icon", () => {
+  test("hero keeps a full row for the primary action and pairs secondary actions on mobile", () => {
     const hero = read("hero-section.tsx");
     expect(hero.match(/matrix-cta\b(?!-)/g) ?? []).toHaveLength(1);
     expect(hero.match(/matrix-cta-ghost/g) ?? []).toHaveLength(2);
@@ -138,13 +138,14 @@ describe("home section order", () => {
     );
     // One shared class: same 48px height, square corners from --radius.
     expect(hero).toContain(
-      '"inline-flex h-12 w-full items-center justify-center gap-2 rounded-(--radius) px-6 text-base font-semibold whitespace-nowrap sm:w-auto"',
+      "inline-flex min-h-12 min-w-0 items-center justify-center",
     );
     expect(hero.match(/\$\{HERO_CTA_CLASS\}/g) ?? []).toHaveLength(3);
     expect(hero).toContain(
-      "flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center",
+      "grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center",
     );
     expect(hero).toContain('ctaLocation="hero"');
+    expect(hero).toContain("matrix-cta ${HERO_CTA_CLASS} col-span-2");
     expect(hero).toMatch(
       /href="\/models"\s+className=\{`matrix-cta-ghost \$\{HERO_CTA_CLASS\}`\}[\s\S]*?t\("HOME\.HERO\.CTA_MODELS"\)/,
     );

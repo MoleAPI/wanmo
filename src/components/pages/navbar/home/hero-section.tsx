@@ -11,11 +11,8 @@ import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 
-/** Spec v2.4 §3: all three hero CTAs are 48px with square corners
- *  (`--radius`), full width stacked on mobile with the primary on top, side
- *  by side from `sm` (wrapping in long locales). */
 const HERO_CTA_CLASS =
-  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-(--radius) px-6 text-base font-semibold whitespace-nowrap sm:w-auto";
+  "inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-(--radius) px-3 text-base font-semibold sm:px-5";
 
 export async function HeroSection() {
   const t = await getTranslations();
@@ -45,13 +42,10 @@ export async function HeroSection() {
 
           <HeroValueStrip />
 
-          {/* Spec v2.4 §3, v2.5 item 2: Get Started (solid), Explore
-              models (outline) and Playground (outline with the chat icon),
-              three equal buttons. */}
-          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center">
             <GetStartedLink
               ctaLocation="hero"
-              className={`matrix-cta ${HERO_CTA_CLASS}`}
+              className={`matrix-cta ${HERO_CTA_CLASS} col-span-2`}
               icon={<Icon name="arrow-right" className="order-last size-4" />}
             />
             <Link
