@@ -41,15 +41,15 @@
   },
   "HOME": {
     "HERO": {
-      "TITLE_LINE1": "One key.",
-      "TITLE_ROTATE": "Many models.,Code.,Compare.,Chat.",
-      "SUBTITLE": "Chat in your browser or connect <product></product>",
+      "TITLE_LINE1": "UNIFIED",
+      "TITLE_ROTATE": "CODE.,AGENTS.,MEDIA.,MODELS.",
+      "SUBTITLE": "One key for <product></product> and your production code.",
       "CTA_PRIMARY": "Get Started",
       "SEO_HEADING": "Unified multi-protocol AI model gateway for developers and coding agents",
       "CTA_WORKSPACE": "Playground",
       "CTA_MODELS": "Explore models",
-      "TAGLINE": "{modelCount}+ models · Pay per use · Credit never expires · Track every call",
-      "TAGLINE_COLD": "Model choice · Pay per use · Credit never expires · Track every call"
+      "TAGLINE": "{modelCount}+ frontier models · Native protocols · Official models, zero dilution · Automatic failover",
+      "TAGLINE_COLD": "Frontier models · Native protocols · Official models, zero dilution · Automatic failover"
     },
     "GALLERY": {
       "TITLE": "Models & live pricing",

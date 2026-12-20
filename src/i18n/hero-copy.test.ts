@@ -69,25 +69,27 @@ const phrases = (list: string) =>
 
 describe("hero copy (charter 9, spec v2.4 §1)", () => {
   test("source copy is locked for en and zh-CN", () => {
-    expect(EN.line1).toBe("One key.");
+    expect(EN.line1).toBe("UNIFIED");
     expect(phrases(EN.rotate)).toEqual([
-      "Many models.",
-      "Code.",
-      "Compare.",
-      "Chat.",
+      "CODE.",
+      "AGENTS.",
+      "MEDIA.",
+      "MODELS.",
     ]);
     expect(EN.subtitle).toBe(
-      "Chat in your browser or connect <product></product>",
+      "One key for <product></product> and your production code.",
     );
     const zh = hero("zh-CN");
-    expect(zh.line1).toBe("一把密钥，");
+    expect(zh.line1).toBe("万模归一，");
     expect(phrases(zh.rotate)).toEqual([
-      "切换多种模型。",
-      "接入编程工具。",
-      "用 AI 写代码。",
-      "对比模型效果。",
+      "写代码。",
+      "跑 Agent。",
+      "生图视频。",
+      "直达生产。",
     ]);
-    expect(zh.subtitle).toBe("在网页上直接对话，或接入 <product></product>");
+    expect(zh.subtitle).toBe(
+      "一把 Key，接入 <product></product> 和你的生产代码。",
+    );
   });
 
   test("the static second line, cold subtitle and home plans keys are gone everywhere", () => {
@@ -176,10 +178,10 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
   test("the one-line tagline, Explore models and Quick Connect copy are locked for en and zh-CN", () => {
     const en = hero("en").map;
     expect(en.get("HOME.HERO.TAGLINE")).toBe(
-      "{modelCount}+ models · Pay per use · Credit never expires · Track every call",
+      "{modelCount}+ frontier models · Native protocols · Official models, zero dilution · Automatic failover",
     );
     expect(en.get("HOME.HERO.TAGLINE_COLD")).toBe(
-      "Model choice · Pay per use · Credit never expires · Track every call",
+      "Frontier models · Native protocols · Official models, zero dilution · Automatic failover",
     );
     expect(en.get("HOME.HERO.CTA_MODELS")).toBe("Explore models");
     expect(en.get("HOME.QUICK_CONNECT.MANUAL")).toBe("View manual setup");
@@ -188,10 +190,10 @@ describe("v2.1 hero, Quick Connect and guide keys", () => {
     );
     const zh = hero("zh-CN").map;
     expect(zh.get("HOME.HERO.TAGLINE")).toBe(
-      "{modelCount}+ 个模型 · 按量计费 · 余额不过期 · 可查每笔花费",
+      "{modelCount}+ 前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
     );
     expect(zh.get("HOME.HERO.TAGLINE_COLD")).toBe(
-      "多种模型 · 按量计费 · 余额不过期 · 可查每笔花费",
+      "主流前沿模型 · 三大原生协议 · 官方原版不掺水 · 多上游自动容灾",
     );
     expect(zh.get("HOME.HERO.CTA_MODELS")).toBe("查看模型");
     expect(zh.get("HOME.QUICK_CONNECT.MANUAL")).toBe("查看手动配置");
