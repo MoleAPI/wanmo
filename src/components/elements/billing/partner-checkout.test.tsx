@@ -29,12 +29,16 @@ test("invoice choices render both the fee and verified-business waiver honestly"
   expect(invoice(true, 999)).toContain("含 5% 开票服务费");
 });
 
-function renderPicker(billing: Partial<ReturnType<typeof useBillingActions>>) {
+function renderPicker(
+  billing: Partial<ReturnType<typeof useBillingActions>>,
+  guest = false,
+) {
   const client = new QueryClient();
   const html = renderToStaticMarkup(
     <QueryClientProvider client={client}>
       <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
         <TopUpAmountPicker
+          guest={guest}
           billing={billing as ReturnType<typeof useBillingActions>}
         />
       </NextIntlClientProvider>
@@ -43,6 +47,24 @@ function renderPicker(billing: Partial<ReturnType<typeof useBillingActions>>) {
   client.clear();
   return html;
 }
+
+test("only guest Stripe presets respect a positive guest cap", () => {
+  const render = (guest: boolean, guest_topup_max_usd?: number) =>
+    renderPicker(
+      {
+        paymentMethod: "card",
+        enableStripe: true,
+        stripeMin: 5,
+        topUpInfo: { amount_options: [5, 20, 50], guest_topup_max_usd },
+      } as ReturnType<typeof useBillingActions>,
+      guest,
+    );
+  expect(render(true, 20)).toContain("$20");
+  expect(render(true, 20)).not.toContain("$50");
+  expect(render(true, 0)).toContain("$50");
+  expect(render(true)).toContain("$50");
+  expect(render(false, 20)).toContain("$50");
+});
 
 for (const paymentMethod of ["paypal", "digistore"] as const) {
   test(`${paymentMethod} requires a purchasable fixed amount`, () => {
