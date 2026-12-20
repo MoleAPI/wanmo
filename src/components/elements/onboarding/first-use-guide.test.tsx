@@ -90,6 +90,11 @@ test("spotlight waits for hydration, follows targets and persists only dismissed
     split.getBoundingClientRect = () => ({left: 900, top: 30, right: 1000, bottom: 70, width: 100, height: 40});
     await flush(); assert.equal(document.querySelector("[data-tour-highlight]").style.left, "894px");
     await key("Escape");
+    raw = "[]";
+    await act(async () => root.render(React.createElement(FirstUseGuide, {surfaceId:"chat",manual:true})));
+    await wait(); assert.equal(guide(), null);
+    await click(button("DOCS")); await wait(); assert.ok(guide());
+    await key("Escape"); assert.equal(guide(), null);
     a.remove(); b.remove(); form.remove(); canvas.remove(); split.remove();
     raw = "[]"; await render("chat"); await wait(); assert.equal(guide(), null); assert.deepEqual(JSON.parse(raw), []);
     await act(async () => root.unmount());

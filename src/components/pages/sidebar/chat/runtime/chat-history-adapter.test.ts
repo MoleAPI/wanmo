@@ -5,7 +5,37 @@ import { aiSDKV6FormatAdapter } from "assistant-cloud/ai-sdk";
 import type { ApiMessage } from "@/lib/ai/chat/messages";
 import { queryKeys } from "@/lib/react-query/keys";
 import { assistantRuntimeAtom, chatStore } from "@/store/chat-store";
-import { createChatHistoryAdapter } from "./chat-history-adapter";
+import {
+  createChatHistoryAdapter,
+  persistedChatMetadata,
+} from "./chat-history-adapter";
+
+test("gateway fees wait for settlement without dropping tokens or custom estimates", () => {
+  const usage = { inputTokens: 20, outputTokens: 2, cost: 0.0000026 };
+  const debug = {
+    requestId: "req",
+    requestBody: {},
+    finalMessages: [],
+    assembledSystem: null,
+    responseHeaders: null,
+    sent: null,
+    droppedParams: null,
+    url: null,
+    endpoint: null,
+    channelName: null,
+  };
+  const metadata = { usage, debug };
+  expect(persistedChatMetadata(metadata, "model")?.usage).toEqual({
+    ...usage,
+    cost: null,
+  });
+  expect(persistedChatMetadata({ usage }, "model")?.usage?.cost).toBe(
+    0.0000026,
+  );
+  expect(
+    persistedChatMetadata(metadata, "custom:::p:::model")?.usage?.cost,
+  ).toBe(0.0000026);
+});
 
 const CONV = "conv-1";
 
