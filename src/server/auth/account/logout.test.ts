@@ -11,6 +11,7 @@ test("logout rejects untrusted origins and clears local sessions even when revoc
     process.env.NEXT_PUBLIC_URL = origin;
     process.env.INTERNAL_API_URL = "https://gateway.example";
     process.env.SESSION_SECRET = crypto.randomUUID();
+    process.env.EDGE_SESSION_SECRET = crypto.randomUUID();
     const {authRoute} = await import("./src/server/auth/account/route");
     const token = crypto.randomUUID();
     const refresh = "new_api_refresh=" + crypto.randomUUID();
@@ -30,6 +31,11 @@ test("logout rejects untrusted origins and clears local sessions even when revoc
       body:JSON.stringify({username:"demo",password:crypto.randomUUID()})
     }));
     const header = login.headers.getSetCookie().find(s=>s.startsWith(refresh));
+    for (const name of ["access_token","user-id","edge-session"]) {
+      const issued = login.headers.getSetCookie().find(s=>s.startsWith(name+"="));
+      for (const part of ["HttpOnly","Secure","SameSite=Lax"])
+        assert.ok(issued?.includes(part),name+" "+part);
+    }
     for (const part of ["HttpOnly","Secure","SameSite=Strict","Max-Age=900","Path=/api/auth/account/logout"])
       assert.ok(header?.includes(part),part);
     const logout = (headers) => authRoute.handle(new Request(origin+"/account/logout", {method:"POST",headers}));
