@@ -8,6 +8,7 @@ export type PendingChat = {
   model: string | null;
   convId: string | null;
   expires: number;
+  userId?: number;
 };
 
 export function saveChatDraft(
@@ -25,6 +26,7 @@ export function restoreChatDraft(
   composer: { getState(): { text: string }; setText(text: string): void },
   resume?: {
     loggedIn: boolean;
+    userId?: number;
     convId: string | null;
     send: (model: string | null) => void;
   },
@@ -37,7 +39,8 @@ export function restoreChatDraft(
   );
   const empty =
     !composer.getState().text &&
-    (!pending || pending.convId === resume?.convId);
+    (!pending || pending.convId === resume?.convId) &&
+    (pending?.userId === undefined || pending.userId === resume?.userId);
   if (empty) composer.setText(draft);
   storage.removeItem(PENDING);
   storage.removeItem(CHAT_LOGIN_DRAFT);

@@ -144,7 +144,7 @@ export const authRoute = new Elysia({ prefix: "/account" })
       if (!data.access_token || !data.user?.id)
         return { success: false } as const;
       cookie.email_login.set({ ...flowCookie, value: "", maxAge: 0 });
-      return { success: true } as const;
+      return { success: true, userId: Number(data.user.id) } as const;
     },
     {
       body: t.Union([

@@ -12,10 +12,9 @@ import { deleteCookie, getCookie, setCookie } from "cookies-next/client";
 import { useQueryState } from "nuqs";
 import { useEffect } from "react";
 
-// A single document navigation starts with the new session and no guest cache.
 export function finishLogin(
   locale: Locale,
-  options?: { reload?: boolean; emailFlow?: string | null },
+  options?: { reload?: boolean; emailFlow?: string | null; resumed?: boolean },
 ) {
   const target = sameOriginPath(getCookie(AUTH_REDIRECT_COOKIE));
   try {
@@ -28,7 +27,7 @@ export function finishLogin(
   }
   deleteCookie(AUTH_REDIRECT_COOKIE);
   // The original chat tab resumes the request. Do not also open a dashboard here.
-  if (options?.emailFlow) return;
+  if (options?.emailFlow || options?.resumed) return;
   if (options?.reload) return window.location.reload();
   const path = getPathname({
     locale,

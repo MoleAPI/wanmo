@@ -58,7 +58,7 @@ test("email login binds proofs to the initiating browser and keeps credentials s
     assert.deepEqual(await challenge.json(),{success:true,challenge:{flow_token:"next-step",methods:[]}});
     const session = await post({code:"000123"},cookie);
     assert.ok(session.headers.get("content-type")?.startsWith("application/json"));
-    assert.deepEqual(await session.json(),{success:true});
+    assert.deepEqual(await session.json(),{success:true,userId:1});
     assert.ok(session.headers.get("set-cookie").includes("Max-Age=0"));
   `,
     ],
