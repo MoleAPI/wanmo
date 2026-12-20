@@ -174,12 +174,13 @@ export function useBillingPortalMutation() {
 
 export function useTopUpHistoryQuery(
   query?: EdenQuery<typeof rpc.api.billing.core.transactions.topups>,
+  enabled = true,
 ) {
   const isLoggedIn = !!useAuthQuery().data;
   return useElysiaQuery(
     queryKeys.topUpHistory(query),
     () => rpc.api.billing.core.transactions.topups.get({ query }),
-    { enabled: isLoggedIn },
+    { enabled: isLoggedIn && enabled },
   );
 }
 

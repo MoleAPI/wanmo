@@ -21,11 +21,13 @@ function useFreshOnNav(fixedFilters = false) {
 export function useUsageLogsQuery(
   query?: EdenQuery<typeof rpc.api.ops.logs>,
   fixedFilters = false,
+  enabled = true,
 ) {
+  const options = useFreshOnNav(fixedFilters);
   return useElysiaQuery(
     queryKeys.usageLogs(query),
     () => rpc.api.ops.logs.get({ query }),
-    useFreshOnNav(fixedFilters),
+    { ...options, enabled: enabled && options.enabled },
   );
 }
 

@@ -36,15 +36,32 @@ export function Dashboard(props: DashboardProps) {
   const t = useTranslations();
   const user = useAuthQuery().data;
   const [closed, setClosed] = useState<number>();
-  const logs = useUsageLogsQuery({ type: 2, p: 1, page_size: 100 }, true);
-  const external = logs.data?.items?.some((row) => {
-    const other = parseOther(row?.other);
-    const url = other?.client_origin || other?.client_referer;
-    if (url && URL.canParse(url)) return new URL(url).origin !== env.siteOrigin;
-    return /curl|claude-code|codex|cursor|openai|python-requests|httpx|anthropic/i.test(
-      other?.client_user_agent ?? "",
-    );
-  });
+  const knownExternal =
+    typeof user?.has_external_request === "boolean"
+      ? user.has_external_request
+      : undefined;
+  const checkHistory =
+    !!user?.id &&
+    knownExternal == null &&
+    user.request_count !== 0 &&
+    closed !== user.id;
+  const logs = useUsageLogsQuery(
+    { type: 2, p: 1, page_size: 100 },
+    true,
+    checkHistory,
+  );
+  const external =
+    knownExternal ??
+    (checkHistory &&
+      logs.data?.items?.some((row) => {
+        const other = parseOther(row?.other);
+        const url = other?.client_origin || other?.client_referer;
+        if (url && URL.canParse(url))
+          return new URL(url).origin !== env.siteOrigin;
+        return /curl|claude-code|codex|cursor|openai|python-requests|httpx|anthropic/i.test(
+          other?.client_user_agent ?? "",
+        );
+      }));
   const key = "starter:closed:" + user?.id;
   function closeStarter() {
     setClosed(user?.id);
@@ -57,12 +74,11 @@ export function Dashboard(props: DashboardProps) {
   useEffect(() => {
     if (!user?.id) return;
     try {
-      if (external) localStorage.setItem(key, "1");
       if (localStorage.getItem(key)) queueMicrotask(() => setClosed(user.id));
     } catch {
       /* private storage */
     }
-  }, [key, external, user?.id]);
+  }, [key, user?.id]);
   useEffect(() => {
     if (!user?.id || user.request_count == null) return;
     const flag = "first-request:" + user.id;
@@ -97,7 +113,7 @@ export function Dashboard(props: DashboardProps) {
         </div>
         {external || closed === user.id ? (
           <Overview quota={user.quota} />
-        ) : user.request_count === 0 || !logs.isPending ? (
+        ) : !checkHistory || !logs.isPending ? (
           <>
             <p>
               {t("BILLING.CURRENT_BALANCE")} · {renderQuota(user.quota, 6)}

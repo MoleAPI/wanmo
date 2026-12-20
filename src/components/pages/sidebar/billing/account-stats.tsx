@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { balanceState, checkoutOrder } from "./credit";
+import { balanceState, checkoutOrder, isTrialBalance } from "./credit";
 
 export function EmptyBalanceBanner() {
   const t = useTranslations();
@@ -47,9 +47,12 @@ export function AccountStats() {
   const t = useTranslations();
   const { data: user, refetch: refresh } = useAuthQuery();
   const burn = useBurnRate(user?.quota);
-  const { data, refetch } = useTopUpHistoryQuery({ p: 1, page_size: 100 });
   const params = useSearchParams();
   const returning = params.get("topup") === "success";
+  const { data, refetch } = useTopUpHistoryQuery(
+    { p: 1, page_size: 100 },
+    returning || typeof user?.has_paid !== "boolean",
+  );
   const key = "topup:" + user?.id + ":" + params.get("checkout");
   const [result, setResult] = useState<{
     key: string;
@@ -81,7 +84,8 @@ export function AccountStats() {
         /* unavailable */
       }
     }
-    let order: string | undefined;
+    let order =
+      typeof checkout?.order === "string" ? checkout.order : undefined;
     const deadline = setTimeout(() => finish(false, order), 120000);
     async function poll() {
       const history = await refetch();
@@ -107,10 +111,7 @@ export function AccountStats() {
       clearTimeout(deadline);
     };
   }, [returning, user?.id, key, refetch, refresh]);
-  const trial =
-    !!data &&
-    data.total <= (data.items?.length ?? 0) &&
-    !data.items?.some((row) => ["paid", "success"].includes(row.status));
+  const trial = isTrialBalance(user?.has_paid, data);
   const state =
     user &&
     balanceState(
