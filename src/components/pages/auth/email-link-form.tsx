@@ -39,7 +39,7 @@ export function EmailLinkForm({
   initialEmail?: string;
   landing?: boolean;
   onPassword?: () => void;
-  onChatVerified?: () => void;
+  onChatVerified?: (userId?: number) => Promise<boolean>;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -94,14 +94,14 @@ export function EmailLinkForm({
         event.newValue === chatFlow.current
       ) {
         chatFlow.current = null;
-        onChatVerified();
+        void onChatVerified();
       }
     };
     window.addEventListener("storage", verified, true);
     return () => window.removeEventListener("storage", verified, true);
   }, [onChatVerified]);
 
-  function finish() {
+  async function finish(userId?: number) {
     deleteCookie(AFF_CODE_KEY);
     trackEvent(landing ? "email_link_login_link" : "email_link_login_code", {});
     let emailFlow = null;
@@ -112,8 +112,8 @@ export function EmailLinkForm({
       /* Cross-tab notification is optional. */
     }
     if (emailFlow) setChatVerified(true);
-    onChatVerified?.();
-    finishLogin(locale, { reload: !!onChatVerified, emailFlow });
+    const resumed = await onChatVerified?.(userId);
+    finishLogin(locale, { reload: !!onChatVerified, emailFlow, resumed });
   }
   async function submit(proof?: { link_secret: string } | { code: string }) {
     if (
@@ -152,7 +152,7 @@ export function EmailLinkForm({
         const result = await api.verify.post(proof);
         if (!result.data?.success) throw result;
         if (result.data.challenge) setChallenge(result.data.challenge);
-        else finish();
+        else await finish(result.data.userId);
       }
     } catch (e) {
       const { code, status } = extractErrorDetail(e);

@@ -699,6 +699,7 @@ const Composer: FC = () => {
       try {
         restoreChatDraft(sessionStorage, aui.composer(), {
           loggedIn: !!auth.data,
+          userId: auth.data?.id,
           convId: convId ?? null,
           send: (model) => {
             if (model && model !== chatStore.get(chatModelAtom))

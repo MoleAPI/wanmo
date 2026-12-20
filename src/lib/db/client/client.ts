@@ -65,6 +65,44 @@ function checkOwner() {
       checking = undefined;
     }));
 }
+
+// A verified guest can start a fresh chat without reloading the document.
+// All other account changes still leave the page and its in-memory state.
+export async function resumeGuestChat(
+  userId: number,
+  stillPending: () => boolean,
+) {
+  const qc = getQueryClient();
+  const guest = () =>
+    !checking &&
+    (!owner || owner === singleDbPath(0)) &&
+    qc.getQueryData(queryKeys.auth()) === null &&
+    !qc.getQueryData(queryKeys.sessionExpired()) &&
+    stillPending();
+  if (!Number.isSafeInteger(userId) || userId <= 0 || liveSuspended || !guest())
+    return false;
+  const result = await rpc.api.auth.account.self.get();
+  if (
+    result.status !== 200 ||
+    result.data?.id !== userId ||
+    liveSuspended ||
+    !guest()
+  )
+    return false;
+  await releaseLocalDbForReload();
+  try {
+    if (!guest()) return false;
+    qc.removeQueries({
+      predicate: ({ queryKey }) => queryKey[0] !== queryKeys.auth()[0],
+    });
+    owner = "";
+    qc.setQueryData(queryKeys.sessionExpired(), false);
+    qc.setQueryData(queryKeys.auth(), result.data);
+    return true;
+  } finally {
+    resumeLocalDb();
+  }
+}
 let cached: Promise<LocalClient> | null = null;
 
 // Without this the incoming page finds the pool still held and fails TAB_LOCK.

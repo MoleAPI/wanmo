@@ -3,6 +3,7 @@
    transport/adapter built once in refs, latest-value refs feed async callbacks. */
 
 import { ChatStoreProvider } from "@/components/provider/state/chat-store-provider";
+import { useAuthUserId } from "@/hooks/auth/auth-hook";
 import type { ChatState } from "@/store/chat-store";
 import { runningTasksAtom } from "@/store/chat-tasks";
 import { extensionsAtom, requestToolApproval } from "../agent/extensions-store";
@@ -455,7 +456,7 @@ export function ChatRuntimeProvider(props: {
 }) {
   return (
     <ChatStoreProvider data={props.data}>
-      <RuntimeProvider>{props.children}</RuntimeProvider>
+      <RuntimeProvider key={useAuthUserId()}>{props.children}</RuntimeProvider>
     </ChatStoreProvider>
   );
 }

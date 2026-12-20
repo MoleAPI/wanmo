@@ -10,6 +10,7 @@ import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { useRouter } from "@/i18n/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { AUTH_REDIRECT_COOKIE } from "@/lib/config/constants";
+import { resumeGuestChat } from "@/lib/db/client/client";
 import { currentPathForRedirect } from "@/lib/utils/client";
 import { chatStore } from "@/store/chat-store";
 import { setCookie } from "cookies-next/client";
@@ -35,15 +36,16 @@ export function ChatLoginDialog() {
 
   if (!open) return null;
 
-  function save(verified = false) {
+  function save(verified = false, userId?: number) {
     try {
       const pending =
         verified && typeof required === "object" ? required : undefined;
       saveChatDraft(
         sessionStorage,
         pending?.text ?? aui.composer().getState().text,
-        pending,
+        pending && { ...pending, userId },
       );
+      return pending;
     } catch {
       /* Without tab storage, never schedule an automatic send. */
     }
@@ -57,10 +59,18 @@ export function ChatLoginDialog() {
           <AuthCardSkeleton />
         ) : status.data?.email_link_login ? (
           <EmailLinkForm
-            onChatVerified={() => {
-              if (chatStore.get(chatLoginRequiredAtom) !== required) return;
-              save(true);
+            onChatVerified={async (userId) => {
+              const current = () =>
+                chatStore.get(chatLoginRequiredAtom) === required;
+              if (!current()) return false;
+              const pending = save(true, userId);
               trackEvent("chat_login_verified", {});
+              if (!userId || !pending || pending.convId !== null) return false;
+              try {
+                return await resumeGuestChat(userId, current);
+              } catch {
+                return false;
+              }
             }}
             onPassword={() => {
               save();

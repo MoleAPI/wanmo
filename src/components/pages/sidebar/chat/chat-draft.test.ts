@@ -82,6 +82,18 @@ test("only the original authenticated conversation sends once, even on failure",
   restoreChatDraft(storage, composer, resume);
   expect(sends).toBe(1);
 
+  text = "";
+  saveChatDraft(storage, pending.text, { ...pending, userId: 7 });
+  restoreChatDraft(storage, composer, { ...resume, userId: 8 });
+  expect(text).toBe("");
+  expect(sends).toBe(1);
+  expect(items.size).toBe(0);
+  saveChatDraft(storage, pending.text, { ...pending, userId: 7 });
+  expect(() =>
+    restoreChatDraft(storage, composer, { ...resume, userId: 7 }),
+  ).toThrow("rejected");
+  expect(sends).toBe(2);
+
   for (const [loggedIn, convId, draft] of [
     [false, null, pending],
     [true, "other", pending],
@@ -94,5 +106,5 @@ test("only the original authenticated conversation sends once, even on failure",
     expect(text).toBe(convId ? "" : pending.text);
     expect(items.size).toBe(0);
   }
-  expect(sends).toBe(1);
+  expect(sends).toBe(2);
 });
