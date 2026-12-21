@@ -160,8 +160,9 @@ const nextConfig: NextConfig = {
         const locale = prefix ? "/:locale" : "";
         return [
           ...oldPosts("/blog"),
-          ["/docs/:guide(dify|nevika)", "/docs/integrations"],
-          ["/docs/integrations/:guide(dify|nevika|mcp)", "/docs/integrations"],
+          ["/docs/dify", "/docs/integrations/dify"],
+          ["/docs/nevika", "/docs/integrations"],
+          ["/docs/integrations/:guide(nevika|mcp)", "/docs/integrations"],
         ].map(([source, destination]) => ({
           source: `${prefix}${source}`,
           destination: `${locale}${destination}`,

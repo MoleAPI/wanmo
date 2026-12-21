@@ -994,6 +994,150 @@ Base URL: ${env.apiUrl}/v1`,
     gotchaKeys: ["DOCS.N8N.GOTCHA_1", "DOCS.N8N.GOTCHA_2"],
   },
   {
+    slug: "litellm",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "litellm" },
+    },
+    i18nPrefix: "DOCS.LITELLM",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.LITELLM.TITLE",
+    subtitleKey: "DOCS.LITELLM.SUBTITLE",
+    badgeKey: "DOCS.LITELLM.BADGE",
+    iconKey: "litellm",
+    color: guideColor("indigo"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.LITELLM.STEP_1_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_1_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `python -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+pip install litellm`,
+          },
+          macos: {
+            lang: "bash",
+            value: `python3 -m venv .venv
+source .venv/bin/activate
+pip install litellm`,
+          },
+          linux: {
+            lang: "bash",
+            value: `python3 -m venv .venv
+source .venv/bin/activate
+pip install litellm`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.LITELLM.STEP_2_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_2_DESC",
+        code: {
+          lang: "python",
+          value: `from getpass import getpass
+from litellm import completion
+
+api_key = getpass("Wanmo API key: ")
+response = completion(
+    model="openai/YOUR_MODEL_ID",
+    api_base="${env.apiUrl}/v1",
+    api_key=api_key,
+    messages=[{"role": "user", "content": "Reply with OK. Do not use tools."}],
+)
+print(response.choices[0].message.content)`,
+        },
+      },
+      {
+        titleKey: "DOCS.LITELLM.STEP_3_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_3_DESC",
+        code: { lang: "bash", value: "python smoke_test.py" },
+      },
+      {
+        titleKey: "DOCS.LITELLM.STEP_4_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.LITELLM.TS_1_DESC", "DOCS.LITELLM.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "1.114.2",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "LiteLLM OpenAI-compatible providers",
+          url: "https://docs.litellm.ai/docs/providers/openai_compatible",
+        },
+      ],
+    },
+  },
+  {
+    slug: "dify",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "dify" },
+    },
+    i18nPrefix: "DOCS.DIFY",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.DIFY.TITLE",
+    subtitleKey: "DOCS.DIFY.SUBTITLE",
+    badgeKey: "DOCS.DIFY.BADGE",
+    iconKey: "dify",
+    color: guideColor("blue"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DIFY.STEP_1_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.DIFY.STEP_2_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.DIFY.STEP_3_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.DIFY.STEP_4_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.DIFY.TS_1_DESC", "DOCS.DIFY.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "plugin 0.0.91",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Dify OpenAI-API-compatible plugin (Marketplace)",
+          url: "https://marketplace.dify.ai/plugin/langgenius/openai_api_compatible",
+        },
+        {
+          label: "Dify OpenAI-API-compatible plugin (source)",
+          url: "https://github.com/langgenius/dify-official-plugins/tree/main/models/openai_api_compatible",
+        },
+      ],
+    },
+  },
+  {
     slug: "sillytavern",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -1650,6 +1794,87 @@ __FREE_MODEL_KEYS__
         {
           label: "OpenCode providers",
           url: "https://opencode.ai/docs/providers",
+        },
+      ],
+    },
+  },
+  {
+    slug: "factory-droid",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "factory-droid" },
+    },
+    i18nPrefix: "DOCS.FACTORY_DROID",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.FACTORY_DROID.TITLE",
+    subtitleKey: "DOCS.FACTORY_DROID.SUBTITLE",
+    badgeKey: "DOCS.FACTORY_DROID.BADGE",
+    iconKey: "factory-droid",
+    color: guideColor("orange"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_1_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_1_DESC",
+        code: {
+          lang: "json",
+          value: `{
+  "customModels": [
+    {
+      "model": "YOUR_MODEL_ID",
+      "displayName": "Wanmo",
+      "baseUrl": "${env.apiUrl}/v1",
+      "apiKey": "\${WANMO_API_KEY}",
+      "provider": "generic-chat-completion-api"
+    }
+  ]
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_2_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_2_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_3_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_3_DESC",
+        code: { lang: "bash", value: "droid" },
+      },
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_4_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.FACTORY_DROID.TS_1_DESC", "DOCS.FACTORY_DROID.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "1.38.0",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Factory Custom Models (BYOK)",
+          url: "https://docs.factory.com/model-independence/byok",
         },
       ],
     },
@@ -2971,6 +3196,95 @@ Gemini native:                              ${env.apiUrl}/v1beta`,
         {
           label: "Pi models configuration",
           url: "https://docs.pi.dev/latest/models-configuration",
+        },
+      ],
+    },
+  },
+  {
+    slug: "zeroclaw",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "zeroclaw" },
+    },
+    i18nPrefix: "DOCS.ZEROCLAW",
+    kind: "cli",
+    category: "cli",
+    titleKey: "DOCS.ZEROCLAW.TITLE",
+    subtitleKey: "DOCS.ZEROCLAW.SUBTITLE",
+    badgeKey: "DOCS.ZEROCLAW.BADGE",
+    iconKey: "zeroclaw",
+    color: guideColor("teal"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_1_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_1_DESC",
+        code: {
+          lang: "toml",
+          value: `[providers.models.custom.wanmo]
+uri = "${env.apiUrl}/v1"
+model = "YOUR_MODEL_ID"`,
+        },
+      },
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_2_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_2_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:ZEROCLAW_providers__models__custom__wanmo__api_key = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs ZEROCLAW_providers__models__custom__wanmo__api_key && export ZEROCLAW_providers__models__custom__wanmo__api_key && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs ZEROCLAW_providers__models__custom__wanmo__api_key && export ZEROCLAW_providers__models__custom__wanmo__api_key && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_3_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_3_DESC",
+        code: { lang: "bash", value: "zeroclaw config list" },
+      },
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_4_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_4_DESC",
+        code: {
+          lang: "bash",
+          value: 'zeroclaw agent --agent YOUR_AGENT -m "Reply only with OK"',
+        },
+      },
+    ],
+    gotchaKeys: ["DOCS.ZEROCLAW.TS_1_DESC", "DOCS.ZEROCLAW.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "0.9.1",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "ZeroClaw custom providers (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/providers/custom.md",
+        },
+        {
+          label: "ZeroClaw provider configuration (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/providers/configuration.md",
+        },
+        {
+          label: "ZeroClaw environment variables (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/reference/env-vars.md",
+        },
+        {
+          label: "ZeroClaw running agents (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/agents/operating.md",
         },
       ],
     },
