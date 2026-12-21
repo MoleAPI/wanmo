@@ -12,6 +12,9 @@ import {
 
 // New guide/doc = add its date here; bump `updated` on real content edits only.
 const GUIDE_DATES: Record<string, string> = {
+  qoder: "2026-12-21",
+  openwork: "2026-12-21",
+  "t3-code": "2026-12-21",
   "claude-code": "2026-02-26",
   codex: "2026-03-23",
   "gemini-cli": "2026-03-22",

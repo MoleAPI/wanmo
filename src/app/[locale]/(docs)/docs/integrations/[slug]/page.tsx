@@ -92,7 +92,7 @@ export default async function SetupGuidePage(props: PageProps) {
               name: step.title,
               text:
                 step.body.replaceAll("`", "") +
-                (step.code?.value === displayGuide.baseUrl
+                (step.code?.value.includes(displayGuide.baseUrl)
                   ? "\n" + displayGuide.baseUrl
                   : ""),
             })),
