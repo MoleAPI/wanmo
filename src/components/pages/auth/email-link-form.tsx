@@ -396,6 +396,7 @@ export function EmailLinkForm({
                 background={!!onChatVerified}
                 onToken={(token) => {
                   setCaptcha(token);
+                  if (token && error === "code_not_sent") setError("");
                   if (!queued) return;
                   setQueued(undefined);
                   if (!token) return;
@@ -490,9 +491,12 @@ export function EmailLinkForm({
             {onPassword ? (
               <button
                 type="button"
-                disabled={!!queued}
+                disabled={busy}
                 className="text-center text-sm underline"
-                onClick={onPassword}
+                onClick={() => {
+                  setQueued(undefined);
+                  onPassword();
+                }}
               >
                 {t("AUTH.EMAIL_LINK.PASSWORD")}
               </button>

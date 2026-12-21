@@ -265,3 +265,23 @@ test("retry hands off the original request and rejects a late result from the pr
   expect(take()?.earlyEmail?.queued?.address).toBe("user@example.com");
   expect(take()).toBeUndefined();
 });
+
+test("rejection ends the wait without launching another email request", async () => {
+  const { options, send, requests, take } = emailStart();
+  await send();
+  options["error-callback"]("300010");
+  expect(take()?.earlyEmail).toEqual({ error: "code_not_sent" });
+  await options.callback("late");
+  expect(requests).toHaveLength(0);
+});
+
+test("changing login methods cancels a pending code even before hydration", async () => {
+  const { options, send, requests, dialog, take } = emailStart();
+  await send();
+  const other = dialog.querySelector<HTMLButtonElement>("[data-other]")!;
+  expect(other.disabled).toBe(false);
+  other.click();
+  await options.callback("late");
+  expect(requests).toHaveLength(0);
+  expect(take()?.earlyEmail).toEqual({ password: true });
+});
