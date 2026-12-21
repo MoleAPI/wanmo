@@ -90,7 +90,11 @@ export async function SetupGuideTemplate(props: {
   const siteOrigin = await getRequestSiteOrigin();
   const placeholder = "YOUR_API_KEY";
   const catalog = await getCatalog().catch(() => null);
-  const models = guideModels(catalog?.models ?? [], guide);
+  const models = guideModels(
+    catalog?.models ?? [],
+    guide,
+    content.exampleModel,
+  );
 
   const hasSteps = steps.length > 0;
   const hasCompat = COMPAT_ROWS.some((row) => guide.compatibility[row.key]);

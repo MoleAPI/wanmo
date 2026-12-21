@@ -23,6 +23,7 @@ export function isAvailableTextModel(m: GuideModel, now: number) {
 export function guideModels<T extends GuideModel>(
   models: T[],
   guide: SetupGuide,
+  exampleModel?: string,
 ) {
   // A model can be available over the API without being enabled in web chat.
   const { compatibility: c } = guide;
@@ -43,6 +44,8 @@ export function guideModels<T extends GuideModel>(
     .sort(
       (a, b) =>
         Number(b.is_free) - Number(a.is_free) ||
+        Number(b.model_name === exampleModel) -
+          Number(a.model_name === exampleModel) ||
         b.release_ts - a.release_ts ||
         a.model_name.localeCompare(b.model_name),
     )

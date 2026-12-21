@@ -14,6 +14,7 @@ export type GuideContent = {
   issues: string[];
   intro?: string;
   illustrated?: boolean;
+  exampleModel?: string;
   install?: { label: string; url: string };
   verification?: SetupVerification;
 };
@@ -209,6 +210,7 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
     }
     case "chatbox":
       return {
+        exampleModel: "gpt-6.3-astra",
         illustrated: true,
         install: {
           label: "Open Chatbox Web",
@@ -260,6 +262,7 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
       };
     case "sillytavern":
       return {
+        exampleModel: "claude-opus-5-5",
         illustrated: true,
         install: {
           label: "Install SillyTavern",
@@ -303,6 +306,7 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
       };
     case "page-assist":
       return {
+        exampleModel: "gpt-6.3-astra",
         illustrated: true,
         install: {
           label: "Install Page Assist",

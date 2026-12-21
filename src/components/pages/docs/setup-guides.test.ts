@@ -267,6 +267,15 @@ describe("corrected guides", () => {
       { ...paid, supported_endpoint_types: ["gemini"] },
     ];
     expect(guideModels(catalog, guide("open-webui"))).toEqual([free, paid]);
+    const newer = Array.from({ length: 5 }, (_, n) => ({
+      ...paid,
+      model_name: "new-" + n,
+      release_ts: 1,
+    }));
+    const app = guide("chatbox");
+    const shown = guideModels([...catalog, ...newer], app, paid.model_name);
+    expect(shown).toEqual([free, paid, ...newer.slice(0, 3)]);
+    expect(guideModels(catalog.slice(1), app, paid.model_name)).toEqual([free]);
     expect(guideModels(catalog, guide("codex"))).toEqual([]);
     expect(guideModels([], guide("opencode"))).toEqual([]);
     expect(guideModels(catalog, guide("claude-code"))).toEqual([]);
@@ -747,7 +756,7 @@ describe("illustrated English walkthroughs", () => {
         content.steps.flatMap((s) => (s.code ? [s.code.value] : [])),
       ).toEqual([source.baseUrl]);
       expect(content.steps.map((s) => s.body).join(" ")).toContain(
-        "paid example",
+        "`" + content.exampleModel + "` is a paid example",
       );
     }
   });
