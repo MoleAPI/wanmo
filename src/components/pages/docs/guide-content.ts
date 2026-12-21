@@ -1571,6 +1571,114 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "openpencil":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.2-astra",
+        intro:
+          "Choose OpenAI-compatible with `Completions` (not `Responses`), a `/v1` Base URL, and a dedicated Wanmo key. Check pricing before paid calls and test only in a blank design.",
+        install: {
+          label: "OpenPencil models and providers docs",
+          url: "https://openpencil.dev/user-guide/models-and-providers",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "openpencil-1",
+              960,
+              360,
+              "Redrawn OpenPencil OpenAI-compatible fields showing Completions selected, Base URL ending in /v1, and a masked API key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "openpencil-2",
+              960,
+              360,
+              "Redrawn OpenPencil Assignments fields showing example Model ID gpt-6.2-astra, Design agent assigned for chat, and Review and Vision left separate",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "hammerai":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Choose `Proxy` at the bottom of the right-panel `LLM` dropdown with a `/v1` Proxy URL and dedicated Wanmo key. Prompts and chat history are sent remotely, so check pricing and test in a new non-private chat.",
+        install: {
+          label: "HammerAI Proxy docs",
+          url: "https://www.hammerai.com/docs/models-proxy",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "hammerai-1",
+              960,
+              360,
+              "Redrawn HammerAI Settings fields showing LLM set to Proxy, Proxy URL ending in /v1, and a masked Proxy API Key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "hammerai-2",
+              960,
+              360,
+              "Redrawn HammerAI Settings fields showing Proxy Model set to example ID gemini-3.8-flash, optional context length left blank, and prompts noted as sent remotely",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "aiderdesk":
+      return {
+        illustrated: true,
+        exampleModel: "claude-opus-5-5",
+        intro:
+          "Set up an `OpenAI Compatible` profile with `Provider ID (prefix)` set to `wanmo`, a `/v1` Base URL, and a dedicated Wanmo key while leaving TLS verification intact. Check pricing before paid calls and test in a disposable project.",
+        install: {
+          label: "AiderDesk providers docs",
+          url: "https://github.com/magiksoft/aider-desk/blob/364fc2243fc58990aef3b96c1bba98a8e0244094/docs-site/docs/configuration/providers.md",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "aiderdesk-1",
+              960,
+              360,
+              "Redrawn AiderDesk Edit Provider fields showing Profile Name Wanmo, Provider ID wanmo, Base URL ending in /v1, and a masked API Key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "aiderdesk-2",
+              960,
+              360,
+              "Redrawn AiderDesk Model Library fields showing bare Model ID claude-opus-5-5, selector ID wanmo/claude-opus-5-5, and certificate verification kept enabled",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     default:
       return standard;
   }

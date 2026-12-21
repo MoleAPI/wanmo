@@ -3606,6 +3606,69 @@
       "STEP_4_DESC": "Check model pricing first. In a fresh test chat with no speech setup, send a short text message.\nConfirm the text reply, then match the time, model ID, and charge in Usage Logs.",
       "TS_1_DESC": "No reply or wrong model? Confirm `Url` ends in `/v1` once on the service, `API Key` is valid, and the exact Chat Completions ID is set in `Model` on the preset rather than on the service.",
       "TS_2_DESC": "To switch back, select another service or preset in Voxta, remove the `OpenAI Compatible` service if unused, and revoke the dedicated {appName} key."
+    },
+    "OPENPENCIL": {
+      "META": {
+        "TITLE": "OpenPencil Custom Model Setup | {appName}",
+        "DESCRIPTION": "Connect OpenPencil to {appName} Chat Completions with an OpenAI-compatible model, a /v1 Base URL, Completions mode, and separate Assignments.",
+        "KEYWORDS": "OpenPencil, OpenAI-compatible, Completions, design agent, vision, {appName} OpenPencil, gpt-6.2-astra"
+      },
+      "BADGE": "OpenPencil",
+      "TITLE": "Connect OpenPencil to Wanmo",
+      "SUBTITLE": "Add {appName} Chat Completions to OpenPencil for design tools and vision tasks.",
+      "OVERVIEW_DESC": "Use `Completions` (not `Responses`) with a `/v1` `Base URL` and a dedicated {appName} key. Check pricing before paid calls and test in a blank design.",
+      "STEP_1_TITLE": "Add an OpenAI-compatible model",
+      "STEP_1_DESC": "Open `Settings` → `Models` → `Add model` and select `OpenAI-compatible`.\nChoose `Completions` (not `Responses`), and prefer the desktop app if a browser hits CORS errors.",
+      "STEP_2_TITLE": "Set Base URL, key, and model ID",
+      "STEP_2_DESC": "Paste the address below into `Base URL` (ending in `/v1`, no endpoint suffix) and enter your dedicated {appName} API key.\nEnter an exact {appName} Chat Completions ID (`gpt-6.2-astra` is a paid example for design tools and vision).",
+      "STEP_3_TITLE": "Assign the Design agent model",
+      "STEP_3_DESC": "Open `Assignments` and set `Design agent` to your new model—this runs chat.\n`Review`, `Fast tasks`, and `Vision` are assigned separately, so leave them unchanged unless you want paid calls there too.",
+      "STEP_4_TITLE": "Verify reply and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. Open a blank design with no private projects, select your saved model, and send `Reply with OK. Do not edit the design.`\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or reply failed? Confirm `OpenAI-compatible` uses `Completions` (not `Responses`), `Base URL` ends in `/v1` with no suffix, your dedicated key is valid, and `Design agent` uses your exact model ID. If the browser reports CORS errors, use the desktop app.",
+      "TS_2_DESC": "To switch back, reassign `Design agent` to your previous model in `Assignments`, remove the {appName} entry under `Settings` → `Models`, and revoke the dedicated {appName} key if unused."
+    },
+    "HAMMERAI": {
+      "META": {
+        "TITLE": "HammerAI Proxy Setup | {appName}",
+        "DESCRIPTION": "Connect HammerAI character chats to {appName} Chat Completions using the Proxy option in the LLM dropdown with a /v1 Proxy URL and dedicated key.",
+        "KEYWORDS": "HammerAI, HammerAI proxy, LLM dropdown, character chat, OpenAI compatible, {appName} HammerAI, gemini-3.8-flash"
+      },
+      "BADGE": "HammerAI",
+      "TITLE": "Connect HammerAI to Wanmo",
+      "SUBTITLE": "Route HammerAI character chats through {appName} Chat Completions using the Proxy LLM option.",
+      "OVERVIEW_DESC": "Use `Proxy` with a `/v1` `Proxy URL` and a dedicated {appName} key. Prompts and chat history are sent remotely—test in a new non-private chat and check pricing first.",
+      "STEP_1_TITLE": "Select Proxy in chat Settings",
+      "STEP_1_DESC": "Open a new character chat with no private history—`Proxy` sends prompts and chat history remotely.\nOpen the right-hand `Settings`, select `Custom Model` if needed to reveal `LLM`, scroll to the bottom of the `LLM` dropdown, and choose `Proxy`.",
+      "STEP_2_TITLE": "Set Proxy URL and Proxy Model",
+      "STEP_2_DESC": "Paste the address below into `Proxy URL` (ending in `/v1` only, no extra path).\nEnter an exact {appName} Chat Completions ID in `Proxy Model` (`gemini-3.8-flash` is a paid example for frequent character turns).",
+      "STEP_3_TITLE": "Set context length and Proxy API Key",
+      "STEP_3_DESC": "Leave optional `Proxy Model Context Length` (some docs call it `Proxy Context Length`) blank if unknown.\nBefore pasting your key, confirm this chat has no private history—prompts are sent remotely. Then paste your dedicated {appName} key into `Proxy API Key`.",
+      "STEP_4_TITLE": "Verify reply and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first—frequent character turns add up. Reload after changing `Proxy URL`, before sending a short non-private message in the new chat.\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "No reply or request error? Confirm `Proxy` is selected at the bottom of the `LLM` dropdown (select `Custom Model` first if needed), `Proxy URL` ends in `/v1` only, `Proxy Model` holds an exact Chat Completions ID, optional `Proxy Model Context Length` (some docs call it `Proxy Context Length`) is blank if unknown, and `Proxy API Key` is valid. Reload after changing `Proxy URL`, before sending.",
+      "TS_2_DESC": "To switch back, pick your prior `LLM` option in the right-hand `Settings` dropdown (reload if needed), and revoke the dedicated {appName} key if unused."
+    },
+    "AIDERDESK": {
+      "META": {
+        "TITLE": "AiderDesk Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Connect AiderDesk to {appName} Chat Completions with an OpenAI Compatible profile, Provider ID wanmo, a /v1 Base URL, and a bare Model ID.",
+        "KEYWORDS": "AiderDesk, Model Library, OpenAI Compatible, Provider ID, code review, {appName} AiderDesk, claude-opus-5-5"
+      },
+      "BADGE": "AiderDesk",
+      "TITLE": "Connect AiderDesk to Wanmo",
+      "SUBTITLE": "Add {appName} Chat Completions to AiderDesk through an OpenAI Compatible profile for complex code reviews.",
+      "OVERVIEW_DESC": "Create a `wanmo` `OpenAI Compatible` profile in `Model Library` with a `/v1` `Base URL` and a dedicated {appName} key. Leave TLS verification intact and test in a disposable project.",
+      "STEP_1_TITLE": "Open Model Library and add a profile",
+      "STEP_1_DESC": "Open `Model Library` from the top bar icon or the cog by the model selector.\nCreate a new `OpenAI Compatible` profile and leave existing providers unchanged.",
+      "STEP_2_TITLE": "Fill profile fields, enable, and save",
+      "STEP_2_DESC": "Set `Profile Name` to `Wanmo`, `Provider ID (prefix)` to `wanmo`, and paste the address below into `Base URL` (ending in `/v1`, no extra path).\nUnder `TLS settings`, leave `Disable certificate verification` unchecked. Paste your dedicated {appName} key into `API Key`, then click `Enable` and `Save`.",
+      "STEP_3_TITLE": "Add a bare Model ID if missing",
+      "STEP_3_DESC": "If your model is missing, click `Add Model` and enter a bare {appName} Chat Completions ID in `Model ID` (`claude-opus-5-5` is a paid example for complex code reviews).\nDo not include the `wanmo/` prefix in `Model ID`—the selector adds the prefix from `Provider ID (prefix)` (such as `wanmo/claude-opus-5-5`).",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In a disposable project with no private files, select your `wanmo/` model and send `Reply with OK. Do not use tools.`\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Model missing or connection failed? Confirm `Provider ID (prefix)` is `wanmo`, `Base URL` ends in `/v1` once, `Disable certificate verification` stayed unchecked under `TLS settings`, `API Key` is valid, and you clicked `Enable` and `Save`. Keep `Model ID` bare—never type `wanmo/` inside `Model ID`.",
+      "TS_2_DESC": "To switch back, pick another provider model in the selector, disable or remove the `Wanmo` profile in `Model Library`, and revoke the dedicated {appName} key if unused."
     }
   },
   "FOOTER": {
