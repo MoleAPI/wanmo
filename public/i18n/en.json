@@ -2260,13 +2260,13 @@
     "GEMINI_CLI": {
       "META": {
         "TITLE": "Gemini CLI Integration - {appName}",
-        "DESCRIPTION": "Run the Gemini CLI on {appName} over the Gemini native API: set GOOGLE_GEMINI_BASE_URL to the bare address and your key in ~/.gemini/.env, then fix 404 and auth errors fast.",
+        "DESCRIPTION": "Set up Gemini CLI with {appName}. Choose API key authentication, use the root URL, and check the model and charges.",
         "KEYWORDS": "Gemini CLI, Google AI API, Gemini setup, Google GenAI SDK, {appName} Gemini, Gemini alternative"
       },
       "BADGE": "Gemini CLI",
-      "TITLE": "Gemini CLI Integration",
-      "SUBTITLE": "Use {appName} with the Gemini CLI and any Google GenAI-compatible client.",
-      "OVERVIEW_DESC": "Gemini CLI is the open-source coding agent from Google that edits files and runs commands in your terminal. It speaks the Gemini native API only, so point its base URL at the bare {appName} address and choose a model that {appName} serves on the Gemini route.",
+      "TITLE": "Connect Gemini CLI to Wanmo",
+      "SUBTITLE": "Use a {appName} key with Gemini CLI’s native Gemini API.",
+      "OVERVIEW_DESC": "Choose a Gemini native model. Check your balance and price first. The CLI may make background requests when it starts.",
       "INTRO_TITLE": "What is Gemini CLI?",
       "INTRO_DESC": "Gemini CLI is an open-source coding agent from Google that runs in your terminal.",
       "FEATURES": "Key Features",
@@ -2293,13 +2293,13 @@
     "OPENCLAW": {
       "META": {
         "TITLE": "OpenClaw Integration - {appName}",
-        "DESCRIPTION": "Use {appName} as the OpenAI-compatible model provider for OpenClaw. Set the base URL in openclaw.json and run your agent on Telegram, Discord or Slack.",
+        "DESCRIPTION": "Set up a separate {appName} profile for OpenClaw. Validate the provider, check the model ID, and verify a local agent request.",
         "KEYWORDS": "OpenClaw, OpenClaw setup, AI agent, {appName} OpenClaw, model provider, AI gateway"
       },
       "BADGE": "OpenClaw",
-      "TITLE": "OpenClaw Integration",
-      "SUBTITLE": "Use {appName} as the model provider for your OpenClaw agent.",
-      "OVERVIEW_DESC": "OpenClaw is an open-source agent platform for self-hosted AI assistants on Telegram, Discord, Slack, and more from one config. Set its openai provider to {appName}''s base URL and every channel reaches the full catalog with one key.",
+      "TITLE": "Connect OpenClaw to Wanmo",
+      "SUBTITLE": "Try {appName} without changing your usual OpenClaw profile.",
+      "OVERVIEW_DESC": "Use a {appName} key with credit. Choose a streaming Chat Completions model with tool support. Start with a new profile.",
       "INTRO_TITLE": "What is OpenClaw?",
       "INTRO_DESC": "OpenClaw is an open-source AI agent platform with multi-channel support, self-hosting, and configurable models.",
       "INSTALLATION": "Installation",
@@ -2980,13 +2980,13 @@
     "AIDER": {
       "META": {
         "TITLE": "Aider Setup with an OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect the Aider pair-programming CLI to {appName}. Set two env vars and pass openai/MODEL_ID as the model.",
+        "DESCRIPTION": "Connect Aider to {appName} with a temporary key. Check ask mode, test a reply, and compare the charge with your usage log.",
         "KEYWORDS": "Aider, Aider setup, AI pair programming CLI, {appName} Aider, LiteLLM, OpenAI-compatible"
       },
       "BADGE": "Aider",
-      "TITLE": "Aider Setup Guide",
-      "SUBTITLE": "Aider is LiteLLM-backed, so {appName}''s OpenAI-compatible base URL works with two env vars.",
-      "OVERVIEW_DESC": "Aider is LiteLLM-backed, so any OpenAI-compatible base URL works. Set two env vars and pass openai/MODEL_ID as the model.",
+      "TITLE": "Connect Aider to Wanmo",
+      "SUBTITLE": "Test {appName} in ask mode without editing your repository.",
+      "OVERVIEW_DESC": "Use a fresh terminal and a dedicated {appName} key. Choose a Chat Completions model and check your balance.",
       "STEP_1_TITLE": "Set environment variables",
       "STEP_1_DESC": "Aider reads OPENAI_API_BASE and OPENAI_API_KEY from your shell.",
       "STEP_2_TITLE": "Run aider with the openai/ prefix",
@@ -3211,13 +3211,13 @@
     "PI": {
       "META": {
         "TITLE": "Pi Terminal Harness Setup with models.json | {appName}",
-        "DESCRIPTION": "Add {appName} to the Pi terminal harness through models.json: the providers block, the api adapter, and which base address each adapter takes.",
+        "DESCRIPTION": "Add a {appName} provider to Pi models.json. Select the right API, load the key from your terminal, and verify the first request.",
         "KEYWORDS": "Pi harness, pi models.json, Pi custom provider, Pi API key, pi.dev, {appName} Pi"
       },
       "BADGE": "Pi",
-      "TITLE": "Pi Setup with models.json",
-      "SUBTITLE": "Add {appName} as a provider in the models.json file that Pi reads.",
-      "OVERVIEW_DESC": "Pi is a terminal harness that reads custom providers from a models.json file. It is a separate tool from DeepSeek Harness, even though DSH uses an adapter with a similar name, so configure each one in its own file.",
+      "TITLE": "Connect Pi to Wanmo",
+      "SUBTITLE": "Add {appName} to your model picker and verify a first reply.",
+      "OVERVIEW_DESC": "Use a {appName} key with credit. Choose a model that streams Responses or Chat Completions. Match the adapter to your model.",
       "STEP_1_TITLE": "Open models.json",
       "STEP_1_DESC": "Open the models.json file your Pi version reads. The official models configuration page linked below gives its location.",
       "STEP_2_TITLE": "Add the provider",

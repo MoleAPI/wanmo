@@ -182,13 +182,17 @@ export async function SetupGuideTemplate(props: {
 
   const toc = createTOC(tocItems, t("DOCS.TOC_TITLE"));
 
-  const osVariants = guide.quickStart
-    ? await buildOSVariants({
-        windows: { code: guide.quickStart[OS.WINDOWS], language: "powershell" },
-        macos: { code: guide.quickStart[OS.MACOS], language: "bash" },
-        linux: { code: guide.quickStart[OS.LINUX], language: "bash" },
-      })
-    : null;
+  const osVariants =
+    !content.illustrated && guide.quickStart
+      ? await buildOSVariants({
+          windows: {
+            code: guide.quickStart[OS.WINDOWS],
+            language: "powershell",
+          },
+          macos: { code: guide.quickStart[OS.MACOS], language: "bash" },
+          linux: { code: guide.quickStart[OS.LINUX], language: "bash" },
+        })
+      : null;
 
   // Only prefill free Responses models in the v1 sample. Preserve known limits.
   const freeIds = models

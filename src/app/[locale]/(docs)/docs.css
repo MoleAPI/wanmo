@@ -42,3 +42,8 @@
 html.dark .docs-theme .shiki span[style*="--shiki-dark:#666666"] {
   color: var(--muted-foreground);
 }
+
+/* Keep the JSON property quotes as legible as the names they surround. */
+html.dark .docs-theme .shiki span[style*="--shiki-dark:#B8A96577" i] {
+  color: #b8a965;
+}

@@ -191,6 +191,10 @@ export function illustratedClientInstructions(apiUrl: string) {
     `- Codex: back up ~/.codex/config.toml. Put model and model_provider = "wanmo" before all tables. Merge [model_providers.wanmo] with name = "Wanmo", base_url = "${root}/v1", wire_api = "responses", env_key = "WANMO_API_KEY". Use a streaming Responses model. Enter the key privately in the same shell. Restore the backup to revert.`,
     `- Open WebUI: as admin open Settings > Connections, add OpenAI-Compatible (Chat Completions) with ${root}/v1 and Bearer authentication. Limit workspace access. Model discovery alone does not verify a chat. Disable the connection to revert.`,
     `- CC Switch: back up settings. In Claude Code use Direct > Add Provider > Custom Configuration, API Endpoint ${root}, Anthropic Messages, Full URL off. Codex uses a separate provider with ${root}/v1 and Responses. Switch back to the previous provider to revert.`,
+    `- OpenClaw: use a fresh --profile wanmo. In ~/.openclaw-wanmo/openclaw.json add models.providers.wanmo with baseUrl ${root}/v1, api openai-completions and apiKey "\${WANMO_API_KEY}". Set agents.defaults.model.primary to wanmo/YOUR_MODEL_ID and use the bare ID in the provider models list. Validate before a local agent turn.`,
+    `- Pi: back up ~/.pi/agent/models.json and merge providers.wanmo. Set baseUrl ${root}/v1, apiKey "$WANMO_API_KEY", and api openai-responses or openai-completions according to the model. Verify with /model and a reply.`,
+    `- Aider: use OPENAI_API_BASE=${root}/v1 and enter OPENAI_API_KEY privately in the same terminal. Start aider --model openai/YOUR_MODEL_ID --chat-mode ask --no-git in an empty folder.`,
+    `- Gemini CLI 0.74.1: back up ~/.gemini/settings.json, set security.auth.selectedType to gemini-api-key and use GOOGLE_GEMINI_BASE_URL=${root} without /v1. Enter GEMINI_API_KEY privately. Check for background charges. Restore the original sign-in method afterwards.`,
     "- Never share a key or use a placeholder model ID. Check the price, send a short test, then match the reply to its time, model and charge in Usage Logs.",
   ];
 }

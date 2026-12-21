@@ -22,7 +22,22 @@ function photo(name: string, width: number, height: number, alt: string) {
   return { image: { src: `/images/docs/${name}.webp`, width, height }, alt };
 }
 
-function promptForKey(key: "ANTHROPIC_API_KEY" | "WANMO_API_KEY") {
+function baseCommand(
+  name: "OPENAI_API_BASE" | "GOOGLE_GEMINI_BASE_URL",
+  url: string,
+) {
+  const unix = { lang: "bash", value: `export ${name}="${url}"` };
+  return {
+    windows: { lang: "powershell", value: `$env:${name} = "${url}"` },
+    macos: unix,
+    linux: unix,
+  };
+}
+
+function promptForKey(
+  key:
+    "ANTHROPIC_API_KEY" | "WANMO_API_KEY" | "OPENAI_API_KEY" | "GEMINI_API_KEY",
+) {
   const unix = {
     lang: "bash",
     value: `printf 'Wanmo API key: '; read -rs ${key} && export ${key} && echo`,
@@ -310,6 +325,307 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
             {
               label: "Claude Code gateway setup",
               url: "https://code.claude.com/docs/en/llm-gateway",
+            },
+          ],
+        },
+      };
+    case "aider":
+      return {
+        illustrated: true,
+        install: {
+          label: "Install Aider",
+          url: "https://aider.chat/docs/install.html",
+        },
+        steps: [
+          {
+            title: "Point Aider at Wanmo",
+            body: "Run `aider --version`. If it fails, install Aider and reopen your terminal.\nSet the address below. Keep `/v1` and let Aider add `/chat/completions`.",
+            osCode: baseCommand("OPENAI_API_BASE", guide.baseUrl),
+          },
+          {
+            title: "Enter your key privately",
+            body: "Run the command for your system. Paste your Wanmo key at the hidden prompt and press Enter. Stay in this terminal.",
+            osCode: promptForKey("OPENAI_API_KEY"),
+          },
+          {
+            title: "Start in ask mode",
+            body: "Replace `YOUR_MODEL_ID` with the exact Wanmo ID. Keep the `openai/` prefix. Start in an empty folder without project settings.\nLook for your model and `ask edit format`. The model in the screenshot is an example.",
+            code: {
+              lang: "bash",
+              value:
+                "aider --model openai/YOUR_MODEL_ID --chat-mode ask --no-git",
+            },
+            ...photo(
+              "aider-mode",
+              788,
+              182,
+              "Aider shows an example model in ask edit format with no Git repository",
+            ),
+          },
+          {
+            title: "Check the reply and the charge",
+            body: "Check the price. At `ask>`, send `Reply with OK. Do not use tools.` The screenshot shows a simulated reply.\nOpen Wanmo Usage Logs. Match the time, model, and charge. Aider’s cost estimate can differ from your bill.",
+            ...photo(
+              "aider-test",
+              647,
+              143,
+              "A short test at the ask prompt and an example OK reply",
+            ),
+          },
+        ],
+        issues: [
+          "Unknown model? Check the exact ID after `openai/`. A local metadata warning alone cannot tell you whether Wanmo accepts it.",
+          "Missing usage record? Stop and check whether an Aider configuration file overrides your address or key.",
+          "To switch back, type `/exit` and close this terminal. Keep the key out of project files.",
+        ],
+        verification: {
+          version: "0.86.2",
+          reviewed,
+          sources: [
+            {
+              label: "OpenAI-compatible APIs",
+              url: "https://aider.chat/docs/llms/openai-compat.html",
+            },
+            {
+              label: "Aider command options",
+              url: "https://aider.chat/docs/config/options.html",
+            },
+          ],
+        },
+      };
+    case "gemini-cli":
+      return {
+        illustrated: true,
+        install: {
+          label: "Install Gemini CLI",
+          url: "https://geminicli.com/docs/get-started/installation/",
+        },
+        steps: [
+          {
+            title: "Choose API key authentication",
+            body: "Run `gemini --version`. These steps target 0.74.1. Close Gemini CLI and back up `~/.gemini/settings.json` in your home folder.\nFor a new file, use the JSON below. For an existing file, update only `security.auth.selectedType`. This changes the sign-in method for other projects too.",
+            code: {
+              lang: "json",
+              value: `{
+  "security": {
+    "auth": { "selectedType": "gemini-api-key" }
+  }
+}`,
+            },
+          },
+          {
+            title: "Set the root address",
+            body: "Use a fresh terminal. Leave off `/v1` and `/v1beta`. Gemini CLI supplies its own model path.",
+            osCode: baseCommand("GOOGLE_GEMINI_BASE_URL", guide.baseUrl),
+          },
+          {
+            title: "Enter your key privately",
+            body: "Paste your Wanmo key at the hidden prompt. Keep this terminal open. Never paste the key into chat or save it in your project.",
+            osCode: promptForKey("GEMINI_API_KEY"),
+          },
+          {
+            title: "Check the sign-in method",
+            body: "Replace `YOUR_MODEL_ID` with a Gemini native ID. Run this in an empty folder you control. If asked, trust only that folder.\nLook for `Authenticated with gemini-api-key`. If you see Google sign-in or Vertex AI, quit and check the settings before sending a prompt.",
+            code: { lang: "bash", value: "gemini -m YOUR_MODEL_ID" },
+            ...photo(
+              "gemini-auth",
+              803,
+              182,
+              "Gemini CLI 0.74.1 reports gemini-api-key as the authentication method",
+            ),
+          },
+          {
+            title: "Verify the selected model",
+            body: "Check the model at the bottom right. The screenshot uses an example ID. Send `Reply with OK. Do not use tools.`\nOpen Wanmo Usage Logs. Check the model, time, and charges, including any background requests.",
+            ...photo(
+              "gemini-model",
+              1259,
+              219,
+              "A short prompt above the example Gemini model in the lower right corner",
+            ),
+          },
+        ],
+        issues: [
+          "Invalid auth method selected? Check `security.auth.selectedType` and any project settings that override it. Reopen the CLI in the same terminal.",
+          "No matching request? Check the root address and Gemini native support before retrying. A Chat Completions model alone won’t work.",
+          "To switch back, quit Gemini CLI, close the terminal, and restore the original sign-in setting. Remove only the setting you added if there was no previous file.",
+        ],
+        verification: {
+          version: "0.74.1",
+          reviewed,
+          sources: [
+            {
+              label: "Gemini CLI authentication",
+              url: "https://geminicli.com/docs/get-started/authentication/",
+            },
+            {
+              label: "Gemini CLI configuration",
+              url: "https://geminicli.com/docs/reference/configuration/",
+            },
+          ],
+        },
+      };
+    case "pi":
+      return {
+        illustrated: true,
+        install: { label: "Install Pi", url: "https://pi.dev/" },
+        steps: [
+          {
+            title: "Add Wanmo to models.json",
+            body: "Run `pi --version`. Back up `~/.pi/agent/models.json`. Create the folder and file if missing. For an existing file, merge only the `wanmo` entry under `providers`.\nReplace `YOUR_MODEL_ID` with an exact Responses ID. For a Chat Completions model, change `api` to `openai-completions`. Keep `/v1` and the literal `$WANMO_API_KEY` in both cases.",
+            code: {
+              lang: "json",
+              value: `{
+  "providers": {
+    "wanmo": {
+      "baseUrl": "${guide.baseUrl}",
+      "api": "openai-responses",
+      "apiKey": "$WANMO_API_KEY",
+      "models": [{ "id": "YOUR_MODEL_ID" }]
+    }
+  }
+}`,
+            },
+          },
+          {
+            title: "Enter the key in your terminal",
+            body: "Run the command for your system and paste your Wanmo key at the hidden prompt. Pi reads it from this terminal.",
+            osCode: promptForKey("WANMO_API_KEY"),
+          },
+          {
+            title: "Check the local model list",
+            body: "Look for `wanmo` and your ID. This confirms that Pi read your file. Even an invented model can appear here.",
+            code: { lang: "bash", value: "pi --list-models wanmo" },
+            ...photo(
+              "pi-list",
+              945,
+              105,
+              "Pi lists the wanmo provider beside an example model ID",
+            ),
+          },
+          {
+            title: "Select your Wanmo model",
+            body: "Start Pi in a folder you control. Type `/model` and press Enter. Search for `wanmo` and choose your exact ID with Enter. The screenshot shows an example.",
+            code: { lang: "bash", value: "pi --no-tools --no-session" },
+            ...photo(
+              "pi-picker",
+              552,
+              219,
+              "The Pi model picker filtered to the wanmo provider",
+            ),
+          },
+          {
+            title: "Verify the first request",
+            body: "Check the price and send `Reply with OK. Do not use tools.`\nAfter the reply, match the time, model, and charge in Wanmo Usage Logs. If the record is missing, check the selected provider before retrying.",
+          },
+        ],
+        issues: [
+          "No model in the picker? Check the JSON and the environment variable. In Pi 1.10.0 the leading `$` tells Pi to read the variable.",
+          "Wrong endpoint? Responses uses `openai-responses`. Chat Completions uses `openai-completions`. Check support before switching.",
+          "To switch back, exit Pi and close the terminal. Restore the backup or remove only the `wanmo` entry you added.",
+        ],
+        verification: {
+          version: "1.10.0",
+          reviewed,
+          sources: [
+            {
+              label: "Pi models configuration",
+              url: "https://docs.pi.dev/latest/models-configuration",
+            },
+            { label: "Pi CLI options", url: "https://docs.pi.dev/latest/cli" },
+          ],
+        },
+      };
+    case "openclaw":
+      return {
+        illustrated: true,
+        install: {
+          label: "Install OpenClaw",
+          url: "https://docs.openclaw.ai/install",
+        },
+        steps: [
+          {
+            title: "Create a separate profile",
+            body: "Run `openclaw --version`. In your home folder, create `.openclaw-wanmo/openclaw.json`. If the folder already exists, stop and choose an unused profile name in the path and every command.\nReplace all three occurrences of `YOUR_MODEL_ID` with the same exact ID. Keep the `wanmo/` prefix only in `primary`. Leave `${WANMO_API_KEY}` as written.",
+            code: {
+              lang: "json",
+              value: `{
+  "agents": {
+    "defaults": { "model": { "primary": "wanmo/YOUR_MODEL_ID" } }
+  },
+  "models": {
+    "providers": {
+      "wanmo": {
+        "baseUrl": "${guide.baseUrl}",
+        "api": "openai-completions",
+        "apiKey": "\${WANMO_API_KEY}",
+        "models": [{ "id": "YOUR_MODEL_ID", "name": "YOUR_MODEL_ID" }]
+      }
+    }
+  }
+}`,
+            },
+          },
+          {
+            title: "Enter the key privately",
+            body: "Open a new terminal. Run the command below and paste your key at the hidden prompt. Use this terminal for the remaining steps.",
+            osCode: promptForKey("WANMO_API_KEY"),
+          },
+          {
+            title: "Validate the profile",
+            body: "Look for `Config valid` and the new profile path. If you see your regular profile, stop and check the profile flag.",
+            code: {
+              lang: "bash",
+              value: "openclaw --profile wanmo config validate",
+            },
+            ...photo(
+              "openclaw-config",
+              756,
+              68,
+              "OpenClaw confirms the configuration in the separate wanmo profile",
+            ),
+          },
+          {
+            title: "Check the provider and ID",
+            body: "Look for `wanmo/` followed by your exact model ID. The screenshot uses an example. This list can come from the local file even when the model is unavailable.",
+            code: {
+              lang: "bash",
+              value: "openclaw --profile wanmo models list --provider wanmo",
+            },
+            ...photo(
+              "openclaw-list",
+              819,
+              95,
+              "OpenClaw lists an example text model under wanmo",
+            ),
+          },
+          {
+            title: "Run one local agent turn",
+            body: "Check the price first. The agent runs locally but sends the request to Wanmo. Run it from a trusted, empty folder without connecting a messaging channel.\nAfter the reply, compare the time, model, and charge in Wanmo Usage Logs. Stop if they don’t match.",
+            code: {
+              lang: "bash",
+              value:
+                'openclaw --profile wanmo agent --local --agent main --message "Reply with OK. Do not use tools."',
+            },
+          },
+        ],
+        issues: [
+          "Missing key? Re-enter it in the same terminal. Keep the variable reference in the JSON file.",
+          "Wrong model? Check the provider prefix and all three IDs. A valid configuration does not prove access.",
+          "To switch back, close the terminal and run OpenClaw without the test profile. Keep your original profile intact.",
+        ],
+        verification: {
+          version: "2026.12.16",
+          reviewed,
+          sources: [
+            { label: "OpenClaw profiles", url: "https://docs.openclaw.ai/cli" },
+            {
+              label: "Model providers",
+              url: "https://docs.openclaw.ai/concepts/model-providers",
+            },
+            {
+              label: "Agent command",
+              url: "https://docs.openclaw.ai/cli/agent",
             },
           ],
         },
