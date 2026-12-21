@@ -14,6 +14,7 @@ export type GuideContent = {
   issues: string[];
   intro?: string;
   illustrated?: boolean;
+  exampleModel?: string;
   install?: { label: string; url: string };
   verification?: SetupVerification;
 };
@@ -207,6 +208,297 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         },
       };
     }
+    case "cherry-studio":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        install: {
+          label: "Cherry Studio 2.2.9",
+          url: "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.9",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "cherry-provider",
+              554,
+              179,
+              "Wanmo in Provider Name above the empty API Key field",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "cherry-endpoint",
+              552,
+              141,
+              "OpenAI base URL ending in /v1 and a request path ending in /v1/chat/completions",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "cherry-model",
+              559,
+              115,
+              "GPT-6.3 Astra selected in the list of models returned by the provider",
+            ),
+          },
+          {
+            title: "Try a new chat",
+            body: "Click `Next`. On `Choose Default Model`, use `Set up later` to keep your defaults. In a new chat, click `Select Model` and choose the verified model under `Wanmo`.\nSend `Reply only with OK`. Look for `OK` and match the time, model ID, and charge in Usage Logs.",
+          },
+        ],
+        issues: [text("DOCS.CHERRY_STUDIO.TS_1_DESC"), ...issues],
+        verification: {
+          version: "2.2.9",
+          reviewed,
+          sources: [
+            {
+              label: "Custom provider settings",
+              url: "https://github.com/CherryHQ/cherry-studio/tree/v2.2.9/src/renderer/pages/settings/ProviderSettings",
+            },
+          ],
+        },
+      };
+    case "anythingllm":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        install: {
+          label: "AnythingLLM 1.21.0",
+          url: "https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.21.0",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "anythingllm-provider",
+              731,
+              135,
+              "Generic OpenAI selected under LLM Provider, with Save changes at the right",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "anythingllm-address",
+              545,
+              99,
+              "Base URL ending in /v1 beside the empty API Key field",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "anythingllm-model",
+              545,
+              196,
+              "Selected Model set to claude-sonnet-5-5 with example context and reply limits of 8192 and 1024 tokens",
+            ),
+          },
+          {
+            title: "Check the workspace model",
+            body: "Open an empty workspace that uses the default model. Send `Reply only with OK` before attaching any documents.\nCheck for `OK` and match the time, model ID, and charge in Usage Logs.",
+          },
+        ],
+        issues: issues,
+        verification: {
+          version: "1.21.0",
+          reviewed,
+          sources: [
+            {
+              label: "Generic OpenAI settings",
+              url: "https://docs.anythingllm.com/setup/llm-configuration/cloud/openai-generic",
+            },
+          ],
+        },
+      };
+    case "jan":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        install: {
+          label: "Jan 0.8.8",
+          url: "https://github.com/menloresearch/jan/releases/tag/v0.8.8",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "jan-provider",
+              672,
+              384,
+              "Jan custom provider with OpenAI-compatible selected, a /v1 base URL, and a masked key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "jan-model",
+              672,
+              220,
+              "Add New Model dialog with gemini-3.8-flash in the Model ID field",
+            ),
+          },
+          { ...steps[3], code: undefined },
+        ],
+        issues: issues,
+        verification: {
+          version: "0.8.8",
+          reviewed,
+          sources: [
+            {
+              label: "Jan provider settings",
+              url: "https://github.com/menloresearch/jan/tree/v0.8.8/web-app/src/routes/settings/providers",
+            },
+          ],
+        },
+      };
+    case "chatbox":
+      return {
+        exampleModel: "gpt-6.3-astra",
+        illustrated: true,
+        install: {
+          label: "Open Chatbox Web",
+          url: "https://web.chatboxai.app/",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "chatbox-provider",
+              380,
+              260,
+              "Add provider with Wanmo as the name and OpenAI API Compatible as the API mode",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "chatbox-address",
+              710,
+              220,
+              "API Host without a path, API Path set to /v1/chat/completions and the combined preview",
+            ),
+          },
+          {
+            ...steps[2],
+            code: undefined,
+            ...photo(
+              "chatbox-model",
+              440,
+              456,
+              "Edit Model with gpt-6.3-astra in Model ID, Chat selected and Save at the bottom",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: {
+          version: "Web build 2026-12-18",
+          reviewed,
+          sources: [
+            {
+              label: "Chatbox model configuration",
+              url: "https://docs.chatboxai.app/en/guides/providers",
+            },
+          ],
+        },
+      };
+    case "sillytavern":
+      return {
+        exampleModel: "gemini-3.8-flash",
+        illustrated: true,
+        install: {
+          label: "Install SillyTavern",
+          url: "https://docs.sillytavern.app/installation/",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "sillytavern-source",
+              584,
+              232,
+              "Chat Completion with Custom (OpenAI-compatible) selected above an endpoint ending in /v1",
+            ),
+          },
+          { ...steps[2], code: { lang: "text", value: guide.baseUrl } },
+          { ...steps[3], code: undefined },
+          {
+            ...steps[4],
+            ...photo(
+              "sillytavern-model",
+              580,
+              239,
+              "The model ID gemini-3.8-flash above the Connect and Test Message buttons",
+            ),
+          },
+          steps[5],
+        ],
+        issues,
+        verification: {
+          version: "1.20.1",
+          reviewed,
+          sources: [
+            {
+              label: "SillyTavern custom endpoints",
+              url: "https://docs.sillytavern.app/usage/api-connections/openai/",
+            },
+          ],
+        },
+      };
+    case "page-assist":
+      return {
+        exampleModel: "gpt-6.3-astra",
+        illustrated: true,
+        install: {
+          label: "Install Page Assist",
+          url: "https://github.com/n4ze3m/page-assist#installation",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "page-assist-provider",
+              520,
+              278,
+              "Custom provider with Wanmo as the provider name and a Base URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[2],
+            code: undefined,
+            ...photo(
+              "page-assist-model",
+              520,
+              430,
+              "Model List with only gpt-6.3-astra checked, Chat Model selected and Save below",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: {
+          version: "Chrome extension 1.5.97",
+          reviewed,
+          sources: [
+            {
+              label: "Page Assist compatible providers",
+              url: "https://github.com/n4ze3m/page-assist/blob/main/docs/providers/openai.md",
+            },
+          ],
+        },
+      };
     case "open-webui": {
       const [admin, add, fields, test] = steps;
       return {
@@ -629,6 +921,763 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
             },
           ],
         },
+      };
+    case "qoder":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Use a dedicated Wanmo key in Qoder desktop with Chat Completions and a `/v1` Base URL. Check pricing first; `Validate and add model` sends a test request that can incur charges.",
+        install: {
+          label: "Qoder custom models docs",
+          url: "https://docs.qoder.com/qoder/custom-models",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "qoder-1",
+              960,
+              360,
+              "Schematic diagram showing Wanmo as a Custom OpenAI Compatible provider in Qoder using the Chat Completions API and a base URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "qoder-2",
+              960,
+              360,
+              "Schematic diagram showing the gpt-6.3-astra paid coding example, context limit settings, and that validation may incur charges",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "openwork":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "OpenWork uses workspace-root `opencode.jsonc` with singular `provider` and a `/v1` base URL. Use a dedicated Wanmo key, check pricing first, and test in an empty trusted workspace without private documents. Organization policy may block custom providers.",
+        install: {
+          label: "OpenWork custom LLM docs",
+          url: "https://openworklabs.com/docs/start-here/connect-your-stack/add-a-custom-llm",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "openwork-1",
+              960,
+              360,
+              "Schematic diagram showing Wanmo merged under singular provider.wanmo in workspace-root opencode.jsonc with @ai-sdk/openai-compatible and a base URL ending in /v1",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            ...photo(
+              "openwork-2",
+              960,
+              360,
+              "Schematic diagram showing WANMO_API_KEY added in Settings > Environment, Reload OpenCode config in the command palette, and the claude-sonnet-5-5 paid document example",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "t3-code":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "T3 Code uses OpenCode `2.0.18+` (`@opencode/cli`) on your server host with plural `providers` and a `/v1` base URL. Do not run 1.x and 2.x side by side. Check pricing first.",
+        install: {
+          label: "T3 Code OpenCode docs",
+          url: "https://t3.codes/docs/providers-opencode",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "t3-code-1",
+              960,
+              360,
+              "Schematic diagram showing OpenCode 2.0.18+ without side-by-side 1.x, local versus external Server URL rules, and OPENCODE_SERVER_PASSWORD",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            osCode: promptForKey("WANMO_API_KEY"),
+            ...photo(
+              "t3-code-2",
+              960,
+              360,
+              "Schematic diagram showing Wanmo merged on the server host, the WANMO_API_KEY environment variable, and the gpt-6.3-astra paid coding example",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "factory-droid":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Add Wanmo to personal `~/.factory/settings.json` with `generic-chat-completion-api` (Chat Completions) and a `/v1` `baseUrl`. Check pricing first.",
+        install: {
+          label: "Factory BYOK docs",
+          url: "https://docs.factory.com/model-independence/byok",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "factory-droid-1",
+              960,
+              360,
+              "Field diagram showing personal ~/.factory/settings.json with generic-chat-completion-api and the literal WANMO_API_KEY variable reference",
+            ),
+          },
+          { ...steps[1], osCode: promptForKey("WANMO_API_KEY") },
+          {
+            ...steps[2],
+            ...photo(
+              "factory-droid-2",
+              960,
+              360,
+              "Real Droid terminal screen showing Factory sign-in choices before opening /model > Custom Models",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "zeroclaw":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Configure `[providers.models.custom.wanmo]` in ZeroClaw for Chat Completions with an env-var key on an existing agent. Check pricing first.",
+        install: {
+          label: "ZeroClaw custom providers (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/providers/custom.md",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "zeroclaw-1",
+              960,
+              360,
+              "Field diagram showing schema_version 4 and [providers.models.custom.wanmo] with a /v1 uri in ZeroClaw config.toml",
+            ),
+          },
+          steps[1],
+          steps[2],
+          {
+            ...steps[3],
+            ...photo(
+              "zeroclaw-2",
+              960,
+              360,
+              'Real terminal showing zeroclaw agent --agent demo -m "Reply only with OK" and a simulated OK reply (demo is a sample alias)',
+            ),
+          },
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "litellm":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Call Wanmo Chat Completions through the LiteLLM Python SDK in a virtualenv using `getpass` and `api_base` ending in `/v1`. Check pricing first.",
+        install: {
+          label: "LiteLLM OpenAI-compatible docs",
+          url: "https://docs.litellm.ai/docs/providers/openai_compatible",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "litellm-1",
+              960,
+              360,
+              "Field diagram showing a Python virtualenv, the litellm SDK package, and getpass hidden key input",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            ...photo(
+              "litellm-2",
+              960,
+              360,
+              "Real terminal showing python smoke_test.py, the hidden Wanmo API key prompt, and a simulated OK reply",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "dify":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "Connect Wanmo via Dify's `OpenAI-API-compatible` plugin for Chat Completions and test inside a new draft `LLM` node without changing defaults. Clicking `Save` sends a validation ping that can incur charges.",
+        install: {
+          label: "Dify OpenAI-API-compatible plugin",
+          url: "https://marketplace.dify.ai/plugin/langgenius/openai_api_compatible",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "dify-1",
+              960,
+              360,
+              "Redrawn Dify OpenAI-API-compatible plugin fields showing Model Name claude-sonnet-5-5, API Base URL ending in /v1, and Completion mode set to Chat",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "dify-2",
+              960,
+              360,
+              "Field diagram showing optional model name for API endpoint, a new draft LLM node scope, and unchanged workspace defaults",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "rikkahub":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Connect RikkaHub on Android to Wanmo using Chat Completions with `Response API` off and a `/v1` `API Base Url`. Use a dedicated key and check model pricing before sending; `Test Connection` may incur charges.",
+        install: {
+          label: "RikkaHub source",
+          url: "https://github.com/rikkahub/rikkahub/tree/3e70c0115e761e3a3b8dce763169e7f3c6ae1a46",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "rikkahub-1",
+              960,
+              360,
+              "Redrawn RikkaHub OpenAI form showing provider name Wanmo, Enable on, API Base Url ending in /v1, API Path /chat/completions, and Response API off",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "rikkahub-2",
+              960,
+              360,
+              "Redrawn RikkaHub diagram showing gemini-3.8-flash (paid) as Model ID, selecting the saved Wanmo model in a new chat, and a Test Connection cost reminder",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "kelivo":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "Connect Kelivo to Wanmo using Chat Completions with `Response API` off and `API Base URL` including `/v1`. Use a dedicated key, check model pricing before sending, and keep private files out of the initial test.",
+        install: {
+          label: "Kelivo source",
+          url: "https://github.com/Chevey339/kelivo/tree/561fcd0f13367fb0a9dd82b4465106a18c0bf495",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "kelivo-1",
+              960,
+              360,
+              "Redrawn Kelivo OpenAI form showing provider name Wanmo, Enabled on, API Base URL ending in /v1, API Path /chat/completions, and Response API off",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "kelivo-2",
+              960,
+              360,
+              "Redrawn Kelivo diagram showing claude-sonnet-5-5 (paid) as Model ID, Add Model and picking the saved model in chat, and excluding private files while checking pricing first",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "tavo":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Add Wanmo in Tavo under `Custom (OpenAI Protocol)` with `API Base URL` ending in `/v1` only. Use a dedicated key, check pricing first, and test in a new character chat without private history.",
+        install: {
+          label: "Tavo OpenAI-protocol guide",
+          url: "https://docs.tavoai.dev/en/guides/api-setting/get-key/openai-protocol/",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "tavo-1",
+              960,
+              360,
+              "Redrawn Tavo API Connections form showing Model Platform set to Custom (OpenAI Protocol), API Key, and API Base URL ending in /v1 only",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "tavo-2",
+              960,
+              360,
+              "Redrawn Tavo diagram showing gemini-3.8-flash (paid) as Model ID, saving as a temporary default in API Connections, and testing in a character chat without history after checking pricing",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "freebuff":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Configure Wanmo in Freebuff CLI via `/byok` (one command per line) using Chat Completions, a `/v1` base URL, and `WANMO_API_KEY` from the parent shell. Check model pricing before sending a chat prompt.",
+        install: {
+          label: "Freebuff BYOK source",
+          url: "https://github.com/CodebuffAI/freebuff/blob/9e898ae115578fc92fd90535ed23948092a245b7/cli/src/commands/byok.ts",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "freebuff-1",
+              960,
+              360,
+              "Real Freebuff CLI 0.2.39 terminal displaying Press ENTER to login",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "freebuff-2",
+              960,
+              360,
+              "Redrawn Freebuff BYOK command fields showing validate for listing only, select starting a new chat, and remove to roll back",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "chatwise":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Connect ChatWise desktop to Wanmo using a custom OpenAI-compatible provider (Chat Completions) and an API Base URL ending in `/v1`. Use a dedicated key and check model pricing before paid calls.",
+        install: {
+          label: "ChatWise custom provider docs",
+          url: "https://docs.chatwise.app/custom-provider",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "chatwise-1",
+              960,
+              360,
+              "Redrawn ChatWise custom provider fields showing Provider type OpenAI-compatible, API Base URL ending in /v1, and API Key using a dedicated Wanmo key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "chatwise-2",
+              960,
+              360,
+              "Redrawn ChatWise chat model fields showing Model ID gemini-3.8-flash, Display Name Wanmo Gemini (paid), and Fetch models noted as list is not proof",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "dyad":
+      return {
+        illustrated: true,
+        exampleModel: "claude-opus-5-5",
+        intro:
+          "Use Chat Completions with a dedicated Wanmo key and an API Base URL ending in `/v1`. Check pricing before paid calls and test only in a disposable app.",
+        install: {
+          label: "Dyad custom models docs",
+          url: "https://www.dyad.sh/docs/guides/ai-models/custom-models",
+        },
+        steps: [
+          {
+            ...steps[0],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "dyad-1",
+              960,
+              360,
+              "Redrawn Dyad Add Custom Provider fields showing immutable Provider ID wanmo, Display Name Wanmo, and API Base URL ending in /v1",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            ...photo(
+              "dyad-2",
+              960,
+              360,
+              "Redrawn Dyad Add Custom Model fields showing Model ID claude-opus-5-5, Name Wanmo Opus (paid), and Max Output Tokens left blank for default",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "nanobrowser":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Tested on Nanobrowser 0.3.0 (Chat Completions, OpenAI-compatible). Pick `OpenAI-compatible` before `Add a provider`, use a dedicated key with a `/v1` Server address, and check pricing before `Test models` or page tasks.",
+        install: {
+          label: "Nanobrowser repo (09ffdf4)",
+          url: "https://github.com/nanobrowser/nanobrowser/tree/09ffdf47e53b1f2b35ccc815fbc83c56f266965f",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "nanobrowser-1",
+              816,
+              210,
+              "Real Nanobrowser 0.3.0 Settings > Providers screenshot showing OpenAI-compatible selected in the dropdown beside Add a provider",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "nanobrowser-2",
+              826,
+              320,
+              "Real Nanobrowser 0.3.0 saved provider screenshot showing Name Wanmo, masked API key, illustrative Server address https://api.example.com/v1 (use your copied Wanmo address), Models gemini-3.8-flash, and Test models",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "lumiverse":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Save a separate Custom connection (Chat Completions) with an API URL ending in `/v1` and a dedicated key while leaving Default unchanged. Check pricing before clicking `Test` or sending chats—frequent turns add up.",
+        install: {
+          label: "Lumiverse provider guide",
+          url: "https://lumiverse.chat/guides/connections/providers/",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "lumiverse-1",
+              960,
+              360,
+              "Redrawn Lumiverse New Connection fields showing Provider Custom, Model gemini-3.8-flash, and API URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "lumiverse-2",
+              960,
+              360,
+              "Redrawn Lumiverse connection key fields showing a masked API Key, Default noted as leave unchanged, and Test noted as may bill balance",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "voxta":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Install the OpenAI Compatible service (Chat Completions) with a `/v1` Url and dedicated key, then set `Model` on the preset. Check pricing before sending a test message.",
+        install: {
+          label: "Voxta OpenAI-compatible docs",
+          url: "https://doc.voxta.ai/docs/server/services/llm/openai-compatible",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "voxta-1",
+              960,
+              360,
+              "Redrawn Voxta OpenAI Compatible service fields showing Service OpenAI Compatible, Url ending in /v1, and a masked API Key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "voxta-2",
+              960,
+              360,
+              "Redrawn Voxta preset model fields showing preset rather than service, Model gemini-3.8-flash, and text-only test chat without TTS",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "claude-mem":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Route Claude-Mem observation extraction to Wanmo Chat Completions without changing Claude Code's chat model. Use an isolated setup and synthetic test data only because the worker can send session activity off device.",
+        install: {
+          label: "Claude-Mem OpenAI-compatible docs",
+          url: "https://github.com/thedotmack/claude-mem/blob/242bfc03da1b3948c5e982e059399e35b160fec4/docs/public/usage/openai-compatible-provider.mdx",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "claude-mem-1",
+              960,
+              360,
+              "Redrawn Claude-Mem config fields showing Provider openai-compatible, Preset custom with key in .env only, and Base URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "claude-mem-2",
+              960,
+              360,
+              "Redrawn Claude-Mem Viewer Settings > Advanced panel showing read-only active endpoint URL and editable model gemini-3.8-flash (paid)",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "junie":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Configure JetBrains Junie CLI only (not the IDE plugin) for Chat Completions with `.junie/models/wanmo.json` and a full `/v1/chat/completions` `baseUrl`. Use a dedicated key in a disposable trusted project and check model pricing before paid calls.",
+        install: {
+          label: "Junie CLI custom LLM models",
+          url: "https://junie.jetbrains.com/docs/custom-llm-models.html",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "junie-1",
+              960,
+              360,
+              "Redrawn Junie CLI config fields showing apiType OpenAICompletion, apiKey literal ${WANMO_API_KEY}, and baseUrl ending in /v1/chat/completions",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "junie-2",
+              960,
+              360,
+              "Redrawn Junie CLI model picker showing Custom tab, Profile ID custom:wanmo from the file stem, and paid model gpt-6.3-astra",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "openpencil":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.2-astra",
+        intro:
+          "Choose OpenAI-compatible with `Completions` (not `Responses`), a `/v1` Base URL, and a dedicated Wanmo key. Check pricing before paid calls and test only in a blank design.",
+        install: {
+          label: "OpenPencil models and providers docs",
+          url: "https://openpencil.dev/user-guide/models-and-providers",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "openpencil-1",
+              960,
+              360,
+              "Redrawn OpenPencil OpenAI-compatible fields showing Completions selected, Base URL ending in /v1, and a masked API key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "openpencil-2",
+              960,
+              360,
+              "Redrawn OpenPencil Assignments fields showing example Model ID gpt-6.2-astra, Design agent assigned for chat, and Review and Vision left separate",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "hammerai":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Choose `Proxy` at the bottom of the right-panel `LLM` dropdown with a `/v1` Proxy URL and dedicated Wanmo key. Prompts and chat history are sent remotely, so check pricing and test in a new non-private chat.",
+        install: {
+          label: "HammerAI Proxy docs",
+          url: "https://www.hammerai.com/docs/models-proxy",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "hammerai-1",
+              960,
+              360,
+              "Redrawn HammerAI Settings fields showing LLM set to Proxy, Proxy URL ending in /v1, and a masked Proxy API Key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "hammerai-2",
+              960,
+              360,
+              "Redrawn HammerAI Settings fields showing Proxy Model set to example ID gemini-3.8-flash, optional context length left blank, and prompts noted as sent remotely",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "aiderdesk":
+      return {
+        illustrated: true,
+        exampleModel: "claude-opus-5-5",
+        intro:
+          "Set up an `OpenAI Compatible` profile with `Provider ID (prefix)` set to `wanmo`, a `/v1` Base URL, and a dedicated Wanmo key while leaving TLS verification intact. Check pricing before paid calls and test in a disposable project.",
+        install: {
+          label: "AiderDesk providers docs",
+          url: "https://github.com/magiksoft/aider-desk/blob/364fc2243fc58990aef3b96c1bba98a8e0244094/docs-site/docs/configuration/providers.md",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "aiderdesk-1",
+              960,
+              360,
+              "Redrawn AiderDesk Edit Provider fields showing Profile Name Wanmo, Provider ID wanmo, Base URL ending in /v1, and a masked API Key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "aiderdesk-2",
+              960,
+              360,
+              "Redrawn AiderDesk Model Library fields showing bare Model ID claude-opus-5-5, selector ID wanmo/claude-opus-5-5, and certificate verification kept enabled",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
       };
     default:
       return standard;

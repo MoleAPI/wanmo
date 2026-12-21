@@ -487,6 +487,87 @@ API Key: YOUR_API_KEY`),
     },
   },
   {
+    slug: "openwork",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "openwork" },
+    },
+    i18nPrefix: "DOCS.OPENWORK",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.OPENWORK.TITLE",
+    subtitleKey: "DOCS.OPENWORK.SUBTITLE",
+    badgeKey: "DOCS.OPENWORK.BADGE",
+    iconKey: "openwork",
+    color: guideColor("emerald"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    relatedGuides: ["opencode"],
+    steps: [
+      {
+        titleKey: "DOCS.OPENWORK.STEP_1_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENWORK.STEP_2_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_2_DESC",
+        code: {
+          lang: "jsonc",
+          value: `{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "wanmo": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Wanmo",
+      "options": {
+        "baseURL": "${env.apiUrl}/v1",
+        "apiKey": "{env:WANMO_API_KEY}"
+      },
+      "models": {
+        "YOUR_MODEL_ID": {
+          "name": "YOUR_MODEL_ID"
+        }
+      }
+    }
+  }
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.OPENWORK.STEP_3_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENWORK.STEP_4_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.OPENWORK.TS_1_DESC", "DOCS.OPENWORK.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "OpenWork custom LLM setup",
+          url: "https://openworklabs.com/docs/start-here/connect-your-stack/add-a-custom-llm",
+        },
+        {
+          label: "OpenWork repository (different-ai/openwork)",
+          url: "https://github.com/different-ai/openwork",
+        },
+        {
+          label: "OpenCode providers (v1, opencode.json)",
+          url: "https://opencode.ai/v1/docs/providers/",
+        },
+      ],
+    },
+  },
+  {
     slug: "typingmind",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -911,6 +992,562 @@ Base URL: ${env.apiUrl}/v1`,
       },
     ],
     gotchaKeys: ["DOCS.N8N.GOTCHA_1", "DOCS.N8N.GOTCHA_2"],
+  },
+  {
+    slug: "litellm",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "litellm" },
+    },
+    i18nPrefix: "DOCS.LITELLM",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.LITELLM.TITLE",
+    subtitleKey: "DOCS.LITELLM.SUBTITLE",
+    badgeKey: "DOCS.LITELLM.BADGE",
+    iconKey: "litellm",
+    color: guideColor("indigo"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.LITELLM.STEP_1_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_1_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `python -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+pip install litellm`,
+          },
+          macos: {
+            lang: "bash",
+            value: `python3 -m venv .venv
+source .venv/bin/activate
+pip install litellm`,
+          },
+          linux: {
+            lang: "bash",
+            value: `python3 -m venv .venv
+source .venv/bin/activate
+pip install litellm`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.LITELLM.STEP_2_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_2_DESC",
+        code: {
+          lang: "python",
+          value: `from getpass import getpass
+from litellm import completion
+
+api_key = getpass("Wanmo API key: ")
+response = completion(
+    model="openai/YOUR_MODEL_ID",
+    api_base="${env.apiUrl}/v1",
+    api_key=api_key,
+    messages=[{"role": "user", "content": "Reply with OK. Do not use tools."}],
+)
+print(response.choices[0].message.content)`,
+        },
+      },
+      {
+        titleKey: "DOCS.LITELLM.STEP_3_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_3_DESC",
+        code: { lang: "bash", value: "python smoke_test.py" },
+      },
+      {
+        titleKey: "DOCS.LITELLM.STEP_4_TITLE",
+        bodyKey: "DOCS.LITELLM.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.LITELLM.TS_1_DESC", "DOCS.LITELLM.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "1.114.2",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "LiteLLM OpenAI-compatible providers",
+          url: "https://docs.litellm.ai/docs/providers/openai_compatible",
+        },
+      ],
+    },
+  },
+  {
+    slug: "dify",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "dify" },
+    },
+    i18nPrefix: "DOCS.DIFY",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.DIFY.TITLE",
+    subtitleKey: "DOCS.DIFY.SUBTITLE",
+    badgeKey: "DOCS.DIFY.BADGE",
+    iconKey: "dify",
+    color: guideColor("blue"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DIFY.STEP_1_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.DIFY.STEP_2_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.DIFY.STEP_3_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.DIFY.STEP_4_TITLE",
+        bodyKey: "DOCS.DIFY.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.DIFY.TS_1_DESC", "DOCS.DIFY.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "plugin 0.0.91",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Dify OpenAI-API-compatible plugin (Marketplace)",
+          url: "https://marketplace.dify.ai/plugin/langgenius/openai_api_compatible",
+        },
+        {
+          label: "Dify OpenAI-API-compatible plugin (source)",
+          url: "https://github.com/langgenius/dify-official-plugins/tree/main/models/openai_api_compatible",
+        },
+      ],
+    },
+  },
+  {
+    slug: "rikkahub",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "rikkahub" },
+    },
+    i18nPrefix: "DOCS.RIKKAHUB",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.RIKKAHUB.TITLE",
+    subtitleKey: "DOCS.RIKKAHUB.SUBTITLE",
+    badgeKey: "DOCS.RIKKAHUB.BADGE",
+    iconKey: "rikkahub",
+    color: guideColor("indigo"),
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    quickConfig: [
+      { label: "API Base Url", value: `${env.apiUrl}/v1` },
+      { label: "API Path", value: "/chat/completions" },
+    ],
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_1_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_2_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_3_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_4_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.RIKKAHUB.TS_1_DESC", "DOCS.RIKKAHUB.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "RikkaHub repository (snapshot 3e70c01)",
+          url: "https://github.com/rikkahub/rikkahub/tree/3e70c0115e761e3a3b8dce763169e7f3c6ae1a46",
+        },
+      ],
+    },
+  },
+  {
+    slug: "chatwise",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "chatwise" },
+    },
+    i18nPrefix: "DOCS.CHATWISE",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.CHATWISE.TITLE",
+    subtitleKey: "DOCS.CHATWISE.SUBTITLE",
+    badgeKey: "DOCS.CHATWISE.BADGE",
+    iconKey: "chatwise",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.CHATWISE.STEP_1_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATWISE.STEP_2_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.CHATWISE.STEP_3_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATWISE.STEP_4_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.CHATWISE.TS_1_DESC", "DOCS.CHATWISE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "ChatWise custom provider docs",
+          url: "https://docs.chatwise.app/custom-provider",
+        },
+      ],
+    },
+  },
+  {
+    slug: "dyad",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "dyad" },
+    },
+    i18nPrefix: "DOCS.DYAD",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.DYAD.TITLE",
+    subtitleKey: "DOCS.DYAD.SUBTITLE",
+    badgeKey: "DOCS.DYAD.BADGE",
+    iconKey: "dyad",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DYAD.STEP_1_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_1_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.DYAD.STEP_2_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.DYAD.STEP_3_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.DYAD.STEP_4_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.DYAD.TS_1_DESC", "DOCS.DYAD.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Dyad custom models docs",
+          url: "https://www.dyad.sh/docs/guides/ai-models/custom-models",
+        },
+      ],
+    },
+  },
+  {
+    slug: "nanobrowser",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "nanobrowser" },
+    },
+    i18nPrefix: "DOCS.NANOBROWSER",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.NANOBROWSER.TITLE",
+    subtitleKey: "DOCS.NANOBROWSER.SUBTITLE",
+    badgeKey: "DOCS.NANOBROWSER.BADGE",
+    iconKey: "nanobrowser",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_1_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_2_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_3_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_4_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.NANOBROWSER.TS_1_DESC", "DOCS.NANOBROWSER.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "0.3.0",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Nanobrowser repo (09ffdf4)",
+          url: "https://github.com/nanobrowser/nanobrowser/tree/09ffdf47e53b1f2b35ccc815fbc83c56f266965f",
+        },
+      ],
+    },
+  },
+  {
+    slug: "lumiverse",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "lumiverse" },
+    },
+    i18nPrefix: "DOCS.LUMIVERSE",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.LUMIVERSE.TITLE",
+    subtitleKey: "DOCS.LUMIVERSE.SUBTITLE",
+    badgeKey: "DOCS.LUMIVERSE.BADGE",
+    iconKey: "lumiverse",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_1_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_2_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_3_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_4_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.LUMIVERSE.TS_1_DESC", "DOCS.LUMIVERSE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Lumiverse provider guide",
+          url: "https://lumiverse.chat/guides/connections/providers/",
+        },
+      ],
+    },
+  },
+  {
+    slug: "voxta",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "voxta" },
+    },
+    i18nPrefix: "DOCS.VOXTA",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.VOXTA.TITLE",
+    subtitleKey: "DOCS.VOXTA.SUBTITLE",
+    badgeKey: "DOCS.VOXTA.BADGE",
+    iconKey: "voxta",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.VOXTA.STEP_1_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.VOXTA.STEP_2_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.VOXTA.STEP_3_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.VOXTA.STEP_4_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.VOXTA.TS_1_DESC", "DOCS.VOXTA.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Voxta OpenAI-compatible docs",
+          url: "https://doc.voxta.ai/docs/server/services/llm/openai-compatible",
+        },
+      ],
+    },
+  },
+  {
+    slug: "kelivo",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "kelivo" },
+    },
+    i18nPrefix: "DOCS.KELIVO",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.KELIVO.TITLE",
+    subtitleKey: "DOCS.KELIVO.SUBTITLE",
+    badgeKey: "DOCS.KELIVO.BADGE",
+    iconKey: "kelivo",
+    color: guideColor("teal"),
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    quickConfig: [
+      { label: "API Base URL", value: `${env.apiUrl}/v1` },
+      { label: "API Path", value: "/chat/completions" },
+    ],
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.KELIVO.STEP_1_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.KELIVO.STEP_2_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.KELIVO.STEP_3_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.KELIVO.STEP_4_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.KELIVO.TS_1_DESC", "DOCS.KELIVO.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Kelivo repository (snapshot 561fcd0)",
+          url: "https://github.com/Chevey339/kelivo/tree/561fcd0f13367fb0a9dd82b4465106a18c0bf495",
+        },
+      ],
+    },
+  },
+  {
+    slug: "tavo",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "tavo" },
+    },
+    i18nPrefix: "DOCS.TAVO",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.TAVO.TITLE",
+    subtitleKey: "DOCS.TAVO.SUBTITLE",
+    badgeKey: "DOCS.TAVO.BADGE",
+    iconKey: "tavo",
+    color: guideColor("pink"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.TAVO.STEP_1_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.TAVO.STEP_2_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.TAVO.STEP_3_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.TAVO.STEP_4_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.TAVO.TS_1_DESC", "DOCS.TAVO.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Tavo OpenAI-protocol guide",
+          url: "https://docs.tavoai.dev/en/guides/api-setting/get-key/openai-protocol/",
+        },
+      ],
+    },
   },
   {
     slug: "sillytavern",
@@ -1436,6 +2073,355 @@ __FREE_MODEL_KEYS__
         {
           label: "OpenCode providers (v1, opencode.json)",
           url: "https://opencode.ai/v1/docs/providers/",
+        },
+      ],
+    },
+  },
+  {
+    slug: "qoder",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "qoder" },
+    },
+    i18nPrefix: "DOCS.QODER",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.QODER.TITLE",
+    subtitleKey: "DOCS.QODER.SUBTITLE",
+    badgeKey: "DOCS.QODER.BADGE",
+    iconKey: "qoder",
+    color: guideColor("violet"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.QODER.STEP_1_TITLE",
+        bodyKey: "DOCS.QODER.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.QODER.STEP_2_TITLE",
+        bodyKey: "DOCS.QODER.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.QODER.STEP_3_TITLE",
+        bodyKey: "DOCS.QODER.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.QODER.STEP_4_TITLE",
+        bodyKey: "DOCS.QODER.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.QODER.TS_1_DESC", "DOCS.QODER.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Qoder custom models",
+          url: "https://docs.qoder.com/qoder/custom-models",
+        },
+      ],
+    },
+  },
+  {
+    slug: "freebuff",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "freebuff" },
+    },
+    i18nPrefix: "DOCS.FREEBUFF",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.FREEBUFF.TITLE",
+    subtitleKey: "DOCS.FREEBUFF.SUBTITLE",
+    badgeKey: "DOCS.FREEBUFF.BADGE",
+    iconKey: "freebuff",
+    color: guideColor("emerald"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_1_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_1_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_2_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `/byok add wanmo openai-compatible YOUR_MODEL_ID WANMO_API_KEY ${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_3_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_3_DESC",
+        code: {
+          lang: "text",
+          value: "/byok select wanmo",
+        },
+      },
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_4_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.FREEBUFF.TS_1_DESC", "DOCS.FREEBUFF.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "0.2.39",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Freebuff BYOK command (source 9e898ae)",
+          url: "https://github.com/CodebuffAI/freebuff/blob/9e898ae115578fc92fd90535ed23948092a245b7/cli/src/commands/byok.ts",
+        },
+      ],
+    },
+  },
+  {
+    slug: "t3-code",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "t3-code" },
+    },
+    i18nPrefix: "DOCS.T3_CODE",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.T3_CODE.TITLE",
+    subtitleKey: "DOCS.T3_CODE.SUBTITLE",
+    badgeKey: "DOCS.T3_CODE.BADGE",
+    iconKey: "t3-code",
+    color: guideColor("sky"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    relatedGuides: ["opencode"],
+    steps: [
+      {
+        titleKey: "DOCS.T3_CODE.STEP_1_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.T3_CODE.STEP_2_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_2_DESC",
+        code: {
+          lang: "jsonc",
+          value: openCodeConfig(true),
+        },
+      },
+      {
+        titleKey: "DOCS.T3_CODE.STEP_3_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_3_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.T3_CODE.STEP_4_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.T3_CODE.TS_1_DESC", "DOCS.T3_CODE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "T3 Code OpenCode provider",
+          url: "https://t3.codes/docs/providers-opencode",
+        },
+        {
+          label: "OpenCode configuration",
+          url: "https://opencode.ai/docs/config",
+        },
+        {
+          label: "OpenCode providers",
+          url: "https://opencode.ai/docs/providers",
+        },
+      ],
+    },
+  },
+  {
+    slug: "factory-droid",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "factory-droid" },
+    },
+    i18nPrefix: "DOCS.FACTORY_DROID",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.FACTORY_DROID.TITLE",
+    subtitleKey: "DOCS.FACTORY_DROID.SUBTITLE",
+    badgeKey: "DOCS.FACTORY_DROID.BADGE",
+    iconKey: "factory-droid",
+    color: guideColor("orange"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_1_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_1_DESC",
+        code: {
+          lang: "json",
+          value: `{
+  "customModels": [
+    {
+      "model": "YOUR_MODEL_ID",
+      "displayName": "Wanmo",
+      "baseUrl": "${env.apiUrl}/v1",
+      "apiKey": "\${WANMO_API_KEY}",
+      "provider": "generic-chat-completion-api"
+    }
+  ]
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_2_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_2_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_3_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_3_DESC",
+        code: { lang: "bash", value: "droid" },
+      },
+      {
+        titleKey: "DOCS.FACTORY_DROID.STEP_4_TITLE",
+        bodyKey: "DOCS.FACTORY_DROID.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.FACTORY_DROID.TS_1_DESC", "DOCS.FACTORY_DROID.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "1.38.0",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Factory Custom Models (BYOK)",
+          url: "https://docs.factory.com/model-independence/byok",
+        },
+      ],
+    },
+  },
+  {
+    slug: "claude-mem",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "claude-mem" },
+    },
+    i18nPrefix: "DOCS.CLAUDE_MEM",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.CLAUDE_MEM.TITLE",
+    subtitleKey: "DOCS.CLAUDE_MEM.SUBTITLE",
+    badgeKey: "DOCS.CLAUDE_MEM.BADGE",
+    iconKey: "claude-mem",
+    color: { ...guideColor("slate"), accent: "text-slate-800 dark:text-slate-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_1_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_1_DESC",
+        code: {
+          lang: "text",
+          value: "OPENAI_COMPAT_API_KEY=PASTE_DEDICATED_WANMO_KEY_HERE",
+        },
+      },
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_2_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_2_DESC",
+        code: {
+          lang: "json",
+          value: `{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "custom",
+  "CLAUDE_MEM_OPENAI_COMPAT_BASE_URL": "${env.apiUrl}/v1",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "YOUR_MODEL_ID"
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_3_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_3_DESC",
+        code: { lang: "bash", value: "npx claude-mem restart" },
+      },
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_4_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.CLAUDE_MEM.TS_1_DESC", "DOCS.CLAUDE_MEM.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Claude-Mem OpenAI-compatible provider docs",
+          url: "https://github.com/thedotmack/claude-mem/blob/242bfc03da1b3948c5e982e059399e35b160fec4/docs/public/usage/openai-compatible-provider.mdx",
         },
       ],
     },
@@ -2757,6 +3743,319 @@ Gemini native:                              ${env.apiUrl}/v1beta`,
         {
           label: "Pi models configuration",
           url: "https://docs.pi.dev/latest/models-configuration",
+        },
+      ],
+    },
+  },
+  {
+    slug: "zeroclaw",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "zeroclaw" },
+    },
+    i18nPrefix: "DOCS.ZEROCLAW",
+    kind: "cli",
+    category: "cli",
+    titleKey: "DOCS.ZEROCLAW.TITLE",
+    subtitleKey: "DOCS.ZEROCLAW.SUBTITLE",
+    badgeKey: "DOCS.ZEROCLAW.BADGE",
+    iconKey: "zeroclaw",
+    color: guideColor("teal"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_1_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_1_DESC",
+        code: {
+          lang: "toml",
+          value: `[providers.models.custom.wanmo]
+uri = "${env.apiUrl}/v1"
+model = "YOUR_MODEL_ID"`,
+        },
+      },
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_2_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_2_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:ZEROCLAW_providers__models__custom__wanmo__api_key = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs ZEROCLAW_providers__models__custom__wanmo__api_key && export ZEROCLAW_providers__models__custom__wanmo__api_key && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs ZEROCLAW_providers__models__custom__wanmo__api_key && export ZEROCLAW_providers__models__custom__wanmo__api_key && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_3_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_3_DESC",
+        code: { lang: "bash", value: "zeroclaw config list" },
+      },
+      {
+        titleKey: "DOCS.ZEROCLAW.STEP_4_TITLE",
+        bodyKey: "DOCS.ZEROCLAW.STEP_4_DESC",
+        code: {
+          lang: "bash",
+          value: 'zeroclaw agent --agent YOUR_AGENT -m "Reply only with OK"',
+        },
+      },
+    ],
+    gotchaKeys: ["DOCS.ZEROCLAW.TS_1_DESC", "DOCS.ZEROCLAW.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "0.9.1",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "ZeroClaw custom providers (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/providers/custom.md",
+        },
+        {
+          label: "ZeroClaw provider configuration (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/providers/configuration.md",
+        },
+        {
+          label: "ZeroClaw environment variables (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/reference/env-vars.md",
+        },
+        {
+          label: "ZeroClaw running agents (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/agents/operating.md",
+        },
+      ],
+    },
+  },
+  {
+    slug: "junie",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "junie" },
+    },
+    i18nPrefix: "DOCS.JUNIE",
+    kind: "cli",
+    category: "cli",
+    titleKey: "DOCS.JUNIE.TITLE",
+    subtitleKey: "DOCS.JUNIE.SUBTITLE",
+    badgeKey: "DOCS.JUNIE.BADGE",
+    iconKey: "junie",
+    color: { ...guideColor("green"), accent: "text-green-800 dark:text-green-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.JUNIE.STEP_1_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_1_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.JUNIE.STEP_2_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_2_DESC",
+        code: {
+          lang: "json",
+          value: `{
+  "id": "YOUR_MODEL_ID",
+  "apiType": "OpenAICompletion",
+  "apiKey": "\${WANMO_API_KEY}",
+  "baseUrl": "${env.apiUrl}/v1/chat/completions"
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.JUNIE.STEP_3_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_3_DESC",
+        code: { lang: "bash", value: "junie --model custom:wanmo" },
+      },
+      {
+        titleKey: "DOCS.JUNIE.STEP_4_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.JUNIE.TS_1_DESC", "DOCS.JUNIE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Junie CLI custom LLM models",
+          url: "https://junie.jetbrains.com/docs/custom-llm-models.html",
+        },
+      ],
+    },
+  },
+  {
+    slug: "openpencil",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "openpencil" },
+    },
+    i18nPrefix: "DOCS.OPENPENCIL",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.OPENPENCIL.TITLE",
+    subtitleKey: "DOCS.OPENPENCIL.SUBTITLE",
+    badgeKey: "DOCS.OPENPENCIL.BADGE",
+    iconKey: "openpencil",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_1_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_2_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_3_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_4_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.OPENPENCIL.TS_1_DESC", "DOCS.OPENPENCIL.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "OpenPencil models and providers docs",
+          url: "https://openpencil.dev/user-guide/models-and-providers",
+        },
+      ],
+    },
+  },
+  {
+    slug: "hammerai",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "hammerai" },
+    },
+    i18nPrefix: "DOCS.HAMMERAI",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.HAMMERAI.TITLE",
+    subtitleKey: "DOCS.HAMMERAI.SUBTITLE",
+    badgeKey: "DOCS.HAMMERAI.BADGE",
+    iconKey: "hammerai",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_1_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_2_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_3_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_4_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.HAMMERAI.TS_1_DESC", "DOCS.HAMMERAI.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "HammerAI Proxy docs",
+          url: "https://www.hammerai.com/docs/models-proxy",
+        },
+      ],
+    },
+  },
+  {
+    slug: "aiderdesk",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "aiderdesk" },
+    },
+    i18nPrefix: "DOCS.AIDERDESK",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.AIDERDESK.TITLE",
+    subtitleKey: "DOCS.AIDERDESK.SUBTITLE",
+    badgeKey: "DOCS.AIDERDESK.BADGE",
+    iconKey: "aiderdesk",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_1_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_2_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_3_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_4_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.AIDERDESK.TS_1_DESC", "DOCS.AIDERDESK.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "AiderDesk providers docs",
+          url: "https://github.com/magiksoft/aider-desk/blob/364fc2243fc58990aef3b96c1bba98a8e0244094/docs-site/docs/configuration/providers.md",
         },
       ],
     },

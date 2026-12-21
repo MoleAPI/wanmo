@@ -2640,6 +2640,237 @@
       "TS_1_DESC": "Base URL과 API Key를 설정하면 Generic OpenAI가 카탈로그를 가져옵니다. 가져오기에 실패하면 해당 항목이 텍스트 입력란으로 바뀌므로 모델 ID를 직접 입력하세요.",
       "TS_2_DESC": "Embedding Preference는 별도 탭입니다. {appName}이 사용 중인 요금제에서 임베딩을 제공하지 않는 한 동작하는 임베딩 제공자로 두세요."
     },
+    "OPENWORK": {
+      "META": {
+        "TITLE": "OpenWork Setup via OpenCode | {appName}",
+        "DESCRIPTION": "Merge {appName} into workspace-root opencode.jsonc using singular provider.wanmo and @ai-sdk/openai-compatible, add WANMO_API_KEY in OpenWork settings, and verify in Usage Logs.",
+        "KEYWORDS": "OpenWork, OpenWork AI, different-ai/openwork, {appName} OpenWork, opencode.jsonc, custom LLM, document tasks"
+      },
+      "BADGE": "OpenWork",
+      "TITLE": "Connect OpenWork to Wanmo",
+      "SUBTITLE": "Add {appName} to workspace-root `opencode.jsonc` in OpenWork and verify one short reply.",
+      "OVERVIEW_DESC": "OpenWork reads custom models from workspace-root `opencode.jsonc` using OpenCode's singular `provider` schema and a `/v1` base URL. Use a dedicated {appName} key and test in an empty trusted workspace without private documents. Organization policy may block custom providers.",
+      "STEP_1_TITLE": "Open or create workspace-root opencode.jsonc",
+      "STEP_1_DESC": "Open the root folder of your local OpenWork workspace (the machine running the OpenCode engine). Back up `opencode.jsonc` if it exists, or create it.\nKeep this configuration scoped to your workspace. See the OpenCode guide (1.x section) for singular `provider` background.",
+      "STEP_2_TITLE": "Safely merge provider.wanmo",
+      "STEP_2_DESC": "Keep existing providers and settings. Merge only `provider.wanmo` and leave `'{env:WANMO_API_KEY}'` as written (never paste a raw key).\nBefore saving, replace every `YOUR_MODEL_ID` (including `name`) with an exact {appName} Chat Completions ID. `claude-sonnet-5-5` is a paid example for document tasks.",
+      "STEP_3_TITLE": "Add WANMO_API_KEY and reload config",
+      "STEP_3_DESC": "In OpenWork, open `Settings` > `Environment` > `Add variable`, add `WANMO_API_KEY` with your dedicated {appName} key, then save and apply.\nOpen the command palette and run `Reload OpenCode config` so OpenWork loads the file and variable.",
+      "STEP_4_TITLE": "Pick the model and verify Usage Logs",
+      "STEP_4_DESC": "In an empty trusted workspace (no private documents attached), select your `wanmo` model, check its price, and send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs. If the entry is missing, check which workspace config is active before retrying.",
+      "TS_1_DESC": "Model missing or blocked? Check that `opencode.jsonc` is valid JSONC at the workspace root on the engine host, uses singular `provider.wanmo` with `@ai-sdk/openai-compatible` and a `/v1` `baseURL`, and that you saved `WANMO_API_KEY` in `Settings` > `Environment` and ran `Reload OpenCode config`. Organization policy may also block custom providers.",
+      "TS_2_DESC": "To switch back, pick your previous model in chat, restore your backup or remove only `provider.wanmo` from `opencode.jsonc`, delete `WANMO_API_KEY` under `Settings` > `Environment`, reload the OpenCode config, and revoke the dedicated {appName} key if you no longer need it."
+    },
+    "QODER": {
+      "META": {
+        "TITLE": "Qoder Custom Model Setup | {appName}",
+        "DESCRIPTION": "Add {appName} as a custom OpenAI Compatible Chat Completions model in Qoder desktop. Review context limits, paid validation, and Usage Logs.",
+        "KEYWORDS": "Qoder, Qoder custom models, Qoder OpenAI compatible, {appName} Qoder, desktop coding IDE"
+      },
+      "BADGE": "Qoder",
+      "TITLE": "Connect Qoder to Wanmo",
+      "SUBTITLE": "Add {appName} as a custom OpenAI Compatible Chat Completions model in Qoder desktop.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in Qoder desktop with Chat Completions and a `/v1` Base URL. Check model access and pricing first. Clicking `Validate and add model` sends a test request that can incur charges.",
+      "STEP_1_TITLE": "Open custom OpenAI Compatible settings",
+      "STEP_1_DESC": "Open Qoder `Settings` > `Models` > `Add model`.\nUnder `Provider`, choose `Custom` > `OpenAI Compatible`, then select `Chat Completions API`.",
+      "STEP_2_TITLE": "Enter the Base URL, key, and model ID",
+      "STEP_2_DESC": "Paste the `/v1` address below into `Base URL` without a trailing slash or `/chat/completions`. Paste your dedicated key only into `API key`.\nEnter an exact {appName} Chat Completions ID in `Model ID`. `gpt-6.3-astra` is a paid example for coding. Leave `Add Model ID` unused for this first test so only one model is validated.",
+      "STEP_3_TITLE": "Check context settings before validating",
+      "STEP_3_DESC": "Check the model's limits in {appName} Models. Under `Supported context windows` and `Default context window`, choose values your model supports, and set `Maximum output tokens` when available.\nEnable `Vision` or `Thinking` only if the model supports them. Validation may incur charges: clicking `Validate and add model` tests each entered Model ID against the endpoint before saving.",
+      "STEP_4_TITLE": "Verify a reply and Usage Logs",
+      "STEP_4_DESC": "In a trusted empty folder, select your saved {appName} model and send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs for both validation and your test message. If an entry is missing, confirm the active model before retrying.",
+      "TS_1_DESC": "Validation failed? Check the API key, exact Model ID, and that `Base URL` ends in `/v1` once. Lower or match the context and output token settings if {appName} rejects them.",
+      "TS_2_DESC": "To switch back, pick another model in Qoder, disable or remove the custom {appName} model entry, and revoke the dedicated key if you no longer need it."
+    },
+    "T3_CODE": {
+      "META": {
+        "TITLE": "T3 Code Setup with OpenCode 2 | {appName}",
+        "DESCRIPTION": "Enable OpenCode 2.0.18+ in T3 Code, merge {appName} safely into the server host config with an env variable, and verify a coding test in Usage Logs.",
+        "KEYWORDS": "T3 Code, T3 Code OpenCode, OpenCode 2, {appName} T3 Code, custom provider, coding agent"
+      },
+      "BADGE": "T3 Code",
+      "TITLE": "Connect T3 Code to Wanmo",
+      "SUBTITLE": "Enable OpenCode 2.0.18+ on the server host and merge {appName} into `opencode.jsonc`.",
+      "OVERVIEW_DESC": "T3 Code uses OpenCode `2.0.18+` (`@opencode/cli`) on the server host with plural `providers` and a `/v1` base URL. Do not run 1.x and 2.x side by side. Check model pricing before testing.",
+      "STEP_1_TITLE": "Check OpenCode 2.0.18+ on the server host",
+      "STEP_1_DESC": "On the machine running your OpenCode server, verify `opencode --version` reports `2.0.18` or newer (package `@opencode/cli`). OpenCode 1.x shows as `Limited support` in T3 Code.\nAvoid running OpenCode 1.x and 2.x side by side because OpenCode 2 converts the shared database on first run. See the OpenCode guide for install and config details.",
+      "STEP_2_TITLE": "Safely merge wanmo into opencode.jsonc",
+      "STEP_2_DESC": "Back up the `opencode.jsonc` your server host loads (for example, in the project root or your OpenCode config folder) before editing. Merge only `providers.wanmo`, keep `/v1` in `baseURL`, and leave `WANMO_API_KEY` in `env` instead of pasting a key.\nBefore saving, replace every `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gpt-6.3-astra` is a paid example for coding; this package does not use Responses-only IDs).",
+      "STEP_3_TITLE": "Set the key and enable OpenCode in T3 Code",
+      "STEP_3_DESC": "Set `WANMO_API_KEY` on the server host using the hidden prompt below. A shell variable only reaches child processes, so quit and launch T3 Code (or the OpenCode server) from that same shell.\nThen open T3 Code `Settings` > `Providers` and enable OpenCode. For a managed local server, leave `Server URL` empty (T3 Code uses the password field or `OPENCODE_SERVER_PASSWORD`). For an external server, enter its `Server URL` and password; T3 Code does not forward a local `OPENCODE_SERVER_PASSWORD`.",
+      "STEP_4_TITLE": "Verify one short coding check",
+      "STEP_4_DESC": "Open a trusted empty folder, check the model price first, select your `wanmo` model, and send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs. If the entry is missing, check which server host and config are active before retrying.",
+      "TS_1_DESC": "Seeing `Limited support` or missing `wanmo` models? Confirm the server host runs OpenCode `2.0.18+` without side-by-side 1.x, `opencode.jsonc` is valid JSONC on that host with a Chat Completions model ID, any external `Server URL` and password match, and the server was restarted from the shell holding `WANMO_API_KEY`.",
+      "TS_2_DESC": "To switch back, pick another model or disable OpenCode in T3 Code `Settings` > `Providers`, restore your backup or remove only `providers.wanmo` on the server host, close the shell holding `WANMO_API_KEY`, and revoke the dedicated {appName} key if you no longer need it."
+    },
+    "FACTORY_DROID": {
+      "META": {
+        "TITLE": "Factory Droid Custom Model Setup | {appName}",
+        "DESCRIPTION": "Add {appName} to ~/.factory/settings.json as a generic-chat-completion-api model, pass WANMO_API_KEY in the same shell, and verify in Usage Logs.",
+        "KEYWORDS": "Factory Droid, Factory BYOK, settings.json, generic-chat-completion-api, {appName} Factory Droid, coding agent"
+      },
+      "BADGE": "Factory Droid",
+      "TITLE": "Connect Factory Droid to Wanmo",
+      "SUBTITLE": "Add {appName} to `~/.factory/settings.json` for Chat Completions and verify one reply.",
+      "OVERVIEW_DESC": "Personal custom models use `~/.factory/settings.json` with `generic-chat-completion-api` (Chat Completions) and a `/v1` `baseUrl`. They apply to the Droid CLI and desktop app, not hosted web or mobile.",
+      "STEP_1_TITLE": "Add Wanmo to settings.json",
+      "STEP_1_DESC": "Back up `~/.factory/settings.json`. Preserve existing `customModels` entries and add only this object, keeping the literal `$'{WANMO_API_KEY}'` and `/v1` suffix.\nReplace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gpt-6.3-astra` is a paid coding example). Edit `settings.json`, not legacy `~/.factory/config.json`.",
+      "STEP_2_TITLE": "Enter your key privately",
+      "STEP_2_DESC": "Run the command for your system and paste your dedicated {appName} key at the hidden prompt. Keep this shell open so `droid` inherits `WANMO_API_KEY`.",
+      "STEP_3_TITLE": "Launch droid and select Wanmo",
+      "STEP_3_DESC": "Start `droid` from the same shell after setting the key. Complete the interactive CLI login if prompted. Run `/model`, open `Custom Models`, and select `Wanmo`.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "In a trusted empty folder, check the model price first and send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Model missing or rejected? Check that `settings.json` is valid JSON, `provider` is `generic-chat-completion-api`, `baseUrl` ends in `/v1` once, and `droid` started from the shell holding `WANMO_API_KEY`. Chat Completions models only.",
+      "TS_2_DESC": "To switch back, run `/model` and choose another model, restore your backup or remove only the `Wanmo` entry from `customModels`, close the shell, and revoke the dedicated {appName} key if unused."
+    },
+    "ZEROCLAW": {
+      "META": {
+        "TITLE": "ZeroClaw Custom Provider Setup (v0.9.1) | {appName}",
+        "DESCRIPTION": "Configure [providers.models.custom.wanmo] in ZeroClaw v0.9.1 with a /v1 URI, pass the API key via ZEROCLAW env var, and verify in Usage Logs.",
+        "KEYWORDS": "ZeroClaw, ZeroClaw v0.9.1, custom provider, config.toml, {appName} ZeroClaw, lightweight agent"
+      },
+      "BADGE": "ZeroClaw",
+      "TITLE": "Connect ZeroClaw to Wanmo",
+      "SUBTITLE": "Configure `custom.wanmo` in ZeroClaw `v0.9.1` with an env-var key and verify one agent turn.",
+      "OVERVIEW_DESC": "ZeroClaw `v0.9.1` connects to Chat Completions endpoints through `[providers.models.custom.wanmo]` and an in-memory `ZEROCLAW_*` env var. Use an existing configured agent and check model pricing before testing.",
+      "STEP_1_TITLE": "Add custom.wanmo and bind an existing agent",
+      "STEP_1_DESC": "Back up your existing `~/.zeroclaw/config.toml` and leave its `schema_version` untouched. Add `[providers.models.custom.wanmo]` with `/v1` in `uri`, and replace `YOUR_MODEL_ID` with an exact Chat Completions ID (`gemini-3.8-flash` is a paid example).\nIn an existing `[agents.YOUR_AGENT]` block (replace `YOUR_AGENT` with its alias; do not create a new agent or duplicate the header), set `model_provider = \"custom.wanmo\"`. Retain its existing `risk_profile` and `runtime_profile`.",
+      "STEP_2_TITLE": "Set the key via environment variable",
+      "STEP_2_DESC": "Run the hidden prompt below in the same shell and paste your dedicated {appName} key so ZeroClaw reads `ZEROCLAW_providers__models__custom__wanmo__api_key` from the process environment and keeps it out of `config.toml`, files, and shell history.",
+      "STEP_3_TITLE": "Validate the configuration",
+      "STEP_3_DESC": "Run `zeroclaw config list` in the same shell and check stderr for validation errors.\nFor Chat Completions, `custom` defaults to text-fallback tool parsing; leave `native_tools` unset for this first check.",
+      "STEP_4_TITLE": "Run one agent test and check logs",
+      "STEP_4_DESC": "Replace `YOUR_AGENT` with the existing agent alias bound to `custom.wanmo`, check the model price, and run the command below in the same shell. Do not use bare `agent -m` or `--provider`. The terminal image shows `demo` as a sample alias and a local simulated reply.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Validation failed or env var ignored? Confirm the existing `config.toml` parses cleanly, exact lowercase alias `wanmo`, double underscores (`__`) in `ZEROCLAW_providers__models__custom__wanmo__api_key`, and a `/v1` `uri`. Chat Completions only.",
+      "TS_2_DESC": "To switch back, set the agent's `model_provider` to its previous alias and remove `[providers.models.custom.wanmo]` (or restore your backup `config.toml`), close the shell holding the env var, and revoke the dedicated {appName} key if unused."
+    },
+    "LITELLM": {
+      "META": {
+        "TITLE": "LiteLLM Python SDK Setup | {appName}",
+        "DESCRIPTION": "Call {appName} Chat Completions with the LiteLLM Python SDK inside a virtualenv using getpass, openai/YOUR_MODEL_ID, and api_base ending in /v1.",
+        "KEYWORDS": "LiteLLM, LiteLLM Python SDK, openai_compatible, {appName} LiteLLM, completion, smoke test"
+      },
+      "BADGE": "LiteLLM",
+      "TITLE": "Connect LiteLLM to Wanmo",
+      "SUBTITLE": "Run a one-call Chat Completions smoke test with the LiteLLM Python SDK in a virtualenv.",
+      "OVERVIEW_DESC": "Use `openai/` with `api_base` ending in `/v1` to route LiteLLM `completion()` calls to {appName} Chat Completions. Prompt for the key at runtime with `getpass`, and check model pricing before running.",
+      "STEP_1_TITLE": "Create a virtualenv and install LiteLLM",
+      "STEP_1_DESC": "Run the command for your system to create an isolated virtual environment and install the `litellm` package.",
+      "STEP_2_TITLE": "Save the smoke-test script",
+      "STEP_2_DESC": "Save the script below as `smoke_test.py`. Keep the `openai/` prefix and `/v1` in `api_base`, and replace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gemini-3.8-flash` is a paid example).",
+      "STEP_3_TITLE": "Run with the hidden key prompt",
+      "STEP_3_DESC": "Run the script inside the activated virtualenv. Paste your dedicated {appName} key at the `getpass` prompt so input stays hidden and out of files and shell history. The terminal image shows a local simulated reply.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Confirm the script prints `OK`. Open Usage Logs and match the time, model ID, and charge for the call.",
+      "TS_1_DESC": "Auth or routing error? Check that `model` starts with `openai/`, `api_base` ends in `/v1` without `/chat/completions`, and the model supports Chat Completions.",
+      "TS_2_DESC": "To switch back, deactivate or delete the virtualenv, remove `smoke_test.py` if you no longer need it, and revoke the dedicated {appName} key if unused."
+    },
+    "DIFY": {
+      "META": {
+        "TITLE": "Dify Workflow Setup (OpenAI-API-compatible) | {appName}",
+        "DESCRIPTION": "Add {appName} in Dify with the OpenAI-API-compatible plugin, set API Base URL ending in /v1 and Completion mode Chat, and test in a new draft LLM node.",
+        "KEYWORDS": "Dify, Dify plugin, openai_api_compatible, {appName} Dify, workflow, document summaries"
+      },
+      "BADGE": "Dify",
+      "TITLE": "Connect Dify to Wanmo",
+      "SUBTITLE": "Add {appName} with the `OpenAI-API-compatible` plugin and test in a new draft `LLM` node.",
+      "OVERVIEW_DESC": "Scope this setup to Chat Completions inside a single new draft workflow node. Do not change your workspace defaults. Check model pricing first: `Save` sends a validation ping that can incur charges.",
+      "STEP_1_TITLE": "Install the OpenAI-API-compatible plugin",
+      "STEP_1_DESC": "Install `OpenAI-API-compatible` (`langgenius/openai_api_compatible`) from Dify Marketplace.\nOpen `Settings` > `Model Provider`, find `OpenAI-API-compatible`, and open the form to add a model.",
+      "STEP_2_TITLE": "Fill the model fields",
+      "STEP_2_DESC": "Enter an exact {appName} Chat Completions ID in `Model Name` (`claude-sonnet-5-5` is a paid example for document summaries). Paste your dedicated key into `API Key` and the `/v1` address below into `API Base URL` with nothing after `/v1` (do not append `/chat/completions`).\nLeave `model name for API endpoint` blank unless your endpoint expects a different ID. Set `Completion mode` to `Chat` and set `Model context size` to match the model, then click `Save` (this validates the key and model with a live request that can incur charges).",
+      "STEP_3_TITLE": "Select it in a new draft LLM node",
+      "STEP_3_DESC": "Create a new draft workflow and add an `LLM` node. Choose your saved {appName} model on that node only.\nLeave your workspace default model unchanged and keep private documents out of this test.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Run one test in the draft node with `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs for both the `Save` validation ping and this test run before connecting document summaries.",
+      "TS_1_DESC": "Save or test failed? Check `API Key`, confirm `API Base URL` ends in `/v1` once, confirm `Completion mode` is `Chat`, and leave `model name for API endpoint` empty unless required. Chat Completions models only.",
+      "TS_2_DESC": "To switch back, pick another model on the draft `LLM` node or discard the draft workflow, remove the saved model entry under `OpenAI-API-compatible`, and revoke the dedicated {appName} key if unused."
+    },
+    "RIKKAHUB": {
+      "META": {
+        "TITLE": "RikkaHub Android Setup | {appName}",
+        "DESCRIPTION": "Connect RikkaHub on Android to {appName} with an OpenAI Chat Completions provider, Response API off, and a /v1 base URL.",
+        "KEYWORDS": "RikkaHub, RikkaHub Android, OpenAI compatible, {appName} RikkaHub, everyday chat"
+      },
+      "BADGE": "RikkaHub",
+      "TITLE": "Connect RikkaHub to Wanmo",
+      "SUBTITLE": "Add {appName} as an OpenAI Chat Completions provider on Android with `Response API` off.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in RikkaHub with `API Base Url` ending in `/v1`, `API Path` set to `/chat/completions`, and `Response API` off. Check model pricing before testing; `Test Connection` may incur charges.",
+      "STEP_1_TITLE": "Add an OpenAI provider in RikkaHub",
+      "STEP_1_DESC": "Open `Settings` → `Providers` → `Add Provider`.\nChoose `OpenAI`, set `Name` to `Wanmo`, and turn on `Enable`.",
+      "STEP_2_TITLE": "Enter the key and Chat Completions path",
+      "STEP_2_DESC": "Paste your dedicated {appName} key only into `API Key`. Paste the address below into `API Base Url` with nothing after `/v1`.\nSet `API Path` to `/chat/completions` and leave `Response API` off.",
+      "STEP_3_TITLE": "Add a model ID and check pricing",
+      "STEP_3_DESC": "Tap `Add Model` and enter an exact {appName} Chat Completions ID in `Model ID` (`gemini-3.8-flash` is a paid example for everyday chat).\nCheck model pricing before sending. Tapping `Test Connection` sends a request and may incur charges.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Start a new chat, select your saved `Wanmo` model, and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs for both `Test Connection` (if used) and this message.",
+      "TS_1_DESC": "Connection or reply failed? Check `API Key`, confirm `API Base Url` ends in `/v1` once, confirm `API Path` is `/chat/completions` with `Response API` off, and verify `Model ID` supports Chat Completions.",
+      "TS_2_DESC": "To switch back, pick another provider model in chat, turn off `Enable` or remove the `Wanmo` provider, and revoke the dedicated {appName} key if unused."
+    },
+    "KELIVO": {
+      "META": {
+        "TITLE": "Kelivo Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Add {appName} to Kelivo with OpenAI Chat Completions, API Base URL including /v1, API Path /chat/completions, and Response API off.",
+        "KEYWORDS": "Kelivo, Kelivo setup, cross-platform chat, document summaries, {appName} Kelivo"
+      },
+      "BADGE": "Kelivo",
+      "TITLE": "Connect Kelivo to Wanmo",
+      "SUBTITLE": "Configure {appName} for Chat Completions in Kelivo with `Response API` off.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in Kelivo with `API Base URL` including `/v1`, `API Path` set to `/chat/completions`, and `Response API` off. Check model pricing first and keep private files out of the initial test.",
+      "STEP_1_TITLE": "Add an OpenAI provider in Kelivo",
+      "STEP_1_DESC": "Open `Settings` → `Models & Services` → `Providers` → `Add Provider`.\nChoose `OpenAI`, name it `Wanmo`, and turn on `Enabled`.",
+      "STEP_2_TITLE": "Enter the key and endpoint fields",
+      "STEP_2_DESC": "Paste your dedicated {appName} key only into `API Key`. Paste the address below into `API Base URL` (keep `/v1` at the end).\nSet `API Path` to `/chat/completions` and leave `Response API` off.",
+      "STEP_3_TITLE": "Add a model ID and check pricing",
+      "STEP_3_DESC": "Open `Models` → `Add Model` and enter an exact {appName} Chat Completions ID in `Model ID` (`claude-sonnet-5-5` is a paid example for mobile document summaries).\nCheck model pricing before sending any prompt.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Start a new chat without private files, select your saved model, and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs before attaching documents.",
+      "TS_1_DESC": "Request failed? Check `API Key`, confirm `API Base URL` includes `/v1` once, confirm `API Path` is `/chat/completions` with `Response API` off, and verify `Model ID` supports Chat Completions.",
+      "TS_2_DESC": "To switch back, choose another model in chat, turn off `Enabled` or remove the `Wanmo` provider, and revoke the dedicated {appName} key if unused."
+    },
+    "TAVO": {
+      "META": {
+        "TITLE": "Tavo Custom API Setup | {appName}",
+        "DESCRIPTION": "Connect Tavo to {appName} using Custom (OpenAI Protocol), a /v1 API Base URL, a temporary default, and a clean character chat test.",
+        "KEYWORDS": "Tavo, Tavo roleplay, Custom OpenAI Protocol, {appName} Tavo, API Connections"
+      },
+      "BADGE": "Tavo",
+      "TITLE": "Connect Tavo to Wanmo",
+      "SUBTITLE": "Add {appName} under `Custom (OpenAI Protocol)` and test in a new character chat.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in Tavo with `API Base URL` ending in `/v1` only. Check model pricing first and test without private chat history before changing your setup.",
+      "STEP_1_TITLE": "Create a custom OpenAI connection",
+      "STEP_1_DESC": "Note your current default connection. Open the top-left menu → `API Connections` → `New Connection`.\nUnder `Model Platform`, select `Custom (OpenAI Protocol)`.",
+      "STEP_2_TITLE": "Enter the key and /v1 base URL",
+      "STEP_2_DESC": "Paste your dedicated {appName} key only into `API Key`.\nPaste the address below into `API Base URL`, ending in `/v1` only without `/chat/completions`.",
+      "STEP_3_TITLE": "Set the model ID and temporary default",
+      "STEP_3_DESC": "Enter an exact {appName} Chat Completions ID in the model ID field (`gemini-3.8-flash` is a paid example for roleplay).\nCheck model pricing first, save the connection, and set it as default temporarily for testing.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Open a new character chat without private history and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs. Restore your previous default afterward if you are only testing.",
+      "TS_1_DESC": "Connection failed? Check `API Key`, confirm `API Base URL` ends in `/v1` only with no `/chat/completions` suffix, and verify the model ID supports Chat Completions.",
+      "TS_2_DESC": "To switch back, restore your previous default connection in `API Connections`, remove the temporary `Wanmo` entry if unused, and revoke the dedicated {appName} key if you no longer need it."
+    },
+    "FREEBUFF": {
+      "META": {
+        "TITLE": "Freebuff CLI BYOK Setup | {appName}",
+        "DESCRIPTION": "Connect Freebuff CLI to {appName} with /byok commands, WANMO_API_KEY from a hidden shell prompt, and a /v1 openai-compatible base URL.",
+        "KEYWORDS": "Freebuff, Freebuff CLI, BYOK, openai-compatible, {appName} Freebuff, coding"
+      },
+      "BADGE": "Freebuff",
+      "TITLE": "Connect Freebuff to Wanmo",
+      "SUBTITLE": "Register {appName} in Freebuff CLI via `/byok` with `WANMO_API_KEY` from your shell.",
+      "OVERVIEW_DESC": "Pass `WANMO_API_KEY` as an env variable name instead of a literal key using Freebuff's `/byok` commands (one per line) and a `/v1` Chat Completions base URL. Check model pricing before sending a chat prompt.",
+      "STEP_1_TITLE": "Close Freebuff and enter your key",
+      "STEP_1_DESC": "Close Freebuff first. Run the hidden prompt for your system in a fresh shell and paste your dedicated {appName} key so it stays out of chat, files, and shell history.\nKeep this shell open so Freebuff can inherit `WANMO_API_KEY`.",
+      "STEP_2_TITLE": "Launch Freebuff and add the provider",
+      "STEP_2_DESC": "Launch `freebuff` from that same shell and sign in if prompted (`Press ENTER to login`).\nRun the `/byok add` command below on its own line. Replace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gpt-6.3-astra` is a paid example for coding). Keep the literal `WANMO_API_KEY` env variable name (never paste your key) and keep `/v1` at the end. `/byok add` checks the model listing automatically.",
+      "STEP_3_TITLE": "Validate listing and select wanmo",
+      "STEP_3_DESC": "Enter one slash command per line—do not paste two commands together. `/byok add` already checks the listing; run `/byok validate wanmo` alone only to re-check it (validation does not prove a chat reply).\nThen run the command below to select `wanmo`, which starts a new chat.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In the new chat from a trusted empty folder, send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Validation or chat failed? Confirm Freebuff launched from the same shell holding `WANMO_API_KEY`, the command uses the env variable name instead of a literal key, the type is `openai-compatible`, the base URL ends in `/v1` once, and the model ID supports Chat Completions. Both `/byok add` and `/byok validate wanmo` check listing only, not a chat reply.",
+      "TS_2_DESC": "To switch back, run `/byok remove wanmo`, close the shell holding `WANMO_API_KEY`, and revoke the dedicated {appName} key if unused."
+    },
     "CHERRY_STUDIO": {
       "META": {
         "TITLE": "Cherry Studio 설정: 무료 OpenAI 호환 API | {appName}",
@@ -3228,6 +3459,216 @@
       "STEP_4_DESC": "Pi를 시작하고 {appName} 모델을 선택해 짧은 메시지를 보냅니다. {appName} 사용량 로그에서 요청을 확인한 다음 도구 호출을 한 번 테스트합니다.",
       "GOTCHA_1": "모델이 목록에 보인다고 해서 선택한 어댑터에서 동작한다는 증거는 아닙니다. 프로토콜마다 자체 요청으로 확인하세요.",
       "GOTCHA_2": "이 샘플은 문서에 나온 필드 이름을 따랐으며 실제 키로 실행해 보지 않았습니다. 의존하기 전에 사용 중인 버전의 공식 페이지와 비교하세요."
+    },
+    "CHATWISE": {
+      "META": {
+        "TITLE": "ChatWise Desktop Setup | {appName}",
+        "DESCRIPTION": "Connect ChatWise desktop to {appName} using a custom OpenAI-compatible provider, an API Base URL ending in /v1, and a manual chat model ID.",
+        "KEYWORDS": "ChatWise, ChatWise desktop, custom provider, OpenAI compatible, {appName} ChatWise, everyday chat"
+      },
+      "BADGE": "ChatWise",
+      "TITLE": "Connect ChatWise to Wanmo",
+      "SUBTITLE": "Add {appName} as a custom OpenAI-compatible provider in ChatWise desktop for everyday chat.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in ChatWise desktop with Chat Completions and an API Base URL ending in `/v1`. Check model pricing before paid calls.",
+      "STEP_1_TITLE": "Add a custom provider in ChatWise",
+      "STEP_1_DESC": "Open `Settings` → `Providers` → `+` and create a custom OpenAI-compatible provider.\nSet `Provider name` to `Wanmo` and leave existing providers unchanged.",
+      "STEP_2_TITLE": "Enter the /v1 base URL and key",
+      "STEP_2_DESC": "Follow the form order below `Provider name`.\nPaste the address below into `API Base URL` (ending in `/v1`, no extra path), then paste your dedicated {appName} key only into `API Key`.",
+      "STEP_3_TITLE": "Add a chat model manually",
+      "STEP_3_DESC": "Add a model using an exact {appName} Chat Completions ID in `Model ID` (`gemini-3.8-flash` is a paid example for everyday chat). Keep `Display Name` separate as your readable label (for example, `Wanmo Gemini (paid)`).\nFetching models is optional; a returned list does not prove a model works.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. Start a new chat without private history or attachments, pick your saved `Wanmo` model, and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or reply failed? Confirm `API Base URL` ends in `/v1` once with no extra path, check `API Key`, confirm `Model ID` holds an exact Chat Completions ID rather than `Display Name`, and do not treat a fetched list as proof of access.",
+      "TS_2_DESC": "To switch back, pick another provider model in chat, disable or remove the `Wanmo` custom provider, and revoke the dedicated {appName} key if unused."
+    },
+    "CLAUDE_MEM": {
+      "META": {
+        "TITLE": "Claude-Mem OpenAI-Compatible Setup | {appName}",
+        "DESCRIPTION": "Route Claude-Mem observation extraction to {appName} Chat Completions with ~/.claude-mem/.env and settings.json while leaving Claude Code unchanged.",
+        "KEYWORDS": "Claude-Mem, observation extraction, openai-compatible, settings.json, {appName} Claude-Mem, Claude Code memory"
+      },
+      "BADGE": "Claude-Mem",
+      "TITLE": "Connect Claude-Mem to Wanmo",
+      "SUBTITLE": "Route Claude-Mem observation extraction to {appName} Chat Completions without changing Claude Code's chat model.",
+      "OVERVIEW_DESC": "Changes only Claude-Mem observation extraction, not Claude Code's chat model. The worker can send session activity off device—use an isolated setup and synthetic test data only.",
+      "STEP_1_TITLE": "Back up privately and set .env",
+      "STEP_1_DESC": "Privately back up existing `~/.claude-mem/settings.json` and `~/.claude-mem/.env` outside your repo before editing, and keep `.env` private and untracked.\nAdd the line below directly to `~/.claude-mem/.env` (do not run it in a shell), replacing `PASTE_DEDICATED_WANMO_KEY_HERE` with your dedicated {appName} key. Remove any stale API key entries from `settings.json`.",
+      "STEP_2_TITLE": "Merge ~/.claude-mem/settings.json",
+      "STEP_2_DESC": "Merge these four keys into `~/.claude-mem/settings.json` while preserving unrelated keys. Keep `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` ending in `/v1`, keep `CLAUDE_MEM_OPENAI_COMPAT_PRESET` as `custom`, and keep your key out of `settings.json`.\nReplace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gemini-3.8-flash` is a paid example for frequent summaries). Check model pricing first.",
+      "STEP_3_TITLE": "Restart and inspect the viewer",
+      "STEP_3_DESC": "Run the restart command below so the worker loads both files.\nOpen Viewer `Settings` → `Advanced`: the active endpoint and preset are read-only, while the model field is editable. Confirm all three match `settings.json`.",
+      "STEP_4_TITLE": "Verify observation and Usage Logs",
+      "STEP_4_DESC": "Frequent observation summaries add up—confirm model pricing before testing. In your isolated folder, start a new session with harmless synthetic tool activity.\nVerify a new observation appears in Claude-Mem, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "No observation or wrong endpoint? Confirm `OPENAI_COMPAT_API_KEY` lives only in `~/.claude-mem/.env`, remove only stale API key or preset entries from `settings.json`, confirm `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` ends in `/v1` once, confirm `CLAUDE_MEM_OPENAI_COMPAT_PRESET` is `custom`, and run `npx claude-mem restart`.",
+      "TS_2_DESC": "To switch back, restore your private backups of `~/.claude-mem/settings.json` and `~/.claude-mem/.env` (or remove only the entries you added), run `npx claude-mem restart`, and revoke the dedicated {appName} key if unused."
+    },
+    "JUNIE": {
+      "META": {
+        "TITLE": "JetBrains Junie CLI Custom Model Setup | {appName}",
+        "DESCRIPTION": "Add {appName} Chat Completions to JetBrains Junie CLI using .junie/models/wanmo.json, WANMO_API_KEY, and a full /v1/chat/completions baseUrl.",
+        "KEYWORDS": "JetBrains Junie, Junie CLI, custom LLM models, OpenAICompletion, {appName} Junie, code tasks"
+      },
+      "BADGE": "Junie CLI",
+      "TITLE": "Connect Junie CLI to Wanmo",
+      "SUBTITLE": "Configure {appName} Chat Completions in JetBrains Junie CLI with `.junie/models/wanmo.json`.",
+      "OVERVIEW_DESC": "Covers JetBrains Junie CLI only, not the IDE plugin. Uses Chat Completions and requires the full `/v1/chat/completions` URL in `baseUrl` with no automatic suffix.",
+      "STEP_1_TITLE": "Set WANMO_API_KEY in your shell",
+      "STEP_1_DESC": "Run the hidden prompt for your system and paste your dedicated {appName} key so it stays out of project files, chat, and shell history.\nKeep this shell open so Junie CLI inherits `WANMO_API_KEY`.",
+      "STEP_2_TITLE": "Create .junie/models/wanmo.json",
+      "STEP_2_DESC": "In a disposable empty trusted project, save the JSON below to `.junie/models/wanmo.json` (back up any existing file privately and leave other `.junie/models/` files unchanged). The `wanmo` stem sets `custom:wanmo`.\nKeep `apiType` as `OpenAICompletion`, literal `$'{WANMO_API_KEY}'`, and the full `/v1/chat/completions` `baseUrl`. Replace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gpt-6.3-astra` is a paid example for code tasks).",
+      "STEP_3_TITLE": "Start Junie CLI with custom:wanmo",
+      "STEP_3_DESC": "Run the command below from the same shell and project.\nYou can also select `custom:wanmo` under the `Custom` tab in the model picker.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first—Junie CLI may issue multiple paid requests per task, including helper calls. Send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Model missing or request failed? Confirm Junie CLI (not the IDE plugin) runs from the shell holding `WANMO_API_KEY`, `apiType` is `OpenAICompletion`, `baseUrl` has `/v1/chat/completions` once, and the stem matches `custom:wanmo`. In testing on Junie CLI 4390.1, an untrusted project ignores the project profile (`Unknown custom model profile`): run normal interactive `junie` to review project trust first, and only trust a new empty project you control.",
+      "TS_2_DESC": "To switch back, exit Junie CLI, select another model, restore your backup or remove only `.junie/models/wanmo.json` (or the disposable project), close the shell holding `WANMO_API_KEY`, and revoke the dedicated {appName} key if unused."
+    },
+    "DYAD": {
+      "META": {
+        "TITLE": "Dyad Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Connect Dyad to {appName} Chat Completions with custom provider ID wanmo, a /v1 API Base URL, API Key saved via Save Key, and a manual model ID.",
+        "KEYWORDS": "Dyad, Dyad custom provider, OpenAI compatible, app prototyping, {appName} Dyad, claude-opus-5-5"
+      },
+      "BADGE": "Dyad",
+      "TITLE": "Connect Dyad to Wanmo",
+      "SUBTITLE": "Use {appName} Chat Completions as a custom provider in Dyad for desktop app prototyping.",
+      "OVERVIEW_DESC": "Use Chat Completions with a dedicated {appName} key, an `API Base URL` ending in `/v1`, and a manual model ID. Check pricing before paid calls and test in a disposable app.",
+      "STEP_1_TITLE": "Add a custom provider in Dyad",
+      "STEP_1_DESC": "Open `Settings` → `AI Providers` → `Add Custom Provider`.\nSet immutable `Provider ID` to `wanmo`, `Display Name` to `Wanmo`, and paste the address below into `API Base URL` (ending in `/v1`, no extra path). Click `Add Provider`.",
+      "STEP_2_TITLE": "Save your dedicated API key",
+      "STEP_2_DESC": "Open `Settings` for the saved `Wanmo` provider, paste your dedicated {appName} key into `API Key`, and click `Save Key`.\nLeave optional `Environment Variable` blank and existing providers unchanged.",
+      "STEP_3_TITLE": "Add a custom model manually",
+      "STEP_3_DESC": "Click `Add Custom Model` and enter an exact {appName} Chat Completions ID in `Model ID` (`claude-opus-5-5` is a paid example for complex app edits). Keep `Name` separate as a readable label (for example, `Wanmo Opus (paid)`).\nLeave optional `Max Output Tokens` and `Context Window` blank for defaults, then click `Add Model`.",
+      "STEP_4_TITLE": "Verify text reply and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In a disposable app with no real project data, select your `Wanmo` model and ask for text only with no edits.\nVerify the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or model failed? `Provider ID` is immutable after creation. Confirm `API Base URL` ends in `/v1` once, `API Key` was saved with `Save Key` (leave optional `Environment Variable` blank), and `Model ID` holds an exact Chat Completions ID rather than `Name`.",
+      "TS_2_DESC": "To switch back, pick another provider model in Dyad, remove the `Wanmo` custom provider, and revoke the dedicated {appName} key if unused."
+    },
+    "NANOBROWSER": {
+      "META": {
+        "TITLE": "Nanobrowser Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Connect Nanobrowser 0.3.0 to {appName} Chat Completions using OpenAI-compatible, a /v1 Server address, a model under Models > Add, and Usage Logs.",
+        "KEYWORDS": "Nanobrowser, browser extension, OpenAI compatible, tool calling, {appName} Nanobrowser, gemini-3.8-flash"
+      },
+      "BADGE": "Nanobrowser",
+      "TITLE": "Connect Nanobrowser to Wanmo",
+      "SUBTITLE": "Add {appName} Chat Completions to the Nanobrowser 0.3.0 extension for lightweight page tasks with tool calling.",
+      "OVERVIEW_DESC": "Tested on Nanobrowser 0.3.0. Pick `OpenAI-compatible` before `Add a provider`, use a dedicated {appName} key with a `/v1` `Server address`, and check pricing before `Test models` or page tasks.",
+      "STEP_1_TITLE": "Select OpenAI-compatible, then add provider",
+      "STEP_1_DESC": "Open `Settings` → `Providers`. In the dropdown that initially shows `OpenAI`, choose `OpenAI-compatible` before clicking `Add a provider`.\nDo not pick `OpenRouter` (fixed address). Leave existing providers unchanged.",
+      "STEP_2_TITLE": "Set Server address first, then key and name",
+      "STEP_2_DESC": "Paste the copied {appName} address below into `Server address` (ending in `/v1`, no extra path) first to avoid sending the wrong key, and press `Enter` to confirm.\nThen set `API key` to your dedicated {appName} key and `Name` to `Wanmo`, pressing `Enter` to confirm each edit.",
+      "STEP_3_TITLE": "Enter a model ID under Models",
+      "STEP_3_DESC": "Under `Models`, enter an exact {appName} Chat Completions ID in the model name input (`gemini-3.8-flash` is a paid example for lightweight page tasks with tool calling), then click `Add`.\nIn the screenshot below, `https://api.example.com/v1` is illustrative—use your copied {appName} address. Check pricing before clicking `Test models`; it checks tools (not a real browser task) and may bill your balance.",
+      "STEP_4_TITLE": "Verify page title and Usage Logs",
+      "STEP_4_DESC": "Use an isolated browser with non-sensitive tabs only and keep `Ask` enabled. Check model pricing first.\nOpen the side panel (`Alt+Shift+N`), select the model for this conversation, and ask only for the title of `example.com` without clicks. Confirm the title, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Tool check or task failed? Confirm you chose `OpenAI-compatible` before clicking `Add a provider` (not fixed `OpenRouter`), saved `Server address` ending in `/v1` first (pressed `Enter`), checked `API key`, and entered a tool-calling Chat Completions ID under `Models` → `Add`. `Test models` checks tools only—not a real browser task—and may bill your balance.",
+      "TS_2_DESC": "To switch back, pick another provider model in the side panel, remove the `Wanmo` provider in settings, and revoke the dedicated {appName} key if unused."
+    },
+    "LUMIVERSE": {
+      "META": {
+        "TITLE": "Lumiverse Custom Connection Setup | {appName}",
+        "DESCRIPTION": "Connect Lumiverse to {appName} Chat Completions with a Custom connection, a /v1 API URL saved before Set API Key, and a manual model ID.",
+        "KEYWORDS": "Lumiverse, creative character chat, custom connection, OpenAI compatible, {appName} Lumiverse, gemini-3.8-flash"
+      },
+      "BADGE": "Lumiverse",
+      "TITLE": "Connect Lumiverse to Wanmo",
+      "SUBTITLE": "Connect Lumiverse to {appName} Chat Completions with a custom connection for creative character chat.",
+      "OVERVIEW_DESC": "Use Chat Completions in a separate `Custom` connection with an `API URL` ending in `/v1` and a dedicated {appName} key. Leave `Default` unchanged and check pricing before `Test` or paid calls.",
+      "STEP_1_TITLE": "Create a new connection",
+      "STEP_1_DESC": "Open `Connection Manager` (plug icon) and click `New Connection`.\nLeave `Default` unchanged so existing chats keep their settings.",
+      "STEP_2_TITLE": "Fill provider, model, and /v1 URL",
+      "STEP_2_DESC": "Set `Name` to `Wanmo`, `Provider` to `Custom`, and `Model` to an exact {appName} Chat Completions ID (`gemini-3.8-flash` is a paid example for frequent turns).\nPaste the address below into `API URL` (ending in `/v1`, no extra path), then click `Save`.",
+      "STEP_3_TITLE": "Set your dedicated API key",
+      "STEP_3_DESC": "Paste your dedicated {appName} key into `API Key` and click `Set API Key`.\nCheck model pricing before clicking `Test`; testing may cost balance.",
+      "STEP_4_TITLE": "Verify test chat and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. Select `Wanmo` in a fresh fictional chat with no personal history and send a short prompt.\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or reply failed? Confirm `Provider` is `Custom`, `Model` holds an exact Chat Completions ID, `API URL` ends in `/v1` once, and you clicked `Save` then `Set API Key`. Note `Test` may cost balance.",
+      "TS_2_DESC": "To switch back, select your previous connection in chat, delete the `Wanmo` connection if unused, and revoke the dedicated {appName} key."
+    },
+    "VOXTA": {
+      "META": {
+        "TITLE": "Voxta OpenAI-Compatible Setup | {appName}",
+        "DESCRIPTION": "Connect Voxta text chat to {appName} Chat Completions for voice companion users using OpenAI Compatible, a /v1 Url, and a preset model ID.",
+        "KEYWORDS": "Voxta, voice companion, text chat, OpenAI Compatible, {appName} Voxta, gemini-3.8-flash"
+      },
+      "BADGE": "Voxta",
+      "TITLE": "Connect Voxta to Wanmo",
+      "SUBTITLE": "Use {appName} Chat Completions for Voxta text chat without configuring TTS or speech recognition.",
+      "OVERVIEW_DESC": "Install the `OpenAI Compatible` service (Chat Completions) with `Url` ending in `/v1` and a dedicated {appName} key, then set `Model` on the preset. Check pricing first and skip speech setup for this test.",
+      "STEP_1_TITLE": "Install OpenAI Compatible service",
+      "STEP_1_DESC": "Open `Add Modules` → `Services` → `OpenAI Compatible` → `Install`.\nFollow the prompts to finish adding the service.",
+      "STEP_2_TITLE": "Set Url and API Key on the service",
+      "STEP_2_DESC": "On the `OpenAI Compatible` service, paste the address below into `Url` (ending in `/v1`, no extra path).\nPaste your dedicated {appName} key into `API Key`.",
+      "STEP_3_TITLE": "Set Model on the preset",
+      "STEP_3_DESC": "Open the preset (not the service) and enter an exact {appName} Chat Completions ID in `Model` (`gemini-3.8-flash` is a paid example for text chat).\nDo not configure TTS or speech recognition for this text-only setup.",
+      "STEP_4_TITLE": "Verify text chat and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In a fresh test chat with no speech setup, send a short text message.\nConfirm the text reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "No reply or wrong model? Confirm `Url` ends in `/v1` once on the service, `API Key` is valid, and the exact Chat Completions ID is set in `Model` on the preset rather than on the service.",
+      "TS_2_DESC": "To switch back, select another service or preset in Voxta, remove the `OpenAI Compatible` service if unused, and revoke the dedicated {appName} key."
+    },
+    "OPENPENCIL": {
+      "META": {
+        "TITLE": "OpenPencil Custom Model Setup | {appName}",
+        "DESCRIPTION": "Connect OpenPencil to {appName} Chat Completions with an OpenAI-compatible model, a /v1 Base URL, Completions mode, and separate Assignments.",
+        "KEYWORDS": "OpenPencil, OpenAI-compatible, Completions, design agent, vision, {appName} OpenPencil, gpt-6.2-astra"
+      },
+      "BADGE": "OpenPencil",
+      "TITLE": "Connect OpenPencil to Wanmo",
+      "SUBTITLE": "Add {appName} Chat Completions to OpenPencil for design tools and vision tasks.",
+      "OVERVIEW_DESC": "Use `Completions` (not `Responses`) with a `/v1` `Base URL` and a dedicated {appName} key. Check pricing before paid calls and test in a blank design.",
+      "STEP_1_TITLE": "Add an OpenAI-compatible model",
+      "STEP_1_DESC": "Open `Settings` → `Models` → `Add model` and select `OpenAI-compatible`.\nChoose `Completions` (not `Responses`), and prefer the desktop app if a browser hits CORS errors.",
+      "STEP_2_TITLE": "Set Base URL, key, and model ID",
+      "STEP_2_DESC": "Paste the address below into `Base URL` (ending in `/v1`, no endpoint suffix) and enter your dedicated {appName} API key.\nEnter an exact {appName} Chat Completions ID (`gpt-6.2-astra` is a paid example for design tools and vision).",
+      "STEP_3_TITLE": "Assign the Design agent model",
+      "STEP_3_DESC": "Open `Assignments` and set `Design agent` to your new model—this runs chat.\n`Review`, `Fast tasks`, and `Vision` are assigned separately, so leave them unchanged unless you want paid calls there too.",
+      "STEP_4_TITLE": "Verify reply and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. Open a blank design with no private projects, select your saved model, and send `Reply with OK. Do not edit the design.`\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or reply failed? Confirm `OpenAI-compatible` uses `Completions` (not `Responses`), `Base URL` ends in `/v1` with no suffix, your dedicated key is valid, and `Design agent` uses your exact model ID. If the browser reports CORS errors, use the desktop app.",
+      "TS_2_DESC": "To switch back, reassign `Design agent` to your previous model in `Assignments`, remove the {appName} entry under `Settings` → `Models`, and revoke the dedicated {appName} key if unused."
+    },
+    "HAMMERAI": {
+      "META": {
+        "TITLE": "HammerAI Proxy Setup | {appName}",
+        "DESCRIPTION": "Connect HammerAI character chats to {appName} Chat Completions using the Proxy option in the LLM dropdown with a /v1 Proxy URL and dedicated key.",
+        "KEYWORDS": "HammerAI, HammerAI proxy, LLM dropdown, character chat, OpenAI compatible, {appName} HammerAI, gemini-3.8-flash"
+      },
+      "BADGE": "HammerAI",
+      "TITLE": "Connect HammerAI to Wanmo",
+      "SUBTITLE": "Route HammerAI character chats through {appName} Chat Completions using the Proxy LLM option.",
+      "OVERVIEW_DESC": "Use `Proxy` with a `/v1` `Proxy URL` and a dedicated {appName} key. Prompts and chat history are sent remotely—test in a new non-private chat and check pricing first.",
+      "STEP_1_TITLE": "Select Proxy in chat Settings",
+      "STEP_1_DESC": "Open a new character chat with no private history—`Proxy` sends prompts and chat history remotely.\nOpen the right-hand `Settings`, select `Custom Model` if needed to reveal `LLM`, scroll to the bottom of the `LLM` dropdown, and choose `Proxy`.",
+      "STEP_2_TITLE": "Set Proxy URL and Proxy Model",
+      "STEP_2_DESC": "Paste the address below into `Proxy URL` (ending in `/v1` only, no extra path).\nEnter an exact {appName} Chat Completions ID in `Proxy Model` (`gemini-3.8-flash` is a paid example for frequent character turns).",
+      "STEP_3_TITLE": "Set context length and Proxy API Key",
+      "STEP_3_DESC": "Leave optional `Proxy Model Context Length` (some docs call it `Proxy Context Length`) blank if unknown.\nBefore pasting your key, confirm this chat has no private history—prompts are sent remotely. Then paste your dedicated {appName} key into `Proxy API Key`.",
+      "STEP_4_TITLE": "Verify reply and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first—frequent character turns add up. Reload after changing `Proxy URL`, before sending a short non-private message in the new chat.\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "No reply or request error? Confirm `Proxy` is selected at the bottom of the `LLM` dropdown (select `Custom Model` first if needed), `Proxy URL` ends in `/v1` only, `Proxy Model` holds an exact Chat Completions ID, optional `Proxy Model Context Length` (some docs call it `Proxy Context Length`) is blank if unknown, and `Proxy API Key` is valid. Reload after changing `Proxy URL`, before sending.",
+      "TS_2_DESC": "To switch back, pick your prior `LLM` option in the right-hand `Settings` dropdown (reload if needed), and revoke the dedicated {appName} key if unused."
+    },
+    "AIDERDESK": {
+      "META": {
+        "TITLE": "AiderDesk Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Connect AiderDesk to {appName} Chat Completions with an OpenAI Compatible profile, Provider ID wanmo, a /v1 Base URL, and a bare Model ID.",
+        "KEYWORDS": "AiderDesk, Model Library, OpenAI Compatible, Provider ID, code review, {appName} AiderDesk, claude-opus-5-5"
+      },
+      "BADGE": "AiderDesk",
+      "TITLE": "Connect AiderDesk to Wanmo",
+      "SUBTITLE": "Add {appName} Chat Completions to AiderDesk through an OpenAI Compatible profile for complex code reviews.",
+      "OVERVIEW_DESC": "Create a `wanmo` `OpenAI Compatible` profile in `Model Library` with a `/v1` `Base URL` and a dedicated {appName} key. Leave TLS verification intact and test in a disposable project.",
+      "STEP_1_TITLE": "Open Model Library and add a profile",
+      "STEP_1_DESC": "Open `Model Library` from the top bar icon or the cog by the model selector.\nCreate a new `OpenAI Compatible` profile and leave existing providers unchanged.",
+      "STEP_2_TITLE": "Fill profile fields, enable, and save",
+      "STEP_2_DESC": "Set `Profile Name` to `Wanmo`, `Provider ID (prefix)` to `wanmo`, and paste the address below into `Base URL` (ending in `/v1`, no extra path).\nUnder `TLS settings`, leave `Disable certificate verification` unchecked. Paste your dedicated {appName} key into `API Key`, then click `Enable` and `Save`.",
+      "STEP_3_TITLE": "Add a bare Model ID if missing",
+      "STEP_3_DESC": "If your model is missing, click `Add Model` and enter a bare {appName} Chat Completions ID in `Model ID` (`claude-opus-5-5` is a paid example for complex code reviews).\nDo not include the `wanmo/` prefix in `Model ID`—the selector adds the prefix from `Provider ID (prefix)` (such as `wanmo/claude-opus-5-5`).",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In a disposable project with no private files, select your `wanmo/` model and send `Reply with OK. Do not use tools.`\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Model missing or connection failed? Confirm `Provider ID (prefix)` is `wanmo`, `Base URL` ends in `/v1` once, `Disable certificate verification` stayed unchecked under `TLS settings`, `API Key` is valid, and you clicked `Enable` and `Save`. Keep `Model ID` bare—never type `wanmo/` inside `Model ID`.",
+      "TS_2_DESC": "To switch back, pick another provider model in the selector, disable or remove the `Wanmo` profile in `Model Library`, and revoke the dedicated {appName} key if unused."
     }
   },
   "FOOTER": {

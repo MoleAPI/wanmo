@@ -49,19 +49,26 @@ export default async function SetupGuidePage(props: PageProps) {
   );
   const custom = content.illustrated ? undefined : guide.customComponent;
   const displayGuide =
-    content.illustrated && guide.slug === "cc-switch"
+    content.illustrated && guide.slug === "cherry-studio"
       ? {
           ...guide,
-          baseUrl: APP_VALUES.apiUrl,
-          compatibility: { messages: true },
-          relatedGuides: ["claude-code", "codex"],
+          responsesFirst: false,
+          compatibility: { ...guide.compatibility, responses: false },
+          sections: [],
         }
-      : content.illustrated && guide.slug === "pi"
+      : content.illustrated && guide.slug === "cc-switch"
         ? {
             ...guide,
-            compatibility: { responses: true, chatCompletions: true },
+            baseUrl: APP_VALUES.apiUrl,
+            compatibility: { messages: true },
+            relatedGuides: ["claude-code", "codex"],
           }
-        : guide;
+        : content.illustrated && guide.slug === "pi"
+          ? {
+              ...guide,
+              compatibility: { responses: true, chatCompletions: true },
+            }
+          : guide;
   return (
     <>
       <DocPageSchema
@@ -83,7 +90,11 @@ export default async function SetupGuidePage(props: PageProps) {
               url: `/${params.locale}/docs/integrations/${guide.slug}#step-${index + 1}`,
               image: step.image?.src,
               name: step.title,
-              text: step.body.replaceAll("`", ""),
+              text:
+                step.body.replaceAll("`", "") +
+                (step.code?.value.includes(displayGuide.baseUrl)
+                  ? "\n" + displayGuide.baseUrl
+                  : ""),
             })),
           )}
         />

@@ -267,6 +267,15 @@ describe("corrected guides", () => {
       { ...paid, supported_endpoint_types: ["gemini"] },
     ];
     expect(guideModels(catalog, guide("open-webui"))).toEqual([free, paid]);
+    const newer = Array.from({ length: 5 }, (_, n) => ({
+      ...paid,
+      model_name: "new-" + n,
+      release_ts: 1,
+    }));
+    const app = guide("chatbox");
+    const shown = guideModels([...catalog, ...newer], app, paid.model_name);
+    expect(shown).toEqual([free, paid, ...newer.slice(0, 3)]);
+    expect(guideModels(catalog.slice(1), app, paid.model_name)).toEqual([free]);
     expect(guideModels(catalog, guide("codex"))).toEqual([]);
     expect(guideModels([], guide("opencode"))).toEqual([]);
     expect(guideModels(catalog, guide("claude-code"))).toEqual([]);
@@ -458,14 +467,14 @@ describe("protocol audit: Responses first, by what each client speaks", () => {
     expect(v1).not.toContain('"package"');
   });
 
-  test("Cherry Studio: OpenAI-Response first, classic OpenAI as legacy", () => {
+  test("Cherry Studio 2 uses Chat Completions in English and preserves translated legacy options", () => {
     const cherry = guide("cherry-studio");
     expect(stepCode(cherry.steps)).toContain("Provider Type: OpenAI-Response");
     const fallback = stepCode(legacy(cherry)?.steps ?? []);
     expect(fallback).toContain("Provider Type: OpenAI\n");
     expect(fallback).toContain(`API Host: ${env.apiUrl}/v1`);
     expect(lookup(en, "DOCS.CHERRY_STUDIO.STEP_2_DESC")).toContain(
-      "/v1/responses",
+      "/v1/chat/completions",
     );
   });
 
@@ -690,6 +699,7 @@ test("directory matches spaced, hyphenated and compact client names", () => {
     ).toEqual(["opencode"]);
   }
   expect(matchesGuide("Open WebUI", "open-webui", "web ui")).toBe(true);
+  expect(matchesGuide("OpenWork", "openwork", "OpenWork AI")).toBe(true);
   expect(matchesGuide("Open WebUI", "open-webui", "zed")).toBe(false);
 });
 
@@ -703,6 +713,33 @@ describe("illustrated English walkthroughs", () => {
     "cc-switch",
     "openclaw",
     "aider",
+    "jan",
+    "cherry-studio",
+    "qoder",
+    "openwork",
+    "t3-code",
+    "factory-droid",
+    "zeroclaw",
+    "litellm",
+    "dify",
+    "rikkahub",
+    "kelivo",
+    "tavo",
+    "freebuff",
+    "chatwise",
+    "claude-mem",
+    "junie",
+    "dyad",
+    "nanobrowser",
+    "lumiverse",
+    "voxta",
+    "openpencil",
+    "hammerai",
+    "aiderdesk",
+    "anythingllm",
+    "chatbox",
+    "page-assist",
+    "sillytavern",
     "gemini-cli",
     "pi",
   ]) {
@@ -736,6 +773,41 @@ describe("illustrated English walkthroughs", () => {
       },
     );
   }
+  test("OpenWork and T3 use distinct provider schemas without selecting a paid model", () => {
+    const config = (slug: string) => {
+      const source = guide(slug);
+      const raw = source.steps[1].code!.value;
+      expect(raw).toContain(source.baseUrl);
+      expect(raw).toContain("WANMO_API_KEY");
+      return JSON.parse(raw);
+    };
+    const local = config("openwork").provider.wanmo;
+    expect(local.options.apiKey).toBe("{env:WANMO_API_KEY}");
+    const server = Object.values(config("t3-code").providers)[0] as {
+      models: Record<string, unknown>;
+    };
+    for (const provider of [local, server])
+      expect(Object.keys(provider.models)).toEqual(["YOUR_MODEL_ID"]);
+  });
+  test("graphical clients copy only the address for their URL field", () => {
+    for (const slug of [
+      "chatbox",
+      "page-assist",
+      "sillytavern",
+      "jan",
+      "cherry-studio",
+      "anythingllm",
+    ]) {
+      const source = guide(slug);
+      const content = guideContent(source, "en", text);
+      expect(
+        content.steps.flatMap((s) => (s.code ? [s.code.value] : [])),
+      ).toEqual([source.baseUrl]);
+      expect(content.steps.map((s) => s.body).join(" ")).toContain(
+        "`" + content.exampleModel + "` is a paid example",
+      );
+    }
+  });
   test("new profiles use literal key references and preserve the selected API", () => {
     const config = (slug: string) =>
       JSON.parse(
