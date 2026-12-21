@@ -12,7 +12,7 @@ import {
   useUsageLogsStatQuery,
 } from "@/hooks/ops/logs-hook";
 import { Link } from "@/i18n/navigation";
-import { trackEvent } from "@/lib/analytics";
+import { balanceSurface, onVisible, trackEvent } from "@/lib/analytics";
 import { renderQuota } from "@/lib/config/constants";
 import { dayjs } from "@/lib/utils/format/date";
 import { useLocale, useTranslations } from "next-intl";
@@ -151,6 +151,7 @@ function Balance({
     trial,
     burn.available ? burn.daysRemaining : undefined,
   );
+  const surface = hasPlan ? undefined : balanceSurface(state);
   return (
     <div className="grid grid-cols-2 items-center gap-4 p-4 sm:flex sm:gap-8 sm:p-5">
       <div className="col-span-2 min-w-0 sm:flex-1">
@@ -165,7 +166,10 @@ function Balance({
             </Link>
           ) : (
             state && (
-              <span className="bg-muted text-foreground px-2 py-0.5 text-xs">
+              <span
+                ref={surface && onVisible("paywall_view", { surface })}
+                className="bg-muted text-foreground px-2 py-0.5 text-xs"
+              >
                 {t(`CONSOLE.${state}`)}
               </span>
             )
@@ -175,7 +179,13 @@ function Balance({
           <strong dir="ltr" className="text-3xl tracking-tight tabular-nums">
             {renderQuota(quota, 6)}
           </strong>
-          <Link className="text-primary py-2 text-sm underline" href="/billing">
+          <Link
+            onClick={() => {
+              if (surface) trackEvent("paywall_click", { surface });
+            }}
+            className="text-primary py-2 text-sm underline"
+            href="/billing"
+          >
             {t("DASHBOARD.PANEL.TOP_UP")}
           </Link>
         </div>

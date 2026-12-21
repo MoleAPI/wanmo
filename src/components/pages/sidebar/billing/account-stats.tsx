@@ -1,4 +1,7 @@
 "use client";
+import { watchSubscription } from "@/lib/subscription-analytics";
+import { rpc } from "@/lib/rpc";
+import { handleElysia } from "@/lib/utils/base";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useBurnRate } from "@/hooks/billing/use-burn-rate";
@@ -7,7 +10,7 @@ import {
   useTopUpHistoryQuery,
 } from "@/hooks/billing/billing-hook";
 import { renderQuota } from "@/lib/config/constants";
-import { trackEvent } from "@/lib/analytics";
+import { balanceSurface, onVisible, trackEvent } from "@/lib/analytics";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -31,11 +34,15 @@ export function EmptyBalanceBanner() {
     return null;
   return (
     <aside
+      ref={onVisible("paywall_view", { surface: "empty_balance" })}
       role="status"
       className="bg-muted flex flex-wrap items-center gap-3 px-4 py-2 text-sm"
     >
       <span className="grow">{t("CONSOLE.EMPTY")}</span>
       <Link
+        onClick={() =>
+          trackEvent("paywall_click", { surface: "empty_balance" })
+        }
         href="/billing"
         className="bg-primary text-primary-foreground px-3 py-2"
       >
@@ -57,6 +64,19 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
   const burn = useBurnRate(user?.quota);
   const hasPlan = useHasActiveSubscription();
   const params = useSearchParams();
+  const subscription = params.get("subscription");
+  useEffect(() => {
+    if (!user?.id) return;
+    return watchSubscription(
+      subscription,
+      async () =>
+        handleElysia(
+          await rpc.api.billing.core.transactions.orders.get({
+            query: { p: 1, page_size: 100 },
+          }),
+        ).items,
+    );
+  }, [subscription, user?.id]);
   const returning = params.get("topup") === "success";
   const { data, refetch } = useTopUpHistoryQuery(
     { p: 1, page_size: 100 },
@@ -86,7 +106,13 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
       url.searchParams.delete("topup");
       url.searchParams.delete("checkout");
       window.history.replaceState(null, "", url);
-      if (paid) trackEvent("payment_success", {});
+      // Guest claims already reported the paid return before redirecting here.
+      if (!paid || checkout?.amount != null)
+        trackEvent("checkout_return", {
+          mode: "credit_pack",
+          surface: "billing",
+          result: paid ? "paid" : "timeout",
+        });
       try {
         localStorage.removeItem(key);
       } catch {
@@ -107,6 +133,14 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
           await refresh();
           if (stopped) return;
           clearTimeout(deadline);
+          if (row.paid_amount > 0 && Number.isFinite(row.paid_amount))
+            trackEvent("payment_success", {
+              mode: "credit_pack",
+              method: row.payment_method === "stripe" ? "card" : undefined,
+              amount: checkout?.amount ?? row.money,
+              revenue: row.paid_amount,
+              currency: "USD",
+            });
           finish(true, order);
           return;
         }
@@ -138,6 +172,7 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
         : hasPlan
           ? undefined
           : state;
+  const surface = balanceSurface(label);
   return (
     <section className="flex flex-wrap items-center justify-between gap-3 border p-4">
       <div>
@@ -154,6 +189,7 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
       </div>
       {label && (
         <div
+          ref={surface && onVisible("paywall_view", { surface })}
           role="status"
           className={
             label === "PAID"

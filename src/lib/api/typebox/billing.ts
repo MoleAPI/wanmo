@@ -82,6 +82,12 @@ export const subscriptionPayBody = t.Object({
   plan_id: t.Number(),
 });
 
+export const subscriptionStripePayBody = t.Object({
+  ...subscriptionPayBody.properties,
+  success_url: stripePayBody.properties.success_url,
+  cancel_url: stripePayBody.properties.cancel_url,
+});
+
 export const transactionsQuery = t.Object({
   p: t.Optional(t.Number()),
   page_size: t.Optional(t.Number()),

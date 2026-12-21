@@ -1,12 +1,13 @@
 "use client";
 
+import { useSignupStart } from "./use-signup-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GlassAuthCard } from "@/components/ui/glass-auth-card";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
 import { getPathname, Link } from "@/i18n/navigation";
-import { trackEvent } from "@/lib/analytics";
+import { errorCategory, trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
 import { extractErrorDetail } from "@/lib/utils/client";
 import { deleteCookie, getCookie } from "cookies-next/client";
@@ -44,6 +45,7 @@ export function EmailLinkForm({
   onPassword?: () => void;
   onChatVerified?: (userId?: number) => Promise<boolean>;
 }) {
+  const startSignup = useSignupStart("email_link");
   const t = useTranslations();
   const locale = useLocale();
   const { data: status, isError } = useStatusQuery();
@@ -124,9 +126,15 @@ export function EmailLinkForm({
   const resumeRequest = useEffectEvent(requested);
   const showPassword = useEffectEvent(() => onPassword?.());
   useEffect(() => {
+    if (earlyEmail?.sentAt || earlyEmail?.error) startSignup();
+    if (earlyEmail?.error)
+      trackEvent("auth_error", {
+        flow: "email_link",
+        category: errorCategory({ message: earlyEmail.error }),
+      });
     if (earlyEmail?.password) showPassword();
     if (earlyEmail?.sentAt && !chatFlow.current) resumeRequest();
-  }, [earlyEmail]);
+  }, [earlyEmail, startSignup]);
   useEffect(() => {
     if (!onChatVerified) return;
     const verified = (event: StorageEvent) => {
@@ -204,7 +212,12 @@ export function EmailLinkForm({
         else await finish(result.data.userId);
       }
     } catch (e) {
-      const { code, status } = extractErrorDetail(e);
+      const detail = extractErrorDetail(e);
+      trackEvent("auth_error", {
+        flow: "email_link",
+        category: errorCategory(detail),
+      });
+      const { code, status } = detail;
       if (code === "missing_flow" && landing)
         trackEvent("email_link_wrong_browser", {});
       const retry = retrySeconds(e);
@@ -226,7 +239,10 @@ export function EmailLinkForm({
 
   const submitLink = useEffectEvent((link_secret: string | null) => {
     if (link_secret) void submit({ link_secret });
-    else setError("email_link_invalid");
+    else {
+      trackEvent("auth_error", { flow: "email_link", category: "other" });
+      setError("email_link_invalid");
+    }
   });
   useLayoutEffect(() => {
     if (!landing || started.current) return;
@@ -322,6 +338,8 @@ export function EmailLinkForm({
       }
     >
       <form
+        onInputCapture={startSignup}
+        onSubmitCapture={startSignup}
         className="grid min-w-0 gap-4"
         onSubmit={(e) => {
           e.preventDefault();

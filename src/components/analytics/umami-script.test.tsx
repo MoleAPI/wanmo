@@ -23,13 +23,17 @@ describe("umamiScriptAttributes", () => {
     ).toBeNull();
   });
 
-  test("minimal config sets src and data-website-id only", () => {
+  test("minimal config sets src and installs the privacy hook", () => {
     expect(
       umamiScriptAttributes({
         scriptUrl: "https://u.example/s.js",
         websiteId: "site-1",
       }),
-    ).toEqual({ src: "https://u.example/s.js", "data-website-id": "site-1" });
+    ).toEqual({
+      src: "https://u.example/s.js",
+      "data-before-send": "wanmoBeforeSend",
+      "data-website-id": "site-1",
+    });
   });
 
   test("same-origin proxy: host url and domain allowlist", () => {
@@ -42,6 +46,7 @@ describe("umamiScriptAttributes", () => {
       }),
     ).toEqual({
       src: "/t/s.js",
+      "data-before-send": "wanmoBeforeSend",
       "data-website-id": "site-1",
       "data-host-url": "https://wanmo.ai/t",
       "data-domains": "wanmo.ai,www.wanmo.ai",

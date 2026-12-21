@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent, type AnalyticsEventProps } from "@/lib/analytics";
 import { EmailLinkForm } from "@/components/pages/auth/email-link-form";
 import { Link, localeUrl } from "@/i18n/navigation";
 import { AFF_CODE_KEY, AUTH_REDIRECT_COOKIE } from "@/lib/config/constants";
@@ -30,6 +31,14 @@ export function GuestReturn({
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
     let step = 0;
+    function report(result: AnalyticsEventProps<"checkout_return">["result"]) {
+      trackEvent("checkout_return", {
+        mode: "credit_pack",
+        surface: "guest",
+        method: "card",
+        result,
+      });
+    }
     async function poll() {
       try {
         const res = await rpc.api.billing.guest
@@ -38,10 +47,12 @@ export function GuestReturn({
         if (stopped) return;
         const data = res.data;
         if (data?.status === "cancel") {
+          report("cancelled");
           onCancel(data);
           return;
         }
         if (data?.status === "ok") {
+          report("paid");
           deleteCookie(AFF_CODE_KEY);
           deleteCookie(AUTH_REDIRECT_COOKIE);
           try {
@@ -61,11 +72,14 @@ export function GuestReturn({
           return;
         }
         if (data?.status === "login_required") {
+          report("login_required");
           setLogin(data.paid ? data.email : "");
           return;
         }
         if (data?.status === "pending" || res.status === 429) {
+          if (step === 0) report("pending");
           if (step >= intervals.length) {
+            report("timeout");
             setFailure("CONSOLE.DELAYED");
             return;
           }
@@ -79,7 +93,10 @@ export function GuestReturn({
       } catch {
         /* A failed claim does not establish payment. */
       }
-      if (!stopped) setFailure("ERRORS.REQUEST_FAILED");
+      if (!stopped) {
+        report("failed");
+        setFailure("ERRORS.REQUEST_FAILED");
+      }
     }
     // A one-time claim must not run twice during a development effect replay.
     timer = setTimeout(poll, 0);

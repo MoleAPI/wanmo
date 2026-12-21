@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -20,7 +21,7 @@ import { extractErrorDetail } from "@/lib/utils/client";
 import type { LantuCheckout } from "@/openapi";
 import { useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const statusLabels = {
   pending: "BILLING.TRANSACTIONS.STATUS_PENDING",
@@ -40,6 +41,21 @@ export function LantuPaymentDialog({
 }) {
   const t = useTranslations();
   const status = useLantuOrderStatus(tradeNo);
+  useEffect(() => {
+    const result = status.data;
+    if (
+      result === "pending" ||
+      result === "failed" ||
+      result === "expired" ||
+      result === "success"
+    )
+      trackEvent("checkout_return", {
+        mode: "credit_pack",
+        surface: "qr",
+        method: "wechat",
+        result: result === "success" ? "paid" : result,
+      });
+  }, [tradeNo, status.data]);
   const terminal = !!status.data && status.data !== "pending";
   const error =
     status.error &&
