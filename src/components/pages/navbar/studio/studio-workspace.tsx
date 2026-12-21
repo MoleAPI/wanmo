@@ -1,5 +1,6 @@
 "use client";
 
+import { errorCategory, onVisible } from "@/lib/analytics";
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
 import { StudioLightbox, type StudioPreview } from "./studio-lightbox";
 import { StudioSize } from "./studio-size";
@@ -1778,7 +1779,14 @@ export function StudioWorkspace(props: {
               onAnimate={animate}
             />
           ) : failure ? (
-            <div role="alert" className="mt-4 space-y-2 text-sm">
+            <div
+              ref={onVisible("request_error_shown", {
+                surface: "studio",
+                category: errorCategory({ message: failure }),
+              })}
+              role="alert"
+              className="mt-4 space-y-2 text-sm"
+            >
               <p className="text-destructive flex items-center gap-2 font-semibold">
                 <Icon name="circle-x" className="size-4" aria-hidden />
                 {t("STUDIO.CREATE.ERROR_TITLE")}
@@ -1905,6 +1913,14 @@ export function StudioWorkspace(props: {
                 ) : (
                   <div
                     key={index}
+                    ref={
+                      slot.error
+                        ? onVisible("request_error_shown", {
+                            surface: "studio",
+                            category: errorCategory({ message: slot.error }),
+                          })
+                        : undefined
+                    }
                     role={slot.error ? "alert" : "status"}
                     className={cn(
                       "flex aspect-square items-center justify-center border p-4 text-sm",

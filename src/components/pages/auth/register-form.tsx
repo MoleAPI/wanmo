@@ -1,5 +1,6 @@
 "use client";
 
+import { useSignupStart } from "./use-signup-start";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 
 import { MyFormInput } from "@/components/elements/form/my-form-input";
@@ -21,7 +22,7 @@ import {
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { Link, localeUrl } from "@/i18n/navigation";
 import { extractErrorDetail } from "@/lib/utils/client";
-import { trackEvent } from "@/lib/analytics";
+import { errorCategory, trackEvent } from "@/lib/analytics";
 import {
   attributionUtmSource,
   readAttributionCookie,
@@ -50,6 +51,7 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function RegisterForm() {
+  const startSignup = useSignupStart("password");
   const t = useTranslations();
   const locale = useLocale();
   const registerMutation = useRegisterMutation();
@@ -93,6 +95,7 @@ export function RegisterForm() {
       return;
     if (turnstileRequired && (!status?.turnstile_site_key || !turnstileToken))
       return;
+    startSignup();
     verificationMutation.mutate(
       {
         query: {
@@ -104,6 +107,11 @@ export function RegisterForm() {
         onSuccess: () => {
           setResendSeconds(RESEND_COOLDOWN_SECONDS);
         },
+        onError: (e) =>
+          trackEvent("auth_error", {
+            flow: "register",
+            category: errorCategory(extractErrorDetail(e)),
+          }),
         onSettled: () => {
           turnstileRef.current?.reset();
           setTurnstileToken(undefined);
@@ -155,6 +163,10 @@ export function RegisterForm() {
       );
     } catch (e) {
       const detail = extractErrorDetail(e);
+      trackEvent("auth_error", {
+        flow: "register",
+        category: errorCategory(detail),
+      });
       logChatDebug("auth.register_error", { error: detail });
     } finally {
       turnstileRef.current?.reset();
@@ -215,6 +227,8 @@ export function RegisterForm() {
         {showPasswordForm && (
           <Form {...form}>
             <form
+              onInputCapture={startSignup}
+              onSubmitCapture={startSignup}
               onSubmit={(e) => {
                 // The username input is not rendered in email mode, so the schema's
                 // required username would fail validation with no visible error.

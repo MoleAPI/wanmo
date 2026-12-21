@@ -10,7 +10,8 @@ import { Link } from "@/i18n/navigation";
 import { Input } from "@/components/ui/input";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { useMarkDirtyForm } from "@/hooks/ui/use-rp-form";
-import { creditPackTier, trackEvent } from "@/lib/analytics";
+import { extractErrorDetail } from "@/lib/utils/client";
+import { creditPackTier, errorCategory, trackEvent } from "@/lib/analytics";
 import { rpc } from "@/lib/rpc";
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
 import { useLocale, useTranslations } from "next-intl";
@@ -46,6 +47,14 @@ export function GuestPayment({
     if (busy || !ready || !amount) return;
     setBusy(true);
     setError(false);
+    trackEvent("checkout_start", {
+      mode: "credit_pack",
+      tier: creditPackTier(amount) || "custom",
+      provider: "stripe",
+      method: "card",
+      amount,
+      surface: "guest",
+    });
     try {
       const result = await rpc.api.billing.guest.stripe.post({
         email: address.trim(),
@@ -55,13 +64,14 @@ export function GuestPayment({
         ...terms,
       });
       if (!result.data?.pay_link) throw result;
-      trackEvent("checkout_start", {
-        mode: "credit_pack",
-        tier: creditPackTier(amount) || "custom",
-        provider: "stripe",
-      });
       window.location.assign(result.data.pay_link);
     } catch (failure) {
+      trackEvent("checkout_error", {
+        mode: "credit_pack",
+        method: "card",
+        stage: "create",
+        category: errorCategory(extractErrorDetail(failure)),
+      });
       setSeconds(retrySeconds(failure));
       setBusy(false);
       setError(true);

@@ -23,13 +23,17 @@ describe("umamiScriptAttributes", () => {
     ).toBeNull();
   });
 
-  test("minimal config sets src and data-website-id only", () => {
+  test("minimal config sets src and installs the privacy hook", () => {
     expect(
       umamiScriptAttributes({
         scriptUrl: "https://u.example/s.js",
         websiteId: "site-1",
       }),
-    ).toEqual({ src: "https://u.example/s.js", "data-website-id": "site-1" });
+    ).toEqual({
+      src: "https://u.example/s.js",
+      "data-before-send": "wanmoBeforeSend",
+      "data-website-id": "site-1",
+    });
   });
 
   test("same-origin proxy: host url and domain allowlist", () => {
@@ -42,6 +46,7 @@ describe("umamiScriptAttributes", () => {
       }),
     ).toEqual({
       src: "/t/s.js",
+      "data-before-send": "wanmoBeforeSend",
       "data-website-id": "site-1",
       "data-host-url": "https://wanmo.ai/t",
       "data-domains": "wanmo.ai,www.wanmo.ai",
@@ -60,6 +65,27 @@ describe("umamiScriptAttributes", () => {
 });
 
 describe("UmamiScript", () => {
+  test("the script id leaves window.umami available to the tracker", () => {
+    // A matching id creates window.umami, so the tracker skips installing its API.
+    const result = Bun.spawnSync(
+      [
+        process.execPath,
+        "--eval",
+        `import { UmamiScript } from "./src/components/analytics/umami-script";
+         console.log(UmamiScript().props.id);`,
+      ],
+      {
+        env: {
+          ...process.env,
+          NEXT_PUBLIC_UMAMI_SCRIPT_URL: "/t/s.js",
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: "site-1",
+        },
+      },
+    );
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout.toString().trim()).not.toBe("umami");
+  });
+
   test("renders nothing when NEXT_PUBLIC_UMAMI_* is unset", () => {
     // .env.public ships without Umami, like an unconfigured deployment.
     expect(env.umamiScriptUrl).toBeUndefined();

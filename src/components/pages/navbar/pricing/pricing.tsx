@@ -29,7 +29,7 @@ import {
   pricingPlans,
   type PlanTierKey,
 } from "@/lib/api/subscription";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, onVisible } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";
 import { GuestReturn } from "./guest-return";
@@ -295,7 +295,9 @@ export function Pricing() {
         <p role="alert">{t("ERRORS.REQUEST_FAILED")}</p>
       ) : (
         <div className="space-y-3 text-center">
-          <p>{t("AUTH.WAITLIST.PAYMENTS")}</p>
+          <p ref={onVisible("paywall_view", { surface: "waitlist" })}>
+            {t("AUTH.WAITLIST.PAYMENTS")}
+          </p>
           <Waitlist source="pricing" />
         </div>
       )}

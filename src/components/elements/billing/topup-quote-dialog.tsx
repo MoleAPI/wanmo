@@ -1,5 +1,6 @@
 "use client";
 
+import { errorCategory, quoteMethods, trackEvent } from "@/lib/analytics";
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,21 +41,39 @@ export function TopUpQuoteDialog({
       confirmTopUp();
     }
   }, [direct, isTopUpMutating, topUpQuote, confirmTopUp]);
-  if (
-    !topUpQuote ||
-    direct ||
-    (quote.isPending &&
+  const visible =
+    !!topUpQuote &&
+    !direct &&
+    !(
+      quote.isPending &&
       topUpQuote.currency === "USD" &&
-      !topUpQuote.needInvoice)
-  )
-    return null;
+      !topUpQuote.needInvoice
+    );
+  const method = quoteMethods[topUpQuote?.provider ?? "stripe"];
+  useEffect(() => {
+    if (visible) trackEvent("checkout_quote", { result: "shown", method });
+  }, [visible, method, topUpQuote]);
+  useEffect(() => {
+    if (!quote.error || !topUpQuote) return;
+    trackEvent("checkout_quote", { result: "error", method });
+    trackEvent("checkout_error", {
+      mode: "credit_pack",
+      stage: "quote",
+      method,
+      category: errorCategory(extractErrorDetail(quote.error)),
+    });
+  }, [quote.error, topUpQuote, method]);
+  if (!visible) return null;
   const error =
     quote.error && (extractErrorDetail(quote.error).message as TranslationKey);
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (!open && !isTopUpMutating) closeTopUpQuote();
+        if (!open && !isTopUpMutating) {
+          trackEvent("checkout_quote", { method, result: "dismiss" });
+          closeTopUpQuote();
+        }
       }}
     >
       <DialogContent showCloseButton={!isTopUpMutating}>
@@ -71,7 +90,10 @@ export function TopUpQuoteDialog({
         <DialogFooter>
           {quote.isError ? (
             <Button
-              onClick={() => void quote.refetch()}
+              onClick={() => {
+                trackEvent("checkout_quote", { method, result: "refresh" });
+                void quote.refetch();
+              }}
               disabled={quote.isFetching}
             >
               {t("CHAT.ACTION.REFRESH")}
@@ -79,7 +101,10 @@ export function TopUpQuoteDialog({
           ) : (
             <Button
               disabled={!quote.data || quote.isFetching || isTopUpMutating}
-              onClick={confirmTopUp}
+              onClick={() => {
+                trackEvent("checkout_quote", { method, result: "confirm" });
+                confirmTopUp();
+              }}
             >
               {t("BILLING.TOPUP.PAY")}
             </Button>

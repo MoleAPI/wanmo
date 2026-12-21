@@ -13,24 +13,28 @@ export function errorAction(error: {
     )
   )
     return {
+      category: "ip_limit",
       message: "STARTER.IP",
       href: "/login",
       label: "BLOG_ENGAGE.LOGIN",
     } as const;
   if (/registration_closed/i.test(info))
     return {
+      category: "registration_closed",
       message: "AUTH.WAITLIST.JOIN",
       href: "/register",
       label: "AUTH.WAITLIST.JOIN",
     } as const;
   if (/email_verification_(required|invalid)/i.test(info))
     return {
+      category: "email_verification",
       message: "AUTH.FORM.VERIFICATION_CODE_PLACEHOLDER",
       href: "/register",
       label: "AUTH.VERIFICATION.RESEND",
     } as const;
   if (/turnstile_failed/i.test(info))
     return {
+      category: "turnstile",
       message: "ENTERPRISE.CONTACT.VERIFICATION_FAILED",
       href: "/register",
       label: "AUTH.REGISTER.TITLE",
@@ -40,6 +44,7 @@ export function errorAction(error: {
     !/^AUTH_/i.test(info)
   )
     return {
+      category: "invalid_key",
       message: "MODEL_API_TEST.UNAUTHORIZED",
       href: "/token",
       label: "TOKEN.TABLE.KEY",
@@ -50,6 +55,7 @@ export function errorAction(error: {
     /auth_token_expired|auth_session_revoked|auth_unauthorized/i.test(info)
   )
     return {
+      category: "unauthorized",
       message: "STARTER.LOGIN",
       href: "/login",
       label: "BLOG_ENGAGE.LOGIN",
@@ -59,6 +65,7 @@ export function errorAction(error: {
     /token_quota_exhausted|pre_consume_token_quota_failed/i.test(info)
   )
     return {
+      category: "token_quota",
       message: "MODEL_API_TEST.UNAUTHORIZED",
       href: "/token",
       label: "TOKEN.TABLE.KEY",
@@ -69,6 +76,7 @@ export function errorAction(error: {
     )
   )
     return {
+      category: "insufficient_balance",
       message: "STARTER.CREDIT",
       href: "/billing",
       label: "SIDEBAR.BILLING",
@@ -80,6 +88,7 @@ export function errorAction(error: {
     )
   )
     return {
+      category: "rate_limit",
       message: "ERRORS.RATE_LIMITED",
       href: "/status",
       label: "LOGS.TASK.DETAILS",
@@ -91,6 +100,7 @@ export function errorAction(error: {
     )
   )
     return {
+      category: "upstream_unavailable",
       message: "STARTER.ROUTE",
       href: "/models",
       label: "MODELS.COMPARE.SELECT_MODEL",

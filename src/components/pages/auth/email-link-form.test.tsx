@@ -21,7 +21,7 @@ test("chat verifies resends only on request and lets the original code take prio
       email_link_login: true, turnstile_check: true, turnstile_site_key: "fixture",
     } }) }));
     mock.module("@/hooks/ui/use-rp-form", () => ({ useMarkDirtyForm() {} }));
-    mock.module("@/lib/analytics", () => ({ trackEvent() {} }));
+    mock.module("@/lib/analytics", () => ({ trackEvent() {}, errorCategory: () => "other" }));
     mock.module("@/i18n/navigation", () => ({ Link: "a", getPathname() {} }));
     mock.module("@/components/ui/glass-auth-card", () => ({ GlassAuthCard: ({ children }) => children }));
     mock.module("@/components/ui/input", () => ({ Input: "input" }));

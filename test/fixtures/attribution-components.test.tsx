@@ -402,6 +402,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
   assert.equal(registered[0].body.username, "tester");
   assert.deepEqual(redirects, ["/en/dashboard"]);
   assert.deepEqual(tracked, [
+    ["signup_start", { method: "password" }],
     [
       "signup_complete",
       { method: "password", provider: "password", utm_source: "bing" },
@@ -421,6 +422,7 @@ if (process.env.ATTRIBUTION_COMPONENT_FIXTURE === "1") {
   assert.equal(registered.length, 1);
   assert.ok(!("attribution" in registered[0].body), "omitted without cookie");
   assert.deepEqual(tracked, [
+    ["signup_start", { method: "password" }],
     [
       "signup_complete",
       { method: "password", provider: "password", utm_source: "direct" },
