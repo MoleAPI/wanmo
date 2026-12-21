@@ -1243,6 +1243,208 @@ print(response.choices[0].message.content)`,
     },
   },
   {
+    slug: "dyad",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "dyad" },
+    },
+    i18nPrefix: "DOCS.DYAD",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.DYAD.TITLE",
+    subtitleKey: "DOCS.DYAD.SUBTITLE",
+    badgeKey: "DOCS.DYAD.BADGE",
+    iconKey: "dyad",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DYAD.STEP_1_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_1_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.DYAD.STEP_2_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.DYAD.STEP_3_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.DYAD.STEP_4_TITLE",
+        bodyKey: "DOCS.DYAD.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.DYAD.TS_1_DESC", "DOCS.DYAD.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Dyad custom models docs",
+          url: "https://www.dyad.sh/docs/guides/ai-models/custom-models",
+        },
+      ],
+    },
+  },
+  {
+    slug: "nanobrowser",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "nanobrowser" },
+    },
+    i18nPrefix: "DOCS.NANOBROWSER",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.NANOBROWSER.TITLE",
+    subtitleKey: "DOCS.NANOBROWSER.SUBTITLE",
+    badgeKey: "DOCS.NANOBROWSER.BADGE",
+    iconKey: "nanobrowser",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_1_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_2_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_3_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.NANOBROWSER.STEP_4_TITLE",
+        bodyKey: "DOCS.NANOBROWSER.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.NANOBROWSER.TS_1_DESC", "DOCS.NANOBROWSER.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "0.3.0",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Nanobrowser repo (09ffdf4)",
+          url: "https://github.com/nanobrowser/nanobrowser/tree/09ffdf47e53b1f2b35ccc815fbc83c56f266965f",
+        },
+      ],
+    },
+  },
+  {
+    slug: "lumiverse",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "lumiverse" },
+    },
+    i18nPrefix: "DOCS.LUMIVERSE",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.LUMIVERSE.TITLE",
+    subtitleKey: "DOCS.LUMIVERSE.SUBTITLE",
+    badgeKey: "DOCS.LUMIVERSE.BADGE",
+    iconKey: "lumiverse",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_1_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_2_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_3_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.LUMIVERSE.STEP_4_TITLE",
+        bodyKey: "DOCS.LUMIVERSE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.LUMIVERSE.TS_1_DESC", "DOCS.LUMIVERSE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Lumiverse provider guide",
+          url: "https://lumiverse.chat/guides/connections/providers/",
+        },
+      ],
+    },
+  },
+  {
+    slug: "voxta",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "voxta" },
+    },
+    i18nPrefix: "DOCS.VOXTA",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.VOXTA.TITLE",
+    subtitleKey: "DOCS.VOXTA.SUBTITLE",
+    badgeKey: "DOCS.VOXTA.BADGE",
+    iconKey: "voxta",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.VOXTA.STEP_1_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.VOXTA.STEP_2_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.VOXTA.STEP_3_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.VOXTA.STEP_4_TITLE",
+        bodyKey: "DOCS.VOXTA.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.VOXTA.TS_1_DESC", "DOCS.VOXTA.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Voxta OpenAI-compatible docs",
+          url: "https://doc.voxta.ai/docs/server/services/llm/openai-compatible",
+        },
+      ],
+    },
+  },
+  {
     slug: "kelivo",
     href: {
       pathname: "/docs/integrations/[slug]",

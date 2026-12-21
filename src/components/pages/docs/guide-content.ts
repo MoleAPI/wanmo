@@ -1355,6 +1355,152 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "dyad":
+      return {
+        illustrated: true,
+        exampleModel: "claude-opus-5-5",
+        intro:
+          "Use Chat Completions with a dedicated Wanmo key and an API Base URL ending in `/v1`. Check pricing before paid calls and test only in a disposable app.",
+        install: {
+          label: "Dyad custom models docs",
+          url: "https://www.dyad.sh/docs/guides/ai-models/custom-models",
+        },
+        steps: [
+          {
+            ...steps[0],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "dyad-1",
+              960,
+              360,
+              "Redrawn Dyad Add Custom Provider fields showing immutable Provider ID wanmo, Display Name Wanmo, and API Base URL ending in /v1",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            ...photo(
+              "dyad-2",
+              960,
+              360,
+              "Redrawn Dyad Add Custom Model fields showing Model ID claude-opus-5-5, Name Wanmo Opus (paid), and Max Output Tokens left blank for default",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "nanobrowser":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Tested on Nanobrowser 0.3.0 (Chat Completions, OpenAI-compatible). Pick `OpenAI-compatible` before `Add a provider`, use a dedicated key with a `/v1` Server address, and check pricing before `Test models` or page tasks.",
+        install: {
+          label: "Nanobrowser repo (09ffdf4)",
+          url: "https://github.com/nanobrowser/nanobrowser/tree/09ffdf47e53b1f2b35ccc815fbc83c56f266965f",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "nanobrowser-1",
+              816,
+              210,
+              "Real Nanobrowser 0.3.0 Settings > Providers screenshot showing OpenAI-compatible selected in the dropdown beside Add a provider",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "nanobrowser-2",
+              826,
+              320,
+              "Real Nanobrowser 0.3.0 saved provider screenshot showing Name Wanmo, masked API key, illustrative Server address https://api.example.com/v1 (use your copied Wanmo address), Models gemini-3.8-flash, and Test models",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "lumiverse":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Save a separate Custom connection (Chat Completions) with an API URL ending in `/v1` and a dedicated key while leaving Default unchanged. Check pricing before clicking `Test` or sending chats—frequent turns add up.",
+        install: {
+          label: "Lumiverse provider guide",
+          url: "https://lumiverse.chat/guides/connections/providers/",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "lumiverse-1",
+              960,
+              360,
+              "Redrawn Lumiverse New Connection fields showing Provider Custom, Model gemini-3.8-flash, and API URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "lumiverse-2",
+              960,
+              360,
+              "Redrawn Lumiverse connection key fields showing a masked API Key, Default noted as leave unchanged, and Test noted as may bill balance",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "voxta":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Install the OpenAI Compatible service (Chat Completions) with a `/v1` Url and dedicated key, then set `Model` on the preset. Check pricing before sending a test message.",
+        install: {
+          label: "Voxta OpenAI-compatible docs",
+          url: "https://doc.voxta.ai/docs/server/services/llm/openai-compatible",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "voxta-1",
+              960,
+              360,
+              "Redrawn Voxta OpenAI Compatible service fields showing Service OpenAI Compatible, Url ending in /v1, and a masked API Key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "voxta-2",
+              960,
+              360,
+              "Redrawn Voxta preset model fields showing preset rather than service, Model gemini-3.8-flash, and text-only test chat without TTS",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "claude-mem":
       return {
         illustrated: true,

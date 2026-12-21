@@ -3481,6 +3481,90 @@
       "TS_1_DESC": "Connection or reply failed? Confirm `API Base URL` ends in `/v1` once with no extra path, check `API Key`, confirm `Model ID` holds an exact Chat Completions ID rather than `Display Name`, and do not treat a fetched list as proof of access.",
       "TS_2_DESC": "To switch back, pick another provider model in chat, disable or remove the `Wanmo` custom provider, and revoke the dedicated {appName} key if unused."
     },
+    "DYAD": {
+      "META": {
+        "TITLE": "Dyad Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Connect Dyad to {appName} Chat Completions with custom provider ID wanmo, a /v1 API Base URL, API Key saved via Save Key, and a manual model ID.",
+        "KEYWORDS": "Dyad, Dyad custom provider, OpenAI compatible, app prototyping, {appName} Dyad, claude-opus-5-5"
+      },
+      "BADGE": "Dyad",
+      "TITLE": "Connect Dyad to Wanmo",
+      "SUBTITLE": "Use {appName} Chat Completions as a custom provider in Dyad for desktop app prototyping.",
+      "OVERVIEW_DESC": "Use Chat Completions with a dedicated {appName} key, an `API Base URL` ending in `/v1`, and a manual model ID. Check pricing before paid calls and test in a disposable app.",
+      "STEP_1_TITLE": "Add a custom provider in Dyad",
+      "STEP_1_DESC": "Open `Settings` → `AI Providers` → `Add Custom Provider`.\nSet immutable `Provider ID` to `wanmo`, `Display Name` to `Wanmo`, and paste the address below into `API Base URL` (ending in `/v1`, no extra path). Click `Add Provider`.",
+      "STEP_2_TITLE": "Save your dedicated API key",
+      "STEP_2_DESC": "Open `Settings` for the saved `Wanmo` provider, paste your dedicated {appName} key into `API Key`, and click `Save Key`.\nLeave optional `Environment Variable` blank and existing providers unchanged.",
+      "STEP_3_TITLE": "Add a custom model manually",
+      "STEP_3_DESC": "Click `Add Custom Model` and enter an exact {appName} Chat Completions ID in `Model ID` (`claude-opus-5-5` is a paid example for complex app edits). Keep `Name` separate as a readable label (for example, `Wanmo Opus (paid)`).\nLeave optional `Max Output Tokens` and `Context Window` blank for defaults, then click `Add Model`.",
+      "STEP_4_TITLE": "Verify text reply and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In a disposable app with no real project data, select your `Wanmo` model and ask for text only with no edits.\nVerify the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or model failed? `Provider ID` is immutable after creation. Confirm `API Base URL` ends in `/v1` once, `API Key` was saved with `Save Key` (leave optional `Environment Variable` blank), and `Model ID` holds an exact Chat Completions ID rather than `Name`.",
+      "TS_2_DESC": "To switch back, pick another provider model in Dyad, remove the `Wanmo` custom provider, and revoke the dedicated {appName} key if unused."
+    },
+    "NANOBROWSER": {
+      "META": {
+        "TITLE": "Nanobrowser Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Connect Nanobrowser 0.3.0 to {appName} Chat Completions using OpenAI-compatible, a /v1 Server address, a model under Models > Add, and Usage Logs.",
+        "KEYWORDS": "Nanobrowser, browser extension, OpenAI compatible, tool calling, {appName} Nanobrowser, gemini-3.8-flash"
+      },
+      "BADGE": "Nanobrowser",
+      "TITLE": "Connect Nanobrowser to Wanmo",
+      "SUBTITLE": "Add {appName} Chat Completions to the Nanobrowser 0.3.0 extension for lightweight page tasks with tool calling.",
+      "OVERVIEW_DESC": "Tested on Nanobrowser 0.3.0. Pick `OpenAI-compatible` before `Add a provider`, use a dedicated {appName} key with a `/v1` `Server address`, and check pricing before `Test models` or page tasks.",
+      "STEP_1_TITLE": "Select OpenAI-compatible, then add provider",
+      "STEP_1_DESC": "Open `Settings` → `Providers`. In the dropdown that initially shows `OpenAI`, choose `OpenAI-compatible` before clicking `Add a provider`.\nDo not pick `OpenRouter` (fixed address). Leave existing providers unchanged.",
+      "STEP_2_TITLE": "Set Server address first, then key and name",
+      "STEP_2_DESC": "Paste the copied {appName} address below into `Server address` (ending in `/v1`, no extra path) first to avoid sending the wrong key, and press `Enter` to confirm.\nThen set `API key` to your dedicated {appName} key and `Name` to `Wanmo`, pressing `Enter` to confirm each edit.",
+      "STEP_3_TITLE": "Enter a model ID under Models",
+      "STEP_3_DESC": "Under `Models`, enter an exact {appName} Chat Completions ID in the model name input (`gemini-3.8-flash` is a paid example for lightweight page tasks with tool calling), then click `Add`.\nIn the screenshot below, `https://api.example.com/v1` is illustrative—use your copied {appName} address. Check pricing before clicking `Test models`; it checks tools (not a real browser task) and may bill your balance.",
+      "STEP_4_TITLE": "Verify page title and Usage Logs",
+      "STEP_4_DESC": "Use an isolated browser with non-sensitive tabs only and keep `Ask` enabled. Check model pricing first.\nOpen the side panel (`Alt+Shift+N`), select the model for this conversation, and ask only for the title of `example.com` without clicks. Confirm the title, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Tool check or task failed? Confirm you chose `OpenAI-compatible` before clicking `Add a provider` (not fixed `OpenRouter`), saved `Server address` ending in `/v1` first (pressed `Enter`), checked `API key`, and entered a tool-calling Chat Completions ID under `Models` → `Add`. `Test models` checks tools only—not a real browser task—and may bill your balance.",
+      "TS_2_DESC": "To switch back, pick another provider model in the side panel, remove the `Wanmo` provider in settings, and revoke the dedicated {appName} key if unused."
+    },
+    "LUMIVERSE": {
+      "META": {
+        "TITLE": "Lumiverse Custom Connection Setup | {appName}",
+        "DESCRIPTION": "Connect Lumiverse to {appName} Chat Completions with a Custom connection, a /v1 API URL saved before Set API Key, and a manual model ID.",
+        "KEYWORDS": "Lumiverse, creative character chat, custom connection, OpenAI compatible, {appName} Lumiverse, gemini-3.8-flash"
+      },
+      "BADGE": "Lumiverse",
+      "TITLE": "Connect Lumiverse to Wanmo",
+      "SUBTITLE": "Connect Lumiverse to {appName} Chat Completions with a custom connection for creative character chat.",
+      "OVERVIEW_DESC": "Use Chat Completions in a separate `Custom` connection with an `API URL` ending in `/v1` and a dedicated {appName} key. Leave `Default` unchanged and check pricing before `Test` or paid calls.",
+      "STEP_1_TITLE": "Create a new connection",
+      "STEP_1_DESC": "Open `Connection Manager` (plug icon) and click `New Connection`.\nLeave `Default` unchanged so existing chats keep their settings.",
+      "STEP_2_TITLE": "Fill provider, model, and /v1 URL",
+      "STEP_2_DESC": "Set `Name` to `Wanmo`, `Provider` to `Custom`, and `Model` to an exact {appName} Chat Completions ID (`gemini-3.8-flash` is a paid example for frequent turns).\nPaste the address below into `API URL` (ending in `/v1`, no extra path), then click `Save`.",
+      "STEP_3_TITLE": "Set your dedicated API key",
+      "STEP_3_DESC": "Paste your dedicated {appName} key into `API Key` and click `Set API Key`.\nCheck model pricing before clicking `Test`; testing may cost balance.",
+      "STEP_4_TITLE": "Verify test chat and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. Select `Wanmo` in a fresh fictional chat with no personal history and send a short prompt.\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or reply failed? Confirm `Provider` is `Custom`, `Model` holds an exact Chat Completions ID, `API URL` ends in `/v1` once, and you clicked `Save` then `Set API Key`. Note `Test` may cost balance.",
+      "TS_2_DESC": "To switch back, select your previous connection in chat, delete the `Wanmo` connection if unused, and revoke the dedicated {appName} key."
+    },
+    "VOXTA": {
+      "META": {
+        "TITLE": "Voxta OpenAI-Compatible Setup | {appName}",
+        "DESCRIPTION": "Connect Voxta text chat to {appName} Chat Completions for voice companion users using OpenAI Compatible, a /v1 Url, and a preset model ID.",
+        "KEYWORDS": "Voxta, voice companion, text chat, OpenAI Compatible, {appName} Voxta, gemini-3.8-flash"
+      },
+      "BADGE": "Voxta",
+      "TITLE": "Connect Voxta to Wanmo",
+      "SUBTITLE": "Use {appName} Chat Completions for Voxta text chat without configuring TTS or speech recognition.",
+      "OVERVIEW_DESC": "Install the `OpenAI Compatible` service (Chat Completions) with `Url` ending in `/v1` and a dedicated {appName} key, then set `Model` on the preset. Check pricing first and skip speech setup for this test.",
+      "STEP_1_TITLE": "Install OpenAI Compatible service",
+      "STEP_1_DESC": "Open `Add Modules` → `Services` → `OpenAI Compatible` → `Install`.\nFollow the prompts to finish adding the service.",
+      "STEP_2_TITLE": "Set Url and API Key on the service",
+      "STEP_2_DESC": "On the `OpenAI Compatible` service, paste the address below into `Url` (ending in `/v1`, no extra path).\nPaste your dedicated {appName} key into `API Key`.",
+      "STEP_3_TITLE": "Set Model on the preset",
+      "STEP_3_DESC": "Open the preset (not the service) and enter an exact {appName} Chat Completions ID in `Model` (`gemini-3.8-flash` is a paid example for text chat).\nDo not configure TTS or speech recognition for this text-only setup.",
+      "STEP_4_TITLE": "Verify text chat and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In a fresh test chat with no speech setup, send a short text message.\nConfirm the text reply, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "No reply or wrong model? Confirm `Url` ends in `/v1` once on the service, `API Key` is valid, and the exact Chat Completions ID is set in `Model` on the preset rather than on the service.",
+      "TS_2_DESC": "To switch back, select another service or preset in Voxta, remove the `OpenAI Compatible` service if unused, and revoke the dedicated {appName} key."
+    },
     "CLAUDE_MEM": {
       "META": {
         "TITLE": "Claude-Mem OpenAI-Compatible Setup | {appName}",
