@@ -24,7 +24,13 @@ import type { OutputModality } from "@/lib/api/model-modality";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { buildModelColumns } from "./browse/model-columns";
 import { ModelListCard } from "./browse/model-list-card";
 import { ModelsEmpty } from "./browse/models-empty";
@@ -54,8 +60,6 @@ function isDesktopViewport() {
 
 function VirtualModelCardList(props: {
   models: ReturnType<typeof useModelsFilter>["filtered"];
-  rankMap: ReturnType<typeof useModelsFilter>["rankMap"];
-  badgeSlot: boolean;
   /** In auto mode this container is md:hidden; skip mounting hidden desktop cards after hydration. */
   mobileOnly?: boolean;
 }) {
@@ -78,7 +82,7 @@ function VirtualModelCardList(props: {
   const activeCount = hiddenOnDesktop ? 0 : props.models.length;
   const virtualizer = useWindowVirtualizer({
     count: activeCount,
-    estimateSize: () => 188,
+    estimateSize: () => 136,
     overscan: 6,
     scrollMargin: documentTop,
   });
@@ -100,7 +104,7 @@ function VirtualModelCardList(props: {
                 key={model.model_name}
                 data-index={item.index}
                 ref={virtualizer.measureElement}
-                className="pb-3"
+                className="pb-2"
                 style={{
                   position: "absolute",
                   top: 0,
@@ -109,24 +113,15 @@ function VirtualModelCardList(props: {
                   transform: `translateY(${item.start - virtualizer.options.scrollMargin}px)`,
                 }}
               >
-                <ModelListCard
-                  model={model}
-                  rank={props.rankMap.get(model.model_name)}
-                  badgeSlot={props.badgeSlot}
-                />
+                <ModelListCard model={model} />
               </div>
             );
           })}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2">
           {props.models.slice(0, INITIAL_CARD_COUNT).map((model) => (
-            <ModelListCard
-              key={model.model_name}
-              model={model}
-              rank={props.rankMap.get(model.model_name)}
-              badgeSlot={props.badgeSlot}
-            />
+            <ModelListCard key={model.model_name} model={model} />
           ))}
         </div>
       )}
@@ -165,18 +160,12 @@ export function ModelsPage() {
         offLabel: (pct) => t("MODELS.TABLE.OFF", { pct }),
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
-        badgeSlot: m.discountedCount > 0,
       }),
-    [m.rankMap, m.discountedCount, t],
+    [m.rankMap, t],
   );
 
   const renderCardList = (mobileOnly = false) => (
-    <VirtualModelCardList
-      models={m.filtered}
-      rankMap={m.rankMap}
-      badgeSlot={m.discountedCount > 0}
-      mobileOnly={mobileOnly}
-    />
+    <VirtualModelCardList models={m.filtered} mobileOnly={mobileOnly} />
   );
 
   // Image / video / audio get the visual cover grid; text stays table / list.
@@ -197,6 +186,8 @@ export function ModelsPage() {
       columns={columns}
       localSorting
       windowVirtual
+      estimateRowHeight={45}
+      rowClassName={() => "h-[43px] text-[13px] [&>td]:py-[5px]"}
       stickyHeaderTop="calc(3.5rem + 2.4375rem)"
       onRowClick={(model) =>
         router.push(modelHref(model.model_name, model.vendor))
@@ -235,19 +226,20 @@ export function ModelsPage() {
                 onChange={selectModality}
               >
                 <CapabilityShortcuts />
+                <ModelsQuickFilterBar />
               </ModalityTabs>
             </div>
 
             <SearchBox className="relative mt-3 w-full lg:hidden" />
-
-            {/* Free only (:free) and Discounted chips, each hidden when it would match nothing */}
-            <ModelsQuickFilterBar />
           </div>
 
           {/* min-h reserves space pre-hydration. In "auto" mode we use pure CSS
               breakpoints (md:hidden cards + hidden md:block table) so SSR and
               client hydration match identically with zero React #418 jump. */}
-          <div data-tour="models-list" className="mt-4 min-h-svh">
+          <div
+            data-tour="models-list"
+            className="mt-3 min-h-svh [&_thead_th:not([data-sizer])]:h-9"
+          >
             {m.filtered.length === 0 ? (
               <ModelsEmpty filtered={showReset} onReset={resetAll} />
             ) : isMultimodalModality(m.outputModality) ? (

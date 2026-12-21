@@ -59,15 +59,19 @@ export function ModelNameCell(props: {
   freeLabel?: string;
   flatNoParamsLabel: string;
   interceptLink?: boolean;
+  compact?: boolean;
 }) {
   const m = props.model;
   const resolved = resolveModelPricing(m);
 
-  // Vendor colour mark + name on every row (spec v2.3 §6.9), the name on a
-  // second line so the id keeps its width.
+  const vendor = hasRealVendor(m.vendor)
+    ? vendorDisplayName(m.vendor)
+    : undefined;
   return (
     <span className="group/mc flex min-w-0 items-center gap-2">
-      <VendorIcon vendor={m.vendor} size={20} color className="shrink-0" />
+      <span title={vendor} className="inline-flex shrink-0">
+        <VendorIcon vendor={m.vendor} size={20} color />
+      </span>
       <span className="flex min-w-0 flex-col">
         <span className="flex min-w-0 items-center gap-1.5">
           <ModelPageLink
@@ -80,7 +84,7 @@ export function ModelNameCell(props: {
           <CopyButton
             text={m.model_name}
             iconSize="h-3 w-3"
-            className="text-muted-foreground flex size-5 shrink-0 items-center justify-center rounded-md opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
+            className="text-muted-foreground flex size-6 shrink-0 items-center justify-center rounded-md opacity-60 transition-opacity group-hover/mc:opacity-100 hover:text-(--mx-accent)"
           />
           {m.is_free && <DiscountBadge isFree discountPct={0} compact />}
           <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
@@ -100,9 +104,15 @@ export function ModelNameCell(props: {
             </Tooltip>
           )}
         </span>
-        {hasRealVendor(m.vendor) && (
-          <span className="text-muted-foreground truncate text-xs">
-            {vendorDisplayName(m.vendor)}
+        {vendor && (
+          <span
+            className={
+              props.compact
+                ? "sr-only"
+                : "text-muted-foreground truncate text-xs"
+            }
+          >
+            {vendor}
           </span>
         )}
       </span>
@@ -115,9 +125,6 @@ export function buildModelColumns(opts: {
   offLabel?: (pct: number) => string;
   freeLabel: string;
   flatNoParamsLabel: string;
-  /** Some model in the catalog has a verified comparison: reserve the badge
-   *  slot in every price cell (spec v2.3 §6.8). */
-  badgeSlot?: boolean;
 }): ColumnDef<TableFeats, ModelWithPublicPricing<PricingCatalogModel>>[] {
   const rankTokens = (m: PricingCatalogModel) =>
     opts.rankMap.get(m.model_name)?.total_tokens ?? 0;
@@ -138,6 +145,7 @@ export function buildModelColumns(opts: {
           model={row.original}
           freeLabel={opts.freeLabel}
           flatNoParamsLabel={opts.flatNoParamsLabel}
+          compact
           interceptLink
         />
       ),
@@ -201,7 +209,6 @@ export function buildModelColumns(opts: {
             unit={inputPriceUnit(modality, isFixed)}
             perCall={isFixed}
             isFree={r.isFree}
-            badgeSlot={opts.badgeSlot}
           />
         );
       },
@@ -247,7 +254,6 @@ export function buildModelColumns(opts: {
             unit={outputPriceUnit(modality, isFixed)}
             perCall={isFixed}
             isFree={r.isFree}
-            badgeSlot={opts.badgeSlot}
           />
         );
       },
