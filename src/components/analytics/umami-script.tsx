@@ -60,7 +60,7 @@ export function UmamiScript() {
   if (!attributes) return null;
   return (
     <Script
-      id="umami"
+      id="wanmo-tracker"
       onReady={trackerReady}
       strategy="afterInteractive"
       {...attributes}

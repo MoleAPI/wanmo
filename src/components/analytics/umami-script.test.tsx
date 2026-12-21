@@ -65,6 +65,27 @@ describe("umamiScriptAttributes", () => {
 });
 
 describe("UmamiScript", () => {
+  test("the script id leaves window.umami available to the tracker", () => {
+    // A matching id creates window.umami, so the tracker skips installing its API.
+    const result = Bun.spawnSync(
+      [
+        process.execPath,
+        "--eval",
+        `import { UmamiScript } from "./src/components/analytics/umami-script";
+         console.log(UmamiScript().props.id);`,
+      ],
+      {
+        env: {
+          ...process.env,
+          NEXT_PUBLIC_UMAMI_SCRIPT_URL: "/t/s.js",
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: "site-1",
+        },
+      },
+    );
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout.toString().trim()).not.toBe("umami");
+  });
+
   test("renders nothing when NEXT_PUBLIC_UMAMI_* is unset", () => {
     // .env.public ships without Umami, like an unconfigured deployment.
     expect(env.umamiScriptUrl).toBeUndefined();
