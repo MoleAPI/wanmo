@@ -27,7 +27,7 @@ export const earlySendScript = `(() => {
       intent = next;
       intent.waiting = true;
       dialog.dataset.step = "verify";
-      send.disabled = other.disabled = email.readOnly = false;
+      send.disabled = email.readOnly = false;
     };
     form.beginChat = begin;
     const stop = () => {
@@ -56,7 +56,7 @@ export const earlySendScript = `(() => {
     };
     const fail = () => {
       if (!active() || busy) return true;
-      if (current()) finish(queued ? {queued} : undefined);
+      if (current()) finish(queued ? {error:"code_not_sent"} : undefined);
       else stop();
       return true;
     };
@@ -104,10 +104,10 @@ export const earlySendScript = `(() => {
         queued = undefined;
         delete dialog.dataset.queued;
         dialog.dataset.expired = "true";
-        send.disabled = other.disabled = email.readOnly = false;
+        send.disabled = email.readOnly = false;
       },60000);
       dialog.dataset.queued = "true";
-      send.disabled = other.disabled = email.readOnly = true;
+      send.disabled = email.readOnly = true;
       return request();
     };
     const render = () => {
