@@ -1448,7 +1448,11 @@ const ErrorCard: FC<{
       <div className="flex items-start justify-between gap-2">
         <div className="aui-message-error-message min-w-0">
           {displayModel && <strong>{displayModel}</strong>}
-          {props.objection ? message : <RequestError {...props} />}
+          {props.objection ? (
+            message
+          ) : (
+            <RequestError surface="chat" {...props} />
+          )}
         </div>
         <TooltipIconButton
           tooltip={t("CHAT.ACTION.COPY")}

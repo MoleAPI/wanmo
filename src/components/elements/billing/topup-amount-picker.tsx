@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import type { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import {
@@ -11,7 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { GuestPayment } from "./guest-payment";
 import { PartnerInvoiceOptions } from "./partner-invoice-options";
 
@@ -103,6 +104,13 @@ export function TopUpAmountPicker({
       (method === "digistore" && billing.enableDigistore && options.length > 0);
   const rate = paygBonusRate(amount, billing.amountBonus);
   const bonus = Math.round(amount * rate * 100) / 100;
+  const edited = useRef(false);
+  function reportCustomAmount() {
+    if (edited.current && useCustom && valid) {
+      edited.current = false;
+      trackEvent("topup_amount_select", { amount, kind: "custom", method });
+    }
+  }
   const pay = () => {
     if (
       !valid ||
@@ -111,6 +119,7 @@ export function TopUpAmountPicker({
       billing.isTopUpMutating
     )
       return;
+    reportCustomAmount();
     if (guestStripe) {
       setSelected(amount);
       return;
@@ -166,6 +175,11 @@ export function TopUpAmountPicker({
               aria-checked={!useCustom && amount === value}
               onClick={() => {
                 if (guestStripe) setMore(false);
+                trackEvent("topup_amount_select", {
+                  amount: value,
+                  kind: "preset",
+                  method,
+                });
                 setSelected(value);
                 setCustom("");
               }}
@@ -214,7 +228,10 @@ export function TopUpAmountPicker({
         <PartnerInvoiceOptions
           amount={valid ? amount : 0}
           needInvoice={needInvoice}
-          onChange={setNeedInvoice}
+          onChange={(enabled) => {
+            trackEvent("invoice_toggle", { enabled, method });
+            setNeedInvoice(enabled);
+          }}
           verified={auth.data?.enterprise_verified === true}
           fee={billing.partnerInvoiceFeePercent}
           waiveMin={billing.partnerInvoiceWaiveMinUsd}
@@ -255,7 +272,11 @@ export function TopUpAmountPicker({
                 max={max}
                 step={creem ? "0.01" : "1"}
                 value={custom}
-                onChange={(e) => setCustom(e.target.value)}
+                onBlur={reportCustomAmount}
+                onChange={(e) => {
+                  edited.current = true;
+                  setCustom(e.target.value);
+                }}
                 placeholder={String(min)}
                 aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
                 aria-invalid={useCustom && !valid}

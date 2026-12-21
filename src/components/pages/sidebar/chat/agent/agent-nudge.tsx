@@ -1,5 +1,6 @@
 "use client";
 
+import { onVisible, trackEvent } from "@/lib/analytics";
 import { Icon } from "@/components/ui/icon";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import { useSubscriptionSelfQuery } from "@/hooks/billing/billing-hook";
@@ -66,7 +67,12 @@ export function AgentModeNudge() {
   if (!show) return null;
   return (
     <div className="text-muted-foreground mt-1.5 flex items-center justify-center gap-2 text-xs">
-      <Link href="/pricing" className="text-primary hover:underline">
+      <Link
+        ref={onVisible("paywall_view", { surface: "agent_nudge" })}
+        onClick={() => trackEvent("paywall_click", { surface: "agent_nudge" })}
+        href="/pricing"
+        className="text-primary hover:underline"
+      >
         {t("CHAT.AGENT.NUDGE")}
       </Link>
       <button

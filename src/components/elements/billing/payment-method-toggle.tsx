@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { useId, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { PaymentBrand } from "./payment-brand";
@@ -85,6 +86,10 @@ export function PaymentMethodToggle(props: {
                 aria-pressed={!restricted && billing.paymentMethod === method}
                 disabled={unconfigured}
                 onClick={() => {
+                  trackEvent("payment_method_select", {
+                    method,
+                    state: localeRestricted ? "locale_notice" : "ready",
+                  });
                   if (localeRestricted) {
                     setNotice(true);
                     return;

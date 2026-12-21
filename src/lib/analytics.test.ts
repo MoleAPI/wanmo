@@ -1,7 +1,17 @@
+import { beforeSend } from "./analytics-url";
+import {
+  rememberSubscription,
+  watchSubscription,
+} from "./subscription-analytics";
+import type { SubscriptionOrder } from "@/openapi";
 import { afterEach, describe, expect, test } from "bun:test";
 import {
   ANALYTICS_EVENTS,
   creditPackTier,
+  identify,
+  trackerReady,
+  usdRevenue,
+  errorCategory,
   PII_KEYS,
   discountLimitAnalyticsBand,
   sanitizeEventProps,
@@ -226,7 +236,7 @@ describe("per-event allowlist", () => {
     expect(sanitizeEventProps("api_key_copy", "surface")).toEqual({});
   });
 
-  test("the dictionary is exactly the eight v1 events, the enterprise funnel and the comparison pages", () => {
+  test("event properties stay aligned with the tracking dictionary", () => {
     const shape = Object.fromEntries(
       Object.entries(ANALYTICS_EVENTS).map(([name, schema]) => [
         name,
@@ -241,7 +251,26 @@ describe("per-event allowlist", () => {
       cta_register_click: ["location"],
       price_band_preset_select: ["band"],
       pricing_tier_click: ["mode", "tier"],
-      checkout_start: ["mode", "provider", "tier"],
+      paywall_view: ["surface"],
+      paywall_click: ["surface"],
+      request_error_shown: ["category", "surface"],
+      topup_amount_select: ["amount", "kind", "method"],
+      payment_method_select: ["method", "state"],
+      invoice_toggle: ["enabled", "method"],
+      checkout_quote: ["method", "result"],
+      checkout_start: [
+        "amount",
+        "invoice",
+        "method",
+        "mode",
+        "provider",
+        "surface",
+        "tier",
+      ],
+      checkout_error: ["category", "method", "mode", "stage"],
+      checkout_return: ["method", "mode", "result", "surface"],
+      signup_start: ["method"],
+      auth_error: ["category", "flow"],
       email_link_requested: [],
       email_link_login_link: [],
       email_link_login_code: [],
@@ -252,7 +281,7 @@ describe("per-event allowlist", () => {
       signup_complete: ["method", "provider", "utm_source"],
       oauth_complete: [],
       key_created: [],
-      payment_success: [],
+      payment_success: ["amount", "currency", "method", "mode", "revenue"],
       first_request_success: [],
       api_key_copy: ["surface"],
       chat_first_prompt: ["model", "tools_enabled"],
@@ -340,5 +369,290 @@ describe("mappings into the dictionary", () => {
     expect(creditPackTier(5)).toBeNull();
     expect(creditPackTier(50)).toBeNull();
     expect(creditPackTier(10.5)).toBeNull();
+  });
+});
+
+describe("checkout and signup analytics", () => {
+  test("only declared enums, amounts and flags survive", () => {
+    const examples = {
+      paywall_view: { surface: "trial" },
+      paywall_click: { surface: "empty_balance" },
+      request_error_shown: { surface: "studio", category: "token_quota" },
+      topup_amount_select: { amount: 20, kind: "preset", method: "crypto" },
+      payment_method_select: { method: "wechat", state: "locale_notice" },
+      invoice_toggle: { enabled: false, method: "alipay" },
+      checkout_quote: { result: "refresh", method: "card" },
+      checkout_start: {
+        mode: "credit_pack",
+        provider: "stripe",
+        tier: "custom",
+        method: "card",
+        amount: 5.5,
+        surface: "guest",
+        invoice: true,
+      },
+      checkout_error: {
+        mode: "subscription",
+        method: "paypal",
+        stage: "create",
+        category: "other",
+      },
+      checkout_return: {
+        mode: "credit_pack",
+        surface: "qr",
+        result: "expired",
+      },
+      payment_success: {
+        mode: "subscription",
+        method: "card",
+        amount: 8,
+        revenue: 7.25,
+        currency: "USD",
+      },
+      signup_start: { method: "email_link" },
+      auth_error: { flow: "twofa", category: "unauthorized" },
+    };
+    for (const [name, props] of Object.entries(examples)) {
+      expect(
+        sanitizeEventProps(name, {
+          ...props,
+          trade_no: "private",
+          message: "private",
+          email: "private",
+        }),
+      ).toEqual(props);
+      expect(
+        sanitizeEventProps(
+          name,
+          Object.fromEntries(
+            Object.keys(props).map((key) => [key, "not allowed"]),
+          ),
+        ),
+      ).toEqual({});
+    }
+    expect(sanitizeEventProps("topup_amount_select", { amount: 1.5 })).toEqual(
+      {},
+    );
+    expect(
+      sanitizeEventProps("payment_success", {
+        currency: "EUR",
+        revenue: Infinity,
+        amount: -1,
+      }),
+    ).toEqual({});
+    expect(errorCategory({ message: "", status: 503 })).toBe(
+      "upstream_unavailable",
+    );
+    expect(errorCategory({ message: "ERRORS.UNEXPECTED_RESPONSE" })).toBe(
+      "unexpected_response",
+    );
+  });
+  test("impressions are unique per surface, clicks repeat", () => {
+    const calls = installTracker();
+    for (let i = 0; i < 2; i++) {
+      trackEvent("paywall_view", { surface: "trial" });
+      trackEvent("request_error_shown", { surface: "chat", category: "other" });
+      trackEvent("paywall_click", { surface: "trial" });
+    }
+    trackEvent("paywall_view", { surface: "low_balance" });
+    expect(calls.map(([event]) => event)).toEqual([
+      "paywall_view",
+      "request_error_shown",
+      "paywall_click",
+      "paywall_click",
+      "paywall_view",
+    ]);
+  });
+  test("a late tracker identifies a numeric user once", () => {
+    const ids: string[] = [];
+    Object.assign(globalThis, { window: { wanmoBeforeSend: beforeSend } });
+    identify(42);
+    trackEvent("signup_start", { method: "password" });
+    const calls = installTracker();
+    window.umami!.identify = async (id) => {
+      ids.push(id);
+    };
+    trackerReady();
+    identify(42);
+    identify(0);
+    identify(NaN);
+    identify(2.5);
+    identify(43);
+    expect(ids).toEqual(["42", "43"]);
+    expect(calls).toEqual([["signup_start", { method: "password" }]]);
+    identify();
+  });
+  test("filter both URL fields before sending pageviews, events and identity", () => {
+    const utm = "/?utm_source=search&utm_medium=cpc&utm_extra=x";
+    expect(
+      beforeSend("identify", {
+        url: utm,
+        referrer: "/auth/email-link#l=private",
+      }),
+    ).toEqual({ url: utm, referrer: "/auth/email-link" });
+    expect(
+      beforeSend("event", {
+        url: "/billing?token=secret&checkout=x&topup=success&subscription=cancel#details",
+        referrer:
+          "https://example.org/?guest=ref&utm_source=search&subscription=success&email=x#frag",
+        name: "x",
+      }),
+    ).toEqual({
+      url: "/billing",
+      referrer: "https://example.org/?utm_source=search",
+      name: "x",
+    });
+    for (const key of [
+      "gclid",
+      "fbclid",
+      "rdt_cid",
+      "ttclid",
+      "msclkid",
+      "twclid",
+      "li_fat_id",
+    ]) {
+      expect(
+        beforeSend("event", {
+          url: "/?aff=x&" + key + "=ad&cancel_guest=x#hash",
+        }).url,
+      ).toBe("/?" + key + "=ad");
+    }
+    expect(beforeSend("event", { url: "/pricing#?utm_source=no" }).url).toBe(
+      "/pricing",
+    );
+  });
+  test("attribution survives on browsers without URLSearchParams.size", () => {
+    const proto = URLSearchParams.prototype;
+    const size = Object.getOwnPropertyDescriptor(proto, "size");
+    try {
+      Reflect.deleteProperty(proto, "size");
+      expect(new URLSearchParams("a=b").size).toBeUndefined();
+      expect(
+        beforeSend("event", {
+          url: "/?utm_source=ad&token=private&gclid=click#hidden",
+          referrer: "/billing?checkout=private",
+        }),
+      ).toEqual({ url: "/?utm_source=ad&gclid=click", referrer: "/billing" });
+    } finally {
+      if (size) Object.defineProperty(proto, "size", size);
+    }
+  });
+  test("confirmed payments count without attributing unknown or foreign revenue to USD", () => {
+    const calls = installTracker();
+    trackEvent("payment_success", { mode: "credit_pack", method: "wechat" });
+    expect(calls).toEqual([
+      ["payment_success", { mode: "credit_pack", method: "wechat" }],
+    ]);
+    const other = { payment_method: "alipay", payment_provider: "stripe" };
+    const stripe = { payment_method: "stripe" };
+    const usd = { revenue: 12, currency: "USD" };
+    expect(usdRevenue(12, other)).toEqual({});
+    expect(usdRevenue(12, { ...stripe, payment_currency: "CNY" })).toEqual({});
+    expect(usdRevenue(12, { ...stripe, payment_currency: null })).toEqual({});
+    expect(usdRevenue(0, stripe)).toEqual({});
+    expect(usdRevenue(12, { ...other, payment_currency: "uSd" })).toEqual(usd);
+    expect(usdRevenue(12, stripe)).toEqual(usd);
+  });
+
+  test("only a matched, paid subscription is counted and the reference stays local", async () => {
+    const calls = installTracker();
+    window.wanmoBeforeSend = beforeSend;
+    let value: string | null = null;
+    Object.assign(globalThis, {
+      sessionStorage: {
+        getItem: () => value,
+        setItem: (_: string, v: string) => {
+          value = v;
+        },
+        removeItem: () => {
+          value = null;
+        },
+      },
+    });
+    const paid = {
+      trade_no: "reference",
+      money: 9,
+      status: "success",
+    } as SubscriptionOrder;
+    let queries = 0;
+    const query = async () => {
+      queries++;
+      return [paid];
+    };
+    try {
+      // A legacy checkout without an order reference clears any earlier attempt.
+      rememberSubscription({ trade_no: "older", tier: "pro", amount: 9 });
+      rememberSubscription(undefined);
+      expect(watchSubscription("success", query)).toBeUndefined();
+      expect(watchSubscription("cancel", query)).toBeUndefined();
+      expect(queries).toBe(0);
+      expect(calls).toEqual([]);
+      rememberSubscription({ trade_no: "reference", tier: "pro", amount: 9 });
+      const stop = watchSubscription("success", async () => [
+        { ...paid, trade_no: "different" },
+        { ...paid, status: "pending" },
+      ]);
+      await Bun.sleep(1);
+      stop?.();
+      expect(calls).toEqual([]);
+      watchSubscription("success", query);
+      await Bun.sleep(1);
+      expect(watchSubscription("success", query)).toBeUndefined();
+      expect(calls).toEqual([
+        [
+          "checkout_return",
+          {
+            mode: "subscription",
+            surface: "billing",
+            result: "paid",
+            method: "card",
+          },
+        ],
+        [
+          "payment_success",
+          {
+            mode: "subscription",
+            method: "card",
+            amount: 9,
+            revenue: 9,
+            currency: "USD",
+          },
+        ],
+      ]);
+      rememberSubscription({ trade_no: "second", tier: "pro", amount: 9 });
+      watchSubscription("cancel", query);
+      expect(calls.slice(2)).toEqual([
+        [
+          "checkout_return",
+          {
+            mode: "subscription",
+            surface: "billing",
+            result: "cancelled",
+            method: "card",
+          },
+        ],
+      ]);
+      expect(queries).toBe(1);
+      expect(value).toBeNull();
+      // A non-dollar plan and a zero settlement are separate success cases.
+      for (const [amount, money] of [
+        [undefined, 9],
+        [9, 0],
+      ] as const) {
+        calls.length = 0;
+        rememberSubscription({ trade_no: "reference", tier: "pro", amount });
+        watchSubscription("success", async () => [
+          { ...paid, payment_method: "stripe", money },
+        ]);
+        await Bun.sleep(1);
+        expect(calls).toHaveLength(2);
+        expect(calls[1]).toEqual([
+          "payment_success",
+          { mode: "subscription", method: "card", ...(amount && { amount }) },
+        ]);
+      }
+    } finally {
+      Reflect.deleteProperty(globalThis, "sessionStorage");
+    }
   });
 });
