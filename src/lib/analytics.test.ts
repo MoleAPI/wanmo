@@ -634,13 +634,23 @@ describe("checkout and signup analytics", () => {
       ]);
       expect(queries).toBe(1);
       expect(value).toBeNull();
-      rememberSubscription({ trade_no: "reference", tier: "pro" });
-      watchSubscription("success", async () => [{ ...paid, money: 0 }]);
-      await Bun.sleep(1);
-      expect(calls.at(-1)).toEqual([
-        "payment_success",
-        { mode: "subscription", method: "card" },
-      ]);
+      // A non-dollar plan and a zero settlement are separate success cases.
+      for (const [amount, money] of [
+        [undefined, 9],
+        [9, 0],
+      ] as const) {
+        calls.length = 0;
+        rememberSubscription({ trade_no: "reference", tier: "pro", amount });
+        watchSubscription("success", async () => [
+          { ...paid, payment_method: "stripe", money },
+        ]);
+        await Bun.sleep(1);
+        expect(calls).toHaveLength(2);
+        expect(calls[1]).toEqual([
+          "payment_success",
+          { mode: "subscription", method: "card", ...(amount && { amount }) },
+        ]);
+      }
     } finally {
       Reflect.deleteProperty(globalThis, "sessionStorage");
     }
