@@ -365,7 +365,6 @@ test("retains the dev spec-bar deduplication and new model page sections", () =>
     "ModelQuickGeneratePanel",
     "HowToCallSection",
     "CompareSiblingsSection",
-    "OfficialReference",
     "ModelFaq",
   ])
     expect(source).toContain(`<${name}`);

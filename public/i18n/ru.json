@@ -424,7 +424,6 @@
       "INPUT": "ВХОД",
       "OUTPUT": "ВЫХОД",
       "FROM": "от",
-      "FROM_RATIO": "от {ratio}x",
       "PER_MILLION": " · 1M токенов",
       "VARIES_TOOLTIP": "Показаны минимальные доступные цены. Фактическая стоимость зависит от провайдера, обрабатывающего запрос.",
       "CUSTOM": "Индивидуальная тарификация",
@@ -1900,9 +1899,6 @@
       "ZERO_TRAIN_SHORT": "Zero-Train"
     },
     "COMPARE": {
-      "OFFICIAL_LIST": "Official List",
-      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}).",
-      "VS_OFFICIAL": "vs официальная",
       "CACHE_SHORT": "Cache {price}"
     },
     "TITLE_PAYG": "Pay for what you run.",
@@ -7905,7 +7901,6 @@
     "PRICING_H2": "{name} API Pricing",
     "COL_INPUT": "Input / 1M",
     "COL_OUTPUT": "Output / 1M",
-    "OFFICIAL_CHECKED": "checked {date}",
     "USE_CASES_H2": "{name} API Use Cases",
     "USE_CASES_NOTE": "Illustrative example templates based on this model's listed capabilities. Test them live in {appName} Chat.",
     "PROMPT_LABEL": "Example prompt",

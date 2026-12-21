@@ -17,7 +17,6 @@ import {
 } from "@/lib/api/model-modality";
 import {
   resolveModelPricing,
-  startingRatioValue,
   vendorDisplayName,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
@@ -52,11 +51,6 @@ export function ModelListCard(props: {
   const outUnit = outputPriceUnit(modality, isFixed);
   const ctx = model.metadata?.contextWindow ?? model.metadata?.maxInputTokens;
   const released = model.release_ts;
-  const startRatio = startingRatioValue(
-    resolved.ratio,
-    resolved.offerCount,
-    resolved.isFree,
-  );
 
   return (
     <article className="border-border bg-card matrix-hover relative w-full rounded-lg border p-3.5 text-left transition-colors sm:p-4">
@@ -119,12 +113,6 @@ export function ModelListCard(props: {
             </span>
           </>
         )}
-        {startRatio && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded bg-(--mx-soft) px-1.5 py-0.5 font-mono text-xs text-(--mx-accent) tabular-nums">
-            <Icon name="layers" className="size-3 shrink-0" />
-            {t("MODELS.PRICE.FROM_RATIO", { ratio: startRatio })}
-          </span>
-        )}
         <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
         <OwnPurposeBadge ownPurpose={model.own_purpose} />
         {isFlatVariant(model) && (
@@ -150,7 +138,6 @@ export function ModelListCard(props: {
               original={resolved.comparisonFixed}
               comparisonKind={resolved.comparisonKind}
               sourceUrl={resolved.comparisonSourceUrl}
-              checkedAt={resolved.comparisonCheckedAt}
               unit={outUnit === "dash" ? inUnit : outUnit}
               perCall
               isFree={resolved.isFree}
@@ -169,7 +156,6 @@ export function ModelListCard(props: {
                 original={resolved.comparisonInput}
                 comparisonKind={resolved.comparisonKind}
                 sourceUrl={resolved.comparisonSourceUrl}
-                checkedAt={resolved.comparisonCheckedAt}
                 unit={inUnit}
                 isFree={resolved.isFree}
                 align="left"
@@ -185,7 +171,6 @@ export function ModelListCard(props: {
                 original={resolved.comparisonOutput}
                 comparisonKind={resolved.comparisonKind}
                 sourceUrl={resolved.comparisonSourceUrl}
-                checkedAt={resolved.comparisonCheckedAt}
                 unit={outUnit}
                 isFree={resolved.isFree}
                 align="left"

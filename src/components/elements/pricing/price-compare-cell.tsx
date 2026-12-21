@@ -1,11 +1,5 @@
 "use client";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { Icon } from "@/components/ui/icon";
 import { fmtUnit, type PriceUnit } from "@/lib/api/model-modality";
 import {
   isVerifiedOfficialComparison,
@@ -26,7 +20,7 @@ function BadgeSlot(props: { pct: number; alignRight: boolean }) {
   return (
     <span
       className={cn(
-        "inline-grid shrink-0 *:[grid-area:1/1]",
+        "col-start-2 row-start-1 inline-grid shrink-0 *:[grid-area:1/1]",
         props.alignRight ? "justify-items-end" : "justify-items-start",
       )}
     >
@@ -41,7 +35,6 @@ export function PriceCompareCell(props: {
   original: number | null;
   comparisonKind?: PublicPriceComparisonKind | null;
   sourceUrl?: string | null;
-  checkedAt?: string | null;
   unit: PriceUnit;
   perCall?: boolean;
   isFree?: boolean;
@@ -100,7 +93,12 @@ export function PriceCompareCell(props: {
         props.className,
       )}
     >
-      <span className="inline-flex items-center gap-1.5">
+      <span
+        className={cn(
+          "inline-grid items-center gap-x-1.5 gap-y-0.5",
+          alignRight ? "justify-items-end" : "justify-items-start",
+        )}
+      >
         <span
           className={cn(
             props.emphasis
@@ -111,47 +109,15 @@ export function PriceCompareCell(props: {
           {fmtUnit(props.value, props.unit, props.perCall)}
         </span>
         {props.badgeSlot && <BadgeSlot pct={pct} alignRight={alignRight} />}
-      </span>
-
-      {hasValidComparison && pct > 0 && props.original !== null && (
-        <span className="flex flex-wrap items-center gap-1 text-xs">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <span className="text-muted-foreground cursor-help line-through decoration-current/80" />
-              }
-            >
+        {hasValidComparison && pct > 0 && props.original !== null && (
+          <span className="col-start-1 row-start-2 flex flex-wrap items-center gap-1 text-xs">
+            <s className="text-muted-foreground decoration-current/80">
               {fmtUnit(props.original, props.unit, props.perCall)}
-            </TooltipTrigger>
-            <TooltipContent className="max-w-64 space-y-1 text-xs">
-              <p className="font-semibold">
-                {t("PRICING.COMPARE.OFFICIAL_LIST")}
-              </p>
-              <p className="opacity-85">
-                {t("PRICING.COMPARE.OFFICIAL_TOOLTIP", {
-                  date: props.checkedAt ? props.checkedAt.slice(0, 10) : "-",
-                })}
-              </p>
-              <p className="truncate font-mono text-xs opacity-75">
-                {props.sourceUrl}
-              </p>
-            </TooltipContent>
-          </Tooltip>
-          {!props.badgeSlot && <DiscountBadge discountPct={pct} />}
-          {props.sourceUrl && (
-            <a
-              href={props.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="text-muted-foreground hover:text-foreground relative z-10 inline-flex items-center gap-0.5 underline decoration-dotted underline-offset-2"
-            >
-              {t("PRICING.COMPARE.VS_OFFICIAL")}
-              <Icon name="external-link" className="size-2.5 shrink-0" />
-            </a>
-          )}
-        </span>
-      )}
+            </s>
+            {!props.badgeSlot && <DiscountBadge discountPct={pct} />}
+          </span>
+        )}
+      </span>
 
       {props.cacheRead != null && props.cacheRead > 0 && (
         <span className="text-muted-foreground text-xs">

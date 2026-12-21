@@ -23,7 +23,6 @@ import {
 } from "@/lib/api/model-modality";
 import {
   resolveModelPricing,
-  startingRatioValue,
   vendorDisplayName,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
@@ -59,16 +58,10 @@ export function ModelNameCell(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
   freeLabel?: string;
   flatNoParamsLabel: string;
-  fromRatioLabel?: (ratio: string) => string;
   interceptLink?: boolean;
 }) {
   const m = props.model;
   const resolved = resolveModelPricing(m);
-  const startRatio = startingRatioValue(
-    resolved.ratio,
-    resolved.offerCount,
-    resolved.isFree,
-  );
 
   // Vendor colour mark + name on every row (spec v2.3 §6.9), the name on a
   // second line so the id keeps its width.
@@ -107,17 +100,9 @@ export function ModelNameCell(props: {
             </Tooltip>
           )}
         </span>
-        {(hasRealVendor(m.vendor) || (startRatio && props.fromRatioLabel)) && (
-          <span className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
-            {hasRealVendor(m.vendor) && (
-              <span className="truncate">{vendorDisplayName(m.vendor)}</span>
-            )}
-            {startRatio && props.fromRatioLabel && (
-              <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-(--mx-soft) px-1 py-0.25 font-mono text-xs text-(--mx-accent) tabular-nums">
-                <Icon name="layers" className="size-3 shrink-0" />
-                {props.fromRatioLabel(startRatio)}
-              </span>
-            )}
+        {hasRealVendor(m.vendor) && (
+          <span className="text-muted-foreground truncate text-xs">
+            {vendorDisplayName(m.vendor)}
           </span>
         )}
       </span>
@@ -130,7 +115,6 @@ export function buildModelColumns(opts: {
   offLabel?: (pct: number) => string;
   freeLabel: string;
   flatNoParamsLabel: string;
-  fromRatioLabel?: (ratio: string) => string;
   /** Some model in the catalog has a verified comparison: reserve the badge
    *  slot in every price cell (spec v2.3 §6.8). */
   badgeSlot?: boolean;
@@ -154,7 +138,6 @@ export function buildModelColumns(opts: {
           model={row.original}
           freeLabel={opts.freeLabel}
           flatNoParamsLabel={opts.flatNoParamsLabel}
-          fromRatioLabel={opts.fromRatioLabel}
           interceptLink
         />
       ),
@@ -215,7 +198,6 @@ export function buildModelColumns(opts: {
             original={orig}
             comparisonKind={r.comparisonKind}
             sourceUrl={r.comparisonSourceUrl}
-            checkedAt={r.comparisonCheckedAt}
             unit={inputPriceUnit(modality, isFixed)}
             perCall={isFixed}
             isFree={r.isFree}
@@ -262,7 +244,6 @@ export function buildModelColumns(opts: {
             original={orig}
             comparisonKind={r.comparisonKind}
             sourceUrl={r.comparisonSourceUrl}
-            checkedAt={r.comparisonCheckedAt}
             unit={outputPriceUnit(modality, isFixed)}
             perCall={isFixed}
             isFree={r.isFree}
