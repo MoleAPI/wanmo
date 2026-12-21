@@ -207,6 +207,143 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         },
       };
     }
+    case "chatbox":
+      return {
+        illustrated: true,
+        install: {
+          label: "Open Chatbox Web",
+          url: "https://web.chatboxai.app/",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "chatbox-provider",
+              380,
+              260,
+              "Add provider with Wanmo as the name and OpenAI API Compatible as the API mode",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "chatbox-address",
+              710,
+              220,
+              "API Host without a path, API Path set to /v1/chat/completions and the combined preview",
+            ),
+          },
+          {
+            ...steps[2],
+            code: undefined,
+            ...photo(
+              "chatbox-model",
+              440,
+              456,
+              "Edit Model with gpt-6.3-astra in Model ID, Chat selected and Save at the bottom",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: {
+          version: "Web build 2026-12-18",
+          reviewed,
+          sources: [
+            {
+              label: "Chatbox model configuration",
+              url: "https://docs.chatboxai.app/en/guides/providers",
+            },
+          ],
+        },
+      };
+    case "sillytavern":
+      return {
+        illustrated: true,
+        install: {
+          label: "Install SillyTavern",
+          url: "https://docs.sillytavern.app/installation/",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "sillytavern-source",
+              584,
+              232,
+              "Chat Completion with Custom (OpenAI-compatible) selected above an endpoint ending in /v1",
+            ),
+          },
+          { ...steps[2], code: { lang: "text", value: guide.baseUrl } },
+          { ...steps[3], code: undefined },
+          {
+            ...steps[4],
+            ...photo(
+              "sillytavern-model",
+              580,
+              239,
+              "The model ID claude-opus-5-5 above the Connect and Test Message buttons",
+            ),
+          },
+          steps[5],
+        ],
+        issues,
+        verification: {
+          version: "1.20.1",
+          reviewed,
+          sources: [
+            {
+              label: "SillyTavern custom endpoints",
+              url: "https://docs.sillytavern.app/usage/api-connections/openai/",
+            },
+          ],
+        },
+      };
+    case "page-assist":
+      return {
+        illustrated: true,
+        install: {
+          label: "Install Page Assist",
+          url: "https://github.com/n4ze3m/page-assist#installation",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "page-assist-provider",
+              520,
+              278,
+              "Custom provider with Wanmo as the provider name and a Base URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[2],
+            code: undefined,
+            ...photo(
+              "page-assist-model",
+              520,
+              430,
+              "Model List with only gpt-6.3-astra checked, Chat Model selected and Save below",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: {
+          version: "Chrome extension 1.5.97",
+          reviewed,
+          sources: [
+            {
+              label: "Page Assist compatible providers",
+              url: "https://github.com/n4ze3m/page-assist/blob/main/docs/providers/openai.md",
+            },
+          ],
+        },
+      };
     case "open-webui": {
       const [admin, add, fields, test] = steps;
       return {

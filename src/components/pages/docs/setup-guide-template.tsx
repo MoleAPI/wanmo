@@ -410,7 +410,8 @@ export async function SetupGuideTemplate(props: {
           {compact ? (
             <>
               <p className="text-muted-foreground flex flex-wrap items-baseline gap-x-3 text-sm">
-                {t("DOCS.SETUP_GUIDE.BASE_URL_LABEL")}
+                {guide.quickConfig?.[0]?.label ??
+                  t("DOCS.SETUP_GUIDE.BASE_URL_LABEL")}
                 <code className="text-foreground select-all">
                   {guide.baseUrl}
                 </code>
@@ -737,7 +738,7 @@ export async function SetupGuideTemplate(props: {
               </ol>
             </>
           );
-          return isOpenCode ? (
+          return compact ? (
             <details
               key={section.id}
               className="border-border mt-12 border-y py-5"
