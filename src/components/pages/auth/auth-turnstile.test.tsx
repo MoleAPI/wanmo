@@ -53,6 +53,7 @@ test("retrying verification keeps the guest question and never submits it", () =
       remove() {},
     };
     await act(async () => { await Bun.sleep(110); });
+    assert.equal(callbacks.appearance, "always");
     const loaded = script();
     await act(async () => callbacks["error-callback"]());
     await retry();
@@ -71,6 +72,10 @@ test("retrying verification keeps the guest question and never submits it", () =
     assert.equal(typeof timeout, "function");
     await act(async () => callbacks.callback());
     assert.equal(timeout, undefined);
+    await act(async () => root.render(React.createElement(AuthTurnstile, {
+      key: "chat", background: true, siteKey: "fixture", onToken: () => {},
+    })));
+    assert.equal(callbacks.appearance, "interaction-only");
     globalThis.setTimeout = schedule;
     globalThis.clearTimeout = cancel;
     await act(async () => root.unmount());
