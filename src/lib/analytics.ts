@@ -21,7 +21,7 @@ import {
  */
 
 type UmamiTracker = {
-  identify?: (id: string) => Promise<void>;
+  identify?: (data: { user_id: number }) => Promise<void>;
   track: (
     event: string,
     data?: Record<string, string | number | boolean>,
@@ -466,7 +466,10 @@ export function identify(id?: number) {
       identified === userId
     )
       return;
-    void Promise.resolve(window.umami.identify(String(userId))).catch(() => {});
+    // A distinct id would split the session at login.
+    void Promise.resolve(window.umami.identify({ user_id: userId })).catch(
+      () => {},
+    );
     identified = userId;
   } catch {
     // A blocked tracker must not interrupt login.
