@@ -81,14 +81,14 @@ export function ModelsQuickFilterBar() {
   if (!showFree && !showDiscounted) return null;
 
   return (
-    <div className="mt-2.5 flex items-center gap-2 overflow-x-auto pb-1 font-mono text-xs">
+    <div className="ml-auto flex shrink-0 items-center gap-2 font-mono text-xs">
       {showFree && (
         <button
           type="button"
           onClick={() => m.setFreeOnly(!m.freeOnly)}
           aria-pressed={m.freeOnly}
           className={cn(
-            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors",
+            "inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md border px-1.5 py-1.5 text-sm sm:px-3 transition-colors",
             m.freeOnly
               ? "border-(--mx-accent) bg-(--wm-free-bg) font-semibold text-(--wm-free-text)"
               : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
@@ -109,13 +109,13 @@ export function ModelsQuickFilterBar() {
           onClick={() => m.setDiscountedOnly(!m.discountedOnly)}
           aria-pressed={m.discountedOnly}
           className={cn(
-            "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors",
+            "inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md border px-1.5 py-1.5 text-sm sm:px-3 transition-colors",
             m.discountedOnly
               ? "border-(--mx-accent) bg-(--wm-discount-bg) font-semibold text-(--wm-discount-text)"
               : "border-border bg-card hover:text-foreground text-(--wm-text-secondary) hover:border-(--mx-line-strong)",
           )}
         >
-          <Icon name="zap" className="h-3.5 w-3.5 shrink-0" />
+          <Icon name="zap" className="hidden h-3.5 w-3.5 shrink-0 sm:block" />
           <span>{t("MODELS.FILTER.DISCOUNT_CHIP")}</span>
           <span className="text-xs tabular-nums opacity-80">
             ({m.discountedCount})

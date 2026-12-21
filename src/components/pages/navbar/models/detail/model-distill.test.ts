@@ -198,12 +198,21 @@ test("description precedence, distilled surfaces and real-data disclosure", () =
     const {ModelListCard} = await import(base + "../browse/model-list-card");
     const {ModelNameCell} = await import(base + "../browse/model-columns");
     const discounted = {...model, public_price: publicPrice};
-    doc = render(React.createElement(ModelListCard, {model: discounted, badgeSlot: true}));
+    doc = render(React.createElement(ModelListCard, {model: discounted}));
     assert.deepEqual([...doc.querySelectorAll("s")].map(n => n.textContent), ["$5.00/M", "$10.00/M"]);
     assert(!doc.querySelector("a[target=_blank]"));
     assert(doc.documentElement.textContent.includes("$3.00/M"));
     assert(!doc.documentElement.textContent.includes("0.378"));
-    doc = render(React.createElement(ModelNameCell, {model: discounted, flatNoParamsLabel: ""}));
+    const off = pct => t("MODELS.TABLE.OFF", {pct});
+    assert.equal(doc.documentElement.textContent.split(off(40)).length, 2);
+    const card = comparison => render(React.createElement(ModelListCard, {model: {...model, public_price: {...publicPrice, comparison}}}));
+    doc = card({...publicPrice.comparison, rates: {input: 5, output: 8}});
+    assert.deepEqual([...doc.querySelectorAll("s")].map(n => n.parentElement.textContent), ["$5.00/M" + off(40), "$8.00/M" + off(25)]);
+    doc = card({...publicPrice.comparison, source_url: ""});
+    assert(!doc.querySelector("s"));
+    assert(!doc.documentElement.textContent.includes(off(40)));
+    doc = render(React.createElement(ModelNameCell, {model: discounted, compact: true, flatNoParamsLabel: ""}));
+    assert(doc.querySelector('[title="Anthropic"]'));
     assert(!doc.documentElement.textContent.includes("0.378"));
     const priceSummary = async comparison => {
       const priced = {...model, public_price: {...publicPrice, comparison}};
