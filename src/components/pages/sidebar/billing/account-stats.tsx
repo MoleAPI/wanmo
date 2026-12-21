@@ -145,18 +145,17 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
           await refresh();
           if (stopped) return;
           clearTimeout(deadline);
-          const stripe =
-            row.payment_method === "stripe" ||
-            row.payment_provider === "stripe";
+          const method = row.payment_method;
           trackEvent("payment_success", {
             mode: "credit_pack",
-            method: stripe ? "card" : undefined,
+            method:
+              method === "stripe"
+                ? "card"
+                : method === "alipay" || method === "wechat"
+                  ? method
+                  : undefined,
             amount: checkout?.amount ?? row.money,
-            ...usdRevenue(
-              row.paid_amount,
-              "payment_currency" in row ? row.payment_currency : undefined,
-              stripe,
-            ),
+            ...usdRevenue(row.paid_amount, row),
           });
           finish(true, order);
           return;

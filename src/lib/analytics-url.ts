@@ -10,7 +10,8 @@ function cleanUrl(value: string) {
   for (const [key, entry] of new URLSearchParams(url.slice(index + 1))) {
     if (key.startsWith("utm_") || clickIds.has(key)) allowed.append(key, entry);
   }
-  return url.slice(0, index) + (allowed.size ? "?" + allowed : "");
+  const qs = allowed.toString();
+  return url.slice(0, index) + (qs ? "?" + qs : "");
 }
 
 export function beforeSend(_type: string, payload: Record<string, unknown>) {

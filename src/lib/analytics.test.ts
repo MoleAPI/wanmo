@@ -521,23 +521,37 @@ describe("checkout and signup analytics", () => {
       "/pricing",
     );
   });
+  test("attribution survives on browsers without URLSearchParams.size", () => {
+    const proto = URLSearchParams.prototype;
+    const size = Object.getOwnPropertyDescriptor(proto, "size");
+    try {
+      Reflect.deleteProperty(proto, "size");
+      expect(new URLSearchParams("a=b").size).toBeUndefined();
+      expect(
+        beforeSend("event", {
+          url: "/?utm_source=ad&token=private&gclid=click#hidden",
+          referrer: "/billing?checkout=private",
+        }),
+      ).toEqual({ url: "/?utm_source=ad&gclid=click", referrer: "/billing" });
+    } finally {
+      if (size) Object.defineProperty(proto, "size", size);
+    }
+  });
   test("confirmed payments count without attributing unknown or foreign revenue to USD", () => {
     const calls = installTracker();
     trackEvent("payment_success", { mode: "credit_pack", method: "wechat" });
     expect(calls).toEqual([
       ["payment_success", { mode: "credit_pack", method: "wechat" }],
     ]);
-    expect(usdRevenue(12, "CNY", true)).toEqual({});
-    expect(usdRevenue(12, undefined, false)).toEqual({});
-    expect(usdRevenue(0, "USD", true)).toEqual({});
-    expect(usdRevenue(12, "USD", false)).toEqual({
-      revenue: 12,
-      currency: "USD",
-    });
-    expect(usdRevenue(12, undefined, true)).toEqual({
-      revenue: 12,
-      currency: "USD",
-    });
+    const other = { payment_method: "alipay", payment_provider: "stripe" };
+    const stripe = { payment_method: "stripe" };
+    const usd = { revenue: 12, currency: "USD" };
+    expect(usdRevenue(12, other)).toEqual({});
+    expect(usdRevenue(12, { ...stripe, payment_currency: "CNY" })).toEqual({});
+    expect(usdRevenue(12, { ...stripe, payment_currency: null })).toEqual({});
+    expect(usdRevenue(0, stripe)).toEqual({});
+    expect(usdRevenue(12, { ...other, payment_currency: "uSd" })).toEqual(usd);
+    expect(usdRevenue(12, stripe)).toEqual(usd);
   });
 
   test("only a matched, paid subscription is counted and the reference stays local", async () => {
@@ -620,6 +634,13 @@ describe("checkout and signup analytics", () => {
       ]);
       expect(queries).toBe(1);
       expect(value).toBeNull();
+      rememberSubscription({ trade_no: "reference", tier: "pro" });
+      watchSubscription("success", async () => [{ ...paid, money: 0 }]);
+      await Bun.sleep(1);
+      expect(calls.at(-1)).toEqual([
+        "payment_success",
+        { mode: "subscription", method: "card" },
+      ]);
     } finally {
       Reflect.deleteProperty(globalThis, "sessionStorage");
     }

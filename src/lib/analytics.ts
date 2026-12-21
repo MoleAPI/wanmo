@@ -435,10 +435,14 @@ export function sanitizeEventProps(
 // Only Stripe can omit the currency on a known dollar checkout.
 export function usdRevenue(
   value: number,
-  currency: unknown,
-  stripeUsd: boolean,
+  row: { payment_method: string; payment_currency?: unknown },
+  stripeUsd = row.payment_method === "stripe",
 ) {
-  const usd = currency === "USD" || (currency === undefined && stripeUsd);
+  const currency = row.payment_currency;
+  const usd =
+    currency === undefined
+      ? stripeUsd
+      : typeof currency === "string" && currency.toUpperCase() === "USD";
   return usd && Number.isFinite(value) && value > 0
     ? { revenue: value, currency: "USD" as const }
     : {};

@@ -64,11 +64,7 @@ export function watchSubscription(
       trackEvent("payment_success", {
         ...billing,
         amount: order.amount,
-        ...usdRevenue(
-          row.money,
-          "payment_currency" in row ? row.payment_currency : undefined,
-          !!order.amount,
-        ),
+        ...usdRevenue(row.money, row, !!order.amount),
       });
   }
   const deadline = setTimeout(() => finish("timeout"), CHECKOUT_TIMEOUT_MS);
