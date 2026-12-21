@@ -527,7 +527,7 @@ describe("pricing at a glance (server render)", () => {
     const html = render(<PriceGlance />, catalogState(CATALOG));
     const text = plain(html);
     expect(text).toContain(
-      "gpt-6 -20% OpenAI OpenAI $2.00 $8.00 Read $0.20 USD per 1M tokens 2026-11-20",
+      "gpt-6 20% off OpenAI OpenAI $2.00 $8.00 Read $0.20 USD per 1M tokens 2026-11-20",
     );
     expect(html).toContain('<time dateTime="2026-11-20">2026-11-20</time>');
     // Legacy row: cache unknown and no source date.
@@ -540,12 +540,12 @@ describe("pricing at a glance (server render)", () => {
     );
   });
 
-  test("a live -XX% badge only where the catalog verifies a saving", () => {
+  test("a live percent-off badge only where the catalog verifies a saving", () => {
     const html = render(<PriceGlance />, catalogState(CATALOG));
-    const badges = [...html.matchAll(/>-(?:<!-- -->)?(\d+)(?:<!-- -->)?%</g)];
+    const badges = [...html.matchAll(/>(?:<!-- -->)?(\d+)(?:<!-- -->)?% off</g)];
     expect(badges.map((match) => match[1])).toEqual(["20"]);
-    expect(html.indexOf("-20%")).toBeGreaterThan(html.indexOf(">gpt-6<"));
-    expect(html.indexOf("-20%")).toBeLessThan(html.indexOf(">claude-opus-5<"));
+    expect(html.indexOf("20% off")).toBeGreaterThan(html.indexOf(">gpt-6<"));
+    expect(html.indexOf("20% off")).toBeLessThan(html.indexOf(">claude-opus-5<"));
     // The figure follows the catalog: a different list price, a different
     // badge; no comparison, no badge.
     const cheaper = structuredClone(CATALOG);
@@ -555,18 +555,18 @@ describe("pricing at a glance (server render)", () => {
       cache_read: 0.4,
     };
     expect(plain(render(<PriceGlance />, catalogState(cheaper)))).toContain(
-      "gpt-6 -50% OpenAI",
+      "gpt-6 50% off OpenAI",
     );
     // A list price nobody dated is not verified: no badge.
     const undated = structuredClone(CATALOG);
     delete undated.models[0].public_price!.comparison!.source_checked_at;
     expect(plain(render(<PriceGlance />, catalogState(undated)))).not.toMatch(
-      /-\d+%/,
+      /\d+% off/,
     );
     const none = structuredClone(CATALOG);
     delete none.models[0].public_price!.comparison;
     expect(plain(render(<PriceGlance />, catalogState(none)))).not.toMatch(
-      /-\d+%/,
+      /\d+% off/,
     );
   });
 
