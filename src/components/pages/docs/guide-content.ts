@@ -1319,6 +1319,112 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "chatwise":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Connect ChatWise desktop to Wanmo using a custom OpenAI-compatible provider (Chat Completions) and an API Base URL ending in `/v1`. Use a dedicated key and check model pricing before paid calls.",
+        install: {
+          label: "ChatWise custom provider docs",
+          url: "https://docs.chatwise.app/custom-provider",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "chatwise-1",
+              960,
+              360,
+              "Redrawn ChatWise custom provider fields showing Provider type OpenAI-compatible, API Base URL ending in /v1, and API Key using a dedicated Wanmo key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "chatwise-2",
+              960,
+              360,
+              "Redrawn ChatWise chat model fields showing Model ID gemini-3.8-flash, Display Name Wanmo Gemini (paid), and Fetch models noted as list is not proof",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "claude-mem":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Route Claude-Mem observation extraction to Wanmo Chat Completions without changing Claude Code's chat model. Use an isolated setup and synthetic test data only because the worker can send session activity off device.",
+        install: {
+          label: "Claude-Mem OpenAI-compatible docs",
+          url: "https://github.com/thedotmack/claude-mem/blob/242bfc03da1b3948c5e982e059399e35b160fec4/docs/public/usage/openai-compatible-provider.mdx",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "claude-mem-1",
+              960,
+              360,
+              "Redrawn Claude-Mem config fields showing Provider openai-compatible, Preset custom with key in .env only, and Base URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "claude-mem-2",
+              960,
+              360,
+              "Redrawn Claude-Mem Viewer Settings > Advanced panel showing read-only active endpoint URL and editable model gemini-3.8-flash (paid)",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "junie":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Configure JetBrains Junie CLI only (not the IDE plugin) for Chat Completions with `.junie/models/wanmo.json` and a full `/v1/chat/completions` `baseUrl`. Use a dedicated key in a disposable trusted project and check model pricing before paid calls.",
+        install: {
+          label: "Junie CLI custom LLM models",
+          url: "https://junie.jetbrains.com/docs/custom-llm-models.html",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "junie-1",
+              960,
+              360,
+              "Redrawn Junie CLI config fields showing apiType OpenAICompletion, apiKey literal ${WANMO_API_KEY}, and baseUrl ending in /v1/chat/completions",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "junie-2",
+              960,
+              360,
+              "Redrawn Junie CLI model picker showing Custom tab, Profile ID custom:wanmo from the file stem, and paid model gpt-6.3-astra",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     default:
       return standard;
   }

@@ -3459,6 +3459,69 @@
       "STEP_4_DESC": "Avvia Pi, seleziona il modello {appName} e invia un messaggio breve. Conferma la richiesta nel tuo registro di utilizzo {appName}, poi prova una chiamata di strumenti.",
       "GOTCHA_1": "Un modello che compare nell’elenco non è una prova che funzioni con l’adattatore scelto. Conferma ogni protocollo con una sua richiesta.",
       "GOTCHA_2": "Questo esempio segue i nomi dei campi documentati e non è stato eseguito con una chiave reale. Confrontalo con la pagina ufficiale della tua versione prima di farci affidamento."
+    },
+    "CHATWISE": {
+      "META": {
+        "TITLE": "ChatWise Desktop Setup | {appName}",
+        "DESCRIPTION": "Connect ChatWise desktop to {appName} using a custom OpenAI-compatible provider, an API Base URL ending in /v1, and a manual chat model ID.",
+        "KEYWORDS": "ChatWise, ChatWise desktop, custom provider, OpenAI compatible, {appName} ChatWise, everyday chat"
+      },
+      "BADGE": "ChatWise",
+      "TITLE": "Connect ChatWise to Wanmo",
+      "SUBTITLE": "Add {appName} as a custom OpenAI-compatible provider in ChatWise desktop for everyday chat.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in ChatWise desktop with Chat Completions and an API Base URL ending in `/v1`. Check model pricing before paid calls.",
+      "STEP_1_TITLE": "Add a custom provider in ChatWise",
+      "STEP_1_DESC": "Open `Settings` → `Providers` → `+` and create a custom OpenAI-compatible provider.\nSet `Provider name` to `Wanmo` and leave existing providers unchanged.",
+      "STEP_2_TITLE": "Enter the /v1 base URL and key",
+      "STEP_2_DESC": "Follow the form order below `Provider name`.\nPaste the address below into `API Base URL` (ending in `/v1`, no extra path), then paste your dedicated {appName} key only into `API Key`.",
+      "STEP_3_TITLE": "Add a chat model manually",
+      "STEP_3_DESC": "Add a model using an exact {appName} Chat Completions ID in `Model ID` (`gemini-3.8-flash` is a paid example for everyday chat). Keep `Display Name` separate as your readable label (for example, `Wanmo Gemini (paid)`).\nFetching models is optional; a returned list does not prove a model works.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. Start a new chat without private history or attachments, pick your saved `Wanmo` model, and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Connection or reply failed? Confirm `API Base URL` ends in `/v1` once with no extra path, check `API Key`, confirm `Model ID` holds an exact Chat Completions ID rather than `Display Name`, and do not treat a fetched list as proof of access.",
+      "TS_2_DESC": "To switch back, pick another provider model in chat, disable or remove the `Wanmo` custom provider, and revoke the dedicated {appName} key if unused."
+    },
+    "CLAUDE_MEM": {
+      "META": {
+        "TITLE": "Claude-Mem OpenAI-Compatible Setup | {appName}",
+        "DESCRIPTION": "Route Claude-Mem observation extraction to {appName} Chat Completions with ~/.claude-mem/.env and settings.json while leaving Claude Code unchanged.",
+        "KEYWORDS": "Claude-Mem, observation extraction, openai-compatible, settings.json, {appName} Claude-Mem, Claude Code memory"
+      },
+      "BADGE": "Claude-Mem",
+      "TITLE": "Connect Claude-Mem to Wanmo",
+      "SUBTITLE": "Route Claude-Mem observation extraction to {appName} Chat Completions without changing Claude Code's chat model.",
+      "OVERVIEW_DESC": "Changes only Claude-Mem observation extraction, not Claude Code's chat model. The worker can send session activity off device—use an isolated setup and synthetic test data only.",
+      "STEP_1_TITLE": "Back up privately and set .env",
+      "STEP_1_DESC": "Privately back up existing `~/.claude-mem/settings.json` and `~/.claude-mem/.env` outside your repo before editing, and keep `.env` private and untracked.\nAdd the line below directly to `~/.claude-mem/.env` (do not run it in a shell), replacing `PASTE_DEDICATED_WANMO_KEY_HERE` with your dedicated {appName} key. Remove any stale API key entries from `settings.json`.",
+      "STEP_2_TITLE": "Merge ~/.claude-mem/settings.json",
+      "STEP_2_DESC": "Merge these four keys into `~/.claude-mem/settings.json` while preserving unrelated keys. Keep `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` ending in `/v1`, keep `CLAUDE_MEM_OPENAI_COMPAT_PRESET` as `custom`, and keep your key out of `settings.json`.\nReplace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gemini-3.8-flash` is a paid example for frequent summaries). Check model pricing first.",
+      "STEP_3_TITLE": "Restart and inspect the viewer",
+      "STEP_3_DESC": "Run the restart command below so the worker loads both files.\nOpen Viewer `Settings` → `Advanced`: the active endpoint and preset are read-only, while the model field is editable. Confirm all three match `settings.json`.",
+      "STEP_4_TITLE": "Verify observation and Usage Logs",
+      "STEP_4_DESC": "Frequent observation summaries add up—confirm model pricing before testing. In your isolated folder, start a new session with harmless synthetic tool activity.\nVerify a new observation appears in Claude-Mem, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "No observation or wrong endpoint? Confirm `OPENAI_COMPAT_API_KEY` lives only in `~/.claude-mem/.env`, remove only stale API key or preset entries from `settings.json`, confirm `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` ends in `/v1` once, confirm `CLAUDE_MEM_OPENAI_COMPAT_PRESET` is `custom`, and run `npx claude-mem restart`.",
+      "TS_2_DESC": "To switch back, restore your private backups of `~/.claude-mem/settings.json` and `~/.claude-mem/.env` (or remove only the entries you added), run `npx claude-mem restart`, and revoke the dedicated {appName} key if unused."
+    },
+    "JUNIE": {
+      "META": {
+        "TITLE": "JetBrains Junie CLI Custom Model Setup | {appName}",
+        "DESCRIPTION": "Add {appName} Chat Completions to JetBrains Junie CLI using .junie/models/wanmo.json, WANMO_API_KEY, and a full /v1/chat/completions baseUrl.",
+        "KEYWORDS": "JetBrains Junie, Junie CLI, custom LLM models, OpenAICompletion, {appName} Junie, code tasks"
+      },
+      "BADGE": "Junie CLI",
+      "TITLE": "Connect Junie CLI to Wanmo",
+      "SUBTITLE": "Configure {appName} Chat Completions in JetBrains Junie CLI with `.junie/models/wanmo.json`.",
+      "OVERVIEW_DESC": "Covers JetBrains Junie CLI only, not the IDE plugin. Uses Chat Completions and requires the full `/v1/chat/completions` URL in `baseUrl` with no automatic suffix.",
+      "STEP_1_TITLE": "Set WANMO_API_KEY in your shell",
+      "STEP_1_DESC": "Run the hidden prompt for your system and paste your dedicated {appName} key so it stays out of project files, chat, and shell history.\nKeep this shell open so Junie CLI inherits `WANMO_API_KEY`.",
+      "STEP_2_TITLE": "Create .junie/models/wanmo.json",
+      "STEP_2_DESC": "In a disposable empty trusted project, save the JSON below to `.junie/models/wanmo.json` (back up any existing file privately and leave other `.junie/models/` files unchanged). The `wanmo` stem sets `custom:wanmo`.\nKeep `apiType` as `OpenAICompletion`, literal `$'{WANMO_API_KEY}'`, and the full `/v1/chat/completions` `baseUrl`. Replace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gpt-6.3-astra` is a paid example for code tasks).",
+      "STEP_3_TITLE": "Start Junie CLI with custom:wanmo",
+      "STEP_3_DESC": "Run the command below from the same shell and project.\nYou can also select `custom:wanmo` under the `Custom` tab in the model picker.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first—Junie CLI may issue multiple paid requests per task, including helper calls. Send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Model missing or request failed? Confirm Junie CLI (not the IDE plugin) runs from the shell holding `WANMO_API_KEY`, `apiType` is `OpenAICompletion`, `baseUrl` has `/v1/chat/completions` once, and the stem matches `custom:wanmo`. In testing on Junie CLI 4390.1, an untrusted project ignores the project profile (`Unknown custom model profile`): run normal interactive `junie` to review project trust first, and only trust a new empty project you control.",
+      "TS_2_DESC": "To switch back, exit Junie CLI, select another model, restore your backup or remove only `.junie/models/wanmo.json` (or the disposable project), close the shell holding `WANMO_API_KEY`, and revoke the dedicated {appName} key if unused."
     }
   },
   "FOOTER": {
