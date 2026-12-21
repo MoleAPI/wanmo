@@ -57,7 +57,7 @@ export function ModalityTabs(props: {
   );
 
   return (
-    <div className="border-border flex min-w-0 flex-1 gap-1 overflow-x-auto border-b pb-px">
+    <div className="border-border flex min-w-0 flex-1 gap-1 overflow-x-auto border-b pb-px [scrollbar-width:none]">
       {visible.map((modality) => {
         const active = props.value === modality;
         return (
@@ -67,13 +67,13 @@ export function ModalityTabs(props: {
             onClick={() => props.onChange(modality)}
             aria-pressed={active}
             className={cn(
-              "flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2 font-mono text-sm whitespace-nowrap transition-colors",
+              "flex shrink-0 items-center gap-1.5 border-b-2 px-1.5 py-2 sm:px-3 font-mono text-sm whitespace-nowrap transition-colors",
               active
                 ? "border-primary text-foreground"
                 : "text-muted-foreground hover:text-foreground border-transparent",
             )}
           >
-            <Icon name={MODALITY_ICON[modality]} className="h-4 w-4" />
+            <Icon name={MODALITY_ICON[modality]} className="hidden h-4 w-4 sm:block" />
             <span>{t(MODALITY_LABEL_KEY[modality])}</span>
             <span className="text-muted-foreground text-xs">
               {countFor(modality)}

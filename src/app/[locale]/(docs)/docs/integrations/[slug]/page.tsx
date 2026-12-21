@@ -56,7 +56,12 @@ export default async function SetupGuidePage(props: PageProps) {
           compatibility: { messages: true },
           relatedGuides: ["claude-code", "codex"],
         }
-      : guide;
+      : content.illustrated && guide.slug === "pi"
+        ? {
+            ...guide,
+            compatibility: { responses: true, chatCompletions: true },
+          }
+        : guide;
   return (
     <>
       <DocPageSchema

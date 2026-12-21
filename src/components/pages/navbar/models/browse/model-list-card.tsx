@@ -16,27 +16,23 @@ import {
   outputPriceUnit,
 } from "@/lib/api/model-modality";
 import {
+  isVerifiedOfficialComparison,
   resolveModelPricing,
   vendorDisplayName,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
 import { hasRealVendor } from "@/lib/utils/base";
-import { formatMsDate } from "@/lib/utils/format/date";
 import {
   formatPct,
   formatPrice,
   formatTokenCount,
-  formatTokens,
 } from "@/lib/utils/format/number";
-import type { PricingCatalogModel, RankedModel } from "@/openapi";
+import type { PricingCatalogModel } from "@/openapi";
 import { useLocale, useTranslations } from "next-intl";
 import { ModelPageLink } from "./model-page-link";
 
 export function ModelListCard(props: {
   model: ModelWithPublicPricing<PricingCatalogModel>;
-  rank?: RankedModel;
-  /** Reserve the fixed "Save X%" slot after each price (spec v2.3 §6.8). */
-  badgeSlot?: boolean;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -50,19 +46,31 @@ export function ModelListCard(props: {
   const inUnit = inputPriceUnit(modality, isFixed);
   const outUnit = outputPriceUnit(modality, isFixed);
   const ctx = model.metadata?.contextWindow ?? model.metadata?.maxInputTokens;
-  const released = model.release_ts;
+  const sharedDiscount =
+    !isFixed &&
+    resolved.input > 0 &&
+    resolved.output > 0 &&
+    resolved.inputDiscountPct > 0 &&
+    resolved.inputDiscountPct === resolved.outputDiscountPct &&
+    isVerifiedOfficialComparison(
+      resolved.comparisonKind,
+      resolved.comparisonSourceUrl,
+    );
 
   return (
-    <article className="border-border bg-card matrix-hover relative w-full rounded-lg border p-3.5 text-left transition-colors sm:p-4">
-      {/* Row 1: Vendor Icon + Model Name + Discount/Free Badge + Copy ID */}
-      <div className="flex items-start justify-between gap-2">
+    <article className="border-border bg-card matrix-hover @container relative w-full rounded-lg border px-3 py-2 text-left transition-colors">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <VendorIcon
-            vendor={model.vendor}
-            size={18}
-            color
-            className="shrink-0"
-          />
+          <span
+            className="inline-flex shrink-0"
+            title={
+              hasRealVendor(model.vendor)
+                ? vendorDisplayName(model.vendor)
+                : undefined
+            }
+          >
+            <VendorIcon vendor={model.vendor} size={18} color />
+          </span>
           <ModelPageLink
             model={model}
             className="text-foreground truncate font-mono text-sm font-semibold after:absolute after:inset-0 hover:text-(--mx-ink)"
@@ -71,47 +79,91 @@ export function ModelListCard(props: {
           </ModelPageLink>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          <DiscountBadge
-            isFree={resolved.isFree}
-            discountPct={resolved.discountPct}
-          />
+          {resolved.isFree && <DiscountBadge isFree discountPct={0} />}
           <CopyButton
             text={model.model_name}
             iconSize="h-3.5 w-3.5"
-            className="text-muted-foreground border-border/70 relative z-10 flex size-8 shrink-0 items-center justify-center rounded-md border transition-colors hover:text-(--mx-accent)"
+            className="text-muted-foreground border-border/70 relative z-10 flex size-9 shrink-0 items-center justify-center rounded-md border transition-colors after:absolute after:-inset-1 hover:text-(--mx-accent)"
           />
         </div>
       </div>
 
-      {/* Row 2: Compact metadata + Positive ZeroTrain (only when explicit) */}
-      <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-sm">
-        {hasRealVendor(model.vendor) && (
-          <span className="text-foreground font-sans font-medium">
-            {vendorDisplayName(model.vendor)}
+      <div className="divide-border mt-1 grid grid-cols-2 divide-x">
+        {isFixed ? (
+          <div className="col-span-2">
+            <div className="text-muted-foreground text-xs">
+              {t("MODELS.DETAIL.PRICING")}
+            </div>
+            <PriceCompareCell
+              value={resolved.fixed}
+              original={resolved.comparisonFixed}
+              comparisonKind={resolved.comparisonKind}
+              sourceUrl={resolved.comparisonSourceUrl}
+              unit={outUnit === "dash" ? inUnit : outUnit}
+              perCall
+              isFree={resolved.isFree}
+              align="left"
+            />
+          </div>
+        ) : (
+          <>
+            <div className="min-w-0 first:pr-2 last:pl-3">
+              <div className="text-muted-foreground text-xs">
+                {t("MODELS.TABLE.INPUT")}
+              </div>
+              <PriceCompareCell
+                value={resolved.input}
+                original={resolved.comparisonInput}
+                comparisonKind={resolved.comparisonKind}
+                sourceUrl={resolved.comparisonSourceUrl}
+                unit={inUnit}
+                isFree={resolved.isFree}
+                align="left"
+                sharedDiscount={sharedDiscount}
+              />
+            </div>
+            <div className="min-w-0 first:pr-2 last:pl-3">
+              <div className="text-muted-foreground text-xs">
+                {t("MODELS.TABLE.OUTPUT")}
+              </div>
+              <PriceCompareCell
+                value={resolved.output}
+                original={resolved.comparisonOutput}
+                comparisonKind={resolved.comparisonKind}
+                sourceUrl={resolved.comparisonSourceUrl}
+                unit={outUnit}
+                isFree={resolved.isFree}
+                align="left"
+                sharedDiscount={sharedDiscount}
+              />
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs tabular-nums">
+        {sharedDiscount && (
+          <DiscountBadge
+            discountPct={resolved.inputDiscountPct}
+            className="border-0 bg-transparent p-0 text-[11px]"
+          />
+        )}
+        {resolved.cacheRead != null && resolved.cacheRead > 0 && (
+          <span>
+            {t("PRICING.COMPARE.CACHE_SHORT", {
+              price: formatPrice(resolved.cacheRead),
+            })}
           </span>
         )}
         {ctx ? (
-          <>
-            <span>·</span>
-            <span>
-              {formatTokenCount(ctx, locale)} {t("MODELS.LIST.CONTEXT")}
-            </span>
-          </>
+          <span>
+            {formatTokenCount(ctx, locale)} {t("MODELS.LIST.CONTEXT")}
+          </span>
         ) : null}
-        {released > 0 && (
-          <>
-            <span>·</span>
-            <span>{formatMsDate(released)}</span>
-          </>
-        )}
-        {props.rank && (
-          <>
-            <span>·</span>
-            <span>
-              {formatTokens(props.rank.total_tokens, locale)}{" "}
-              {t("MODELS.LIST.TOKENS")}
-            </span>
-          </>
+        {model.uptime_24h != null && (
+          <span>
+            {t("MODELS.TABLE.UPTIME")} {formatPct(model.uptime_24h, 1)}
+          </span>
         )}
         <ZeroTrainBadge policy={resolved.trainingPolicy} compact />
         <OwnPurposeBadge ownPurpose={model.own_purpose} />
@@ -124,86 +176,13 @@ export function ModelListCard(props: {
             <Icon name="circle-help" className="h-3.5 w-3.5" />
           </span>
         )}
+        <span className="ml-auto inline-flex items-center gap-0.5">
+          <span className="sr-only @2xs:not-sr-only">
+            {t("MODELS.VIEW_DETAILS")}
+          </span>
+          <Icon name="chevron-right" className="size-3" />
+        </span>
       </div>
-
-      {/* Row 3: 2-Column Equal-Width Price Box (zero horizontal overflow at 375px) */}
-      <div className="border-border bg-background/70 divide-border mt-3 grid grid-cols-2 divide-x rounded-md border">
-        {isFixed ? (
-          <div className="col-span-2 px-3 py-2">
-            <div className="text-muted-foreground mb-1 text-xs">
-              {t("MODELS.DETAIL.PRICING")}
-            </div>
-            <PriceCompareCell
-              value={resolved.fixed}
-              original={resolved.comparisonFixed}
-              comparisonKind={resolved.comparisonKind}
-              sourceUrl={resolved.comparisonSourceUrl}
-              unit={outUnit === "dash" ? inUnit : outUnit}
-              perCall
-              isFree={resolved.isFree}
-              align="left"
-              badgeSlot={props.badgeSlot}
-            />
-          </div>
-        ) : (
-          <>
-            <div className="px-3 py-2">
-              <div className="text-muted-foreground mb-1 text-xs">
-                {t("MODELS.TABLE.INPUT")}
-              </div>
-              <PriceCompareCell
-                value={resolved.input}
-                original={resolved.comparisonInput}
-                comparisonKind={resolved.comparisonKind}
-                sourceUrl={resolved.comparisonSourceUrl}
-                unit={inUnit}
-                isFree={resolved.isFree}
-                align="left"
-                badgeSlot={props.badgeSlot}
-              />
-            </div>
-            <div className="px-3 py-2">
-              <div className="text-muted-foreground mb-1 text-xs">
-                {t("MODELS.TABLE.OUTPUT")}
-              </div>
-              <PriceCompareCell
-                value={resolved.output}
-                original={resolved.comparisonOutput}
-                comparisonKind={resolved.comparisonKind}
-                sourceUrl={resolved.comparisonSourceUrl}
-                unit={outUnit}
-                isFree={resolved.isFree}
-                align="left"
-                badgeSlot={props.badgeSlot}
-              />
-            </div>
-          </>
-        )}
-      </div>
-
-      {/* Row 4: Optional Cache Read & 24h Uptime (strictly omitted when unknown) */}
-      {(resolved.cacheRead != null && resolved.cacheRead > 0) ||
-      model.uptime_24h != null ? (
-        <div className="text-muted-foreground mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-sm tabular-nums">
-          {resolved.cacheRead != null && resolved.cacheRead > 0 ? (
-            <span>
-              {t("PRICING.COMPARE.CACHE_SHORT", {
-                price: formatPrice(resolved.cacheRead),
-              })}
-            </span>
-          ) : (
-            <span />
-          )}
-          {model.uptime_24h != null && (
-            <span>
-              {t("MODELS.TABLE.UPTIME")}{" "}
-              <span className="text-foreground">
-                {formatPct(model.uptime_24h, 1)}
-              </span>
-            </span>
-          )}
-        </div>
-      ) : null}
     </article>
   );
 }

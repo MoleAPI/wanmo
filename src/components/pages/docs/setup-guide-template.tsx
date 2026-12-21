@@ -53,6 +53,16 @@ function inlineCode(text: string) {
     );
 }
 
+function StepInstructions({ body }: { body: string }) {
+  return (
+    <div className="mt-3 max-w-prose space-y-3 [&_code]:text-[0.9em]">
+      {body.split("\n").map((paragraph, i) => (
+        <p key={i}>{inlineCode(paragraph)}</p>
+      ))}
+    </div>
+  );
+}
+
 type CompatRow = { key: keyof SetupCompatibility; labelKey: TranslationKey };
 
 const COMPAT_ROWS: CompatRow[] = [
@@ -172,13 +182,17 @@ export async function SetupGuideTemplate(props: {
 
   const toc = createTOC(tocItems, t("DOCS.TOC_TITLE"));
 
-  const osVariants = guide.quickStart
-    ? await buildOSVariants({
-        windows: { code: guide.quickStart[OS.WINDOWS], language: "powershell" },
-        macos: { code: guide.quickStart[OS.MACOS], language: "bash" },
-        linux: { code: guide.quickStart[OS.LINUX], language: "bash" },
-      })
-    : null;
+  const osVariants =
+    !content.illustrated && guide.quickStart
+      ? await buildOSVariants({
+          windows: {
+            code: guide.quickStart[OS.WINDOWS],
+            language: "powershell",
+          },
+          macos: { code: guide.quickStart[OS.MACOS], language: "bash" },
+          linux: { code: guide.quickStart[OS.LINUX], language: "bash" },
+        })
+      : null;
 
   // Only prefill free Responses models in the v1 sample. Preserve known limits.
   const freeIds = models
@@ -283,7 +297,7 @@ export async function SetupGuideTemplate(props: {
       <div className="mx-auto max-w-3xl px-5 py-5 [overflow-wrap:anywhere] sm:px-7 sm:py-9 [&_h2]:scroll-mt-20 [&_li]:scroll-mt-20">
         <nav
           aria-label="Breadcrumb"
-          className="text-muted-foreground mb-4 flex items-center gap-1.5 text-sm"
+          className="text-muted-foreground mb-6 flex items-center gap-1.5 text-sm"
         >
           <Link
             href="/docs/integrations"
@@ -309,7 +323,10 @@ export async function SetupGuideTemplate(props: {
             {t(guide.titleKey, APP_VALUES)}
           </h1>
         </div>
-        <p className="text-muted-foreground mt-2 leading-relaxed" id="overview">
+        <p
+          className="text-muted-foreground mt-3 max-w-prose leading-relaxed"
+          id="overview"
+        >
           {inlineCode(t(guide.subtitleKey, APP_VALUES))}
         </p>
 
@@ -336,52 +353,40 @@ export async function SetupGuideTemplate(props: {
           </Callout>
         ) : null}
 
-        <nav
-          aria-label={t("DOCS.SETUP_GUIDE.TOC_STEPS")}
-          className="text-primary mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium"
-        >
-          {hasSteps && (
-            <a href="#step-1" className="py-1 hover:underline">
-              {t("DOCS.SETUP_GUIDE.TOC_STEPS")} ↓
-            </a>
-          )}
-          <Link href="/token" className="py-1 hover:underline">
-            {t("DOCS_PLATFORM.QUICKSTART.H_API_KEY")} →
-          </Link>
-          {isOpenCode && (
-            <a href="#opencode-v1" className="py-1 hover:underline">
-              OpenCode 1.x ↓
-            </a>
-          )}
-          {content.illustrated && (
-            <>
-              <a href="#models" className="py-1 hover:underline">
-                {t("NAV.MODELS")} ↓
+        {!compact && (
+          <nav
+            aria-label={t("DOCS.SETUP_GUIDE.TOC_STEPS")}
+            className="text-primary mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium"
+          >
+            {hasSteps && (
+              <a href="#step-1" className="py-1 hover:underline">
+                {t("DOCS.SETUP_GUIDE.TOC_STEPS")} ↓
               </a>
-              <Link href="/pricing" className="py-1 hover:underline">
-                {t("NAV.PRICING")} →
-              </Link>
-              {hasGotchas && (
-                <a href="#gotchas" className="py-1 hover:underline">
-                  {t("DOCS.SETUP_GUIDE.TOC_GOTCHAS")} ↓
-                </a>
-              )}
-            </>
-          )}
-          {troubleshooting.length > 0 && (
-            <a href="#troubleshooting" className="py-1 hover:underline">
-              {t("DOCS.SETUP_GUIDE.TROUBLESHOOTING")} ↓
-            </a>
-          )}
-        </nav>
-        <section className="bg-muted border-primary/60 mt-4 rounded-md border-s-2 px-4 py-3">
-          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+            )}
+            <Link href="/token" className="py-1 hover:underline">
+              {t("DOCS_PLATFORM.QUICKSTART.H_API_KEY")} →
+            </Link>
+            {troubleshooting.length > 0 && (
+              <a href="#troubleshooting" className="py-1 hover:underline">
+                {t("DOCS.SETUP_GUIDE.TROUBLESHOOTING")} ↓
+              </a>
+            )}
+          </nav>
+        )}
+        <section
+          className={
+            compact
+              ? "mt-9 sm:mt-12"
+              : "bg-muted border-primary/60 mt-4 rounded-md border-s-2 px-4 py-3"
+          }
+        >
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2 className="text-lg font-semibold" id="quick-config">
               {t("DOCS.SETUP_GUIDE.QUICK_CONFIG")}
             </h2>
             {content.install && (
               <a
-                className="text-primary text-sm hover:underline"
+                className="text-muted-foreground hover:text-primary scroll-mt-20 py-1 text-sm underline underline-offset-4"
                 id="installation"
                 href={content.install.url}
               >
@@ -390,7 +395,7 @@ export async function SetupGuideTemplate(props: {
             )}
             {isOpenCode && (
               <a
-                className="text-primary text-sm underline-offset-2 hover:underline"
+                className="text-muted-foreground hover:text-primary py-1 text-sm underline underline-offset-4"
                 href="https://opencode.ai/docs/providers"
               >
                 opencode.ai ↗
@@ -398,17 +403,53 @@ export async function SetupGuideTemplate(props: {
             )}
           </div>
           {overview && (
-            <p className="text-muted-foreground mb-2 text-sm leading-relaxed">
+            <p className="text-muted-foreground mb-4 max-w-prose text-[15px] leading-7">
               {inlineCode(overview)}
             </p>
           )}
           {compact ? (
-            <p className="text-muted-foreground text-sm">
-              {t("DOCS.SETUP_GUIDE.BASE_URL_LABEL")}{" "}
-              <code className="text-foreground select-all">
-                {guide.baseUrl}
-              </code>
-            </p>
+            <>
+              <p className="text-muted-foreground flex flex-wrap items-baseline gap-x-3 text-sm">
+                {t("DOCS.SETUP_GUIDE.BASE_URL_LABEL")}
+                <code className="text-foreground select-all">
+                  {guide.baseUrl}
+                </code>
+              </p>
+              <div className="mt-3 flex flex-wrap items-start gap-x-4 text-sm font-medium sm:gap-x-6">
+                {content.illustrated && (
+                  <details className="min-w-0 open:w-full">
+                    <summary className="hover:text-primary cursor-pointer py-2">
+                      {t("NAV.MODELS")}
+                    </summary>
+                    <div className="scroll-mt-32" id="models">
+                      {modelList}
+                    </div>
+                  </details>
+                )}
+                <Link
+                  href="/token"
+                  className="text-primary py-2 underline underline-offset-4"
+                >
+                  {t("DOCS_PLATFORM.QUICKSTART.H_API_KEY")}
+                </Link>
+                {isOpenCode && (
+                  <a
+                    href="#opencode-v1"
+                    className="hover:text-primary py-2 underline underline-offset-4"
+                  >
+                    OpenCode 1.x
+                  </a>
+                )}
+                {content.illustrated && (
+                  <Link
+                    href="/pricing"
+                    className="hover:text-primary py-2 underline underline-offset-4"
+                  >
+                    {t("NAV.PRICING")}
+                  </Link>
+                )}
+              </div>
+            </>
           ) : (
             <ApiKeyCodeBlock
               html={await highlightCode(quickConfigCode, "text")}
@@ -460,55 +501,67 @@ export async function SetupGuideTemplate(props: {
             {modelList}
           </section>
         )}
-        {content.illustrated && (
-          <details className="mt-2 text-sm">
-            <summary className="text-primary cursor-pointer py-2 font-medium">
-              {t("DOCS.SETUP_GUIDE.MODELS_TITLE", { app: clientName })}
+        <div className="text-muted-foreground mt-1 flex flex-wrap gap-x-5 text-sm lg:hidden">
+          {compact && (
+            <details className="open:w-full">
+              <summary className="hover:text-primary cursor-pointer py-2">
+                {toc.title}
+              </summary>
+              <nav aria-label={toc.title} className="mb-3 flex flex-col">
+                {toc.items.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    className={
+                      item.depth === 3
+                        ? "py-2 ps-4 hover:underline"
+                        : "text-foreground py-2 font-medium hover:underline"
+                    }
+                  >
+                    {item.title}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          )}
+          <details className="min-w-0 open:w-full">
+            <summary className="hover:text-primary cursor-pointer py-2">
+              {t("DOCS.SETUP_GUIDE.AI_COPY_TITLE")}
             </summary>
-            <div className="scroll-mt-32" id="models">
-              {modelList}
-            </div>
+            <SetupPromptCopy prompt={aiPrompt} />
           </details>
-        )}
-        <details className="mt-1 lg:hidden">
-          <summary className="text-primary cursor-pointer py-2 text-sm">
-            {t("DOCS.SETUP_GUIDE.AI_COPY_TITLE")}
-          </summary>
-          <SetupPromptCopy prompt={aiPrompt} />
-        </details>
+        </div>
 
         {hasSteps ? (
           <section
             id="steps"
-            className="border-border mt-5 scroll-mt-20 border-t pt-5"
+            className="border-border mt-7 scroll-mt-20 border-t pt-9 sm:mt-10 sm:pt-12 [&_pre]:break-normal! [&_pre]:wrap-anywhere"
           >
             <h2 className={compact ? "sr-only" : "mb-4 text-xl font-semibold"}>
               {t("DOCS.SETUP_GUIDE.STEPS")}
             </h2>
-            <ol className="text-muted-foreground space-y-7 text-[15px] leading-relaxed">
+            <ol className="space-y-12 text-[15px] leading-7 sm:space-y-16 sm:text-base sm:leading-7">
               {steps.map((step, idx) => (
                 <li
                   key={step.title}
                   id={`step-${idx + 1}`}
-                  className="flex gap-3"
+                  className="relative sm:flex sm:gap-4"
                 >
                   <span
                     aria-hidden
-                    className="bg-primary/10 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold"
+                    className="bg-primary/10 text-primary absolute top-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold sm:relative"
                   >
                     {idx + 1}
                   </span>
                   <div className="min-w-0 flex-1">
                     <h3
                       id={step.anchor}
-                      className="text-foreground scroll-mt-20 text-base font-semibold sm:text-lg"
+                      className="text-foreground scroll-mt-20 ps-9 text-lg font-semibold sm:ps-0 sm:text-xl"
                     >
                       {step.title}
                     </h3>
                     {!step.code?.chatValue && (
-                      <p className="mt-1.5 whitespace-pre-line">
-                        {inlineCode(step.body)}
-                      </p>
+                      <StepInstructions body={step.body} />
                     )}
                     {step.code?.chatValue ? (
                       <>
@@ -535,13 +588,11 @@ export async function SetupGuideTemplate(props: {
                           chat={step.code.chatValue}
                           responses={step.code.value}
                         >
-                          <p className="my-3 whitespace-pre-line">
-                            {inlineCode(step.body)}
-                          </p>
+                          <StepInstructions body={step.body} />
                         </OpenCodeConfig>
                       </>
                     ) : step.code && stepCodeHtml[idx] ? (
-                      <div className="mt-3">
+                      <div className="mt-5">
                         <ApiKeyCodeBlock
                           html={stepCodeHtml[idx]}
                           code={fillCode(step.code.value)}
@@ -553,13 +604,13 @@ export async function SetupGuideTemplate(props: {
                     {compact && idx === steps.length - 1 && (
                       <Link
                         href="/logs"
-                        className="text-primary inline-block py-1 text-sm hover:underline"
+                        className="text-primary mt-2 inline-block py-1 text-sm underline underline-offset-4"
                       >
                         {t("SIDEBAR.LOGS")} →
                       </Link>
                     )}
                     {stepOsVariants[idx] && (
-                      <div className="mt-3">
+                      <div className="mt-5">
                         <OSCodeBlock
                           variants={stepOsVariants[idx]}
                           placeholder={placeholder}
@@ -567,7 +618,7 @@ export async function SetupGuideTemplate(props: {
                       </div>
                     )}
                     {step.image && (
-                      <div className="-ms-9 mt-3 sm:ms-0">
+                      <div className="mt-5">
                         <DocImage
                           {...step.image}
                           alt={step.alt ?? step.title}
@@ -634,7 +685,7 @@ export async function SetupGuideTemplate(props: {
               <p className="text-muted-foreground mt-2 mb-5 text-sm leading-relaxed">
                 {inlineCode(t(section.descKey, APP_VALUES))}
               </p>
-              <ol className="text-muted-foreground space-y-7 text-[15px] leading-relaxed">
+              <ol className="space-y-12 text-[15px] leading-7 sm:space-y-16 sm:text-base sm:leading-7">
                 {section.steps.map((step, idx) => {
                   const html = sectionCode[sectionIdx].html[idx];
                   const os = sectionCode[sectionIdx].os[idx];
@@ -646,19 +697,19 @@ export async function SetupGuideTemplate(props: {
                           ? "legacy-chat-completions"
                           : undefined
                       }
-                      className="flex gap-3"
+                      className="relative sm:flex sm:gap-4"
                     >
                       <span
                         aria-hidden
-                        className="bg-primary/10 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold"
+                        className="bg-primary/10 text-primary absolute top-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold sm:relative"
                       >
                         {idx + 1}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-foreground text-base font-semibold sm:text-lg">
+                        <h3 className="text-foreground ps-9 text-lg font-semibold sm:ps-0 sm:text-xl">
                           {t(step.titleKey, APP_VALUES)}
                         </h3>
-                        <p className="mt-1">
+                        <p className="mt-3 max-w-prose">
                           {inlineCode(t(step.bodyKey, APP_VALUES))}
                         </p>
                         {step.code && html ? (
@@ -689,7 +740,7 @@ export async function SetupGuideTemplate(props: {
           return isOpenCode ? (
             <details
               key={section.id}
-              className="border-border mt-5 border-y py-4"
+              className="border-border mt-12 border-y py-5"
             >
               <summary className="hover:text-primary cursor-pointer">
                 {title}
@@ -706,11 +757,11 @@ export async function SetupGuideTemplate(props: {
 
         {props.children}
         {hasGotchas ? (
-          <section className="mt-9">
+          <section className="mt-14">
             <h2 className="mb-4 text-xl font-semibold" id="gotchas">
               {t("DOCS.SETUP_GUIDE.GOTCHAS")}
             </h2>
-            <ul className="text-muted-foreground space-y-3 text-sm">
+            <ul className="text-muted-foreground max-w-prose space-y-5 text-[15px] leading-7">
               {issues.map((issue) => (
                 <li key={issue} className="flex gap-2">
                   <span className="text-foreground" aria-hidden>
@@ -724,7 +775,7 @@ export async function SetupGuideTemplate(props: {
         ) : null}
 
         {troubleshooting.length > 0 ? (
-          <section className="mt-9">
+          <section className="mt-14">
             <h2 className="mb-4 text-xl font-semibold" id="troubleshooting">
               {t("DOCS.SETUP_GUIDE.TROUBLESHOOTING")}
             </h2>
@@ -789,7 +840,7 @@ export async function SetupGuideTemplate(props: {
         ) : null}
 
         {faq.length > 0 ? (
-          <section className="mt-9">
+          <section className="mt-14">
             <h2 className="mb-4 text-xl font-semibold" id="faq">
               {t("DOCS.SETUP_GUIDE.FAQ")}
             </h2>
@@ -809,7 +860,7 @@ export async function SetupGuideTemplate(props: {
         ) : null}
 
         {verification ? (
-          <section className="mt-9">
+          <section className="mt-14">
             <h2 className="mb-4 text-xl font-semibold" id="verified">
               {t("DOCS.SETUP_GUIDE.VERIFIED_TITLE")}
             </h2>
@@ -859,7 +910,7 @@ export async function SetupGuideTemplate(props: {
         ) : null}
 
         {relatedGuides.length > 0 ? (
-          <section className="mt-9">
+          <section className="mt-14">
             <h2 className="mb-4 text-lg font-semibold">
               {t("DOCS.SETUP_GUIDE.RELATED_GUIDES")}
             </h2>
@@ -876,7 +927,7 @@ export async function SetupGuideTemplate(props: {
         ) : null}
 
         {relatedPosts.length > 0 ? (
-          <section className="mt-9">
+          <section className="mt-14">
             <h2 className="mb-4 text-lg font-semibold">{t("BLOG.RELATED")}</h2>
             <ul className="space-y-2 text-sm">
               {relatedPosts.map((post) => (

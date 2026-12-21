@@ -17,9 +17,9 @@ describe("/models has ONE category filter layer (critic v2 P1-2)", () => {
     expect(page.match(/<ModalityTabs\b/g)).toHaveLength(1);
   });
 
-  test("capability shortcuts live inside the modality tab row", () => {
+  test("capability and pricing shortcuts live inside the modality tab row", () => {
     expect(page).toMatch(
-      /<ModalityTabs[\s\S]*?>\s*<CapabilityShortcuts \/>\s*<\/ModalityTabs>/,
+      /<ModalityTabs[\s\S]*?>\s*<CapabilityShortcuts \/>\s*<ModelsQuickFilterBar \/>\s*<\/ModalityTabs>/,
     );
     const shortcuts = read("capability-shortcuts.tsx");
     // Only capabilities: no modality chip that repeats a tab.
