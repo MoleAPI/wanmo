@@ -1174,6 +1174,151 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "rikkahub":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Connect RikkaHub on Android to Wanmo using Chat Completions with `Response API` off and a `/v1` `API Base Url`. Use a dedicated key and check model pricing before sending; `Test Connection` may incur charges.",
+        install: {
+          label: "RikkaHub source",
+          url: "https://github.com/rikkahub/rikkahub/tree/3e70c0115e761e3a3b8dce763169e7f3c6ae1a46",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "rikkahub-1",
+              960,
+              360,
+              "Redrawn RikkaHub OpenAI form showing provider name Wanmo, Enable on, API Base Url ending in /v1, API Path /chat/completions, and Response API off",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "rikkahub-2",
+              960,
+              360,
+              "Redrawn RikkaHub diagram showing gemini-3.8-flash (paid) as Model ID, selecting the saved Wanmo model in a new chat, and a Test Connection cost reminder",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "kelivo":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "Connect Kelivo to Wanmo using Chat Completions with `Response API` off and `API Base URL` including `/v1`. Use a dedicated key, check model pricing before sending, and keep private files out of the initial test.",
+        install: {
+          label: "Kelivo source",
+          url: "https://github.com/Chevey339/kelivo/tree/561fcd0f13367fb0a9dd82b4465106a18c0bf495",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "kelivo-1",
+              960,
+              360,
+              "Redrawn Kelivo OpenAI form showing provider name Wanmo, Enabled on, API Base URL ending in /v1, API Path /chat/completions, and Response API off",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "kelivo-2",
+              960,
+              360,
+              "Redrawn Kelivo diagram showing claude-sonnet-5-5 (paid) as Model ID, Add Model and picking the saved model in chat, and excluding private files while checking pricing first",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "tavo":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Add Wanmo in Tavo under `Custom (OpenAI Protocol)` with `API Base URL` ending in `/v1` only. Use a dedicated key, check pricing first, and test in a new character chat without private history.",
+        install: {
+          label: "Tavo OpenAI-protocol guide",
+          url: "https://docs.tavoai.dev/en/guides/api-setting/get-key/openai-protocol/",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "tavo-1",
+              960,
+              360,
+              "Redrawn Tavo API Connections form showing Model Platform set to Custom (OpenAI Protocol), API Key, and API Base URL ending in /v1 only",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "tavo-2",
+              960,
+              360,
+              "Redrawn Tavo diagram showing gemini-3.8-flash (paid) as Model ID, saving as a temporary default in API Connections, and testing in a character chat without history after checking pricing",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "freebuff":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Configure Wanmo in Freebuff CLI via `/byok` (one command per line) using Chat Completions, a `/v1` base URL, and `WANMO_API_KEY` from the parent shell. Check model pricing before sending a chat prompt.",
+        install: {
+          label: "Freebuff BYOK source",
+          url: "https://github.com/CodebuffAI/freebuff/blob/9e898ae115578fc92fd90535ed23948092a245b7/cli/src/commands/byok.ts",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "freebuff-1",
+              960,
+              360,
+              "Real Freebuff CLI 0.2.39 terminal displaying Press ENTER to login",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "freebuff-2",
+              960,
+              360,
+              "Redrawn Freebuff BYOK command fields showing validate for listing only, select starting a new chat, and remove to roll back",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     default:
       return standard;
   }
