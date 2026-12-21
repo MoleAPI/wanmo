@@ -208,6 +208,157 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         },
       };
     }
+    case "cherry-studio":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        install: {
+          label: "Cherry Studio 2.2.9",
+          url: "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.9",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "cherry-provider",
+              554,
+              179,
+              "Wanmo in Provider Name above the empty API Key field",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "cherry-endpoint",
+              552,
+              141,
+              "OpenAI base URL ending in /v1 and a request path ending in /v1/chat/completions",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "cherry-model",
+              559,
+              115,
+              "GPT-6.3 Astra selected in the list of models returned by the provider",
+            ),
+          },
+          {
+            title: "Try a new chat",
+            body: "Click `Next`. On `Choose Default Model`, use `Set up later` to keep your defaults. In a new chat, click `Select Model` and choose the verified model under `Wanmo`.\nSend `Reply only with OK`. Look for `OK` and match the time, model ID, and charge in Usage Logs.",
+          },
+        ],
+        issues: [text("DOCS.CHERRY_STUDIO.TS_1_DESC"), ...issues],
+        verification: {
+          version: "2.2.9",
+          reviewed,
+          sources: [
+            {
+              label: "Custom provider settings",
+              url: "https://github.com/CherryHQ/cherry-studio/tree/v2.2.9/src/renderer/pages/settings/ProviderSettings",
+            },
+          ],
+        },
+      };
+    case "anythingllm":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        install: {
+          label: "AnythingLLM 1.21.0",
+          url: "https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.21.0",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "anythingllm-provider",
+              731,
+              135,
+              "Generic OpenAI selected under LLM Provider, with Save changes at the right",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "anythingllm-address",
+              545,
+              99,
+              "Base URL ending in /v1 beside the empty API Key field",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "anythingllm-model",
+              545,
+              196,
+              "Selected Model set to claude-sonnet-5-5 with example context and reply limits of 8192 and 1024 tokens",
+            ),
+          },
+          {
+            title: "Check the workspace model",
+            body: "Open an empty workspace that uses the default model. Send `Reply only with OK` before attaching any documents.\nCheck for `OK` and match the time, model ID, and charge in Usage Logs.",
+          },
+        ],
+        issues: issues,
+        verification: {
+          version: "1.21.0",
+          reviewed,
+          sources: [
+            {
+              label: "Generic OpenAI settings",
+              url: "https://docs.anythingllm.com/setup/llm-configuration/cloud/openai-generic",
+            },
+          ],
+        },
+      };
+    case "jan":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        install: {
+          label: "Jan 0.8.8",
+          url: "https://github.com/menloresearch/jan/releases/tag/v0.8.8",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "jan-provider",
+              672,
+              384,
+              "Jan custom provider with OpenAI-compatible selected, a /v1 base URL, and a masked key",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "jan-model",
+              672,
+              220,
+              "Add New Model dialog with gemini-3.8-flash in the Model ID field",
+            ),
+          },
+          { ...steps[3], code: undefined },
+        ],
+        issues: issues,
+        verification: {
+          version: "0.8.8",
+          reviewed,
+          sources: [
+            {
+              label: "Jan provider settings",
+              url: "https://github.com/menloresearch/jan/tree/v0.8.8/web-app/src/routes/settings/providers",
+            },
+          ],
+        },
+      };
     case "chatbox":
       return {
         exampleModel: "gpt-6.3-astra",
@@ -262,7 +413,7 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
       };
     case "sillytavern":
       return {
-        exampleModel: "claude-opus-5-5",
+        exampleModel: "gemini-3.8-flash",
         illustrated: true,
         install: {
           label: "Install SillyTavern",
@@ -287,7 +438,7 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
               "sillytavern-model",
               580,
               239,
-              "The model ID claude-opus-5-5 above the Connect and Test Message buttons",
+              "The model ID gemini-3.8-flash above the Connect and Test Message buttons",
             ),
           },
           steps[5],

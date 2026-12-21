@@ -467,14 +467,14 @@ describe("protocol audit: Responses first, by what each client speaks", () => {
     expect(v1).not.toContain('"package"');
   });
 
-  test("Cherry Studio: OpenAI-Response first, classic OpenAI as legacy", () => {
+  test("Cherry Studio 2 uses Chat Completions in English and preserves translated legacy options", () => {
     const cherry = guide("cherry-studio");
     expect(stepCode(cherry.steps)).toContain("Provider Type: OpenAI-Response");
     const fallback = stepCode(legacy(cherry)?.steps ?? []);
     expect(fallback).toContain("Provider Type: OpenAI\n");
     expect(fallback).toContain(`API Host: ${env.apiUrl}/v1`);
     expect(lookup(en, "DOCS.CHERRY_STUDIO.STEP_2_DESC")).toContain(
-      "/v1/responses",
+      "/v1/chat/completions",
     );
   });
 
@@ -712,6 +712,9 @@ describe("illustrated English walkthroughs", () => {
     "cc-switch",
     "openclaw",
     "aider",
+    "jan",
+    "cherry-studio",
+    "anythingllm",
     "chatbox",
     "page-assist",
     "sillytavern",
@@ -749,7 +752,14 @@ describe("illustrated English walkthroughs", () => {
     );
   }
   test("graphical clients copy only the address for their URL field", () => {
-    for (const slug of ["chatbox", "page-assist", "sillytavern"]) {
+    for (const slug of [
+      "chatbox",
+      "page-assist",
+      "sillytavern",
+      "jan",
+      "cherry-studio",
+      "anythingllm",
+    ]) {
       const source = guide(slug);
       const content = guideContent(source, "en", text);
       expect(

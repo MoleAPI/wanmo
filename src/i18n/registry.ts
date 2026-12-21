@@ -65,10 +65,12 @@ const GUIDE_UPDATED: Record<string, string> = {
   "claude-code": "2026-11-29",
   codex: "2026-11-29",
   "gemini-cli": "2026-11-29",
-  sillytavern: "2026-11-29",
+  sillytavern: "2026-12-21",
   chatbox: "2026-11-29",
   opencode: "2026-12-20",
-  "cherry-studio": "2026-12-20",
+  "cherry-studio": "2026-12-21",
+  jan: "2026-12-21",
+  anythingllm: "2026-12-21",
   "roo-code": "2026-12-20",
 };
 
