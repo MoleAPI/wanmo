@@ -393,6 +393,7 @@ export function EmailLinkForm({
               <AuthTurnstile
                 ref={ref}
                 siteKey={status.turnstile_site_key}
+                background={!!onChatVerified}
                 onToken={(token) => {
                   setCaptcha(token);
                   if (!queued) return;
