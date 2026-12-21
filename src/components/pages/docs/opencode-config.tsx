@@ -38,7 +38,7 @@ export function OpenCodeConfig({
   );
 
   return (
-    <div className="mt-2 scroll-mt-20" id="opencode-jsonc">
+    <div className="mt-4 scroll-mt-20" id="opencode-jsonc">
       <div
         id="models"
         className="flex scroll-mt-20 flex-wrap items-center gap-2"
@@ -80,7 +80,7 @@ export function OpenCodeConfig({
       <Tabs
         value={api}
         onValueChange={(value) => setApi(value)}
-        className="mb-2"
+        className="mt-5"
       >
         <TabsList variant="line" className="max-w-full">
           <TabsTrigger
