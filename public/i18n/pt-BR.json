@@ -2787,6 +2787,90 @@
       "TS_1_DESC": "Save or test failed? Check `API Key`, confirm `API Base URL` ends in `/v1` once, confirm `Completion mode` is `Chat`, and leave `model name for API endpoint` empty unless required. Chat Completions models only.",
       "TS_2_DESC": "To switch back, pick another model on the draft `LLM` node or discard the draft workflow, remove the saved model entry under `OpenAI-API-compatible`, and revoke the dedicated {appName} key if unused."
     },
+    "RIKKAHUB": {
+      "META": {
+        "TITLE": "RikkaHub Android Setup | {appName}",
+        "DESCRIPTION": "Connect RikkaHub on Android to {appName} with an OpenAI Chat Completions provider, Response API off, and a /v1 base URL.",
+        "KEYWORDS": "RikkaHub, RikkaHub Android, OpenAI compatible, {appName} RikkaHub, everyday chat"
+      },
+      "BADGE": "RikkaHub",
+      "TITLE": "Connect RikkaHub to Wanmo",
+      "SUBTITLE": "Add {appName} as an OpenAI Chat Completions provider on Android with `Response API` off.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in RikkaHub with `API Base Url` ending in `/v1`, `API Path` set to `/chat/completions`, and `Response API` off. Check model pricing before testing; `Test Connection` may incur charges.",
+      "STEP_1_TITLE": "Add an OpenAI provider in RikkaHub",
+      "STEP_1_DESC": "Open `Settings` → `Providers` → `Add Provider`.\nChoose `OpenAI`, set `Name` to `Wanmo`, and turn on `Enable`.",
+      "STEP_2_TITLE": "Enter the key and Chat Completions path",
+      "STEP_2_DESC": "Paste your dedicated {appName} key only into `API Key`. Paste the address below into `API Base Url` with nothing after `/v1`.\nSet `API Path` to `/chat/completions` and leave `Response API` off.",
+      "STEP_3_TITLE": "Add a model ID and check pricing",
+      "STEP_3_DESC": "Tap `Add Model` and enter an exact {appName} Chat Completions ID in `Model ID` (`gemini-3.8-flash` is a paid example for everyday chat).\nCheck model pricing before sending. Tapping `Test Connection` sends a request and may incur charges.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Start a new chat, select your saved `Wanmo` model, and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs for both `Test Connection` (if used) and this message.",
+      "TS_1_DESC": "Connection or reply failed? Check `API Key`, confirm `API Base Url` ends in `/v1` once, confirm `API Path` is `/chat/completions` with `Response API` off, and verify `Model ID` supports Chat Completions.",
+      "TS_2_DESC": "To switch back, pick another provider model in chat, turn off `Enable` or remove the `Wanmo` provider, and revoke the dedicated {appName} key if unused."
+    },
+    "KELIVO": {
+      "META": {
+        "TITLE": "Kelivo Custom Provider Setup | {appName}",
+        "DESCRIPTION": "Add {appName} to Kelivo with OpenAI Chat Completions, API Base URL including /v1, API Path /chat/completions, and Response API off.",
+        "KEYWORDS": "Kelivo, Kelivo setup, cross-platform chat, document summaries, {appName} Kelivo"
+      },
+      "BADGE": "Kelivo",
+      "TITLE": "Connect Kelivo to Wanmo",
+      "SUBTITLE": "Configure {appName} for Chat Completions in Kelivo with `Response API` off.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in Kelivo with `API Base URL` including `/v1`, `API Path` set to `/chat/completions`, and `Response API` off. Check model pricing first and keep private files out of the initial test.",
+      "STEP_1_TITLE": "Add an OpenAI provider in Kelivo",
+      "STEP_1_DESC": "Open `Settings` → `Models & Services` → `Providers` → `Add Provider`.\nChoose `OpenAI`, name it `Wanmo`, and turn on `Enabled`.",
+      "STEP_2_TITLE": "Enter the key and endpoint fields",
+      "STEP_2_DESC": "Paste your dedicated {appName} key only into `API Key`. Paste the address below into `API Base URL` (keep `/v1` at the end).\nSet `API Path` to `/chat/completions` and leave `Response API` off.",
+      "STEP_3_TITLE": "Add a model ID and check pricing",
+      "STEP_3_DESC": "Open `Models` → `Add Model` and enter an exact {appName} Chat Completions ID in `Model ID` (`claude-sonnet-5-5` is a paid example for mobile document summaries).\nCheck model pricing before sending any prompt.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Start a new chat without private files, select your saved model, and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs before attaching documents.",
+      "TS_1_DESC": "Request failed? Check `API Key`, confirm `API Base URL` includes `/v1` once, confirm `API Path` is `/chat/completions` with `Response API` off, and verify `Model ID` supports Chat Completions.",
+      "TS_2_DESC": "To switch back, choose another model in chat, turn off `Enabled` or remove the `Wanmo` provider, and revoke the dedicated {appName} key if unused."
+    },
+    "TAVO": {
+      "META": {
+        "TITLE": "Tavo Custom API Setup | {appName}",
+        "DESCRIPTION": "Connect Tavo to {appName} using Custom (OpenAI Protocol), a /v1 API Base URL, a temporary default, and a clean character chat test.",
+        "KEYWORDS": "Tavo, Tavo roleplay, Custom OpenAI Protocol, {appName} Tavo, API Connections"
+      },
+      "BADGE": "Tavo",
+      "TITLE": "Connect Tavo to Wanmo",
+      "SUBTITLE": "Add {appName} under `Custom (OpenAI Protocol)` and test in a new character chat.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in Tavo with `API Base URL` ending in `/v1` only. Check model pricing first and test without private chat history before changing your setup.",
+      "STEP_1_TITLE": "Create a custom OpenAI connection",
+      "STEP_1_DESC": "Note your current default connection. Open the top-left menu → `API Connections` → `New Connection`.\nUnder `Model Platform`, select `Custom (OpenAI Protocol)`.",
+      "STEP_2_TITLE": "Enter the key and /v1 base URL",
+      "STEP_2_DESC": "Paste your dedicated {appName} key only into `API Key`.\nPaste the address below into `API Base URL`, ending in `/v1` only without `/chat/completions`.",
+      "STEP_3_TITLE": "Set the model ID and temporary default",
+      "STEP_3_DESC": "Enter an exact {appName} Chat Completions ID in the model ID field (`gemini-3.8-flash` is a paid example for roleplay).\nCheck model pricing first, save the connection, and set it as default temporarily for testing.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Open a new character chat without private history and send `Reply only with OK`.\nLook for `OK`, then match the time, model ID, and charge in Usage Logs. Restore your previous default afterward if you are only testing.",
+      "TS_1_DESC": "Connection failed? Check `API Key`, confirm `API Base URL` ends in `/v1` only with no `/chat/completions` suffix, and verify the model ID supports Chat Completions.",
+      "TS_2_DESC": "To switch back, restore your previous default connection in `API Connections`, remove the temporary `Wanmo` entry if unused, and revoke the dedicated {appName} key if you no longer need it."
+    },
+    "FREEBUFF": {
+      "META": {
+        "TITLE": "Freebuff CLI BYOK Setup | {appName}",
+        "DESCRIPTION": "Connect Freebuff CLI to {appName} with /byok commands, WANMO_API_KEY from a hidden shell prompt, and a /v1 openai-compatible base URL.",
+        "KEYWORDS": "Freebuff, Freebuff CLI, BYOK, openai-compatible, {appName} Freebuff, coding"
+      },
+      "BADGE": "Freebuff",
+      "TITLE": "Connect Freebuff to Wanmo",
+      "SUBTITLE": "Register {appName} in Freebuff CLI via `/byok` with `WANMO_API_KEY` from your shell.",
+      "OVERVIEW_DESC": "Pass `WANMO_API_KEY` as an env variable name instead of a literal key using Freebuff's `/byok` commands (one per line) and a `/v1` Chat Completions base URL. Check model pricing before sending a chat prompt.",
+      "STEP_1_TITLE": "Close Freebuff and enter your key",
+      "STEP_1_DESC": "Close Freebuff first. Run the hidden prompt for your system in a fresh shell and paste your dedicated {appName} key so it stays out of chat, files, and shell history.\nKeep this shell open so Freebuff can inherit `WANMO_API_KEY`.",
+      "STEP_2_TITLE": "Launch Freebuff and add the provider",
+      "STEP_2_DESC": "Launch `freebuff` from that same shell and sign in if prompted (`Press ENTER to login`).\nRun the `/byok add` command below on its own line. Replace `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gpt-6.3-astra` is a paid example for coding). Keep the literal `WANMO_API_KEY` env variable name (never paste your key) and keep `/v1` at the end. `/byok add` checks the model listing automatically.",
+      "STEP_3_TITLE": "Validate listing and select wanmo",
+      "STEP_3_DESC": "Enter one slash command per line—do not paste two commands together. `/byok add` already checks the listing; run `/byok validate wanmo` alone only to re-check it (validation does not prove a chat reply).\nThen run the command below to select `wanmo`, which starts a new chat.",
+      "STEP_4_TITLE": "Verify OK and Usage Logs",
+      "STEP_4_DESC": "Check model pricing first. In the new chat from a trusted empty folder, send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs.",
+      "TS_1_DESC": "Validation or chat failed? Confirm Freebuff launched from the same shell holding `WANMO_API_KEY`, the command uses the env variable name instead of a literal key, the type is `openai-compatible`, the base URL ends in `/v1` once, and the model ID supports Chat Completions. Both `/byok add` and `/byok validate wanmo` check listing only, not a chat reply.",
+      "TS_2_DESC": "To switch back, run `/byok remove wanmo`, close the shell holding `WANMO_API_KEY`, and revoke the dedicated {appName} key if unused."
+    },
     "CHERRY_STUDIO": {
       "META": {
         "TITLE": "Cherry Studio: configuração com API compatível com OpenAI grátis | {appName}",

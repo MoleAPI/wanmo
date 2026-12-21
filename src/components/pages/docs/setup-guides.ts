@@ -1138,6 +1138,166 @@ print(response.choices[0].message.content)`,
     },
   },
   {
+    slug: "rikkahub",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "rikkahub" },
+    },
+    i18nPrefix: "DOCS.RIKKAHUB",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.RIKKAHUB.TITLE",
+    subtitleKey: "DOCS.RIKKAHUB.SUBTITLE",
+    badgeKey: "DOCS.RIKKAHUB.BADGE",
+    iconKey: "rikkahub",
+    color: guideColor("indigo"),
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    quickConfig: [
+      { label: "API Base Url", value: `${env.apiUrl}/v1` },
+      { label: "API Path", value: "/chat/completions" },
+    ],
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_1_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_2_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_3_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.RIKKAHUB.STEP_4_TITLE",
+        bodyKey: "DOCS.RIKKAHUB.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.RIKKAHUB.TS_1_DESC", "DOCS.RIKKAHUB.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "RikkaHub repository (snapshot 3e70c01)",
+          url: "https://github.com/rikkahub/rikkahub/tree/3e70c0115e761e3a3b8dce763169e7f3c6ae1a46",
+        },
+      ],
+    },
+  },
+  {
+    slug: "kelivo",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "kelivo" },
+    },
+    i18nPrefix: "DOCS.KELIVO",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.KELIVO.TITLE",
+    subtitleKey: "DOCS.KELIVO.SUBTITLE",
+    badgeKey: "DOCS.KELIVO.BADGE",
+    iconKey: "kelivo",
+    color: guideColor("teal"),
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    quickConfig: [
+      { label: "API Base URL", value: `${env.apiUrl}/v1` },
+      { label: "API Path", value: "/chat/completions" },
+    ],
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.KELIVO.STEP_1_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.KELIVO.STEP_2_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.KELIVO.STEP_3_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.KELIVO.STEP_4_TITLE",
+        bodyKey: "DOCS.KELIVO.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.KELIVO.TS_1_DESC", "DOCS.KELIVO.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Kelivo repository (snapshot 561fcd0)",
+          url: "https://github.com/Chevey339/kelivo/tree/561fcd0f13367fb0a9dd82b4465106a18c0bf495",
+        },
+      ],
+    },
+  },
+  {
+    slug: "tavo",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "tavo" },
+    },
+    i18nPrefix: "DOCS.TAVO",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.TAVO.TITLE",
+    subtitleKey: "DOCS.TAVO.SUBTITLE",
+    badgeKey: "DOCS.TAVO.BADGE",
+    iconKey: "tavo",
+    color: guideColor("pink"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.TAVO.STEP_1_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.TAVO.STEP_2_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.TAVO.STEP_3_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.TAVO.STEP_4_TITLE",
+        bodyKey: "DOCS.TAVO.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.TAVO.TS_1_DESC", "DOCS.TAVO.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Tavo OpenAI-protocol guide",
+          url: "https://docs.tavoai.dev/en/guides/api-setting/get-key/openai-protocol/",
+        },
+      ],
+    },
+  },
+  {
     slug: "sillytavern",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -1716,6 +1876,78 @@ __FREE_MODEL_KEYS__
         {
           label: "Qoder custom models",
           url: "https://docs.qoder.com/qoder/custom-models",
+        },
+      ],
+    },
+  },
+  {
+    slug: "freebuff",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "freebuff" },
+    },
+    i18nPrefix: "DOCS.FREEBUFF",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.FREEBUFF.TITLE",
+    subtitleKey: "DOCS.FREEBUFF.SUBTITLE",
+    badgeKey: "DOCS.FREEBUFF.BADGE",
+    iconKey: "freebuff",
+    color: guideColor("emerald"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_1_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_1_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_2_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `/byok add wanmo openai-compatible YOUR_MODEL_ID WANMO_API_KEY ${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_3_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_3_DESC",
+        code: {
+          lang: "text",
+          value: "/byok select wanmo",
+        },
+      },
+      {
+        titleKey: "DOCS.FREEBUFF.STEP_4_TITLE",
+        bodyKey: "DOCS.FREEBUFF.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.FREEBUFF.TS_1_DESC", "DOCS.FREEBUFF.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "0.2.39",
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Freebuff BYOK command (source 9e898ae)",
+          url: "https://github.com/CodebuffAI/freebuff/blob/9e898ae115578fc92fd90535ed23948092a245b7/cli/src/commands/byok.ts",
         },
       ],
     },
