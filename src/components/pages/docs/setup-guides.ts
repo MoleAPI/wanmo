@@ -3910,6 +3910,156 @@ model = "YOUR_MODEL_ID"`,
       ],
     },
   },
+  {
+    slug: "openpencil",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "openpencil" },
+    },
+    i18nPrefix: "DOCS.OPENPENCIL",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.OPENPENCIL.TITLE",
+    subtitleKey: "DOCS.OPENPENCIL.SUBTITLE",
+    badgeKey: "DOCS.OPENPENCIL.BADGE",
+    iconKey: "openpencil",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_1_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_2_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_3_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENPENCIL.STEP_4_TITLE",
+        bodyKey: "DOCS.OPENPENCIL.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.OPENPENCIL.TS_1_DESC", "DOCS.OPENPENCIL.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "OpenPencil models and providers docs",
+          url: "https://openpencil.dev/user-guide/models-and-providers",
+        },
+      ],
+    },
+  },
+  {
+    slug: "hammerai",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "hammerai" },
+    },
+    i18nPrefix: "DOCS.HAMMERAI",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.HAMMERAI.TITLE",
+    subtitleKey: "DOCS.HAMMERAI.SUBTITLE",
+    badgeKey: "DOCS.HAMMERAI.BADGE",
+    iconKey: "hammerai",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_1_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_2_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_3_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.HAMMERAI.STEP_4_TITLE",
+        bodyKey: "DOCS.HAMMERAI.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.HAMMERAI.TS_1_DESC", "DOCS.HAMMERAI.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "HammerAI Proxy docs",
+          url: "https://www.hammerai.com/docs/models-proxy",
+        },
+      ],
+    },
+  },
+  {
+    slug: "aiderdesk",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "aiderdesk" },
+    },
+    i18nPrefix: "DOCS.AIDERDESK",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.AIDERDESK.TITLE",
+    subtitleKey: "DOCS.AIDERDESK.SUBTITLE",
+    badgeKey: "DOCS.AIDERDESK.BADGE",
+    iconKey: "aiderdesk",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_1_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_2_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_3_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.AIDERDESK.STEP_4_TITLE",
+        bodyKey: "DOCS.AIDERDESK.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.AIDERDESK.TS_1_DESC", "DOCS.AIDERDESK.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "AiderDesk providers docs",
+          url: "https://github.com/magiksoft/aider-desk/blob/364fc2243fc58990aef3b96c1bba98a8e0244094/docs-site/docs/configuration/providers.md",
+        },
+      ],
+    },
+  },
 ];
 
 export const CATEGORY_ORDER: SetupCategory[] = [
