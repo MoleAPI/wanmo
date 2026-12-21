@@ -2698,7 +2698,10 @@ hermes --tui`,
     subtitleKey: "DOCS.PI.SUBTITLE",
     badgeKey: "DOCS.PI.BADGE",
     iconKey: "pi",
-    color: guideColor("amber"),
+    color: {
+      ...guideColor("amber"),
+      accent: "text-amber-800 dark:text-amber-300",
+    },
     baseUrl: `${env.apiUrl}/v1`,
     compatibility: {
       chatCompletions: true,

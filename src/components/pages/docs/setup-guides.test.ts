@@ -696,7 +696,16 @@ test("directory matches spaced, hyphenated and compact client names", () => {
 describe("illustrated English walkthroughs", () => {
   const en = load("en");
   const text = (k: string) => String(lookup(en, k));
-  for (const slug of ["claude-code", "codex", "open-webui", "cc-switch"]) {
+  for (const slug of [
+    "claude-code",
+    "codex",
+    "open-webui",
+    "cc-switch",
+    "openclaw",
+    "aider",
+    "gemini-cli",
+    "pi",
+  ]) {
     test(
       slug + " keeps usable steps, local screenshots and a safe exit",
       () => {
@@ -727,10 +736,34 @@ describe("illustrated English walkthroughs", () => {
       },
     );
   }
-  test("both terminal clients prompt for the key on each OS", () => {
+  test("new profiles use literal key references and preserve the selected API", () => {
+    const config = (slug: string) =>
+      JSON.parse(
+        guideContent(guide(slug), "en", text).steps.find(
+          (s) => s.code?.lang === "json",
+        )!.code!.value,
+      );
+    const claw = config("openclaw");
+    expect(claw.models.providers.wanmo.apiKey).toBe("${WANMO_API_KEY}");
+    expect(claw.models.providers.wanmo.api).toBe("openai-completions");
+    expect(claw.agents.defaults.model.primary).toBe(
+      "wanmo/" + claw.models.providers.wanmo.models[0].id,
+    );
+    const pi = config("pi").providers.wanmo;
+    expect(pi.apiKey).toBe("$WANMO_API_KEY");
+    expect(pi.api).toBe("openai-responses");
+    expect(config("gemini-cli").security.auth.selectedType).toBe(
+      "gemini-api-key",
+    );
+  });
+  test("terminal clients prompt for the key on each OS", () => {
     for (const [slug, key] of [
       ["claude-code", "ANTHROPIC_API_KEY"],
       ["codex", "WANMO_API_KEY"],
+      ["pi", "WANMO_API_KEY"],
+      ["openclaw", "WANMO_API_KEY"],
+      ["gemini-cli", "GEMINI_API_KEY"],
+      ["aider", "OPENAI_API_KEY"],
     ]) {
       const content = guideContent(guide(slug), "en", text);
       const prompt = content.steps.find((step) =>
