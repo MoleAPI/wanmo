@@ -820,6 +820,14 @@ const Composer: FC = () => {
   const booting = newChat && (loading || (!!early && !text));
   const userId = auth.data?.id ?? 0;
   useEffect(() => {
+    if (!newChat || !verifyKey) return;
+    const form = document.querySelector("#chat-start form[data-terms]");
+    document.dispatchEvent(new Event("chat-verify"));
+    return () => {
+      form?.dispatchEvent(new Event("chat-dispose"));
+    };
+  }, [newChat, verifyKey]);
+  useEffect(() => {
     if (loading || !newChat || auth.isPending || catalog.isPending || !text)
       return;
     const resume = () => {
@@ -917,10 +925,16 @@ const Composer: FC = () => {
                   <div className="hidden gap-3 group-data-[step=verify]/start:grid">
                     <div
                       data-sitekey={verifyKey}
-                      className="min-h-[65px]"
+                      className="h-0 group-data-[interactive]/start:h-auto"
                       suppressHydrationWarning
                       dangerouslySetInnerHTML={{ __html: "" }}
                     />
+                    <p
+                      role="alert"
+                      className="text-destructive hidden text-sm group-data-[expired]/start:block"
+                    >
+                      {t("AUTH.VERIFICATION.FAILED")}
+                    </p>
                     {notice === "register" && (
                       <p className="text-muted-foreground text-sm">
                         {t("CHAT.NEW_EMAIL_ACCOUNT")}
@@ -940,6 +954,13 @@ const Composer: FC = () => {
                       >
                         {t("CHAT.CODE_PENDING")}
                       </span>
+                    </button>
+                    <button
+                      type="button"
+                      data-retry
+                      className="hidden text-sm underline group-data-[interactive]/start:hidden group-data-[slow]/start:block"
+                    >
+                      {t("MAIN.ACTIONS.TRY_AGAIN")}
                     </button>
                     <TermsNotice variant={notice} />
                     <button
@@ -989,7 +1010,10 @@ const Composer: FC = () => {
       )}
       <ComposerPrimitive.Root
         data-early-chat={booting ? userId : undefined}
-        data-early-model={booting ? (model ?? undefined) : undefined}
+        data-guest-chat={newChat && verifyKey && !booting ? "" : undefined}
+        data-early-model={
+          booting || (newChat && verifyKey) ? (model ?? undefined) : undefined
+        }
         data-tour="chat-composer"
         className="aui-composer-root relative flex w-full flex-col"
         onSubmit={blockGuest}

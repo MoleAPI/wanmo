@@ -11,10 +11,12 @@ import { useEffect, useState, type Ref } from "react";
 export function AuthTurnstile({
   ref,
   siteKey,
+  background,
   onToken,
 }: {
   ref: Ref<TurnstileInstance>;
   siteKey: string;
+  background?: boolean;
   onToken: (token?: string) => void;
 }) {
   const t = useTranslations();
@@ -47,6 +49,7 @@ export function AuthTurnstile({
         key={attempt}
         ref={ref}
         siteKey={siteKey}
+        options={background ? { appearance: "interaction-only" } : undefined}
         scriptOptions={{ onError: fail }}
         onBeforeInteractive={() => setState("interactive")}
         onAfterInteractive={() =>

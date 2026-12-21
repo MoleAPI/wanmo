@@ -194,14 +194,28 @@ test("description precedence, distilled surfaces and real-data disclosure", () =
     assert(!siblingTags({...model, is_tiered: true}, [model, peers[0]], model.model_name).includes("CHEAPEST"));
     assert(siblingTags(current, [current, peers[0]], current.model_name).includes("LARGEST_CONTEXT"));
     assert(!siblingTags(current, [current, peers[6]], current.model_name).includes("LARGEST_CONTEXT"));
-    const {OfficialReference} = await import(base + "seo/official-reference");
-    const publicPrice = {tier: "default", ratio: 1, unit: "usd_per_million_tokens", rates: {input: 3, output: 6}, comparison: {kind: "provider_official", rates: {input: 5, output: 10}, source_url: env.siteOrigin, source_checked_at: "2026-01-02"}};
-    doc = render(await OfficialReference({model: {...model, public_price: publicPrice}}));
-    assert.equal(doc.querySelector("a").getAttribute("title"), t("MODEL_SEO.OFFICIAL_CHECKED", {date: "2026-01-02"}));
-    assert(!doc.documentElement.textContent.includes("2026-01-02"));
-    assert(doc.documentElement.textContent.includes("$5.00 / $10.00"));
+    const publicPrice = {tier: "default", ratio: 0.378, unit: "usd_per_million_tokens", rates: {input: 3, output: 6}, comparison: {kind: "provider_official", rates: {input: 5, output: 10}, source_url: env.siteOrigin, source_checked_at: "2026-01-02"}};
+    const {ModelListCard} = await import(base + "../browse/model-list-card");
+    const {ModelNameCell} = await import(base + "../browse/model-columns");
+    const discounted = {...model, public_price: publicPrice};
+    doc = render(React.createElement(ModelListCard, {model: discounted, badgeSlot: true}));
+    assert.deepEqual([...doc.querySelectorAll("s")].map(n => n.textContent), ["$5.00/M", "$10.00/M"]);
+    assert(!doc.querySelector("a[target=_blank]"));
+    assert(doc.documentElement.textContent.includes("$3.00/M"));
+    assert(!doc.documentElement.textContent.includes("0.378"));
+    doc = render(React.createElement(ModelNameCell, {model: discounted, flatNoParamsLabel: ""}));
+    assert(!doc.documentElement.textContent.includes("0.378"));
+    const priceSummary = async comparison => {
+      const priced = {...model, public_price: {...publicPrice, comparison}};
+      const nodes = walk(await ModelDetail({model: priced, models: [priced], groupRatioMap: {lane: 0.378}, offline: false, vendorHref: "/models"}));
+      return render(nodes.find(n => n.type === GroupPricingSection));
+    };
+    doc = await priceSummary(publicPrice.comparison);
+    assert.deepEqual([...doc.querySelectorAll("s")].map(n => n.textContent), ["$5.00", "$10.00"]);
+    assert.equal(doc.querySelector("a"), null);
+    assert(!doc.documentElement.textContent.includes("0.378"));
     for (const comparison of [{...publicPrice.comparison, kind: "estimate"}, {...publicPrice.comparison, source_url: ""}, {...publicPrice.comparison, source_checked_at: ""}]) {
-      assert.equal(await OfficialReference({model: {...model, public_price: {...publicPrice, comparison}}}), null);
+      assert.equal((await priceSummary(comparison)).querySelector("s"), null);
     }
     const {HowToCallSection} = await import(base + "seo/how-to-call-section");
     const how = walk(await HowToCallSection({model, apiUrl: env.apiUrl, placeholder: "SYNTHETIC_KEY", supportedParameters: React.createElement("p", null, "Specific parameter")}));

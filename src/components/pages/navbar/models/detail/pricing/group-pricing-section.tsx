@@ -47,7 +47,6 @@ export function GroupPricingSection(props: {
 
   defaultOpen?: boolean;
   summary?: ReactNode;
-  reference?: ReactNode;
 }) {
   const t = useTranslations();
   const [open, setOpen] = useState(props.defaultOpen ?? false);
@@ -59,7 +58,9 @@ export function GroupPricingSection(props: {
     () => buildGroupEntries(model.enable_groups, props.groupRatioMap),
     [model.enable_groups, props.groupRatioMap],
   );
-  const visibleEntries = showAll ? entries : entries.slice(0, MAX_INITIAL_LANES);
+  const visibleEntries = showAll
+    ? entries
+    : entries.slice(0, MAX_INITIAL_LANES);
   const hiddenCount = entries.length - visibleEntries.length;
   // Passing null while collapsed leaves the query disabled, so opening the
   // section is what pays for it. On the detail page the same key is already in
@@ -101,37 +102,34 @@ export function GroupPricingSection(props: {
       )}
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-4 py-3">
         {props.summary}
-        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-          {props.reference}
-          {hasGroups && (
-            <button
-              type="button"
-              aria-controls={panelId}
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-              className="hover:bg-muted/30 focus-visible:ring-ring inline-flex shrink-0 items-center gap-2 rounded-sm py-1 transition-colors focus-visible:ring-2"
-            >
-              <Icon name="layers" className="text-foreground h-3.5 w-3.5" />
-              <span className="text-muted-foreground text-sm">
-                {hasGrid
-                  ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
-                  : t("MODELS.DETAIL.GROUP_PRICING")}
+        {hasGroups && (
+          <button
+            type="button"
+            aria-controls={panelId}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="hover:bg-muted/30 focus-visible:ring-ring inline-flex shrink-0 items-center gap-2 rounded-sm py-1 transition-colors focus-visible:ring-2"
+          >
+            <Icon name="layers" className="text-foreground h-3.5 w-3.5" />
+            <span className="text-muted-foreground text-sm">
+              {hasGrid
+                ? t("MODELS.DETAIL.GRID_PRICING_GROUP")
+                : t("MODELS.DETAIL.GROUP_PRICING")}
+            </span>
+            {entries.length > 1 && (
+              <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-xs tabular-nums">
+                {entries.length}
               </span>
-              {entries.length > 1 && (
-                <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-xs tabular-nums">
-                  {entries.length}
-                </span>
+            )}
+            <Icon
+              name="chevron-down"
+              className={cn(
+                "text-muted-foreground h-3.5 w-3.5 transition-transform",
+                open && "rotate-180",
               )}
-              <Icon
-                name="chevron-down"
-                className={cn(
-                  "text-muted-foreground h-3.5 w-3.5 transition-transform",
-                  open && "rotate-180",
-                )}
-              />
-            </button>
-          )}
-        </div>
+            />
+          </button>
+        )}
       </div>
       <div id={panelId} hidden={!open || !hasGroups}>
         {open && hasGroups && (
@@ -189,8 +187,7 @@ export function GroupPricingSection(props: {
                 onClick={() => setShowAll(true)}
                 className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono text-xs underline underline-offset-2"
               >
-                <Icon name="chevron-down" className="size-3" />
-                +{hiddenCount}
+                <Icon name="chevron-down" className="size-3" />+{hiddenCount}
               </button>
             )}
           </div>

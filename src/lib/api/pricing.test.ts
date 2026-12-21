@@ -11,7 +11,6 @@ import {
   pickUsableGroup,
   resolveModelPricing,
   showFreeSurfaces,
-  startingRatioValue,
   type ModelWithPublicPricing,
 } from "./pricing";
 import type { PricingCatalogModel } from "@/openapi";
@@ -472,17 +471,6 @@ describe("parsePricingData & pickUsableGroup", () => {
     });
     expect(parsePricingData(null)).toEqual({});
     expect(parsePricingData({ usable_group: [] })).toEqual({});
-  });
-});
-
-describe("startingRatioValue (v6 per_model_lane lowest-rate cue)", () => {
-  it("shows starting ratio for multi-lane or discounted models only", () => {
-    expect(startingRatioValue(0.35, 3, false)).toBe("0.35");
-    expect(startingRatioValue(0.35, 1, false)).toBe("0.35");
-    expect(startingRatioValue(1, 2, false)).toBe("1.00");
-    expect(startingRatioValue(1, 1, false)).toBeNull();
-    expect(startingRatioValue(0.35, 3, true)).toBeNull();
-    expect(startingRatioValue(null, 3, false)).toBeNull();
   });
 });
 

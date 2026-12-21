@@ -424,7 +424,6 @@
       "INPUT": "輸入",
       "OUTPUT": "輸出",
       "FROM": "起",
-      "FROM_RATIO": "{ratio}x 起",
       "PER_MILLION": "／每百萬 tokens",
       "VARIES_TOOLTIP": "顯示的價格為目前最低費率。實際費用依處理你請求的供應商而定。",
       "CUSTOM": "自訂計費",
@@ -1900,9 +1899,6 @@
       "ZERO_TRAIN_SHORT": "Zero-Train"
     },
     "COMPARE": {
-      "OFFICIAL_LIST": "Official List",
-      "OFFICIAL_TOOLTIP": "經核驗的廠商公開定價（核驗日期：{date}）。",
-      "VS_OFFICIAL": "vs 官方原價",
       "CACHE_SHORT": "Cache {price}"
     },
     "TITLE_PAYG": "按實際用量付費。",
@@ -7905,7 +7901,6 @@
     "PRICING_H2": "{name} API 價格",
     "COL_INPUT": "輸入 / 百萬",
     "COL_OUTPUT": "輸出 / 百萬",
-    "OFFICIAL_CHECKED": "核驗於 {date}",
     "USE_CASES_H2": "{name} API 適用情境",
     "USE_CASES_NOTE": "以下為依該模型已標註能力提供的說明性範例範本，可在 {appName} Chat 中實測。",
     "PROMPT_LABEL": "範例提示詞",
