@@ -463,14 +463,14 @@ describe("checkout and signup analytics", () => {
       "paywall_view",
     ]);
   });
-  test("a late tracker identifies a numeric user once", () => {
-    const ids: string[] = [];
+  test("a late tracker adds user_id once without changing the distinct id", () => {
+    const properties: { user_id: number }[] = [];
     Object.assign(globalThis, { window: { wanmoBeforeSend: beforeSend } });
     identify(42);
     trackEvent("signup_start", { method: "password" });
     const calls = installTracker();
-    window.umami!.identify = async (id) => {
-      ids.push(id);
+    window.umami!.identify = async (data) => {
+      properties.push(data);
     };
     trackerReady();
     identify(42);
@@ -478,7 +478,7 @@ describe("checkout and signup analytics", () => {
     identify(NaN);
     identify(2.5);
     identify(43);
-    expect(ids).toEqual(["42", "43"]);
+    expect(properties).toStrictEqual([{ user_id: 42 }, { user_id: 43 }]);
     expect(calls).toEqual([["signup_start", { method: "password" }]]);
     identify();
   });
