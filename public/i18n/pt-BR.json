@@ -424,7 +424,6 @@
       "INPUT": "ENT",
       "OUTPUT": "SAÍ",
       "FROM": "a partir de",
-      "FROM_RATIO": "desde {ratio}x",
       "PER_MILLION": " · 1M tokens",
       "VARIES_TOOLTIP": "Os preços mostrados refletem a menor taxa disponível. O custo real depende de qual provedor atender sua solicitação.",
       "CUSTOM": "Cobrança customizada",
@@ -1900,9 +1899,6 @@
       "ZERO_TRAIN_SHORT": "Zero-Train"
     },
     "COMPARE": {
-      "OFFICIAL_LIST": "Official List",
-      "OFFICIAL_TOOLTIP": "Verified public provider list price (checked {date}).",
-      "VS_OFFICIAL": "vs. oficial",
       "CACHE_SHORT": "Cache {price}"
     },
     "TITLE_PAYG": "Pay for what you run.",
@@ -7905,7 +7901,6 @@
     "PRICING_H2": "{name} API Pricing",
     "COL_INPUT": "Input / 1M",
     "COL_OUTPUT": "Output / 1M",
-    "OFFICIAL_CHECKED": "checked {date}",
     "USE_CASES_H2": "{name} API Use Cases",
     "USE_CASES_NOTE": "Illustrative example templates based on this model's listed capabilities. Test them live in {appName} Chat.",
     "PROMPT_LABEL": "Example prompt",

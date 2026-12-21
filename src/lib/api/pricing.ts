@@ -3,7 +3,6 @@ import type {
   GroupClientRestrictions,
 } from "@/lib/validation/data-policy";
 import type { PricingCatalogDetail, PricingCatalogModel } from "@/openapi";
-import { formatRatio } from "@/lib/api/discount-rate";
 import { escapeRegex, vendorSlug } from "@/lib/utils/base";
 import { discountPercent } from "@/lib/utils/format/number";
 
@@ -300,17 +299,6 @@ export function getDefaultPublicOffer(
  * the catalog asks the reader to make.
  */
 const resolvedPricingCache = new WeakMap<object, ResolvedModelPricing>();
-
-export function startingRatioValue(
-  ratio: number | null | undefined,
-  laneCount: number,
-  isFree: boolean,
-): string | null {
-  if (isFree || ratio == null || !Number.isFinite(ratio) || ratio <= 0)
-    return null;
-  if (laneCount <= 1 && ratio >= 1) return null;
-  return formatRatio(ratio);
-}
 
 export function resolveModelPricing(
   model: ModelWithPublicPricing<

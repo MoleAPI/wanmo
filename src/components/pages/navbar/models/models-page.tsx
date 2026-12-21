@@ -165,7 +165,6 @@ export function ModelsPage() {
         offLabel: (pct) => t("MODELS.TABLE.OFF", { pct }),
         freeLabel: t("MODELS.TABLE.FREE"),
         flatNoParamsLabel: t("MODELS.TABLE.FLAT_NO_PARAMS"),
-        fromRatioLabel: (ratio) => t("MODELS.PRICE.FROM_RATIO", { ratio }),
         badgeSlot: m.discountedCount > 0,
       }),
     [m.rankMap, m.discountedCount, t],

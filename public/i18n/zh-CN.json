@@ -424,7 +424,6 @@
       "INPUT": "输入",
       "OUTPUT": "输出",
       "FROM": "起",
-      "FROM_RATIO": "{ratio}x 起",
       "PER_MILLION": " · 百万 Token",
       "VARIES_TOOLTIP": "此处显示的价格反映最低可用费率。实际费用取决于处理你请求的提供方。",
       "CUSTOM": "自定义计费",
@@ -1900,9 +1899,6 @@
       "ZERO_TRAIN_SHORT": "零训练"
     },
     "COMPARE": {
-      "OFFICIAL_LIST": "官方指导价",
-      "OFFICIAL_TOOLTIP": "经核验的厂商公开指导价（核验日期：{date}）。",
-      "VS_OFFICIAL": "vs 官方原价",
       "CACHE_SHORT": "缓存 {price}"
     },
     "TITLE_PAYG": "按实际用量付费。",
@@ -7905,7 +7901,6 @@
     "PRICING_H2": "{name} API 价格",
     "COL_INPUT": "输入 / 百万",
     "COL_OUTPUT": "输出 / 百万",
-    "OFFICIAL_CHECKED": "核验于 {date}",
     "USE_CASES_H2": "{name} API 适用场景",
     "USE_CASES_NOTE": "以下为根据该模型已标注能力给出的说明性示例模板，可在 {appName} Chat 中实测。",
     "PROMPT_LABEL": "示例提示词",

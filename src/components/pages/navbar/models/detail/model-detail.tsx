@@ -12,7 +12,6 @@ import {
   findSimilarModels,
   modelDisplayName,
   resolveModelPricing,
-  startingRatioValue,
   vendorDisplayName,
 } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
@@ -67,7 +66,6 @@ import { WatchModelButton } from "./header/watch-model-button";
 import { CompareSiblingsSection } from "./seo/compare-siblings-section";
 import { HowToCallSection } from "./seo/how-to-call-section";
 import { modelSeoFaqItems, pickSiblingModels } from "./seo/model-seo";
-import { OfficialReference } from "./seo/official-reference";
 import { getModelDescription } from "@/data/model-descriptions";
 import { StudioEntryLink } from "../../studio/studio-entry-link";
 import { CTA as STUDIO_CTA } from "../../studio/studio-style";
@@ -109,11 +107,6 @@ export async function ModelDetail(props: ModelDetailProps) {
   // Strikethrough reads a verified official list price only, never original_*.
   const official = resolveModelPricing(m);
   const laneEntries = buildGroupEntries(m.enable_groups, props.groupRatioMap);
-  const startRatio = startingRatioValue(
-    laneEntries[0]?.ratio ?? official.ratio,
-    laneEntries.length || official.offerCount,
-    m.is_free,
-  );
   const siblings = pickSiblingModels(m, props.models);
   const similar = findSimilarModels(props.models, {
     model_name: m.model_name,
@@ -333,52 +326,39 @@ export async function ModelDetail(props: ModelDetailProps) {
         autoGroups={m.auto_chain}
         defaultOpen={laneEntries.length > 1}
         summary={
-          <>
-            {m.grid_pricing || m.is_tiered ? (
-              <p className="text-muted-foreground text-sm">
-                {t(
-                  m.grid_pricing
-                    ? "MODEL_PAGE.GRID_PRICING_TITLE"
-                    : "MODEL_PAGE.FAQ_COST_TIERED_A",
-                  { name },
-                )}
-              </p>
-            ) : (
-              <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-                {m.is_fixed_price ? (
-                  <PriceCell
-                    label={t("MODEL_PAGE.FIXED_PRICE")}
-                    value={m.is_free ? 0 : m.fixed_price}
-                    original={official.comparisonFixed}
-                    unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
-                  />
-                ) : (
-                  <div className="sm:[&>div+div]:border-border flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 sm:[&>div+div]:border-s sm:[&>div+div]:ps-5">
-                    <PriceCell
-                      label={t("MODELS.TABLE.INPUT")}
-                      value={m.is_free ? 0 : m.input_price}
-                      original={official.comparisonInput}
-                      unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-                    />
-                    <PriceCell
-                      label={t("MODELS.TABLE.OUTPUT")}
-                      value={m.is_free ? 0 : m.output_price}
-                      original={official.comparisonOutput}
-                      unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
-                    />
-                  </div>
-                )}
-                {startRatio && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded bg-(--mx-soft) px-2 py-0.5 font-mono text-xs text-(--mx-accent) tabular-nums">
-                    <Icon name="layers" className="size-3 shrink-0" />
-                    {t("MODELS.PRICE.FROM_RATIO", { ratio: startRatio })}
-                  </span>
-                )}
-              </div>
-            )}
-          </>
+          m.grid_pricing || m.is_tiered ? (
+            <p className="text-muted-foreground text-sm">
+              {t(
+                m.grid_pricing
+                  ? "MODEL_PAGE.GRID_PRICING_TITLE"
+                  : "MODEL_PAGE.FAQ_COST_TIERED_A",
+                { name },
+              )}
+            </p>
+          ) : m.is_fixed_price ? (
+            <PriceCell
+              label={t("MODEL_PAGE.FIXED_PRICE")}
+              value={m.is_free ? 0 : m.fixed_price}
+              original={official.comparisonFixed}
+              unit={t(FIXED_UNIT[fixedPriceUnitLabel(m)])}
+            />
+          ) : (
+            <div className="sm:[&>div+div]:border-border flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 sm:[&>div+div]:border-s sm:[&>div+div]:ps-5">
+              <PriceCell
+                label={t("MODELS.TABLE.INPUT")}
+                value={m.is_free ? 0 : m.input_price}
+                original={official.comparisonInput}
+                unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+              />
+              <PriceCell
+                label={t("MODELS.TABLE.OUTPUT")}
+                value={m.is_free ? 0 : m.output_price}
+                original={official.comparisonOutput}
+                unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
+              />
+            </div>
+          )
         }
-        reference={<OfficialReference model={m} />}
       />
 
       {!props.offline && studio && studioDefaults && (
@@ -502,6 +482,11 @@ function PriceCell(props: {
         <span className="text-foreground font-mono text-lg font-semibold tabular-nums">
           {formatPrice(props.value)}
         </span>
+        {pct > 0 && props.original !== null && (
+          <s className="text-muted-foreground font-mono text-sm tabular-nums">
+            {formatPrice(props.original)}
+          </s>
+        )}
         <span className="text-muted-foreground text-sm">{props.unit}</span>
       </span>
       {pct > 0 && props.original !== null && (

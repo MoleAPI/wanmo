@@ -4,7 +4,6 @@ import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
   resolveModelPricing,
-  startingRatioValue,
   type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
 import {
@@ -75,11 +74,6 @@ export function MultimodalModelCard(props: {
   const meta = MODALITY_META[modality];
   const resolved = resolveModelPricing(model);
   const price = cardPrice(model, resolved);
-  const startRatio = startingRatioValue(
-    resolved.ratio,
-    resolved.offerCount,
-    resolved.isFree,
-  );
   const tag = capabilityTags(model)[0];
 
   return (
@@ -136,12 +130,6 @@ export function MultimodalModelCard(props: {
             {price.kind === "fixed" && price.official !== null && (
               <span className="text-muted-foreground font-mono text-sm tabular-nums line-through">
                 {formatPrice(price.official)}
-              </span>
-            )}
-            {startRatio && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded bg-(--mx-soft) px-1.5 py-0.5 font-mono text-xs text-(--mx-accent) tabular-nums">
-                <Icon name="layers" className="size-3 shrink-0" />
-                {t("MODELS.PRICE.FROM_RATIO", { ratio: startRatio })}
               </span>
             )}
           </p>
