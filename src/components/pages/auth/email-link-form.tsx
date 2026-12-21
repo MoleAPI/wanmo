@@ -157,6 +157,17 @@ export function EmailLinkForm({
     const resumed = await onChatVerified?.(userId);
     finishLogin(locale, { reload: !!onChatVerified, emailFlow, resumed });
   }
+  const canQueue = !!(onChatVerified && required && status.turnstile_site_key);
+  function requestCode(address: string) {
+    if (busy || seconds || queued) return;
+    if (canQueue && !captcha) {
+      setError("");
+      setQueued({ address, until: Date.now() + 60000 });
+      return;
+    }
+    void submit(undefined, captcha, address);
+  }
+
   async function submit(
     proof?: { link_secret: string } | { code: string },
     verification = captcha,
@@ -314,26 +325,16 @@ export function EmailLinkForm({
         className="grid min-w-0 gap-4"
         onSubmit={(e) => {
           e.preventDefault();
-          if (queued) return;
           const fields = new FormData(e.currentTarget);
-          if (sent) return void submit({ code: String(fields.get("code")) });
+          if (sent) {
+            setQueued(undefined);
+            return void submit({ code: String(fields.get("code")) });
+          }
           // Autofill during hydration may not dispatch a change event.
           const address = String(fields.get("email") ?? "").trim();
           if (!address) return;
           setEmail(address);
-          if (
-            onChatVerified &&
-            required &&
-            !captcha &&
-            !busy &&
-            !seconds &&
-            status.turnstile_site_key
-          ) {
-            setError("");
-            setQueued({ address, until: Date.now() + 60000 });
-            return;
-          }
-          void submit(undefined, captcha, address);
+          requestCode(address);
         }}
       >
         {sent ? (
@@ -343,6 +344,7 @@ export function EmailLinkForm({
             </p>
             <Input
               ref={codeInput}
+              onInput={() => setQueued(undefined)}
               defaultValue={
                 email === initialEmail ? earlyEmail?.code : undefined
               }
@@ -387,7 +389,7 @@ export function EmailLinkForm({
           />
         )}
         {required &&
-          (!sent || !seconds) &&
+          (!sent || (!seconds && (!onChatVerified || queued))) &&
           (status.turnstile_site_key ? (
             <div className="flex justify-center">
               <AuthTurnstile
@@ -399,10 +401,12 @@ export function EmailLinkForm({
                   if (token && error === "code_not_sent") setError("");
                   if (!queued) return;
                   setQueued(undefined);
-                  if (!token) return;
+                  if (!token) {
+                    if (sent) setError("code_not_sent");
+                    return;
+                  }
                   if (
                     onChatVerified &&
-                    !sent &&
                     queued.address === email.trim() &&
                     queued.until > Date.now()
                   )
@@ -422,13 +426,20 @@ export function EmailLinkForm({
           <div className="flex flex-wrap justify-center gap-3 text-sm">
             <button
               type="button"
-              disabled={busy || !!seconds || (required && !captcha)}
+              disabled={
+                busy ||
+                !!seconds ||
+                !!queued ||
+                (required && !captcha && !canQueue)
+              }
               className="disabled:opacity-60"
-              onClick={() => void submit()}
+              onClick={() => requestCode(email.trim())}
             >
-              {seconds
-                ? t("CONSOLE.RESEND", { seconds })
-                : t("AUTH.VERIFICATION.RESEND")}
+              {queued
+                ? t("CHAT.CODE_PENDING")
+                : seconds
+                  ? t("CONSOLE.RESEND", { seconds })
+                  : t("AUTH.VERIFICATION.RESEND")}
             </button>
             <button
               type="button"
@@ -436,6 +447,7 @@ export function EmailLinkForm({
               className="underline"
               onClick={() => {
                 chatFlow.current = null;
+                setQueued(undefined);
                 setSent(false);
                 setSeconds(0);
                 setEmail("");
@@ -461,9 +473,7 @@ export function EmailLinkForm({
                 !!queued ||
                 seconds > 0 ||
                 (!onChatVerified && !email.trim()) ||
-                (required &&
-                  !captcha &&
-                  !(onChatVerified && status.turnstile_site_key))
+                (required && !captcha && !canQueue)
               }
               className="h-11"
             >
