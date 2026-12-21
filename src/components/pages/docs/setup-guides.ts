@@ -487,6 +487,87 @@ API Key: YOUR_API_KEY`),
     },
   },
   {
+    slug: "openwork",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "openwork" },
+    },
+    i18nPrefix: "DOCS.OPENWORK",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.OPENWORK.TITLE",
+    subtitleKey: "DOCS.OPENWORK.SUBTITLE",
+    badgeKey: "DOCS.OPENWORK.BADGE",
+    iconKey: "openwork",
+    color: guideColor("emerald"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    relatedGuides: ["opencode"],
+    steps: [
+      {
+        titleKey: "DOCS.OPENWORK.STEP_1_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENWORK.STEP_2_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_2_DESC",
+        code: {
+          lang: "jsonc",
+          value: `{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "wanmo": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Wanmo",
+      "options": {
+        "baseURL": "${env.apiUrl}/v1",
+        "apiKey": "{env:WANMO_API_KEY}"
+      },
+      "models": {
+        "YOUR_MODEL_ID": {
+          "name": "YOUR_MODEL_ID"
+        }
+      }
+    }
+  }
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.OPENWORK.STEP_3_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENWORK.STEP_4_TITLE",
+        bodyKey: "DOCS.OPENWORK.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.OPENWORK.TS_1_DESC", "DOCS.OPENWORK.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "OpenWork custom LLM setup",
+          url: "https://openworklabs.com/docs/start-here/connect-your-stack/add-a-custom-llm",
+        },
+        {
+          label: "OpenWork repository (different-ai/openwork)",
+          url: "https://github.com/different-ai/openwork",
+        },
+        {
+          label: "OpenCode providers (v1, opencode.json)",
+          url: "https://opencode.ai/v1/docs/providers/",
+        },
+      ],
+    },
+  },
+  {
     slug: "typingmind",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -1436,6 +1517,139 @@ __FREE_MODEL_KEYS__
         {
           label: "OpenCode providers (v1, opencode.json)",
           url: "https://opencode.ai/v1/docs/providers/",
+        },
+      ],
+    },
+  },
+  {
+    slug: "qoder",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "qoder" },
+    },
+    i18nPrefix: "DOCS.QODER",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.QODER.TITLE",
+    subtitleKey: "DOCS.QODER.SUBTITLE",
+    badgeKey: "DOCS.QODER.BADGE",
+    iconKey: "qoder",
+    color: guideColor("violet"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.QODER.STEP_1_TITLE",
+        bodyKey: "DOCS.QODER.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.QODER.STEP_2_TITLE",
+        bodyKey: "DOCS.QODER.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.QODER.STEP_3_TITLE",
+        bodyKey: "DOCS.QODER.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.QODER.STEP_4_TITLE",
+        bodyKey: "DOCS.QODER.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.QODER.TS_1_DESC", "DOCS.QODER.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Qoder custom models",
+          url: "https://docs.qoder.com/qoder/custom-models",
+        },
+      ],
+    },
+  },
+  {
+    slug: "t3-code",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "t3-code" },
+    },
+    i18nPrefix: "DOCS.T3_CODE",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.T3_CODE.TITLE",
+    subtitleKey: "DOCS.T3_CODE.SUBTITLE",
+    badgeKey: "DOCS.T3_CODE.BADGE",
+    iconKey: "t3-code",
+    color: guideColor("sky"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+      toolCalling: true,
+    },
+    recommendedModels: [],
+    relatedGuides: ["opencode"],
+    steps: [
+      {
+        titleKey: "DOCS.T3_CODE.STEP_1_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.T3_CODE.STEP_2_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_2_DESC",
+        code: {
+          lang: "jsonc",
+          value: openCodeConfig(true),
+        },
+      },
+      {
+        titleKey: "DOCS.T3_CODE.STEP_3_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_3_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.T3_CODE.STEP_4_TITLE",
+        bodyKey: "DOCS.T3_CODE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.T3_CODE.TS_1_DESC", "DOCS.T3_CODE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "T3 Code OpenCode provider",
+          url: "https://t3.codes/docs/providers-opencode",
+        },
+        {
+          label: "OpenCode configuration",
+          url: "https://opencode.ai/docs/config",
+        },
+        {
+          label: "OpenCode providers",
+          url: "https://opencode.ai/docs/providers",
         },
       ],
     },

@@ -58,6 +58,9 @@ const ICON_COMPONENTS: Partial<Record<IntegrationIconKey, LobeIcon>> = {
 // show the product name in text rather than borrow a parent company's or a
 // model's logo.
 const TEXT_MARKS: Partial<Record<IntegrationIconKey, string>> = {
+  qoder: "Q",
+  openwork: "OW",
+  "t3-code": "T3",
   "dsh-desktop": "DSH",
   amp: "Amp",
   goose: "Goose",

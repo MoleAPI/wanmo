@@ -699,6 +699,7 @@ test("directory matches spaced, hyphenated and compact client names", () => {
     ).toEqual(["opencode"]);
   }
   expect(matchesGuide("Open WebUI", "open-webui", "web ui")).toBe(true);
+  expect(matchesGuide("OpenWork", "openwork", "OpenWork AI")).toBe(true);
   expect(matchesGuide("Open WebUI", "open-webui", "zed")).toBe(false);
 });
 
@@ -714,6 +715,9 @@ describe("illustrated English walkthroughs", () => {
     "aider",
     "jan",
     "cherry-studio",
+    "qoder",
+    "openwork",
+    "t3-code",
     "anythingllm",
     "chatbox",
     "page-assist",
@@ -751,6 +755,22 @@ describe("illustrated English walkthroughs", () => {
       },
     );
   }
+  test("OpenWork and T3 use distinct provider schemas without selecting a paid model", () => {
+    const config = (slug: string) => {
+      const source = guide(slug);
+      const raw = source.steps[1].code!.value;
+      expect(raw).toContain(source.baseUrl);
+      expect(raw).toContain("WANMO_API_KEY");
+      return JSON.parse(raw);
+    };
+    const local = config("openwork").provider.wanmo;
+    expect(local.options.apiKey).toBe("{env:WANMO_API_KEY}");
+    const server = Object.values(config("t3-code").providers)[0] as {
+      models: Record<string, unknown>;
+    };
+    for (const provider of [local, server])
+      expect(Object.keys(provider.models)).toEqual(["YOUR_MODEL_ID"]);
+  });
   test("graphical clients copy only the address for their URL field", () => {
     for (const slug of [
       "chatbox",

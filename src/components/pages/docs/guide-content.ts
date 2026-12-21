@@ -922,6 +922,115 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
           ],
         },
       };
+    case "qoder":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Use a dedicated Wanmo key in Qoder desktop with Chat Completions and a `/v1` Base URL. Check pricing first; `Validate and add model` sends a test request that can incur charges.",
+        install: {
+          label: "Qoder custom models docs",
+          url: "https://docs.qoder.com/qoder/custom-models",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "qoder-1",
+              960,
+              360,
+              "Schematic diagram showing Wanmo as a Custom OpenAI Compatible provider in Qoder using the Chat Completions API and a base URL ending in /v1",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "qoder-2",
+              960,
+              360,
+              "Schematic diagram showing the gpt-6.3-astra paid coding example, context limit settings, and that validation may incur charges",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "openwork":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "OpenWork uses workspace-root `opencode.jsonc` with singular `provider` and a `/v1` base URL. Use a dedicated Wanmo key, check pricing first, and test in an empty trusted workspace without private documents. Organization policy may block custom providers.",
+        install: {
+          label: "OpenWork custom LLM docs",
+          url: "https://openworklabs.com/docs/start-here/connect-your-stack/add-a-custom-llm",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "openwork-1",
+              960,
+              360,
+              "Schematic diagram showing Wanmo merged under singular provider.wanmo in workspace-root opencode.jsonc with @ai-sdk/openai-compatible and a base URL ending in /v1",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            ...photo(
+              "openwork-2",
+              960,
+              360,
+              "Schematic diagram showing WANMO_API_KEY added in Settings > Environment, Reload OpenCode config in the command palette, and the claude-sonnet-5-5 paid document example",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "t3-code":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "T3 Code uses OpenCode `2.0.18+` (`@opencode/cli`) on your server host with plural `providers` and a `/v1` base URL. Do not run 1.x and 2.x side by side. Check pricing first.",
+        install: {
+          label: "T3 Code OpenCode docs",
+          url: "https://t3.codes/docs/providers-opencode",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "t3-code-1",
+              960,
+              360,
+              "Schematic diagram showing OpenCode 2.0.18+ without side-by-side 1.x, local versus external Server URL rules, and OPENCODE_SERVER_PASSWORD",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            osCode: promptForKey("WANMO_API_KEY"),
+            ...photo(
+              "t3-code-2",
+              960,
+              360,
+              "Schematic diagram showing Wanmo merged on the server host, the WANMO_API_KEY environment variable, and the gpt-6.3-astra paid coding example",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     default:
       return standard;
   }

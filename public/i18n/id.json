@@ -2640,6 +2640,69 @@
       "TS_1_DESC": "Generic OpenAI mengambil katalog begitu Base URL dan API Key diisi. Jika pengambilan gagal, kolomnya berubah menjadi kotak teks, jadi ketik id model secara manual.",
       "TS_2_DESC": "Embedding Preference adalah tab terpisah. Biarkan pada penyedia embedding yang berfungsi kecuali {appName} menyediakan embedding di paket Anda."
     },
+    "OPENWORK": {
+      "META": {
+        "TITLE": "OpenWork Setup via OpenCode | {appName}",
+        "DESCRIPTION": "Merge {appName} into workspace-root opencode.jsonc using singular provider.wanmo and @ai-sdk/openai-compatible, add WANMO_API_KEY in OpenWork settings, and verify in Usage Logs.",
+        "KEYWORDS": "OpenWork, OpenWork AI, different-ai/openwork, {appName} OpenWork, opencode.jsonc, custom LLM, document tasks"
+      },
+      "BADGE": "OpenWork",
+      "TITLE": "Connect OpenWork to Wanmo",
+      "SUBTITLE": "Add {appName} to workspace-root `opencode.jsonc` in OpenWork and verify one short reply.",
+      "OVERVIEW_DESC": "OpenWork reads custom models from workspace-root `opencode.jsonc` using OpenCode's singular `provider` schema and a `/v1` base URL. Use a dedicated {appName} key and test in an empty trusted workspace without private documents. Organization policy may block custom providers.",
+      "STEP_1_TITLE": "Open or create workspace-root opencode.jsonc",
+      "STEP_1_DESC": "Open the root folder of your local OpenWork workspace (the machine running the OpenCode engine). Back up `opencode.jsonc` if it exists, or create it.\nKeep this configuration scoped to your workspace. See the OpenCode guide (1.x section) for singular `provider` background.",
+      "STEP_2_TITLE": "Safely merge provider.wanmo",
+      "STEP_2_DESC": "Keep existing providers and settings. Merge only `provider.wanmo` and leave `'{env:WANMO_API_KEY}'` as written (never paste a raw key).\nBefore saving, replace every `YOUR_MODEL_ID` (including `name`) with an exact {appName} Chat Completions ID. `claude-sonnet-5-5` is a paid example for document tasks.",
+      "STEP_3_TITLE": "Add WANMO_API_KEY and reload config",
+      "STEP_3_DESC": "In OpenWork, open `Settings` > `Environment` > `Add variable`, add `WANMO_API_KEY` with your dedicated {appName} key, then save and apply.\nOpen the command palette and run `Reload OpenCode config` so OpenWork loads the file and variable.",
+      "STEP_4_TITLE": "Pick the model and verify Usage Logs",
+      "STEP_4_DESC": "In an empty trusted workspace (no private documents attached), select your `wanmo` model, check its price, and send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs. If the entry is missing, check which workspace config is active before retrying.",
+      "TS_1_DESC": "Model missing or blocked? Check that `opencode.jsonc` is valid JSONC at the workspace root on the engine host, uses singular `provider.wanmo` with `@ai-sdk/openai-compatible` and a `/v1` `baseURL`, and that you saved `WANMO_API_KEY` in `Settings` > `Environment` and ran `Reload OpenCode config`. Organization policy may also block custom providers.",
+      "TS_2_DESC": "To switch back, pick your previous model in chat, restore your backup or remove only `provider.wanmo` from `opencode.jsonc`, delete `WANMO_API_KEY` under `Settings` > `Environment`, reload the OpenCode config, and revoke the dedicated {appName} key if you no longer need it."
+    },
+    "QODER": {
+      "META": {
+        "TITLE": "Qoder Custom Model Setup | {appName}",
+        "DESCRIPTION": "Add {appName} as a custom OpenAI Compatible Chat Completions model in Qoder desktop. Review context limits, paid validation, and Usage Logs.",
+        "KEYWORDS": "Qoder, Qoder custom models, Qoder OpenAI compatible, {appName} Qoder, desktop coding IDE"
+      },
+      "BADGE": "Qoder",
+      "TITLE": "Connect Qoder to Wanmo",
+      "SUBTITLE": "Add {appName} as a custom OpenAI Compatible Chat Completions model in Qoder desktop.",
+      "OVERVIEW_DESC": "Use a dedicated {appName} key in Qoder desktop with Chat Completions and a `/v1` Base URL. Check model access and pricing first. Clicking `Validate and add model` sends a test request that can incur charges.",
+      "STEP_1_TITLE": "Open custom OpenAI Compatible settings",
+      "STEP_1_DESC": "Open Qoder `Settings` > `Models` > `Add model`.\nUnder `Provider`, choose `Custom` > `OpenAI Compatible`, then select `Chat Completions API`.",
+      "STEP_2_TITLE": "Enter the Base URL, key, and model ID",
+      "STEP_2_DESC": "Paste the `/v1` address below into `Base URL` without a trailing slash or `/chat/completions`. Paste your dedicated key only into `API key`.\nEnter an exact {appName} Chat Completions ID in `Model ID`. `gpt-6.3-astra` is a paid example for coding. Leave `Add Model ID` unused for this first test so only one model is validated.",
+      "STEP_3_TITLE": "Check context settings before validating",
+      "STEP_3_DESC": "Check the model's limits in {appName} Models. Under `Supported context windows` and `Default context window`, choose values your model supports, and set `Maximum output tokens` when available.\nEnable `Vision` or `Thinking` only if the model supports them. Validation may incur charges: clicking `Validate and add model` tests each entered Model ID against the endpoint before saving.",
+      "STEP_4_TITLE": "Verify a reply and Usage Logs",
+      "STEP_4_DESC": "In a trusted empty folder, select your saved {appName} model and send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs for both validation and your test message. If an entry is missing, confirm the active model before retrying.",
+      "TS_1_DESC": "Validation failed? Check the API key, exact Model ID, and that `Base URL` ends in `/v1` once. Lower or match the context and output token settings if {appName} rejects them.",
+      "TS_2_DESC": "To switch back, pick another model in Qoder, disable or remove the custom {appName} model entry, and revoke the dedicated key if you no longer need it."
+    },
+    "T3_CODE": {
+      "META": {
+        "TITLE": "T3 Code Setup with OpenCode 2 | {appName}",
+        "DESCRIPTION": "Enable OpenCode 2.0.18+ in T3 Code, merge {appName} safely into the server host config with an env variable, and verify a coding test in Usage Logs.",
+        "KEYWORDS": "T3 Code, T3 Code OpenCode, OpenCode 2, {appName} T3 Code, custom provider, coding agent"
+      },
+      "BADGE": "T3 Code",
+      "TITLE": "Connect T3 Code to Wanmo",
+      "SUBTITLE": "Enable OpenCode 2.0.18+ on the server host and merge {appName} into `opencode.jsonc`.",
+      "OVERVIEW_DESC": "T3 Code uses OpenCode `2.0.18+` (`@opencode/cli`) on the server host with plural `providers` and a `/v1` base URL. Do not run 1.x and 2.x side by side. Check model pricing before testing.",
+      "STEP_1_TITLE": "Check OpenCode 2.0.18+ on the server host",
+      "STEP_1_DESC": "On the machine running your OpenCode server, verify `opencode --version` reports `2.0.18` or newer (package `@opencode/cli`). OpenCode 1.x shows as `Limited support` in T3 Code.\nAvoid running OpenCode 1.x and 2.x side by side because OpenCode 2 converts the shared database on first run. See the OpenCode guide for install and config details.",
+      "STEP_2_TITLE": "Safely merge wanmo into opencode.jsonc",
+      "STEP_2_DESC": "Back up the `opencode.jsonc` your server host loads (for example, in the project root or your OpenCode config folder) before editing. Merge only `providers.wanmo`, keep `/v1` in `baseURL`, and leave `WANMO_API_KEY` in `env` instead of pasting a key.\nBefore saving, replace every `YOUR_MODEL_ID` with an exact {appName} Chat Completions ID (`gpt-6.3-astra` is a paid example for coding; this package does not use Responses-only IDs).",
+      "STEP_3_TITLE": "Set the key and enable OpenCode in T3 Code",
+      "STEP_3_DESC": "Set `WANMO_API_KEY` on the server host using the hidden prompt below. A shell variable only reaches child processes, so quit and launch T3 Code (or the OpenCode server) from that same shell.\nThen open T3 Code `Settings` > `Providers` and enable OpenCode. For a managed local server, leave `Server URL` empty (T3 Code uses the password field or `OPENCODE_SERVER_PASSWORD`). For an external server, enter its `Server URL` and password; T3 Code does not forward a local `OPENCODE_SERVER_PASSWORD`.",
+      "STEP_4_TITLE": "Verify one short coding check",
+      "STEP_4_DESC": "Open a trusted empty folder, check the model price first, select your `wanmo` model, and send `Reply with OK. Do not use tools.`\nLook for `OK`, then match the time, model ID, and charge in Usage Logs. If the entry is missing, check which server host and config are active before retrying.",
+      "TS_1_DESC": "Seeing `Limited support` or missing `wanmo` models? Confirm the server host runs OpenCode `2.0.18+` without side-by-side 1.x, `opencode.jsonc` is valid JSONC on that host with a Chat Completions model ID, any external `Server URL` and password match, and the server was restarted from the shell holding `WANMO_API_KEY`.",
+      "TS_2_DESC": "To switch back, pick another model or disable OpenCode in T3 Code `Settings` > `Providers`, restore your backup or remove only `providers.wanmo` on the server host, close the shell holding `WANMO_API_KEY`, and revoke the dedicated {appName} key if you no longer need it."
+    },
     "CHERRY_STUDIO": {
       "META": {
         "TITLE": "Cherry Studio: pengaturan dengan API kompatibel OpenAI gratis | {appName}",
