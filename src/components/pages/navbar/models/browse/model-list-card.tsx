@@ -58,7 +58,7 @@ export function ModelListCard(props: {
     );
 
   return (
-    <article className="border-border bg-card matrix-hover relative w-full rounded-lg border px-3 py-2 text-left transition-colors">
+    <article className="border-border bg-card matrix-hover @container relative w-full rounded-lg border px-3 py-2 text-left transition-colors">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span
@@ -177,7 +177,9 @@ export function ModelListCard(props: {
           </span>
         )}
         <span className="ml-auto inline-flex items-center gap-0.5">
-          {t("MODELS.VIEW_DETAILS")}
+          <span className="sr-only @2xs:not-sr-only">
+            {t("MODELS.VIEW_DETAILS")}
+          </span>
           <Icon name="chevron-right" className="size-3" />
         </span>
       </div>
