@@ -1193,6 +1193,56 @@ print(response.choices[0].message.content)`,
     },
   },
   {
+    slug: "chatwise",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "chatwise" },
+    },
+    i18nPrefix: "DOCS.CHATWISE",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.CHATWISE.TITLE",
+    subtitleKey: "DOCS.CHATWISE.SUBTITLE",
+    badgeKey: "DOCS.CHATWISE.BADGE",
+    iconKey: "chatwise",
+    color: guideColor("cyan"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.CHATWISE.STEP_1_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATWISE.STEP_2_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.CHATWISE.STEP_3_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.CHATWISE.STEP_4_TITLE",
+        bodyKey: "DOCS.CHATWISE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.CHATWISE.TS_1_DESC", "DOCS.CHATWISE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "ChatWise custom provider docs",
+          url: "https://docs.chatwise.app/custom-provider",
+        },
+      ],
+    },
+  },
+  {
     slug: "kelivo",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -2107,6 +2157,69 @@ __FREE_MODEL_KEYS__
         {
           label: "Factory Custom Models (BYOK)",
           url: "https://docs.factory.com/model-independence/byok",
+        },
+      ],
+    },
+  },
+  {
+    slug: "claude-mem",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "claude-mem" },
+    },
+    i18nPrefix: "DOCS.CLAUDE_MEM",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.CLAUDE_MEM.TITLE",
+    subtitleKey: "DOCS.CLAUDE_MEM.SUBTITLE",
+    badgeKey: "DOCS.CLAUDE_MEM.BADGE",
+    iconKey: "claude-mem",
+    color: guideColor("slate"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_1_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_1_DESC",
+        code: {
+          lang: "text",
+          value: "OPENAI_COMPAT_API_KEY=PASTE_DEDICATED_WANMO_KEY_HERE",
+        },
+      },
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_2_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_2_DESC",
+        code: {
+          lang: "json",
+          value: `{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "custom",
+  "CLAUDE_MEM_OPENAI_COMPAT_BASE_URL": "${env.apiUrl}/v1",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "YOUR_MODEL_ID"
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_3_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_3_DESC",
+        code: { lang: "bash", value: "npx claude-mem restart" },
+      },
+      {
+        titleKey: "DOCS.CLAUDE_MEM.STEP_4_TITLE",
+        bodyKey: "DOCS.CLAUDE_MEM.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.CLAUDE_MEM.TS_1_DESC", "DOCS.CLAUDE_MEM.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Claude-Mem OpenAI-compatible provider docs",
+          url: "https://github.com/thedotmack/claude-mem/blob/242bfc03da1b3948c5e982e059399e35b160fec4/docs/public/usage/openai-compatible-provider.mdx",
         },
       ],
     },
@@ -3517,6 +3630,80 @@ model = "YOUR_MODEL_ID"`,
         {
           label: "ZeroClaw running agents (v0.9.1)",
           url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/agents/operating.md",
+        },
+      ],
+    },
+  },
+  {
+    slug: "junie",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "junie" },
+    },
+    i18nPrefix: "DOCS.JUNIE",
+    kind: "cli",
+    category: "cli",
+    titleKey: "DOCS.JUNIE.TITLE",
+    subtitleKey: "DOCS.JUNIE.SUBTITLE",
+    badgeKey: "DOCS.JUNIE.BADGE",
+    iconKey: "junie",
+    color: guideColor("green"),
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.JUNIE.STEP_1_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_1_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY && export WANMO_API_KEY && echo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.JUNIE.STEP_2_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_2_DESC",
+        code: {
+          lang: "json",
+          value: `{
+  "id": "YOUR_MODEL_ID",
+  "apiType": "OpenAICompletion",
+  "apiKey": "\${WANMO_API_KEY}",
+  "baseUrl": "${env.apiUrl}/v1/chat/completions"
+}`,
+        },
+      },
+      {
+        titleKey: "DOCS.JUNIE.STEP_3_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_3_DESC",
+        code: { lang: "bash", value: "junie --model custom:wanmo" },
+      },
+      {
+        titleKey: "DOCS.JUNIE.STEP_4_TITLE",
+        bodyKey: "DOCS.JUNIE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.JUNIE.TS_1_DESC", "DOCS.JUNIE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-21",
+      sources: [
+        {
+          label: "Junie CLI custom LLM models",
+          url: "https://junie.jetbrains.com/docs/custom-llm-models.html",
         },
       ],
     },
