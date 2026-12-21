@@ -1,3 +1,7 @@
+import {
+  CHECKOUT_POLL_MS,
+  CHECKOUT_TIMEOUT_MS,
+} from "@/lib/api/payment-checkout";
 import { trackEvent, type AnalyticsEventProps } from "./analytics";
 import type { SubscriptionOrder } from "@/openapi";
 
@@ -70,7 +74,7 @@ export function watchSubscription(
         currency: "USD",
       });
   }
-  const deadline = setTimeout(() => finish("timeout"), 120000);
+  const deadline = setTimeout(() => finish("timeout"), CHECKOUT_TIMEOUT_MS);
   async function poll() {
     const rows = await orders().catch(() => null);
     if (stopped) return;
@@ -81,7 +85,7 @@ export function watchSubscription(
       return finish(row.status);
     if (row?.status === "cancelled" || row?.status === "canceled")
       return finish("cancelled");
-    timer = setTimeout(poll, 2000);
+    timer = setTimeout(poll, CHECKOUT_POLL_MS);
   }
   if (result === "cancel") finish("cancelled");
   else void poll();

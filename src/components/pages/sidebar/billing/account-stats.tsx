@@ -1,4 +1,8 @@
 "use client";
+import {
+  CHECKOUT_POLL_MS,
+  CHECKOUT_TIMEOUT_MS,
+} from "@/lib/api/payment-checkout";
 import { watchSubscription } from "@/lib/subscription-analytics";
 import { rpc } from "@/lib/rpc";
 import { handleElysia } from "@/lib/utils/base";
@@ -121,7 +125,10 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
     }
     let order =
       typeof checkout?.order === "string" ? checkout.order : undefined;
-    const deadline = setTimeout(() => finish(false, order), 120000);
+    const deadline = setTimeout(
+      () => finish(false, order),
+      CHECKOUT_TIMEOUT_MS,
+    );
     async function poll() {
       const history = await refetch();
       if (stopped) return;
@@ -145,7 +152,7 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
           return;
         }
       }
-      timer = setTimeout(poll, 2000);
+      timer = setTimeout(poll, CHECKOUT_POLL_MS);
     }
     void poll();
     return () => {

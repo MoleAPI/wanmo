@@ -491,9 +491,9 @@ describe("checkout and signup analytics", () => {
     ).toEqual({ url: utm, referrer: "/auth/email-link" });
     expect(
       beforeSend("event", {
-        url: "/billing?token=secret&checkout=x&topup=success#details",
+        url: "/billing?token=secret&checkout=x&topup=success&subscription=cancel#details",
         referrer:
-          "https://example.org/?guest=ref&utm_source=search&email=x#frag",
+          "https://example.org/?guest=ref&utm_source=search&subscription=success&email=x#frag",
         name: "x",
       }),
     ).toEqual({
@@ -540,9 +540,19 @@ describe("checkout and signup analytics", () => {
       money: 9,
       status: "success",
     } as SubscriptionOrder;
-    const query = async () => [paid];
+    let queries = 0;
+    const query = async () => {
+      queries++;
+      return [paid];
+    };
     try {
+      // A legacy checkout without an order reference clears any earlier attempt.
+      rememberSubscription({ trade_no: "older", tier: "pro", amount: 9 });
+      rememberSubscription(undefined);
       expect(watchSubscription("success", query)).toBeUndefined();
+      expect(watchSubscription("cancel", query)).toBeUndefined();
+      expect(queries).toBe(0);
+      expect(calls).toEqual([]);
       rememberSubscription({ trade_no: "reference", tier: "pro", amount: 9 });
       const stop = watchSubscription("success", async () => [
         { ...paid, trade_no: "different" },
@@ -588,6 +598,7 @@ describe("checkout and signup analytics", () => {
           },
         ],
       ]);
+      expect(queries).toBe(1);
       expect(value).toBeNull();
     } finally {
       Reflect.deleteProperty(globalThis, "sessionStorage");
