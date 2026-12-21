@@ -1031,6 +1031,149 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "factory-droid":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.3-astra",
+        intro:
+          "Add Wanmo to personal `~/.factory/settings.json` with `generic-chat-completion-api` (Chat Completions) and a `/v1` `baseUrl`. Check pricing first.",
+        install: {
+          label: "Factory BYOK docs",
+          url: "https://docs.factory.com/model-independence/byok",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "factory-droid-1",
+              960,
+              360,
+              "Field diagram showing personal ~/.factory/settings.json with generic-chat-completion-api and the literal WANMO_API_KEY variable reference",
+            ),
+          },
+          { ...steps[1], osCode: promptForKey("WANMO_API_KEY") },
+          {
+            ...steps[2],
+            ...photo(
+              "factory-droid-2",
+              960,
+              360,
+              "Real Droid terminal screen showing Factory sign-in choices before opening /model > Custom Models",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "zeroclaw":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Configure `[providers.models.custom.wanmo]` in ZeroClaw for Chat Completions with an env-var key on an existing agent. Check pricing first.",
+        install: {
+          label: "ZeroClaw custom providers (v0.9.1)",
+          url: "https://github.com/zeroclaw-labs/zeroclaw/blob/v0.9.1/docs/book/src/providers/custom.md",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "zeroclaw-1",
+              960,
+              360,
+              "Field diagram showing schema_version 4 and [providers.models.custom.wanmo] with a /v1 uri in ZeroClaw config.toml",
+            ),
+          },
+          steps[1],
+          steps[2],
+          {
+            ...steps[3],
+            ...photo(
+              "zeroclaw-2",
+              960,
+              360,
+              'Real terminal showing zeroclaw agent --agent demo -m "Reply only with OK" and a simulated OK reply (demo is a sample alias)',
+            ),
+          },
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "litellm":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Call Wanmo Chat Completions through the LiteLLM Python SDK in a virtualenv using `getpass` and `api_base` ending in `/v1`. Check pricing first.",
+        install: {
+          label: "LiteLLM OpenAI-compatible docs",
+          url: "https://docs.litellm.ai/docs/providers/openai_compatible",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "litellm-1",
+              960,
+              360,
+              "Field diagram showing a Python virtualenv, the litellm SDK package, and getpass hidden key input",
+            ),
+          },
+          steps[1],
+          {
+            ...steps[2],
+            ...photo(
+              "litellm-2",
+              960,
+              360,
+              "Real terminal showing python smoke_test.py, the hidden Wanmo API key prompt, and a simulated OK reply",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "dify":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "Connect Wanmo via Dify's `OpenAI-API-compatible` plugin for Chat Completions and test inside a new draft `LLM` node without changing defaults. Clicking `Save` sends a validation ping that can incur charges.",
+        install: {
+          label: "Dify OpenAI-API-compatible plugin",
+          url: "https://marketplace.dify.ai/plugin/langgenius/openai_api_compatible",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "dify-1",
+              960,
+              360,
+              "Redrawn Dify OpenAI-API-compatible plugin fields showing Model Name claude-sonnet-5-5, API Base URL ending in /v1, and Completion mode set to Chat",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "dify-2",
+              960,
+              360,
+              "Field diagram showing optional model name for API endpoint, a new draft LLM node scope, and unchanged workspace defaults",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     default:
       return standard;
   }
