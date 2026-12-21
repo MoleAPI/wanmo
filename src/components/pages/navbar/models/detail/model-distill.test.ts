@@ -203,6 +203,11 @@ test("description precedence, distilled surfaces and real-data disclosure", () =
     assert(!doc.querySelector("a[target=_blank]"));
     assert(doc.documentElement.textContent.includes("$3.00/M"));
     assert(!doc.documentElement.textContent.includes("0.378"));
+    const {PriceCompareCell} = await import("@/components/elements/pricing/price-compare-cell");
+    const tablePrice = render(React.createElement(PriceCompareCell, {value: 3, original: 5, unit: "perM", comparisonKind: "provider_official", sourceUrl: env.siteOrigin}));
+    const comparisonLine = tablePrice.querySelector("s").parentElement;
+    assert(comparisonLine.classList.contains("w-max"));
+    assert.equal(comparisonLine.textContent, "$5.00/M40% off");
     const off = pct => t("MODELS.TABLE.OFF", {pct});
     assert.equal(doc.documentElement.textContent.split(off(40)).length, 2);
     const card = comparison => render(React.createElement(ModelListCard, {model: {...model, public_price: {...publicPrice, comparison}}}));
