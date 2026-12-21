@@ -54,7 +54,12 @@ export function PriceCompareCell(props: {
         {fmtUnit(props.value, props.unit, props.perCall)}
       </span>
       {hasValidComparison && pct > 0 && props.original !== null && (
-        <span className="flex flex-wrap items-center gap-x-1 text-[11px] leading-[15px]">
+        <span
+          className={cn(
+            "flex items-center gap-x-1 text-[11px] leading-[15px]",
+            props.align === "left" ? "flex-wrap" : "w-max",
+          )}
+        >
           <s className="text-muted-foreground decoration-current/80">
             {fmtUnit(props.original, props.unit, props.perCall)}
           </s>
