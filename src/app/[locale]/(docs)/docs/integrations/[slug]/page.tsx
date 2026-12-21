@@ -83,7 +83,11 @@ export default async function SetupGuidePage(props: PageProps) {
               url: `/${params.locale}/docs/integrations/${guide.slug}#step-${index + 1}`,
               image: step.image?.src,
               name: step.title,
-              text: step.body.replaceAll("`", ""),
+              text:
+                step.body.replaceAll("`", "") +
+                (step.code?.value === displayGuide.baseUrl
+                  ? "\n" + displayGuide.baseUrl
+                  : ""),
             })),
           )}
         />

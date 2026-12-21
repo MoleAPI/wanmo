@@ -703,6 +703,9 @@ describe("illustrated English walkthroughs", () => {
     "cc-switch",
     "openclaw",
     "aider",
+    "chatbox",
+    "page-assist",
+    "sillytavern",
     "gemini-cli",
     "pi",
   ]) {
@@ -736,6 +739,18 @@ describe("illustrated English walkthroughs", () => {
       },
     );
   }
+  test("graphical clients copy only the address for their URL field", () => {
+    for (const slug of ["chatbox", "page-assist", "sillytavern"]) {
+      const source = guide(slug);
+      const content = guideContent(source, "en", text);
+      expect(
+        content.steps.flatMap((s) => (s.code ? [s.code.value] : [])),
+      ).toEqual([source.baseUrl]);
+      expect(content.steps.map((s) => s.body).join(" ")).toContain(
+        "paid example",
+      );
+    }
+  });
   test("new profiles use literal key references and preserve the selected API", () => {
     const config = (slug: string) =>
       JSON.parse(
