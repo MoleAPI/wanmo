@@ -511,7 +511,7 @@
       "OUTPUT": "Output",
       "CONTEXT": "Context",
       "RELEASED": "Released",
-      "OFF": "-{pct}%",
+      "OFF": "{pct}% off",
       "FREE": "FREE",
       "SORT_ASC": "Ascending",
       "SORT_DESC": "Descending",
