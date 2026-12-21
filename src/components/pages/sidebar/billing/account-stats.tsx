@@ -14,7 +14,12 @@ import {
   useTopUpHistoryQuery,
 } from "@/hooks/billing/billing-hook";
 import { renderQuota } from "@/lib/config/constants";
-import { balanceSurface, onVisible, trackEvent } from "@/lib/analytics";
+import {
+  balanceSurface,
+  onVisible,
+  trackEvent,
+  usdRevenue,
+} from "@/lib/analytics";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -140,14 +145,19 @@ export function AccountStats({ onHistory }: { onHistory: () => void }) {
           await refresh();
           if (stopped) return;
           clearTimeout(deadline);
-          if (row.paid_amount > 0 && Number.isFinite(row.paid_amount))
-            trackEvent("payment_success", {
-              mode: "credit_pack",
-              method: row.payment_method === "stripe" ? "card" : undefined,
-              amount: checkout?.amount ?? row.money,
-              revenue: row.paid_amount,
-              currency: "USD",
-            });
+          const stripe =
+            row.payment_method === "stripe" ||
+            row.payment_provider === "stripe";
+          trackEvent("payment_success", {
+            mode: "credit_pack",
+            method: stripe ? "card" : undefined,
+            amount: checkout?.amount ?? row.money,
+            ...usdRevenue(
+              row.paid_amount,
+              "payment_currency" in row ? row.payment_currency : undefined,
+              stripe,
+            ),
+          });
           finish(true, order);
           return;
         }

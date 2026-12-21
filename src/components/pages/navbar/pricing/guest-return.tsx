@@ -60,6 +60,14 @@ export function GuestReturn({
               "topup:" + data.id + ":" + checkout,
               JSON.stringify({ order: data.order }),
             );
+          } catch {
+            // Billing cannot match the settled order without the local reference.
+            trackEvent("payment_success", {
+              mode: "credit_pack",
+              method: "card",
+            });
+          }
+          try {
             localStorage.setItem("wanmo-session-changed", String(Date.now()));
           } catch {
             /* Storage is optional. */
@@ -73,6 +81,11 @@ export function GuestReturn({
         }
         if (data?.status === "login_required") {
           report("login_required");
+          if (data.paid === true)
+            trackEvent("payment_success", {
+              mode: "credit_pack",
+              method: "card",
+            });
           setLogin(data.paid ? data.email : "");
           return;
         }

@@ -55,6 +55,8 @@ export function LantuPaymentDialog({
         method: "wechat",
         result: result === "success" ? "paid" : result,
       });
+    if (result === "success")
+      trackEvent("payment_success", { mode: "credit_pack", method: "wechat" });
   }, [tradeNo, status.data]);
   const terminal = !!status.data && status.data !== "pending";
   const error =

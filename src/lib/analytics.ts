@@ -322,8 +322,8 @@ export const ANALYTICS_EVENTS = {
     mode: checkoutMode,
     method: t.Optional(method),
     amount: t.Optional(dollars),
-    revenue: dollars,
-    currency: t.Literal("USD"),
+    revenue: t.Optional(dollars),
+    currency: t.Optional(t.Literal("USD")),
   }),
   first_request_success: t.Object({}),
   api_key_copy: t.Object({ surface: apiKeySurface }),
@@ -430,6 +430,18 @@ export function sanitizeEventProps(
     out[key] = value;
   }
   return out;
+}
+
+// Only Stripe can omit the currency on a known dollar checkout.
+export function usdRevenue(
+  value: number,
+  currency: unknown,
+  stripeUsd: boolean,
+) {
+  const usd = currency === "USD" || (currency === undefined && stripeUsd);
+  return usd && Number.isFinite(value) && value > 0
+    ? { revenue: value, currency: "USD" as const }
+    : {};
 }
 
 const impressions = new Set<string>();

@@ -10,6 +10,7 @@ import {
   creditPackTier,
   identify,
   trackerReady,
+  usdRevenue,
   errorCategory,
   PII_KEYS,
   discountLimitAnalyticsBand,
@@ -520,6 +521,25 @@ describe("checkout and signup analytics", () => {
       "/pricing",
     );
   });
+  test("confirmed payments count without attributing unknown or foreign revenue to USD", () => {
+    const calls = installTracker();
+    trackEvent("payment_success", { mode: "credit_pack", method: "wechat" });
+    expect(calls).toEqual([
+      ["payment_success", { mode: "credit_pack", method: "wechat" }],
+    ]);
+    expect(usdRevenue(12, "CNY", true)).toEqual({});
+    expect(usdRevenue(12, undefined, false)).toEqual({});
+    expect(usdRevenue(0, "USD", true)).toEqual({});
+    expect(usdRevenue(12, "USD", false)).toEqual({
+      revenue: 12,
+      currency: "USD",
+    });
+    expect(usdRevenue(12, undefined, true)).toEqual({
+      revenue: 12,
+      currency: "USD",
+    });
+  });
+
   test("only a matched, paid subscription is counted and the reference stays local", async () => {
     const calls = installTracker();
     window.wanmoBeforeSend = beforeSend;

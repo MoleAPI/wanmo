@@ -2,7 +2,7 @@ import {
   CHECKOUT_POLL_MS,
   CHECKOUT_TIMEOUT_MS,
 } from "@/lib/api/payment-checkout";
-import { trackEvent, type AnalyticsEventProps } from "./analytics";
+import { trackEvent, usdRevenue, type AnalyticsEventProps } from "./analytics";
 import type { SubscriptionOrder } from "@/openapi";
 
 type Checkout = Pick<
@@ -60,18 +60,15 @@ export function watchSubscription(
       surface: "billing",
       result: outcome,
     });
-    if (
-      outcome === "paid" &&
-      row &&
-      order.amount &&
-      row.money > 0 &&
-      Number.isFinite(row.money)
-    )
+    if (outcome === "paid" && row)
       trackEvent("payment_success", {
         ...billing,
         amount: order.amount,
-        revenue: row.money,
-        currency: "USD",
+        ...usdRevenue(
+          row.money,
+          "payment_currency" in row ? row.payment_currency : undefined,
+          !!order.amount,
+        ),
       });
   }
   const deadline = setTimeout(() => finish("timeout"), CHECKOUT_TIMEOUT_MS);
