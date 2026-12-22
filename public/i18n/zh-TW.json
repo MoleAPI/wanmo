@@ -3649,6 +3649,69 @@
       "TS_1_DESC": "No reply or request error? Confirm `Proxy` is selected at the bottom of the `LLM` dropdown (select `Custom Model` first if needed), `Proxy URL` ends in `/v1` only, `Proxy Model` holds an exact Chat Completions ID, optional `Proxy Model Context Length` (some docs call it `Proxy Context Length`) is blank if unknown, and `Proxy API Key` is valid. Reload after changing `Proxy URL`, before sending.",
       "TS_2_DESC": "To switch back, pick your prior `LLM` option in the right-hand `Settings` dropdown (reload if needed), and revoke the dedicated {appName} key if unused."
     },
+    "OPENHANDS": {
+      "META": {
+        "TITLE": "Connect OpenHands to Wanmo",
+        "DESCRIPTION": "Connect the OpenHands local web UI only to Wanmo via OpenAI Chat Completions in a new disposable empty workspace. Test once, then check Usage Logs.",
+        "KEYWORDS": "OpenHands, Wanmo, OpenAI Chat Completions, Custom Model, Base URL, API Key, local web UI, gpt-6.2-astra, Usage Logs"
+      },
+      "BADGE": "OpenHands",
+      "TITLE": "Connect OpenHands to Wanmo",
+      "SUBTITLE": "Use the OpenHands local web UI only with Wanmo for complex repository tasks.",
+      "OVERVIEW_DESC": "Connect the OpenHands local web UI only to Wanmo via OpenAI Chat Completions in a new disposable empty workspace.\nCalls can incur charges. Check model pricing before testing.",
+      "STEP_1_TITLE": "Open advanced LLM settings",
+      "STEP_1_DESC": "Open a new disposable empty workspace in the OpenHands local web UI.\nGo to `Settings > LLM > see advanced settings` and turn `Advanced` on.\nRecord only previous model and provider choices, not API keys or secrets.",
+      "STEP_2_TITLE": "Set Base URL and API Key",
+      "STEP_2_DESC": "In `Settings > LLM` (`Advanced` on), paste the address shown below into `Base URL`. It ends in `/v1` only, with no suffix.\nEnter a dedicated Wanmo key in `API Key`. Never paste it into chat.",
+      "STEP_3_TITLE": "Enter the Custom Model ID",
+      "STEP_3_DESC": "In `Custom Model`, enter an example such as `openai/gpt-6.2-astra`.\nThe `openai/` prefix is client routing only. The exact Wanmo ID `gpt-6.2-astra` is paid and non-default, with tools for complex repository tasks.\nSave changes and start a fresh conversation.",
+      "STEP_4_TITLE": "Verify with a minimal prompt",
+      "STEP_4_DESC": "This test call can incur charges. Agents may make multiple calls, so do not run commands.\nSend `Reply with OK. No tools.` once and expect `OK`.\nIn Wanmo `Usage Logs`, match the bare ID (for example, `gpt-6.2-astra`), time, and charge.",
+      "TS_1_DESC": "If requests fail, confirm `Advanced` is on and `Base URL` matches the address shown below Step 2, ending in `/v1` only with no suffix.\nConfirm `Custom Model` matches your chosen routed ID (for example, `openai/gpt-6.2-astra`).\nCheck that the dedicated `API Key` is active, changes are saved, and you started a fresh conversation.",
+      "TS_2_DESC": "In `Settings > LLM`, switch back to the previous model and provider choices you recorded in Step 1.\nSave changes and start a fresh conversation.\nRevoke the unused dedicated Wanmo `API Key` afterward."
+    },
+    "ZCODE": {
+      "META": {
+        "TITLE": "Connect ZCode to Wanmo (OpenAI Chat Completions)",
+        "DESCRIPTION": "Connect a blank ZCode Agent desktop project to Wanmo using OpenAI Chat Completions. Add the paid example model gpt-6.2-sol and check charges in Usage Logs.",
+        "KEYWORDS": "ZCode, ZCode Agent desktop, Wanmo, OpenAI Chat Completions, custom provider, gpt-6.2-sol, Model settings, Usage Logs"
+      },
+      "BADGE": "ZCode",
+      "TITLE": "Connect ZCode to Wanmo",
+      "SUBTITLE": "Run everyday code edits with tools in a blank ZCode Agent desktop project.",
+      "OVERVIEW_DESC": "Configure a blank ZCode Agent desktop project with OpenAI Chat Completions.\nCheck Wanmo costs before testing a model or sending any prompt.",
+      "STEP_1_TITLE": "Open custom provider settings",
+      "STEP_1_DESC": "Open a blank project in ZCode Agent desktop. Record only your previous provider and model choices, not API keys or secrets.\nGo to `Settings > Model settings > Add provider > Create custom provider`. Do not use the `OpenRouter` preset.",
+      "STEP_2_TITLE": "Enter Wanmo provider fields",
+      "STEP_2_DESC": "Set `Name` to `Wanmo`, and set `API format` to `Chat Completions`.\nFor `Base URL`, paste the address below (ends in `/v1` only, no endpoint suffix).\nPaste a dedicated Wanmo `API key` only into this field. Never paste it into chat.",
+      "STEP_3_TITLE": "Add and enable the model",
+      "STEP_3_DESC": "Click `Add model`. In `Model ID`, enter exact paid example `gpt-6.2-sol` (no prefix, not a default) for lower-cost everyday code edits with tools.\nTurn on the enable switch.\nTesting can incur a charge. Optionally click `Test model`, then select `gpt-6.2-sol` in chat.",
+      "STEP_4_TITLE": "Verify with a minimal prompt",
+      "STEP_4_DESC": "Sending can incur a charge. With `gpt-6.2-sol` selected, send `Reply with OK. No tools.` once and expect `OK`.\nIn Wanmo `Usage Logs`, match the bare model ID `gpt-6.2-sol`, timestamp, and charge.",
+      "TS_1_DESC": "Confirm `Base URL` matches the address below step 2 (ends in `/v1` only, no endpoint suffix). Check that `API format` is `Chat Completions` and the `OpenRouter` preset was not used.\nConfirm `Model ID` is exact example `gpt-6.2-sol` with no prefix and the enable switch is on.\nVerify your dedicated `API key` is valid with available balance, then recheck `Usage Logs`.",
+      "TS_2_DESC": "In `Settings > Model settings`, switch back to your previous provider and model choices.\nRevoke any unused dedicated `API key` in your Wanmo dashboard."
+    },
+    "PORTKEY": {
+      "META": {
+        "TITLE": "Connect Portkey AI to Wanmo | Setup guide",
+        "DESCRIPTION": "Add Wanmo as a custom OpenAI provider in Portkey AI Gateway via Strata Cloud Manager using your Wanmo /v1 base address and paid example route @wanmo/gemini-3.8-flash (not a default).",
+        "KEYWORDS": "Portkey AI, Portkey AI Gateway, Strata Cloud Manager, Wanmo, OpenAI Chat Completions, Model Catalog, custom provider, gemini-3.8-flash"
+      },
+      "BADGE": "Portkey AI",
+      "TITLE": "Connect Portkey AI to Wanmo",
+      "SUBTITLE": "Route OpenAI Chat Completions through Portkey AI Gateway to Wanmo.",
+      "OVERVIEW_DESC": "Connect Portkey AI Gateway in Strata Cloud Manager to Wanmo for OpenAI Chat Completions.\nRequires Add Provider permission, approval, and separate keys. Test calls can incur cost.",
+      "STEP_1_TITLE": "Open Model Catalog and back up",
+      "STEP_1_DESC": "Open `Model Catalog` in Strata Cloud Manager using `Add Provider` permission.\nRecord previous provider and model choices, not API keys or secrets.\nConfirm approval before storing a dedicated Wanmo API key or routing data through the gateway.",
+      "STEP_2_TITLE": "Add Wanmo as a custom provider",
+      "STEP_2_DESC": "Select `Add Provider`, turn on `Local/Privately hosted provider`, and set `API specification` to `OpenAI`.\nIn `Custom Host`, paste the address below (ends in `/v1` only).\nIn upstream `Authorization`, use `Bearer YOUR_API_KEY` (dedicated Wanmo key, never in chat).\nSet `Name` to `wanmo`, then click `Create`.",
+      "STEP_3_TITLE": "Prepare gateway request and route",
+      "STEP_3_DESC": "Prepare, do not send, `POST https://aigw.portkey.ai/v1/chat/completions` with `Content-Type: application/json` and gateway `Authorization: Bearer $PORTKEY_API_KEY`.\nUse the JSON body below (includes prompt `Reply with OK.`) with `model` set to `@wanmo/gemini-3.8-flash`.\nKeep `@wanmo/` only at the gateway. This is a paid low-cost short text classification example, not a default.",
+      "STEP_4_TITLE": "Send one check and match logs",
+      "STEP_4_DESC": "This test call can incur cost.\nSend the prepared request once with no tools enabled. Expect the reply `OK`.\nOpen Wanmo Usage Logs to match bare model ID `gemini-3.8-flash` (no `@wanmo/` prefix), request time, and charge.",
+      "TS_1_DESC": "If requests fail, confirm `Name` is `wanmo`, `@wanmo/` appears only at the gateway, and `Custom Host` ends in `/v1` only with no endpoint suffix.\nAlso verify `Content-Type: application/json`, gateway `Authorization: Bearer $PORTKEY_API_KEY`, your dedicated Wanmo upstream key, and `Add Provider` permission.",
+      "TS_2_DESC": "Switch back to your previous provider and model choices, then remove only the unused `wanmo` test route.\nRevoke the dedicated Wanmo API key if unused. Leave unrelated routes and keys untouched."
+    },
     "AIDERDESK": {
       "META": {
         "TITLE": "AiderDesk Custom Provider Setup | {appName}",

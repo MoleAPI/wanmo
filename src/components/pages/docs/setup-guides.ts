@@ -4011,6 +4011,176 @@ model = "YOUR_MODEL_ID"`,
     },
   },
   {
+    slug: "openhands",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "openhands" },
+    },
+    i18nPrefix: "DOCS.OPENHANDS",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.OPENHANDS.TITLE",
+    subtitleKey: "DOCS.OPENHANDS.SUBTITLE",
+    badgeKey: "DOCS.OPENHANDS.BADGE",
+    iconKey: "openhands",
+    color: {
+      ...guideColor("cyan"),
+      accent: "text-cyan-800 dark:text-cyan-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.OPENHANDS.STEP_1_TITLE",
+        bodyKey: "DOCS.OPENHANDS.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENHANDS.STEP_2_TITLE",
+        bodyKey: "DOCS.OPENHANDS.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.OPENHANDS.STEP_3_TITLE",
+        bodyKey: "DOCS.OPENHANDS.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENHANDS.STEP_4_TITLE",
+        bodyKey: "DOCS.OPENHANDS.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.OPENHANDS.TS_1_DESC", "DOCS.OPENHANDS.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "OpenHands documentation",
+          url: "https://docs.openhands.dev/openhands/usage/llms/local-llms",
+        },
+      ],
+    },
+  },
+  {
+    slug: "zcode",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "zcode" },
+    },
+    i18nPrefix: "DOCS.ZCODE",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.ZCODE.TITLE",
+    subtitleKey: "DOCS.ZCODE.SUBTITLE",
+    badgeKey: "DOCS.ZCODE.BADGE",
+    iconKey: "zcode",
+    color: {
+      ...guideColor("cyan"),
+      accent: "text-cyan-800 dark:text-cyan-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ZCODE.STEP_1_TITLE",
+        bodyKey: "DOCS.ZCODE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.ZCODE.STEP_2_TITLE",
+        bodyKey: "DOCS.ZCODE.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.ZCODE.STEP_3_TITLE",
+        bodyKey: "DOCS.ZCODE.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.ZCODE.STEP_4_TITLE",
+        bodyKey: "DOCS.ZCODE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.ZCODE.TS_1_DESC", "DOCS.ZCODE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "ZCode desktop Model settings",
+          url: "https://zcode.z.ai/en/docs/configuration",
+        },
+      ],
+    },
+  },
+  {
+    slug: "portkey",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "portkey" },
+    },
+    i18nPrefix: "DOCS.PORTKEY",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.PORTKEY.TITLE",
+    subtitleKey: "DOCS.PORTKEY.SUBTITLE",
+    badgeKey: "DOCS.PORTKEY.BADGE",
+    iconKey: "portkey",
+    color: {
+      ...guideColor("cyan"),
+      accent: "text-cyan-800 dark:text-cyan-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.PORTKEY.STEP_1_TITLE",
+        bodyKey: "DOCS.PORTKEY.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.PORTKEY.STEP_2_TITLE",
+        bodyKey: "DOCS.PORTKEY.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.PORTKEY.STEP_3_TITLE",
+        bodyKey: "DOCS.PORTKEY.STEP_3_DESC",
+        code: {
+          lang: "json",
+          value: JSON.stringify(
+            {
+              model: "@wanmo/gemini-3.8-flash",
+              messages: [{ role: "user", content: "Reply with OK." }],
+            },
+            null,
+            2,
+          ),
+        },
+      },
+      {
+        titleKey: "DOCS.PORTKEY.STEP_4_TITLE",
+        bodyKey: "DOCS.PORTKEY.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.PORTKEY.TS_1_DESC", "DOCS.PORTKEY.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Portkey AI Gateway documentation",
+          url: "https://portkey.ai/docs/aigw/integrations/llms/byollm",
+        },
+      ],
+    },
+  },
+  {
     slug: "aiderdesk",
     href: {
       pathname: "/docs/integrations/[slug]",
