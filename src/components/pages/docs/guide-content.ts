@@ -2017,7 +2017,7 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
           steps[0],
           {
             ...steps[1],
-            code: { lang: "text", value: `${guide.baseUrl}${guide.apiPath ?? ""}` },
+            code: { lang: "text", value: guide.baseUrl },
             ...photo(
               "immersive-translate-1",
               960,

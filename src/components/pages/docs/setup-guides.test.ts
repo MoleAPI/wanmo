@@ -807,6 +807,13 @@ describe("illustrated English walkthroughs", () => {
     for (const provider of [local, server])
       expect(Object.keys(provider.models)).toEqual(["YOUR_MODEL_ID"]);
   });
+  test("Immersive Translate uses the full endpoint in the header, prompt and step", () => {
+    const source = guide("immersive-translate");
+    const endpoint = `${env.apiUrl}/v1/chat/completions`;
+    expect(source.baseUrl).toBe(endpoint);
+    expect(guideAddressLines(source)).toEqual([{ value: endpoint }]);
+    expect(guideContent(source, "en", text).steps[1].code?.value).toBe(endpoint);
+  });
   test("graphical clients copy only the address for their URL field", () => {
     for (const slug of [
       "chatbox",
