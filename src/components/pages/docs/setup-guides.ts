@@ -4181,6 +4181,156 @@ model = "YOUR_MODEL_ID"`,
     },
   },
   {
+    slug: "msty-go",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "msty-go" },
+    },
+    i18nPrefix: "DOCS.MSTY_GO",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.MSTY_GO.TITLE",
+    subtitleKey: "DOCS.MSTY_GO.SUBTITLE",
+    badgeKey: "DOCS.MSTY_GO.BADGE",
+    iconKey: "msty-go",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.MSTY_GO.STEP_1_TITLE",
+        bodyKey: "DOCS.MSTY_GO.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.MSTY_GO.STEP_2_TITLE",
+        bodyKey: "DOCS.MSTY_GO.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.MSTY_GO.STEP_3_TITLE",
+        bodyKey: "DOCS.MSTY_GO.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.MSTY_GO.STEP_4_TITLE",
+        bodyKey: "DOCS.MSTY_GO.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.MSTY_GO.TS_1_DESC", "DOCS.MSTY_GO.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Msty Go documentation and official screenshot",
+          url: "https://docs.msty.ai/go/model-providers",
+        },
+      ],
+    },
+  },
+  {
+    slug: "openfic",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "openfic" },
+    },
+    i18nPrefix: "DOCS.OPENFIC",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.OPENFIC.TITLE",
+    subtitleKey: "DOCS.OPENFIC.SUBTITLE",
+    badgeKey: "DOCS.OPENFIC.BADGE",
+    iconKey: "openfic",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.OPENFIC.STEP_1_TITLE",
+        bodyKey: "DOCS.OPENFIC.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENFIC.STEP_2_TITLE",
+        bodyKey: "DOCS.OPENFIC.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.OPENFIC.STEP_3_TITLE",
+        bodyKey: "DOCS.OPENFIC.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.OPENFIC.STEP_4_TITLE",
+        bodyKey: "DOCS.OPENFIC.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.OPENFIC.TS_1_DESC", "DOCS.OPENFIC.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "OpenFic documentation",
+          url: "https://github.com/syrizelink/OpenFic",
+        },
+      ],
+    },
+  },
+  {
+    slug: "tauritavern",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "tauritavern" },
+    },
+    i18nPrefix: "DOCS.TAURITAVERN",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.TAURITAVERN.TITLE",
+    subtitleKey: "DOCS.TAURITAVERN.SUBTITLE",
+    badgeKey: "DOCS.TAURITAVERN.BADGE",
+    iconKey: "tauritavern",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_1_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_2_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_3_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.TAURITAVERN.STEP_4_TITLE",
+        bodyKey: "DOCS.TAURITAVERN.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.TAURITAVERN.TS_1_DESC", "DOCS.TAURITAVERN.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "TauriTavern official documentation",
+          url: "https://github.com/Darkatse/TauriTavern",
+        },
+      ],
+    },
+  },
+  {
     slug: "aiderdesk",
     href: {
       pathname: "/docs/integrations/[slug]",
