@@ -3775,6 +3775,69 @@
       "TS_1_DESC": "If TauriTavern requests fail, confirm `API` is `Chat Completion` and `Chat Completion Source` is `Custom (OpenAI-compatible)`, not Responses.\nVerify `Custom Endpoint (Base URL)` ends in `/v1` only. Confirm `Custom API Key` holds an active dedicated Wanmo key. Check your paid Wanmo balance. Never paste keys into chat.\nIf `Reply with OK.` differs from `OK`, check whether character prompts added wording. Match `claude-haiku-5-5`, time, and charge in Wanmo `Usage Logs`.",
       "TS_2_DESC": "To switch back in TauriTavern, reopen `API Connections`. Restore the `API`, `Chat Completion Source`, endpoint, and model you noted in Step 1. Select or re-enter your previous key securely.\nClick `Connect` to apply these settings. Revoke any unused dedicated key in your Wanmo dashboard."
     },
+    "AIRI": {
+      "META": {
+        "TITLE": "Connect AIRI to Wanmo for text companion chat",
+        "DESCRIPTION": "Connect AIRI text companion chat to Wanmo via OpenAI Compatible and Chat Completions. Leave speech settings alone; check costs before auto-validation runs.",
+        "KEYWORDS": "AIRI, Wanmo, OpenAI Compatible, Chat Completions, gpt-6.2-sol, text companion"
+      },
+      "BADGE": "AIRI",
+      "TITLE": "Connect AIRI to Wanmo",
+      "SUBTITLE": "Text companion chat in AIRI with Wanmo for everyday assistant conversations.",
+      "OVERVIEW_DESC": "Connect AIRI text companion chat to Wanmo with OpenAI Compatible and Chat Completions.\nCheck API costs first because automatic validation may cost. Leave speech settings alone.",
+      "STEP_1_TITLE": "Open chat provider settings",
+      "STEP_1_DESC": "Check Wanmo API costs first because AIRI validates automatically while editing.\nOpen `Settings > Providers > Chat > OpenAI Compatible` and note your current settings for recovery. Leave speech settings alone.",
+      "STEP_2_TITLE": "Set protocol, URL, and key",
+      "STEP_2_DESC": "If a protocol selector appears, select `Chat Completions` (not `Responses`).\nSet `Base URL` before `API Key` using the address shown below, stopping at `/v1` with no endpoint suffix. Enter a dedicated key. Never paste it into chat. Optional `Ping API` may cost.",
+      "STEP_3_TITLE": "Select the chat model",
+      "STEP_3_DESC": "After validation, click `Select Model` to open `Settings > Modules > Consciousness`.\nChoose `OpenAI Compatible` (not a provider named Wanmo), then select `gpt-6.2-sol`, a paid example (not a default) for everyday assistant conversations.",
+      "STEP_4_TITLE": "Send a minimal test",
+      "STEP_4_DESC": "Send a short text message with no private data: `Reply with OK. No tools.`\nExpect `OK`, then confirm the model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "Confirm `Chat Completions` (not `Responses`) and `Base URL` stopping at `/v1` (no endpoint suffix), set before `API Key`.\nIn `Settings > Modules > Consciousness`, check `OpenAI Compatible` and `gpt-6.2-sol`, then check errors or charges in Wanmo `Usage Logs`.",
+      "TS_2_DESC": "To switch back, reopen `Settings > Providers > Chat > OpenAI Compatible` and restore your noted settings.\nRestore the prior provider and model in `Settings > Modules > Consciousness`, then revoke any unused dedicated key in Wanmo."
+    },
+    "VIBE_TAVERN": {
+      "META": {
+        "TITLE": "Connect Vibe Tavern to Wanmo | Wanmo guide",
+        "DESCRIPTION": "Configure a Vibe Tavern custom OpenAI-compatible chat profile for Wanmo, select a low-cost paid model, check Usage Logs, and revoke unused keys.",
+        "KEYWORDS": "Vibe Tavern, Wanmo, OpenAI-compatible chat, Custom Endpoint, claude-haiku-5-5, API Key, roleplay chat"
+      },
+      "BADGE": "Vibe Tavern",
+      "TITLE": "Connect Vibe Tavern to Wanmo",
+      "SUBTITLE": "Route frequent short roleplay chat turns in Vibe Tavern through Wanmo.",
+      "OVERVIEW_DESC": "Use Vibe Tavern's English local-first UI with Wanmo for OpenAI-compatible chat. Store a dedicated API Key in a trusted backend.\nCheck pricing before paid calls or `Test Connection`.",
+      "STEP_1_TITLE": "Open Provider Settings and back up",
+      "STEP_1_DESC": "In Vibe Tavern's English UI, open `Provider Settings` and back up your current profile name.\nClick `+ New Profile` to create a separate Wanmo profile without replacing existing settings.",
+      "STEP_2_TITLE": "Enter custom endpoint and API Key",
+      "STEP_2_DESC": "Set `Profile Name` to `Wanmo`, `Provider Preset` to `Custom`. Under `Connection Settings`, paste the address shown below (stops at `/v1`) into required `Custom Endpoint (optional)`, not read-only `Preset Endpoint`.\nEnter a dedicated `API Key` and click `Save Settings`. Optional `Test Connection` can cost.",
+      "STEP_3_TITLE": "Select a paid model and activate",
+      "STEP_3_DESC": "In `Model`, click `Refresh Models` and still select `claude-haiku-5-5`, or type its ID and choose `Use custom model`.\nThis low-cost paid example (not a default) fits frequent short roleplay turns. Check pricing first, then click `Set Active` if needed.",
+      "STEP_4_TITLE": "Run a minimal chat check",
+      "STEP_4_DESC": "Confirm cost, then start a fresh chat without private data or keys and send `Reply with OK. No tools.`\nCharacter prompts may change wording. Expect `OK`, then match the model ID, time, and charge in `Wanmo Usage Logs`.",
+      "TS_1_DESC": "Check `Provider Preset` (`Custom`), `Set Active`, backend `API Key`, and `/v1` in required `Custom Endpoint (optional)`, not `Preset Endpoint`.\nOptional `Test Connection` can cost without verifying chat. Choose `Use custom model` for `claude-haiku-5-5` if `Refresh Models` omits it.",
+      "TS_2_DESC": "To roll back, open `Provider Settings`, switch back to your previous profile, and restore your backup with `Save Settings`.\nRevoke any unused dedicated `API Key` in Wanmo when no longer needed."
+    },
+    "YUMINA": {
+      "META": {
+        "TITLE": "Connect Yumina to Wanmo",
+        "DESCRIPTION": "Connect unprotected Yumina interactive fiction worlds to Wanmo via OpenAI Chat Completions with a new dedicated API key and custom profile.",
+        "KEYWORDS": "Yumina, Wanmo, interactive fiction, Private Key, AI Config, OpenAI Chat Completions, custom profile"
+      },
+      "BADGE": "Yumina",
+      "TITLE": "Connect Yumina to Wanmo",
+      "SUBTITLE": "Use Wanmo models in unprotected Yumina interactive fiction worlds.",
+      "OVERVIEW_DESC": "Connect unprotected Yumina worlds to Wanmo via OpenAI Chat Completions. Proceed only if approved to store a new key with Yumina. Check model pricing and background recaps first; avoid private material.",
+      "STEP_1_TITLE": "Open Private Key settings",
+      "STEP_1_DESC": "Proceed only if approved to store a new dedicated API key with Yumina, and use an unprotected world with no private material. Open `Settings > AI Config > Private Key` and note your current profile so you can restore it later.",
+      "STEP_2_TITLE": "Create the Wanmo profile",
+      "STEP_2_DESC": "Select the `Custom (OpenAI-compatible)` source, choose `New profile`, and name it `Wanmo`. Paste the address shown below into `Base URL`, stopping at `/v1` with no endpoint suffix. Enter your new dedicated `API key` (never paste it into chat).",
+      "STEP_3_TITLE": "Connect and select a model",
+      "STEP_3_DESC": "Before selecting `Connect` to load models, check model pricing and background recaps because recaps can incur charges. Then select or enter `claude-sonnet-5-5` (a paid example for long narrative scenes, not a default).",
+      "STEP_4_TITLE": "Activate and test in chat",
+      "STEP_4_DESC": "Only after selecting a model, select `Set active`. Type `Reply with OK. No tools.` in an unprotected chat. Expect `OK` (character wording may differ). Match model ID, time, and charge in Wanmo `Usage Logs`. `Send test message` is optional and may cost.",
+      "TS_1_DESC": "Protected worlds may require Yumina models; use an unprotected world. If calls fail, check `Base URL` stops at `/v1`, `API key`, and model ID.\nUnlike typing a prompt, optional `Send test message` sends its own prompt and may cost.",
+      "TS_2_DESC": "To switch back, open `Settings > AI Config > Private Key` and restore your prior profile or `Yumina API`.\nThen revoke the dedicated `API key` in Wanmo if you no longer use it."
+    },
     "AIDERDESK": {
       "META": {
         "TITLE": "AiderDesk Custom Provider Setup | {appName}",
