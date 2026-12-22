@@ -3858,6 +3858,195 @@
       "STEP_4_DESC": "Check model pricing first. In a disposable project with no private files, select your `wanmo/` model and send `Reply with OK. Do not use tools.`\nConfirm the reply, then match the time, model ID, and charge in Usage Logs.",
       "TS_1_DESC": "Model missing or connection failed? Confirm `Provider ID (prefix)` is `wanmo`, `Base URL` ends in `/v1` once, `Disable certificate verification` stayed unchecked under `TLS settings`, `API Key` is valid, and you clicked `Enable` and `Save`. Keep `Model ID` bare—never type `wanmo/` inside `Model ID`.",
       "TS_2_DESC": "To switch back, pick another provider model in the selector, disable or remove the `Wanmo` profile in `Model Library`, and revoke the dedicated {appName} key if unused."
+    },
+    "READ_FROG": {
+      "META": {
+        "TITLE": "Connect Read Frog to Wanmo for bilingual translation",
+        "DESCRIPTION": "Configure a custom OpenAI-compatible provider in Read Frog with a /v1 Base URL, dedicated Wanmo key, and gpt-4o-mini as a paid example model.",
+        "KEYWORDS": "Read Frog, Wanmo, OpenAI-compatible, Base URL, gpt-4o-mini, browser translation"
+      },
+      "BADGE": "Read Frog",
+      "TITLE": "Connect Read Frog to Wanmo",
+      "SUBTITLE": "Route Read Frog bilingual web translation and AI reading actions through Wanmo.",
+      "OVERVIEW_DESC": "Connect Read Frog 1.70.0 to Wanmo with a custom OpenAI-compatible provider and a /v1 Base URL.\nCheck model pricing before running Test connection, and keep API keys out of exported configs.",
+      "STEP_1_TITLE": "Open API provider settings",
+      "STEP_1_DESC": "Note your current Read Frog translation provider so you can switch back later.\nOpen `Options > API Providers`, click `Add provider`, and choose an OpenAI-compatible custom provider.",
+      "STEP_2_TITLE": "Enter Base URL and API key",
+      "STEP_2_DESC": "Set `Base URL` to the address below, stopping at `/v1` with no `/chat/completions` suffix.\nPaste a dedicated Wanmo key into `API Key`. Keep secrets out of exported configurations and never paste keys into chat.",
+      "STEP_3_TITLE": "Choose a model and test",
+      "STEP_3_DESC": "Enter `gpt-4o-mini` as a paid example (not a default) for fast translation, or fetch models if your endpoint exposes `/v1/models`.\nEnable the provider. Check pricing first because `Test connection` may send a billable request.",
+      "STEP_4_TITLE": "Verify a translation and Usage Logs",
+      "STEP_4_DESC": "Translate one short public paragraph with no private data, or run a short prompt expecting `OK`.\nConfirm the reply, then match the model ID, time, and charge in Wanmo `Usage Logs`. Test Custom AI Actions separately because structured outputs require stronger JSON support.",
+      "TS_1_DESC": "If authentication or network checks fail, confirm `Base URL` stops at `/v1` (not `/v1/chat/completions`), check your key, CORS or proxy rules, and account balance.\nIf structured AI actions return malformed JSON, pick a model with stronger JSON support and disable reasoning output if available.",
+      "TS_2_DESC": "To switch back in Read Frog, reopen `Options > API Providers`, disable this connection, and restore your previous provider.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "IMMERSIVE_TRANSLATE": {
+      "META": {
+        "TITLE": "Connect Immersive Translate to Wanmo (full endpoint URL)",
+        "DESCRIPTION": "Set up Immersive Translate with Wanmo using the full /v1/chat/completions endpoint URL, a dedicated API key, rate limits, and a paid example model.",
+        "KEYWORDS": "Immersive Translate, Wanmo, chat/completions, custom API URL, gpt-4o-mini, 429 rate limit"
+      },
+      "BADGE": "Immersive Translate",
+      "TITLE": "Connect Immersive Translate to Wanmo",
+      "SUBTITLE": "Configure Immersive Translate with Wanmo's full /v1/chat/completions endpoint URL.",
+      "OVERVIEW_DESC": "Immersive Translate expects the full `/v1/chat/completions` URL under `More Settings`, not a bare `/v1` base URL.\nCheck model pricing and lower requests per second before translating long pages or e-books.",
+      "STEP_1_TITLE": "Open OpenAI translation settings",
+      "STEP_1_DESC": "Open Immersive Translate `Settings > Translation Services` and note your current service so you can switch back later.\nSelect `OpenAI` as the translation service, then check Wanmo pricing before sending test requests.",
+      "STEP_2_TITLE": "Enter key and full endpoint URL",
+      "STEP_2_DESC": "Enter a single dedicated Wanmo key in `API Key` while testing (the extension supports comma-separated keys later for load balancing).\nExpand `More Settings` and paste the full URL below ending in `/v1/chat/completions`. A bare `/v1` URL returns 404.",
+      "STEP_3_TITLE": "Set model and rate limit",
+      "STEP_3_DESC": "Enable the custom model field and enter `gpt-4o-mini`, a paid example (not a default) for fast low-cost translation.\nLower maximum requests per second to `5` (down from the 10 req/s default) to reduce `429` errors on long documents or e-books.",
+      "STEP_4_TITLE": "Test one paragraph and check logs",
+      "STEP_4_DESC": "Translate one short public sentence with no private data (for example, hovering over a heading or translating one short page).\nConfirm the translation, then match the model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "A `404` error almost always means the custom URL stops at `/v1` instead of `/v1/chat/completions`.\nFor `429` errors, lower max requests per second (especially for e-books or PDFs) and check your Wanmo balance and account limits.",
+      "TS_2_DESC": "To switch back in Immersive Translate, reopen `Settings > Translation Services`, clear the custom endpoint or select your previous service.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "ONYX": {
+      "META": {
+        "TITLE": "Connect Onyx to Wanmo via OpenAI-Compatible API",
+        "DESCRIPTION": "Add Wanmo as a custom OpenAI-Compatible language model provider in Onyx Admin Panel using a /v1 API Base URL, Refresh models, and access controls.",
+        "KEYWORDS": "Onyx, Wanmo, OpenAI-Compatible, API Base URL, gpt-6.2-sol, Admin Panel"
+      },
+      "BADGE": "Onyx",
+      "TITLE": "Connect Onyx to Wanmo",
+      "SUBTITLE": "Configure Wanmo as an OpenAI-Compatible provider in the Onyx Admin Panel.",
+      "OVERVIEW_DESC": "Use Onyx's built-in `OpenAI-Compatible` card under `Admin Panel > Language Models > Self-hosted & Custom`.\nClicking `Connect` runs a live test request against one selected model, so check pricing first.",
+      "STEP_1_TITLE": "Open Language Models in Admin Panel",
+      "STEP_1_DESC": "Sign in as an Onyx admin, open `Admin Panel` from your profile menu, and select `Language Models`.\nNote your current default provider so you can switch back later. Under `Self-hosted & Custom`, click `Connect` on `OpenAI-Compatible`.",
+      "STEP_2_TITLE": "Set API Base URL and key",
+      "STEP_2_DESC": "Enter the `API Base URL` shown below stopping at `/v1` (Onyx appends `/v1` if omitted).\nPaste a dedicated Wanmo key into `API Key` and give the provider a clear `Display Name` such as `Wanmo`.",
+      "STEP_3_TITLE": "Refresh models and pick access scope",
+      "STEP_3_DESC": "Click `Refresh models` so Onyx reads `/v1/models`, or add an ID manually under `More Models > Add Model`.\nSelect `gpt-6.2-sol` (a paid example, not a default) for general chat and search. Choose `All Users & Agents` on lower tiers and limit visible models while testing; `Named Groups & Agents` requires the Business tier or higher.",
+      "STEP_4_TITLE": "Connect and check Usage Logs",
+      "STEP_4_DESC": "Check pricing, then click `Connect`. Onyx tests one selected model before saving.\nSend `Reply with OK.` in a new chat using that model, then match the model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "If `Refresh models` fails, confirm `API Base URL` points at a reachable `/v1` address (not `/v1/chat/completions`) and that `API Key` is active.\nIf `Connect` fails the test call, check the selected model ID, your balance, and any server egress or firewall rule.",
+      "TS_2_DESC": "To switch back in Onyx, reopen `Admin Panel > Language Models`, restore your previous default provider, and remove or disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "ASTRBOT": {
+      "META": {
+        "TITLE": "Connect AstrBot to Wanmo via WebUI OpenAI Compatible",
+        "DESCRIPTION": "Add an OpenAI Compatible chat completion provider in AstrBot WebUI with a /v1 API Base URL, dedicated Wanmo key, and a low-cost paid example model.",
+        "KEYWORDS": "AstrBot, Wanmo, OpenAI Compatible, WebUI, claude-haiku-5-5, API Base URL"
+      },
+      "BADGE": "AstrBot",
+      "TITLE": "Connect AstrBot to Wanmo",
+      "SUBTITLE": "Route AstrBot WebUI chat completion turns through Wanmo's OpenAI-compatible API.",
+      "OVERVIEW_DESC": "AstrBot's `openai_chat_completion` adapter uses `AsyncOpenAI(base_url=...)` and calls `models.list()` when fetching models.\nUse a `/v1` base URL, check pricing before testing, and keep bot channels scoped while validating.",
+      "STEP_1_TITLE": "Open Providers in AstrBot WebUI",
+      "STEP_1_DESC": "Open your AstrBot WebUI and note the active chat provider and model so you can switch back later.\nGo to `Providers`, stay on the `Chat Completion` tab, and click `Add` to choose `OpenAI Compatible`.",
+      "STEP_2_TITLE": "Enter API Base URL and key",
+      "STEP_2_DESC": "Give the provider a recognizable ID such as `wanmo`. Set `API Base URL` to the address below stopping at `/v1`.\nPaste a dedicated Wanmo key into `API Key` without sharing it in chat or logs.",
+      "STEP_3_TITLE": "Fetch or add your model",
+      "STEP_3_DESC": "Click to save and fetch models, or add a custom model ID manually if discovery does not list it.\nEnable `claude-haiku-5-5` as a paid example (not a default) for frequent short chat turns, then assign it under `Config > AI > Model`.",
+      "STEP_4_TITLE": "Run a short test and verify logs",
+      "STEP_4_DESC": "Use a private WebUI test chat with no connected public channel and send `Reply with OK. No tools.`\nExpect `OK`, then match the model ID, time, and charge in Wanmo `Usage Logs` before enabling bot channels.",
+      "TS_1_DESC": "If model fetch or replies fail with `404`, confirm `API Base URL` ends in `/v1` with no `/chat/completions` suffix.\nYou can adjust optional request body parameters and context window size inside AstrBot's model configuration dialog.",
+      "TS_2_DESC": "To switch back in AstrBot, reopen `Config > AI > Model`, select your previous provider and model, and disable this connection in `Providers`.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "QWENPAW": {
+      "META": {
+        "TITLE": "Connect QwenPaw to Wanmo via custom OpenAI provider",
+        "DESCRIPTION": "Configure QwenPaw's Web Console OpenAI-compatible provider with a /v1 base_url, dedicated Wanmo key, and deepseek-v4-pro as a paid example model.",
+        "KEYWORDS": "QwenPaw, Wanmo, OpenAI-compatible, base_url, deepseek-v4-pro, Web Console"
+      },
+      "BADGE": "QwenPaw",
+      "TITLE": "Connect QwenPaw to Wanmo",
+      "SUBTITLE": "Connect QwenPaw's OpenAI-compatible chat provider in the Web Console to Wanmo.",
+      "OVERVIEW_DESC": "QwenPaw's OpenAI provider calls `AsyncOpenAI(base_url=...)`, `models.list()`, and `chat.completions.create(...)` for chat tests.\nCheck pricing first because running a chat model connectivity check sends a billable request.",
+      "STEP_1_TITLE": "Open Models in QwenPaw Console",
+      "STEP_1_DESC": "Open the QwenPaw Web Console and navigate to `Settings > Models`.\nRecord your current active provider and model so you can switch back later.",
+      "STEP_2_TITLE": "Set base URL and API key",
+      "STEP_2_DESC": "Create or select a custom OpenAI-compatible provider and set `base_url` to the address below stopping at `/v1`.\nPaste a dedicated Wanmo key into `api_key`. Keep secrets out of shared configs and chat.",
+      "STEP_3_TITLE": "Select model and note restart behavior",
+      "STEP_3_DESC": "Load models or enter `deepseek-v4-pro` as a paid example (not a default) for everyday assistant tasks.\nOptional backend-only note: `supports_openai_prompt_cache` is set in the custom provider JSON under `QWENPAW_SECRET_DIR/providers/custom` and takes effect on restart; editing `base_url` or `chat_model` in the UI drops only that declaration.",
+      "STEP_4_TITLE": "Verify a reply and Usage Logs",
+      "STEP_4_DESC": "Check pricing first, then send `Reply with OK. No tools.` in a test chat with no private files.\nConfirm `OK`, then match the model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "If connectivity fails, confirm `base_url` stops at `/v1` (not `/v1/chat/completions`) and that the active key matches your Wanmo dashboard.\nRemember that the built-in chat check sends a real completion request, so avoid repeated retries before checking `Usage Logs`.",
+      "TS_2_DESC": "To switch back in QwenPaw, reopen `Settings > Models`, restore your previous provider and model, and disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "KISS_TRANSLATOR": {
+      "META": {
+        "TITLE": "Connect KISS Translator to Wanmo (openai-compatible-bundle)",
+        "DESCRIPTION": "Set up KISS Translator v2.2.9+ with Wanmo using the official openai-compatible-bundle plugin, a /v1 baseUrl, secret apiKey, and a paid example model.",
+        "KEYWORDS": "KISS Translator, Wanmo, openai-compatible-bundle, Plugin API, gpt-4o-mini, MV3"
+      },
+      "BADGE": "KISS Translator",
+      "TITLE": "Connect KISS Translator to Wanmo",
+      "SUBTITLE": "Use the official openai-compatible-bundle plugin in KISS Translator v2.2.9+.",
+      "OVERVIEW_DESC": "KISS Translator v2.2.9+ disables legacy Request/Response Hook scripts for Chrome MV3 compliance.\nUse the official `openai-compatible-bundle` plugin (`chat-completions` service) with a `/v1` baseUrl and secret `apiKey`.",
+      "STEP_1_TITLE": "Install the official OpenAI plugin",
+      "STEP_1_DESC": "Note your current translation service so you can switch back later.\nOpen KISS Translator settings, go to the service plugins page, and install the official `openai-compatible-bundle` plugin from `fishjar/kiss-translator-plugins`.",
+      "STEP_2_TITLE": "Create a chat-completions instance",
+      "STEP_2_DESC": "Add a new instance using the `chat-completions` service (it declares `protocol: openai-chat-completions`).\nSet `baseUrl` to the address below stopping at `/v1`, and paste a dedicated Wanmo key into the secret `apiKey` field.",
+      "STEP_3_TITLE": "Set model and capabilities",
+      "STEP_3_DESC": "Enter `gpt-4o-mini` as a paid example (not a default) for fast low-cost translation.\nKeep only the capabilities you need enabled (`translate`, `chat`, `dictionary`, or `segmentSubtitle`), and save the instance.",
+      "STEP_4_TITLE": "Test one translation and check logs",
+      "STEP_4_DESC": "Check model pricing before running the built-in capability test. Translate one short public sentence with no private data.\nConfirm the output, then match the model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "Do not use old `Request Hook` or `Response Hook` scripts on v2.2.9+ because MV3 builds disable script execution.\nIf requests return `404`, verify `baseUrl` stops at `/v1` without `/chat/completions`, and confirm `apiKey` is active.",
+      "TS_2_DESC": "To switch back in KISS Translator, select your previous translation service for webpages and disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "AGENT_ZERO": {
+      "META": {
+        "TITLE": "Connect Agent Zero to Wanmo (Other OpenAI compatible)",
+        "DESCRIPTION": "Configure Agent Zero's built-in Other OpenAI compatible provider with a /v1 API Base, dotenv key storage, Docker host caveat, and a paid example model.",
+        "KEYWORDS": "Agent Zero, Wanmo, Other OpenAI compatible, API Base, claude-sonnet-5-5, LiteLLM"
+      },
+      "BADGE": "Agent Zero",
+      "TITLE": "Connect Agent Zero to Wanmo",
+      "SUBTITLE": "Route Agent Zero's main chat model through Wanmo using Other OpenAI compatible.",
+      "OVERVIEW_DESC": "Agent Zero ships a built-in `other` (`Other OpenAI compatible`) entry using `litellm_provider: openai` and `a0_api_mode: chat`.\nKeep your dedicated key in dotenv (never in YAML), and test in a disposable workspace.",
+      "STEP_1_TITLE": "Open Agent Zero Settings",
+      "STEP_1_DESC": "Open the Agent Zero Web UI and record your current chat provider and model so you can switch back later.\nGo to `Settings > External Services` to locate the OpenAI-compatible API key field stored in your dotenv file.",
+      "STEP_2_TITLE": "Set API Base and dedicated key",
+      "STEP_2_DESC": "Select `Other OpenAI compatible` in your model settings and set `API Base` to the address below stopping at `/v1`.\nStore a dedicated Wanmo key in dotenv (not YAML). Inside Docker, `localhost` refers to the container, so use a reachable HTTPS endpoint or `host.docker.internal` for local bridges.",
+      "STEP_3_TITLE": "Choose a model ID",
+      "STEP_3_DESC": "Enter `claude-sonnet-5-5` as a paid example (not a default) for multi-step agent tasks with tools.\nOptional: the community `custom_providers` plugin adds a `+` button in `Settings > Models > Edit Model Presets` to manage multiple custom providers in the UI.",
+      "STEP_4_TITLE": "Test safely and check Usage Logs",
+      "STEP_4_DESC": "Check pricing, then send `Reply with OK. Do not run tools or shell commands.` in a clean test chat.\nExpect `OK`, then match the model ID, time, and charge in Wanmo `Usage Logs` before running real tasks.",
+      "TS_1_DESC": "If requests fail with `404`, confirm `API Base` stops at `/v1` (no `/chat/completions` suffix). If running inside Docker, verify container egress and DNS.\nFor `401` errors, check that your dedicated key is saved in dotenv and restart or reload settings.",
+      "TS_2_DESC": "To switch back in Agent Zero, reopen model settings, restore your previous provider and model, and disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "DEEPTUTOR": {
+      "META": {
+        "TITLE": "Connect DeepTutor to Wanmo with custom OpenAI binding",
+        "DESCRIPTION": "Configure DeepTutor's custom OpenAI-compatible provider with a /v1 LLM_HOST, Chat Completions routing, dedicated key, and gpt-5.4-mini as a paid example model.",
+        "KEYWORDS": "DeepTutor, Wanmo, LLM_BINDING, custom, wire_api, gpt-5.4-mini"
+      },
+      "BADGE": "DeepTutor",
+      "TITLE": "Connect DeepTutor to Wanmo",
+      "SUBTITLE": "Configure DeepTutor's custom OpenAI-compatible binding for guided study chats.",
+      "OVERVIEW_DESC": "DeepTutor supports a `custom` OpenAI-compatible provider via `deeptutor init`, `.env`, or its Web UI.\nFor non-OpenAI hosts, DeepTutor routes Chat Completions by default; you can also pin `wire_api` to `chat_completions` explicitly.",
+      "STEP_1_TITLE": "Back up current LLM settings",
+      "STEP_1_DESC": "Check your existing DeepTutor `.env` or Web UI LLM configuration and note the current binding, host, and model so you can switch back later.\nCheck Wanmo model pricing before running `deeptutor init`, which probes the `/models` endpoint.",
+      "STEP_2_TITLE": "Set custom binding, host, and key",
+      "STEP_2_DESC": "Choose `custom` (`LLM_BINDING=custom`) and set `LLM_HOST` to the address below stopping at `/v1`.\nSet `LLM_API_KEY` to a dedicated Wanmo key stored privately in `.env` or the UI. Never commit `.env` or paste keys into chat.",
+      "STEP_3_TITLE": "Pick wire mode and model ID",
+      "STEP_3_DESC": "Set `LLM_MODEL` to `gpt-5.4-mini`, a paid example (not a default) for clear tutoring explanations.\nFor non-OpenAI hosts, DeepTutor uses Chat Completions by default; if you configure `wire_api`, pin it to `chat_completions` explicitly.",
+      "STEP_4_TITLE": "Run a short study check",
+      "STEP_4_DESC": "Send a brief prompt with no private notes: `Reply with OK. No tools.`\nExpect `OK`, then match the model ID, time, and charge in Wanmo `Usage Logs` before indexing large textbooks or running multi-step tutoring.",
+      "TS_1_DESC": "If requests return `404`, confirm `LLM_HOST` stops at `/v1` and pin `wire_api` to `chat_completions`.\nCheck `LLM_API_KEY` and account balance if authentication fails. Keep embedding models configured separately if you use RAG.",
+      "TS_2_DESC": "To switch back in DeepTutor, restore your noted binding, host, and model in `.env` or the Web UI, and disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "MANTELLA": {
+      "META": {
+        "TITLE": "Connect Mantella to Wanmo for Skyrim NPC dialogue",
+        "DESCRIPTION": "Configure Mantella's Web UI LLM Service field with a /v1 base URL, local GPT_SECRET_KEY.txt file, custom model entry, and claude-haiku-5-5 as a paid example.",
+        "KEYWORDS": "Mantella, Skyrim, Wanmo, LLM Service, GPT_SECRET_KEY.txt, claude-haiku-5-5"
+      },
+      "BADGE": "Mantella",
+      "TITLE": "Connect Mantella to Wanmo",
+      "SUBTITLE": "Route short Mantella NPC dialogue turns through Wanmo's OpenAI-compatible API.",
+      "OVERVIEW_DESC": "Mantella uses `AsyncOpenAI` with a freely editable `LLM Service` field in its local Web UI (`http://localhost:4999/ui`).\nStore your dedicated Wanmo key in `GPT_SECRET_KEY.txt`, and check pricing plus `max_tokens` before long play sessions.",
+      "STEP_1_TITLE": "Back up config and store your key",
+      "STEP_1_DESC": "Note your current `LLM Service` and `Model` values in the Mantella Web UI so you can switch back later.\nAPI keys are not entered in the Web UI: edit `GPT_SECRET_KEY.txt` on disk in your Mantella folder and paste a dedicated Wanmo key. Keep that file local and never share it.",
+      "STEP_2_TITLE": "Enter the custom LLM Service URL",
+      "STEP_2_DESC": "In the Mantella Web UI (`http://localhost:4999/ui`), open the `Large Language Model` tab.\nIgnore the preset dropdown options and type the base URL below into `LLM Service`, stopping at `/v1` with no `/chat/completions` suffix.",
+      "STEP_3_TITLE": "Choose model and bound parameters",
+      "STEP_3_DESC": "Click `Update` to fetch models or type `claude-haiku-5-5`, a paid example (not a default) for short NPC dialogue turns.\nUnder advanced `Parameters`, confirm `max_tokens` (default `250`) and `stop` tokens stay bounded so costs remain predictable.",
+      "STEP_4_TITLE": "Test one NPC turn and check logs",
+      "STEP_4_DESC": "Save settings, restart Mantella, and start a single short dialogue line with no private text.\nConfirm the NPC replies normally, then match the model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "If Mantella fails to connect or lists no models, verify `LLM Service` stops at `/v1`, `GPT_SECRET_KEY.txt` has no extra quotes or spaces, and your Wanmo balance is positive.\nIf lines cut off or ramble, adjust `max_tokens` and `Max Sentences per Response`.",
+      "TS_2_DESC": "To switch back in Mantella, reopen the `Large Language Model` tab, restore your previous `LLM Service` and `Model`, save, and disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
     }
   },
   "FOOTER": {

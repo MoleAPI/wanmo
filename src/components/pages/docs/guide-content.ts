@@ -1967,6 +1967,330 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "read-frog":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect Read Frog 1.70.0 to Wanmo with a custom OpenAI-compatible provider and a /v1 Base URL. Check model pricing before running Test connection, and keep API keys out of exported configs.",
+        install: {
+          label: "Read Frog OpenAI-compatible providers docs",
+          url: "https://www.readfrog.app/en/docs/providers/openai-compatible-providers",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "read-frog-1",
+              960,
+              360,
+              "Diagram of Read Frog Options API Providers form showing Provider Type OpenAI-compatible, Base URL stopping at /v1, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "read-frog-2",
+              960,
+              360,
+              "Diagram of Read Frog provider test controls showing Model ID gpt-4o-mini and the Test connection action.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "immersive-translate":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Immersive Translate expects the full /v1/chat/completions URL under More Settings, not a bare /v1 base URL. Check model pricing and lower requests per second before translating long pages or e-books.",
+        install: {
+          label: "Immersive Translate OpenAI service docs",
+          url: "https://immersivetranslate.com/en/docs/services/openai/",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "immersive-translate-1",
+              960,
+              360,
+              "Diagram of Immersive Translate OpenAI More Settings showing Service OpenAI, Custom API URL ending in /v1/chat/completions, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "immersive-translate-2",
+              960,
+              360,
+              "Diagram of Immersive Translate model and rate limit settings showing Custom Model gpt-4o-mini and Max Req / Sec lowered to 5.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "onyx":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.2-sol",
+        intro:
+          "Use Onyx's built-in OpenAI-Compatible card under Admin Panel > Language Models > Self-hosted & Custom. Clicking Connect runs a live test request against one selected model, so check pricing first.",
+        install: {
+          label: "Onyx custom inference provider docs",
+          url: "https://docs.onyx.app/admins/ai_models/custom_inference_provider",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "onyx-1",
+              960,
+              360,
+              "Diagram of Onyx Admin OpenAI-Compatible modal showing Display Name Wanmo, API Base URL stopping at /v1, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "onyx-2",
+              960,
+              360,
+              "Diagram of Onyx model selection panel showing Visible Model gpt-6.2-sol and Refresh models / Connect action.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "astrbot":
+      return {
+        illustrated: true,
+        exampleModel: "claude-haiku-5-5",
+        intro:
+          "AstrBot's openai_chat_completion adapter uses AsyncOpenAI(base_url=...) and calls models.list() when fetching models. Use a /v1 base URL, check pricing before testing, and keep bot channels scoped while validating.",
+        install: {
+          label: "AstrBot model configuration docs",
+          url: "https://docs.astrbot.app/en/config/model-config.html",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "astrbot-1",
+              960,
+              360,
+              "Diagram of AstrBot Providers OpenAI Compatible form showing Provider ID wanmo, API Base URL stopping at /v1, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "astrbot-2",
+              960,
+              360,
+              "Diagram of AstrBot Config AI Model selection showing Chat Model claude-haiku-5-5 and Endpoint Chat Completion.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "qwenpaw":
+      return {
+        illustrated: true,
+        exampleModel: "deepseek-v4-pro",
+        intro:
+          "QwenPaw's OpenAI provider calls AsyncOpenAI(base_url=...), models.list(), and chat.completions.create(...) for chat tests. Check pricing first because running a chat model connectivity check sends a billable request.",
+        install: {
+          label: "QwenPaw OpenAI provider source",
+          url: "https://github.com/agentscope-ai/QwenPaw/blob/4b3076824cf167e61d5479faaca211f8e750fd55/src/qwenpaw/providers/openai_provider.py",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "qwenpaw-1",
+              960,
+              360,
+              "Diagram of QwenPaw Settings Models panel showing Provider Custom OpenAI, base_url stopping at /v1, and a masked api_key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "qwenpaw-2",
+              960,
+              360,
+              "Diagram of QwenPaw active chat model settings showing chat_model deepseek-v4-pro and Endpoint Chat Completions.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "kiss-translator":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "KISS Translator v2.2.9+ disables legacy Request/Response Hook scripts for Chrome MV3 compliance. Use the official openai-compatible-bundle plugin (chat-completions service) with a /v1 baseUrl and secret apiKey.",
+        install: {
+          label: "KISS Translator openai-compatible-bundle plugin",
+          url: "https://github.com/fishjar/kiss-translator-plugins/blob/0f3b577f2e81b7654a72358504a5ac9b34e97914/plugins/openai-compatible-bundle/README.en.md",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "kiss-translator-1",
+              960,
+              360,
+              "Diagram of KISS Translator openai-compatible-bundle instance showing Service chat-completions, baseUrl stopping at /v1, and a masked apiKey field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "kiss-translator-2",
+              960,
+              360,
+              "Diagram of KISS Translator instance settings showing model gpt-4o-mini and enabled Capabilities translate / chat.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "agent-zero":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "Agent Zero ships a built-in other (Other OpenAI compatible) entry using litellm_provider: openai and a0_api_mode: chat. Keep your dedicated key in dotenv (never in YAML), and test in a disposable workspace.",
+        install: {
+          label: "Agent Zero model_providers.yaml source",
+          url: "https://github.com/agent0ai/agent-zero/blob/a6e41ca5330af21371f15fc62798f09f0393eedb/conf/model_providers.yaml",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "agent-zero-1",
+              960,
+              360,
+              "Diagram of Agent Zero Settings Model Provider panel showing Provider Other OpenAI compatible, API Base stopping at /v1, and a masked dotenv API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "agent-zero-2",
+              960,
+              360,
+              "Diagram of Agent Zero chat model settings showing Model ID claude-sonnet-5-5 and API Mode chat.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "deeptutor":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-5.4-mini",
+        intro:
+          "DeepTutor supports a custom OpenAI-compatible provider via deeptutor init, .env, or its Web UI. For non-OpenAI hosts, DeepTutor routes Chat Completions by default; you can also pin wire_api to chat_completions explicitly.",
+        install: {
+          label: "DeepTutor OpenAI-compatible provider source",
+          url: "https://github.com/HKUDS/DeepTutor/blob/37d9d984683e014a17c01751baf391dbe2933eec/deeptutor/services/llm/provider_core/openai_compat_provider.py",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "deeptutor-1",
+              960,
+              360,
+              "Diagram of DeepTutor Custom LLM Config showing LLM_BINDING custom, LLM_HOST stopping at /v1, and a masked LLM_API_KEY field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "deeptutor-2",
+              960,
+              360,
+              "Diagram of DeepTutor model and wire settings showing LLM_MODEL gpt-5.4-mini and wire_api chat_completions.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "mantella":
+      return {
+        illustrated: true,
+        exampleModel: "claude-haiku-5-5",
+        intro:
+          "Mantella uses AsyncOpenAI with a freely editable LLM Service field in its local Web UI (http://localhost:4999/ui). Store your dedicated Wanmo key in GPT_SECRET_KEY.txt, and check pricing plus max_tokens before long play sessions.",
+        install: {
+          label: "Mantella LLM definitions source",
+          url: "https://github.com/art-from-the-machine/Mantella/blob/c0c1ae6db01f3c2a14dbab8ec5c3e6419e4f6bac/src/config/definitions/llm_definitions.py",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "mantella-1",
+              960,
+              360,
+              "Diagram of Mantella Web UI Large Language Model tab showing LLM Service stopping at /v1 alongside the separate local GPT_SECRET_KEY.txt file reference (API keys are edited in the local file, not in the Web UI).",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "mantella-2",
+              960,
+              360,
+              "Diagram of Mantella model and parameter settings showing Model claude-haiku-5-5 and max_tokens 250.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "aiderdesk":
       return {
         illustrated: true,
