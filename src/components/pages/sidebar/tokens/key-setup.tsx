@@ -234,7 +234,7 @@ export function KeySetup({
                   </div>
                 </div>
               )}
-              {result && <RequestError {...result} />}
+              {result && <RequestError surface="api_test" {...result} />}
             </div>
           )}
         </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { errorCategory, trackEvent } from "@/lib/analytics";
 import {
   useTermsShown,
   type TermsNoticeVariant,
@@ -111,6 +112,7 @@ export function OAuthButtons(props: OAuthButtonsProps) {
     props.status.turnstile_check === true && !props.turnstileToken;
 
   async function handleOAuth(provider: OAuthProvider) {
+    trackEvent("signup_start", { method: "oauth" });
     setLoading(provider.key);
     logChatDebug("auth.oauth.start", { provider: provider.key });
     try {
@@ -131,6 +133,10 @@ export function OAuthButtons(props: OAuthButtonsProps) {
       );
       const url = buildOAuthAuthorizeUrl(provider.key, props.status, state);
       if (!url) {
+        trackEvent("auth_error", {
+          flow: "oauth",
+          category: "unexpected_response",
+        });
         logChatDebug("auth.oauth.no_url", { provider: provider.key });
         return;
       }
@@ -141,6 +147,10 @@ export function OAuthButtons(props: OAuthButtonsProps) {
       });
       window.location.assign(url);
     } catch (e) {
+      trackEvent("auth_error", {
+        flow: "oauth",
+        category: errorCategory(extractErrorDetail(e)),
+      });
       logChatDebug("auth.oauth.error", {
         provider: provider.key,
         error: extractErrorDetail(e),

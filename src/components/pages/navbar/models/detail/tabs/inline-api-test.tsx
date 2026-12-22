@@ -1,5 +1,6 @@
 "use client";
 
+import { errorCategory, onVisible } from "@/lib/analytics";
 import { CopyButton } from "@/components/elements/code/copy-button";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -256,7 +257,21 @@ function TestDrawer(props: Props & { secrets: string[] }) {
       </div>
       <div role="status" aria-live="polite" className="min-w-0 space-y-2">
         {running && <p>{t("RUNNING")}</p>}
-        {error && <p className="text-(--wm-down)">{t(error)}</p>}
+        {error && (
+          <p
+            ref={
+              error === "NETWORK" || error === "TIMEOUT"
+                ? onVisible("request_error_shown", {
+                    surface: "api_test",
+                    category: "other",
+                  })
+                : undefined
+            }
+            className="text-(--wm-down)"
+          >
+            {t(error)}
+          </p>
+        )}
         {visible && (
           <>
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -274,7 +289,18 @@ function TestDrawer(props: Props & { secrets: string[] }) {
               <CopyButton text={safe(visible.raw)} label={t("COPY")} />
             </div>
             {statusError && (
-              <p className="text-(--wm-down)">{t(statusError)}</p>
+              <p
+                ref={onVisible("request_error_shown", {
+                  surface: "api_test",
+                  category: errorCategory({
+                    status: visible.status,
+                    message: "",
+                  }),
+                })}
+                className="text-(--wm-down)"
+              >
+                {t(statusError)}
+              </p>
             )}
             {visible.text && (
               <p className="wrap-anywhere whitespace-pre-wrap">

@@ -1,5 +1,6 @@
 "use client";
 
+import { errorCategory, onVisible } from "@/lib/analytics";
 import { Icon } from "@/components/ui/icon";
 import { useTaskStatusQuery } from "@/hooks/ai/chat-hook";
 import { useSnapshotQuery } from "@/hooks/ai/image-hook";
@@ -122,7 +123,14 @@ export function MediaResult({
   return (
     <div className="mt-4 space-y-3">
       {failed && (
-        <p role="alert" className="text-destructive text-sm">
+        <p
+          ref={onVisible("request_error_shown", {
+            surface: "studio",
+            category: errorCategory({ message: task.data?.failReason ?? "" }),
+          })}
+          role="alert"
+          className="text-destructive text-sm"
+        >
           {task.data?.failReason ?? t("STUDIO.CREATE.ERROR_TITLE")}
         </p>
       )}

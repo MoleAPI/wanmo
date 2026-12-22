@@ -1,5 +1,8 @@
 import type { EpayCheckout, LantuCheckout, TopUpInfoData } from "@/openapi";
 
+export const CHECKOUT_POLL_MS = 2_000;
+export const CHECKOUT_TIMEOUT_MS = 120_000;
+
 const independentMethods = new Set([
   "balance",
   "stripe",

@@ -1,8 +1,10 @@
 "use client";
+import { errorCategory, onVisible } from "@/lib/analytics";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { errorAction } from "@/lib/api/actionable-error";
 export function RequestError(props: {
+  surface?: "chat" | "api_test";
   message: string;
   status?: number | null;
   code?: string | null;
@@ -11,7 +13,17 @@ export function RequestError(props: {
   const t = useTranslations();
   const action = errorAction(props);
   return (
-    <div className="min-w-0 text-sm break-words" role="alert">
+    <div
+      ref={
+        props.surface &&
+        onVisible("request_error_shown", {
+          surface: props.surface,
+          category: errorCategory(props),
+        })
+      }
+      className="min-w-0 text-sm break-words"
+      role="alert"
+    >
       {action ? (
         <>
           {t(action.message)}{" "}

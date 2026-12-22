@@ -12,6 +12,7 @@ import {
   stripePayBody,
   subscriptionEpayPayBody,
   subscriptionPayBody,
+  subscriptionStripePayBody,
   subscriptionPreferenceBody,
   topUpQuoteBody,
   partnerQuoteBody,
@@ -251,7 +252,7 @@ export const billingRoute = new Elysia({ prefix: "/core" })
     async ({ body, upstream }) =>
       unwrap(await subscriptionRequestStripePay(body, upstream)),
     {
-      body: subscriptionPayBody,
+      body: subscriptionStripePayBody,
       detail: payDetail("stripe", "subscription"),
     },
   )

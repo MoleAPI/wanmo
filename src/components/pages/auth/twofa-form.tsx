@@ -1,5 +1,7 @@
 "use client";
 
+import { errorCategory, trackEvent } from "@/lib/analytics";
+import { extractErrorDetail } from "@/lib/utils/client";
 import { Button } from "@/components/ui/button";
 import { GlassAuthCard } from "@/components/ui/glass-auth-card";
 import { Input } from "@/components/ui/input";
@@ -55,6 +57,10 @@ export function TwoFAForm(props: TwoFAFormProps) {
       logChatDebug("auth.2fa_verified", {});
       props.onSuccess();
     } catch (e) {
+      trackEvent("auth_error", {
+        flow: "twofa",
+        category: errorCategory(extractErrorDetail(e)),
+      });
       logChatDebug("auth.2fa_failed", {
         error: String(e instanceof Error ? e.message : e).slice(0, 200),
       });

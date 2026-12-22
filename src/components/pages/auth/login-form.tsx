@@ -1,5 +1,7 @@
 "use client";
 
+import { useSignupStart } from "./use-signup-start";
+import { errorCategory, trackEvent } from "@/lib/analytics";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 
 import { safeJsonParse } from "@/lib/utils/base";
@@ -43,6 +45,7 @@ import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 export function LoginForm() {
+  const startSignup = useSignupStart("password");
   const t = useTranslations();
   const locale = useLocale();
   const loginMutation = useLoginMutation();
@@ -67,7 +70,13 @@ export function LoginForm() {
   const turnstileRef = useRef<TurnstileInstance>(null);
 
   useEffect(() => {
-    if (oauthError) void setOauthError(null);
+    if (oauthError) {
+      trackEvent("auth_error", {
+        flow: "oauth",
+        category: errorCategory({ message: oauthError }),
+      });
+      void setOauthError(null);
+    }
   }, [oauthError, setOauthError]);
 
   // An OAuth login whose account has 2FA lands here with the challenge it still owes.
@@ -122,6 +131,10 @@ export function LoginForm() {
       // bounce: the redirect cookie gets eaten and the auth gate sends the user
       // straight back with nothing on screen.
       if (!result || !("access_token" in result) || !result.access_token) {
+        trackEvent("auth_error", {
+          flow: "login",
+          category: "unexpected_response",
+        });
         logChatDebug("auth.login_no_session", {});
         setFormError(t("ERRORS.UNEXPECTED_ERROR"));
         return;
@@ -130,7 +143,12 @@ export function LoginForm() {
       logChatDebug("auth.login_done", { via: "password" });
       finishLogin(locale);
     } catch (e) {
-      logChatDebug("auth.login_error", { error: extractErrorDetail(e) });
+      const error = extractErrorDetail(e);
+      trackEvent("auth_error", {
+        flow: "login",
+        category: errorCategory(error),
+      });
+      logChatDebug("auth.login_error", { error });
       turnstileRef.current?.reset();
       setTurnstileToken(undefined);
     }
@@ -181,6 +199,8 @@ export function LoginForm() {
         {showPasswordForm && (
           <Form {...form}>
             <form
+              onInputCapture={startSignup}
+              onSubmitCapture={startSignup}
               onSubmit={(e) => {
                 form.handleSubmit(onSubmit)(e);
               }}
