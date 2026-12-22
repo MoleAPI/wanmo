@@ -106,7 +106,7 @@ async function stripeClient(key: string) {
   return client;
 }
 
-function EmbeddedCard({
+export function EmbeddedCard({
   publishableKey,
   secret,
   cancel,
