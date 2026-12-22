@@ -4481,6 +4481,488 @@ model = "YOUR_MODEL_ID"`,
     },
   },
   {
+    slug: "read-frog",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "read-frog" },
+    },
+    i18nPrefix: "DOCS.READ_FROG",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.READ_FROG.TITLE",
+    subtitleKey: "DOCS.READ_FROG.SUBTITLE",
+    badgeKey: "DOCS.READ_FROG.BADGE",
+    iconKey: "read-frog",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.READ_FROG.STEP_1_TITLE",
+        bodyKey: "DOCS.READ_FROG.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.READ_FROG.STEP_2_TITLE",
+        bodyKey: "DOCS.READ_FROG.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.READ_FROG.STEP_3_TITLE",
+        bodyKey: "DOCS.READ_FROG.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.READ_FROG.STEP_4_TITLE",
+        bodyKey: "DOCS.READ_FROG.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.READ_FROG.TS_1_DESC", "DOCS.READ_FROG.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "1.70.0",
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Read Frog OpenAI-compatible providers docs",
+          url: "https://www.readfrog.app/en/docs/providers/openai-compatible-providers",
+        },
+        {
+          label: "Read Frog provider URL field source",
+          url: "https://github.com/mengxi-ream/read-frog/blob/ae609f052c3535e0d1156b808094494c9e4f32be/src/entrypoints/options/pages/api-providers/providers-config/provider-config-form/provider-url-field.tsx",
+        },
+      ],
+    },
+  },
+  {
+    slug: "immersive-translate",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "immersive-translate" },
+    },
+    i18nPrefix: "DOCS.IMMERSIVE_TRANSLATE",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.IMMERSIVE_TRANSLATE.TITLE",
+    subtitleKey: "DOCS.IMMERSIVE_TRANSLATE.SUBTITLE",
+    badgeKey: "DOCS.IMMERSIVE_TRANSLATE.BADGE",
+    iconKey: "immersive-translate",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    apiPath: "/chat/completions",
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_1_TITLE",
+        bodyKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_2_TITLE",
+        bodyKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1/chat/completions` },
+      },
+      {
+        titleKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_3_TITLE",
+        bodyKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_4_TITLE",
+        bodyKey: "DOCS.IMMERSIVE_TRANSLATE.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.IMMERSIVE_TRANSLATE.TS_1_DESC",
+      "DOCS.IMMERSIVE_TRANSLATE.TS_2_DESC",
+    ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Immersive Translate OpenAI service docs",
+          url: "https://immersivetranslate.com/en/docs/services/openai/",
+        },
+        {
+          label: "Immersive Translate custom AI models docs",
+          url: "https://immersivetranslate.com/en/docs/services/ai/",
+        },
+      ],
+    },
+  },
+  {
+    slug: "onyx",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "onyx" },
+    },
+    i18nPrefix: "DOCS.ONYX",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.ONYX.TITLE",
+    subtitleKey: "DOCS.ONYX.SUBTITLE",
+    badgeKey: "DOCS.ONYX.BADGE",
+    iconKey: "onyx",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ONYX.STEP_1_TITLE",
+        bodyKey: "DOCS.ONYX.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.ONYX.STEP_2_TITLE",
+        bodyKey: "DOCS.ONYX.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.ONYX.STEP_3_TITLE",
+        bodyKey: "DOCS.ONYX.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.ONYX.STEP_4_TITLE",
+        bodyKey: "DOCS.ONYX.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.ONYX.TS_1_DESC", "DOCS.ONYX.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Onyx custom inference provider docs",
+          url: "https://docs.onyx.app/admins/ai_models/custom_inference_provider",
+        },
+        {
+          label: "Onyx OpenAICompatibleModal source",
+          url: "https://github.com/onyx-dot-app/onyx/blob/5814c42e5d1dccd6d85bdc35d558870740bd9604/web/src/sections/modals/languageModels/OpenAICompatibleModal.tsx",
+        },
+      ],
+    },
+  },
+  {
+    slug: "astrbot",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "astrbot" },
+    },
+    i18nPrefix: "DOCS.ASTRBOT",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.ASTRBOT.TITLE",
+    subtitleKey: "DOCS.ASTRBOT.SUBTITLE",
+    badgeKey: "DOCS.ASTRBOT.BADGE",
+    iconKey: "astrbot",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ASTRBOT.STEP_1_TITLE",
+        bodyKey: "DOCS.ASTRBOT.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.ASTRBOT.STEP_2_TITLE",
+        bodyKey: "DOCS.ASTRBOT.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.ASTRBOT.STEP_3_TITLE",
+        bodyKey: "DOCS.ASTRBOT.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.ASTRBOT.STEP_4_TITLE",
+        bodyKey: "DOCS.ASTRBOT.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.ASTRBOT.TS_1_DESC", "DOCS.ASTRBOT.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "AstrBot model configuration docs",
+          url: "https://docs.astrbot.app/en/config/model-config.html",
+        },
+        {
+          label: "AstrBot OpenAI source adapter",
+          url: "https://github.com/AstrBotDevs/AstrBot/blob/8fa16afeefc9385e11691ceaaecc70a88b8ef23a/astrbot/core/provider/sources/openai_source.py",
+        },
+      ],
+    },
+  },
+  {
+    slug: "qwenpaw",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "qwenpaw" },
+    },
+    i18nPrefix: "DOCS.QWENPAW",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.QWENPAW.TITLE",
+    subtitleKey: "DOCS.QWENPAW.SUBTITLE",
+    badgeKey: "DOCS.QWENPAW.BADGE",
+    iconKey: "qwenpaw",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.QWENPAW.STEP_1_TITLE",
+        bodyKey: "DOCS.QWENPAW.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.QWENPAW.STEP_2_TITLE",
+        bodyKey: "DOCS.QWENPAW.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.QWENPAW.STEP_3_TITLE",
+        bodyKey: "DOCS.QWENPAW.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.QWENPAW.STEP_4_TITLE",
+        bodyKey: "DOCS.QWENPAW.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.QWENPAW.TS_1_DESC", "DOCS.QWENPAW.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "QwenPaw OpenAI provider source",
+          url: "https://github.com/agentscope-ai/QwenPaw/blob/4b3076824cf167e61d5479faaca211f8e750fd55/src/qwenpaw/providers/openai_provider.py",
+        },
+      ],
+    },
+  },
+  {
+    slug: "kiss-translator",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "kiss-translator" },
+    },
+    i18nPrefix: "DOCS.KISS_TRANSLATOR",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.KISS_TRANSLATOR.TITLE",
+    subtitleKey: "DOCS.KISS_TRANSLATOR.SUBTITLE",
+    badgeKey: "DOCS.KISS_TRANSLATOR.BADGE",
+    iconKey: "kiss-translator",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.KISS_TRANSLATOR.STEP_1_TITLE",
+        bodyKey: "DOCS.KISS_TRANSLATOR.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.KISS_TRANSLATOR.STEP_2_TITLE",
+        bodyKey: "DOCS.KISS_TRANSLATOR.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.KISS_TRANSLATOR.STEP_3_TITLE",
+        bodyKey: "DOCS.KISS_TRANSLATOR.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.KISS_TRANSLATOR.STEP_4_TITLE",
+        bodyKey: "DOCS.KISS_TRANSLATOR.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.KISS_TRANSLATOR.TS_1_DESC",
+      "DOCS.KISS_TRANSLATOR.TS_2_DESC",
+    ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "KISS Translator custom API deprecation notice",
+          url: "https://github.com/fishjar/kiss-translator/blob/1740ad037f43fac834f2b241f9ac59ed23562e49/custom-api_v2.md",
+        },
+        {
+          label: "KISS Translator openai-compatible-bundle plugin",
+          url: "https://github.com/fishjar/kiss-translator-plugins/blob/0f3b577f2e81b7654a72358504a5ac9b34e97914/plugins/openai-compatible-bundle/README.en.md",
+        },
+      ],
+    },
+  },
+  {
+    slug: "agent-zero",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "agent-zero" },
+    },
+    i18nPrefix: "DOCS.AGENT_ZERO",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.AGENT_ZERO.TITLE",
+    subtitleKey: "DOCS.AGENT_ZERO.SUBTITLE",
+    badgeKey: "DOCS.AGENT_ZERO.BADGE",
+    iconKey: "agent-zero",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.AGENT_ZERO.STEP_1_TITLE",
+        bodyKey: "DOCS.AGENT_ZERO.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.AGENT_ZERO.STEP_2_TITLE",
+        bodyKey: "DOCS.AGENT_ZERO.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.AGENT_ZERO.STEP_3_TITLE",
+        bodyKey: "DOCS.AGENT_ZERO.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.AGENT_ZERO.STEP_4_TITLE",
+        bodyKey: "DOCS.AGENT_ZERO.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.AGENT_ZERO.TS_1_DESC", "DOCS.AGENT_ZERO.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Agent Zero model_providers.yaml source",
+          url: "https://github.com/agent0ai/agent-zero/blob/a6e41ca5330af21371f15fc62798f09f0393eedb/conf/model_providers.yaml",
+        },
+        {
+          label: "Agent Zero Custom Providers plugin docs",
+          url: "https://www.agent-zero.ai/p/a0/plugins/custom_providers/",
+        },
+      ],
+    },
+  },
+  {
+    slug: "deeptutor",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "deeptutor" },
+    },
+    i18nPrefix: "DOCS.DEEPTUTOR",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.DEEPTUTOR.TITLE",
+    subtitleKey: "DOCS.DEEPTUTOR.SUBTITLE",
+    badgeKey: "DOCS.DEEPTUTOR.BADGE",
+    iconKey: "deeptutor",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.DEEPTUTOR.STEP_1_TITLE",
+        bodyKey: "DOCS.DEEPTUTOR.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.DEEPTUTOR.STEP_2_TITLE",
+        bodyKey: "DOCS.DEEPTUTOR.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.DEEPTUTOR.STEP_3_TITLE",
+        bodyKey: "DOCS.DEEPTUTOR.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.DEEPTUTOR.STEP_4_TITLE",
+        bodyKey: "DOCS.DEEPTUTOR.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.DEEPTUTOR.TS_1_DESC", "DOCS.DEEPTUTOR.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "DeepTutor OpenAI-compatible provider source",
+          url: "https://github.com/HKUDS/DeepTutor/blob/37d9d984683e014a17c01751baf391dbe2933eec/deeptutor/services/llm/provider_core/openai_compat_provider.py",
+        },
+      ],
+    },
+  },
+  {
+    slug: "mantella",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "mantella" },
+    },
+    i18nPrefix: "DOCS.MANTELLA",
+    kind: "rp",
+    category: "roleplay",
+    titleKey: "DOCS.MANTELLA.TITLE",
+    subtitleKey: "DOCS.MANTELLA.SUBTITLE",
+    badgeKey: "DOCS.MANTELLA.BADGE",
+    iconKey: "mantella",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.MANTELLA.STEP_1_TITLE",
+        bodyKey: "DOCS.MANTELLA.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.MANTELLA.STEP_2_TITLE",
+        bodyKey: "DOCS.MANTELLA.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.MANTELLA.STEP_3_TITLE",
+        bodyKey: "DOCS.MANTELLA.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.MANTELLA.STEP_4_TITLE",
+        bodyKey: "DOCS.MANTELLA.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.MANTELLA.TS_1_DESC", "DOCS.MANTELLA.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Mantella LLM definitions source",
+          url: "https://github.com/art-from-the-machine/Mantella/blob/c0c1ae6db01f3c2a14dbab8ec5c3e6419e4f6bac/src/config/definitions/llm_definitions.py",
+        },
+      ],
+    },
+  },
+  {
     slug: "aiderdesk",
     href: {
       pathname: "/docs/integrations/[slug]",
