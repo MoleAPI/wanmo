@@ -1643,6 +1643,114 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "openhands":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.2-astra",
+        intro:
+          "Connect the OpenHands local web UI only to Wanmo via OpenAI Chat Completions in a new disposable empty workspace. Calls can incur charges. Check model pricing before testing.",
+        install: {
+          label: "OpenHands documentation",
+          url: "https://docs.openhands.dev/openhands/usage/llms/local-llms",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "openhands-1",
+              960,
+              360,
+              "Redrawn OpenHands local web UI Settings > LLM advanced panel showing Base URL set to an address ending in /v1 and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "openhands-2",
+              960,
+              360,
+              "Redrawn OpenHands local web UI panel showing Advanced turned on, Custom Model set to example openai/gpt-6.2-astra, and a masked API Key.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "zcode":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.2-sol",
+        intro:
+          "Configure a blank ZCode Agent desktop project with OpenAI Chat Completions. Check Wanmo costs before testing a model or sending any prompt.",
+        install: {
+          label: "ZCode desktop Model settings",
+          url: "https://zcode.z.ai/en/docs/configuration",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "zcode-1",
+              960,
+              360,
+              "Redrawn ZCode custom provider settings panel showing Name set to Wanmo, Base URL ending in /v1 only, API format set to Chat Completions, and a masked API key.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "zcode-2",
+              960,
+              360,
+              "Redrawn ZCode model settings panel showing Model ID set to example gpt-6.2-sol, the enable switch turned on, and Test model.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "portkey":
+      return {
+        illustrated: true,
+        exampleModel: "gemini-3.8-flash",
+        intro:
+          "Connect Portkey AI Gateway in Strata Cloud Manager to Wanmo for OpenAI Chat Completions. Requires Add Provider permission, approval, and separate keys. Test calls can incur cost.",
+        install: {
+          label: "Portkey AI Gateway documentation",
+          url: "https://portkey.ai/docs/aigw/integrations/llms/byollm",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "portkey-1",
+              960,
+              360,
+              "Provider form showing OpenAI, Custom Host ending in /v1, masked Authorization, and Name set to wanmo.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "portkey-2",
+              960,
+              360,
+              "Gateway request panel showing method POST, endpoint https://aigw.portkey.ai/v1/chat/completions, masked gateway Authorization, and model @wanmo/gemini-3.8-flash.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "aiderdesk":
       return {
         illustrated: true,
