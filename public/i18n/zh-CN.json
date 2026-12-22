@@ -3712,6 +3712,69 @@
       "TS_1_DESC": "If requests fail, confirm `Name` is `wanmo`, `@wanmo/` appears only at the gateway, and `Custom Host` ends in `/v1` only with no endpoint suffix.\nAlso verify `Content-Type: application/json`, gateway `Authorization: Bearer $PORTKEY_API_KEY`, your dedicated Wanmo upstream key, and `Add Provider` permission.",
       "TS_2_DESC": "Switch back to your previous provider and model choices, then remove only the unused `wanmo` test route.\nRevoke the dedicated Wanmo API key if unused. Leave unrelated routes and keys untouched."
     },
+    "MSTY_GO": {
+      "META": {
+        "TITLE": "Connect Msty Go to Wanmo",
+        "DESCRIPTION": "Step-by-step guide to connect the Msty Go desktop app (not Msty Studio) to Wanmo over OpenAI Chat Completions, if supported, with Wanmo Usage Logs verification.",
+        "KEYWORDS": "Msty Go, Wanmo, OpenAI Chat Completions, Model Providers, New Provider, Custom Models, Usage Logs"
+      },
+      "BADGE": "Msty Go",
+      "TITLE": "Connect Msty Go to Wanmo",
+      "SUBTITLE": "Add Wanmo as a separate non-managed provider in the Msty Go desktop app.",
+      "OVERVIEW_DESC": "Confirm Wanmo pricing, balance, and cost limits before changing settings or making calls.\nOnly proceed if Msty Go offers an editable Base URL and an OpenAI-compatible Chat Completions Type, not Responses only.",
+      "STEP_1_TITLE": "Back up current provider settings",
+      "STEP_1_DESC": "Open `Settings > Model Providers` in the Msty Go desktop app. Record your current provider and model names so you can restore them later.\nLeave existing providers and Msty Studio unchanged.",
+      "STEP_2_TITLE": "Add a non-managed Wanmo provider",
+      "STEP_2_DESC": "In `New Provider`, choose an OpenAI-compatible Chat Completions `Type` if available (not Responses only). Set `Name` to `Wanmo`.\nIf `Base URL` is editable, paste the address below (ends in `/v1` only). Enter a dedicated `API Key`. Never paste it in chat.",
+      "STEP_3_TITLE": "Add a custom model ID and save",
+      "STEP_3_DESC": "Open `Custom Models > Add` and enter `gpt-6.2-sol` (paid example for routine tool-assisted agent work, not a default). Leave `Default context window` and `Default reserved output` set to `Auto`.\nSelect the final `Add` to save. Confirm `gpt-6.2-sol` is selectable before chatting.",
+      "STEP_4_TITLE": "Run a minimal connection check",
+      "STEP_4_DESC": "Confirm Wanmo cost limits first. In Msty Go, open a new chat (empty workspace, no tools or automation). Select `gpt-6.2-sol` and send `Reply with OK. No tools.`\nExpect `OK`. Match model ID, time, and charge in Wanmo Usage Logs before assigning agents.",
+      "TS_1_DESC": "Confirm you are in the Msty Go desktop app, not Msty Studio. Open `Settings > Model Providers` and inspect your `Wanmo` provider entry.\nStop if `Base URL` is not editable or `Type` only supports Responses. Otherwise, confirm `Type` is an OpenAI-compatible Chat Completions option and `Name` is `Wanmo`.\nConfirm `Base URL` matches the address below and ends in `/v1` only. Check that the dedicated `API Key` is active and never pasted into chat.\nIn `Custom Models`, verify the paid example ID `gpt-6.2-sol` (not a default) is saved with the final `Add` button. Confirm `Default context window` and `Default reserved output` are both `Auto`.\nCheck Wanmo Usage Logs to match the model ID, time, and charge. Use the logs to separate authentication or balance errors from model setup issues.",
+      "TS_2_DESC": "To restore your prior setup, open `Settings > Model Providers` and switch back to the provider settings you recorded in step 1.\nRemove the `Wanmo` provider if unused, then revoke any unused or exposed API key in Wanmo and check Wanmo Usage Logs to confirm no unexpected charges remain."
+    },
+    "OPENFIC": {
+      "META": {
+        "TITLE": "Connect OpenFic to Wanmo",
+        "DESCRIPTION": "Connect the English OpenFic UI on a trusted instance to Wanmo via OpenAI Chat Completions for fiction drafting, with manual model setup and a minimal check.",
+        "KEYWORDS": "OpenFic, Wanmo, OpenAI Compatible, OpenAI Chat Completions, claude-sonnet-5-5, fiction drafting, API setup"
+      },
+      "BADGE": "OpenFic",
+      "TITLE": "Connect OpenFic to Wanmo",
+      "SUBTITLE": "Connect the English OpenFic UI on a trusted instance to Wanmo via OpenAI Chat Completions for fiction drafting.",
+      "OVERVIEW_DESC": "Use the English OpenFic UI on a trusted instance to connect to Wanmo via OpenAI Chat Completions for fiction drafting. Confirm cost before any API calls. Example model `claude-sonnet-5-5` is paid, not a default.",
+      "STEP_1_TITLE": "Open provider settings and back up",
+      "STEP_1_DESC": "Back up only your previous model and provider names on your trusted instance. Confirm cost in Wanmo before making API calls. In the English OpenFic UI, open `Settings > Providers > New Connection`.",
+      "STEP_2_TITLE": "Add the Wanmo provider",
+      "STEP_2_DESC": "Set `Provider Type` to `OpenAI Compatible`, not the Responses variant. Set `Name` to `Wanmo`. Paste the address below into `Service URL`. End at `/v1` only. Enter a dedicated Wanmo key in `API Key`. Never paste it into chat. Then save.",
+      "STEP_3_TITLE": "Register a manual model",
+      "STEP_3_DESC": "Open `Settings > Models > New Model`. Choose `Task Type`: `Language Model (LLM)`, `Provider`: `Wanmo`, `Model Name`: `Draft`. Manually type the exact ID directly in `Model`, even if the list is empty. Example: `claude-sonnet-5-5` for scene revisions (paid, not a default). Then save.",
+      "STEP_4_TITLE": "Send a minimal check",
+      "STEP_4_DESC": "Confirm cost first. Start a `New chat` and select `Draft`. Do not paste a private manuscript. Send `Reply with OK. No tools.` Expect `OK`. Then match the model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "In OpenFic on a trusted instance, open `Settings > Providers` for the `Wanmo` connection. Confirm `Provider Type` is `OpenAI Compatible` (not the Responses variant). Confirm `Service URL` ends at `/v1` only, with no endpoint suffix. Confirm `API Key` is an active dedicated Wanmo key, never pasted in chat.\nOpen `Settings > Models` and check the entry where `Model Name` is `Draft`. Confirm `Task Type` is `Language Model (LLM)` and `Provider` is `Wanmo`. Confirm `Model` holds your exact ID (paid example `claude-sonnet-5-5`, not a default). If a call fails or billing looks unexpected, compare model ID, time, and charge in Wanmo `Usage Logs`.",
+      "TS_2_DESC": "In OpenFic on a trusted instance, open `Settings > Providers` and `Settings > Models`. Use your backed-up provider and model names to switch back.\nIf unused, remove the `Draft` model and the `Wanmo` provider. Then revoke the unused dedicated API key in Wanmo."
+    },
+    "TAURITAVERN": {
+      "META": {
+        "TITLE": "Connect TauriTavern to Wanmo — Setup Guide",
+        "DESCRIPTION": "Connect TauriTavern's English UI to Wanmo via OpenAI Chat Completions using a dedicated API key, a paid model example, and a Usage Logs check.",
+        "KEYWORDS": "TauriTavern, Wanmo, OpenAI Chat Completions, Custom (OpenAI-compatible), claude-haiku-5-5, API setup, Usage Logs"
+      },
+      "BADGE": "TauriTavern",
+      "TITLE": "Connect TauriTavern to Wanmo",
+      "SUBTITLE": "Configure TauriTavern's English UI for roleplay replies through Wanmo's OpenAI Chat Completions API.",
+      "OVERVIEW_DESC": "Connect TauriTavern's English UI to Wanmo via OpenAI Chat Completions. Every request uses your paid Wanmo balance, so check costs before sending any call. Use a dedicated API key, and never paste it into chat.",
+      "STEP_1_TITLE": "Open API settings and back up",
+      "STEP_1_DESC": "Click the plug icon to open `API Connections`. Note your current `API`, `Chat Completion Source`, endpoint, key label, and model first. Never store raw API keys in notes. Then set `API` to `Chat Completion`.",
+      "STEP_2_TITLE": "Set the endpoint and key",
+      "STEP_2_DESC": "Set `Chat Completion Source` to `Custom (OpenAI-compatible)`, not Responses. Paste the address shown as code below Step 2 into `Custom Endpoint (Base URL)`. It must end in `/v1` only. Enter a dedicated Wanmo key in `Custom API Key`. Never paste keys into chat.",
+      "STEP_3_TITLE": "Select a model and connect",
+      "STEP_3_DESC": "In `Enter a Model ID`, type `claude-haiku-5-5` as a low-cost paid example suited to frequent short roleplay turns instead of a default model. Click `Connect` to apply the model setting.",
+      "STEP_4_TITLE": "Run a minimal check",
+      "STEP_4_DESC": "Wanmo checks use paid balance. Optional paid `Test Message` does not send your custom prompt. Send `Reply with OK.` in a fresh TauriTavern chat with no private data. Expect `OK` (character prompts may alter wording). Match `claude-haiku-5-5`, time, and charge in `Usage Logs`.",
+      "TS_1_DESC": "If TauriTavern requests fail, confirm `API` is `Chat Completion` and `Chat Completion Source` is `Custom (OpenAI-compatible)`, not Responses.\nVerify `Custom Endpoint (Base URL)` ends in `/v1` only. Confirm `Custom API Key` holds an active dedicated Wanmo key. Check your paid Wanmo balance. Never paste keys into chat.\nIf `Reply with OK.` differs from `OK`, check whether character prompts added wording. Match `claude-haiku-5-5`, time, and charge in Wanmo `Usage Logs`.",
+      "TS_2_DESC": "To switch back in TauriTavern, reopen `API Connections`. Restore the `API`, `Chat Completion Source`, endpoint, and model you noted in Step 1. Select or re-enter your previous key securely.\nClick `Connect` to apply these settings. Revoke any unused dedicated key in your Wanmo dashboard."
+    },
     "AIDERDESK": {
       "META": {
         "TITLE": "AiderDesk Custom Provider Setup | {appName}",

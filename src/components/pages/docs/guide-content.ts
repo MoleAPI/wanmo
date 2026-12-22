@@ -1751,6 +1751,114 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "msty-go":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.2-sol",
+        intro:
+          "Confirm Wanmo pricing, balance, and cost limits before changing settings or making calls. Only proceed if Msty Go offers an editable Base URL and an OpenAI-compatible Chat Completions Type, not Responses only.",
+        install: {
+          label: "Msty Go documentation and official screenshot",
+          url: "https://docs.msty.ai/go/model-providers",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "msty-go-1",
+              960,
+              360,
+              "Redrawn Msty Go desktop New Provider panel under Model Providers showing a Type field set to an OpenAI-compatible Chat Completions option, Name set to Wanmo, an editable Base URL field ending in /v1, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "msty-go-2",
+              960,
+              360,
+              "Redrawn Msty Go desktop New Provider panel showing Custom Models with model ID gpt-6.2-sol added, Default context window set to Auto, Default reserved output set to Auto, and the final Add button.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "openfic":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "Use the English OpenFic UI on a trusted instance to connect to Wanmo via OpenAI Chat Completions for fiction drafting. Confirm cost before any API calls. Example model `claude-sonnet-5-5` is paid, not a default.",
+        install: {
+          label: "OpenFic documentation",
+          url: "https://github.com/syrizelink/OpenFic",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "openfic-1",
+              960,
+              360,
+              "Redrawn OpenFic new provider connection panel showing Provider Type set to OpenAI Compatible, Name set to Wanmo, Service URL ending at /v1 only, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "openfic-2",
+              960,
+              360,
+              "Redrawn OpenFic new model panel showing Model Name set to Draft, Task Type set to Language Model (LLM), Provider set to Wanmo, and Model set to claude-sonnet-5-5.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "tauritavern":
+      return {
+        illustrated: true,
+        exampleModel: "claude-haiku-5-5",
+        intro:
+          "Connect TauriTavern's English UI to Wanmo via OpenAI Chat Completions. Every request uses your paid Wanmo balance, so check costs before sending any call. Use a dedicated API key, and never paste it into chat.",
+        install: {
+          label: "TauriTavern official documentation",
+          url: "https://github.com/Darkatse/TauriTavern",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "tauritavern-1",
+              960,
+              360,
+              "Redrawn TauriTavern API Connections panel showing Chat Completion Source set to Custom (OpenAI-compatible), Custom Endpoint (Base URL), and a masked Custom API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "tauritavern-2",
+              960,
+              360,
+              "Redrawn TauriTavern API Connections panel showing Enter a Model ID set to claude-haiku-5-5, Connect, and Test Message.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "aiderdesk":
       return {
         illustrated: true,
