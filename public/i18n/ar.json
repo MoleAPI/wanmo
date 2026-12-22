@@ -5188,6 +5188,7 @@
       "SUBSCRIPTION_ONLY": "الاشتراك فقط"
     },
     "TOPUP": {
+      "HOSTED": "الدفع على موقع Stripe",
       "ACTUAL_PAYMENT": "الدفع الفعلي",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "امسح رمز QR باستخدام WeChat للدفع",

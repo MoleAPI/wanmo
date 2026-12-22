@@ -5188,6 +5188,7 @@
       "SUBSCRIPTION_ONLY": "Abonnement uniquement"
     },
     "TOPUP": {
+      "HOSTED": "Payer sur le site de Stripe",
       "ACTUAL_PAYMENT": "Paiement réel",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "Scannez le code QR avec WeChat pour payer",

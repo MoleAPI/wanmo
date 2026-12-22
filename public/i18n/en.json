@@ -5188,6 +5188,7 @@
       "SUBSCRIPTION_ONLY": "Subscription only"
     },
     "TOPUP": {
+      "HOSTED": "Switch to Stripe-hosted checkout",
       "ACTUAL_PAYMENT": "Actual payment",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "Scan the QR code with WeChat to pay",

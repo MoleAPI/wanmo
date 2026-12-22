@@ -5188,6 +5188,7 @@
       "SUBSCRIPTION_ONLY": "מנוי בלבד"
     },
     "TOPUP": {
+      "HOSTED": "מעבר לתשלום באתר Stripe",
       "ACTUAL_PAYMENT": "תשלום בפועל",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "סרקו את קוד ה-QR ב-WeChat כדי לשלם",

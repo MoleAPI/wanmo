@@ -5188,6 +5188,7 @@
       "SUBSCRIPTION_ONLY": "サブスクリプションのみ"
     },
     "TOPUP": {
+      "HOSTED": "Stripe の決済ページに移動",
       "ACTUAL_PAYMENT": "実際のお支払い額",
       "LANTU": "Lantu（WeChat Pay）",
       "SCAN_TO_PAY": "WeChat でQRコードを読み取ってお支払いください",
