@@ -167,20 +167,23 @@ function GuestForm({
   const [captcha, setCaptcha] = useState<string>();
   const contact = useRef<HTMLDivElement>(null);
   const [hosted, setHosted] = useState(false);
+  const [nativeEmail, setNativeEmail] = useState(false);
   const [complete, setComplete] = useState(false);
   const embedded = !!publishableKey && !hosted;
   useEffect(() => {
-    if (!publishableKey || hosted) return;
+    if (!publishableKey || hosted || nativeEmail) return;
     let active = true;
     let field: StripeContactDetailsElement | undefined;
     const fallback = () => {
-      if (active) setHosted(true);
+      if (active) setNativeEmail(true);
     };
     const timeout = setTimeout(fallback, 10000);
     stripeClient(publishableKey)
       .then((client) => {
         if (!active || !contact.current) return;
-        const element = client.elements().create("contactDetails");
+        const element = client
+          .elements({ mode: "payment", amount: amount * 100, currency: "usd" })
+          .create("contactDetails");
         field = element;
         element.on("loaderror", fallback);
         element.on("ready", () => clearTimeout(timeout));
@@ -190,13 +193,15 @@ function GuestForm({
         });
         element.mount(contact.current);
       })
-      .catch(fallback);
+      .catch(() => {
+        if (active) setHosted(true);
+      });
     return () => {
       active = false;
       clearTimeout(timeout);
       field?.destroy();
     };
-  }, [publishableKey, hosted]);
+  }, [publishableKey, hosted, nativeEmail, amount]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -207,7 +212,7 @@ function GuestForm({
   }, [seconds]);
   useMarkDirtyForm(!busy && !!email);
   const ready =
-    (!embedded || complete) &&
+    (!embedded || nativeEmail || complete) &&
     !seconds &&
     status &&
     (!status.turnstile_check || captcha);
@@ -261,13 +266,13 @@ function GuestForm({
       onSubmit={(event) => {
         event.preventDefault();
         void pay(
-          embedded
+          embedded && !nativeEmail
             ? email
             : String(new FormData(event.currentTarget).get("email") ?? ""),
         );
       }}
     >
-      {embedded ? (
+      {embedded && !nativeEmail ? (
         <div className="min-h-16 rounded-lg bg-white p-3" ref={contact} />
       ) : (
         <label className="grid gap-1 text-sm">
