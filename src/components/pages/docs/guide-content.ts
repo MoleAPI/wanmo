@@ -1859,6 +1859,114 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "airi":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-6.2-sol",
+        intro:
+          "Connect AIRI text companion chat to Wanmo with OpenAI Compatible and Chat Completions. Check API costs first because automatic validation may cost. Leave speech settings alone.",
+        install: {
+          label: "AIRI official documentation",
+          url: "https://airi.moeru.ai/docs/en/docs/manual/config/providers/consciousness/openai",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "airi-1",
+              960,
+              360,
+              "Redrawn AIRI chat provider settings panel for OpenAI Compatible, showing Chat Completions selected, the Base URL field stopping at /v1 with no endpoint suffix, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "airi-2",
+              960,
+              360,
+              "Redrawn AIRI Consciousness settings panel showing OpenAI Compatible selected as the provider and gpt-6.2-sol selected as the model.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "vibe-tavern":
+      return {
+        illustrated: true,
+        exampleModel: "claude-haiku-5-5",
+        intro:
+          "Use Vibe Tavern's English local-first UI with Wanmo for OpenAI-compatible chat. Store a dedicated API Key in a trusted backend. Check pricing before paid calls or `Test Connection`.",
+        install: {
+          label: "Vibe Tavern documentation",
+          url: "https://github.com/Noineri/vibe_tavern",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "vibe-tavern-1",
+              960,
+              360,
+              "Redrawn Vibe Tavern Provider Settings panel showing Profile Name set to Wanmo, Provider Preset set to Custom, Custom Endpoint (optional) under Connection Settings, and a masked API Key field.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "vibe-tavern-2",
+              960,
+              360,
+              "Redrawn Vibe Tavern Provider Settings panel showing Model set to claude-haiku-5-5, the Refresh Models button, and the Set Active button.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "yumina":
+      return {
+        illustrated: true,
+        exampleModel: "claude-sonnet-5-5",
+        intro:
+          "Connect unprotected Yumina worlds to Wanmo via OpenAI Chat Completions. Proceed only if approved to store a new key with Yumina. Check model pricing and background recaps first; avoid private material.",
+        install: {
+          label: "Yumina documentation",
+          url: "https://docs.yumina.io/help/how-do-i-use-my-own-api-key",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "yumina-1",
+              960,
+              360,
+              "Yumina Private Key settings showing the Custom (OpenAI-compatible) source, the Wanmo profile, Base URL stopping at /v1, and a masked API key.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "yumina-2",
+              960,
+              360,
+              "Yumina Private Key settings showing Connect, the claude-sonnet-5-5 model selection, and Set active.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "aiderdesk":
       return {
         illustrated: true,

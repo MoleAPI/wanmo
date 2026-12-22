@@ -4331,6 +4331,156 @@ model = "YOUR_MODEL_ID"`,
     },
   },
   {
+    slug: "airi",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "airi" },
+    },
+    i18nPrefix: "DOCS.AIRI",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.AIRI.TITLE",
+    subtitleKey: "DOCS.AIRI.SUBTITLE",
+    badgeKey: "DOCS.AIRI.BADGE",
+    iconKey: "airi",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.AIRI.STEP_1_TITLE",
+        bodyKey: "DOCS.AIRI.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.AIRI.STEP_2_TITLE",
+        bodyKey: "DOCS.AIRI.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.AIRI.STEP_3_TITLE",
+        bodyKey: "DOCS.AIRI.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.AIRI.STEP_4_TITLE",
+        bodyKey: "DOCS.AIRI.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.AIRI.TS_1_DESC", "DOCS.AIRI.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "AIRI official documentation",
+          url: "https://airi.moeru.ai/docs/en/docs/manual/config/providers/consciousness/openai",
+        },
+      ],
+    },
+  },
+  {
+    slug: "vibe-tavern",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "vibe-tavern" },
+    },
+    i18nPrefix: "DOCS.VIBE_TAVERN",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.VIBE_TAVERN.TITLE",
+    subtitleKey: "DOCS.VIBE_TAVERN.SUBTITLE",
+    badgeKey: "DOCS.VIBE_TAVERN.BADGE",
+    iconKey: "vibe-tavern",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.VIBE_TAVERN.STEP_1_TITLE",
+        bodyKey: "DOCS.VIBE_TAVERN.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.VIBE_TAVERN.STEP_2_TITLE",
+        bodyKey: "DOCS.VIBE_TAVERN.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.VIBE_TAVERN.STEP_3_TITLE",
+        bodyKey: "DOCS.VIBE_TAVERN.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.VIBE_TAVERN.STEP_4_TITLE",
+        bodyKey: "DOCS.VIBE_TAVERN.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.VIBE_TAVERN.TS_1_DESC", "DOCS.VIBE_TAVERN.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Vibe Tavern documentation",
+          url: "https://github.com/Noineri/vibe_tavern",
+        },
+      ],
+    },
+  },
+  {
+    slug: "yumina",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "yumina" },
+    },
+    i18nPrefix: "DOCS.YUMINA",
+    kind: "general",
+    category: "roleplay",
+    titleKey: "DOCS.YUMINA.TITLE",
+    subtitleKey: "DOCS.YUMINA.SUBTITLE",
+    badgeKey: "DOCS.YUMINA.BADGE",
+    iconKey: "yumina",
+    color: { ...guideColor("cyan"), accent: "text-cyan-800 dark:text-cyan-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.YUMINA.STEP_1_TITLE",
+        bodyKey: "DOCS.YUMINA.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.YUMINA.STEP_2_TITLE",
+        bodyKey: "DOCS.YUMINA.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.YUMINA.STEP_3_TITLE",
+        bodyKey: "DOCS.YUMINA.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.YUMINA.STEP_4_TITLE",
+        bodyKey: "DOCS.YUMINA.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.YUMINA.TS_1_DESC", "DOCS.YUMINA.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      reviewed: "2026-12-22",
+      sources: [
+        {
+          label: "Yumina documentation",
+          url: "https://docs.yumina.io/help/how-do-i-use-my-own-api-key",
+        },
+      ],
+    },
+  },
+  {
     slug: "aiderdesk",
     href: {
       pathname: "/docs/integrations/[slug]",
