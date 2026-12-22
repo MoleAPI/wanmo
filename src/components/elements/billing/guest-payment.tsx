@@ -50,7 +50,7 @@ export function GuestPayment(props: GuestProps) {
       active = false;
     };
   }, [props.initialEmail]);
-  if (key === "" || props.initialEmail) return <GuestForm {...props} />;
+  if (props.initialEmail) return <GuestForm {...props} />;
   function close() {
     if (pending.current) return;
     if (order) {
@@ -65,7 +65,7 @@ export function GuestPayment(props: GuestProps) {
       onOpenChange={(next) => (next ? setOpen(true) : close())}
     >
       <DialogTrigger
-        disabled={!key || !props.amount}
+        disabled={key === undefined || !props.amount}
         className="matrix-cta h-11 w-full cursor-pointer rounded-md px-6 text-sm font-semibold disabled:opacity-50"
       >
         {t("BILLING.TOPUP.PAY")} {props.amount > 0 && "$" + props.amount}
@@ -74,8 +74,8 @@ export function GuestPayment(props: GuestProps) {
         <DialogTitle className="pe-9">
           {t("BILLING.TOPUP.PAY")} ${props.amount} · Stripe
         </DialogTitle>
-        {key &&
-          (order ? (
+        {key ? (
+          order ? (
             <EmbeddedCard
               publishableKey={key}
               secret={order.client_secret}
@@ -90,7 +90,10 @@ export function GuestPayment(props: GuestProps) {
               }}
               onOrder={setOrder}
             />
-          ))}
+          )
+        ) : (
+          <GuestForm {...props} />
+        )}
       </DialogContent>
     </Dialog>
   );
