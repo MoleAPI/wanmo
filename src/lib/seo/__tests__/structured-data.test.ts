@@ -140,8 +140,8 @@ test("model schema publishes only this model’s public unit rates", () => {
   });
   const schema = buildModelSchema({ ...model, pricing });
   expect(schema?.offers).toMatchObject([
-    { name: "Input tokens", priceSpecification: { price: 2 } },
-    { name: "Output tokens", priceSpecification: { price: 5 } },
+    { price: 2, priceSpecification: { price: 2 } },
+    { price: 5, priceSpecification: { price: 5 } },
   ]);
   expect(JSON.stringify(schema)).not.toContain('"price":0');
   expect(JSON.stringify(schema)).not.toContain("private");
@@ -207,7 +207,8 @@ test("model products use typed public USD token rates without invented merchant 
   });
   expect(schema?.offers).toMatchObject([
     {
-      name: "Input tokens",
+      name: "Input tokens (per 1M tokens)",
+      price: 0.15,
       priceCurrency: "USD",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
@@ -217,7 +218,8 @@ test("model products use typed public USD token rates without invented merchant 
       },
     },
     {
-      name: "Output tokens",
+      name: "Output tokens (per 1M tokens)",
+      price: 0.6,
       priceCurrency: "USD",
       priceSpecification: {
         price: 0.6,
@@ -235,8 +237,6 @@ test("model products use typed public USD token rates without invented merchant 
     "hasMerchantReturnPolicy",
   ])
     expect(text).not.toContain(key);
-  for (const offer of schema?.offers as { price?: number }[])
-    expect(offer).not.toHaveProperty("price");
   expect(
     buildModelSchema({
       ...model,
@@ -260,15 +260,15 @@ test("model products use typed public USD token rates without invented merchant 
       pricing: { kind: "tokens", input: -1, output: NaN, updated: undefined },
     }),
   ).toBeNull();
-  expect(
-    buildModelSchema({
-      ...model,
-      pricing: {
-        kind: "tokens",
-        input: 0,
-        output: undefined,
-        updated: undefined,
-      },
-    })?.offers,
-  ).toMatchObject([{ name: "Input tokens", priceSpecification: { price: 0 } }]);
+  const zero = buildModelSchema({
+    ...model,
+    pricing: {
+      kind: "tokens",
+      input: 0,
+      output: undefined,
+      updated: undefined,
+    },
+  });
+  expect(zero?.offers).toMatchObject([{ priceSpecification: { price: 0 } }]);
+  expect(zero).not.toHaveProperty("offers.0.price");
 });

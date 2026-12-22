@@ -427,8 +427,10 @@ type ModelSchemaInput = {
 function perMillionTokens(price: number, name: string, url: string): Offer {
   return {
     "@type": "Offer",
-    name,
+    name: `${name} (per 1M tokens)`,
     url: abs(url),
+    // Merchant listings require positive prices. Keep zero rates in the unit spec for snippets.
+    ...(price > 0 && { price }),
     priceCurrency: "USD",
     seller: { "@id": abs("/#organization") },
     priceSpecification: {
