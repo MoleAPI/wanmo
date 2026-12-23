@@ -95,6 +95,7 @@ const TEXT_MARKS: Partial<Record<IntegrationIconKey, string>> = {
   "agent-zero": "AZ",
   deeptutor: "DT",
   mantella: "MT",
+  "anki-ai-hints": "AH",
   aiderdesk: "AD",
   "dsh-desktop": "DSH",
   amp: "Amp",
