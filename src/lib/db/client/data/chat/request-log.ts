@@ -116,6 +116,7 @@ export async function patchLocalRequestLogUpstream(
   patch: {
     cost?: number | null;
     inputTokens?: number | null;
+    cachedInputTokens?: number | null;
     outputTokens?: number | null;
     durationMs?: number | null;
     channelName?: string | null;

@@ -114,7 +114,7 @@ import { env } from "@/lib/config/env";
 import { cn } from "@/lib/utils";
 
 import { extractErrorDetail, handleError, copyText } from "@/lib/utils/client";
-import { formatPrice } from "@/lib/utils/format/number";
+import { formatUsdAmount } from "@/lib/utils/format/number";
 import {
   chatAgentModeAtom,
   chatLoadoutAtom,
@@ -1806,7 +1806,7 @@ const AssistantMessageMeta: FC = () => {
       {hasCost && (
         <>
           {hasTokens && <span className="opacity-40">|</span>}
-          <span>{formatPrice(meta.cost!)}</span>
+          <span>${formatUsdAmount(meta.cost!)}</span>
         </>
       )}
     </div>

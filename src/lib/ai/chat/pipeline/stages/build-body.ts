@@ -141,7 +141,11 @@ export function buildBodyMutations(
   const effort = assembled.reasoningEffort;
   return {
     injectCacheControl:
-      modelInfo?.metadata?.supportsCache === true &&
+      (modelInfo?.metadata?.supportsCache ??
+        ((modelInfo?.create_cache_ratio ?? 0) > 0 &&
+          modelInfo?.cache_ratio != null &&
+          modelInfo.cache_ratio >= 0 &&
+          modelInfo.cache_ratio < 1)) &&
       autoFlags.cacheControl &&
       !assembled.flags.disableCaching,
     cacheBust: assembled.flags.disableCaching || undefined,
