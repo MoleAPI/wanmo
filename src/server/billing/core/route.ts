@@ -249,10 +249,8 @@ export const billingRoute = new Elysia({ prefix: "/core" })
   )
   .post(
     "/subscription/stripe-pay",
-    async ({ body, upstream, set }) => {
-      set.headers["cache-control"] = "no-store";
-      return unwrap(await subscriptionRequestStripePay(body, upstream));
-    },
+    async ({ body, upstream }) =>
+      unwrap(await subscriptionRequestStripePay(body, upstream)),
     {
       body: subscriptionStripePayBody,
       detail: payDetail("stripe", "subscription"),
