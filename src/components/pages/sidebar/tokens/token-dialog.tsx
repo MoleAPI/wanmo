@@ -58,9 +58,7 @@ import {
   TokenGroupMapping,
   normalizeGroupMapping,
 } from "./token-group-mapping";
-import { TokenKeyDisplay } from "./token-key-display";
 import { TokenModelSelect } from "./token-model-select";
-import { useTokenKey } from "./use-token-key";
 import { formDefaults } from "@/lib/validation/helpers";
 import type { TranslationKey } from "@/lib/types";
 
@@ -110,8 +108,6 @@ export function TokenDialog(props: TokenDialogProps) {
     resolver: typeboxResolver(tokenFormSchema),
     defaultValues: formDefaults(tokenFormSchema),
   });
-
-  const tokenKey = useTokenKey(props.token, String(props.open));
 
   useEffect(() => {
     if (!props.open) return;
@@ -332,18 +328,6 @@ export function TokenDialog(props: TokenDialogProps) {
             className="flex min-h-0 flex-1 flex-col"
           >
             <div className="-mx-6 flex flex-1 flex-col gap-6 overflow-y-auto px-6">
-              {isEdit && tokenKey.displayKey && (
-                <TokenKeyDisplay
-                  displayKey={tokenKey.displayKey}
-                  revealedKey={tokenKey.revealedKey}
-                  isEnabled={isEnabled}
-                  onToggleReveal={tokenKey.toggleReveal}
-                  onCopyKey={tokenKey.copy}
-                />
-              )}
-
-              {isEdit && <Separator />}
-
               <div>
                 <SectionTitle label={t("TOKEN.FORM.NAME")} />
 

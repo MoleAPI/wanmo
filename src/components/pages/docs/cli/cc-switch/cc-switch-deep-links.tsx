@@ -9,56 +9,27 @@ import { Icon } from "@/components/ui/icon";
 import { useApiKey } from "@/hooks/ui/use-api-key";
 import { useDeepLink } from "@/hooks/ui/use-deep-link";
 import { Link } from "@/i18n/navigation";
-import { env } from "@/lib/config/env";
-import { apiKeyRevealedAtom, obfuscateApiKey } from "@/store/client-store";
-import { useAtomValue } from "jotai";
+import { ccSwitchApps, ccSwitchLink } from "./cc-switch-link";
+import { obfuscateApiKey } from "@/store/client-store";
+
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-type DeepLinkApp = {
-  label: string;
-  app: string;
-  suffix: string;
-};
-
 interface CCSwitchDeepLinksProps {
-  apps: DeepLinkApp[];
-  apiUrl: string;
   cliCodeBlock?: ReactNode;
 }
 
 export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
   const t = useTranslations();
   const token = useApiKey();
-  const revealed = useAtomValue(apiKeyRevealedAtom);
   const { showInstall, installRef, openDeepLink } = useDeepLink();
-
-  const displayKey = token.apiKey
-    ? revealed
-      ? token.apiKey
-      : obfuscateApiKey(token.apiKey)
-    : null;
-
-  function buildDeepLink(app: DeepLinkApp) {
-    const params = new URLSearchParams({
-      resource: "provider",
-      app: app.app,
-      name: env.appName,
-      endpoint: `${props.apiUrl}${app.suffix}`,
-    });
-    if (token.apiKey) {
-      params.set("apiKey", token.apiKey);
-    }
-    return `ccswitch://v1/import?${params.toString()}`;
-  }
-
   return (
     <div className="space-y-6">
       {token.apiKey && (
         <div className="border-border bg-card flex items-center gap-3 rounded-lg border px-4 py-3">
           <Icon name="key" className="text-muted-foreground size-4 shrink-0" />
           <span className="min-w-0 flex-1 truncate font-mono text-sm">
-            {displayKey}
+            {obfuscateApiKey(token.apiKey)}
           </span>
           <div className="flex items-center gap-1">
             <ApiKeyActions
@@ -86,10 +57,10 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
       )}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {props.apps.map((app) => (
+        {ccSwitchApps.map((app) => (
           <Button
             key={app.app}
-            onClick={(e) => openDeepLink(e, buildDeepLink(app))}
+            onClick={(e) => openDeepLink(e, ccSwitchLink(app, token.apiKey))}
             className="w-full gap-2"
             variant="outline"
             size="lg"
@@ -104,11 +75,10 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
           </Button>
         ))}
       </div>
-
       {showInstall && (
         <div
           ref={installRef}
-          className="border-border bg-card animate-in fade-in slide-in-from-top-2 flex items-center gap-3 rounded-lg border px-4 py-3"
+          className="border-border bg-card animate-in fade-in slide-in-from-top-2 flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3"
         >
           <Icon
             name="circle-alert"
@@ -136,7 +106,6 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
           </Button>
         </div>
       )}
-
       {props.cliCodeBlock && (
         <div>
           <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-sm font-medium">

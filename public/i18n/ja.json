@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "すべてのモデル",
     "SEARCH_PLACEHOLDER": "キーを検索...",
     "NO_TOKENS": "APIキーはまだありません。作成して始めましょう。",
+    "CONNECT": "接続",
+    "CONNECT_HINT": "クライアントを選ぶと、このキーと API エンドポイントが端末のアプリに渡されます。",
+    "CONNECT_HELP": "アプリが開かない場合は、ガイドでインストール方法や手動設定を確認してください。",
     "COPY_KEY": "キーをコピー",
     "MODELS_MORE": "他{count}件"
   },
