@@ -41,7 +41,7 @@ test("retrying verification keeps the guest question and never submits it", () =
     const schedule = globalThis.setTimeout, cancel = globalThis.clearTimeout;
     const timer = {};
     globalThis.setTimeout = (fn, delay, ...args) => {
-      if (delay === 15000) { timeout = fn; return timer; }
+      if (delay === 8000) { timeout = fn; return timer; }
       return schedule(fn, delay, ...args);
     };
     globalThis.clearTimeout = id => {
@@ -67,11 +67,23 @@ test("retrying verification keeps the guest question and never submits it", () =
     await retry();
     assert.equal(renders, 3);
     await act(async () => callbacks["before-interactive-callback"]());
-    assert.equal(timeout, undefined);
+    assert.equal(typeof timeout,"function");
+    await act(async () => timeout());
+    assert.ok(document.querySelector("[role=status] button"));
+    Object.defineProperty(document,"visibilityState",{value:"hidden",configurable:true});
+    await act(async () => document.dispatchEvent(new window.Event("visibilitychange")));
+    assert.equal(renders,3);
+    Object.defineProperty(document,"visibilityState",{value:"visible",configurable:true});
+    await act(async () => document.dispatchEvent(new window.Event("visibilitychange")));
+    assert.equal(renders,4);
+    assert.equal(callbacks["retry-interval"],4000);
+    await act(async () => callbacks["before-interactive-callback"]());
     await act(async () => callbacks["after-interactive-callback"]());
     assert.equal(typeof timeout, "function");
     await act(async () => callbacks.callback());
     assert.equal(timeout, undefined);
+    await act(async () => window.dispatchEvent(new window.Event("online")));
+    assert.equal(renders,4);
     await act(async () => root.render(React.createElement(AuthTurnstile, {
       key: "chat", background: true, siteKey: "fixture", onToken: () => {},
     })));
