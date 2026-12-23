@@ -735,7 +735,26 @@ describe("illustrated English walkthroughs", () => {
     "voxta",
     "openpencil",
     "hammerai",
+    "openhands",
+    "zcode",
+    "portkey",
+    "msty-go",
+    "openfic",
+    "tauritavern",
+    "airi",
+    "vibe-tavern",
+    "yumina",
+    "read-frog",
+    "immersive-translate",
+    "onyx",
+    "astrbot",
+    "qwenpaw",
+    "kiss-translator",
+    "agent-zero",
+    "deeptutor",
+    "mantella",
     "aiderdesk",
+    "pi-roam",
     "anythingllm",
     "chatbox",
     "page-assist",
@@ -788,6 +807,13 @@ describe("illustrated English walkthroughs", () => {
     };
     for (const provider of [local, server])
       expect(Object.keys(provider.models)).toEqual(["YOUR_MODEL_ID"]);
+  });
+  test("Immersive Translate uses the full endpoint in the header, prompt and step", () => {
+    const source = guide("immersive-translate");
+    const endpoint = `${env.apiUrl}/v1/chat/completions`;
+    expect(source.baseUrl).toBe(endpoint);
+    expect(guideAddressLines(source)).toEqual([{ value: endpoint }]);
+    expect(guideContent(source, "en", text).steps[1].code?.value).toBe(endpoint);
   });
   test("graphical clients copy only the address for their URL field", () => {
     for (const slug of [
@@ -845,5 +871,27 @@ describe("illustrated English walkthroughs", () => {
       expect(prompt?.macos.value).toContain("read -rs " + key);
       expect(prompt?.linux.value).toContain("read -rs " + key);
     }
+  });
+  test("Pi Roam uses /v1 base, openai-completions, manual model setup, and links Pi CLI", () => {
+    const source = guide("pi-roam");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.relatedGuides).toEqual(["pi"]);
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("202612211633");
+    expect(allText).toContain("dadd95045c6902b9c05c4f19a0e35bd7c788c553");
+    expect(allText).toContain("Settings > + New > Model provider > Compatible endpoint");
+    expect(allText).toContain("openai-completions");
+    expect(allText).toContain("The endpoint's");
+    expect(allText).toContain("128000");
+    expect(allText).toContain("16384");
+    expect(allText).toContain("Keep cache warm");
+    expect(allText).toContain("not run here");
   });
 });
