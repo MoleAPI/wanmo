@@ -12,7 +12,7 @@ import { useLogFilters } from "./use-log-filters";
 import type { ColumnDef } from "@tanstack/react-table";
 import { type TableFeats } from "@/lib/config/table-features";
 import { useTranslations } from "next-intl";
-import { UsageRow } from "./usage-row";
+import { UsageHeader, UsageRow } from "./usage-row";
 import { LogFilters } from "./log-filters";
 import { LogsEmptyState } from "./id-filter-bar";
 import { type LogRow } from "./log-helpers";
@@ -50,19 +50,11 @@ export function UsageLogs() {
   const columns: ColumnDef<TableFeats, LogRow>[] = [
     {
       id: "request",
-      meta: { headerClassName: "max-md:sr-only" },
-      header: () => (
-        <div className="grid grid-cols-4">
-          {[
-            t("LOGS.TABLE.TIME"),
-            t("LOGS.TABLE.MODEL"),
-            t("LOGS.TABLE.SPEND"),
-            t("TOKEN.TABLE.STATUS"),
-          ].map((x) => (
-            <span key={x}>{x}</span>
-          ))}
-        </div>
-      ),
+      meta: {
+        headerClassName: "h-auto py-1",
+        cellClassName: "py-0 whitespace-normal",
+      },
+      header: UsageHeader,
       enableHiding: false,
       enableSorting: false,
       cell: ({ row }) => <UsageRow row={row.original} />,
