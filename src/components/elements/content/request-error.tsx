@@ -6,6 +6,7 @@ import { errorAction } from "@/lib/api/actionable-error";
 export function RequestError(props: {
   surface?: "chat" | "api_test";
   message: string;
+  hideRawMessage?: boolean;
   status?: number | null;
   code?: string | null;
   requestId?: string | null;
@@ -43,7 +44,7 @@ export function RequestError(props: {
             props.status && "HTTP " + props.status,
             props.code,
             props.requestId,
-            props.message,
+            !props.hideRawMessage && props.message,
           ]
             .filter(Boolean)
             .join("\n")}
