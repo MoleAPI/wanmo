@@ -112,14 +112,6 @@ const GUIDE_UPDATED: Record<string, string> = {
   jan: "2026-12-21",
   anythingllm: "2026-12-21",
   "roo-code": "2026-12-20",
-  hermes: "2026-12-23",
-  "kilo-code": "2026-12-23",
-  goose: "2026-12-23",
-  zed: "2026-12-23",
-  cline: "2026-12-23",
-  agnai: "2026-12-23",
-  amp: "2026-12-23",
-  "big-agi": "2026-12-23",
 };
 
 const PRIORITY_GUIDES = new Set([

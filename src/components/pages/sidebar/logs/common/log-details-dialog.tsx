@@ -16,6 +16,7 @@ import { formatUsdAmount, quotaToDollars } from "@/lib/utils/format/number";
 import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
 import {
+  reportedUsage,
   usageCounts,
   usageCosts,
   roundingAdjustment,
@@ -41,8 +42,8 @@ export function LogDetailsDialog(props: {
         status={Number(other?.status_code) || undefined}
       />
     ) : null;
-  const counts = usageCounts(log, other);
-  const costs = usageCosts(log, counts, other);
+  const counts = reportedUsage(log, other);
+  const costs = usageCosts(log, usageCounts(log, other), other);
   const adjustment = roundingAdjustment(log.quota, costs);
   const first = log.is_stream && other?.frt && other.frt > 0 ? other.frt : null;
   const seconds = log.use_time - (first ?? 0) / 1000;
@@ -85,14 +86,14 @@ export function LogDetailsDialog(props: {
                   <span className="tabular-nums">
                     {[counts.input, counts.output, counts.read, counts.write][
                       i
-                    ].toLocaleString()}
+                    ]?.toLocaleString() ?? "—"}
                   </span>
                 </div>
               ),
             )}
           </div>
           {counts.input > 0 &&
-            other?.cache_tokens != null &&
+            counts.read != null &&
             counts.read <= counts.input && (
               <DetailRow
                 label={t("MODELS.DETAIL.CACHE_HIT")}

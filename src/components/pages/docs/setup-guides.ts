@@ -3618,6 +3618,10 @@ openclaw onboard`,
       {
         titleKey: "DOCS.HERMES.STEP_1_TITLE",
         bodyKey: "DOCS.HERMES.STEP_1_DESC",
+        code: {
+          lang: "bash",
+          value: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`,
+        },
       },
       {
         titleKey: "DOCS.HERMES.STEP_2_TITLE",
@@ -3647,6 +3651,28 @@ OPENAI_API_KEY=YOUR_API_KEY`,
       },
     ],
     gotchaKeys: ["DOCS.HERMES.TS_1_DESC", "DOCS.HERMES.TS_2_DESC"],
+    quickStart: {
+      windows: `# Hermes runs under WSL2 on Windows.
+# In ~/.hermes/config.yaml set model.provider: "custom"
+# and model.base_url: "${env.apiUrl}/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+hermes --tui`,
+      macos: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+
+# In ~/.hermes/config.yaml set model.provider: "custom"
+# and model.base_url: "${env.apiUrl}/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+hermes --tui`,
+      linux: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+
+# In ~/.hermes/config.yaml set model.provider: "custom"
+# and model.base_url: "${env.apiUrl}/v1"
+export OPENAI_API_KEY="YOUR_API_KEY"
+
+hermes --tui`,
+    },
   },
   {
     slug: "pi",

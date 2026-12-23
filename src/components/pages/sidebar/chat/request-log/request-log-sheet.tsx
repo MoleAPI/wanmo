@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useUsageLogsQuery } from "@/hooks/ops/logs-hook";
-import { usageCounts } from "../../logs/common/usage-cost";
+import { reportedUsage } from "../../logs/common/usage-cost";
 import { parseOther } from "../../logs/common/log-helpers";
 import { env } from "@/lib/config/env";
 import { API_ENDPOINTS } from "@/lib/ai/endpoints";
@@ -50,7 +50,7 @@ function UsageBadges({ row }: { row: RequestLogRow }) {
     entry &&
     entry.completion_tokens === row.outputTokens &&
     quotaToDollars(entry.quota) === row.cost
-      ? usageCounts(entry, parseOther(entry.other))
+      ? reportedUsage(entry, parseOther(entry.other))
       : local;
   return (
     <>
