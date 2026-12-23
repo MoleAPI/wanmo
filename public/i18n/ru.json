@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Чтение кэша",
       "CACHE_WRITE": "Запись кэша",
       "GROUP_RATIO": "Коэффициент группы",
+      "ROUNDING": "Округление",
       "NO_PRICING": "Для этой записи нет данных о ценах."
     },
     "MAPPED_VIA": "через {upstream}",

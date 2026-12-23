@@ -4818,6 +4818,7 @@
       "CACHE_READ": "קריאת מטמון",
       "CACHE_WRITE": "כתיבת מטמון",
       "GROUP_RATIO": "יחס קבוצה",
+      "ROUNDING": "הפרש עיגול",
       "NO_PRICING": "אין פרטי תמחור זמינים לרשומה זו."
     },
     "MAPPED_VIA": "דרך {upstream}",

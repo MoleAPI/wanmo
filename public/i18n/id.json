@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Baca Cache",
       "CACHE_WRITE": "Tulis Cache",
       "GROUP_RATIO": "Rasio Grup",
+      "ROUNDING": "Selisih pembulatan",
       "NO_PRICING": "Tidak ada detail harga tersedia untuk entri ini."
     },
     "MAPPED_VIA": "melalui {upstream}",

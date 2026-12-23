@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Đọc cache",
       "CACHE_WRITE": "Ghi cache",
       "GROUP_RATIO": "Hệ số nhóm",
+      "ROUNDING": "Chênh lệch làm tròn",
       "NO_PRICING": "Không có thông tin giá cho mục này."
     },
     "MAPPED_VIA": "qua {upstream}",

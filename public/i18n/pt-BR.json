@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Leitura de cache",
       "CACHE_WRITE": "Escrita em cache",
       "GROUP_RATIO": "Razão de grupo",
+      "ROUNDING": "Ajuste de arredondamento",
       "NO_PRICING": "Sem detalhes de preço disponíveis para esta entrada."
     },
     "MAPPED_VIA": "via {upstream}",
