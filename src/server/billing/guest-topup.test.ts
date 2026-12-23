@@ -82,6 +82,8 @@ test("guest checkout scopes the claim to its browser and signs in only a paid ne
     assert.ok(session.headers.get("set-cookie").includes(reply.access_token));
     assert.deepEqual(claims.at(-1),proof);
     const embed = {...fields,embedded:true};
+    process.env.STRIPE_PUBLISHABLE_KEY = "pk_"+"live_"+"fixture";
+    assert.equal((await (await post("config",{})).json()).key,"");
     process.env.STRIPE_PUBLISHABLE_KEY = "invalid";
     assert.equal((await post("stripe",embed)).status,400);
     process.env.STRIPE_PUBLISHABLE_KEY = "pk_test_"+"fixture";

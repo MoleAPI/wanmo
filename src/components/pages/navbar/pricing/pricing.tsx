@@ -1,7 +1,6 @@
 "use client";
 
-import { EmbeddedCard } from "@/components/elements/billing/guest-payment";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { StripeCheckoutDialog } from "@/components/elements/billing/guest-payment";
 import { Waitlist } from "@/components/pages/auth/waitlist";
 
 import { Icon } from "@/components/ui/icon";
@@ -66,17 +65,9 @@ export function Pricing() {
   const isLoggedIn = hydrated && !!authQuery.data;
   const authed = (pay: () => void) => (isLoggedIn ? pay : redirectToLogin);
 
-  const [subscriptionCheckout, setSubscriptionCheckout] = useState<{
-    key: string;
-    secret: string;
-    entry: PlanEntry;
-  }>();
-  const handleSubscribe = (entry: PlanEntry, hosted = false) => {
+  const handleSubscribe = (entry: PlanEntry) => {
     const run = authed(() =>
       billing.subscribe(entry.plan, {
-        onEmbedded: hosted
-          ? undefined
-          : (key, secret) => setSubscriptionCheckout({ key, secret, entry }),
         tier: entry.tier ?? undefined,
         onUnauthorized: () => router.push("/billing"),
       }),
@@ -236,28 +227,6 @@ export function Pricing() {
         ))}
       </div>
       <div className="mt-8">
-        {subscriptionCheckout && (
-          <Dialog
-            open
-            onOpenChange={(open) => {
-              if (!open) setSubscriptionCheckout(undefined);
-            }}
-          >
-            <DialogContent className="max-h-[95dvh] overflow-y-auto overscroll-contain max-sm:max-w-full max-sm:px-4 sm:max-w-lg">
-              <DialogTitle className="pe-9">
-                {cardProps(subscriptionCheckout.entry).name} · Stripe
-              </DialogTitle>
-              <EmbeddedCard
-                publishableKey={subscriptionCheckout.key}
-                secret={subscriptionCheckout.secret}
-                cancel={() => {
-                  setSubscriptionCheckout(undefined);
-                  handleSubscribe(subscriptionCheckout.entry, true)();
-                }}
-              />
-            </DialogContent>
-          </Dialog>
-        )}
         <BillingFlow />
       </div>
     </section>
@@ -342,6 +311,7 @@ export function Pricing() {
     // page clears it itself: pt-8 hid the H1 at 1280x800 and 375x844.
     <section className="relative z-10 pt-24 pb-16 sm:pt-28">
       <TopUpQuoteDialog billing={billing} />
+      <StripeCheckoutDialog billing={billing} />
       {billing.lantuCheckout && (
         <LantuPaymentDialog
           tradeNo={billing.lantuCheckout.trade_no}

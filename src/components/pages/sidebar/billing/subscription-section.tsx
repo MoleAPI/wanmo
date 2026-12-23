@@ -10,6 +10,7 @@ import {
   useSubscriptionSelfQuery,
   useTopUpInfoQuery,
 } from "@/hooks/billing/billing-hook";
+import { StripeCheckoutDialog } from "@/components/elements/billing/guest-payment";
 import { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import {
   RESET_PERIOD_LABEL_KEYS,
@@ -57,6 +58,7 @@ export function SubscriptionSection() {
 
   return (
     <div className="space-y-6">
+      <StripeCheckoutDialog billing={billing} />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
           <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
