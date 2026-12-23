@@ -5210,7 +5210,6 @@
       "SUBSCRIPTION_ONLY": "僅使用訂閱"
     },
     "TOPUP": {
-      "HOSTED": "改用 Stripe 跳轉付款",
       "ACTUAL_PAYMENT": "實付金額",
       "LANTU": "藍兔（微信支付）",
       "SCAN_TO_PAY": "請用微信掃描 QR Code 付款",
