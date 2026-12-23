@@ -10,7 +10,6 @@ export type PaymentMethod =
 
 type ClientState = {
   apiKey: string | null;
-  apiKeyRevealed: boolean;
   os: OS | undefined;
   paymentMethod: PaymentMethod;
   sidebarOpen: boolean;
@@ -19,7 +18,6 @@ type ClientState = {
 
 const INITIAL_CLIENT_STATE: ClientState = {
   apiKey: null,
-  apiKeyRevealed: false,
   os: OS.WINDOWS,
   paymentMethod: "card",
   sidebarOpen: true,
@@ -36,12 +34,12 @@ const field = <K extends keyof ClientState>(key: K) =>
   storeFieldAtom(clientStoreAtom, INITIAL_CLIENT_STATE, key);
 
 export const apiKeyAtom = field("apiKey");
-export const apiKeyRevealedAtom = field("apiKeyRevealed");
 export const osAtom = field("os");
 export const paymentMethodAtom = field("paymentMethod");
 export const sidebarOpenAtom = field("sidebarOpen");
 
 export function obfuscateApiKey(key: string) {
+  if (key.length <= 9) return "••••••";
   const prefix = key.slice(0, 6);
   const suffix = key.slice(-3);
   return `${prefix}...${suffix}`;
