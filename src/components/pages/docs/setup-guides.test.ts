@@ -354,6 +354,54 @@ describe("corrected guides", () => {
     ]);
   });
 
+  test("MangaTranslator v1.31.1 stays right after Chatbox, text-only, backticks only", () => {
+    const slugs = SETUP_GUIDES.map((g) => g.slug);
+    expect(slugs.indexOf("mangatranslator")).toBe(
+      slugs.indexOf("chatbox") + 1,
+    );
+    const source = guide("mangatranslator");
+    const en = load("en");
+    const text = (k: string) => String(lookup(en, k));
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.compatibility).toEqual({ chatCompletions: true });
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).not.toContain("**");
+    expect(allText).not.toMatch(/LOCALAPPDATA|config\.json|~\//i);
+    expect(allText).toContain("v1.31.1");
+    expect(allText).toContain("8edb5e29b69720ff370e4e0481fb39430d2ea56c");
+    expect(allText).toContain("Neko Translator");
+    expect(allText).toContain("manga-ocr");
+    expect(allText).toContain("two-step");
+    expect(allText).toContain("Send Full Page to LLM");
+    expect(allText).toContain("Inpainting Method");
+    expect(allText).toContain("OPENAI_COMPATIBLE_API_KEY");
+    expect(allText).not.toMatch(/never reads `OPENAI_COMPATIBLE_API_KEY`|does not read `OPENAI_COMPATIBLE_API_KEY`|ignores `OPENAI_COMPATIBLE_API_KEY`|UI (?:validation|checks) and model-discovery .*ignore/i);
+    expect(allText).toContain("Only model-discovery `GET /models`");
+    expect(allText).toContain("both UI validation and the translation backend may read `OPENAI_COMPATIBLE_API_KEY`");
+    expect(allText).toContain("do not rely on an environment-variable workaround");
+    expect(allText).toContain("hidden while another provider is selected");
+    expect(allText).toContain("do not proceed");
+    expect(allText).toContain("Never use `Reset Defaults` to disconnect");
+    expect(allText).toContain("writes a blank value over the stored key");
+    expect(allText).toContain("--share");
+    expect(allText).toContain("Save Config");
+    expect(allText).toContain("こんにちは");
+    expect(allText).toContain("password-masked");
+    expect(allText).toContain("plaintext JSON");
+    expect(allText).toContain("Set `OpenAI-Compatible URL` to `https://api.wanmo.ai/v1`, then verify it before entering any key.");
+    expect(allText).not.toMatch(/zero API calls/i);
+    expect(allText).toContain("does not block catalog or download traffic");
+    expect(allText).toContain("make sure `Test Mode` is off");
+    expect(allText).toContain("one browser tab only");
+    expect(allText).not.toContain("build_chat_messages");
+  });
+
   test("Gemini CLI is labelled Gemini native, not Chat Completions", () => {
     const gemini = guide("gemini-cli");
     expect(gemini.compatibility.gemini).toBe(true);
@@ -765,6 +813,7 @@ describe("illustrated English walkthroughs", () => {
     "pi-roam",
     "anythingllm",
     "chatbox",
+    "mangatranslator",
     "page-assist",
     "sillytavern",
     "gemini-cli",
