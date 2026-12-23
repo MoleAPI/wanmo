@@ -5213,6 +5213,7 @@
       "SUBSCRIPTION_ONLY": "仅使用套餐"
     },
     "TOPUP": {
+      "HOSTED": "改用 Stripe 跳转支付",
       "ACTUAL_PAYMENT": "实付金额",
       "LANTU": "蓝兔（微信支付）",
       "SCAN_TO_PAY": "请用微信扫描二维码支付",
