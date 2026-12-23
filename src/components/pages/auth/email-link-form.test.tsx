@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-test("chat verifies resends only on request and lets the original code take priority", () => {
+test("login shares verification across providers and chat preserves the original code on resend", () => {
   const result = Bun.spawnSync([
     process.execPath,
     "--eval",
@@ -18,7 +18,7 @@ test("chat verifies resends only on request and lets the original code take prio
     mock.module("@/lib/rpc", () => ({ rpc: { api: { auth: { account: { login: { "email-link": api } } } } } }));
     mock.module("next-intl", () => ({ useTranslations: () => k => k, useLocale: () => "en" }));
     mock.module("@/hooks/ops/status-hook", () => ({ useStatusQuery: () => ({ data: {
-      email_link_login: true, turnstile_check: true, turnstile_site_key: "fixture",
+      email_link_login: true, google_oauth: true, github_oauth: true, turnstile_check: true, turnstile_site_key: "fixture",
     } }) }));
     mock.module("@/hooks/ui/use-rp-form", () => ({ useMarkDirtyForm() {} }));
     mock.module("@/lib/analytics", () => ({ trackEvent() {}, errorCategory: () => "other" }));
@@ -36,10 +36,21 @@ test("chat verifies resends only on request and lets the original code take prio
     }}));
     const { EmailLinkForm } = await import("./src/components/pages/auth/email-link-form");
     const root = createRoot(document.querySelector("main"));
+    await act(async () => root.render(React.createElement(EmailLinkForm, { onPassword() {} })));
+    const social = () => [...document.querySelectorAll("button[aria-label]")].filter(b=> b.getAttribute("aria-label").startsWith("AUTH.OAUTH."));
+    assert.deepEqual(social().map(b=>b.getAttribute("aria-label")), ["AUTH.OAUTH.GOOGLE", "AUTH.OAUTH.GITHUB"]);
+    assert.equal(document.querySelectorAll("aside").length,1);
+    assert.ok(social().every(b=>b.disabled && !b.closest("form")));
+    await act(async () => verify("valid"));
+    assert.ok(social().every(b=>!b.disabled));
+    await act(async () => verify());
+    assert.ok(social().every(b=>b.disabled));
+    await act(async () => root.render(null));
     const email = "user@example.com";
     await act(async () => root.render(React.createElement(EmailLinkForm, {
       initialEmail: email, earlyEmail: { sentAt: Date.now()-120000 }, onChatVerified: async () => true
     })));
+    assert.equal(social().length,0);
     const resend = () => act(async () => [...document.querySelectorAll("button")].find(b => b.textContent === "AUTH.VERIFICATION.RESEND").click());
     const widget = () => document.querySelector("aside");
     assert.equal(widget(), null);
