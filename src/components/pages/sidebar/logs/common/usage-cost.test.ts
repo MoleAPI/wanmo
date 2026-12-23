@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  reportedUsage,
   usageCounts,
   usageCosts,
   roundingAdjustment,
@@ -130,4 +131,12 @@ test("a partial cache hit never looks like a complete hit", () => {
   expect(cacheHitPercent(99999, 100000)).toBe(">99.99%");
   expect(cacheHitPercent(100, 100)).toBe("100.00%");
   expect(cacheHitPercent(0, 100)).toBe("0.00%");
+});
+
+test("missing cache measurements are distinct from zero", () => {
+  expect(reportedUsage(row, null).read).toBeUndefined();
+  expect(reportedUsage(row, price).write).toBeNull();
+  expect(reportedUsage(row, { ...price, cache_creation_tokens: 0 }).write).toBe(
+    0,
+  );
 });

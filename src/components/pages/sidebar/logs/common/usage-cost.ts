@@ -26,6 +26,24 @@ export function usageCounts(
   return { input, output: log.completion_tokens, read, write };
 }
 
+export function reportedUsage(
+  log: Parameters<typeof usageCounts>[0],
+  other: ParsedOther | null,
+) {
+  const counts = usageCounts(log, other);
+  const reportedWrite =
+    other?.cache_write_tokens ??
+    other?.cache_creation_tokens ??
+    other?.cache_creation_tokens_5m ??
+    other?.cache_creation_tokens_1h ??
+    other?.cache_creation_tokens_12h;
+  return {
+    ...counts,
+    read: other?.cache_tokens,
+    write: reportedWrite == null ? null : counts.write,
+  };
+}
+
 // Read only the recorded tier's linear token rates. Never evaluate a billing expression.
 function tierRates(other: ParsedOther) {
   if (!other.expr_b64 || !other.matched_tier || other.expr_b64.length > 16384)
