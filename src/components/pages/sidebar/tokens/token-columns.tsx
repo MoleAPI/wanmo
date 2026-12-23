@@ -4,14 +4,7 @@ import {
   DataTableRowActions,
   type RowAction,
 } from "@/components/elements/table/data-table-row-actions";
-import {
-  ccSwitchApps,
-  ccSwitchLink,
-  desktopApps,
-  desktopLink,
-} from "@/components/pages/docs/cli/cc-switch/cc-switch-link";
-import { Link } from "@/i18n/navigation";
-import { useDeepLink } from "@/hooks/ui/use-deep-link";
+import dynamic from "next/dynamic";
 import {
   Dialog,
   DialogTrigger,
@@ -50,6 +43,8 @@ import { editingTokenAtom } from "./token-list";
 import { obfuscateApiKey } from "@/store/client-store";
 import { trackEvent } from "@/lib/analytics";
 import { copyToClipboardAsync } from "@/lib/utils/base";
+
+const TokenImports = dynamic(() => import("./token-imports"));
 
 export type TokenRow = NonNullable<TokenResponse>;
 
@@ -287,10 +282,10 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
           <Icon name="arrow-left-right" className="size-4" />
           {t("TOKEN.CONNECT")}
         </DialogTrigger>
-        <DialogContent className="max-h-[90svh] overflow-y-auto">
+        <DialogContent className="flex max-h-[90svh] flex-col gap-3 overflow-hidden p-4 sm:max-w-lg sm:p-6">
           <DialogHeader>
             <DialogTitle>{t("TOKEN.CONNECT")}</DialogTitle>
-            <DialogDescription className="break-all">
+            <DialogDescription className="break-words">
               {token.name} · {t("TOKEN.CONNECT_HINT")}
             </DialogDescription>
           </DialogHeader>
@@ -367,84 +362,4 @@ export function confirmTokenDelete(
     cancelLabel: t("COMMON.CANCEL"),
     destructive: true,
   });
-}
-
-function TokenImports({ tokenId }: { tokenId: number }) {
-  const fetchKey = useFetchTokenKeyMutation();
-  const t = useTranslations();
-  const { openDeepLink, showInstall, installRef } = useDeepLink();
-  function guide(slug: string, label: string) {
-    return (
-      <Link
-        target="_blank"
-        rel="noopener noreferrer"
-        prefetch={false}
-        href={{ pathname: "/docs/integrations/[slug]", params: { slug } }}
-        className="text-primary inline-flex min-h-10 shrink-0 items-center gap-1 text-sm hover:underline"
-        aria-label={label + " · " + t("MODEL_PAGE.VIEW_DOCS")}
-      >
-        {t("MODEL_PAGE.VIEW_DOCS")}
-        <Icon name="external-link" className="size-3.5" />
-      </Link>
-    );
-  }
-  function row(
-    app: (typeof desktopApps)[number] | (typeof ccSwitchApps)[number],
-  ) {
-    return (
-      <div key={app.label} className="flex items-center gap-3">
-        <Button
-          className="h-10 min-w-0 flex-1 justify-start"
-          variant="outline"
-          disabled={fetchKey.isPending}
-          onClick={(e) =>
-            fetchKey.mutate(
-              { id: tokenId },
-              {
-                onSuccess: ({ key }) =>
-                  openDeepLink(
-                    e,
-                    "app" in app
-                      ? ccSwitchLink(app, "sk-" + key)
-                      : desktopLink(app.slug, "sk-" + key),
-                  ),
-              },
-            )
-          }
-        >
-          <Icon name="arrow-up-right" className="size-4" />
-          {app.label}
-        </Button>
-        {guide("app" in app ? (app.slug ?? app.app) : app.slug, app.label)}
-      </div>
-    );
-  }
-  return (
-    <div className="grid gap-2">
-      {desktopApps.map(row)}
-      <div className="mt-1 flex items-center justify-between gap-2 border-t pt-1 text-sm font-medium">
-        {t("DOCS.SETUP.BUTTON")}
-        {guide("cc-switch", "CC Switch")}
-      </div>
-      {ccSwitchApps.map(row)}
-      {showInstall && (
-        <div
-          ref={installRef}
-          role="status"
-          className="text-muted-foreground text-sm"
-        >
-          {t("TOKEN.CONNECT_HELP")}
-        </div>
-      )}
-      <Link
-        className="text-primary mt-2 inline-flex min-h-10 items-center gap-1 text-sm hover:underline"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="/docs/integrations"
-      >
-        {t("HOME.CODE.READ_DOCS")}
-        <Icon name="external-link" className="size-3.5" />
-      </Link>
-    </div>
-  );
 }

@@ -4786,7 +4786,7 @@
     "SEARCH_PLACEHOLDER": "Buscar chaves...",
     "NO_TOKENS": "Ainda sem chaves API. Crie uma para começar.",
     "CONNECT": "Conectar",
-    "CONNECT_HINT": "Escolha um cliente para enviar a chave e o endereço da API ao aplicativo local.",
+    "CONNECT_HINT": "Somente a importação envia a chave e o endereço da API ao aplicativo local. Abrir o guia não envia a chave.",
     "CONNECT_HELP": "O aplicativo não abriu? Consulte o guia de instalação ou configuração manual.",
     "COPY_KEY": "Copiar chave",
     "MODELS_MORE": "+{count} mais"

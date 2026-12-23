@@ -4786,7 +4786,7 @@
     "SEARCH_PLACEHOLDER": "Szukaj kluczy...",
     "NO_TOKENS": "Brak kluczy API. Utwórz jeden, aby rozpocząć.",
     "CONNECT": "Połącz",
-    "CONNECT_HINT": "Wybierz klienta, aby przesłać klucz i adres API do lokalnej aplikacji.",
+    "CONNECT_HINT": "Tylko import wysyła klucz i adres API do lokalnej aplikacji. Otwarcie instrukcji nie przekazuje klucza.",
     "CONNECT_HELP": "Aplikacja się nie otworzyła? Zobacz instrukcję instalacji lub ręcznej konfiguracji.",
     "COPY_KEY": "Kopiuj klucz",
     "MODELS_MORE": "+{count} więcej"

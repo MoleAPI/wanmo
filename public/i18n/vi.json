@@ -4786,7 +4786,7 @@
     "SEARCH_PLACEHOLDER": "Tìm key...",
     "NO_TOKENS": "Chưa có API key nào. Tạo một để bắt đầu.",
     "CONNECT": "Kết nối",
-    "CONNECT_HINT": "Chọn ứng dụng để gửi khóa này và địa chỉ API đến ứng dụng trên thiết bị.",
+    "CONNECT_HINT": "Chỉ khi nhập cấu hình, khóa và địa chỉ API mới được gửi tới ứng dụng trên thiết bị. Mở hướng dẫn không gửi khóa.",
     "CONNECT_HELP": "Ứng dụng không mở? Xem hướng dẫn cài đặt hoặc cấu hình thủ công.",
     "COPY_KEY": "Sao chép Key",
     "MODELS_MORE": "+{count} nữa"

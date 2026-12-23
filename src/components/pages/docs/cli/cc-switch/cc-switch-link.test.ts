@@ -1,6 +1,12 @@
 import { expect, test } from "bun:test";
 import { env } from "@/lib/config/env";
-import { desktopLink, ccSwitchApps, ccSwitchLink } from "./cc-switch-link";
+import { getSetupGuide } from "../../setup-guides";
+import {
+  desktopApps,
+  desktopLink,
+  ccSwitchApps,
+  ccSwitchLink,
+} from "./cc-switch-link";
 
 test("client imports use the selected key and the correct endpoint", () => {
   expect(ccSwitchApps.map((a) => a.app)).toEqual([
@@ -39,4 +45,14 @@ test("desktop import URLs preserve the selected key and API address", () => {
     apiHost: env.apiUrl,
     apiKey: key,
   });
+});
+
+test("every local import maps to a unique guide with an icon", () => {
+  const slugs = [
+    "cc-switch",
+    ...desktopApps.map((a) => a.slug),
+    ...ccSwitchApps.map((a) => a.slug ?? a.app),
+  ];
+  expect(new Set(slugs).size).toBe(slugs.length);
+  for (const slug of slugs) expect(getSetupGuide(slug)?.iconKey).toBeTruthy();
 });
