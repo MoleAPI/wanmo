@@ -1975,6 +1975,7 @@ export interface ResponseDtoStatusData {
 }
 
 export interface StripePayLinkData {
+  client_secret?: string;
   pay_link: string;
 }
 
@@ -2370,6 +2371,7 @@ export interface SubscriptionNowPaymentsPayRequest {
  * SubscriptionStripePayRequest schema
  */
 export interface SubscriptionStripePayRequest {
+  embedded?: boolean;
   plan_id: number;
 }
 

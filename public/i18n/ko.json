@@ -5210,6 +5210,7 @@
       "SUBSCRIPTION_ONLY": "구독만"
     },
     "TOPUP": {
+      "HOSTED": "Stripe 결제 페이지로 이동",
       "ACTUAL_PAYMENT": "실제 결제",
       "LANTU": "Lantu(위챗페이)",
       "SCAN_TO_PAY": "위챗으로 QR 코드를 스캔하여 결제하세요",

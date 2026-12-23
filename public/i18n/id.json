@@ -5210,6 +5210,7 @@
       "SUBSCRIPTION_ONLY": "Hanya langganan"
     },
     "TOPUP": {
+      "HOSTED": "Bayar di halaman Stripe",
       "ACTUAL_PAYMENT": "Pembayaran sebenarnya",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "Pindai kode QR dengan WeChat untuk membayar",
