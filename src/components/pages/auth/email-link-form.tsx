@@ -25,6 +25,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { OAuthButtons } from "./oauth-buttons";
 import { AuthTurnstile } from "./auth-turnstile";
 import { TwoFAForm } from "./twofa-form";
 import { TermsNotice, useTermsShown } from "./terms-notice";
@@ -68,6 +69,7 @@ export function EmailLinkForm({
       : 0,
   );
   const [verifyLimited, setVerifyLimited] = useState(false);
+  const [oauthPending, setOauthPending] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(earlyEmail?.error ?? "");
   const [challenge, setChallenge] = useState<{
@@ -319,9 +321,25 @@ export function EmailLinkForm({
         )}
       </GlassAuthCard>
     );
+  const firstScreen =
+    onPassword &&
+    !sent &&
+    status &&
+    (status.google_oauth || status.github_oauth);
   return (
     <GlassAuthCard
-      title={t(sent ? "AUTH.EMAIL_LINK.CHECK" : "AUTH.EMAIL_LINK.CONTINUE")}
+      className={
+        firstScreen
+          ? "px-4 py-5 max-[350px]:-mx-2 max-[350px]:w-[calc(100%+1rem)] sm:px-8 sm:py-7 [&>div:first-child]:mb-5"
+          : undefined
+      }
+      title={t(
+        sent
+          ? "AUTH.EMAIL_LINK.CHECK"
+          : firstScreen
+            ? "AUTH.LOGIN.TITLE"
+            : "AUTH.EMAIL_LINK.CONTINUE",
+      )}
       description={
         sent ? (
           <bdi className="wrap-anywhere">{email}</bdi>
@@ -337,12 +355,27 @@ export function EmailLinkForm({
         ) : undefined
       }
     >
+      {firstScreen && (
+        <OAuthButtons
+          beforeEmail
+          status={status}
+          termsVariant={notice}
+          turnstileToken={captcha}
+          disabled={busy || !!queued}
+          onPending={setOauthPending}
+          onTurnstileSpent={() => {
+            setCaptcha(undefined);
+            ref.current?.reset();
+          }}
+        />
+      )}
       <form
         onInputCapture={startSignup}
         onSubmitCapture={startSignup}
-        className="grid min-w-0 gap-4"
+        className={firstScreen ? "grid min-w-0 gap-3" : "grid min-w-0 gap-4"}
         onSubmit={(e) => {
           e.preventDefault();
+          if (oauthPending) return;
           const fields = new FormData(e.currentTarget);
           if (sent) {
             setQueued(undefined);
@@ -488,6 +521,7 @@ export function EmailLinkForm({
               type="submit"
               disabled={
                 busy ||
+                oauthPending ||
                 !!queued ||
                 seconds > 0 ||
                 (!onChatVerified && !email.trim()) ||
@@ -519,8 +553,8 @@ export function EmailLinkForm({
             {onPassword ? (
               <button
                 type="button"
-                disabled={busy}
-                className="text-center text-sm underline"
+                disabled={busy || oauthPending}
+                className="min-h-11 text-center text-sm underline"
                 onClick={() => {
                   setQueued(undefined);
                   onPassword();
