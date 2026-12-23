@@ -68,7 +68,27 @@ export default async function SetupGuidePage(props: PageProps) {
               ...guide,
               compatibility: { responses: true, chatCompletions: true },
             }
-          : guide;
+          : content.illustrated && guide.slug === "lobechat"
+            ? {
+                ...guide,
+                compatibility: { chatCompletions: true, streaming: true },
+                quickConfig: [
+                  { label: "Proxy URL", value: `${APP_VALUES.apiUrl}/v1` },
+                ],
+              }
+            : content.illustrated && guide.slug === "risuai"
+              ? {
+                  ...guide,
+                  baseUrl: `${APP_VALUES.apiUrl}/v1/chat/completions`,
+                  apiPath: undefined,
+                  quickConfig: [
+                    {
+                      label: "URL",
+                      value: `${APP_VALUES.apiUrl}/v1/chat/completions`,
+                    },
+                  ],
+                }
+              : guide;
   return (
     <>
       <DocPageSchema
