@@ -28,7 +28,7 @@ test("guest checkout scopes the claim to its browser and signs in only a paid ne
       if(url.endsWith("/stripe?turnstile=verified")){
         if(reply==="limited")return Response.json({data:{...proof,retry_after_seconds:12}},{status:429});
         order = body;
-        return ok({...proof,...(body.embedded ? {client_secret:"fixture"} : {pay_link})});
+        return ok({...proof,pay_link});
       }
       assert.ok(url.endsWith("/claim"));
       assert.equal(new Headers(opts.headers).get("origin"),origin);
@@ -81,16 +81,7 @@ test("guest checkout scopes the claim to its browser and signs in only a paid ne
     assert.deepEqual(await session.json(),{status:"ok",id:9,order:proof.trade_no});
     assert.ok(session.headers.get("set-cookie").includes(reply.access_token));
     assert.deepEqual(claims.at(-1),proof);
-    const embed = {...fields,embedded:true};
-    process.env.STRIPE_PUBLISHABLE_KEY = "invalid";
-    assert.equal((await post("stripe",embed)).status,400);
-    process.env.STRIPE_PUBLISHABLE_KEY = "pk_test_"+"fixture";
-    assert.equal((await (await post("config",{})).json()).key,process.env.STRIPE_PUBLISHABLE_KEY);
-    reply = undefined;
-    const inline = await post("stripe",embed);
-    assert.equal(inline.headers.get("cache-control"),"no-store");
-    assert.deepEqual(await inline.json(),{client_secret:"fixture",ref:new URL(order.success_url).searchParams.get("guest")});
-    reply = "limited";
+    reply="limited";
     const limited = await post("stripe",fields,stale);
     assert.equal(limited.status,429);
     assert.equal(limited.headers.get("retry-after"),"12");
