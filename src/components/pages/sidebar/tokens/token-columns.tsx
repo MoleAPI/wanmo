@@ -283,7 +283,7 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
           {t("TOKEN.CONNECT")}
         </DialogTrigger>
         <DialogContent className="flex max-h-[90svh] flex-col gap-3 overflow-hidden p-4 sm:max-w-lg sm:p-6">
-          <DialogHeader>
+          <DialogHeader className="pr-10">
             <DialogTitle>{t("TOKEN.CONNECT")}</DialogTitle>
             <DialogDescription className="break-words">
               {token.name} · {t("TOKEN.CONNECT_HINT")}
