@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Política de uso aceitável",
-    "LAST_UPDATED": "Última atualização: 30 de junho de 2026",
+    "LAST_UPDATED": "Última atualização: 23 de dezembro de 2026",
     "META": {
       "TITLE": "Política de uso aceitável - {appName}",
       "DESCRIPTION": "Política de uso aceitável do {appName}: conteúdo e conduta proibidos, incluindo conteúdo sexualmente explícito, NSFW, deepfake e prejudicial.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "O {appName} encaminha os seus prompts a provedores de IA terceiros, cada um dos quais aplica as suas próprias políticas de conteúdo e pode recusar ou filtrar solicitações. Você é responsável por garantir que o seu uso esteja em conformidade tanto com esta Política quanto com as políticas dos provedores subjacentes. Podemos examinar prompts antes da geração de imagens ou vídeo e bloquear solicitações que violem esta Política.",
     "ENFORCEMENT_TITLE": "Aplicação",
     "ENFORCEMENT_CONTENT": "Podemos revisar o uso e agir diante de violações desta Política, incluindo o bloqueio de solicitações, a suspensão ou o encerramento de contas e a denúncia de atividades ilegais às autoridades competentes. As violações podem ser aplicadas sem aviso prévio quando exigido por lei ou para prevenir danos.",
+    "REPORT_TITLE": "Como denunciar violações",
+    "REPORT_EMAIL": "Para denunciar uma possível violação em imagens, vídeos ou textos gerados por IA, envie um e-mail para {supportEmail} com o assunto “Denúncia de conteúdo”.",
+    "REPORT_DETAILS": "Descreva o problema e quando o identificou. Se possível, inclua um link ou o ID da solicitação. Não envie originais sensíveis, dados privados ou chaves de API.",
+    "REPORT_RESPONSE": "Faremos a análise inicial e responderemos por e-mail em até 2 dias úteis após o recebimento. Em casos complexos, informaremos o andamento e o prazo estimado e enviaremos o resultado por e-mail ao encerrar o caso.",
     "CHANGES_TITLE": "Alterações nesta Política",
     "CHANGES_CONTENT": "Podemos atualizar esta Política de uso aceitável de tempos em tempos. O uso continuado dos Serviços após as alterações entrarem em vigor constitui aceitação da Política revisada.",
     "CONTACT_TITLE": "Contato",

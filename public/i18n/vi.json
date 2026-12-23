@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Chính sách sử dụng được chấp nhận",
-    "LAST_UPDATED": "Cập nhật lần cuối: ngày 30 tháng 6 năm 2026",
+    "LAST_UPDATED": "Cập nhật lần cuối: ngày 23 tháng 12 năm 2026",
     "META": {
       "TITLE": "Chính sách sử dụng được chấp nhận - {appName}",
       "DESCRIPTION": "Chính sách sử dụng được chấp nhận cho {appName}. Nội dung và hành vi bị cấm, bao gồm lệnh cấm tạo nội dung khiêu dâm, NSFW, deepfake và gây hại.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName} chuyển tiếp các lời nhắc của bạn đến các nhà cung cấp AI bên thứ ba, mỗi nhà cung cấp đều thực thi chính sách nội dung riêng và có thể từ chối hoặc lọc các yêu cầu. Bạn chịu trách nhiệm bảo đảm việc sử dụng của mình tuân thủ cả Chính sách này lẫn các chính sách của những nhà cung cấp nền tảng. Chúng tôi có thể kiểm tra các lời nhắc trước khi tạo hình ảnh hoặc video và chặn các yêu cầu vi phạm Chính sách này.",
     "ENFORCEMENT_TITLE": "Thực thi",
     "ENFORCEMENT_CONTENT": "Chúng tôi có thể xem xét việc sử dụng và xử lý các hành vi vi phạm Chính sách này, bao gồm chặn yêu cầu, tạm ngưng hoặc chấm dứt tài khoản, và báo cáo hoạt động bất hợp pháp cho các cơ quan có thẩm quyền. Các vi phạm có thể bị xử lý mà không cần thông báo trước khi pháp luật yêu cầu hoặc để ngăn ngừa thiệt hại.",
+    "REPORT_TITLE": "Cách báo cáo vi phạm",
+    "REPORT_EMAIL": "Nếu nghi ngờ hình ảnh, video hoặc văn bản do AI tạo vi phạm quy định, hãy gửi email đến {supportEmail} với tiêu đề “Báo cáo nội dung”.",
+    "REPORT_DETAILS": "Mô tả vấn đề và thời điểm phát hiện. Nếu có, hãy cung cấp liên kết hoặc mã yêu cầu. Không gửi bản gốc nhạy cảm, dữ liệu riêng tư hoặc khóa API.",
+    "REPORT_RESPONSE": "Chúng tôi sẽ xem xét sơ bộ và trả lời qua email trong vòng 2 ngày làm việc kể từ khi nhận báo cáo. Với vụ việc phức tạp, chúng tôi sẽ thông báo tiến độ và thời gian dự kiến hoàn tất, rồi gửi kết quả qua email khi xử lý xong.",
     "CHANGES_TITLE": "Thay đổi Chính sách này",
     "CHANGES_CONTENT": "Chúng tôi có thể cập nhật Chính sách sử dụng được chấp nhận này theo thời gian. Việc tiếp tục sử dụng Dịch vụ sau khi các thay đổi có hiệu lực đồng nghĩa với việc chấp nhận Chính sách đã sửa đổi.",
     "CONTACT_TITLE": "Liên hệ",

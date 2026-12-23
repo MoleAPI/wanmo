@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Política de uso aceptable",
-    "LAST_UPDATED": "Última actualización: 30 de junio de 2026",
+    "LAST_UPDATED": "Última actualización: 23 de diciembre de 2026",
     "META": {
       "TITLE": "Política de uso aceptable - {appName}",
       "DESCRIPTION": "Política de uso aceptable de {appName}: contenido y conducta prohibidos, incluido el contenido sexualmente explícito, NSFW, deepfake y dañino.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName} reenvía tus indicaciones a proveedores externos de IA, cada uno de los cuales aplica sus propias políticas de contenido y puede rechazar o filtrar solicitudes. Eres responsable de garantizar que tu uso cumpla tanto con esta Política como con las políticas de los proveedores subyacentes. Podemos revisar las indicaciones antes de la generación de imágenes o vídeo y bloquear las solicitudes que infrinjan esta Política.",
     "ENFORCEMENT_TITLE": "Aplicación",
     "ENFORCEMENT_CONTENT": "Podemos revisar el uso y actuar ante infracciones de esta Política, incluido el bloqueo de solicitudes, la suspensión o cancelación de cuentas y la denuncia de actividades ilegales a las autoridades competentes. Las infracciones pueden aplicarse sin previo aviso cuando lo exija la ley o para evitar daños.",
+    "REPORT_TITLE": "Cómo denunciar infracciones",
+    "REPORT_EMAIL": "Si una imagen, un vídeo o un texto generado por IA parece infringir las normas, escriba a {supportEmail} con el asunto «Denuncia de contenido».",
+    "REPORT_DETAILS": "Describa el problema y cuándo lo detectó. Incluya un enlace o el ID de solicitud si lo tiene. No envíe originales sensibles, datos privados ni claves de API.",
+    "REPORT_RESPONSE": "Haremos una revisión inicial y responderemos por correo en los 2 días hábiles siguientes a la recepción. En casos complejos indicaremos el avance y el plazo estimado, y enviaremos el resultado por correo al cerrar el caso.",
     "CHANGES_TITLE": "Cambios en esta Política",
     "CHANGES_CONTENT": "Podemos actualizar esta Política de uso aceptable de vez en cuando. El uso continuado de los Servicios después de que los cambios entren en vigor constituye la aceptación de la Política revisada.",
     "CONTACT_TITLE": "Contacto",
