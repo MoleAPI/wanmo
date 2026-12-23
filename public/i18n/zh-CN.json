@@ -4818,6 +4818,7 @@
       "CACHE_READ": "缓存读取",
       "CACHE_WRITE": "缓存写入",
       "GROUP_RATIO": "分组倍率",
+      "ROUNDING": "计费取整差额",
       "NO_PRICING": "该条目暂无价格详情。"
     },
     "MAPPED_VIA": "经由 {upstream}",

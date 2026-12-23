@@ -4818,6 +4818,7 @@
       "CACHE_READ": "キャッシュ読み込み",
       "CACHE_WRITE": "キャッシュ書き込み",
       "GROUP_RATIO": "グループ係数",
+      "ROUNDING": "端数調整",
       "NO_PRICING": "このエントリの料金情報はありません。"
     },
     "MAPPED_VIA": "{upstream} 経由",

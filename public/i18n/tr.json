@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Cache Okuma",
       "CACHE_WRITE": "Cache Yazma",
       "GROUP_RATIO": "Grup Oranı",
+      "ROUNDING": "Yuvarlama farkı",
       "NO_PRICING": "Bu girdi için fiyatlandırma detayı yok."
     },
     "MAPPED_VIA": "{upstream} üzerinden",

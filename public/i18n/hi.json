@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Cache Read",
       "CACHE_WRITE": "Cache Write",
       "GROUP_RATIO": "Group Ratio",
+      "ROUNDING": "राउंडिंग अंतर",
       "NO_PRICING": "इस entry के लिए कोई मूल्य निर्धारण विवरण उपलब्ध नहीं।"
     },
     "MAPPED_VIA": "{upstream} के माध्यम से",

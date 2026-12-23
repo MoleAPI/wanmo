@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { usageCounts, usageCosts } from "./usage-cost";
+import { usageCounts, usageCosts, roundingAdjustment } from "./usage-cost";
 
 const price = {
   model_ratio: 1,
@@ -50,4 +50,24 @@ test("do not infer a breakdown for unknown rates, unmatched totals, failures or 
     expect(usageCosts({ type: 2, quota: 40 }, counts, other)).toBeNull();
   expect(usageCosts({ type: 2, quota: 41 }, counts, price)).toBeNull();
   expect(usageCosts({ type: 5, quota: 40 }, counts, price)).toBeNull();
+});
+
+test("rounding closes both positive and negative gaps for tiny requests", () => {
+  const other = {
+    model_ratio: 0.075,
+    group_ratio: 0.3781,
+    completion_ratio: 4,
+  };
+  for (const [input, output, quota, difference] of [
+    [16, 1, 1, 0.00000086],
+    [29, 58, 7, -0.0000008],
+  ]) {
+    const costs = usageCosts(
+      { type: 2, quota },
+      { input, output, read: 0, write: 0 },
+      other,
+    );
+    expect(roundingAdjustment(quota, costs)).toBe(difference);
+  }
+  expect(roundingAdjustment(1, null)).toBe(0);
 });

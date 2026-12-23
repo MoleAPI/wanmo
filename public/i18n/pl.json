@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Odczyt cache",
       "CACHE_WRITE": "Zapis cache",
       "GROUP_RATIO": "Stosunek grupy",
+      "ROUNDING": "Różnica zaokrąglenia",
       "NO_PRICING": "Brak szczegółów cennika dla tego wpisu."
     },
     "MAPPED_VIA": "przez {upstream}",
