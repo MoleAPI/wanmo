@@ -1,5 +1,9 @@
 import type { LogRow, ParsedOther } from "./log-helpers";
-import { QUOTA_TO_USD } from "@/lib/utils/format/number";
+import {
+  QUOTA_TO_USD,
+  quotaToDollars,
+  roundUsd,
+} from "@/lib/utils/format/number";
 
 export function usageCounts(
   log: Pick<LogRow, "prompt_tokens" | "completion_tokens">,
@@ -77,4 +81,19 @@ export function usageCosts(
   }
   // Never attribute tool charges, minimum fees or unknown billing rules to tokens.
   return lines.length && Math.round(total) === log.quota ? lines : null;
+}
+
+// Match the visible line amounts, including their eight-decimal display rounding.
+export function roundingAdjustment(
+  quota: number,
+  lines: ReturnType<typeof usageCosts>,
+) {
+  if (!lines) return 0;
+  return roundUsd(
+    quotaToDollars(quota) -
+      lines.reduce(
+        (sum, line) => sum + roundUsd(quotaToDollars(line.quota)),
+        0,
+      ),
+  );
 }

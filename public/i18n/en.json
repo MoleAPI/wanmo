@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Cache Read",
       "CACHE_WRITE": "Cache Write",
       "GROUP_RATIO": "Group Ratio",
+      "ROUNDING": "Rounding adjustment",
       "NO_PRICING": "No pricing details available for this entry."
     },
     "MAPPED_VIA": "via {upstream}",
