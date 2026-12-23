@@ -14,6 +14,16 @@ function hasBodyMutation(opts?: BodyMutations): opts is BodyMutations {
   return Object.values(opts ?? {}).some(Boolean);
 }
 
+// A unique prefix prevents reads but does not stop billable writes.
+export function stripCacheMarkers(body: Record<string, unknown>) {
+  delete body.cache_control;
+  for (const message of recArr(body.messages)) {
+    delete message.cache_control;
+    for (const part of recArr(message.content)) delete part.cache_control;
+  }
+  for (const tool of recArr(body.tools)) delete tool.cache_control;
+}
+
 function applyCacheControl(body: Record<string, unknown>) {
   const messages = recArr(body.messages);
   if (messages.length === 0) return;

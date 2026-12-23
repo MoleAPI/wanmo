@@ -19,7 +19,7 @@ import {
 } from "@/lib/validation/chat";
 import {
   assertGuestFreeModel,
-  resolveChatApiKey,
+  resolveChatCredentials,
 } from "@/server/billing/token/best-key.service";
 import { getUserId } from "@/server/constants";
 import { serverEnv } from "@/server/env";
@@ -34,6 +34,7 @@ import {
 import { generateChatTitle, truncateToTitle } from "./title.service";
 import { runTriggerLLM, runTriggerSimilarity } from "./trigger-ops.service";
 import { streamMedia } from "./media/stream.service";
+import { stripCacheMarkers } from "@/lib/ai/chat/provider-mutations";
 import { forwardChatCompletions } from "./forward.service";
 import {
   customForwardPath,
@@ -195,11 +196,12 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
   // cookie came with it: an expired or dropped access_token kept a real user id,
   // so every guest gate keyed on userId waved it through on the shared key.
   .resolve(async ({ cookie }) => {
-    const apiKey = await resolveChatApiKey(cookie);
+    const { apiKey, disablePromptCache } = await resolveChatCredentials(cookie);
     const cookieUser = await getUserId(cookie, true);
     const onGuestKey = apiKey === serverEnv.guestApiKey;
     return {
       apiKey,
+      disablePromptCache,
       userId: onGuestKey ? GUEST_USER_ID : (cookieUser ?? GUEST_USER_ID),
       sessionExpired: onGuestKey && cookieUser !== null,
     };
@@ -241,12 +243,21 @@ export const chatRoute = new Elysia({ prefix: "/chat" })
 
   .post(
     "/forward/chat/completions",
-    async ({ body, cookie, request, apiKey, userId, sessionExpired }) => {
+    async ({
+      body,
+      cookie,
+      request,
+      apiKey,
+      userId,
+      sessionExpired,
+      disablePromptCache,
+    }) => {
       await assertGuestOwnPurposeAccess(
         cookie,
         userId,
         typeof body.model === "string" ? body.model : undefined,
       );
+      if (disablePromptCache) stripCacheMarkers(body);
       return forwardChatCompletions({
         apiKey,
         userId,

@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { stripCacheMarkers } from "../../provider-mutations";
 import { buildBodyMutations } from "./build-body";
 import { resolveAdapter } from "@/lib/ai/providers/registry";
 import { mkMsg } from "../transforms";
@@ -71,4 +72,18 @@ test("reasoning seeds never leave Gemini with a trailing assistant", async () =>
       model.startsWith("gemini") ? "user" : "assistant",
     );
   }
+});
+
+test("disabled key strips explicit cache writes without touching prompt text", () => {
+  const cache_control = { type: "ephemeral" };
+  const body = {
+    cache_control,
+    messages: [{ role: "user", content: [{ text: "test", cache_control }] }],
+    tools: [{ name: "test", cache_control }],
+  };
+  stripCacheMarkers(body);
+  expect(body).toEqual({
+    messages: [{ role: "user", content: [{ text: "test" }] }],
+    tools: [{ name: "test" }],
+  });
 });

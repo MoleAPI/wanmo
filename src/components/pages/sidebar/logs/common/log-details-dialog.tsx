@@ -15,7 +15,12 @@ import { formatTimestamp } from "@/lib/utils/format/date";
 import { formatUsdAmount, quotaToDollars } from "@/lib/utils/format/number";
 import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
-import { usageCounts, usageCosts, roundingAdjustment } from "./usage-cost";
+import {
+  usageCounts,
+  usageCosts,
+  roundingAdjustment,
+  cacheHitPercent,
+} from "./usage-cost";
 import { parseOther, type LogRow } from "./log-helpers";
 
 export function LogDetailsDialog(props: {
@@ -91,7 +96,7 @@ export function LogDetailsDialog(props: {
             counts.read <= counts.input && (
               <DetailRow
                 label={t("MODELS.DETAIL.CACHE_HIT")}
-                value={((100 * counts.read) / counts.input).toFixed(1) + "%"}
+                value={cacheHitPercent(counts.read, counts.input)}
               />
             )}
           <DetailRow

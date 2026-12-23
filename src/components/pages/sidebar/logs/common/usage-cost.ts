@@ -134,3 +134,10 @@ export function roundingAdjustment(
       ),
   );
 }
+
+export function cacheHitPercent(read: number, input: number) {
+  const pct = (100 * read) / input;
+  if (read > 0 && pct < 0.01) return "<0.01%";
+  if (read < input && pct > 99.99) return ">99.99%";
+  return pct.toFixed(2) + "%";
+}
