@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Nutzungsrichtlinie",
-    "LAST_UPDATED": "Zuletzt aktualisiert: 30. Juni 2026",
+    "LAST_UPDATED": "Zuletzt aktualisiert: 23. Dezember 2026",
     "META": {
       "TITLE": "Nutzungsrichtlinie - {appName}",
       "DESCRIPTION": "Nutzungsrichtlinie für {appName}: verbotene Inhalte und Verhaltensweisen, darunter sexuell explizite, NSFW-, Deepfake- und schädliche Inhalte.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName} leitet Ihre Prompts an KI-Anbieter von Drittanbietern weiter, von denen jeder seine eigenen Inhaltsrichtlinien durchsetzt und Anfragen ablehnen oder filtern kann. Sie sind dafür verantwortlich, dass Ihre Nutzung sowohl dieser Richtlinie als auch den Richtlinien der zugrunde liegenden Anbieter entspricht. Wir können Prompts vor der Bild- oder Videogenerierung prüfen und Anfragen blockieren, die gegen diese Richtlinie verstoßen.",
     "ENFORCEMENT_TITLE": "Durchsetzung",
     "ENFORCEMENT_CONTENT": "Wir können die Nutzung überprüfen und bei Verstößen gegen diese Richtlinie Maßnahmen ergreifen, einschließlich des Blockierens von Anfragen, der Aussetzung oder Kündigung von Konten und der Meldung illegaler Aktivitäten an die zuständigen Behörden. Verstöße können ohne vorherige Ankündigung durchgesetzt werden, sofern dies gesetzlich vorgeschrieben ist oder um Schaden abzuwenden.",
+    "REPORT_TITLE": "Verstöße melden",
+    "REPORT_EMAIL": "Melden Sie mögliche Verstöße bei KI-generierten Bildern, Videos oder Texten per E-Mail an {supportEmail}. Betreffvorschlag: „Inhalt melden“.",
+    "REPORT_DETAILS": "Beschreiben Sie das Problem und den Zeitpunkt der Entdeckung. Geben Sie möglichst einen Link oder die Anfrage-ID an. Senden Sie keine sensiblen Originale, privaten Daten oder API-Schlüssel.",
+    "REPORT_RESPONSE": "Wir prüfen die Meldung zunächst und antworten innerhalb von 2 Werktagen nach Eingang per E-Mail. Bei komplexen Fällen teilen wir den Stand und die voraussichtliche Dauer mit und senden nach Abschluss das Ergebnis per E-Mail.",
     "CHANGES_TITLE": "Änderungen dieser Richtlinie",
     "CHANGES_CONTENT": "Wir können diese Nutzungsrichtlinie von Zeit zu Zeit aktualisieren. Die fortgesetzte Nutzung der Dienste nach Inkrafttreten der Änderungen gilt als Annahme der überarbeiteten Richtlinie.",
     "CONTACT_TITLE": "Kontakt",

@@ -18,6 +18,11 @@ const SECTIONS: LegalDocSection[] = [
     para: "UPSTREAM_MODERATION_CONTENT",
   },
   { title: "ENFORCEMENT_TITLE", para: "ENFORCEMENT_CONTENT" },
+  {
+    title: "REPORT_TITLE",
+    intro: "REPORT_EMAIL",
+    items: ["REPORT_DETAILS", "REPORT_RESPONSE"],
+  },
   { title: "CHANGES_TITLE", para: "CHANGES_CONTENT" },
   { title: "CONTACT_TITLE", para: "CONTACT_CONTENT" },
 ];

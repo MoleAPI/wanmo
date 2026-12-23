@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Zasady dopuszczalnego użytkowania",
-    "LAST_UPDATED": "Ostatnia aktualizacja: 30 czerwca 2026",
+    "LAST_UPDATED": "Ostatnia aktualizacja: 23 grudnia 2026",
     "META": {
       "TITLE": "Zasady dopuszczalnego użytkowania - {appName}",
       "DESCRIPTION": "Zasady dopuszczalnego użytkowania {appName}: zakazane treści i zachowania, w tym treści jednoznacznie seksualne, NSFW, deepfake i szkodliwe.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName} przekazuje Twoje polecenia zewnętrznym dostawcom AI, z których każdy egzekwuje własne zasady dotyczące treści i może odrzucać lub filtrować żądania. Jesteś odpowiedzialny za zapewnienie, że Twoje korzystanie jest zgodne zarówno z niniejszymi Zasadami, jak i z zasadami dostawców bazowych. Możemy weryfikować polecenia przed generowaniem obrazów lub wideo oraz blokować żądania naruszające niniejsze Zasady.",
     "ENFORCEMENT_TITLE": "Egzekwowanie",
     "ENFORCEMENT_CONTENT": "Możemy przeglądać sposób korzystania i reagować na naruszenia niniejszych Zasad, w tym blokować żądania, zawieszać lub zamykać konta oraz zgłaszać nielegalną działalność odpowiednim organom. Naruszenia mogą być egzekwowane bez uprzedniego powiadomienia, gdy wymaga tego prawo lub w celu zapobieżenia szkodzie.",
+    "REPORT_TITLE": "Zgłaszanie naruszeń",
+    "REPORT_EMAIL": "Jeśli obraz, film lub tekst wygenerowany przez AI może naruszać zasady, napisz na {supportEmail}. Proponowany temat to „Zgłoszenie treści”.",
+    "REPORT_DETAILS": "Opisz problem i podaj czas jego zauważenia. Jeśli możesz, dodaj link lub identyfikator żądania. Nie wysyłaj poufnych oryginałów, prywatnych danych ani kluczy API.",
+    "REPORT_RESPONSE": "W ciągu 2 dni roboczych od otrzymania zgłoszenia wstępnie je sprawdzimy i odpowiemy e-mailem. W złożonych sprawach podamy stan i przewidywany termin zakończenia, a po zamknięciu sprawy wyślemy wynik e-mailem.",
     "CHANGES_TITLE": "Zmiany w niniejszych Zasadach",
     "CHANGES_CONTENT": "Możemy od czasu do czasu aktualizować niniejsze Zasady dopuszczalnego użytkowania. Dalsze korzystanie z Usług po wejściu zmian w życie oznacza akceptację zmienionych Zasad.",
     "CONTACT_TITLE": "Kontakt",
