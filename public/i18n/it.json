@@ -4068,6 +4068,50 @@
       "STEP_4_DESC": "Open the session's composer picker (or open the command menu and choose `Change model…`) and pick your model under the Wanmo provider. If you configured prompt cache tiers (for example via `models.json` or `Edit as JSON`), open provider Settings and turn `Keep cache warm` off while testing—it defaults to on when tiers exist and can send background one-token refresh requests for up to 1 hour (30 minutes once idle). Do not assume zero background usage.\nCheck live pricing, send `Reply only with OK.` with no tools or private data, then match the model ID, timestamp, and charge in Wanmo `Usage Logs`. No live paid call was run when writing this guide.",
       "TS_1_DESC": "No models listed or key cleared? Compatible endpoints never auto-fetch a catalog, so add models manually under `Models > Add model`. If Settings shows `Sign in again`, check whether `Address` or `API` changed (either drops the stored key) and sign in again for the current route. Upstream tests in `apps/roam/plugins/providers/test/compatible.test.ts` cover empty initial models, route inheritance keeping the key, and API key forwarding to a local stand-in server (cited as upstream test source, not run here).",
       "TS_2_DESC": "To switch back in Pi Roam, choose another provider and model in the composer picker, or open the Compatible endpoint's Settings to remove the custom model or delete the provider. Note that keys in Secrets never leave the server to clients or agents, but any agent permitted to `Use` the provider's place can send requests with it. Revoke any unused dedicated Wanmo key in your Wanmo dashboard."
+    },
+    "LETTA": {
+      "META": {
+        "TITLE": "Connect Letta Code to Wanmo via local backend",
+        "DESCRIPTION": "Configure Letta Code with explicit letta --backend local, Wanmo's /v1 base URL, and openai-completions.",
+        "KEYWORDS": "Letta Code, Letta, Wanmo, --backend local, openai-compatible, openai-completions, gpt-5.6-terra"
+      },
+      "BADGE": "Letta",
+      "TITLE": "Connect Letta Code to Wanmo",
+      "SUBTITLE": "Run Letta Code with explicit --backend local state and a Wanmo OpenAI-compatible /v1 endpoint.",
+      "OVERVIEW_DESC": "Use Letta Code (not the older Python Letta server or Letta's own API) with explicit `--backend local` per run.\nLocal state is not private inference: remote Wanmo requests leave your device, and telemetry or update checks may use the network.",
+      "STEP_1_TITLE": "Launch with explicit --backend local",
+      "STEP_1_DESC": "Pass `--backend local` on every run so state, memory, and transcripts stay on local disk rather than assuming a default backend.\nLetta Cloud is a separate optional mode; no cloud login or retention guarantee is assumed here.",
+      "STEP_2_TITLE": "Connect /v1 base URL and masked key",
+      "STEP_2_DESC": "Open `/connect`, select the `Local` tab and `OpenAI-compatible API`, paste the standalone `/v1` `Base URL` below and your masked Wanmo key, then save. This provider uses Chat Completions (`openai-completions`).\nDo not pass a real key on the CLI command line (shell/process history exposure). Omitting `--api-key` on the CLI saves `not-needed` instead of prompting. Local mode skips remote key validation, and Letta's local credential store is sensitive and unencrypted.",
+      "STEP_3_TITLE": "Review discovery and pick a model",
+      "STEP_3_DESC": "Connectivity checks are catalog discovery only (`GET /models` when a key is stored). Missing limits fall back to client-side defaults (`128000` / `32000`), not verified Wanmo limits.\n`gpt-5.6-terra` is a paid catalog-listed example on the `openai` endpoint — not a default and not a claim of live tool support. Check live pricing and select a model with `/model`.",
+      "STEP_4_TITLE": "Optional Reply OK and Usage Logs",
+      "STEP_4_DESC": "Only if you choose to spend tokens, check live pricing and send `Reply OK` with no files, tools, or private memory (may incur a charge).\nMatch the model ID, timestamp, and charge in Wanmo `Usage Logs`. Local disk state does not stop telemetry, update checks, or off-device inference.",
+      "TS_1_DESC": "No models listed? Confirm `Base URL` stops at `/v1`, the local `openai-compatible` entry did not save `not-needed`, and discovery `GET /models` is not timing out. Keep local and optional cloud entries separate.",
+      "TS_2_DESC": "To switch back, pick another provider or model with `/model` and disable or remove this connection in `/connect`. Revoke any unused dedicated Wanmo key in your dashboard."
+    },
+    "OH_MY_PI": {
+      "META": {
+        "TITLE": "Connect oh-my-pi (omp) to Wanmo via models.yml",
+        "DESCRIPTION": "Configure oh-my-pi (omp) using ~/.omp/agent/models.yml, literal openai-completions, /v1 baseUrl, and a dedicated env var key.",
+        "KEYWORDS": "oh-my-pi, omp, Wanmo, models.yml, openai-completions, WANMO_API_KEY, /model, gpt-4o-mini"
+      },
+      "BADGE": "omp",
+      "TITLE": "Connect oh-my-pi to Wanmo",
+      "SUBTITLE": "Add Wanmo in ~/.omp/agent/models.yml with literal openai-completions and a dedicated environment variable.",
+      "OVERVIEW_DESC": "Use oh-my-pi (`omp`) — separate from Pi CLI and Pi Roam — with a custom provider in `~/.omp/agent/models.yml`.\nFollow the official installer runtime (Bun >=1.4.4, no Node engines declaration).",
+      "STEP_1_TITLE": "Install with the official runtime",
+      "STEP_1_DESC": "Confirm you are configuring `oh-my-pi` (`omp`), not Pi CLI or Pi Roam.\nInstall with the official `omp.sh` installer, Homebrew, or Bun (`>=1.4.4`).",
+      "STEP_2_TITLE": "Copy the /v1 base URL",
+      "STEP_2_DESC": "Use the standalone Wanmo `/v1` base URL below for `baseUrl` in your custom provider.",
+      "STEP_3_TITLE": "Add Wanmo to models.yml",
+      "STEP_3_DESC": "Add the `wanmo` provider to `~/.omp/agent/models.yml` (or `.yaml`) with literal `api: openai-completions`, `auth: apiKey`, `authHeader: true`, and `apiKey: WANMO_API_KEY` (use the bare variable name without a prefix or braces, never a real key).\n`gpt-4o-mini` is a paid plain-text example on the `openai` endpoint and does not promise tool support. Setting `reasoning: false` and `input: [text]` avoids unverified thinking probes on first use.",
+      "STEP_4_TITLE": "Set WANMO_API_KEY and inspect metadata",
+      "STEP_4_DESC": "If `WANMO_API_KEY` is unset or empty, oh-my-pi falls back to sending the literal name as the bearer token. Set and verify it is non-empty in the launching process without displaying its value.\nRun `omp models find wanmo` (or `omp models`) first — metadata reads only, no completion. Online custom provider fingerprinting sends authenticated `GET` requests only (not completions), with no guarantee of zero background traffic. Avoid `omp models refresh` for the initial check. Keeping the variable name in YAML avoids saving the key there; environment variables are not encrypted storage. Wanmo receives prompts and any attached context sent to the remote endpoint.",
+      "STEP_5_TITLE": "Select via /model and check Usage Logs",
+      "STEP_5_DESC": "Open `/model` (or `/models`) to pick `wanmo/gpt-4o-mini` for the session. Persistent `modelRoles` live in `config.yml`, not `models.yml`.\nOnly if you choose to spend tokens, check live pricing and send `Reply OK` with no files, tools, or private memory (may incur a charge). Match the model ID, timestamp, and charge in Wanmo `Usage Logs`.",
+      "TS_1_DESC": "Seeing `401` errors? Confirm `WANMO_API_KEY` is non-empty in the launching shell without printing it. Keep `reasoning: false` on plain-text entries and distinguish read-only `GET` discovery/fingerprinting from billable chat completions.",
+      "TS_2_DESC": "To switch back, pick another model with `/model`, revert `modelRoles` in `config.yml`, remove `wanmo` from `~/.omp/agent/models.yml` (or disable this connection), and unset `WANMO_API_KEY`. Revoke any unused dedicated Wanmo key in your dashboard."
     }
   },
   "FOOTER": {

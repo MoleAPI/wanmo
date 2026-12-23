@@ -5083,6 +5083,238 @@ model = "YOUR_MODEL_ID"`,
       ],
     },
   },
+  {
+    slug: "letta",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "letta" },
+    },
+    i18nPrefix: "DOCS.LETTA",
+    kind: "cli",
+    category: "cli",
+    titleKey: "DOCS.LETTA.TITLE",
+    subtitleKey: "DOCS.LETTA.SUBTITLE",
+    badgeKey: "DOCS.LETTA.BADGE",
+    iconKey: "letta",
+    color: {
+      ...guideColor("cyan"),
+      accent: "text-cyan-800 dark:text-cyan-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.LETTA.STEP_1_TITLE",
+        bodyKey: "DOCS.LETTA.STEP_1_DESC",
+        code: { lang: "bash", value: "letta --backend local" },
+      },
+      {
+        titleKey: "DOCS.LETTA.STEP_2_TITLE",
+        bodyKey: "DOCS.LETTA.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.LETTA.STEP_3_TITLE",
+        bodyKey: "DOCS.LETTA.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.LETTA.STEP_4_TITLE",
+        bodyKey: "DOCS.LETTA.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.LETTA.TS_1_DESC", "DOCS.LETTA.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "@letta-ai/letta-code 0.34.117 (tag v0.34.117, SHA 46f561cd6711cdc8222be509e1bc80c8ecb77c9c)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "@letta-ai/letta-code 0.34.117 on npm",
+          url: "https://www.npmjs.com/package/@letta-ai/letta-code/v/0.34.117",
+        },
+        {
+          label: "Letta Code release v0.34.117",
+          url: "https://github.com/letta-ai/letta-code/releases/tag/v0.34.117",
+        },
+        {
+          label: "package.json (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/package.json",
+        },
+        {
+          label: "README.md (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/README.md",
+        },
+        {
+          label: "CLI connect subcommand (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/cli/subcommands/connect.ts",
+        },
+        {
+          label: "Slash /connect command (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/cli/commands/connect.ts",
+        },
+        {
+          label: "CLI backend subcommand (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/cli/subcommands/backend.ts",
+        },
+        {
+          label: "BYOK provider registry (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/providers/byok-providers.ts",
+        },
+        {
+          label: "Local provider auth store (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/backend/local/local-provider-auth-store.ts",
+        },
+        {
+          label: "Local backend paths (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/utils/local-backend-paths.ts",
+        },
+        {
+          label: "Local endpoint URL normalizer (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/backend/dev/pi-local-endpoint-provider.ts",
+        },
+        {
+          label: "OpenAI-compatible discovery (pinned)",
+          url: "https://github.com/letta-ai/letta-code/blob/46f561cd6711cdc8222be509e1bc80c8ecb77c9c/src/backend/dev/pi-openai-compatible-provider.ts",
+        },
+        {
+          label: "Letta terminology docs",
+          url: "https://docs.letta.com/reference/terminology",
+        },
+        {
+          label: "Letta stateful agents docs",
+          url: "https://docs.letta.com/concepts/stateful-agents",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
+  },
+  {
+    slug: "oh-my-pi",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "oh-my-pi" },
+    },
+    i18nPrefix: "DOCS.OH_MY_PI",
+    kind: "cli",
+    category: "cli",
+    titleKey: "DOCS.OH_MY_PI.TITLE",
+    subtitleKey: "DOCS.OH_MY_PI.SUBTITLE",
+    badgeKey: "DOCS.OH_MY_PI.BADGE",
+    iconKey: "oh-my-pi",
+    color: {
+      ...guideColor("violet"),
+      accent: "text-violet-800 dark:text-violet-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    relatedGuides: ["pi", "pi-roam"],
+    steps: [
+      {
+        titleKey: "DOCS.OH_MY_PI.STEP_1_TITLE",
+        bodyKey: "DOCS.OH_MY_PI.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.OH_MY_PI.STEP_2_TITLE",
+        bodyKey: "DOCS.OH_MY_PI.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.OH_MY_PI.STEP_3_TITLE",
+        bodyKey: "DOCS.OH_MY_PI.STEP_3_DESC",
+        code: {
+          lang: "yaml",
+          value: `# ~/.omp/agent/models.yml
+providers:
+  wanmo:
+    baseUrl: ${env.apiUrl}/v1
+    api: openai-completions
+    auth: apiKey
+    authHeader: true
+    apiKey: WANMO_API_KEY
+    models:
+      - id: gpt-4o-mini
+        name: gpt-4o-mini (paid plain-text example)
+        reasoning: false
+        input: [text]`,
+        },
+      },
+      {
+        titleKey: "DOCS.OH_MY_PI.STEP_4_TITLE",
+        bodyKey: "DOCS.OH_MY_PI.STEP_4_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:WANMO_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Wanmo API key" -AsSecureString)).Password
+if ([string]::IsNullOrWhiteSpace($env:WANMO_API_KEY)) { throw "WANMO_API_KEY is empty" } else { "WANMO_API_KEY is set" }
+omp models find wanmo`,
+          },
+          macos: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY; echo
+test -n "$WANMO_API_KEY" && export WANMO_API_KEY && echo "WANMO_API_KEY is set" || echo "WANMO_API_KEY is empty"
+omp models find wanmo`,
+          },
+          linux: {
+            lang: "bash",
+            value: `printf 'Wanmo API key: '; read -rs WANMO_API_KEY; echo
+test -n "$WANMO_API_KEY" && export WANMO_API_KEY && echo "WANMO_API_KEY is set" || echo "WANMO_API_KEY is empty"
+omp models find wanmo`,
+          },
+        },
+      },
+      {
+        titleKey: "DOCS.OH_MY_PI.STEP_5_TITLE",
+        bodyKey: "DOCS.OH_MY_PI.STEP_5_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.OH_MY_PI.TS_1_DESC", "DOCS.OH_MY_PI.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "@oh-my-pi/pi-coding-agent 19.8.11 (tag v19.8.11, SHA 6259f6795b7c0f28665ff973957047270044e850)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "@oh-my-pi/pi-coding-agent 19.8.11 on npm",
+          url: "https://www.npmjs.com/package/@oh-my-pi/pi-coding-agent/v/19.8.11",
+        },
+        {
+          label: "oh-my-pi release v19.8.11",
+          url: "https://github.com/can1357/oh-my-pi/releases/tag/v19.8.11",
+        },
+        {
+          label: "README.md (pinned)",
+          url: "https://github.com/can1357/oh-my-pi/blob/6259f6795b7c0f28665ff973957047270044e850/README.md",
+        },
+        {
+          label: "coding-agent package.json (pinned)",
+          url: "https://github.com/can1357/oh-my-pi/blob/6259f6795b7c0f28665ff973957047270044e850/packages/coding-agent/package.json",
+        },
+        {
+          label: "docs/models.md (pinned)",
+          url: "https://github.com/can1357/oh-my-pi/blob/6259f6795b7c0f28665ff973957047270044e850/docs/models.md",
+        },
+        {
+          label: "oh-my-pi official site",
+          url: "https://omp.sh",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
+  },
 ];
 
 export const CATEGORY_ORDER: SetupCategory[] = [
