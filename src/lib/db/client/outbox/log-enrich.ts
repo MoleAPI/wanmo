@@ -14,6 +14,8 @@ import { invalidateAndBroadcast } from "@/lib/react-query/cross-tab-invalidate";
 import { queryKeys } from "@/lib/react-query/keys";
 import { rpc } from "@/lib/rpc";
 import type { QueryKey } from "@tanstack/react-query";
+import { usageCounts } from "@/components/pages/sidebar/logs/common/usage-cost";
+import { parseOther } from "@/components/pages/sidebar/logs/common/log-helpers";
 import { handleElysia } from "@/lib/utils/base";
 import { logChatDebug } from "@/lib/utils/chat-debug-log";
 import { quotaToDollars } from "@/lib/utils/format/number";
@@ -29,34 +31,32 @@ export async function enrichRequestLogFromUpstream(
 ): Promise<void> {
   const rows = [];
   for (const requestId of requestIds) {
-    const res = handleElysia(
-      await rpc.api.ops.logs["by-request"].get({
-        query: { request_id: requestId },
-      }),
-    );
-    if (res.quota == null && res.channel == null) {
+    const query = { request_id: requestId, type: 2, page_size: 1 };
+    const result = handleElysia(await rpc.api.ops.logs.get({ query }));
+    const row = result?.items?.find((item) => item?.request_id === requestId);
+    if (!row) {
       logChatDebug("enrich.not_yet_logged", { msgId, requestId });
       throw new Error("upstream log not ready");
     }
-    rows.push(res);
+    getQueryClient().setQueryData(queryKeys.usageLogs(query), result);
+    const other = parseOther(row.other);
+    rows.push({
+      ...usageCounts(row, other),
+      quota: row.quota,
+      cached: other?.cache_tokens,
+    });
   }
-  const channels = [...new Set(rows.flatMap((r) => r.channel ?? []))];
-  logChatDebug("enrich.patched", {
-    msgId,
-    steps: rows.length,
-    channel: channels.join(", ") || null,
-  });
+  logChatDebug("enrich.patched", { msgId, steps: rows.length });
   const before = await readLocalRequestLog(msgId);
   const quota = sumOf(rows.map((r) => r.quota));
   const patch = {
     cost: quota != null ? quotaToDollars(quota) : undefined,
-    inputTokens: sumOf(rows.map((r) => r.promptTokens)),
-    outputTokens: sumOf(rows.map((r) => r.completionTokens)),
+    inputTokens: sumOf(rows.map((r) => r.input)),
+    outputTokens: sumOf(rows.map((r) => r.output)),
   };
   await patchLocalRequestLogUpstream(msgId, {
     ...patch,
-    durationMs: sumOf(rows.map((r) => r.useTime)),
-    channelName: channels.length > 0 ? channels.join(", ") : undefined,
+    cachedInputTokens: sumOf(rows.map((r) => r.cached)),
   });
   const keys: QueryKey[] = [queryKeys.requestLog(msgId)];
   // Apply only the difference, including for older logs with a saved estimate.

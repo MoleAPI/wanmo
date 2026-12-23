@@ -11,7 +11,6 @@ import {
   bffServiceHeader,
   upstreamApiUrl,
   cookieString,
-  clientStoreApiKey,
 } from "@/server/constants";
 import { serverEnv } from "@/server/env";
 import { getModelByName } from "@/server/models/pricing/pricing.service";
@@ -115,7 +114,13 @@ async function selectKey(headers: Record<string, string>, starter: boolean) {
   const keyRes = await getTokenKey(String(best.id), {
     headers: resolveHeaders(headers),
   });
-  return { key: keyRes.data?.data?.key ?? null, created: false };
+  return {
+    key: keyRes.data?.data?.key ?? null,
+    created: false,
+    ...(!starter && best.prompt_cache === "off"
+      ? { disablePromptCache: true }
+      : {}),
+  };
 }
 
 async function createAutoToken(
@@ -162,18 +167,21 @@ export async function authedUpstreamHeaders(
   return { Authorization: accessToken, [NEW_API_USER]: String(userId) };
 }
 
-export async function resolveChatApiKey(
+export async function resolveChatCredentials(
   cookie: Record<string, Cookie<unknown>>,
-): Promise<string> {
-  const ownKey = clientStoreApiKey(cookie);
-  if (ownKey) return ownKey;
-
+): Promise<{ apiKey: string; disablePromptCache?: boolean }> {
   const headers = await authedUpstreamHeaders(cookie);
   if (headers) {
-    const key = await resolveBestKey(headers);
-    if (key) return `sk-${key}`;
+    const selected = await selectKey(headers, false);
+    if (selected.key)
+      return {
+        apiKey: `sk-${selected.key}`,
+        disablePromptCache:
+          "disablePromptCache" in selected &&
+          selected.disablePromptCache === true,
+      };
   }
 
-  if (serverEnv.guestApiKey) return serverEnv.guestApiKey;
+  if (serverEnv.guestApiKey) return { apiKey: serverEnv.guestApiKey };
   throw status(401, msg("ERRORS.UNAUTHORIZED"));
 }

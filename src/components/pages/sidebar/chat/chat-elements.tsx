@@ -17,7 +17,7 @@ import { usePresetsQuery } from "@/hooks/ai/rp/presets";
 import { useMediaFocal, useMediaSrc } from "@/hooks/ai/use-media-src";
 import { useApiKey } from "@/hooks/ui/use-api-key";
 import { NONE_VALUE } from "@/lib/config/constants";
-import { formatPrice } from "@/lib/utils/format/number";
+import { formatUsdAmount } from "@/lib/utils/format/number";
 import { BestDealDialog } from "@/components/pages/sidebar/chat/best-deal-dialog";
 import {
   bestDealAtom,
@@ -197,7 +197,7 @@ export function ConversationStats(props: { convId?: string }) {
       </span>
       {renderCost && (
         <span className="text-foreground/70 font-medium">
-          {formatPrice(data.totalCost)}
+          ${formatUsdAmount(data.totalCost)}
         </span>
       )}
       {renderMessages && (

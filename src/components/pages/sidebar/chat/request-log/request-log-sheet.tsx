@@ -11,6 +11,13 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useUsageLogsQuery } from "@/hooks/ops/logs-hook";
+import { reportedUsage } from "../../logs/common/usage-cost";
+import { parseOther } from "../../logs/common/log-helpers";
+import { env } from "@/lib/config/env";
+import { API_ENDPOINTS } from "@/lib/ai/endpoints";
+import { quotaToDollars } from "@/lib/utils/format/number";
+import type { RequestLogRow } from "@/lib/db/schema/rows";
 import { useIsMobile } from "@/hooks/ui/use-mobile";
 import {
   buildRequestLogCurl,
@@ -20,6 +27,51 @@ import { queryKeys } from "@/lib/react-query/keys";
 import { formatJson, rec } from "@/lib/utils/base";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
+
+function UsageBadges({ row }: { row: RequestLogRow }) {
+  const t = useTranslations();
+  const local = {
+    input: row.inputTokens,
+    read: row.cachedInputTokens,
+    write: null,
+  };
+  const id =
+    row.url === env.apiUrl + API_ENDPOINTS.chatCompletions
+      ? row.requestId
+      : null;
+  const { data } = useUsageLogsQuery(
+    { request_id: id ?? "", type: 2, page_size: 1 },
+    true,
+    !!id,
+  );
+  const entry = data?.items?.find((item) => item?.request_id === id);
+  // A tool loop can aggregate several charges into one local message.
+  const totals =
+    entry &&
+    entry.completion_tokens === row.outputTokens &&
+    quotaToDollars(entry.quota) === row.cost
+      ? reportedUsage(entry, parseOther(entry.other))
+      : local;
+  return (
+    <>
+      {totals.input != null && (
+        <Badge variant="outline">
+          {t("CHAT.REQUEST_LOG.BADGE_IN")}: {totals.input}
+        </Badge>
+      )}
+      {totals.read != null && (
+        <Badge variant="outline">
+          {t("LOGS.DETAIL.CACHE_READ")}: {totals.read}
+        </Badge>
+      )}
+      {totals.write != null && (
+        <Badge variant="outline">
+          {t("LOGS.DETAIL.CACHE_WRITE")}: {totals.write}
+        </Badge>
+      )}
+    </>
+  );
+}
 
 export function RequestLogSheet(props: {
   msgId: string;
@@ -74,21 +126,7 @@ export function RequestLogSheet(props: {
                   {t("CHAT.REQUEST_LOG.BADGE_REQ")}: {row.requestId}
                 </Badge>
               )}
-              {row.channelName && (
-                <Badge variant="outline">
-                  {t("CHAT.REQUEST_LOG.BADGE_PROVIDER")}: {row.channelName}
-                </Badge>
-              )}
-              {row.inputTokens != null && (
-                <Badge variant="outline">
-                  {t("CHAT.REQUEST_LOG.BADGE_IN")}: {row.inputTokens}
-                </Badge>
-              )}
-              {row.cachedInputTokens != null && (
-                <Badge variant="outline">
-                  {t("CHAT.REQUEST_LOG.BADGE_CACHED")}: {row.cachedInputTokens}
-                </Badge>
-              )}
+              <UsageBadges row={row} />
               {row.outputTokens != null && (
                 <Badge variant="outline">
                   {t("CHAT.REQUEST_LOG.BADGE_OUT")}: {row.outputTokens}
