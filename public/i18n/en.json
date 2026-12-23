@@ -4786,7 +4786,7 @@
     "SEARCH_PLACEHOLDER": "Search keys...",
     "NO_TOKENS": "No API keys yet. Create one to get started.",
     "CONNECT": "Connect",
-    "CONNECT_HINT": "Choose a client to send this key and API endpoint to the local app.",
+    "CONNECT_HINT": "Import sends this key and API endpoint to the local app. Opening a guide does not share the key.",
     "CONNECT_HELP": "App didn’t open? See its guide for installation or manual setup.",
     "COPY_KEY": "Copy Key",
     "MODELS_MORE": "+{count} more"

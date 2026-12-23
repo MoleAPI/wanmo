@@ -4786,7 +4786,7 @@
     "SEARCH_PLACEHOLDER": "搜尋金鑰...",
     "NO_TOKENS": "尚無 API 金鑰。建立一把以開始使用。",
     "CONNECT": "接入",
-    "CONNECT_HINT": "選擇用戶端後，會將這把金鑰和端點傳給本機應用程式。",
+    "CONNECT_HINT": "只有點選匯入時，才會將金鑰和端點傳給本機應用程式。查看文件不會傳送金鑰。",
     "CONNECT_HELP": "未開啟應用程式？請依文件安裝或手動設定。",
     "COPY_KEY": "複製金鑰",
     "MODELS_MORE": "還有 {count} 個"
