@@ -5213,7 +5213,6 @@
       "SUBSCRIPTION_ONLY": "Только подписка"
     },
     "TOPUP": {
-      "HOSTED": "Перейти к оплате на Stripe",
       "ACTUAL_PAYMENT": "Фактический платёж",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "Отсканируйте QR-код в WeChat для оплаты",

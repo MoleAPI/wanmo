@@ -38,7 +38,6 @@ import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
 import { useEffect, useState } from "react";
 
 type SubscribeOptions = {
-  onEmbedded?: (key: string, secret: string) => void;
   onUnauthorized?: () => void;
   /** The tier the caller already resolved (index fallback); else the row's tier_key. */
   tier?: PricingTier;
@@ -287,16 +286,7 @@ export function useBillingActions() {
               ? "digistore"
               : "card",
       start: async () => {
-        if (
-          gateway === "stripe-pay" &&
-          (opts?.onEmbedded || window.wanmoBeforeSend)
-        ) {
-          const key = opts?.onEmbedded
-            ? await rpc.api.billing.guest.config
-                .post({})
-                .then((r) => r.data?.key)
-                .catch(() => undefined)
-            : undefined;
+        if (gateway === "stripe-pay" && window.wanmoBeforeSend) {
           const url = new URL(
             localeUrl(locale, "/billing"),
             window.location.origin,
@@ -307,7 +297,6 @@ export function useBillingActions() {
           const checkout = handleElysia(
             await core.subscription[gateway].post({
               ...body,
-              ...(key ? { embedded: true } : {}),
               success_url,
               cancel_url: url.toString(),
             }),
@@ -319,11 +308,6 @@ export function useBillingActions() {
           rememberSubscription(
             trade_no ? { trade_no, tier, amount } : undefined,
           );
-          if (key && checkout.client_secret && opts?.onEmbedded) {
-            opts.onEmbedded(key, checkout.client_secret);
-            return;
-          }
-          if (!checkout.pay_link) throw new Error("Missing checkout link");
           return checkout.pay_link;
         }
         if (gateway === "creem-pay")
