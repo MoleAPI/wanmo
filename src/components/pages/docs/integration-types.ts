@@ -66,6 +66,7 @@ export type IntegrationIconKey =
   | "amp"
   | "goose"
   | "pi"
+  | "pi-roam"
   | "kilo-code"
   | "cline"
   | "roo-code"

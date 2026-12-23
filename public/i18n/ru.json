@@ -4047,6 +4047,27 @@
       "STEP_4_DESC": "Save settings, restart Mantella, and start a single short dialogue line with no private text.\nConfirm the NPC replies normally, then match the model ID, time, and charge in Wanmo `Usage Logs`.",
       "TS_1_DESC": "If Mantella fails to connect or lists no models, verify `LLM Service` stops at `/v1`, `GPT_SECRET_KEY.txt` has no extra quotes or spaces, and your Wanmo balance is positive.\nIf lines cut off or ramble, adjust `max_tokens` and `Max Sentences per Response`.",
       "TS_2_DESC": "To switch back in Mantella, reopen the `Large Language Model` tab, restore your previous `LLM Service` and `Model`, save, and disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "PI_ROAM": {
+      "META": {
+        "TITLE": "Connect Pi Roam to Wanmo via Compatible endpoint",
+        "DESCRIPTION": "Set up a Compatible endpoint in Pi Roam alpha build 202612211633 using Wanmo's /v1 base URL, openai-completions API, a dedicated key, and manual model setup.",
+        "KEYWORDS": "Pi Roam, Wanmo, Compatible endpoint, openai-completions, Chat Completions, gpt-4o-mini, models.json, manual model"
+      },
+      "BADGE": "Pi Roam",
+      "TITLE": "Connect Pi Roam to Wanmo",
+      "SUBTITLE": "Add Wanmo as a Compatible endpoint in Pi Roam (not Pi CLI) using Chat Completions.",
+      "OVERVIEW_DESC": "Pi Roam alpha build 202612211633 (SHA dadd95045c6902b9c05c4f19a0e35bd7c788c553), not Pi CLI. Platforms: native macOS desktop app, headless Linux/Windows servers, and mobile browser or PWA (no native iOS/Android app yet); Radius is optional.\nEvidence is limited to pinned official docs and source code using synthetic examples—no live paid calls, secrets, or installs were run.",
+      "STEP_1_TITLE": "Open Compatible endpoint setup",
+      "STEP_1_DESC": "Confirm you are running Pi Roam (alpha build 202612211633), not Pi CLI. If you need the terminal harness instead, follow the Pi CLI guide linked under Related Guides.\nGo to `Settings > + New > Model provider > Compatible endpoint` in a place whose agents should use Wanmo. Because a model provider is shared through its place, avoid putting a personal or broad key in a space shared with untrusted people or sessions.",
+      "STEP_2_TITLE": "Set Address, API, and dedicated key",
+      "STEP_2_DESC": "Set `Address` to the Wanmo `/v1` base URL below (must start with `http://` or `https://`). Do not append `/chat/completions`; Pi Roam passes `baseURL: model.baseUrl` to the OpenAI client, which calls `chat.completions.create`.\nSet `API` to the literal `openai-completions` (Chat Completions). Although Pi Roam hints `A local server takes any key.`, enter a dedicated Wanmo API key scoped for this setup. Click `Continue`, wait for `Signed in`, check the proposed name (defaults to the address host), and click `Make`. The host stores credentials in Secrets; changing `Address` or `API` later clears the stored key, so you must sign in again.",
+      "STEP_3_TITLE": "Add a model manually",
+      "STEP_3_DESC": "Compatible endpoints have no model catalog and nothing to refresh (`This endpoint's models are its configuration's: add them in its settings.`). Open the new provider's Settings, click `Models` (initially `0`), then click `Add model`.\nOnly `Id` is required—enter `gpt-4o-mini` as a paid example (not a default or auto-selected model); see live pricing before sending requests. Leave `API` as `The endpoint's` so the model inherits the connection route and keeps the stored key. `Name`, `Context window`, `Max output`, `Reasoning`, `Takes images`, and per-million-token prices are optional. If `Context window` or `Max output` are omitted, Pi Roam falls back to `128000` and `16384` internally (`compose.ts`); those are client defaults, not verified Wanmo model limits.",
+      "STEP_4_TITLE": "Pick the model and verify Usage Logs",
+      "STEP_4_DESC": "Open the session's composer picker (or open the command menu and choose `Change model…`) and pick your model under the Wanmo provider. If you configured prompt cache tiers (for example via `models.json` or `Edit as JSON`), open provider Settings and turn `Keep cache warm` off while testing—it defaults to on when tiers exist and can send background one-token refresh requests for up to 1 hour (30 minutes once idle). Do not assume zero background usage.\nCheck live pricing, send `Reply only with OK.` with no tools or private data, then match the model ID, timestamp, and charge in Wanmo `Usage Logs`. No live paid call was run when writing this guide.",
+      "TS_1_DESC": "No models listed or key cleared? Compatible endpoints never auto-fetch a catalog, so add models manually under `Models > Add model`. If Settings shows `Sign in again`, check whether `Address` or `API` changed (either drops the stored key) and sign in again for the current route. Upstream tests in `apps/roam/plugins/providers/test/compatible.test.ts` cover empty initial models, route inheritance keeping the key, and API key forwarding to a local stand-in server (cited as upstream test source, not run here).",
+      "TS_2_DESC": "To switch back in Pi Roam, choose another provider and model in the composer picker, or open the Compatible endpoint's Settings to remove the custom model or delete the provider. Note that keys in Secrets never leave the server to clients or agents, but any agent permitted to `Use` the provider's place can send requests with it. Revoke any unused dedicated Wanmo key in your Wanmo dashboard."
     }
   },
   "FOOTER": {

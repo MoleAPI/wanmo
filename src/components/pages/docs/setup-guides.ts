@@ -5011,6 +5011,104 @@ model = "YOUR_MODEL_ID"`,
       ],
     },
   },
+  {
+    slug: "pi-roam",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "pi-roam" },
+    },
+    i18nPrefix: "DOCS.PI_ROAM",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.PI_ROAM.TITLE",
+    subtitleKey: "DOCS.PI_ROAM.SUBTITLE",
+    badgeKey: "DOCS.PI_ROAM.BADGE",
+    iconKey: "pi-roam",
+    color: {
+      ...guideColor("amber"),
+      accent: "text-amber-800 dark:text-amber-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    relatedGuides: ["pi"],
+    steps: [
+      {
+        titleKey: "DOCS.PI_ROAM.STEP_1_TITLE",
+        bodyKey: "DOCS.PI_ROAM.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.PI_ROAM.STEP_2_TITLE",
+        bodyKey: "DOCS.PI_ROAM.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.PI_ROAM.STEP_3_TITLE",
+        bodyKey: "DOCS.PI_ROAM.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.PI_ROAM.STEP_4_TITLE",
+        bodyKey: "DOCS.PI_ROAM.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.PI_ROAM.TS_1_DESC", "DOCS.PI_ROAM.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "Alpha 202612211633 (SHA dadd95045c6902b9c05c4f19a0e35bd7c788c553)",
+      reviewed: "2026-12-23",
+      sources: [
+        { label: "Pi Roam overview", url: "https://pi.dev/roam" },
+        { label: "Pi Roam downloads", url: "https://pi.dev/download" },
+        {
+          label: "Pi Roam stable manifest",
+          url: "https://dl.earendil.com/pi-roam/stable",
+        },
+        {
+          label: "Roam providers README (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/README.md",
+        },
+        {
+          label: "Compatible endpoint make form (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/compatible-make.tsx",
+        },
+        {
+          label: "Providers UI messages (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/messages.ts",
+        },
+        {
+          label: "Compatible endpoint sign-in flow (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/compatible-flow.ts",
+        },
+        {
+          label: "Compatible endpoint requests (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/compatible-requests.ts",
+        },
+        {
+          label: "Add model sheet (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/model-sheet.tsx",
+        },
+        {
+          label: "Model defaults composer (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/compose.ts",
+        },
+        {
+          label: "Upstream compatible endpoint tests (not run here)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/apps/roam/plugins/providers/test/compatible.test.ts",
+        },
+        {
+          label: "openai-completions transport (pinned)",
+          url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/packages/ai/src/api/openai-completions.ts",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
+  },
 ];
 
 export const CATEGORY_ORDER: SetupCategory[] = [
