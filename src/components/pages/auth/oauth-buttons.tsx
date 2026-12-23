@@ -25,6 +25,9 @@ import { useState } from "react";
 
 type OAuthButtonsProps = {
   status: StatusData;
+  beforeEmail?: boolean;
+  disabled?: boolean;
+  onPending?: (pending: boolean) => void;
   /** The parent form's Turnstile token; the gateway challenges every anonymous OAuth start. */
   turnstileToken?: string;
   /** Called when a start failed after spending the token, so the parent can reissue it. */
@@ -40,9 +43,9 @@ type OAuthButtonsProps = {
 type OAuthProvider = { key: string; label: string; icon: IconName };
 
 const BUILTIN_PROVIDERS = [
+  ["google", "google_oauth", "AUTH.OAUTH.GOOGLE", "brand-google"],
   ["github", "github_oauth", "AUTH.OAUTH.GITHUB", "brand-github"],
   ["discord", "discord_oauth", "AUTH.OAUTH.DISCORD", "brand-discord"],
-  ["google", "google_oauth", "AUTH.OAUTH.GOOGLE", "brand-google"],
   ["oidc", "oidc_enabled", "AUTH.OAUTH.OIDC", "log-in"],
   ["linuxdo", "linuxdo_oauth", "AUTH.OAUTH.LINUXDO", "log-in"],
 ] as const satisfies readonly [
@@ -114,6 +117,7 @@ export function OAuthButtons(props: OAuthButtonsProps) {
   async function handleOAuth(provider: OAuthProvider) {
     trackEvent("signup_start", { method: "oauth" });
     setLoading(provider.key);
+    props.onPending?.(true);
     logChatDebug("auth.oauth.start", { provider: provider.key });
     try {
       const callbackUrl = `${window.location.origin}/api/auth/account/oauth/callback`;
@@ -159,34 +163,52 @@ export function OAuthButtons(props: OAuthButtonsProps) {
       handleError(e, t);
     } finally {
       setLoading(null);
+      props.onPending?.(false);
     }
   }
 
   return (
-    <div className="space-y-4">
+    <div
+      className={
+        props.beforeEmail ? "mb-3 flex flex-col-reverse gap-3" : "space-y-4"
+      }
+    >
       <div className="relative flex items-center gap-4">
         <div className="bg-border/60 h-px flex-1" />
         <span className="text-muted-foreground text-xs tracking-wider uppercase">
-          {t("AUTH.OR_CONTINUE_WITH")}
+          {t(
+            props.beforeEmail
+              ? "AUTH.EMAIL_LINK.CONTINUE"
+              : "AUTH.OR_CONTINUE_WITH",
+          )}
         </span>
         <div className="bg-border/60 h-px flex-1" />
       </div>
 
       {props.notice}
 
-      <div className="flex flex-col gap-2">
+      <div
+        className={
+          props.beforeEmail && providers.length === 2
+            ? "grid grid-cols-2 gap-2"
+            : "grid gap-2"
+        }
+      >
         {providers.map((provider) => (
           <button
             key={provider.key}
+            type="button"
+            aria-label={provider.label}
+            aria-busy={loading === provider.key}
             onClick={() => handleOAuth(provider)}
-            disabled={loading !== null || awaitingTurnstile}
-            className="border-border/60 bg-background/60 hover:bg-accent text-foreground flex h-11 w-full items-center justify-center gap-2 rounded-2xl border text-sm font-medium transition-colors disabled:opacity-50"
+            disabled={props.disabled || loading !== null || awaitingTurnstile}
+            className="border-border/60 bg-background/60 hover:bg-accent text-foreground flex min-h-11 w-full min-w-0 items-center justify-center gap-2 rounded-2xl border px-2 text-sm font-medium wrap-anywhere transition-colors disabled:opacity-50"
           >
             {loading === provider.key ? (
               <span className="text-muted-foreground text-xs">...</span>
             ) : (
               <>
-                <Icon name={provider.icon} className="h-4 w-4" />
+                <Icon name={provider.icon} className="h-4 w-4 shrink-0" />
                 {provider.label}
               </>
             )}
