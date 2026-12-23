@@ -9,7 +9,6 @@ export type PaymentMethod =
   "card" | "alipay" | "wechat" | "crypto" | "paypal" | "digistore";
 
 type ClientState = {
-  apiKey: string | null;
   os: OS | undefined;
   paymentMethod: PaymentMethod;
   sidebarOpen: boolean;
@@ -17,7 +16,6 @@ type ClientState = {
 };
 
 const INITIAL_CLIENT_STATE: ClientState = {
-  apiKey: null,
   os: OS.WINDOWS,
   paymentMethod: "card",
   sidebarOpen: true,
@@ -33,7 +31,6 @@ const clientStoreAtom = atomWithStorage<ClientState>(
 const field = <K extends keyof ClientState>(key: K) =>
   storeFieldAtom(clientStoreAtom, INITIAL_CLIENT_STATE, key);
 
-export const apiKeyAtom = field("apiKey");
 export const osAtom = field("os");
 export const paymentMethodAtom = field("paymentMethod");
 export const sidebarOpenAtom = field("sidebarOpen");
