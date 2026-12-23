@@ -5213,6 +5213,7 @@
       "SUBSCRIPTION_ONLY": "केवल Subscription"
     },
     "TOPUP": {
+      "HOSTED": "Stripe के पेज पर भुगतान करें",
       "ACTUAL_PAYMENT": "वास्तविक भुगतान",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "भुगतान के लिए WeChat से QR कोड स्कैन करें",
