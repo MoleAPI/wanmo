@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { env } from "@/lib/config/env";
-import { ccSwitchApps, ccSwitchLink } from "./cc-switch-link";
+import { desktopLink, ccSwitchApps, ccSwitchLink } from "./cc-switch-link";
 
 test("client imports use the selected key and the correct endpoint", () => {
   expect(ccSwitchApps.map((a) => a.app)).toEqual([
@@ -20,4 +20,23 @@ test("client imports use the selected key and the correct endpoint", () => {
     );
     expect(new URL(ccSwitchLink(app)).searchParams.has("apiKey")).toBe(false);
   }
+});
+
+test("desktop import URLs preserve the selected key and API address", () => {
+  const key = "demo+&/测试";
+  const cherry = new URL(desktopLink("cherry-studio", key));
+  const chatbox = new URL(desktopLink("chatbox", key));
+  expect(cherry.protocol).toBe("cherrystudio:");
+  expect(chatbox.protocol).toBe("chatbox:");
+  const decode = (value: string | null) =>
+    JSON.parse(Buffer.from(value!, "base64").toString());
+  expect(decode(cherry.searchParams.get("data"))).toMatchObject({
+    baseUrl: env.apiUrl + "/v1",
+    apiKey: key,
+    type: "openai",
+  });
+  expect(decode(chatbox.searchParams.get("config")).settings).toMatchObject({
+    apiHost: env.apiUrl,
+    apiKey: key,
+  });
 });

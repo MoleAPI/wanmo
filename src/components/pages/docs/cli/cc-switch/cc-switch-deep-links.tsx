@@ -22,6 +22,7 @@ interface CCSwitchDeepLinksProps {
 export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
   const t = useTranslations();
   const token = useApiKey();
+  const { showInstall, installRef, openDeepLink } = useDeepLink();
   return (
     <div className="space-y-6">
       {token.apiKey && (
@@ -55,47 +56,17 @@ export function CCSwitchDeepLinks(props: CCSwitchDeepLinksProps) {
         <GenerateKeyBanner token={token} className="py-3" />
       )}
 
-      <CCSwitchButtons
-        pending={token.isLoading}
-        getKey={(open) => open(token.apiKey)}
-      />
-      {props.cliCodeBlock && (
-        <div>
-          <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-sm font-medium">
-            <Icon name="terminal" className="size-3.5" />
-            {t("DOCS.CC_SWITCH.CLI_ALTERNATIVE")}
-          </p>
-          {props.cliCodeBlock}
-        </div>
-      )}
-    </div>
-  );
-}
-
-export function CCSwitchButtons({
-  pending,
-  getKey,
-}: {
-  pending: boolean;
-  getKey: (open: (key?: string | null) => void) => void;
-}) {
-  const t = useTranslations();
-  const { showInstall, installRef, openDeepLink } = useDeepLink();
-  return (
-    <>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {ccSwitchApps.map((app) => (
           <Button
             key={app.app}
-            onClick={(e) =>
-              getKey((key) => openDeepLink(e, ccSwitchLink(app, key)))
-            }
+            onClick={(e) => openDeepLink(e, ccSwitchLink(app, token.apiKey))}
             className="w-full gap-2"
             variant="outline"
             size="lg"
-            disabled={pending}
+            disabled={token.isLoading}
           >
-            {pending ? (
+            {token.isLoading ? (
               <Icon name="loader" className="size-4 animate-spin" />
             ) : (
               <Icon name="external-link" className="size-4" />
@@ -135,6 +106,15 @@ export function CCSwitchButtons({
           </Button>
         </div>
       )}
-    </>
+      {props.cliCodeBlock && (
+        <div>
+          <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-sm font-medium">
+            <Icon name="terminal" className="size-3.5" />
+            {t("DOCS.CC_SWITCH.CLI_ALTERNATIVE")}
+          </p>
+          {props.cliCodeBlock}
+        </div>
+      )}
+    </div>
   );
 }

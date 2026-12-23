@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "모든 모델",
     "SEARCH_PLACEHOLDER": "키 검색...",
     "NO_TOKENS": "아직 API 키가 없습니다. 시작하려면 하나를 만드세요.",
+    "CONNECT": "연결",
+    "CONNECT_HINT": "클라이언트를 선택하면 이 키와 API 주소가 기기의 앱으로 전송됩니다.",
+    "CONNECT_HELP": "앱이 열리지 않으면 가이드에서 설치 또는 수동 설정 방법을 확인하세요.",
     "COPY_KEY": "키 복사",
     "MODELS_MORE": "외 {count}개"
   },

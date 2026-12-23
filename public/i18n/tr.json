@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "Tüm Modeller",
     "SEARCH_PLACEHOLDER": "Anahtarları ara...",
     "NO_TOKENS": "Henüz API anahtarı yok. Başlamak için bir tane oluşturun.",
+    "CONNECT": "Bağlan",
+    "CONNECT_HINT": "Bu anahtarı ve API adresini yerel uygulamaya göndermek için bir istemci seçin.",
+    "CONNECT_HELP": "Uygulama açılmadı mı? Kurulum veya elle yapılandırma için kılavuza bakın.",
     "COPY_KEY": "Anahtarı Kopyala",
     "MODELS_MORE": "+{count} daha"
   },
