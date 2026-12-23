@@ -2363,6 +2363,42 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "spyder-ai-chat":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect Spyder AI Chat Plugin (`spyder-ai-chat` 1.1.5 on PyPI, not `spyder-ai-assistant`; requires Spyder 6.1+ and Python 3.9+) to Wanmo for ordinary plain-text chat only. This plugin includes no built-in model or free/paid access, and Wanmo runs remotely over HTTPS—not local inference. Because `1.1.5` enables Agentic mode and context compaction by default on fresh installs, turn both off and keep no Spyder project open or files attached before sending. Verified by static inspection of the released PyPI wheel only—no package install, execution, or live paid call was run.",
+        install: {
+          label: "PyPI spyder-ai-chat 1.1.5",
+          url: "https://pypi.org/project/spyder-ai-chat/1.1.5/",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "spyder-ai-chat-1",
+              960,
+              440,
+              "Annotated schematic of Spyder AI Chat 1.1.5 AI Chat – Settings Connection tab showing Custom (OpenAI-compatible), Base URL https://api.wanmo.ai/v1, masked API key with OS keyring and plaintext fallback in local plugin state indicator, optional Test & Load Models GET /v1/models check, and OK auto-fetch warning.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "spyder-ai-chat-2",
+              960,
+              440,
+              "Annotated schematic of the Spyder AI Chat 1.1.5 plain-text safety checklist showing Enable agentic mode unchecked (default ON), Enable context history compaction unchecked (default ON), Auto-complete FIM unchecked (default OFF), no open Spyder project, Proj. Context ○ off, paid example gpt-4o-mini, and Reply only with OK. in the composer.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "hermes":
       return {
         illustrated: true,
