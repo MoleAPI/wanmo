@@ -1293,6 +1293,187 @@ print(response.choices[0].message.content)`,
     },
   },
   {
+    slug: "codecompanion",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "codecompanion" },
+    },
+    i18nPrefix: "DOCS.CODECOMPANION",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.CODECOMPANION.TITLE",
+    subtitleKey: "DOCS.CODECOMPANION.SUBTITLE",
+    badgeKey: "DOCS.CODECOMPANION.BADGE",
+    iconKey: "codecompanion",
+    color: {
+      ...guideColor("teal"),
+      accent: "text-teal-800 dark:text-teal-300",
+    },
+    baseUrl: env.apiUrl,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.CODECOMPANION.STEP_1_TITLE",
+        bodyKey: "DOCS.CODECOMPANION.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.CODECOMPANION.STEP_2_TITLE",
+        bodyKey: "DOCS.CODECOMPANION.STEP_2_DESC",
+        code: { lang: "text", value: env.apiUrl },
+      },
+      {
+        titleKey: "DOCS.CODECOMPANION.STEP_3_TITLE",
+        bodyKey: "DOCS.CODECOMPANION.STEP_3_DESC",
+        code: {
+          lang: "lua",
+          value: `local function require_dir(env_name)
+  local dir = vim.env[env_name]
+  assert(type(dir) == "string" and dir ~= "", env_name .. " must be set")
+  assert(vim.fn.isdirectory(dir) == 1, env_name .. " must be an existing directory")
+  return dir
+end
+
+local api_key = vim.env.WANMO_API_KEY
+assert(type(api_key) == "string" and api_key ~= "", "WANMO_API_KEY must be set")
+
+vim.opt.runtimepath:prepend(require_dir("PLENARY_DIR"))
+vim.opt.runtimepath:prepend(require_dir("CODECOMPANION_DIR"))
+
+require("codecompanion").setup({
+  adapters = {
+    http = {
+      wanmo = function()
+        return require("codecompanion.adapters").extend("openai_compatible", {
+          formatted_name = "Wanmo",
+          env = {
+            url = "${env.apiUrl}",
+            api_key = "WANMO_API_KEY",
+          },
+          opts = {
+            tools = false,
+            vision = false,
+          },
+          schema = {
+            model = {
+              default = "gpt-4o-mini",
+              choices = { "gpt-4o-mini" },
+            },
+          },
+        })
+      end,
+    },
+  },
+  interactions = {
+    chat = {
+      adapter = "wanmo",
+      sessions = {
+        enabled = false,
+      },
+    },
+    background = {
+      chat = {
+        opts = {
+          enabled = false,
+        },
+      },
+    },
+  },
+  rules = {
+    opts = {
+      chat = {
+        enabled = false,
+      },
+      inline = {
+        autoload = {},
+      },
+    },
+  },
+  skills = {
+    opts = {
+      chat = {
+        enabled = false,
+      },
+    },
+  },
+  mcp = {
+    servers = {},
+    opts = {
+      default_servers = {},
+      acp_enabled = false,
+    },
+  },
+  extensions = {},
+  opts = {
+    log_level = "ERROR",
+    per_project_config = {
+      enabled = false,
+    },
+    send_code = false,
+  },
+})`,
+        },
+      },
+      {
+        titleKey: "DOCS.CODECOMPANION.STEP_4_TITLE",
+        bodyKey: "DOCS.CODECOMPANION.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.CODECOMPANION.TS_1_DESC",
+      "DOCS.CODECOMPANION.TS_2_DESC",
+    ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "v20.7.0 (SHA c3b0ce282c6610a496fd726b3315cdbef1d50287)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "CodeCompanion OpenAI-compatible providers guide",
+          url: "https://codecompanion.olimorris.dev/guides/openai-compatible-providers",
+        },
+        {
+          label: "openai_compatible adapter source (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/lua/codecompanion/adapters/http/openai_compatible.lua",
+        },
+        {
+          label: "openai Responses adapter source (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/lua/codecompanion/adapters/http/openai.lua",
+        },
+        {
+          label: "openai_legacy Chat Completions handlers (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/lua/codecompanion/adapters/http/openai_legacy.lua",
+        },
+        {
+          label: "Default config (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/lua/codecompanion/config.lua",
+        },
+        {
+          label: "Health checks and dependencies (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/lua/codecompanion/health.lua",
+        },
+        {
+          label: "Plugin Neovim version gate (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/plugin/codecompanion.lua",
+        },
+        {
+          label: "Installation guide (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/doc/installation.md",
+        },
+        {
+          label: "Chat system prompt and choices handling (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/lua/codecompanion/interactions/chat/init.lua",
+        },
+        {
+          label: "CodeCompanionChat command definition (pinned v20.7.0)",
+          url: "https://github.com/olimorris/codecompanion.nvim/blob/c3b0ce282c6610a496fd726b3315cdbef1d50287/lua/codecompanion/commands/init.lua",
+        },
+      ],
+    },
+  },
+  {
     slug: "nanobrowser",
     href: {
       pathname: "/docs/integrations/[slug]",
