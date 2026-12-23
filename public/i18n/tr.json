@@ -5209,7 +5209,6 @@
       "SUBSCRIPTION_ONLY": "Sadece abonelik"
     },
     "TOPUP": {
-      "HOSTED": "Stripe ödeme sayfasına geç",
       "ACTUAL_PAYMENT": "Gerçek ödeme",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "Ödeme yapmak için QR kodunu WeChat ile tarayın",
