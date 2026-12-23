@@ -6,7 +6,7 @@ import {
   type TurnstileInstance,
 } from "@marsidev/react-turnstile";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type Ref } from "react";
+import { useEffect, useState, useCallback, type Ref } from "react";
 
 export function AuthTurnstile({
   ref,
@@ -26,22 +26,36 @@ export function AuthTurnstile({
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (state !== "loading") return;
-    const timeout = setTimeout(() => setState("slow"), 15000);
+    if (state !== "loading" && state !== "interactive") return;
+    const timeout = setTimeout(() => setState("slow"), 8000);
     return () => clearTimeout(timeout);
-  }, [state]);
+  }, [state, attempt]);
 
   function fail() {
     onToken();
     setState("failed");
   }
 
-  function retry() {
+  const retry = useCallback(() => {
     // A failed script tag prevents the loader from injecting a replacement.
     if (!window.turnstile) document.getElementById(DEFAULT_SCRIPT_ID)?.remove();
     setState("loading");
     setAttempt((current) => current + 1);
-  }
+  }, []);
+
+  useEffect(() => {
+    // A throttled background challenge can stop reporting callbacks.
+    if (state !== "failed" && state !== "slow") return;
+    function resume() {
+      if (document.visibilityState === "visible") retry();
+    }
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("online", resume);
+    return () => {
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("online", resume);
+    };
+  }, [state, retry]);
 
   return (
     <div>
@@ -49,7 +63,12 @@ export function AuthTurnstile({
         key={attempt}
         ref={ref}
         siteKey={siteKey}
-        options={background ? { appearance: "interaction-only" } : undefined}
+        options={{
+          appearance: background ? "interaction-only" : "always",
+          retry: "auto",
+          retryInterval: 4000,
+          refreshTimeout: "auto",
+        }}
         scriptOptions={{ onError: fail }}
         onBeforeInteractive={() => setState("interactive")}
         onAfterInteractive={() =>
@@ -81,7 +100,11 @@ export function AuthTurnstile({
           {state === "failed"
             ? t("AUTH.VERIFICATION.UNAVAILABLE")
             : t("AUTH.TWO_FA.VERIFYING")}{" "}
-          <button type="button" className="underline" onClick={retry}>
+          <button
+            type="button"
+            className="min-h-11 px-2 underline"
+            onClick={retry}
+          >
             {t("MAIN.ACTIONS.TRY_AGAIN")}
           </button>
         </p>
