@@ -1,5 +1,6 @@
 "use client";
 
+import { StripeCheckoutDialog } from "@/components/elements/billing/guest-payment";
 import { Waitlist } from "@/components/pages/auth/waitlist";
 
 import { Icon } from "@/components/ui/icon";
@@ -310,6 +311,7 @@ export function Pricing() {
     // page clears it itself: pt-8 hid the H1 at 1280x800 and 375x844.
     <section className="relative z-10 pt-24 pb-16 sm:pt-28">
       <TopUpQuoteDialog billing={billing} />
+      <StripeCheckoutDialog billing={billing} />
       {billing.lantuCheckout && (
         <LantuPaymentDialog
           tradeNo={billing.lantuCheckout.trade_no}

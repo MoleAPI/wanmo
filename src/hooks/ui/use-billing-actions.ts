@@ -38,6 +38,7 @@ import { isPartnerMethod, supportsPartnerPayments } from "@/lib/api/payg";
 import { useEffect, useState } from "react";
 
 type SubscribeOptions = {
+  hosted?: boolean;
   onUnauthorized?: () => void;
   /** The tier the caller already resolved (index fallback); else the row's tier_key. */
   tier?: PricingTier;
@@ -70,6 +71,13 @@ function packTier(amount: number, custom?: boolean) {
 }
 
 const core = rpc.api.billing.core;
+
+function checkoutKey() {
+  return rpc.api.billing.guest.config
+    .post({})
+    .then((r) => r.data?.key)
+    .catch(() => undefined);
+}
 
 // Same tab on purpose: this runs after the mutation resolves, outside the
 // click gesture, and mobile browsers silently block window.open there. The
@@ -130,6 +138,12 @@ export function useBillingActions() {
     else toast.error(t("STARTER.FAILED"));
   }, [t]);
   const topUpInfoQuery = useTopUpInfoQuery();
+  const [stripeCheckout, setStripeCheckout] = useState<{
+    key: string;
+    secret: string;
+    title: string;
+    hosted: () => void;
+  }>();
   const subMutation = useCheckoutMutation("subscription");
   const epaySubMutation = useEpaySubscriptionMutation();
   const topUpMutation = useCheckoutMutation("credit_pack");
@@ -286,7 +300,8 @@ export function useBillingActions() {
               ? "digistore"
               : "card",
       start: async () => {
-        if (gateway === "stripe-pay" && window.wanmoBeforeSend) {
+        if (gateway === "stripe-pay") {
+          const key = opts?.hosted ? undefined : await checkoutKey();
           const url = new URL(
             localeUrl(locale, "/billing"),
             window.location.origin,
@@ -297,6 +312,7 @@ export function useBillingActions() {
           const checkout = handleElysia(
             await core.subscription[gateway].post({
               ...body,
+              ...(key ? { embedded: true } : {}),
               success_url,
               cancel_url: url.toString(),
             }),
@@ -308,6 +324,16 @@ export function useBillingActions() {
           rememberSubscription(
             trade_no ? { trade_no, tier, amount } : undefined,
           );
+          if (key && checkout.client_secret) {
+            setStripeCheckout({
+              key,
+              secret: checkout.client_secret,
+              title: plan.plan.title,
+              hosted: () => subscribe(plan, { ...opts, hosted: true }),
+            });
+            return;
+          }
+          if (!checkout.pay_link) throw new Error("Missing checkout link");
           return checkout.pay_link;
         }
         if (gateway === "creem-pay")
@@ -319,7 +345,8 @@ export function useBillingActions() {
     });
   }
 
-  async function startStripe(amount: number) {
+  async function startStripe(amount: number, hosted = false) {
+    const key = hosted ? undefined : await checkoutKey();
     const returnUrl = new URL(
       localeUrl(locale, "/billing"),
       window.location.origin,
@@ -336,6 +363,7 @@ export function useBillingActions() {
       await core["stripe-pay"].post({
         amount,
         payment_method: "stripe",
+        ...(key ? { embedded: true } : {}),
         success_url,
         cancel_url,
       }),
@@ -352,6 +380,23 @@ export function useBillingActions() {
     } catch {
       /* Storage is optional. */
     }
+    if (key && result.client_secret) {
+      setStripeCheckout({
+        key,
+        secret: result.client_secret,
+        title: "$" + amount,
+        hosted: () =>
+          topUpMutation.mutate({
+            tier: packTier(amount),
+            provider: "stripe",
+            amount,
+            method: "card",
+            start: () => startStripe(amount, true),
+          }),
+      });
+      return;
+    }
+    if (!result.pay_link) throw new Error("Missing checkout link");
     return result.pay_link;
   }
 
@@ -460,6 +505,8 @@ export function useBillingActions() {
   }
 
   return {
+    stripeCheckout,
+    closeStripeCheckout: () => setStripeCheckout(undefined),
     topUpInfo,
     topUpPending: topUpInfoQuery.isPending,
     enableStripe,

@@ -79,6 +79,15 @@ async function postGuest<T>(
   }
 }
 
+function publishableKey() {
+  const key = process.env.STRIPE_PUBLISHABLE_KEY;
+  const pattern =
+    env.siteOrigin === "https://wanmo.ai"
+      ? /^pk_live_[a-zA-Z0-9]+$/
+      : /^pk_test_[a-zA-Z0-9]+$/;
+  return key && pattern.test(key) ? key : "";
+}
+
 export const guestTopUpRoute = new Elysia({ prefix: "/guest" })
   .derive(deriveUpstream)
   .onBeforeHandle(({ request, set, status }) => {
@@ -86,16 +95,19 @@ export const guestTopUpRoute = new Elysia({ prefix: "/guest" })
     if (request.headers.get("origin") !== env.siteOrigin)
       return status(403, { success: false });
   })
+  .post("/config", () => ({ key: publishableKey() }))
   .post(
     "/stripe",
     async ({ body, request, upstream, cookie, status }) => {
       const { locale, turnstile, ...fields } = body;
-      if (!hasLocale(LOCALES, locale)) return status(400, { success: false });
+      if ((fields.embedded && !publishableKey()) || !hasLocale(LOCALES, locale))
+        return status(400, { success: false });
       const ref = crypto.randomUUID();
       const pricing = env.siteOrigin + localeUrl(locale, "/pricing");
       const query = turnstile ? "?" + new URLSearchParams({ turnstile }) : "";
       const result = await postGuest<{
         pay_link: string;
+        client_secret?: string;
         trade_no: string;
         claim_token: string;
       }>("stripe" + query, upstream.headers, {
@@ -111,7 +123,9 @@ export const guestTopUpRoute = new Elysia({ prefix: "/guest" })
         !result.data.success ||
         !order?.claim_token ||
         !order.trade_no ||
-        !/^https:\/\//i.test(order.pay_link)
+        (fields.embedded
+          ? !order.client_secret
+          : !/^https:\/\//i.test(order.pay_link))
       )
         return status(400, { success: false });
       const checkout: Checkout = {
@@ -130,12 +144,14 @@ export const guestTopUpRoute = new Elysia({ prefix: "/guest" })
           ttl,
         }),
       });
+      if (fields.embedded) return { client_secret: order.client_secret!, ref };
       return { pay_link: order.pay_link };
     },
     {
       body: t.Object(
         {
           email: t.String({ format: "email", maxLength: 254 }),
+          embedded: t.Optional(t.Boolean()),
           amount: t.Integer({ minimum: 1, maximum: 10000 }),
           locale: t.String({ maxLength: 16 }),
           turnstile: t.Optional(t.String()),

@@ -11,6 +11,7 @@ export const redeemBody = t.Object({
 });
 
 export const stripePayBody = t.Object({
+  embedded: t.Optional(t.Boolean()),
   amount: t.Integer({ minimum: 1, maximum: 10000 }),
   payment_method: t.String(),
   success_url: t.Optional(t.String()),
@@ -83,6 +84,7 @@ export const subscriptionPayBody = t.Object({
 });
 
 export const subscriptionStripePayBody = t.Object({
+  embedded: t.Optional(t.Boolean()),
   ...subscriptionPayBody.properties,
   success_url: stripePayBody.properties.success_url,
   cancel_url: stripePayBody.properties.cancel_url,
