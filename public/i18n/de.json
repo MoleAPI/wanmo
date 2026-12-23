@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Cache lesen",
       "CACHE_WRITE": "Cache schreiben",
       "GROUP_RATIO": "Gruppenfaktor",
+      "ROUNDING": "Rundungsdifferenz",
       "NO_PRICING": "Für diesen Eintrag sind keine Preisangaben verfügbar."
     },
     "MAPPED_VIA": "via {upstream}",

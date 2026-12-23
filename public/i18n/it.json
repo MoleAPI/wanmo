@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Lettura cache",
       "CACHE_WRITE": "Scrittura cache",
       "GROUP_RATIO": "Rapporto gruppo",
+      "ROUNDING": "Arrotondamento",
       "NO_PRICING": "Nessun dettaglio di prezzo disponibile per questa voce."
     },
     "MAPPED_VIA": "via {upstream}",

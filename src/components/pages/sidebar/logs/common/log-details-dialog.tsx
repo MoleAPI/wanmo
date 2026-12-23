@@ -15,7 +15,7 @@ import { formatTimestamp } from "@/lib/utils/format/date";
 import { formatUsdAmount, quotaToDollars } from "@/lib/utils/format/number";
 import { copyText } from "@/lib/utils/client";
 import { useTranslations } from "next-intl";
-import { usageCounts, usageCosts } from "./usage-cost";
+import { usageCounts, usageCosts, roundingAdjustment } from "./usage-cost";
 import { parseOther, type LogRow } from "./log-helpers";
 
 export function LogDetailsDialog(props: {
@@ -38,6 +38,7 @@ export function LogDetailsDialog(props: {
     ) : null;
   const counts = usageCounts(log, other);
   const costs = usageCosts(log, counts, other);
+  const adjustment = roundingAdjustment(log.quota, costs);
   const first = log.is_stream && other?.frt && other.frt > 0 ? other.frt : null;
   const seconds = log.use_time - (first ?? 0) / 1000;
   return (
@@ -125,6 +126,15 @@ export function LogDetailsDialog(props: {
                     {t("LOGS.DETAILS_DIALOG.NO_PRICING")}
                   </span>
                 )}
+            {adjustment !== 0 && (
+              <PriceRow
+                label={t("LOGS.DETAILS_DIALOG.ROUNDING")}
+                value={
+                  (adjustment > 0 ? "+$" : "−$") +
+                  formatUsdAmount(Math.abs(adjustment))
+                }
+              />
+            )}
             <div className="flex justify-between font-medium">
               <span>{t("LOGS.TABLE.SPEND")}</span>
               <span>{renderQuota(log.quota, 6)}</span>

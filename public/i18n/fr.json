@@ -4818,6 +4818,7 @@
       "CACHE_READ": "Lecture cache",
       "CACHE_WRITE": "Écriture cache",
       "GROUP_RATIO": "Coefficient de groupe",
+      "ROUNDING": "Écart d’arrondi",
       "NO_PRICING": "Aucun détail tarifaire disponible pour cette entrée."
     },
     "MAPPED_VIA": "via {upstream}",
