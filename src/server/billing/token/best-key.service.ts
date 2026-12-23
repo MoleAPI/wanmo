@@ -11,7 +11,6 @@ import {
   bffServiceHeader,
   upstreamApiUrl,
   cookieString,
-  clientStoreApiKey,
 } from "@/server/constants";
 import { serverEnv } from "@/server/env";
 import { getModelByName } from "@/server/models/pricing/pricing.service";
@@ -171,9 +170,6 @@ export async function authedUpstreamHeaders(
 export async function resolveChatCredentials(
   cookie: Record<string, Cookie<unknown>>,
 ): Promise<{ apiKey: string; disablePromptCache?: boolean }> {
-  const ownKey = clientStoreApiKey(cookie);
-  if (ownKey) return { apiKey: ownKey, disablePromptCache: true };
-
   const headers = await authedUpstreamHeaders(cookie);
   if (headers) {
     const selected = await selectKey(headers, false);

@@ -6,8 +6,8 @@ import {
   useCreateTokenMutation,
 } from "@/hooks/billing/token-hook";
 import { OS } from "@/lib/types/enums";
-import { apiKeyAtom, osAtom } from "@/store/client-store";
-import { useAtom, useSetAtom } from "jotai";
+import { osAtom } from "@/store/client-store";
+import { useAtom } from "jotai";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -17,14 +17,9 @@ export function useApiKey() {
   const authQuery = useAuthQuery();
   const isLoggedIn = !!authQuery.data;
   const createMutation = useCreateTokenMutation();
-  const setApiKey = useSetAtom(apiKeyAtom);
 
   const bestKeyQuery = useBestKeyQuery();
   const apiKey = bestKeyQuery.data ?? null;
-
-  useEffect(() => {
-    setApiKey(apiKey);
-  }, [apiKey, setApiKey]);
 
   useEffect(() => {
     if (os) return;

@@ -7,10 +7,8 @@ import {
   USER_ID_COOKIE,
 } from "@/lib/config/constants";
 import { env } from "@/lib/config/env";
-import { isRecord, safeJsonParse } from "@/lib/utils/base";
 import { verifyUserId } from "@/lib/utils/session-cookie";
 import { serverEnv } from "@/server/env";
-import { CLIENT_STORE_KEY } from "@/store/client-store";
 import {
   type BodyMutations,
   makeUpstreamFetch,
@@ -63,17 +61,6 @@ export async function getUserId(
 
 export function cookieString(value: unknown): string | undefined {
   return typeof value === "string" && value ? value : undefined;
-}
-
-function parseClientStore(raw: unknown): unknown {
-  return typeof raw === "string" ? safeJsonParse<unknown>(raw, undefined) : raw;
-}
-
-export function clientStoreApiKey(
-  cookie: Record<string, Cookie<unknown>>,
-): string | undefined {
-  const parsed = parseClientStore(cookie[CLIENT_STORE_KEY]?.value);
-  return isRecord(parsed) ? cookieString(parsed.apiKey) : undefined;
 }
 
 export function getProvider(
