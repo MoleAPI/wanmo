@@ -3227,6 +3227,27 @@
       "GOTCHA_1": "Incluye siempre /v1 en la URL base.",
       "GOTCHA_2": "LiteLLM puede mostrar avisos de modelo desconocido. Usa --no-show-model-warnings o indica una ventana de contexto con --model-metadata-file."
     },
+    "KIMI_CODE": {
+      "META": {
+        "TITLE": "Connect Kimi Code CLI 2.10.2 to Wanmo",
+        "DESCRIPTION": "Static source-verified setup for @moonshot-ai/kimi-code 2.10.2 using a temporary KIMI_CODE_HOME, type=openai Chat Completions, api_key_env, and an explicit --agent-file profile.",
+        "KEYWORDS": "Kimi Code CLI, kimi-code, 2.10.2, KIMI_CODE_HOME, openai, Chat Completions, api_key_env, agent-file, gpt-4o-mini, Wanmo"
+      },
+      "BADGE": "Kimi Code CLI",
+      "TITLE": "Connect Kimi Code CLI to Wanmo",
+      "SUBTITLE": "Run an isolated interactive Kimi Code CLI 2.10.2 session via Chat Completions.",
+      "OVERVIEW_DESC": "Package `@moonshot-ai/kimi-code` 2.10.2 (commit `817e5b32b960ccadee1bf0bbd5aea499bd9f4fed`). Uses Chat Completions (`type = \"openai\"`), not `openai_responses`.\nEvidence comes from static inspection of the published tarball and pinned source only—no package app execution, installs, real accounts, or live inference were run here.",
+      "STEP_1_TITLE": "Prepare isolated folders and env key",
+      "STEP_1_DESC": "Create a new temporary data directory for `KIMI_CODE_HOME` and a separate blank scratch working directory so your default `~/.kimi-code` and real repositories stay untouched. Kimi Code CLI 2.10.2 has no `--config-file` flag; `KIMI_CODE_HOME` relocates `config.toml`, sessions, logs, credentials, and Kimi-specific instructions.\nProvide your dedicated Wanmo key through your existing secure process-level `WANMO_API_KEY` environment variable before starting the CLI. Do not echo, print, or store a raw key in `config.toml` or chat.",
+      "STEP_2_TITLE": "Write config.toml under KIMI_CODE_HOME",
+      "STEP_2_DESC": "Create `config.toml` inside your temporary `KIMI_CODE_HOME` directory using the snippet below. `type = \"openai\"` uses OpenAI Chat Completions and calls `chat.completions.create` with streaming usage enabled; `api_key_env` names the variable to read without storing the key.\n`max_context_size` is required (at least 1). `gpt-4o-mini` is a paid generic text-only example confirmed in anonymous Wanmo `/v1/models`—not a native Kimi model—and `16384` is a deliberately conservative cap, not a verified Wanmo limit. `telemetry = false` turns off the default-on telemetry client, but does not guarantee zero background, account, or backend traffic. Disabling telemetry is not a data-retention guarantee, and telemetry, service, or provider retention was not verified here.",
+      "STEP_3_TITLE": "Create an explicit --agent-file profile",
+      "STEP_3_DESC": "Save the Markdown file below as `no-tools.md` inside your blank scratch folder. The pinned parser preserves empty `tools: []` and `subagents: []` lists, rejecting registered built-in and MCP tool availability and blocking subagent delegation.\nThis profile blocks registered tool availability only—it does not guarantee zero shell/plugin startup or zero network traffic. Use a single `--agent-file` path; it cannot be repeated or combined with `--agent`, `--session`, or `--continue`.",
+      "STEP_4_TITLE": "Start a new interactive session and test",
+      "STEP_4_DESC": "Start without `KIMI_MODEL_*` overrides in your environment—they can select a different endpoint or model or change request options, and `-m` selects an alias without clearing those overrides. Set `KIMI_CODE_HOME` to your temporary folder before launch, change into the blank scratch directory, and start a normal new interactive session with the commands below (no earlier sessions, scripts, headless `-p` mode, or agent workflows). `-m` takes the exact alias defined in `config.toml`.\nDo not assume sign-in is skipped or bypassed. If the CLI prompts for account sign-in or unexpected authentication, stop and hold rather than signing in. Otherwise check live pricing, send `Reply only with OK`, and match the model ID, timestamp, and charge in Wanmo `Usage Logs`. No live inference was run here.",
+      "TS_1_DESC": "User isolation limits: `KIMI_CODE_HOME` moves Kimi-specific data, but generic `~/.agents/` resources (`AGENTS.md`, `skills/`, `agents/`) still reside under the real OS home, and startup checks for legacy `~/.kimi` (or `KIMI_SHARE_DIR`) migration data. If generic host rules or workspace resources may contain private context and you cannot confirm a clean profile, stop before sending. Do not assume zero host config or zero backend traffic.",
+      "TS_2_DESC": "To switch back, exit Kimi Code CLI and close the terminal so `WANMO_API_KEY` and the temporary `KIMI_CODE_HOME` leave your environment. Remove only the temporary directories you created for this check, and revoke any unused dedicated key. Because startup checks legacy migration state, inspect your default `~/.kimi-code` before reusing it rather than assuming it is untouched."
+    },
     "COPY_LINK": "Copiar enlace a esta sección",
     "LINK_COPIED": "Enlace copiado",
     "CURSOR": {
@@ -3669,6 +3690,27 @@
       "STEP_4_DESC": "This test call can incur charges. Agents may make multiple calls, so do not run commands.\nSend `Reply with OK. No tools.` once and expect `OK`.\nIn Wanmo `Usage Logs`, match the bare ID (for example, `gpt-6.2-astra`), time, and charge.",
       "TS_1_DESC": "If requests fail, confirm `Advanced` is on and `Base URL` matches the address shown below Step 2, ending in `/v1` only with no suffix.\nConfirm `Custom Model` matches your chosen routed ID (for example, `openai/gpt-6.2-astra`).\nCheck that the dedicated `API Key` is active, changes are saved, and you started a fresh conversation.",
       "TS_2_DESC": "In `Settings > LLM`, switch back to the previous model and provider choices you recorded in Step 1.\nSave changes and start a fresh conversation.\nRevoke the unused dedicated Wanmo `API Key` afterward."
+    },
+    "ABP_STUDIO": {
+      "META": {
+        "TITLE": "Connect ABP Studio 4.0.0 Enterprise to Wanmo",
+        "DESCRIPTION": "Docs-based BYOK setup for ABP Studio 4.0.0 Enterprise using OpenAI Compatible, Wanmo's /v1 base URL, a dedicated key, Discover models, and an Ask-mode test in an Empty solution.",
+        "KEYWORDS": "ABP Studio, ABP Studio 4.0.0, BYOK, Enterprise, Provider connections, OpenAI Compatible, Discover models, Ask mode, Empty solution, Wanmo"
+      },
+      "BADGE": "ABP Studio",
+      "TITLE": "Connect ABP Studio to Wanmo",
+      "SUBTITLE": "Configure an OpenAI Compatible provider connection in ABP Studio 4.0.0 Enterprise.",
+      "OVERVIEW_DESC": "ABP Studio 4.0.0 with an Enterprise license (BYOK Provider connections is Enterprise-only; no upgrade or sign-in flow is covered here).\nGuidance is based on official ABP docs, support thread #10976, and vendor screenshots only; live Enterprise behavior was not tested here.",
+      "STEP_1_TITLE": "Open Provider connections",
+      "STEP_1_DESC": "Open `File > Settings > Models` and under `AI connection` choose `Provider connections` (replacing `Built-in AI`). Click `Add provider connection` and select `OpenAI Compatible`.\nRecord only your previous connection choice, not API keys. Do not change billing tiers or upgrade inside this setup.",
+      "STEP_2_TITLE": "Set Base URL and dedicated key",
+      "STEP_2_DESC": "Give the connection a name and set `Base URL` to the versioned `/v1` address below. The vendor article describes `OpenAI Compatible` as speaking `/v1/chat/completions` and `/v1/models`, and its `Ollama` profile defaults to a `/v1` base URL. This pattern is source-qualified and untested live on Enterprise; stop at `Discover models` if the path mismatches rather than guessing paths.\nEnter a dedicated Wanmo API key for this remote endpoint (do not use keyless auth). The vendor BYOK article states keys are stored in platform secure storage, not profile JSON.",
+      "STEP_3_TITLE": "Discover and enable a model",
+      "STEP_3_DESC": "Click `Discover models` (calls `/v1/models`). If discovery fails, stop and check the URL, key, and network access rather than guessing another path.\nSelect a model under `Enabled models`, click Save, select the connection card, and pick the active API key if more than one is stored. Vendor built-in catalog names do not prove custom endpoint acceptance; choose only from the discovered enabled list.",
+      "STEP_4_TITLE": "Run a guarded Ask-mode check",
+      "STEP_4_DESC": "Open a new blank or synthetic workspace. If ABP Studio requires a solution, create the official `Empty` solution template with no source files or real credentials.\nSwitch the chat mode to `Ask` only, with no attachments, and pick your enabled model. Do not treat `Ask` as tool-free or context-free: official docs state `Ask` is read-only and excludes MCP tools, yet it can still access read/documentation tools, spawn read-only subagents, and retain solution/scope context, global rules, and solution rules. If global rules, solution rules, or attachments may contain private context that cannot be excluded, stop before sending. Decline any tool prompts, do not invoke subagents or tools, and do not run `Plan`, `Agent`, Security Test, UI/UX Test, managed/background jobs, or embeddings.\nReview live pricing before sending `Reply only with OK`—models from the paid catalog incur charges. Expect `OK` and match the model ID, timestamp, and charge in Wanmo `Usage Logs`. Remember live Enterprise testing was not run here.",
+      "TS_1_DESC": "`Auto` mode turns off when you switch to a custom provider. Web search and some managed extras may fall back to `Built-in AI` if the custom endpoint cannot perform them. Workspace semantic search requires an embedding model on the active connection (or an embedding override).",
+      "TS_2_DESC": "To switch back, reopen `File > Settings > Models`, select `Built-in AI` (or restore your previous connection card), and revoke any unused dedicated Wanmo API key."
     },
     "ZCODE": {
       "META": {
