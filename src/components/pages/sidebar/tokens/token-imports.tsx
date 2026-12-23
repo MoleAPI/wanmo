@@ -47,7 +47,7 @@ export default function TokenImports({ tokenId }: { tokenId: number }) {
   const clients = desktopApps.filter((app) => matches(bySlug.get(app.slug)!));
   const docs = manual.filter(matches);
   const rowClass =
-    "hover:bg-muted flex min-h-12 min-w-0 items-center gap-3 rounded-lg px-2 py-2 text-left text-sm font-medium focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+    "hover:bg-muted flex min-h-12 min-w-0 items-center gap-3 max-[380px]:gap-2 rounded-lg px-2 py-2 text-left text-sm font-medium focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
   function brand(g: SetupGuide) {
     return (
       <>
@@ -81,7 +81,7 @@ export default function TokenImports({ tokenId }: { tokenId: number }) {
         className={
           only
             ? rowClass + " w-full"
-            : "text-muted-foreground hover:text-primary flex min-h-11 max-w-[42%] items-center rounded-lg px-2"
+            : "text-muted-foreground hover:text-primary flex min-h-11 min-w-11 max-w-[42%] items-center justify-center rounded-lg px-2"
         }
         aria-label={
           t(g.badgeKey, APP_VALUES) + " · " + t("MODEL_PAGE.VIEW_DOCS")
@@ -95,7 +95,9 @@ export default function TokenImports({ tokenId }: { tokenId: number }) {
               : "inline-flex items-center gap-1 text-xs leading-4"
           }
         >
-          {t("MODEL_PAGE.VIEW_DOCS")}
+          <span className={only ? undefined : "max-[380px]:sr-only"}>
+            {t("MODEL_PAGE.VIEW_DOCS")}
+          </span>
           <Icon name="external-link" className="size-3.5 shrink-0" />
         </span>
       </Link>
@@ -176,7 +178,7 @@ export default function TokenImports({ tokenId }: { tokenId: number }) {
               {guide(cc)}
             </div>
             {expanded && (
-              <div className="border-border ml-4 border-l pl-2">
+              <div className="border-border ml-4 border-l pl-2 max-[380px]:ml-2 max-[380px]:pl-1">
                 {children.map(launch)}
               </div>
             )}
