@@ -83,7 +83,6 @@ export const subscriptionPayBody = t.Object({
 });
 
 export const subscriptionStripePayBody = t.Object({
-  embedded: t.Optional(t.Boolean()),
   ...subscriptionPayBody.properties,
   success_url: stripePayBody.properties.success_url,
   cancel_url: stripePayBody.properties.cancel_url,

@@ -59,8 +59,6 @@ test("only guest Stripe presets respect a positive guest cap", () => {
       } as ReturnType<typeof useBillingActions>,
       guest,
     );
-  expect(render(true, 20)).toContain('aria-haspopup="dialog"');
-  expect(render(true, 20)).not.toContain('type="email"');
   expect(render(true, 20)).toContain("$20");
   expect(render(true, 20)).not.toContain("$50");
   expect(render(true, 0)).toContain("$50");
