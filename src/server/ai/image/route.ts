@@ -5,7 +5,7 @@ import { assertGuestOwnPurposeAccess } from "@/server/auth/guest-consent.service
 import { rateLimit } from "@/server/rate-limit";
 import {
   assertGuestFreeModel,
-  resolveChatApiKey,
+  resolveChatCredentials,
 } from "@/server/billing/token/best-key.service";
 import { serverEnv } from "@/server/env";
 import { Elysia, t } from "elysia";
@@ -44,7 +44,7 @@ export const imageRoute = new Elysia({ prefix: "/image" })
     "/submit",
     async ({ body, cookie }) => {
       // The guest key decides it, not the cookie: user-id outlives an expired session.
-      const apiKey = await resolveChatApiKey(cookie);
+      const { apiKey } = await resolveChatCredentials(cookie);
       if (apiKey === serverEnv.guestApiKey) {
         await assertGuestFreeModel(GUEST_USER_ID, body.model);
         await assertGuestOwnPurposeAccess(cookie, GUEST_USER_ID, body.model);

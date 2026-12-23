@@ -1,5 +1,10 @@
 import { expect, test } from "bun:test";
-import { usageCounts, usageCosts, roundingAdjustment } from "./usage-cost";
+import {
+  usageCounts,
+  usageCosts,
+  roundingAdjustment,
+  cacheHitPercent,
+} from "./usage-cost";
 
 const price = {
   model_ratio: 1,
@@ -118,4 +123,11 @@ test("use the settled tier and count read or creation only once", () => {
   ]) {
     expect(usageCosts(billed, second, { ...read, ...invalid })).toBeNull();
   }
+});
+
+test("a partial cache hit never looks like a complete hit", () => {
+  expect(cacheHitPercent(8776, 8780)).toBe("99.95%");
+  expect(cacheHitPercent(99999, 100000)).toBe(">99.99%");
+  expect(cacheHitPercent(100, 100)).toBe("100.00%");
+  expect(cacheHitPercent(0, 100)).toBe("0.00%");
 });
