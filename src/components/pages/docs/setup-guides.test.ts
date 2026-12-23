@@ -754,6 +754,7 @@ describe("illustrated English walkthroughs", () => {
     "deeptutor",
     "mantella",
     "aiderdesk",
+    "pi-roam",
     "anythingllm",
     "chatbox",
     "page-assist",
@@ -870,5 +871,27 @@ describe("illustrated English walkthroughs", () => {
       expect(prompt?.macos.value).toContain("read -rs " + key);
       expect(prompt?.linux.value).toContain("read -rs " + key);
     }
+  });
+  test("Pi Roam uses /v1 base, openai-completions, manual model setup, and links Pi CLI", () => {
+    const source = guide("pi-roam");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.relatedGuides).toEqual(["pi"]);
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("202612211633");
+    expect(allText).toContain("dadd95045c6902b9c05c4f19a0e35bd7c788c553");
+    expect(allText).toContain("Settings > + New > Model provider > Compatible endpoint");
+    expect(allText).toContain("openai-completions");
+    expect(allText).toContain("The endpoint's");
+    expect(allText).toContain("128000");
+    expect(allText).toContain("16384");
+    expect(allText).toContain("Keep cache warm");
+    expect(allText).toContain("not run here");
   });
 });

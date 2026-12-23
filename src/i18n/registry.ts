@@ -91,6 +91,7 @@ const GUIDE_DATES: Record<string, string> = {
   amp: "2026-11-29",
   goose: "2026-11-29",
   pi: "2026-11-29",
+  "pi-roam": "2026-12-23",
 };
 
 function guideDate(slug: string): string {
