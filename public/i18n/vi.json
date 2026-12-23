@@ -4068,6 +4068,27 @@
       "STEP_4_DESC": "Open the session's composer picker (or open the command menu and choose `Change model…`) and pick your model under the Wanmo provider. If you configured prompt cache tiers (for example via `models.json` or `Edit as JSON`), open provider Settings and turn `Keep cache warm` off while testing—it defaults to on when tiers exist and can send background one-token refresh requests for up to 1 hour (30 minutes once idle). Do not assume zero background usage.\nCheck live pricing, send `Reply only with OK.` with no tools or private data, then match the model ID, timestamp, and charge in Wanmo `Usage Logs`. No live paid call was run when writing this guide.",
       "TS_1_DESC": "No models listed or key cleared? Compatible endpoints never auto-fetch a catalog, so add models manually under `Models > Add model`. If Settings shows `Sign in again`, check whether `Address` or `API` changed (either drops the stored key) and sign in again for the current route. Upstream tests in `apps/roam/plugins/providers/test/compatible.test.ts` cover empty initial models, route inheritance keeping the key, and API key forwarding to a local stand-in server (cited as upstream test source, not run here).",
       "TS_2_DESC": "To switch back in Pi Roam, choose another provider and model in the composer picker, or open the Compatible endpoint's Settings to remove the custom model or delete the provider. Note that keys in Secrets never leave the server to clients or agents, but any agent permitted to `Use` the provider's place can send requests with it. Revoke any unused dedicated Wanmo key in your Wanmo dashboard."
+    },
+    "LANGCHAIN": {
+      "META": {
+        "TITLE": "Connect LangChain Python ChatOpenAI to Wanmo",
+        "DESCRIPTION": "Use langchain-openai 1.8.11 ChatOpenAI with Wanmo /v1 and use_responses_api=False for one-shot Chat Completions.",
+        "KEYWORDS": "LangChain, langchain-openai, ChatOpenAI, Python, Wanmo, Chat Completions, gpt-4o-mini"
+      },
+      "BADGE": "LangChain",
+      "TITLE": "Connect LangChain Python to Wanmo",
+      "SUBTITLE": "One-shot text Chat Completions with ChatOpenAI (langchain-openai 1.8.11).",
+      "OVERVIEW_DESC": "Use ChatOpenAI from langchain-openai 1.8.11 on Python 3.11 or newer (below 4.0) for one-shot text Chat Completions only.",
+      "STEP_1_TITLE": "Install the pinned package",
+      "STEP_1_DESC": "In an isolated virtual environment with no private files, install langchain-openai==1.8.11 and leave tracing off.",
+      "STEP_2_TITLE": "Copy the versioned base URL",
+      "STEP_2_DESC": "Use the /v1 base URL below and set use_responses_api=False so requests target /v1/chat/completions.",
+      "STEP_3_TITLE": "Save and dry-run the script",
+      "STEP_3_DESC": "Save wanmo_langchain_once.py and run it without --send to preview the target with no network call.",
+      "STEP_4_TITLE": "Optionally send one call",
+      "STEP_4_DESC": "Check live pricing for gpt-4o-mini first, pass --send to run one request, and verify the charge in Usage Logs.",
+      "TS_1_DESC": "Check your shell for tracing, gateway, or OPENAI_BASE_URL overrides; streaming usage defaults off with a custom base_url.",
+      "TS_2_DESC": "To switch back or disable this connection, delete the script and temp venv, unset WANMO_API_KEY, and revoke unused keys."
     }
   },
   "FOOTER": {

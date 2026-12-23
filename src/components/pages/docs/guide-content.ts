@@ -2327,6 +2327,69 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "langchain":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Use `ChatOpenAI` from `langchain-openai==1.8.11` (Python `>=3.11,<4`) for ordinary one-shot text Chat Completions. This guide excludes LangGraph, agent tools, automation, JS/TS packages, tracing/export, and sensitive data.",
+        install: {
+          label: "ChatOpenAI integration docs",
+          url: "https://docs.langchain.com/oss/python/integrations/chat/openai",
+        },
+        steps: [
+          {
+            title: "Install the pinned package",
+            body: "Work in a disposable folder with no private files. Create an isolated Python `>=3.11,<4` virtual environment and install only `langchain-openai==1.8.11`. Leave tracing off.",
+            code: {
+              lang: "bash",
+              value: "python -m pip install langchain-openai==1.8.11",
+            },
+          },
+          {
+            title: "Copy the versioned base URL",
+            body: "Use the `/v1` base URL below and pass `use_responses_api=False` so `ChatOpenAI` targets `/v1/chat/completions` instead of Responses.",
+            code: {
+              lang: "text",
+              value: guide.baseUrl,
+            },
+            ...photo(
+              "langchain-1",
+              960,
+              360,
+              "Schematic of ChatOpenAI fields showing base_url ending in /v1, use_responses_api set to False, and a masked API key supplied via WANMO_API_KEY or getpass.",
+            ),
+          },
+          {
+            title: "Save and dry-run the one-shot script",
+            body: "Save `wanmo_langchain_once.py` below. It turns off common tracing and gateway flags before importing `langchain_openai`, though you should still inspect your shell environment.\nRun `python wanmo_langchain_once.py` first: without `--send`, it prints the target endpoint and `gpt-4o-mini` (a paid example from Wanmo's public catalog, not a default) without creating the client or calling the network.",
+            code: {
+              lang: "python",
+              value: guide.steps[2].code?.value ?? "",
+            },
+            ...photo(
+              "langchain-2",
+              960,
+              360,
+              "Schematic comparing the default dry run (zero calls) with the optional --send one-shot POST /v1/chat/completions call using paid example gpt-4o-mini.",
+            ),
+          },
+          {
+            title: "Optionally send one call and check Usage Logs",
+            body: "Check live pricing for `gpt-4o-mini` first. Set a dedicated `WANMO_API_KEY` or enter it at the hidden `getpass` prompt, then run the command below to send one billable `Reply only with OK.` request. Match the timestamp, model ID, and charge in Wanmo `Usage Logs`.\nOptional streaming caveat: `ChatOpenAI` exposes `.stream()` in this release, but treat streaming as a separate billable test; with a custom `base_url`, `stream_usage` defaults off, so streamed chunks may not include token usage.",
+            code: {
+              lang: "bash",
+              value: "python wanmo_langchain_once.py --send",
+            },
+          },
+        ],
+        issues: [
+          "Unexpected routing or tracing? Check your shell for tracing, gateway, or `OPENAI_BASE_URL` overrides before running. Setting environment flags in Python does not substitute for a clean shell.",
+          "Missing streaming usage counts? Because `base_url` is set, `langchain-openai==1.8.11` leaves `stream_usage` off by default. Use Wanmo `Usage Logs` as the billing record.",
+          "To switch back or disable this connection, remove `wanmo_langchain_once.py` and the temporary virtual environment, unset `WANMO_API_KEY`, and revoke any unused dedicated key in your Wanmo dashboard.",
+        ],
+        verification: guide.verification,
+      };
     case "pi-roam":
       return {
         illustrated: true,
