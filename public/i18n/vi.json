@@ -5209,6 +5209,7 @@
       "SUBSCRIPTION_ONLY": "Chỉ thuê bao"
     },
     "TOPUP": {
+      "HOSTED": "Chuyển đến trang thanh toán Stripe",
       "ACTUAL_PAYMENT": "Thanh toán thực tế",
       "LANTU": "Lantu (WeChat Pay)",
       "SCAN_TO_PAY": "Quét mã QR bằng WeChat để thanh toán",
