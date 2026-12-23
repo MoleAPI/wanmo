@@ -2,58 +2,26 @@
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import type { useApiKey } from "@/hooks/ui/use-api-key";
 import { trackEvent, type ApiKeySurface } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { apiKeyRevealedAtom } from "@/store/client-store";
-import { useAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { CopyButton } from "./copy-button";
 
 export function ApiKeyActions(props: {
   copyText: string;
-  showReveal?: boolean;
   /** Set when the copied text holds the user's real key (api_key_copy). */
   analyticsSurface?: ApiKeySurface;
 }) {
-  const t = useTranslations();
-  const [revealed, setRevealed] = useAtom(apiKeyRevealedAtom);
   return (
-    <>
-      {(props.showReveal ?? true) && (
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                onClick={() => setRevealed(!revealed)}
-              />
-            }
-          >
-            <Icon name={revealed ? "eye-off" : "eye"} className="size-3.5" />
-          </TooltipTrigger>
-          <TooltipContent>
-            {revealed
-              ? t("TOKEN.KEY_DISPLAY.HIDE")
-              : t("TOKEN.KEY_DISPLAY.REVEAL")}
-          </TooltipContent>
-        </Tooltip>
-      )}
-      <CopyButton
-        text={props.copyText}
-        onCopied={() => {
-          if (props.analyticsSurface)
-            trackEvent("api_key_copy", { surface: props.analyticsSurface });
-        }}
-        className="text-muted-foreground hover:text-foreground hover:bg-muted rounded-sm p-1.5 transition-colors"
-      />
-    </>
+    <CopyButton
+      text={props.copyText}
+      onCopied={() => {
+        if (props.analyticsSurface)
+          trackEvent("api_key_copy", { surface: props.analyticsSurface });
+      }}
+      className="text-muted-foreground hover:text-foreground hover:bg-muted rounded-sm p-1.5 transition-colors"
+    />
   );
 }
 

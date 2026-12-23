@@ -10,14 +10,14 @@ import { useTokensQuery } from "@/hooks/billing/token-hook";
 import { useLocale } from "next-intl";
 import { useDashboardFlowQuery } from "@/hooks/billing/dashboard-hook";
 import { dayjs } from "@/lib/utils/format/date";
-import { msg, renderQuota } from "@/lib/config/constants";
+import { renderQuota } from "@/lib/config/constants";
 import { DataTableId } from "@/lib/types/enums";
 import { createTableAtoms } from "@/store/data-table-store";
 import type { ColumnDef } from "@tanstack/react-table";
 import { type TableFeats } from "@/lib/config/table-features";
 import { atom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   TokenActionCell,
   TokenEmptyState,
@@ -50,71 +50,63 @@ export function TokenList() {
     start_timestamp: now.startOf("month").unix(),
     end_timestamp: now.endOf("day").unix(),
   });
-  const spent = new Map<number, number>();
-  for (const row of monthly.data ?? []) {
-    if (row.token_id)
-      spent.set(
-        row.token_id,
-        (spent.get(row.token_id) ?? 0) + (row.quota ?? 0),
-      );
-  }
-  const columns: ColumnDef<TableFeats, TokenRow>[] = [
-    {
-      id: "summary",
-      meta: { headerClassName: "max-md:sr-only" },
-      header: () => (
-        <div className="grid grid-cols-4">
-          <span>{t("TOKEN.TABLE.NAME")}</span>
-          <span>{t("TOKEN.TABLE.KEY")}</span>
-          <span>{t("DASHBOARD.PANEL.LAST_USED", { when: "" })}</span>
-          <span>{t("CONSOLE.MONTH")}</span>
-        </div>
-      ),
-      enableHiding: false,
-      enableSorting: false,
-      cell: (props) => {
-        const token = props.row.original;
-        return (
-          <div className="grid grid-cols-1 items-center gap-2 whitespace-normal md:grid-cols-4">
-            <div className="font-medium break-all">
-              {token.name}{" "}
-              {token.status !== 1 && <TokenStatusCell {...props} />}
-              {!token.unlimited_quota && <TokenQuotaCell {...props} />}
-            </div>
-            <TokenKeyCell {...props} />
-            <span className="text-muted-foreground text-xs">
-              {t("DASHBOARD.PANEL.LAST_USED", {
-                when: token.accessed_time
-                  ? new Intl.DateTimeFormat(locale, {
-                      dateStyle: "short",
-                      timeStyle: "short",
-                    }).format(token.accessed_time * 1000)
-                  : "—",
-              })}
-            </span>
-            <span>
-              <span className="md:hidden">{t("CONSOLE.MONTH")} · </span>
-              {monthly.data ? renderQuota(spent.get(token.id) ?? 0, 6) : "—"}
-            </span>
-          </div>
+  // flexRender treats a new cell function as a new component and closes row dialogs.
+  const monthlyData = monthly.data;
+  const columns = useMemo<ColumnDef<TableFeats, TokenRow>[]>(() => {
+    const spent = new Map<number, number>();
+    for (const row of monthlyData ?? []) {
+      if (row.token_id)
+        spent.set(
+          row.token_id,
+          (spent.get(row.token_id) ?? 0) + (row.quota ?? 0),
         );
+    }
+    return [
+      {
+        id: "summary",
+        meta: { headerClassName: "max-lg:sr-only" },
+        header: () => (
+          <div className="grid grid-cols-[1fr_7rem_1fr_0.8fr_auto] items-center gap-2">
+            <span>{t("TOKEN.TABLE.NAME")}</span>
+            <span>{t("TOKEN.TABLE.KEY")}</span>
+            <span>{t("DASHBOARD.PANEL.LAST_USED", { when: "" })}</span>
+            <span>{t("CONSOLE.MONTH")}</span>
+            <span className="w-64 text-right">{t("TOKEN.TABLE.ACTIONS")}</span>
+          </div>
+        ),
+        enableHiding: false,
+        enableSorting: false,
+        cell: (props) => {
+          const token = props.row.original;
+          return (
+            <div className="grid grid-cols-1 items-center gap-2 whitespace-normal lg:grid-cols-[1fr_7rem_1fr_0.8fr_auto]">
+              <div className="font-medium break-all">
+                {token.name}{" "}
+                {token.status !== 1 && <TokenStatusCell {...props} />}
+                {!token.unlimited_quota && <TokenQuotaCell {...props} />}
+              </div>
+              <TokenKeyCell {...props} />
+              <span className="text-muted-foreground text-xs">
+                {t("DASHBOARD.PANEL.LAST_USED", {
+                  when: token.accessed_time
+                    ? new Intl.DateTimeFormat(locale, {
+                        dateStyle: "short",
+                        timeStyle: "short",
+                      }).format(token.accessed_time * 1000)
+                    : "—",
+                })}
+              </span>
+              <span>
+                <span className="lg:hidden">{t("CONSOLE.MONTH")} · </span>
+                {monthlyData ? renderQuota(spent.get(token.id) ?? 0, 6) : "—"}
+              </span>
+              <TokenActionCell {...props} />
+            </div>
+          );
+        },
       },
-    },
-    {
-      id: "actions",
-      size: 56,
-      minSize: 44,
-      maxSize: 72,
-      meta: {
-        title: msg("TOKEN.TABLE.ACTIONS"),
-        headerClassName: "text-right max-md:sr-only",
-      },
-      header: () => <span className="sr-only">{t("TOKEN.TABLE.ACTIONS")}</span>,
-      enableHiding: false,
-      enableSorting: false,
-      cell: TokenActionCell,
-    },
-  ];
+    ];
+  }, [locale, monthlyData, t]);
 
   return (
     <PageContent>

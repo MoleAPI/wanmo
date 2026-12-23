@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "Alle Modelle",
     "SEARCH_PLACEHOLDER": "Schlüssel suchen...",
     "NO_TOKENS": "Noch keine API-Schlüssel. Erstellen Sie einen, um loszulegen.",
+    "CONNECT": "Verbinden",
+    "CONNECT_HINT": "Nur beim Import werden Schlüssel und API-Endpunkt an die lokale App gesendet. Anleitungen erhalten keinen Schlüssel.",
+    "CONNECT_HELP": "App nicht geöffnet? Die Anleitung hilft bei der Installation oder manuellen Einrichtung.",
     "COPY_KEY": "Schlüssel kopieren",
     "MODELS_MORE": "+{count} weitere"
   },

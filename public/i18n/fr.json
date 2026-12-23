@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "Tous les modèles",
     "SEARCH_PLACEHOLDER": "Rechercher des clés...",
     "NO_TOKENS": "Aucune clé API pour le moment. Créez-en une pour commencer.",
+    "CONNECT": "Connecter",
+    "CONNECT_HINT": "Seul l’import envoie la clé et l’adresse API à l’application locale. Les guides ne reçoivent pas la clé.",
+    "CONNECT_HELP": "Si l’application ne s’ouvre pas, consultez le guide pour l’installer ou la configurer.",
     "COPY_KEY": "Copier la clé",
     "MODELS_MORE": "+{count} de plus"
   },

@@ -4,6 +4,15 @@ import {
   DataTableRowActions,
   type RowAction,
 } from "@/components/elements/table/data-table-row-actions";
+import dynamic from "next/dynamic";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogHeader,
+  DialogTitle,
+  DialogContent,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +23,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {
+  useFetchTokenKeyMutation,
   useDeleteTokenMutation,
   useToggleTokenStatusMutation,
 } from "@/hooks/billing/token-hook";
@@ -30,7 +40,11 @@ import { useSetAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { editingTokenAtom } from "./token-list";
-import { useTokenKey } from "./use-token-key";
+import { obfuscateApiKey } from "@/store/client-store";
+import { trackEvent } from "@/lib/analytics";
+import { copyToClipboardAsync } from "@/lib/utils/base";
+
+const TokenImports = dynamic(() => import("./token-imports"));
 
 export type TokenRow = NonNullable<TokenResponse>;
 
@@ -64,58 +78,10 @@ export function TokenQuotaCell(props: CellContext<TableFeats, TokenRow>) {
 }
 
 export function TokenKeyCell(props: CellContext<TableFeats, TokenRow>) {
-  const t = useTranslations();
-  const tokenKey = useTokenKey(props.row.original);
-  const revealedKey = tokenKey.revealedKey;
-
   return (
-    <div className="flex items-center gap-1">
-      <code className="bg-muted text-foreground min-w-0 rounded px-1.5 py-0.5 font-mono text-xs break-all whitespace-normal">
-        {tokenKey.displayKey}
-      </code>
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                onClick={tokenKey.toggleReveal}
-                aria-label={
-                  revealedKey
-                    ? t("TOKEN.KEY_DISPLAY.HIDE")
-                    : t("TOKEN.KEY_DISPLAY.REVEAL")
-                }
-              />
-            }
-          >
-            <Icon name={revealedKey ? "eye-off" : "eye"} className="h-3 w-3" />
-          </TooltipTrigger>
-          <TooltipContent>
-            {revealedKey
-              ? t("TOKEN.KEY_DISPLAY.HIDE")
-              : t("TOKEN.KEY_DISPLAY.REVEAL")}
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                onClick={tokenKey.copy}
-                aria-label={t("TOKEN.COPY_KEY")}
-              />
-            }
-          >
-            <Icon name="copy" className="h-3 w-3" />
-          </TooltipTrigger>
-          <TooltipContent>{t("TOKEN.COPY_KEY")}</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-    </div>
+    <code className="bg-muted text-foreground w-fit rounded px-1.5 py-0.5 font-mono text-xs">
+      {obfuscateApiKey(`sk-${props.row.original.key}`)}
+    </code>
   );
 }
 
@@ -256,42 +222,14 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
   const token = props.row.original;
   const isEnabled = token.status === 1;
 
+  const fetchKey = useFetchTokenKeyMutation();
+  const toggleLabel = isEnabled ? t("TOKEN.DISABLE") : t("TOKEN.ENABLE");
   const actions: RowAction[] = [
-    {
-      value: "edit",
-      label: "TOKEN.EDIT",
-      icon: (
-        <Icon
-          name="pencil"
-          className="text-muted-foreground/70 mr-2 h-3.5 w-3.5"
-        />
-      ),
-      onClick: () => setEditingToken(token),
-    },
-    {
-      value: "toggle",
-      label: isEnabled ? "TOKEN.DISABLE" : "TOKEN.ENABLE",
-      icon: (
-        <Icon
-          name={isEnabled ? "power-off" : "power"}
-          className="text-muted-foreground/70 mr-2 h-3.5 w-3.5"
-        />
-      ),
-      disabled: toggleMutation.isPending,
-      onClick: () =>
-        toggleMutation.mutate(
-          { body: { ...token, status: isEnabled ? 2 : 1 } },
-          {
-            onSuccess: () => toast.success(t("TOKEN.SUCCESS.STATUS_CHANGED")),
-          },
-        ),
-    },
     {
       value: "delete",
       label: "TOKEN.DELETE.BUTTON",
       icon: <Icon name="trash-2" className="mr-2 h-3.5 w-3.5" />,
       variant: "destructive",
-      separator: true,
       disabled: deleteMutation.isPending,
       onClick: async () => {
         if (await confirmTokenDelete(t))
@@ -305,7 +243,86 @@ export function TokenActionCell(props: CellContext<TableFeats, TokenRow>) {
     },
   ];
 
-  return <DataTableRowActions row={props.row} actions={actions} />;
+  return (
+    <div className="flex flex-wrap items-center gap-1 lg:w-64 lg:justify-end">
+      <Button
+        size="icon-sm"
+        variant="ghost"
+        className="max-lg:size-10"
+        title={t("TOKEN.COPY_KEY")}
+        aria-label={t("TOKEN.COPY_KEY")}
+        disabled={fetchKey.isPending}
+        onClick={() =>
+          copyToClipboardAsync(() =>
+            fetchKey
+              .mutateAsync({ id: token.id })
+              .then((data) => `sk-${data.key}`),
+          )
+            .then(() => {
+              trackEvent("api_key_copy", { surface: "tokens" });
+              toast.success(t("TOKEN.SUCCESS.KEY_COPIED"));
+            })
+            .catch(() => toast.error(t("TOKEN.ERROR.FETCH_KEY")))
+        }
+      >
+        <Icon name="copy" className="size-4" />
+      </Button>
+      <Dialog key={token.id}>
+        <DialogTrigger
+          render={
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={!isEnabled}
+              className="max-lg:h-10"
+              aria-label={t("TOKEN.CONNECT")}
+            />
+          }
+        >
+          <Icon name="arrow-left-right" className="size-4" />
+          {t("TOKEN.CONNECT")}
+        </DialogTrigger>
+        <DialogContent className="flex max-h-[90svh] flex-col gap-3 overflow-hidden p-4 sm:max-w-lg sm:p-6">
+          <DialogHeader className="pr-10">
+            <DialogTitle>{t("TOKEN.CONNECT")}</DialogTitle>
+            <DialogDescription className="break-words">
+              {token.name} · {t("TOKEN.CONNECT_HINT")}
+            </DialogDescription>
+          </DialogHeader>
+          <TokenImports tokenId={token.id} />
+        </DialogContent>
+      </Dialog>
+      <Button
+        size="icon-sm"
+        variant="ghost"
+        className="max-lg:size-10"
+        title={t("TOKEN.EDIT")}
+        aria-label={t("TOKEN.EDIT")}
+        onClick={() => setEditingToken(token)}
+      >
+        <Icon name="pencil" className="size-4" />
+      </Button>
+      <Button
+        size="icon-sm"
+        variant="ghost"
+        className="max-lg:size-10"
+        title={toggleLabel}
+        aria-label={toggleLabel}
+        disabled={toggleMutation.isPending}
+        onClick={() =>
+          toggleMutation.mutate(
+            { body: { ...token, status: isEnabled ? 2 : 1 } },
+            {
+              onSuccess: () => toast.success(t("TOKEN.SUCCESS.STATUS_CHANGED")),
+            },
+          )
+        }
+      >
+        <Icon name={isEnabled ? "power-off" : "power"} className="size-4" />
+      </Button>
+      <DataTableRowActions row={props.row} actions={actions} />
+    </div>
+  );
 }
 
 export function TokenDateCell(props: CellContext<TableFeats, TokenRow>) {

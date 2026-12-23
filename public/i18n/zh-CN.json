@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "全部模型",
     "SEARCH_PLACEHOLDER": "搜索密钥...",
     "NO_TOKENS": "还没有 API 密钥。创建一个即可开始。",
+    "CONNECT": "接入",
+    "CONNECT_HINT": "仅点击导入时，才会将密钥和接口地址传给本机应用。查看文档不会传递密钥。",
+    "CONNECT_HELP": "没有打开应用？请按对应文档安装或手动配置。",
     "COPY_KEY": "复制密钥",
     "MODELS_MORE": "还有 {count} 个"
   },

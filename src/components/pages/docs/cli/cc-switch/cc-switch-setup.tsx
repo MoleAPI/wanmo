@@ -43,25 +43,20 @@ export function CCSwitchSetup(props: CCSwitchSetupProps) {
       </p>
 
       <div className="border-border bg-card rounded-lg border p-6">
-        <a
-          href={deepLink}
-          className="block"
+        <Button
           onClick={(e) => openDeepLink(e, deepLink)}
+          className="w-full gap-2"
+          size="lg"
+          disabled={token.isLoading || !token.apiKey}
         >
-          <Button
-            className="w-full gap-2"
-            size="lg"
-            disabled={token.isLoading || !token.apiKey}
-          >
-            {token.isLoading ? (
-              <Icon name="loader" className="size-4 animate-spin" />
-            ) : (
-              <Icon name="arrow-left-right" className="size-4" />
-            )}
-            {t("DOCS.SETUP.BUTTON")}
-            <Icon name="external-link" className="size-3.5" />
-          </Button>
-        </a>
+          {token.isLoading ? (
+            <Icon name="loader" className="size-4 animate-spin" />
+          ) : (
+            <Icon name="arrow-left-right" className="size-4" />
+          )}
+          {t("DOCS.SETUP.BUTTON")}
+          <Icon name="external-link" className="size-3.5" />
+        </Button>
 
         {!token.isLoggedIn && (
           <p className="text-muted-foreground mt-3 flex items-center gap-1.5 text-xs">

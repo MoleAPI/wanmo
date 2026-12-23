@@ -10,7 +10,6 @@ import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { OSTabs } from "../../os/os-tabs";
 import { CCSwitchDeepLinks } from "./cc-switch-deep-links";
-import { env } from "@/lib/config/env";
 
 export async function CCSwitchContent() {
   const t = await getTranslations();
@@ -221,14 +220,6 @@ brew install --cask cc-switch`}
 export function CCSwitchImports({ showCli = false }: { showCli?: boolean }) {
   return (
     <CCSwitchDeepLinks
-      apiUrl={env.apiUrl}
-      apps={[
-        { label: "Claude Code", app: "claude", suffix: "" },
-        { label: "Codex CLI", app: "codex", suffix: "/v1" },
-        { label: "Gemini CLI", app: "gemini", suffix: "" },
-        { label: "OpenCode", app: "opencode", suffix: "/v1" },
-        { label: "OpenClaw", app: "openclaw", suffix: "/v1" },
-      ]}
       cliCodeBlock={
         showCli && <CodeBlock language="bash" code="cc-switch provider add" />
       }

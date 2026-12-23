@@ -4,8 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { useApiKey } from "@/hooks/ui/use-api-key";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { apiKeyRevealedAtom, obfuscateApiKey } from "@/store/client-store";
-import { useAtomValue } from "jotai";
+import { obfuscateApiKey } from "@/store/client-store";
 import { useTranslations } from "next-intl";
 import { ApiKeyActions, GenerateKeyBanner } from "./api-key-actions";
 
@@ -43,11 +42,9 @@ export function ApiKeyCodeBlock(props: Props) {
 export function KeySnippet(
   props: Omit<Props, "html"> & { html?: string; apiKey: string | null },
 ) {
-  const revealed = useAtomValue(apiKeyRevealedAtom);
   const apiKey = props.apiKey;
-  const obfuscated = apiKey ? obfuscateApiKey(apiKey) : null;
+  const displayKey = apiKey ? obfuscateApiKey(apiKey) : null;
 
-  const displayKey = apiKey ? (revealed ? apiKey : obfuscated!) : null;
   const displayHtml = displayKey
     ? props.html?.split(props.placeholder).join(displayKey)
     : props.html;
@@ -96,7 +93,6 @@ export function KeySnippet(
         <div className="absolute top-1.5 right-2 flex items-center gap-1">
           <ApiKeyActions
             copyText={copyText}
-            showReveal={!!apiKey}
             analyticsSurface={apiKey ? "onboarding" : undefined}
           />
         </div>

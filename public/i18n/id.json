@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "Semua Model",
     "SEARCH_PLACEHOLDER": "Cari kunci...",
     "NO_TOKENS": "Belum ada kunci API. Buat satu untuk memulai.",
+    "CONNECT": "Hubungkan",
+    "CONNECT_HINT": "Hanya impor yang mengirim kunci dan alamat API ke aplikasi lokal. Membuka panduan tidak membagikan kunci.",
+    "CONNECT_HELP": "Aplikasi tidak terbuka? Lihat panduan pemasangan atau konfigurasi manual.",
     "COPY_KEY": "Salin Kunci",
     "MODELS_MORE": "+{count} lainnya"
   },

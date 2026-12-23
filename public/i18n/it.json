@@ -4785,6 +4785,9 @@
     "ALL_MODELS": "Tutti i modelli",
     "SEARCH_PLACEHOLDER": "Cerca chiavi...",
     "NO_TOKENS": "Ancora nessuna chiave API. Creane una per iniziare.",
+    "CONNECT": "Connetti",
+    "CONNECT_HINT": "Solo l’importazione invia la chiave e l’indirizzo API all’app locale. Le guide non ricevono la chiave.",
+    "CONNECT_HELP": "L’app non si apre? Consulta la guida per installarla o configurarla.",
     "COPY_KEY": "Copia chiave",
     "MODELS_MORE": "+{count} in più"
   },
