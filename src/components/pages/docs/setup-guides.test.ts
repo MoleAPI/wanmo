@@ -761,6 +761,11 @@ describe("illustrated English walkthroughs", () => {
     "agnai",
     "amp",
     "big-agi",
+    "dsh",
+    "dsh-desktop",
+    "workbuddy",
+    "msty",
+    "github-copilot",
     "aiderdesk",
     "pi-roam",
     "anythingllm",
@@ -901,5 +906,122 @@ describe("illustrated English walkthroughs", () => {
     expect(allText).toContain("16384");
     expect(allText).toContain("Keep cache warm");
     expect(allText).toContain("not run here");
+  });
+  test("batch 3 illustrated guides keep exact endpoints, pins, boundaries, and clean inline text", () => {
+    const collect = (slug: string) => {
+      const content = guideContent(guide(slug), "en", text);
+      const joined = [
+        content.intro ?? "",
+        ...content.steps.map((s) => `${s.title} ${s.body}`),
+        ...content.issues,
+      ].join("\n");
+      expect(joined).not.toContain("**");
+      return { content, joined };
+    };
+
+    const dsh = collect("dsh");
+    expect(guide("dsh").baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(dsh.content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    expect(dsh.joined).toContain("dsh-v0.3.0-rc.2");
+    expect(dsh.joined).toContain("dsh-TUI");
+    expect(dsh.joined).toContain("not an official DeepSeek product");
+    expect(dsh.joined).toContain("dsh-desktop");
+    expect(dsh.joined).toContain("Reply OK");
+    expect(dsh.joined).not.toContain("write-only");
+    expect(dsh.joined).not.toContain("6c1aaa8a280df5fa3b11d00245ea40f2767076a5");
+    expect(
+      dsh.content.verification?.sources.some((s) =>
+        s.url.includes("6c1aaa8a280df5fa3b11d00245ea40f2767076a5"),
+      ),
+    ).toBe(true);
+
+    const desktop = collect("dsh-desktop");
+    expect(guide("dsh-desktop").baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(desktop.content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    expect(desktop.joined).toContain("v0.16.0");
+    expect(desktop.joined).toContain("0.3.0-rc.2");
+    expect(desktop.joined).toContain("Create provider");
+    expect(desktop.joined).toContain("not an official DeepSeek product");
+    expect(desktop.joined).not.toContain("v0.14.1");
+    expect(desktop.joined).not.toContain("harness/.credentials.yaml");
+    expect(desktop.joined).not.toContain("initial migration");
+    expect(desktop.joined).not.toContain("write-only");
+
+    const wb = collect("workbuddy");
+    expect(wb.content.steps[1].code).toEqual({
+      lang: "text",
+      value: `${env.apiUrl}/v1`,
+    });
+    expect(guideAddressLines(guide("workbuddy"))).toEqual([
+      { label: "URL (Custom protocol off)", value: `${env.apiUrl}/v1` },
+      {
+        label: "URL (Custom protocol on)",
+        value: `${env.apiUrl}/v1/chat/completions`,
+      },
+    ]);
+    expect(wb.joined).toContain(`${env.apiUrl}/v1/chat/completions`);
+    expect(wb.joined).toContain("paste your dedicated Wanmo API key into the `API Key` field");
+    expect(wb.joined).toContain("Custom Protocol");
+    expect(wb.joined).toContain("Tool calling");
+    expect(wb.joined).toContain("Test Connection");
+    expect(wb.joined).toContain("~/.workbuddy-ai/models.json");
+    expect(wb.joined).toContain("~/.workbuddy/models.json");
+    const en = load("en");
+    expect(lookup(en, "DOCS.WORKBUDDY.FAQ_2_A")).toContain("Custom Protocol off");
+    const copilotMetaDesc = String(
+      lookup(en, "DOCS.GITHUB_COPILOT.META.DESCRIPTION"),
+    );
+    const copilotSubtitle = String(lookup(en, "DOCS.GITHUB_COPILOT.SUBTITLE"));
+    for (const s of [copilotMetaDesc, copilotSubtitle]) {
+      expect(s).not.toMatch(/any model|agent mode|no Copilot plan/i);
+    }
+
+    const msty = collect("msty");
+    expect(guide("msty").baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(msty.content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    expect(msty.joined).toContain("Msty Studio v3");
+    expect(msty.joined).toContain("Fetch Models");
+    expect(msty.joined).toContain("Add Custom Model");
+    expect(msty.joined).toContain("Aurum");
+    expect(msty.joined).toContain("msty-go");
+
+    const copilot = collect("github-copilot");
+    expect(guideAddressLines(guide("github-copilot"))).toEqual([
+      { value: `${env.apiUrl}/v1/chat/completions` },
+    ]);
+    expect(copilot.content.steps[1].code).toEqual({
+      lang: "text",
+      value: `${env.apiUrl}/v1/chat/completions`,
+    });
+    const rawJson = copilot.content.steps.find(
+      (s) => s.code?.lang === "json",
+    )!.code!.value;
+    const parsed = JSON.parse(rawJson) as Array<{
+      name: string;
+      vendor: string;
+      apiKey: string;
+      apiType: string;
+      models: Array<Record<string, unknown>>;
+    }>;
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].vendor).toBe("customendpoint");
+    expect(parsed[0].apiType).toBe("chat-completions");
+    expect(parsed[0].apiKey).toBe("${input:wanmoApiKey}");
+    expect(parsed[0].models[0]).toEqual({
+      id: "YOUR_MODEL_ID",
+      name: "YOUR_MODEL_ID",
+      url: `${env.apiUrl}/v1/chat/completions`,
+    });
+    expect(copilot.joined).toContain("Keep the UI-managed key");
+    expect(copilot.joined).toContain("1.151.1");
+    expect(copilot.joined).toContain("1.121");
+    expect(copilot.joined).toContain("chat.agentHost.byokModels.enabled");
+    expect(copilot.joined).toContain(
+      "chat.agentHost.byokModels.directEndpoints.enabled",
+    );
+    expect(copilot.joined).toContain(
+      "Bring Your Own Language Model Key in VS Code",
+    );
+    expect(copilot.joined).toContain("inline code completions");
   });
 });

@@ -2973,7 +2973,7 @@
       "FAQ_1_Q": "Where is the WorkBuddy models.json file?",
       "FAQ_1_A": "The international edition defaults to ~/.workbuddy-ai/models.json, on Windows %USERPROFILE%\\.workbuddy-ai\\models.json. The China edition macOS example is ~/.workbuddy/models.json. The model settings page shows the path your build uses.",
       "FAQ_2_Q": "Why does WorkBuddy return 404 when my key is valid?",
-      "FAQ_2_A": "A 404 is a path problem before it is a key problem. With Custom protocol off enter {apiUrl}/v1. With it on enter {apiUrl}/v1/chat/completions. If the path is right, check the model ID.",
+      "FAQ_2_A": "A 404 is a path problem before it is a key problem. With Custom Protocol off enter {apiUrl}/v1. With it on enter {apiUrl}/v1/chat/completions. If the path is right, check the model ID.",
       "FAQ_3_Q": "Why does chat work in WorkBuddy while tool calls fail?",
       "FAQ_3_A": "Chat needs only a text reply. A tool task needs a model that supports tool calling, the Tool calling box ticked on that model entry, and the tool result sent back to the model. Test one full round trip in an empty workspace."
     },
@@ -3086,12 +3086,12 @@
     "GITHUB_COPILOT": {
       "META": {
         "TITLE": "GitHub Copilot in VS Code Setup Guide | {appName}",
-        "DESCRIPTION": "Add {appName} to GitHub Copilot Chat in VS Code as a Custom Endpoint with your own API key. Use any model in chat and agent mode, no Copilot plan required.",
+        "DESCRIPTION": "Add {appName} to VS Code Chat (Copilot harness) as a Custom Endpoint with your own API key for plain OpenAI-compatible Chat Completions requests.",
         "KEYWORDS": "GitHub Copilot, VS Code Copilot custom model, Copilot bring your own key, Copilot Custom Endpoint, VS Code BYOK, {appName} Copilot"
       },
       "BADGE": "GitHub Copilot",
       "TITLE": "GitHub Copilot Setup Guide",
-      "SUBTITLE": "Use {appName} models in VS Code Copilot Chat and agent mode through a Custom Endpoint.",
+      "SUBTITLE": "Configure {appName} in VS Code Chat (Copilot harness) through a Custom Endpoint for plain chat.",
       "OVERVIEW_DESC": "VS Code lets Copilot Chat use models from your own key. The Custom Endpoint provider accepts any OpenAI-compatible Chat Completions URL and works without a Copilot plan.",
       "STEP_1_TITLE": "Open Manage Language Models",
       "STEP_1_DESC": "Run Chat: Manage Language Models from the Command Palette, or open the model picker in Chat and click the gear icon.",
