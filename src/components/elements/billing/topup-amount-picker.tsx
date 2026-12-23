@@ -120,6 +120,10 @@ export function TopUpAmountPicker({
     )
       return;
     reportCustomAmount();
+    if (guestStripe) {
+      setSelected(amount);
+      return;
+    }
     onPay(() => {
       if (partner && method === "wechat") billing.payLantu(amount, needInvoice);
       else if (partner && method === "alipay")
@@ -301,7 +305,7 @@ export function TopUpAmountPicker({
             )}
           </label>
         )}
-        {guestStripe ? (
+        {guestStripe && (selected !== null || useCustom) ? (
           <GuestPayment
             amount={valid ? amount : 0}
             focus={!useCustom && !restored}
