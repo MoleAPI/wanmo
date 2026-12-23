@@ -2327,6 +2327,42 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "pi-roam":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Pi Roam alpha build `202612211633` (SHA `dadd95045c6902b9c05c4f19a0e35bd7c788c553`), not Pi CLI. Platforms: native macOS desktop app, headless Linux/Windows servers, and mobile browser or PWA (no native iOS/Android app yet); Radius is optional. Evidence is limited to pinned official docs and source code using synthetic examples—no live paid calls, secrets, or installs were run.",
+        install: {
+          label: "Pi Roam downloads",
+          url: "https://pi.dev/download",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "pi-roam-1",
+              960,
+              360,
+              "Illustration of the Pi Roam Compatible endpoint creation form showing Address stopping at /v1, API set to openai-completions, a masked API key field, and the Continue, Signed in, and Make flow.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "pi-roam-2",
+              960,
+              360,
+              "Illustration of the Pi Roam Add model form showing required Id set to gpt-4o-mini (paid example), API set to The endpoint's to inherit the route and keep the key, and optional Context / Max output noting Pi Roam client defaults of 128000 / 16384.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     default:
       return standard;
   }
