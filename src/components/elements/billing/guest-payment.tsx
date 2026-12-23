@@ -1,5 +1,6 @@
 "use client";
 
+import type { useBillingActions } from "@/hooks/ui/use-billing-actions";
 import { AuthTurnstile } from "@/components/pages/auth/auth-turnstile";
 import {
   TermsNotice,
@@ -106,7 +107,36 @@ async function stripeClient(key: string) {
   return client;
 }
 
-export function EmbeddedCard({
+export function StripeCheckoutDialog({
+  billing,
+}: {
+  billing: ReturnType<typeof useBillingActions>;
+}) {
+  const { stripeCheckout: order, closeStripeCheckout } = billing;
+  if (!order) return null;
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) closeStripeCheckout();
+      }}
+    >
+      <DialogContent className="max-h-[95dvh] overflow-y-auto overscroll-contain max-sm:max-w-full max-sm:px-4 sm:max-w-lg">
+        <DialogTitle className="pe-9">{order.title} · Stripe</DialogTitle>
+        <EmbeddedCard
+          publishableKey={order.key}
+          secret={order.secret}
+          cancel={() => {
+            closeStripeCheckout();
+            order.hosted();
+          }}
+        />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function EmbeddedCard({
   publishableKey,
   secret,
   cancel,

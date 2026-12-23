@@ -79,9 +79,13 @@ async function postGuest<T>(
   }
 }
 
-function sandboxKey() {
+function publishableKey() {
   const key = process.env.STRIPE_PUBLISHABLE_KEY;
-  return key && /^pk_test_[a-zA-Z0-9]+$/.test(key) ? key : "";
+  const pattern =
+    env.siteOrigin === "https://wanmo.ai"
+      ? /^pk_live_[a-zA-Z0-9]+$/
+      : /^pk_test_[a-zA-Z0-9]+$/;
+  return key && pattern.test(key) ? key : "";
 }
 
 export const guestTopUpRoute = new Elysia({ prefix: "/guest" })
@@ -91,12 +95,12 @@ export const guestTopUpRoute = new Elysia({ prefix: "/guest" })
     if (request.headers.get("origin") !== env.siteOrigin)
       return status(403, { success: false });
   })
-  .post("/config", () => ({ key: sandboxKey() }))
+  .post("/config", () => ({ key: publishableKey() }))
   .post(
     "/stripe",
     async ({ body, request, upstream, cookie, status }) => {
       const { locale, turnstile, ...fields } = body;
-      if ((fields.embedded && !sandboxKey()) || !hasLocale(LOCALES, locale))
+      if ((fields.embedded && !publishableKey()) || !hasLocale(LOCALES, locale))
         return status(400, { success: false });
       const ref = crypto.randomUUID();
       const pricing = env.siteOrigin + localeUrl(locale, "/pricing");

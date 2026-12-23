@@ -2326,6 +2326,7 @@ export interface ResponseString {
  * StripePayRequest schema
  */
 export interface StripePayRequest {
+  embedded?: boolean;
   amount: number;
   cancel_url?: string;
   payment_method: string;
