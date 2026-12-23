@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Kabul Edilebilir Kullanım Politikası",
-    "LAST_UPDATED": "Son Güncelleme: 30 Haziran 2026",
+    "LAST_UPDATED": "Son Güncelleme: 23 Aralık 2026",
     "META": {
       "TITLE": "Kabul Edilebilir Kullanım Politikası - {appName}",
       "DESCRIPTION": "{appName} Kabul Edilebilir Kullanım Politikası: cinsel içerik, NSFW, deepfake ve zararlı içerik üretimi yasağı dahil yasaklı içerik ve davranışlar.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName}, istemlerinizi her biri kendi içerik politikalarını uygulayan ve istekleri reddedebilen veya filtreleyebilen üçüncü taraf AI sağlayıcılarına iletir. Kullanımınızın hem bu Politikaya hem de temel sağlayıcıların politikalarına uygun olmasını sağlamaktan siz sorumlusunuz. Görsel veya video üretiminden önce istemleri inceleyebilir ve bu Politikayı ihlal eden istekleri engelleyebiliriz.",
     "ENFORCEMENT_TITLE": "Uygulama",
     "ENFORCEMENT_CONTENT": "Kullanımı inceleyebilir ve bu Politikanın ihlallerine karşı, istekleri engellemek, hesapları askıya almak veya sonlandırmak ve yasa dışı faaliyetleri ilgili makamlara bildirmek dahil olmak üzere işlem yapabiliriz. İhlaller, yasaların gerektirdiği durumlarda veya zararı önlemek için önceden bildirimde bulunmaksızın uygulanabilir.",
+    "REPORT_TITLE": "İhlal bildirimi",
+    "REPORT_EMAIL": "Yapay zekâyla üretilen bir görselin, videonun veya metnin kuralları ihlal ettiğini düşünüyorsanız {supportEmail} adresine “İçerik bildirimi” konulu bir e-posta gönderin.",
+    "REPORT_DETAILS": "Sorunu ve ne zaman fark ettiğinizi açıklayın. Varsa bağlantıyı veya istek kimliğini ekleyin. Hassas orijinal dosyalar, özel bilgiler veya API anahtarları göndermeyin.",
+    "REPORT_RESPONSE": "Bildirimi aldıktan sonra 2 iş günü içinde ön incelemeyi tamamlayıp e-postayla yanıt veririz. Karmaşık durumlarda ilerlemeyi ve tahmini bitiş zamanını bildirir, inceleme tamamlanınca sonucu e-postayla iletiriz.",
     "CHANGES_TITLE": "Bu Politikadaki Değişiklikler",
     "CHANGES_CONTENT": "Bu Kabul Edilebilir Kullanım Politikasını zaman zaman güncelleyebiliriz. Değişiklikler yürürlüğe girdikten sonra Hizmetleri kullanmaya devam etmeniz, revize edilen Politikayı kabul ettiğiniz anlamına gelir.",
     "CONTACT_TITLE": "İletişim",

@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Kebijakan Penggunaan yang Dapat Diterima",
-    "LAST_UPDATED": "Terakhir Diperbarui: 30 Juni 2026",
+    "LAST_UPDATED": "Terakhir Diperbarui: 23 Desember 2026",
     "META": {
       "TITLE": "Kebijakan Penggunaan yang Dapat Diterima - {appName}",
       "DESCRIPTION": "Kebijakan Penggunaan yang Dapat Diterima {appName}: konten dan perilaku terlarang, termasuk konten seksual eksplisit, NSFW, deepfake, dan berbahaya.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName} meneruskan prompt Anda ke penyedia AI pihak ketiga, yang masing-masing menerapkan kebijakan kontennya sendiri dan dapat menolak atau memfilter permintaan. Anda bertanggung jawab untuk memastikan penggunaan Anda mematuhi baik Kebijakan ini maupun kebijakan penyedia yang mendasarinya. Kami dapat memeriksa prompt sebelum pembuatan gambar atau video dan memblokir permintaan yang melanggar Kebijakan ini.",
     "ENFORCEMENT_TITLE": "Penegakan",
     "ENFORCEMENT_CONTENT": "Kami dapat meninjau penggunaan dan mengambil tindakan atas pelanggaran Kebijakan ini, termasuk memblokir permintaan, menangguhkan atau menghentikan akun, dan melaporkan aktivitas ilegal kepada pihak berwenang yang sesuai. Pelanggaran dapat ditegakkan tanpa pemberitahuan sebelumnya jika diwajibkan oleh hukum atau untuk mencegah kerugian.",
+    "REPORT_TITLE": "Cara melaporkan pelanggaran",
+    "REPORT_EMAIL": "Jika gambar, video, atau teks buatan AI diduga melanggar aturan, kirim email ke {supportEmail} dengan subjek “Laporan konten”.",
+    "REPORT_DETAILS": "Jelaskan masalah dan waktu Anda menemukannya. Sertakan tautan atau ID permintaan jika ada. Jangan kirim berkas asli yang sensitif, data pribadi, atau kunci API.",
+    "REPORT_RESPONSE": "Kami akan melakukan pemeriksaan awal dan membalas lewat email dalam 2 hari kerja sejak laporan diterima. Untuk kasus rumit, kami akan memberi tahu perkembangan dan perkiraan waktu penyelesaian, lalu mengirim hasilnya lewat email saat kasus ditutup.",
     "CHANGES_TITLE": "Perubahan pada Kebijakan Ini",
     "CHANGES_CONTENT": "Kami dapat memperbarui Kebijakan Penggunaan yang Dapat Diterima ini dari waktu ke waktu. Penggunaan Layanan yang berkelanjutan setelah perubahan berlaku merupakan penerimaan atas Kebijakan yang direvisi.",
     "CONTACT_TITLE": "Kontak",

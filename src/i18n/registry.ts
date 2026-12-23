@@ -227,7 +227,7 @@ export const LEGAL_REGISTRY = [
   { slug: "legal/privacy", date: "2026-03-07", updated: "2026-10-20" },
   { slug: "legal/terms", date: "2026-03-07", updated: TERMS_VERSION },
   { slug: "legal/refund", date: "2026-06-17" },
-  { slug: "legal/aup", date: "2026-06-30" },
+  { slug: "legal/aup", date: "2026-06-30", updated: "2026-12-23" },
   { slug: "legal/impressum", date: "2026-10-14" },
 ] as const satisfies readonly {
   slug: `legal/${string}`;

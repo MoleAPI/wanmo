@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Politique d'utilisation acceptable",
-    "LAST_UPDATED": "Dernière mise à jour : 30 juin 2026",
+    "LAST_UPDATED": "Dernière mise à jour : 23 décembre 2026",
     "META": {
       "TITLE": "Politique d'utilisation acceptable - {appName}",
       "DESCRIPTION": "Politique d'utilisation acceptable de {appName} : contenus et comportements interdits, dont les contenus sexuels explicites, NSFW, deepfake et nuisibles.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName} transmet vos invites à des fournisseurs d'IA tiers, dont chacun applique ses propres politiques de contenu et peut refuser ou filtrer les requêtes. Il vous incombe de veiller à ce que votre utilisation respecte à la fois la présente Politique et les politiques des fournisseurs sous-jacents. Nous pouvons examiner les invites avant la génération d'images ou de vidéos et bloquer les requêtes qui enfreignent la présente Politique.",
     "ENFORCEMENT_TITLE": "Application",
     "ENFORCEMENT_CONTENT": "Nous pouvons examiner l'utilisation et agir en cas de violation de la présente Politique, notamment en bloquant des requêtes, en suspendant ou en résiliant des comptes, et en signalant les activités illégales aux autorités compétentes. Les violations peuvent être sanctionnées sans préavis lorsque la loi l'exige ou pour prévenir un préjudice.",
+    "REPORT_TITLE": "Signaler un abus",
+    "REPORT_EMAIL": "Pour signaler une image, une vidéo ou un texte généré par IA qui semble enfreindre les règles, écrivez à {supportEmail} avec pour objet « Signalement de contenu ».",
+    "REPORT_DETAILS": "Décrivez le problème et précisez quand vous l’avez constaté. Si possible, indiquez un lien ou l’identifiant de la requête. N’envoyez ni originaux sensibles, ni données privées, ni clés API.",
+    "REPORT_RESPONSE": "Nous effectuerons un premier examen et répondrons par courriel dans les 2 jours ouvrés suivant la réception. Pour les cas complexes, nous préciserons l’avancement et le délai prévu, puis enverrons le résultat par courriel à la clôture du dossier.",
     "CHANGES_TITLE": "Modifications de la présente Politique",
     "CHANGES_CONTENT": "Nous pouvons mettre à jour cette Politique d'utilisation acceptable de temps à autre. La poursuite de l'utilisation des Services après l'entrée en vigueur des modifications vaut acceptation de la Politique révisée.",
     "CONTACT_TITLE": "Contact",

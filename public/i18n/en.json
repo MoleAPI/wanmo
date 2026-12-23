@@ -4227,7 +4227,7 @@
   },
   "AUP": {
     "TITLE": "Acceptable Use Policy",
-    "LAST_UPDATED": "Last Updated: June 30, 2026",
+    "LAST_UPDATED": "Last Updated: December 23, 2026",
     "META": {
       "TITLE": "Acceptable Use Policy - {appName}",
       "DESCRIPTION": "Acceptable Use Policy for {appName}. Prohibited content and conduct, including a ban on sexually explicit, NSFW, deepfake, and harmful content generation.",
@@ -4244,6 +4244,10 @@
     "UPSTREAM_MODERATION_CONTENT": "{appName} forwards your prompts to third-party AI providers, each of which enforces its own content policies and may refuse or filter requests. You are responsible for ensuring your use complies with both this Policy and the policies of the underlying providers. We may screen prompts before image or video generation and block requests that violate this Policy.",
     "ENFORCEMENT_TITLE": "Enforcement",
     "ENFORCEMENT_CONTENT": "We may review usage and act on violations of this Policy, including blocking requests, suspending or terminating accounts, and reporting illegal activity to the appropriate authorities. Violations may be enforced without prior notice where required by law or to prevent harm.",
+    "REPORT_TITLE": "How to report violations",
+    "REPORT_EMAIL": "To report a potentially abusive AI-generated image, video or text, email {supportEmail} with the suggested subject “Content report”.",
+    "REPORT_DETAILS": "Describe the issue and when you saw it. Include a content link or request ID if available. Do not send sensitive originals, private data or API keys.",
+    "REPORT_RESPONSE": "We will review your report and reply by email within 2 business days of receipt. For complex cases, we will share our progress and estimated completion time, then email you the outcome when the case closes.",
     "CHANGES_TITLE": "Changes to This Policy",
     "CHANGES_CONTENT": "We may update this Acceptable Use Policy from time to time. Continued use of the Services after changes take effect constitutes acceptance of the revised Policy.",
     "CONTACT_TITLE": "Contact",
