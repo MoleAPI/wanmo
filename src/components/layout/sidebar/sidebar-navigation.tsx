@@ -166,7 +166,7 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
     );
   }
 
-  const navItems = sidebarNavigation().filter((item) => !item.hidden);
+  const navItems = sidebarNavigation((user?.topup_bonus_percent ?? 0) > 0);
   return (
     <nav className="max-md:[&_[data-sidebar=menu]]:gap-0">
       <NavGroup label={t("BILLING.ACCOUNT")} items={navItems} />

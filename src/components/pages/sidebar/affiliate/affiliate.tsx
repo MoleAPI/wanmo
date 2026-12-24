@@ -1,6 +1,5 @@
 "use client";
 
-import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { BadgeGenerator } from "@/components/elements/badge/badge-generator";
 import { useStatusQuery } from "@/hooks/ops/status-hook";
 import { Link } from "@/i18n/navigation";
@@ -106,11 +105,6 @@ export function Affiliate() {
   const pendingQuota = user?.aff_quota ?? 0;
   return (
     <PageContent>
-      <SidebarPageHeader
-        className="mb-5"
-        eyebrow={t("CONSOLE.REFER")}
-        title={t("AFFILIATE.TITLE")}
-      />
       <Invitation />
       <div className="my-5">
         <span className="text-muted-foreground mb-3 block font-mono text-[10px] font-medium tracking-widest uppercase">

@@ -1,11 +1,9 @@
 "use client";
 
-import {
-  SectionTitle,
-  SidebarPageHeader,
-} from "@/components/elements/content/sidebar-page-header";
+import { SectionTitle } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { useTranslations } from "next-intl";
+import { BackupCard } from "./backup-card";
 import { AccountCard } from "./account-card";
 import { AccountHeader } from "./account-header";
 import { ApiAccessTabs } from "./api-access-tabs";
@@ -21,12 +19,6 @@ export function SettingsPage() {
 
   return (
     <PageContent>
-      <SidebarPageHeader
-        className="mb-6"
-        eyebrow={t("SIDEBAR.SETTINGS")}
-        title={t("SETTINGS.TITLE")}
-      />
-
       <div className="mb-6 space-y-6">
         <div>
           <SectionTitle icon="settings" label={t("SETTINGS.ACCOUNT_INFO")} />
@@ -36,6 +28,7 @@ export function SettingsPage() {
         <AccountCard />
         <SecurityCard />
         <NotificationCard />
+        <BackupCard />
         <details className="space-y-5 border p-4">
           <summary className="cursor-pointer font-medium">
             {t("CONSOLE.DEV")}

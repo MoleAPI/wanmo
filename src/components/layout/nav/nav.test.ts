@@ -407,6 +407,9 @@ test("console and tools have separate navigation groups", () => {
     "/consents",
     "/settings",
   ]);
+  expect(sidebarNavigation(true).map((item) => item.href)).toContain(
+    "/gift-cards",
+  );
   expect(toolsNavigation.map((i) => i.href)).toEqual([
     "/chat",
     "/ai-image",

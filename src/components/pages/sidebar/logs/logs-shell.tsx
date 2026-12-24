@@ -1,6 +1,5 @@
 "use client";
 
-import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTranslations } from "next-intl";
@@ -28,12 +27,6 @@ export function LogsShell() {
 
   return (
     <PageContent>
-      <SidebarPageHeader
-        className="mb-6"
-        eyebrow={t("SIDEBAR.DASHBOARD")}
-        title={t("SIDEBAR.LOGS")}
-      />
-
       <Tabs value={activeTab} onValueChange={setTab} className="gap-4">
         <TabsList variant="line">
           {TABS.map((tab) => (

@@ -1,6 +1,5 @@
 "use client";
 
-import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -61,7 +60,6 @@ function balanceText(quota: number) {
 
 export function Dashboard() {
   const t = useTranslations();
-  const locale = useLocale();
   const user = useAuthQuery().data;
   const hasPlan = useHasActiveSubscription();
   const [setupFor, setSetupFor] = useState<number>();
@@ -86,20 +84,6 @@ export function Dashboard() {
   return (
     <PageContent>
       <div className="mx-auto w-full max-w-6xl min-w-0 space-y-5">
-        <div className="flex items-end justify-between gap-3">
-          <SidebarPageHeader
-            eyebrow={t(
-              active ? "DASHBOARD.PANEL.USAGE_GLANCE" : "STARTER.FIRST",
-            )}
-            title={t("SIDEBAR.DASHBOARD")}
-          />
-          <time
-            className="text-muted-foreground hidden text-sm sm:block"
-            suppressHydrationWarning
-          >
-            {new Intl.DateTimeFormat(locale).format(new Date())}
-          </time>
-        </div>
         <section className="bg-card border">
           <Balance
             quota={user.quota}

@@ -88,7 +88,7 @@ export function UsageGlance() {
     1440,
   );
   const isLoading = !user;
-  const healthy = burnRate.available ? burnRate.daysRemaining > 30 : true;
+  const healthy = burnRate.available && burnRate.daysRemaining >= 7;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
@@ -128,16 +128,18 @@ export function UsageGlance() {
           <span className="text-muted-foreground font-mono text-[10px] tracking-widest uppercase">
             {t("DASHBOARD.PANEL.CREDIT_REMAINING")}
           </span>
-          <span className="flex items-center gap-1.5">
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${healthy ? "bg-green-500" : "bg-amber-500"}`}
-            />
-            <span className="text-muted-foreground font-mono text-[10px]">
-              {healthy
-                ? t("DASHBOARD.PANEL.HEALTHY")
-                : t("DASHBOARD.PANEL.LOW")}
+          {burnRate.available && (
+            <span className="flex items-center gap-1.5">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${healthy ? "bg-green-500" : "bg-amber-500"}`}
+              />
+              <span className="text-muted-foreground font-mono text-[10px]">
+                {healthy
+                  ? t("DASHBOARD.PANEL.HEALTHY")
+                  : t("DASHBOARD.PANEL.LOW")}
+              </span>
             </span>
-          </span>
+          )}
         </div>
 
         {isLoading ? (

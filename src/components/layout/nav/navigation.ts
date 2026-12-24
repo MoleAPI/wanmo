@@ -178,7 +178,7 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
 export const barNavigation = (authenticated?: boolean): NavigationItem[] =>
   navigation(authenticated).filter((item) => !item.hidden);
 
-export const sidebarNavigation = (): NavigationItem[] => [
+export const sidebarNavigation = (partner = false): NavigationItem[] => [
   {
     name: "SIDEBAR.DASHBOARD",
     href: "/dashboard",
@@ -188,6 +188,15 @@ export const sidebarNavigation = (): NavigationItem[] => [
   { name: "SIDEBAR.LOGS", href: "/logs", iconName: "scroll-text" },
   { name: "SIDEBAR.BILLING", href: "/billing", iconName: "wallet" },
   { name: "SIDEBAR.AFFILIATE", href: "/affiliate", iconName: "gift" },
+  ...(partner
+    ? [
+        {
+          name: "SIDEBAR.GIFT_CARDS",
+          href: "/gift-cards",
+          iconName: "ticket",
+        } satisfies NavigationItem,
+      ]
+    : []),
   { name: "CONSENT.PAGE_TITLE", href: "/consents", iconName: "shield-check" },
   { name: "SIDEBAR.SETTINGS", href: "/settings", iconName: "settings" },
 ];
