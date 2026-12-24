@@ -431,6 +431,9 @@
       "TIER": "Stufe",
       "TIER_LONG_CONTEXT": "Langer Kontext extra",
       "TIER_TIME": "Preis je nach Uhrzeit",
+      "TIER_PEAK": "Spitzenzeit",
+      "TIER_OFF_PEAK": "Nebenzeit",
+      "TIER_N": "Stufe {n}",
       "CACHE_WRITE": "Cache-Schreiben",
       "CACHE_READ": "Cache-Lesen"
     },

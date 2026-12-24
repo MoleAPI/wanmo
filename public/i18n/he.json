@@ -431,6 +431,9 @@
       "TIER": "מדרגה",
       "TIER_LONG_CONTEXT": "הקשר ארוך בתמחור נפרד",
       "TIER_TIME": "משתנה לפי שעה",
+      "TIER_PEAK": "שעות עומס",
+      "TIER_OFF_PEAK": "שעות שפל",
+      "TIER_N": "מדרגה {n}",
       "CACHE_WRITE": "כתיבה למטמון",
       "CACHE_READ": "קריאה ממטמון"
     },

@@ -431,6 +431,9 @@
       "TIER": "Kademe",
       "TIER_LONG_CONTEXT": "Uzun bağlam ayrı ücretlendirilir",
       "TIER_TIME": "Saate göre değişir",
+      "TIER_PEAK": "Yoğun saatler",
+      "TIER_OFF_PEAK": "Sakin saatler",
+      "TIER_N": "Kademe {n}",
       "CACHE_WRITE": "Önbellek yazma",
       "CACHE_READ": "Önbellek okuma"
     },

@@ -431,6 +431,9 @@
       "TIER": "Bậc",
       "TIER_LONG_CONTEXT": "Ngữ cảnh dài tính riêng",
       "TIER_TIME": "Thay đổi theo khung giờ",
+      "TIER_PEAK": "Giờ cao điểm",
+      "TIER_OFF_PEAK": "Giờ thấp điểm",
+      "TIER_N": "Bậc {n}",
       "CACHE_WRITE": "Ghi cache",
       "CACHE_READ": "Đọc cache"
     },

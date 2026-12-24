@@ -410,16 +410,10 @@ const TIER_COLUMNS = [
   TranslationKey,
 ])[];
 
-// The context range says it all; a time-based tier has only its label.
-function tierName(tier: PublicPriceTier, locale: string): string {
-  const range = [
-    tier.min_len && `> ${formatTokenCount(tier.min_len, locale)}`,
-    tier.max_len && `≤ ${formatTokenCount(tier.max_len, locale)}`,
-  ].filter(Boolean);
-  if (range.length === 0 || tier.time_based)
-    range.push(tier.label.replaceAll("_", " "));
-  return range.join(" · ");
-}
+const TIER_LABELS: Record<string, TranslationKey> = {
+  peak: "MODELS.PRICE.TIER_PEAK",
+  off_peak: "MODELS.PRICE.TIER_OFF_PEAK",
+};
 
 function GroupGrid(props: {
   entries: GroupEntry[];
@@ -434,13 +428,26 @@ function GroupGrid(props: {
 }) {
   const t = useTranslations();
   const locale = useLocale();
+  // The context range says it all; a time-based tier also needs its label.
+  // Labels can repeat or be empty, so they never identify a tier.
+  const tierName = (tier: PublicPriceTier, index: number) => {
+    const parts = [
+      tier.min_len && `> ${formatTokenCount(tier.min_len, locale)}`,
+      tier.max_len && `≤ ${formatTokenCount(tier.max_len, locale)}`,
+    ].filter(Boolean);
+    if (tier.label && (parts.length === 0 || tier.time_based)) {
+      const known = TIER_LABELS[tier.label];
+      parts.push(known ? t(known) : tier.label);
+    }
+    return parts.join(" · ") || t("MODELS.PRICE.TIER_N", { n: index + 1 });
+  };
   // Only the columns some tier prices, in USD per 1M tokens.
   const tierRows = (tiers: PublicPriceTier[], ratio: number) => {
     const columns = TIER_COLUMNS.filter(([key]) =>
       tiers.some((tier) => tier.rates[key] !== undefined),
     );
-    return tiers.map((tier) => ({
-      [t("MODELS.PRICE.TIER")]: tierName(tier, locale),
+    return tiers.map((tier, i) => ({
+      [t("MODELS.PRICE.TIER")]: tierName(tier, i),
       ...Object.fromEntries(
         columns.map(([key, label]) => {
           const rate = tier.rates[key];

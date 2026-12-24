@@ -431,6 +431,9 @@
       "TIER": "구간",
       "TIER_LONG_CONTEXT": "긴 컨텍스트 별도 요금",
       "TIER_TIME": "시간대별 요금",
+      "TIER_PEAK": "피크",
+      "TIER_OFF_PEAK": "오프피크",
+      "TIER_N": "구간 {n}",
       "CACHE_WRITE": "캐시 쓰기",
       "CACHE_READ": "캐시 읽기"
     },

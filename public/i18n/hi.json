@@ -431,6 +431,9 @@
       "TIER": "स्तर",
       "TIER_LONG_CONTEXT": "लंबे कॉन्टेक्स्ट की कीमत अलग",
       "TIER_TIME": "समय के अनुसार बदलती है",
+      "TIER_PEAK": "पीक समय",
+      "TIER_OFF_PEAK": "ऑफ-पीक समय",
+      "TIER_N": "स्तर {n}",
       "CACHE_WRITE": "कैश राइट",
       "CACHE_READ": "कैश रीड"
     },

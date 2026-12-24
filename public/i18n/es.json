@@ -431,6 +431,9 @@
       "TIER": "Tramo",
       "TIER_LONG_CONTEXT": "Contexto largo aparte",
       "TIER_TIME": "Varía según la hora",
+      "TIER_PEAK": "Hora punta",
+      "TIER_OFF_PEAK": "Hora valle",
+      "TIER_N": "Tramo {n}",
       "CACHE_WRITE": "Escritura en caché",
       "CACHE_READ": "Lectura de caché"
     },

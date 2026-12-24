@@ -431,6 +431,9 @@
       "TIER": "Tier",
       "TIER_LONG_CONTEXT": "Long context priced separately",
       "TIER_TIME": "Varies by time of day",
+      "TIER_PEAK": "Peak",
+      "TIER_OFF_PEAK": "Off-peak",
+      "TIER_N": "Tier {n}",
       "CACHE_WRITE": "Cache write",
       "CACHE_READ": "Cache read"
     },

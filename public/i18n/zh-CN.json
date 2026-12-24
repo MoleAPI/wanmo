@@ -431,6 +431,9 @@
       "TIER": "档位",
       "TIER_LONG_CONTEXT": "长上下文另计",
       "TIER_TIME": "分时段计价",
+      "TIER_PEAK": "高峰",
+      "TIER_OFF_PEAK": "低谷",
+      "TIER_N": "第 {n} 档",
       "CACHE_WRITE": "缓存写入",
       "CACHE_READ": "缓存读取"
     },

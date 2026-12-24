@@ -431,6 +431,9 @@
       "TIER": "段階",
       "TIER_LONG_CONTEXT": "長いコンテキストは別料金",
       "TIER_TIME": "時間帯で変動",
+      "TIER_PEAK": "ピーク",
+      "TIER_OFF_PEAK": "オフピーク",
+      "TIER_N": "段階 {n}",
       "CACHE_WRITE": "キャッシュ書込",
       "CACHE_READ": "キャッシュ読取"
     },

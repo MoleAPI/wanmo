@@ -431,6 +431,9 @@
       "TIER": "Jenjang",
       "TIER_LONG_CONTEXT": "Konteks panjang dihitung terpisah",
       "TIER_TIME": "Berbeda menurut jam",
+      "TIER_PEAK": "Jam sibuk",
+      "TIER_OFF_PEAK": "Jam sepi",
+      "TIER_N": "Jenjang {n}",
       "CACHE_WRITE": "Tulis cache",
       "CACHE_READ": "Baca cache"
     },

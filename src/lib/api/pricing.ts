@@ -234,14 +234,13 @@ function parsePublicTiers(raw: unknown): PublicPriceTier[] {
   const tiers: PublicPriceTier[] = [];
   for (const item of raw) {
     const tier = (item ?? {}) as Record<string, unknown>;
-    const label = asNonEmptyString(tier.label);
     const rates = parseRates(tier.rates);
     // A table missing one of its tiers would misquote the model.
-    if (!label || !rates) return [];
+    if (!rates) return [];
     const min = asNonNegativeNumber(tier.min_len);
     const max = asNonNegativeNumber(tier.max_len);
     tiers.push({
-      label,
+      label: asNonEmptyString(tier.label) ?? "",
       ...(min !== undefined && { min_len: min }),
       ...(max !== undefined && { max_len: max }),
       time_based: tier.time_based === true,

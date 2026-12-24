@@ -431,6 +431,9 @@
       "TIER": "Scaglione",
       "TIER_LONG_CONTEXT": "Contesto lungo a parte",
       "TIER_TIME": "Varia in base all'orario",
+      "TIER_PEAK": "Ore di punta",
+      "TIER_OFF_PEAK": "Ore non di punta",
+      "TIER_N": "Scaglione {n}",
       "CACHE_WRITE": "Scrittura cache",
       "CACHE_READ": "Lettura cache"
     },

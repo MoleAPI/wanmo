@@ -102,6 +102,54 @@ describe("tiered billing prices", () => {
     expect(normalizeModelPublicPricing(broken).public_tiers).toBeUndefined();
   });
 
+  it("keeps tiers whose label is empty or repeated", () => {
+    const tiers = TIERS.map((tier) => ({ ...tier, label: "" }));
+    expect(
+      normalizeModelPublicPricing(row({ public_tiers: tiers })).public_tiers,
+    ).toEqual(tiers);
+  });
+
+  it("takes a discount only from the public price comparison", () => {
+    const tier = (label: string, standard: boolean, input: number) => ({
+      label,
+      time_based: true,
+      standard,
+      rates: { input, output: input * 3 },
+    });
+    const peak = {
+      ...OFFER,
+      ratio: 0.92,
+      rates: { input: 1.2144, output: 3.6432 },
+    };
+    const comparison = {
+      kind: "provider_official",
+      rates: { input: 1.32, output: 3.96 },
+      source_url: "https://example.com/pricing",
+      source_checked_at: "2026-12-24T00:00:00Z",
+    };
+    const resolve = (standard: boolean, public_price?: object) =>
+      resolveModelPricing(
+        normalizeModelPublicPricing(
+          row({
+            public_price,
+            public_tiers: [
+              tier("peak", standard, 1.32),
+              tier("off_peak", false, 0.66),
+            ],
+          }),
+        ),
+      );
+    expect(resolve(true, { ...peak, comparison })).toMatchObject({
+      input: 1.2144,
+      comparisonInput: 1.32,
+      discountPct: 8,
+    });
+    for (const quoted of [resolve(true, peak), resolve(false)]) {
+      expect(quoted.discountPct).toBe(0);
+      expect(quoted.comparisonInput).toBeNull();
+    }
+  });
+
   it("reads tiered models from the billing mode", () => {
     const data = [
       { model_name: "a", billing_mode: "tiered_expr" },

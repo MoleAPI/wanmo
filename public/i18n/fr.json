@@ -431,6 +431,9 @@
       "TIER": "Palier",
       "TIER_LONG_CONTEXT": "Contexte long facturé à part",
       "TIER_TIME": "Varie selon l'heure",
+      "TIER_PEAK": "Heures pleines",
+      "TIER_OFF_PEAK": "Heures creuses",
+      "TIER_N": "Palier {n}",
       "CACHE_WRITE": "Écriture cache",
       "CACHE_READ": "Lecture du cache"
     },

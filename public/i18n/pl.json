@@ -431,6 +431,9 @@
       "TIER": "Próg",
       "TIER_LONG_CONTEXT": "Długi kontekst osobno",
       "TIER_TIME": "Zależnie od pory dnia",
+      "TIER_PEAK": "Szczyt",
+      "TIER_OFF_PEAK": "Poza szczytem",
+      "TIER_N": "Próg {n}",
       "CACHE_WRITE": "Zapis cache",
       "CACHE_READ": "Odczyt cache"
     },
