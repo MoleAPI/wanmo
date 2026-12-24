@@ -63,11 +63,6 @@ export function SidebarLayout(props: SidebarLayoutProps) {
 
   return (
     <SidebarProvider
-      style={
-        !props.navConfig || props.navConfig === "default"
-          ? ({ "--sidebar-width": "19rem" } as React.CSSProperties)
-          : undefined
-      }
       open={open}
       onOpenChange={setOpen}
       className={props.navConfig === "docs" ? "docs-theme" : undefined}

@@ -397,7 +397,7 @@ test("workspace, docs and mobile branding share a 56px header", () => {
   }
 });
 
-test("console and tools have separate navigation columns", () => {
+test("console and tools have separate navigation groups", () => {
   expect(sidebarNavigation().map((i) => i.href)).toEqual([
     "/dashboard",
     "/token",
