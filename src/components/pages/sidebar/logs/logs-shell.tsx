@@ -30,8 +30,8 @@ export function LogsShell() {
     <PageContent>
       <SidebarPageHeader
         className="mb-6"
-        eyebrow={t("LOGS.TITLE")}
-        title={t("CONSOLE.USAGE")}
+        eyebrow={t("SIDEBAR.DASHBOARD")}
+        title={t("SIDEBAR.LOGS")}
       />
 
       <Tabs value={activeTab} onValueChange={setTab} className="gap-4">

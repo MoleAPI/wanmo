@@ -14,12 +14,14 @@ import {
   isActiveLink,
   navigation,
   sidebarNavigation,
+  toolsNavigation,
 } from "@/components/layout/nav/navigation";
 import { WorkspaceSidebarHeader } from "@/components/pages/sidebar/chat/sidebar/workspace-header";
 import {
   useSidebar,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarSeparator,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
@@ -165,7 +167,13 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   }
 
   const navItems = sidebarNavigation().filter((item) => !item.hidden);
-  return <NavGroup label={t("SIDEBAR.MENU")} items={navItems} />;
+  return (
+    <nav className="max-md:[&_[data-sidebar=menu]]:gap-0">
+      <NavGroup label={t("BILLING.ACCOUNT")} items={navItems} />
+      <SidebarSeparator />
+      <NavGroup label={t("CHAT.TOOLS.MENU")} items={toolsNavigation} />
+    </nav>
+  );
 }
 
 function GenerateSidebarNav(props: { authenticated: boolean }) {

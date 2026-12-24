@@ -72,7 +72,13 @@ export function AppSidebar(props: AppSidebarProps) {
           {chatContent}
         </>
       ) : (
-        <SidebarContent>
+        <SidebarContent
+          className={
+            navConfig === "default"
+              ? "group-data-[collapsible=icon]:overflow-y-auto"
+              : undefined
+          }
+        >
           <SidebarNavigation navConfig={navConfig} />
         </SidebarContent>
       )}

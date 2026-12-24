@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "+{count} أخرى"
   },
   "LOGS": {
+    "EXPORT_FAILED": "تعذّر التصدير. حاول مجددًا أو اختر فترة أقصر.",
+    "EXPORT_CSV": "تصدير CSV",
     "TABLE": {
       "TIME": "الوقت",
       "CHANNEL": "القناة",

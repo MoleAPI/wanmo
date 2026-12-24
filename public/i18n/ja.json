@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "他{count}件"
   },
   "LOGS": {
+    "EXPORT_FAILED": "出力に失敗しました。期間を短くするか、再試行してください。",
+    "EXPORT_CSV": "CSV を出力",
     "TABLE": {
       "TIME": "時刻",
       "CHANNEL": "チャネル",

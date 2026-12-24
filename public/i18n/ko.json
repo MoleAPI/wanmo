@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "외 {count}개"
   },
   "LOGS": {
+    "EXPORT_FAILED": "내보내지 못했습니다. 기간을 줄이거나 다시 시도하세요.",
+    "EXPORT_CSV": "CSV 내보내기",
     "TABLE": {
       "TIME": "시간",
       "CHANNEL": "채널",

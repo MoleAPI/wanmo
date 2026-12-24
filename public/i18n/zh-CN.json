@@ -4556,12 +4556,12 @@
     "NAVIGATE": "导航",
     "DASHBOARD": "控制台",
     "TOKENS": "API 密钥",
-    "LOGS": "使用日志",
+    "LOGS": "日志",
     "AFFILIATE": "推广联盟",
     "BILLING": "账单",
     "SETTINGS": "设置",
     "GIFT_CARDS": "礼品卡",
-    "CONSENTS": "同意"
+    "CONSENTS": "模型同意"
   },
   "STARTER": {
     "TOOL": "选择工具",
@@ -4585,9 +4585,9 @@
     },
     "STATS": {
       "REQUEST_COUNT": "请求数量",
-      "STATISTICAL_COUNT": "统计次数",
-      "STATISTICAL_QUOTA": "统计额度",
-      "STATISTICAL_TOKENS": "统计 Token",
+      "STATISTICAL_COUNT": "请求数",
+      "STATISTICAL_QUOTA": "消费金额",
+      "STATISTICAL_TOKENS": "总 Token",
       "CACHE_READ": "缓存读取",
       "CACHE_WRITE": "缓存写入",
       "AVERAGE_RPM": "平均 RPM",
@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "还有 {count} 个"
   },
   "LOGS": {
+    "EXPORT_FAILED": "导出失败，请缩短时间范围或重试。",
+    "EXPORT_CSV": "导出 CSV",
     "TABLE": {
       "TIME": "时间",
       "CHANNEL": "渠道",
