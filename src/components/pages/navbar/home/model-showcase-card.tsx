@@ -57,11 +57,13 @@ function PriceLine(props: { price: GalleryPrice; free: boolean }) {
         <span className="text-foreground min-w-0 truncate font-mono text-base font-semibold tabular-nums">
           {props.free
             ? t("STUDIO.COMMON.PRICE_FREE")
-            : price.amount > 0
-              ? t(GALLERY_PRICE_LABEL[price.unit], {
-                  amount: formatPrice(price.amount),
-                })
-              : t("STUDIO.COMMON.PRICE_UNKNOWN")}
+            : price.kind === "tiered"
+              ? t("MODELS.PRICE.TIERED")
+              : price.amount > 0
+                ? t(GALLERY_PRICE_LABEL[price.unit], {
+                    amount: formatPrice(price.amount),
+                  })
+                : t("STUDIO.COMMON.PRICE_UNKNOWN")}
         </span>
       )}
     </p>

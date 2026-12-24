@@ -1,5 +1,6 @@
 "use client";
 
+import { isUsageTiered } from "@/lib/api/pricing";
 import { SectionTitle } from "@/components/elements/content/sidebar-page-header";
 import { MyFormError } from "@/components/elements/form/my-form-error";
 import { Icon } from "@/components/ui/icon";
@@ -247,7 +248,7 @@ export function TokenDialog(props: TokenDialogProps) {
   const modelPrices = useMemo(() => {
     const map = new Map<string, { input: number; output: number }>();
     for (const m of catalogQuery.data?.models ?? [])
-      if (!m.is_free && !m.is_fixed_price)
+      if (!m.is_free && !m.is_fixed_price && !isUsageTiered(m))
         map.set(m.model_name, {
           input: m.input_price,
           output: m.output_price,

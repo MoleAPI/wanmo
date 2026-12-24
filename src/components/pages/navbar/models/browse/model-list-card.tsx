@@ -8,6 +8,7 @@ import {
   ZeroTrainBadge,
 } from "@/components/elements/pricing/discount-badge";
 import { PriceCompareCell } from "@/components/elements/pricing/price-compare-cell";
+import { TierHint } from "@/components/elements/pricing/tier-hint";
 import { Icon } from "@/components/ui/icon";
 import {
   deriveOutputModality,
@@ -118,6 +119,7 @@ export function ModelListCard(props: {
                 sourceUrl={resolved.comparisonSourceUrl}
                 unit={inUnit}
                 isFree={resolved.isFree}
+                usageTiered={resolved.usageTiered}
                 align="left"
                 sharedDiscount={sharedDiscount}
               />
@@ -148,6 +150,7 @@ export function ModelListCard(props: {
             className="border-0 bg-transparent p-0 text-[11px]"
           />
         )}
+        <TierHint model={model} />
         {resolved.cacheRead != null && resolved.cacheRead > 0 && (
           <span>
             {t("PRICING.COMPARE.CACHE_SHORT", {

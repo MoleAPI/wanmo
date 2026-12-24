@@ -1,3 +1,4 @@
+import { isUsageTiered } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
 import type { ReactNode } from "react";
 import { IconCell } from "../elements/feature-badge";
@@ -69,6 +70,15 @@ export function PriceStats(props: {
   labelFont?: number;
 }) {
   const model = props.model;
+  if (isUsageTiered(model))
+    return (
+      <ModelStat
+        value={t(props.ctx.locale, "MODELS.PRICE.TIERED")}
+        label={t(props.ctx.locale, "BADGE.PRICES_NOTE")}
+        valueFont={props.valueFont}
+        labelFont={props.labelFont}
+      />
+    );
   return (
     <div style={{ display: "flex", gap: props.gap }}>
       <ModelStat

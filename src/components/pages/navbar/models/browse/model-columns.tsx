@@ -8,6 +8,7 @@ import {
   ZeroTrainBadge,
 } from "@/components/elements/pricing/discount-badge";
 import { PriceCompareCell } from "@/components/elements/pricing/price-compare-cell";
+import { TierHint } from "@/components/elements/pricing/tier-hint";
 import { DataTableColumnHeader } from "@/components/elements/table/data-table-column-header";
 import { Icon } from "@/components/ui/icon";
 import {
@@ -174,8 +175,10 @@ export function buildModelColumns(opts: {
       id: "input",
       accessorFn: (m) => {
         const r = resolveModelPricing(m);
+        if (r.usageTiered) return undefined;
         return r.fixed > 0 ? r.fixed : r.input;
       },
+      sortUndefined: "last",
       enableSorting: true,
       header: ({ column }) => (
         <DataTableColumnHeader
@@ -201,15 +204,22 @@ export function buildModelColumns(opts: {
             : r.comparisonFixed
           : r.comparisonInput;
         return (
-          <PriceCompareCell
-            value={val}
-            original={orig}
-            comparisonKind={r.comparisonKind}
-            sourceUrl={r.comparisonSourceUrl}
-            unit={inputPriceUnit(modality, isFixed)}
-            perCall={isFixed}
-            isFree={r.isFree}
-          />
+          <div className="flex flex-col items-end">
+            <PriceCompareCell
+              value={val}
+              original={orig}
+              comparisonKind={r.comparisonKind}
+              sourceUrl={r.comparisonSourceUrl}
+              unit={inputPriceUnit(modality, isFixed)}
+              perCall={isFixed}
+              isFree={r.isFree}
+              usageTiered={r.usageTiered}
+            />
+            <TierHint
+              model={m}
+              className="text-[11px] leading-[15px] whitespace-nowrap"
+            />
+          </div>
         );
       },
     },
@@ -217,10 +227,12 @@ export function buildModelColumns(opts: {
       id: "output",
       accessorFn: (m) => {
         const r = resolveModelPricing(m);
+        if (r.usageTiered) return undefined;
         const modality = deriveOutputModality(m);
         const onOutput = modality === "image" || modality === "video";
         return r.fixed > 0 && onOutput ? r.fixed : r.output;
       },
+      sortUndefined: "last",
       enableSorting: true,
       header: ({ column }) => (
         <DataTableColumnHeader

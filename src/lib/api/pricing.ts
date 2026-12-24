@@ -56,9 +56,22 @@ export type PublicPriceOffer = {
   ends_at?: string;
 };
 
+/** One branch of a multi-tier billing expression, before the group ratio. */
+export type PublicPriceTier = {
+  label: string;
+  /** Exclusive lower and inclusive upper context bounds, in tokens. */
+  min_len?: number;
+  max_len?: number;
+  time_based: boolean;
+  standard: boolean;
+  rates: PublicPriceRates;
+};
+
 export type ModelWithPublicPricing<T = PricingCatalogModel> = T & {
   public_price?: PublicPriceOffer;
   public_offers?: PublicPriceOffer[];
+  public_tiers?: PublicPriceTier[];
+  is_tiered?: boolean;
 };
 
 export type ResolvedModelPricing = {
@@ -85,6 +98,8 @@ export type ResolvedModelPricing = {
   endsAt: string | null;
   hasExplicitOffers: boolean;
   offerCount: number;
+  /** Bills by usage tier and has no public price: show words, not a number. */
+  usageTiered: boolean;
 };
 
 const PUBLIC_TIER_SET = new Set<string>(PUBLIC_PRICING_TIERS);
@@ -214,8 +229,62 @@ export function parsePublicPriceOffer(raw: unknown): PublicPriceOffer | null {
   return offer;
 }
 
+function parsePublicTiers(raw: unknown): PublicPriceTier[] {
+  if (!Array.isArray(raw) || raw.length < 2) return [];
+  const tiers: PublicPriceTier[] = [];
+  for (const item of raw) {
+    const tier = (item ?? {}) as Record<string, unknown>;
+    const label = asNonEmptyString(tier.label);
+    const rates = parseRates(tier.rates);
+    // A table missing one of its tiers would misquote the model.
+    if (!label || !rates) return [];
+    const min = asNonNegativeNumber(tier.min_len);
+    const max = asNonNegativeNumber(tier.max_len);
+    tiers.push({
+      label,
+      ...(min !== undefined && { min_len: min }),
+      ...(max !== undefined && { max_len: max }),
+      time_based: tier.time_based === true,
+      standard: tier.standard === true,
+      rates,
+    });
+  }
+  return tiers;
+}
+
+/** Bills by usage tier with no public price to quote. */
+export function isUsageTiered(
+  model: Pick<
+    ModelWithPublicPricing,
+    "is_free" | "is_tiered" | "public_price" | "public_offers"
+  >,
+): boolean {
+  return !!model.is_tiered && !model.is_free && !getDefaultPublicOffer(model);
+}
+
+/**
+ * The gateway derives the flat price fields of a tiered model from ratios it
+ * does not bill by. Replace them with the public price, or with zero (unknown)
+ * when there is none, so no reader can quote the stale numbers.
+ */
+function replaceTieredPrices(
+  model: ModelWithPublicPricing<Record<string, unknown>>,
+  offer: PublicPriceOffer | undefined,
+) {
+  const fixed = offer && offer.unit !== "usd_per_million_tokens";
+  model.is_tiered = true;
+  model.is_fixed_price = !!fixed;
+  model.fixed_price = fixed ? (offer.rates.fixed ?? 0) : 0;
+  model.input_price = fixed ? 0 : (offer?.rates.input ?? 0);
+  model.output_price = fixed ? 0 : (offer?.rates.output ?? 0);
+  delete model.original_fixed_price;
+  delete model.original_input_price;
+  delete model.original_output_price;
+}
+
 export function normalizeModelPublicPricing<T extends object>(
   model: T,
+  tieredModels?: readonly string[],
 ): ModelWithPublicPricing<T> {
   const rec = model as Record<string, unknown>;
   const primary = parsePublicPriceOffer(rec.public_price);
@@ -252,6 +321,21 @@ export function normalizeModelPublicPricing<T extends object>(
     out.public_offers = parsedOffers;
   } else if ("public_offers" in out) {
     delete out.public_offers;
+  }
+
+  const tiers = parsePublicTiers(rec.public_tiers);
+  if (tiers.length > 0) out.public_tiers = tiers;
+  else delete out.public_tiers;
+
+  if (
+    rec.is_tiered === true ||
+    tiers.length > 0 ||
+    tieredModels?.includes(String(rec.model_name))
+  ) {
+    replaceTieredPrices(
+      out as ModelWithPublicPricing<Record<string, unknown>>,
+      primary ?? getDefaultPublicOffer({}, parsedOffers),
+    );
   }
 
   return out;
@@ -361,6 +445,7 @@ function computeResolvedModelPricing(
       endsAt: null,
       hasExplicitOffers,
       offerCount: offers.length,
+      usageTiered: false,
     };
   }
 
@@ -413,20 +498,22 @@ function computeResolvedModelPricing(
         matchedOffer.tier === "temp" ? (matchedOffer.ends_at ?? null) : null,
       hasExplicitOffers: true,
       offerCount: offers.length,
+      usageTiered: false,
     };
   }
 
   // Legacy gateway without public_price / public_offers: the catalog price is
   // the public price. original_* is our own 1.0x baseline, not an official
   // list price, so it never becomes a comparison or a discount.
+  const usageTiered = isUsageTiered(model);
   return {
     isFree: false,
     tier: "default",
     ratio: null,
     unit: fallbackUnit,
-    input: model.is_fixed_price ? 0 : model.input_price,
-    output: model.is_fixed_price ? 0 : model.output_price,
-    fixed: model.is_fixed_price ? model.fixed_price : 0,
+    input: usageTiered || model.is_fixed_price ? 0 : model.input_price,
+    output: usageTiered || model.is_fixed_price ? 0 : model.output_price,
+    fixed: !usageTiered && model.is_fixed_price ? model.fixed_price : 0,
     cacheRead: null,
     cacheWrite: null,
     comparisonKind: null,
@@ -443,24 +530,31 @@ function computeResolvedModelPricing(
     endsAt: null,
     hasExplicitOffers: false,
     offerCount: 0,
+    usageTiered,
   };
 }
 
+/** null when the model bills by usage tier and has no public price.
+ *  shortcut: a long request is estimated at the standard tier; pick the tier
+ *  from public_tiers if the estimate must hold before the log replaces it. */
 export function modelCost(
   model:
-    | Pick<
-        PricingCatalogDetail,
-        | "is_free"
-        | "is_fixed_price"
-        | "fixed_price"
-        | "input_price"
-        | "output_price"
+    | ModelWithPublicPricing<
+        Pick<
+          PricingCatalogDetail,
+          | "is_free"
+          | "is_fixed_price"
+          | "fixed_price"
+          | "input_price"
+          | "output_price"
+        >
       >
     | undefined,
   inputTokens: number,
   outputTokens: number,
-): number {
+): number | null {
   if (!model || model.is_free) return 0;
+  if (isUsageTiered(model)) return null;
   if (model.is_fixed_price) return model.fixed_price ?? 0;
   return (
     (inputTokens * model.input_price + outputTokens * model.output_price) /
@@ -576,6 +670,8 @@ export type GroupEntry = { group: string; ratio: number };
 export type PricingData = {
   usableGroup?: Record<string, string>;
   groupClientRestrictions?: GroupClientRestrictions;
+  /** Models billed by a tiered expression. */
+  tieredModels?: string[];
 };
 
 export type LaneTierLabel = "Official" | "Eco" | "Balanced" | "Stable";
@@ -645,7 +741,10 @@ export function formatClientRestrictionLabels(
     }
   };
   for (const id of normalized) {
-    if (mergeCodex && (id === "codex" || id === "codex_cli" || id === "codex_ide")) {
+    if (
+      mergeCodex &&
+      (id === "codex" || id === "codex_cli" || id === "codex_ide")
+    ) {
       push("Codex");
       continue;
     }
@@ -703,6 +802,13 @@ export function parsePricingData(raw: unknown): PricingData {
   );
   if (Object.keys(restrictions).length > 0) {
     out.groupClientRestrictions = restrictions;
+  }
+
+  if (Array.isArray(record.data)) {
+    const tiered = record.data
+      .filter((m) => m?.billing_mode === "tiered_expr")
+      .map((m) => String(m.model_name));
+    if (tiered.length > 0) out.tieredModels = tiered;
   }
 
   return out;
@@ -801,7 +907,9 @@ export function groupDisplayLabel(
       uniqueSiblings.add(group);
       let officialCount = 0;
       for (const sibling of uniqueSiblings) {
-        if (resolveLaneIdentity(sibling, model, usableGroup).tier === "Official") {
+        if (
+          resolveLaneIdentity(sibling, model, usableGroup).tier === "Official"
+        ) {
           officialCount += 1;
           if (officialCount > 1) break;
         }

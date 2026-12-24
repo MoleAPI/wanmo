@@ -337,6 +337,8 @@ export type StudioCostEstimate =
       total: number | null;
     }
   | { kind: "tokens"; input: number; output: number }
+  /** Billed by usage tier, with no single public price. */
+  | { kind: "tiered" }
   /** No usable public price. Never rendered as a zero. */
   | { kind: "unknown" };
 
@@ -364,6 +366,7 @@ export function estimateStudioCost(
   const resolved = resolveModelPricing(model);
   if (resolved.isFree) return { kind: "free" };
   const price = cardPrice(model, resolved);
+  if (price.kind === "tiered") return price;
   if (price.kind === "tokens") {
     if (!positive(price.input) && !positive(price.output))
       return { kind: "unknown" };

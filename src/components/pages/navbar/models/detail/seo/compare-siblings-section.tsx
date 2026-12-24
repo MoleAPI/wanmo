@@ -1,6 +1,6 @@
 import { compareHref } from "@/components/pages/navbar/models/compare/compare-pairs";
 import { Link } from "@/i18n/navigation";
-import { vendorDisplayName } from "@/lib/api/pricing";
+import { isUsageTiered, vendorDisplayName } from "@/lib/api/pricing";
 import type { TranslationKey } from "@/lib/config/constants";
 import { modelHref } from "@/lib/utils/base";
 import { formatPrice, formatTokenCount } from "@/lib/utils/format/number";
@@ -64,7 +64,7 @@ export async function CompareSiblingsSection(props: {
             {rows.map((m) => {
               const isCurrent = m.model_name === current.model_name;
               const ctx = contextTokens(m);
-              const variable = !!m.grid_pricing || m.is_tiered;
+              const variable = !!m.grid_pricing || isUsageTiered(m);
               const input = m.is_free
                 ? "$0"
                 : formatPrice(m.is_fixed_price ? m.fixed_price : m.input_price);

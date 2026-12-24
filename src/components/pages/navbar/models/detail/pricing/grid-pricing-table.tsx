@@ -15,7 +15,8 @@ import { formatPrice } from "@/lib/utils/format/number";
 
 type GridPricingTableProps = {
   rows: GridPricingRow[];
-  priceLabel: string;
+  /** Omit when the rows carry no single `Pricing` value. */
+  priceLabel?: string;
   multiplier?: number;
 };
 
@@ -36,9 +37,11 @@ export function GridPricingTable(props: GridPricingTableProps) {
                 {col}
               </TableHead>
             ))}
-            <TableHead className="text-muted-foreground text-right text-xs font-medium">
-              {props.priceLabel}
-            </TableHead>
+            {props.priceLabel && (
+              <TableHead className="text-muted-foreground text-right text-xs font-medium">
+                {props.priceLabel}
+              </TableHead>
+            )}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -57,12 +60,16 @@ export function GridPricingTable(props: GridPricingTableProps) {
                     {String(row[col] ?? "")}
                   </TableCell>
                 ))}
-                <TableCell className="text-right font-mono text-xs">
-                  {formatPrice(price)}
-                  {suffix && (
-                    <span className="text-muted-foreground ml-1">{suffix}</span>
-                  )}
-                </TableCell>
+                {props.priceLabel && (
+                  <TableCell className="text-right font-mono text-xs">
+                    {formatPrice(price)}
+                    {suffix && (
+                      <span className="text-muted-foreground ml-1">
+                        {suffix}
+                      </span>
+                    )}
+                  </TableCell>
+                )}
               </TableRow>
             );
           })}

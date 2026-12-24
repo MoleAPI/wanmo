@@ -1,5 +1,6 @@
 "use client";
 
+import { TierHint } from "@/components/elements/pricing/tier-hint";
 import {
   deriveOutputModality,
   fmtUnit,
@@ -78,6 +79,7 @@ export function ModelPriceMetas(props: {
       ? cmp.comparisonFixed
       : null
     : cmp.comparisonOutput;
+  if (cmp.usageTiered) return <span>{t("MODELS.PRICE.TIERED")}</span>;
   const offLabel = (pct: number) => t("MODELS.TABLE.OFF", { pct });
   return (
     <>
@@ -99,6 +101,7 @@ export function ModelPriceMetas(props: {
         offLabel={offLabel}
         emphasis={props.emphasis}
       />
+      <TierHint model={model} />
     </>
   );
 }

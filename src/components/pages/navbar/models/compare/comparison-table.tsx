@@ -1,6 +1,7 @@
 "use client";
 
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { TierHint } from "@/components/elements/pricing/tier-hint";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Switch } from "@/components/ui/switch";
@@ -11,6 +12,7 @@ import {
   modelPriceColumns,
   outputPriceUnit,
 } from "@/lib/api/model-modality";
+import { isUsageTiered, type ModelWithPublicPricing } from "@/lib/api/pricing";
 import type { ModelSummary, PricingCatalogModel, RankedModel } from "@/openapi";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -50,7 +52,7 @@ function Bool(props: { on: boolean }) {
 
 type Row = {
   label: string;
-  render: (m: PricingCatalogModel) => React.ReactNode;
+  render: (m: ModelWithPublicPricing) => React.ReactNode;
   best?: (m: PricingCatalogModel) => number | null;
   lowerBetter?: boolean;
 };
@@ -115,10 +117,17 @@ export function ComparisonTable(props: {
         {
           label: t("MODELS.TABLE.INPUT"),
           render: (m) =>
-            fmtUnit(
-              modelPriceColumns(m).input,
-              inputPriceUnit(deriveOutputModality(m), m.is_fixed_price),
-              m.is_fixed_price,
+            isUsageTiered(m) ? (
+              t("MODELS.PRICE.TIERED")
+            ) : (
+              <span className="flex flex-col">
+                {fmtUnit(
+                  modelPriceColumns(m).input,
+                  inputPriceUnit(deriveOutputModality(m), m.is_fixed_price),
+                  m.is_fixed_price,
+                )}
+                <TierHint model={m} />
+              </span>
             ),
           best: (m) => tokenPrice(m, "input"),
           lowerBetter: true,

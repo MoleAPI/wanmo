@@ -7,6 +7,7 @@ import {
 } from "@/lib/api/pricing";
 import { cn } from "@/lib/utils";
 import { discountPercent } from "@/lib/utils/format/number";
+import { useTranslations } from "next-intl";
 import { DiscountBadge } from "./discount-badge";
 
 export function PriceCompareCell(props: {
@@ -19,11 +20,21 @@ export function PriceCompareCell(props: {
   isFree?: boolean;
   align?: "left" | "right";
   sharedDiscount?: boolean;
+  usageTiered?: boolean;
 }) {
+  const t = useTranslations();
   if (props.isFree) {
     return (
       <span className="font-mono text-sm font-semibold text-(--mx-accent)">
         $0.00
+      </span>
+    );
+  }
+
+  if (props.usageTiered) {
+    return (
+      <span className="text-muted-foreground text-xs">
+        {t("MODELS.PRICE.TIERED")}
       </span>
     );
   }

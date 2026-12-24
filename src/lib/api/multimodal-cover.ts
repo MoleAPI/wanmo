@@ -283,7 +283,8 @@ export type CardPrice =
       official: number | null;
       unit: FixedPriceUnitKey;
     }
-  | { kind: "tokens"; input: number; output: number; unit: "million" };
+  | { kind: "tokens"; input: number; output: number; unit: "million" }
+  | { kind: "tiered" };
 
 export function cardPrice(
   model: TaggedModel & { is_fixed_price: boolean },
@@ -297,8 +298,10 @@ export function cardPrice(
     | "comparisonKind"
     | "comparisonFixed"
     | "comparisonSourceUrl"
+    | "usageTiered"
   >,
 ): CardPrice {
+  if (resolved.usageTiered) return { kind: "tiered" };
   const unit = multimodalPriceUnit(model, resolved.unit);
   if (unit === "million")
     return {

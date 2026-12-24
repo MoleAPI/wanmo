@@ -12,7 +12,7 @@ import type { PricingCatalogModel } from "@/openapi";
 // Estimate one short exchange so per-request and token rates are comparable.
 function cost(model: PricingCatalogModel) {
   const price = modelCost(model, 16, 16);
-  return Number.isFinite(price) ? price : Infinity;
+  return price !== null && Number.isFinite(price) ? price : Infinity;
 }
 
 export function starterModels(

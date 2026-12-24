@@ -11,7 +11,11 @@ import {
   fixedPriceUnitLabel,
   type OutputModality,
 } from "@/lib/api/model-modality";
-import { modelDisplayName } from "@/lib/api/pricing";
+import {
+  isUsageTiered,
+  modelDisplayName,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
 import { APP_VALUES, type TranslationKey } from "@/lib/config/constants";
 import type { IconName } from "@/lib/config/icon-map";
 import { vendorSlug } from "@/lib/utils/base";
@@ -50,6 +54,8 @@ export type SeoModel = {
   supported_endpoint_types?: string[];
   metadata?: ModelMetadata;
   is_tiered?: boolean;
+  public_price?: ModelWithPublicPricing["public_price"];
+  public_tiers?: ModelWithPublicPricing["public_tiers"];
   grid_pricing?: unknown;
 };
 
@@ -283,9 +289,9 @@ export function siblingTags(
   const priced = set.filter(
     (m) =>
       !m.is_free &&
-      !m.is_tiered &&
+      !isUsageTiered(m) &&
       !m.grid_pricing &&
-      !model.is_tiered &&
+      !isUsageTiered(model) &&
       !model.grid_pricing &&
       m.is_fixed_price === model.is_fixed_price &&
       (!m.is_fixed_price ||
@@ -319,7 +325,8 @@ export function headlinePrice(m: SeoModel): number {
 
 /** "$3 / $15 /M" (input / output per 1M tokens), "$0.04/img", "$0.10/s",
  *  "$0.01/call" (never a bare fixed price), or "$0". */
-export function priceSummary(m: SeoModel): string {
+export function priceSummary(m: SeoModel, tieredLabel: string): string {
+  if (isUsageTiered(m)) return tieredLabel;
   if (m.is_free) return "$0";
   if (m.is_fixed_price) return fmtFixedPrice(m.fixed_price, m);
   return `${formatPriceCompact(m.input_price)} / ${formatPriceCompact(m.output_price)} /M`;
@@ -338,7 +345,7 @@ export type FaqInput = {
 };
 
 function specLine(t: Translate, m: SeoModel, locale: string): string {
-  const parts = [priceSummary(m)];
+  const parts = [priceSummary(m, t("MODELS.PRICE.TIERED"))];
   const ctx = contextTokens(m);
   if (ctx)
     parts.push(
@@ -464,7 +471,7 @@ function billingSentence(t: Translate, m: SeoModel): string {
             : "MODEL_PAGE.PER_REQUEST_UNIT",
       ),
     });
-  if (m.is_tiered)
+  if (isUsageTiered(m) || m.public_tiers)
     return t("MODEL_PAGE.FAQ_COST_TIERED_A", { name: m.model_name });
   if (m.grid_pricing)
     return t("MODEL_PAGE.FAQ_COST_GRID_A", { name: m.model_name });

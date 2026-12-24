@@ -192,17 +192,22 @@ export function useModelsFilter() {
           model.metadata?.contextWindow ?? model.metadata?.maxInputTokens ?? 0;
         const matchesContext = contextMin === 0 || ctx >= contextMin;
         const resolved = resolveModelPricing(model);
-        const price = resolved.hasExplicitOffers
-          ? resolved.fixed > 0
-            ? resolved.fixed
-            : resolved.input
-          : effectivePrice(model);
+        // No single price: a price limit cannot vouch for it.
+        const price = resolved.usageTiered
+          ? Infinity
+          : resolved.hasExplicitOffers
+            ? resolved.fixed > 0
+              ? resolved.fixed
+              : resolved.input
+            : effectivePrice(model);
         const matchesPrice =
           price >= priceRange[0] &&
           (priceRange[1] >= PRICE_MAX || price <= priceRange[1]);
-        const outputVal = resolved.hasExplicitOffers
-          ? resolved.output
-          : model.output_price;
+        const outputVal = resolved.usageTiered
+          ? Infinity
+          : resolved.hasExplicitOffers
+            ? resolved.output
+            : model.output_price;
         const matchesOutputPrice =
           outputPriceMax >= PRICE_MAX || outputVal <= outputPriceMax;
         const ts = model.release_ts;

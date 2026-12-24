@@ -45,7 +45,7 @@ export function reportedUsage(
 }
 
 // Read only the recorded tier's linear token rates. Never evaluate a billing expression.
-function tierRates(other: ParsedOther) {
+export function tierRates(other: ParsedOther) {
   if (!other.expr_b64 || !other.matched_tier || other.expr_b64.length > 16384)
     return null;
   let expr: string;
