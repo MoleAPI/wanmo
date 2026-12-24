@@ -26,7 +26,7 @@ export function AuthTurnstile({
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (state !== "loading" && state !== "interactive") return;
+    if (state !== "loading") return;
     const timeout = setTimeout(() => setState("slow"), 8000);
     return () => clearTimeout(timeout);
   }, [state, attempt]);
