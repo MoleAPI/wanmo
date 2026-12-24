@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
 import { blendedPrice, pickBestDeal } from "@/lib/ai/chat/best-deal";
+import { isUsageTiered } from "@/lib/api/pricing";
 import { formatPriceCompact } from "@/lib/utils/format/number";
 import { bestDealAtom } from "@/store/chat-store";
 import { useAtom } from "jotai";
@@ -82,10 +83,12 @@ export function BestDealDialog(props: {
                     <span className="text-muted-foreground block">
                       {m.is_free
                         ? t("CHAT.MODEL.FREE_BADGE")
-                        : t("CHAT.BEST_DEAL.PRICE", {
-                            input: formatPriceCompact(m.input_price),
-                            output: formatPriceCompact(m.output_price),
-                          })}
+                        : isUsageTiered(m)
+                          ? t("MODELS.PRICE.TIERED")
+                          : t("CHAT.BEST_DEAL.PRICE", {
+                              input: formatPriceCompact(m.input_price),
+                              output: formatPriceCompact(m.output_price),
+                            })}
                     </span>
                   </span>
                   {pick?.model_name === m.model_name && (

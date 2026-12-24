@@ -4,6 +4,7 @@ import type { TableFeats } from "@/lib/config/table-features";
 import { dayjs } from "@/lib/utils/format/date";
 import { QUOTA_TO_USD } from "@/lib/utils/format/number";
 import type { GetLogsStatParams, GetUserLogsParams, Log } from "@/openapi";
+import { tierRates } from "./usage-cost";
 import { columnFilters as getColumnFilterValues } from "@/store/data-table-store";
 import type {
   ColumnDef,
@@ -200,12 +201,18 @@ export interface LogPricing {
 export function computeLogPricing(
   other: ParsedOther | null,
 ): LogPricing | null {
-  const modelRatio = other?.model_ratio;
-  if (!other || !modelRatio || modelRatio <= 0) return null;
+  if (!other) return null;
+  const isTiered = other.billing_mode === "tiered_expr";
+  // A tiered row billed the matched tier's rates, never the model ratio.
+  const rates = isTiered ? tierRates(other) : null;
+  const modelRatio = isTiered ? rates?.get("p") : other.model_ratio;
+  if (!modelRatio || modelRatio <= 0) return null;
   const inputPrice = modelRatio * QUOTA_TO_USD;
-  const outputPrice = other.completion_ratio
-    ? inputPrice * other.completion_ratio
-    : inputPrice;
+  const outputPrice = rates
+    ? (rates.get("c") ?? 0) * QUOTA_TO_USD
+    : other.completion_ratio
+      ? inputPrice * other.completion_ratio
+      : inputPrice;
   const groupRatio = getEffectiveGroupRatio(other);
   const hasDiscount = groupRatio != null && groupRatio !== 1;
   return {
@@ -215,7 +222,7 @@ export function computeLogPricing(
     effectiveOutput: hasDiscount ? outputPrice * groupRatio : outputPrice,
     groupRatio,
     hasDiscount,
-    isTiered: other.billing_mode === "tiered_expr",
+    isTiered,
   };
 }
 

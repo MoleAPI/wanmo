@@ -44,9 +44,12 @@ function compareBy(
     return cb - ca;
   }
   if (key === "priceAsc" || key === "priceDesc") {
-    const diff =
-      (prices.get(a)?.price ?? effectivePrice(a)) -
-      (prices.get(b)?.price ?? effectivePrice(b));
+    const pa = prices.get(a)?.price ?? effectivePrice(a);
+    const pb = prices.get(b)?.price ?? effectivePrice(b);
+    // Infinity is "no single price": last in both directions.
+    if (pa === Infinity || pb === Infinity)
+      return Number(pa === Infinity) - Number(pb === Infinity);
+    const diff = pa - pb;
     return key === "priceAsc" ? diff : -diff;
   }
   // Verified provider_official discounts only; everything else is 0.
@@ -92,9 +95,10 @@ export function sortModels<T>(
   ) {
     for (const item of items) {
       const entry = model(item);
-      const { fixed, input, discountPct } = resolveModelPricing(entry);
+      const { fixed, input, discountPct, usageTiered } =
+        resolveModelPricing(entry);
       prices.set(entry, {
-        price: fixed > 0 ? fixed : input,
+        price: usageTiered ? Infinity : fixed > 0 ? fixed : input,
         discount: discountPct,
       });
     }

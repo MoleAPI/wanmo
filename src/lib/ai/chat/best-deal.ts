@@ -1,9 +1,10 @@
+import { isUsageTiered } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
 
 // Weighted 3:1 toward input, the usual ratio once a chat has some history.
 export function blendedPrice(model: PricingCatalogModel): number | null {
   if (model.is_free) return 0;
-  if (model.is_fixed_price) return null;
+  if (model.is_fixed_price || isUsageTiered(model)) return null;
   return (3 * model.input_price + model.output_price) / 4;
 }
 

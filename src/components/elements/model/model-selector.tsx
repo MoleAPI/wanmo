@@ -28,6 +28,7 @@ import { useCustomProvidersQuery } from "@/hooks/ai/custom-providers-hook";
 import { AUTO_GROUP } from "@/lib/config/constants";
 import {
   type GroupEntry,
+  isUsageTiered,
   resolveModelPricing,
   type ModelWithPublicPricing,
   groupDisplayLabel,
@@ -203,9 +204,11 @@ function CatalogModelItem(props: {
       <OwnPurposeBadge ownPurpose={model.own_purpose} />
       {!model.is_free && (
         <span className="text-muted-foreground ml-6 shrink-0 text-xs tabular-nums sm:ml-0">
-          {price.kind === "tokens"
-            ? `${formatPriceCompact(price.input)} / ${formatPriceCompact(price.output)} / M`
-            : `${formatPriceCompact(price.value)} ${t(PRICE_UNIT_LABEL[price.unit])}`}
+          {price.kind === "tiered"
+            ? t("MODELS.PRICE.TIERED")
+            : price.kind === "tokens"
+              ? `${formatPriceCompact(price.input)} / ${formatPriceCompact(price.output)} / M`
+              : `${formatPriceCompact(price.value)} ${t(PRICE_UNIT_LABEL[price.unit])}`}
         </span>
       )}
       {model.is_free && <FreeBadge label={t("CHAT.MODEL.FREE_BADGE")} shrink />}
@@ -481,9 +484,11 @@ export function ModelPicker(props: ModelSelectorProps) {
         data-testid="model-selector-trigger"
         data-model={props.value || undefined}
         title={
-          selected
-            ? `${formatPriceCompact(selected.input_price)} / ${formatPriceCompact(selected.output_price)} / M`
-            : undefined
+          !selected
+            ? undefined
+            : isUsageTiered(selected)
+              ? t("MODELS.PRICE.TIERED")
+              : `${formatPriceCompact(selected.input_price)} / ${formatPriceCompact(selected.output_price)} / M`
         }
         className="border-input bg-background ring-offset-background hover:bg-accent hover:text-accent-foreground text-foreground flex h-8 w-full items-center justify-between rounded-md border px-3 text-sm font-medium"
       >

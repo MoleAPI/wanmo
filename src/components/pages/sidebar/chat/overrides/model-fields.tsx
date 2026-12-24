@@ -28,7 +28,7 @@ import {
   isCustomModelId,
   makeCustomModelId,
 } from "@/lib/ai/chat/custom-provider-id";
-import { groupDisplayLabel } from "@/lib/api/pricing";
+import { groupDisplayLabel, isUsageTiered } from "@/lib/api/pricing";
 import {
   AUTO_GROUP,
   NONE_VALUE,
@@ -173,6 +173,7 @@ function GroupRow(props: {
   const cheapestRatio = groupEntries[0]?.ratio;
   const rowPrice = (ratio: number): string | null => {
     if (!catalogModel || !cheapestRatio || cheapestRatio <= 0) return null;
+    if (isUsageTiered(catalogModel)) return t("MODELS.PRICE.TIERED");
     const scale = ratio / cheapestRatio;
     if (catalogModel.is_fixed_price)
       return formatPrice(catalogModel.fixed_price * scale);

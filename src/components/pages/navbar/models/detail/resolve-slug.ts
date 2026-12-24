@@ -1,4 +1,4 @@
-import type { PricingCatalogDetail, PricingCatalogModel } from "@/openapi";
+import type { PricingCatalogDetail } from "@/openapi";
 import { cache } from "react";
 import type { ModelDetailData } from "@/lib/validation/data-policy";
 import type { ModelWithPublicPricing } from "@/lib/api/pricing";
@@ -13,7 +13,7 @@ import { resolveModelVendor, withResolvedVendor } from "@/lib/api/model-vendor";
 export type ResolvedModel = {
   model: ModelWithPublicPricing<ModelDetailData>;
   atCapacity: boolean;
-  models: PricingCatalogModel[];
+  models: ModelWithPublicPricing[];
 };
 
 function modelSegment(slug: string[]): string {

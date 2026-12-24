@@ -1,4 +1,9 @@
-import { modelDisplayName, vendorDisplayName } from "@/lib/api/pricing";
+import {
+  isUsageTiered,
+  modelDisplayName,
+  vendorDisplayName,
+  type ModelWithPublicPricing,
+} from "@/lib/api/pricing";
 import { APP_VALUES } from "@/lib/config/constants";
 import { fitTitle, TITLE_LIMIT } from "@/lib/seo/metadata";
 import { formatPriceCompact } from "@/lib/utils/format/number";
@@ -21,14 +26,14 @@ export function modelMetaText(t: Translator, hit: ResolvedModel) {
   const paid = paidSiblingOf(hit);
   const isFreeId = model.model_name.endsWith(FREE_SUFFIX);
   // A :free page sells nothing itself; its paid sibling carries the real price.
-  const priced = paid ?? model;
+  const priced: ModelWithPublicPricing = paid ?? model;
   const freeOnly = priced.is_free || (isFreeId && !paid);
   const hasFree =
     freeOnly ||
     isFreeId ||
     hit.models.some((m) => m.model_name === model.model_name + FREE_SUFFIX);
-  // The catalog row of a paid sibling carries no tier flag, only the detail does.
-  const tiered = !paid && model.is_tiered;
+  // With tiers the title quotes the standard one, the description names them all.
+  const tiered = isUsageTiered(priced) || !!priced.public_tiers;
   const values = {
     ...APP_VALUES,
     name: modelDisplayName(priced),
@@ -42,7 +47,7 @@ export function modelMetaText(t: Translator, hit: ResolvedModel) {
     // (tiered/grid or no listed input price), so it never prints "$0/M".
     kind: priced.is_fixed_price
       ? "fixed"
-      : tiered || model.grid_pricing
+      : model.grid_pricing
         ? "variable"
         : priced.input_price > 0
           ? "tokens"

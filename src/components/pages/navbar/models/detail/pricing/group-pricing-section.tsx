@@ -12,6 +12,8 @@ import {
   groupDisplayLabel,
   type GroupEntry,
   type GridPricingRow,
+  type ModelWithPublicPricing,
+  type PublicPriceTier,
 } from "@/lib/api/pricing";
 import { usePerfMetricsQuery } from "@/hooks/models/perf-metrics-hook";
 import type {
@@ -23,6 +25,7 @@ import {
   formatLatency,
   formatPct,
   formatPrice,
+  formatTokenCount,
   QUOTA_TO_USD,
 } from "@/lib/utils/format/number";
 import {
@@ -30,7 +33,7 @@ import {
   MINI_TABLE_BODY_ROW,
   MINI_TABLE_HEAD_ROW,
 } from "../shared/mini-table";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { TranslationKey } from "@/lib/config/constants";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { FixedPriceUnit } from "../shared/fixed-price-unit";
@@ -38,7 +41,7 @@ import { AutoGroupChain } from "./auto-group-chain";
 import { GridPricingTable } from "./grid-pricing-table";
 
 export function GroupPricingSection(props: {
-  model: PricingCatalogDetail;
+  model: ModelWithPublicPricing<PricingCatalogDetail>;
   groupRatioMap: Record<string, number>;
   groupProviders: GroupProviders;
   usableGroup?: Record<string, string>;
@@ -78,7 +81,8 @@ export function GroupPricingSection(props: {
       : model.fixed_price);
   const tokenPrice = model.model_ratio * QUOTA_TO_USD;
 
-  const hasGroups = entries.length > 0 && !model.is_tiered;
+  const tiers = model.public_tiers;
+  const hasGroups = entries.length > 0 && (!model.is_tiered || !!tiers);
 
   return (
     <section
@@ -134,12 +138,13 @@ export function GroupPricingSection(props: {
       <div id={panelId} hidden={!open || !hasGroups}>
         {open && hasGroups && (
           <div className="border-border/60 min-w-0 space-y-4 border-t p-4">
-            {hasGrid ? (
+            {hasGrid || tiers ? (
               <GroupGrid
                 entries={visibleEntries}
                 siblingGroups={model.enable_groups}
                 modelName={model.model_name}
-                gridPricing={model.grid_pricing!}
+                gridPricing={model.grid_pricing ?? []}
+                tiers={hasGrid ? undefined : tiers}
                 health={health}
                 providers={props.groupProviders}
                 usableGroup={props.usableGroup}
@@ -395,17 +400,65 @@ function GroupTable(props: {
   );
 }
 
+const TIER_COLUMNS = [
+  ["input", "MODELS.DETAIL.GROUP_HEADER_INPUT"],
+  ["output", "MODELS.DETAIL.GROUP_HEADER_OUTPUT"],
+  ["cache_read", "MODELS.PRICE.CACHE_READ"],
+  ["cache_write", "MODELS.PRICE.CACHE_WRITE"],
+] as const satisfies readonly (readonly [
+  keyof PublicPriceTier["rates"],
+  TranslationKey,
+])[];
+
+const TIER_LABELS: Record<string, TranslationKey> = {
+  peak: "MODELS.PRICE.TIER_PEAK",
+  off_peak: "MODELS.PRICE.TIER_OFF_PEAK",
+};
+
 function GroupGrid(props: {
   entries: GroupEntry[];
   siblingGroups: readonly string[];
   modelName: string;
   gridPricing: GridPricingRow[];
+  tiers?: PublicPriceTier[];
   health: Map<string, GroupHealth>;
   providers: GroupProviders;
   usableGroup?: Record<string, string>;
   clientRestrictions?: GroupClientRestrictions;
 }) {
   const t = useTranslations();
+  const locale = useLocale();
+  // The context range says it all; a time-based tier also needs its label.
+  // Labels can repeat or be empty, so they never identify a tier.
+  const tierName = (tier: PublicPriceTier, index: number) => {
+    const parts = [
+      tier.min_len && `> ${formatTokenCount(tier.min_len, locale)}`,
+      tier.max_len && `≤ ${formatTokenCount(tier.max_len, locale)}`,
+    ].filter(Boolean);
+    if (tier.label && (parts.length === 0 || tier.time_based)) {
+      const known = TIER_LABELS[tier.label];
+      parts.push(known ? t(known) : tier.label);
+    }
+    return parts.join(" · ") || t("MODELS.PRICE.TIER_N", { n: index + 1 });
+  };
+  // Only the columns some tier prices, in USD per 1M tokens.
+  const tierRows = (tiers: PublicPriceTier[], ratio: number) => {
+    const columns = TIER_COLUMNS.filter(([key]) =>
+      tiers.some((tier) => tier.rates[key] !== undefined),
+    );
+    return tiers.map((tier, i) => ({
+      [t("MODELS.PRICE.TIER")]: tierName(tier, i),
+      ...Object.fromEntries(
+        columns.map(([key, label]) => {
+          const rate = tier.rates[key];
+          return [
+            t(label),
+            rate === undefined ? "-" : `${formatPrice(rate * ratio)}/M`,
+          ];
+        }),
+      ),
+    }));
+  };
   return (
     <>
       {props.entries.map((ge) => (
@@ -430,11 +483,15 @@ function GroupGrid(props: {
             </span>
             <GroupHealthInline health={props.health.get(ge.group)} />
           </div>
-          <GridPricingTable
-            rows={props.gridPricing}
-            multiplier={ge.ratio}
-            priceLabel={t("MODELS.DETAIL.PRICING")}
-          />
+          {props.tiers ? (
+            <GridPricingTable rows={tierRows(props.tiers, ge.ratio)} />
+          ) : (
+            <GridPricingTable
+              rows={props.gridPricing}
+              multiplier={ge.ratio}
+              priceLabel={t("MODELS.DETAIL.PRICING")}
+            />
+          )}
         </div>
       ))}
     </>
