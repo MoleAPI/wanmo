@@ -405,6 +405,7 @@ test("console and tools have separate navigation groups", () => {
     "/billing",
     "/affiliate",
     "/consents",
+    "/settings",
   ]);
   expect(toolsNavigation.map((i) => i.href)).toEqual([
     "/chat",

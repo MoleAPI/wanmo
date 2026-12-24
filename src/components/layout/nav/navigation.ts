@@ -189,6 +189,7 @@ export const sidebarNavigation = (): NavigationItem[] => [
   { name: "SIDEBAR.BILLING", href: "/billing", iconName: "wallet" },
   { name: "SIDEBAR.AFFILIATE", href: "/affiliate", iconName: "gift" },
   { name: "CONSENT.PAGE_TITLE", href: "/consents", iconName: "shield-check" },
+  { name: "SIDEBAR.SETTINGS", href: "/settings", iconName: "settings" },
 ];
 
 export const toolsNavigation: NavigationItem[] = [
