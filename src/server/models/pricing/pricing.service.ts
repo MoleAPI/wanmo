@@ -29,24 +29,17 @@ export type NormalizedPricingCatalogData = Omit<
   group_client_restrictions?: GroupClientRestrictions;
 };
 
-// List rows from an older gateway carry no tier flag. Without a public price
-// they could be tiered, so only then ask /api/pricing for the billing mode.
-async function normalizeModels(models: PricingCatalogModel[]) {
-  const unsure = models.some(
-    (m) =>
-      !m.is_free &&
-      !("public_price" in m) &&
-      !("is_tiered" in m) &&
-      !("public_tiers" in m),
-  );
-  const tiered = unsure ? (await getPricingMeta()).tieredModels : undefined;
+// Remove tieredModels once every gateway sends is_tiered on list rows. Until
+// then use the billing modes already read from /api/pricing, without a request.
+function normalizeModels(models: PricingCatalogModel[]) {
+  const tiered = pricingMetaCache?.data.tieredModels;
   return models.map((m) => normalizeModelPublicPricing(m, tiered));
 }
 
-async function normalizeCatalog(
+function normalizeCatalog(
   data: PricingCatalogData,
-): Promise<NormalizedPricingCatalogData> {
-  const models = await normalizeModels(data.models ?? []);
+): NormalizedPricingCatalogData {
+  const models = normalizeModels(data.models ?? []);
   const cachedRestrictions =
     pricingMetaCache && pricingMetaCache.expiresAt > Date.now()
       ? pricingMetaCache.data.groupClientRestrictions
