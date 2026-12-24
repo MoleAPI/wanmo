@@ -20,6 +20,8 @@ import { NotifyBell } from "@/components/elements/notify/notify-bell";
 import { LanguageToggle } from "@/components/toggle/language-toggle";
 import { ThemeToggle } from "@/components/toggle/theme-toggle";
 import { Separator } from "@/components/ui/separator";
+import { sidebarNavigation } from "@/components/layout/nav/navigation";
+import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useUserDisplay } from "@/hooks/ui/user-display-hook";
 import { useTranslations } from "next-intl";
@@ -33,7 +35,11 @@ export function SidebarHeader(props: SidebarHeaderProps) {
   const t = useTranslations();
   const agent = useAtomValue(chatAgentModeAtom).on;
   const userDisplay = useUserDisplay();
-  const studio = usePathname() === "/create";
+  const pathname = usePathname();
+  const studio = pathname === "/create";
+  const page =
+    (!props.navConfig || props.navConfig === "default") &&
+    sidebarNavigation(true).find((item) => item.href === pathname);
   const account = userDisplay.user ? (
     <UserDropdown>
       <button
@@ -109,6 +115,7 @@ export function SidebarHeader(props: SidebarHeaderProps) {
           orientation="vertical"
           className="mx-1 h-8 self-auto! sm:mx-2"
         />
+        {page && <SidebarPageHeader title={t(page.name)} />}
         {props.navConfig === "docs" && <DocsTabs />}
         {props.showSearch && props.navConfig !== "docs" && (
           <div className="max-w-56 min-w-0 flex-1">

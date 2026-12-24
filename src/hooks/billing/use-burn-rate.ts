@@ -28,7 +28,24 @@ export function useBurnRate(
     return { available: false };
   }
 
-  const spentQuota = rows.reduce((sum, row) => sum + (row.quota ?? 0), 0);
+  return estimateBurnRate(rows, balanceQuota, days);
+}
+
+export function estimateBurnRate(
+  rows: readonly { created_at: number; quota: number }[],
+  balanceQuota: number | undefined,
+  days = BURN_RATE_WINDOW_DAYS,
+): BurnRate {
+  // Match the UTC buckets used by burnRateWindow; multiple models in a day are one sample.
+  const paidDays = new Set<number>();
+  let spentQuota = 0;
+  for (const row of rows) {
+    if (row.quota > 0 && row.created_at > 0) {
+      paidDays.add(Math.floor(row.created_at / 86400));
+      spentQuota += row.quota;
+    }
+  }
+  if (paidDays.size < 3) return { available: false };
   const dollarsPerDay = quotaToDollars(spentQuota) / days;
   const balance = quotaToDollars(balanceQuota ?? 0);
 
@@ -36,9 +53,12 @@ export function useBurnRate(
     return { available: false };
   }
 
+  const remaining = balance / dollarsPerDay;
+  if (!Number.isFinite(remaining) || remaining > 90)
+    return { available: false };
   return {
     available: true,
     dollarsPerDay,
-    daysRemaining: Math.floor(balance / dollarsPerDay),
+    daysRemaining: Math.floor(remaining),
   };
 }
