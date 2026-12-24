@@ -13,9 +13,14 @@ test("login shares verification across providers and chat preserves the original
     const { window } = parseHTML("<html><body><main></main></body></html>");
     const { document } = window;
     Object.assign(globalThis, { window, document, IS_REACT_ACT_ENVIRONMENT: true });
-    const sent = [];
+    const sent = [], starts = [], redirects = [];
+    window.location = {origin:"https://example.com",assign: u=>redirects.push(new URL(u).hostname)};
+    const oauth = {state:{get: async ({query})=>{
+      starts.push([query.provider,query.turnstile]);
+      return {status:200,data:"fixture"};
+    }}};
     const api = { post: async data => { sent.push(data); return { data: { success: true } }; } };
-    mock.module("@/lib/rpc", () => ({ rpc: { api: { auth: { account: { login: { "email-link": api } } } } } }));
+    mock.module("@/lib/rpc", () => ({ rpc: { api: { auth: { account: { oauth, login: { "email-link": api } } } } } }));
     mock.module("next-intl", () => ({ useTranslations: () => k => k, useLocale: () => "en" }));
     mock.module("@/hooks/ops/status-hook", () => ({ useStatusQuery: () => ({ data: {
       email_link_login: true, google_oauth: true, github_oauth: true, turnstile_check: true, turnstile_site_key: "fixture",
@@ -39,12 +44,23 @@ test("login shares verification across providers and chat preserves the original
     await act(async () => root.render(React.createElement(EmailLinkForm, { onPassword() {} })));
     const social = () => [...document.querySelectorAll("button[aria-label]")].filter(b=> b.getAttribute("aria-label").startsWith("AUTH.OAUTH."));
     assert.deepEqual(social().map(b=>b.getAttribute("aria-label")), ["AUTH.OAUTH.GOOGLE", "AUTH.OAUTH.GITHUB"]);
+    assert.equal(document.querySelector("aside"),null);
+    assert.ok(social().every(b=>!b.disabled && !b.closest("form")));
+    await act(async()=>social()[0].click());
     assert.equal(document.querySelectorAll("aside").length,1);
-    assert.ok(social().every(b=>b.disabled && !b.closest("form")));
-    await act(async () => verify("valid"));
-    assert.ok(social().every(b=>!b.disabled));
-    await act(async () => verify());
-    assert.ok(social().every(b=>b.disabled));
+    const cancelled = verify;
+    await act(async()=>[...document.querySelectorAll("button")].find(b=>b.textContent==="COMMON.CANCEL").click());
+    await act(async()=>cancelled("stale"));
+    assert.equal(starts.length,0);
+    for (const i of [0,1]) {
+      await act(async()=>social()[i].click());
+      assert.ok(social().every(b=>b.disabled));
+      await act(async()=>verify());
+      assert.equal(starts.length,i);
+      await act(async()=>{ verify("fresh"+i); verify("duplicate"); });
+    }
+    assert.deepEqual(starts,[["google","fresh0"],["github","fresh1"]]);
+    assert.deepEqual(redirects,["accounts.google.com","github.com"]);
     await act(async () => root.render(null));
     const email = "user@example.com";
     await act(async () => root.render(React.createElement(EmailLinkForm, {

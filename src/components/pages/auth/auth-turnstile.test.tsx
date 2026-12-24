@@ -67,6 +67,8 @@ test("retrying verification keeps the guest question and never submits it", () =
     await retry();
     assert.equal(renders, 3);
     await act(async () => callbacks["before-interactive-callback"]());
+    assert.equal(timeout, undefined);
+    await act(async () => callbacks["after-interactive-callback"]());
     assert.equal(typeof timeout,"function");
     await act(async () => timeout());
     assert.ok(document.querySelector("[role=status] button"));

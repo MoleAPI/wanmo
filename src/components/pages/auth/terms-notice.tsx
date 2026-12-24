@@ -20,7 +20,10 @@ export function TermsNotice(props: TermsNoticeProps) {
   const t = useTranslations();
 
   return (
-    <p className="text-muted-foreground text-center text-xs leading-relaxed">
+    <p
+      data-terms-notice=""
+      className="text-muted-foreground text-center text-xs leading-relaxed"
+    >
       {t.rich(MESSAGE_KEYS[props.variant], {
         terms: (chunks) => (
           <Link
