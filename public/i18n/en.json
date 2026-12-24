@@ -4556,12 +4556,12 @@
     "NAVIGATE": "Navigate",
     "DASHBOARD": "Dashboard",
     "TOKENS": "API Keys",
-    "LOGS": "Usage Logs",
+    "LOGS": "Logs",
     "AFFILIATE": "Affiliate",
     "BILLING": "Billing",
     "SETTINGS": "Settings",
     "GIFT_CARDS": "Gift Cards",
-    "CONSENTS": "Consents"
+    "CONSENTS": "Model consents"
   },
   "STARTER": {
     "TOOL": "Choose a tool",
@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "+{count} more"
   },
   "LOGS": {
+    "EXPORT_FAILED": "Export failed. Retry or select a shorter date range.",
+    "EXPORT_CSV": "Export CSV",
     "TABLE": {
       "TIME": "Time",
       "CHANNEL": "Channel",

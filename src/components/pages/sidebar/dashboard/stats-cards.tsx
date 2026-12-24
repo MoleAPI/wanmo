@@ -18,21 +18,21 @@ type TileProps = {
 
 function Tile(props: TileProps) {
   return (
-    <div className="flex flex-col gap-2 p-5">
+    <div
+      title={props.caption}
+      className="bg-card flex min-w-0 flex-col gap-1 p-3 sm:p-4"
+    >
       <div className="text-muted-foreground flex items-center gap-1.5">
         <Icon name={props.icon} className="h-3.5 w-3.5" />
-        <span className="font-mono text-[10px] tracking-widest uppercase">
-          {props.label}
-        </span>
+        <span className="text-xs">{props.label}</span>
       </div>
       {props.isLoading ? (
-        <Skeleton className="h-8 w-24" />
+        <Skeleton className="h-6 w-full max-w-24" />
       ) : (
-        <span className="text-foreground text-2xl font-bold tracking-tight tabular-nums">
+        <span className="text-foreground text-lg font-semibold tracking-tight wrap-anywhere tabular-nums">
           {props.value}
         </span>
       )}
-      <span className="text-muted-foreground text-[11px]">{props.caption}</span>
     </div>
   );
 }
@@ -41,7 +41,17 @@ export function StatsCards() {
   const t = useTranslations();
   const dashboard = useDashboardData();
   const stats = processQuotaData(dashboard.rawData, dashboard.periodMinutes);
-  const isLoading = !dashboard.quotaQuery.data;
+  const isLoading = dashboard.quotaQuery.isPending;
+  if (dashboard.quotaQuery.isError)
+    return (
+      <button
+        type="button"
+        className="min-h-11 w-full text-sm underline"
+        onClick={dashboard.refetchAll}
+      >
+        {t("MAIN.ACTIONS.TRY_AGAIN")}
+      </button>
+    );
 
   const tiles: TileProps[] = [
     {
@@ -96,7 +106,7 @@ export function StatsCards() {
   ];
 
   return (
-    <div className="divide-border grid grid-cols-1 divide-y sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 xl:divide-x xl:divide-y-0">
+    <div className="bg-border grid grid-cols-2 gap-px sm:grid-cols-4 xl:grid-cols-7 max-xl:[&>div:first-child]:col-span-2">
       {tiles.map((tile) => (
         <Tile key={tile.label} {...tile} />
       ))}

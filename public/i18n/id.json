@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "+{count} lainnya"
   },
   "LOGS": {
+    "EXPORT_FAILED": "Ekspor gagal. Coba lagi atau pilih periode yang lebih singkat.",
+    "EXPORT_CSV": "Ekspor CSV",
     "TABLE": {
       "TIME": "Waktu",
       "CHANNEL": "Saluran",

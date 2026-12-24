@@ -1,5 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import { useStatusQuery } from "@/hooks/ops/status-hook";
+import { downloadBlob } from "@/lib/utils/client";
+import { Button } from "@/components/ui/button";
+import { logsCsv } from "./export";
 import { DataTable } from "@/components/elements/table/data-table";
 import { buildLogQueryFilters } from "@/components/pages/sidebar/logs/common/log-helpers";
 import {
@@ -46,6 +51,30 @@ export function UsageLogs() {
   const logsQuery = useUsageLogsQuery(queryFilters);
   const statQuery = useUsageLogsStatQuery(statFilters);
   const stat = statQuery.data;
+  const canExport = useStatusQuery().data?.log_export_enabled;
+  const [exporting, setExporting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function exportLogs() {
+    setExporting(true);
+    setFailed(false);
+    try {
+      const params = new URLSearchParams();
+      for (const [key, value] of Object.entries(queryFilters))
+        if (key !== "p" && key !== "page_size" && value != null)
+          params.set(key, String(value));
+      const response = await fetch("/api/ops/logs/export?" + params, {
+        cache: "no-store",
+      });
+      downloadBlob(
+        await logsCsv(response),
+        "wanmo-logs-" + new Date().toISOString().slice(0, 10) + ".csv",
+      );
+    } catch {
+      setFailed(true);
+    } finally {
+      setExporting(false);
+    }
+  }
 
   const columns: ColumnDef<TableFeats, LogRow>[] = [
     {
@@ -62,13 +91,32 @@ export function UsageLogs() {
   ];
   return (
     <>
-      {stat && (
+      {(stat || canExport) && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <StatBadge
-            label={t("LOGS.STAT.USAGE")}
-            value={renderQuota(stat.quota, 6)}
-            accent="bg-sky-500/70"
-          />
+          {stat && (
+            <StatBadge
+              label={t("LOGS.STAT.USAGE")}
+              value={renderQuota(stat.quota, 6)}
+              accent="bg-sky-500/70"
+            />
+          )}
+          {failed && (
+            <span role="alert" className="text-destructive text-sm">
+              {t("LOGS.EXPORT_FAILED")}
+            </span>
+          )}
+          {canExport && (
+            <Button
+              type="button"
+              className="ms-auto min-h-11"
+              variant="outline"
+              onClick={exportLogs}
+              disabled={exporting || !logsQuery.data?.total}
+              aria-busy={exporting}
+            >
+              {exporting ? t("SEARCH.LOADING") : t("LOGS.EXPORT_CSV")}
+            </Button>
+          )}
         </div>
       )}
       <DataTable

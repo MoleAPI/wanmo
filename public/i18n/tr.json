@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "+{count} daha"
   },
   "LOGS": {
+    "EXPORT_FAILED": "Dışa aktarılamadı. Tekrar deneyin veya süreyi kısaltın.",
+    "EXPORT_CSV": "CSV olarak dışa aktar",
     "TABLE": {
       "TIME": "Zaman",
       "CHANNEL": "Kanal",

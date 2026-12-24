@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "+{count} nữa"
   },
   "LOGS": {
+    "EXPORT_FAILED": "Xuất không thành công. Hãy thử lại hoặc rút ngắn khoảng thời gian.",
+    "EXPORT_CSV": "Xuất CSV",
     "TABLE": {
       "TIME": "Thời gian",
       "CHANNEL": "Kênh",

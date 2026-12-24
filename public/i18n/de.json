@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "+{count} weitere"
   },
   "LOGS": {
+    "EXPORT_FAILED": "Export fehlgeschlagen. Erneut versuchen oder Zeitraum verkürzen.",
+    "EXPORT_CSV": "CSV exportieren",
     "TABLE": {
       "TIME": "Zeit",
       "CHANNEL": "Kanal",

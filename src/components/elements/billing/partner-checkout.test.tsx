@@ -32,6 +32,7 @@ test("invoice choices render both the fee and verified-business waiver honestly"
 function renderPicker(
   billing: Partial<ReturnType<typeof useBillingActions>>,
   guest = false,
+  compact = false,
 ) {
   const client = new QueryClient();
   const html = renderToStaticMarkup(
@@ -39,6 +40,7 @@ function renderPicker(
       <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
         <TopUpAmountPicker
           guest={guest}
+          compact={compact}
           billing={billing as ReturnType<typeof useBillingActions>}
         />
       </NextIntlClientProvider>
@@ -115,4 +117,17 @@ test("an unconfigured partner still has bonus and invoice previews with payment 
   expect(html).not.toContain("$10,001");
   expect(html).toContain('max="10000"');
   expect(html).toContain('step="1"');
+});
+
+test("wallet presets open checkout but pricing presets remain choices", () => {
+  const config = {
+    paymentMethod: "card",
+    enableStripe: true,
+    stripeMin: 5,
+    topUpInfo: { amount_options: [5, 10, 20] },
+  } as Partial<ReturnType<typeof useBillingActions>>;
+  const wallet = renderPicker(config, false, true);
+  expect(wallet).not.toContain('role="radio"');
+  expect(wallet).toContain(zh.BILLING.TOPUP.PAY + " $20");
+  expect(renderPicker(config)).toContain('role="radio"');
 });

@@ -178,13 +178,29 @@ export const navigation = (authenticated?: boolean): NavigationItem[] => [
 export const barNavigation = (authenticated?: boolean): NavigationItem[] =>
   navigation(authenticated).filter((item) => !item.hidden);
 
-export const sidebarNavigation = (): NavigationItem[] => {
-  const items: NavigationItem[] = [
-    { name: "CONSOLE.HOME", href: "/dashboard", iconName: "layout-dashboard" },
-    { name: "TOKEN.TABLE.KEY", href: "/token", iconName: "key" },
-    { name: "CONSOLE.USAGE", href: "/logs", iconName: "scroll-text" },
-    { name: "DASHBOARD.PANEL.TOP_UP", href: "/billing", iconName: "wallet" },
-    { name: "NAV.CHAT", href: "/chat", iconName: "message-circle" },
-  ];
-  return items;
-};
+export const sidebarNavigation = (): NavigationItem[] => [
+  {
+    name: "SIDEBAR.DASHBOARD",
+    href: "/dashboard",
+    iconName: "layout-dashboard",
+  },
+  { name: "SIDEBAR.TOKENS", href: "/token", iconName: "key" },
+  { name: "SIDEBAR.LOGS", href: "/logs", iconName: "scroll-text" },
+  { name: "SIDEBAR.BILLING", href: "/billing", iconName: "wallet" },
+  { name: "SIDEBAR.AFFILIATE", href: "/affiliate", iconName: "gift" },
+  { name: "CONSENT.PAGE_TITLE", href: "/consents", iconName: "shield-check" },
+];
+
+export const toolsNavigation: NavigationItem[] = [
+  { name: "NAV.CHAT", href: "/chat", iconName: "message-circle" },
+  { name: "NAV.AI_IMAGE", href: "/ai-image", iconName: "image" },
+  { name: "NAV.AI_VIDEO", href: "/ai-video", iconName: "video" },
+  { name: "NAV.MODELS", href: "/models", iconName: "layers" },
+  { name: "NAV.RANKINGS", href: "/rankings", iconName: "chart-column-big" },
+  {
+    name: "NAV.MODEL_TESTER",
+    href: "/ai-api-model-tester",
+    iconName: "search",
+  },
+  { name: "NAV.DOCS", href: "/docs/platform", iconName: "book-open" },
+];

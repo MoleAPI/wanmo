@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "ועוד {count}"
   },
   "LOGS": {
+    "EXPORT_FAILED": "הייצוא נכשל. יש לנסות שוב או לקצר את טווח התאריכים.",
+    "EXPORT_CSV": "ייצוא CSV",
     "TABLE": {
       "TIME": "זמן",
       "CHANNEL": "ערוץ",

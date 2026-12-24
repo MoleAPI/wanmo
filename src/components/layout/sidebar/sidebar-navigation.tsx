@@ -14,6 +14,7 @@ import {
   isActiveLink,
   navigation,
   sidebarNavigation,
+  toolsNavigation,
 } from "@/components/layout/nav/navigation";
 import { WorkspaceSidebarHeader } from "@/components/pages/sidebar/chat/sidebar/workspace-header";
 import {
@@ -165,7 +166,12 @@ export function SidebarNavigation(props: SidebarNavigationProps) {
   }
 
   const navItems = sidebarNavigation().filter((item) => !item.hidden);
-  return <NavGroup label={t("SIDEBAR.MENU")} items={navItems} />;
+  return (
+    <nav className="grid grid-cols-2 divide-x group-data-[collapsible=icon]:grid-cols-1 group-data-[collapsible=icon]:divide-x-0 group-data-[collapsible=icon]:divide-y [&_[data-sidebar=menu-button]]:h-auto md:[&_[data-sidebar=menu-button]]:min-h-10 [&_[data-sidebar=menu-button]>span:last-child]:wrap-anywhere [&_[data-sidebar=menu-button]>span:last-child]:whitespace-normal">
+      <NavGroup label={t("BILLING.ACCOUNT")} items={navItems} />
+      <NavGroup label={t("CHAT.TOOLS.MENU")} items={toolsNavigation} />
+    </nav>
+  );
 }
 
 function GenerateSidebarNav(props: { authenticated: boolean }) {

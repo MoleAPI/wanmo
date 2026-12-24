@@ -4802,6 +4802,8 @@
     "MODELS_MORE": "還有 {count} 個"
   },
   "LOGS": {
+    "EXPORT_FAILED": "匯出失敗，請縮短時間範圍或重試。",
+    "EXPORT_CSV": "匯出 CSV",
     "TABLE": {
       "TIME": "時間",
       "CHANNEL": "通道",
