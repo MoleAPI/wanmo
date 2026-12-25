@@ -1,5 +1,6 @@
 "use client";
 
+import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
 import { TopUpQuoteDialog } from "@/components/elements/billing/topup-quote-dialog";
 import { TopUpAmountPicker } from "@/components/elements/billing/topup-amount-picker";
 import { StripeCheckoutDialog } from "@/components/elements/billing/guest-payment";
@@ -20,7 +21,11 @@ export function TopUpSection() {
         />
       )}
       <LantuPaymentResume />
-      <TopUpAmountPicker billing={billing} compact />
+      <TopUpAmountPicker
+        billing={billing}
+        compact
+        paymentMethods={<PaymentMethodToggle />}
+      />
     </div>
   );
 }

@@ -38,13 +38,23 @@ export function PaymentMethodToggle(props: {
   const pathname = usePathname();
   const [notice, setNotice] = useState(false);
   const methods = [
-    ...new Set([
-      "card",
-      "crypto",
-      ...billing.availableMethods,
-      "alipay",
-      "wechat",
-    ] as const),
+    ...new Set(
+      pathname === "/billing"
+        ? ([
+            "card",
+            "alipay",
+            "wechat",
+            "crypto",
+            ...billing.availableMethods,
+          ] as const)
+        : ([
+            "card",
+            "crypto",
+            ...billing.availableMethods,
+            "alipay",
+            "wechat",
+          ] as const),
+    ),
   ];
   return (
     <div
@@ -79,7 +89,11 @@ export function PaymentMethodToggle(props: {
             <div key={method} className="min-w-0 pt-2">
               <button
                 type="button"
-                aria-label={t(keys[method])}
+                aria-label={
+                  method === "crypto" && pathname === "/billing"
+                    ? "NOWPayments · " + t(keys[method])
+                    : t(keys[method])
+                }
                 aria-describedby={
                   unconfigured ? `${statusId}-${method}` : undefined
                 }
@@ -115,7 +129,11 @@ export function PaymentMethodToggle(props: {
                   >
                     <PaymentBrand method={method} />
                   </span>
-                  <span>{t(shortKeys[method])}</span>
+                  <span>
+                    {method === "crypto" && pathname === "/billing"
+                      ? "NOWPayments"
+                      : t(shortKeys[method])}
+                  </span>
                 </span>
                 {unconfigured && (
                   <>

@@ -182,18 +182,15 @@ export function SubscriptionSection() {
 
       {plans.length > 0 && (
         <div className="@container space-y-3">
-          <span className="text-muted-foreground block font-mono text-[10px] tracking-widest uppercase">
-            {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
-          </span>
-          <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-3">
+          <div
+            className={
+              plans.length === 4
+                ? "grid gap-3 @lg:grid-cols-2 @5xl:grid-cols-4"
+                : "grid gap-3 @2xl:grid-cols-3"
+            }
+          >
             {plans.map((plan, i) => {
               const recommended = i === Math.floor((plans.length - 1) / 2);
-              const multiplier =
-                plan.plan.price_amount > 0
-                  ? Math.round(
-                      plan.estimated_total_usd / plan.plan.price_amount,
-                    )
-                  : 0;
               const quotaUsd = plan.quota_per_reset_usd;
               const periodSuffix =
                 RESET_TRANSLATION_KEYS[plan.plan.quota_reset_period];
@@ -220,7 +217,7 @@ export function SubscriptionSection() {
 
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-muted-foreground text-sm">$</span>
-                    <span className="text-foreground text-3xl font-bold tabular-nums">
+                    <span className="text-foreground text-2xl font-bold tabular-nums">
                       {plan.plan.price_amount}
                     </span>
                   </div>
@@ -253,7 +250,7 @@ export function SubscriptionSection() {
                         {t(periodSuffix)}
                       </div>
                     )}
-                    {multiplier > 0 && (
+                    {plan.estimated_total_usd > 0 && (
                       <div className="flex items-center gap-2">
                         <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
                         {t("BILLING.SUBSCRIPTION.EST_TOTAL_QUOTA")}: ~$
@@ -277,11 +274,11 @@ export function SubscriptionSection() {
                     )}
                   </div>
 
-                  <div className="mt-auto space-y-2 pt-6">
+                  <div className="mt-auto space-y-2 pt-4">
                     {billing.canSubscribe(plan) && (
                       <Button
-                        variant={i === 0 ? "default" : "outline"}
-                        className="w-full"
+                        variant={recommended ? "default" : "outline"}
+                        className="min-h-11 w-full"
                         onClick={() => billing.subscribe(plan)}
                         disabled={isMutating}
                       >
