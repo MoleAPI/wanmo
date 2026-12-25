@@ -14,7 +14,7 @@ export function SwRegister() {
   const offer = useEffectEvent((apply: () => void) =>
     toast(t("COMMON.UPDATE_AVAILABLE"), {
       id: "sw-update",
-      position: "top-center",
+      position: "bottom-center",
       closeButton: true,
       duration: Infinity,
       action: { label: t("COMMON.UPDATE_RELOAD"), onClick: apply },
