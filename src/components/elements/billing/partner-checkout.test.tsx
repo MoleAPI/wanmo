@@ -1,3 +1,4 @@
+import { pruneClientMessages } from "@/i18n/client-messages";
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
@@ -37,7 +38,11 @@ function renderPicker(
   const client = new QueryClient();
   const html = renderToStaticMarkup(
     <QueryClientProvider client={client}>
-      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+      <NextIntlClientProvider
+        locale="zh-CN"
+        messages={pruneClientMessages(zh) as typeof zh}
+        timeZone="UTC"
+      >
         <TopUpAmountPicker
           guest={guest}
           compact={compact}
