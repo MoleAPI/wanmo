@@ -1,4 +1,16 @@
 {
+  "AUTO_TIER": {
+    "LABEL": "自动选路",
+    "ALL": "全部价格",
+    "LEGACY": "原有自动模式",
+    "UNAVAILABLE": "暂不可用",
+    "GUARD": "仅在同档切换，无可用线路时停止。",
+    "KEEP": "原有自动模式可能切换到其他价格。",
+    "auto-free": "免费",
+    "auto-economy": "经济 · 2 折",
+    "auto-standard": "标准 · 8 折",
+    "auto-official": "官方 · 原价"
+  },
   "METADATA": {
     "TITLE": "{appName} — 多协议 AI 模型路由网关｜免费试用与透明按量计费",
     "DESCRIPTION": "一把 API Key 接入 OpenAI、Anthropic、Gemini、Vertex 与多模态模型。原生兼容 Claude Code、Codex、Cursor、Cherry Studio、OpenClaw 与 OpenCode；提供 :free 免费档、按量余额永不过期、四分组弹性定价与模型级自动熔断。",

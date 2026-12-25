@@ -365,7 +365,7 @@ async function runClientStream(args: {
     // Without stream_options.include_usage the gateway only relays usage when
     // the upstream volunteers it, and most lanes do not.
     ...(args.includeUsage ? { includeUsage: true } : {}),
-    headers: { ...(xGroup ? { "X-Group": xGroup } : {}), ...args.extraHeaders },
+    headers: { ...args.extraHeaders, ...(xGroup ? { "X-Group": xGroup } : {}) },
     fetch: timer.wrapFetch(
       inlineImagesFetch(
         resumableFetch(

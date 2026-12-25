@@ -1,3 +1,4 @@
+import { isAutoTier } from "@/lib/api/auto-tiers";
 import {
   conversationStore,
   readLocalConversations,
@@ -12,6 +13,7 @@ import { handleElysia } from "@/lib/utils/base";
 import { handleError } from "@/lib/utils/client";
 import { presetStore } from "@/lib/db/client/data/rp/rp";
 import {
+  chatGroupAtom,
   chatModelAtom,
   chatStore,
   freshConvId,
@@ -121,6 +123,14 @@ export function createThreadListAdapter(
           return;
         }
 
+        // Automatic titles must not turn a free or pinned conversation into an unpinned charge.
+        if (isAutoTier(chatStore.get(chatGroupAtom) ?? "")) {
+          const localTitle =
+            text.slice(0, 60).trim() || t("CHAT.NEW_CONVERSATION");
+          controller.appendText(localTitle);
+          await persistTitle(id, localTitle);
+          return;
+        }
         const selected = chatStore.get(chatModelAtom);
         const model =
           selected && !isCustomModelId(selected) ? selected : undefined;

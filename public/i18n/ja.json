@@ -1,4 +1,16 @@
 {
+  "AUTO_TIER": {
+    "LABEL": "Auto routing",
+    "ALL": "All prices",
+    "LEGACY": "Legacy Auto",
+    "UNAVAILABLE": "Unavailable",
+    "GUARD": "Only routes in this tier are used.",
+    "KEEP": "Legacy Auto can switch between prices.",
+    "auto-free": "Free",
+    "auto-economy": "Economy · 20%",
+    "auto-standard": "Standard · 80%",
+    "auto-official": "Official · 100%"
+  },
   "METADATA": {
     "TITLE": "{appName}：無料のJanitor AIプロキシ、すべてのAIモデルに使える1つのキー",
     "DESCRIPTION": "GPT、Claude、Gemini、DeepSeek、GLMに使えるOpenAI互換のキーと、Janitor AIとSillyTavern向けの無料プロキシ。無料モデルあり、クレジットカード不要。",

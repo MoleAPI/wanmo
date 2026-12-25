@@ -1,4 +1,16 @@
 {
+  "AUTO_TIER": {
+    "LABEL": "Auto routing",
+    "ALL": "All prices",
+    "LEGACY": "Legacy Auto",
+    "UNAVAILABLE": "Unavailable",
+    "GUARD": "Only routes in this tier are used.",
+    "KEEP": "Legacy Auto can switch between prices.",
+    "auto-free": "Free",
+    "auto-economy": "Economy · 20%",
+    "auto-standard": "Standard · 80%",
+    "auto-official": "Official · 100%"
+  },
   "METADATA": {
     "TITLE": "{appName}: proxy Janitor AI gratuito, una chiave per ogni modello di IA",
     "DESCRIPTION": "Una chiave compatibile con OpenAI per GPT, Claude, Gemini, DeepSeek e GLM, più un proxy gratuito per Janitor AI e SillyTavern. Modelli gratuiti, senza carta di credito.",

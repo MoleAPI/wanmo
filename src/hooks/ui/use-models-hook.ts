@@ -35,7 +35,8 @@ import {
   type ModelsStoreState,
 } from "@/store/models-store";
 import { useAtom, useAtomValue, useStore } from "jotai";
-import { useDeferredValue, useMemo } from "react";
+import { tierModel } from "@/lib/api/auto-tiers";
+import { useDeferredValue, useMemo, useState } from "react";
 
 export const NEW_MODEL_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -138,7 +139,8 @@ export function useModelsFilter() {
 
   // An "Unknown" vendor is filled from the model id (veo-* -> Google) before
   // anything renders, filters or links on it.
-  const models = useMemo(
+  const [tier, setTier] = useState("");
+  const allModels = useMemo(
     () =>
       (
         (data?.models ?? []) as ModelWithPublicPricing<PricingCatalogModel>[]
@@ -146,6 +148,10 @@ export function useModelsFilter() {
     [data?.models],
   );
 
+  const models = useMemo(
+    () => (tier ? allModels.flatMap((m) => tierModel(m, tier)) : allModels),
+    [allModels, tier],
+  );
   const freeCount = useMemo(
     () => models.filter((m) => m.is_free).length,
     [models],
@@ -279,6 +285,9 @@ export function useModelsFilter() {
   );
 
   return {
+    tier,
+    setTier,
+    allModels,
     search,
     setSearch,
     outputModality,

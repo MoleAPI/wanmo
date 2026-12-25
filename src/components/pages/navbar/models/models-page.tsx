@@ -1,5 +1,6 @@
 "use client";
 
+import { AutoTierPicker } from "@/components/elements/auto-tier-picker";
 import { FirstUseGuide } from "@/components/elements/onboarding/first-use-guide";
 
 import { DataTable } from "@/components/elements/table/data-table";
@@ -207,6 +208,12 @@ export function ModelsPage() {
         <SidebarInset className="@container max-h-none! min-w-0 overflow-visible bg-transparent px-4 md:px-6">
           <FirstUseGuide surfaceId="models" />
           <div data-tour="models-filters">
+            <AutoTierPicker
+              all
+              models={m.allModels}
+              value={m.tier}
+              onChange={m.setTier}
+            />
             <ModelsToolbar
               showReset={showReset}
               activeFilterCount={activeFilterCount}

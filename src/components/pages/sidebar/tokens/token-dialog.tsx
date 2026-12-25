@@ -1,5 +1,7 @@
 "use client";
 
+import { isAutoTier, tierOffer } from "@/lib/api/auto-tiers";
+import { AutoTierPicker } from "@/components/elements/auto-tier-picker";
 import { isUsageTiered } from "@/lib/api/pricing";
 import { SectionTitle } from "@/components/elements/content/sidebar-page-header";
 import { MyFormError } from "@/components/elements/form/my-form-error";
@@ -95,6 +97,14 @@ const QUOTA_PRESETS = [1, 10, 50, 100, 500, 1000].map((dollars) => ({
 }));
 
 export function TokenDialog(props: TokenDialogProps) {
+  return (
+    <TokenEditor
+      key={props.open ? (props.token?.id ?? "new") : "closed"}
+      {...props}
+    />
+  );
+}
+function TokenEditor(props: TokenDialogProps) {
   const t = useTranslations();
   const [created, setCreated] = useState<string | null>();
   const createMutation = useCreateTokenMutation();
@@ -104,6 +114,22 @@ export function TokenDialog(props: TokenDialogProps) {
   const isEdit = !!props.token;
   const pricingQuery = usePricingVendorsQuery();
   const catalogQuery = usePricingCatalogQuery();
+  const [choice, setChoice] = useState<string | null>(null);
+  const models = catalogQuery.data?.models ?? [];
+  const oldGroup = props.token?.group ?? "auto";
+  const choiceGroup =
+    choice ??
+    (props.token
+      ? oldGroup
+      : models.some((m) => tierOffer(m, "auto-standard"))
+        ? "auto-standard"
+        : "");
+  const tier = isAutoTier(choiceGroup) ? choiceGroup : null;
+  const blocked = !!(
+    tier &&
+    tier !== oldGroup &&
+    !models.some((m) => tierOffer(m, tier))
+  );
   const userGroupsQuery = useUserGroupsQuery();
   const form = useForm({
     resolver: typeboxResolver(tokenFormSchema),
@@ -168,6 +194,7 @@ export function TokenDialog(props: TokenDialogProps) {
   }
 
   function onSubmit(data: TokenFormSchema) {
+    if (blocked) return;
     if (!data.unlimited_quota && data.remain_quota <= 0) {
       form.setError("remain_quota", {
         type: "manual",
@@ -193,10 +220,13 @@ export function TokenDialog(props: TokenDialogProps) {
         ? data.model_limits.join(",")
         : "",
       allow_ips: data.allow_ips.trim(),
-      group: "auto",
-      cross_group_retry: true,
+      group: tier ?? (isAutoTier(oldGroup) ? "auto" : oldGroup),
+      auto_groups: tier ? null : (props.token?.auto_groups ?? null),
+      cross_group_retry: tier
+        ? false
+        : (props.token?.cross_group_retry ?? true),
       group_mapping:
-        Object.keys(data.group_mapping).length > 0
+        !tier && Object.keys(data.group_mapping).length > 0
           ? JSON.stringify(data.group_mapping)
           : "",
       default_reasoning_effort:
@@ -341,6 +371,12 @@ export function TokenDialog(props: TokenDialogProps) {
                 />
               </div>
 
+              <AutoTierPicker
+                legacy
+                models={models}
+                value={choiceGroup}
+                onChange={setChoice}
+              />
               <details
                 open={isEdit || Object.keys(form.formState.errors).length > 0}
               >
@@ -446,25 +482,30 @@ export function TokenDialog(props: TokenDialogProps) {
 
                   <Separator />
 
-                  <div>
-                    <SectionTitle icon="layers" label={t("TOKEN.FORM.GROUP")} />
-
-                    <div className="flex flex-col gap-2">
-                      <TokenGroupMapping
-                        control={form.control}
-                        mapping={groupMapping}
-                        groups={userGroupsQuery.data ?? {}}
-                        models={pricingQuery.data?.model_vendors ?? []}
-                        prices={modelPrices}
-                        clientRestrictions={
-                          catalogQuery.data?.group_client_restrictions
-                        }
+                  {!tier && (
+                    <div>
+                      <SectionTitle
+                        icon="layers"
+                        label={t("TOKEN.FORM.GROUP")}
                       />
-                      <p className="text-muted-foreground text-[11px]">
-                        {t("TOKEN.FORM.GROUP_MAPPING_HINT")}
-                      </p>
+
+                      <div className="flex flex-col gap-2">
+                        <TokenGroupMapping
+                          control={form.control}
+                          mapping={groupMapping}
+                          groups={userGroupsQuery.data ?? {}}
+                          models={pricingQuery.data?.model_vendors ?? []}
+                          prices={modelPrices}
+                          clientRestrictions={
+                            catalogQuery.data?.group_client_restrictions
+                          }
+                        />
+                        <p className="text-muted-foreground text-[11px]">
+                          {t("TOKEN.FORM.GROUP_MAPPING_HINT")}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <Separator />
 
@@ -636,7 +677,7 @@ export function TokenDialog(props: TokenDialogProps) {
                 >
                   {t("COMMON.CANCEL")}
                 </Button>
-                <Button type="submit" disabled={isPending}>
+                <Button type="submit" disabled={isPending || blocked}>
                   <Icon
                     name={isEdit ? "check" : "plus"}
                     data-icon="inline-start"

@@ -1,4 +1,16 @@
 {
+  "AUTO_TIER": {
+    "LABEL": "自動選擇線路",
+    "ALL": "所有價格",
+    "LEGACY": "原有自動模式",
+    "UNAVAILABLE": "暫不可用",
+    "GUARD": "僅在同級切換，無可用線路時停止。",
+    "KEEP": "原有自動模式可能切換至其他價格。",
+    "auto-free": "免費",
+    "auto-economy": "經濟 · 2 折",
+    "auto-standard": "標準 · 8 折",
+    "auto-official": "官方 · 原價"
+  },
   "METADATA": {
     "TITLE": "{appName}：免費 Janitor AI 代理，一組金鑰通用所有 AI 模型",
     "DESCRIPTION": "一組相容 OpenAI 的金鑰，可用於 GPT、Claude、Gemini、DeepSeek 和 GLM，另有適用於 Janitor AI 與 SillyTavern 的免費代理。提供免費模型，無需信用卡。",
