@@ -1,4 +1,16 @@
 {
+  "AUTO_TIER": {
+    "LABEL": "Auto routing",
+    "ALL": "All prices",
+    "LEGACY": "Legacy Auto",
+    "UNAVAILABLE": "Unavailable",
+    "GUARD": "Only routes in this tier are used.",
+    "KEEP": "Legacy Auto can switch between prices.",
+    "auto-free": "Free",
+    "auto-economy": "Economy · 20%",
+    "auto-standard": "Standard · 80%",
+    "auto-official": "Official · 100%"
+  },
   "METADATA": {
     "TITLE": "{appName}: бесплатный прокси для Janitor AI, один ключ для любых ИИ-моделей",
     "DESCRIPTION": "Один OpenAI-совместимый ключ для GPT, Claude, Gemini, DeepSeek и GLM и бесплатный прокси для Janitor AI и SillyTavern. Бесплатные модели, без банковской карты.",

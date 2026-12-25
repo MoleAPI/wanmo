@@ -1,5 +1,7 @@
 "use client";
 
+import { usePricingCatalogQuery } from "@/hooks/models/pricing-hook";
+import { AutoTierPicker } from "@/components/elements/auto-tier-picker";
 import { ModelSelector } from "@/components/elements/model/model-selector";
 import { Icon } from "@/components/ui/icon";
 import { useConversationQuery } from "@/hooks/ai/chat-hook";
@@ -44,6 +46,7 @@ export function ChatControls() {
   const bestDeal = useAtomValue(bestDealAtom);
   const [dealOpen, setDealOpen] = useAtom(bestDealDialogOpenAtom);
   const [chatGroup, setChatGroup] = useAtom(chatGroupAtom);
+  const catalog = usePricingCatalogQuery();
   const [pickerOpen, setPickerOpen] = useAtom(chatModelPickerOpenAtom);
   return (
     <div className="flex min-w-0 flex-1 items-center gap-1.5">
@@ -61,6 +64,17 @@ export function ChatControls() {
           onOpenChange={setPickerOpen}
         />
       </div>
+      <AutoTierPicker
+        compact
+        value={chatGroup ?? ""}
+        models={(catalog.data?.models ?? []).filter(
+          (m) => m.model_name === chatModel,
+        )}
+        onChange={(v) => {
+          if (v && chatModel) chooseChatModel(chatModel);
+          setChatGroup(v || null);
+        }}
+      />
       {dealOpen && (
         <BestDealDialog open={dealOpen} onOpenChange={setDealOpen} />
       )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { isAutoTier } from "@/lib/api/auto-tiers";
 import {
   DataTableRowActions,
   type RowAction,
@@ -98,9 +99,10 @@ export function TokenGroupCell(props: CellContext<TableFeats, TokenRow>) {
   const mappedModels = Object.keys(mapping);
 
   if (mappedModels.length === 0) {
+    const group = token.group ?? "";
     return (
       <span className="text-muted-foreground font-mono text-xs">
-        {token.group || "-"}
+        {isAutoTier(group) ? t(`AUTO_TIER.${group}`) : token.group || "-"}
       </span>
     );
   }

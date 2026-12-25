@@ -1,4 +1,16 @@
 {
+  "AUTO_TIER": {
+    "LABEL": "Auto routing",
+    "ALL": "All prices",
+    "LEGACY": "Legacy Auto",
+    "UNAVAILABLE": "Unavailable",
+    "GUARD": "Only routes in this tier are used.",
+    "KEEP": "Legacy Auto can switch between prices.",
+    "auto-free": "Free",
+    "auto-economy": "Economy · 20%",
+    "auto-standard": "Standard · 80%",
+    "auto-official": "Official · 100%"
+  },
   "METADATA": {
     "TITLE": "{appName}: بروكسي مجاني لـ Janitor AI ومفتاح واحد لكل نماذج الذكاء الاصطناعي",
     "DESCRIPTION": "مفتاح واحد متوافق مع OpenAI لـ GPT وClaude وGemini وDeepSeek وGLM، مع بروكسي مجاني لـ Janitor AI وSillyTavern. نماذج مجانية ودون بطاقة ائتمان.",

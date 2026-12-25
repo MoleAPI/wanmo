@@ -40,7 +40,7 @@ export async function forwardChatCompletions(args: {
     );
   }
 
-  const group = args.body.group ?? args.group;
+  const group = args.group ?? args.body.group;
   const wire = { ...args.body };
   delete wire.group;
 
