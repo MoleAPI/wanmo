@@ -12,7 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useRef, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { GuestPayment } from "./guest-payment";
 import { PartnerInvoiceOptions } from "./partner-invoice-options";
 
@@ -24,12 +24,14 @@ const usd = (amount: number) =>
 export function TopUpAmountPicker({
   billing,
   compact = false,
+  paymentMethods,
   guest = false,
   restored,
   onPay = (pay) => pay(),
 }: {
   billing: Billing;
   compact?: boolean;
+  paymentMethods?: ReactNode;
   guest?: boolean;
   restored?: { amount: number; email: string };
   onPay?: (pay: () => void) => void;
@@ -38,6 +40,7 @@ export function TopUpAmountPicker({
   const locale = useLocale();
   const auth = useAuthQuery();
   const errorId = useId();
+  const customInput = useRef<HTMLInputElement>(null);
   const [more, setMore] = useState(false);
   const [selected, setSelected] = useState<number | null>(
     restored?.amount ?? null,
@@ -147,23 +150,29 @@ export function TopUpAmountPicker({
 
   if (compact && !configured)
     return (
-      <p role="status" className="text-muted-foreground text-sm">
-        {t(
-          billing.topUpInfo
-            ? "AUTH.WAITLIST.PAYMENTS"
-            : "BILLING.TOPUP.FETCHING_QUOTE",
-        )}
-      </p>
+      <>
+        {paymentMethods}
+        <p role="status" className="text-muted-foreground text-sm">
+          {t(
+            billing.topUpInfo
+              ? "AUTH.WAITLIST.PAYMENTS"
+              : "BILLING.TOPUP.FETCHING_QUOTE",
+          )}
+        </p>
+      </>
     );
-  const limited = direct && !more && (customAllowed || options.length > 6);
   return (
     <div className="space-y-3">
       <div
         role={direct ? "group" : "radiogroup"}
         aria-label={t("PRICING.TOPUP.LABEL")}
-        className="grid grid-cols-3 gap-1.5 sm:grid-cols-6"
+        className={
+          direct
+            ? "grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6"
+            : "grid grid-cols-3 gap-1.5 sm:grid-cols-6"
+        }
       >
-        {(limited ? options.slice(0, 6) : options).map((value) => {
+        {options.map((value) => {
           const tierRate = paygBonusRate(value, billing.amountBonus);
           return (
             <button
@@ -171,7 +180,18 @@ export function TopUpAmountPicker({
               type="button"
               role={direct ? undefined : "radio"}
               aria-label={
-                direct ? t("BILLING.TOPUP.PAY") + " " + usd(value) : undefined
+                direct
+                  ? [
+                      t("BILLING.TOPUP.PAY"),
+                      usd(value),
+                      tierRate > 0 &&
+                        t("BILLING.TOPUP.BONUS_SUMMARY", {
+                          percent: Math.round(tierRate * 10000) / 100,
+                        }),
+                    ]
+                      .filter(Boolean)
+                      .join(" ")
+                  : undefined
               }
               disabled={
                 direct &&
@@ -192,36 +212,39 @@ export function TopUpAmountPicker({
                 if (direct) pay(value, false);
               }}
               className={cn(
-                "relative flex min-h-11 cursor-pointer flex-col flex-wrap items-center justify-center gap-0 rounded-md border px-1 py-1 text-sm font-semibold tabular-nums transition-colors sm:flex-row sm:gap-1",
+                "relative flex min-h-11 min-w-0 cursor-pointer flex-col flex-wrap items-center justify-center rounded-md border px-1 font-semibold tabular-nums transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+                direct
+                  ? "min-h-20 gap-1 py-3 text-base tracking-tight min-[375px]:text-lg sm:text-2xl"
+                  : "py-1 text-sm sm:flex-row sm:gap-1",
                 !useCustom && (!direct || selected !== null) && amount === value
                   ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-ink)"
                   : "border-border hover:bg-accent",
               )}
             >
-              {direct && (
-                <span className="text-xs font-normal">
-                  {t("BILLING.TOPUP.PAY")}
-                </span>
-              )}
               {usd(value)}
-              {tierRate > 0 && (
+              {tierRate > 0 ? (
                 <span className="bg-primary text-primary-foreground rounded px-1.5 py-0.5 text-xs font-semibold">
                   +{Math.round(tierRate * 10000) / 100}%
                 </span>
-              )}
+              ) : direct ? (
+                <span className="text-muted-foreground text-xs font-normal tracking-normal">
+                  {t("BILLING.TOPUP.PAY")}
+                </span>
+              ) : null}
             </button>
           );
         })}
+        {direct && customAllowed && (
+          <button
+            type="button"
+            className="border-border text-muted-foreground hover:bg-accent hover:text-foreground min-h-20 cursor-pointer rounded-md border border-dashed px-1 text-sm font-medium wrap-anywhere"
+            onClick={() => customInput.current?.focus()}
+          >
+            {t("BILLING.TOPUP.CUSTOM_AMOUNT")}
+          </button>
+        )}
       </div>
-      {limited && (
-        <button
-          className="min-h-9 cursor-pointer text-sm underline"
-          type="button"
-          onClick={() => setMore(true)}
-        >
-          {t("CONSOLE.MORE")}
-        </button>
-      )}
+      {paymentMethods}
       {valid && (!direct || selected !== null || useCustom) && rate > 0 && (
         <p role="status" className="text-primary text-sm font-semibold">
           {t("BILLING.TOPUP.BONUS_SUMMARY", {
@@ -259,7 +282,12 @@ export function TopUpAmountPicker({
           )}
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-3 sm:justify-between">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-3",
+          !direct && "sm:justify-between",
+        )}
+      >
         {guestStripe && !more && (
           <button
             className="min-h-9 cursor-pointer text-sm underline"
@@ -272,12 +300,13 @@ export function TopUpAmountPicker({
             {t("BILLING.TOPUP.CUSTOM_AMOUNT")}
           </button>
         )}
-        {!limited && customAllowed && (!guestStripe || more) && (
+        {customAllowed && (!guestStripe || more) && (
           <label className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
             <span>{t("BILLING.TOPUP.CUSTOM_AMOUNT")}</span>
             <span className="border-border focus-within:ring-primary flex h-11 items-center rounded-md border px-3 font-mono text-base focus-within:ring-2">
               $
               <input
+                ref={customInput}
                 autoFocus={guestStripe}
                 type="number"
                 inputMode={creem ? "decimal" : "numeric"}
@@ -290,7 +319,7 @@ export function TopUpAmountPicker({
                   edited.current = true;
                   setCustom(e.target.value);
                 }}
-                placeholder={String(min)}
+                placeholder={direct ? undefined : String(min)}
                 aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
                 aria-invalid={useCustom && !valid}
                 aria-describedby={useCustom && !valid ? errorId : undefined}
@@ -324,10 +353,11 @@ export function TopUpAmountPicker({
             focus={!useCustom && !restored}
             initialEmail={restored?.email}
           />
-        ) : direct && !useCustom ? null : (
+        ) : direct && !customAllowed ? null : (
           <button
             type="button"
             disabled={
+              (direct && !useCustom) ||
               !valid ||
               !configured ||
               !!billing.topUpQuote ||
@@ -337,15 +367,23 @@ export function TopUpAmountPicker({
             className={cn(
               "flex h-11 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50",
               compact
-                ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                ? "bg-primary text-primary-foreground hover:bg-primary/90 sm:w-auto"
                 : "matrix-cta sm:w-auto",
             )}
           >
             {t(configured ? "BILLING.TOPUP.PAY" : "PRICING.TOPUP.OPENING_SOON")}
-            {configured && valid ? " " + usd(amount) : ""}
+            {configured && valid && (!direct || useCustom)
+              ? " " + usd(amount)
+              : ""}
           </button>
         )}
       </div>
+      {direct && (
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          {t("REFUND.ELIGIBILITY_WINDOW")} {t("REFUND.ELIGIBILITY_USAGE")}{" "}
+          {t("REFUND.ELIGIBILITY_COMPLIANCE")}
+        </p>
+      )}
       <div className="text-muted-foreground flex flex-wrap gap-x-5 text-sm">
         <Link href="/refund" className="py-1 underline">
           {t("FOOTER.REFUND")}

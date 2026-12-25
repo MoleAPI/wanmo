@@ -1,3 +1,4 @@
+import { pruneClientMessages } from "@/i18n/client-messages";
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
@@ -37,7 +38,11 @@ function renderPicker(
   const client = new QueryClient();
   const html = renderToStaticMarkup(
     <QueryClientProvider client={client}>
-      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+      <NextIntlClientProvider
+        locale="zh-CN"
+        messages={pruneClientMessages(zh) as typeof zh}
+        timeZone="UTC"
+      >
         <TopUpAmountPicker
           guest={guest}
           compact={compact}
@@ -130,4 +135,29 @@ test("wallet presets open checkout but pricing presets remain choices", () => {
   expect(wallet).not.toContain('role="radio"');
   expect(wallet).toContain(zh.BILLING.TOPUP.PAY + " $20");
   expect(renderPicker(config)).toContain('role="radio"');
+});
+
+test("wallet shows every eligible preset and a disabled custom checkout until edited", () => {
+  const html = renderPicker(
+    {
+      paymentMethod: "card",
+      enableStripe: true,
+      stripeMin: 5,
+      amountBonus: { "1000": 0.03, "10000": 0.05 },
+      topUpInfo: {
+        amount_options: [
+          1, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000,
+        ],
+      },
+    } as ReturnType<typeof useBillingActions>,
+    false,
+    true,
+  );
+  expect(html.match(/aria-label="支付 [$]/g)).toHaveLength(11);
+  expect(html.match(/>\+3%/g)).toHaveLength(3);
+  expect(html).toContain("+5%");
+  expect(html).toContain('name="amount"');
+  expect(html).toMatch(/<button[^>]*disabled=""[^>]*>支付<\/button>/);
+  expect(html).toContain(zh.REFUND.ELIGIBILITY_WINDOW);
+  expect(html).not.toContain(zh.CONSOLE.MORE);
 });

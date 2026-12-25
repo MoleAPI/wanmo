@@ -1,13 +1,11 @@
 "use client";
 
 import { SectionTitle } from "@/components/elements/content/sidebar-page-header";
-import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuthQuery } from "@/hooks/auth/auth-hook";
 import {
-  useHasActiveSubscription,
   useSubscriptionSelfQuery,
   useUpdateBillingPreferenceMutation,
 } from "@/hooks/billing/billing-hook";
@@ -35,7 +33,6 @@ import {
 } from "./transactions-section";
 
 export function Billing() {
-  const hasPlan = useHasActiveSubscription();
   const [tab, setTab] = useState("buy");
   const partner = (useAuthQuery().data?.topup_bonus_percent ?? 0) > 0;
   const t = useTranslations();
@@ -61,45 +58,29 @@ export function Billing() {
 
         <TabsContent value="buy" className="space-y-4">
           <BuySection
+            id="subscription"
+            title={t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")}
+            hint={t("CONSOLE.RENEWAL")}
+          >
+            <SubscriptionSection />
+          </BuySection>
+          <BuySection
             title={t("BILLING.SECTIONS.QUOTA_TOPUP")}
             hint={t("BILLING.SECTIONS.QUOTA_TOPUP_HINT")}
-            action={<PaymentMethodToggle compact />}
           >
             <TopUpSection />
+          </BuySection>
+          <BuySection title={t("BILLING.SECTIONS.REDEEM")}>
+            <RedeemSection />
+            {partner && (
+              <Link href="/gift-cards" className="text-primary underline">
+                {t("SIDEBAR.GIFT_CARDS")}
+              </Link>
+            )}
           </BuySection>
           <SectionBoundary>
             <BillingPreference />
           </SectionBoundary>
-
-          <details
-            id="subscription"
-            open={hasPlan}
-            className="scroll-mt-20 rounded-lg border p-4"
-          >
-            <summary className="cursor-pointer">
-              {t("BILLING.SECTIONS.SUBSCRIPTION_PLANS")} ·{" "}
-              {t("BILLING.PORTAL.MANAGE")}
-            </summary>
-            <SectionBoundary>
-              <p className="text-muted-foreground my-3 text-sm">
-                {t("CONSOLE.RENEWAL")}
-              </p>
-              <SubscriptionSection />
-            </SectionBoundary>
-          </details>
-          <details className="rounded-lg border p-4">
-            <summary className="cursor-pointer">
-              {t("BILLING.SECTIONS.REDEEM")}
-            </summary>
-            <SectionBoundary>
-              <RedeemSection />
-              {partner && (
-                <Link href="/gift-cards" className="text-primary underline">
-                  {t("SIDEBAR.GIFT_CARDS")}
-                </Link>
-              )}
-            </SectionBoundary>
-          </details>
           <Invitation compact />
         </TabsContent>
 
@@ -204,18 +185,17 @@ function BillingPreference() {
 
 function BuySection(props: {
   title: string;
-  hint: string;
-  action?: ReactNode;
+  hint?: string;
+  id?: string;
   children: ReactNode;
 }) {
   return (
-    <section className="border-border border">
-      <header className="border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
-        <div className="flex items-baseline gap-3">
-          <span className="text-sm font-semibold">{props.title}</span>
-          <span className="text-muted-foreground text-sm">{props.hint}</span>
-        </div>
-        {props.action}
+    <section id={props.id} className="border-border scroll-mt-20 border">
+      <header className="border-border flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b px-4 py-3">
+        <h2 className="font-semibold">{props.title}</h2>
+        {props.hint && (
+          <p className="text-muted-foreground text-sm">{props.hint}</p>
+        )}
       </header>
       <div className="p-4">
         <SectionBoundary>{props.children}</SectionBoundary>
