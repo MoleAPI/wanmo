@@ -40,6 +40,7 @@ export function TopUpAmountPicker({
   const locale = useLocale();
   const auth = useAuthQuery();
   const errorId = useId();
+  const customInput = useRef<HTMLInputElement>(null);
   const [more, setMore] = useState(false);
   const [selected, setSelected] = useState<number | null>(
     restored?.amount ?? null,
@@ -233,6 +234,15 @@ export function TopUpAmountPicker({
             </button>
           );
         })}
+        {direct && customAllowed && (
+          <button
+            type="button"
+            className="border-border text-muted-foreground hover:bg-accent hover:text-foreground min-h-20 cursor-pointer rounded-md border border-dashed px-1 text-sm font-medium wrap-anywhere"
+            onClick={() => customInput.current?.focus()}
+          >
+            {t("BILLING.TOPUP.CUSTOM_AMOUNT")}
+          </button>
+        )}
       </div>
       {paymentMethods}
       {valid && (!direct || selected !== null || useCustom) && rate > 0 && (
@@ -272,7 +282,12 @@ export function TopUpAmountPicker({
           )}
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-3 sm:justify-between">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-3",
+          !direct && "sm:justify-between",
+        )}
+      >
         {guestStripe && !more && (
           <button
             className="min-h-9 cursor-pointer text-sm underline"
@@ -291,6 +306,7 @@ export function TopUpAmountPicker({
             <span className="border-border focus-within:ring-primary flex h-11 items-center rounded-md border px-3 font-mono text-base focus-within:ring-2">
               $
               <input
+                ref={customInput}
                 autoFocus={guestStripe}
                 type="number"
                 inputMode={creem ? "decimal" : "numeric"}
@@ -303,7 +319,7 @@ export function TopUpAmountPicker({
                   edited.current = true;
                   setCustom(e.target.value);
                 }}
-                placeholder={String(min)}
+                placeholder={direct ? undefined : String(min)}
                 aria-label={t("BILLING.TOPUP.CUSTOM_AMOUNT")}
                 aria-invalid={useCustom && !valid}
                 aria-describedby={useCustom && !valid ? errorId : undefined}

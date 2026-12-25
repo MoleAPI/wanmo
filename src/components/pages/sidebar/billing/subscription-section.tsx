@@ -199,7 +199,7 @@ export function SubscriptionSection() {
               return (
                 <div
                   key={plan.plan.id}
-                  className={`border-border hover:border-primary/50 flex min-w-0 flex-col border p-5 transition-colors ${
+                  className={`border-border hover:border-primary/50 flex min-w-0 flex-col border p-4 transition-colors ${
                     recommended ? "border-primary/50 bg-primary/2" : ""
                   }`}
                 >
@@ -222,7 +222,7 @@ export function SubscriptionSection() {
                     </span>
                   </div>
 
-                  <div className="text-muted-foreground mt-4 space-y-2 text-xs">
+                  <div className="text-muted-foreground mt-3 grid gap-2 text-sm @sm:grid-cols-2 @2xl:grid-cols-1">
                     <div className="flex items-center gap-2">
                       <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
                       {t("BILLING.SUBSCRIPTION.VALIDITY")}:{" "}

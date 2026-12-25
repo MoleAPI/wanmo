@@ -77,6 +77,13 @@ export function pruneClientMessages(messages: Messages): Messages {
   for (const ns of CLIENT_STRIPPED_NAMESPACES) {
     delete pruned[ns];
   }
+  const refund = rec(messages.REFUND);
+  if (refund)
+    pruned.REFUND = {
+      ELIGIBILITY_WINDOW: refund.ELIGIBILITY_WINDOW,
+      ELIGIBILITY_USAGE: refund.ELIGIBILITY_USAGE,
+      ELIGIBILITY_COMPLIANCE: refund.ELIGIBILITY_COMPLIANCE,
+    };
   const blog = rec(messages.BLOG);
   if (blog)
     pruned.BLOG = Object.fromEntries(
