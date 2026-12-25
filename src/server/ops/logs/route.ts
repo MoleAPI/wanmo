@@ -14,7 +14,7 @@ import {
   getUserLogs,
   getUserTask,
 } from "@/openapi";
-import { deriveUpstream } from "@/server/constants";
+import { deriveUpstream, upstreamApiUrl } from "@/server/constants";
 import { Value } from "@sinclair/typebox/value";
 import { Elysia } from "elysia";
 
@@ -24,6 +24,31 @@ export const logsRoute = new Elysia({ prefix: "/logs" })
   .get(
     "/",
     async ({ query, upstream }) => unwrap(await getUserLogs(query, upstream)),
+    { query: logsQuery },
+  )
+
+  .get(
+    "/export",
+    async ({ query, upstream, request }) => {
+      const url = new URL("/api/log/self/export", upstreamApiUrl);
+      for (const [key, value] of Object.entries(query)) {
+        if (key !== "p" && key !== "page_size" && value != null)
+          url.searchParams.set(key, String(value));
+      }
+      const response = await fetch(url, {
+        headers: upstream.headers,
+        signal: request.signal,
+        cache: "no-store",
+        redirect: "error",
+      });
+      return new Response(response.body, {
+        status: response.status,
+        headers: {
+          "Cache-Control": "no-store",
+          "Content-Type": "application/x-ndjson",
+        },
+      });
+    },
     { query: logsQuery },
   )
 

@@ -89,10 +89,12 @@ export function TopUpAmountPicker({
           (guestStripe && selected === restored?.amount))
       ? selected
       : (options[0] ?? min);
-  const valid =
+  const validAmount = (amount: number) =>
     (creem ? Number.isFinite(amount) : Number.isSafeInteger(amount)) &&
     amount >= min &&
     amount <= max;
+  const valid = validAmount(amount);
+  const direct = compact && !guest;
   const configured = partner
     ? method === "alipay"
       ? billing.enableAlipay
@@ -111,15 +113,15 @@ export function TopUpAmountPicker({
       trackEvent("topup_amount_select", { amount, kind: "custom", method });
     }
   }
-  const pay = () => {
+  const pay = (amount: number, customPayment: boolean) => {
     if (
-      !valid ||
+      !validAmount(amount) ||
       !configured ||
       !!billing.topUpQuote ||
       billing.isTopUpMutating
     )
       return;
-    reportCustomAmount();
+    if (customPayment) reportCustomAmount();
     onPay(() => {
       if (partner && method === "wechat") billing.payLantu(amount, needInvoice);
       else if (partner && method === "alipay")
@@ -135,10 +137,10 @@ export function TopUpAmountPicker({
       else if (method === "paypal") billing.payPayPal(amount);
       else if (method === "digistore") billing.payDigistore(amount);
       else if (creem) {
-        const product = useCustom
+        const product = customPayment
           ? [...products].sort((a, b) => a.price - b.price)[0]
           : products.find((p) => p.price === amount);
-        if (product) billing.payCreem(product.productId, amount, useCustom);
+        if (product) billing.payCreem(product.productId, amount, customPayment);
       }
     });
   };
@@ -153,22 +155,31 @@ export function TopUpAmountPicker({
         )}
       </p>
     );
-  const limited = compact && !more && options.length > 0;
+  const limited = direct && !more && (customAllowed || options.length > 6);
   return (
     <div className="space-y-3">
       <div
-        role="radiogroup"
+        role={direct ? "group" : "radiogroup"}
         aria-label={t("PRICING.TOPUP.LABEL")}
-        className={cn("grid grid-cols-3 gap-1.5", !limited && "sm:grid-cols-6")}
+        className="grid grid-cols-3 gap-1.5 sm:grid-cols-6"
       >
-        {(limited ? options.slice(0, 3) : options).map((value) => {
+        {(limited ? options.slice(0, 6) : options).map((value) => {
           const tierRate = paygBonusRate(value, billing.amountBonus);
           return (
             <button
               key={value}
               type="button"
-              role="radio"
-              aria-checked={!useCustom && amount === value}
+              role={direct ? undefined : "radio"}
+              aria-label={
+                direct ? t("BILLING.TOPUP.PAY") + " " + usd(value) : undefined
+              }
+              disabled={
+                direct &&
+                (!validAmount(value) ||
+                  !!billing.topUpQuote ||
+                  billing.isTopUpMutating)
+              }
+              aria-checked={direct ? undefined : !useCustom && amount === value}
               onClick={() => {
                 if (guestStripe) setMore(false);
                 trackEvent("topup_amount_select", {
@@ -178,14 +189,20 @@ export function TopUpAmountPicker({
                 });
                 setSelected(value);
                 setCustom("");
+                if (direct) pay(value, false);
               }}
               className={cn(
                 "relative flex min-h-11 cursor-pointer flex-col flex-wrap items-center justify-center gap-0 rounded-md border px-1 py-1 text-sm font-semibold tabular-nums transition-colors sm:flex-row sm:gap-1",
-                !useCustom && amount === value
+                !useCustom && (!direct || selected !== null) && amount === value
                   ? "border-(--mx-accent) bg-(--mx-soft) text-(--mx-ink)"
                   : "border-border hover:bg-accent",
               )}
             >
+              {direct && (
+                <span className="text-xs font-normal">
+                  {t("BILLING.TOPUP.PAY")}
+                </span>
+              )}
               {usd(value)}
               {tierRate > 0 && (
                 <span className="bg-primary text-primary-foreground rounded px-1.5 py-0.5 text-xs font-semibold">
@@ -196,7 +213,7 @@ export function TopUpAmountPicker({
           );
         })}
       </div>
-      {limited && (customAllowed || options.length > 3) && (
+      {limited && (
         <button
           className="min-h-9 cursor-pointer text-sm underline"
           type="button"
@@ -205,7 +222,7 @@ export function TopUpAmountPicker({
           {t("CONSOLE.MORE")}
         </button>
       )}
-      {valid && rate > 0 && (
+      {valid && (!direct || selected !== null || useCustom) && rate > 0 && (
         <p role="status" className="text-primary text-sm font-semibold">
           {t("BILLING.TOPUP.BONUS_SUMMARY", {
             percent: Math.round(rate * 10000) / 100,
@@ -307,7 +324,7 @@ export function TopUpAmountPicker({
             focus={!useCustom && !restored}
             initialEmail={restored?.email}
           />
-        ) : (
+        ) : direct && !useCustom ? null : (
           <button
             type="button"
             disabled={
@@ -316,7 +333,7 @@ export function TopUpAmountPicker({
               !!billing.topUpQuote ||
               billing.isTopUpMutating
             }
-            onClick={pay}
+            onClick={() => pay(amount, useCustom)}
             className={cn(
               "flex h-11 w-full cursor-pointer items-center justify-center rounded-md px-6 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50",
               compact

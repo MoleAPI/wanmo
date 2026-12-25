@@ -5,6 +5,7 @@ import {
 } from "@/lib/api/model-modality";
 import { CopyButton } from "@/components/elements/code/copy-button";
 import { VendorIcon } from "@/components/elements/brand/vendor-icon";
+import { TierHint } from "@/components/elements/pricing/tier-hint";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
@@ -13,6 +14,7 @@ import {
   modelDisplayName,
   resolveModelPricing,
   vendorDisplayName,
+  type ModelWithPublicPricing,
 } from "@/lib/api/pricing";
 import type { PricingCatalogModel } from "@/openapi";
 import type {
@@ -71,7 +73,7 @@ import { StudioEntryLink } from "../../studio/studio-entry-link";
 import { CTA as STUDIO_CTA } from "../../studio/studio-style";
 
 interface ModelDetailProps {
-  model: ModelDetailData;
+  model: ModelWithPublicPricing<ModelDetailData>;
   // Sibling selection, similar models and cross links read the full catalog.
   models: PricingCatalogModel[];
   groupRatioMap: Record<string, number>;
@@ -324,15 +326,14 @@ export async function ModelDetail(props: ModelDetailProps) {
           props.groupClientRestrictions ?? m.group_client_restrictions
         }
         autoGroups={m.auto_chain}
-        defaultOpen={laneEntries.length > 1}
+        defaultOpen={laneEntries.length > 1 || !!m.public_tiers}
         summary={
-          m.grid_pricing || m.is_tiered ? (
+          m.grid_pricing || official.usageTiered ? (
             <p className="text-muted-foreground text-sm">
               {t(
                 m.grid_pricing
                   ? "MODEL_PAGE.GRID_PRICING_TITLE"
-                  : "MODEL_PAGE.FAQ_COST_TIERED_A",
-                { name },
+                  : "MODELS.PRICE.TIERED",
               )}
             </p>
           ) : m.is_fixed_price ? (
@@ -356,6 +357,7 @@ export async function ModelDetail(props: ModelDetailProps) {
                 original={official.comparisonOutput}
                 unit={t("MODEL_PAGE.PER_MILLION_UNIT")}
               />
+              <TierHint model={m} />
             </div>
           )
         }

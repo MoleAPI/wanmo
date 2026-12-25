@@ -1,6 +1,5 @@
 "use client";
 
-import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { Icon } from "@/components/ui/icon";
 import { DataTable } from "@/components/elements/table/data-table";
@@ -110,12 +109,8 @@ export function TokenList() {
 
   return (
     <PageContent>
-      <div className="mb-6 flex items-center justify-between">
-        <SidebarPageHeader
-          eyebrow={t("TOKEN.TITLE")}
-          title={t("TOKEN.TABLE.KEY")}
-        />
-        <Button onClick={() => setCreateOpen(true)} size="sm">
+      <div className="mb-3 flex justify-end">
+        <Button onClick={() => setCreateOpen(true)} className="max-md:min-h-11">
           <Icon name="plus" data-icon="inline-start" className="h-4 w-4" />
           {t("TOKEN.CREATE")}
         </Button>

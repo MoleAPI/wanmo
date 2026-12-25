@@ -4,7 +4,7 @@ type StreamUsage = {
   inputTokens: number;
   outputTokens: number;
   cachedInputTokens: number | null;
-  cost: number;
+  cost: number | null;
   durationMs: number;
   tokensPerSecond: number | undefined;
 };

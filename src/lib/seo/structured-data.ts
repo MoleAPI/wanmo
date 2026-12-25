@@ -367,7 +367,7 @@ export function getPublicModelPricing(model: PublicModelPricing) {
   const timestamp = date?.isValid() ? date.toISOString() : undefined;
   if (model.is_free) return { kind: "free" as const, updated: timestamp };
 
-  if (model.grid_pricing || model.is_tiered) {
+  if (model.grid_pricing || (model.is_tiered && !offer)) {
     return { kind: "variable" as const, updated: timestamp };
   }
   const fixed = offer ? offer.rates.fixed : model.fixed_price;
@@ -411,6 +411,8 @@ export function formatPublicModelPricing(model: PublicModelPricing) {
         : "",
     ].filter(Boolean);
     if (amounts.length) rate = `${amounts.join(" / ")} per 1M tokens`;
+    if (model.public_tiers)
+      rate += " (standard tier; other tiers on the model page)";
   }
   return pricing.updated ? `${rate}; price updated ${pricing.updated}` : rate;
 }

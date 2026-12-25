@@ -1,6 +1,5 @@
 "use client";
 
-import { SidebarPageHeader } from "@/components/elements/content/sidebar-page-header";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -20,10 +19,47 @@ import { useEffect, useState } from "react";
 import { balanceState } from "../billing/credit";
 import { UsageRow } from "../logs/common/usage-row";
 import { Starter } from "./starter";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { GuideIcon } from "@/components/pages/docs/guide-icon";
+import { getSetupGuide } from "@/components/pages/docs/setup-guides";
+import dynamic from "next/dynamic";
+
+const sections = [
+  [
+    "ANALYTICS",
+    dynamic(() =>
+      import("./analytics-section").then((m) => m.AnalyticsSection),
+    ),
+  ],
+  [
+    "OVERVIEW",
+    dynamic(() => import("./overview-section").then((m) => m.OverviewSection)),
+  ],
+  ["FLOW", dynamic(() => import("./flow-section").then((m) => m.FlowSection))],
+] as const;
+const guides = [
+  "claude-code",
+  "codex",
+  "gemini-cli",
+  "opencode",
+  "cc-switch",
+  "cherry-studio",
+  "chatbox",
+  "openclaw",
+  "cursor",
+  "open-webui",
+  "lobechat",
+  "dify",
+]
+  .map(getSetupGuide)
+  .filter((g) => g !== undefined);
+
+function balanceText(quota: number) {
+  return renderQuota(quota, 6).replace(/(\.\d{2}\d*?)0+$/, "$1");
+}
 
 export function Dashboard() {
   const t = useTranslations();
-  const locale = useLocale();
   const user = useAuthQuery().data;
   const hasPlan = useHasActiveSubscription();
   const [setupFor, setSetupFor] = useState<number>();
@@ -47,19 +83,7 @@ export function Dashboard() {
   const active = user.request_count > 0;
   return (
     <PageContent>
-      <div className="mx-auto w-full max-w-4xl min-w-0 space-y-5">
-        <div className="flex items-end justify-between gap-3">
-          <SidebarPageHeader
-            eyebrow={t("SIDEBAR.DASHBOARD")}
-            title={t(active ? "DASHBOARD.PANEL.USAGE_GLANCE" : "STARTER.FIRST")}
-          />
-          <time
-            className="text-muted-foreground hidden text-sm sm:block"
-            suppressHydrationWarning
-          >
-            {new Intl.DateTimeFormat(locale).format(new Date())}
-          </time>
-        </div>
+      <div className="mx-auto w-full max-w-6xl min-w-0 space-y-5">
         <section className="bg-card border">
           <Balance
             quota={user.quota}
@@ -67,7 +91,7 @@ export function Dashboard() {
             hasPlan={hasPlan}
             active={active}
           />
-          <div className="flex flex-wrap items-center gap-2 border-t p-4">
+          <div className="flex flex-wrap items-center gap-2 border-t p-3 sm:p-4">
             {!active && !showStarter && (
               <p className="text-muted-foreground mb-2 w-full text-sm">
                 {t("CHAT.EMPTY_DESCRIPTION")}
@@ -95,7 +119,7 @@ export function Dashboard() {
               nativeButton={false}
               render={<Link href="/token" />}
               variant="ghost"
-              className="h-11 grow sm:ms-auto sm:grow-0"
+              className="hidden h-11 sm:ms-auto sm:inline-flex"
             >
               <Icon name="key" />
               {t("SIDEBAR.TOKENS")}
@@ -109,24 +133,56 @@ export function Dashboard() {
             onDismiss={() => setSetupFor(undefined)}
           />
         )}
-        {active ? (
-          <RecentRequests />
-        ) : (
-          <div className="flex flex-wrap gap-x-6 text-sm">
-            <Link className="text-primary py-3 underline" href="/models">
-              {t("ENTERPRISE.GLANCE.CTA")}
-            </Link>
+        <Tabs defaultValue="ANALYTICS" className="gap-4">
+          <TabsList variant="line">
+            {sections.map(([id]) => (
+              <TabsTrigger key={id} value={id} className="min-h-11">
+                {t(`DASHBOARD.SECTION.${id}`)}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {sections.map(([id, Content]) => (
+            <TabsContent key={id} value={id}>
+              <Content />
+            </TabsContent>
+          ))}
+        </Tabs>
+        <section>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-semibold">
+              {t("DOCS_CHAT.COMMON.TAB_INTEGRATIONS")}
+            </h2>
             <Link
-              className="text-primary py-3 underline"
               href="/docs/integrations"
+              className="text-primary py-3 text-sm underline"
             >
               {t("HOME.INTEGRATION.VIEW_GUIDE")}
             </Link>
-            <Link className="text-primary py-3 underline" href="/logs">
-              {t("SIDEBAR.LOGS")}
-            </Link>
           </div>
-        )}
+          <div className="bg-border grid grid-cols-2 gap-px border sm:grid-cols-3 xl:grid-cols-6">
+            {guides.map((g) => (
+              <Link
+                key={g.slug}
+                href={g.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-card hover:bg-accent flex min-h-16 items-center gap-2 px-3 text-sm focus-visible:z-10"
+              >
+                <span className="shrink-0">
+                  <GuideIcon
+                    iconKey={g.iconKey}
+                    logoSrc={g.logoSrc}
+                    logoBg={g.logoBg}
+                    logoMono={g.logoMono}
+                    size={24}
+                  />
+                </span>
+                <span className="wrap-anywhere">{t(g.badgeKey)}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+        {active && <RecentRequests />}
       </div>
     </PageContent>
   );
@@ -177,7 +233,7 @@ function Balance({
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-x-4">
           <strong dir="ltr" className="text-3xl tracking-tight tabular-nums">
-            {renderQuota(quota, 6)}
+            {balanceText(quota)}
           </strong>
           <Link
             onClick={() => {
@@ -223,7 +279,7 @@ function Today() {
         <p className="text-muted-foreground text-sm">{t("STARTER.SPENT")}</p>
         <p className="mt-1 text-lg font-semibold tabular-nums">
           {spend.data
-            ? renderQuota(spend.data.quota, 6)
+            ? balanceText(spend.data.quota)
             : spend.isError
               ? "—"
               : "…"}

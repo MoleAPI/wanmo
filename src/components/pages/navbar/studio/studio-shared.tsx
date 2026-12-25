@@ -52,6 +52,8 @@ export function useStudioPriceText() {
           input: formatPrice(estimate.input),
           output: formatPrice(estimate.output),
         })} ${t("MODEL_PAGE.PER_MILLION_UNIT")}`;
+      case "tiered":
+        return t("MODELS.PRICE.TIERED");
       case "unknown":
         return t("STUDIO.COMMON.PRICE_UNKNOWN");
     }
@@ -84,7 +86,7 @@ export function LivePrice(props: { modelId: string; className?: string }) {
   const priced =
     catalog.status === "ready" &&
     !!model?.online &&
-    estimateStudioCost(model).kind !== "unknown";
+    !["unknown", "tiered"].includes(estimateStudioCost(model).kind);
 
   return (
     <span

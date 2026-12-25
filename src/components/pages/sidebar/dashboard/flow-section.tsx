@@ -113,12 +113,12 @@ export function FlowSection() {
             setMetric(METRICS.find((m) => m === next) ?? "quota")
           }
         >
-          <TabsList variant="line" className="h-7">
+          <TabsList variant="line" className="h-11">
             {METRICS.map((value) => (
               <TabsTrigger
                 key={value}
                 value={value}
-                className="font-mono text-[10px]"
+                className="min-h-10 text-xs"
               >
                 {t(`DASHBOARD.FLOW.${upper(value)}`)}
               </TabsTrigger>
@@ -127,37 +127,49 @@ export function FlowSection() {
         </Tabs>
       }
     >
-      {flowQuery.isLoading ? (
+      {flowQuery.isError ? (
+        <button
+          className="min-h-11 underline"
+          onClick={() => void flowQuery.refetch()}
+        >
+          {t("MAIN.ACTIONS.TRY_AGAIN")}
+        </button>
+      ) : flowQuery.isLoading ? (
         <div className="p-5">
           <Skeleton className="h-80 w-full" />
         </div>
       ) : !hasGraph ? (
         <PanelEmpty icon="shuffle" label={t("DASHBOARD.NO_DATA")} />
       ) : (
-        <div className="p-5">
-          <ResponsiveContainer
-            width="100%"
-            height={Math.max(360, graph.nodes.length * 22)}
-          >
-            <Sankey
-              data={graph}
-              nodePadding={18}
-              nodeWidth={12}
-              margin={{ top: 8, right: 170, bottom: 8, left: 8 }}
-              link={{ stroke: "var(--muted-foreground)", strokeOpacity: 0.35 }}
-              node={<FlowNode />}
+        <div className="overflow-x-auto p-4">
+          <div className="min-w-[36rem]">
+            <ResponsiveContainer
+              width="100%"
+              height={Math.max(360, graph.nodes.length * 22)}
             >
-              <Tooltip
-                formatter={(value: number) => formatValue(value)}
-                contentStyle={{
-                  background: "var(--card)",
-                  border: "1px solid var(--border)",
-                  fontFamily: "monospace",
-                  fontSize: 11,
+              <Sankey
+                data={graph}
+                nodePadding={18}
+                nodeWidth={12}
+                margin={{ top: 8, right: 170, bottom: 8, left: 8 }}
+                link={{
+                  stroke: "var(--muted-foreground)",
+                  strokeOpacity: 0.35,
                 }}
-              />
-            </Sankey>
-          </ResponsiveContainer>
+                node={<FlowNode />}
+              >
+                <Tooltip
+                  formatter={(value: number) => formatValue(value)}
+                  contentStyle={{
+                    background: "var(--card)",
+                    border: "1px solid var(--border)",
+                    fontFamily: "monospace",
+                    fontSize: 11,
+                  }}
+                />
+              </Sankey>
+            </ResponsiveContainer>
+          </div>
         </div>
       )}
     </SectionCard>

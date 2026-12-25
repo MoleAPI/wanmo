@@ -55,7 +55,8 @@ export type GallerySelection = {
  */
 export type GalleryPrice =
   | { kind: "discount"; pct: number }
-  | { kind: "price"; amount: number; unit: MultimodalPriceUnit };
+  | { kind: "price"; amount: number; unit: MultimodalPriceUnit }
+  | { kind: "tiered" };
 
 /** How many of a vendor's newest full-tier models compete for its slot. A
  *  verified saving may lift a model over a newer sibling inside this pool,
@@ -95,6 +96,10 @@ export function isPaid(model: GalleryModel): boolean {
   return price.input > 0 || price.output > 0 || price.fixed > 0;
 }
 
+/** A card can also carry a model that only bills by usage tier. */
+const isShowable = (model: GalleryModel) =>
+  isPaid(model) || resolveModelPricing(model).usageTiered;
+
 // Code-unit order, not localeCompare: the server and the browser must agree.
 export function byId(a: GalleryModel, b: GalleryModel): number {
   if (a.model_name === b.model_name) return 0;
@@ -129,6 +134,7 @@ export function byFlagship(a: GalleryModel, b: GalleryModel): number {
 export function galleryPrice(model: GalleryModel): GalleryPrice {
   const resolved = resolveModelPricing(model);
   const price = cardPrice(model, resolved);
+  if (price.kind === "tiered") return price;
   if (price.kind === "tokens") {
     const pct = verifiedSavingsPct(resolved);
     if (pct !== null) return { kind: "discount", pct };
@@ -225,7 +231,7 @@ function pickMedia(models: GalleryModel[]): GalleryMedia[] {
   const candidates = models
     .flatMap((model) => {
       const modality = multimodalModality(model);
-      return (modality === "video" || modality === "image") && isPaid(model)
+      return (modality === "video" || modality === "image") && isShowable(model)
         ? [{ model, modality }]
         : [];
     })
@@ -271,7 +277,7 @@ function pickMedia(models: GalleryModel[]): GalleryMedia[] {
 
 function pickText(models: GalleryModel[]): GalleryText[] {
   const text = models.filter(
-    (m) => deriveOutputModality(m) === "text" && isPaid(m),
+    (m) => deriveOutputModality(m) === "text" && isShowable(m),
   );
   const picked: GalleryModel[] = [];
   const take = (m: GalleryModel | undefined) => {

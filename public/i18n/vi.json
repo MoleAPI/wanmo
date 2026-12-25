@@ -427,7 +427,13 @@
       "PER_MILLION": " · 1 triệu token",
       "VARIES_TOOLTIP": "Giá hiển thị là mức thấp nhất khả dụng. Chi phí thực tế phụ thuộc vào nhà cung cấp xử lý yêu cầu của bạn.",
       "CUSTOM": "Tính phí tùy chỉnh",
-      "TIERED": "Theo cấp",
+      "TIERED": "Theo bậc sử dụng",
+      "TIER": "Bậc",
+      "TIER_LONG_CONTEXT": "Ngữ cảnh dài tính riêng",
+      "TIER_TIME": "Thay đổi theo khung giờ",
+      "TIER_PEAK": "Giờ cao điểm",
+      "TIER_OFF_PEAK": "Giờ thấp điểm",
+      "TIER_N": "Bậc {n}",
       "CACHE_WRITE": "Ghi cache",
       "CACHE_READ": "Đọc cache"
     },
@@ -1747,7 +1753,7 @@
     "CODE_DESC": "Trỏ bất kỳ SDK tương thích OpenAI nào đến {appName} và yêu cầu mô hình theo tên. Thay YOUR_API_KEY bằng key thật từ bảng điều khiển của bạn.",
     "FAQ_COST_A": "Đầu vào có giá {input} mỗi 1 triệu token, đầu ra {output} mỗi 1 triệu token. Tính phí theo từng token, không làm tròn theo kích thước lô.",
     "FAQ_COST_FIXED_A": "{name} được tính phí theo đơn giá cố định {price} {unit}.",
-    "FAQ_COST_TIERED_A": "{name} dùng định giá theo cấp: mức giá phụ thuộc vào độ dài ngữ cảnh hoặc số lượng token. Xem bảng cấp ở trên để biết mức chính xác cho từng cấp.",
+    "FAQ_COST_TIERED_A": "{name} dùng định giá theo cấp: mức giá phụ thuộc vào độ dài ngữ cảnh hoặc số lượng token.",
     "FAQ_COST_GRID_A": "{name} dùng lưới giá dựa trên tham số yêu cầu. Xem lưới ở trên để biết mức chính xác.",
     "FAQ_CONTEXT_A": "{name} hỗ trợ cửa sổ ngữ cảnh {context} token, chia sẻ giữa prompt của bạn và phản hồi của mô hình.",
     "SIMILAR_TITLE": "Mô hình tương tự",
@@ -4796,6 +4802,8 @@
     "MODELS_MORE": "+{count} nữa"
   },
   "LOGS": {
+    "EXPORT_FAILED": "Xuất không thành công. Hãy thử lại hoặc rút ngắn khoảng thời gian.",
+    "EXPORT_CSV": "Xuất CSV",
     "TABLE": {
       "TIME": "Thời gian",
       "CHANNEL": "Kênh",

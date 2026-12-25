@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  SectionTitle,
-  SidebarPageHeader,
-} from "@/components/elements/content/sidebar-page-header";
+import { SectionTitle } from "@/components/elements/content/sidebar-page-header";
 import { PaymentMethodToggle } from "@/components/elements/billing/payment-method-toggle";
 import { SectionBoundary } from "@/components/elements/feedback/section-boundary";
 import { PageContent } from "@/components/layout/sidebar/sidebar-layout";
@@ -45,12 +42,6 @@ export function Billing() {
 
   return (
     <PageContent>
-      <SidebarPageHeader
-        className="mb-6"
-        eyebrow={t("SIDEBAR.BILLING")}
-        title={t("DASHBOARD.PANEL.TOP_UP")}
-      />
-
       <div className="mb-6">
         <SectionBoundary>
           <AccountStats onHistory={() => setTab("topup-transactions")} />

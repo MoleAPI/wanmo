@@ -75,7 +75,7 @@ function buildMediaMeta(args: {
       endpoint: args.endpoint,
     },
   };
-  if (inputTokens > 0 || outputTokens > 0 || cost > 0) {
+  if (inputTokens > 0 || outputTokens > 0 || (cost ?? 0) > 0) {
     meta.usage = {
       inputTokens,
       outputTokens,

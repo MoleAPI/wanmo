@@ -233,7 +233,8 @@ export function TextBatch({
     router,
     setSplit,
   ]);
-  const cost = estimateDraftCost(estimateStudioCost(model), requestFor(0));
+  const price = estimateStudioCost(model);
+  const cost = estimateDraftCost(price, requestFor(0));
   const canGenerate =
     !!model && cost !== null && !!draft.prompt.trim() && retryAt <= now;
   const title = (index: number) => t("STUDIO.BATCH.DRAFT", { n: index + 1 });
@@ -404,7 +405,11 @@ export function TextBatch({
             {t("STUDIO.CREATE.COST_LABEL")} ·{" "}
             <strong>
               {cost === null
-                ? t("STUDIO.COMMON.PRICE_UNKNOWN")
+                ? t(
+                    price.kind === "tiered"
+                      ? "MODELS.PRICE.TIERED"
+                      : "STUDIO.COMMON.PRICE_UNKNOWN",
+                  )
                 : t("STUDIO.CREATE.COST_TOTAL", {
                     total: formatPrice(cost * draft.count),
                   })}

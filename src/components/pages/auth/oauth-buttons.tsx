@@ -21,7 +21,8 @@ import type { CustomerType } from "@/lib/validation/auth";
 import type { StatusData } from "@/openapi";
 import { getCookie } from "cookies-next/client";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { AuthTurnstile } from "./auth-turnstile";
+import { useRef, useState } from "react";
 
 type OAuthButtonsProps = {
   status: StatusData;
@@ -94,6 +95,8 @@ export function buildOAuthAuthorizeUrl(
 export function OAuthButtons(props: OAuthButtonsProps) {
   const t = useTranslations();
   const [loading, setLoading] = useState<string | null>(null);
+  const [challenge, setChallenge] = useState<OAuthProvider>();
+  const waiting = useRef<OAuthProvider | null>(null);
   const termsShown = useTermsShown(props.termsVariant);
 
   const providers: OAuthProvider[] = [
@@ -114,7 +117,15 @@ export function OAuthButtons(props: OAuthButtonsProps) {
   const awaitingTurnstile =
     props.status.turnstile_check === true && !props.turnstileToken;
 
-  async function handleOAuth(provider: OAuthProvider) {
+  function select(provider: OAuthProvider) {
+    if (!awaitingTurnstile)
+      return void handleOAuth(provider, props.turnstileToken);
+    waiting.current = provider;
+    setChallenge(provider);
+    props.onPending?.(true);
+  }
+
+  async function handleOAuth(provider: OAuthProvider, token?: string) {
     trackEvent("signup_start", { method: "oauth" });
     setLoading(provider.key);
     props.onPending?.(true);
@@ -129,7 +140,7 @@ export function OAuthButtons(props: OAuthButtonsProps) {
             redirect: callbackUrl,
             aff: typeof affCode === "string" ? affCode : undefined,
             customer_type: props.signup?.customerType,
-            turnstile: props.turnstileToken,
+            turnstile: token,
             attr: serializeAttributionForQuery(readAttributionCookie()),
             ...termsShown,
           },
@@ -185,6 +196,31 @@ export function OAuthButtons(props: OAuthButtonsProps) {
         <div className="bg-border/60 h-px flex-1" />
       </div>
 
+      {challenge && props.status.turnstile_site_key && (
+        <div className="flex flex-col items-center">
+          <AuthTurnstile
+            ref={null}
+            siteKey={props.status.turnstile_site_key}
+            onToken={(token) => {
+              if (!token || waiting.current !== challenge) return;
+              waiting.current = null;
+              setChallenge(undefined);
+              void handleOAuth(challenge, token);
+            }}
+          />
+          <button
+            type="button"
+            className="min-h-11 text-sm underline"
+            onClick={() => {
+              waiting.current = null;
+              setChallenge(undefined);
+              props.onPending?.(false);
+            }}
+          >
+            {t("COMMON.CANCEL")}
+          </button>
+        </div>
+      )}
       {props.notice}
 
       <div
@@ -199,10 +235,18 @@ export function OAuthButtons(props: OAuthButtonsProps) {
             key={provider.key}
             type="button"
             aria-label={provider.label}
-            aria-busy={loading === provider.key}
-            onClick={() => handleOAuth(provider)}
-            disabled={props.disabled || loading !== null || awaitingTurnstile}
-            className="border-border/60 bg-background/60 hover:bg-accent text-foreground flex min-h-11 w-full min-w-0 items-center justify-center gap-2 rounded-2xl border px-2 text-sm font-medium wrap-anywhere transition-colors disabled:opacity-50"
+            aria-busy={
+              loading === provider.key || challenge?.key === provider.key
+            }
+            onClick={() => select(provider)}
+            disabled={
+              props.disabled ||
+              loading !== null ||
+              !!challenge ||
+              (awaitingTurnstile &&
+                (!props.beforeEmail || !props.status.turnstile_site_key))
+            }
+            className="border-border/60 bg-background/60 hover:bg-accent text-foreground aria-busy:border-primary flex min-h-11 w-full min-w-0 items-center justify-center gap-2 rounded-2xl border px-2 text-sm font-medium wrap-anywhere transition-colors disabled:opacity-50 aria-busy:opacity-100!"
           >
             {loading === provider.key ? (
               <span className="text-muted-foreground text-xs">...</span>

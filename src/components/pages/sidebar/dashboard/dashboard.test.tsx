@@ -31,6 +31,10 @@ test("chat and setup are separate, and returning users see usage first", () => {
   const first = render(0, 500000);
   expect(first).toContain('href="/zh-CN/chat"');
   expect(first).toContain(zh.CONSOLE.CONNECT);
+  for (const tab of Object.values(zh.DASHBOARD.SECTION))
+    expect(first).toContain(tab);
+  expect(first).toContain("/docs/integrations/cc-switch");
+  expect(first).toContain("/docs/integrations/cherry-studio");
   expect(first).not.toContain(zh.CONSOLE.PREPARE);
   expect(first).not.toContain(zh.STARTER.SPENT);
   const returning = render(1, 500000);

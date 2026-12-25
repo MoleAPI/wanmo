@@ -101,7 +101,8 @@ export async function ModelDirectorySection(props: {
                           {m.model_name}
                         </span>
                         <span className="text-muted-foreground block truncate font-mono text-xs">
-                          {vendorDisplayName(m.vendor)} · {priceSummary(m)}
+                          {vendorDisplayName(m.vendor)} ·{" "}
+                          {priceSummary(m, t("MODELS.PRICE.TIERED"))}
                         </span>
                       </span>
                     </Link>

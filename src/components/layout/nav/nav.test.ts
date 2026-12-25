@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { barNavigation, navigation } from "./navigation";
+import {
+  barNavigation,
+  navigation,
+  sidebarNavigation,
+  toolsNavigation,
+} from "./navigation";
 
 const ROOT = join(import.meta.dir, "../../../..");
 const I18N = join(ROOT, "public/i18n");
@@ -390,4 +395,28 @@ test("workspace, docs and mobile branding share a 56px header", () => {
     expect(source).not.toContain("h-12");
     expect(source).not.toContain("height: 47");
   }
+});
+
+test("console and tools have separate navigation groups", () => {
+  expect(sidebarNavigation().map((i) => i.href)).toEqual([
+    "/dashboard",
+    "/token",
+    "/logs",
+    "/billing",
+    "/affiliate",
+    "/consents",
+    "/settings",
+  ]);
+  expect(sidebarNavigation(true).map((item) => item.href)).toContain(
+    "/gift-cards",
+  );
+  expect(toolsNavigation.map((i) => i.href)).toEqual([
+    "/chat",
+    "/ai-image",
+    "/ai-video",
+    "/models",
+    "/rankings",
+    "/ai-api-model-tester",
+    "/docs/platform",
+  ]);
 });

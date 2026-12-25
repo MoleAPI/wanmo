@@ -1,5 +1,6 @@
 import { tintClass, type Tint } from "@/components/elements/brand/tint";
 import { VendorBrand } from "@/components/elements/brand/vendor-brand";
+import { TierHint } from "@/components/elements/pricing/tier-hint";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/i18n/navigation";
 import {
@@ -120,18 +121,23 @@ export function MultimodalModelCard(props: {
           </p>
           <p className="mt-auto flex flex-wrap items-baseline gap-x-1.5 pt-1">
             <span className="text-foreground font-mono text-lg font-semibold tabular-nums">
-              {price.kind === "tokens"
-                ? `${formatPrice(price.input)} / ${formatPrice(price.output)}`
-                : formatPrice(price.value)}
+              {price.kind === "tiered"
+                ? t("MODELS.PRICE.TIERED")
+                : price.kind === "tokens"
+                  ? `${formatPrice(price.input)} / ${formatPrice(price.output)}`
+                  : formatPrice(price.value)}
             </span>
-            <span className="text-muted-foreground text-sm">
-              {t(PRICE_UNIT_LABEL[price.unit])}
-            </span>
+            {price.kind !== "tiered" && (
+              <span className="text-muted-foreground text-sm">
+                {t(PRICE_UNIT_LABEL[price.unit])}
+              </span>
+            )}
             {price.kind === "fixed" && price.official !== null && (
               <span className="text-muted-foreground font-mono text-sm tabular-nums line-through">
                 {formatPrice(price.official)}
               </span>
             )}
+            <TierHint model={model} />
           </p>
           {price.kind === "tokens" && modality === "image" && (
             <p className="text-muted-foreground text-xs">

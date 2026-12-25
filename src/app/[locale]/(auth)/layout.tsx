@@ -34,7 +34,7 @@ export default async function AuthLayout(props: Props) {
         <MatrixRainCanvasLazy />
         <div className="matrix-veil absolute inset-0" />
       </div>
-      <div className="relative z-10 flex w-full flex-col items-center">
+      <div className="relative z-10 flex w-full flex-col items-center has-[[data-terms-notice]]:[&>footer]:hidden">
         <div className="animate-slide-up mb-8 flex items-center gap-2">
           <Link href="/" className="flex items-center">
             <BrandLockup size={36} priority />
@@ -45,7 +45,7 @@ export default async function AuthLayout(props: Props) {
           <AuthContent>{props.children}</AuthContent>
         </Suspense>
 
-        <p className="text-muted-foreground animate-fade-in mt-8 text-center text-xs">
+        <footer className="text-muted-foreground animate-fade-in mt-8 text-center text-xs">
           <Link
             href="/terms"
             className="hover:text-foreground transition-colors"
@@ -59,7 +59,7 @@ export default async function AuthLayout(props: Props) {
           >
             {t("FOOTER.LEGAL_PRIVACY")}
           </Link>
-        </p>
+        </footer>
       </div>
     </main>
   );

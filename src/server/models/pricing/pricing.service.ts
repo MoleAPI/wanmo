@@ -21,14 +21,25 @@ import type {
   ModelDetailData,
 } from "@/lib/validation/data-policy";
 
-export type NormalizedPricingCatalogData = Omit<PricingCatalogData, "models"> & {
+export type NormalizedPricingCatalogData = Omit<
+  PricingCatalogData,
+  "models"
+> & {
   models: ModelWithPublicPricing<PricingCatalogModel>[];
   group_client_restrictions?: GroupClientRestrictions;
 };
 
+// Remove tieredModels once every gateway sends is_tiered on list rows. Until
+// then use the billing modes already read from /api/pricing, without a request.
+function normalizeModels(models: PricingCatalogModel[]) {
+  const tiered = pricingMetaCache?.data.tieredModels;
+  return models.map((m) => normalizeModelPublicPricing(m, tiered));
+}
+
 function normalizeCatalog(
   data: PricingCatalogData,
 ): NormalizedPricingCatalogData {
+  const models = normalizeModels(data.models ?? []);
   const cachedRestrictions =
     pricingMetaCache && pricingMetaCache.expiresAt > Date.now()
       ? pricingMetaCache.data.groupClientRestrictions
@@ -37,7 +48,7 @@ function normalizeCatalog(
     parsePricingData(data).groupClientRestrictions ?? cachedRestrictions;
   return {
     ...data,
-    models: (data.models ?? []).map((m) => normalizeModelPublicPricing(m)),
+    models,
     ...(restrictions ? { group_client_restrictions: restrictions } : {}),
   };
 }
@@ -58,12 +69,12 @@ export const getCatalog = cache(async (full = false, includeOffline = false) =>
 
 export const getVendorCatalog = cache(async (vendor: string) => {
   const res = await getPricingCatalog({ vendor, include_offline: true });
-  return unwrap(res).models.map((m) => normalizeModelPublicPricing(m));
+  return normalizeModels(unwrap(res).models);
 });
 
 export const getImageModels = cache(async () => {
   const res = await getPricingCatalog({ full: true, type: "image" });
-  return unwrap(res).models.map((m) => normalizeModelPublicPricing(m));
+  return normalizeModels(unwrap(res).models);
 });
 
 // Submit-then-poll image lanes (AI Horde), which the image filter above leaves
@@ -74,7 +85,7 @@ export const getTaskImageModels = cache(async () => {
     type: "image",
     endpoint: "aihorde",
   });
-  return unwrap(res).models.map((m) => normalizeModelPublicPricing(m));
+  return normalizeModels(unwrap(res).models);
 });
 
 const PRICING_META_TTL_MS = 60_000;
@@ -128,7 +139,8 @@ export const getModelByName = cache(
         ]),
       ];
       const usableGroup = pickUsableGroup(meta.usableGroup, keys);
-      const detailRestrictions = parsePricingData(rawDetail).groupClientRestrictions;
+      const detailRestrictions =
+        parsePricingData(rawDetail).groupClientRestrictions;
       const clientRestrictions = {
         ...pickGroupClientRestrictions(meta.groupClientRestrictions, keys),
         ...(detailRestrictions

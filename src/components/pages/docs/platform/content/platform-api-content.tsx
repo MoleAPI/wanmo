@@ -63,6 +63,8 @@ const PRICE_FORMULA = `input  $/1M = model_ratio * 2 * group_ratio
 output $/1M = input * completion_ratio
 cached $/1M = input * cache_ratio
 
+is_tiered: true -> ratios do not apply, read public_price and public_tiers
+
 glm-5.3 on a7-bbgt-2846: 0.63 * 2 * 0.0405 = $0.05103 / 1M in
                           0.05103 * 3.1429  = $0.16038 / 1M out`;
 

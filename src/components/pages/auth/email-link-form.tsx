@@ -362,7 +362,10 @@ export function EmailLinkForm({
           termsVariant={notice}
           turnstileToken={captcha}
           disabled={busy || !!queued}
-          onPending={setOauthPending}
+          onPending={(pending) => {
+            setOauthPending(pending);
+            if (pending) setCaptcha(undefined);
+          }}
           onTurnstileSpent={() => {
             setCaptcha(undefined);
             ref.current?.reset();
@@ -431,7 +434,10 @@ export function EmailLinkForm({
             autoComplete="email"
             defaultValue={initialEmail}
             ref={captureEmail}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (firstScreen && !e.target.value.trim()) setCaptcha(undefined);
+            }}
             maxLength={254}
             required
             aria-label={t("AUTH.FORM.EMAIL")}
@@ -440,6 +446,9 @@ export function EmailLinkForm({
           />
         )}
         {required &&
+          (!firstScreen ||
+            !status.turnstile_site_key ||
+            (!oauthPending && !!email.trim())) &&
           (!sent || (!seconds && (!onChatVerified || queued))) &&
           (status.turnstile_site_key ? (
             <div className="flex justify-center">
