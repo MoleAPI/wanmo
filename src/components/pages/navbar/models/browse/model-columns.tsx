@@ -217,7 +217,7 @@ export function buildModelColumns(opts: {
             />
             <TierHint
               model={m}
-              className="text-[11px] leading-[15px] whitespace-nowrap"
+              className="text-right text-[11px] leading-[15px] whitespace-normal"
             />
           </div>
         );

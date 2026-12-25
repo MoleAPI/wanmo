@@ -1,3 +1,4 @@
+import { TierHint } from "@/components/elements/pricing/tier-hint";
 import type {
   ModelWithPublicPricing,
   PublicPriceTier,
@@ -71,4 +72,28 @@ it("keeps one row per tier when a label repeats", () => {
       tier({ ...peak, min_len: 272000 }),
     ]),
   ).toEqual(["≤ 27.2万 · 高峰", "> 27.2万 · 高峰"]);
+});
+
+it("shows the public context boundary only for adjoining tiers", () => {
+  const hint = (min: number) =>
+    renderToStaticMarkup(
+      <NextIntlClientProvider locale="zh-CN" messages={zh} timeZone="UTC">
+        <TierHint
+          model={{
+            public_price: {
+              tier: "relay",
+              ratio: 1,
+              unit: "usd_per_million_tokens",
+              rates: { input: 1, output: 2 },
+            },
+            public_tiers: [
+              tier({ standard: true, max_len: 272000 }),
+              tier({ min_len: min }),
+            ],
+          }}
+        />
+      </NextIntlClientProvider>,
+    );
+  expect(hint(272000)).toContain("&gt; 27.2万");
+  expect(hint(300000)).not.toContain("27.2万");
 });
