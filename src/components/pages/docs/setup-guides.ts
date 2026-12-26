@@ -276,6 +276,37 @@ export const SETUP_GUIDES: SetupGuide[] = [
       "DOCS.LIBRECHAT.TS_2_DESC",
       "DOCS.LIBRECHAT.TS_3_DESC",
     ],
+    verification: {
+      version:
+        "Docs 841826cc (LibreChat repo main f445c04b; latest prerelease v0.8.9)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "LibreChat custom endpoints quick start",
+          url: "https://www.librechat.ai/docs/quick_start/custom_endpoints",
+        },
+        {
+          label: "LibreChat custom endpoint object structure",
+          url: "https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/custom_endpoint",
+        },
+        {
+          label: "LibreChat custom_endpoint.mdx (pinned docs commit)",
+          url: "https://github.com/LibreChat-AI/librechat.ai/blob/841826cc7ca49b6bb96c124bc207dbfacd55b219/content/docs/configuration/librechat_yaml/object_structure/custom_endpoint.mdx",
+        },
+        {
+          label: "LibreChat releases",
+          url: "https://github.com/LibreChat-AI/LibreChat/releases",
+        },
+        {
+          label: "Public anonymous Wanmo models catalog",
+          url: "https://api.wanmo.ai/v1/models",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
   },
   {
     slug: "open-webui",
@@ -615,6 +646,28 @@ Model ID: YOUR_MODEL_ID`,
       },
     ],
     gotchaKeys: ["DOCS.TYPINGMIND.TS_1_DESC", "DOCS.TYPINGMIND.TS_2_DESC"],
+    verification: {
+      version: "Official TypingMind guide (unversioned hosted page)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "TypingMind guide — Add custom model (OpenAI Chat Completions API)",
+          url: "https://www.typingmind.com/guide/use-openai-api-key-to-chat-with-ai",
+        },
+        {
+          label: "TypingMind Security & Compliance",
+          url: "https://docs.typingmind.com/security-and-compliance",
+        },
+        {
+          label: "Public anonymous Wanmo models catalog",
+          url: "https://api.wanmo.ai/v1/models",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
   },
   {
     slug: "boltai",
@@ -660,6 +713,36 @@ Context Length: 80000`,
       },
     ],
     gotchaKeys: ["DOCS.BOLTAI.TS_1_DESC", "DOCS.BOLTAI.TS_2_DESC"],
+    verification: {
+      version: "BoltAI for Mac 3.x docs (no build number pinned in article)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "BoltAI OpenAI-compatible Custom provider guide",
+          url: "https://help.boltai.com/en/help/articles/4838413-how-to-add-an-openai-compatible-provider-to-boltai",
+        },
+        {
+          label: "BoltAI privacy & data flow (chat titles, sync)",
+          url: "https://help.boltai.com/en/help/articles/4819172-what-boltai-sends-and-where",
+        },
+        {
+          label: "BoltAI master password API key encryption",
+          url: "https://help.boltai.com/en/help/articles/8455782-protect-your-api-keys-with-a-master-password",
+        },
+        {
+          label: "What's new in BoltAI 3",
+          url: "https://help.boltai.com/en/help/articles/9818243-whats-new-in-boltai-3",
+        },
+        {
+          label: "Public anonymous Wanmo models catalog",
+          url: "https://api.wanmo.ai/v1/models",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
   },
   {
     slug: "page-assist",
@@ -949,6 +1032,60 @@ Base URL: ${env.apiUrl}/v1`,
       "DOCS.OBSIDIAN_COPILOT.GOTCHA_1",
       "DOCS.OBSIDIAN_COPILOT.GOTCHA_2",
     ],
+    verification: {
+      version: "4.2.0 (tag dd337c2f7219196cd32ab41edbdadeebbe91c295)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "Obsidian Copilot 4.2.0 release",
+          url: "https://github.com/logancyang/obsidian-copilot/releases/tag/4.2.0",
+        },
+        {
+          label: "docs/settings.md (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/docs/settings.md",
+        },
+        {
+          label: "docs/llm-providers.md (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/docs/llm-providers.md",
+        },
+        {
+          label: "chatModelManager.ts (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/apps/obsidian/src/LLMProviders/chatModelManager.ts",
+        },
+        {
+          label: "listOpenAICompatibleModels.ts (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/apps/obsidian/src/modelManagement/providers/adapters/listOpenAICompatibleModels.ts",
+        },
+        {
+          label: "verifyViaListModels.ts (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/apps/obsidian/src/modelManagement/providers/adapters/verifyViaListModels.ts",
+        },
+        {
+          label: "ByokSetupApi.ts (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/apps/obsidian/src/modelManagement/setup/ByokSetupApi.ts",
+        },
+        {
+          label: "ConfigureProviderDialog.tsx (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/apps/obsidian/src/modelManagement/ui/dialogs/ConfigureProviderDialog.tsx",
+        },
+        {
+          label: "CorsCompatibilitySetting.tsx (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/apps/obsidian/src/modelManagement/ui/components/CorsCompatibilitySetting.tsx",
+        },
+        {
+          label: "keychainService.ts (pinned 4.2.0)",
+          url: "https://github.com/logancyang/obsidian-copilot/blob/dd337c2f7219196cd32ab41edbdadeebbe91c295/apps/obsidian/src/services/keychainService.ts",
+        },
+        {
+          label: "Public anonymous Wanmo models catalog",
+          url: "https://api.wanmo.ai/v1/models",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
   },
   {
     slug: "n8n",
@@ -3151,6 +3288,41 @@ Model: YOUR_MODEL_ID`,
       },
     ],
     gotchaKeys: ["DOCS.CONTINUE_DEV.GOTCHA_1", "DOCS.CONTINUE_DEV.GOTCHA_2"],
+    verification: {
+      version:
+        "Docs main 5522c6f44ca0ac3528b37244818fbfa39b5af470 (latest GitHub release v2.0.0-vscode)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "Continue OpenAI provider documentation",
+          url: "https://docs.continue.dev/customize/model-providers/top-level/openai",
+        },
+        {
+          label: "Continue config.yaml reference",
+          url: "https://docs.continue.dev/reference",
+        },
+        {
+          label: "Continue local secrets & .env resolution (pinned)",
+          url: "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/docs/guides/configuring-models-rules-tools.mdx",
+        },
+        {
+          label: "Continue FAQs — IDE vs CLI env vars (pinned)",
+          url: "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/docs/faqs.mdx",
+        },
+        {
+          label: "Continue releases",
+          url: "https://github.com/continuedev/continue/releases/tag/v2.0.0-vscode",
+        },
+        {
+          label: "Public anonymous Wanmo models catalog",
+          url: "https://api.wanmo.ai/v1/models",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
   },
   {
     slug: "aider",

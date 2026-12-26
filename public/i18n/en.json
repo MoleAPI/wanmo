@@ -2582,7 +2582,7 @@
     "LIBRECHAT": {
       "META": {
         "TITLE": "LibreChat Setup with an OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect LibreChat to {appName} with a custom OpenAI-compatible endpoint. Add the block to librechat.yaml and set the env var.",
+        "DESCRIPTION": "Connect LibreChat to {appName} with a custom OpenAI-compatible endpoint in librechat.yaml using an env var, manual model, and titleConvo: false.",
         "KEYWORDS": "LibreChat, LibreChat custom endpoint, LibreChat OpenAI compatible, {appName} LibreChat, self-hosted chat UI"
       },
       "BADGE": "LibreChat",
@@ -2701,7 +2701,7 @@
     "TYPINGMIND": {
       "META": {
         "TITLE": "TypingMind Setup with an OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect TypingMind to {appName} as a custom OpenAI-compatible model. Set the endpoint, add your key as an Authorization header and test.",
+        "DESCRIPTION": "Connect TypingMind to {appName} with Add custom model using the OpenAI Chat Completions API URL (/v1/chat/completions) and an Authorization Bearer header.",
         "KEYWORDS": "TypingMind, TypingMind custom model, {appName} TypingMind, BYOK web frontend"
       },
       "BADGE": "TypingMind",
@@ -2722,7 +2722,7 @@
     "BOLTAI": {
       "META": {
         "TITLE": "BoltAI Setup with an OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect BoltAI on macOS to {appName} as a custom OpenAI-compatible server. Enter the URL, key, model id and context length, then chat.",
+        "DESCRIPTION": "Connect BoltAI for Mac to {appName} using the Custom OpenAI-compatible provider with a /v1 Base URL and manual or fetched models.",
         "KEYWORDS": "BoltAI, BoltAI OpenAI compatible, {appName} BoltAI, macOS AI assistant"
       },
       "BADGE": "BoltAI",

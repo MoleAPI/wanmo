@@ -763,6 +763,11 @@ describe("illustrated English walkthroughs", () => {
     "big-agi",
     "aiderdesk",
     "pi-roam",
+    "boltai",
+    "continue-dev",
+    "librechat",
+    "typingmind",
+    "obsidian-copilot",
     "anythingllm",
     "chatbox",
     "page-assist",
@@ -901,5 +906,91 @@ describe("illustrated English walkthroughs", () => {
     expect(allText).toContain("16384");
     expect(allText).toContain("Keep cache warm");
     expect(allText).toContain("not run here");
+  });
+  test("BoltAI, Continue, LibreChat, TypingMind, and Obsidian Copilot keep pinned sources, endpoints, and safe examples", () => {
+    const bodyOf = (slug: string) => {
+      const content = guideContent(guide(slug), "en", text);
+      return [
+        content.intro ?? "",
+        ...content.steps.map((s) => `${s.title} ${s.body} ${s.code?.value ?? ""}`),
+        ...content.issues,
+      ].join("\n");
+    };
+
+    const bolt = guide("boltai");
+    expect(bolt.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(guideContent(bolt, "en", text).steps[1]?.code?.value).toBe(
+      `${env.apiUrl}/v1`,
+    );
+    expect(guideContent(bolt, "en", text).exampleModel).toBe("gpt-4o-mini");
+    expect(bodyOf("boltai")).toContain("Settings › AI Providers");
+    expect(bodyOf("boltai")).toContain("Custom");
+    expect(bodyOf("boltai")).toContain("Title Generation");
+    expect(bodyOf("boltai")).toContain("may incur a charge");
+
+    const cont = guide("continue-dev");
+    expect(cont.baseUrl).toBe(`${env.apiUrl}/v1`);
+    const contText = bodyOf("continue-dev");
+    expect(contText).toContain("config.yaml");
+    expect(contText).toContain("deprecated");
+    expect(contText).toContain("${{ secrets.WANMO_API_KEY }}");
+    expect(contText).toContain("~/.continue/.env");
+    expect(contText).toContain("roles: [chat]");
+    expect(contText).toContain("autocomplete");
+    expect(contText).toContain("may incur a charge");
+
+    const lc = guide("librechat");
+    expect(lc.baseUrl).toBe(`${env.apiUrl}/v1`);
+    const lcText = bodyOf("librechat");
+    expect(lcText).toContain("titleConvo: false");
+    expect(lcText).toContain("fetch: false");
+    expect(lcText).toContain("${WANMO_API_KEY}");
+    expect(lcText).toContain("default: ['gpt-4o-mini']");
+    expect(lcText).toContain("every user");
+    expect(lcText).toContain("planned restart");
+    expect(lcText).toContain("merge");
+    expect(lcText).toContain("may incur a charge");
+
+    const tm = guide("typingmind");
+    expect(tm.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(tm.apiPath).toBe("/chat/completions");
+    expect(guideAddressText(tm)).toBe(`${env.apiUrl}/v1/chat/completions`);
+    const tmText = bodyOf("typingmind");
+    expect(tmText).toContain("Add custom model");
+    expect(tmText).toContain("Create Manually");
+    expect(tmText).toContain("OpenAI Chat Completions API");
+    expect(tmText).toContain("API Key via HTTP Header");
+    expect(tmText).toContain("Authorization");
+    expect(tmText).toContain("Bearer <YOUR_API_KEY>");
+    expect(tmText).toContain("Test & Save");
+    expect(tmText).toContain("may incur a charge");
+
+    const obs = guide("obsidian-copilot");
+    expect(obs.baseUrl).toBe(`${env.apiUrl}/v1`);
+    const obsText = bodyOf("obsidian-copilot");
+    expect(obsText).toContain("4.2.0");
+    expect(obsText).toContain("Enable CORS");
+    expect(obsText).toContain("Obsidian Keychain");
+    expect(obsText).toContain("data.json");
+    expect(obsText).toContain("may incur a charge");
+    expect(obs.verification?.version).toContain(
+      "dd337c2f7219196cd32ab41edbdadeebbe91c295",
+    );
+    expect(obsText).not.toMatch(/[0-9a-f]{40}/);
+    expect(bodyOf("continue-dev")).not.toMatch(/[0-9a-f]{40}/);
+    expect(bodyOf("librechat")).not.toMatch(/[0-9a-f]{40}/);
+    for (const slug of [
+      "boltai",
+      "continue-dev",
+      "librechat",
+      "typingmind",
+      "obsidian-copilot",
+    ]) {
+      const txt = bodyOf(slug);
+      expect(txt).not.toContain("HTTP 200");
+      expect(txt).not.toContain("no secrets");
+      expect(txt).not.toContain("no live paid calls");
+      expect(txt).not.toContain("**");
+    }
   });
 });
