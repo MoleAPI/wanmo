@@ -4205,6 +4205,75 @@ model = "YOUR_MODEL_ID"`,
     },
   },
   {
+    slug: "novelcrafter",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "novelcrafter" },
+    },
+    i18nPrefix: "DOCS.NOVELCRAFTER",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.NOVELCRAFTER.TITLE",
+    subtitleKey: "DOCS.NOVELCRAFTER.SUBTITLE",
+    badgeKey: "DOCS.NOVELCRAFTER.BADGE",
+    iconKey: "novelcrafter",
+    color: {
+      ...guideColor("violet"),
+      accent: "text-violet-800 dark:text-violet-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.NOVELCRAFTER.STEP_1_TITLE",
+        bodyKey: "DOCS.NOVELCRAFTER.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.NOVELCRAFTER.STEP_2_TITLE",
+        bodyKey: "DOCS.NOVELCRAFTER.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.NOVELCRAFTER.STEP_3_TITLE",
+        bodyKey: "DOCS.NOVELCRAFTER.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.NOVELCRAFTER.STEP_4_TITLE",
+        bodyKey: "DOCS.NOVELCRAFTER.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.NOVELCRAFTER.TS_1_DESC",
+      "DOCS.NOVELCRAFTER.TS_2_DESC",
+    ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "Web docs (current)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "Novelcrafter OpenAI Compatible Connection docs",
+          url: "https://www.novelcrafter.com/help/docs/ai-connections/openai-sdk-compatible",
+        },
+        {
+          label: "Novelcrafter October 2, 2026 changelog",
+          url: "https://www.novelcrafter.com/changelog",
+        },
+        {
+          label: "Novelcrafter Chat Interface docs",
+          url: "https://www.novelcrafter.com/help/docs/workshop/chat-interface",
+        },
+        {
+          label: "Novelcrafter Using Chat docs",
+          url: "https://www.novelcrafter.com/help/docs/workshop/using-chat",
+        },
+      ],
+    },
+  },
+  {
     slug: "openfic",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -4562,6 +4631,106 @@ model = "YOUR_MODEL_ID"`,
         {
           label: "Immersive Translate custom AI models docs",
           url: "https://immersivetranslate.com/en/docs/services/ai/",
+        },
+      ],
+    },
+  },
+  {
+    slug: "anarlog",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "anarlog" },
+    },
+    i18nPrefix: "DOCS.ANARLOG",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.ANARLOG.TITLE",
+    subtitleKey: "DOCS.ANARLOG.SUBTITLE",
+    badgeKey: "DOCS.ANARLOG.BADGE",
+    iconKey: "anarlog",
+    color: {
+      ...guideColor("teal"),
+      accent: "text-teal-800 dark:text-teal-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ANARLOG.STEP_1_TITLE",
+        bodyKey: "DOCS.ANARLOG.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.ANARLOG.STEP_2_TITLE",
+        bodyKey: "DOCS.ANARLOG.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.ANARLOG.STEP_3_TITLE",
+        bodyKey: "DOCS.ANARLOG.STEP_3_DESC",
+        code: {
+          lang: "text",
+          value: `WEBVTT
+
+00:00:01.000 --> 00:00:04.000
+We checked the red kite frame before Saturday's park meetup.
+
+00:00:05.000 --> 00:00:08.500
+Two spare dowels and a roll of cotton twine are packed inside the canvas bag.
+
+00:00:09.500 --> 00:00:13.000
+Forecast shows steady coastal breeze around ten knots from noon until three.
+
+00:00:14.000 --> 00:00:17.500
+Let's meet near the north bench and lay out the simple diamond tails first.
+
+00:00:18.500 --> 00:00:22.000
+No changes are needed for the workshop table, chalk markers, or paper cards.
+
+00:00:23.000 --> 00:00:26.500
+After landing, fold the sails dry and log the wind notes in our club binder.`,
+        },
+      },
+      {
+        titleKey: "DOCS.ANARLOG.STEP_4_TITLE",
+        bodyKey: "DOCS.ANARLOG.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.ANARLOG.TS_1_DESC", "DOCS.ANARLOG.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "desktop_v2.0.20 (cc93df09f32c6d8ab1542e78c6d41283e4a92f7e)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "Anarlog desktop_v2.0.20 release",
+          url: "https://github.com/fastrepl/anarlog/releases/tag/desktop_v2.0.20",
+        },
+        {
+          label: "OpenAI-compatible request adapter (meeting/provider.rs)",
+          url: "https://github.com/fastrepl/anarlog/blob/cc93df09f32c6d8ab1542e78c6d41283e4a92f7e/apps/desktop-gpui/src/meeting/provider.rs",
+        },
+        {
+          label: "Settings navigation labels (product/navigation.rs)",
+          url: "https://github.com/fastrepl/anarlog/blob/cc93df09f32c6d8ab1542e78c6d41283e4a92f7e/apps/desktop-gpui/src/product/navigation.rs",
+        },
+        {
+          label: "Auto-summarize toggle (product/pages.rs)",
+          url: "https://github.com/fastrepl/anarlog/blob/cc93df09f32c6d8ab1542e78c6d41283e4a92f7e/apps/desktop-gpui/src/product/pages.rs",
+        },
+        {
+          label: "Provider save and selector flow (product/providers.rs)",
+          url: "https://github.com/fastrepl/anarlog/blob/cc93df09f32c6d8ab1542e78c6d41283e4a92f7e/apps/desktop-gpui/src/product/providers.rs",
+        },
+        {
+          label: "Auto-title exit check (workspace/open_note/auto_title.rs)",
+          url: "https://github.com/fastrepl/anarlog/blob/cc93df09f32c6d8ab1542e78c6d41283e4a92f7e/apps/desktop-gpui/src/workspace/open_note/auto_title.rs",
+        },
+        {
+          label: "Subtitle cue parser (crates/listener2-core/src/subtitle.rs)",
+          url: "https://github.com/fastrepl/anarlog/blob/cc93df09f32c6d8ab1542e78c6d41283e4a92f7e/crates/listener2-core/src/subtitle.rs",
         },
       ],
     },
