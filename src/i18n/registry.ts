@@ -120,6 +120,8 @@ const GUIDE_UPDATED: Record<string, string> = {
   agnai: "2026-12-23",
   amp: "2026-12-23",
   "big-agi": "2026-12-23",
+  lobechat: "2026-12-23",
+  risuai: "2026-12-23",
 };
 
 const PRIORITY_GUIDES = new Set([

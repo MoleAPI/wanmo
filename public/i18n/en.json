@@ -2492,7 +2492,7 @@
     "RISUAI": {
       "META": {
         "TITLE": "RisuAI Integration Guide | {appName}",
-        "DESCRIPTION": "Connect RisuAI to {appName} via Custom Models, including unchecking Autofill Request URL, the top support issue for RisuAI proxy setups.",
+        "DESCRIPTION": "Connect RisuAI (v2026.10.295) to {appName} through manual Custom Models with Format OpenAICompatible, full /v1/chat/completions URL, and Bearer key.",
         "KEYWORDS": "RisuAI, RisuAI proxy, RisuAI custom endpoint, {appName} RisuAI, AI character chat, Autofill Request URL, RisuAI OpenAI-compatible"
       },
       "BADGE": "RisuAI",
@@ -2623,7 +2623,7 @@
     "LOBECHAT": {
       "META": {
         "TITLE": "LobeChat Setup with an OpenAI-Compatible API | {appName}",
-        "DESCRIPTION": "Connect LobeChat to {appName} with Add Custom Provider or Docker env vars for self hosting. One OpenAI-compatible key for every model.",
+        "DESCRIPTION": "Connect LobeHub (formerly LobeChat, v2.3.11) to {appName} with a dedicated custom OpenAI provider, /v1 Proxy URL, and simple Chat Completions test.",
         "KEYWORDS": "LobeChat, LobeChat custom provider, {appName} LobeChat, open-source web chat UI"
       },
       "BADGE": "LobeChat",
