@@ -3436,6 +3436,27 @@
       "TS_1_DESC": "Request failed? Check `API Key`, confirm `API Base URL` includes `/v1` once, confirm `API Path` is `/chat/completions` with `Response API` off, and verify `Model ID` supports Chat Completions.",
       "TS_2_DESC": "To switch back, choose another model in chat, turn off `Enabled` or remove the `Wanmo` provider, and revoke the dedicated {appName} key if unused."
     },
+    "ELLMER": {
+      "META": {
+        "TITLE": "Connect ellmer (R) chat_openai_compatible to Wanmo",
+        "DESCRIPTION": "Use ellmer 0.5.2 chat_openai_compatible() on R 4.1+ with Wanmo /v1, required WANMO_MODEL, raw credentials closure, dry-run default, and one-shot text Chat Completions.",
+        "KEYWORDS": "ellmer, R, chat_openai_compatible, Wanmo, Chat Completions, WANMO_MODEL"
+      },
+      "BADGE": "ellmer",
+      "TITLE": "Connect ellmer (R) to Wanmo",
+      "SUBTITLE": "One-shot text Chat Completions with chat_openai_compatible() (ellmer 0.5.2).",
+      "OVERVIEW_DESC": "Use chat_openai_compatible() from ellmer 0.5.2 on R 4.1 or newer with required WANMO_MODEL for one-shot text Chat Completions only. Do not use chat_openai() (Responses API).",
+      "STEP_1_TITLE": "Verify R and ellmer prerequisites",
+      "STEP_1_DESC": "Work in a disposable folder with no .Renviron edits and confirm R 4.1 or newer with ellmer 0.5.2 installed.",
+      "STEP_2_TITLE": "Confirm the Chat Completions base URL and auth closure",
+      "STEP_2_DESC": "Keep /v1 in base_url and pass credentials = function() key returning the raw key string so ellmer adds Bearer once without deprecated api_key.",
+      "STEP_3_TITLE": "Save and dry-run the standalone script",
+      "STEP_3_DESC": "Save wanmo_ellmer_once.R and run it without --send to preview the endpoint with model: not selected, no credential read, no package load, and no network call; echo = none disables console echo and requests non-streaming.",
+      "STEP_4_TITLE": "Optionally run one paid call and verify Usage Logs",
+      "STEP_4_DESC": "Set exact WANMO_MODEL and WANMO_API_KEY in this shell only, check live pricing, pass --send in a fresh standalone process, and match the charge in Usage Logs. Optional lifecycle note (2026-12-23): OpenAI lists older gpt-4o-mini upstream shutdown as 2027-01-14; do not infer a Wanmo retirement date or use Luna as an automatic substitute, and stop if unavailable.",
+      "TS_1_DESC": "Seeing a deprecation warning or Bearer Bearer header? Remove api_key and return only the raw key string from credentials = function() key.",
+      "TS_2_DESC": "To switch back or disable this connection, delete wanmo_ellmer_once.R, unset WANMO_MODEL and WANMO_API_KEY, and revoke unused keys in your dashboard."
+    },
     "TAVO": {
       "META": {
         "TITLE": "Tavo Custom API Setup | {appName}",
@@ -4044,6 +4065,27 @@
       "STEP_4_DESC": "Send a brief prompt with no private notes: `Reply with OK. No tools.`\nExpect `OK`, then match the model ID, time, and charge in Wanmo `Usage Logs` before indexing large textbooks or running multi-step tutoring.",
       "TS_1_DESC": "If requests return `404`, confirm `LLM_HOST` stops at `/v1` and pin `wire_api` to `chat_completions`.\nCheck `LLM_API_KEY` and account balance if authentication fails. Keep embedding models configured separately if you use RAG.",
       "TS_2_DESC": "To switch back in DeepTutor, restore your noted binding, host, and model in `.env` or the Web UI, and disable this connection.\nRevoke any unused dedicated key in your Wanmo dashboard."
+    },
+    "RUBYLLM": {
+      "META": {
+        "TITLE": "Connect RubyLLM to Wanmo with Chat Completions",
+        "DESCRIPTION": "Use ruby_llm 2.2.3 on Ruby 3.2+ with provider :openai, protocol :chat_completions, required WANMO_MODEL, assume_model_exists: true, chat.model_id guard, and no silent fallback.",
+        "KEYWORDS": "RubyLLM, ruby_llm, Ruby, Wanmo, Chat Completions, WANMO_MODEL"
+      },
+      "BADGE": "RubyLLM",
+      "TITLE": "Connect RubyLLM to Wanmo",
+      "SUBTITLE": "Standalone text Chat Completions with provider :openai and protocol :chat_completions (ruby_llm 2.2.3).",
+      "OVERVIEW_DESC": "Use ruby_llm 2.2.3 on Ruby 3.2 or newer with both provider :openai and protocol :chat_completions and required WANMO_MODEL in a standalone script with no Rails or refresh calls.",
+      "STEP_1_TITLE": "Verify Ruby and ruby_llm prerequisites",
+      "STEP_1_DESC": "Work in a disposable folder with no Rails app or initializer and confirm Ruby 3.2 or newer with ruby_llm 2.2.3 installed.",
+      "STEP_2_TITLE": "Confirm the Chat Completions route and bundled registry",
+      "STEP_2_DESC": "Keep /v1 in openai_api_base, set model_registry_file and model_registry_store to nil, and pass assume_model_exists: true for custom gateway IDs without calling Models.refresh.",
+      "STEP_3_TITLE": "Save and dry-run the standalone script",
+      "STEP_3_DESC": "Save wanmo_rubyllm_once.rb and run it without --send to preview the endpoint with model: not selected, no credential read, no gem load, and no network call; max_retries = 0, with_fallbacks(nil), and chat.model_id check prevent hidden retries or alias remaps.",
+      "STEP_4_TITLE": "Optionally run one paid call and verify Usage Logs",
+      "STEP_4_DESC": "Set exact WANMO_MODEL and WANMO_API_KEY in this shell only, check live pricing, pass --send in a fresh standalone process, and match the charge in Usage Logs. Optional lifecycle note (2026-12-23): OpenAI lists older gpt-4o-mini upstream shutdown as 2027-01-14; do not infer a Wanmo retirement date or use Luna as an automatic substitute, and stop if unavailable.",
+      "TS_1_DESC": "Getting 404, alias mismatch, or unexpected discovery calls? Pass provider :openai and protocol :chat_completions, keep the chat.model_id check, and do not call Models.refresh.",
+      "TS_2_DESC": "To switch back or disable this connection, delete wanmo_rubyllm_once.rb, unset WANMO_MODEL and WANMO_API_KEY, and revoke unused keys in your dashboard."
     },
     "MANTELLA": {
       "META": {

@@ -559,6 +559,169 @@ describe("protocol audit: Responses first, by what each client speaks", () => {
   });
 });
 
+describe("developer library guides", () => {
+  const en = load("en");
+  const text = (key: string) => {
+    const val = lookup(en, key);
+    return typeof val === "string"
+      ? val.replaceAll("{appName}", env.appName).replaceAll("{apiUrl}", env.apiUrl)
+      : "undefined";
+  };
+
+  test("ellmer R guide pins 0.5.2, uses chat_openai_compatible with raw credentials closure, and defaults to dry run", () => {
+    const source = guide("ellmer");
+    const content = guideContent(source, "en", text);
+    const entry = DOCS_REGISTRY.find(
+      (doc) => doc.slug === "docs/integrations/ellmer",
+    );
+    expect(entry?.date).toBe("2026-12-23");
+    expect(source.category).toBe("general");
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.compatibility).toEqual({
+      chatCompletions: true,
+      streaming: true,
+    });
+    expect(source.verification?.version).toContain(
+      "815d3d1e77d629fe28523f5c785c690447089de3",
+    );
+    expect(content.exampleModel).toBeUndefined();
+    expect(source.recommendedModels).toEqual([]);
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const sample = content.steps[2].code?.value ?? "";
+    expect(sample).toContain("ellmer::chat_openai_compatible(");
+    expect(sample).not.toContain("ellmer::chat_openai(");
+    expect(sample).toContain("credentials = function() key");
+    expect(sample).not.toContain('paste0("Bearer ", key)');
+    expect(sample).not.toMatch(/\bapi_key\s*=/);
+    expect(sample).toContain("options(ellmer_max_tries = 1L)");
+    expect(sample).not.toContain("old_opts");
+    expect(sample).not.toContain("on.exit(");
+    expect(sample).not.toContain("max_tokens");
+    expect(sample).not.toContain("gpt-4o-mini");
+    expect(sample).toContain("model: not selected");
+    expect(sample).toContain('echo = "none"');
+    expect(sample).toContain("which may incur charges");
+    expect(sample).not.toContain("billable call");
+    expect(sample).toContain("Print reply length, not the reply or key");
+    expect(sample).not.toContain("No output, header, or credential logging");
+    expect(sample).toContain("WANMO_MODEL");
+    expect(sample).toContain("WANMO_API_KEY");
+    expect(sample).not.toContain("OPENAI_API_KEY");
+    const dryIdx = sample.indexOf('if (!("--send" %in% args))');
+    const modelIdx = sample.indexOf('Sys.getenv("WANMO_MODEL"');
+    const keyIdx = sample.indexOf('Sys.getenv("WANMO_API_KEY"');
+    expect(dryIdx).toBeGreaterThan(-1);
+    expect(modelIdx).toBeGreaterThan(dryIdx);
+    expect(keyIdx).toBeGreaterThan(dryIdx);
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body} ${s.alt ?? ""}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("R/utils-auth.R:81-82");
+    expect(allText).toContain("R/provider-openrouter.R:145-149");
+    expect(allText).not.toContain("R/provider-openrouter.R:143-147");
+    expect(allText).toContain("2027-01-14");
+    expect(allText).toContain("do not infer an equivalent Wanmo retirement date");
+    expect(allText).toContain("Luna");
+    expect(allText).toContain("Stop if your chosen model is unavailable");
+    expect(allText).toContain("disables console echo and requests non-streaming");
+    expect(allText).not.toContain("no logging");
+    expect(allText).not.toContain("paid example");
+    expect(allText).not.toContain("experimental_bearer_token");
+    expect(
+      source.verification?.sources.some(
+        (s) => s.url === "https://developers.openai.com/api/docs/deprecations",
+      ),
+    ).toBe(true);
+    expect(text("DOCS.ELLMER.META.KEYWORDS")).not.toContain("gpt-4o-mini");
+    expect(text("DOCS.ELLMER.STEP_3_DESC")).toContain(
+      "disables console echo and requests non-streaming",
+    );
+    expect(text("DOCS.ELLMER.STEP_3_DESC")).not.toContain(
+      "suppresses console echo only",
+    );
+    expect(text("DOCS.ELLMER.STEP_4_DESC")).toContain("2027-01-14");
+    expect(text("DOCS.ELLMER.STEP_4_DESC")).toContain("stop if unavailable");
+  });
+
+  test("RubyLLM guide pins 2.2.3, forces openai + chat_completions, reads bundled catalog, and disables retries/fallbacks", () => {
+    const source = guide("rubyllm");
+    const content = guideContent(source, "en", text);
+    const entry = DOCS_REGISTRY.find(
+      (doc) => doc.slug === "docs/integrations/rubyllm",
+    );
+    expect(entry?.date).toBe("2026-12-23");
+    expect(source.category).toBe("general");
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.compatibility).toEqual({
+      chatCompletions: true,
+      streaming: true,
+    });
+    expect(source.verification?.version).toContain(
+      "2af24ff4b7e1e41d495e74cd3644bdf2c2b0d602",
+    );
+    expect(content.exampleModel).toBeUndefined();
+    expect(source.recommendedModels).toEqual([]);
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const sample = content.steps[2].code?.value ?? "";
+    expect(sample).toContain("provider: :openai");
+    expect(sample).toContain("protocol: :chat_completions");
+    expect(sample).toContain("assume_model_exists: true");
+    expect(sample).toContain("config.model_registry_file = nil");
+    expect(sample).toContain("config.model_registry_store = nil");
+    expect(sample).toContain("config.max_retries = 0");
+    expect(sample).toContain(".with_fallbacks(nil)");
+    expect(sample).not.toContain("with_max_output_tokens");
+    expect(sample).not.toContain("gpt-4o-mini");
+    expect(sample).toContain("model: not selected");
+    expect(sample).toContain("chat.model_id == model_id");
+    expect(sample).not.toContain("Models.refresh");
+    expect(sample).toContain("which may incur charges");
+    expect(sample).not.toContain("billable call");
+    expect(sample).toContain("Print reply length, not the reply or key");
+    expect(sample).not.toContain("No output, header, or credential logging");
+    expect(sample).toContain("WANMO_MODEL");
+    expect(sample).toContain("WANMO_API_KEY");
+    expect(sample).not.toContain("OPENAI_API_KEY");
+    const dryIdx = sample.indexOf('unless ARGV.include?("--send")');
+    const modelIdx = sample.indexOf('ENV.fetch("WANMO_MODEL"');
+    const keyIdx = sample.indexOf('ENV.fetch("WANMO_API_KEY"');
+    const reqIdx = sample.indexOf('require "ruby_llm"');
+    const guardIdx = sample.indexOf("chat.model_id == model_id");
+    const askIdx = sample.indexOf("chat.ask(");
+    expect(dryIdx).toBeGreaterThan(-1);
+    expect(modelIdx).toBeGreaterThan(dryIdx);
+    expect(keyIdx).toBeGreaterThan(dryIdx);
+    expect(reqIdx).toBeGreaterThan(keyIdx);
+    expect(guardIdx).toBeGreaterThan(reqIdx);
+    expect(askIdx).toBeGreaterThan(guardIdx);
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body} ${s.alt ?? ""}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("lib/ruby_llm/models.rb");
+    expect(allText).toContain("lib/ruby_llm/chat.rb:60");
+    expect(allText).toContain("2027-01-14");
+    expect(allText).toContain("do not infer an equivalent Wanmo retirement date");
+    expect(allText).toContain("Luna");
+    expect(allText).toContain("Stop if your chosen model is unavailable");
+    expect(allText).toContain("non-streaming");
+    expect(allText).not.toContain("no logging");
+    expect(allText).not.toContain("paid example");
+    expect(allText).not.toContain("experimental_bearer_token");
+    expect(
+      source.verification?.sources.some(
+        (s) => s.url === "https://developers.openai.com/api/docs/deprecations",
+      ),
+    ).toBe(true);
+    expect(text("DOCS.RUBYLLM.META.KEYWORDS")).not.toContain("gpt-4o-mini");
+    expect(text("DOCS.RUBYLLM.STEP_4_DESC")).toContain("2027-01-14");
+    expect(text("DOCS.RUBYLLM.STEP_4_DESC")).toContain("stop if unavailable");
+  });
+});
+
 describe("guide copy in 18 locales", () => {
   const keys = [
     ...new Set([...SETUP_GUIDES.flatMap(guideKeys), ...SHARED_KEYS]),
@@ -724,6 +887,7 @@ describe("illustrated English walkthroughs", () => {
     "dify",
     "rikkahub",
     "kelivo",
+    "ellmer",
     "tavo",
     "freebuff",
     "chatwise",
@@ -752,6 +916,7 @@ describe("illustrated English walkthroughs", () => {
     "kiss-translator",
     "agent-zero",
     "deeptutor",
+    "rubyllm",
     "mantella",
     "hermes",
     "kilo-code",
