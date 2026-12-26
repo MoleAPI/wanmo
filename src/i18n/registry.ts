@@ -120,6 +120,11 @@ const GUIDE_UPDATED: Record<string, string> = {
   agnai: "2026-12-23",
   amp: "2026-12-23",
   "big-agi": "2026-12-23",
+  dsh: "2026-12-23",
+  "dsh-desktop": "2026-12-23",
+  workbuddy: "2026-12-23",
+  msty: "2026-12-23",
+  "github-copilot": "2026-12-23",
 };
 
 const PRIORITY_GUIDES = new Set([

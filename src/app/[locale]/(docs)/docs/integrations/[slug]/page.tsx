@@ -68,7 +68,34 @@ export default async function SetupGuidePage(props: PageProps) {
               ...guide,
               compatibility: { responses: true, chatCompletions: true },
             }
-          : guide;
+          : content.illustrated && guide.slug === "dsh"
+            ? {
+                ...guide,
+                sections: [],
+              }
+            : content.illustrated && guide.slug === "workbuddy"
+              ? {
+                  ...guide,
+                  sections: [],
+                  quickConfig: [
+                    {
+                      label: "URL (Custom Protocol off)",
+                      value: `${APP_VALUES.apiUrl}/v1`,
+                    },
+                    {
+                      label: "URL (Custom Protocol on)",
+                      value: `${APP_VALUES.apiUrl}/v1/chat/completions`,
+                    },
+                  ],
+                }
+              : content.illustrated && guide.slug === "github-copilot"
+                ? {
+                    ...guide,
+                    baseUrl: `${APP_VALUES.apiUrl}/v1/chat/completions`,
+                    apiPath: undefined,
+                    compatibility: { chatCompletions: true, streaming: true },
+                  }
+                : guide;
   return (
     <>
       <DocPageSchema

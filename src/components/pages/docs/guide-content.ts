@@ -2908,6 +2908,360 @@ Anthropic-type route (anthropic-messages):        ${env.apiUrl}`,
           ],
         },
       };
+    case "dsh":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect DeepSeek Harness Web UI (`deepseek-ai/deepseek-harness`, MIT license, developer preview — no stable GitHub release; pinned reference tag `dsh-v0.3.0-rc.2`) to Wanmo using `Custom model API` and a `/v1` `Base URL`. DSH Web (`~/.dsh`, `profiles/web`) is separate from DSH Desktop (`dsh-desktop`). Docs- and pinned-source-verified only; no live paid inference was run here.",
+        install: {
+          label: "DeepSeek Harness provider guide (dsh-v0.3.0-rc.2)",
+          url: "https://github.com/deepseek-ai/deepseek-harness/blob/3c8592f5417a5cb74e52832ac656260f3a3b58ee/docs/user/guide/providers.md",
+        },
+        steps: [
+          {
+            title: "Start the DSH Web UI",
+            body: "With Node.js `^24.22.3 || >=26.13.1`, start the Web UI locally (serves `http://127.0.0.1:3080` by default; pass `--no-open` to skip launching a browser). Open `Settings` → `Models` and click `Add model provider`.",
+            code: { lang: "bash", value: "npx @deepseek-ai/dsh web" },
+          },
+          {
+            title: "Add a Custom model API provider",
+            body: "Switch the card to `Custom model API`. Enter a permanent lowercase `Provider ID` (for example `wanmo`), a display name, the `/v1` `Base URL` below, `API protocol` set to `OpenAI Chat Completions` (stored as `openai-completions`), and paste a dedicated Wanmo API key. The settings form masks saved values, and the local credential file (`$DSH_HOME/.credentials.yaml`) is sensitive—keep it out of shared folders and repositories.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "dsh-1",
+              960,
+              360,
+              "Illustration of DSH Web Settings > Models > Custom model API showing Provider ID wanmo, API protocol OpenAI Chat Completions, Base URL ending in /v1, and a masked dedicated API key.",
+            ),
+          },
+          {
+            title: "Discover or enter a model and save",
+            body: "Under `Models`, click `Fetch available models` (`GET {baseURL}/models` with Bearer auth) to open the searchable picker, or enter a model ID by hand if discovery fails or omits it. Click `Update list` and save. `gpt-4o-mini` is a paid example from the public Wanmo catalog—not an automatic default, and a catalog `GET` does not prove inference. Optional YAML edits live in `$DSH_HOME/profiles/web/cordis.patch.yml` (reference `apiKeyEnv: WANMO_API_KEY`; never put raw keys in YAML).",
+            ...photo(
+              "dsh-2",
+              960,
+              360,
+              "Illustration of DSH Web model discovery showing Fetch available models (GET /v1/models), example paid model gpt-4o-mini, and Update list / Save provider actions.",
+            ),
+          },
+          {
+            title: "Send one optional test prompt and check Usage Logs",
+            body: "Select your model in a disposable workspace and optionally send `Reply OK` (may incur charges). Confirm the matching model ID, time, and usage or charge in your Wanmo Usage Logs. DSH is MIT-licensed; Wanmo gateway access and API usage charges are separate.",
+          },
+        ],
+        issues: [
+          "Optional community TUI alternative: `ccch1mneyyy/dsh-TUI` `v0.21.3` (MIT, not an official DeepSeek product) provides a `/provider` wizard for `openai-completions` routes and stores credentials in a sensitive local file (`~/.dsh/.credentials.yaml`). Do not treat it as official DeepSeek software.",
+          "DSH Web stores profiles under `$DSH_HOME/profiles/web` (default `~/.dsh`), separate from DSH Desktop's application-owned `harness/` directory.",
+          "A `Provider ID` is permanent once created because saved sessions and credential references depend on it; to rename it, add a new provider and delete the old one. To switch back, select another model or delete the custom provider in `Settings` → `Models` and revoke the dedicated key if unused.",
+        ],
+        verification: {
+          version: "dsh-v0.3.0-rc.2 (3c8592f5) · dsh-TUI v0.21.3 (6c1aaa8a)",
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "DeepSeek Harness provider guide (dsh-v0.3.0-rc.2)",
+              url: "https://github.com/deepseek-ai/deepseek-harness/blob/3c8592f5417a5cb74e52832ac656260f3a3b58ee/docs/user/guide/providers.md",
+            },
+            {
+              label: "DeepSeek Harness README (dsh-v0.3.0-rc.2)",
+              url: "https://github.com/deepseek-ai/deepseek-harness/blob/3c8592f5417a5cb74e52832ac656260f3a3b58ee/README.md",
+            },
+            {
+              label: "DeepSeek Harness latest prerelease tag (dsh-v0.3.0-rc.4)",
+              url: "https://github.com/deepseek-ai/deepseek-harness/tree/22a53e17f6b4c38096bfa655da76c46f2f9887b3",
+            },
+            {
+              label: "dsh-TUI v0.21.3 (community, MIT)",
+              url: "https://github.com/ccch1mneyyy/dsh-TUI/tree/6c1aaa8a280df5fa3b11d00245ea40f2767076a5",
+            },
+          ],
+        },
+      };
+    case "dsh-desktop":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect DSH Desktop by Dataelem (independent MIT-licensed app, not an official DeepSeek product; latest stable release `v0.16.0`, bundling `@deepseek-ai/dsh` `0.3.0-rc.2`) to Wanmo using its official `Settings` → `Models` → `Custom model API` flow. Separate from standalone DSH Web (`dsh`). Docs- and pinned-release-verified only; no live paid inference was run here.",
+        install: {
+          label: "DSH Desktop official install guide",
+          url: "https://www.dshdesktop.com/en/tutorials/guide-install.html",
+        },
+        steps: [
+          {
+            title: "Install DSH Desktop and open Models",
+            body: "Download the Windows x64 or macOS (Apple silicon / Intel) installer for `v0.16.0` from `dshdesktop.com` or GitHub Releases. Launch the app, click `Settings` at the bottom left, and open `Models`.",
+          },
+          {
+            title: "Choose Custom model API and enter Wanmo details",
+            body: "Choose `Custom model API` (rendered by the official DSH `0.3.0-rc.2` Models UI). Set a lowercase `Provider ID` (for example `wanmo`), a display name, `Base URL` set to the `/v1` address below, `API protocol` set to `OpenAI Chat Completions`, and paste a dedicated Wanmo API key. The settings form masks saved values, and local credential files are sensitive.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "dsh-desktop-1",
+              960,
+              360,
+              "Illustration of DSH Desktop v0.16.0 Settings > Models > Custom model API showing DSH 0.3.0-rc.2 UI, API protocol OpenAI Chat Completions, Base URL ending in /v1, and a masked dedicated API key.",
+            ),
+          },
+          {
+            title: "Fetch or add a model and click Create provider",
+            body: "Click `Fetch available models` (`GET {baseURL}/models` with Bearer auth), or click `Add model` and enter an exact model ID. `gpt-4o-mini` is a paid example from the public Wanmo catalog—not an automatic default. Review the list and click `Create provider`.",
+            ...photo(
+              "dsh-desktop-2",
+              960,
+              360,
+              "Illustration of DSH Desktop model setup showing Fetch available models or Add model, example paid model gpt-4o-mini, and the Create provider button.",
+            ),
+          },
+          {
+            title: "Send one optional test message and check Usage Logs",
+            body: "Close `Settings`, click `New Session`, select your configured model at the lower right of the input box, and optionally send `Reply OK` (may incur charges). Confirm the matching model ID, time, and usage or charge in your Wanmo Usage Logs. DSH Desktop is MIT-licensed; Wanmo gateway access and API usage charges are separate.",
+          },
+        ],
+        issues: [
+          "DSH Desktop `v0.16.0` stores its own `DSH_HOME` under the app's `harness/` directory (`profiles/desktop`), separate from standalone DSH Web's `~/.dsh`.",
+          "DSH Desktop (`dataelement/dsh-desktop`) is distinct from unrelated forks and is not an official DeepSeek product.",
+          "To switch back, pick another model in the session selector or remove the custom provider in `Settings` → `Models`, and revoke the dedicated Wanmo key if unused.",
+        ],
+        verification: {
+          version: "v0.16.0 (d2fff74c · DSH 0.3.0-rc.2)",
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "DSH Desktop official install guide",
+              url: "https://www.dshdesktop.com/en/tutorials/guide-install.html",
+            },
+            {
+              label: "DSH Desktop v0.16.0 package.json (d2fff74c)",
+              url: "https://github.com/dataelement/dsh-desktop/blob/d2fff74c56cdec824eabb502624477ee3853dfed/package.json",
+            },
+            {
+              label: "DSH Desktop v0.16.0 architecture.md (d2fff74c)",
+              url: "https://github.com/dataelement/dsh-desktop/blob/d2fff74c56cdec824eabb502624477ee3853dfed/docs/architecture.md",
+            },
+            {
+              label: "DSH Desktop v0.16.0 release notes",
+              url: "https://github.com/dataelement/dsh-desktop/releases/tag/v0.16.0",
+            },
+          ],
+        },
+      };
+    case "workbuddy":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect WorkBuddy desktop to Wanmo through `Avatar` → `System Settings` → `Models` → `Custom` using the OpenAI-compatible Chat Completions API only. Official English docs name the URL-normalization switch `Custom Protocol` (off recommended with `/v1`); do not confuse it with the separate `Tool calling` toggle. Docs-verified only; no pinned desktop release tag or live paid inference is claimed.",
+        install: {
+          label: "WorkBuddy Model Configuration (official English)",
+          url: "https://www.workbuddy.ai/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model-Configuration",
+        },
+        steps: [
+          {
+            title: "Open System Settings > Models > Custom",
+            body: "Open the WorkBuddy desktop client and go to `Avatar` → `System Settings` → `Models`, then add a `Custom` provider. Custom model integration supports OpenAI-compatible Chat Completions only.",
+          },
+          {
+            title: "Enter the Wanmo URL and paste your API Key",
+            body:
+              "Keep `Custom Protocol` disabled (default), paste the `/v1` address below, and paste your dedicated Wanmo API key into the `API Key` field—WorkBuddy normalizes one `/chat/completions` suffix automatically, but does not insert `/v1`. Turn `Custom Protocol` on only if entering the exact full address `" +
+              env.apiUrl +
+              "/v1/chat/completions`. `Custom Protocol` only changes URL path handling; it is not a protocol converter and does not bypass authentication or permission restrictions. The settings form masks saved keys, and local `models.json` files are sensitive (`~/.workbuddy-ai/models.json` on international macOS/Linux, `%USERPROFILE%\\.workbuddy-ai\\models.json` on Windows, or `~/.workbuddy/models.json` on China edition); never commit them.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "workbuddy-1",
+              960,
+              360,
+              "Illustration of WorkBuddy System Settings > Models > Custom showing Custom Protocol OFF with https://api.wanmo.ai/v1, Custom Protocol ON with https://api.wanmo.ai/v1/chat/completions, and a masked dedicated API Key.",
+            ),
+          },
+          {
+            title: "Set model ID, optional capabilities, and Test Connection",
+            body: "Enter the exact API model ID (`gpt-4o-mini` is a paid example from the public Wanmo catalog—not an automatic default). `Tool calling` under Capabilities is a separate optional toggle for execution tasks; leave it off for plain chat or verify support separately. `Test Connection` sends a real request that may incur service usage.",
+            ...photo(
+              "workbuddy-2",
+              960,
+              360,
+              "Illustration of WorkBuddy capabilities showing optional Tool calling toggle separate from the URL switch, example paid model gpt-4o-mini selected manually, and Test Connection noted as potentially billable.",
+            ),
+          },
+          {
+            title: "Select the model manually and check Usage Logs",
+            body: "In a conversation, select your custom model manually in the model selector—`Auto` mode does not guarantee added custom models participate in routing. Optionally send `Reply OK` (may incur charges) and confirm the matching model ID, time, and usage or charge in your Wanmo Usage Logs. WorkBuddy plan terms and entitlements are separate from Wanmo gateway billing.",
+          },
+        ],
+        issues: [
+          "Edition and tier differences: international (`~/.workbuddy-ai/models.json`) and China edition (`~/.workbuddy/models.json`) paths, built-in model tiers, and regional labels can differ. Always follow the path shown on your client's model settings page.",
+          "Local vs remote note: even with local Ollama presets, web search or external connectors may still access the network. Wanmo is a remote HTTPS gateway, not local offline inference.",
+          "To switch back, choose another model in the conversation selector or delete the custom entry in `Avatar` → `System Settings` → `Models`, and revoke the dedicated key if unused.",
+        ],
+        verification: {
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "WorkBuddy Model Configuration (official English)",
+              url: "https://www.workbuddy.ai/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model-Configuration",
+            },
+            {
+              label: "WorkBuddy Model Configuration (China edition)",
+              url: "https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model",
+            },
+            {
+              label: "WorkBuddy Changelog (China edition)",
+              url: "https://www.codebuddy.cn/docs/workbuddy/Changelog",
+            },
+          ],
+        },
+      };
+    case "msty":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect Msty Studio v3 (`3.x` desktop guide — not Msty Go; see the separate `msty-go` guide for Msty Go) to Wanmo via `Settings` → `Model Providers` → `Add Provider` with an OpenAI-compatible `/v1` endpoint. Docs-verified only against Msty Studio v3 documentation; no live paid inference was run here.",
+        install: {
+          label: "Msty Studio v3 Online Providers docs",
+          url: "https://docs.msty.ai/studio/v3/managing-models/online-providers",
+        },
+        steps: [
+          {
+            title: "Open Settings > Model Providers > Add Provider",
+            body: "In Msty Studio v3 (not Msty Go), open `Settings` → `Model Providers` and choose `Add Provider`. Select an OpenAI-compatible provider type. Some provider types and options require Aurum; the app marks restricted choices, so do not assume every type is free.",
+          },
+          {
+            title: "Enter the Wanmo /v1 base URL and API Key",
+            body: "Enter the `/v1` endpoint below and paste a dedicated Wanmo API key. The settings form masks saved keys, and providers belong to workspaces; use the copy/sync option only when you intentionally want the connection in another workspace.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "msty-1",
+              960,
+              360,
+              "Illustration of Msty Studio v3 Settings > Model Providers showing OpenAI-compatible provider type with Aurum-marked items note, Base URL ending in /v1, and a masked dedicated API Key.",
+            ),
+          },
+          {
+            title: "Use Fetch Models or Add Custom Model and Save",
+            body: "Click `Fetch Models` when available and select the models you want, or click `Add Custom Model` and enter an exact model ID. `gpt-4o-mini` is a paid example from the public Wanmo catalog—not an automatic default. Optionally name the connection and click `Save`.",
+            ...photo(
+              "msty-2",
+              960,
+              360,
+              "Illustration of Msty Studio v3 model selection showing Fetch Models or Add Custom Model, example paid model gpt-4o-mini, Save, and Show in Model Selector.",
+            ),
+          },
+          {
+            title: "Enable Show in Model Selector and check Usage Logs",
+            body: "Ensure `Show in Model Selector` is on for the provider, open a conversation, and select your Wanmo model. Optionally send `Reply OK` (may incur charges) and confirm the matching model ID, time, and usage or charge in your Wanmo Usage Logs. Per Msty Studio v3 docs, an Msty license does not supply a provider API key or include API usage charges.",
+          },
+        ],
+        issues: [
+          "Version separation: these steps target Msty Studio v3 (`3.x` desktop docs). For Msty Go, use the separate `msty-go` integration guide instead.",
+          "If `Fetch Models` fails or omits your model, use `Add Custom Model` with the exact ID from Wanmo's model catalog.",
+          "To switch back, turn off `Show in Model Selector` or edit/remove the provider under `Settings` → `Model Providers`, and revoke the dedicated key if unused.",
+        ],
+        verification: {
+          version: "Msty Studio 3.x docs (not Msty Go)",
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "Msty Studio v3 External Model Servers",
+              url: "https://docs.msty.ai/studio/v3/managing-models/external-servers",
+            },
+            {
+              label: "Msty Studio v3 Online Providers",
+              url: "https://docs.msty.ai/studio/v3/managing-models/online-providers",
+            },
+          ],
+        },
+      };
+    case "github-copilot":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect VS Code Chat (Copilot harness in VS Code `1.151.1` — not Copilot standalone, Desktop, CLI, or SDK) to Wanmo with the `Custom Endpoint` BYOK provider (`customendpoint`, `chat-completions`). Scoped strictly to a disposable local folder, plain chat, no tools, and no sign-in actions. `Custom Endpoint` was introduced in preview in VS Code `1.121`; do not assume older builds include the latest harness. Docs-verified only; no live paid inference was run here.",
+        install: {
+          label: "VS Code model providers docs",
+          url: "https://code.visualstudio.com/docs/agent-customization/model-providers",
+        },
+        steps: [
+          {
+            title: "Check VS Code version, policy, and harness toggle",
+            body: "Open a disposable local folder in VS Code `1.151.1` (keep remote SSH, dev tunnel, and WSL sessions closed). For the Copilot harness, `chat.agentHost.byokModels.enabled` is experimental and might change or be removed—enable it only if your build requires it. On Copilot Business or Enterprise, an admin must enable the `Bring Your Own Language Model Key in VS Code` policy; individual availability depends on your build and exact tier gating is not guaranteed here.",
+          },
+          {
+            title: "Add a Custom Endpoint model in Chat: Manage Language Models",
+            body: "Run `Chat: Manage Language Models` (or click the gear icon in the model picker), select `Add Models` → `Custom Endpoint`, enter a group name, display name, and paste a dedicated Wanmo API key (masked in the UI; VS Code stores entered credentials in secret storage), and choose `Chat Completions`. This replaces the legacy `OpenAI Compatible` (`customoai`) UI. Copy the exact full endpoint URL below; for non-Messages, non-Azure URLs, VS Code infers `Authorization: Bearer <apiKey>`.",
+            code: { lang: "text", value: `${env.apiUrl}/v1/chat/completions` },
+            ...photo(
+              "github-copilot-1",
+              960,
+              360,
+              "Illustration of VS Code Chat Add Models > Custom Endpoint showing vendor customendpoint, apiType chat-completions, full URL https://api.wanmo.ai/v1/chat/completions, and a masked UI-managed API key.",
+            ),
+          },
+          {
+            title: "Verify the saved model entry (optional manual JSON)",
+            body: "Keep the UI-managed key created above—do not replace it with a hardcoded secret. When VS Code opens `chatLanguageModels.json`, verify `vendor` is `customendpoint`, `apiType` is `chat-completions`, and `url` is the exact full `/v1/chat/completions` address. The minimal snippet below uses `${input:wanmoApiKey}` only if you choose manual editor configuration instead of the UI prompt. Do not infer or invent token caps or tool flags for this plain-chat route. `gpt-4o-mini` is a paid example from the public Wanmo catalog—not an automatic default.",
+            code: {
+              lang: "json",
+              value: `[
+  {
+    "name": "Wanmo",
+    "vendor": "customendpoint",
+    "apiKey": "\${input:wanmoApiKey}",
+    "apiType": "chat-completions",
+    "models": [
+      {
+        "id": "YOUR_MODEL_ID",
+        "name": "YOUR_MODEL_ID",
+        "url": "${env.apiUrl}/v1/chat/completions"
+      }
+    ]
+  }
+]`,
+            },
+            ...photo(
+              "github-copilot-2",
+              960,
+              360,
+              "Illustration of VS Code Chat harness and scope summary showing experimental chat.agentHost.byokModels.enabled, example paid model gpt-4o-mini, and local plain-chat scope with no inline completions.",
+            ),
+          },
+          {
+            title: "Run one optional local plain-chat check and verify Usage Logs",
+            body: "Select the model in the Chat picker and optionally send `Reply OK` (may incur charges). Confirm the matching model ID, time, and usage or charge in your Wanmo Usage Logs. VS Code and GitHub Copilot licensing/policies are separate from Wanmo gateway billing.",
+          },
+        ],
+        issues: [
+          "Scope boundary: inline code completions, semantic search, and embeddings still require a GitHub account—BYOK applies to chat and utility tasks only. VS Code utility tasks (such as title generation or intent detection) may select another model and incur charges unless overridden.",
+          "Remote key exposure warning: enabling experimental `chat.agentHost.byokModels.directEndpoints.enabled` shares eligible BYOK provider groups and keys (in memory) with remote agent hosts over SSH, dev tunnel, or WSL for public HTTPS endpoints. Leave it off to keep this route strictly local.",
+          "To switch back, remove the `Wanmo` group in `Chat: Manage Language Models` (or choose another model in the picker), disable `chat.agentHost.byokModels.enabled` if you enabled it, and revoke the dedicated key if unused.",
+        ],
+        verification: {
+          version: "VS Code 1.151.1 (5333c1dd) · Custom Endpoint since 1.121 preview",
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "VS Code model providers documentation",
+              url: "https://code.visualstudio.com/docs/agent-customization/model-providers",
+            },
+            {
+              label: "VS Code v1.121 release notes (Custom Endpoint preview)",
+              url: "https://code.visualstudio.com/updates/v1_121",
+            },
+            {
+              label: "GitHub Copilot BYOK concepts and policy",
+              url: "https://docs.github.com/en/copilot/concepts/models/bring-your-own-key",
+            },
+            {
+              label: "microsoft/vscode tag 1.151.1 (5333c1dd)",
+              url: "https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+            },
+          ],
+        },
+      };
     default:
       return standard;
   }
