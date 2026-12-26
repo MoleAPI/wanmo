@@ -763,6 +763,7 @@ describe("illustrated English walkthroughs", () => {
     "big-agi",
     "aiderdesk",
     "pi-roam",
+    "spyder-ai-chat",
     "anythingllm",
     "chatbox",
     "page-assist",
@@ -901,5 +902,79 @@ describe("illustrated English walkthroughs", () => {
     expect(allText).toContain("16384");
     expect(allText).toContain("Keep cache warm");
     expect(allText).toContain("not run here");
+  });
+  test("Spyder AI Chat 1.1.5 uses /v1 base, plain-text safety defaults, and static wheel verification", () => {
+    const source = guide("spyder-ai-chat");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.compatibility.chatCompletions).toBe(true);
+    expect(source.compatibility.responses).toBeUndefined();
+    expect(source.compatibility.toolCalling).toBeUndefined();
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    expect(source.verification?.version).toContain("spyder-ai-chat 1.1.5");
+    expect(source.verification?.sources.map((s) => s.url)).toContain(
+      "https://pypi.org/project/spyder-ai-chat/1.1.5/",
+    );
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    for (const phrase of [
+      "spyder-ai-chat",
+      "1.1.5",
+      "spyder-ai-assistant",
+      "Spyder 6.1+",
+      "Window → Panes → AI Chat",
+      "Custom (OpenAI-compatible)",
+      `${env.apiUrl}/v1`,
+      "/chat/completions",
+      "Authorization: Bearer",
+      "Test & Load Models",
+      "does not generate chat output",
+      "Enable agentic mode",
+      "Enable context history compaction",
+      "no Spyder project is open",
+      "Proj. Context",
+      "local plugin state",
+      "OS keyring",
+      "plaintext",
+      "revoke that test key in Wanmo",
+      "not local inference",
+      "paid example",
+      "Usage Logs",
+      "static inspection",
+    ]) {
+      expect(allText).toContain(phrase);
+    }
+    for (const removed of [
+      "state.json",
+      ".spyder_ai_chat",
+      "chat_api_key",
+      "openrouter.ai",
+      "request_builder",
+      "scratch folder",
+      "no generation or billing",
+      "Cut-off",
+      "LLM summary",
+      "100,000",
+    ]) {
+      expect(allText).not.toContain(removed);
+    }
+    expect(allText).toMatch(/switch back|disable this connection/i);
+    expect(allText).not.toContain("<");
+    expect(allText).not.toMatch(/sk-[A-Za-z0-9_-]{12,}/);
+    for (const locale of LOCALES) {
+      const tree = load(locale);
+      const block = lookup(tree, "DOCS.SPYDER_AI_CHAT");
+      expect(typeof block).toBe("object");
+      const json = JSON.stringify(block);
+      expect(json).not.toContain("<");
+      expect(json).not.toContain("state.json");
+      expect(json).not.toContain(".spyder_ai_chat");
+      expect(json).not.toContain("request_builder");
+      expect(json).not.toContain("chat_api_key");
+    }
   });
 });
