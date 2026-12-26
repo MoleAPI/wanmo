@@ -64,6 +64,7 @@ const GUIDE_DATES: Record<string, string> = {
   librechat: "2026-07-05",
   "open-webui": "2026-07-05",
   lobechat: "2026-07-05",
+  "anki-ai-hints": "2026-12-23",
   anythingllm: "2026-07-05",
   "cherry-studio": "2026-07-05",
   typingmind: "2026-07-05",

@@ -375,6 +375,81 @@ API Key: YOUR_API_KEY`,
     gotchaKeys: ["DOCS.LOBECHAT.TS_1_DESC", "DOCS.LOBECHAT.TS_2_DESC"],
   },
   {
+    slug: "anki-ai-hints",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "anki-ai-hints" },
+    },
+    i18nPrefix: "DOCS.ANKI_AI_HINTS",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.ANKI_AI_HINTS.TITLE",
+    subtitleKey: "DOCS.ANKI_AI_HINTS.SUBTITLE",
+    badgeKey: "DOCS.ANKI_AI_HINTS.BADGE",
+    iconKey: "anki-ai-hints",
+    color: {
+      ...guideColor("teal"),
+      accent: "text-teal-800 dark:text-teal-300",
+    },
+    baseUrl: `${env.apiUrl}/v1/chat/completions`,
+    quickConfig: [
+      { label: "Endpoint URL", value: `${env.apiUrl}/v1/chat/completions` },
+    ],
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ANKI_AI_HINTS.STEP_1_TITLE",
+        bodyKey: "DOCS.ANKI_AI_HINTS.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.ANKI_AI_HINTS.STEP_2_TITLE",
+        bodyKey: "DOCS.ANKI_AI_HINTS.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1/chat/completions` },
+      },
+      {
+        titleKey: "DOCS.ANKI_AI_HINTS.STEP_3_TITLE",
+        bodyKey: "DOCS.ANKI_AI_HINTS.STEP_3_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1/models` },
+      },
+      {
+        titleKey: "DOCS.ANKI_AI_HINTS.STEP_4_TITLE",
+        bodyKey: "DOCS.ANKI_AI_HINTS.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.ANKI_AI_HINTS.TS_1_DESC",
+      "DOCS.ANKI_AI_HINTS.TS_2_DESC",
+      "DOCS.ANKI_AI_HINTS.TS_3_DESC",
+    ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "v10.2.4 (26835a91d253e54a3708d962d0edb2c55ccd63a8, SHA-256 5ed5bf46147303a987e114deaccb39f2838a971e4d5a8a7b3ea76e71d50e8a83)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "AI-Hints v10.2.4 release",
+          url: "https://github.com/athulkrishna2015/AI-Hints/releases/tag/v10.2.4",
+        },
+        {
+          label: "AI-Hints pinned source (26835a91)",
+          url: "https://github.com/athulkrishna2015/AI-Hints/tree/26835a91d253e54a3708d962d0edb2c55ccd63a8",
+        },
+        {
+          label: "AI-Hints and Options on AnkiWeb",
+          url: "https://ankiweb.net/shared/info/2119980872",
+        },
+        {
+          label: "Wanmo models catalog endpoint",
+          url: "https://api.wanmo.ai/v1/models",
+        },
+      ],
+    },
+  },
+  {
     slug: "anythingllm",
     href: {
       pathname: "/docs/integrations/[slug]",

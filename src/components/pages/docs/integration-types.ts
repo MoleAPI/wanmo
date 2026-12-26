@@ -14,6 +14,7 @@ export type IntegrationIconKey =
   | "librechat"
   | "open-webui"
   | "lobechat"
+  | "anki-ai-hints"
   | "anythingllm"
   | "cherry-studio"
   | "typingmind"
