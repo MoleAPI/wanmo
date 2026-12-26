@@ -70,6 +70,7 @@ const GUIDE_DATES: Record<string, string> = {
   boltai: "2026-07-05",
   "page-assist": "2026-07-05",
   chatbox: "2026-07-05",
+  mangatranslator: "2026-12-23",
   "big-agi": "2026-07-05",
   opencode: "2026-07-05",
   "kilo-code": "2026-07-05",

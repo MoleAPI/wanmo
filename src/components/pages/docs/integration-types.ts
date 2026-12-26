@@ -20,6 +20,7 @@ export type IntegrationIconKey =
   | "boltai"
   | "page-assist"
   | "chatbox"
+  | "mangatranslator"
   | "big-agi"
   | "opencode"
   | "qoder"

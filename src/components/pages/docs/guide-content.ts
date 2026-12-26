@@ -411,6 +411,95 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
           ],
         },
       };
+    case "mangatranslator":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect `meangrinch/MangaTranslator` release `v1.31.1` (`8edb5e29b69720ff370e4e0481fb39430d2ea56c`) to Wanmo through its Gradio Web UI. This guide covers MangaTranslator only and is distinct from Neko Translator. It keeps OCR local with `manga-ocr` in `two-step` mode so only extracted text goes to `https://api.wanmo.ai/v1/chat/completions`. Plain-text translation is remote API inference, not local LLM inference, and gives no retention or privacy assurance for other modes. Verification scope: pinned source inspection and offline URL/message request-construction checks only; no app launch, end-to-end OCR run, or live chat call was performed.",
+        install: {
+          label: "MangaTranslator v1.31.1 release",
+          url: "https://github.com/meangrinch/MangaTranslator/releases/tag/v1.31.1",
+        },
+        steps: [
+          {
+            title: "Start locally with no ambient provider keys",
+            body: "Start the Gradio Web UI locally in a clean shell with no other-provider API keys in your environment. Do not pass `--share` (it creates a public Gradio link). Default port is `7676` (`--port` changes it; `--cpu` forces CPU). First use downloads permanent local model files, and startup checks for app updates and UI assets; all of that is separate from translation requests.",
+          },
+          {
+            title: "Pin local OCR and turn off extra image paths",
+            body: "In `Config` > `Translation`, set `Translation Mode` to `two-step` and `OCR Method` to `manga-ocr`. That unchecks and disables `Send Full Page to LLM`, sets `Previous Context Images` to `0`, and locks `Source Language` to `Japanese`. In `Config` > `OSB Text`, keep `Inpainting Method` off `API` (leave local `LaMa Manga (51M)`, `OpenCV`, or `None (text background)`, or turn off `Enable OSB Text Detection`). Stay on one page and do not enable previous-page context or start a batch; leave unrelated settings alone.",
+          },
+          {
+            title: "Choose local OCR first, then reveal endpoint fields",
+            body: "URL and key fields for `OpenAI-Compatible` are hidden while another provider is selected. If you are already on `OpenAI-Compatible` with an existing endpoint or key and cannot safely use a clean configuration, do not proceed. On a fresh clean config and environment, choose `two-step` and `manga-ocr` first while still on the default provider, then select `OpenAI-Compatible` under `Translation Provider` to reveal `OpenAI-Compatible URL` and `OpenAI-Compatible API Key (Optional)`. Selecting `OpenAI-Compatible` (or changing `OCR Method` while on it) may immediately send `GET /models` to the default or previous URL using the textbox key value, which is why no prefilled key should be present. Set `OpenAI-Compatible URL` to `https://api.wanmo.ai/v1`, then verify it before entering any key. A trailing slash works, and `https://api.wanmo.ai/v1/chat/completions` without a trailing slash is also accepted.",
+            code: { lang: "text", value: `${env.apiUrl}/v1` },
+            ...photo(
+              "mangatranslator-1",
+              960,
+              440,
+              "Illustration of MangaTranslator v1.31.1 Config Translation fields showing two-step, manga-ocr, OpenAI-Compatible, https://api.wanmo.ai/v1, password-masked key saved locally as plaintext JSON on Save Config, editable gpt-4o-mini example, and Send Full Page to LLM turned off.",
+            ),
+          },
+          {
+            title: "Enter a dedicated Wanmo key and select the exact Model ID",
+            body: "After verifying `OpenAI-Compatible URL` is `https://api.wanmo.ai/v1`, paste a dedicated Wanmo key into `OpenAI-Compatible API Key (Optional)`. The field is password-masked in the UI only; `Save Config` may persist it locally in plaintext JSON (not encrypted). Requests send `Authorization: Bearer` when a key is present. Only model-discovery `GET /models` reads the textbox alone without environment fallback; both UI validation and the translation backend may read `OPENAI_COMPATIBLE_API_KEY` when the field is empty. Do not leave the field blank if another endpoint key is in your environment, and do not rely on an environment-variable workaround. Pick the exact Wanmo text ID manually in `Model`; `gpt-4o-mini` appears in anonymous read-only model data as a paid example, not a default or promise of live inference quality.",
+          },
+          {
+            title: "Use one synthetic page with a single Japanese bubble",
+            body: "You may skip `Test Mode` entirely. If you use `Config` > `Other` > `Test Mode` for layout checks, it skips translation and renders placeholders (it does not block catalog or download traffic, and non-API inpainting is still required). When translating, make sure `Test Mode` is off. Use one browser tab only. On `Translator`, load only a synthetic single-page sample with one speech bubble containing generic Japanese text such as `こんにちは` (do not use personal or copyrighted pages). Confirm `Source Language` is locked to `Japanese`, set `Target Language` to `English`, keep `Ero-doujinshi Mode` off, and click `Translate` only when you are ready to send extracted text to Wanmo. No image was uploaded and no live test was run while writing this guide.",
+            ...photo(
+              "mangatranslator-2",
+              960,
+              400,
+              "Illustration of MangaTranslator v1.31.1 single-page text-only flow from a synthetic Japanese speech bubble through local manga-ocr and pipeline guards to POST /v1/chat/completions with a text-only user content part.",
+            ),
+          },
+          {
+            title: "Confirm payload scope and check Usage Logs after a live run",
+            body: "With `two-step`, `manga-ocr`, and `Send Full Page to LLM` off, pinned source inspection and offline request-construction checks show no bubble crops, full-page images, or previous-page images are attached; only a `user` content part with `type` set to `text` is serialized. `OpenAI-Compatible` also disables web search and code execution. Only extracted text, the system prompt, and any `Special Instructions` leave your machine. If you run a live call yourself, match the timestamp, model ID, and charge in Wanmo `Usage Logs` afterward.",
+          },
+        ],
+        issues: [
+          "Only model-discovery `GET /models` uses the textbox without environment fallback. Both UI validation and the translation backend may read `OPENAI_COMPATIBLE_API_KEY` when `OpenAI-Compatible API Key (Optional)` is empty. Always start clean without other-provider ambient keys, enter a dedicated Wanmo key in the field, and remember `Save Config` may persist it locally in plaintext JSON. Never pass `--share` on private data.",
+          "Other modes (`one-step`, `OCR Method` set to `LLM`, `Send Full Page to LLM` on, previous-page context above `0`, or `OSB Text` `Inpainting Method` set to `API`) can upload images or prior context. Previous context images are disabled when `Send Full Page to LLM` is off or `OCR Method` is local, but do not treat other modes as private or assume zero retention.",
+          "Never use `Reset Defaults` to disconnect or switch back: it resets the URL to the local default while retaining your saved API key and provider. To disconnect safely, ensure no ambient `OPENAI_COMPATIBLE_API_KEY` is set, clear `OpenAI-Compatible API Key (Optional)` and click `Save Config` while `OpenAI-Compatible URL` is still `https://api.wanmo.ai/v1` (saving writes a blank value over the stored key), revoke the dedicated Wanmo key when done, and only then switch provider or change the URL. Changing `OCR Method` back to `LLM` re-enables `Send Full Page to LLM`.",
+        ],
+        verification: {
+          version: "v1.31.1 (8edb5e29b69720ff370e4e0481fb39430d2ea56c)",
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "MangaTranslator v1.31.1 release",
+              url: "https://github.com/meangrinch/MangaTranslator/releases/tag/v1.31.1",
+            },
+            {
+              label: "Gradio Web UI layout (pinned)",
+              url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/ui/layout.py",
+            },
+            {
+              label: "Translation pipeline (pinned)",
+              url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/core/services/translation.py",
+            },
+            {
+              label: "OpenAI-Compatible endpoint helper (pinned)",
+              url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/utils/endpoints/openai_compatible.py",
+            },
+            {
+              label: "Model list fetcher (pinned)",
+              url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/ui/utils.py",
+            },
+            {
+              label: "Config and env fallback (pinned)",
+              url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/core/config.py",
+            },
+            {
+              label: "Settings save and reset (pinned)",
+              url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/ui/settings_manager.py",
+            },
+          ],
+        },
+      };
     case "sillytavern":
       return {
         exampleModel: "gemini-3.8-flash",
