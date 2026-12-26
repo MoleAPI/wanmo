@@ -36,6 +36,7 @@ export type IntegrationIconKey =
   | "claude-mem"
   | "junie"
   | "dyad"
+  | "codecompanion"
   | "nanobrowser"
   | "lumiverse"
   | "voxta"

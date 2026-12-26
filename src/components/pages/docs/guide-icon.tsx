@@ -72,6 +72,7 @@ const TEXT_MARKS: Partial<Record<IntegrationIconKey, string>> = {
   "claude-mem": "CM",
   junie: "J",
   dyad: "D",
+  codecompanion: "CC",
   nanobrowser: "NB",
   lumiverse: "L",
   voxta: "V",

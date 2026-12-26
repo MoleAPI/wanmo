@@ -1391,6 +1391,42 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "codecompanion":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "CodeCompanion.nvim v20.7.0 (SHA c3b0ce282c6610a496fd726b3315cdbef1d50287) using the `openai_compatible` Chat Completions adapter (not the `openai` Responses adapter). Scope this setup to a clean isolated profile and plain Chat buffer with typed synthetic text only—no inline, ACP, editor context, variables, tools, or buffer sharing. Evidence is strictly pinned official docs and released source; no live paid calls, installs, or secrets were used.",
+        install: {
+          label: "CodeCompanion OpenAI-compatible guide",
+          url: "https://codecompanion.olimorris.dev/guides/openai-compatible-providers",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "codecompanion-1",
+              960,
+              360,
+              "Schematic of CodeCompanion.nvim v20.7.0 openai_compatible adapter fields showing illustrative origin https://api.example.com without /v1, WANMO_API_KEY, tools=false, vision=false, and static gpt-4o-mini choices",
+            ),
+          },
+          steps[2],
+          {
+            ...steps[3],
+            ...photo(
+              "codecompanion-2",
+              960,
+              360,
+              "Schematic of isolated Chat-only minimal.lua safeguards disabling rules, skills, sessions, per-project config, send_code, and ACP MCP, alongside the clean profile flow and system prompt notice",
+            ),
+          },
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "nanobrowser":
       return {
         illustrated: true,
