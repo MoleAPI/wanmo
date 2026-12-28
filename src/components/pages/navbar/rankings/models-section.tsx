@@ -17,6 +17,8 @@ type ModelsSectionProps = {
   rows: RankedModel[];
   period: RankingPeriod;
   tier: RankingTier;
+  /** False when no ranked model is free: the free/paid split says nothing. */
+  showTiers: boolean;
   onTierChange: (tier: string) => void;
 };
 
@@ -52,21 +54,23 @@ export function ModelsSection(props: ModelsSectionProps) {
         </div>
       </header>
 
-      <div className="px-5 pb-3">
-        <Tabs value={props.tier} onValueChange={props.onTierChange}>
-          <TabsList variant="line">
-            <TabsTrigger value="all" className="font-mono text-xs">
-              {t("MODELS.MODALITY.ALL")}
-            </TabsTrigger>
-            <TabsTrigger value="free" className="font-mono text-xs">
-              {t("HOME.STATS.FREE")}
-            </TabsTrigger>
-            <TabsTrigger value="paid" className="font-mono text-xs">
-              {t("HOME.STATS.PAID")}
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </div>
+      {props.showTiers && (
+        <div className="px-5 pb-3">
+          <Tabs value={props.tier} onValueChange={props.onTierChange}>
+            <TabsList variant="line">
+              <TabsTrigger value="all" className="font-mono text-xs">
+                {t("MODELS.MODALITY.ALL")}
+              </TabsTrigger>
+              <TabsTrigger value="free" className="font-mono text-xs">
+                {t("HOME.STATS.FREE")}
+              </TabsTrigger>
+              <TabsTrigger value="paid" className="font-mono text-xs">
+                {t("HOME.STATS.PAID")}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+      )}
 
       <RankingHistoryChart
         points={props.history.points.map((p) => ({
