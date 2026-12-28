@@ -396,6 +396,104 @@ describe("corrected guides", () => {
   });
 });
 
+describe("Novelcrafter and Anarlog original docs", () => {
+  const en = load("en");
+  const text = (k: string) => String(lookup(en, k));
+
+  test("Novelcrafter documents /v1 base, custom model list, Artisan/Specialist tier, and cleared Context", () => {
+    const source = guide("novelcrafter");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.recommendedModels).toEqual([]);
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("OpenAI Compatible Connection");
+    expect(allText).toContain("Use custom model list");
+    expect(allText).toContain("October 2, 2026");
+    expect(allText).toContain("one-off");
+    expect(allText).toContain("Artisan");
+    expect(allText).toContain("Specialist");
+    expect(allText).toContain("Hobbyist");
+    expect(allText).toContain("General Purpose");
+    expect(allText).toContain("Context");
+    expect(allText).toContain("blank synthetic book");
+    expect(allText).toContain("gpt-4o-mini");
+    expect(allText).toContain("not cloud-synced");
+    expect(allText).toContain("No signup, purchase, live call, or runtime test");
+    expect(allText).toContain("preflight only");
+    expect(allText).not.toMatch(/\$\d+/);
+    expect(allText).not.toMatch(/clear browser storage/i);
+    expect(allText).not.toMatch(/zero server routing|never touches .* server/i);
+  });
+
+  test("Anarlog pins desktop_v2.0.20, disables auto-summary first, uses 6-cue VTT, and avoids extra title generation", () => {
+    const source = guide("anarlog");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.recommendedModels).toEqual([]);
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const vtt = content.steps[2].code?.value ?? "";
+    expect(vtt.startsWith("WEBVTT\n")).toBe(true);
+    const cueLines = vtt
+      .split(/\r?\n\r?\n/)
+      .slice(1)
+      .map((block) => block.trim())
+      .filter(Boolean);
+    expect(cueLines.length).toBeGreaterThanOrEqual(5);
+    const cueTexts = cueLines.map((block) =>
+      block.split(/\r?\n/).slice(1).join(" ").trim(),
+    );
+    const normalizedJoined = cueTexts.join(" ").split(/\s+/).join(" ");
+    expect(normalizedJoined.length).toBeGreaterThan(200);
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("desktop_v2.0.20");
+    expect(allText).toContain("cc93df09f32c6d8ab1542e78c6d41283e4a92f7e");
+    expect(allText).toContain("Summarize meetings automatically");
+    expect(allText).toContain("Settings > Recording > Meetings");
+    expect(allText).toContain("Settings > AI > Intelligence");
+    expect(allText).toContain("Add model");
+    expect(allText).toContain("Custom");
+    expect(allText).toContain("Base URL");
+    expect(allText).toContain("API Key");
+    expect(allText).toContain("Save");
+    expect(allText).toContain("Select a provider");
+    expect(allText).toContain("Select a model");
+    expect(allText).toContain("/chat/completions");
+    const step2 = content.steps[1].body;
+    const saveIdx = step2.indexOf("Save");
+    const pickProviderIdx = step2.indexOf("Select a provider");
+    const customAfterProviderIdx = step2.indexOf("Custom", pickProviderIdx);
+    const pickModelIdx = step2.indexOf("Select a model");
+    const returnApplyIdx = step2.indexOf("press Return to apply");
+    const confirmActiveIdx = step2.indexOf(
+      "Confirm the active pair shows Custom and your chosen model before clicking Generate summary",
+    );
+    expect(saveIdx).toBeGreaterThan(-1);
+    expect(pickProviderIdx).toBeGreaterThan(saveIdx);
+    expect(customAfterProviderIdx).toBeGreaterThan(pickProviderIdx);
+    expect(pickModelIdx).toBeGreaterThan(customAfterProviderIdx);
+    expect(returnApplyIdx).toBeGreaterThan(pickModelIdx);
+    expect(confirmActiveIdx).toBeGreaterThan(returnApplyIdx);
+    expect(step2).not.toMatch(/when saved,.*\/chat\/completions/i);
+    expect(allText).toContain("Synthetic Kite Club");
+    expect(allText).toContain("Upload transcript");
+    expect(allText).toContain("Generate summary");
+    expect(allText).toContain("160");
+    expect(allText).toContain("desktop/browser runtime test was run here");
+    expect(allText).not.toMatch(/exactly one HTTP (call|request)/i);
+  });
+});
+
 /*
  * Wave-4 section 1.3: which OpenAI route each guide configures. Responses goes
  * first only where the client documents a Responses mode for a custom base
@@ -739,6 +837,7 @@ describe("illustrated English walkthroughs", () => {
     "zcode",
     "portkey",
     "msty-go",
+    "novelcrafter",
     "openfic",
     "tauritavern",
     "airi",
@@ -746,6 +845,7 @@ describe("illustrated English walkthroughs", () => {
     "yumina",
     "read-frog",
     "immersive-translate",
+    "anarlog",
     "onyx",
     "astrbot",
     "qwenpaw",

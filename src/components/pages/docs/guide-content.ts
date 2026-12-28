@@ -1787,6 +1787,42 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "novelcrafter":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Docs-only guide for Novelcrafter's web flow using `OpenAI Compatible Connection` with a `/v1` Base URL. Workshop Chat requires the `Artisan` or `Specialist` plan; `Hobbyist` BYOK does not include Chat. No signup, purchase, live call, or runtime test was run here.",
+        install: {
+          label: "Novelcrafter OpenAI Compatible docs",
+          url: "https://www.novelcrafter.com/help/docs/ai-connections/openai-sdk-compatible",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "novelcrafter-1",
+              960,
+              360,
+              "Schematic of Novelcrafter OpenAI Compatible Connection showing illustrative Base URL https://api.example.com/v1, key omitted in illustration, and Use custom model list set to gpt-4o-mini.",
+            ),
+          },
+          steps[2],
+          {
+            ...steps[3],
+            ...photo(
+              "novelcrafter-2",
+              960,
+              360,
+              "Schematic of Novelcrafter Workshop Chat safeguards showing Artisan or Specialist plan tier, blank synthetic book with General Purpose prompt, cleared Context, and one-off paid example model gpt-4o-mini.",
+            ),
+          },
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "openfic":
       return {
         illustrated: true,
@@ -2032,6 +2068,44 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
               960,
               360,
               "Diagram of Immersive Translate model and rate limit settings showing Custom Model gpt-4o-mini and Max Req / Sec lowered to 5.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "anarlog":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Setup guide for Anarlog `desktop_v2.0.20` (`cc93df09f32c6d8ab1542e78c6d41283e4a92f7e`) using a `Custom` `/v1` provider. Turn off `Summarize meetings automatically` before importing a local `.vtt` transcript. Based on released source only; no app install, account, real secrets, calls, spend, or desktop/browser runtime test was run here.",
+        install: {
+          label: "Anarlog desktop_v2.0.20 release",
+          url: "https://github.com/fastrepl/anarlog/releases/tag/desktop_v2.0.20",
+        },
+        steps: [
+          {
+            ...steps[0],
+            ...photo(
+              "anarlog-1",
+              960,
+              360,
+              "Schematic of Anarlog v2.0.20 Settings showing Recording > Meetings auto-summary turned off before import, AI > Intelligence > Add model > Custom with illustrative Base URL https://api.example.com/v1 and masked API Key saved via Save, then separately choosing Custom in Select a provider and gpt-4o-mini in Select a model under Model.",
+            ),
+          },
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "anarlog-2",
+              960,
+              360,
+              "Schematic of Anarlog v2.0.20 local note flow showing custom committed title Synthetic Kite Club, local Upload transcript import of 6 sequential VTT cues exceeding 160 characters with tools_allowed=false, and one explicit Generate summary click.",
             ),
           },
           steps[3],
