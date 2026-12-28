@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "משווים בין ספקים?",
-    "FEATURE": {
-      "FREE_WAIT": "‏{percent}% פחות המתנה במודלים החינמיים",
-      "NO_FREE_WAIT": "ללא המתנה בין בקשות למודלים חינמיים",
-      "FREE_WAIT_NOTE": "זה מסיר את המגבלה שלנו, לא את זו של הספק. מודלים חינמיים פועלים על מכסות חינם משותפות, ולכן הם עדיין עלולים להיות עמוסים, איטיים או להיכשל; לאמינות השתמשו במודל בתשלום."
-    },
     "CARD": {
       "POPULAR": "פופולרי",
       "CREDIT_MONTH": "קרדיט API / חודש",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "בדיקת החיבור",
       "STEP_5_DESC": "בדקו את שם הספק, שלחו הודעה קצרה ובדקו את השימוש והעלות.",
       "GOTCHA_1": "העתיקו את מזהה המודל במדויק.",
-      "GOTCHA_3": "השתמש במזהי המודלים המדויקים מהקטלוג של {appName}. הסר קידומת ספק שנוספה בהעתקה, ושמור על הסיומת :free היכן שהמזהה כולל אותה.",
+      "GOTCHA_3": "השתמש במזהי המודלים המדויקים מהקטלוג של {appName}. הסר קידומת ספק שנוספה בהעתקה.",
       "GOTCHA_4": "מפתח ספק מותאם אישית ללא בלוק \"models\" טוען אפס מודלים, ולכן הספק נעלם לחלוטין מהבורר.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "התיעוד הנוכחי של OpenCode מתאר את opencode.jsonc עם בלוק providers והחבילה @opencode/ai/providers/openai-compatible/responses. גרסאות ישנות יותר קוראות את opencode.json עם בלוק provider ועם @ai-sdk/openai. השתמשו בפורמט שהגרסה המותקנת אצלכם מתעדת ואל תערבבו את השניים בקובץ אחד.",
@@ -3309,7 +3303,6 @@
     "AUP": "מדיניות שימוש מקובל",
     "IMPRESSUM": "הודעה משפטית",
     "CONSENTS": "הסכמות",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "ארגונים",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "צור",
       "SAVE": "שמור",
       "QUOTA_EQUIVALENT": "‏= {quota} מכסה",
-      "QUOTA_POSITIVE": "מכסת הטוקן חייבת להיות גדולה מ-0. הפעל מכסה בלתי מוגבלת עבור מפתח לדגמים חינמיים.",
+      "QUOTA_POSITIVE": "מכסת הטוקן חייבת להיות גדולה מ-0. או הפעל מכסה בלתי מוגבלת.",
       "MODEL_LIMITS_EMPTY": "בחר לפחות מודל אחד או כבה את הגבלת המודלים. רשימה ריקה חוסמת את כל המודלים.",
-      "QUOTA_ZERO_HINT": "מכסה של 0 לא תעבוד. דגמים חינמיים (המסתיימים ב-:free) פועלים עם כל מפתח תקף.",
+      "QUOTA_ZERO_HINT": "מכסה של 0 לא תעבוד.",
       "GROUP": "קבוצת חיוב",
       "GROUP_EMPTY": "לא נמצאו קבוצות.",
       "GROUP_SEARCH_PLACEHOLDER": "חיפוש קבוצות...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "תמונות בצ'אט",
       "UTILITY_MODEL": "מודל עזר",
       "TITLE_MODEL": "מודל הכותרת",
-      "TITLE_MODEL_HINT": "ריק = מרוץ מודלים חינמיים. בחירת מודל מחויבת בכל צ'אט חדש.",
+      "TITLE_MODEL_HINT": "ריק = תחילת ההודעה הראשונה שלך. בחירת מודל מחויבת בכל צ'אט חדש.",
       "TITLE_PROMPT": "הנחיית הכותרת",
       "TITLE_PROMPT_PLACEHOLDER": "צור כותרת תמציתית (עד 8 מילים)...",
       "UTILITY_MODEL_PLACEHOLDER": "ברירת המחדל היא מודל הצ'אט",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "מודל עזר",
     "PRESET_UTILITY_MODEL_HINT": "המודל שמשמש את המסכם ואת כותב פרומפט התמונה. ריק = מודל הצ'אט; הגדרת הצ'אט גוברת.",
     "PRESET_TITLE_MODEL": "מודל הכותרת",
-    "PRESET_TITLE_MODEL_HINT": "המודל שמעניק שם לצ'אטים חדשים. ריק = מרוץ המודלים החינמיים; הגדרת הצ'אט גוברת.",
+    "PRESET_TITLE_MODEL_HINT": "המודל שמעניק שם לצ'אטים חדשים. ריק = תחילת ההודעה הראשונה שלך; הגדרת הצ'אט גוברת.",
     "PRESET_TITLE_PROMPT": "הנחיית הכותרת",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "הנחיית פרומפט לתמונה",
     "CHARACTER_BACKGROUND": "תמונת רקע",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "יצירת תמונות",
     "CHAT_MEMORY": "זיכרון לטווח ארוך",
     "CHAT_GROUP_CHATS": "צ'אטים קבוצתיים",
-    "CHAT_FREE_BYOK": "מודלים חינמיים ו-BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "ייבוא וייצוא",
     "CHAT_SCRIPTING": "סקריפטים של Lua ו-Regex",
     "CHAT_PERSONAS": "פרסונות ופריסטים",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "התראות",
     "EMPTY": "אין התראות בהפעלה הנוכחית",
     "EMPTY_HINT": "עקבו אחרי מודל כדי לקבל התראות על שינויי מחיר וזמינות.",
-    "WATCH_FREE_MODELS": "מודלים חינמיים חדשים",
     "WATCH": "עקוב",
     "UNWATCH": "הפסק מעקב",
     "PUSH_PROMPT_TITLE": "להפעיל התראות דפדפן?",

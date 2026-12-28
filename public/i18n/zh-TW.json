@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "正在比較服務商？",
-    "FEATURE": {
-      "FREE_WAIT": "免費模型等待時間減少 {percent}%",
-      "NO_FREE_WAIT": "免費模型請求之間無需等待",
-      "FREE_WAIT_NOTE": "這解除的是我們這邊的限制，而非上游供應商的限制。免費模型執行在共享的上游免費額度上，仍可能繁忙、變慢或失敗；需要穩定性請使用付費模型。"
-    },
     "CARD": {
       "POPULAR": "推薦",
       "CREDIT_MONTH": "API 額度 / 月",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "按年",
       "LABEL": "計費週期"
     },
-    "FOOTNOTE_FREE": "評估中？目錄中的 :free 模型可用於測試",
     "PLAN": {
       "STARTER": {
         "NAME": "入門版",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "傳送測試訊息",
       "STEP_5_DESC": "確認輸入框下方顯示 Wanmo，傳送簡短訊息，再核對用量和費用。",
       "GOTCHA_1": "請完整複製模型 ID。",
-      "GOTCHA_3": "請使用 {appName} 目錄中正確的模型 id。移除複製貼上時附帶的 provider 前綴，若 id 帶有 :free 後綴則保留。",
+      "GOTCHA_3": "請使用 {appName} 目錄中正確的模型 id。移除複製貼上時附帶的 provider 前綴。",
       "GOTCHA_4": "自訂 provider 鍵若缺少 \"models\" 區塊，載入的模型數會是零，該 provider 會完全從選擇器中消失。",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "目前的 OpenCode 文件說明的是 opencode.jsonc，其中使用 providers 區塊和 @opencode/ai/providers/openai-compatible/responses 套件。舊版本讀取 opencode.json，其中使用 provider 區塊和 @ai-sdk/openai。請使用已安裝版本的文件所記載的格式，不要在同一個檔案裡混用。",
@@ -3309,7 +3303,6 @@
     "AUP": "使用政策",
     "IMPRESSUM": "法律聲明",
     "CONSENTS": "同意",
-    "EVALUATE_FREE": "用 :free 模型評估",
     "ENTERPRISE": "企業服務",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "建立",
       "SAVE": "儲存",
       "QUOTA_EQUIVALENT": "= {quota} 配額",
-      "QUOTA_POSITIVE": "權杖額度必須大於 0。如需僅免費模型的金鑰，請啟用無限額度。",
+      "QUOTA_POSITIVE": "權杖額度必須大於 0，或啟用無限額度。",
       "MODEL_LIMITS_EMPTY": "請至少選擇一個模型，或關閉模型限制。空清單會禁止所有模型。",
-      "QUOTA_ZERO_HINT": "額度為 0 將無法使用。免費模型（以 :free 結尾）可用於任何有效金鑰。",
+      "QUOTA_ZERO_HINT": "額度為 0 將無法使用。",
       "GROUP": "計費分組",
       "GROUP_EMPTY": "未找到分組。",
       "GROUP_SEARCH_PLACEHOLDER": "搜尋分組…",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "聊天內圖片",
       "UTILITY_MODEL": "工具模型",
       "TITLE_MODEL": "標題模型",
-      "TITLE_MODEL_HINT": "留空 = 免費模型競速。指定後每次新對話都會計費。",
+      "TITLE_MODEL_HINT": "留空 = 取第一則訊息的開頭。指定後每次新對話都會計費。",
       "TITLE_PROMPT": "標題提示詞",
       "TITLE_PROMPT_PLACEHOLDER": "產生一個簡潔的標題（最多 8 個詞）...",
       "UTILITY_MODEL_PLACEHOLDER": "預設使用聊天模型",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "工具模型",
     "PRESET_UTILITY_MODEL_HINT": "摘要器與圖片提示詞生成器使用的模型。留空＝聊天模型；聊天設定會覆寫此項。",
     "PRESET_TITLE_MODEL": "標題模型",
-    "PRESET_TITLE_MODEL_HINT": "為新對話命名的模型。留空 = 免費模型競速；對話設定優先。",
+    "PRESET_TITLE_MODEL_HINT": "為新對話命名的模型。留空 = 取第一則訊息的開頭；對話設定優先。",
     "PRESET_TITLE_PROMPT": "標題提示詞",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "圖片提示詞指令",
     "CHARACTER_BACKGROUND": "背景圖片",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "圖像生成",
     "CHAT_MEMORY": "長期記憶",
     "CHAT_GROUP_CHATS": "群組聊天",
-    "CHAT_FREE_BYOK": "免費模型與自帶金鑰",
+    "CHAT_BYOK": "自帶金鑰",
     "CHAT_IMPORT_EXPORT": "匯入與匯出",
     "CHAT_SCRIPTING": "Lua 與 Regex 腳本",
     "CHAT_PERSONAS": "使用者角色與預設",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "通知",
     "EMPTY": "本次工作階段暫無通知",
     "EMPTY_HINT": "關注模型即可收到價格變動與可用性提醒。",
-    "WATCH_FREE_MODELS": "新的免費模型",
     "WATCH": "關注",
     "UNWATCH": "取消關注",
     "PUSH_PROMPT_TITLE": "開啟瀏覽器通知？",

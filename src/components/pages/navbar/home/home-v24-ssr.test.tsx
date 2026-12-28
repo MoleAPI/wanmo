@@ -186,8 +186,8 @@ function expectHydrationParity(page: ReactNode, state: DehydratedState) {
   }
   const client = main(render(page, state));
   expect(main(render(page, state))).toBe(client);
-  // A layout piece that only reads the catalog AFTER hydration (the
-  // footer-free-link pattern) must not change the page HTML.
+  // A layout piece that only reads the catalog AFTER hydration
+  // must not change the page HTML.
   expect(main(render(page, state, { chrome: <span /> }))).toBe(client);
   return {
     client,

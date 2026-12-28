@@ -474,7 +474,7 @@
     "BADGE": "Model Library",
     "TITLE": "AI Model Catalog & Live Rates",
     "SUBTITLE": "Every model, one key. Inspect live per-model prices, cache read pricing, context windows, and uptime telemetry in one catalog.",
-    "SEARCH_PLACEHOLDER": "Search model ID, vendor, or capability (e.g. claude, gpt, gemini, :free)...",
+    "SEARCH_PLACEHOLDER": "Search model ID, vendor, or capability (e.g. claude, gpt, gemini)...",
     "MODEL_COUNT": "models",
     "EMPTY": "No models match your search.",
     "EMPTY_FILTERED": "No models match your current filters",
@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Comparing providers?",
-    "FEATURE": {
-      "FREE_WAIT": "{percent}% less waiting on free models",
-      "NO_FREE_WAIT": "No waiting between free model requests",
-      "FREE_WAIT_NOTE": "This removes our rate limit, not the provider's. Free models run on shared upstream free tiers, so they can still be busy, slow or fail; a paid model is the reliable option."
-    },
     "CARD": {
       "POPULAR": "Popular",
       "CREDIT_MONTH": "API credit / month",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -3309,7 +3303,6 @@
     "AUP": "Acceptable Use Policy",
     "IMPRESSUM": "Legal Notice",
     "CONSENTS": "Consents",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Enterprise",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "Create",
       "SAVE": "Save",
       "QUOTA_EQUIVALENT": "= {quota} quota",
-      "QUOTA_POSITIVE": "Token quota must be greater than 0. Enable unlimited quota for a free-models key.",
+      "QUOTA_POSITIVE": "Token quota must be greater than 0, or enable unlimited quota.",
       "MODEL_LIMITS_EMPTY": "Select at least one model, or turn model limits off. An empty list blocks every model.",
-      "QUOTA_ZERO_HINT": "A quota of 0 won't work. Free models (ending in :free) work on any valid key.",
+      "QUOTA_ZERO_HINT": "A quota of 0 won't work.",
       "GROUP": "Billing group",
       "GROUP_EMPTY": "No groups found.",
       "GROUP_SEARCH_PLACEHOLDER": "Search groups...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "In-chat images",
       "UTILITY_MODEL": "Utility model",
       "TITLE_MODEL": "Title model",
-      "TITLE_MODEL_HINT": "Empty = free model race. Setting one bills it on every new chat.",
+      "TITLE_MODEL_HINT": "Empty = the start of your first message. Setting one bills it on every new chat.",
       "TITLE_PROMPT": "Title prompt",
       "TITLE_PROMPT_PLACEHOLDER": "Generate a concise title (max 8 words)...",
       "UTILITY_MODEL_PLACEHOLDER": "Defaults to the chat model",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "Utility model",
     "PRESET_UTILITY_MODEL_HINT": "Model the summarizer + image prompt-writer use. Empty = the chat model; the chat setting overrides this.",
     "PRESET_TITLE_MODEL": "Title model",
-    "PRESET_TITLE_MODEL_HINT": "Model that names new chats. Empty = the free model race; the chat setting overrides this.",
+    "PRESET_TITLE_MODEL_HINT": "Model that names new chats. Empty = the start of your first message; the chat setting overrides this.",
     "PRESET_TITLE_PROMPT": "Title prompt",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "Image prompt instruction",
     "CHARACTER_BACKGROUND": "Background image",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "Image generation",
     "CHAT_MEMORY": "Long-term memory",
     "CHAT_GROUP_CHATS": "Group chats",
-    "CHAT_FREE_BYOK": "Free models & BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "Import & export",
     "CHAT_SCRIPTING": "Lua & regex scripting",
     "CHAT_PERSONAS": "Personas & presets",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "Notifications",
     "EMPTY": "No notifications this session",
     "EMPTY_HINT": "Watch a model to get alerts about price changes and availability.",
-    "WATCH_FREE_MODELS": "New free models",
     "WATCH": "Watch",
     "UNWATCH": "Stop watching",
     "PUSH_PROMPT_TITLE": "Enable browser notifications?",

@@ -17,7 +17,6 @@ import {
   RESET_TRANSLATION_KEYS,
 } from "@/lib/api/subscription";
 import { quotaToDollars } from "@/lib/config/constants";
-import { usePricingCountsQuery } from "@/hooks/models/pricing-hook";
 import { dayjs } from "@/lib/utils/format/date";
 import { useTranslations } from "next-intl";
 
@@ -25,7 +24,6 @@ const EXPIRED_RETENTION_DAYS = 30;
 
 export function SubscriptionSection() {
   const t = useTranslations();
-  const free = usePricingCountsQuery().data?.free ?? 0;
   const plansQuery = useBillingPlansQuery();
   const selfQuery = useSubscriptionSelfQuery();
   const topUpInfoQuery = useTopUpInfoQuery();
@@ -255,21 +253,6 @@ export function SubscriptionSection() {
                         <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
                         {t("BILLING.SUBSCRIPTION.EST_TOTAL_QUOTA")}: ~$
                         {plan.estimated_total_usd.toFixed(2)}
-                      </div>
-                    )}
-                    {/* Read from the plan rather than the card's position: the
-                        pricing page derives it from a tier index, which silently
-                        mislabels every plan once one is added or reordered. */}
-                    {free > 0 && plan.plan.free_rate_limit_window_pct > 0 && (
-                      <div className="flex items-center gap-2">
-                        <span className="bg-muted-foreground/20 inline-block h-1.5 w-1.5 rounded-full" />
-                        {plan.plan.free_rate_limit_window_pct >= 100
-                          ? t("PRICING.FEATURE.NO_FREE_WAIT")
-                          : t("PRICING.FEATURE.FREE_WAIT", {
-                              percent: String(
-                                plan.plan.free_rate_limit_window_pct,
-                              ),
-                            })}
                       </div>
                     )}
                   </div>

@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useFreeModelsWatch } from "@/hooks/models/notify-hook";
 import { usePricingVendorsQuery } from "@/hooks/models/pricing-hook";
 import { useRouter } from "@/i18n/navigation";
 import { notifyEventText } from "@/lib/notify/event-text";
@@ -52,7 +51,6 @@ export function NotifyBell() {
   const activeTopics = useAtomValue(activeTopicsAtom);
   const [pushEnabled, setPushEnabled] = useAtom(pushEnabledAtom);
   const [soundEnabled, setSoundEnabled] = useAtom(soundEnabledAtom);
-  const freeWatch = useFreeModelsWatch();
   const [open, setOpen] = useState(false);
   const vendorsQuery = usePricingVendorsQuery(open);
   const [permission, setPermission] = useState<NotificationPermission | null>(
@@ -166,7 +164,9 @@ export function NotifyBell() {
               </TabsTrigger>
               <TabsTrigger value="watched" className="text-xs">
                 {t("NOTIFY.TAB_WATCHED")}
-                <span className="text-muted-foreground">({topics.length})</span>
+                <span className="text-muted-foreground">
+                  ({watchedModels.length})
+                </span>
               </TabsTrigger>
             </TabsList>
           </div>
@@ -321,15 +321,6 @@ export function NotifyBell() {
                   })}
                 </div>
               )}
-            </div>
-            <div className="border-border flex items-center justify-between border-t px-3 py-2">
-              <span className="text-muted-foreground text-xs">
-                {t("NOTIFY.WATCH_FREE_MODELS")}
-              </span>
-              <Switch
-                checked={freeWatch.watched}
-                onCheckedChange={() => freeWatch.toggle()}
-              />
             </div>
             <div className="border-border flex items-center justify-between border-t px-3 py-2">
               <span className="text-muted-foreground text-xs">

@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "هل تقارن بين المزوّدين؟",
-    "FEATURE": {
-      "FREE_WAIT": "انتظار أقل بنسبة {percent}% على النماذج المجانية",
-      "NO_FREE_WAIT": "بلا انتظار بين طلبات النماذج المجانية",
-      "FREE_WAIT_NOTE": "هذا يزيل حدنا نحن، لا حد المزوّد. النماذج المجانية تعمل على حصص مجانية مشتركة، لذا قد تظل مزدحمة أو بطيئة أو تفشل؛ للموثوقية استخدم نموذجًا مدفوعًا."
-    },
     "CARD": {
       "POPULAR": "الأكثر طلبًا",
       "CREDIT_MONTH": "رصيد API / شهر",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "اختبار الاتصال",
       "STEP_5_DESC": "تحقق من اسم المزوّد وأرسل رسالة قصيرة. راجع الاستهلاك والتكلفة.",
       "GOTCHA_1": "أدخل معرّف النموذج كما هو.",
-      "GOTCHA_3": "استخدم معرّفات النماذج الدقيقة من دليل {appName}. احذف أي بادئة مزوّد أضافها النسخ واللصق، وأبقِ اللاحقة :free حيثما وردت في المعرّف.",
+      "GOTCHA_3": "استخدم معرّفات النماذج الدقيقة من دليل {appName}. احذف أي بادئة مزوّد أضافها النسخ واللصق.",
       "GOTCHA_4": "مفتاح مزوّد مخصّص بلا كتلة \"models\" يحمّل صفر نماذج، فيختفي المزوّد كليًّا من قائمة الاختيار.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "تصف وثائق OpenCode الحالية opencode.jsonc مع كتلة providers والحزمة @opencode/ai/providers/openai-compatible/responses. النسخ الأقدم تقرأ opencode.json مع كتلة provider و@ai-sdk/openai. استخدم الصيغة التي توثّقها نسختك المثبتة ولا تخلط الاثنتين في ملف واحد.",
@@ -3309,7 +3303,6 @@
     "AUP": "سياسة الاستخدام المقبول",
     "IMPRESSUM": "إشعار قانوني",
     "CONSENTS": "الموافقات",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "المؤسسات",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "إنشاء",
       "SAVE": "حفظ",
       "QUOTA_EQUIVALENT": "‏= {quota} من الحصة",
-      "QUOTA_POSITIVE": "يجب أن يكون حد الرمز أكبر من 0. فعّل الحد غير المحدود لإنشاء مفتاح للنماذج المجانية.",
+      "QUOTA_POSITIVE": "يجب أن يكون حد الرمز أكبر من 0. أو فعّل الحد غير المحدود.",
       "MODEL_LIMITS_EMPTY": "اختر نموذجًا واحدًا على الأقل أو أوقف تقييد النماذج. القائمة الفارغة تحظر جميع النماذج.",
-      "QUOTA_ZERO_HINT": "حد قدره 0 لا يعمل. النماذج المجانية (المنتهية بـ :free) متاحة على أي مفتاح صالح.",
+      "QUOTA_ZERO_HINT": "حد قدره 0 لا يعمل.",
       "GROUP": "مجموعة الفوترة",
       "GROUP_EMPTY": "لم يتم العثور على مجموعات.",
       "GROUP_SEARCH_PLACEHOLDER": "ابحث عن المجموعات...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "صور داخل المحادثة",
       "UTILITY_MODEL": "النموذج المساعد",
       "TITLE_MODEL": "نموذج العنوان",
-      "TITLE_MODEL_HINT": "فارغ = سباق النماذج المجانية. اختيار نموذج يُحتسب في كل محادثة جديدة.",
+      "TITLE_MODEL_HINT": "فارغ = بداية رسالتك الأولى. اختيار نموذج يُحتسب في كل محادثة جديدة.",
       "TITLE_PROMPT": "موجّه العنوان",
       "TITLE_PROMPT_PLACEHOLDER": "أنشئ عنوانًا موجزًا (8 كلمات كحد أقصى)...",
       "UTILITY_MODEL_PLACEHOLDER": "الافتراضي هو نموذج المحادثة",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "النموذج المساعد",
     "PRESET_UTILITY_MODEL_HINT": "النموذج الذي يستخدمه الملخّص وكاتب موجه الصورة. فارغ = نموذج المحادثة؛ إعداد المحادثة يتجاوز هذا.",
     "PRESET_TITLE_MODEL": "نموذج العنوان",
-    "PRESET_TITLE_MODEL_HINT": "النموذج الذي يسمّي المحادثات الجديدة. فارغ = سباق النماذج المجانية؛ إعداد المحادثة له الأولوية.",
+    "PRESET_TITLE_MODEL_HINT": "النموذج الذي يسمّي المحادثات الجديدة. فارغ = بداية رسالتك الأولى؛ إعداد المحادثة له الأولوية.",
     "PRESET_TITLE_PROMPT": "موجّه العنوان",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "تعليمات موجه الصورة",
     "CHARACTER_BACKGROUND": "صورة الخلفية",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "توليد الصور",
     "CHAT_MEMORY": "ذاكرة طويلة المدى",
     "CHAT_GROUP_CHATS": "دردشات جماعية",
-    "CHAT_FREE_BYOK": "نماذج مجانية وBYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "استيراد وتصدير",
     "CHAT_SCRIPTING": "سكربتات Lua وRegex",
     "CHAT_PERSONAS": "الشخصيات والإعدادات المسبقة",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "الإشعارات",
     "EMPTY": "لا توجد إشعارات في هذه الجلسة",
     "EMPTY_HINT": "تابع نموذجًا لتصلك تنبيهات بتغيّرات الأسعار والتوفر.",
-    "WATCH_FREE_MODELS": "نماذج مجانية جديدة",
     "WATCH": "متابعة",
     "UNWATCH": "إيقاف المتابعة",
     "PUSH_PROMPT_TITLE": "تفعيل إشعارات المتصفح؟",

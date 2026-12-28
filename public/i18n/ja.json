@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "プロバイダーを比較中ですか？",
-    "FEATURE": {
-      "FREE_WAIT": "無料モデルの待ち時間が{percent}%短縮",
-      "NO_FREE_WAIT": "無料モデルのリクエスト間の待ち時間なし",
-      "FREE_WAIT_NOTE": "これは当社側の制限を外すもので、提供元の制限は残ります。無料モデルは共有の無料枠で動くため、混雑や遅延、失敗は起こりえます。確実性が必要な場合は有料モデルをご利用ください。"
-    },
     "CARD": {
       "POPULAR": "おすすめ",
       "CREDIT_MONTH": "API クレジット / 月",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "接続を確認",
       "STEP_5_DESC": "プロバイダー名を確認し、短いメッセージを送って使用量と費用を確認します。",
       "GOTCHA_1": "モデル ID を正確にコピーしてください。",
-      "GOTCHA_3": "{appName} のカタログにある正確なモデル ID を使用してください。コピー時に付いたプロバイダー接頭辞は削除し、ID に :free が付く場合はそのまま残します。",
+      "GOTCHA_3": "{appName} のカタログにある正確なモデル ID を使用してください。コピー時に付いたプロバイダー接頭辞は削除してください。",
       "GOTCHA_4": "\"models\" ブロックのないカスタムプロバイダーキーは読み込むモデルが 0 件になるため、プロバイダー自体が選択画面から消えます。",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "現行の OpenCode ドキュメントは、providers ブロックとパッケージ @opencode/ai/providers/openai-compatible/responses を使う opencode.jsonc を説明しています。古いビルドは、provider ブロックと @ai-sdk/openai を使う opencode.json を読み込みます。インストール済みのバージョンのドキュメントにある形式を使い、1 つのファイルに 2 つを混在させないでください。",
@@ -3309,7 +3303,6 @@
     "AUP": "利用ポリシー",
     "IMPRESSUM": "運営者情報",
     "CONSENTS": "同意",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "法人向け",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "作成",
       "SAVE": "保存",
       "QUOTA_EQUIVALENT": "= {quota} クォータ",
-      "QUOTA_POSITIVE": "トークンのクォータは0より大きい必要があります。無料モデル用のキーには無制限クォータを有効にしてください。",
+      "QUOTA_POSITIVE": "トークンのクォータは0より大きい必要があります。または無制限クォータを有効にしてください。",
       "MODEL_LIMITS_EMPTY": "モデルを1つ以上選択するか、モデル制限をオフにしてください。空のリストではすべてのモデルがブロックされます。",
-      "QUOTA_ZERO_HINT": "クォータ0では動作しません。無料モデル（:free で終わるもの）はどの有効なキーでも利用できます。",
+      "QUOTA_ZERO_HINT": "クォータ0では動作しません。",
       "GROUP": "課金グループ",
       "GROUP_EMPTY": "グループが見つかりません。",
       "GROUP_SEARCH_PLACEHOLDER": "グループを検索...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "チャット内画像",
       "UTILITY_MODEL": "ユーティリティモデル",
       "TITLE_MODEL": "タイトルモデル",
-      "TITLE_MODEL_HINT": "空欄 = 無料モデルのレース。指定すると新しいチャットごとに課金されます。",
+      "TITLE_MODEL_HINT": "空欄 = 最初のメッセージの冒頭。指定すると新しいチャットごとに課金されます。",
       "TITLE_PROMPT": "タイトルプロンプト",
       "TITLE_PROMPT_PLACEHOLDER": "簡潔なタイトルを生成してください（最大8語）...",
       "UTILITY_MODEL_PLACEHOLDER": "既定ではチャットモデル",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "ユーティリティモデル",
     "PRESET_UTILITY_MODEL_HINT": "要約と画像プロンプト作成に使うモデル。空欄＝チャットモデル。チャット設定が優先されます。",
     "PRESET_TITLE_MODEL": "タイトルモデル",
-    "PRESET_TITLE_MODEL_HINT": "新しいチャットに名前を付けるモデル。空欄 = 無料モデルのレース。チャット設定が優先されます。",
+    "PRESET_TITLE_MODEL_HINT": "新しいチャットに名前を付けるモデル。空欄 = 最初のメッセージの冒頭。チャット設定が優先されます。",
     "PRESET_TITLE_PROMPT": "タイトルプロンプト",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "画像プロンプトの指示",
     "CHARACTER_BACKGROUND": "背景画像",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "画像生成",
     "CHAT_MEMORY": "長期記憶",
     "CHAT_GROUP_CHATS": "グループチャット",
-    "CHAT_FREE_BYOK": "無料モデルとBYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "インポートとエクスポート",
     "CHAT_SCRIPTING": "Lua・正規表現スクリプト",
     "CHAT_PERSONAS": "ペルソナとプリセット",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "通知",
     "EMPTY": "このセッションの通知はありません",
     "EMPTY_HINT": "モデルをウォッチすると、価格変動や稼働状況の通知を受け取れます。",
-    "WATCH_FREE_MODELS": "新しい無料モデル",
     "WATCH": "ウォッチ",
     "UNWATCH": "ウォッチ解除",
     "PUSH_PROMPT_TITLE": "ブラウザ通知を有効にしますか？",

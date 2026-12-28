@@ -119,8 +119,8 @@ type SoftwareApplicationInput = {
   description: string;
 };
 
-// The platform itself. Google requires offers or a rating; the free tier is a
-// real zero-price offer.
+// The platform itself. Never list a free offer while the catalog has no free
+// models.
 export function buildSoftwareApplicationSchema(
   input: SoftwareApplicationInput,
 ): WithContext<SoftwareApplication> {
@@ -133,13 +133,6 @@ export function buildSoftwareApplicationSchema(
     operatingSystem: "Web, Linux, macOS, Windows",
     description: input.description,
     offers: [
-      {
-        "@type": "Offer",
-        name: "Free tier (:free)",
-        price: 0,
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-      },
       {
         "@type": "Offer",
         name: "Pay-As-You-Go",

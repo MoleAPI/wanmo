@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Porównujesz dostawców?",
-    "FEATURE": {
-      "FREE_WAIT": "{percent}% krotszy czas oczekiwania w darmowych modelach",
-      "NO_FREE_WAIT": "Brak oczekiwania miedzy zapytaniami do darmowych modeli",
-      "FREE_WAIT_NOTE": "To usuwa nasz limit, a nie limit dostawcy. Darmowe modele działają na współdzielonych darmowych pulach dostawców, więc nadal mogą być przeciążone, wolne lub zawodzić; jeśli potrzebujesz niezawodności, wybierz model płatny."
-    },
     "CARD": {
       "POPULAR": "Popularny",
       "CREDIT_MONTH": "Kredyt API / miesiąc",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "Sprawdź połączenie",
       "STEP_5_DESC": "Sprawdź dostawcę, wyślij krótką wiadomość i sprawdź zużycie oraz koszt.",
       "GOTCHA_1": "Skopiuj dokładny identyfikator modelu.",
-      "GOTCHA_3": "Używaj dokładnych identyfikatorów z katalogu {appName}. Usuń przedrostek dostawcy dodany przez kopiowanie i zachowaj końcówkę :free tam, gdzie identyfikator ją ma.",
+      "GOTCHA_3": "Używaj dokładnych identyfikatorów z katalogu {appName}. Usuń przedrostek dostawcy dodany przez kopiowanie.",
       "GOTCHA_4": "Własny klucz dostawcy bez bloku \"models\" wczytuje zero modeli, więc dostawca znika z listy wyboru całkowicie.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "Aktualna dokumentacja OpenCode opisuje opencode.jsonc z blokiem providers i pakietem @opencode/ai/providers/openai-compatible/responses. Starsze kompilacje odczytują opencode.json z blokiem provider i @ai-sdk/openai. Użyj formatu, który dokumentuje zainstalowana u Ciebie wersja, i nie mieszaj obu w jednym pliku.",
@@ -3309,7 +3303,6 @@
     "AUP": "Zasady dopuszczalnego użytkowania",
     "IMPRESSUM": "Nota prawna",
     "CONSENTS": "Zgody",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Dla firm",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "Utwórz",
       "SAVE": "Zapisz",
       "QUOTA_EQUIVALENT": "= {quota} limitu",
-      "QUOTA_POSITIVE": "Limit tokena musi być większy niż 0. Włącz nieograniczony limit, aby utworzyć klucz do darmowych modeli.",
+      "QUOTA_POSITIVE": "Limit tokena musi być większy niż 0. Możesz też włączyć nieograniczony limit.",
       "MODEL_LIMITS_EMPTY": "Wybierz co najmniej jeden model albo wyłącz ograniczenie modeli. Pusta lista blokuje wszystkie modele.",
-      "QUOTA_ZERO_HINT": "Limit 0 nie zadziała. Darmowe modele (kończące się na :free) działają z każdym prawidłowym kluczem.",
+      "QUOTA_ZERO_HINT": "Limit 0 nie zadziała.",
       "GROUP": "Grupa rozliczeniowa",
       "GROUP_EMPTY": "Nie znaleziono grup.",
       "GROUP_SEARCH_PLACEHOLDER": "Szukaj grup...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "Obrazy w czacie",
       "UTILITY_MODEL": "Model pomocniczy",
       "TITLE_MODEL": "Model tytułu",
-      "TITLE_MODEL_HINT": "Puste = wyścig darmowych modeli. Wybranie modelu nalicza opłatę przy każdym nowym czacie.",
+      "TITLE_MODEL_HINT": "Puste = początek pierwszej wiadomości. Wybranie modelu nalicza opłatę przy każdym nowym czacie.",
       "TITLE_PROMPT": "Prompt tytułu",
       "TITLE_PROMPT_PLACEHOLDER": "Wygeneruj zwięzły tytuł (maks. 8 słów)...",
       "UTILITY_MODEL_PLACEHOLDER": "Domyślnie model czatu",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "Model pomocniczy",
     "PRESET_UTILITY_MODEL_HINT": "Model używany przez streszczacz + generator promptu obrazu. Puste = model czatu; ustawienie czatu ma pierwszeństwo.",
     "PRESET_TITLE_MODEL": "Model tytułu",
-    "PRESET_TITLE_MODEL_HINT": "Model nazywający nowe czaty. Puste = wyścig darmowych modeli; ustawienie czatu ma pierwszeństwo.",
+    "PRESET_TITLE_MODEL_HINT": "Model nazywający nowe czaty. Puste = początek pierwszej wiadomości; ustawienie czatu ma pierwszeństwo.",
     "PRESET_TITLE_PROMPT": "Prompt tytułu",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "Instrukcja promptu obrazu",
     "CHARACTER_BACKGROUND": "Obraz tła",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "Generowanie obrazów",
     "CHAT_MEMORY": "Pamięć długotrwała",
     "CHAT_GROUP_CHATS": "Czaty grupowe",
-    "CHAT_FREE_BYOK": "Darmowe modele i BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "Import i eksport",
     "CHAT_SCRIPTING": "Skrypty Lua i regex",
     "CHAT_PERSONAS": "Persony i presety",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "Powiadomienia",
     "EMPTY": "Brak powiadomień w tej sesji",
     "EMPTY_HINT": "Obserwuj model, aby otrzymywać alerty o zmianach cen i dostępności.",
-    "WATCH_FREE_MODELS": "Nowe darmowe modele",
     "WATCH": "Obserwuj",
     "UNWATCH": "Przestań obserwować",
     "PUSH_PROMPT_TITLE": "Włączyć powiadomienia przeglądarki?",

@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Vous comparez les fournisseurs ?",
-    "FEATURE": {
-      "FREE_WAIT": "{percent} % d'attente en moins sur les modeles gratuits",
-      "NO_FREE_WAIT": "Aucune attente entre les requetes aux modeles gratuits",
-      "FREE_WAIT_NOTE": "Cela supprime notre limite, pas celle du fournisseur. Les modeles gratuits utilisent des quotas gratuits partages en amont : ils peuvent rester satures, lents ou en echec. Pour de la fiabilite, prenez un modele payant."
-    },
     "CARD": {
       "POPULAR": "Populaire",
       "CREDIT_MONTH": "Crédit API / mois",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "Tester la connexion",
       "STEP_5_DESC": "Vérifiez le fournisseur, envoyez un court message et consultez la consommation et le coût.",
       "GOTCHA_1": "Recopiez exactement l’identifiant du modèle.",
-      "GOTCHA_3": "Utilisez les identifiants exacts du catalogue {appName}. Supprimez tout préfixe de fournisseur ajouté par un copier-coller et conservez le suffixe :free lorsque l'identifiant en comporte un.",
+      "GOTCHA_3": "Utilisez les identifiants exacts du catalogue {appName}. Supprimez tout préfixe de fournisseur ajouté par un copier-coller.",
       "GOTCHA_4": "Une clé de fournisseur personnalisée sans bloc \"models\" ne charge aucun modèle, et le fournisseur disparaît totalement du sélecteur.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "La documentation actuelle d’OpenCode décrit opencode.jsonc avec un bloc providers et le paquet @opencode/ai/providers/openai-compatible/responses. Les versions plus anciennes lisent opencode.json avec un bloc provider et @ai-sdk/openai. Utilisez le format documenté pour votre version installée et ne mélangez pas les deux dans un même fichier.",
@@ -3309,7 +3303,6 @@
     "AUP": "Politique d'utilisation acceptable",
     "IMPRESSUM": "Mentions légales",
     "CONSENTS": "Consentements",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Entreprise",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "Créer",
       "SAVE": "Enregistrer",
       "QUOTA_EQUIVALENT": "= {quota} de quota",
-      "QUOTA_POSITIVE": "Le quota du jeton doit être supérieur à 0. Activez le quota illimité pour une clé de modèles gratuits.",
+      "QUOTA_POSITIVE": "Le quota du jeton doit être supérieur à 0. Ou activez le quota illimité.",
       "MODEL_LIMITS_EMPTY": "Sélectionnez au moins un modèle ou désactivez la restriction de modèles. Une liste vide bloque tous les modèles.",
-      "QUOTA_ZERO_HINT": "Un quota de 0 ne fonctionne pas. Les modèles gratuits (suffixe :free) fonctionnent avec n'importe quelle clé valide.",
+      "QUOTA_ZERO_HINT": "Un quota de 0 ne fonctionne pas.",
       "GROUP": "Groupe de facturation",
       "GROUP_EMPTY": "Aucun groupe trouvé.",
       "GROUP_SEARCH_PLACEHOLDER": "Rechercher des groupes...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "Images dans le chat",
       "UTILITY_MODEL": "Modèle utilitaire",
       "TITLE_MODEL": "Modèle de titre",
-      "TITLE_MODEL_HINT": "Vide = course de modèles gratuits. En choisir un le facture à chaque nouveau chat.",
+      "TITLE_MODEL_HINT": "Vide = le début de votre premier message. En choisir un le facture à chaque nouveau chat.",
       "TITLE_PROMPT": "Prompt du titre",
       "TITLE_PROMPT_PLACEHOLDER": "Génère un titre concis (8 mots max)...",
       "UTILITY_MODEL_PLACEHOLDER": "Par défaut, le modèle du chat",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "Modèle utilitaire",
     "PRESET_UTILITY_MODEL_HINT": "Modèle utilisé par le résumeur + le générateur de prompt d'image. Vide = le modèle du chat ; le réglage du chat le remplace.",
     "PRESET_TITLE_MODEL": "Modèle de titre",
-    "PRESET_TITLE_MODEL_HINT": "Modèle qui nomme les nouveaux chats. Vide = la course de modèles gratuits ; le réglage du chat est prioritaire.",
+    "PRESET_TITLE_MODEL_HINT": "Modèle qui nomme les nouveaux chats. Vide = le début de votre premier message ; le réglage du chat est prioritaire.",
     "PRESET_TITLE_PROMPT": "Prompt du titre",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "Instruction du prompt d'image",
     "CHARACTER_BACKGROUND": "Image d'arrière-plan",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "Génération d'images",
     "CHAT_MEMORY": "Mémoire à long terme",
     "CHAT_GROUP_CHATS": "Discussions de groupe",
-    "CHAT_FREE_BYOK": "Modèles gratuits et BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "Import et export",
     "CHAT_SCRIPTING": "Scripts Lua et regex",
     "CHAT_PERSONAS": "Personas et presets",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "Notifications",
     "EMPTY": "Aucune notification pour cette session",
     "EMPTY_HINT": "Suivez un modèle pour recevoir des alertes de prix et de disponibilité.",
-    "WATCH_FREE_MODELS": "Nouveaux modèles gratuits",
     "WATCH": "Suivre",
     "UNWATCH": "Ne plus suivre",
     "PUSH_PROMPT_TITLE": "Activer les notifications du navigateur ?",

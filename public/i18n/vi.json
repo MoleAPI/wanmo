@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Đang so sánh các nhà cung cấp?",
-    "FEATURE": {
-      "FREE_WAIT": "Giảm {percent}% thời gian chờ với mô hình miễn phí",
-      "NO_FREE_WAIT": "Không phải chờ giữa các yêu cầu mô hình miễn phí",
-      "FREE_WAIT_NOTE": "Điều này gỡ giới hạn của chúng tôi, không phải của nhà cung cấp. Mô hình miễn phí chạy trên hạn mức miễn phí dùng chung nên vẫn có thể quá tải, chậm hoặc lỗi; cần ổn định thì hãy dùng mô hình trả phí."
-    },
     "CARD": {
       "POPULAR": "Phổ biến",
       "CREDIT_MONTH": "Hạn mức API / tháng",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "Kiểm tra kết nối",
       "STEP_5_DESC": "Kiểm tra nhà cung cấp, gửi một tin nhắn ngắn rồi xem mức sử dụng và chi phí.",
       "GOTCHA_1": "Sao chép chính xác mã mô hình.",
-      "GOTCHA_3": "Dùng đúng id mô hình trong danh mục {appName}. Bỏ tiền tố nhà cung cấp do sao chép thêm vào, và giữ hậu tố :free ở những id có nó.",
+      "GOTCHA_3": "Dùng đúng id mô hình trong danh mục {appName}. Bỏ tiền tố nhà cung cấp do sao chép thêm vào.",
       "GOTCHA_4": "Khóa nhà cung cấp tùy chỉnh mà không có khối \"models\" sẽ nạp không mô hình nào, nên nhà cung cấp biến mất hoàn toàn khỏi bộ chọn.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "Tài liệu OpenCode hiện tại mô tả opencode.jsonc với khối providers và gói @opencode/ai/providers/openai-compatible/responses. Các bản dựng cũ hơn đọc opencode.json với khối provider và @ai-sdk/openai. Hãy dùng định dạng mà tài liệu của phiên bản bạn đã cài mô tả và đừng trộn hai định dạng trong một tệp.",
@@ -3309,7 +3303,6 @@
     "AUP": "Chính sách sử dụng được chấp nhận",
     "IMPRESSUM": "Thông tin pháp lý",
     "CONSENTS": "Đồng ý",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Doanh nghiệp",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "Tạo",
       "SAVE": "Lưu",
       "QUOTA_EQUIVALENT": "= {quota} hạn mức",
-      "QUOTA_POSITIVE": "Hạn mức token phải lớn hơn 0. Bật hạn mức không giới hạn để tạo khóa cho các mô hình miễn phí.",
+      "QUOTA_POSITIVE": "Hạn mức token phải lớn hơn 0. Hoặc bật hạn mức không giới hạn.",
       "MODEL_LIMITS_EMPTY": "Hãy chọn ít nhất một mô hình hoặc tắt giới hạn mô hình. Danh sách trống sẽ chặn mọi mô hình.",
-      "QUOTA_ZERO_HINT": "Hạn mức 0 sẽ không hoạt động. Các mô hình miễn phí (kết thúc bằng :free) hoạt động với bất kỳ khóa hợp lệ nào.",
+      "QUOTA_ZERO_HINT": "Hạn mức 0 sẽ không hoạt động.",
       "GROUP": "Nhóm tính phí",
       "GROUP_EMPTY": "Không tìm thấy nhóm nào.",
       "GROUP_SEARCH_PLACEHOLDER": "Tìm kiếm nhóm...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "Hình ảnh trong trò chuyện",
       "UTILITY_MODEL": "Mô hình tiện ích",
       "TITLE_MODEL": "Mô hình tiêu đề",
-      "TITLE_MODEL_HINT": "Để trống = cuộc đua mô hình miễn phí. Chọn một mô hình sẽ tính phí mỗi cuộc trò chuyện mới.",
+      "TITLE_MODEL_HINT": "Để trống = phần đầu tin nhắn đầu tiên của bạn. Chọn một mô hình sẽ tính phí mỗi cuộc trò chuyện mới.",
       "TITLE_PROMPT": "Lời nhắc tiêu đề",
       "TITLE_PROMPT_PLACEHOLDER": "Tạo một tiêu đề ngắn gọn (tối đa 8 từ)...",
       "UTILITY_MODEL_PLACEHOLDER": "Mặc định là mô hình trò chuyện",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "Mô hình tiện ích",
     "PRESET_UTILITY_MODEL_HINT": "Mô hình mà bộ tóm tắt + trình viết lời nhắc hình ảnh dùng. Trống = mô hình trò chuyện; cài đặt trò chuyện ghi đè.",
     "PRESET_TITLE_MODEL": "Mô hình tiêu đề",
-    "PRESET_TITLE_MODEL_HINT": "Mô hình đặt tên cho cuộc trò chuyện mới. Để trống = cuộc đua mô hình miễn phí; cài đặt của cuộc trò chuyện được ưu tiên.",
+    "PRESET_TITLE_MODEL_HINT": "Mô hình đặt tên cho cuộc trò chuyện mới. Để trống = phần đầu tin nhắn đầu tiên của bạn; cài đặt của cuộc trò chuyện được ưu tiên.",
     "PRESET_TITLE_PROMPT": "Lời nhắc tiêu đề",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "Hướng dẫn lời nhắc hình ảnh",
     "CHARACTER_BACKGROUND": "Ảnh nền",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "Tạo hình ảnh",
     "CHAT_MEMORY": "Trí nhớ dài hạn",
     "CHAT_GROUP_CHATS": "Trò chuyện nhóm",
-    "CHAT_FREE_BYOK": "Mô hình miễn phí và BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "Nhập và xuất dữ liệu",
     "CHAT_SCRIPTING": "Kịch bản Lua và regex",
     "CHAT_PERSONAS": "Persona và preset",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "Thông báo",
     "EMPTY": "Không có thông báo trong phiên này",
     "EMPTY_HINT": "Theo dõi một mô hình để nhận cảnh báo về thay đổi giá và tình trạng khả dụng.",
-    "WATCH_FREE_MODELS": "Mô hình miễn phí mới",
     "WATCH": "Theo dõi",
     "UNWATCH": "Bỏ theo dõi",
     "PUSH_PROMPT_TITLE": "Bật thông báo trình duyệt?",

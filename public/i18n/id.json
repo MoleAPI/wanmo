@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Sedang membandingkan penyedia?",
-    "FEATURE": {
-      "FREE_WAIT": "Waktu tunggu model gratis berkurang {percent}%",
-      "NO_FREE_WAIT": "Tanpa jeda antar permintaan model gratis",
-      "FREE_WAIT_NOTE": "Ini menghapus batas dari kami, bukan dari penyedia. Model gratis berjalan di kuota gratis bersama, jadi tetap bisa sibuk, lambat, atau gagal; untuk keandalan gunakan model berbayar."
-    },
     "CARD": {
       "POPULAR": "Populer",
       "CREDIT_MONTH": "Kredit API / bulan",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "Uji koneksi",
       "STEP_5_DESC": "Periksa penyedia, kirim pesan singkat, lalu cek penggunaan dan biaya.",
       "GOTCHA_1": "Salin ID model dengan tepat.",
-      "GOTCHA_3": "Gunakan id model yang persis dari katalog {appName}. Hapus awalan penyedia yang ikut tersalin, dan pertahankan akhiran :free bila id memilikinya.",
+      "GOTCHA_3": "Gunakan id model yang persis dari katalog {appName}. Hapus awalan penyedia yang ikut tersalin.",
       "GOTCHA_4": "Kunci penyedia khusus tanpa blok \"models\" memuat nol model, sehingga penyedia hilang sepenuhnya dari pemilih.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "Dokumentasi OpenCode saat ini menjelaskan opencode.jsonc dengan blok providers dan paket @opencode/ai/providers/openai-compatible/responses. Build yang lebih lama membaca opencode.json dengan blok provider dan @ai-sdk/openai. Gunakan format yang didokumentasikan versi terinstal Anda dan jangan mencampur keduanya dalam satu berkas.",
@@ -3309,7 +3303,6 @@
     "AUP": "Kebijakan Penggunaan yang Dapat Diterima",
     "IMPRESSUM": "Informasi Hukum",
     "CONSENTS": "Persetujuan",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Enterprise",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "Buat",
       "SAVE": "Simpan",
       "QUOTA_EQUIVALENT": "= {quota} kuota",
-      "QUOTA_POSITIVE": "Kuota token harus lebih dari 0. Aktifkan kuota tak terbatas untuk kunci model gratis.",
+      "QUOTA_POSITIVE": "Kuota token harus lebih dari 0. Atau aktifkan kuota tak terbatas.",
       "MODEL_LIMITS_EMPTY": "Pilih setidaknya satu model atau matikan pembatasan model. Daftar kosong memblokir semua model.",
-      "QUOTA_ZERO_HINT": "Kuota 0 tidak akan berfungsi. Model gratis (berakhiran :free) berfungsi dengan kunci valid apa pun.",
+      "QUOTA_ZERO_HINT": "Kuota 0 tidak akan berfungsi.",
       "GROUP": "Grup penagihan",
       "GROUP_EMPTY": "Tidak ada grup ditemukan.",
       "GROUP_SEARCH_PLACEHOLDER": "Cari grup...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "Gambar dalam obrolan",
       "UTILITY_MODEL": "Model utilitas",
       "TITLE_MODEL": "Model judul",
-      "TITLE_MODEL_HINT": "Kosong = balapan model gratis. Memilih satu akan ditagih di setiap obrolan baru.",
+      "TITLE_MODEL_HINT": "Kosong = awal pesan pertama Anda. Memilih satu akan ditagih di setiap obrolan baru.",
       "TITLE_PROMPT": "Prompt judul",
       "TITLE_PROMPT_PLACEHOLDER": "Buat judul ringkas (maks. 8 kata)...",
       "UTILITY_MODEL_PLACEHOLDER": "Bawaan ke model obrolan",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "Model utilitas",
     "PRESET_UTILITY_MODEL_HINT": "Model yang dipakai peringkas + penulis prompt gambar. Kosong = model obrolan; pengaturan obrolan menggantikan ini.",
     "PRESET_TITLE_MODEL": "Model judul",
-    "PRESET_TITLE_MODEL_HINT": "Model yang menamai obrolan baru. Kosong = balapan model gratis; pengaturan obrolan lebih diutamakan.",
+    "PRESET_TITLE_MODEL_HINT": "Model yang menamai obrolan baru. Kosong = awal pesan pertama Anda; pengaturan obrolan lebih diutamakan.",
     "PRESET_TITLE_PROMPT": "Prompt judul",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "Instruksi prompt gambar",
     "CHARACTER_BACKGROUND": "Gambar latar",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "Pembuatan gambar",
     "CHAT_MEMORY": "Memori jangka panjang",
     "CHAT_GROUP_CHATS": "Obrolan grup",
-    "CHAT_FREE_BYOK": "Model gratis dan BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "Impor dan ekspor",
     "CHAT_SCRIPTING": "Skrip Lua dan regex",
     "CHAT_PERSONAS": "Persona dan preset",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "Notifikasi",
     "EMPTY": "Tidak ada notifikasi di sesi ini",
     "EMPTY_HINT": "Pantau model untuk mendapat peringatan perubahan harga dan ketersediaan.",
-    "WATCH_FREE_MODELS": "Model gratis baru",
     "WATCH": "Pantau",
     "UNWATCH": "Berhenti memantau",
     "PUSH_PROMPT_TITLE": "Aktifkan notifikasi browser?",

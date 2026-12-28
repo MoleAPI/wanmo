@@ -11,7 +11,6 @@ import {
 import { refreshNotifyPresence } from "@/lib/notify/ws-client";
 import {
   modelTopic,
-  NOTIFY_TOPIC_FREE_MODELS,
   pushEnabledAtom,
   pushPromptSeenAtom,
   watchedTopicsAtom,
@@ -20,7 +19,8 @@ import { useAtom } from "jotai";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-function useWatchTopic(topic: string) {
+export function useModelWatch(modelName: string) {
+  const topic = modelTopic(modelName);
   const t = useTranslations();
   const locale = useLocale();
   const [topics, setTopics] = useAtom(watchedTopicsAtom);
@@ -59,12 +59,4 @@ function useWatchTopic(topic: string) {
   };
 
   return { watched, toggle };
-}
-
-export function useModelWatch(modelName: string) {
-  return useWatchTopic(modelTopic(modelName));
-}
-
-export function useFreeModelsWatch() {
-  return useWatchTopic(NOTIFY_TOPIC_FREE_MODELS);
 }

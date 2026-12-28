@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Sağlayıcıları mı karşılaştırıyorsunuz?",
-    "FEATURE": {
-      "FREE_WAIT": "Ucretsiz modellerde %{percent} daha az bekleme",
-      "NO_FREE_WAIT": "Ucretsiz model istekleri arasinda bekleme yok",
-      "FREE_WAIT_NOTE": "Bu, saglayicinin degil bizim limitimizi kaldirir. Ucretsiz modeller paylasimli ucretsiz kotalarda calisir; yine yogun olabilir, yavaslayabilir veya hata verebilir. Guvenilirlik icin ucretli bir model kullanin."
-    },
     "CARD": {
       "POPULAR": "Popüler",
       "CREDIT_MONTH": "API kredisi / ay",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "Bağlantıyı sınayın",
       "STEP_5_DESC": "Sağlayıcıyı kontrol edin, kısa bir mesaj gönderin ve kullanım ile maliyeti inceleyin.",
       "GOTCHA_1": "Model kimliğini aynen kopyalayın.",
-      "GOTCHA_3": "{appName} kataloğundaki tam model kimliklerini kullan. Kopyala yapıştır sırasında eklenen sağlayıcı ön ekini kaldır ve kimlikte varsa :free sonekini koru.",
+      "GOTCHA_3": "{appName} kataloğundaki tam model kimliklerini kullan. Kopyala yapıştır sırasında eklenen sağlayıcı ön ekini kaldır.",
       "GOTCHA_4": "\"models\" bloğu olmayan özel bir sağlayıcı anahtarı sıfır model yükler, bu yüzden sağlayıcı seçiciden tamamen kaybolur.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "Güncel OpenCode belgeleri, providers bloğu ve @opencode/ai/providers/openai-compatible/responses paketiyle opencode.jsonc dosyasını anlatır. Eski derlemeler, provider bloğu ve @ai-sdk/openai ile opencode.json dosyasını okur. Kurulu sürümünüzün belgelediği biçimi kullanın ve ikisini tek dosyada karıştırmayın.",
@@ -3309,7 +3303,6 @@
     "AUP": "Kabul Edilebilir Kullanım Politikası",
     "IMPRESSUM": "Künye",
     "CONSENTS": "Onaylar",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Kurumsal",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "Oluştur",
       "SAVE": "Kaydet",
       "QUOTA_EQUIVALENT": "= {quota} kota",
-      "QUOTA_POSITIVE": "Anahtar kotası 0'dan büyük olmalıdır. Ücretsiz modeller için anahtar oluşturmak üzere sınırsız kotayı etkinleştirin.",
+      "QUOTA_POSITIVE": "Anahtar kotası 0'dan büyük olmalıdır. Ya da sınırsız kotayı etkinleştirin.",
       "MODEL_LIMITS_EMPTY": "En az bir model seçin veya model kısıtlamasını kapatın. Boş bir liste tüm modelleri engeller.",
-      "QUOTA_ZERO_HINT": "0 kotası çalışmaz. Ücretsiz modeller (:free ile bitenler) geçerli herhangi bir anahtarla çalışır.",
+      "QUOTA_ZERO_HINT": "0 kotası çalışmaz.",
       "GROUP": "Faturalandırma grubu",
       "GROUP_EMPTY": "Grup bulunamadı.",
       "GROUP_SEARCH_PLACEHOLDER": "Grup ara...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "Sohbette görseller",
       "UTILITY_MODEL": "Yardımcı model",
       "TITLE_MODEL": "Başlık modeli",
-      "TITLE_MODEL_HINT": "Boş = ücretsiz model yarışı. Bir model seçmek her yeni sohbette ücretlendirilir.",
+      "TITLE_MODEL_HINT": "Boş = ilk mesajınızın başlangıcı. Bir model seçmek her yeni sohbette ücretlendirilir.",
       "TITLE_PROMPT": "Başlık istemi",
       "TITLE_PROMPT_PLACEHOLDER": "Kısa bir başlık oluştur (en fazla 8 kelime)...",
       "UTILITY_MODEL_PLACEHOLDER": "Varsayılan olarak sohbet modeli",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "Yardımcı model",
     "PRESET_UTILITY_MODEL_HINT": "Özetleyici + görsel istemi yazıcısının kullandığı model. Boş = sohbet modeli; sohbet ayarı bunu geçersiz kılar.",
     "PRESET_TITLE_MODEL": "Başlık modeli",
-    "PRESET_TITLE_MODEL_HINT": "Yeni sohbetleri adlandıran model. Boş = ücretsiz model yarışı; sohbet ayarı önceliklidir.",
+    "PRESET_TITLE_MODEL_HINT": "Yeni sohbetleri adlandıran model. Boş = ilk mesajınızın başlangıcı; sohbet ayarı önceliklidir.",
     "PRESET_TITLE_PROMPT": "Başlık istemi",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "Görsel istemi talimatı",
     "CHARACTER_BACKGROUND": "Arka plan resmi",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "Görsel oluşturma",
     "CHAT_MEMORY": "Uzun süreli bellek",
     "CHAT_GROUP_CHATS": "Grup sohbetleri",
-    "CHAT_FREE_BYOK": "Ücretsiz modeller ve BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "İçe ve dışa aktarma",
     "CHAT_SCRIPTING": "Lua ve regex betikleri",
     "CHAT_PERSONAS": "Personalar ve ön ayarlar",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "Bildirimler",
     "EMPTY": "Bu oturumda bildirim yok",
     "EMPTY_HINT": "Fiyat değişimi ve erişilebilirlik uyarıları almak için bir modeli izleyin.",
-    "WATCH_FREE_MODELS": "Yeni ücretsiz modeller",
     "WATCH": "İzle",
     "UNWATCH": "İzlemeyi bırak",
     "PUSH_PROMPT_TITLE": "Tarayıcı bildirimleri açılsın mı?",

@@ -1053,11 +1053,6 @@
   },
   "PRICING": {
     "COMPARE_PROVIDERS": "Stai confrontando i provider?",
-    "FEATURE": {
-      "FREE_WAIT": "{percent}% di attesa in meno sui modelli gratuiti",
-      "NO_FREE_WAIT": "Nessuna attesa tra le richieste ai modelli gratuiti",
-      "FREE_WAIT_NOTE": "Questo rimuove il nostro limite, non quello del provider. I modelli gratuiti usano quote gratuite condivise a monte, quindi possono comunque essere occupati, lenti o fallire; per affidabilità scegli un modello a pagamento."
-    },
     "CARD": {
       "POPULAR": "Consigliato",
       "CREDIT_MONTH": "Credito API / mese",
@@ -1125,7 +1120,6 @@
       "ANNUAL": "Annual",
       "LABEL": "Billing interval"
     },
-    "FOOTNOTE_FREE": "Evaluating? :free models are in the catalog for testing",
     "PLAN": {
       "STARTER": {
         "NAME": "Starter",
@@ -2227,7 +2221,7 @@
       "STEP_5_TITLE": "Verifica la connessione",
       "STEP_5_DESC": "Controlla il provider, invia un breve messaggio e verifica utilizzo e costo.",
       "GOTCHA_1": "Copia esattamente l’ID del modello.",
-      "GOTCHA_3": "Usa gli id esatti del catalogo {appName}. Rimuovi eventuali prefissi provider aggiunti da un copia e incolla e mantieni il suffisso :free dove l'id lo prevede.",
+      "GOTCHA_3": "Usa gli id esatti del catalogo {appName}. Rimuovi eventuali prefissi provider aggiunti da un copia e incolla.",
       "GOTCHA_4": "Una chiave provider personalizzata senza blocco \"models\" carica zero modelli, quindi il provider sparisce del tutto dal selettore.",
       "FORMAT_TITLE": "OpenCode 1.x · opencode.json",
       "FORMAT_DESC": "La documentazione attuale di OpenCode descrive opencode.jsonc con un blocco providers e il pacchetto @opencode/ai/providers/openai-compatible/responses. Le build più vecchie leggono opencode.json con un blocco provider e @ai-sdk/openai. Usa il formato documentato dalla versione che hai installato e non mescolare i due in un unico file.",
@@ -3309,7 +3303,6 @@
     "AUP": "Politica di utilizzo accettabile",
     "IMPRESSUM": "Note legali",
     "CONSENTS": "Consensi",
-    "EVALUATE_FREE": "Evaluate with :free models",
     "ENTERPRISE": "Aziende",
     "AI_IMAGE": "AI Image API",
     "AI_VIDEO": "AI Video API",
@@ -3903,9 +3896,9 @@
       "SUBMIT": "Crea",
       "SAVE": "Salva",
       "QUOTA_EQUIVALENT": "= {quota} di quota",
-      "QUOTA_POSITIVE": "La quota del token deve essere maggiore di 0. Abilita la quota illimitata per una chiave con modelli gratuiti.",
+      "QUOTA_POSITIVE": "La quota del token deve essere maggiore di 0. Oppure abilita la quota illimitata.",
       "MODEL_LIMITS_EMPTY": "Seleziona almeno un modello oppure disattiva la limitazione dei modelli. Un elenco vuoto blocca tutti i modelli.",
-      "QUOTA_ZERO_HINT": "Una quota di 0 non funziona. I modelli gratuiti (che terminano con :free) funzionano con qualsiasi chiave valida.",
+      "QUOTA_ZERO_HINT": "Una quota di 0 non funziona.",
       "GROUP": "Gruppo di fatturazione",
       "GROUP_EMPTY": "Nessun gruppo trovato.",
       "GROUP_SEARCH_PLACEHOLDER": "Cerca gruppi...",
@@ -4944,7 +4937,7 @@
       "IMAGE_ENABLED": "Immagini in chat",
       "UTILITY_MODEL": "Modello di utilità",
       "TITLE_MODEL": "Modello del titolo",
-      "TITLE_MODEL_HINT": "Vuoto = gara di modelli gratuiti. Sceglierne uno lo addebita a ogni nuova chat.",
+      "TITLE_MODEL_HINT": "Vuoto = l'inizio del tuo primo messaggio. Sceglierne uno lo addebita a ogni nuova chat.",
       "TITLE_PROMPT": "Prompt del titolo",
       "TITLE_PROMPT_PLACEHOLDER": "Genera un titolo conciso (max 8 parole)...",
       "UTILITY_MODEL_PLACEHOLDER": "Per impostazione predefinita, il modello della chat",
@@ -5755,7 +5748,7 @@
     "PRESET_UTILITY_MODEL": "Modello di utilità",
     "PRESET_UTILITY_MODEL_HINT": "Modello usato dal riassuntore + dal generatore di prompt immagine. Vuoto = il modello della chat; l'impostazione della chat lo sostituisce.",
     "PRESET_TITLE_MODEL": "Modello del titolo",
-    "PRESET_TITLE_MODEL_HINT": "Modello che assegna il nome alle nuove chat. Vuoto = la gara di modelli gratuiti; l'impostazione della chat ha la precedenza.",
+    "PRESET_TITLE_MODEL_HINT": "Modello che assegna il nome alle nuove chat. Vuoto = l'inizio del tuo primo messaggio; l'impostazione della chat ha la precedenza.",
     "PRESET_TITLE_PROMPT": "Prompt del titolo",
     "PRESET_IMAGE_PROMPT_INSTRUCTION": "Istruzione del prompt immagine",
     "CHARACTER_BACKGROUND": "Immagine di sfondo",
@@ -5886,7 +5879,7 @@
     "CHAT_IMAGE_GEN": "Generazione di immagini",
     "CHAT_MEMORY": "Memoria a lungo termine",
     "CHAT_GROUP_CHATS": "Chat di gruppo",
-    "CHAT_FREE_BYOK": "Modelli gratuiti e BYOK",
+    "CHAT_BYOK": "BYOK",
     "CHAT_IMPORT_EXPORT": "Importa ed esporta",
     "CHAT_SCRIPTING": "Script Lua e regex",
     "CHAT_PERSONAS": "Personas e preset",
@@ -7433,7 +7426,6 @@
     "BELL_LABEL": "Notifiche",
     "EMPTY": "Nessuna notifica in questa sessione",
     "EMPTY_HINT": "Segui un modello per ricevere avvisi su prezzi e disponibilità.",
-    "WATCH_FREE_MODELS": "Nuovi modelli gratuiti",
     "WATCH": "Segui",
     "UNWATCH": "Smetti di seguire",
     "PUSH_PROMPT_TITLE": "Attivare le notifiche del browser?",
