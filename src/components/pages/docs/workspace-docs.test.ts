@@ -30,7 +30,7 @@ const pages = [
     group: "platform",
     slug: "models-and-pricing",
     prefix: "DOCS_PLATFORM.MODELS_AND_PRICING",
-    changed: "H_PLANS P_PLANS P_PRICING_1",
+    changed: "P_PRICING_1 P_PRICING_2",
   },
 ] as const;
 

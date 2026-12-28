@@ -22,10 +22,8 @@ type Props = {
   };
   /** Billing rules shown as one readable line (no rollover, overflow, $0 failed). */
   rules: string[];
-  /** Outcomes, not parameters. At most three bullets including the perk. */
+  /** Outcomes, not parameters. At most three bullets. */
   lines: string[];
-  /** Rate-limit perk read from the plan row. */
-  perk?: PricingFigure;
   popular?: boolean;
   cta: string;
   onSubscribe?: () => void;
@@ -39,7 +37,7 @@ const MAX_BULLETS = 3;
  *  the billing rules, at most three outcome bullets and a full-width button. */
 export function PricingCard(props: Props) {
   const t = useTranslations();
-  const lines = props.lines.slice(0, MAX_BULLETS - (props.perk ? 1 : 0));
+  const lines = props.lines.slice(0, MAX_BULLETS);
 
   return (
     <div
@@ -105,18 +103,6 @@ export function PricingCard(props: Props) {
             <span className="text-foreground">{line}</span>
           </li>
         ))}
-        {props.perk && (
-          <li className="flex items-start gap-2 text-sm">
-            <Icon
-              name="check"
-              className="mt-0.5 size-4 shrink-0 text-(--mx-accent)"
-            />
-            <span className="text-foreground">{props.perk.label}</span>
-            {props.perk.tooltip ? (
-              <InfoPopover text={props.perk.tooltip} />
-            ) : null}
-          </li>
-        )}
       </ul>
 
       <div className="mt-auto space-y-3 pt-6">

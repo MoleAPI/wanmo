@@ -31,13 +31,15 @@ export function Rankings() {
     "period",
     parseAsStringLiteral(PERIOD_IDS).withDefault("week"),
   );
-  const [tier, setTier] = useQueryState(
+  const [tierParam, setTier] = useQueryState(
     "tier",
     parseAsStringLiteral(TIER_IDS).withDefault("all"),
   );
 
   const rankingsQuery = useRankingsQuery(period);
   const snapshot = rankingsQuery.data;
+  const hasFree = !!snapshot?.models.some((m) => inTier(m.model_name, "free"));
+  const tier = hasFree ? tierParam : "all";
 
   const modelRows = (snapshot?.models ?? [])
     .filter((r) => inTier(r.model_name, tier))
@@ -71,6 +73,7 @@ export function Rankings() {
               rows={modelRows}
               period={period}
               tier={tier}
+              showTiers={hasFree}
               onTierChange={(v) =>
                 setTier(TIER_IDS.find((id) => id === v) ?? "all")
               }

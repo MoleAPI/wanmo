@@ -5,8 +5,6 @@ import { atomWithStorage } from "jotai/utils";
 
 const NOTIFY_STORE_KEY = "notify-store";
 
-export const NOTIFY_TOPIC_FREE_MODELS = "free-models";
-
 export type { NotifyEvent, NotifyEventType } from "@/lib/validation/notify";
 
 type SessionNotification = NotifyEvent & { read: boolean };

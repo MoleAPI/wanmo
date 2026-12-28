@@ -4,7 +4,6 @@ import { Pricing } from "@/components/pages/navbar/pricing/pricing";
 import { Icon } from "@/components/ui/icon";
 import { Link, localeUrl } from "@/i18n/navigation";
 import { getPlansData } from "@/lib/api/page-data";
-import { showFreeSurfaces } from "@/lib/api/pricing";
 import { APP_VALUES } from "@/lib/config/constants";
 import getQueryClient from "@/lib/react-query/client";
 import { queryKeys } from "@/lib/react-query/keys";
@@ -56,7 +55,6 @@ export default async function PricingPage(props: {
     queryClient.setQueryData(queryKeys.pricingBrowse(), browse);
     queryClient.setQueryData(queryKeys.pricingCounts(), browse.counts);
   }
-  const hasFreeModels = showFreeSurfaces(browse?.counts.free);
 
   return (
     <>
@@ -122,17 +120,6 @@ export default async function PricingPage(props: {
           >
             {t("FOOTER.REFUND")} →
           </Link>
-          {/* The page's only :free mention, and only while free models exist. */}
-          {hasFreeModels && (
-            <p className="text-muted-foreground mt-10 font-mono text-xs">
-              <Link
-                href={{ pathname: "/models", query: { free: "true" } }}
-                className="hover:text-foreground transition-colors"
-              >
-                {t("PRICING.FOOTNOTE_FREE")} →
-              </Link>
-            </p>
-          )}
         </div>
       </section>
     </>

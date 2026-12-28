@@ -171,9 +171,9 @@ export function isVerifiedOfficialComparison(
 }
 
 /**
- * Every `:free` surface (filter chip, footer link, plan perk, stat cell,
- * footnote) renders only when the catalog actually has free models. An empty
- * `counts.free` must not keep advertising them.
+ * Every `:free` surface (filter chip, stat cell, llms.txt) renders only when
+ * the catalog actually has free models. An empty `counts.free`
+ * must not keep advertising them.
  */
 export function showFreeSurfaces(
   freeCount: number | null | undefined,

@@ -113,14 +113,8 @@ const nextConfig: NextConfig = {
       ["/shiyong-zhengce", "/aup"],
       ["/falv-shengming", "/impressum"],
     ];
-    const guideSlug = ":slug((?!chat$|platform$|integrations$|skills$|mcp$)[^/]+)";
-    const comparison =
-      ":product(nano-gpt|portkey|megallm|risuai|litellm|openrouter|janitorai|character-ai|sillytavern|chub|marinara|lumiverse|librechat|open-webui|agnai|spicychat)";
-    const oldPosts = (blog: string) => [
-      [`${blog}/unorouter-vs-${comparison}`, `${blog}/wanmo-vs-:product`],
-      [`${blog}/how-to-connect-unorouter-to-nevika`, "/docs/integrations"],
-      [`${blog}/:slug(featured-on|qronos-joins-partners|agent-ready)`, blog],
-    ];
+    const guideSlug =
+      ":slug((?!chat$|platform$|integrations$|skills$|mcp$)[^/]+)";
     // Old asset and guide URLs stay alive for hotlinks and indexed pages.
     return [
       ...["", localePattern].map((prefix) => ({
@@ -159,7 +153,6 @@ const nextConfig: NextConfig = {
       ...["", localePattern].flatMap((prefix) => {
         const locale = prefix ? "/:locale" : "";
         return [
-          ...oldPosts("/blog"),
           ["/docs/dify", "/docs/integrations/dify"],
           ["/docs/nevika", "/docs/integrations"],
           ["/docs/integrations/:guide(nevika|mcp)", "/docs/integrations"],
@@ -169,15 +162,6 @@ const nextConfig: NextConfig = {
           permanent: true,
         }));
       }),
-      ...Object.entries(pathnames["/blog"])
-        .filter(([, blog]) => blog !== "/blog")
-        .flatMap(([locale, blog]) =>
-          oldPosts(encodeURI(blog)).map(([source, destination]) => ({
-            source: `/${locale}${source}`,
-            destination: `/${locale}${destination}`,
-            permanent: true,
-          })),
-        ),
       {
         source: `/docs/${guideSlug}`,
         destination: "/docs/integrations/:slug",
@@ -223,7 +207,10 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
-          ...Object.entries(env.siteNoindexHeaders).map(([key, value]) => ({ key, value })),
+          ...Object.entries(env.siteNoindexHeaders).map(([key, value]) => ({
+            key,
+            value,
+          })),
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },

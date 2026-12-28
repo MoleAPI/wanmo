@@ -14,7 +14,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useHydrated } from "@/hooks/ui/use-hydrated";
 import { FOOTER_BADGES, FOOTER_TEXT_LINKS } from "./footer-badges";
-import { FooterFreeLink } from "./footer-free-link";
 import { isActiveLink } from "./navigation";
 
 const NAV_LINKS = [
@@ -241,10 +240,6 @@ export function Footer() {
                     </NextLink>
                   </li>
                 ))}
-                {/* The one :free entry point outside the /models chip, shown
-                    only while the catalog has free models. Post-hydration
-                    only: see footer-free-link.tsx (React #418). */}
-                <FooterFreeLink label={t("FOOTER.EVALUATE_FREE")} />
               </ul>
             </div>
 

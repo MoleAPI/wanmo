@@ -2,20 +2,11 @@ import type { VendorTheme } from "@/lib/config/vendor-registry";
 import type { BlogCategory } from "@/lib/types";
 
 export const BLOG_CATEGORIES: readonly BlogCategory[] = [
-  "launch",
   "engineering",
   "product",
-  "update",
 ] as const;
 
 const BLOG_CATEGORY_THEMES: Record<BlogCategory, VendorTheme> = {
-  launch: {
-    bg: "bg-emerald-500/5",
-    border: "border-emerald-500/20",
-    text: "text-emerald-700 dark:text-emerald-300",
-    tagBg: "bg-emerald-500/10",
-    tagBorder: "border-emerald-500/20",
-  },
   engineering: {
     bg: "bg-sky-500/5",
     border: "border-sky-500/20",
@@ -29,13 +20,6 @@ const BLOG_CATEGORY_THEMES: Record<BlogCategory, VendorTheme> = {
     text: "text-violet-700 dark:text-violet-300",
     tagBg: "bg-violet-500/10",
     tagBorder: "border-violet-500/20",
-  },
-  update: {
-    bg: "bg-amber-500/5",
-    border: "border-amber-500/20",
-    text: "text-amber-800 dark:text-amber-300",
-    tagBg: "bg-amber-500/10",
-    tagBorder: "border-amber-500/20",
   },
 };
 
