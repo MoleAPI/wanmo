@@ -27,6 +27,7 @@ const GUIDE_DATES: Record<string, string> = {
   "claude-mem": "2026-12-21",
   junie: "2026-12-21",
   dyad: "2026-12-21",
+  codecompanion: "2026-12-23",
   nanobrowser: "2026-12-21",
   lumiverse: "2026-12-21",
   voxta: "2026-12-21",

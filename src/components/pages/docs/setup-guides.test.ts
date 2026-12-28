@@ -630,6 +630,74 @@ describe("guide copy in 18 locales", () => {
   }
 });
 
+describe("CodeCompanion.nvim v20.7.0 guide", () => {
+  const en = load("en");
+  const text = (k: string) => String(lookup(en, k));
+
+  test("uses exact origin without /v1 for clipboard, prompt, and adapter config", () => {
+    const source = guide("codecompanion");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(env.apiUrl);
+    expect(source.baseUrl.endsWith("/v1")).toBe(false);
+    expect(source.apiPath).toBeUndefined();
+    expect(guideAddressLines(source)).toEqual([{ value: env.apiUrl }]);
+    expect(guideAddressText(source)).toBe(env.apiUrl);
+    const prompt = setupPromptValues(
+      source,
+      "en",
+      "CodeCompanion.nvim",
+      "https://staging.example.com",
+      true,
+    );
+    expect(prompt.address).toBe(env.apiUrl);
+    expect(content.steps[1].code?.value).toBe(env.apiUrl);
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    expect(source.recommendedModels).toEqual([]);
+    expect(source.chatCompletionsOnly).toBeUndefined();
+    const lua = content.steps[2].code?.value ?? "";
+    expect(lua).toContain('extend("openai_compatible"');
+    expect(lua).toContain(`url = "${env.apiUrl}"`);
+    expect(lua).toContain('api_key = "WANMO_API_KEY"');
+    expect(lua).toContain("vim.env.WANMO_API_KEY");
+    expect(lua).toContain('require_dir("PLENARY_DIR")');
+    expect(lua).toContain('require_dir("CODECOMPANION_DIR")');
+    expect(lua).toContain("vim.opt.runtimepath:prepend");
+    expect(lua).toContain("vim.fn.isdirectory(dir) == 1");
+    expect(lua).toContain('log_level = "ERROR"');
+    expect(lua).toContain("tools = false");
+    expect(lua).toContain("vision = false");
+    expect(lua).toContain('default = "gpt-4o-mini"');
+    expect(lua).toContain('choices = { "gpt-4o-mini" }');
+    expect(lua).toContain("rules = {");
+    expect(lua).toContain("per_project_config = {");
+    expect(lua).toContain("send_code = false");
+    expect(lua).toContain("acp_enabled = false");
+    expect(lua).toContain("sessions = {");
+    expect(lua).toContain("skills = {");
+    expect(lua).toContain("background = {");
+    expect(lua).toContain("extensions = {}");
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("v20.7.0");
+    expect(allText).toContain("c3b0ce282c6610a496fd726b3315cdbef1d50287");
+    expect(allText).toContain("Neovim 0.12+");
+    expect(allText).toContain("plenary.nvim");
+    expect(allText).toContain("markdown_inline");
+    expect(allText).toContain("PLENARY_DIR");
+    expect(allText).toContain("CODECOMPANION_DIR");
+    expect(allText).toContain("--noplugin");
+    expect(allText).toContain("system_prompt");
+    expect(allText).toContain("no guarantees");
+    expect(allText).toContain("no live paid call");
+    expect(allText).toMatch(/revoke/i);
+    expect(allText).not.toMatch(/only the user message reaches/i);
+    expect(guideContent(source, "ja", text).illustrated).toBeUndefined();
+  });
+});
+
 describe("v2.5 item 4: Send to your AI follows the served host", () => {
   const guide = getSetupGuide("opencode");
   if (!guide) throw new Error("opencode guide missing");
@@ -730,6 +798,7 @@ describe("illustrated English walkthroughs", () => {
     "claude-mem",
     "junie",
     "dyad",
+    "codecompanion",
     "nanobrowser",
     "lumiverse",
     "voxta",
