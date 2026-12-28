@@ -1,6 +1,5 @@
 import {
   DocCode,
-  DocImage,
   DocKbd,
   DocPageLink,
   DocSection,
@@ -24,17 +23,18 @@ const BUSY_EXAMPLE = `HTTP/1.1 503 Service Unavailable
 
 {
   "error": {
-    "message": "All providers for model \\"kimi-k2.6:free\\" are busy right now (they hit their rate limit). This is not a spelling error. Please try again in a little while, or switch to another model. (request id: 20260705...)",
+    "message": "All providers for model \\"glm-5.4\\" are busy right now (they hit their rate limit). This is not a spelling error. Please try again in a little while, or switch to another model. (request id: 20260705...)",
     "type": "new_api_error",
     "code": "get_channel_failed"
   }
 }`;
 
 const RATE_LIMIT_HEADERS = `HTTP/1.1 429 Too Many Requests
-Retry-After: 38
-X-RateLimit-Limit: 1
-X-RateLimit-Remaining: 0
-X-RateLimit-Reset: 1783198478`;
+Retry-After: <seconds>
+X-RateLimit-Limit-Requests: <requests per minute>
+X-RateLimit-Remaining-Requests: <requests left>
+X-RateLimit-Limit-Tokens: <tokens per minute>
+X-RateLimit-Remaining-Tokens: <tokens left>`;
 
 export async function ErrorsAndRateLimitsContent() {
   const t = await getTranslations();
@@ -46,6 +46,7 @@ export async function ErrorsAndRateLimitsContent() {
       ["401", "R_401"],
       ["402", "R_402"],
       ["403", "R_403"],
+      ["404", "R_404"],
       ["413", "R_413"],
       ["429", "R_429"],
       ["500", "R_500"],
@@ -60,23 +61,9 @@ export async function ErrorsAndRateLimitsContent() {
   return (
     <>
       <DocSection id="rate-limits" title={k("H_RATE_LIMITS")}>
-        <p>{k("P_RATE_LIMITS_2")}</p>
         <p>{k("P_RATE_LIMITS_1")}</p>
-        <ul className="list-disc space-y-2 pl-5">
-          <li>{k("L_RATE_LIMITS_OURS")}</li>
-          <li>{k("L_RATE_LIMITS_UPSTREAM")}</li>
-          <li>{k("L_RATE_LIMITS_DAILY")}</li>
-          <li>{k("L_RATE_LIMITS_TPM")}</li>
-        </ul>
-      </DocSection>
-      <DocSection id="free-model-limit" title={k("H_FREE_MODEL_LIMIT")}>
-        <p>{k("P_FREE_MODEL_LIMIT_1")}</p>
         <DocCode code={RATE_LIMIT_HEADERS} lang="text" />
-        <p>{k("P_FREE_MODEL_LIMIT_2")}</p>
-      </DocSection>
-      <DocSection id="trial-caps" title={k("H_TRIAL_CAPS")}>
-        <p>{k("P_TRIAL_CAPS_1")}</p>
-        <p>{k("P_TRIAL_CAPS_2")}</p>
+        <p>{k("P_RATE_LIMITS_2")}</p>
       </DocSection>
       <DocSection id="envelope" title={k("H_ENVELOPE")}>
         <p>{k("P_ENVELOPE_1")}</p>
@@ -101,12 +88,6 @@ export async function ErrorsAndRateLimitsContent() {
         <DocCode code={BUSY_EXAMPLE} lang="text" />
         <p>{k("P_BUSY_VS_UNKNOWN_2")}</p>
         <p>{k("P_BUSY_VS_UNKNOWN_3")}</p>
-        <DocImage
-          src="/images/docs/errors-status.webp"
-          alt={k("ALT_STATUS")}
-          width={1380}
-          height={650}
-        />
         <p>
           {k("P_BUSY_WATCH")}{" "}
           <DocPageLink slug="notifications">

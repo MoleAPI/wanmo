@@ -1,5 +1,4 @@
 import type { TranslationKey } from "@/lib/config/constants";
-import { env } from "@/lib/config/env";
 import type { DocI18nPrefix } from "@/lib/types";
 import { makeDocs, type Doc } from "../doc-registry";
 
@@ -41,10 +40,8 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
       iconName: "dollar-sign",
       headings: [
         ["catalog", "H_CATALOG"],
-        ["free-vs-paid", "H_FREE_VS_PAID"],
         ["discounts", "H_DISCOUNTS"],
         ["pricing", "H_PRICING"],
-        ["plans", "H_PLANS"],
         ["prompt-cache", "H_PROMPT_CACHE"],
         ["availability", "H_AVAILABILITY"],
       ],
@@ -115,8 +112,6 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
       iconName: "triangle-alert",
       headings: [
         ["rate-limits", "H_RATE_LIMITS"],
-        ["free-model-limit", "H_FREE_MODEL_LIMIT"],
-        ["trial-caps", "H_TRIAL_CAPS"],
         ["envelope", "H_ENVELOPE"],
         ["status-codes", "H_STATUS_CODES"],
         ["busy-vs-unknown", "H_BUSY_VS_UNKNOWN"],
@@ -138,26 +133,8 @@ export const PLATFORM_DOCS: PlatformDoc[] = makeDocs(
         ["logs", "H_LOGS"],
       ],
     },
-    {
-      slug: "discord-rewards",
-      name: "DISCORD_REWARDS",
-      section: "FAQ",
-      iconName: "gift",
-      headings: [
-        ["overview", "H_OVERVIEW"],
-        ["link", "H_LINK"],
-        ["rewards", "H_REWARDS"],
-        ["recurring", "H_RECURRING"],
-        ["invites", "H_INVITES"],
-        ["tag", "H_TAG"],
-        ["levels", "H_LEVELS"],
-        ["bounty", "H_BOUNTY"],
-        ["notifications", "H_NOTIFICATIONS"],
-        ["rules", "H_RULES"],
-      ],
-    },
   ],
-).filter((doc) => doc.slug !== "discord-rewards" || env.discordRewardsEnabled);
+);
 
 export const PLATFORM_DOC_SECTION_ORDER: PlatformDocSection[] = [
   "GUIDE",

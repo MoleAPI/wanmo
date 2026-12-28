@@ -1,8 +1,4 @@
 import {
-  LINK_CHUNKS,
-  type Chunks,
-} from "@/components/pages/blog/post-sections";
-import {
   GUIDE_SOURCES,
   type GuideArticleConfig,
 } from "@/components/pages/blog/guide-articles";
@@ -20,6 +16,8 @@ import { serverLocale } from "@/lib/utils/server";
 import { getTranslations } from "next-intl/server";
 import { getRequestSiteOrigin } from "@/lib/config/request-origin";
 import { Fragment, type ReactNode } from "react";
+
+type Chunks = Record<string, (chunks: ReactNode) => ReactNode>;
 
 const SOURCE_CHUNKS: Chunks = Object.fromEntries(
   Object.entries(GUIDE_SOURCES).map(([tag, href]) => [
@@ -44,7 +42,9 @@ const GUIDE_CHUNKS: Chunks = Object.fromEntries(
 const CHUNKS: Chunks = {
   c: (chunks) => <code>{chunks}</code>,
   s: (chunks) => <strong>{chunks}</strong>,
-  ...LINK_CHUNKS,
+  register: (chunks) => <Link href="/register">{chunks}</Link>,
+  models: (chunks) => <Link href="/models">{chunks}</Link>,
+  pricing: (chunks) => <Link href="/pricing">{chunks}</Link>,
   ...GUIDE_CHUNKS,
   ...SOURCE_CHUNKS,
 };

@@ -99,6 +99,31 @@ const KNOWN_TAGS = new Set([
 const tags = (message: string) =>
   [...message.matchAll(/<\/?(\w+)>/g)].map((m) => m[1]);
 
+// Our own posts only. An upstream sync that brings its posts back fails here;
+// add a slug by hand when we publish a post we wrote.
+const OWN_POSTS: string[] = [
+  "codex-key-alternatives",
+  "dsh-api-cost",
+  "claude-native-gateway",
+];
+
+describe("own posts only", () => {
+  test("the registry holds no post outside the allowlist", () => {
+    expect(BLOG_REGISTRY.map((e) => e.slug as string).sort()).toEqual(
+      [...OWN_POSTS].sort(),
+    );
+  });
+
+  test("no locale carries copy for another post", () => {
+    const keys = OWN_POSTS.map((s) => s.toUpperCase().replaceAll("-", "_"));
+    for (const locale of LOCALES)
+      expect([locale, Object.keys(posts(locale)).sort()]).toEqual([
+        locale,
+        [...keys].sort(),
+      ]);
+  });
+});
+
 describe("first three SEO guides", () => {
   test("are published, bilingual TechArticle posts with a TL;DR and FAQ", () => {
     const visible = new Set(getAllPostsSorted().map((p) => p.slug));
@@ -126,9 +151,6 @@ describe("first three SEO guides", () => {
         LOCALES.filter((l) => isPostIndexed(post, l as never)).sort(),
       ).toEqual(["en", "zh-CN"]);
     }
-    // A fully translated post stays indexed everywhere.
-    const older = getPost("launch")!;
-    expect(LOCALES.every((l) => isPostIndexed(older, l as never))).toBe(true);
   });
 
   test("canonical is self-referencing and hreflang lists only real translations", () => {
@@ -203,8 +225,6 @@ describe("first three SEO guides", () => {
         ).toStartWith("2026-11-29");
       }
     }
-    // Fully translated posts still cover every locale.
-    expect(urls.map(loc)).toContain(`${origin}/de/blog/launch`);
   });
 
   test("JSON-LD: TechArticle, BreadcrumbList and a FAQPage equal to the visible FAQ", () => {

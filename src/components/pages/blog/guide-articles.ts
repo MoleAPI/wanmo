@@ -35,7 +35,7 @@ export const GUIDE_SOURCES = {
 const p = (leaf: string) => ({ kind: "p", leaf }) as const;
 
 // Search guides: tables and checklists per heading (see GuideArticle).
-export const GUIDE_ARTICLES: Partial<Record<BlogSlug, GuideArticleConfig>> = {
+export const GUIDE_ARTICLES: Record<BlogSlug, GuideArticleConfig> = {
   "codex-key-alternatives": {
     guide: "codex",
     sections: {

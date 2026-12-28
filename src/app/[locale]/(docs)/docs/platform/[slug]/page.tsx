@@ -1,6 +1,5 @@
 import { AccountAndBillingContent } from "@/components/pages/docs/platform/content/account-and-billing-content";
 import { ConsentsContent } from "@/components/pages/docs/platform/content/consents-content";
-import { DiscordRewardsContent } from "@/components/pages/docs/platform/content/discord-rewards-content";
 import { ErrorsAndRateLimitsContent } from "@/components/pages/docs/platform/content/errors-and-rate-limits-content";
 import { GroupPinningContent } from "@/components/pages/docs/platform/content/group-pinning-content";
 import { ModelsAndPricingContent } from "@/components/pages/docs/platform/content/models-and-pricing-content";
@@ -23,7 +22,6 @@ const route = docSlugRoute({
     consents: ConsentsContent,
     "errors-and-rate-limits": ErrorsAndRateLimitsContent,
     "account-and-billing": AccountAndBillingContent,
-    "discord-rewards": DiscordRewardsContent,
   },
 });
 

@@ -30,30 +30,17 @@ export async function NotificationsContent() {
           height={172}
         />
         <p>{k("P_WATCHING_2")}</p>
-        <DocImage
-          src="/images/docs/notify-bell-watched.webp"
-          alt={k("ALT_WATCHED")}
-          width={400}
-          height={373}
-        />
       </DocSection>
       <DocSection id="wildcards" title={k("H_WILDCARDS")}>
         <p>{k("P_WILDCARDS_1")}</p>
         <p>
-          <DocKbd>glm-*</DocKbd> <DocKbd>glm-*:free</DocKbd>{" "}
-          <DocKbd>*-coder:free</DocKbd>
+          <DocKbd>glm-*</DocKbd>
         </p>
         <p>{k("P_WILDCARDS_2")}</p>
       </DocSection>
       <DocSection id="alerts" title={k("H_ALERTS")}>
         <p>{k("P_ALERTS_1")}</p>
         <p>{k("P_ALERTS_2")}</p>
-        <DocImage
-          src="/images/docs/notify-bell-inbox.webp"
-          alt={k("ALT_INBOX")}
-          width={400}
-          height={424}
-        />
       </DocSection>
       <DocSection id="push" title={k("H_PUSH")}>
         <p>{k("P_PUSH_1")}</p>
