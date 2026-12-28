@@ -17,46 +17,40 @@ const API = APP_VALUES.apiUrl;
 const CATALOG_CURL = `curl ${API}/api/pricing/catalog`;
 
 const CATALOG_JSON = `{
-  "counts": { "models": 239, "free": 134, "paid": 105, "vendors": 50 },
-  "first_free_model": "glm-5.3:free",
-  "vendors": [{ "vendor_id": 4, "vendor_name": "Zhipu", "icon": "Zhipu.Color" }],
+  "counts": { "models": 18, "free": 0, "paid": 18, "vendors": 4 },
+  "vendors": [{ "id": 4, "name": "Zhipu" }],
   "models": [
     {
-      "model_name": "glm-5.3",
+      "model_name": "glm-5.4",
       "vendor": "Zhipu",
+      "vendor_id": 4,
       "type": "text",
       "is_free": false,
       "online": true,
-      "input_price": 0.05103,
-      "output_price": 0.160382187,
-      "original_input_price": 1.26,
-      "original_output_price": 3.960054,
-      "tags": "Text,Reasoning,Tools,Cache",
-      "supported_endpoint_types": ["openai", "anthropic"],
-      "uptime_24h": 99.965,
-      "success_rate": 95,
-      "avg_latency_ms": 11062
+      "input_price": 0.18494,
+      "output_price": 0.58124,
+      "supported_endpoint_types": ["openai"],
+      "uptime_24h": 100
     }
   ]
 }`;
 
-const MODEL_PRICE_CURL = `curl "${API}/api/pricing/catalog/model?model=glm-5.3"`;
+const MODEL_PRICE_CURL = `curl "${API}/api/pricing/catalog/model?model=glm-5.4"`;
 
 const MODEL_PRICE_JSON = `{
-  "model_name": "glm-5.3",
-  "model_ratio": 0.63,
-  "completion_ratio": 3.1429,
-  "cache_ratio": 0.1857,
-  "input_price": 0.05103,
-  "output_price": 0.160382187,
-  "grid_min_ratio": 0.0405,
-  "auto_chain": ["a7-bbgt-2846-glm-5.3", "a7-kkl-3731-glm-5.3", "a7-4069-glm-5.3"],
+  "model_name": "glm-5.4",
+  "model_ratio": 0.7,
+  "completion_ratio": 3.142857,
+  "cache_ratio": 0.185714,
+  "input_price": 0.18494,
+  "output_price": 0.58124,
+  "grid_min_ratio": 0.1321,
+  "auto_chain": ["lane-a-glm-5.4", "lane-b-glm-5.4"],
   "group_ratio": {
-    "a7-bbgt-2846-glm-5.3": 0.0405,
-    "a7-kkl-3731-glm-5.3": 0.0911,
-    "a7-4069-glm-5.3": 0.1214
+    "lane-a-glm-5.4": 0.1321,
+    "lane-b-glm-5.4": 0.23
   },
-  "enable_groups": ["a7-bbgt-2846-glm-5.3", "a7-kkl-3731-glm-5.3"]
+  "enable_groups": ["lane-a-glm-5.4", "lane-b-glm-5.4"]
 }`;
 
 const PRICE_FORMULA = `input  $/1M = model_ratio * 2 * group_ratio
@@ -65,8 +59,8 @@ cached $/1M = input * cache_ratio
 
 is_tiered: true -> ratios do not apply, read public_price and public_tiers
 
-glm-5.3 on a7-bbgt-2846: 0.63 * 2 * 0.0405 = $0.05103 / 1M in
-                          0.05103 * 3.1429  = $0.16038 / 1M out`;
+glm-5.4 on lane-a: 0.7 * 2 * 0.1321   = $0.18494 / 1M in
+                   0.18494 * 3.142857 = $0.58124 / 1M out`;
 
 const MODELS_CURL = `curl ${API}/v1/models \\
   -H "Authorization: Bearer $WANMO_API_KEY"`;
@@ -100,7 +94,7 @@ const LOGS_CURL = `curl -G ${API}/api/log/self \\
   -d page_size=100 \\
   -d type=2 \\
   -d start_timestamp=1789344000 \\
-  -d model_name=glm-5.3`;
+  -d model_name=glm-5.4`;
 
 const USAGE_CURL = `curl ${API}/api/usage/token/ \\
   -H "Authorization: Bearer $WANMO_API_KEY"`;

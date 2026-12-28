@@ -1,7 +1,5 @@
 import {
   DocAppLink,
-  DocImage,
-  DocKbd,
   DocPageLink,
   DocSection,
 } from "@/components/pages/docs/doc-parts";
@@ -26,12 +24,6 @@ export async function ModelsAndPricingContent() {
     <>
       <DocSection id="catalog" title={k("H_CATALOG")}>
         <p>{kLink("P_CATALOG_1", "/models")}</p>
-        <DocImage
-          src="/images/docs/models-catalog.webp"
-          alt={k("ALT_CATALOG")}
-          width={2149}
-          height={675}
-        />
         <p>{kLink("P_CATALOG_2", "/rankings")}</p>
         <p>
           {k("P_CATALOG_SETUP")}{" "}
@@ -40,27 +32,8 @@ export async function ModelsAndPricingContent() {
           </DocPageLink>
         </p>
       </DocSection>
-      <DocSection id="free-vs-paid" title={k("H_FREE_VS_PAID")}>
-        <p>
-          {k("P_FREE_VS_PAID_1")} <DocKbd>model-name:free</DocKbd>
-        </p>
-        <p>{k("P_FREE_VS_PAID_2")}</p>
-        <p>{k("P_FREE_VS_PAID_3")}</p>
-        <p>
-          {k("P_FREE_LIMITS_LINK")}{" "}
-          <DocPageLink slug="errors-and-rate-limits">
-            {t("DOCS_PLATFORM.ERRORS_AND_RATE_LIMITS.TITLE")}
-          </DocPageLink>
-        </p>
-      </DocSection>
       <DocSection id="discounts" title={k("H_DISCOUNTS")}>
         <p>{k("P_DISCOUNTS_1")}</p>
-        <DocImage
-          src="/images/docs/pinning-group-prices.webp"
-          alt={t("DOCS_PLATFORM.GROUP_PINNING.ALT_GROUP_PRICES")}
-          width={1220}
-          height={371}
-        />
         <p>
           {k("P_DISCOUNTS_PIN")}{" "}
           <DocPageLink slug="group-pinning">
@@ -71,9 +44,6 @@ export async function ModelsAndPricingContent() {
       <DocSection id="pricing" title={k("H_PRICING")}>
         <p>{k("P_PRICING_1")}</p>
         <p>{kLink("P_PRICING_2", "/pricing")}</p>
-      </DocSection>
-      <DocSection id="plans" title={k("H_PLANS")}>
-        <p>{k("P_PLANS")}</p>
       </DocSection>
       <DocSection id="prompt-cache" title={k("H_PROMPT_CACHE")}>
         <p>{k("P_PROMPT_CACHE_1")}</p>

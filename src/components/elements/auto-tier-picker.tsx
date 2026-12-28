@@ -18,10 +18,13 @@ export function AutoTierPicker({
   all?: boolean;
 }) {
   const t = useTranslations("AUTO_TIER");
-  const options = autoTiers.map((tier) => ({
-    tier,
-    available: models.some((m) => tierOffer(m, tier)),
-  }));
+  const options = autoTiers
+    .map((tier) => ({
+      tier,
+      available: models.some((m) => tierOffer(m, tier)),
+    }))
+    // No free models, no free tier on screen, unless it is already selected.
+    .filter((o) => o.tier !== "auto-free" || o.available || o.tier === value);
   const unavailable =
     isAutoTier(value) && !options.some((o) => o.tier === value && o.available);
   const label = all

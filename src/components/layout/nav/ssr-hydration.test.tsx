@@ -17,7 +17,6 @@ import { HeroStatsGrid } from "@/components/pages/navbar/home/hero-stats-grid";
 import { HeroValueStrip } from "@/components/pages/navbar/home/hero-value-strip";
 import { ModelGallerySection } from "@/components/pages/navbar/home/model-gallery-section";
 import { queryKeys } from "@/lib/react-query/keys";
-import { FooterFreeLink } from "./footer-free-link";
 
 /*
  * React #418 on the home page (critic v2 P2). The server streams the page
@@ -121,32 +120,9 @@ describe("SSR hydration safety (React #418)", () => {
     expect(html).not.toBe(clientFirstRender());
   });
 
-  test("the footer's free link no longer touches the query during SSR", () => {
-    const html = render(
-      <ul>
-        <FooterFreeLink label="free" />
-      </ul>,
-      pageState(),
-    );
-    expect(main(html)).toBe(clientFirstRender());
-    expect(html).toContain("<ul></ul>");
-  });
-
-  test("server output is deterministic across renders", () => {
-    const a = render(<FooterFreeLink label="free" />, pageState());
-    const b = render(<FooterFreeLink label="free" />, pageState());
-    expect(a).toBe(b);
-  });
-
-  test("the footer mounts the free link through FooterFreeLink only", () => {
+  test("the footer never reads the counts query", () => {
     const footer = readFileSync(join(import.meta.dir, "footer.tsx"), "utf8");
-    expect(footer).toContain("<FooterFreeLink");
     expect(footer).not.toContain("usePricingCountsQuery");
-    const link = readFileSync(
-      join(import.meta.dir, "footer-free-link.tsx"),
-      "utf8",
-    );
-    expect(link).toContain("hydrated ? <FreeLink");
   });
 
   test("home telemetry formats numbers with the page locale, not the runtime's", () => {

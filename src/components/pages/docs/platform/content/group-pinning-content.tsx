@@ -1,7 +1,6 @@
 import {
   DocAppLink,
   DocCode,
-  DocImage,
   DocPageLink,
   DocSection,
 } from "@/components/pages/docs/doc-parts";
@@ -14,15 +13,15 @@ const P = "DOCS_PLATFORM.GROUP_PINNING";
 const HEADER_OVERRIDE_CURL = `curl ${APP_VALUES.apiUrl}/v1/chat/completions \\
   -H "Authorization: Bearer $WANMO_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -H "X-Group: glm-new-relay-glm-5.2" \\
+  -H "X-Group: lane-a-glm-5.4" \\
   -d '{
-    "model": "glm-5.2",
+    "model": "glm-5.4",
     "messages": [{ "role": "user", "content": "Hello" }]
   }'`;
 
 const PINNED_ERROR = `{
   "error": {
-    "message": "Your pinned provider groups for model \\"glm-5.2\\" are currently unavailable, but the model is still served by other providers. Edit this key's group override, or try again later.",
+    "message": "This API key is pinned to a billing group that currently has no available provider for \\"glm-5.4\\" - the model itself is online and served by other groups. This is a problem with the key, not the model: open your token settings and set its group to \\"auto\\" (or delete the pin), then retry.",
     "type": "new_api_error",
     "code": "get_channel_failed"
   }
@@ -40,12 +39,6 @@ export async function GroupPinningContent() {
       </DocSection>
       <DocSection id="prices" title={k("H_PRICES")}>
         <p>{k("P_PRICES_1")}</p>
-        <DocImage
-          src="/images/docs/pinning-group-prices.webp"
-          alt={k("ALT_GROUP_PRICES")}
-          width={1220}
-          height={446}
-        />
       </DocSection>
       <DocSection id="pinning" title={k("H_PINNING")}>
         <p>
@@ -53,50 +46,16 @@ export async function GroupPinningContent() {
           <DocAppLink href="/token">{k("P_PINNING_1_LINK")}</DocAppLink>
           {k("P_PINNING_1_POST")}
         </p>
-        <DocImage
-          src="/images/docs/pinning-token-mapping.webp"
-          alt={k("ALT_MAPPING")}
-          width={943}
-          height={375}
-        />
         <p>{k("P_PINNING_2")}</p>
       </DocSection>
       <DocSection id="price-band" title={k("H_PRICE_BAND")}>
         <p>{k("P_PRICE_BAND_1")}</p>
-        <DocImage
-          src="/images/docs/pinning-price-band.webp"
-          alt={k("ALT_PRICE_BAND")}
-          width={375}
-          height={590}
-          natural
-        />
         <p>{k("P_PRICE_BAND_2")}</p>
         <p>{k("P_PRICE_BAND_3")}</p>
-        <DocImage
-          src="/images/docs/pinning-auto-greyed.webp"
-          alt={k("ALT_AUTO_GREYED")}
-          width={375}
-          height={590}
-          natural
-        />
       </DocSection>
       <DocSection id="fallback-order" title={k("H_ORDER")}>
         <p>{k("P_ORDER_1")}</p>
-        <DocImage
-          src="/images/docs/pinning-order-price.webp"
-          alt={k("ALT_ORDER_PRICE")}
-          width={561}
-          height={219}
-          natural
-        />
         <p>{k("P_ORDER_2")}</p>
-        <DocImage
-          src="/images/docs/pinning-order-custom.webp"
-          alt={k("ALT_ORDER_CUSTOM")}
-          width={561}
-          height={700}
-          natural
-        />
         <p>{k("P_ORDER_3")}</p>
       </DocSection>
       <DocSection id="blocking" title={k("H_BLOCKING")}>

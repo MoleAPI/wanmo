@@ -101,8 +101,6 @@ export function Pricing() {
         ? Math.round(monthlyCredit / refill)
         : null;
 
-    const pct = plan.plan.free_rate_limit_window_pct;
-
     return {
       anchorId: tier ? `plan-${tier}` : undefined,
       name,
@@ -141,16 +139,6 @@ export function Pricing() {
           : undefined,
       rules: [t("PRICING.CARD.RULE_NO_ROLLOVER")],
       lines,
-      perk:
-        pct > 0
-          ? {
-              label:
-                pct >= 100
-                  ? t("PRICING.FEATURE.NO_FREE_WAIT")
-                  : t("PRICING.FEATURE.FREE_WAIT", { percent: String(pct) }),
-              tooltip: t("PRICING.FEATURE.FREE_WAIT_NOTE"),
-            }
-          : undefined,
       popular: tier === POPULAR_PLAN_TIER,
       cta: t("PRICING.PLAN.CTA", {
         name:

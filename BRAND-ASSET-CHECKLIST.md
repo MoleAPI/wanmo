@@ -22,7 +22,6 @@
 | A09  | 已内置临时 SVG             | `public/images/logo/wordmark-dark.svg`                                            | 矢量，484×130（约 3.7:1）                                 | README 顶部（深色模式）；站内尚未使用                                                                                                       | 浅色字，用于深色背景                                                     | 同 A08                                                                                                                                                                                                                                                     |
 | A10  | 已内置临时 SVG（动态生成） | `src/server/ops/badge/templates/*.tsx`，访问路径 `/api/ops/badge/<模板>`          | 分享图 1200×630；另有 Discord、方形等尺寸，由请求参数决定 | 全站 Open Graph / Twitter 分享图、博客与对比页封面、可嵌入徽章                                                                              | 模板自带深色和浅色两套配色（`src/server/ops/badge/lib/theme.ts`）        | 无需换文件：替换 A01 后自动更新；品牌名取自 `NEXT_PUBLIC_APP_NAME`。若要定制版式或品牌色，改模板和 `theme.ts`（其中 `brandRed` 等强调色沿用旧配色，待品牌色确定后调整）                                                                                    |
 | P01  | 占位符                     | `public/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_CHAT_OVERVIEW.svg`       | 2550×1280（约 2:1）                                       | 文档「聊天 → 快速开始」首图（`/docs/chat/getting-started`）                                                                                 | 原图为深色界面截图；建议提供深色主题截图，四周无需留白                   | 用 Wanmo 站点重新截取聊天主界面，存为 `public/images/docs/chat-overview.webp`，把 `src/components/pages/docs/chat/content/getting-started-content.tsx` 里的 `src` 改回该路径并核对 `width`/`height`，然后删除占位文件                                      |
-| P02  | 占位符                     | `public/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_DISCORD_INVITE_MENU.svg` | 486×397（约 1.2:1）                                       | 文档「平台 → Discord 奖励」邀请步骤配图（`/docs/platform/discord-rewards`）                                                                 | 原图为 Discord 深色界面截图                                              | 待 Wanmo 有自己的 Discord 服务器后，截取其频道右键菜单，存为 `public/images/docs/discord-invite-menu.webp`，改回 `src/components/pages/docs/platform/content/discord-rewards-content.tsx` 的 `src`；若不运营 Discord，应连同该文档页一并下线               |
 | P03  | 已撤下 | 博客 `agent-ready` 评分占位图 | 1472×1486 | 原 `/blog/agent-ready` | — | Wanmo 实测后再发布评分与截图 |
 | P04  | 占位符 | `public/images/placeholders/WANMO_ASSET_PLACEHOLDER_DOCS_CONSENTS_DIALOG.svg` | 560×1105 | 文档「平台 → 供应商同意」的确认弹窗 | 深色界面 | 用 Wanmo 弹窗截图替换，再更新 `consents-content.tsx` 的图片路径及尺寸 |
 
@@ -38,10 +37,11 @@
 | R04  | `public/ads.txt` 与页面里的 AdSense 账号声明                                     | 已删除；账号改由 `NEXT_PUBLIC_ADSENSE_ACCOUNT` 配置，未设置时不输出 | 开通 Wanmo 自己的 AdSense 后设置该变量并新建 `public/ads.txt`                                                    |
 | R05  | `public/<key>.txt`（IndexNow 校验文件）与 `.env.public` 里的密钥                 | 已删除并置空                                                        | 为 `wanmo.ai` 生成新密钥，放 `public/<key>.txt` 并填入 `INDEXNOW_KEY`                                            |
 | R06  | `public/images/icons/nevika.png`                                                 | 随 Nevika 接入指南一并删除                                          | 恢复该指南时放回                                                                                                 |
+| R07  | 文档里 14 张含免费模型、旧线路名或旧充值档位的平台截图（`models-catalog`、`notify-bell-*`、`pinning-*`、`errors-status`、`consents-*`、`billing-topup`）及 Discord 邀请占位图 | 已删除，对应文档只保留文字 | 用 Wanmo 站点重新截取后放回 `public/images/docs/`，在 `src/components/pages/docs/platform/content/` 对应页面补 `DocImage` |
 
 ## 保留未动的图片
 
-- `public/images/docs/` 下其余 32 张文档截图是功能界面的局部截图，画面里没有品牌名或 Logo，保持原样。其中的模型名、价格等为示例数据，正式上线前可视需要用 Wanmo 站点重截。
+- `public/images/docs/` 下其余文档截图是功能界面的局部截图，画面里没有品牌名或 Logo，保持原样。其中的模型名、价格等为示例数据，正式上线前可视需要用 Wanmo 站点重截。
 - `public/images/icons/` 下的第三方应用与模型厂商图标（SillyTavern、OpenAI 等）是接入指南里对应产品的标识，不属于 Wanmo 品牌资产。
 
 ## 待取证的第三方客户端图标

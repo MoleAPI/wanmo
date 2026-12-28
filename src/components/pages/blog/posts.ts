@@ -1,62 +1,28 @@
 import { GuideArticle } from "@/components/pages/blog/guide-article";
 import { GUIDE_ARTICLES } from "@/components/pages/blog/guide-articles";
-import { standardPost } from "@/components/pages/blog/post-sections";
-import { ClaudeAuthenticityContent } from "@/components/pages/blog/posts/2026-04-26-claude-authenticity-content";
-import { SixInputImageModelsContent } from "@/components/pages/blog/posts/2026-05-18-six-input-image-models-content";
-import { DiscordCommunityContent } from "@/components/pages/blog/posts/2026-06-04-discord-community-content";
-import { FreeModelsAggregatedContent } from "@/components/pages/blog/posts/2026-06-08-free-models-aggregated-content";
-import { OpenSourceOpenrouterAlternativeContent } from "@/components/pages/blog/posts/2026-07-10-open-source-openrouter-alternative-content";
-import { ServerTagCutsFreeModelWaitContent } from "@/components/pages/blog/posts/2026-08-19-server-tag-cuts-free-model-wait-content";
-import { AiModelVerifierContent } from "@/components/pages/blog/posts/2026-09-03-ai-model-verifier-content";
-import { ConsentForFreeModelsContent } from "@/components/pages/blog/posts/2026-10-16-consent-for-free-models-content";
-import { ConsentPerProviderContent } from "@/components/pages/blog/posts/2026-10-21-consent-per-provider-content";
-import { CustomProviderImagesVideosContent } from "@/components/pages/blog/posts/2026-11-24-custom-provider-images-videos-content";
 import { BLOG_REGISTRY, type BlogSlug } from "@/i18n/registry";
 import { APP_VALUES } from "@/lib/config/constants";
-import type {
-  BlogPost,
-  FaqI18nKey,
-  MethodI18nKey,
-  TldrI18nKey,
-} from "@/lib/types";
+import type { BlogEntry, BlogPost, FaqI18nKey, TldrI18nKey } from "@/lib/types";
 import type { useTranslations } from "next-intl";
 import { createElement, type ComponentType } from "react";
 import type { Locale } from "next-intl";
 
-function guideComponent(slug: BlogSlug): ComponentType | undefined {
-  const config = GUIDE_ARTICLES[slug];
-  if (!config) return undefined;
+function guideComponent(slug: BlogSlug): ComponentType {
   return function GuidePost() {
-    return createElement(GuideArticle, { slug, config });
+    return createElement(GuideArticle, { slug, config: GUIDE_ARTICLES[slug] });
   };
 }
-
-const CUSTOM_COMPONENTS: Partial<Record<BlogSlug, ComponentType>> = {
-  "claude-authenticity": ClaudeAuthenticityContent,
-  "six-input-image-models": SixInputImageModelsContent,
-  "discord-community": DiscordCommunityContent,
-  "free-models-aggregated": FreeModelsAggregatedContent,
-  "open-source-openrouter-alternative": OpenSourceOpenrouterAlternativeContent,
-  "server-tag-cuts-free-model-wait": ServerTagCutsFreeModelWaitContent,
-  "ai-model-verifier": AiModelVerifierContent,
-  "consent-for-free-models": ConsentForFreeModelsContent,
-  "consent-per-provider": ConsentPerProviderContent,
-  "custom-provider-images-videos": CustomProviderImagesVideosContent,
-};
 
 const POSTS: BlogPost<BlogSlug>[] = BLOG_REGISTRY.map((entry) => ({
   slug: entry.slug,
   date: entry.date,
   tags: [...entry.tags],
-  Component:
-    CUSTOM_COMPONENTS[entry.slug] ??
-    guideComponent(entry.slug) ??
-    standardPost(entry.slug),
+  Component: guideComponent(entry.slug),
   i18nKey: entry.i18nKey,
   category: entry.category,
   wordCount: entry.wordCount,
   headings: entry.headings,
-  heroImage: "heroImage" in entry ? entry.heroImage : undefined,
+  heroImage: (entry as BlogEntry).heroImage,
   locales: "locales" in entry ? entry.locales : undefined,
   schema: "schema" in entry ? entry.schema : undefined,
 }));
@@ -78,14 +44,6 @@ const GEO_SLUGS = [
   "codex-key-alternatives",
   "dsh-api-cost",
   "claude-native-gateway",
-  "wanmo-vs-openrouter",
-  "best-openrouter-alternatives-2026",
-  "open-source-openrouter-alternative",
-  "what-is-an-llm-gateway",
-  "free-models-aggregated",
-  "best-janitor-ai-proxy",
-  "free-deepseek-api-key",
-  "free-ai-api",
 ] as const;
 const GEO_POSTS: ReadonlySet<string> = new Set(GEO_SLUGS);
 
@@ -98,21 +56,6 @@ export function tldrI18nKey(post: BlogPost): TldrI18nKey | null {
   if (!GEO_POSTS.has(post.slug)) return null;
   return post.i18nKey as TldrI18nKey;
 }
-
-export function methodI18nKey(post: BlogPost): MethodI18nKey | null {
-  if (!METHOD_POSTS.has(post.slug)) return null;
-  return post.i18nKey as MethodI18nKey;
-}
-
-const METHOD_POSTS = new Set<string>([
-  "wanmo-vs-risuai",
-  "wanmo-vs-sillytavern",
-  "wanmo-vs-marinara",
-  "wanmo-vs-lumiverse",
-  "wanmo-vs-librechat",
-  "wanmo-vs-open-webui",
-  "wanmo-vs-agnai",
-]);
 
 export function getPost(slug: string): BlogPost<BlogSlug> | undefined {
   return POSTS.find((p) => p.slug === slug);
@@ -131,94 +74,11 @@ export function getAdjacentPosts(slug: string): {
   };
 }
 
-// Pages that already rank pass readers on to posts on the same search intent.
-const RELATED_OVERRIDES: Partial<Record<BlogSlug, BlogSlug[]>> = {
-  "wanmo-vs-openrouter": [
-    "best-openrouter-alternatives-2026",
-    "open-source-openrouter-alternative",
-    "what-is-an-llm-gateway",
-  ],
-  "free-models-aggregated": [
-    "free-ai-api",
-    "free-deepseek-api-key",
-    "server-tag-cuts-free-model-wait",
-  ],
-  launch: [
-    "claude-authenticity",
-    "ai-model-verifier",
-    "where-your-requests-go",
-  ],
-  "discord-community": [
-    "free-models-aggregated",
-    "server-tag-cuts-free-model-wait",
-  ],
-  "claude-authenticity": [
-    "ai-model-verifier",
-    "claude-opus-4-8-vs-4-6-vs-4-7-roleplay",
-    "where-your-requests-go",
-  ],
-  "best-janitor-ai-proxy": [
-    "wanmo-vs-janitorai",
-    "free-deepseek-api-key",
-    "free-ai-api",
-  ],
-  "wanmo-vs-litellm": [
-    "wanmo-vs-portkey",
-    "open-source-openrouter-alternative",
-    "what-is-an-llm-gateway",
-  ],
-  "free-ai-api": [
-    "free-deepseek-api-key",
-    "free-models-aggregated",
-    "best-janitor-ai-proxy",
-  ],
-  "free-deepseek-api-key": [
-    "free-ai-api",
-    "free-models-aggregated",
-    "best-janitor-ai-proxy",
-  ],
-};
-
 const GUIDE_RELATED_POSTS: Partial<Record<string, BlogSlug[]>> = {
-  "janitor-ai": [
-    "best-janitor-ai-proxy",
-    "wanmo-vs-janitorai",
-    "free-deepseek-api-key",
-  ],
-  sillytavern: [
-    "how-to-connect-any-llm-to-sillytavern",
-    "best-ai-gateway-for-sillytavern",
-    "wanmo-vs-sillytavern",
-  ],
-  chub: ["wanmo-vs-chub", "best-janitor-ai-proxy"],
-  risuai: ["wanmo-vs-risuai"],
-  librechat: ["wanmo-vs-librechat", "free-ai-api"],
-  "open-webui": ["wanmo-vs-open-webui", "free-ai-api"],
-  anythingllm: ["free-ai-api", "what-is-an-llm-gateway"],
-  chatbox: ["free-ai-api", "free-deepseek-api-key"],
-  lobechat: ["free-ai-api", "free-deepseek-api-key"],
-  "page-assist": ["free-ai-api"],
-  "big-agi": ["free-ai-api"],
-  "cherry-studio": ["free-ai-api", "free-deepseek-api-key"],
-  typingmind: ["free-ai-api"],
-  boltai: ["free-ai-api"],
-  opencode: [
-    "free-deepseek-api-key",
-    "one-api-key-for-claude-code-and-roleplay",
-  ],
-  "kilo-code": ["free-deepseek-api-key"],
-  cline: ["free-deepseek-api-key"],
-  "roo-code": ["free-deepseek-api-key"],
-  "continue-dev": ["free-deepseek-api-key"],
-  aider: ["free-deepseek-api-key"],
-  zed: ["free-deepseek-api-key"],
-  codex: ["codex-key-alternatives", "one-api-key-for-claude-code-and-roleplay"],
+  codex: ["codex-key-alternatives"],
   "claude-code": ["claude-native-gateway"],
   dsh: ["dsh-api-cost"],
   "dsh-desktop": ["dsh-api-cost"],
-  "gemini-cli": ["free-ai-api"],
-  hermes: ["free-ai-api"],
-  openclaw: ["free-ai-api"],
 };
 
 function published(slugs: BlogSlug[] | undefined): BlogPost<BlogSlug>[] {
@@ -236,11 +96,7 @@ export function getGuideRelatedPosts(guideSlug: string): BlogPost<BlogSlug>[] {
 export function getRelatedPosts(slug: string, limit = 3): BlogPost<BlogSlug>[] {
   const current = getPost(slug);
   if (!current) return [];
-  const pinned = published(RELATED_OVERRIDES[current.slug]);
-  const pinnedSlugs = new Set(pinned.map((p) => p.slug));
-  const others = POSTS.filter(
-    (p) => p.slug !== slug && !pinnedSlugs.has(p.slug),
-  );
+  const others = POSTS.filter((p) => p.slug !== slug);
 
   const sameCategory = others.filter((p) => p.category === current.category);
   const byTag = others.filter(
@@ -249,10 +105,9 @@ export function getRelatedPosts(slug: string, limit = 3): BlogPost<BlogSlug>[] {
       p.tags.some((t) => current.tags.includes(t)),
   );
 
-  const fill = [...sameCategory, ...byTag].sort((a, b) =>
-    b.date.localeCompare(a.date),
-  );
-  return [...pinned, ...fill].slice(0, limit);
+  return [...sameCategory, ...byTag]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, limit);
 }
 
 export function translated(

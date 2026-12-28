@@ -97,13 +97,12 @@ test("Organization uses public legal details only when configured", () => {
   }
 });
 
-test("platform schema lists distinct free and pay-as-you-go offers", () => {
+test("platform schema lists only the pay-as-you-go offer", () => {
   const schema = buildSoftwareApplicationSchema({
     locale: "zh-CN",
     description: "Wanmo",
   });
   expect(schema.offers).toMatchObject([
-    { name: "Free tier (:free)", price: 0 },
     { name: "Pay-As-You-Go", url: `${env.siteOrigin}/zh-CN/pricing` },
   ]);
 });

@@ -74,8 +74,6 @@ export const env = {
   githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL,
   glitchtipDsn: process.env.NEXT_PUBLIC_GLITCHTIP_DSN,
   discordUrl: process.env.NEXT_PUBLIC_DISCORD_URL,
-  discordRewardsEnabled:
-    process.env.NEXT_PUBLIC_DISCORD_REWARDS_ENABLED === "true",
   twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE,
   twitterUrl: process.env.NEXT_PUBLIC_TWITTER_HANDLE
     ? `https://x.com/${process.env.NEXT_PUBLIC_TWITTER_HANDLE.replace(/^@/, "")}`

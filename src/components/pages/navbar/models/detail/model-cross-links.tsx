@@ -4,7 +4,6 @@ import {
   compareHref,
 } from "@/components/pages/navbar/models/compare/compare-pairs";
 import { Link } from "@/i18n/navigation";
-import { APP_VALUES } from "@/lib/config/constants";
 import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
 import { SectionHeading } from "./shared/section-heading";
@@ -79,20 +78,6 @@ export async function ModelCrossLinks(props: {
             </Link>
           ))}
         </div>
-        {base.startsWith("deepseek") && (
-          <p className="mt-4 text-sm">
-            <Link
-              href={{
-                pathname: "/blog/[slug]",
-                params: { slug: "free-deepseek-api-key" },
-              }}
-              prefetch={false}
-              className="underline underline-offset-4"
-            >
-              {t("BLOG.POSTS.FREE_DEEPSEEK_API_KEY.TITLE", APP_VALUES)}
-            </Link>
-          </p>
-        )}
       </section>
     </div>
   );

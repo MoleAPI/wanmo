@@ -1,7 +1,6 @@
 import {
   DocAppLink,
   DocCode,
-  DocImage,
   DocKbd,
   DocSection,
   DocTable,
@@ -76,31 +75,12 @@ export async function ConsentsContent() {
           <DocAppLink href="/consents">{k("P_HOW_1_LINK")}</DocAppLink>
           {k("P_HOW_1_POST")}
         </p>
-        <DocImage
-          src="/images/docs/consents-providers.webp"
-          alt={k("ALT_PROVIDERS")}
-          width={1600}
-          height={733}
-          priority
-        />
         <p>{k("P_HOW_2")}</p>
-        <DocImage
-          src="/images/docs/consents-model.webp"
-          alt={k("ALT_MODEL")}
-          width={1600}
-          height={433}
-        />
         <p>{k("P_HOW_3")}</p>
         <p>{k("P_HOW_GUEST")}</p>
       </DocSection>
       <DocSection id="objection" title={k("H_OBJECTION")}>
         <p>{k("P_OBJECTION_1")}</p>
-        <DocImage
-          src="/images/docs/consents-objection.webp"
-          alt={k("ALT_OBJECTION")}
-          width={1600}
-          height={98}
-        />
       </DocSection>
       <DocSection id="api" title={k("H_API")}>
         <p>{k("P_API_1")}</p>

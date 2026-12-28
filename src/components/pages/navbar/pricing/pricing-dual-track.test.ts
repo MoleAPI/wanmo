@@ -92,10 +92,16 @@ describe("/pricing dual track (P0-3)", () => {
     expect(pt("sm:")).toBeGreaterThanOrEqual(pt(""));
   });
 
-  it("free-model wait perks depend on the plan, including an empty catalog", () => {
-    expect(page).not.toContain("hasFreeModels");
-    expect(page).toMatch(/perk:\s*pct > 0/);
-    expect(page).toContain('"PRICING.FEATURE.FREE_WAIT_NOTE"');
+  it("sells no free-model perk or link while the catalog has none", () => {
+    const route = readFileSync(
+      join(
+        import.meta.dir,
+        "../../../../app/[locale]/(navbar)/pricing/page.tsx",
+      ),
+      "utf8",
+    );
+    for (const source of [page, card, route])
+      expect(source).not.toMatch(/free_rate_limit|FREE_WAIT|FOOTNOTE_FREE/);
   });
 
   it("one footnote line in text-sm, no micro mono footnotes", () => {

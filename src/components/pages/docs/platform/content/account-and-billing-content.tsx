@@ -1,11 +1,9 @@
 import {
   DocAppLink,
-  DocImage,
   DocPageLink,
   DocSection,
 } from "@/components/pages/docs/doc-parts";
 import { APP_VALUES } from "@/lib/config/constants";
-import { env } from "@/lib/config/env";
 import { getTranslations } from "next-intl/server";
 import { docKey } from "../../doc-template";
 
@@ -30,12 +28,6 @@ export async function AccountAndBillingContent() {
       </DocSection>
       <DocSection id="topup" title={k("H_TOPUP")}>
         <p>{k("P_TOPUP_1")}</p>
-        <DocImage
-          src="/images/docs/billing-topup.webp"
-          alt={k("ALT_TOPUP")}
-          width={2151}
-          height={440}
-        />
         <p>{k("P_TOPUP_2")}</p>
       </DocSection>
       <DocSection id="partner-payments" title={k("H_PARTNER_PAYMENTS")}>
@@ -43,18 +35,7 @@ export async function AccountAndBillingContent() {
         <p>{k("P_PARTNER_INVOICE")}</p>
       </DocSection>
       <DocSection id="earn" title={k("H_EARN")}>
-        {env.discordRewardsEnabled && (
-          <p>
-            {k("P_EARN_1")}{" "}
-            <DocPageLink slug="discord-rewards">
-              {t("DOCS_PLATFORM.DISCORD_REWARDS.TITLE")}
-            </DocPageLink>
-          </p>
-        )}
         <p>{k("P_EARN_AFFILIATE")}</p>
-        {env.discordRewardsEnabled && <p>{k("P_EARN_2")}</p>}
-        <p>{k("P_EARN_3")}</p>
-        <p>{k("P_EARN_EXPIRY")}</p>
       </DocSection>
       <DocSection id="keys" title={k("H_KEYS")}>
         <p>{k("P_KEYS_1")}</p>
