@@ -1500,6 +1500,141 @@ print(response.choices[0].message.content)`,
     },
   },
   {
+    slug: "ellmer",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "ellmer" },
+    },
+    i18nPrefix: "DOCS.ELLMER",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.ELLMER.TITLE",
+    subtitleKey: "DOCS.ELLMER.SUBTITLE",
+    badgeKey: "DOCS.ELLMER.BADGE",
+    iconKey: "ellmer",
+    color: { ...guideColor("blue"), accent: "text-blue-800 dark:text-blue-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ELLMER.STEP_1_TITLE",
+        bodyKey: "DOCS.ELLMER.STEP_1_DESC",
+        code: {
+          lang: "r",
+          value: `# Check prerequisites only (R 4.1 or newer, ellmer 0.5.2)
+packageVersion("ellmer")`,
+        },
+      },
+      {
+        titleKey: "DOCS.ELLMER.STEP_2_TITLE",
+        bodyKey: "DOCS.ELLMER.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.ELLMER.STEP_3_TITLE",
+        bodyKey: "DOCS.ELLMER.STEP_3_DESC",
+        code: {
+          lang: "r",
+          value: `# wanmo_ellmer_once.R — R 4.1+, ellmer 0.5.2 (one-shot Chat Completions)
+args <- commandArgs(trailingOnly = TRUE)
+base_url <- "${env.apiUrl}/v1"
+
+if (!("--send" %in% args)) {
+  cat(sprintf(
+    "Dry run: %s/chat/completions (model: not selected). Pass --send to send one request, which may incur charges.\\n",
+    base_url
+  ))
+  quit(save = "no", status = 0)
+}
+
+model_id <- trimws(Sys.getenv("WANMO_MODEL", unset = ""))
+if (!nzchar(model_id)) {
+  stop("WANMO_MODEL is missing or empty. Set an exact text Chat Completions model ID in this shell only.", call. = FALSE)
+}
+
+key <- trimws(Sys.getenv("WANMO_API_KEY", unset = ""))
+if (!nzchar(key)) {
+  stop("WANMO_API_KEY is missing or empty. Set it in this shell only.", call. = FALSE)
+}
+
+# Limit attempts inside this standalone process (default: 3 tries, 300s timeout).
+options(ellmer_max_tries = 1L)
+
+# Pass the raw key closure so ellmer_req_credentials() adds "Bearer " once
+# (R/utils-auth.R:81-82) and avoids deprecated api_key (since 0.4.0).
+chat <- ellmer::chat_openai_compatible(
+  base_url = base_url,
+  name = "Wanmo",
+  model = model_id,
+  credentials = function() key,
+  echo = "none"
+)
+
+# echo = "none" disables console echo and requests non-streaming (not all telemetry/logging).
+# Print reply length, not the reply or key. Debug logging/instrumentation are outside scope.
+reply <- chat$chat("Reply only with OK.", echo = "none")
+cat("Completed one call. Match Usage Logs; reply length:", nchar(reply), "\\n")`,
+        },
+      },
+      {
+        titleKey: "DOCS.ELLMER.STEP_4_TITLE",
+        bodyKey: "DOCS.ELLMER.STEP_4_DESC",
+        code: {
+          lang: "bash",
+          value: "Rscript --vanilla wanmo_ellmer_once.R --send",
+        },
+      },
+    ],
+    gotchaKeys: ["DOCS.ELLMER.TS_1_DESC", "DOCS.ELLMER.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "ellmer 0.5.2 (R >= 4.1; CRAN 0.5.2; source SHA 815d3d1e77d629fe28523f5c785c690447089de3)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "ellmer chat_openai_compatible() reference",
+          url: "https://ellmer.tidyverse.org/reference/chat_openai_compatible.html",
+        },
+        {
+          label: "CRAN package ellmer 0.5.2",
+          url: "https://cran.r-project.org/package=ellmer",
+        },
+        {
+          label: "R/provider-openai-compatible.R (pinned)",
+          url: "https://github.com/tidyverse/ellmer/blob/815d3d1e77d629fe28523f5c785c690447089de3/R/provider-openai-compatible.R",
+        },
+        {
+          label: "R/utils-auth.R (pinned)",
+          url: "https://github.com/tidyverse/ellmer/blob/815d3d1e77d629fe28523f5c785c690447089de3/R/utils-auth.R",
+        },
+        {
+          label: "R/httr2.R (pinned)",
+          url: "https://github.com/tidyverse/ellmer/blob/815d3d1e77d629fe28523f5c785c690447089de3/R/httr2.R",
+        },
+        {
+          label: "R/provider-openrouter.R attribution reference (pinned)",
+          url: "https://github.com/tidyverse/ellmer/blob/815d3d1e77d629fe28523f5c785c690447089de3/R/provider-openrouter.R",
+        },
+        {
+          label: "OpenAI deprecations (gpt-4o-mini shutdown 2027-01-14)",
+          url: "https://developers.openai.com/api/docs/deprecations",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
+  },
+  {
     slug: "tavo",
     href: {
       pathname: "/docs/integrations/[slug]",
@@ -4881,6 +5016,150 @@ model = "YOUR_MODEL_ID"`,
         {
           label: "DeepTutor OpenAI-compatible provider source",
           url: "https://github.com/HKUDS/DeepTutor/blob/37d9d984683e014a17c01751baf391dbe2933eec/deeptutor/services/llm/provider_core/openai_compat_provider.py",
+        },
+      ],
+    },
+  },
+  {
+    slug: "rubyllm",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "rubyllm" },
+    },
+    i18nPrefix: "DOCS.RUBYLLM",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.RUBYLLM.TITLE",
+    subtitleKey: "DOCS.RUBYLLM.SUBTITLE",
+    badgeKey: "DOCS.RUBYLLM.BADGE",
+    iconKey: "rubyllm",
+    color: { ...guideColor("rose"), accent: "text-rose-800 dark:text-rose-300" },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.RUBYLLM.STEP_1_TITLE",
+        bodyKey: "DOCS.RUBYLLM.STEP_1_DESC",
+        code: {
+          lang: "ruby",
+          value: `# Check prerequisites only (Ruby 3.2 or newer, ruby_llm 2.2.3)
+require "ruby_llm"
+puts RubyLLM::VERSION`,
+        },
+      },
+      {
+        titleKey: "DOCS.RUBYLLM.STEP_2_TITLE",
+        bodyKey: "DOCS.RUBYLLM.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.RUBYLLM.STEP_3_TITLE",
+        bodyKey: "DOCS.RUBYLLM.STEP_3_DESC",
+        code: {
+          lang: "ruby",
+          value: `# wanmo_rubyllm_once.rb — Ruby 3.2+, ruby_llm 2.2.3 (standalone, no Rails)
+BASE_URL = "${env.apiUrl}/v1"
+
+unless ARGV.include?("--send")
+  puts "Dry run: #{BASE_URL}/chat/completions (model: not selected). Pass --send to send one request, which may incur charges."
+  exit 0
+end
+
+model_id = ENV.fetch("WANMO_MODEL", "").strip
+abort("WANMO_MODEL is missing or empty. Set an exact text Chat Completions model ID in this shell only.") if model_id.empty?
+
+key = ENV.fetch("WANMO_API_KEY", "").strip
+abort("WANMO_API_KEY is missing or empty. Set it in this shell only.") if key.empty?
+
+# Load ruby_llm only after opt-in and env checks so dry runs need only Ruby.
+require "ruby_llm"
+
+# Standalone process only: read bundled models.json with no cache file or refresh.
+# Defaults are max_retries = 3 and request_timeout = 300.
+RubyLLM.configure do |config|
+  config.model_registry_store = nil
+  config.model_registry_file = nil
+  config.openai_api_base = BASE_URL
+  config.openai_api_key = key
+  config.max_retries = 0
+end
+
+# Explicit provider + protocol overrides OpenAI's default :responses mode.
+# assume_model_exists: true allows custom gateway IDs not yet in the bundle;
+# RubyLLM may still read the local registry first (no registry refresh).
+chat = RubyLLM.chat(
+  model: model_id,
+  provider: :openai,
+  protocol: :chat_completions,
+  assume_model_exists: true
+).with_fallbacks(nil)
+
+# Reject any silent bundled-alias remap before sending (lib/ruby_llm/chat.rb:60).
+abort("Resolved model did not match requested WANMO_MODEL.") unless chat.model_id == model_id
+
+# Print reply length, not the reply or key. Debug logging/instrumentation are outside scope.
+reply = chat.ask("Reply only with OK.")
+puts "Completed one call. Match Usage Logs; reply length: #{reply.content.to_s.length}"`,
+        },
+      },
+      {
+        titleKey: "DOCS.RUBYLLM.STEP_4_TITLE",
+        bodyKey: "DOCS.RUBYLLM.STEP_4_DESC",
+        code: {
+          lang: "bash",
+          value: "ruby wanmo_rubyllm_once.rb --send",
+        },
+      },
+    ],
+    gotchaKeys: ["DOCS.RUBYLLM.TS_1_DESC", "DOCS.RUBYLLM.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "ruby_llm 2.2.3 (Ruby >= 3.2; SHA 2af24ff4b7e1e41d495e74cd3644bdf2c2b0d602)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "RubyLLM custom endpoints docs",
+          url: "https://rubyllm.com/custom-endpoints/",
+        },
+        {
+          label: "RubyGems ruby_llm 2.2.3",
+          url: "https://rubygems.org/gems/ruby_llm/versions/2.2.3",
+        },
+        {
+          label: "lib/ruby_llm/chat.rb (pinned)",
+          url: "https://github.com/crmne/ruby_llm/blob/2af24ff4b7e1e41d495e74cd3644bdf2c2b0d602/lib/ruby_llm/chat.rb",
+        },
+        {
+          label: "lib/ruby_llm/providers/openai.rb (pinned)",
+          url: "https://github.com/crmne/ruby_llm/blob/2af24ff4b7e1e41d495e74cd3644bdf2c2b0d602/lib/ruby_llm/providers/openai.rb",
+        },
+        {
+          label: "lib/ruby_llm/protocols/chat_completions/chat.rb (pinned)",
+          url: "https://github.com/crmne/ruby_llm/blob/2af24ff4b7e1e41d495e74cd3644bdf2c2b0d602/lib/ruby_llm/protocols/chat_completions/chat.rb",
+        },
+        {
+          label: "lib/ruby_llm/models.rb (pinned)",
+          url: "https://github.com/crmne/ruby_llm/blob/2af24ff4b7e1e41d495e74cd3644bdf2c2b0d602/lib/ruby_llm/models.rb",
+        },
+        {
+          label: "lib/ruby_llm/providers/openrouter.rb attribution reference (pinned)",
+          url: "https://github.com/crmne/ruby_llm/blob/2af24ff4b7e1e41d495e74cd3644bdf2c2b0d602/lib/ruby_llm/providers/openrouter.rb",
+        },
+        {
+          label: "OpenAI deprecations (gpt-4o-mini shutdown 2027-01-14)",
+          url: "https://developers.openai.com/api/docs/deprecations",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
         },
       ],
     },
