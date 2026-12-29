@@ -2327,6 +2327,271 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "boltai":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect BoltAI for Mac to Wanmo using the Custom OpenAI-compatible provider and a `/v1` Base URL. BoltAI requires a separate app license; API tokens are billed by Wanmo.",
+        install: {
+          label: "BoltAI Custom provider docs",
+          url: "https://help.boltai.com/en/help/articles/4838413-how-to-add-an-openai-compatible-provider-to-boltai",
+        },
+        steps: [
+          {
+            title: "Open Custom provider setup",
+            body: "Open `Settings › AI Providers` and click `+`. Under `Other Providers`, choose `Custom` (or type `openai compatible` in `Filter providers`).\nUse a dedicated Wanmo API key scoped to this device rather than a broad shared key.",
+          },
+          {
+            title: "Enter Friendly Name, key, and /v1 Base URL",
+            body: "Set `Friendly Name` to `Wanmo` (shown in the model picker). Paste your dedicated key into `API Key (Optional)`.\nSet `Base URL` to the `/v1` URL below—do not append `/chat/completions`. Click `Next` to test the endpoint, or click `Skip Test` to enter a model ID manually.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "boltai-1",
+              960,
+              360,
+              "Illustration of BoltAI Settings AI Providers Custom form showing Friendly Name Wanmo, a masked dedicated API Key (Optional), Base URL stopping at /v1, and the Next or Skip Test to Add Service flow.",
+            ),
+          },
+          {
+            title: "Add a model and review privacy controls",
+            body: "`gpt-4o-mini` is a paid example (not a default or auto-selected model); check live Wanmo pricing first. Tick it if discovered, or click `Add Models Manually`, enter `gpt-4o-mini` on its own line, and click `Add Models`. Click `Add Service`.\nBoltAI writes chat titles using an AI model by default. Open `Settings › General` and set `Title Generation › Mode` to `Prompt` or `Off` before testing to avoid an extra request. If you enable Cloud Sync, set a master password under `Settings › Security` to encrypt API keys on your device before syncing. BoltAI's Windows and Mobile apps have separate documentation.",
+            ...photo(
+              "boltai-2",
+              960,
+              360,
+              "Illustration of BoltAI model selection and privacy controls showing paid example Model ID gpt-4o-mini, Title Generation set to Prompt or Off, and Master Password under Settings Security.",
+            ),
+          },
+          {
+            title: "Check a reply in Usage Logs",
+            body: "Select your model from the chat picker (or press `⇧ ⌘ M`). When you are ready to test, check live pricing and send `Reply OK` with no private data or attachments. This optional request may incur a charge.\nConfirm the model ID, timestamp, and charge in Wanmo `Usage Logs`.",
+          },
+        ],
+        issues: [
+          "If BoltAI reports `Custom didn't return the response BoltAI expected` or chats fail after loading models, open the provider's `⋯` menu, choose `Edit Configuration`, and confirm `Base URL` ends in `/v1`. If reasoning models ignore Off, adjust `Thinking Off Strategy` (`OpenAI reasoning effort`, `Extra body override`, or `Chat template override`).",
+          "To switch back or remove access, pick your previous provider in the chat model picker (or delete the Wanmo entry under `Settings › AI Providers`) and revoke any unused dedicated key in your Wanmo dashboard.",
+        ],
+        verification: guide.verification,
+      };
+    case "continue-dev":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Add a Wanmo chat model to Continue using `config.yaml`, a `/v1` `apiBase`, and a secret kept outside your repository. Scoped to `roles: [chat]` only so tab autocomplete stays off.",
+        install: {
+          label: "Continue OpenAI provider docs",
+          url: "https://docs.continue.dev/customize/model-providers/top-level/openai",
+        },
+        steps: [
+          {
+            title: "Open config.yaml (not config.json)",
+            body: "Edit `~/.continue/config.yaml` (macOS/Linux) or `%USERPROFILE%\\.continue\\config.yaml` (Windows). Create the file if it does not exist.\nDo not use legacy `config.json`, which Continue marks deprecated.",
+          },
+          {
+            title: "Add the provider and store your key in ~/.continue/.env",
+            body: "Use `provider: openai`, keep `apiBase` at `/v1`, and reference `${{ secrets.WANMO_API_KEY }}` rather than placing a key in YAML.\nStore `WANMO_API_KEY` in your user-home `~/.continue/.env` (`%USERPROFILE%\\.continue\\.env` on Windows) first to avoid accidentally leaking a key from a repository `.env` file. Note that Continue resolves `<workspace-root>/.env` and `<workspace-root>/.continue/.env` before `~/.continue/.env`, so keep project `.env` files free of personal keys. Process environment variables apply only to the Continue CLI—VS Code and JetBrains extensions cannot read shell `export` variables.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "continue-dev-1",
+              960,
+              360,
+              "Illustration of Continue config.yaml fields showing provider openai, apiBase stopping at /v1, and apiKey referencing secrets.WANMO_API_KEY from user-home ~/.continue/.env.",
+            ),
+          },
+          {
+            title: "Restrict roles to chat only",
+            body: "`gpt-4o-mini` is a paid example (not a default or auto-selected model). Set `roles: [chat]` explicitly so Continue uses it for chat only—never for tab `autocomplete`.\nIf you omit `roles`, Continue defaults to `[chat, edit, apply, summarize]`. For o-series and `gpt-5` models, Continue docs note it defaults to OpenAI's `/responses` endpoint; add `useResponsesApi: false` on those models if you want `/chat/completions`.",
+            code: {
+              lang: "yaml",
+              value: `name: Wanmo Chat
+version: 0.0.1
+schema: v1
+models:
+  - name: Wanmo gpt-4o-mini
+    provider: openai
+    model: gpt-4o-mini
+    apiBase: ${guide.baseUrl}
+    apiKey: \${{ secrets.WANMO_API_KEY }}
+    roles:
+      - chat`,
+            },
+            ...photo(
+              "continue-dev-2",
+              960,
+              360,
+              "Illustration of Continue chat-role scoping and key placement showing paid example model gpt-4o-mini, roles set to [chat] only with no autocomplete, and user-home ~/.continue/.env.",
+            ),
+          },
+          {
+            title: "Reload and check Usage Logs",
+            body: "Save `config.yaml` and pick `Wanmo gpt-4o-mini` in Chat (leave autocomplete unassigned or on another model).\nCheck live pricing first, then optionally send `Reply OK` with no repository context or private code. This optional request may incur a charge. Match the model ID, timestamp, and charge in Wanmo `Usage Logs`.",
+          },
+        ],
+        issues: [
+          "If the IDE extension reports a missing key, confirm `WANMO_API_KEY` is saved in `~/.continue/.env` rather than only in a shell session. Also check `requestOptions`: unknown keys fail schema validation rather than being ignored.",
+          "To switch back, choose your previous model in Continue's Chat selector, remove the Wanmo entry from `config.yaml`, delete `WANMO_API_KEY` from `~/.continue/.env`, and revoke any unused dedicated key in your Wanmo dashboard.",
+        ],
+        verification: guide.verification,
+      };
+    case "librechat":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Configure Wanmo as a shared OpenAI-compatible custom endpoint in `librechat.yaml` with an `.env` key, a manual starting model, and automatic chat titles disabled.",
+        install: {
+          label: "LibreChat custom endpoints docs",
+          url: "https://www.librechat.ai/docs/quick_start/custom_endpoints",
+        },
+        steps: [
+          {
+            title: "Review shared-instance scope and prepare .env",
+            body: "`librechat.yaml` applies to every user on the LibreChat deployment. With a shared `${WANMO_API_KEY}` in `.env`, other users can consume your API balance; use `apiKey: 'user_provided'` instead if each user should supply and encrypt their own key.\nFor Docker deployments, merge the `./librechat.yaml:/app/librechat.yaml` bind mount into your existing `docker-compose.override.yml` under the `api` service (copy `docker-compose.override.yml.example` only if no override file exists yet—do not overwrite existing customizations).",
+          },
+          {
+            title: "Configure baseURL, env var, and titleConvo: false",
+            body: "Add an entry under `endpoints.custom` in `librechat.yaml`. Keep `baseURL` at `/v1` (LibreChat appends `/chat/completions` by default) and omit `provider: 'anthropic'` so it uses the OpenAI-compatible path.\nSet `titleConvo: false`: LibreChat generates conversation titles by default unless `titleConvo: false` (or `TITLE_CONVO` is disabled), so turning it off prevents a separate auto-title request during your first test.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "librechat-1",
+              960,
+              360,
+              "Illustration of LibreChat shared-instance admin YAML fields showing baseURL stopping at /v1, apiKey reading WANMO_API_KEY from .env (or user_provided), and titleConvo set to false.",
+            ),
+          },
+          {
+            title: "Start with a manual model",
+            body: "Set `models.default: ['gpt-4o-mini']` and `fetch: false`. `gpt-4o-mini` is a paid example (not a default or auto-selected model); keep `fetch: false` to start with a single explicit model instead of polling the catalog.\nLibreChat requires `name`, `baseURL`, `apiKey`, and `models` (with at least one entry in `models.default` even if you later set `fetch: true`). Omitting any required field silently drops the endpoint with no error log.",
+            code: {
+              lang: "yaml",
+              value: `endpoints:
+  custom:
+    - name: 'Wanmo'
+      apiKey: '\${WANMO_API_KEY}'
+      baseURL: '${guide.baseUrl}'
+      models:
+        default: ['gpt-4o-mini']
+        fetch: false
+      titleConvo: false
+      modelDisplayLabel: 'Wanmo'`,
+            },
+            ...photo(
+              "librechat-2",
+              960,
+              360,
+              "Illustration of LibreChat manual model startup showing models.default set to ['gpt-4o-mini'] (paid example), models.fetch set to false, and a planned restart warning.",
+            ),
+          },
+          {
+            title: "Plan a restart and check Usage Logs",
+            body: "Restarting LibreChat interrupts active users and in-flight chats, so schedule a planned restart (`docker compose down && docker compose up -d` for Docker, or stop and run `npm run backend` locally), then confirm `Wanmo` appears in the endpoint dropdown.\nCheck live pricing first, then optionally send `Reply OK` with no private data or uploaded files. This optional request may incur a charge. Match the model ID, timestamp, and charge in Wanmo `Usage Logs`.",
+          },
+        ],
+        issues: [
+          "If the endpoint is missing, check spelling and indentation of `name`, `baseURL`, `apiKey`, and non-empty `models.default`. An unresolved `${WANMO_API_KEY}` keeps the endpoint visible but fails at message time with `Missing API Key for <endpoint>`. If a model rejects default OpenAI parameters, exclude them with `dropParams` (for example `frequency_penalty` or `presence_penalty`).",
+          "To switch back or disable this connection, remove the `Wanmo` block from `librechat.yaml`, remove `WANMO_API_KEY` from `.env`, run a planned restart, and revoke any unused dedicated key in your Wanmo dashboard.",
+        ],
+        verification: guide.verification,
+      };
+    case "typingmind":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Add a Wanmo model in TypingMind via `Models › Add custom model` using the OpenAI Chat Completions API and a full `/v1/chat/completions` URL. TypingMind sells its app license separately from API token billing.",
+        install: {
+          label: "TypingMind custom model guide",
+          url: "https://www.typingmind.com/guide/use-openai-api-key-to-chat-with-ai",
+        },
+        steps: [
+          {
+            title: "Open Add custom model",
+            body: "Open TypingMind, click `Models` in the left sidebar, then click `Add custom model` in the top right corner and keep `Create Manually` selected.\nEnter a `Name` (for example `Wanmo gpt-4o-mini`), `Model ID` `gpt-4o-mini` (paid example, not a default or auto-selected model), and `Context Length` only if you know the model's exact window.",
+          },
+          {
+            title: "Set Endpoint URL in Authentication",
+            body: "Open the `Authentication` tab. Set `API Type` to `OpenAI Chat Completions API` and `Endpoint URL` to the full `/v1/chat/completions` address below.\nThis separate manual custom-model route lets you enter any exact model ID (such as `gpt-4o-mini`) directly over Chat Completions without relying on the built-in provider's model list.",
+            code: {
+              lang: "text",
+              value: `${guide.baseUrl}${guide.apiPath ?? ""}`,
+            },
+            ...photo(
+              "typingmind-1",
+              960,
+              360,
+              "Illustration of TypingMind Add custom model showing Create Manually with Model ID gpt-4o-mini (paid example), API Type OpenAI Chat Completions API, and full Endpoint URL ending in /v1/chat/completions.",
+            ),
+          },
+          {
+            title: "Add Authorization header",
+            body: "Still under `Authentication`, set `Authentication Type` to `API Key via HTTP Header`, set `Header Key` to `Authorization`, and set `Header Value` to `Bearer <YOUR_API_KEY>` using a dedicated Wanmo key.\nOptionally enter per-1M-token rates in the `Pricing` tab for local estimates (Wanmo `Usage Logs` is authoritative). TypingMind stores chats and local settings in your browser (web) or on your device (desktop app).",
+            ...photo(
+              "typingmind-2",
+              960,
+              360,
+              "Illustration of TypingMind Authentication tab showing Authentication Type API Key via HTTP Header, Header Key Authorization, and Header Value Bearer <YOUR_API_KEY>.",
+            ),
+          },
+          {
+            title: "Review Capabilities, Test & Save, and check Usage Logs",
+            body: "In `Capabilities`, `Auto check capabilities on save` is enabled by default in TypingMind's guide; turn it off if you prefer to toggle capabilities manually and avoid extra probe requests. Click `Test & Save` to verify and add the model.\nTypingMind's guide does not state whether `Test & Save` or capability auto-check sends a billable request, nor does it document CORS settings for custom gateways—treat both `Test & Save` and an optional `Reply OK` message as requests that may incur a charge. Match the model ID, timestamp, and charge in Wanmo `Usage Logs`.",
+          },
+        ],
+        issues: [
+          "If `Test & Save` fails, confirm `API Type` is `OpenAI Chat Completions API`, `Endpoint URL` includes `/v1/chat/completions`, `Header Key` is `Authorization`, and `Header Value` starts with `Bearer ` followed by your dedicated key. If a browser reports a CORS error, verify gateway CORS headers.",
+          "To switch back or disable this connection, remove the custom model from `Models` in TypingMind and revoke any unused dedicated key in your Wanmo dashboard.",
+        ],
+        verification: guide.verification,
+      };
+    case "obsidian-copilot":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Add Wanmo to Copilot for Obsidian `4.2.0` under BYOK using a `/v1` Base URL and a device-local Keychain key. No Copilot license is required for BYOK; Wanmo bills API usage separately.",
+        install: {
+          label: "Obsidian Copilot 4.2.0 release",
+          url: "https://github.com/logancyang/obsidian-copilot/releases/tag/4.2.0",
+        },
+        steps: [
+          {
+            title: "Open BYOK and add a custom provider",
+            body: "In Obsidian, go to `Settings → Copilot → BYOK`, click `Add a provider`, and choose `Add a custom provider`.\nCloud BYOK providers can receive the prompt, note excerpts, or files needed for a request. Choose your data route deliberately and test with an empty note that contains no private vault content.",
+          },
+          {
+            title: "Set Base URL (/v1) and Keychain API key",
+            body: "Enter a `Display name` (for example `Wanmo`), paste a dedicated Wanmo API key, and set `Base URL` to the `/v1` URL below.\nKeys are stored in this device's Obsidian Keychain, not in the synced vault `data.json`, so syncing a vault does not copy your key to other devices. Click `Test` to check connectivity and list models (`GET /v1/models`; neither `Test` nor `Save` sends a chat completion request).",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "obsidian-copilot-1",
+              960,
+              360,
+              "Illustration of Obsidian Copilot 4.2.0 BYOK Add a custom provider form showing Base URL stopping at /v1 and API key stored in the device Obsidian Keychain instead of data.json.",
+            ),
+          },
+          {
+            title: "Add a model manually and review Enable CORS",
+            body: "`gpt-4o-mini` is a paid example (not a default or auto-selected model); check live Wanmo pricing first. Use `Model ID → Add` to enter `gpt-4o-mini` manually (or tick a discovered model), then click `Save`. Saving auto-enables new chat models for both Quick Chat and OpenCode—curate each list under `Basic → Agents`.\n`Enable CORS` defaults to `Off`. If `Test` passes but Quick Chat cannot send a message, turn `Enable CORS` on; replies then arrive after completion instead of streaming token by token. This setting does not change OpenCode routing.",
+            ...photo(
+              "obsidian-copilot-2",
+              960,
+              360,
+              "Illustration of Obsidian Copilot 4.2.0 Quick Chat and vault boundaries showing manual Model ID gpt-4o-mini (paid example), Enable CORS Off default or On non-streaming, and vault egress warning.",
+            ),
+          },
+          {
+            title: "Check a reply in Usage Logs",
+            body: "Open `Quick Chat` on an empty disposable note and pick your Wanmo model. Check live pricing first, then optionally send `Reply OK`. This optional request may incur a charge.\nMatch the model ID, timestamp, and charge in Wanmo `Usage Logs`.",
+          },
+        ],
+        issues: [
+          "If `Test` returns `404`, confirm `Base URL` ends in `/v1`. If `Test` passes but Quick Chat fails to send, edit the provider and turn on `Enable CORS` (expect non-streaming replies). A temporary network failure still lets you save offline, while a conclusive invalid-key result blocks saving.",
+          "To switch back or remove access, pick another model in `Quick Chat`, open `BYOK → More actions → Remove` to delete the provider and its Keychain key, and revoke any unused dedicated key in your Wanmo dashboard.",
+        ],
+        verification: guide.verification,
+      };
     case "pi-roam":
       return {
         illustrated: true,

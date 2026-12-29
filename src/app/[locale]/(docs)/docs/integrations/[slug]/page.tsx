@@ -68,7 +68,15 @@ export default async function SetupGuidePage(props: PageProps) {
               ...guide,
               compatibility: { responses: true, chatCompletions: true },
             }
-          : guide;
+          : content.illustrated && guide.slug === "typingmind"
+            ? {
+                ...guide,
+                baseUrl: `${APP_VALUES.apiUrl}/v1/chat/completions`,
+                apiPath: undefined,
+              }
+            : content.illustrated && guide.slug === "boltai"
+              ? { ...guide, apiPath: undefined }
+              : guide;
   return (
     <>
       <DocPageSchema
