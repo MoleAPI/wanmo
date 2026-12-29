@@ -101,6 +101,7 @@ const TEXT_MARKS: Partial<Record<IntegrationIconKey, string>> = {
   goose: "Goose",
   pi: "Pi",
   "pi-roam": "PR",
+  langchain: "LC",
 };
 
 /** The text stand-in for a client without a cleared brand mark, else

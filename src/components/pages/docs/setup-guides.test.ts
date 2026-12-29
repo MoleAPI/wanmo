@@ -763,6 +763,7 @@ describe("illustrated English walkthroughs", () => {
     "big-agi",
     "aiderdesk",
     "pi-roam",
+    "langchain",
     "anythingllm",
     "chatbox",
     "page-assist",
@@ -901,5 +902,56 @@ describe("illustrated English walkthroughs", () => {
     expect(allText).toContain("16384");
     expect(allText).toContain("Keep cache warm");
     expect(allText).toContain("not run here");
+  });
+  test("LangChain Python pins 1.8.11, forces Chat Completions, disables tracing, and defaults to dry run", () => {
+    const source = guide("langchain");
+    const content = guideContent(source, "en", text);
+    const entry = DOCS_REGISTRY.find(
+      (doc) => doc.slug === "docs/integrations/langchain",
+    );
+    expect(entry?.date).toBe("2026-12-23");
+    expect(source.category).toBe("general");
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.compatibility).toEqual({
+      chatCompletions: true,
+      streaming: true,
+    });
+    expect(source.verification?.version).toContain(
+      "b445d57f8171af0d5206035bc8ed8033009c39ae",
+    );
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    expect(content.steps[0].code?.value).toBe(
+      "python -m pip install langchain-openai==1.8.11",
+    );
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const sample = content.steps[2].code?.value ?? "";
+    expect(sample).toContain("langchain-openai==1.8.11");
+    expect(sample).toContain(`BASE_URL = "${env.apiUrl}/v1"`);
+    expect(sample).toContain('MODEL_ID = "gpt-4o-mini"');
+    expect(sample).toContain("use_responses_api=False");
+    expect(sample).toContain("max_retries=0");
+    expect(sample).toContain("getpass.getpass");
+    expect(sample).toContain('if "--send" not in argv:');
+    for (const envVar of [
+      "LANGSMITH_TRACING",
+      "LANGSMITH_TRACING_V2",
+      "LANGCHAIN_TRACING",
+      "LANGCHAIN_TRACING_V2",
+      "LANGSMITH_GATEWAY",
+    ]) {
+      expect(sample).toContain(envVar);
+    }
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).not.toContain("b445d57f8171af0d5206035bc8ed8033009c39ae");
+    expect(allText).not.toContain("MockTransport");
+    expect(allText).toContain("stream_usage");
+    expect(allText).toContain("paid example");
+    expect(sample).not.toMatch(/LANGSMITH_API_KEY|LANGSMITH_GATEWAY_API_KEY/);
+    expect(sample).not.toMatch(/sk-[A-Za-z0-9_-]{8,}/);
+    expect(sample).not.toMatch(/langgraph|create_agent|bind_tools/i);
   });
 });

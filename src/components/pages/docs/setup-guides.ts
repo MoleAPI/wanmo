@@ -218,6 +218,49 @@ const CLAUDE_CODE_SETTINGS = `{
   }
 }`;
 
+const LANGCHAIN_SAMPLE = `# wanmo_langchain_once.py — Python >=3.11,<4, langchain-openai==1.8.11
+import getpass
+import os
+import sys
+
+for _k in (
+    "LANGSMITH_TRACING",
+    "LANGSMITH_TRACING_V2",
+    "LANGCHAIN_TRACING",
+    "LANGCHAIN_TRACING_V2",
+    "LANGSMITH_GATEWAY",
+):
+    os.environ[_k] = "false"
+
+from langchain_openai import ChatOpenAI
+
+BASE_URL = "${env.apiUrl}/v1"
+MODEL_ID = "gpt-4o-mini"  # paid example, not a default
+
+
+def main(argv: list[str]) -> int:
+    if "--send" not in argv:
+        print(f"Dry run: {BASE_URL}/chat/completions ({MODEL_ID}). Pass --send for one billable call.")
+        return 0
+    key = (os.environ.get("WANMO_API_KEY") or getpass.getpass("Wanmo API key: ")).strip()
+    if not key:
+        raise SystemExit("API key is empty.")
+    llm = ChatOpenAI(
+        model=MODEL_ID,
+        base_url=BASE_URL,
+        api_key=key,
+        use_responses_api=False,
+        max_tokens=16,
+        timeout=30,
+        max_retries=0,
+    )
+    print(llm.invoke("Reply only with OK.").content)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))`;
+
 export const SETUP_GUIDES: SetupGuide[] = [
   {
     slug: "librechat",
@@ -5075,6 +5118,97 @@ model = "YOUR_MODEL_ID"`,
         {
           label: "openai-completions transport (pinned)",
           url: "https://github.com/earendil-works/pi/blob/dadd95045c6902b9c05c4f19a0e35bd7c788c553/packages/ai/src/api/openai-completions.ts",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
+  },
+  {
+    slug: "langchain",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "langchain" },
+    },
+    i18nPrefix: "DOCS.LANGCHAIN",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.LANGCHAIN.TITLE",
+    subtitleKey: "DOCS.LANGCHAIN.SUBTITLE",
+    badgeKey: "DOCS.LANGCHAIN.BADGE",
+    iconKey: "langchain",
+    color: {
+      ...guideColor("emerald"),
+      accent: "text-emerald-800 dark:text-emerald-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.LANGCHAIN.STEP_1_TITLE",
+        bodyKey: "DOCS.LANGCHAIN.STEP_1_DESC",
+        code: {
+          lang: "bash",
+          value: "python -m pip install langchain-openai==1.8.11",
+        },
+      },
+      {
+        titleKey: "DOCS.LANGCHAIN.STEP_2_TITLE",
+        bodyKey: "DOCS.LANGCHAIN.STEP_2_DESC",
+        code: {
+          lang: "text",
+          value: `${env.apiUrl}/v1`,
+        },
+      },
+      {
+        titleKey: "DOCS.LANGCHAIN.STEP_3_TITLE",
+        bodyKey: "DOCS.LANGCHAIN.STEP_3_DESC",
+        code: {
+          lang: "python",
+          value: LANGCHAIN_SAMPLE,
+        },
+      },
+      {
+        titleKey: "DOCS.LANGCHAIN.STEP_4_TITLE",
+        bodyKey: "DOCS.LANGCHAIN.STEP_4_DESC",
+        code: {
+          lang: "bash",
+          value: "python wanmo_langchain_once.py --send",
+        },
+      },
+    ],
+    gotchaKeys: ["DOCS.LANGCHAIN.TS_1_DESC", "DOCS.LANGCHAIN.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "langchain-openai 1.8.11 (Python >=3.11,<4; tag langchain-openai==1.8.11, SHA b445d57f8171af0d5206035bc8ed8033009c39ae)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "ChatOpenAI integration docs",
+          url: "https://docs.langchain.com/oss/python/integrations/chat/openai",
+        },
+        {
+          label: "PyPI langchain-openai 1.8.11",
+          url: "https://pypi.org/project/langchain-openai/1.8.11/",
+        },
+        {
+          label: "ChatOpenAI source (pinned)",
+          url: "https://github.com/langchain-ai/langchain/blob/b445d57f8171af0d5206035bc8ed8033009c39ae/libs/partners/openai/langchain_openai/chat_models/base.py",
+        },
+        {
+          label: "langchain-openai pyproject.toml (pinned)",
+          url: "https://github.com/langchain-ai/langchain/blob/b445d57f8171af0d5206035bc8ed8033009c39ae/libs/partners/openai/pyproject.toml",
+        },
+        {
+          label: "LangSmith gateway helper (pinned)",
+          url: "https://github.com/langchain-ai/langchain/blob/b445d57f8171af0d5206035bc8ed8033009c39ae/libs/core/langchain_core/utils/_gateway.py",
         },
         {
           label: "Public anonymous Wanmo pricing catalog",
