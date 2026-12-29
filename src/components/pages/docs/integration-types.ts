@@ -67,6 +67,8 @@ export type IntegrationIconKey =
   | "goose"
   | "pi"
   | "pi-roam"
+  | "oh-my-pi"
+  | "letta"
   | "kilo-code"
   | "cline"
   | "roo-code"

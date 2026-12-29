@@ -763,6 +763,8 @@ describe("illustrated English walkthroughs", () => {
     "big-agi",
     "aiderdesk",
     "pi-roam",
+    "letta",
+    "oh-my-pi",
     "anythingllm",
     "chatbox",
     "page-assist",
@@ -901,5 +903,58 @@ describe("illustrated English walkthroughs", () => {
     expect(allText).toContain("16384");
     expect(allText).toContain("Keep cache warm");
     expect(allText).toContain("not run here");
+  });
+  test("Letta Code uses explicit --backend local, /v1 base, honest privacy and catalog scope", () => {
+    const source = guide("letta");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.badgeKey).toBe("DOCS.LETTA.BADGE");
+    expect(source.verification?.version).toContain("0.34.117");
+    expect(source.verification?.version).toContain(
+      "46f561cd6711cdc8222be509e1bc80c8ecb77c9c",
+    );
+    expect(content.steps[0].code?.value).toBe("letta --backend local");
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("openai-completions");
+    expect(allText).toContain("Local");
+    expect(allText).toContain("OpenAI-compatible API");
+    expect(allText).toContain("not private inference");
+    expect(allText).toContain("unencrypted");
+    expect(allText).toContain("Reply OK");
+    expect(allText).toContain("Usage Logs");
+  });
+  test("oh-my-pi separates standalone /v1 URL from YAML, uses bare env var, and links Pi guides", () => {
+    const source = guide("oh-my-pi");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.relatedGuides).toEqual(["pi", "pi-roam"]);
+    expect(source.verification?.version).toContain("19.8.11");
+    expect(source.verification?.version).toContain(
+      "6259f6795b7c0f28665ff973957047270044e850",
+    );
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    expect(content.steps[2].code?.lang).toBe("yaml");
+    expect(content.steps[2].code?.value).toContain("api: openai-completions");
+    expect(content.steps[2].code?.value).toContain("apiKey: WANMO_API_KEY");
+    expect(content.steps[2].code?.value).not.toContain("$WANMO_API_KEY");
+    expect(content.steps[2].code?.value).toContain("reasoning: false");
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain(
+      "use the bare variable name without a prefix or braces",
+    );
+    expect(allText).not.toContain("{WANMO_API_KEY}");
+    expect(allText).toContain("omp models find wanmo");
+    expect(allText).toContain("modelRoles");
+    expect(allText).toContain("Reply OK");
+    expect(allText).toContain("Usage Logs");
   });
 });

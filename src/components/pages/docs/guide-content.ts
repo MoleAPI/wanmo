@@ -2363,6 +2363,81 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
         issues,
         verification: guide.verification,
       };
+    case "letta":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-5.6-terra",
+        intro:
+          "Use Letta Code (not the older Python Letta server or Letta's own API) with explicit `--backend local` per run. Local state is not private inference: requests to Wanmo leave your device, and default telemetry or update checks may use the network.",
+        install: {
+          label: "Letta Code release v0.34.117 (Node ^22.23.4 || ^24.22.1 || ^26.15.1)",
+          url: "https://github.com/letta-ai/letta-code/releases/tag/v0.34.117",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "letta-1",
+              960,
+              360,
+              "Illustration of Letta Code local mode setup showing letta --backend local, base URL stopping at /v1, a masked API key via /connect prompt, and a note that local disk state is not private inference.",
+            ),
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "letta-2",
+              960,
+              360,
+              "Illustration of Letta Code OpenAI-compatible model selection showing wire API openai-completions, catalog-listed paid example gpt-5.6-terra, /model selector, and a note that catalog listing is not live tool proof.",
+            ),
+          },
+          steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "oh-my-pi":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Configure oh-my-pi (`omp`) — separate from Pi CLI and Pi Roam — with a custom provider in `~/.omp/agent/models.yml`. Follow the official installer runtime (no `engines.node` declaration in npm).",
+        install: {
+          label: "oh-my-pi release v19.8.11 (Bun >=1.4.4)",
+          url: "https://github.com/can1357/oh-my-pi/releases/tag/v19.8.11",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+          },
+          {
+            ...steps[2],
+            ...photo(
+              "oh-my-pi-1",
+              960,
+              360,
+              "Illustration of oh-my-pi models.yml custom provider showing baseUrl stopping at /v1, literal api openai-completions, bare env var name WANMO_API_KEY in apiKey, auth apiKey, authHeader true, and a warning that an unset env var falls back to the literal string.",
+            ),
+          },
+          {
+            ...steps[3],
+            ...photo(
+              "oh-my-pi-2",
+              960,
+              360,
+              "Illustration of oh-my-pi model entry and selection showing paid plain-text example gpt-4o-mini with reasoning false and input [text] (no tool promise), metadata read command omp models find wanmo, and a note that modelRoles live in config.yml.",
+            ),
+          },
+          steps[4],
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "hermes":
       return {
         illustrated: true,
