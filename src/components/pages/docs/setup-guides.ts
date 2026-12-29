@@ -5083,6 +5083,73 @@ model = "YOUR_MODEL_ID"`,
       ],
     },
   },
+  {
+    slug: "spyder-ai-chat",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "spyder-ai-chat" },
+    },
+    i18nPrefix: "DOCS.SPYDER_AI_CHAT",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.SPYDER_AI_CHAT.TITLE",
+    subtitleKey: "DOCS.SPYDER_AI_CHAT.SUBTITLE",
+    badgeKey: "DOCS.SPYDER_AI_CHAT.BADGE",
+    iconKey: "spyder-ai-chat",
+    color: {
+      ...guideColor("teal"),
+      accent: "text-teal-800 dark:text-teal-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.SPYDER_AI_CHAT.STEP_1_TITLE",
+        bodyKey: "DOCS.SPYDER_AI_CHAT.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.SPYDER_AI_CHAT.STEP_2_TITLE",
+        bodyKey: "DOCS.SPYDER_AI_CHAT.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.SPYDER_AI_CHAT.STEP_3_TITLE",
+        bodyKey: "DOCS.SPYDER_AI_CHAT.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.SPYDER_AI_CHAT.STEP_4_TITLE",
+        bodyKey: "DOCS.SPYDER_AI_CHAT.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.SPYDER_AI_CHAT.TS_1_DESC",
+      "DOCS.SPYDER_AI_CHAT.TS_2_DESC",
+    ],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version:
+        "spyder-ai-chat 1.1.5 (wheel SHA-256 23656df876d52626c35a3fb9025b393ba0bea439e5dbae86a033556719938085)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "PyPI spyder-ai-chat 1.1.5",
+          url: "https://pypi.org/project/spyder-ai-chat/1.1.5/",
+        },
+        {
+          label: "PyPI wheel artifact (spyder_ai_chat-1.1.5-py3-none-any.whl)",
+          url: "https://files.pythonhosted.org/packages/42/87/3b1459f704b693c8299b8b0e3679e6600c7596fc46afc361f150e66eeb13/spyder_ai_chat-1.1.5-py3-none-any.whl",
+        },
+        {
+          label: "Spyder AI Chat Plugin homepage (SourceForge)",
+          url: "https://sourceforge.net/projects/spyder-ai-chat-plugin/",
+        },
+      ],
+    },
+  },
 ];
 
 export const CATEGORY_ORDER: SetupCategory[] = [
