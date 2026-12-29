@@ -69,6 +69,7 @@ const TEXT_MARKS: Partial<Record<IntegrationIconKey, string>> = {
   tavo: "T",
   freebuff: "FB",
   chatwise: "CW",
+  mangatranslator: "MT",
   "claude-mem": "CM",
   junie: "J",
   dyad: "D",

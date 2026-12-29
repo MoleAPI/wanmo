@@ -765,6 +765,92 @@ API Key: YOUR_API_KEY`,
     gotchaKeys: ["DOCS.CHATBOX.TS_1_DESC", "DOCS.CHATBOX.TS_2_DESC"],
   },
   {
+    slug: "mangatranslator",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "mangatranslator" },
+    },
+    i18nPrefix: "DOCS.MANGATRANSLATOR",
+    kind: "general",
+    category: "general",
+    titleKey: "DOCS.MANGATRANSLATOR.TITLE",
+    subtitleKey: "DOCS.MANGATRANSLATOR.SUBTITLE",
+    badgeKey: "DOCS.MANGATRANSLATOR.BADGE",
+    iconKey: "mangatranslator",
+    color: guideColor("teal"),
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.MANGATRANSLATOR.STEP_1_TITLE",
+        bodyKey: "DOCS.MANGATRANSLATOR.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.MANGATRANSLATOR.STEP_2_TITLE",
+        bodyKey: "DOCS.MANGATRANSLATOR.STEP_2_DESC",
+      },
+      {
+        titleKey: "DOCS.MANGATRANSLATOR.STEP_3_TITLE",
+        bodyKey: "DOCS.MANGATRANSLATOR.STEP_3_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.MANGATRANSLATOR.STEP_4_TITLE",
+        bodyKey: "DOCS.MANGATRANSLATOR.STEP_4_DESC",
+      },
+      {
+        titleKey: "DOCS.MANGATRANSLATOR.STEP_5_TITLE",
+        bodyKey: "DOCS.MANGATRANSLATOR.STEP_5_DESC",
+      },
+      {
+        titleKey: "DOCS.MANGATRANSLATOR.STEP_6_TITLE",
+        bodyKey: "DOCS.MANGATRANSLATOR.STEP_6_DESC",
+      },
+    ],
+    gotchaKeys: [
+      "DOCS.MANGATRANSLATOR.TS_1_DESC",
+      "DOCS.MANGATRANSLATOR.TS_2_DESC",
+      "DOCS.MANGATRANSLATOR.TS_3_DESC",
+    ],
+    verification: {
+      version: "v1.31.1 (8edb5e29b69720ff370e4e0481fb39430d2ea56c)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "MangaTranslator v1.31.1 release",
+          url: "https://github.com/meangrinch/MangaTranslator/releases/tag/v1.31.1",
+        },
+        {
+          label: "Gradio Web UI layout (pinned)",
+          url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/ui/layout.py",
+        },
+        {
+          label: "Translation pipeline (pinned)",
+          url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/core/services/translation.py",
+        },
+        {
+          label: "OpenAI-Compatible endpoint helper (pinned)",
+          url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/utils/endpoints/openai_compatible.py",
+        },
+        {
+          label: "Model list fetcher (pinned)",
+          url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/ui/utils.py",
+        },
+        {
+          label: "Config and env fallback (pinned)",
+          url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/core/config.py",
+        },
+        {
+          label: "Settings save and reset (pinned)",
+          url: "https://github.com/meangrinch/MangaTranslator/blob/8edb5e29b69720ff370e4e0481fb39430d2ea56c/ui/settings_manager.py",
+        },
+      ],
+    },
+  },
+  {
     slug: "big-agi",
     href: {
       pathname: "/docs/integrations/[slug]",
