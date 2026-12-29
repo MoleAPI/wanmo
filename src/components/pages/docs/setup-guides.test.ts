@@ -703,12 +703,80 @@ test("directory matches spaced, hyphenated and compact client names", () => {
   expect(matchesGuide("Open WebUI", "open-webui", "zed")).toBe(false);
 });
 
+test("AI-Hints uses canonical full endpoint with no doubled apiPath and manual-only safeguards", () => {
+  const en = load("en");
+  const text = (k: string) => String(lookup(en, k));
+  const source = guide("anki-ai-hints");
+  const content = guideContent(source, "en", text);
+  const endpoint = `${env.apiUrl}/v1/chat/completions`;
+  expect(source.baseUrl).toBe(endpoint);
+  expect(source.apiPath).toBeUndefined();
+  expect(guideAddressLines(source)).toEqual([
+    { label: "Endpoint URL", value: endpoint },
+  ]);
+  expect(content.steps[1].code?.value).toBe(endpoint);
+  expect(content.steps[2].code?.value).toBe(`${env.apiUrl}/v1/models`);
+  expect(content.exampleModel).toBe("gpt-4o-mini");
+  const allText = [
+    content.intro ?? "",
+    ...content.steps.map((s) => `${s.title} ${s.body}`),
+    ...content.issues,
+  ].join("\n");
+  expect(allText).toContain("26835a91d253e54a3708d962d0edb2c55ccd63a8");
+  expect(allText).toContain(
+    "5ed5bf46147303a987e114deaccb39f2838a971e4d5a8a7b3ea76e71d50e8a83",
+  );
+  expect(allText).toContain("2119980872");
+  expect(allText).toContain("Auto-Update Model Lists");
+  expect(allText).toContain("What is 7 + 5?");
+  expect(allText).toContain("Alt+1");
+  expect(allText).toContain("Stop All");
+  expect(allText).toContain("Show Raw JSON Editor");
+  expect(allText).toContain("displays the key as you type");
+  expect(content.steps[1].alt).toContain("[key omitted in illustration]");
+  expect(content.steps[1].alt).toContain("not app-masked");
+  expect(allText).toContain("existing local endpoint or provider is active");
+  expect(allText).toContain("only enabled provider after saving before pressing `Alt+1`");
+  expect(allText).toContain("Mobile Support");
+  expect(allText).toContain("not API keys");
+  expect(allText).toContain("does not isolate add-on settings");
+  expect(allText).toContain("not tested paid");
+  expect(allText).not.toContain("**");
+  expect(allText).not.toContain("/v1/chat/completions/v1/chat/completions");
+  for (const leaked of [
+    "ai_client.py",
+    "config_io.py",
+    "card_parser.py",
+    "meta.json",
+    ".bak",
+    "pregen_cache.json",
+    "ai_hints.log",
+    "1322-1366",
+    "GLOBAL_STOP",
+    "linger_on_timeout",
+    "writeConfig",
+  ]) {
+    expect(allText).not.toContain(leaked);
+  }
+  const sourceUrls = (source.verification?.sources ?? []).map((s) => s.url);
+  expect(sourceUrls).toContain(
+    "https://github.com/athulkrishna2015/AI-Hints/releases/tag/v10.2.4",
+  );
+  expect(sourceUrls).toContain(
+    "https://github.com/athulkrishna2015/AI-Hints/tree/26835a91d253e54a3708d962d0edb2c55ccd63a8",
+  );
+  expect(sourceUrls).toContain("https://ankiweb.net/shared/info/2119980872");
+  expect(sourceUrls).toContain("https://api.wanmo.ai/v1/models");
+  expect(sourceUrls.join(" ")).not.toContain("github.com/2119980872");
+});
+
 describe("illustrated English walkthroughs", () => {
   const en = load("en");
   const text = (k: string) => String(lookup(en, k));
   for (const slug of [
     "claude-code",
     "codex",
+    "anki-ai-hints",
     "open-webui",
     "cc-switch",
     "openclaw",
