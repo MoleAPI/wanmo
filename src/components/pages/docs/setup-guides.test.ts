@@ -761,6 +761,8 @@ describe("illustrated English walkthroughs", () => {
     "agnai",
     "amp",
     "big-agi",
+    "lobechat",
+    "risuai",
     "aiderdesk",
     "pi-roam",
     "anythingllm",
@@ -800,6 +802,74 @@ describe("illustrated English walkthroughs", () => {
       },
     );
   }
+  test("lobechat and risuai English overrides match pinned releases and safety boundaries", () => {
+    const lobeSource = guide("lobechat");
+    const lobe = guideContent(lobeSource, "en", text);
+    const lobeBody = JSON.stringify({
+      intro: lobe.intro,
+      steps: lobe.steps,
+      issues: lobe.issues,
+    });
+    expect(lobe.verification?.version).toBe("v2.3.11 @ 68e251a2");
+    expect(lobe.verification?.reviewed).toBe("2026-12-23");
+    expect(lobe.exampleModel).toBe("gpt-4o-mini");
+    expect(lobe.steps[1].code?.value).toBe(lobeSource.baseUrl);
+    expect(lobe.steps[1].code?.value).toMatch(/\/v1$/);
+    expect(lobeBody).toContain("Add custom provider");
+    expect(lobeBody).toContain("Create custom AI provider");
+    expect(lobeBody).toContain("showOpenAIProxyUrl");
+    expect(lobeBody).toContain("OPENAI_PROXY_URL");
+    expect(lobeBody).toContain("may incur a charge");
+    expect(lobeBody).toContain("Reply OK");
+    expect(lobeBody).toContain("time, model ID, usage, and charge");
+    expect(lobeBody).toMatch(/no tools|tools disabled/i);
+    expect(lobeBody).toMatch(/no web search|web search/i);
+    expect(lobeBody).toMatch(/no attachments/i);
+    expect(lobeBody).not.toContain("**");
+    expect(lobeBody).not.toMatch(/spend-capped/i);
+    expect(lobeBody).not.toMatch(/src\/|packages\/|Checker\.tsx/);
+    expect(lobeBody).not.toMatch(/endpoint, and charge/i);
+    expect(lobeBody).not.toMatch(/CORS workaround enabled|bypass CORS/i);
+    expect(
+      lobe.verification?.sources.some((s) =>
+        s.url.includes("github.com/lobehub/lobe-chat"),
+      ),
+    ).toBe(false);
+    expect(
+      lobe.verification?.sources.some((s) =>
+        s.url.includes("github.com/lobehub/lobehub/blob/68e251a2"),
+      ),
+    ).toBe(true);
+    expect(guideContent(lobeSource, "zh-CN", text).illustrated).toBeUndefined();
+
+    const risuSource = guide("risuai");
+    const risu = guideContent(risuSource, "en", text);
+    const risuBody = JSON.stringify({
+      intro: risu.intro,
+      steps: risu.steps,
+      issues: risu.issues,
+    });
+    expect(risu.verification?.version).toBe("v2026.10.295 @ 4d87a70f");
+    expect(risu.verification?.reviewed).toBe("2026-12-23");
+    expect(risu.exampleModel).toBe("gpt-4o-mini");
+    expect(risu.steps[1].code?.value).toBe(`${risuSource.baseUrl}/chat/completions`);
+    expect(risuBody).toContain("OpenAICompatible");
+    expect(risuBody).toContain("/v1/chat/completions");
+    expect(risuBody).toContain("Bearer");
+    expect(risuBody).toContain("Key/Password");
+    expect(risuBody).toContain("Request Model");
+    expect(risuBody).toContain("Autofill Request URL");
+    expect(risuBody).toContain("Reply OK");
+    expect(risuBody).toContain("time, model ID, usage, and charge");
+    expect(risuBody).not.toContain("**");
+    expect(risuBody).not.toMatch(/spend-capped/i);
+    expect(risuBody).not.toContain("xcustom:::");
+    expect(risuBody).not.toMatch(/src\/|requests\.ts/);
+    expect(risuBody).not.toMatch(/endpoint, and charge/i);
+    expect(risuBody).not.toMatch(/forcePlainFetch|localNetworkMode|jailbreak|roleplay/i);
+    expect(guideContent(risuSource, "zh-CN", text).illustrated).toBeUndefined();
+  });
+
   test("OpenWork and T3 use distinct provider schemas without selecting a paid model", () => {
     const config = (slug: string) => {
       const source = guide(slug);

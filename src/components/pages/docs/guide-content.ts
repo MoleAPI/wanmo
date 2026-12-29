@@ -2908,6 +2908,148 @@ Anthropic-type route (anthropic-messages):        ${env.apiUrl}`,
           ],
         },
       };
+    case "lobechat":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect LobeHub (formerly LobeChat, v2.3.11) to Wanmo for simple Chat Completions chat using a dedicated custom provider (`Add custom provider`) with `Request format` set to `OpenAI` and a `/v1` `Proxy URL`. Using a separate custom provider avoids overriding the built-in `OpenAI` provider on shared instances.",
+        install: {
+          label: "LobeHub OpenAI provider docs",
+          url: "https://lobehub.com/docs/usage/providers/openai",
+        },
+        steps: [
+          {
+            title: "Open AI Providers and add a custom provider",
+            body: "Open `Settings` → `AI Providers` and click `Add custom provider` to open the `Create custom AI provider` dialog. A dedicated custom provider leaves the built-in `OpenAI` provider untouched on shared instances. On the built-in OpenAI page, the `API proxy URL` field visibility is controlled by deployment settings (`showOpenAIProxyUrl`), so hosted LobeHub deployments do not universally expose it.",
+          },
+          {
+            title: "Fill the Create custom AI provider form",
+            body: "Set `Provider ID` to `wanmo` (lowercase letters, digits, hyphens, and underscores only; cannot be changed later), `Provider name` to `Wanmo`, `Request format` to `OpenAI`, and `Proxy URL` to the standalone `/v1` URL below. Paste a dedicated Wanmo key into `API key`, then click `Create`. LobeHub's UI states that your key and proxy URL will be encrypted using the AES-GCM encryption algorithm; follow your deployment's security model before entering a key.",
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "lobechat-1",
+              960,
+              360,
+              "Illustration of LobeHub Create custom AI provider dialog showing Provider ID wanmo, Request format OpenAI (sdkType: openai), Proxy URL ending in /v1, and a masked API key.",
+            ),
+          },
+          {
+            title: "Add a simple chat model and check pricing",
+            body: "Open your new `wanmo` provider page, enable it, and add a model ID manually. `gpt-4o-mini` is a paid example listed in Wanmo's public catalog—not an automatic default. Keep `Use Responses API specification` off, leave web search and tools disabled, and do not assume generic Responses API or agent support. Clicking `Check` sends a `\"hello\"` chat request to the selected model and may incur a charge, so confirm pricing first.",
+            ...photo(
+              "lobechat-2",
+              960,
+              360,
+              "Illustration of LobeHub Connectivity Check and safe test settings showing paid example model gpt-4o-mini, Responses API and Search turned off, and a note that Check sends hello and may incur a charge.",
+            ),
+          },
+          {
+            title: "Send one optional test chat and check Usage Logs",
+            body: "In a new chat with no tools, no web search, and no attachments, select your `wanmo` model (such as `gpt-4o-mini`) and optionally send `Reply OK` (this may incur a charge). Check the matching time, model ID, usage, and charge in Wanmo Usage Logs.",
+          },
+        ],
+        issues: [
+          "In v2.3.11, LobeHub automatically switches OpenAI requests to the Responses API for matching Responses-era models (such as `gpt-5-mini`, `gpt-5.2+`, `gpt-6+`, `o1-pro`, and `o3-pro`) or when web search is enabled (unless the message contains audio input). Do not assume every OpenAI model stays on Chat Completions.",
+          "For a dedicated self-hosted deployment where the built-in OpenAI proxy URL field is hidden, official LobeHub docs document setting `OPENAI_PROXY_URL` to a `/v1` base URL alongside `OPENAI_API_KEY`. That overrides the built-in OpenAI provider deployment-wide—do not set it on a shared instance without warning. Check your deployment build before relying on it, and do not treat `Use client request mode` as a CORS workaround.",
+          "To switch back, select another model or provider in chat, disable or delete the `wanmo` custom provider under `Settings` → `AI Providers`, and revoke its dedicated Wanmo key if unused.",
+        ],
+        verification: {
+          version: "v2.3.11 @ 68e251a2",
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "LobeHub OpenAI provider docs",
+              url: "https://lobehub.com/docs/usage/providers/openai",
+            },
+            {
+              label: "LobeHub model provider env vars docs (OPENAI_PROXY_URL)",
+              url: "https://lobehub.com/docs/self-hosting/environment-variables/model-provider#openai-proxy-url",
+            },
+            {
+              label: "LobeHub OpenAI runtime (68e251a2)",
+              url: "https://github.com/lobehub/lobehub/blob/68e251a273367b66c8de6479949b3c544a7a7c5e/packages/model-runtime/src/providers/openai/index.ts",
+            },
+            {
+              label: "LobeHub OpenAI settings gating (68e251a2)",
+              url: "https://github.com/lobehub/lobehub/blob/68e251a273367b66c8de6479949b3c544a7a7c5e/src/features/Settings/provider/detail/openai/index.tsx",
+            },
+            {
+              label: "LobeHub Create custom AI provider dialog (68e251a2)",
+              url: "https://github.com/lobehub/lobehub/blob/68e251a273367b66c8de6479949b3c544a7a7c5e/src/features/Settings/provider/features/CreateNewProvider/Content.tsx",
+            },
+            {
+              label: "LobeHub connectivity checker (68e251a2)",
+              url: "https://github.com/lobehub/lobehub/blob/68e251a273367b66c8de6479949b3c544a7a7c5e/src/features/Settings/provider/features/ProviderConfig/Checker.tsx",
+            },
+          ],
+        },
+      };
+    case "risuai":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Connect RisuAI (v2026.10.295) to Wanmo for simple Chat Completions chat using a manual `Custom Models` entry with `Format` set to `OpenAICompatible`, the full `/v1/chat/completions` `URL`, and a dedicated Bearer key.",
+        install: {
+          label: "RisuAI CustomModelsSettings.svelte (4d87a70f)",
+          url: "https://github.com/kwaroran/RisuAI/blob/4d87a70ffb325db84dd35cb1b76b31d7074da156/src/lib/Setting/Pages/Advanced/CustomModelsSettings.svelte",
+        },
+        steps: [
+          {
+            title: "Open Advanced Settings → Custom Models",
+            body: "Open `Settings` → `Advanced Settings`, expand the `Custom Models` section, and click `+` to add a new custom model entry. Keep your existing models unchanged.",
+          },
+          {
+            title: "Set Format to OpenAICompatible and paste the full URL",
+            body: "Expand the new entry and fill in a display `Name` (for example `Wanmo`), paste the standalone full endpoint URL below into `URL`, set `Format` to `OpenAICompatible` (not `OpenAIResponseAPI`), and paste a dedicated Wanmo key into `Key/Password` (sent as `Authorization: Bearer <key>`). Leave `Tokenizer` at `Unknown` or choose a matching tokenizer, and leave optional `Flags` at defaults for a plain text test.",
+            code: { lang: "text", value: `${env.apiUrl}/v1/chat/completions` },
+            ...photo(
+              "risuai-1",
+              960,
+              360,
+              "Illustration of RisuAI Advanced Settings Custom Models form showing Format OpenAICompatible, full URL ending in /v1/chat/completions, and masked Key/Password sent as a Bearer token.",
+            ),
+          },
+          {
+            title: "Enter Request Model manually and check pricing",
+            body: "Custom Models has no model dropdown or model-list fetch. Copy the exact model ID into `Request Model`. `gpt-4o-mini` is a paid example listed in Wanmo's public catalog—not an automatic default. Check model pricing before sending a request.",
+            ...photo(
+              "risuai-2",
+              960,
+              360,
+              "Illustration of RisuAI Custom Models scope showing Request Model gpt-4o-mini as a paid example, Reverse Proxy marked as a legacy option, and Autofill Request URL applying to legacy Reverse Proxy only.",
+            ),
+          },
+          {
+            title: "Send one optional test message and check Usage Logs",
+            body: "Select your new `Custom Models` entry in the model picker, start a blank test chat with no tools or attachments, and optionally send `Reply OK` (this may incur a charge). Check the matching time, model ID, usage, and charge in Wanmo Usage Logs.",
+          },
+        ],
+        issues: [
+          "RisuAI uses the `Custom Models` `URL` field directly without appending `/chat/completions`, so always paste the full `/v1/chat/completions` URL. `Autofill Request URL` applies only to the legacy Reverse Proxy option, not `Custom Models`.",
+          "RisuAI is local-first and stores configuration (including custom model keys) in local storage or app data. Use a dedicated Wanmo key, never reuse credentials, and never post or export config files containing keys.",
+          "To switch back, pick another model in the chat model selector or delete the Wanmo entry with the trash button under `Settings` → `Advanced Settings` → `Custom Models` (and revoke the dedicated Wanmo key if unused).",
+        ],
+        verification: {
+          version: "v2026.10.295 @ 4d87a70f",
+          reviewed: "2026-12-23",
+          sources: [
+            {
+              label: "RisuAI CustomModelsSettings.svelte (4d87a70f)",
+              url: "https://github.com/kwaroran/RisuAI/blob/4d87a70ffb325db84dd35cb1b76b31d7074da156/src/lib/Setting/Pages/Advanced/CustomModelsSettings.svelte",
+            },
+            {
+              label: "RisuAI OpenAI requests.ts (4d87a70f)",
+              url: "https://github.com/kwaroran/RisuAI/blob/4d87a70ffb325db84dd35cb1b76b31d7074da156/src/ts/process/request/openAI/requests.ts",
+            },
+            {
+              label: "RisuAI request.ts customURL dispatch (4d87a70f)",
+              url: "https://github.com/kwaroran/RisuAI/blob/4d87a70ffb325db84dd35cb1b76b31d7074da156/src/ts/process/request/request.ts",
+            },
+          ],
+        },
+      };
     default:
       return standard;
   }
