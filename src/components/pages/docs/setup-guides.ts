@@ -3203,6 +3203,150 @@ model: openai/YOUR_MODEL_ID`,
     gotchaKeys: ["DOCS.AIDER.GOTCHA_1", "DOCS.AIDER.GOTCHA_2"],
   },
   {
+    slug: "kimi-code",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "kimi-code" },
+    },
+    i18nPrefix: "DOCS.KIMI_CODE",
+    kind: "cli",
+    category: "cli",
+    titleKey: "DOCS.KIMI_CODE.TITLE",
+    subtitleKey: "DOCS.KIMI_CODE.SUBTITLE",
+    badgeKey: "DOCS.KIMI_CODE.BADGE",
+    iconKey: "kimi-code",
+    color: {
+      ...guideColor("slate"),
+      accent: "text-slate-800 dark:text-slate-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+      streaming: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.KIMI_CODE.STEP_1_TITLE",
+        bodyKey: "DOCS.KIMI_CODE.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.KIMI_CODE.STEP_2_TITLE",
+        bodyKey: "DOCS.KIMI_CODE.STEP_2_DESC",
+        code: {
+          lang: "toml",
+          value: `default_model = "gpt-4o-mini"
+telemetry = false
+
+[providers.wanmo]
+type = "openai"
+base_url = "${env.apiUrl}/v1"
+api_key_env = "WANMO_API_KEY"
+
+[models."gpt-4o-mini"]
+provider = "wanmo"
+model = "gpt-4o-mini"
+max_context_size = 16384`,
+        },
+      },
+      {
+        titleKey: "DOCS.KIMI_CODE.STEP_3_TITLE",
+        bodyKey: "DOCS.KIMI_CODE.STEP_3_DESC",
+        code: {
+          lang: "markdown",
+          value: `---
+name: no-tools
+description: Minimal plain-reply profile with no registered tools or subagents
+tools: []
+subagents: []
+---
+
+Reply only with OK.`,
+        },
+      },
+      {
+        titleKey: "DOCS.KIMI_CODE.STEP_4_TITLE",
+        bodyKey: "DOCS.KIMI_CODE.STEP_4_DESC",
+        osCode: {
+          windows: {
+            lang: "powershell",
+            value: `$env:KIMI_CODE_HOME = "<TEMP_KIMI_HOME>"
+Set-Location "<BLANK_SCRATCH_DIR>"
+kimi --agent-file ".\\no-tools.md" -m "gpt-4o-mini"`,
+          },
+          macos: {
+            lang: "bash",
+            value: `export KIMI_CODE_HOME="<TEMP_KIMI_HOME>"
+cd "<BLANK_SCRATCH_DIR>"
+kimi --agent-file "./no-tools.md" -m "gpt-4o-mini"`,
+          },
+          linux: {
+            lang: "bash",
+            value: `export KIMI_CODE_HOME="<TEMP_KIMI_HOME>"
+cd "<BLANK_SCRATCH_DIR>"
+kimi --agent-file "./no-tools.md" -m "gpt-4o-mini"`,
+          },
+        },
+      },
+    ],
+    gotchaKeys: ["DOCS.KIMI_CODE.TS_1_DESC", "DOCS.KIMI_CODE.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "2.10.2 (commit 817e5b32b960ccadee1bf0bbd5aea499bd9f4fed)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "@moonshot-ai/kimi-code 2.10.2 (npm)",
+          url: "https://www.npmjs.com/package/@moonshot-ai/kimi-code/v/2.10.2",
+        },
+        {
+          label: "Configuration files docs (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/docs/en/configuration/config-files.md",
+        },
+        {
+          label: "Providers docs (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/docs/en/configuration/providers.md",
+        },
+        {
+          label: "Data locations docs (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/docs/en/configuration/data-locations.md",
+        },
+        {
+          label: "Environment variables docs (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/docs/en/configuration/env-vars.md",
+        },
+        {
+          label: "Custom agents docs (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/docs/en/customization/agents.md",
+        },
+        {
+          label: "kimi CLI reference (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/docs/en/reference/kimi-command.md",
+        },
+        {
+          label: "agentFile.ts parser (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/packages/agent-core-v2/src/project/projectAgentProfileLoader/internal/agentFile.ts",
+        },
+        {
+          label: "toolPolicy/evaluate.ts (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/packages/agent-core-v2/src/agent/toolPolicy/evaluate.ts",
+        },
+        {
+          label: "profile-shared.ts subagent allowlist (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/packages/agent-core-v2/src/app/agentProfileCatalog/profile-shared.ts",
+        },
+        {
+          label: "OpenAI Chat Completions protocol (pinned)",
+          url: "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/packages/core/src/llm/builtin/protocol/openai/index.ts",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
+        },
+      ],
+    },
+  },
+  {
     slug: "cursor",
     agentConfig: {
       lang: "text",
@@ -4033,6 +4177,84 @@ model = "YOUR_MODEL_ID"`,
         {
           label: "OpenHands documentation",
           url: "https://docs.openhands.dev/openhands/usage/llms/local-llms",
+        },
+      ],
+    },
+  },
+  {
+    slug: "abp-studio",
+    href: {
+      pathname: "/docs/integrations/[slug]",
+      params: { slug: "abp-studio" },
+    },
+    i18nPrefix: "DOCS.ABP_STUDIO",
+    kind: "general",
+    category: "coding",
+    titleKey: "DOCS.ABP_STUDIO.TITLE",
+    subtitleKey: "DOCS.ABP_STUDIO.SUBTITLE",
+    badgeKey: "DOCS.ABP_STUDIO.BADGE",
+    iconKey: "abp-studio",
+    color: {
+      ...guideColor("teal"),
+      accent: "text-teal-800 dark:text-teal-300",
+    },
+    baseUrl: `${env.apiUrl}/v1`,
+    compatibility: {
+      chatCompletions: true,
+    },
+    recommendedModels: [],
+    steps: [
+      {
+        titleKey: "DOCS.ABP_STUDIO.STEP_1_TITLE",
+        bodyKey: "DOCS.ABP_STUDIO.STEP_1_DESC",
+      },
+      {
+        titleKey: "DOCS.ABP_STUDIO.STEP_2_TITLE",
+        bodyKey: "DOCS.ABP_STUDIO.STEP_2_DESC",
+        code: { lang: "text", value: `${env.apiUrl}/v1` },
+      },
+      {
+        titleKey: "DOCS.ABP_STUDIO.STEP_3_TITLE",
+        bodyKey: "DOCS.ABP_STUDIO.STEP_3_DESC",
+      },
+      {
+        titleKey: "DOCS.ABP_STUDIO.STEP_4_TITLE",
+        bodyKey: "DOCS.ABP_STUDIO.STEP_4_DESC",
+      },
+    ],
+    gotchaKeys: ["DOCS.ABP_STUDIO.TS_1_DESC", "DOCS.ABP_STUDIO.TS_2_DESC"],
+    troubleshooting: ENDPOINT_TROUBLESHOOTING,
+    verification: {
+      version: "4.0.0 (Enterprise license; docs only)",
+      reviewed: "2026-12-23",
+      sources: [
+        {
+          label: "ABP support #10976 (BYOK Enterprise)",
+          url: "https://abp.io/support/questions/10976/BYOK-feature-available-for-business-edition-in-the-future",
+        },
+        {
+          label: "ABP BYOK article (primary screenshots)",
+          url: "https://abp.io/community/articles/byok-use-your-own-ai-models-in-abp-studio-ai-agent-04g19x7f",
+        },
+        {
+          label: "AI Agent Configuration docs",
+          url: "https://abp.io/docs/latest/studio/ai-agent-configuration",
+        },
+        {
+          label: "AI Agent overview (Ask mode)",
+          url: "https://abp.io/docs/latest/studio/ai-agent",
+        },
+        {
+          label: "AI Agent built-in capabilities",
+          url: "https://abp.io/docs/latest/studio/ai-agent-built-in-capabilities",
+        },
+        {
+          label: "Solution Explorer (Empty template)",
+          url: "https://abp.io/docs/latest/studio/solution-explorer",
+        },
+        {
+          label: "Public anonymous Wanmo pricing catalog",
+          url: "https://api.wanmo.ai/api/pricing",
         },
       ],
     },

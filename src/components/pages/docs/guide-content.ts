@@ -685,6 +685,41 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
           ],
         },
       };
+    case "kimi-code":
+      return {
+        illustrated: true,
+        exampleModel: "gpt-4o-mini",
+        intro:
+          "Package `@moonshot-ai/kimi-code` 2.10.2 (commit `817e5b32b960ccadee1bf0bbd5aea499bd9f4fed`) via OpenAI Chat Completions (`type = \"openai\"`). Static inspection of the official tarball and pinned source only—no package execution, installs, real accounts, or live inference were run here.",
+        install: {
+          label: "@moonshot-ai/kimi-code 2.10.2",
+          url: "https://www.npmjs.com/package/@moonshot-ai/kimi-code/v/2.10.2",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            ...photo(
+              "kimi-code-1",
+              960,
+              340,
+              "Schematic illustration of Kimi Code CLI 2.10.2 config.toml under temporary KIMI_CODE_HOME with type openai, base_url https://api.wanmo.ai/v1, api_key_env WANMO_API_KEY, and telemetry set to false",
+            ),
+          },
+          steps[2],
+          {
+            ...steps[3],
+            ...photo(
+              "kimi-code-2",
+              960,
+              340,
+              "Schematic illustration of a Kimi Code CLI 2.10.2 blank scratch interactive session using --agent-file no-tools.md with empty tools and subagents lists and paid example alias gpt-4o-mini",
+            ),
+          },
+        ],
+        issues,
+        verification: guide.verification,
+      };
     case "gemini-cli":
       return {
         illustrated: true,
@@ -1675,6 +1710,41 @@ $env:ANTHROPIC_MODEL = Read-Host "Claude model ID"`,
             ),
           },
           steps[3],
+        ],
+        issues,
+        verification: guide.verification,
+      };
+    case "abp-studio":
+      return {
+        illustrated: true,
+        intro:
+          "ABP Studio 4.0.0 with an Enterprise license (BYOK Provider connections is Enterprise-only). Based on official ABP docs, support thread #10976, and vendor screenshots only; live Enterprise behavior was not tested here.",
+        install: {
+          label: "ABP BYOK article",
+          url: "https://abp.io/community/articles/byok-use-your-own-ai-models-in-abp-studio-ai-agent-04g19x7f",
+        },
+        steps: [
+          steps[0],
+          {
+            ...steps[1],
+            code: { lang: "text", value: guide.baseUrl },
+            ...photo(
+              "abp-studio-1",
+              960,
+              340,
+              "Schematic illustration of ABP Studio 4.0.0 Settings > Models > Provider connections showing OpenAI Compatible, https://api.wanmo.ai/v1 as a source-qualified Base URL, and [key omitted in illustration] for the dedicated API key",
+            ),
+          },
+          steps[2],
+          {
+            ...steps[3],
+            ...photo(
+              "abp-studio-2",
+              960,
+              340,
+              "Schematic illustration of an ABP Studio 4.0.0 Ask-mode first test using the Empty solution template, a model selected from Enabled models, and a reminder that rules or context may remain",
+            ),
+          },
         ],
         issues,
         verification: guide.verification,

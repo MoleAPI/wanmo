@@ -736,6 +736,7 @@ describe("illustrated English walkthroughs", () => {
     "openpencil",
     "hammerai",
     "openhands",
+    "abp-studio",
     "zcode",
     "portkey",
     "msty-go",
@@ -761,6 +762,7 @@ describe("illustrated English walkthroughs", () => {
     "agnai",
     "amp",
     "big-agi",
+    "kimi-code",
     "aiderdesk",
     "pi-roam",
     "anythingllm",
@@ -815,6 +817,70 @@ describe("illustrated English walkthroughs", () => {
     };
     for (const provider of [local, server])
       expect(Object.keys(provider.models)).toEqual(["YOUR_MODEL_ID"]);
+  });
+  test("ABP Studio 4.0.0 Enterprise uses /v1, Discover models, Empty solution, and Ask caveats", () => {
+    const source = guide("abp-studio");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(content.steps[1].code?.value).toBe(`${env.apiUrl}/v1`);
+    expect(content.exampleModel).toBeUndefined();
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("4.0.0");
+    expect(allText).toContain("Enterprise");
+    expect(allText).toContain("OpenAI Compatible");
+    expect(allText).toContain("Discover models");
+    expect(allText).toContain("Enabled models");
+    expect(allText).toContain("Empty");
+    expect(allText).toContain("Ask");
+    expect(allText).toContain("excludes MCP tools");
+    expect(allText).toContain("not tested here");
+    expect(allText).toContain("Do not treat `Ask` as tool-free or context-free");
+  });
+  test("Kimi Code CLI 2.10.2 uses KIMI_CODE_HOME, type=openai, api_key_env, and empty --agent-file", () => {
+    const source = guide("kimi-code");
+    const content = guideContent(source, "en", text);
+    expect(source.baseUrl).toBe(`${env.apiUrl}/v1`);
+    expect(source.chatCompletionsOnly).toBeUndefined();
+    expect(content.exampleModel).toBe("gpt-4o-mini");
+    const toml = source.steps[1].code!.value;
+    expect(source.steps[1].code?.lang).toBe("toml");
+    expect(toml).toContain('type = "openai"');
+    expect(toml).not.toContain("openai_responses");
+    expect(toml).toContain(`base_url = "${env.apiUrl}/v1"`);
+    expect(toml).toContain('api_key_env = "WANMO_API_KEY"');
+    expect(toml).toContain("max_context_size = 16384");
+    expect(toml).toContain("telemetry = false");
+    const agentMd = source.steps[2].code!.value;
+    expect(source.steps[2].code?.lang).toBe("markdown");
+    expect(agentMd).toContain("tools: []");
+    expect(agentMd).toContain("subagents: []");
+    const launch = source.steps[3].osCode!;
+    expect(launch.windows.value).toContain("KIMI_CODE_HOME");
+    expect(launch.windows.value).toContain("--agent-file");
+    expect(launch.windows.value).not.toContain("-MaskInput");
+    expect(launch.macos.value).toContain("KIMI_CODE_HOME");
+    expect(launch.linux.value).toContain("KIMI_CODE_HOME");
+    const allText = [
+      content.intro ?? "",
+      ...content.steps.map((s) => `${s.title} ${s.body}`),
+      ...content.issues,
+    ].join("\n");
+    expect(allText).toContain("2.10.2");
+    expect(allText).toContain("817e5b32b960ccadee1bf0bbd5aea499bd9f4fed");
+    expect(allText).toContain("no `--config-file` flag");
+    expect(allText).toContain("KIMI_MODEL_*");
+    expect(allText).toContain("without clearing those overrides");
+    expect(allText).toContain("data-retention guarantee");
+    expect(allText).toContain("retention was not verified");
+    expect(allText).toContain("~/.agents/");
+    expect(allText).toContain("No live inference was run here");
+    expect(source.verification?.sources.map((s) => s.url)).toContain(
+      "https://github.com/MoonshotAI/kimi-code/blob/817e5b32b960ccadee1bf0bbd5aea499bd9f4fed/docs/en/configuration/env-vars.md",
+    );
   });
   test("Immersive Translate uses the full endpoint in the header, prompt and step", () => {
     const source = guide("immersive-translate");
